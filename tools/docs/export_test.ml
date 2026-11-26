@@ -164,11 +164,12 @@ let () =
   let generated = ["selected_export_point"; "selected_export_second";
     "ExportTwoPoints_hasExportPoint"; "ExportPointed_carrier"] in
   List.iter (fun name ->
-    let declaration = String.split_on_char '\n' metadata
-      |> List.exists (fun line -> match String.split_on_char ' ' line with
+    let declarations = String.split_on_char '\n' metadata
+      |> List.filter (fun line -> match String.split_on_char ' ' line with
         | ["proj"; _; "<>"; symbol] -> symbol = name
         | _ -> false) in
-    if not declaration then failwith ("missing Minks glob projection: " ^ name))
+    if List.length declarations <> 1 then
+      failwith ("expected one Minks glob projection: " ^ name))
     generated;
   List.iter (fun (language, tag) ->
     let output = dir ^ "/minks-" ^ tag in
@@ -193,6 +194,9 @@ let () =
        "href=\"CatsTests.documentation.MinksExport.html#export_point\"";
        "selected_point"];
     List.iter (fun name ->
+      let anchor = "id=\"" ^ name ^ "\"" in
+      if List.length (Str.split_delim (Str.regexp_string anchor) page) <> 2 then
+        failwith ("expected one generated projection anchor: " ^ name);
       List.iter (fun token -> if not (contains page token) then
         failwith ("missing generated projection anchor or client link: " ^ token))
         ["id=\"" ^ name ^ "\"";
