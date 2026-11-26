@@ -161,6 +161,15 @@ let () =
     [En, "en", "English tutorial heading", "中文教程标题";
      Zh, "zh", "中文教程标题", "English tutorial heading"];
   let source = read Sys.argv.(1) and metadata = read Sys.argv.(2) in
+  let generated = ["selected_export_point"; "selected_export_second";
+    "ExportTwoPoints_hasExportPoint"; "ExportPointed_carrier"] in
+  List.iter (fun name ->
+    let declaration = String.split_on_char '\n' metadata
+      |> List.exists (fun line -> match String.split_on_char ' ' line with
+        | ["proj"; _; "<>"; symbol] -> symbol = name
+        | _ -> false) in
+    if not declaration then failwith ("missing Minks glob projection: " ^ name))
+    generated;
   List.iter (fun (language, tag) ->
     let output = dir ^ "/minks-" ^ tag in
     Unix.mkdir output 0o700;
@@ -183,6 +192,12 @@ let () =
        "href=\"CatsTests.documentation.MinksExport.html#MakeExportPointed\"";
        "href=\"CatsTests.documentation.MinksExport.html#export_point\"";
        "selected_point"];
+    List.iter (fun name ->
+      List.iter (fun token -> if not (contains page token) then
+        failwith ("missing generated projection anchor or client link: " ^ token))
+        ["id=\"" ^ name ^ "\"";
+         "href=\"CatsTests.documentation.MinksExport.html#" ^ name ^ "\""])
+      generated;
     let client, client_glob, _ = prepare language
       (read Sys.argv.(4)) (read Sys.argv.(5)) in
     let use = output ^ "/MinksExportUse.v" and combined = output ^ "/pdf.glob" in
