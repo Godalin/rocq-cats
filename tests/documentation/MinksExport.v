@@ -31,7 +31,7 @@ Minks.Struct ExportTwoPoints
 
 Definition selected_point (P : ExportPointed)
   : P
-  := export_point.
+  := @export_point _ (selected_export_point P).
 
 Example packed_point_computes (A : Type) (p : HasExportPoint A)
   : selected_point (MakeExportPointed A p) = @export_point A p.
