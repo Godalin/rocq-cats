@@ -1935,7 +1935,7 @@ records the finite phase's validation and precise scope.
 
 ## Kleisli comparison and explicit setoid strength foundations
 
-[AdjKleisliF](../../theories/Cat/Monad/KleisliComparison.v) inverse-
+[AdjKleisliF](../../theories/Cat/Monad/Kleisli.v) inverse-
 transposes Kleisli arrows of an induced Monad into the adjunction target.
 Its full-faithfulness witness keeps transposes as explicit preimages.
 This general theorem requires no strength or finite products and does
