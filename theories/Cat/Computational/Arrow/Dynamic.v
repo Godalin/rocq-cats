@@ -14,7 +14,6 @@ From Cats Require Import
   Instance.Set.Arrow
   Instance.Set.Hom
   Cat.Induced
-  Cat.Monad.KleisliComparison
   Cat.Functor.FullyFaithful
   Instance.Set.Strength
   Instance.Set.Monoid

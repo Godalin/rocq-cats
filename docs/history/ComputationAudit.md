@@ -298,7 +298,7 @@ inspected in both languages. Batch PDF export remains with integration.
 
 ## Kleisli adjunction and recovery of the Monad
 
-[KleisliAdjunction](../../theories/Cat/Monad/KleisliAdjunction.v) reuses the
+[KleisliAdjunction](../../theories/Cat/Monad/Kleisli.v) reuses the
 general `AdjunctionFromHom` construction with identity respectful maps:
 the two hom-sets are the very same base hom-set. Their inverse equations
 are reflexivity, source naturality is pure substitution, and target
@@ -1664,7 +1664,7 @@ branch is changed; batch PDF export and `typeprop` remain with integration.
 
 Continue the authorized serial #35 task on `monoidal-cat-view` from
 `874ed08`, with integration baseline `15a7ccf05eeee9d2c8d1691d3b47468e121c7978`.
-[The general Kleisli comparison](../../theories/Cat/Monad/KleisliComparison.v)
+[The general Kleisli comparison](../../theories/Cat/Monad/Kleisli.v)
 uses inverse transposition and counit multiplication to preserve composition.
 Its Type-valued full-faithfulness witness keeps transposes as preimages;
 it does not assert essential surjectivity onto an arbitrary adjunction
