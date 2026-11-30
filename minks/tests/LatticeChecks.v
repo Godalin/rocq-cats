@@ -45,3 +45,23 @@ Example complete_lattice_join_computes (L : CompleteLattice) (x y : L)
       (Lattice_hasJoin (CompleteLatticeToLattice L)) x y
     = ajoin (fun b : bool => if b then x else y)
   := eq_refl.
+
+(** The bounded view preserves the binary lattice and computes its bounds
+    using the empty family. *)
+
+Example complete_bounded_lattice_coherence (L : CompleteLattice)
+  : BoundedLatticeToLattice (CompleteLatticeToBoundedLattice L)
+    = CompleteLatticeToLattice L
+  := eq_refl.
+
+Example complete_lattice_bottom_computes (L : CompleteLattice)
+  : @bottom L (CompleteLattice_hasOrder L)
+      (BoundedLattice_hasBottom (CompleteLatticeToBoundedLattice L))
+    = ajoin (fun i : Empty_set => match i return L with end)
+  := eq_refl.
+
+Example complete_lattice_top_computes (L : CompleteLattice)
+  : @top L (CompleteLattice_hasOrder L)
+      (BoundedLattice_hasTop (CompleteLatticeToBoundedLattice L))
+    = ameet (fun i : Empty_set => match i return L with end)
+  := eq_refl.
