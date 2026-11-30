@@ -23,12 +23,12 @@ Notation "e '⦂' 'Eq(' f ',' g ')'"
 
 (** 选定等化子、包含箭头及其泛性质。 *)
 
-Class HasEqualizer (C : Cat)
+Minks.Mixin HasEqualizer (C : Cat)
   :=
   { EqObj {X Y : C} : Hom X Y → Hom X Y → C
   ; eqι {X Y : C} (f g : Hom X Y) : Hom (EqObj f g) X
   ; equalizer_universal {X Y : C} {f g : Hom X Y}
-    : is_equalizer f g (EqObj f g) (eqι f g)
+    : (eqι f g) ⦂ Eq(f,g)
   }.
 
 Notation "'Eq[' f ',' g ']'" := (EqObj f g)
@@ -48,7 +48,8 @@ Definition equalize {C : Cat} `{HE : !HasEqualizer C}
   : Hom Q Eq[f, g]
   := (snd (equalizer_universal (f := f) (g := g)) Q q H).1.
 
-Notation "'eq⟨' q ',' H '⟩'" := (equalize q H)
+Notation "'eq⟨' q ',' H '⟩'"
+  := (equalize q H)
   (at level 0, format "eq⟨ q , H ⟩")
   : hom_scope.
 
@@ -126,7 +127,7 @@ End EqualizerLaws.
 
 Theorem equalizer_hom_ext {C : Cat} {X Y E Q : C}
     {f g : Hom X Y} {e : Hom E X}
-    (HE : is_equalizer f g E e) (u v : Hom Q E)
+    (HE : e ⦂ Eq(f,g)) (u v : Hom Q E)
     (H : e ∘ u ≈ e ∘ v)
   : u ≈ v.
 Proof.
