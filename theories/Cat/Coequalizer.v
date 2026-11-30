@@ -28,54 +28,58 @@ Minks.Mixin HasCoequalizer (C : Cat)
   { hasOpEqualizer :: HasEqualizer (C^op)
   }.
 
+(** Fix a category with chosen coequalizers. The opposite equalizer gives the
+    projection and the factor of each coequalizing arrow. *)
+
+(** 固定具有选定余等化子的范畴。从反范畴的等化子得到投影及余等化箭头的分解。 *)
+
+Section ChosenCoequalizer.
+Context {C : Cat} `{HC : !HasCoequalizer C}.
+Context {X Y : C}.
+
 (** The selected coequalizer object is its opposite equalizer object. *)
 
 (** 选定余等化子对象就是反范畴中的等化子对象。 *)
 
-Definition CoeqObj {C : Cat} `{HC : !HasCoequalizer C}
-    {X Y : C} (f g : Hom X Y)
+Definition CoeqObj (f g : Hom X Y)
   : C
   := EqObj (C := C^op) f g.
-
-Notation "'Coeq[' f ',' g ']'"
-  := (CoeqObj f g)
-  (at level 0, format "Coeq[ f , g ]")
-  : ob_scope.
 
 (** The coequalizer projection is the opposite equalizer inclusion. *)
 
 (** 余等化子投影就是反范畴中的等化子包含箭头。 *)
 
-Definition coeqπ {C : Cat} `{HC : !HasCoequalizer C}
-    {X Y : C} (f g : Hom X Y)
-  : Hom Y Coeq[f,g]
+Definition coeqπ (f g : Hom X Y)
+  : Hom Y (CoeqObj f g)
   := eqι (C := C^op) f g.
-
-Notation "'πcoeq[' f ',' g ']'"
-  := (coeqπ f g)
-  (at level 0, format "πcoeq[ f , g ]")
-  : hom_scope.
 
 (** The full universal property is inherited without additional data. *)
 
 (** 完整泛性质直接继承，不增加数据。 *)
 
-Definition coequalizer_universal {C : Cat}
-    `{HC : !HasCoequalizer C}
-    {X Y : C} {f g : Hom X Y}
-  : πcoeq[f,g] ⦂ Coeq(f,g)
+Definition coequalizer_universal {f g : Hom X Y}
+  : (coeqπ f g) ⦂ Coeq(f,g)
   := equalizer_universal (C := C^op) (f := f) (g := g).
 
 (** Factor a coequalizing arrow using the original equalizer mediator. *)
 
 (** 使用原等化子中介分解余等化箭头。 *)
 
-Definition coequalize {C : Cat} `{HC : !HasCoequalizer C}
-    {X Y Q : C} {f g : Hom X Y} (q : Hom Y Q)
+Definition coequalize {Q : C} {f g : Hom X Y} (q : Hom Y Q)
     (H : q ∘ f ≈ q ∘ g)
-  : Hom Coeq[f,g] Q
+  : Hom (CoeqObj f g) Q
   := equalize (C := C^op) q H.
 
+End ChosenCoequalizer.
+
+Notation "'Coeq[' f ',' g ']'"
+  := (CoeqObj f g)
+  (at level 0, format "Coeq[ f , g ]")
+  : ob_scope.
+Notation "'πcoeq[' f ',' g ']'"
+  := (coeqπ f g)
+  (at level 0, format "πcoeq[ f , g ]")
+  : hom_scope.
 Notation "'coeq⟨' q ',' H '⟩'"
   := (coequalize q H)
   (at level 0, format "coeq⟨ q , H ⟩")

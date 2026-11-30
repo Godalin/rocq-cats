@@ -35,12 +35,20 @@ Minks.Mixin HasPullback (C : Cat)
     : is_pullback f g (Pb f g) (pb1 f g) (pb2 f g)
   }.
 
+(** Fix a cospan and its chosen pullback. The universal property gives a
+    mediator and its two projection equations. *)
+
+(** 固定余跨度及其选定拉回，由泛性质得到中介及其两个投影方程。 *)
+
+Section ChosenPullback.
+Context {C : Cat} `{HPb : !HasPullback C}.
+Context {X Y Z : C} {f : Hom X Z} {g : Hom Y Z}.
+
 (** The universal mediator into a selected pullback. *)
 
 (** 指向选定拉回的泛中介。 *)
 
-Definition pb {C : Cat} `{HPb : !HasPullback C} {X Y Z : C}
-    {f : Hom X Z} {g : Hom Y Z} {P : C}
+Definition pb {P : C}
     (p1 : Hom P X) (p2 : Hom P Y) (HP : f ∘ p1 ≈ g ∘ p2)
   : Hom P (Pb f g)
   := (snd (pullback_universal (f := f) (g := g)) P p1 p2 HP).1.
@@ -49,8 +57,7 @@ Definition pb {C : Cat} `{HPb : !HasPullback C} {X Y Z : C}
 
 (** 选定拉回方形交换。 *)
 
-Theorem pullback_comm {C : Cat} `{HPb : !HasPullback C}
-    {X Y Z : C} {f : Hom X Z} {g : Hom Y Z}
+Theorem pullback_comm
   : f ∘ pb1 f g ≈ g ∘ pb2 f g.
 Proof. exact (fst (pullback_universal (f := f) (g := g))). Qed.
 
@@ -58,12 +65,13 @@ Proof. exact (fst (pullback_universal (f := f) (g := g))). Qed.
 
 (** 拉回中介在给定两个投影下唯一。 *)
 
-Theorem pullback_mediator_unique {C : Cat} `{HPb : !HasPullback C}
-    {X Y Z : C} {f : Hom X Z} {g : Hom Y Z}
+Theorem pullback_mediator_unique
     {P : C} {p1 : Hom P X} {p2 : Hom P Y} (HP : f ∘ p1 ≈ g ∘ p2)
   : is_unique (λ h, pb1 f g ∘ h ≈ p1 ∧ pb2 f g ∘ h ≈ p2)
       (pb p1 p2 HP).
 Proof. exact (snd (pullback_universal (f := f) (g := g)) P p1 p2 HP).2. Qed.
+
+End ChosenPullback.
 
 Notation "X '×[' f ',' g ']' Y" := (@Pb _ _ X Y _ f g)
   (at level 52, no associativity,

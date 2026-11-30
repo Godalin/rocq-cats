@@ -4,6 +4,8 @@ From Cats Require Import
   Cat.Pullback
   Cat.Equalizer
   Cat.Coequalizer
+  Cat.Coproduct.Core
+  Cat.Pushout
   Instance.Set.Core
   Instance.Set.Equalizer
   Instance.Set.Coequalizer.
@@ -99,3 +101,16 @@ Example coequalizer_mediator_value (q : Y →r Q)
   := eq_refl.
 
 End SetoidMediators.
+
+(** Both dual choices can be packed on one category. Rewriting a leg uses
+    the copairing Proper instance for the selected opposite product. *)
+
+Minks.Struct CoproductPushoutChoices
+  extends Cat
+  with  selectedCoproduct : HasCoproduct,
+        selectedPushout : HasPushout.
+
+Example packed_copair_rewriting (C : CoproductPushoutChoices) {X Y Z : C}
+    (f f' : Hom X Z) (g : Hom Y Z) (H : f ≈ f')
+  : ⦗f,g⦘ ≈ ⦗f',g⦘.
+Proof. rewrite H. reflexivity. Qed.
