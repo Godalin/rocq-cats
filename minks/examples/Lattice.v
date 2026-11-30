@@ -120,6 +120,26 @@ Minks.Mixin HasTop@{u o} (A : Type@{u})
   ; leq_top : ∀ x : A, leq x top
   }.
 
+(** The empty join is below every element. *)
+
+Instance HasBottomOfHasAJoin (A : Type) `{O : HasOrder A}
+    `{J : !@HasAJoin A O}
+  : @HasBottom A O.
+Proof.
+  refine {| bottom := ajoin (fun i : Empty_set => match i return A with end) |}.
+  intro x. apply ajoin_leq. intros [].
+Defined.
+
+(** The empty meet is above every element. *)
+
+Instance HasTopOfHasAMeet (A : Type) `{O : HasOrder A}
+    `{M : !@HasAMeet A O}
+  : @HasTop A O.
+Proof.
+  refine {| top := ameet (fun i : Empty_set => match i return A with end) |}.
+  intro x. apply leq_ameet. intros [].
+Defined.
+
 (** ** Finite and complete lattices
 
     Both bounds extend the lattice on its already selected order. *)
@@ -167,14 +187,11 @@ Minks.Struct CompleteMeetSemilattice
   with  hasAMeet : HasAMeet.
 
 Minks.Struct CompleteLattice
-  extends CompleteJoinSemilattice,
-          CompleteMeetSemilattice
-  with    hasBottom : HasBottom,
-          hasTop : HasTop
+  extends CompleteJoinSemilattice, CompleteMeetSemilattice
   exports HasCompleteLattice [carrier],
           IsCompleteLattice [isPoset].
 
-(** ** Deriving binary operations
+(** ** Deriving binary operations and bounds
 
     Read the binary join from the chosen family join. *)
 
@@ -197,14 +214,14 @@ Definition CompleteLatticeToLattice (L : CompleteLattice)
   := LatticeOfMeetSemilattice (CompleteMeetSemilatticeToMeetSemilattice L)
        (HasJoinOfHasAJoin L).
 
-(** Use the derived operations and the same selected bottom and top. *)
+(** Extend the derived binary lattice with the empty join and empty meet. *)
 
 Definition CompleteLatticeToBoundedLattice (L : CompleteLattice)
   : BoundedLattice
   := let F := CompleteLatticeToLattice L in
      BoundedLatticeOfLatticeWithBottom
-       (LatticeWithBottomOfLattice F (CompleteLattice_hasBottom L))
-       (CompleteLattice_hasTop L).
+       (LatticeWithBottomOfLattice F (HasBottomOfHasAJoin L))
+       (HasTopOfHasAMeet L).
 
 (** The order and meet methods use the unique instances directly. *)
 
@@ -271,21 +288,3 @@ Definition leq_subset_ameet (P : L → Type) (b : L)
        (fun t : sigT P => lower (projT1 t) (projT2 t)).
 
 End CompleteLatticeSubsets.
-
-(** Empty families recover the selected bounds in the setoid equality. *)
-
-Definition ajoin_empty (L : CompleteLattice)
-  : ajoin (fun t : Empty_set => match t return L with end) ≈ bottom.
-Proof.
-  apply leq_antisym.
-  - apply ajoin_leq. intros k. destruct k.
-  - apply bottom_leq.
-Defined.
-
-Definition ameet_empty (L : CompleteLattice)
-  : ameet (fun t : Empty_set => match t return L with end) ≈ top.
-Proof.
-  apply leq_antisym.
-  - apply leq_top.
-  - apply leq_ameet. intros k. destruct k.
-Defined.
