@@ -15,7 +15,9 @@ From Cats.Set Require Export Core.
 Declare Scope relation_scope.
 Delimit Scope relation_scope with relation.
 Infix "⊆R" := subrelation (at level 70) : relation_scope.
-Infix "≈R" := relation_equivalence (at level 70) : relation_scope.
+Infix "≈R" := relation_equivalence
+  (at level 70, no associativity)
+  : relation_scope.
 Local Open Scope relation_scope.
 
 (** Identity inclusion returns the supplied witness unchanged. *)

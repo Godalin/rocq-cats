@@ -117,15 +117,22 @@ End PackedUse.
 ## Profunctors and selected strength
 
 Ordinary `Prof C D` remains the existing mixed-variance `Fct`; it adds no
-second functor record or laws. `HasProfStrength` is a Minks mixin on a supplied
-functor and the selected monoidal structure. `StrongProf` extends that native
-functor with this same strength component. `MakeStrongProf P S` stores `P`
-and `S`; its generated `StrongProfToFct` view and `hasProfStrength` projection
-recover those supplied values. Use the constructor rather than a record literal.
+second functor record or laws. `HasProfStrength P` is a Minks mixin on the
+supplied functor `P`. It and `ProfContext P Z` infer the monoidal structure
+and accept `(MC := MC)` to select it explicitly. `StrongProf` extends that native
+functor with this same strength component. `StrongProf C` infers the monoidal
+structure, and `StrongProf C (MC := MC)` selects a particular witness.
+`MakeStrongProf P S` stores `P` and `S`. Its generated `StrongProfToFct` view
+and `hasProfStrength` projection recover those supplied values. Use the
+constructor rather than a record literal.
+`StrongProfCat C` and `StrongProfForgetF C` infer the same monoidal choice
+and accept `(MC := MC)` for explicit selection. In `StrongProfHomS P Q`,
+the bundles determine the category and its monoidal structure.
 
 `HasProfComp` selects only the indicated family of kernel coends. The fixed-data
-`ProfunctorTripleCowedge` mixin stores the original three-stage legs and balance
-laws. Their migrations add no global choice, existence principle or size order.
+`ProfTripleCowedge` mixin stores the original three-stage legs and balance
+laws. Importing either profunctor unit module registers its co-Yoneda composite.
+When both factors are Hom and both unit modules are loaded, the left unit takes priority.
 Hom and composition strengths still use their supplied choices. Strong subset
 morphisms retain Type-valued preservation witnesses, while equality and rewriting
 compare the underlying natural transformations. The focused

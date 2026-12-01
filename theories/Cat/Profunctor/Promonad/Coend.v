@@ -148,7 +148,7 @@ Context (H : HasPromonadOps P) `{HC : !HasProfComp C C C P P}.
 Context `{HL : !HasProfComp C C C P (P ∘Pr P)}.
 Context `{HR : !HasProfComp C C C (P ∘Pr P) P}.
 Let m := PromonadCompN P H.
-Let a := @ProfunctorAssociatorN C C C C P P P HC HC HL HR.
+Let a := @ProfAssociatorN C C C C P P P HC HC HL HR.
 
 (** Both complete paths multiply the same three original values in order. *)
 
@@ -161,7 +161,7 @@ Proof.
   intros [X W].
   change ((m (X,W) ∘r ProfCompMapN IdN m (X,W)) ≈f
     (m (X,W) ∘r ProfCompMapN m IdN (X,W) ∘r a (X,W))).
-  apply (@profunctor_triple_left_hom_ext C C C C P P P HC X W
+  apply (@prof_triple_left_hom_ext C C C C P P P HC X W
     (@hasProfCompCoend C C C P (P ∘Pr P) HL X W) (P (X,W))).
   intros Y Z x y z.
   change (promonad_coend_mul P H
@@ -169,9 +169,9 @@ Proof.
         (ιPr[P; P ∘Pr P; Z] (ιPr[P; P; Y] (x,y),z))) ≈S
     promonad_coend_mul P H
       (ProfCompMapN m IdN (X,W)
-        (profunctor_associator P P P
+        (prof_associator P P P
           (ιPr[P; P ∘Pr P; Z] (ιPr[P; P; Y] (x,y),z))))).
-  rewrite (@profunctor_associator_β C C C C P P P HC HC X W
+  rewrite (@prof_associator_β C C C C P P P HC HC X W
     (@hasProfCompCoend C C C P (P ∘Pr P) HL X W)
     (@hasProfCompCoend C C C (P ∘Pr P) P HR X W) Y Z x y z).
   rewrite (@prof_comp_map_inject C C C P P (P ∘Pr P) P HL HC

@@ -58,7 +58,9 @@ Definition RenEq {B : Type} {Δ Γ : Ctx B} (ρ τ : Ren Δ Γ)
   : Type
   := ∀ A x, ρ A x = τ A x.
 
-Infix "≈Ren" := RenEq (at level 50, no associativity) : stlc_ren_scope.
+Infix "≈Ren" := RenEq
+  (at level 70, no associativity)
+  : stlc_ren_scope.
 Local Open Scope stlc_ren_scope.
 
 (** Pointwise renaming equality is an equivalence relation. *)

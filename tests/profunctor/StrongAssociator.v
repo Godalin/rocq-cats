@@ -19,10 +19,10 @@ Context `{HL : !HasProfComp C C C R (Q ∘Pr P)}.
 Context `{HR : !HasProfComp C C C (R ∘Pr Q) P}.
 
 Example forward_map
-  : (StrongProfAssociator MC R Q P).1.1 = ProfunctorAssociatorN R Q P
+  : (StrongProfAssociator MC R Q P).1.1 = ProfAssociatorN R Q P
   := eq_refl.
 Example inverse_map
-  : (StrongProfAssociator MC R Q P).2.1.1 = ProfunctorAssociatorInvN R Q P
+  : (StrongProfAssociator MC R Q P).2.1.1 = ProfAssociatorInvN R Q P
   := eq_refl.
 End OriginalMaps.
 

@@ -2090,3 +2090,52 @@ the generated constructor. The native `Interval` record, chosen terminal
 and product structures, and all original operations and laws are retained.
 No old constructor or projection alias is kept; no global interval or
 homotopy is selected.
+
+## Recovered profunctor interface names
+
+| Previous identifier | Current identifier | Source |
+| --- | --- | --- |
+| `ProfunctorTripleLeftInjection` | `ProfTripleLeftInjection` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `ProfunctorTripleRightInjection` | `ProfTripleRightInjection` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `profunctor_associator` | `prof_associator` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `profunctor_associator_inv` | `prof_associator_inv` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `profunctor_associator_β` | `prof_associator_β` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `profunctor_associator_inv_β` | `prof_associator_inv_β` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `profunctor_associator_inv_l` | `prof_associator_inv_l` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `profunctor_associator_inv_r` | `prof_associator_inv_r` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `ProfunctorAssociatorIso` | `ProfAssociatorIso` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `profunctor_triple_left_boundary` | `prof_triple_left_boundary` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `profunctor_triple_right_boundary` | `prof_triple_right_boundary` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `ProfunctorAssociatorN` | `ProfAssociatorN` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `ProfunctorAssociator` | `ProfAssociator` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `ProfunctorAssociatorInvN` | `ProfAssociatorInvN` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `profunctor_triple_left_input` | `prof_triple_left_input` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `profunctor_triple_right_input` | `prof_triple_right_input` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `profunctor_associator_natural` | `prof_associator_natural` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `profunctor_associator_inv_natural` | `prof_associator_inv_natural` | [Associator.v](../../theories/Cat/Profunctor/Associator.v) |
+| `profunctor_triangle` | `prof_triangle` | [Coherence.v](../../theories/Cat/Profunctor/Coherence.v) |
+| `profunctor_quad_left_hom_ext` | `prof_quad_left_hom_ext` | [Coherence.v](../../theories/Cat/Profunctor/Coherence.v) |
+| `profunctor_pentagon_short_β` | `prof_pentagon_short_β` | [Coherence.v](../../theories/Cat/Profunctor/Coherence.v) |
+| `profunctor_pentagon_long_β` | `prof_pentagon_long_β` | [Coherence.v](../../theories/Cat/Profunctor/Coherence.v) |
+| `profunctor_pentagon` | `prof_pentagon` | [Coherence.v](../../theories/Cat/Profunctor/Coherence.v) |
+| `ProfunctorTripleCowedge` | `ProfTripleCowedge` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `profunctor_comp_lmap_inject` | `prof_comp_lmap_inject` | [Compose.v](../../theories/Cat/Profunctor/Compose.v) |
+| `profunctor_comp_rmap_inject` | `prof_comp_rmap_inject` | [Compose.v](../../theories/Cat/Profunctor/Compose.v) |
+| `ProfunctorTripleLeftSlice` | `ProfTripleLeftSlice` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `profunctor_triple_left_slice_proper` | `prof_triple_left_slice_proper` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `profunctor_triple_left_leg` | `prof_triple_left_leg` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `profunctor_triple_left_balance` | `prof_triple_left_balance` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `ProfunctorTripleLeftCowedge` | `ProfTripleLeftCowedge` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `profunctor_triple_left_desc` | `prof_triple_left_desc` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `profunctor_triple_left_outer_β` | `prof_triple_left_outer_β` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `profunctor_triple_left_β` | `prof_triple_left_β` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `profunctor_triple_left_hom_ext` | `prof_triple_left_hom_ext` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `ProfunctorTripleRightSlice` | `ProfTripleRightSlice` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `profunctor_triple_right_slice_proper` | `prof_triple_right_slice_proper` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `profunctor_triple_right_leg` | `prof_triple_right_leg` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `profunctor_triple_right_balance` | `prof_triple_right_balance` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `ProfunctorTripleRightCowedge` | `ProfTripleRightCowedge` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `profunctor_triple_right_desc` | `prof_triple_right_desc` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `profunctor_triple_right_outer_β` | `prof_triple_right_outer_β` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `profunctor_triple_right_β` | `prof_triple_right_β` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+| `profunctor_triple_right_hom_ext` | `prof_triple_right_hom_ext` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |

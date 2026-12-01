@@ -38,7 +38,7 @@ Definition left x y z : (P ∘Pr P) (tt,tt)
   := ProfCompMapN IdN m (tt,tt) (ιPr[P; P ∘Pr P; tt] (pair x y,z)).
 Definition right x y z : (P ∘Pr P) (tt,tt)
   := ProfCompMapN m IdN (tt,tt)
-      (profunctor_associator P P P
+      (prof_associator P P P
         (ιPr[P; P ∘Pr P; tt] (pair x y,z))).
 
 Example pair_computes (b : bool) : m (tt,tt) (pair E.flip E.reset) b = false.

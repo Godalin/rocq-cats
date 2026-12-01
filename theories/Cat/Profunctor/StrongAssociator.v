@@ -146,8 +146,8 @@ Context `{HLT : !HasCoend SetCat
 Context `{HRT : !HasCoend SetCat
     (ProfCompKernel (R ∘Pr Q) P (K ⊗ X) (K ⊗ W))}.
 
-Let aS := @profunctor_associator C C C C R Q P HPQ HQR X W HLS HRS.
-Let aT := @profunctor_associator C C C C R Q P HPQ HQR
+Let aS := @prof_associator C C C C R Q P HPQ HQR X W HLS HRS.
+Let aT := @prof_associator C C C C R Q P HPQ HQR
   (K ⊗ X) (K ⊗ W) HLT HRT.
 Let sL := @prof_comp_strength C MC R (Q ∘Pr P) SR
   (ProfCompStrength MC Q P SQ SP) K X W HLT HLS.
@@ -161,7 +161,7 @@ Let sR := @prof_comp_strength C MC (R ∘Pr Q) P
 Lemma prof_associator_strength
   : (aT ∘r sL) ≈f (sR ∘r aS).
 Proof.
-  apply (@profunctor_triple_left_hom_ext C C C C R Q P HPQ X W HLS).
+  apply (@prof_triple_left_hom_ext C C C C R Q P HPQ X W HLS).
   intros Y B x y z.
   change (aT (sL
     (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] B
@@ -178,12 +178,12 @@ Proof.
       (ιcoend[ProfCompKernel (R ∘Pr Q) P (K ⊗ X) (K ⊗ W)] (K ⊗ Y)
         (pstrength[SP; K] x,
           ιPr[R; Q; K ⊗ B] (pstrength[SQ; K] y,pstrength[SR; K] z))).
-    + exact (profunctor_associator_β R Q P (K ⊗ Y) (K ⊗ B)
+    + exact (prof_associator_β R Q P (K ⊗ Y) (K ⊗ B)
         (pstrength[SP; K] x) (pstrength[SQ; K] y) (pstrength[SR; K] z)).
     + symmetry. transitivity (sR
         (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
           (x,ιPr[R; Q; B] (y,z)))).
-      * apply func_proper. exact (profunctor_associator_β R Q P Y B x y z).
+      * apply func_proper. exact (prof_associator_β R Q P Y B x y z).
       * exact (prof_triple_right_strength_inject MC R Q P SR SQ SP
           K X W Y B x y z).
 Qed.
@@ -221,7 +221,7 @@ Lemma prof_associator_strength_hom
   : is_prof_strength_hom
       (ProfCompStrength MC R (Q ∘Pr P) SR (ProfCompStrength MC Q P SQ SP))
       (ProfCompStrength MC (R ∘Pr Q) P (ProfCompStrength MC R Q SR SQ) SP)
-      (ProfunctorAssociatorN R Q P).
+      (ProfAssociatorN R Q P).
 Proof.
   intros K X W. exact (prof_associator_strength MC R Q P SR SQ SP K X W).
 Qed.
@@ -234,10 +234,10 @@ Lemma prof_associator_inv_strength_hom
   : is_prof_strength_hom
       (ProfCompStrength MC (R ∘Pr Q) P (ProfCompStrength MC R Q SR SQ) SP)
       (ProfCompStrength MC R (Q ∘Pr P) SR (ProfCompStrength MC Q P SQ SP))
-      (ProfunctorAssociatorInvN R Q P).
+      (ProfAssociatorInvN R Q P).
 Proof.
-  exact (prof_strength_hom_inverse _ _ (ProfunctorAssociatorN R Q P)
-    prof_associator_strength_hom (ProfunctorAssociator R Q P).2).
+  exact (prof_strength_hom_inverse _ _ (ProfAssociatorN R Q P)
+    prof_associator_strength_hom (ProfAssociator R Q P).2).
 Qed.
 
 End Preservation.
@@ -258,7 +258,7 @@ Definition StrongProfAssociator {C : Cat} (MC : HasMonoidal C)
   := StrongProfIso MC
       (StrongProfComp MC R (StrongProfComp MC Q P))
       (StrongProfComp MC (StrongProfComp MC R Q) P)
-      (ProfunctorAssociatorN R Q P;
+      (ProfAssociatorN R Q P;
         prof_associator_strength_hom MC R Q P
           (hasProfStrength R) (hasProfStrength Q) (hasProfStrength P))
-      (ProfunctorAssociator R Q P).2.
+      (ProfAssociator R Q P).2.

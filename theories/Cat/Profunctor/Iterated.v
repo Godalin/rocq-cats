@@ -25,7 +25,7 @@ Local Open Scope prof_scope.
 
 (** 带两个通常平衡律的尊重三段操作；定律保留独立于值大小的 Type 值见证。 *)
 
-Minks.Mixin ProfunctorTripleCowedge@{u p +} {C D E B : Cat}
+Minks.Mixin ProfTripleCowedge@{u p +} {C D E B : Cat}
     (R : Fct ((E^op) ×C B) (SetCat@{u p _ _}))
     (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _}))
     (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
@@ -77,7 +77,7 @@ Context `{HC : !HasProfComp C D E Q P}.
 
 (** 输入预处理只作用于第一个生成值。 *)
 
-Lemma profunctor_comp_lmap_inject {X X' : @Ob C} {Z : @Ob E}
+Lemma prof_comp_lmap_inject {X X' : @Ob C} {Z : @Ob E}
     (f : Hom X' X) (Y : @Ob D) (x : P (X,Y)) (y : Q (Y,Z))
   : lmap[Q ∘Pr P; f] (ιPr[Q; P; Y] (x,y)) ≈S
       ιPr[Q; P; Y] (lmap[P; f] x,y).
@@ -92,7 +92,7 @@ Defined.
 
 (** 输出后处理只作用于最后一个生成值。 *)
 
-Lemma profunctor_comp_rmap_inject {X : @Ob C} {Z Z' : @Ob E}
+Lemma prof_comp_rmap_inject {X : @Ob C} {Z Z' : @Ob E}
     (g : Hom Z Z') (Y : @Ob D) (x : P (X,Y)) (y : Q (Y,Z))
   : rmap[Q ∘Pr P; g] (ιPr[Q; P; Y] (x,y)) ≈S
       ιPr[Q; P; Y] (x,rmap[Q; g] y).
@@ -123,13 +123,13 @@ Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _})).
 Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
 Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context {X : @Ob C} {W : @Ob B} {V : SetC@{u p}}.
-Context (κ : ProfunctorTripleCowedge R Q P X W V).
+Context (κ : ProfTripleCowedge R Q P X W V).
 
 (** Fixing the last value gives a cowedge of the first composition kernel. *)
 
 (** 固定最后一个值，得到第一个复合核的余楔。 *)
 
-Program Definition ProfunctorTripleLeftSlice (Z : @Ob E) (z : R (Z,W))
+Program Definition ProfTripleLeftSlice (Z : @Ob E) (z : R (Z,W))
   : Cowedge (ProfCompKernel Q P X Z) V
   := ProfCompCowedge Q P
       (λ Y, {|func xy := κ Y Z (xy,z)|}) _.
@@ -145,8 +145,8 @@ Defined.
 
 (** 这些切片保持外部最后一个值的相等。 *)
 
-Global Instance profunctor_triple_left_slice_proper (Z : @Ob E)
-  : Proper ([≈S] ==> CowedgeEq) (ProfunctorTripleLeftSlice Z).
+Global Instance prof_triple_left_slice_proper (Z : @Ob E)
+  : Proper ([≈S] ==> CowedgeEq) (ProfTripleLeftSlice Z).
 Proof.
   intros z z' H Y xy.
   exact (@func_proper _ _ (κ Y Z) (xy,z) (xy,z') (reflexivity xy,H)).
@@ -158,29 +158,29 @@ Context `{HI : !HasProfComp C D E Q P}.
 
 (** 在不变的最后一个值旁下降这些切片。 *)
 
-Definition profunctor_triple_left_leg (Z : @Ob E)
+Definition prof_triple_left_leg (Z : @Ob E)
   : ((Q ∘Pr P) (X,Z) ×S R (Z,W)) →r V
-  := prof_comp_parameter_desc Q P (ProfunctorTripleLeftSlice Z)
-      (profunctor_triple_left_slice_proper Z).
+  := prof_comp_parameter_desc Q P (ProfTripleLeftSlice Z)
+      (prof_triple_left_slice_proper Z).
 
 (** The parameter boundary square transports the second balance law
     through the first descent, even for a noninvertible intermediate arrow. *)
 
 (** 参数边界方块将第二个平衡律运输过第一次下降，即使中间箭头不可逆也成立。 *)
 
-Lemma profunctor_triple_left_balance (Z Z' : @Ob E) (h : Hom Z Z')
+Lemma prof_triple_left_balance (Z Z' : @Ob E) (h : Hom Z Z')
     (t : (Q ∘Pr P) (X,Z)) (z : R (Z',W))
-  : profunctor_triple_left_leg Z (t,lmap[R; h] z) ≈S
-      profunctor_triple_left_leg Z' (rmap[Q ∘Pr P; h] t,z).
+  : prof_triple_left_leg Z (t,lmap[R; h] z) ≈S
+      prof_triple_left_leg Z' (rmap[Q ∘Pr P; h] t,z).
 Proof.
-  pose (μ := λ v : R (Z',W), ProfunctorTripleLeftSlice Z (lmap[R; h] v)).
+  pose (μ := λ v : R (Z',W), ProfTripleLeftSlice Z (lmap[R; h] v)).
   assert (Hμ : Proper ([≈S] ==> CowedgeEq) μ).
-  { intros v v' Hv. apply profunctor_triple_left_slice_proper.
+  { intros v v' Hv. apply prof_triple_left_slice_proper.
     exact (@func_proper _ _ (lmap[R; h]) v v' Hv). }
   symmetry.
   refine (prof_comp_parameter_boundary Q P μ
-    (ProfunctorTripleLeftSlice Z') Hμ
-    (profunctor_triple_left_slice_proper Z') (id[X]) h
+    (ProfTripleLeftSlice Z') Hμ
+    (prof_triple_left_slice_proper Z') (id[X]) h
     id_resp id_resp _ t z).
   intros Y x y v.
   transitivity (κ Y Z' ((x,rmap[Q; h] y),v)).
@@ -195,16 +195,16 @@ Defined.
 
 (** 下降后的腿组成原外层复合余楔。 *)
 
-Definition ProfunctorTripleLeftCowedge
+Definition ProfTripleLeftCowedge
   : Cowedge (ProfCompKernel R (Q ∘Pr P) X W) V
   := ProfCompCowedge R (Q ∘Pr P)
-      profunctor_triple_left_leg profunctor_triple_left_balance.
+      prof_triple_left_leg prof_triple_left_balance.
 
 (** Keep the same derived cowedge for descent and its computation laws. *)
 
 (** 下降及其计算律使用同一个派生余楔。 *)
 
-Let μ := ProfunctorTripleLeftCowedge.
+Let μ := ProfTripleLeftCowedge.
 
 Context `{HO : !HasCoend SetCat
     (ProfCompKernel R (Q ∘Pr P) X W)}.
@@ -213,7 +213,7 @@ Context `{HO : !HasCoend SetCat
 
 (** 仅用所指单个外层 coend 再下降一次。 *)
 
-Definition profunctor_triple_left_desc
+Definition prof_triple_left_desc
   : coend[ProfCompKernel R (Q ∘Pr P) X W] →r V
   := coend⟨μ⟩.
 
@@ -222,9 +222,9 @@ Definition profunctor_triple_left_desc
 
 (** 先对抽象内层值暴露外层计算，再应用于嵌套注入，以保持选定计算的共享。 *)
 
-Lemma profunctor_triple_left_outer_β (Z : @Ob E)
+Lemma prof_triple_left_outer_β (Z : @Ob E)
     (t : (Q ∘Pr P) (X,Z)) (z : R (Z,W))
-  : profunctor_triple_left_desc
+  : prof_triple_left_desc
       (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z (t,z)) ≈S
       μ Z (t,z).
 Proof. exact (coend_β μ Z (t,z)). Defined.
@@ -233,17 +233,17 @@ Proof. exact (coend_β μ Z (t,z)). Defined.
 
 (** 两个原注入的求值为原三段操作。 *)
 
-Lemma profunctor_triple_left_β (Y : @Ob D) (Z : @Ob E)
+Lemma prof_triple_left_β (Y : @Ob D) (Z : @Ob E)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W))
-  : profunctor_triple_left_desc
+  : prof_triple_left_desc
       (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
         (ιPr[Q; P; Y] (x,y),z)) ≈S κ Y Z ((x,y),z).
 Proof.
   transitivity (μ Z (ιPr[Q; P; Y] (x,y),z)).
-  - exact (profunctor_triple_left_outer_β Z (ιPr[Q; P; Y] (x,y)) z).
+  - exact (prof_triple_left_outer_β Z (ιPr[Q; P; Y] (x,y)) z).
   - exact (@prof_comp_parameter_β C D E Q P X Z
       (@hasProfCompCoend C D E Q P HI X Z) (R (Z,W)) V
-      (ProfunctorTripleLeftSlice Z) (profunctor_triple_left_slice_proper Z)
+      (ProfTripleLeftSlice Z) (prof_triple_left_slice_proper Z)
       Y (x,y) z).
 Defined.
 
@@ -275,7 +275,7 @@ Context `{HO : !HasCoend SetCat
 
 (** 双重注入的三元组联合区分全部出射映射。 *)
 
-Lemma profunctor_triple_left_hom_ext {V : SetC@{u p}}
+Lemma prof_triple_left_hom_ext {V : SetC@{u p}}
     (f g : coend[ProfCompKernel R (Q ∘Pr P) X W] →r V)
     (H : ∀ Y Z (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W)),
       f (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z (ιPr[Q; P; Y] (x,y),z)) ≈S
@@ -310,13 +310,13 @@ Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _})).
 Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
 Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context {X : @Ob C} {W : @Ob B} {V : SetC@{u p}}.
-Context (κ : ProfunctorTripleCowedge R Q P X W V).
+Context (κ : ProfTripleCowedge R Q P X W V).
 
 (** Fixing the first value gives a cowedge of the last composition kernel. *)
 
 (** 固定第一个值，得到最后一个复合核的余楔。 *)
 
-Program Definition ProfunctorTripleRightSlice (Y : @Ob D) (x : P (X,Y))
+Program Definition ProfTripleRightSlice (Y : @Ob D) (x : P (X,Y))
   : Cowedge (ProfCompKernel R Q Y W) V
   := ProfCompCowedge R Q
       (λ Z, {|func yz := κ Y Z ((x,fst yz),snd yz)|}) _.
@@ -333,8 +333,8 @@ Defined.
 
 (** 第一个值保持为保相等的外部参数。 *)
 
-Global Instance profunctor_triple_right_slice_proper (Y : @Ob D)
-  : Proper ([≈S] ==> CowedgeEq) (ProfunctorTripleRightSlice Y).
+Global Instance prof_triple_right_slice_proper (Y : @Ob D)
+  : Proper ([≈S] ==> CowedgeEq) (ProfTripleRightSlice Y).
 Proof.
   intros x x' H Z [y z].
   exact (@func_proper _ _ (κ Y Z) ((x,y),z) ((x',y),z)
@@ -347,28 +347,28 @@ Context `{HI : !HasProfComp D E B R Q}.
 
 (** 在不变的第一个值旁下降，参数位于左侧。 *)
 
-Definition profunctor_triple_right_leg (Y : @Ob D)
+Definition prof_triple_right_leg (Y : @Ob D)
   : (P (X,Y) ×S (R ∘Pr Q) (Y,W)) →r V
-  := prof_comp_left_parameter_desc R Q (ProfunctorTripleRightSlice Y)
-      (profunctor_triple_right_slice_proper Y).
+  := prof_comp_left_parameter_desc R Q (ProfTripleRightSlice Y)
+      (prof_triple_right_slice_proper Y).
 
 (** The same parameter boundary square transports the first balance law
     through this descent; no intermediate arrow is inverted. *)
 
 (** 同一个参数边界方块将第一个平衡律运输过此次下降，不反转任何中间箭头。 *)
 
-Lemma profunctor_triple_right_balance (Y Y' : @Ob D) (h : Hom Y Y')
+Lemma prof_triple_right_balance (Y Y' : @Ob D) (h : Hom Y Y')
     (x : P (X,Y)) (t : (R ∘Pr Q) (Y',W))
-  : profunctor_triple_right_leg Y (x,lmap[R ∘Pr Q; h] t) ≈S
-      profunctor_triple_right_leg Y' (rmap[P; h] x,t).
+  : prof_triple_right_leg Y (x,lmap[R ∘Pr Q; h] t) ≈S
+      prof_triple_right_leg Y' (rmap[P; h] x,t).
 Proof.
-  pose (μ := λ v : P (X,Y), ProfunctorTripleRightSlice Y' (rmap[P; h] v)).
+  pose (μ := λ v : P (X,Y), ProfTripleRightSlice Y' (rmap[P; h] v)).
   assert (Hμ : Proper ([≈S] ==> CowedgeEq) μ).
-  { intros v v' Hv. apply profunctor_triple_right_slice_proper.
+  { intros v v' Hv. apply prof_triple_right_slice_proper.
     exact (@func_proper _ _ (rmap[P; h]) v v' Hv). }
   refine (prof_comp_parameter_boundary R Q μ
-    (ProfunctorTripleRightSlice Y) Hμ
-    (profunctor_triple_right_slice_proper Y) h (id[W])
+    (ProfTripleRightSlice Y) Hμ
+    (prof_triple_right_slice_proper Y) h (id[W])
     id_resp id_resp _ t x).
   intros Z y z v.
   transitivity (κ Y Z ((v,lmap[Q; h] y),z)).
@@ -383,10 +383,10 @@ Defined.
 
 (** 这些腿组成另一种括号方式的外层余楔。 *)
 
-Definition ProfunctorTripleRightCowedge
+Definition ProfTripleRightCowedge
   : Cowedge (ProfCompKernel (R ∘Pr Q) P X W) V
   := ProfCompCowedge (R ∘Pr Q) P
-      profunctor_triple_right_leg profunctor_triple_right_balance.
+      prof_triple_right_leg prof_triple_right_balance.
 
 Context `{HO : !HasCoend SetCat
     (ProfCompKernel (R ∘Pr Q) P X W)}.
@@ -395,36 +395,36 @@ Context `{HO : !HasCoend SetCat
 
 (** 第二次下降只需要所指的外层 coend。 *)
 
-Definition profunctor_triple_right_desc
+Definition prof_triple_right_desc
   : coend[ProfCompKernel (R ∘Pr Q) P X W] →r V
-  := coend⟨ProfunctorTripleRightCowedge⟩.
+  := coend⟨ProfTripleRightCowedge⟩.
 
 (** First expose the outer equation with an abstract inner value. *)
 
 (** 先以内层抽象值暴露外层方程。 *)
 
-Lemma profunctor_triple_right_outer_β (Y : @Ob D)
+Lemma prof_triple_right_outer_β (Y : @Ob D)
     (x : P (X,Y)) (t : (R ∘Pr Q) (Y,W))
-  : profunctor_triple_right_desc
+  : prof_triple_right_desc
       (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y (x,t)) ≈S
-      profunctor_triple_right_leg Y (x,t).
-Proof. exact (coend_β ProfunctorTripleRightCowedge Y (x,t)). Defined.
+      prof_triple_right_leg Y (x,t).
+Proof. exact (coend_β ProfTripleRightCowedge Y (x,t)). Defined.
 
 (** Two injections compute to the same original three-stage operation. *)
 
 (** 两次注入计算为同一个原三段操作。 *)
 
-Lemma profunctor_triple_right_β (Y : @Ob D) (Z : @Ob E)
+Lemma prof_triple_right_β (Y : @Ob D) (Z : @Ob E)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W))
-  : profunctor_triple_right_desc
+  : prof_triple_right_desc
       (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
         (x,ιPr[R; Q; Z] (y,z))) ≈S κ Y Z ((x,y),z).
 Proof.
-  transitivity (profunctor_triple_right_leg Y (x,ιPr[R; Q; Z] (y,z))).
-  - exact (profunctor_triple_right_outer_β Y x (ιPr[R; Q; Z] (y,z))).
+  transitivity (prof_triple_right_leg Y (x,ιPr[R; Q; Z] (y,z))).
+  - exact (prof_triple_right_outer_β Y x (ιPr[R; Q; Z] (y,z))).
   - exact (@prof_comp_left_parameter_β D E B R Q Y W
       (@hasProfCompCoend D E B R Q HI Y W) (P (X,Y)) V
-      (ProfunctorTripleRightSlice Y) (profunctor_triple_right_slice_proper Y)
+      (ProfTripleRightSlice Y) (prof_triple_right_slice_proper Y)
       Z (y,z) x).
 Defined.
 
@@ -456,7 +456,7 @@ Context `{HO : !HasCoend SetCat
 
 (** 右结合的双重生成元区分出射映射。 *)
 
-Lemma profunctor_triple_right_hom_ext {V : SetC@{u p}}
+Lemma prof_triple_right_hom_ext {V : SetC@{u p}}
     (f g : coend[ProfCompKernel (R ∘Pr Q) P X W] →r V)
     (H : ∀ Y Z (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W)),
       f (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y (x,ιPr[R; Q; Z] (y,z))) ≈S

@@ -2633,7 +2633,7 @@ conditional free constructions remain separate stages.
 
 ### Strength on a supplied profunctor composite
 
-[Composite strength](../../theories/Cat/Profunctor/ComposeStrength.v) applies the
+[Composite strength](../../theories/Cat/Profunctor/Compose.v) applies the
 two supplied strengths to a generating pair, then inserts at the intermediate
 object extended by the same left context. Single-sided naturality is derived
 from the original strength transformation. It turns the balance equation into

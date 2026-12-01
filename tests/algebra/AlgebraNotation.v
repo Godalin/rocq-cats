@@ -40,12 +40,12 @@ Proof. rewrite Hx, Hy. reflexivity. Qed.
 
 Example inherited_left_section_rewriting (M : Magma) (x y z : M)
     (H : x ≈S y)
-  : ((x ⋅−) ∘r (z ⋅−)) ≈f ((y ⋅−) ∘r (z ⋅−)).
+  : (x ⋅−) ∘r (z ⋅−) ≈f (y ⋅−) ∘r (z ⋅−).
 Proof. intro t. rewrite H. reflexivity. Qed.
 
 Example inherited_right_section_rewriting (M : Magma) (x y z : M)
     (H : x ≈S y)
-  : ((−⋅ x) ∘r (−⋅ z)) ≈f ((−⋅ y) ∘r (−⋅ z)).
+  : (−⋅ x) ∘r (−⋅ z) ≈f (−⋅ y) ∘r (−⋅ z).
 Proof. intro t. rewrite H. reflexivity. Qed.
 
 Example left_associative_grammar (M : Magma) (x y z : M)
