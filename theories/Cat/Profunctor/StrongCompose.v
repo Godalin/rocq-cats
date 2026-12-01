@@ -1,8 +1,6 @@
 From Cats Require Export
-  Cat.Profunctor.StrengthNatural
-  Cat.Profunctor.ComposeStrength.
+  Cat.Profunctor.Compose.
 From Cats Require Import
-  Cat.Profunctor.ComposeMap
   Instance.Set.Core.
 
 Local Open Scope monoidal_scope.
@@ -36,14 +34,14 @@ Local Open Scope ob_scope.
 
 Section FixedSquare.
 Universes u p.
-Context {C : Cat} (MC : HasMonoidal C).
+Context {C : Cat} `(MC : !HasMonoidal C).
 Context {Q Q' P P' : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})}.
-Context (SQ : HasProfStrength MC Q) (SQ' : HasProfStrength MC Q').
-Context (SP : HasProfStrength MC P) (SP' : HasProfStrength MC P').
+Context `{SQ : !HasProfStrength Q} `{SQ' : !HasProfStrength Q'}.
+Context `{SP : !HasProfStrength P} `{SP' : !HasProfStrength P'}.
 Context (β : Q ⇒ Q') (α : P ⇒ P').
-Context (Hβ : is_prof_strength_hom SQ SQ' β).
-Context (Hα : is_prof_strength_hom SP SP' α).
-Context (Z X Y : @Ob C).
+Context (Hβ : is_prof_strength_hom β).
+Context (Hα : is_prof_strength_hom α).
+Context (Z X Y : C).
 Context `{HS : !HasCoend SetCat (ProfCompKernel Q P X Y)}.
 Context `{HS' : !HasCoend SetCat (ProfCompKernel Q' P' X Y)}.
 Context `{HT : !HasCoend SetCat (ProfCompKernel Q P (Z ⊗ X) (Z ⊗ Y))}.
@@ -56,35 +54,35 @@ Context `{HT' : !HasCoend SetCat (ProfCompKernel Q' P' (Z ⊗ X) (Z ⊗ Y))}.
 
 Lemma prof_comp_strength_input
   : (coend_map (ProfCompInputN β α (Z ⊗ X) (Z ⊗ Y)) ∘r
-      @prof_comp_strength C MC Q P SQ SP Z X Y HT HS) ≈f
-      (@prof_comp_strength C MC Q' P' SQ' SP' Z X Y HT' HS' ∘r
+      @prof_comp_strength C MC Q P SQ SP Z X Y HT HS)
+      ≈f (@prof_comp_strength C MC Q' P' SQ' SP' Z X Y HT' HS' ∘r
         coend_map (ProfCompInputN β α X Y)).
 Proof.
   apply (@prof_comp_hom_ext C C C Q P X Y HS). intros B [x y].
   change (coend_map (ProfCompInputN β α (Z ⊗ X) (Z ⊗ Y))
-    (prof_comp_strength MC Q P SQ SP Z X Y (ιPr[Q; P; B] (x,y))) ≈S
-    prof_comp_strength MC Q' P' SQ' SP' Z X Y
+    (prof_comp_strength MC Q P Z X Y (ιPr[Q; P; B] (x,y)))
+    ≈S prof_comp_strength MC Q' P' Z X Y
       (coend_map (ProfCompInputN β α X Y) (ιPr[Q; P; B] (x,y)))).
   transitivity (coend_map (ProfCompInputN β α (Z ⊗ X) (Z ⊗ Y))
-    (ιPr[Q; P; Z ⊗ B] (pstrength[SP; Z] x,pstrength[SQ; Z] y))).
+    (ιPr[Q; P; Z ⊗ B] (pstrength[P; Z] x,pstrength[Q; Z] y))).
   - apply func_proper.
-    exact (prof_comp_strength_inject MC Q P SQ SP Z X Y B x y).
+    exact (prof_comp_strength_inject MC Q P Z X Y B x y).
   - transitivity (ιPr[Q'; P'; Z ⊗ B]
-      (α (Z ⊗ X,Z ⊗ B) (pstrength[SP; Z] x),
-        β (Z ⊗ B,Z ⊗ Y) (pstrength[SQ; Z] y))).
+      (α (Z ⊗ X,Z ⊗ B) (pstrength[P; Z] x),
+        β (Z ⊗ B,Z ⊗ Y) (pstrength[Q; Z] y))).
     + exact (prof_comp_input_inject β α (Z ⊗ B)
-        (pstrength[SP; Z] x) (pstrength[SQ; Z] y)).
+        (pstrength[P; Z] x) (pstrength[Q; Z] y)).
     + transitivity (ιPr[Q'; P'; Z ⊗ B]
-        (pstrength[SP'; Z] (α (X,B) x),pstrength[SQ'; Z] (β (B,Y) y))).
+        (pstrength[P'; Z] (α (X,B) x),pstrength[Q'; Z] (β (B,Y) y))).
       * apply func_proper. split.
         -- exact (Hα Z X B x).
         -- exact (Hβ Z B Y y).
-      * symmetry. transitivity (prof_comp_strength MC Q' P' SQ' SP' Z X Y
+      * symmetry. transitivity (prof_comp_strength MC Q' P' Z X Y
           (ιPr[Q'; P'; B] (α (X,B) x,β (B,Y) y))).
         -- apply func_proper. exact (prof_comp_input_inject β α B x y).
-        -- exact (prof_comp_strength_inject MC Q' P' SQ' SP'
+        -- exact (prof_comp_strength_inject MC Q' P'
             Z X Y B (α (X,B) x) (β (B,Y) y)).
-Defined.
+Qed.
 
 End FixedSquare.
 
@@ -101,10 +99,10 @@ End FixedSquare.
 
 Section Preservation.
 Universes u p.
-Context {C : Cat} (MC : HasMonoidal C).
+Context {C : Cat} `(MC : !HasMonoidal C).
 Context {Q Q' P P' : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})}.
-Context (SQ : HasProfStrength MC Q) (SQ' : HasProfStrength MC Q').
-Context (SP : HasProfStrength MC P) (SP' : HasProfStrength MC P').
+Context `{SQ : !HasProfStrength Q} `{SQ' : !HasProfStrength Q'}.
+Context `{SP : !HasProfStrength P} `{SP' : !HasProfStrength P'}.
 Context `{HC : !HasProfComp C C C Q P}.
 Context `{HC' : !HasProfComp C C C Q' P'}.
 
@@ -113,16 +111,16 @@ Context `{HC' : !HasProfComp C C C Q' P'}.
 (** 底层变换恰为原输入映射。 *)
 
 Lemma prof_comp_map_strength_hom (β : Q ⇒ Q') (α : P ⇒ P')
-    (Hβ : is_prof_strength_hom SQ SQ' β)
-    (Hα : is_prof_strength_hom SP SP' α)
+    (Hβ : is_prof_strength_hom β)
+    (Hα : is_prof_strength_hom α)
   : is_prof_strength_hom
-      (@ProfCompStrength C MC Q P SQ SP HC)
-      (@ProfCompStrength C MC Q' P' SQ' SP' HC')
+      (SP := ProfCompStrength MC Q P)
+      (SQ := ProfCompStrength MC Q' P')
       (@ProfCompMapN C C C Q Q' P P' HC HC' β α).
 Proof.
   intros Z X Y.
-  exact (prof_comp_strength_input MC SQ SQ' SP SP' β α Hβ Hα Z X Y).
-Defined.
+  exact (prof_comp_strength_input MC β α Hβ Hα Z X Y).
+Qed.
 
 End Preservation.
 
@@ -138,65 +136,62 @@ End Preservation.
     所有投影使用同一选定 coend。 *)
 
 Section StrongOperations.
-Context {C : Cat} (MC : HasMonoidal C).
+Context {C : Cat} `(MC : !HasMonoidal C).
 
 (** Bundle the original composite functor and its accepted strength. *)
 
 (** 打包原复合函子及其已验收强度。 *)
 
-Definition StrongProfComp (Q P : StrongProf MC)
+Definition StrongProfComp (Q P : StrongProf C)
     `{HC : !HasProfComp C C C Q P}
-  : StrongProf MC
+  : StrongProf C
   := MakeStrongProf (@ProfComp C C C Q P HC)
-      (@ProfCompStrength C MC Q P
-        (hasProfStrength Q) (hasProfStrength P) HC).
+      (ProfCompStrength MC Q P).
 
 (** Retain the original natural input map and only add its preservation
     witness. Source and target composition choices are independent. *)
 
 (** 保留原自然输入映射，只增加其保持性见证；来源及目标复合选择独立。 *)
 
-Definition StrongProfCompMap {Q Q' P P' : StrongProf MC}
+Definition StrongProfCompMap {Q Q' P P' : StrongProf C}
     `{HC : !HasProfComp C C C Q P}
     `{HC' : !HasProfComp C C C Q' P'}
-    (β : StrongProfHomS MC Q Q') (α : StrongProfHomS MC P P')
-  : StrongProfHomS MC (StrongProfComp Q P) (StrongProfComp Q' P')
+    (β : StrongProfHomS Q Q') (α : StrongProfHomS P P')
+  : StrongProfHomS (StrongProfComp Q P) (StrongProfComp Q' P')
   := (@ProfCompMapN C C C Q Q' P P' HC HC' β.1 α.1;
-      prof_comp_map_strength_hom MC
-        (hasProfStrength Q) (hasProfStrength Q')
-        (hasProfStrength P) (hasProfStrength P') β.1 α.1 β.2 α.2).
+      prof_comp_map_strength_hom MC β.1 α.1 β.2 α.2).
 
 (** Equality of input transformations suffices for equality of lifted
     maps; preservation witnesses are retained but never compared. *)
 
 (** 输入变换相等即足以使提升映射相等；保持性见证被保留，但从不比较。 *)
 
-Global Instance strong_prof_comp_map_proper {Q Q' P P' : StrongProf MC}
+Global Instance strong_prof_comp_map_proper {Q Q' P P' : StrongProf C}
     `{HC : !HasProfComp C C C Q P}
     `{HC' : !HasProfComp C C C Q' P'}
-  : Proper (@carrier_equiv (StrongProfHomS MC Q Q') ==>
-      @carrier_equiv (StrongProfHomS MC P P') ==>
-      @carrier_equiv (StrongProfHomS MC
+  : Proper (@carrier_equiv (StrongProfHomS Q Q') ==>
+      @carrier_equiv (StrongProfHomS P P') ==>
+      @carrier_equiv (StrongProfHomS
         (@StrongProfComp Q P HC) (@StrongProfComp Q' P' HC')))
       (@StrongProfCompMap Q Q' P P' HC HC').
 Proof.
   intros [β Hβ] [β' Hβ'] Eβ [α Hα] [α' Hα'] Eα.
   exact (@prof_comp_map_proper C C C Q Q' P P' HC HC'
     β β' Eβ α α' Eα).
-Defined.
+Qed.
 
 (** Supplied input natural inverses give the same original coend map in
     reverse. Lift that chosen isomorphism through the general strong theory. *)
 
 (** 给定输入自然逆在反向给出同一原 coend 映射；通过一般强结构理论提升该选定同构。 *)
 
-Definition StrongProfCompIso {Q Q' P P' : StrongProf MC}
+Definition StrongProfCompIso {Q Q' P P' : StrongProf C}
     `{HC : !HasProfComp C C C Q P}
     `{HC' : !HasProfComp C C C Q' P'}
-    (β : StrongProfHomS MC Q Q') (α : StrongProfHomS MC P P')
+    (β : StrongProfHomS Q Q') (α : StrongProfHomS P P')
     (Iβ : β.1 ⦂ Q ≅N Q') (Iα : α.1 ⦂ P ≅N P')
-  : StrongProfComp Q P ≅[StrongProfCat MC] StrongProfComp Q' P'
-  := StrongProfIso MC _ _ (StrongProfCompMap β α)
+  : StrongProfComp Q P ≅[StrongProfCat C] StrongProfComp Q' P'
+  := StrongProfIso _ _ (StrongProfCompMap β α)
       (@prof_comp_map_iso C C C Q Q' P P' HC HC' β.1 α.1 Iβ Iα).
 
 End StrongOperations.
@@ -215,8 +210,8 @@ End StrongOperations.
     导入本模块不选择全局模型。 *)
 
 Section Bifunctor.
-Context {C : Cat} (MC : HasMonoidal C).
-Context (HC : ∀ Q P : StrongProf MC, HasProfComp C C C Q P).
+Context {C : Cat} `(MC : !HasMonoidal C).
+Context (HC : ∀ Q P : StrongProf C, HasProfComp C C C Q P).
 
 (** The two arguments retain ordinary composition order, left after right;
     generating pairs retain execution order, right then left. *)
@@ -224,7 +219,7 @@ Context (HC : ∀ Q P : StrongProf MC, HasProfComp C C C Q P).
 (** 两个变元保留通常复合次序，即左在右之后；生成对保留执行次序，即先右后左。 *)
 
 Program Definition StrongProfCompF
-  : Fct (StrongProfCat MC ×C StrongProfCat MC) (StrongProfCat MC)
+  : Fct (StrongProfCat C ×C StrongProfCat C) (StrongProfCat C)
   :=
   {|fobj QP := @StrongProfComp C MC (fst QP) (snd QP)
       (HC (fst QP) (snd QP))
@@ -258,11 +253,11 @@ Qed.
 
 (** 忘却提升后的态射，在指定自然相等下保留原复合映射，不依赖保持性见证。 *)
 
-Lemma strong_prof_comp_fmap {Q Q' P P' : StrongProf MC}
-    (β : StrongProfHomS MC Q Q') (α : StrongProfHomS MC P P')
-  : fmap (StrongProfForgetF MC)
-      (fmap StrongProfCompF (X := (Q,P)) (Y := (Q',P')) (β,α)) ≈N
-      @ProfCompMapN C C C Q Q' P P' (HC Q P) (HC Q' P') β.1 α.1.
-Proof. intros XY v. reflexivity. Defined.
+Lemma strong_prof_comp_fmap {Q Q' P P' : StrongProf C}
+    (β : StrongProfHomS Q Q') (α : StrongProfHomS P P')
+  : fmap (StrongProfForgetF C)
+      (fmap StrongProfCompF (X := (Q,P)) (Y := (Q',P')) (β,α))
+      ≈N @ProfCompMapN C C C Q Q' P P' (HC Q P) (HC Q' P') β.1 α.1.
+Proof. intros XY v. reflexivity. Qed.
 
 End Bifunctor.

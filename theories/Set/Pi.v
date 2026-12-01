@@ -14,7 +14,9 @@ Definition PiEq {I : Type} {D : I → SetC} (f g : ∀ i, D i)
   : Type
   := ∀ i, f i ≈S g i.
 
-Infix "≈∏S" := PiEq (at level 50) : set_scope.
+Infix "≈∏S" := PiEq
+  (at level 70, no associativity)
+  : set_scope.
 
 (** The fiber equivalences give pointwise function equivalence. *)
 

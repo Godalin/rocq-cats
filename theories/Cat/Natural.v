@@ -64,7 +64,7 @@ Definition NatEq {C D : Cat} {F G : Fct C D} (α β : F ⇒ G)
   := ∀ X, α X ≈ β X.
 
 Infix "≈N" := NatEq
-  (at level 50, no associativity)
+  (at level 70, no associativity)
   : cat_scope.
 
 (** [NatEq] is an equivalence relation. *)
@@ -106,7 +106,8 @@ Notation "α '⦂' F '≅N' G" := (is_nat_iso F G α)
     F at level 49, G at level 49) : cat_scope.
 
 Infix "≅N" := NatIso
-  (at level 50, no associativity) : cat_scope.
+  (at level 70, no associativity)
+  : cat_scope.
 
 (** Invert each component; naturality follows from the original
     transformation. *)

@@ -53,7 +53,8 @@ Definition PartialRenEq {Γ Δ : Ctx B} (ρ τ : PartialRen Δ Γ)
   := ∀ A x, ρ A x = τ A x.
 
 Infix "≈PRen" := PartialRenEq
-  (at level 50, no associativity) : stlc_ren_scope.
+  (at level 70, no associativity)
+  : stlc_ren_scope.
 
 (** Pointwise equality is an equivalence relation. *)
 

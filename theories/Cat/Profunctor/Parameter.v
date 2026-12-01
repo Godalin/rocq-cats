@@ -1,8 +1,7 @@
 From Cats Require Export
-  Cat.Profunctor.ComposeUniversal.
+  Cat.Profunctor.Compose.
 From Cats Require Import
   Cat.Core
-  Cat.Profunctor.ComposeMap
   Instance.Set.Core
   Instance.Set.Product
   Instance.Set.CoendProduct.
@@ -22,80 +21,6 @@ Local Open Scope prof_scope.
     以下中介与唯一性律均复用选定 coend／积理论，不要求函数对象、全局复合选择
     或值界之间的大小次序。 *)
 
-(** ** Balanced Legs and Cowedges
-
-    Fix the two profunctors and outer objects. An intermediate arrow may
-    act on either factor. This ordinary balance equation is equivalent to
-    the original kernel cowedge equation, without a chosen coend. *)
-
-(** ** 平衡腿与余楔
-
-    固定两个 profunctor 及外部对象，中间箭头可作用于任一因子。通常的平衡方程
-    与原核的余楔方程等价，不需要选定 coend。 *)
-
-Section BalancedLegs.
-Universes u p.
-Context {C D E : Cat}.
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
-Context {X : @Ob C} {Z : @Ob E} {W : SetC@{u p}}.
-
-(** Every kernel cowedge balances the two one-sided intermediate actions. *)
-
-(** 每个核余楔平衡中间指标的两个单侧作用。 *)
-
-Lemma prof_comp_cowedge_gluing
-    (κ : Cowedge (ProfCompKernel Q P X Z) W)
-    {Y Y' : @Ob D} (h : Hom Y Y')
-    (x : P (X,Y)) (y : Q (Y',Z))
-  : κ Y (x,lmap[Q; h] y) ≈S κ Y' (rmap[P; h] x,y).
-Proof.
-  transitivity (κ Y (dimap[P; id[X]; id[Y]] x,lmap[Q; h] y)).
-  - apply func_proper. split; [| reflexivity].
-    symmetry. exact (prof_dimap_id P X Y x).
-  - transitivity (κ Y' (rmap[P; h] x,dimap[Q; id[Y']; id[Z]] y)).
-    + exact (cowedge_comm κ h (x,y)).
-    + apply func_proper. split; [reflexivity |].
-      exact (prof_dimap_id Q Y' Z y).
-Defined.
-
-(** Balanced respectful legs form a cowedge with those same legs. The
-    identity actions are removed using the original profunctor laws. *)
-
-(** 平衡的尊重腿组成具有原腿的余楔，恒等作用由原 profunctor 定律消去。 *)
-
-Program Definition ProfCompCowedge
-    (κ : ∀ Y : @Ob D, (P (X,Y) ×S Q (Y,Z)) →r W)
-    (Hκ : ∀ (Y Y' : @Ob D) (h : Hom Y Y')
-      (x : P (X,Y)) (y : Q (Y',Z)),
-      κ Y (x,lmap[Q; h] y) ≈S κ Y' (rmap[P; h] x,y))
-  : Cowedge (ProfCompKernel Q P X Z) W
-  := CowedgeOf (D := SetCat) (F := ProfCompKernel Q P X Z)
-      (W := W) κ _.
-Next Obligation.
-  intros [x y].
-  transitivity (κ X0 (x,lmap[Q; f] y)).
-  - apply func_proper. split; [| reflexivity].
-    exact (prof_dimap_id P X X0 x).
-  - transitivity (κ Y (rmap[P; f] x,y)).
-    + exact (Hκ X0 Y f x y).
-    + apply func_proper. split; [reflexivity |].
-      symmetry. exact (prof_dimap_id Q Y Z y).
-Defined.
-
-(** Reconstructing a cowedge keeps its original components; no equality
-    of the law witnesses is required. *)
-
-(** 重构余楔保留原分量，不要求定律见证相等。 *)
-
-Lemma prof_comp_cowedge_η
-    (κ : Cowedge (ProfCompKernel Q P X Z) W)
-  : ProfCompCowedge κ
-      (λ Y Y' h x y, prof_comp_cowedge_gluing κ h x y) ≈CW κ.
-Proof. intros Y xy. reflexivity. Defined.
-
-End BalancedLegs.
-
 (** ** Descent Beside a Fixed Setoid
 
     Choose only the single composition coend at the specified outer ends.
@@ -112,7 +37,7 @@ Universes u p.
 Context {C D E : Cat}.
 Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
 Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
-Context {X : @Ob C} {Z : @Ob E}.
+Context {X : C} {Z : E}.
 Context `{HC : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 Context {V W : SetC@{u p}}.
 
@@ -133,10 +58,9 @@ Definition prof_comp_parameter_desc
 Lemma prof_comp_parameter_β
     (κ : V → Cowedge (ProfCompKernel Q P X Z) W)
     (Hκ : Proper ([≈S] ==> CowedgeEq) κ)
-    (Y : @Ob D) (xy : P (X,Y) ×S Q (Y,Z)) (v : V)
-  : prof_comp_parameter_desc κ Hκ (ιPr[Q; P; Y] xy,v)
-    ≈S κ v Y xy.
-Proof. exact (coend_parameter_β κ Hκ Y xy v). Defined.
+    (Y : D) (xy : P (X,Y) ×S Q (Y,Z)) (v : V)
+  : prof_comp_parameter_desc κ Hκ (ιPr[Q; P; Y] xy,v) ≈S κ v Y xy.
+Proof. exact (coend_parameter_β κ Hκ Y xy v). Qed.
 
 (** Paired generators distinguish all respectful parameterized maps. *)
 
@@ -147,7 +71,7 @@ Lemma prof_comp_parameter_hom_ext
     (H : ∀ Y (xy : P (X,Y) ×S Q (Y,Z)) (v : V),
       f (ιPr[Q; P; Y] xy,v) ≈S g (ιPr[Q; P; Y] xy,v))
   : f ≈f g.
-Proof. exact (coend_parameter_hom_ext f g H). Defined.
+Proof. exact (coend_parameter_hom_ext f g H). Qed.
 
 (** The generator equation uniquely determines descent. *)
 
@@ -160,7 +84,7 @@ Lemma prof_comp_parameter_unique
     (H : ∀ Y (xy : P (X,Y) ×S Q (Y,Z)) (v : V),
       f (ιPr[Q; P; Y] xy,v) ≈S κ v Y xy)
   : f ≈f prof_comp_parameter_desc κ Hκ.
-Proof. exact (coend_parameter_unique κ Hκ f H). Defined.
+Proof. exact (coend_parameter_unique κ Hκ f H). Qed.
 
 (** Pointwise equal cowedge families give equal descents, independently
     of their respectfulness witnesses. *)
@@ -172,9 +96,8 @@ Lemma prof_comp_parameter_proper
     (Hκ : Proper ([≈S] ==> CowedgeEq) κ)
     (Hμ : Proper ([≈S] ==> CowedgeEq) μ)
     (H : ∀ v, κ v ≈CW μ v)
-  : prof_comp_parameter_desc κ Hκ ≈f
-      prof_comp_parameter_desc μ Hμ.
-Proof. exact (coend_parameter_desc_proper κ μ Hκ Hμ H). Defined.
+  : prof_comp_parameter_desc κ Hκ ≈f prof_comp_parameter_desc μ Hμ.
+Proof. exact (coend_parameter_desc_proper κ μ Hκ Hμ H). Qed.
 
 (** Exchange coordinates without another mediator or universal proof. *)
 
@@ -191,7 +114,7 @@ Next Obligation.
   intros [v z] [v' z'] [Hv Hz].
   exact (@func_proper _ _ (prof_comp_parameter_desc κ Hκ)
     (z,v) (z',v') (Hz,Hv)).
-Defined.
+Qed.
 
 (** Left-parameter descent has the same original injection equation. *)
 
@@ -200,10 +123,9 @@ Defined.
 Lemma prof_comp_left_parameter_β
     (κ : V → Cowedge (ProfCompKernel Q P X Z) W)
     (Hκ : Proper ([≈S] ==> CowedgeEq) κ)
-    (Y : @Ob D) (xy : P (X,Y) ×S Q (Y,Z)) (v : V)
-  : prof_comp_left_parameter_desc κ Hκ (v,ιPr[Q; P; Y] xy)
-    ≈S κ v Y xy.
-Proof. exact (prof_comp_parameter_β κ Hκ Y xy v). Defined.
+    (Y : D) (xy : P (X,Y) ×S Q (Y,Z)) (v : V)
+  : prof_comp_left_parameter_desc κ Hκ (v,ιPr[Q; P; Y] xy) ≈S κ v Y xy.
+Proof. exact (prof_comp_parameter_β κ Hκ Y xy v). Qed.
 
 (** Left-paired generators distinguish maps by the original right-side law. *)
 
@@ -222,7 +144,7 @@ Proof.
     : (coend[ProfCompKernel Q P X Z] ×S V) →r W)).
   { intros [z v] [z' v'] [Hz Hv]. apply func_proper. exact (Hv,Hz). }
   intros [v z]. exact (prof_comp_parameter_hom_ext f' g' H (z,v)).
-Defined.
+Qed.
 
 (** Left descent is likewise uniquely determined on paired generators. *)
 
@@ -239,7 +161,7 @@ Proof.
   apply prof_comp_left_parameter_hom_ext. intros Y xy v.
   transitivity (κ v Y xy); [apply H |].
   symmetry. apply prof_comp_left_parameter_β.
-Defined.
+Qed.
 
 End ParameterDescent.
 
@@ -259,7 +181,7 @@ Universes u p.
 Context {C D E : Cat}.
 Context {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})}.
 Context {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}.
-Context {X X' : @Ob C} {Z Z' : @Ob E}.
+Context {X X' : C} {Z Z' : E}.
 Context `{HF : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 Context `{HG : !HasCoend SetCat (ProfCompKernel Q' P' X' Z')}.
 Context {V V' W W' : SetC@{u p}}.
@@ -280,8 +202,8 @@ Lemma prof_comp_parameter_map
       μ (k v) Y (δ (Y,Y) xy) ≈S ψ (κ v Y xy))
     (z : coend[ProfCompKernel Q P X Z]) (v : V)
   : prof_comp_parameter_desc Q' P' μ Hμ
-      (coend_map δ z,k v) ≈S
-      ψ (prof_comp_parameter_desc Q P κ Hκ (z,v)).
+      (coend_map δ z,k v)
+      ≈S ψ (prof_comp_parameter_desc Q P κ Hκ (z,v)).
 Proof.
   pose (m := @coend_map D SetCat _ _ HF HG δ).
   unshelve epose (f := ({|func zv :=
@@ -308,7 +230,7 @@ Proof.
         exact (@func_proper _ _ ψ _ _
           (symmetry (prof_comp_parameter_β Q P κ Hκ Y xy w))). }
   exact (HE (z,v)).
-Defined.
+Qed.
 
 (** The same square in the left-parameter presentation has no new proof. *)
 
@@ -319,9 +241,9 @@ Lemma prof_comp_left_parameter_map
       μ (k v) Y (δ (Y,Y) xy) ≈S ψ (κ v Y xy))
     (v : V) (z : coend[ProfCompKernel Q P X Z])
   : prof_comp_left_parameter_desc Q' P' μ Hμ
-      (k v,coend_map δ z) ≈S
-      ψ (prof_comp_left_parameter_desc Q P κ Hκ (v,z)).
-Proof. exact (prof_comp_parameter_map H z v). Defined.
+      (k v,coend_map δ z)
+      ≈S ψ (prof_comp_left_parameter_desc Q P κ Hκ (v,z)).
+Proof. exact (prof_comp_parameter_map H z v). Qed.
 
 End ParameterChange.
 
@@ -341,7 +263,7 @@ Universes u p.
 Context {C D E : Cat}.
 Context {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})}.
 Context {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}.
-Context {X : @Ob C} {Z : @Ob E}.
+Context {X : C} {Z : E}.
 Context `{HF : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 Context `{HG : !HasCoend SetCat (ProfCompKernel Q' P' X Z)}.
 Context {V V' W W' : SetC@{u p}}.
@@ -360,13 +282,13 @@ Lemma prof_comp_parameter_change
       μ (k v) Y (α (X,Y) x,β (Y,Z) y) ≈S ψ (κ v Y (x,y)))
     (z : coend[ProfCompKernel Q P X Z]) (v : V)
   : prof_comp_parameter_desc Q' P' μ Hμ
-      (coend_map (ProfCompInputN β α X Z) z,k v) ≈S
-      ψ (prof_comp_parameter_desc Q P κ Hκ (z,v)).
+      (coend_map (ProfCompInputN β α X Z) z,k v)
+      ≈S ψ (prof_comp_parameter_desc Q P κ Hκ (z,v)).
 Proof.
   refine (prof_comp_parameter_map κ μ Hκ Hμ
     (ProfCompInputN β α X Z) k ψ _ z v).
   intros Y [x y] w. exact (H Y x y w).
-Defined.
+Qed.
 
 End InputChange.
 
@@ -386,7 +308,7 @@ Universes u p.
 Context {C D E : Cat}.
 Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
 Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
-Context {X X' : @Ob C} {Z Z' : @Ob E}.
+Context {X X' : C} {Z Z' : E}.
 Context `{HF : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 Context `{HG : !HasCoend SetCat (ProfCompKernel Q P X' Z')}.
 Context {V V' W W' : SetC@{u p}}.
@@ -406,12 +328,12 @@ Lemma prof_comp_parameter_boundary
       μ (k v) Y (lmap[P; f] x,rmap[Q; g] y) ≈S ψ (κ v Y (x,y)))
     (z : coend[ProfCompKernel Q P X Z]) (v : V)
   : prof_comp_parameter_desc Q P μ Hμ
-      (coend_map (ProfCompBoundaryN Q P f g) z,k v) ≈S
-      ψ (prof_comp_parameter_desc Q P κ Hκ (z,v)).
+      (coend_map (ProfCompBoundaryN Q P f g) z,k v)
+      ≈S ψ (prof_comp_parameter_desc Q P κ Hκ (z,v)).
 Proof.
   refine (prof_comp_parameter_map κ μ Hκ Hμ
     (ProfCompBoundaryN Q P f g) k ψ _ z v).
   intros Y [x y] w. exact (H Y x y w).
-Defined.
+Qed.
 
 End BoundaryChange.

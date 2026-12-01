@@ -106,7 +106,9 @@ Inductive TmEq@{b e +} {B : Type@{b}}
     | tm_eq_function_η {Γ A U} (t : Tm Γ (A ⇒ U))
         : TmEq (ƛ (t⟨wkRen⟩ · (# var_zero))) t.
 
-Infix "≈βη" := TmEq (at level 50, no associativity) : stlc_tm_scope.
+Infix "≈βη" := TmEq
+  (at level 70, no associativity)
+  : stlc_tm_scope.
 
 (** The generating reflexivity, symmetry and transitivity give equivalence. *)
 
@@ -169,7 +171,9 @@ Definition SubTmEq@{b e +} {B : Type@{b}}
   : Type@{e}
   := ∀ A x, TmEq@{b e _} (σ A x) (τ A x).
 
-Infix "≈SubTm" := SubTmEq (at level 50, no associativity) : stlc_sub_scope.
+Infix "≈SubTm" := SubTmEq
+  (at level 70, no associativity)
+  : stlc_sub_scope.
 
 (** Pointwise beta/eta equality of substitutions is an equivalence. *)
 

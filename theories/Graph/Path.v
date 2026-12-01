@@ -45,7 +45,9 @@ Inductive PathEq {G : Graph}
     | path_assoc {w x y z} (h : Path G y z) (g : Path G x y) (f : Path G w x)
         : PathEq (path_comp (path_comp h g) f) (path_comp h (path_comp g f)).
 
-Infix "≈P" := PathEq (at level 50, no associativity) : graph_scope.
+Infix "≈P" := PathEq
+  (at level 70, no associativity)
+  : graph_scope.
 
 (** [PathEq] is an equivalence relation. *)
 

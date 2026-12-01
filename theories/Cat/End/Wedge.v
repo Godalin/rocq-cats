@@ -47,7 +47,8 @@ Definition WedgeEq {C D : Cat}
   := ∀ X, κ X ≈ μ X.
 
 Infix "≈W" := WedgeEq
-  (at level 50, no associativity) : cat_scope.
+  (at level 70, no associativity)
+  : cat_scope.
 
 (** Pointwise equality of wedge legs is an equivalence relation. *)
 

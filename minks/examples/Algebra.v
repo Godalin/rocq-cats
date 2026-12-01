@@ -19,7 +19,7 @@ Minks.Mixin HasEquiv@{u e} (A : Type@{u})
       equiv x y → equiv y z → equiv x z
   }.
 Arguments equiv {_ _} _ _.
-Infix "≈" := equiv (at level 50).
+Infix "≈" := equiv (at level 70, no associativity).
 
 (** Choose a multiplication respectful for the specified equivalence. *)
 

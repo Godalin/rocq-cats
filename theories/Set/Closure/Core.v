@@ -119,7 +119,9 @@ End ClosureLaws.
 Declare Scope closure_scope.
 Delimit Scope closure_scope with closure.
 Infix "⊑Cl" := ClosLe (at level 70) : closure_scope.
-Infix "≈Cl" := ClosEq (at level 70) : closure_scope.
+Infix "≈Cl" := ClosEq
+  (at level 70, no associativity)
+  : closure_scope.
 Local Open Scope closure_scope.
 
 (** ** Closure Universal Properties over a Preorder

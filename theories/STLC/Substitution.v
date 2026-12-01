@@ -62,7 +62,9 @@ Definition SubEq {B : Type} {Δ Γ : Ctx B} (σ τ : Sub Δ Γ)
   : Type
   := ∀ A x, σ A x = τ A x.
 
-Infix "≈Sub" := SubEq (at level 50, no associativity) : stlc_sub_scope.
+Infix "≈Sub" := SubEq
+  (at level 70, no associativity)
+  : stlc_sub_scope.
 Local Open Scope stlc_sub_scope.
 
 (** Pointwise substitution equality is an equivalence relation. *)

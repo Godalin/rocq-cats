@@ -1,5 +1,5 @@
 From Cats Require Export
-  Cat.Profunctor.Core.
+  Cat.Profunctor.Strength.
 From Cats Require Import
   Cat.Core
   Instance.Set.Core
@@ -57,17 +57,17 @@ Program Definition HomProfMapN@{u p a b +} {C D : Cat}
   |}.
 Next Obligation.
   intros h k E. refine {|lower := _|}.
-  exact (@fmap_proper _ _ _ _ (@isFct C D F) _ _ (lower h) (lower k) (lower E)).
-Defined.
+  exact (fmap_proper (obj := F) (lower h) (lower k) (lower E)).
+Qed.
 Next Obligation.
   intros h. refine {|lower := _|}.
-  change (fmap F (snd f ∘ lower h ∘ fst f) ≈
-    fmap F (snd f) ∘ fmap F (lower h) ∘ fmap F (fst f)).
+  change (fmap F (snd f ∘ lower h ∘ fst f)
+    ≈ fmap F (snd f) ∘ fmap F (lower h) ∘ fmap F (fst f)).
   transitivity (fmap F (snd f ∘ lower h) ∘ fmap F (fst f)).
-  - exact (@fmap_comp _ _ _ _ (@isFct C D F) _ _ _ (snd f ∘ lower h) (fst f)).
+  - exact (fmap_comp (obj := F) (snd f ∘ lower h) (fst f)).
   - apply comp_proper; [|reflexivity].
-    exact (@fmap_comp _ _ _ _ (@isFct C D F) _ _ _ (snd f) (lower h)).
-Defined.
+    exact (fmap_comp (obj := F) (snd f) (lower h)).
+Qed.
 
 (** ** Hom Action in the Declared Bounds
 
@@ -82,7 +82,7 @@ Defined.
 
 Section HomActions.
 Universes u p.
-Context (C : Cat).
+Context {C : Cat}.
 Let H
   : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})
   := HomProf C.
@@ -91,36 +91,130 @@ Let H
 
 (** 双侧作用在所表示箭头之后及之前复合。 *)
 
-Lemma hom_prof_dimap {X X' Y Y' : @Ob C}
+Lemma hom_prof_dimap {X X' Y Y' : C}
     (f : Hom X' X) (g : Hom Y Y') (h : H (X,Y))
   : lower (dimap[H; f; g] h) ≈ g ∘ lower h ∘ f.
-Proof. reflexivity. Defined.
+Proof. reflexivity. Qed.
 
 (** The input action is precomposition. *)
 
 (** 输入作用是预合成。 *)
 
-Lemma hom_prof_lmap {X X' Y : @Ob C}
+Lemma hom_prof_lmap {X X' Y : C}
     (f : Hom X' X) (h : H (X,Y))
   : lower (lmap[H; f] h) ≈ lower h ∘ f.
 Proof.
-  change ((@Cat.Core.id C Y) ∘ lower h ∘ f ≈ lower h ∘ f).
+  change (id[Y] ∘ lower h ∘ f ≈ lower h ∘ f).
   rewrite comp_id_l. reflexivity.
-Defined.
+Qed.
 
 (** The output action is postcomposition. *)
 
 (** 输出作用是后合成。 *)
 
-Lemma hom_prof_rmap {X Y Y' : @Ob C}
+Lemma hom_prof_rmap {X Y Y' : C}
     (g : Hom Y Y') (h : H (X,Y))
   : lower (rmap[H; g] h) ≈ g ∘ lower h.
 Proof.
-  change (g ∘ lower h ∘ (@Cat.Core.id C X) ≈ g ∘ lower h).
+  change (g ∘ lower h ∘ id[X] ≈ g ∘ lower h).
   rewrite comp_id_r. reflexivity.
-Defined.
+Qed.
+
+(** *** Hom Strength in Its Actual Bounds
+
+    Fix a monoidal category and value bounds containing its actual Hom
+    carrier and equality levels independently. There is no bound on its
+    object index and no symmetry or cartesian assumption. *)
+
+(** *** 实际大小界内的 Hom 强度
+
+    固定幺半范畴及独立容纳其真实 Hom 载体／相等层级的值界，不限制对象指标大小，
+    也不要求对称性或笛卡尔结构。 *)
+
+Section HomStrength.
+Local Open Scope monoidal_scope.
+Local Open Scope ob_scope.
+Context `(MC : !HasMonoidal C).
+
+(** The original Hom map of the original left-context functor supplies
+    naturality in both input and output, without reproving those squares.
+    Explicit lifted components keep value bounds separate from the context
+    functor's auxiliary respectfulness bounds. *)
+
+(** 原左上下文函子的原 Hom 映射提供输入／输出自然性，不重新证明这些方块。
+    显式提升分量让值界与上下文函子的辅助尊重性层级保持分离。 *)
+
+Program Definition HomProfStrengthN (Z : C)
+  : H ⇒ ProfContext H Z
+  :=
+  {|nt XY :=
+      {|func h :=
+          {|lower := fmap (Z ⊗-) (lower h)
+          |}
+      |}
+  |}.
+Next Obligation.
+  intros f g E. refine {|lower := _|}.
+  exact (fmap_proper (obj := (Z ⊗-)) (lower f) (lower g) (lower E)).
+Qed.
+Next Obligation.
+  intros h. refine {|lower := _|}.
+  exact (lower (nat_naturality
+    (HomProfMapN (Z ⊗-)) f h)).
+Qed.
+
+(** Choose the Hom strength explicitly; importing this module does not
+    register a chosen model instance. Coherence is inherited from the base. *)
+
+(** 显式选取 Hom 强度；导入本模块不注册选定模型实例。相干性继承自基范畴。 *)
+
+Program Definition HomProfStrength
+  : HasProfStrength H
+  :=
+  {|prof_strengthN Z := HomProfStrengthN Z
+  |}.
+Next Obligation.
+  intros k. refine {|lower := _|}.
+  change ((id[W ⊗ Y]) ∘ fmap (W ⊗-) (lower k) ∘
+      (h ⊗ id[X])
+    ≈ (h ⊗ id[Y]) ∘ fmap (Z ⊗-) (lower k) ∘
+      (id[Z ⊗ X])).
+  unfold tensor_map. rewrite comp_id_l, comp_id_r, !tensor_sequence_right.
+  symmetry. apply tensor_interchange.
+Qed.
+Next Obligation.
+  intros k. refine {|lower := _|}.
+  change (λ[Y] ∘ fmap (𝐈 ⊗-) (lower k) ∘
+      (id[𝐈 ⊗ X]) ≈ id[Y] ∘ lower k ∘ λ[X]).
+  rewrite comp_id_l, comp_id_r.
+  exact (tensor_unitor_l_natural (lower k)).
+Qed.
+Next Obligation.
+  intros k. refine {|lower := _|}.
+  change ((id[Z ⊗ (W ⊗ Y)]) ∘
+      fmap (Z ⊗-)
+        (fmap (W ⊗-) (lower k)) ∘ α[Z; W; X]
+    ≈ α[Z; W; Y] ∘ fmap ((Z ⊗ W) ⊗-) (lower k) ∘
+      (id[(Z ⊗ W) ⊗ X])).
+  rewrite comp_id_l, comp_id_r.
+  symmetry. exact (tensor_assoc_natural_r Z W (lower k)).
+Qed.
+
+(** The transparent action is exactly the original left-context arrow map. *)
+
+(** 透明作用恰为原左上下文箭头映射。 *)
+
+Lemma hom_prof_strength (Z : C) {X Y : C} (h : H (X,Y))
+  : lower (prof_strength (S := HomProfStrength) Z h) ≈ fmap (Z ⊗-) (lower h).
+Proof. reflexivity. Qed.
+
+End HomStrength.
 
 End HomActions.
+
+Arguments hom_prof_dimap _ {_ _ _ _} _ _ _.
+Arguments hom_prof_lmap _ {_ _ _} _ _.
+Arguments hom_prof_rmap _ {_ _ _} _ _.
 
 (** ** Hom between Two Functor Images
 
@@ -145,9 +239,9 @@ Let H
 
 (** 计算 Hom 值上的 dimap 恰好使用输入／输出映射的函子像，再使用原目标复合。 *)
 
-Lemma fct_hom_prof_dimap {X X' : @Ob C} {Y Y' : @Ob D}
+Lemma fct_hom_prof_dimap {X X' : C} {Y Y' : D}
     (f : Hom X' X) (g : Hom Y Y') (h : H (X,Y))
   : lower (dimap[H; f; g] h) ≈ fmap G g ∘ lower h ∘ fmap F f.
-Proof. reflexivity. Defined.
+Proof. reflexivity. Qed.
 
 End FunctorHomAction.

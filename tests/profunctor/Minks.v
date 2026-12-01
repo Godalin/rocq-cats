@@ -1,7 +1,8 @@
 From Cats Require Import
   Cat.Profunctor.StrongCompose
-  Cat.Profunctor.HomStrength
+  Cat.Profunctor.Hom
   Cat.Profunctor.LeftUnit
+  Cat.Profunctor.RightUnit
   Instance.Set.Core
   Instance.Set.Monoid
   Instance.Bool.Group.
@@ -19,21 +20,32 @@ Local Open Scope ob_scope.
     selected instance to the component of a supplied bundle. *)
 
 Definition inherited_strength {C : Cat} {MC : HasMonoidal C}
-    (P : StrongProf MC)
-  : HasProfStrength MC P.
+    (P : StrongProf C (MC := MC))
+  : HasProfStrength (MC := MC) P.
 Proof. typeclasses eauto. Defined.
 
 Section Choices.
-Context {C : Cat} (MC : HasMonoidal C)
-  (P : Fct ((C^op) ×C C) SetCat)
-  (first second : HasProfStrength MC P).
+Context {C : Cat} `{MC : !HasMonoidal C}.
+Context (P : Fct ((C^op) ×C C) SetCat)
+  (first second : HasProfStrength P).
+
+Example inferred_context (Z : C)
+  : ProfContext P Z = ProfContext (MC := MC) P Z
+  := eq_refl.
 
 Definition first_prof
-  : StrongProf MC
+  : StrongProf C
   := MakeStrongProf P first.
 Definition second_prof
-  : StrongProf MC
+  : StrongProf C
   := MakeStrongProf P second.
+
+Check (fun (other : HasMonoidal C) (S : HasProfStrength (MC := other) P) =>
+  MakeStrongProf P S : StrongProf C (MC := other)).
+
+Example selected_category_objects (other : HasMonoidal C)
+  : Ob (StrongProfCat C (MC := other)) = StrongProf C (MC := other)
+  := eq_refl.
 
 Example first_functor
   : StrongProfToFct first_prof = P
@@ -50,8 +62,14 @@ Example inherited_component
   : inherited_strength first_prof = first
   := eq_refl.
 
+Example inverse_with_two_strengths (η : P ⇒ P)
+    (Hη : is_prof_strength_hom (SP := first) (SQ := second) η)
+    (I : η ⦂ P ≅N P)
+  : is_prof_strength_hom (SP := second) (SQ := first) (η ^-1N I).
+Proof. exact (prof_strength_hom_inverse (SP := first) (SQ := second) η Hη I). Qed.
+
 Fail Definition unchosen_bundle
-  : StrongProf MC
+  : StrongProf C
   := ltac:(typeclasses eauto).
 End Choices.
 
@@ -61,17 +79,23 @@ End Choices.
     subset morphisms, without comparing their preservation witnesses. *)
 
 Section Rewriting.
-Context {C : Cat} (MC : HasMonoidal C)
-  (Q Q' P P' : StrongProf MC)
+Context {C : Cat} `(MC : !HasMonoidal C)
+  (Q Q' P P' : StrongProf C)
   `{HC : !HasProfComp C C C Q P}
   `{HC' : !HasProfComp C C C Q' P'}.
-Context (β β' : StrongProfHomS MC Q Q')
-  (α α' : StrongProfHomS MC P P')
+Context (β β' : StrongProfHomS Q Q')
+  (α α' : StrongProfHomS P P')
   (Eβ : β ≈S β') (Eα : α ≈S α').
+
+Example rewrite_strength_preservation
+    (η θ : P ⇒ P') (E : η ≈N θ)
+    (H : is_prof_strength_hom η)
+  : is_prof_strength_hom θ.
+Proof. rewrite <- E. exact H. Qed.
 
 Example rewrite_composite
   : @carrier_equiv
-      (StrongProfHomS MC
+      (StrongProfHomS
         (@StrongProfComp C MC Q P HC) (@StrongProfComp C MC Q' P' HC'))
       (@StrongProfCompMap C MC Q Q' P P' HC HC' β α)
       (@StrongProfCompMap C MC Q Q' P P' HC HC' β' α').
@@ -93,18 +117,37 @@ Definition H
   : Fct ((C^op) ×C C) (SetCat@{Set Set _ _ _ _ _})
   := HomProf C.
 Definition S
-  : HasProfStrength MC H
+  : HasProfStrength (MC := MC) H
   := HomProfStrength MC.
 Definition A
-  : StrongProf MC
+  : StrongProf C (MC := MC)
   := MakeStrongProf H S.
 Definition HC
   : HasProfComp C C C H H
-  := ProfLeftUnitComp H.
+  := ltac:(typeclasses eauto).
+
+Example hom_hom_prefers_left : HC = ProfLeftUnitComp H := eq_refl.
+
+Section UnitChoices.
+Context (P : Fct ((C^op) ×C C) (SetCat@{Set Set _ _ _ _ _})).
+
+Example inferred_left_unit
+  : (ltac:(typeclasses eauto) : HasProfComp C C C H P) = ProfLeftUnitComp P
+  := eq_refl.
+Example inferred_right_unit
+  : (ltac:(typeclasses eauto) : HasProfComp C C C P H) = ProfRightUnitComp P
+  := eq_refl.
+
+Context `{chosen : !HasProfComp C C C H H}.
+Example local_unit_choice
+  : (ltac:(typeclasses eauto) : HasProfComp C C C H H) = chosen
+  := eq_refl.
+End UnitChoices.
+
 Definition CP
   := @StrongProfComp C MC A A HC.
 Definition a
-  := strong_prof_id MC A.
+  := strong_prof_id A.
 Definition mapped
   := @StrongProfCompMap C MC A A A A HC HC a a.
 Definition input
@@ -116,8 +159,7 @@ Example composite_identity_computes (b : bool)
 Proof. destruct b; vm_compute; reflexivity. Qed.
 
 Example context_computes (z b : bool)
-  : lower (@prof_strength C MC CP (hasProfStrength CP)
-      BoolS BoolS BoolS input) (z,b) = (z,b).
+  : lower (pstrength[CP; BoolS] input) (z,b) = (z,b).
 Proof. destruct z,b; vm_compute; reflexivity. Qed.
 
 Example full_coend_inverse

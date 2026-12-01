@@ -139,7 +139,8 @@ Definition TmModelEq@{b e l +} {B : Type@{b}}
         (@tm_interp B C I Γ A u).
 
 Notation "t '≈CCC' u" := (TmModelEq t u)
-  (at level 50, no associativity) : stlc_tm_scope.
+  (at level 70, no associativity)
+  : stlc_tm_scope.
 
 (** The syntactic model supplies the reverse implication. The forward map
     accepts a beta/eta derivation, then an arbitrary model, its chosen CCC

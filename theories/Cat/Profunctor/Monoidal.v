@@ -48,17 +48,9 @@ Let K
 
 (** 张量保留选定复合及其原输入映射；三条函子律均继承自 [ProfCompF]。 *)
 
-Program Definition ProfTensorF
+Definition ProfTensorF
   : Fct (K ×C K) K
-  :=
-  {|fobj (QP : @Ob (K ×C K)) := fst QP ∘Pr snd QP
-  ; fmap QP QP' βα := ProfCompMapN (fst βα) (snd βα)
-  ; isFct :=
-      {|fmap_proper := @fmap_proper _ _ _ _ (isFct (ProfCompF C C C HC))
-      ; fmap_id := @fmap_id _ _ _ _ (isFct (ProfCompF C C C HC))
-      ; fmap_comp := @fmap_comp _ _ _ _ (isFct (ProfCompF C C C HC))
-      |}
-  |}.
+  := ProfCompF C C C HC.
 
 (** The inverse reassociation is natural on triples of endoprofunctors. *)
 
@@ -67,15 +59,11 @@ Program Definition ProfTensorF
 Program Definition ProfAssociatorFctN
   : Tensor3LF ProfTensorF ⇒ Tensor3RF ProfTensorF
   :=
-  {|nt '((R,Q),P) := @ProfunctorAssociatorInvN C C C C R Q P
-      (HC Q P) (HC R Q) (HC R (Q ∘Pr P)) (HC (R ∘Pr Q) P)
+  {|nt '((R,Q),P) := ProfAssociatorInvN R Q P
   |}.
 Next Obligation.
   destruct X as [[R Q] P], Y as [[R' Q'] P'], f as [[γ β] α].
-  exact (@profunctor_associator_inv_natural C C C C R R' Q Q' P P'
-    (HC Q P) (HC R Q) (HC R (Q ∘Pr P)) (HC (R ∘Pr Q) P)
-    (HC Q' P') (HC R' Q') (HC R' (Q' ∘Pr P')) (HC (R' ∘Pr Q') P')
-    α β γ).
+  exact (prof_associator_inv_natural α β γ).
 Qed.
 
 (** Reversing the same object isomorphism supplies the forward
@@ -87,15 +75,13 @@ Definition ProfAssociatorFct
   : Tensor3LF ProfTensorF ≅N Tensor3RF ProfTensorF.
 Proof.
   exists ProfAssociatorFctN. intros [[R Q] P].
-  pose (i := @ProfunctorAssociator C C C C R Q P
-    (HC Q P) (HC R Q) (HC R (Q ∘Pr P)) (HC (R ∘Pr Q) P)).
+  pose (i := ProfAssociator R Q P).
   exact (nat_iso_is_iso (i.1 ^-1N i.2) (nat_inv_iso i.1 i.2)).
 Defined.
 
 Let ai (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _}))
   : (R ∘Pr Q) ∘Pr P ⇒ R ∘Pr (Q ∘Pr P)
-  := @ProfunctorAssociatorInvN C C C C R Q P
-      (HC Q P) (HC R Q) (HC R (Q ∘Pr P)) (HC (R ∘Pr Q) P).
+  := ProfAssociatorInvN R Q P.
 
 (** The monoidal pentagon is the inverse of the existing path equation.
     The two whiskered inverses come from ordinary functoriality. *)
@@ -104,24 +90,16 @@ Let ai (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _}))
 
 Lemma prof_monoidal_pentagon
     (S R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _}))
-  : (ai S R (Q ∘Pr P) ∘Nv ai (S ∘Pr R) Q P) ≈N
-    (ProfCompMapN (IdN (F := S)) (ai R Q P) ∘Nv
+  : (ai S R (Q ∘Pr P) ∘Nv ai (S ∘Pr R) Q P)
+    ≈N (ProfCompMapN (IdN (F := S)) (ai R Q P) ∘Nv
       ((ai S (R ∘Pr Q) P) ∘Nv
         ProfCompMapN (ai S R Q) (IdN (F := P)))).
 Proof.
-  pose (i := @ProfunctorAssociator C C C C S R (Q ∘Pr P)
-    (HC R (Q ∘Pr P)) (HC S R)
-    (HC S (R ∘Pr (Q ∘Pr P))) (HC (S ∘Pr R) (Q ∘Pr P))).
-  pose (j := @ProfunctorAssociator C C C C (S ∘Pr R) Q P
-    (HC Q P) (HC (S ∘Pr R) Q)
-    (HC (S ∘Pr R) (Q ∘Pr P)) (HC ((S ∘Pr R) ∘Pr Q) P)).
-  pose (k0 := @ProfunctorAssociator C C C C R Q P
-    (HC Q P) (HC R Q) (HC R (Q ∘Pr P)) (HC (R ∘Pr Q) P)).
-  pose (l := @ProfunctorAssociator C C C C S (R ∘Pr Q) P
-    (HC (R ∘Pr Q) P) (HC S (R ∘Pr Q))
-    (HC S ((R ∘Pr Q) ∘Pr P)) (HC (S ∘Pr (R ∘Pr Q)) P)).
-  pose (m0 := @ProfunctorAssociator C C C C S R Q
-    (HC R Q) (HC S R) (HC S (R ∘Pr Q)) (HC (S ∘Pr R) Q)).
+  pose (i := ProfAssociator S R (Q ∘Pr P)).
+  pose (j := ProfAssociator (S ∘Pr R) Q P).
+  pose (k0 := ProfAssociator R Q P).
+  pose (l := ProfAssociator S (R ∘Pr Q) P).
+  pose (m0 := ProfAssociator S R Q).
   pose (hs := λ XY, (@iso_refl SetCat (S XY)).2).
   pose (hp := λ XY, (@iso_refl SetCat (P XY)).2).
   pose (kN := ProfCompMapN (IdN (F := S)) k0.1).
@@ -132,27 +110,21 @@ Proof.
       (k0.1 ^-1N k0.2) ≈N ProfCompMapN (IdN (F := S)) (ai R Q P)).
   { apply prof_comp_map_proper; intros [X V] v; reflexivity. }
   assert (Em : ProfCompMapN (m0.1 ^-1N m0.2)
-      ((IdN (F := P)) ^-1N hp) ≈N
-      ProfCompMapN (ai S R Q) (IdN (F := P))).
+      ((IdN (F := P)) ^-1N hp)
+      ≈N ProfCompMapN (ai S R Q) (IdN (F := P))).
   { apply prof_comp_map_proper; intros [X V] v; reflexivity. }
   intros [X V] v.
   pose proof (@iso_pentagon_inv SetCat _ _ _ _ _
     (i.1 (X,V); i.2 (X,V)) (j.1 (X,V); j.2 (X,V))
     (kN (X,V); hk (X,V)) (l.1 (X,V); l.2 (X,V))
     (mN (X,V); hm (X,V))) as invert.
-  assert (H : j.1 (X,V) ∘ i.1 (X,V) ≈
-      mN (X,V) ∘ (l.1 (X,V) ∘ kN (X,V))).
+  assert (H : j.1 (X,V) ∘ i.1 (X,V)
+      ≈ mN (X,V) ∘ (l.1 (X,V) ∘ kN (X,V))).
   { intros w.
-    exact (@profunctor_pentagon C C C C C S R Q P
-      (HC Q P) (HC R Q) (HC S R)
-      (HC R (Q ∘Pr P)) (HC (R ∘Pr Q) P)
-      (HC S (R ∘Pr Q)) (HC (S ∘Pr R) Q)
-      (HC S (R ∘Pr (Q ∘Pr P))) (HC (S ∘Pr R) (Q ∘Pr P))
-      (HC S ((R ∘Pr Q) ∘Pr P)) (HC (S ∘Pr (R ∘Pr Q)) P)
-      (HC ((S ∘Pr R) ∘Pr Q) P) (X,V) w). }
+    exact (prof_pentagon S R Q P (X,V) w). }
   pose proof (invert H) as Hinv.
   cbv beta iota zeta delta [ai i j l kN mN hk hm k0 m0
-    ProfunctorAssociatorInvN ProfunctorAssociator InvN
+    ProfAssociatorInvN ProfAssociator InvN
     prof_comp_map_iso projT1 projT2 fst snd nt comp HomEq SetCat
     FunS FunEq carrier_equiv comp_resp func] in Hinv |- *.
   etransitivity; [exact (Hinv v) |].
@@ -160,8 +132,7 @@ Proof.
   - apply func_proper. apply func_proper. exact (Em (X,V) v).
   - exact (Ek (X,V) ((ai S (R ∘Pr Q) P) (X,V)
       (ProfCompMapN (ai S R Q) (IdN (F := P)) (X,V) v))).
-
-Defined.
+Qed.
 
 End Associativity.
 
@@ -188,27 +159,12 @@ Let K
   : Cat
   := FctCat ((C^op) ×C C) (SetCat@{u p _ _ _ _ _}).
 
-(** Keep the same selected composites and input maps at the ambient
-    levels of this assembly. The general composition bifunctor again
-    supplies all functor laws; no additional coend is selected. *)
-
-(** 在本次装配的环境层级保留同一选定复合及输入映射。一般复合双函子仍提供
-    全部函子律，不再选择额外的 coend。 *)
-
-Local Program Definition AssemblyTensorF
+Let AssemblyTensorF
   : Fct (K ×C K) K
-  :=
-  {|fobj (QP : @Ob (K ×C K)) := fst QP ∘Pr snd QP
-  ; fmap QP QP' βα := ProfCompMapN (fst βα) (snd βα)
-  ; isFct :=
-      {|fmap_proper := @fmap_proper _ _ _ _ (isFct (ProfCompF C C C HC))
-      ; fmap_id := @fmap_id _ _ _ _ (isFct (ProfCompF C C C HC))
-      ; fmap_comp := @fmap_comp _ _ _ _ (isFct (ProfCompF C C C HC))
-      |}
-  |}.
+  := ProfTensorF (C := C) HC.
 
 Let I
-  : @Ob K
+  : K
   := HomProf C.
 
 (** The original left unitors form a natural transformation on the
@@ -219,10 +175,10 @@ Let I
 Program Definition ProfLeftUnitorFctN
   : AtLF AssemblyTensorF I ⇒ IdF
   :=
-  {|nt P := @ProfLeftUnitorN C C P (HC I P)
+  {|nt P := ProfLeftUnitorN P
   |}.
 Next Obligation.
-  exact (@prof_left_unitor_natural C C X Y f (HC I X) (HC I Y)).
+  exact (prof_left_unitor_natural f).
 Qed.
 
 (** Retain the original identity-insertion inverses at every profunctor. *)
@@ -233,7 +189,7 @@ Definition ProfLeftUnitorFct
   : AtLF AssemblyTensorF I ≅N IdF.
 Proof.
   exists ProfLeftUnitorFctN. intros P.
-  exact (nat_iso_is_iso _ (@ProfLeftUnitor C C P (HC I P)).2).
+  exact (nat_iso_is_iso _ (ProfLeftUnitor P).2).
 Defined.
 
 (** The right unitors form the corresponding natural family. *)
@@ -243,10 +199,10 @@ Defined.
 Program Definition ProfRightUnitorFctN
   : AtRF AssemblyTensorF I ⇒ IdF
   :=
-  {|nt P := @ProfRightUnitorN C C P (HC P I)
+  {|nt P := ProfRightUnitorN P
   |}.
 Next Obligation.
-  exact (@prof_right_unitor_natural C C X Y f (HC X I) (HC Y I)).
+  exact (prof_right_unitor_natural f).
 Qed.
 
 (** Its chosen inverses are again the original identity insertions. *)
@@ -257,7 +213,7 @@ Definition ProfRightUnitorFct
   : AtRF AssemblyTensorF I ≅N IdF.
 Proof.
   exists ProfRightUnitorFctN. intros P.
-  exact (nat_iso_is_iso _ (@ProfRightUnitor C C P (HC P I)).2).
+  exact (nat_iso_is_iso _ (ProfRightUnitor P).2).
 Defined.
 
 (** Moving the original associator across its triangle yields precisely
@@ -268,19 +224,16 @@ Defined.
 Lemma prof_monoidal_triangle
     (Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _}))
   : (ProfCompMapN (IdN (F := Q)) (ProfLeftUnitorN P) ∘Nv
-      ProfAssociatorFctN (C := C) HC ((Q,I),P)) ≈N
-    ProfCompMapN (ProfRightUnitorN Q) (IdN (F := P)).
+      ProfAssociatorFctN (C := C) HC ((Q,I),P))
+    ≈N ProfCompMapN (ProfRightUnitorN Q) (IdN (F := P)).
 Proof.
-  pose (i := @ProfunctorAssociator C C C C Q I P
-    (HC I P) (HC Q I) (HC Q (I ∘Pr P)) (HC (Q ∘Pr I) P)).
+  pose (i := ProfAssociator Q I P).
   symmetry.
   exact (fst (@iso_move_r K _ _ _ (i.1; nat_iso_is_iso i.1 i.2)
     (ProfCompMapN (ProfRightUnitorN Q) (IdN (F := P)))
     (ProfCompMapN (IdN (F := Q)) (ProfLeftUnitorN P)))
-    (@profunctor_triangle C C C Q P
-      (HC I P) (HC Q I) (HC Q (I ∘Pr P)) (HC (Q ∘Pr I) P)
-      (HC Q P))).
-Defined.
+    (prof_triangle Q P)).
+Qed.
 
 (** Assemble the existing bifunctor, Hom unit and structural inverses.
     Interchange and separate naturality come from the generic constructor. *)
@@ -305,9 +258,9 @@ Lemma prof_monoidal_map
     {Q Q' P P' : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})}
     (β : Q ⇒ Q') (α : P ⇒ P')
   : tensor_map (IM := HasMonoidal_interchange ProfMonoidal)
-      (X := Q) (X' := Q') (Y := P) (Y' := P') β α ≈N
-      @ProfCompMapN C C C Q Q' P P' (HC Q P) (HC Q' P') β α.
-Proof. exact (@bifct_sequence K AssemblyTensorF Q Q' P P' β α). Defined.
+      (X := Q) (X' := Q') (Y := P) (Y' := P') β α
+      ≈N ProfCompMapN β α.
+Proof. exact (@bifct_sequence K AssemblyTensorF Q Q' P P' β α). Qed.
 
 (** Identity components compare the reconstructed tensor functor with
     the original composition bifunctor. Its naturality is the preceding
@@ -325,7 +278,7 @@ Next Obligation. destruct p as [Q P]. exact IdN. Defined.
 Next Obligation.
   destruct X as [Q P], Y as [Q' P'], f as [β α].
   intros [X V] v. exact (prof_monoidal_map β α (X,V) v).
-Defined.
+Qed.
 
 (** The comparison and its inverse compute to identity transformations
     on each selected composite, preserving every chosen coend. *)

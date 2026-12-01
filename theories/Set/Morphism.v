@@ -31,7 +31,7 @@ Definition FunEq {X Y : SetC} (f g : X → Y)
   := ∀ x : X, f x ≈S g x.
 
 Infix "≈f" := FunEq
-  (at level 50)
+  (at level 70, no associativity)
   : set_scope.
 
 (** [FunEq] is an equivalence relation. *)
@@ -232,7 +232,7 @@ Program Definition comp_resp {X Y Z} (f : Y →r Z) (g : X →r Y)
 Next Obligation. intros x x' Hx. rewrite Hx. reflexivity. Defined.
 
 Infix "∘r" := comp_resp
-  (at level 50)
+  (at level 40, left associativity)
   : set_scope.
 
 (** The operation respects the specified equivalences of its arguments. *)

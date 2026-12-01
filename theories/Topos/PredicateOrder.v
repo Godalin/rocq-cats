@@ -35,7 +35,8 @@ Definition predicate_le {C : Cat} `{HT : !HasTerminal C}
   := ClassifiedSub f ≲Sub ClassifiedSub g.
 
 Infix "⊢Ω" := predicate_le
-  (at level 50, no associativity) : cat_scope.
+  (at level 70, no associativity)
+  : cat_scope.
 
 (** ** Entailment and Substitution
 

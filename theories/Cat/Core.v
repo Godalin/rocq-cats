@@ -238,11 +238,11 @@ Notation "'≈[' X ',' Y ']'" := (@HomEq _ X Y)
     相等箭头。 *)
 
 Infix "≈" := HomEq
-  (at level 50, no associativity)
+  (at level 70, no associativity)
   : cat_scope.
 
 Notation "f '≉' g" := (¬ HomEq f g)
-  (at level 50, no associativity)
+  (at level 70, no associativity)
   : cat_scope.
 
 (** The endpoint suffix is for printing. Use equality precedence so a
@@ -253,7 +253,7 @@ Notation "f '≉' g" := (¬ HomEq f g)
 #[warnings="-postfix-notation-not-level-1"]
 Notation "f '≈' g '⦂' 'Hom(' X ',' Y ')'"
   := (@HomEq _ X Y f g)
-  (at level 50, no associativity, g at next level,
+  (at level 70, no associativity, g at next level,
     only printing,
     format "f  '≈'  g  '⦂'  'Hom(' X ',' Y )")
   : cat_scope.
@@ -261,7 +261,7 @@ Notation "f '≈' g '⦂' 'Hom(' X ',' Y ')'"
 #[warnings="-postfix-notation-not-level-1"]
 Notation "f '≉' g '⦂' 'Hom(' X ',' Y ')'"
   := (¬ @HomEq _ X Y f g)
-  (at level 50, no associativity, g at next level,
+  (at level 70, no associativity, g at next level,
     only printing,
     format "f  '≉'  g  '⦂'  'Hom(' X ',' Y )")
   : cat_scope.

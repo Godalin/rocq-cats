@@ -80,7 +80,9 @@ Definition CowedgeEq {C D : Cat} {F : Fct ((C^op) ×C C) D} {W}
     (κ μ : Cowedge F W)
   := op_wedge κ ≈W op_wedge μ.
 
-Infix "≈CW" := CowedgeEq (at level 50, no associativity) : cat_scope.
+Infix "≈CW" := CowedgeEq
+  (at level 70, no associativity)
+  : cat_scope.
 
 (** Cowedge equality inherits the pointwise equivalence laws. *)
 

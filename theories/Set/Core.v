@@ -89,7 +89,8 @@ Notation "[≈S]" := (carrier_equiv _)
   : set_scope.
 
 Infix "≈S" := (carrier_equiv _)
-  (at level 50) : set_scope.
+  (at level 70, no associativity)
+  : set_scope.
 
 (** Explicit wrappers raise carrier and equality-witness levels separately.
     [LiftT] stores an [A] inside a target universe large enough to contain

@@ -2406,7 +2406,7 @@ the existing computational Arrow context. It does not assume symmetry,
 cartesian products or effect interchange, and it does not choose a strength
 from an arbitrary ordinary profunctor.
 
-[The Hom client](../../theories/Cat/Profunctor/HomStrength.v) explicitly selects
+[The Hom client](../../theories/Cat/Profunctor/Hom.v) explicitly selects
 the original fixed-context functor's arrow map as Hom strength.
 `HomProfunctorMapN`, added to the [Hom module](../../theories/Cat/Profunctor/Hom.v),
 first makes any supplied functor's lifted Hom map a natural transformation.
@@ -2439,7 +2439,7 @@ and composition laws. Carrier and equality value levels remain independent;
 there is no implicit size order or completeness assumption. No strength is
 needed to compose ordinary profunctors.
 
-[Generators and descent](../../theories/Cat/Profunctor/ComposeUniversal.v) retain
+[Generators and descent](../../theories/Cat/Profunctor/Compose.v) retain
 the original diagonal coend injections. Intermediate arrows move from the
 output action on `P` to the input action on `Q` by the original cowedge
 law; identity actions are removed using the existing functor laws.
@@ -2464,7 +2464,7 @@ free constructions remain subsequent independent stages.
 
 ### Input transformations and the profunctor composition bifunctor
 
-[Natural maps](../../theories/Cat/Profunctor/ComposeMap.v) transform the two
+[Natural maps](../../theories/Cat/Profunctor/Compose.v) transform the two
 kernel value coordinates by the supplied ordinary natural transformations.
 Their order is `P` then `Q`, while the composite and bifunctor arguments are
 written `Q` after `P`. The original naturality equations give the commuting
@@ -2633,7 +2633,7 @@ conditional free constructions remain separate stages.
 
 ### Strength on a supplied profunctor composite
 
-[Composite strength](../../theories/Cat/Profunctor/ComposeStrength.v) applies the
+[Composite strength](../../theories/Cat/Profunctor/Compose.v) applies the
 two supplied strengths to a generating pair, then inserts at the intermediate
 object extended by the same left context. Single-sided naturality is derived
 from the original strength transformation. It turns the balance equation into
@@ -2663,7 +2663,7 @@ remain subsequent stages.
 
 ### Strength-preserving transformations and their category
 
-[Strength-preserving natural transformations](../../theories/Cat/Profunctor/StrengthNatural.v)
+[Strength-preserving natural transformations](../../theories/Cat/Profunctor/Strength.v)
 commute with extending both profunctor ends by the same left context. The
 Type-valued predicate is placed on the original transformation, whose endpoint
 naturality is already supplied. Natural equality transports preservation;

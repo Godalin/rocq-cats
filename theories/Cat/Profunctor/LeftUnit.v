@@ -1,5 +1,5 @@
 From Cats Require Export
-  Cat.Profunctor.ComposeMap
+  Cat.Profunctor.Compose
   Cat.Profunctor.Hom.
 From Cats Require Import
   Cat.Core
@@ -39,7 +39,7 @@ Section Kernels.
 Universes u p.
 Context {C D : Cat}.
 Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
-Context (X : @Ob C) (Z : @Ob D).
+Context (X : C) (Z : D).
 
 (** Keep the same value and represented arrow in the co-Yoneda kernel. *)
 
@@ -56,11 +56,11 @@ Program Definition ProfLeftUnitKernelN
 Next Obligation.
   intros [x h] [y k] [Hx Hh]. split; [exact Hx |].
   exact {|lower := lower Hh|}.
-Defined.
+Qed.
 Next Obligation.
   intros [x [h]]. split; [reflexivity |].
   refine {|lower := _|}. apply comp_proper; [apply comp_id_l | reflexivity].
-Defined.
+Qed.
 
 (** Rewrapping in reverse gives a transparent inverse in specified equality. *)
 
@@ -75,11 +75,11 @@ Program Definition prof_left_unit_kernel_iso
 Next Obligation.
   intros [x h] [y k] [Hx Hh]. split; [exact Hx |].
   exact {|lower := lower Hh|}.
-Defined.
+Qed.
 Next Obligation.
   split; intros [x [h]]; split; [reflexivity | exact {|lower := reflexivity h|} |
     reflexivity | exact {|lower := reflexivity h|}].
-Defined.
+Qed.
 
 (** Reverse the comparison using the general inverse natural transformation. *)
 
@@ -105,13 +105,12 @@ Definition ProfLeftUnitCowedge
 
 Lemma prof_left_unit_factor {W : SetC}
     (κ : Cowedge (ProfCompKernel (HomProf D) P X Z) W)
-    (Y : @Ob D) (x : P (X,Y)) (h : Hom Y Z)
-  : κ Z (rmap[P; h] x,{|lower := id[Z]|}) ≈S
-      κ Y (x,{|lower := h|}).
+    (Y : D) (x : P (X,Y)) (h : Hom Y Z)
+  : κ Z (rmap[P; h] x,{|lower := id[Z]|}) ≈S κ Y (x,{|lower := h|}).
 Proof.
   exact (coyoneda_cowedge_factor (AtLF P X) Z
     (cowedge_precompose κ ProfLeftUnitKernelInvN) Y x h).
-Defined.
+Qed.
 
 (** The general co-Yoneda universal witness applies to these identity legs.
     No new mediator or uniqueness argument is required. *)
@@ -135,14 +134,14 @@ Defined.
 
 End Kernels.
 
-(** Explicitly choose this particular composite on the original [P] values.
-    Importing the module does not select a composition model globally. *)
+(** The default left-unit composite takes its values from [P]. When both
+    factors are Hom, instance search selects this left-unit presentation. *)
 
-(** 在原 [P] 值上显式选择这一特殊复合；导入模块不全局选择复合模型。 *)
+(** 左单位复合默认取 [P] 的值。两个因子都是 Hom 时，实例搜索优先选择这一左单位表示。 *)
 
-Program Definition ProfLeftUnitComp@{u p +} {C D : Cat}
+Global Program Instance ProfLeftUnitComp@{u p +} {C D : Cat}
     (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}))
-  : HasProfComp C D D (HomProf D) P
+  : HasProfComp C D D (HomProf D) P | 10
   :=
   {|hasProfCompCoend X Z :=
       {|hasOpEnd :=
@@ -168,7 +167,7 @@ Section FixedCoend.
 Universes u p.
 Context {C D : Cat}.
 Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
-Context (X : @Ob C) (Z : @Ob D).
+Context (X : C) (Z : D).
 Context `{HC : !HasCoend SetCat
     (ProfCompKernel (HomProf D) P X Z)}.
 
@@ -184,12 +183,12 @@ Definition prof_left_unit_out
 
 (** 单位子将所表示的输出箭头作用于其值。 *)
 
-Lemma prof_left_unit_β (Y : @Ob D) (x : P (X,Y)) (h : Hom Y Z)
+Lemma prof_left_unit_β (Y : D) (x : P (X,Y)) (h : Hom Y Z)
   : prof_left_unit_out (ιPr[HomProf D; P; Y]
       (x,{|lower := h|})) ≈S rmap[P; h] x.
 Proof.
   exact (coend_β (ProfLeftUnitCowedge P X Z) Y (x,{|lower := h|})).
-Defined.
+Qed.
 
 (** Reinsert the value paired with the identity output arrow. *)
 
@@ -211,7 +210,7 @@ Proof.
   intros x. transitivity (rmap[P; id[Z]] x).
   - exact (prof_left_unit_β Z x (id[Z])).
   - exact (prof_rmap_id P X Z x).
-Defined.
+Qed.
 
 (** The other inverse fixes the complete coend, by generator extensionality. *)
 
@@ -229,7 +228,7 @@ Proof.
       (prof_left_unit_β Y x h)).
   - exact (prof_left_unit_factor P X Z
       ιcoend[ProfCompKernel (HomProf D) P X Z] Y x h).
-Defined.
+Qed.
 
 (** The fixed-boundary isomorphism retains these same computed maps. *)
 
@@ -265,15 +264,15 @@ Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
 (** 求值余楔与原边界映射交换。 *)
 
 Lemma prof_left_unit_eval_boundary
-    {X X' : @Ob C} {Z Z' : @Ob D} (f : Hom X' X) (g : Hom Z Z')
-    (Y : @Ob D)
+    {X X' : C} {Z Z' : D} (f : Hom X' X) (g : Hom Z Z')
+    (Y : D)
   : (ProfLeftUnitCowedge P X' Z' Y ∘r
-      ProfCompBoundaryN (HomProf D) P f g (Y,Y)) ≈f
-      (dimap[P; f; g] ∘r ProfLeftUnitCowedge P X Z Y).
+      ProfCompBoundaryN (HomProf D) P f g (Y,Y))
+      ≈f (dimap[P; f; g] ∘r ProfLeftUnitCowedge P X Z Y).
 Proof.
   intros [x [h]].
   transitivity (rmap[P; g ∘ h] (lmap[P; f] x)).
-  - exact (@prof_rmap_proper C D P X' Y Z' _ _
+  - exact (prof_rmap_proper P _ _
       (hom_prof_rmap D g {|lower := h|}) (lmap[P; f] x)).
   - transitivity (rmap[P; g] (rmap[P; h] (lmap[P; f] x))).
     + exact (prof_rmap_comp P X' h g (lmap[P; f] x)).
@@ -281,7 +280,7 @@ Proof.
       * apply (@func_proper _ _ (rmap[P; g])). symmetry.
         exact (prof_interchange P f h x).
       * symmetry. exact (prof_dimap_r_l P f g (rmap[P; h] x)).
-Defined.
+Qed.
 
 (** Assume only this Hom-composition family to form the natural evaluation. *)
 
@@ -316,7 +315,7 @@ Next Obligation.
       * exact (prof_left_unit_eval_boundary f g Y0 v).
       * symmetry. apply (@func_proper _ _ (dimap[P; f; g])).
         exact (coend_β (ProfLeftUnitCowedge P X Z) Y0 v).
-Defined.
+Qed.
 
 (** Each component has the already computed identity-insertion inverse. *)
 
@@ -363,7 +362,7 @@ Context (α : P ⇒ Q).
 
 (** 在一个边界处，方块只需两个单独的 coend。 *)
 
-Lemma prof_left_unit_out_input (X : @Ob C) (Z : @Ob D)
+Lemma prof_left_unit_out_input (X : C) (Z : D)
     `{HP : !HasCoend SetCat (ProfCompKernel (HomProf D) P X Z)}
     `{HQ : !HasCoend SetCat (ProfCompKernel (HomProf D) Q X Z)}
   : (prof_left_unit_out Q X Z ∘r
@@ -387,7 +386,7 @@ Proof.
       * symmetry. exact (prof_natural α (id[X]) h x).
       * symmetry. exact (@func_proper _ _ (α (X,Z)) _ _
           (prof_left_unit_β P X Z Y x h)).
-Defined.
+Qed.
 
 (** The unitors intertwine the existing map of composite profunctors. *)
 
@@ -396,9 +395,8 @@ Defined.
 Lemma prof_left_unitor_natural
     `{HP : !HasProfComp C D D (HomProf D) P}
     `{HQ : !HasProfComp C D D (HomProf D) Q}
-  : (ProfLeftUnitorN Q ∘Nv ProfCompMapN IdN α) ≈N
-      (α ∘Nv ProfLeftUnitorN P).
-Proof. intros [X Z]. exact (prof_left_unit_out_input X Z). Defined.
+  : (ProfLeftUnitorN Q ∘Nv ProfCompMapN IdN α) ≈N (α ∘Nv ProfLeftUnitorN P).
+Proof. intros [X Z]. exact (prof_left_unit_out_input X Z). Qed.
 
 (** Inverse input naturality follows from the general inverse square. *)
 
@@ -407,14 +405,14 @@ Proof. intros [X Z]. exact (prof_left_unit_out_input X Z). Defined.
 Lemma prof_left_unitor_inv_natural
     `{HP : !HasProfComp C D D (HomProf D) P}
     `{HQ : !HasProfComp C D D (HomProf D) Q}
-    (X : @Ob C) (Z : @Ob D)
-  : (ProfLeftUnitorInvN Q (X,Z) ∘r α (X,Z)) ≈f
-      (ProfCompMapN IdN α (X,Z) ∘r ProfLeftUnitorInvN P (X,Z)).
+    (X : C) (Z : D)
+  : (ProfLeftUnitorInvN Q (X,Z) ∘r α (X,Z))
+      ≈f (ProfCompMapN IdN α (X,Z) ∘r ProfLeftUnitorInvN P (X,Z)).
 Proof.
   exact (@iso_square_inv SetCat _ _ _ _
     (ProfLeftUnitIso P X Z) (ProfLeftUnitIso Q X Z)
     (ProfCompMapN IdN α (X,Z)) (α (X,Z))
     (prof_left_unitor_natural (X,Z))).
-Defined.
+Qed.
 
 End InputNaturality.

@@ -32,7 +32,9 @@ Arguments section_proper {_ _} _ {_ _} _.
 Definition SectionEq {X : SetC} {A : FamS X} (s t : SectionS_resp A)
   := ∀ x, s x ≈S t x.
 
-Infix "≈s" := SectionEq (at level 50, no associativity) : cat_scope.
+Infix "≈s" := SectionEq
+  (at level 70, no associativity)
+  : cat_scope.
 
 (** [SectionEq] is an equivalence relation. *)
 
