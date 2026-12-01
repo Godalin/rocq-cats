@@ -45,7 +45,7 @@ Context `{HL : !HasProfComp C D E Q (HomProf D ∘Pr P)}.
 Context `{HR : !HasProfComp C D E (Q ∘Pr HomProf D) P}.
 Context `{HPQ : !HasProfComp C D E Q P}.
 
-Let a := @ProfunctorAssociatorN C D D E Q (HomProf D) P
+Let a := @ProfAssociatorN C D D E Q (HomProf D) P
   HP HQ HL HR.
 Let ρ := @ProfRightUnitorN D E Q HQ.
 Let λP := @ProfLeftUnitorN C D P HP.
@@ -60,14 +60,14 @@ Let right_route := @ProfCompMapN C D E
 (** 消去中间 Hom 的两种方式在完整复合上的自然变换意义下相同，不仅限于
     原生代表。 *)
 
-Lemma profunctor_triangle
+Lemma prof_triangle
   : (left_route ∘Nv a) ≈N right_route.
 Proof.
   intros [X W].
   change ((left_route
     (X,W) ∘r a (X,W)) ≈f
     right_route (X,W)).
-  apply (@profunctor_triple_left_hom_ext C D D E Q (HomProf D) P
+  apply (@prof_triple_left_hom_ext C D D E Q (HomProf D) P
     HP X W (@hasProfCompCoend C D E Q
       (HomProf D ∘Pr P) HL X W) ((Q ∘Pr P) (X,W))).
   intros Y Z x [h] y.
@@ -77,7 +77,7 @@ Proof.
       (ιcoend[ProfCompKernel (Q ∘Pr HomProf D) P X W] Y
         (x,ιPr[Q; HomProf D; Z] ({|lower := h|},y)))).
     + exact (@func_proper _ _ (left_route (X,W)) _ _
-        (profunctor_associator_β
+        (prof_associator_β
           Q (HomProf D) P Y Z x {|lower := h|} y)).
     + transitivity (ιcoend[ProfCompKernel Q P X W] Y
         (x,ρ (Y,W)
@@ -134,7 +134,7 @@ Context `{HO : !HasCoend SetCat
 
 (** 连续三个原注入联合区分整个四段复合上的映射，后两个值保持为参数。 *)
 
-Lemma profunctor_quad_left_hom_ext {T : SetC@{u p}}
+Lemma prof_quad_left_hom_ext {T : SetC@{u p}}
     (f g : coend[ProfCompKernel S (R ∘Pr (Q ∘Pr P)) X V] →r T)
     (H : ∀ (Y : @Ob D) (Z : @Ob E) (W : @Ob B)
       (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W)) (w : S (W,V)),
@@ -146,7 +146,7 @@ Lemma profunctor_quad_left_hom_ext {T : SetC@{u p}}
           (ιPr[Q; P; Y] (x,y),z),w)))
   : f ≈f g.
 Proof.
-  apply (@profunctor_triple_left_hom_ext C E B A S R (Q ∘Pr P)
+  apply (@prof_triple_left_hom_ext C E B A S R (Q ∘Pr P)
     HPQR X V HO T f g).
   intros Z W xy z w.
   unshelve epose (fz := ({|func v :=
@@ -203,19 +203,19 @@ Context `{H4 : !HasProfComp C D A ((S ∘Pr R) ∘Pr Q) P}.
 
 Let short_first
   : S ∘Pr (R ∘Pr (Q ∘Pr P)) ⇒ (S ∘Pr R) ∘Pr (Q ∘Pr P)
-  := @ProfunctorAssociatorN C E B A S R (Q ∘Pr P)
+  := @ProfAssociatorN C E B A S R (Q ∘Pr P)
     HPQR HRS H0 H1.
 Let short_last
   : (S ∘Pr R) ∘Pr (Q ∘Pr P) ⇒ ((S ∘Pr R) ∘Pr Q) ∘Pr P
-  := @ProfunctorAssociatorN C D E A (S ∘Pr R) Q P
+  := @ProfAssociatorN C D E A (S ∘Pr R) Q P
     HPQ HRSQ H1 H4.
 Let inner_first
   : R ∘Pr (Q ∘Pr P) ⇒ (R ∘Pr Q) ∘Pr P
-  := @ProfunctorAssociatorN C D E B R Q P
+  := @ProfAssociatorN C D E B R Q P
     HPQ HQR HPQR HRQP.
 Let inner_last
   : S ∘Pr (R ∘Pr Q) ⇒ (S ∘Pr R) ∘Pr Q
-  := @ProfunctorAssociatorN D E B A S R Q
+  := @ProfAssociatorN D E B A S R Q
     HQR HRS HSRQ HRSQ.
 Let long_first
   : S ∘Pr (R ∘Pr (Q ∘Pr P)) ⇒ S ∘Pr ((R ∘Pr Q) ∘Pr P)
@@ -224,7 +224,7 @@ Let long_first
     (IdN (F := S)) inner_first.
 Let long_middle
   : S ∘Pr ((R ∘Pr Q) ∘Pr P) ⇒ (S ∘Pr (R ∘Pr Q)) ∘Pr P
-  := @ProfunctorAssociatorN C D B A S (R ∘Pr Q) P
+  := @ProfAssociatorN C D B A S (R ∘Pr Q) P
     HRQP HSRQ H2 H3.
 Let long_last
   : (S ∘Pr (R ∘Pr Q)) ∘Pr P ⇒ ((S ∘Pr R) ∘Pr Q) ∘Pr P
@@ -236,7 +236,7 @@ Let long_last
 
 (** 两次重结合保留四个值及其原有顺序。 *)
 
-Lemma profunctor_pentagon_short_β (X : @Ob C) (V : @Ob A)
+Lemma prof_pentagon_short_β (X : @Ob C) (V : @Ob A)
     (Y : @Ob D) (Z : @Ob E) (W : @Ob B)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W)) (w : S (W,V))
   : short_last (X,V) (short_first (X,V)
@@ -251,13 +251,13 @@ Proof.
     (ιcoend[ProfCompKernel (S ∘Pr R) (Q ∘Pr P) X V] Z
       (ιPr[Q; P; Y] (x,y),ιPr[S; R; W] (z,w)))).
   - exact (@func_proper _ _ (short_last (X,V)) _ _
-      (@profunctor_associator_β C E B A S R (Q ∘Pr P)
+      (@prof_associator_β C E B A S R (Q ∘Pr P)
         HPQR HRS X V
         (@hasProfCompCoend C B A S (R ∘Pr (Q ∘Pr P)) H0 X V)
         (@hasProfCompCoend C E A (S ∘Pr R) (Q ∘Pr P) H1 X V)
         Z W
         (ιPr[Q; P; Y] (x,y)) z w)).
-  - exact (@profunctor_associator_β C D E A (S ∘Pr R) Q P
+  - exact (@prof_associator_β C D E A (S ∘Pr R) Q P
       HPQ HRSQ X V
       (@hasProfCompCoend C E A (S ∘Pr R) (Q ∘Pr P) H1 X V)
       (@hasProfCompCoend C D A ((S ∘Pr R) ∘Pr Q) P H4 X V)
@@ -269,7 +269,7 @@ Defined.
 
 (** 包含两个输入映射的三边路径具有相同的值。 *)
 
-Lemma profunctor_pentagon_long_β (X : @Ob C) (V : @Ob A)
+Lemma prof_pentagon_long_β (X : @Ob C) (V : @Ob A)
     (Y : @Ob D) (Z : @Ob E) (W : @Ob B)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W)) (w : S (W,V))
   : long_last (X,V) (long_middle (X,V) (long_first (X,V)
@@ -299,7 +299,7 @@ Proof.
         (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
           (ιPr[Q; P; Y] (x,y),z)) w).
     - apply func_proper. split; [| reflexivity].
-      exact (@profunctor_associator_β C D E B R Q P HPQ HQR X W
+      exact (@prof_associator_β C D E B R Q P HPQ HQR X W
         (@hasProfCompCoend C E B R (Q ∘Pr P) HPQR X W)
         (@hasProfCompCoend C D B (R ∘Pr Q) P HRQP X W)
         Y Z x y z). }
@@ -312,7 +312,7 @@ Proof.
         (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
           (x,ιPr[R; Q; Z] (y,z)),w))).
     + exact (@func_proper _ _ (long_middle (X,V)) _ _ Hfirst).
-    + exact (@profunctor_associator_β C D B A S (R ∘Pr Q) P
+    + exact (@prof_associator_β C D B A S (R ∘Pr Q) P
         HRQP HSRQ X V
         (@hasProfCompCoend C B A S ((R ∘Pr Q) ∘Pr P) H2 X V)
         (@hasProfCompCoend C D A (S ∘Pr (R ∘Pr Q)) P H3 X V)
@@ -327,7 +327,7 @@ Proof.
         inner_last (IdN (F := P))
         X Y V x (ιPr[S; R ∘Pr Q; W] (ιPr[R; Q; Z] (y,z),w))).
     + apply func_proper. split; [reflexivity |].
-      exact (@profunctor_associator_β D E B A S R Q
+      exact (@prof_associator_β D E B A S R Q
         HQR HRS Y V
         (@hasProfCompCoend D B A S (R ∘Pr Q) HSRQ Y V)
         (@hasProfCompCoend D E A (S ∘Pr R) Q HRSQ Y V)
@@ -339,14 +339,14 @@ Defined.
 
 (** 四重区分将共同的生成元计算提升为五边形两路完整自然变换的相等。 *)
 
-Lemma profunctor_pentagon
+Lemma prof_pentagon
   : (short_last ∘Nv short_first) ≈N
     (long_last ∘Nv (long_middle ∘Nv long_first)).
 Proof.
   intros [X V].
   change ((short_last (X,V) ∘r short_first (X,V)) ≈f
     (long_last (X,V) ∘r (long_middle (X,V) ∘r long_first (X,V)))).
-  apply (@profunctor_quad_left_hom_ext C D E B A S R Q P
+  apply (@prof_quad_left_hom_ext C D E B A S R Q P
     HPQ HPQR X V
     (@hasProfCompCoend C B A S (R ∘Pr (Q ∘Pr P)) H0 X V)
     ((((S ∘Pr R) ∘Pr Q) ∘Pr P) (X,V))).
@@ -355,8 +355,8 @@ Proof.
     (ιcoend[ProfCompKernel ((S ∘Pr R) ∘Pr Q) P X V] Y
       (x,ιcoend[ProfCompKernel (S ∘Pr R) Q Y V] Z
         (y,ιPr[S; R; W] (z,w)))).
-  - exact (profunctor_pentagon_short_β X V Y Z W x y z w).
-  - symmetry. exact (profunctor_pentagon_long_β X V Y Z W x y z w).
+  - exact (prof_pentagon_short_β X V Y Z W x y z w).
+  - symmetry. exact (prof_pentagon_long_β X V Y Z W x y z w).
 Defined.
 
 End Pentagon.

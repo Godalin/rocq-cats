@@ -15,7 +15,7 @@ and explains where the abstract constructions meet their concrete models.
 ## Development standards
 
 - [Mathematical interfaces](development/HierarchyDevelopment.md) covers declaring components with Minks, shared choices, implicit arguments and instance search.
-- [Rocq source layout](development/CodeStyle.md) covers declarations, notation, line breaks and proofs. The [abbreviation map](development/Abbreviations.md) records public names.
+- [Rocq source layout](development/CodeStyle.md) covers declarations, line breaks and proofs, including the [notation precedence table](development/CodeStyle.md#notation-precedence). The [abbreviation map](development/Abbreviations.md) records public names.
 - [Development checks](development/Testing.md) and [parallel development](development/ParallelDevelopment.md) describe validation and worktree integration.
 - [Building the reading editions](development/Documentation.md) gives the commands. [Export requirements](development/ExportRequirements.md) defines the presentation of source coqdoc in those editions.
 - [Minks](../minks/README.md) maintains its own [command semantics](../minks/doc/formal-semantics.pdf) and [implementation guide](../minks/doc/implementation/README.md).

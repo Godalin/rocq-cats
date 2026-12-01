@@ -55,7 +55,7 @@ Program Definition StrongProfAssociatorFctN
   |}.
 Next Obligation.
   destruct X as [[R Q] P], Y as [[R' Q'] P'], f as [[γ β] α].
-  exact (@profunctor_associator_inv_natural C C C C R R' Q Q' P P'
+  exact (@prof_associator_inv_natural C C C C R R' Q Q' P P'
     (HC Q P) (HC R Q) (HC R (t Q P)) (HC (t R Q) P)
     (HC Q' P') (HC R' Q') (HC R' (t Q' P')) (HC (t R' Q') P')
     α.1 β.1 γ.1).
@@ -113,7 +113,7 @@ Let right_route := @StrongProfCompMap C MC Q Q IP P HL HPQ
 Lemma strong_prof_triangle
   : @HomEq (StrongProfCat MC) _ _
       (@comp (StrongProfCat MC) _ _ _ left_route a.1) right_route.
-Proof. exact (@profunctor_triangle C C C Q P HP HQ HL HR HPQ). Qed.
+Proof. exact (@prof_triangle C C C Q P HP HQ HL HR HPQ). Qed.
 
 End Triangle.
 
@@ -170,7 +170,7 @@ Lemma strong_prof_pentagon
       (short_last.1 ∘ short_first.1)
       (@comp (StrongProfCat MC) _ _ _ long_last (long_middle.1 ∘ long_first)).
 Proof.
-  exact (@profunctor_pentagon C C C C C S R Q P HPQ HQR HRS
+  exact (@prof_pentagon C C C C C S R Q P HPQ HQR HRS
     HPQR HRQP HSRQ HRSQ H0 H1 H2 H3 H4).
 Qed.
 

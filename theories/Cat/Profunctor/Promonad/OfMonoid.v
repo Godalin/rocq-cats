@@ -122,7 +122,7 @@ Lemma monoid_promonad_assoc_path
         (HC P (t P P)) (HC P P) IdN m) ≈N
       (m ∘Nv @ProfCompMapN C C C (t P P) P P P
         (HC (t P P) P) (HC P P) m IdN ∘Nv
-        @ProfunctorAssociatorN C C C C P P P
+        @ProfAssociatorN C C C C P P P
           (HC P P) (HC P P) (HC P (t P P)) (HC (t P P) P)).
 Proof.
   pose (b := @StrongProfCompMap C MC (t P P) P P P
@@ -206,7 +206,7 @@ Next Obligation.
     (ιPr[P; t P P; Y] (ιPr[P; P; X] (x,y),z))) ≈S
     m (W,Z) (@ProfCompMapN C C C (t P P) P P P
       (HC (t P P) P) (HC P P) m IdN (W,Z)
-      (@profunctor_associator C C C C P P P (HC P P) (HC P P) W Z
+      (@prof_associator C C C C P P P (HC P P) (HC P P) W Z
         (@hasProfCompCoend C C C P (t P P) (HC P (t P P)) W Z)
         (@hasProfCompCoend C C C (t P P) P (HC (t P P) P) W Z)
         (ιPr[P; t P P; Y] (ιPr[P; P; X] (x,y),z))))) in E.
@@ -216,7 +216,7 @@ Next Obligation.
     (HC P (t P P)) (HC P P) IdN m (W,Z)).
   pose (R := @ProfCompMapN C C C (t P P) P P P
     (HC (t P P) P) (HC P P) m IdN (W,Z)).
-  pose (a := @profunctor_associator C C C C P P P (HC P P) (HC P P) W Z
+  pose (a := @prof_associator C C C C P P P (HC P P) (HC P P) W Z
     (@hasProfCompCoend C C C P (t P P) (HC P (t P P)) W Z)
     (@hasProfCompCoend C C C (t P P) P (HC (t P P) P) W Z)).
   transitivity (m (W,Z) (L v)).
@@ -226,7 +226,7 @@ Next Obligation.
   - transitivity (m (W,Z) (R (a v))); [exact E|].
     transitivity (m (W,Z) (R w)).
     + apply func_proper. apply func_proper.
-      exact (@profunctor_associator_β C C C C P P P (HC P P) (HC P P) W Z
+      exact (@prof_associator_β C C C C P P P (HC P P) (HC P P) W Z
         (@hasProfCompCoend C C C P (t P P) (HC P (t P P)) W Z)
         (@hasProfCompCoend C C C (t P P) P (HC (t P P) P) W Z) X Y x y z).
     + apply func_proper.

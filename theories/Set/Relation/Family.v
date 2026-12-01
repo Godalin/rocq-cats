@@ -50,7 +50,9 @@ Definition RelationFamilyEq {I : Type} {A : I → Type}
   : Type
   := ∀ i, R i ≈R S i.
 
-Infix "≈ᵢ" := RelationFamilyEq (at level 70) : relation_scope.
+Infix "≈ᵢ" := RelationFamilyEq
+  (at level 70, no associativity)
+  : relation_scope.
 
 (** The transparent inclusion preorder composes witness maps fiberwise.
     It is an explicit value, not an automatically enabled chosen model. *)

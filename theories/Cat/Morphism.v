@@ -247,10 +247,12 @@ Definition Sub_le Z (i j : Sub Z)
   := is_factored_through j i.
 
 Infix "≲Sub" := (Sub_le _)
-  (at level 50, no associativity) : cat_scope.
+  (at level 70, no associativity)
+  : cat_scope.
 
 Infix "≲Sub[ Z  ]" := (Sub_le Z)
-  (at level 50, no associativity) : cat_scope.
+  (at level 70, no associativity)
+  : cat_scope.
 
 (** Subobject equivalence means mutual factorization. *)
 
@@ -260,10 +262,12 @@ Definition Sub_eq Z (i j : Sub Z)
   := i ≲Sub j ∧ j ≲Sub i.
 
 Infix "~Sub" := (Sub_eq _)
-  (at level 50, no associativity) : cat_scope.
+  (at level 70, no associativity)
+  : cat_scope.
 
 Infix "~Sub[ Z  ]" := (Sub_eq Z)
-  (at level 50, no associativity) : cat_scope.
+  (at level 70, no associativity)
+  : cat_scope.
 
 (** [Sub_le] is reflexive. *)
 
@@ -395,13 +399,17 @@ Notation "X '⊆' Z" := (X : Sub Z)
   (at level 50) : cat_scope.
 
 Infix "≲Sub" := (Sub_le _)
-  (at level 50, no associativity) : cat_scope.
+  (at level 70, no associativity)
+  : cat_scope.
 
 Infix "≲Sub[ Z  ]" := (Sub_le Z)
-  (at level 50, no associativity) : cat_scope.
+  (at level 70, no associativity)
+  : cat_scope.
 
 Infix "~Sub" := (Sub_eq _)
-  (at level 50, no associativity) : cat_scope.
+  (at level 70, no associativity)
+  : cat_scope.
 
 Infix "~Sub[ Z  ]" := (Sub_eq Z)
-  (at level 50, no associativity) : cat_scope.
+  (at level 70, no associativity)
+  : cat_scope.

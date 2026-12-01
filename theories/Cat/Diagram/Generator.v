@@ -51,7 +51,9 @@ Definition GenNatEq {G : Graph} {C : Cat}
   : Type
   := ∀ x, α x ≈ β x.
 
-Infix "≈NG" := GenNatEq (at level 50, no associativity) : cat_scope.
+Infix "≈NG" := GenNatEq
+  (at level 70, no associativity)
+  : cat_scope.
 
 (** Pointwise equality is an equivalence relation. *)
 

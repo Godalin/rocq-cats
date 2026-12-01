@@ -215,7 +215,7 @@ Proof.
     rmap[Q ∘Pr P; h ⊗ id[Y]]
       (prof_comp_strength Z X Y (ιPr[Q; P; B] (x,y)))).
   rewrite !prof_comp_strength_inject.
-  rewrite profunctor_comp_lmap_inject, profunctor_comp_rmap_inject.
+  rewrite prof_comp_lmap_inject, prof_comp_rmap_inject.
   transitivity (ιPr[Q; P; W ⊗ B]
     (rmap[P; h ⊗ id[B]] (pstrength[SP; Z] x),pstrength[SQ; W] y)).
   - apply func_proper. split; [| reflexivity].
@@ -243,7 +243,7 @@ Proof.
     (prof_comp_strength 𝐈 X Y (ιPr[Q; P; B] (x,y))) ≈S
     lmap[Q ∘Pr P; λ[X]] (ιPr[Q; P; B] (x,y))).
   rewrite prof_comp_strength_inject.
-  rewrite profunctor_comp_lmap_inject, profunctor_comp_rmap_inject.
+  rewrite prof_comp_lmap_inject, prof_comp_rmap_inject.
   transitivity (ιPr[Q; P; 𝐈 ⊗ B]
     (pstrength[SP; 𝐈] x,lmap[Q; λ[B]] y)).
   - apply func_proper. split; [reflexivity |].
@@ -274,7 +274,7 @@ Proof.
     rmap[Q ∘Pr P; α[Z; W; Y]]
       (prof_comp_strength (Z ⊗ W) X Y (ιPr[Q; P; B] (x,y)))).
   rewrite !prof_comp_strength_inject.
-  rewrite profunctor_comp_lmap_inject, profunctor_comp_rmap_inject.
+  rewrite prof_comp_lmap_inject, prof_comp_rmap_inject.
   transitivity (ιPr[Q; P; Z ⊗ (W ⊗ B)]
     (rmap[P; α[Z; W; B]] (pstrength[SP; Z ⊗ W] x),
       pstrength[SQ; Z] (pstrength[SQ; W] y))).

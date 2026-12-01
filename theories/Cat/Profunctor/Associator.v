@@ -45,8 +45,8 @@ Context `{HO : !HasCoend SetCat
 
 (** 先插入第一对，再将其类与最后一个值配对。 *)
 
-Program Definition ProfunctorTripleLeftInjection
-  : ProfunctorTripleCowedge R Q P X W
+Program Definition ProfTripleLeftInjection
+  : ProfTripleCowedge R Q P X W
       (coend[ProfCompKernel R (Q ∘Pr P) X W])
   :=
   {|triple_cowedge_leg Y Z :=
@@ -69,7 +69,7 @@ Next Obligation.
       ιcoend[ProfCompKernel R (Q ∘Pr P) X W] h
       (ιPr[Q; P; Y] (x,y)) z).
   - apply func_proper. split; [| reflexivity].
-    exact (profunctor_comp_rmap_inject Q P h Y x y).
+    exact (prof_comp_rmap_inject Q P h Y x y).
 Defined.
 
 End LeftInsertion.
@@ -100,8 +100,8 @@ Context `{HO : !HasCoend SetCat
 
 (** 将第一个值与最后一对的类配对。 *)
 
-Program Definition ProfunctorTripleRightInjection
-  : ProfunctorTripleCowedge R Q P X W
+Program Definition ProfTripleRightInjection
+  : ProfTripleCowedge R Q P X W
       (coend[ProfCompKernel (R ∘Pr Q) P X W])
   :=
   {|triple_cowedge_leg Y Z :=
@@ -118,7 +118,7 @@ Next Obligation.
   transitivity (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
     (x,lmap[R ∘Pr Q; h] (ιPr[R; Q; Z] (y,z)))).
   - apply func_proper. split; [reflexivity |].
-    symmetry. exact (profunctor_comp_lmap_inject R Q h Z y z).
+    symmetry. exact (prof_comp_lmap_inject R Q h Z y z).
   - exact (prof_comp_cowedge_gluing (R ∘Pr Q) P
       ιcoend[ProfCompKernel (R ∘Pr Q) P X W] h
       x (ιPr[R; Q; Z] (y,z))).
@@ -159,94 +159,94 @@ Context `{HR : !HasCoend SetCat
 
 (** 下降右结合三元插入，得到重结合映射。 *)
 
-Definition profunctor_associator
+Definition prof_associator
   : coend[ProfCompKernel R (Q ∘Pr P) X W] →r
       coend[ProfCompKernel (R ∘Pr Q) P X W]
-  := profunctor_triple_left_desc R Q P (ProfunctorTripleRightInjection R Q P).
+  := prof_triple_left_desc R Q P (ProfTripleRightInjection R Q P).
 
 (** Reverse the same construction by descending the left insertion. *)
 
 (** 下降左插入，反向使用同一个构造。 *)
 
-Definition profunctor_associator_inv
+Definition prof_associator_inv
   : coend[ProfCompKernel (R ∘Pr Q) P X W] →r
       coend[ProfCompKernel R (Q ∘Pr P) X W]
-  := profunctor_triple_right_desc R Q P (ProfunctorTripleLeftInjection R Q P).
+  := prof_triple_right_desc R Q P (ProfTripleLeftInjection R Q P).
 
 (** Reassociation retains all three original values and their order. *)
 
 (** 重结合保留全部三个原值及其顺序。 *)
 
-Lemma profunctor_associator_β (Y : @Ob D) (Z : @Ob E)
+Lemma prof_associator_β (Y : @Ob D) (Z : @Ob E)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W))
-  : profunctor_associator
+  : prof_associator
       (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
         (ιPr[Q; P; Y] (x,y),z)) ≈S
       ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
         (x,ιPr[R; Q; Z] (y,z)).
 Proof.
-  exact (profunctor_triple_left_β R Q P
-    (ProfunctorTripleRightInjection R Q P) Y Z x y z).
+  exact (prof_triple_left_β R Q P
+    (ProfTripleRightInjection R Q P) Y Z x y z).
 Defined.
 
 (** Reverse reassociation has the opposite original-generator equation. *)
 
 (** 反向重结合满足方向相反的原生成元方程。 *)
 
-Lemma profunctor_associator_inv_β (Y : @Ob D) (Z : @Ob E)
+Lemma prof_associator_inv_β (Y : @Ob D) (Z : @Ob E)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W))
-  : profunctor_associator_inv
+  : prof_associator_inv
       (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
         (x,ιPr[R; Q; Z] (y,z))) ≈S
       ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
         (ιPr[Q; P; Y] (x,y),z).
 Proof.
-  exact (profunctor_triple_right_β R Q P
-    (ProfunctorTripleLeftInjection R Q P) Y Z x y z).
+  exact (prof_triple_right_β R Q P
+    (ProfTripleLeftInjection R Q P) Y Z x y z).
 Defined.
 
 (** The reverse is a left inverse on the whole left-associated coend. *)
 
 (** 反向映射在整个左结合 coend 上为左逆。 *)
 
-Lemma profunctor_associator_inv_l
-  : (profunctor_associator_inv ∘r profunctor_associator) ≈f id_resp.
+Lemma prof_associator_inv_l
+  : (prof_associator_inv ∘r prof_associator) ≈f id_resp.
 Proof.
-  apply (profunctor_triple_left_hom_ext R Q P). intros Y Z x y z.
-  transitivity (profunctor_associator_inv
+  apply (prof_triple_left_hom_ext R Q P). intros Y Z x y z.
+  transitivity (prof_associator_inv
     (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
       (x,ιPr[R; Q; Z] (y,z)))).
-  - exact (@func_proper _ _ profunctor_associator_inv _ _
-      (profunctor_associator_β Y Z x y z)).
-  - exact (profunctor_associator_inv_β Y Z x y z).
+  - exact (@func_proper _ _ prof_associator_inv _ _
+      (prof_associator_β Y Z x y z)).
+  - exact (prof_associator_inv_β Y Z x y z).
 Defined.
 
 (** The same double distinction proves the whole right-coend inverse law. *)
 
 (** 同一个双重区分律证明整个右 coend 上的互逆律。 *)
 
-Lemma profunctor_associator_inv_r
-  : (profunctor_associator ∘r profunctor_associator_inv) ≈f id_resp.
+Lemma prof_associator_inv_r
+  : (prof_associator ∘r prof_associator_inv) ≈f id_resp.
 Proof.
-  apply (profunctor_triple_right_hom_ext R Q P). intros Y Z x y z.
-  transitivity (profunctor_associator
+  apply (prof_triple_right_hom_ext R Q P). intros Y Z x y z.
+  transitivity (prof_associator
     (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
       (ιPr[Q; P; Y] (x,y),z))).
-  - exact (@func_proper _ _ profunctor_associator _ _
-      (profunctor_associator_inv_β Y Z x y z)).
-  - exact (profunctor_associator_β Y Z x y z).
+  - exact (@func_proper _ _ prof_associator _ _
+      (prof_associator_inv_β Y Z x y z)).
+  - exact (prof_associator_β Y Z x y z).
 Defined.
 
 (** These specified inverse equations package the fixed-endpoint isomorphism. *)
 
 (** 这些指定相等下的互逆方程打包固定端点同构。 *)
 
-Definition ProfunctorAssociatorIso
+Definition ProfAssociatorIso
   : coend[ProfCompKernel R (Q ∘Pr P) X W] ≅[SetCat]
       coend[ProfCompKernel (R ∘Pr Q) P X W].
 Proof.
-  exists profunctor_associator, profunctor_associator_inv.
-  split; [exact profunctor_associator_inv_l | exact profunctor_associator_inv_r].
+  exists prof_associator, prof_associator_inv.
+  split; [exact prof_associator_inv_l | exact prof_associator_inv_r].
 Defined.
 
 End FixedReassociation.
@@ -277,7 +277,7 @@ Context `{HR : !HasProfComp C D B (R ∘Pr Q) P}.
 
 (** 左结合边界作用于第一个与第三个因子。 *)
 
-Lemma profunctor_triple_left_boundary
+Lemma prof_triple_left_boundary
     {X X' : @Ob C} {W W' : @Ob B} (f : Hom X' X) (g : Hom W W')
     (Y : @Ob D) (Z : @Ob E)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W))
@@ -292,14 +292,14 @@ Proof.
   - exact (coend_map_β (ProfCompBoundaryN R (Q ∘Pr P) f g)
       Z (ιPr[Q; P; Y] (x,y),z)).
   - apply func_proper. split; [| reflexivity].
-    exact (profunctor_comp_lmap_inject Q P f Y x y).
+    exact (prof_comp_lmap_inject Q P f Y x y).
 Defined.
 
 (** The other parenthesization has the same two outer actions. *)
 
 (** 另一种括号方式具有相同的两个外端作用。 *)
 
-Lemma profunctor_triple_right_boundary
+Lemma prof_triple_right_boundary
     {X X' : @Ob C} {W W' : @Ob B} (f : Hom X' X) (g : Hom W W')
     (Y : @Ob D) (Z : @Ob E)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W))
@@ -314,7 +314,7 @@ Proof.
   - exact (coend_map_β (ProfCompBoundaryN (R ∘Pr Q) P f g)
       Y (x,ιPr[R; Q; Z] (y,z))).
   - apply func_proper. split; [reflexivity |].
-    exact (profunctor_comp_rmap_inject R Q g Z y z).
+    exact (prof_comp_rmap_inject R Q g Z y z).
 Defined.
 
 (** Double-generator distinction makes reassociation natural in both outer
@@ -322,47 +322,47 @@ Defined.
 
 (** 双重生成元区分律使重结合关于两个外部对象自然，并保留原中介作为分量。 *)
 
-Program Definition ProfunctorAssociatorN
+Program Definition ProfAssociatorN
   : R ∘Pr (Q ∘Pr P) ⇒ (R ∘Pr Q) ∘Pr P
   :=
-  {|nt '(X,W) := @profunctor_associator C D E B R Q P HPQ HQR X W
+  {|nt '(X,W) := @prof_associator C D E B R Q P HPQ HQR X W
       (@hasProfCompCoend C E B R (Q ∘Pr P) HL X W)
       (@hasProfCompCoend C D B (R ∘Pr Q) P HR X W)
   |}.
 Next Obligation.
   destruct X as [X W], Y as [X' W'], f as [f g].
-  change ((@profunctor_associator C D E B R Q P HPQ HQR X' W'
+  change ((@prof_associator C D E B R Q P HPQ HQR X' W'
     (@hasProfCompCoend C E B R (Q ∘Pr P) HL X' W')
     (@hasProfCompCoend C D B (R ∘Pr Q) P HR X' W') ∘r
     dimap[R ∘Pr (Q ∘Pr P); f; g]) ≈f
     (dimap[(R ∘Pr Q) ∘Pr P; f; g] ∘r
-      @profunctor_associator C D E B R Q P HPQ HQR X W
+      @prof_associator C D E B R Q P HPQ HQR X W
         (@hasProfCompCoend C E B R (Q ∘Pr P) HL X W)
         (@hasProfCompCoend C D B (R ∘Pr Q) P HR X W))).
-  apply (@profunctor_triple_left_hom_ext C D E B R Q P HPQ X W
+  apply (@prof_triple_left_hom_ext C D E B R Q P HPQ X W
     (@hasProfCompCoend C E B R (Q ∘Pr P) HL X W)
     (((R ∘Pr Q) ∘Pr P) (X',W'))).
   intros Y Z x y z.
-  transitivity (@profunctor_associator C D E B R Q P HPQ HQR X' W'
+  transitivity (@prof_associator C D E B R Q P HPQ HQR X' W'
     (@hasProfCompCoend C E B R (Q ∘Pr P) HL X' W')
     (@hasProfCompCoend C D B (R ∘Pr Q) P HR X' W')
     (ιcoend[ProfCompKernel R (Q ∘Pr P) X' W'] Z
       (ιPr[Q; P; Y] (lmap[P; f] x,y),rmap[R; g] z))).
   - exact (@func_proper _ _
-      (@profunctor_associator C D E B R Q P HPQ HQR X' W'
+      (@prof_associator C D E B R Q P HPQ HQR X' W'
         (@hasProfCompCoend C E B R (Q ∘Pr P) HL X' W')
         (@hasProfCompCoend C D B (R ∘Pr Q) P HR X' W')) _ _
-      (profunctor_triple_left_boundary f g Y Z x y z)).
+      (prof_triple_left_boundary f g Y Z x y z)).
   - transitivity (ιcoend[ProfCompKernel (R ∘Pr Q) P X' W'] Y
       (lmap[P; f] x,ιPr[R; Q; Z] (y,rmap[R; g] z))).
-    + exact (profunctor_associator_β R Q P Y Z
+    + exact (prof_associator_β R Q P Y Z
         (lmap[P; f] x) y (rmap[R; g] z)).
     + transitivity (dimap[(R ∘Pr Q) ∘Pr P; f; g]
         (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
           (x,ιPr[R; Q; Z] (y,z)))).
-      * symmetry. exact (profunctor_triple_right_boundary f g Y Z x y z).
+      * symmetry. exact (prof_triple_right_boundary f g Y Z x y z).
       * exact (@func_proper _ _ (dimap[(R ∘Pr Q) ∘Pr P; f; g]) _ _
-          (symmetry (profunctor_associator_β R Q P Y Z x y z))).
+          (symmetry (prof_associator_β R Q P Y Z x y z))).
 Defined.
 
 (** The two whole-coend inverse equations give the natural isomorphism;
@@ -370,15 +370,15 @@ Defined.
 
 (** 两个整个 coend 上的互逆方程给出自然同构；此打包不包含三角形和五边形相干性。 *)
 
-Definition ProfunctorAssociator
+Definition ProfAssociator
   : R ∘Pr (Q ∘Pr P) ≅N (R ∘Pr Q) ∘Pr P.
 Proof.
-  exists ProfunctorAssociatorN. intros [X W].
-  exists (@profunctor_associator_inv C D E B R Q P HPQ HQR X W
+  exists ProfAssociatorN. intros [X W].
+  exists (@prof_associator_inv C D E B R Q P HPQ HQR X W
     (@hasProfCompCoend C E B R (Q ∘Pr P) HL X W)
     (@hasProfCompCoend C D B (R ∘Pr Q) P HR X W)).
-  split; [exact (profunctor_associator_inv_l R Q P)
-    | exact (profunctor_associator_inv_r R Q P)].
+  split; [exact (prof_associator_inv_l R Q P)
+    | exact (prof_associator_inv_r R Q P)].
 Defined.
 
 (** The inverse natural transformation is computed by the general inverse
@@ -386,9 +386,9 @@ Defined.
 
 (** 逆自然变换由一般逆构造从同一组选定逐点逆计算得到。 *)
 
-Definition ProfunctorAssociatorInvN
+Definition ProfAssociatorInvN
   : (R ∘Pr Q) ∘Pr P ⇒ R ∘Pr (Q ∘Pr P)
-  := let i := ProfunctorAssociator in i.1 ^-1N i.2.
+  := let i := ProfAssociator in i.1 ^-1N i.2.
 
 End TripleBoundaries.
 
@@ -425,8 +425,8 @@ Let αL := @ProfCompMapN C E B R R' (Q ∘Pr P) (Q' ∘Pr P')
     HL HL' γ αPQ.
 Let αR := @ProfCompMapN C D B (R ∘Pr Q) (R' ∘Pr Q') P P'
     HR HR' αQR α.
-Let i := @ProfunctorAssociator C D E B R Q P HPQ HQR HL HR.
-Let j := @ProfunctorAssociator C D E B R' Q' P' HPQ' HQR' HL' HR'.
+Let i := @ProfAssociator C D E B R Q P HPQ HQR HL HR.
+Let j := @ProfAssociator C D E B R' Q' P' HPQ' HQR' HL' HR'.
 Let a := i.1.
 Let a' := j.1.
 
@@ -434,7 +434,7 @@ Let a' := j.1.
 
 (** 嵌套左映射将一个变换分别作用于每个生成值。 *)
 
-Lemma profunctor_triple_left_input (X : @Ob C) (W : @Ob B)
+Lemma prof_triple_left_input (X : @Ob C) (W : @Ob B)
     (Y : @Ob D) (Z : @Ob E)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W))
   : αL (X,W)
@@ -455,7 +455,7 @@ Defined.
 
 (** 右结合映射具有相同的三个值变换。 *)
 
-Lemma profunctor_triple_right_input (X : @Ob C) (W : @Ob B)
+Lemma prof_triple_right_input (X : @Ob C) (W : @Ob B)
     (Y : @Ob D) (Z : @Ob E)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W))
   : αR (X,W)
@@ -476,12 +476,12 @@ Defined.
 
 (** 重结合与三个输入变换均相容。 *)
 
-Lemma profunctor_associator_natural
+Lemma prof_associator_natural
   : (a' ∘Nv αL) ≈N (αR ∘Nv a).
 Proof.
   intros [X W].
   change ((a' (X,W) ∘r αL (X,W)) ≈f (αR (X,W) ∘r a (X,W))).
-  apply (@profunctor_triple_left_hom_ext C D E B R Q P HPQ X W
+  apply (@prof_triple_left_hom_ext C D E B R Q P HPQ X W
     (@hasProfCompCoend C E B R (Q ∘Pr P) HL X W)
     (((R' ∘Pr Q') ∘Pr P') (X,W))).
   intros Y Z x y z.
@@ -489,17 +489,17 @@ Proof.
     (ιcoend[ProfCompKernel R' (Q' ∘Pr P') X W] Z
       (ιPr[Q'; P'; Y] (α (X,Y) x,β (Y,Z) y),γ (Z,W) z))).
   - exact (@func_proper _ _ (a' (X,W)) _ _
-      (profunctor_triple_left_input X W Y Z x y z)).
+      (prof_triple_left_input X W Y Z x y z)).
   - transitivity (ιcoend[ProfCompKernel (R' ∘Pr Q') P' X W] Y
       (α (X,Y) x,ιPr[R'; Q'; Z] (β (Y,Z) y,γ (Z,W) z))).
-    + exact (profunctor_associator_β R' Q' P' Y Z
+    + exact (prof_associator_β R' Q' P' Y Z
         (α (X,Y) x) (β (Y,Z) y) (γ (Z,W) z)).
     + transitivity (αR (X,W)
         (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
           (x,ιPr[R; Q; Z] (y,z)))).
-      * symmetry. exact (profunctor_triple_right_input X W Y Z x y z).
+      * symmetry. exact (prof_triple_right_input X W Y Z x y z).
       * exact (@func_proper _ _ (αR (X,W)) _ _
-          (symmetry (profunctor_associator_β R Q P Y Z x y z))).
+          (symmetry (prof_associator_β R Q P Y Z x y z))).
 Defined.
 
 (** Invert only the vertical associators in this square. Neither the input
@@ -507,12 +507,12 @@ Defined.
 
 (** 只反转此方块的竖直结合子；输入变换及其诱导的复合映射均不需要逆。 *)
 
-Lemma profunctor_associator_inv_natural
+Lemma prof_associator_inv_natural
   : ((j.1 ^-1N j.2) ∘Nv αR) ≈N (αL ∘Nv (i.1 ^-1N i.2)).
 Proof.
   exact (@iso_square_inv (FctCat ((C^op) ×C B) SetCat) _ _ _ _
     (a; nat_iso_is_iso a i.2) (a'; nat_iso_is_iso a' j.2)
-    αL αR profunctor_associator_natural).
+    αL αR prof_associator_natural).
 Defined.
 
 End InputNaturality.

@@ -37,7 +37,9 @@ Infix "→Fam" := FamMap (at level 99) : cat_scope.
 Definition FamMapEq {X : SetC} {A B : FamS X} (f g : A →Fam B)
   := ∀ x, f x ≈f g x.
 
-Infix "≈Fam" := FamMapEq (at level 50) : cat_scope.
+Infix "≈Fam" := FamMapEq
+  (at level 70, no associativity)
+  : cat_scope.
 
 (** [FamMapEq] is an equivalence relation. *)
 

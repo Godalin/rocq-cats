@@ -85,7 +85,7 @@ Notation "f '⇒₂' g" := (Cell2 f g)
   (at level 50, no associativity)
   : bicat_scope.
 Infix "≈₂" := Cell2Eq
-  (at level 50, no associativity)
+  (at level 70, no associativity)
   : bicat_scope.
 Infix "∘₁" := comp1
   (at level 40, left associativity)

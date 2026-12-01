@@ -139,6 +139,31 @@ conditions. Keep `Unset Transparent Obligations` experiments local and
 verify which automatically solved obligations still need reduction.
 See [issue #47](https://github.com/Godalin/rocq-cats/issues/47).
 
+## Notation precedence
+
+Use the grammar of the corresponding Rocq operation. A smaller level binds
+more tightly. The reference declarations are in `Corelib.Init.Notations`
+(arithmetic and relations) and `Corelib.Program.Basics` (function composition).
+
+| Family | Examples in Cats | Level | Associativity |
+| --- | --- | ---: | --- |
+| Closed bracket forms | `id[X]`, `≈[X,Y]`, `lmap[P; f]` | 0 | Closed |
+| Projection-like suffixes | `C^op` | 1 | Postfix |
+| Ordinary composition and multiplication | `∘`, `∘r`, `∘Pr`, `⋅` | 40 | Left, as for Rocq’s `∘` and `*` |
+| Addition | `+S` | 50 | Left, as for `+` |
+| Equality, inequivalence and order | `≈`, `≉`, `≈S`, `≈f`, `≈N`, `≈₂`, `⊆R`, `≲Sub` | 70 | None, as for `=`, `<>` and `<=` |
+| Isomorphism between two objects or functors | `≅`, `≅[C]`, `≅N` | 70 | None |
+
+A specialized infix equality uses level 70 in every scope. Give its
+printing variants the same precedence. For example, `f ∘r g ≈f h ∘r k`
+compares two composites, and `f ∘r g ∘r h` groups as `(f ∘r g) ∘r h`.
+A chain of comparisons requires its own mathematical interpretation and
+grammar. For higher-dimensional composition, preserve the relative binding
+of horizontal and vertical operations and keep both tighter than equality.
+
+When introducing a family or changing its grammar, update this table and
+check an unparenthesized expression in an importing module.
+
 ## Notation and records
 
 Use brackets when a public term notation takes a selected object, boundary
