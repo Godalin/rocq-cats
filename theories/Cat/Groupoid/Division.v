@@ -12,11 +12,14 @@ From Cats Require Export
     选定右除法求解 [g ∘ f ≈ h]，在 Type 中保留解，不预先要求唯一解或选择原理。
     左除法为反范畴上的同一结构。 *)
 
-(** Right division selects a missing later arrow. *)
+(** Right division selects a missing later arrow on the supplied category.
+    Its solution and equation remain Type-valued computational data; no
+    uniqueness or separate respectfulness hypothesis is required. *)
 
-(** 右除法选取缺失的后续箭头。 *)
+(** 右除法在给定范畴上选取缺失的后续箭头。解及其方程仍为 Type 值计算数据，
+    不要求唯一性或单独的保相等假设。 *)
 
-Class HasDivR (C : Cat)
+Minks.Mixin HasDivR (C : Cat)
   :=
   { div_r {X Y Z : @Ob C} (f : Hom X Y) (h : Hom X Z)
     : ∃ g : Hom Y Z, g ∘ f ≈ h

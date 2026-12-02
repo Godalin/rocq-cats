@@ -28,7 +28,7 @@ Program Definition MonoidCat_IsGpd (G : Group)
 
 Definition GroupGpd (G : Group)
   : Gpd
-  := GpdOfCat B(G) (MonoidCat_IsGpd G).
+  := MakeGpd B(G) (MonoidCat_IsGpd G).
 
 (** Endomorphisms at any specified object of a groupoid form a group.
     This construction requires no equality of object representatives. *)

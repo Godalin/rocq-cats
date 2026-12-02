@@ -2002,3 +2002,26 @@ recovers it. The original five `horn2_*` fields belong to the component,
 with the generated component projection providing their package view.
 Reconstruction and actual filling retain their original three missing-face
 cases and selected witnesses. No old constructor alias is retained.
+
+## Groupoid Minks package
+
+The Minks migration of [Groupoid.Core](../../theories/Cat/Groupoid/Core.v)
+uses a native `Cat` parent and one fixed-category `IsGpd` component.
+`GpdToCat` and `isGpd` retain their existing mathematical roles and recover
+the supplied category and inverse witnesses by conversion. The generated
+constructor takes precisely those two inputs; no forwarding alias remains.
+This supersedes the constructor spelling in the earlier groupoid-parent
+review above.
+
+| Previous name | Current name | Owner |
+| --- | --- | --- |
+| `GpdOfCat` | `MakeGpd` | [Cat/Groupoid/Core.v](../../theories/Cat/Groupoid/Core.v) |
+
+`IsGpd` and `HasDivR` are now registered Minks components on a supplied
+category. Their operations remain `gpd_iso` and `div_r`; inversion and its
+derived respectfulness are still defined once by the original theory.
+`HasDivL C` remains `HasDivR (C^op)` by definition. Neither the component
+registrations nor the complete package select a global model or identify
+distinct choices of inverse arrows, division solutions or Type-valued law
+witnesses. The existing thin, single-object, opposite, product, functor and
+horn/Kan clients use these same supplied choices.
