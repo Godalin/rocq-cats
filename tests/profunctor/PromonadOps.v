@@ -44,7 +44,7 @@ End Rewriting.
     promonad ignores value-arrow data but retains this actual effect monoid. *)
 
 Module Effects.
-Definition C := SetCat@{Set Set _ _ _ _ _}.
+Definition C := SetCat@{Set Set _ _}.
 Definition MC : HasMonoidal C := SetCartMonoidal.
 Definition M := EndMonoid (C^op) BoolS.
 Definition O := ConstPromonadOps C M.

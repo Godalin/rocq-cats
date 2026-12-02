@@ -37,7 +37,7 @@ Local Open Scope ob_scope.
 
 Section PureUnitLaws.
 Universes u p.
-Context {C : Cat} (P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})).
+Context {C : Cat} (P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
 Context (pure : ∀ {X Y : C}, Hom X Y → P (X,Y)).
 Context (seq : ∀ {X Y Z : C}, (P (X,Y) * P (Y,Z))%type → P (X,Z)).
 Arguments pure {_ _} _.
@@ -87,7 +87,7 @@ End PureUnitLaws.
     由单位律导出。 *)
 
 Minks.Mixin IsPromonadOps@{u p +} {C : Cat}
-    (P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _}))
+    (P : Fct ((C^op) ×C C) (SetCat@{u p _ _}))
     (pure : ∀ {X Y : C}, Hom X Y → P (X,Y))
     (seq : ∀ {X Y Z : C}, (P (X,Y) ×S P (Y,Z)) →r P (X,Z))
   :=
@@ -123,7 +123,7 @@ Arguments promonad_assoc {_ _ _ _} _ {_ _ _ _} _ _ _.
 (** 给定 profunctor 上的选定运算及其相同定律。 *)
 
 Minks.Mixin HasPromonadOps@{u p +} {C : Cat}
-    (P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _}))
+    (P : Fct ((C^op) ×C C) (SetCat@{u p _ _}))
   :=
   (** Pure lifting is initially an ordinary function on each Hom. *)
 
@@ -173,7 +173,7 @@ Local Open Scope promonad_scope.
 (** 完整运算呈现具有唯一原生函子视图及一个选定运算组件，Minks 保持其选择一致。 *)
 
 Minks.Struct PromonadOps@{u p +} (C : Cat)
-  extends Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})
+  extends Fct ((C^op) ×C C) (SetCat@{u p _ _})
   with  hasPromonadOps as hasPromonadOps : HasPromonadOps [C, carrier].
 
 Arguments MakePromonadOps {_} _ _.
@@ -194,7 +194,7 @@ Arguments hasPromonadOps {_} _.
 
 Section Derived.
 Universes u p.
-Context {C : Cat} (P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})).
+Context {C : Cat} (P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
 Context (H : HasPromonadOps P).
 #[local] Existing Instance H.
 

@@ -23,7 +23,7 @@ Local Open Scope ob_scope.
     不比较定律记录，也不将基范畴 Hom 层级限制于值宇宙。 *)
 
 Minks.Mixin IsPromonadStrength@{u p +} {C : Cat} (MC : HasMonoidal C)
-    {P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})}
+    {P : Fct ((C^op) ×C C) (SetCat@{u p _ _})}
     (H : HasPromonadOps P) (SP : HasProfStrength MC P)
   :=
   (** Context extension of a pure arrow is pure left tensoring. *)

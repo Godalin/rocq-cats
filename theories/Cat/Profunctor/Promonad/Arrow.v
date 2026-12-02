@@ -38,7 +38,7 @@ Local Open Scope ob_scope.
 Section Reconstruction.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})).
+Context (P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
 Context (H : HasPromonadOps P) (SP : HasProfStrength MC P).
 Context (HS : IsPromonadStrength MC H SP).
 
