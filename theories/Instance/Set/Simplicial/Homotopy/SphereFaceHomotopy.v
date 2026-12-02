@@ -71,7 +71,7 @@ V \arrow[r,dashed,"{d_1}"] & h:(b_2,b_2,x,y)
 
 Section LowFaceWitnesses.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 (** A witness whose two possibly nonconstant faces are the first two. *)
 
@@ -287,7 +287,7 @@ End LowFaceWitnesses.
 
 Section ChosenLowHomotopy.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context `{HX1 : !HasHornFillers X 4 fin_first⁺}.
 
 (** Select the comparison filler, without equating it with the input. *)

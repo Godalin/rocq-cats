@@ -48,7 +48,7 @@ Context {K : Cat@{o u p _ _}} (AA : ArrowApply K).
 (** 为回收 Monad 赋予规范强度，底层恰好保留 [ArrowMonad]。 *)
 
 Definition ArrowStrongM
-  : StrongMonad (SetCat@{u p _ _ _ _ _}) SetCartMonoidal
+  : StrongMonad (SetCat@{u p _ _}) SetCartMonoidal
   := SetStrongM (ArrowMonad AA).
 
 (** Rebuild the Arrow using the existing strong-Monad construction. *)
@@ -56,7 +56,7 @@ Definition ArrowStrongM
 (** 使用已有强 Monad 构造重建 Arrow。 *)
 
 Definition ArrowKleisli
-  : Arrow (SetCat@{u p _ _ _ _ _}) (KleisliCat (ArrowMonad AA))
+  : Arrow (SetCat@{u p _ _}) (KleisliCat (ArrowMonad AA))
       SetCartMonoidal
   := KleisliArrow ArrowStrongM.
 

@@ -76,7 +76,7 @@ y \arrow[rrrr,dashed,"{\mathrm{time}\ 0\to1}"'] &&&& x
 
 Section ElementaryPrism.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context {x y : TwoSphereS X b} (H : TwoSphereHomotopy X b x y).
 
 (** The third piece is the original tetrahedron, unchanged. *)
@@ -217,7 +217,7 @@ End ElementaryPrism.
 
 Section ElementaryPrismEquality.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context {x y x' y' : TwoSphereS X b}.
 Context (H : TwoSphereHomotopy X b x y) (H' : TwoSphereHomotopy X b x' y').
 

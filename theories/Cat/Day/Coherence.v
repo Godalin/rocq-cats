@@ -20,7 +20,7 @@ From Cats Require Export
 (** 先用抽象分量映射求值竖直复合，再代入可能较大的 coend 代表。 *)
 
 Local Lemma day_nat_comp_at@{u p +} {C : Cat}
-    {F G H : Fct C (SetCat@{u p _ _ _ _ _})}
+    {F G H : Fct C (SetCat@{u p _ _})}
     (α : G ⇒ H) (β : F ⇒ G) (Z : @Ob C) (v : F Z)
   : (α ∘Nv β) Z v ≈S α Z (β Z v).
 Proof. reflexivity. Defined.
@@ -136,7 +136,7 @@ End UnitInsertion.
 Section InputWeights.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C)
-    (F G : Fct C (SetCat@{u p _ _ _ _ _}))
+    (F G : Fct C (SetCat@{u p _ _}))
     `{HD : !HasDay C T F G}.
 
 (** Move the first input action into its tensor coordinate. *)
@@ -199,7 +199,7 @@ Context (Ht : ∀ X Y : @Ob C,
     fmap T (X := (X,T (I,Y))) (Y := (X,Y)) (id,L.1 Y) ∘
       A.1 ((X,I),Y) ≈
     fmap T (X := (T (X,I),Y)) (Y := (X,Y)) (R.1 X,id)).
-Context (F G : Fct C (SetCat@{u p _ _ _ _ _}))
+Context (F G : Fct C (SetCat@{u p _ _}))
     `{HFU : !HasDay C T F (DayUnitF I)}
     `{HUG : !HasDay C T (DayUnitF I) G}
     `{HL : !HasDay C T (DayF T F (DayUnitF I)) G}
@@ -331,7 +331,7 @@ End Triangle.
 Section WeightedGenerators.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C)
-    (F G : Fct C (SetCat@{u p _ _ _ _ _}))
+    (F G : Fct C (SetCat@{u p _ _}))
     `{HD : !HasDay C T F G}.
 
 (** An output action turns the identity generator into its weighted version. *)
@@ -364,11 +364,11 @@ End WeightedGenerators.
 Section FourInputs.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C)
-    (F G H K : Fct C (SetCat@{u p _ _ _ _ _}))
+    (F G H K : Fct C (SetCat@{u p _ _}))
     `{HFG : !HasDay C T F G}
     `{HFGH : !HasDay C T (DayF T F G) H}
     `{HFGHK : !HasDay C T (DayF T (DayF T F G) H) K}.
-Context {E : Fct C (SetCat@{u p _ _ _ _ _})}.
+Context {E : Fct C (SetCat@{u p _ _})}.
 
 (** Testing identity quadruples suffices for natural equality. *)
 
@@ -511,7 +511,7 @@ Section AssociatorWeights.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C)
     (A : Tensor3LF T ≅N Tensor3RF T)
-    (F G H : Fct C (SetCat@{u p _ _ _ _ _}))
+    (F G H : Fct C (SetCat@{u p _ _}))
     `{HFG : !HasDay C T F G} `{HGH : !HasDay C T G H}
     `{HL : !HasDay C T (DayF T F G) H}
     `{HR : !HasDay C T F (DayF T G H)}.
@@ -563,7 +563,7 @@ Section OuterWeight.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C)
     (A : Tensor3LF T ≅N Tensor3RF T)
-    (F G H : Fct C (SetCat@{u p _ _ _ _ _}))
+    (F G H : Fct C (SetCat@{u p _ _}))
     `{HFG : !HasDay C T F G} `{HGH : !HasDay C T G H}
     `{HL : !HasDay C T (DayF T F G) H}
     `{HR : !HasDay C T F (DayF T G H)}.
@@ -613,7 +613,7 @@ Context (Hp : ∀ a b c d : @Ob C,
       (A.1 ((a,T (b,c)),d) ∘
         fmap T (X := (T (T (a,b),c),d)) (Y := (T (a,T (b,c)),d))
           (A.1 ((a,b),c),id))).
-Context (F G H K : Fct C (SetCat@{u p _ _ _ _ _}))
+Context (F G H K : Fct C (SetCat@{u p _ _}))
     `{HFG : !HasDay C T F G} `{HGH : !HasDay C T G H}
     `{HHK : !HasDay C T H K}
     `{HFGH : !HasDay C T (DayF T F G) H}

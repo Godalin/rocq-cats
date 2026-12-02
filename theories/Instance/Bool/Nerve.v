@@ -22,7 +22,7 @@ Local Open Scope nat_scope.
 (** 异或幺半群在最小值宇宙中给出箭头链 nerve，保留原来的指定相等。 *)
 
 Definition BoolNerve
-  : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{Set Set _ _}
   := Nₘ(BoolS_Monoid).
 
 (** The identity one-simplex. *)
@@ -71,7 +71,7 @@ Proof. intros [[] | []]. reflexivity. Defined.
 (** 一般图式比较实例化到布尔群胚。 *)
 
 Definition BoolNerveComparison
-  : (LiftF ∘F BoolNerve : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}) ⇒
+  : (LiftF ∘F BoolNerve : Fct (Δ^op) SetCat@{Set Set _ _}) ⇒
       N≅(BoolGpd)
   := MonoidDiagramN.
 
@@ -97,7 +97,7 @@ Defined.
 (** 一般顶点 nerve 在单元素对象集合上使用恒等运输，同样保留布尔环路的区别。 *)
 
 Definition BoolVtxNerve
-  : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{Set Set _ _}
   := Nᵥ(MonoidObjF BoolS_Monoid).
 
 (** The vertex nerve of the xor group has chosen fillers in every
@@ -126,7 +126,7 @@ Definition BoolVtxNerve_IsCoskeletal
 (** 元组解释给出进入一般构造的映射。 *)
 
 Definition BoolVtxComparison
-  : (LiftF ∘F BoolNerve : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}) ⇒
+  : (LiftF ∘F BoolNerve : Fct (Δ^op) SetCat@{Set Set _ _}) ⇒
       BoolVtxNerve
   := MonoidVtxN.
 
@@ -236,7 +236,7 @@ Proof. intros [e H]. discriminate (e false). Defined.
 
 Example constant_nerve_maps_distinct
   : ¬ ((VtxNerveN (ConstantVtxF false) :
-      (Nᵥ(BooleanLabels) : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}) ⇒ _)
+      (Nᵥ(BooleanLabels) : Fct (Δ^op) SetCat@{Set Set _ _}) ⇒ _)
         ≈N VtxNerveN (ConstantVtxF true)).
 Proof.
   intros H.
@@ -260,7 +260,7 @@ Defined.
 
 Example every_boolean_nerve_map_reconstructs
     (α : (Nᵥ(BooleanLabels) :
-      Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}) ⇒ Nᵥ(BooleanLabels))
+      Fct (Δ^op) SetCat@{Set Set _ _}) ⇒ Nᵥ(BooleanLabels))
   : VtxNerveN (VtxNerveInvF α) ≈N α.
 Proof. exact (vertex_nerve_β α). Defined.
 
@@ -271,7 +271,7 @@ Proof. exact (vertex_nerve_β α). Defined.
 
 Example boolean_vertex_fct_round_trip (F : BooleanLabels →ᵥ BooleanLabels)
   : VtxFctEq (VtxNerveInvF (VtxNerveN F :
-      (Nᵥ(BooleanLabels) : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}) ⇒ _)) F.
+      (Nᵥ(BooleanLabels) : Fct (Δ^op) SetCat@{Set Set _ _}) ⇒ _)) F.
 Proof. exact (vertex_nerve_η F). Defined.
 
 (** [vertex_nerve_hom_iso] bundles both respectful maps and round trips as

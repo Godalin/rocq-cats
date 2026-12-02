@@ -72,7 +72,7 @@ N_{\mathrm v}([n]) \arrow[r,"{c_n}"'] & \Delta[n]
 
 Program Definition OrdinalVtxNerveN@{u p +} (n : nat)
   : (Nᵥ(OrdinalObjF n) :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Δ[n]
+      Fct (Δ^op) SetCat@{u p _ _}) ⇒ Δ[n]
   :=
   {|nt m := (vertex_ordinal_diagram_resp m n)^↑S
   |}.
@@ -87,7 +87,7 @@ Defined.
 (** 重新将有限位置作为标签。 *)
 
 Program Definition StandardVtxNerveN@{u p +} (n : nat)
-  : (Δ[n] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒
+  : (Δ[n] : Fct (Δ^op) SetCat@{u p _ _}) ⇒
       Nᵥ(OrdinalObjF n)
   :=
   {|nt m := (vertex_ordinal_diagram_inv_resp m n)^↑S
@@ -106,7 +106,7 @@ Defined.
 
 Definition ordinal_vertex_nerve_iso@{u p +} (n : nat)
   : (Nᵥ(OrdinalObjF n) :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ≅N Δ[n].
+      Fct (Δ^op) SetCat@{u p _ _}) ≅N Δ[n].
 Proof.
   exists (OrdinalVtxNerveN n). intros m.
   exists (StandardVtxNerveN n m). split; intros [P];
@@ -126,7 +126,7 @@ Lemma ordinal_vertex_nerve_natural@{u p +} {m n : nat}
     (θ : (@Hom Δ) m n)
   : (OrdinalVtxNerveN n ∘Nv VtxNerveN (OrdinalVtxMapF θ) :
       (Nᵥ(OrdinalObjF m) :
-        Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Δ[n]) ≈N
+        Fct (Δ^op) SetCat@{u p _ _}) ⇒ Δ[n]) ≈N
       (fmap StandardSimplexF θ ∘Nv OrdinalVtxNerveN m).
 Proof.
   intros k [P]. refine {|lower := _
@@ -143,7 +143,7 @@ Lemma ordinal_vertex_interval_endpoint@{u p +} (b : bool)
   : (OrdinalVtxNerveN 1 ∘Nv
       VtxNerveN (OrdinalVtxPointF 1 (simplex_interval_position b)) :
         (Nᵥ(VtxTerminalObjF@{Set Set Set Set Set Set Set Set}) :
-          Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Δ[1]) ≈N
+          Fct (Δ^op) SetCat@{u p _ _}) ⇒ Δ[1]) ≈N
       (SimplicialIntervalPointN b ∘Nv VtxNerveTerminalN).
 Proof.
   intros n [P]. refine {|lower := _

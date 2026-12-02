@@ -60,7 +60,7 @@ Universes u p.
 Context {M : Monoid}.
 
 Let Z
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Z²(M).
 
 (** Regard a freely labelled triangle as a based sphere. *)
@@ -287,7 +287,7 @@ Proof. apply two_sphere_class_eq. apply two_cocycle_triangle_η. Defined.
 
 Definition cocycle_two_sphere_class_iso@{v q +}
   : LiftS@{_ _ v q} (TwoSphereClassS Z (two_cocycle_simplex_unit 0))
-      ≅[SetCat@{v q _ _ _ _ _}] LiftS@{_ _ v q} M.
+      ≅[SetCat@{v q _ _}] LiftS@{_ _ v q} M.
 Proof.
   exists (cocycle_two_sphere_class_value_resp^↑S),
     (cocycle_two_sphere_class_resp^↑S). split.

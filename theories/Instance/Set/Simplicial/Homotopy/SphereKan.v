@@ -69,7 +69,7 @@ x & w \arrow[l,"{d_3}"'] \arrow[r,"{d_1}"]
 
 Section SphereKanFaces.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 (** Supply the three nonconstant roles; the zeroth face is always constant. *)
 
@@ -167,7 +167,7 @@ End SphereKanFaces.
 
 Section ChosenSphereKanOperations.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 (** Select a composite together with its actual witnessing tetrahedron. *)
 

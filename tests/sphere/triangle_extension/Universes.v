@@ -14,7 +14,7 @@ Local Open Scope ordinal_scope.
 Section lowerSizes.
 Universes l u p.
 Constraint l < u, u < p.
-Context (A B X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}).
+Context (A B X : Fct (Δ^op) SetCat@{u l _ _}).
 Context (i : B ⇒ A) (c : B ⇒ X).
 Context (T : SimplicialParameterF A 2 ⇒ X).
 
@@ -79,7 +79,7 @@ End lowerSizes.
 Section higherSizes.
 Universes l u p.
 Constraint l < u, u < p.
-Context (A B X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+Context (A B X : Fct (Δ^op) SetCat@{u p _ _}).
 Context (i : B ⇒ A) (c : B ⇒ X).
 Context (T : SimplicialParameterF A 2 ⇒ X).
 

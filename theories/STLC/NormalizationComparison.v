@@ -107,7 +107,7 @@ Universes b r e p l.
 Context {B : Type@{b}} (A : Ty B).
 Context (I : (NfEmbedN A) ⦂
     (NfPsh A : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{b e _ _ _ _ _}) ≅N TmRenamingPsh A).
+      SetCat@{b e _ _}) ≅N TmRenamingPsh A).
 
 (** The inverse retains the chosen long-normalization algorithm. *)
 
@@ -244,7 +244,7 @@ Proof. intros h. discriminate h. Defined.
 Definition unit_short_long_equal
     (Q : (TmRenamingPsh (ty_unit (B := B)) : Fct
       ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{b e _ _ _ _ _}) ⇒ NfPsh ⊤)
+        SetCat@{b e _ _}) ⇒ NfPsh ⊤)
   : Q (∅ ▻ ⊤) UnitVariableShort.1 = Q (∅ ▻ ⊤) UnitConstantShort.1.
 Proof.
   exact (@func_proper _ _ (Q (∅ ▻ ⊤)) _ _ (tm_eq_unit_η _)).
@@ -258,7 +258,7 @@ Defined.
 Definition unit_short_long_not_injective
     (Q : (TmRenamingPsh (ty_unit (B := B)) : Fct
       ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{b e _ _ _ _ _}) ⇒ NfPsh ⊤)
+        SetCat@{b e _ _}) ⇒ NfPsh ⊤)
     (injective : ∀ s t : ShortForm (∅ ▻ ⊤) (ty_unit (B := B)),
       Q (∅ ▻ ⊤) s.1 = Q (∅ ▻ ⊤) t.1 → s.1 = t.1)
   : Empty_set

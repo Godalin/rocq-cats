@@ -17,14 +17,14 @@ Local Open Scope ordinal_scope.
 Section lowerSizes.
 Universes l u p.
 Constraint l < u, u < p.
-Context {X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u l _ _}}.
 
 (** The source is the actual product cylinder, not a generated sieve. *)
 
 Definition lower_cover (m : nat)
   : is_presheaf_cover
       (Q := SimplicialCylinderF
-        (Δ[m] : Fct (Δ^op) SetCat@{u l _ _ _ _ _}))
+        (Δ[m] : Fct (Δ^op) SetCat@{u l _ _}))
       (simplex_prism_generator m)
   := simplex_prism_cover m.
 
@@ -43,7 +43,7 @@ Definition lower_compatible (m : nat) (a : Ordinal m → X (S m))
 Definition lower_map (m : nat) (a : Ordinal m → X (S m))
     (H : presheaf_values_compatible (simplex_prism_generator m) a)
   : SimplicialCylinderF
-      (Δ[m] : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ⇒ X
+      (Δ[m] : Fct (Δ^op) SetCat@{u l _ _}) ⇒ X
   := SimplexPrismGluingN a H.
 
 (** Recovery retains the target's specified equality. *)
@@ -78,14 +78,14 @@ Definition lower_universal (m : nat) (a : Ordinal m → X (S m))
     (H : presheaf_values_compatible (simplex_prism_generator m) a)
   : is_unique (R := @NatEq _ _ _ _)
       (λ K : SimplicialCylinderF
-        (Δ[m] : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ⇒ X,
+        (Δ[m] : Fct (Δ^op) SetCat@{u l _ _}) ⇒ X,
         ∀ i, simplex_prism_eval K i ≈S a i) (lower_map m a H)
   := simplex_prism_gluing_universal a H.
 
 (** Reconstructing a map uses its own natural compatibility. *)
 
 Definition lower_η (m : nat) (K : SimplicialCylinderF
-    (Δ[m] : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ⇒ X)
+    (Δ[m] : Fct (Δ^op) SetCat@{u l _ _}) ⇒ X)
   : SimplexPrismGluingN (λ i, simplex_prism_eval K i)
       (simplex_prism_values_compatible K) ≈N K
   := simplex_prism_gluing_η K.
@@ -96,7 +96,7 @@ Definition lower_resp (m : nat)
   : SubsetS (PiS (Ordinal m) (λ _, X (S m)))
       (presheaf_values_compatible (simplex_prism_generator m)) →r
       Nat_SetS (SimplicialCylinderF
-        (Δ[m] : Fct (Δ^op) SetCat@{u l _ _ _ _ _})) X
+        (Δ[m] : Fct (Δ^op) SetCat@{u l _ _})) X
   := simplex_prism_gluing_resp.
 
 (** The two triangle equations suffice for actual gluing. *)
@@ -107,14 +107,14 @@ Definition lower_triangle (a : Ordinal 2 → X 3)
     (H1 : d[X; 2; fin_first⁺⁺] (a fin_first⁺) ≈S
       d[X; 2; fin_first⁺⁺] (a fin_first⁺⁺))
   : SimplicialCylinderF
-      (Δ[2] : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ⇒ X
+      (Δ[2] : Fct (Δ^op) SetCat@{u l _ _}) ⇒ X
   := SimplexTrianglePrismGluingN a H0 H1.
 
 (** Necessity and sufficiency retain the actual map in the witness. *)
 
 Definition lower_existence (a : Ordinal 2 → X 3)
   : (∃ K : SimplicialCylinderF
-        (Δ[2] : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ⇒ X,
+        (Δ[2] : Fct (Δ^op) SetCat@{u l _ _}) ⇒ X,
         ∀ i, simplex_prism_eval K i ≈S a i) ↔
       (d[X; 2; fin_first⁺] (a fin_first) ≈S
         d[X; 2; fin_first⁺] (a fin_first⁺)) ∧
@@ -125,7 +125,7 @@ Definition lower_existence (a : Ordinal 2 → X 3)
 (** Triangle reconstruction does not compare derived equation witnesses. *)
 
 Definition lower_triangle_η (K : SimplicialCylinderF
-    (Δ[2] : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ⇒ X)
+    (Δ[2] : Fct (Δ^op) SetCat@{u l _ _}) ⇒ X)
   : SimplexTrianglePrismGluingN (λ i, simplex_prism_eval K i)
       (simplex_prism_values_adjacent K fin_first)
       (simplex_prism_values_adjacent K fin_first⁺) ≈N K
@@ -141,14 +141,14 @@ End lowerSizes.
 Section higherSizes.
 Universes l u p.
 Constraint l < u, u < p.
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u p _ _}}.
 
 (** The source is the actual product cylinder, not a generated sieve. *)
 
 Definition higher_cover (m : nat)
   : is_presheaf_cover
       (Q := SimplicialCylinderF
-        (Δ[m] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}))
+        (Δ[m] : Fct (Δ^op) SetCat@{u p _ _}))
       (simplex_prism_generator m)
   := simplex_prism_cover m.
 
@@ -167,7 +167,7 @@ Definition higher_compatible (m : nat) (a : Ordinal m → X (S m))
 Definition higher_map (m : nat) (a : Ordinal m → X (S m))
     (H : presheaf_values_compatible (simplex_prism_generator m) a)
   : SimplicialCylinderF
-      (Δ[m] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X
+      (Δ[m] : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X
   := SimplexPrismGluingN a H.
 
 (** Recovery retains the target's specified equality. *)
@@ -202,14 +202,14 @@ Definition higher_universal (m : nat) (a : Ordinal m → X (S m))
     (H : presheaf_values_compatible (simplex_prism_generator m) a)
   : is_unique (R := @NatEq _ _ _ _)
       (λ K : SimplicialCylinderF
-        (Δ[m] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X,
+        (Δ[m] : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X,
         ∀ i, simplex_prism_eval K i ≈S a i) (higher_map m a H)
   := simplex_prism_gluing_universal a H.
 
 (** Reconstructing a map uses its own natural compatibility. *)
 
 Definition higher_η (m : nat) (K : SimplicialCylinderF
-    (Δ[m] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X)
+    (Δ[m] : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X)
   : SimplexPrismGluingN (λ i, simplex_prism_eval K i)
       (simplex_prism_values_compatible K) ≈N K
   := simplex_prism_gluing_η K.
@@ -220,7 +220,7 @@ Definition higher_resp (m : nat)
   : SubsetS (PiS (Ordinal m) (λ _, X (S m)))
       (presheaf_values_compatible (simplex_prism_generator m)) →r
       Nat_SetS (SimplicialCylinderF
-        (Δ[m] : Fct (Δ^op) SetCat@{u p _ _ _ _ _})) X
+        (Δ[m] : Fct (Δ^op) SetCat@{u p _ _})) X
   := simplex_prism_gluing_resp.
 
 (** The two triangle equations suffice for actual gluing. *)
@@ -231,14 +231,14 @@ Definition higher_triangle (a : Ordinal 2 → X 3)
     (H1 : d[X; 2; fin_first⁺⁺] (a fin_first⁺) ≈S
       d[X; 2; fin_first⁺⁺] (a fin_first⁺⁺))
   : SimplicialCylinderF
-      (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X
+      (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X
   := SimplexTrianglePrismGluingN a H0 H1.
 
 (** Necessity and sufficiency retain the actual map in the witness. *)
 
 Definition higher_existence (a : Ordinal 2 → X 3)
   : (∃ K : SimplicialCylinderF
-        (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X,
+        (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X,
         ∀ i, simplex_prism_eval K i ≈S a i) ↔
       (d[X; 2; fin_first⁺] (a fin_first) ≈S
         d[X; 2; fin_first⁺] (a fin_first⁺)) ∧
@@ -249,7 +249,7 @@ Definition higher_existence (a : Ordinal 2 → X 3)
 (** Triangle reconstruction does not compare derived equation witnesses. *)
 
 Definition higher_triangle_η (K : SimplicialCylinderF
-    (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X)
+    (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X)
   : SimplexTrianglePrismGluingN (λ i, simplex_prism_eval K i)
       (simplex_prism_values_adjacent K fin_first)
       (simplex_prism_values_adjacent K fin_first⁺) ≈N K

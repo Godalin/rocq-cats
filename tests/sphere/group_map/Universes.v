@@ -22,7 +22,7 @@ Constraint l < u, u < p.
 (** Only the target has a four-dimensional comparison choice. *)
 
 Definition lower_map_mul
-    (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (α : X ⇒ Y) (b : X 0)
+    (X Y : Fct (Δ^op) SetCat@{u l _ _}) (α : X ⇒ Y) (b : X 0)
     `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}
     (H : HasHornFillers X 3 fin_first⁺⁺)
     (K : HasHornFillers Y 3 fin_first⁺⁺)
@@ -36,7 +36,7 @@ Definition lower_map_mul
 (** No choices are needed to transport the constant unit. *)
 
 Definition lower_base_unit
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b c : X 0) (E : b ≈S c)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b c : X 0) (E : b ≈S c)
   : two_sphere_class_change_base_resp X E (two_sphere_base X b) ≈S
       two_sphere_base X c
   := two_sphere_class_change_base_unit X E.
@@ -44,7 +44,7 @@ Definition lower_base_unit
 (** Equal-base products do not require descent choices three/four. *)
 
 Definition lower_base_mul
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b c : X 0) (E : b ≈S c)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b c : X 0) (E : b ≈S c)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     (H K : HasHornFillers X 3 fin_first⁺⁺)
     (x y : TwoSphereClassS X b)
@@ -57,7 +57,7 @@ Definition lower_base_mul
 (** An arbitrary actual inverse tetrahedron suffices. *)
 
 Definition lower_given_inverse
-    (Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (c : Y 0)
+    (Y : Fct (Δ^op) SetCat@{u l _ _}) (c : Y 0)
     `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}
     `{HY3 : !HasHornFillers Y 4 fin_first⁺⁺⁺}
     `{HY4 : !HasHornFillers Y 4 fin_first⁺⁺⁺⁺}
@@ -73,7 +73,7 @@ Definition lower_given_inverse
 (** Only the source left-candidate choice enters inverse mapping. *)
 
 Definition lower_map_inverse
-    (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (α : X ⇒ Y) (b : X 0)
+    (X Y : Fct (Δ^op) SetCat@{u l _ _}) (α : X ⇒ Y) (b : X 0)
     `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}
     `{HY3 : !HasHornFillers Y 4 fin_first⁺⁺⁺}
     `{HY4 : !HasHornFillers Y 4 fin_first⁺⁺⁺⁺}
@@ -90,7 +90,7 @@ Definition lower_map_inverse
 (** The source candidate can be independent of both target candidates. *)
 
 Definition lower_base_inverse
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b c : X 0) (E : b ≈S c)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b c : X 0) (E : b ≈S c)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -108,7 +108,7 @@ Definition lower_base_inverse
 (** The existing corrected inverse only needs comparison in its target X. *)
 
 Definition lower_iso_inverse_mul
-    (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (α : X ⇒ Y) (A : α ⦂ X ≅N Y)
+    (X Y : Fct (Δ^op) SetCat@{u l _ _}) (α : X ⇒ Y) (A : α ⦂ X ≅N Y)
     (b : X 0) `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     (H : HasHornFillers Y 3 fin_first⁺⁺)
     (K : HasHornFillers X 3 fin_first⁺⁺)
@@ -122,7 +122,7 @@ Definition lower_iso_inverse_mul
 (** Only the target has a four-dimensional comparison choice. *)
 
 Definition higher_map_mul
-    (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (α : X ⇒ Y) (b : X 0)
+    (X Y : Fct (Δ^op) SetCat@{u p _ _}) (α : X ⇒ Y) (b : X 0)
     `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}
     (H : HasHornFillers X 3 fin_first⁺⁺)
     (K : HasHornFillers Y 3 fin_first⁺⁺)
@@ -136,7 +136,7 @@ Definition higher_map_mul
 (** No choices are needed to transport the constant unit. *)
 
 Definition higher_base_unit
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b c : X 0) (E : b ≈S c)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b c : X 0) (E : b ≈S c)
   : two_sphere_class_change_base_resp X E (two_sphere_base X b) ≈S
       two_sphere_base X c
   := two_sphere_class_change_base_unit X E.
@@ -144,7 +144,7 @@ Definition higher_base_unit
 (** Equal-base products do not require descent choices three/four. *)
 
 Definition higher_base_mul
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b c : X 0) (E : b ≈S c)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b c : X 0) (E : b ≈S c)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     (H K : HasHornFillers X 3 fin_first⁺⁺)
     (x y : TwoSphereClassS X b)
@@ -157,7 +157,7 @@ Definition higher_base_mul
 (** An arbitrary actual inverse tetrahedron suffices. *)
 
 Definition higher_given_inverse
-    (Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (c : Y 0)
+    (Y : Fct (Δ^op) SetCat@{u p _ _}) (c : Y 0)
     `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}
     `{HY3 : !HasHornFillers Y 4 fin_first⁺⁺⁺}
     `{HY4 : !HasHornFillers Y 4 fin_first⁺⁺⁺⁺}
@@ -173,7 +173,7 @@ Definition higher_given_inverse
 (** Only the source left-candidate choice enters inverse mapping. *)
 
 Definition higher_map_inverse
-    (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (α : X ⇒ Y) (b : X 0)
+    (X Y : Fct (Δ^op) SetCat@{u p _ _}) (α : X ⇒ Y) (b : X 0)
     `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}
     `{HY3 : !HasHornFillers Y 4 fin_first⁺⁺⁺}
     `{HY4 : !HasHornFillers Y 4 fin_first⁺⁺⁺⁺}
@@ -190,7 +190,7 @@ Definition higher_map_inverse
 (** The source candidate can be independent of both target candidates. *)
 
 Definition higher_base_inverse
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b c : X 0) (E : b ≈S c)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b c : X 0) (E : b ≈S c)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -208,7 +208,7 @@ Definition higher_base_inverse
 (** The existing corrected inverse only needs comparison in its target X. *)
 
 Definition higher_iso_inverse_mul
-    (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (α : X ⇒ Y) (A : α ⦂ X ≅N Y)
+    (X Y : Fct (Δ^op) SetCat@{u p _ _}) (α : X ⇒ Y) (A : α ⦂ X ≅N Y)
     (b : X 0) `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     (H : HasHornFillers Y 3 fin_first⁺⁺)
     (K : HasHornFillers X 3 fin_first⁺⁺)

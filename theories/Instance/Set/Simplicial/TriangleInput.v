@@ -65,16 +65,16 @@ Section InitialInput.
 Universes u p.
 Context (r : Ordinal 2).
 Let D
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Δ[2].
 Let Bdy
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := SimplicialParameterF (∂Δ[2]) 2.
 Let Cyl
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := SimplicialCylinderF D.
 Let Q
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := TriangleHornStage r 0.
 Let I
   : Type
@@ -117,7 +117,7 @@ Proof.
     transitivity (δ[1; j] ∘ h); [apply comp_id_r | symmetry; exact E].
 Defined.
 
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u p _ _}}.
 
 (** Only retained faces must agree with B along the spatial boundary. *)
 

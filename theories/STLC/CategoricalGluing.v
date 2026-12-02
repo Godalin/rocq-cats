@@ -68,7 +68,7 @@ Context {B : Type@{b}}.
 Let W : Cat
   := RenamingCat B : Cat@{b b r l l}.
 Let P : Cat
-  := FctCat (W^op) SetCat@{u p _ _ _ _ _}.
+  := FctCat (W^op) SetCat@{u p _ _}.
 Let G : Cat
   := Gluing (@IdF P).
 
@@ -83,7 +83,7 @@ Let evaluation (A : Ty B)
   := OpenEvaluationGlueN@{b r s l e u p
       _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
       _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-      _ _ _ _ _ _ _} A.
+      _} A.
 Let syntax (A : Ty B)
   : @Ob P
   := source (evaluation A).
@@ -248,7 +248,7 @@ Context {B : Type@{b}}.
 Let W : Cat
   := RenamingCat B : Cat@{b b r l l}.
 Let P : Cat
-  := FctCat (W^op) SetCat@{s s _ _ _ _ _}.
+  := FctCat (W^op) SetCat@{s s _ _}.
 Local Instance semantic_products
   : HasProduct P
   := @FctCat_HasProduct _ _ SetCat_HasProduct.
@@ -283,7 +283,7 @@ Proof. intros Γ [k a]. reflexivity. Defined.
     的映射。 *)
 
 Definition semantic_abstraction_curry (A U : Ty B)
-    (H : Fct (W^op) SetCat@{s s _ _ _ _ _})
+    (H : Fct (W^op) SetCat@{s s _ _})
     (α : PointwiseProductF H (SemF A) ⇒ SemF U)
   : SemanticCurryN A U H α ≈N
       (@Cats.Cat.Exponential.Core.curry P semantic_products
@@ -312,7 +312,7 @@ Context (B : Type@{b}).
 Let W : Cat
   := RenamingCat B : Cat@{b b r l l}.
 Let P : Cat
-  := FctCat (W^op) SetCat@{u u _ _ _ _ _}.
+  := FctCat (W^op) SetCat@{u u _ _}.
 Local Instance ambient_products
   : HasProduct P
   := @FctCat_HasProduct _ _ SetCat_HasProduct.

@@ -37,7 +37,7 @@ Local Open Scope monoidal_scope.
 Section UnitCorrespondence.
 Universes u p.
 Context {C : Cat} (I : @Ob C)
-    (F : Fct C (SetCat@{u p _ _ _ _ _})).
+    (F : Fct C (SetCat@{u p _ _})).
 
 (** Extract the value classifying a map from the representable unit. *)
 
@@ -114,7 +114,7 @@ Section NativeTensorator.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
 Let SM
-  : HasMonoidal (SetCat@{u p _ _ _ _ _})
+  : HasMonoidal (SetCat@{u p _ _})
   := @CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct.
 Local Existing Instance SM.
 
@@ -144,7 +144,7 @@ Qed.
 (** 从二元操作恢复原生笛卡尔 tensorator。 *)
 
 Program Definition DayLaxTensorN
-    {F : Fct C (SetCat@{u p _ _ _ _ _})}
+    {F : Fct C (SetCat@{u p _ _})}
     (β : DayValuesF F F ⇒ (F ∘F tensorF (C := C)))
   : (tensorF ∘F (F ×F F)) ⇒ (F ∘F tensorF (C := C))
   :=
@@ -164,7 +164,7 @@ Qed.
 (** 单位值定义从选定终广集出发的常映射。 *)
 
 Program Definition DayLaxUnit
-    {F : Fct C (SetCat@{u p _ _ _ _ _})} (e : F 𝐈)
+    {F : Fct C (SetCat@{u p _ _})} (e : F 𝐈)
   : (@Hom SetCat) 𝐈 (F 𝐈)
   :=
   {|func _ := e
@@ -201,8 +201,8 @@ Let L
 Let R
   : AtRF T I ≅N IdF
   := TensorUnitorRIsoN (IM := HasMonoidal_interchange MC).
-Context `(HD : ∀ F G : Fct C (SetCat@{u p _ _ _ _ _}), HasDay C T F G).
-Context (F : Fct C (SetCat@{u p _ _ _ _ _}))
+Context `(HD : ∀ F G : Fct C (SetCat@{u p _ _}), HasDay C T F G).
+Context (F : Fct C (SetCat@{u p _ _}))
     (η : DayUnitF I ⇒ F) (μ : DayF T F F ⇒ F).
 
 (** The left inverse unitor inserts just the identity representable value. *)
@@ -324,8 +324,8 @@ Let T
 Let A
   : Tensor3LF T ≅N Tensor3RF T
   := TensorAssocIsoN (IM := HasMonoidal_interchange MC).
-Context `(HD : ∀ F G : Fct C (SetCat@{u p _ _ _ _ _}), HasDay C T F G).
-Context (F : Fct C (SetCat@{u p _ _ _ _ _})) (μ : DayF T F F ⇒ F).
+Context `(HD : ∀ F G : Fct C (SetCat@{u p _ _}), HasDay C T F G).
+Context (F : Fct C (SetCat@{u p _ _})) (μ : DayF T F F ⇒ F).
 Let β
   : DayValuesF F F ⇒ (F ∘F T)
   := DayRestrictN T μ.
@@ -484,14 +484,14 @@ Let I
   : @Ob C
   := 𝐈.
 Let SM
-  : HasMonoidal (SetCat@{u p _ _ _ _ _})
+  : HasMonoidal (SetCat@{u p _ _})
   := @CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct.
 
 (** Fixed-data coherence keeps the chosen base unitors and associator. *)
 
 (** 固定数据的相干性保留选定基单位子和结合子。 *)
 
-Definition is_day_lax (F : Fct C (SetCat@{u p _ _ _ _ _}))
+Definition is_day_lax (F : Fct C (SetCat@{u p _ _}))
     (e : F I) (β : DayValuesF F F ⇒ (F ∘F T))
   : Type
   := (∀ X (x : F X),
@@ -521,7 +521,7 @@ Defined.
 (** 从相同运算恢复已有的完整 lax 接口。 *)
 
 Program Definition DayOperationLax
-    (F : Fct C (SetCat@{u p _ _ _ _ _}))
+    (F : Fct C (SetCat@{u p _ _}))
     (e : F I) (β : DayValuesF F F ⇒ (F ∘F T))
     (H : is_day_lax F e β)
   : @LaxMonoidalFct _ _ MC SM
@@ -544,7 +544,7 @@ Qed.
 
 (** 等价单位值与二元操作满足相同相干性；只运输其方程，不比较证明记录。 *)
 
-Lemma day_lax_transport {F : Fct C (SetCat@{u p _ _ _ _ _})}
+Lemma day_lax_transport {F : Fct C (SetCat@{u p _ _})}
     (e e' : F I) (β β' : DayValuesF F F ⇒ (F ∘F T))
     (He : e ≈S e') (Hβ : β ≈N β') (H : is_day_lax F e β)
   : is_day_lax F e' β'.
@@ -598,10 +598,10 @@ End PointwiseLax.
 Section MonoidCharacterization.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C)
-    `(HD : ∀ F G : Fct C (SetCat@{u p _ _ _ _ _}),
+    `(HD : ∀ F G : Fct C (SetCat@{u p _ _}),
       HasDay C (tensorF (C := C)) F G).
 Let DM
-  : HasMonoidal (FctCat C (SetCat@{u p _ _ _ _ _}))
+  : HasMonoidal (FctCat C (SetCat@{u p _ _}))
   := MonoidalDay MC HD.
 
 (** Compare the inherited Day tensor action with the universal action. *)
@@ -609,7 +609,7 @@ Let DM
 (** 比较继承的 Day 张量作用与泛作用。 *)
 
 Local Lemma day_object_tensor_map
-    {F F' G G' : Fct C (SetCat@{u p _ _ _ _ _})}
+    {F F' G G' : Fct C (SetCat@{u p _ _})}
     (α : F ⇒ F') (β : G ⇒ G')
   : tensor_map (IM := HasMonoidal_interchange DM)
       (X := F) (X' := F') (Y := G) (Y' := G') α β ≈N
@@ -629,7 +629,7 @@ Defined.
 
 (** 三个幺半群图恰好对应 lax 值方程；全部 coend 存在及大小条件仍在 [HD] 中。 *)
 
-Theorem day_monoid_laws (F : Fct C (SetCat@{u p _ _ _ _ _}))
+Theorem day_monoid_laws (F : Fct C (SetCat@{u p _ _}))
     (η : DayUnitF 𝐈 ⇒ F)
     (μ : DayF (tensorF (C := C)) F F ⇒ F)
   : IsMonoidObj (MC := DM) F η μ ↔
@@ -670,13 +670,13 @@ End MonoidCharacterization.
 Section StructureConversions.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C)
-    `(HD : ∀ F G : Fct C (SetCat@{u p _ _ _ _ _}),
+    `(HD : ∀ F G : Fct C (SetCat@{u p _ _}),
       HasDay C (tensorF (C := C)) F G).
 Let DM
-  : HasMonoidal (FctCat C (SetCat@{u p _ _ _ _ _}))
+  : HasMonoidal (FctCat C (SetCat@{u p _ _}))
   := MonoidalDay MC HD.
 Let SM
-  : HasMonoidal (SetCat@{u p _ _ _ _ _})
+  : HasMonoidal (SetCat@{u p _ _})
   := @CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct.
 
 (** Extending a lax unit and tensorator satisfies the Day monoid diagrams. *)

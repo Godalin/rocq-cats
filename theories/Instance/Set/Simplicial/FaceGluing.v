@@ -64,7 +64,7 @@ Local Open Scope ordinal_scope.
 
 Section PairwiseOverlap.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}).
 
 (** Restrict a pairwise equation along the common-factor mediator. *)
 
@@ -136,7 +136,7 @@ End PairwiseOverlap.
 
 Section FaceGluing.
 Universes u p r.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (n : nat).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (n : nat).
 
 (** Pairwise compatibility suffices for every generated-sieve overlap.
     Unretained values of a impose no condition. *)

@@ -32,14 +32,14 @@ Context (B : Type@{b}) (Γ Δ Θ : Ctx B) (A : Ty B)
 
 Definition separated_substitution
   : (EnvF Δ : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{s s _ _ _ _ _}) ⇒ EnvF Γ
+      SetCat@{s s _ _}) ⇒ EnvF Γ
   := EvalSubN Γ Δ σ.
 
 (** The substitution lemma must work at these exact, distinct bounds. *)
 
 Definition separated_substitution_law
     (γ : (EnvF Δ : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{s s _ _ _ _ _}) Θ)
+      SetCat@{s s _ _}) Θ)
   : eval t[σ] Θ γ ≈S eval t Θ (separated_substitution Θ γ)
   := eval_subst t Δ Θ σ γ.
 
@@ -49,7 +49,7 @@ Definition separated_substitution_law
 Definition smaller_evidence_evaluation (h : TmEq@{b b _} t u)
   : (EvalN t : (EnvF Γ :
       Fct ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{s s _ _ _ _ _}) ⇒ SemF A) ≈N EvalN u
+        SetCat@{s s _ _}) ⇒ SemF A) ≈N EvalN u
   := eval_tm_eq h.
 
 (** Invariance also retains the specified bounds hidden by its syntax-only
@@ -57,9 +57,9 @@ Definition smaller_evidence_evaluation (h : TmEq@{b b _} t u)
 
 Definition smaller_evidence_invariance (h : TmEq@{b b _} t u)
   : nf@{b r s l
-      _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} t =
+      _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} t =
       nf@{b r s l
-        _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} u
+        _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} u
   := nf_tm_eq h.
 
 End SmallerEvidence.
@@ -82,12 +82,12 @@ Context (B : Type@{b}) (Γ Δ Θ : Ctx B) (A : Ty B)
 
 Definition smaller_law_substitution
   : (EnvF Δ : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{s s _ _ _ _ _}) ⇒ EnvF Γ
+      SetCat@{s s _ _}) ⇒ EnvF Γ
   := EvalSubN Γ Δ σ.
 
 Definition smaller_law_substitution_law
     (γ : (EnvF Δ : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{s s _ _ _ _ _}) Θ)
+      SetCat@{s s _ _}) Θ)
   : eval t[σ] Θ γ ≈S eval t Θ (smaller_law_substitution Θ γ)
   := eval_subst t Δ Θ σ γ.
 
@@ -97,14 +97,14 @@ Definition smaller_law_substitution_law
 Definition larger_evidence_evaluation (h : TmEq@{b e _} t u)
   : (EvalN t : (EnvF Γ :
       Fct ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{s s _ _ _ _ _}) ⇒ SemF A) ≈N EvalN u
+        SetCat@{s s _ _}) ⇒ SemF A) ≈N EvalN u
   := eval_tm_eq h.
 
 Definition larger_evidence_invariance (h : TmEq@{b e _} t u)
   : nf@{b r s l
-      _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} t =
+      _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} t =
       nf@{b r s l
-        _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} u
+        _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} u
   := nf_tm_eq h.
 
 End LargerEvidenceAndSmallerWorldLaws.

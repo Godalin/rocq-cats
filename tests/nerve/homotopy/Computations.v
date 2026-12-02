@@ -54,11 +54,11 @@ Program Definition ArrowTransformation
 Next Obligation. exact tt. Qed.
 
 Definition ArrowNerve
-  : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{Set Set _ _}
   := Nᵥ(ArrowObjectsF).
 
 Definition TerminalNerve
-  : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{Set Set _ _}
   := Nᵥ(TerminalObjectsF).
 
 Definition ArrowHomotopy
@@ -141,7 +141,7 @@ Program Definition BooleanLoopTransformation
 Next Obligation. destruct f; reflexivity. Qed.
 
 Definition BooleanVertexNerve
-  : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{Set Set _ _}
   := Nᵥ(BooleanObjectsF).
 
 Definition BooleanLoopHomotopy

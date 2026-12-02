@@ -84,7 +84,7 @@ Defined.
 (** 将这些生成广集余等化子选为反等化子；模型需要 [u ≤ p]，不加入大小重设假设。 *)
 
 Program Definition SetCat_HasCoequalizer@{u p +}
-  : HasCoequalizer (SetCat@{u p _ _ _ _ _})
+  : HasCoequalizer (SetCat@{u p _ _})
   :=
   {|hasOpEqualizer :=
       {|EqObj X Y f g := CoeqS f g

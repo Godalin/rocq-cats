@@ -17,14 +17,14 @@ Section lower_sizes.
 Universes l u p.
 Constraint l < u, u < p.
 Context (r : Ordinal 2).
-Context {X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u l _ _}}.
 Context (B : SimplicialParameterF (∂Δ[2]) 2 ⇒ X).
 Context (H : Ordinal 2 → SimplicialCylinderF (Δ[2]) ⇒ X).
 Context (EB : triangle_input_boundary_agreement r B H).
 Context (EH : triangle_input_face_agreement r H).
 
 Definition lower_input
-  : (TriangleHornStage r 0 : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ⇒ X
+  : (TriangleHornStage r 0 : Fct (Δ^op) SetCat@{u l _ _}) ⇒ X
   := TriangleInputN r B H EB EH.
 
 Definition lower_cover
@@ -62,7 +62,7 @@ Definition lower_unique (a : TriangleHornStage r 0 ⇒ X)
 Definition lower_nine_step_client
     (K : ∀ s, HasHornFillers X (S (simplex_triangle_horn_face_dim s))
       (simplex_triangle_horn_missing r s))
-  : ∃ T : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ⇒ X,
+  : ∃ T : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u l _ _}) ⇒ X,
       (T ∘Nv RegionInclusionN (TriangleHornRegion r 0)) ≈N lower_input
   := TriangleHornProductExtension r K lower_input.
 
@@ -78,14 +78,14 @@ Section higher_sizes.
 Universes l u p.
 Constraint l < u, u < p.
 Context (r : Ordinal 2).
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u p _ _}}.
 Context (B : SimplicialParameterF (∂Δ[2]) 2 ⇒ X).
 Context (H : Ordinal 2 → SimplicialCylinderF (Δ[2]) ⇒ X).
 Context (EB : triangle_input_boundary_agreement r B H).
 Context (EH : triangle_input_face_agreement r H).
 
 Definition higher_input
-  : (TriangleHornStage r 0 : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X
+  : (TriangleHornStage r 0 : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X
   := TriangleInputN r B H EB EH.
 
 Definition higher_cover
@@ -123,7 +123,7 @@ Definition higher_unique (a : TriangleHornStage r 0 ⇒ X)
 Definition higher_nine_step_client
     (K : ∀ s, HasHornFillers X (S (simplex_triangle_horn_face_dim s))
       (simplex_triangle_horn_missing r s))
-  : ∃ T : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X,
+  : ∃ T : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X,
       (T ∘Nv RegionInclusionN (TriangleHornRegion r 0)) ≈N higher_input
   := TriangleHornProductExtension r K higher_input.
 

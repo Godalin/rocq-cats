@@ -16,7 +16,7 @@ From Cats.Set Require Export
 (** 通过原反积结构选择不交和；导入本模块不在全局启用该选择。 *)
 
 Program Definition SetCat_HasCoproduct@{u p +}
-  : HasCoproduct (SetCat@{u p _ _ _ _ _})
+  : HasCoproduct (SetCat@{u p _ _})
   :=
   {|hasOpProduct :=
       {|Prod := SumS

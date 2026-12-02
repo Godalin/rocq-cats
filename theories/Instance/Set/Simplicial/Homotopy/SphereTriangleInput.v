@@ -65,7 +65,7 @@ Local Open Scope ordinal_scope.
 
 Section RelativeInput.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 (** The prescribed value ignores both spatial and parameter coordinates. *)
 
@@ -162,7 +162,7 @@ End RelativeInput.
 
 Section CylinderInputs.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context {x y z : TwoSphereS X b}.
 
 (** Retain H on 01 and K on 12; edge 02 is omitted. *)

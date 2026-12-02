@@ -56,7 +56,7 @@ Local Open Scope nat_scope.
 
 Definition spine_resp@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} {n : nat}
-  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n →r
+  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) n →r
       LiftS (VtxChainS T n)
   := (vertex_chain_resp T n)^↑S.
 
@@ -67,7 +67,7 @@ Definition spine_resp@{u p +} {X : SetC} {C : Cat}
 Definition spine_inv_resp@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} {n : nat}
   : LiftS (VtxChainS T n) →r
-      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n
+      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) n
   := (vertex_chain_diagram_resp T n)^↑S.
 
 Notation "'⌊' x '⌋Sp[' T ';' n ']'" := (@spine_resp _ _ T n x)
@@ -94,7 +94,7 @@ Defined.
 
 Lemma spine_η@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} {n : nat}
-    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
+    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) n)
   : ⟦⌊x⌋Sp[T; n]⟧Sp[T; n] ≈S x.
 Proof.
   destruct x as [F]. exact {|lower := vertex_chain_η T F
@@ -108,7 +108,7 @@ Defined.
 
 Definition vertex_spine_iso@{u p +} {X : SetC} {C : Cat}
     (T : Fct (EqGpd X) C) (n : nat)
-  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n ≅[SetCat]
+  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) n ≅[SetCat]
       LiftS (VtxChainS T n).
 Proof.
   exists spine_resp, spine_inv_resp. split.
@@ -122,7 +122,7 @@ Defined.
 
 Lemma spine_eq_iff@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} {n : nat}
-    (x y : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
+    (x y : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) n)
   : x ≈S y ↔ ⌊x⌋Sp[T; n] ≈S ⌊y⌋Sp[T; n].
 Proof.
   split.
@@ -141,7 +141,7 @@ Defined.
 
 Lemma spine_restrict@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} {m n : nat} (θ : (@Hom Δ) m n)
-    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
+    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) n)
   : ⌊Nᵥ(T)[θ]Δ x⌋Sp[T; m] ≈S
       ((vertex_chain_reindex_resp T θ)^↑S) ⌊x⌋Sp[T; n].
 Proof.

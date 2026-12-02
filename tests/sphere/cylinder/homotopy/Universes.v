@@ -21,7 +21,7 @@ Local Opaque TwoSphereClassCylinder TwoSphereCylinderEquivalence
 Section Lower.
 Universes l u p v q.
 Constraint l < u, u < p, p < v, v < q.
-Context (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}).
+Context (X Y : Fct (Δ^op) SetCat@{u l _ _}).
 Context (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0).
 Context (T : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X)).
 Context (E : HomotopyToHom T 1 (simplex_constant X b 1, simplex_generic 1)
@@ -90,13 +90,13 @@ Definition lower_minimal_inverse
 
 Definition lower_higher_final_iso
   : LiftS@{_ _ v q} (TwoSphereCylinderS X b KRX KCX)
-      ≅[SetCat@{v q _ _ _ _ _}]
+      ≅[SetCat@{v q _ _}]
       LiftS@{_ _ v q} (TwoSphereCylinderS Y (f 0 b) KRY KCY)
   := two_sphere_cylinder_homotopy_iso f g b T E KRX KCX KRY KCY U F.
 
 Definition lower_lower_final_iso
   : LiftS@{_ _ q v} (TwoSphereCylinderS X b KRX KCX)
-      ≅[SetCat@{q v _ _ _ _ _}]
+      ≅[SetCat@{q v _ _}]
       LiftS@{_ _ q v} (TwoSphereCylinderS Y (f 0 b) KRY KCY)
   := two_sphere_cylinder_homotopy_iso f g b T E KRX KCX KRY KCY U F.
 
@@ -120,7 +120,7 @@ End Lower.
 Section Higher.
 Universes l u p v q.
 Constraint l < u, u < p, p < v, v < q.
-Context (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+Context (X Y : Fct (Δ^op) SetCat@{u p _ _}).
 Context (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0).
 Context (T : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X)).
 Context (E : HomotopyToHom T 1 (simplex_constant X b 1, simplex_generic 1)
@@ -189,13 +189,13 @@ Definition higher_minimal_inverse
 
 Definition higher_higher_final_iso
   : LiftS@{_ _ v q} (TwoSphereCylinderS X b KRX KCX)
-      ≅[SetCat@{v q _ _ _ _ _}]
+      ≅[SetCat@{v q _ _}]
       LiftS@{_ _ v q} (TwoSphereCylinderS Y (f 0 b) KRY KCY)
   := two_sphere_cylinder_homotopy_iso f g b T E KRX KCX KRY KCY U F.
 
 Definition higher_lower_final_iso
   : LiftS@{_ _ q v} (TwoSphereCylinderS X b KRX KCX)
-      ≅[SetCat@{q v _ _ _ _ _}]
+      ≅[SetCat@{q v _ _}]
       LiftS@{_ _ q v} (TwoSphereCylinderS Y (f 0 b) KRY KCY)
   := two_sphere_cylinder_homotopy_iso f g b T E KRX KCX KRY KCY U F.
 

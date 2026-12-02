@@ -73,7 +73,7 @@ h(D_i) \arrow[r,"{e_i}"] \arrow[dr,"{a_i}"']
 Section PresheafDescent.
 Universes u p.
 Context {C : Cat}
-    {Q : Fct (C^op) SetCat@{u p _ _ _ _ _}}
+    {Q : Fct (C^op) SetCat@{u p _ _}}
     {I : Type} {D : I → @Ob C} (e : ∀ i, Q (D i)).
 
 (** Every source element has a retained generator and restriction arrow.
@@ -85,7 +85,7 @@ Definition is_presheaf_cover
   : Type
   := ∀ (X : @Ob C) (x : Q X), ∃ i, ∃ h : (@Hom C) X (D i), fmap Q h (e i) ≈S x.
 
-Context {P : Fct (C^op) SetCat@{u p _ _ _ _ _}}.
+Context {P : Fct (C^op) SetCat@{u p _ _}}.
 
 (** Values agree on every pair of restrictions with equal source images.
     This includes different arrows and different generator indices. *)

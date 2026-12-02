@@ -17,7 +17,7 @@ Context (M : Monoid@{h e _}) (N : Monoid@{e h _}).
 Definition monoid_lower_equality_fillers (n : nat)
     (i : Ordinal (S (S (S (S (S n))))))
   : HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u o _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u o _ _})
       (S (S (S (S (S n))))) i
   := cocycle_higher_HasFillers n i.
 
@@ -26,7 +26,7 @@ Definition monoid_lower_equality_fillers (n : nat)
 Definition monoid_higher_equality_fillers (n : nat)
     (i : Ordinal (S (S (S (S (S n))))))
   : HasHornFillers
-      (Z²(N) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+      (Z²(N) : Fct (Δ^op) SetCat@{u p _ _})
       (S (S (S (S (S n))))) i
   := cocycle_higher_HasFillers n i.
 
@@ -44,14 +44,14 @@ Context (M : Group@{h e _}) (N : Group@{e h _}).
 (** The missing coefficient can have lower native equality. *)
 
 Definition group_lower_equality_fill (i : Ordinal 3)
-    (b : HornS (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 3 i)
+    (b : HornS (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) 3 i)
   : ∃ x, is_horn_filler b x
   := cocycle_horn3_filler i b.
 
 (** The opposite native profile also keeps its full restriction proof. *)
 
 Definition group_higher_equality_fill (i : Ordinal 3)
-    (b : HornS (Z²(N) : Fct (Δ^op) SetCat@{u o _ _ _ _ _}) 3 i)
+    (b : HornS (Z²(N) : Fct (Δ^op) SetCat@{u o _ _}) 3 i)
   : ∃ x, is_horn_filler b x
   := cocycle_horn3_filler i b.
 
@@ -72,31 +72,31 @@ Context (M : Group@{h e _}) (N : Group@{e h _})
 (** Lower coefficient and ambient equality. *)
 
 Definition lower_native_lower_ambient_Kan
-  : HasKanFillers (Z²(M) : Fct (Δ^op) SetCat@{u o _ _ _ _ _})
+  : HasKanFillers (Z²(M) : Fct (Δ^op) SetCat@{u o _ _})
   := two_cocycle_HasKanFillers.
 
 (** Lower coefficient equality, higher ambient equality. *)
 
 Definition lower_native_higher_ambient_Kan
-  : HasKanFillers (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+  : HasKanFillers (Z²(M) : Fct (Δ^op) SetCat@{u p _ _})
   := two_cocycle_HasKanFillers.
 
 (** Higher coefficient equality, lower ambient equality. *)
 
 Definition higher_native_lower_ambient_Kan
-  : HasKanFillers (Z²(N) : Fct (Δ^op) SetCat@{u o _ _ _ _ _})
+  : HasKanFillers (Z²(N) : Fct (Δ^op) SetCat@{u o _ _})
   := two_cocycle_HasKanFillers.
 
 (** Higher coefficient and ambient equality. *)
 
 Definition higher_native_higher_ambient_Kan
-  : HasKanFillers (Z²(N) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+  : HasKanFillers (Z²(N) : Fct (Δ^op) SetCat@{u p _ _})
   := two_cocycle_HasKanFillers.
 
 (** Extract a chosen filler and its equation at an arbitrary dimension. *)
 
 Definition lower_ambient_actual_fill (n : nat) (i : Ordinal (S n))
-    (b : HornS (Z²(M) : Fct (Δ^op) SetCat@{u o _ _ _ _ _}) (S n) i)
+    (b : HornS (Z²(M) : Fct (Δ^op) SetCat@{u o _ _}) (S n) i)
   : ∃ x, is_horn_filler b x
   := @horn_fill _ _ _
       (@hasHornFillers _ lower_native_lower_ambient_Kan n i) b.
@@ -104,7 +104,7 @@ Definition lower_ambient_actual_fill (n : nat) (i : Ordinal (S n))
 (** The full matching objects do not force equality to the carrier size. *)
 
 Definition higher_ambient_actual_fill (n : nat) (i : Ordinal (S n))
-    (b : HornS (Z²(N) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (S n) i)
+    (b : HornS (Z²(N) : Fct (Δ^op) SetCat@{u p _ _}) (S n) i)
   : ∃ x, is_horn_filler b x
   := @horn_fill _ _ _
       (@hasHornFillers _ higher_native_higher_ambient_Kan n i) b.

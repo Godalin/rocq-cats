@@ -24,7 +24,7 @@ Definition BooleanPresentation
 Definition BooleanNerveFunctor
   : Fct
       VtxPresentationCat@{Set Set Set Set Set Set Set Set _ _ _ _ _ _ _ _ _ _}
-      (FctCat (Δ^op) SetCat@{Set Set _ _ _ _ _})
+      (FctCat (Δ^op) SetCat@{Set Set _ _})
   := VtxNerveF.
 
 (** The general full-faithfulness proof specializes without new choices. *)

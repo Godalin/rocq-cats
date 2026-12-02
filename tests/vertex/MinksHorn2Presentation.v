@@ -11,7 +11,7 @@ Section SelectedPresentation.
 Universes u p.
 Context {X : SetC} {C : Cat} (T : Fct (EqGpd X) C)
     {i : Ordinal 2}
-    (h : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2 i).
+    (h : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2 i).
 
 Fail Definition unchosen_presentation
   : HasHorn2Presentation T h
@@ -72,7 +72,7 @@ Local Open Scope nat_scope.
 
 Definition T := MonoidObjF BoolS_Monoid.
 Definition triangle
-  : (Nᵥ(T) : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}) 2
+  : (Nᵥ(T) : Fct (Δ^op) SetCat@{Set Set _ _}) 2
   := △₂[T; tt; tt; tt] (true, false).
 
 Definition h0 := triangle↾Λ[Nᵥ(T); 2; fin_first].
@@ -123,8 +123,8 @@ Context (X : SetC@{o e}) (Y : SetC@{e o})
     (C : Cat@{o h e l l}) (D : Cat@{e h o l l})
     (T : Fct (EqGpd X) C) (S : Fct (EqGpd Y) D)
     (i : Ordinal 2)
-    (a : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u h _ _ _ _ _}) 2 i)
-    (b : HornS (Nᵥ(S) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2 i)
+    (a : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u h _ _}) 2 i)
+    (b : HornS (Nᵥ(S) : Fct (Δ^op) SetCat@{u p _ _}) 2 i)
     (H : HasHorn2Presentation T a) (K : HasHorn2Presentation S b).
 
 Definition lower_equality_presentation

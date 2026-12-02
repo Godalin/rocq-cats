@@ -26,7 +26,7 @@ Constraint e < r.
 Constraint r < l.
 Constraint l < v.
 Context (C : Cat@{b b r l l}).
-Context (F G H : Fct (C^op) SetCat@{b p _ _ _ _ _}).
+Context (F G H : Fct (C^op) SetCat@{b p _ _}).
 Context (X : @Ob C).
 
 (** Function values store world-respectfulness witnesses above their own
@@ -37,18 +37,18 @@ Definition separated_function_set
   := KripkeFunctionS F G X.
 
 Definition separated_function_presheaf
-  : Fct (C^op) SetCat@{v e _ _ _ _ _}
+  : Fct (C^op) SetCat@{v e _ _}
   := KripkeFunctionF F G.
 
 Definition separated_curry (α : PointwiseProductF H F ⇒ G)
-  : @Nat (C^op) SetCat@{v e _ _ _ _ _}
-      (LiftF@{v e _ _ _ _ _ _ _ _ _ _ _ _ _} ∘F H)
+  : @Nat (C^op) SetCat@{v e _ _}
+      (LiftF@{v e _ _ _ _ _ _ _} ∘F H)
       (KripkeFunctionF F G)
   := KripkeCurryN F G H α.
 
 Definition separated_uncurry
-    (β : @Nat (C^op) SetCat@{v e _ _ _ _ _}
-      (LiftF@{v e _ _ _ _ _ _ _ _ _ _ _ _ _} ∘F H)
+    (β : @Nat (C^op) SetCat@{v e _ _}
+      (LiftF@{v e _ _ _ _ _ _ _} ∘F H)
       (KripkeFunctionF F G))
   : PointwiseProductF H F ⇒ G
   := KripkeUncurryN F G H β.
@@ -58,8 +58,8 @@ Definition separated_curry_beta (α : PointwiseProductF H F ⇒ G)
   := kripke_curry_β F G H α.
 
 Definition separated_curry_eta
-    (β : @Nat (C^op) SetCat@{v e _ _ _ _ _}
-      (LiftF@{v e _ _ _ _ _ _ _ _ _ _ _ _ _} ∘F H)
+    (β : @Nat (C^op) SetCat@{v e _ _}
+      (LiftF@{v e _ _ _ _ _ _ _} ∘F H)
       (KripkeFunctionF F G))
   : separated_curry (separated_uncurry β) ≈N β
   := kripke_curry_η F G H β.
@@ -79,13 +79,13 @@ Constraint p < e.
 Constraint e < l.
 Constraint l < v.
 Context (C : Cat@{b b r l l}).
-Context (F G : Fct (C^op) SetCat@{b p _ _ _ _ _}).
+Context (F G : Fct (C^op) SetCat@{b p _ _}).
 
 (** Function equality can also exceed world equality without forcing the
     carrier, the value relation and the category laws to share a level. *)
 
 Definition larger_function_equality_presheaf
-  : Fct (C^op) SetCat@{v e _ _ _ _ _}
+  : Fct (C^op) SetCat@{v e _ _}
   := KripkeFunctionF F G.
 
 End LargerFunctionEquality.

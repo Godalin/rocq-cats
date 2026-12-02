@@ -64,7 +64,7 @@ Context {B : Type@{b}}.
 
 Fixpoint EnvF (Γ : Ctx B)
   : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{s s _ _ _ _ _}
+      SetCat@{s s _ _}
   := match Γ with
   | ctx_empty => ConstF ((RenamingCat B)^op) (C := SetCat) UnitS
   | ctx_snoc Γ A => PointwiseProductF (EnvF Γ) (SemF A)
@@ -222,7 +222,7 @@ Defined.
 Program Definition SemanticCurryN
     (A U : Ty B)
     (H : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{s s _ _ _ _ _})
+      SetCat@{s s _ _})
     (α : PointwiseProductF H (SemF A) ⇒ SemF U)
   : H ⇒ SemF (A ⇒ U)
   :=

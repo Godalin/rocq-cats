@@ -96,11 +96,11 @@ Context {A : SetC} {C : Cat} (T : Fct (EqGpd A) C).
     二维分量的逆反映其被迫成立的相等。 *)
 
 Lemma bool_cocycle_not_vertex_nerve
-  : ¬ ((Z²(BoolS_Monoid) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ≅N
-      (VtxNerve T : Fct (Δ^op) SetCat@{u p _ _ _ _ _})).
+  : ¬ ((Z²(BoolS_Monoid) : Fct (Δ^op) SetCat@{u p _ _}) ≅N
+      (VtxNerve T : Fct (Δ^op) SetCat@{u p _ _})).
 Proof.
   intros [α Hα].
-  pose (B := (Z²(BoolS_Monoid) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})).
+  pose (B := (Z²(BoolS_Monoid) : Fct (Δ^op) SetCat@{u p _ _})).
   pose (b := (two_cocycle_simplex_unit (M := BoolS_Monoid) 0 : B 0)).
   pose (f := (cocycle_two_sphere_resp (M := BoolS_Monoid) : BoolS →r TwoSphereS B b)).
   pose (x := f true). pose (y := f false).

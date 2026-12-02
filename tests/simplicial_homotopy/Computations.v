@@ -11,11 +11,11 @@ Local Open Scope nat_scope.
 (** * Computing with Time and Endpoint Restrictions *)
 
 Definition SmallInterval
-  : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{Set Set _ _}
   := Δ[1].
 
 Definition SmallPoint
-  : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{Set Set _ _}
   := ConstF (Δ^op) UnitS@{Set Set}.
 
 Definition PointPath

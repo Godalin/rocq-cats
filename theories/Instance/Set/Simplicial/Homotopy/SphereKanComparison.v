@@ -74,7 +74,7 @@ z && z'
 
 Section ComparisonFaces.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 (** The two low faces of the repeated sphere are constant. *)
 
@@ -262,7 +262,7 @@ End ComparisonFaces.
 
 Section ChosenComparison.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context `{HX : !HasHornFillers X 4 fin_first⁺⁺}.
 
 (** Any two composites of the same representatives have elementarily

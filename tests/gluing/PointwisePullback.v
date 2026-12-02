@@ -171,7 +171,7 @@ Context (J : Cat@{oj hj ej lj lj}).
 (** Explicitly chosen setoid pullbacks lift to contravariant diagrams. *)
 
 Definition presheaf_pointwise_pullbacks
-  : HasPullback (FctCat (J^op) SetCat@{u p _ _ _ _ _})
+  : HasPullback (FctCat (J^op) SetCat@{u p _ _})
   := @FctCat_HasPullback _ _ SetCat_HasPullback.
 
 End PresheafUse.

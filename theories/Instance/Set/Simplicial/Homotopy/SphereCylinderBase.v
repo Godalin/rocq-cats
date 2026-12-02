@@ -74,7 +74,7 @@ Local Open Scope ordinal_scope.
 
 Section CylinderBaseTransport.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}).
 Context (KR : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
   (simplex_triangle_horn_missing fin_first s)).
@@ -177,7 +177,7 @@ Defined.
 Definition two_sphere_cylinder_change_base_iso@{v q +}
     {b c : X 0} (E : b ≈S c)
   : LiftS@{_ _ v q} (TwoSphereCylinderS X b KR KC)
-      ≅[SetCat@{v q _ _ _ _ _}]
+      ≅[SetCat@{v q _ _}]
       LiftS@{_ _ v q} (TwoSphereCylinderS X c KR' KC')
   := iso_trans (iso_symm (two_sphere_cylinder_class_iso X b KR KC))
       (iso_trans (two_sphere_class_change_base_iso X E)
@@ -198,7 +198,7 @@ End CylinderBaseTransport.
 
 Section CylinderBaseCoherence.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}).
 Context (KR : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
   (simplex_triangle_horn_missing fin_first s)).

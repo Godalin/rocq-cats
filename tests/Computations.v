@@ -378,7 +378,7 @@ Local Instance chosen_groupoid
 
 Example local_horn2_dual_computes
   : fmap (lower ((fill₂[T; tt; tt; tt; fin_next (fin_next fin_first)] :
-      _ →r (Nᵥ(T) : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}) 2%nat)
+      _ →r (Nᵥ(T) : Fct (Δ^op) SetCat@{Set Set _ _}) 2%nat)
         (false, true))) (ordinal_step fin_first) = true.
 Proof. reflexivity. Qed.
 
@@ -418,7 +418,7 @@ End HornFaceComputation.
 Example actual_outer_horn2_filler_computes
   : let T := MonoidObjF BoolS_Monoid in
     let x := (△₂[T; tt; tt; tt] : _ →r
-      (Nᵥ(T) : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}) 2%nat) (true, true) in
+      (Nᵥ(T) : Fct (Δ^op) SetCat@{Set Set _ _}) 2%nat) (true, true) in
     let HF := vertex_gpd_horn2_HasFillers T
       (HC := VtxCat_IsGpd T (HC := BoolGpd_IsGpd)) fin_first in
     fmap (lower (@horn_fill _ _ _ HF (x↾Λ[Nᵥ(T); 2%nat; fin_first])).1)
@@ -431,7 +431,7 @@ Proof. reflexivity. Qed.
 Example actual_outer_horn2_descent_computes
   : let T := MonoidObjF BoolS_Monoid in
     let h := (OuterHorn2N T (A := tt) (B := tt) (D := tt) true false :
-      HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}) 2%nat fin_first) in
+      HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{Set Set _ _}) 2%nat fin_first) in
     fmap (lower (h 1%nat
       {|lower := (δ[1%nat; fin_next fin_first];
           horn_face_member fin_first (fin_next fin_first)

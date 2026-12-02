@@ -115,7 +115,7 @@ Context {B : Type@{b}}.
 
 Program Definition NePsh (A : Ty B)
   : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{b q _ _ _ _ _}
+      SetCat@{b q _ _}
   :=
   {|fobj Γ := NeS Γ A
   ; fmap _ _ ρ := ne_rename_resp ρ
@@ -135,7 +135,7 @@ Next Obligation. intros n. symmetry. apply rename_ne_comp. Qed.
 
 Program Definition NfPsh (A : Ty B)
   : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{b q _ _ _ _ _}
+      SetCat@{b q _ _}
   :=
   {|fobj Γ := NfS Γ A
   ; fmap _ _ ρ := nf_rename_resp ρ

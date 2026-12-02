@@ -184,7 +184,7 @@ Qed.
 
 Section PresheafYoneda.
 Universes u p.
-Context {C : Cat} {P : Fct (C^op) SetCat@{u p _ _ _ _ _}}.
+Context {C : Cat} {P : Fct (C^op) SetCat@{u p _ _}}.
 
 (** Evaluate at the lifted identity. Raising the representable to P's value
     universes allows small domains with larger values; both levels of P
@@ -274,7 +274,7 @@ End PresheafYoneda.
 (** 求值与预层映射交换。 *)
 
 Lemma presheaf_yoneda_natural_presheaf@{u p +} {C : Cat}
-    {P Q : Fct (C^op) SetCat@{u p _ _ _ _ _}} {X : @Ob C}
+    {P Q : Fct (C^op) SetCat@{u p _ _}} {X : @Ob C}
     (β : P ⇒ Q) (α : (LiftF ∘F Hom(-,X)) ⇒ P)
   : presheaf_yoneda_resp (C := C) (P := Q) (X := X) (β ∘Nv α) ≈S
       β X (presheaf_yoneda_resp (C := C) (P := P) (X := X) α).
@@ -285,7 +285,7 @@ Proof. reflexivity. Qed.
 (** 求值在表示对象上反变自然。 *)
 
 Lemma presheaf_yoneda_natural_object@{u p +} {C : Cat}
-    {P : Fct (C^op) SetCat@{u p _ _ _ _ _}} {X Y : @Ob C}
+    {P : Fct (C^op) SetCat@{u p _ _}} {X Y : @Ob C}
     (f : Hom X Y) (α : (LiftF ∘F Hom(-,Y)) ⇒ P)
   : presheaf_yoneda_resp (C := C) (P := P) (X := X)
       (α ∘Nv (LiftF ∘Nl f _*N)) ≈S

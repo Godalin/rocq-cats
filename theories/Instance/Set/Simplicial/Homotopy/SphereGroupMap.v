@@ -61,7 +61,7 @@ Local Open Scope ordinal_scope.
 
 Section SphereMapProducts.
 Universes u p.
-Context {X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X Y : Fct (Δ^op) SetCat@{u p _ _}}.
 Context `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}.
 
 (** Compare the image of the source composite with the target choice. *)
@@ -97,7 +97,7 @@ End SphereMapProducts.
 
 Section SphereEqualBaseProducts.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}).
 
 (** Equality transport takes the actual constant sphere to the new unit. *)
 
@@ -148,7 +148,7 @@ End SphereEqualBaseProducts.
 
 Section SphereTargetInverse.
 Universes u p.
-Context (Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (c : Y 0).
+Context (Y : Fct (Δ^op) SetCat@{u p _ _}) (c : Y 0).
 Context `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}.
 Context `{HY3 : !HasHornFillers Y 4 fin_first⁺⁺⁺}.
 Context `{HY4 : !HasHornFillers Y 4 fin_first⁺⁺⁺⁺}.
@@ -186,7 +186,7 @@ End SphereTargetInverse.
 
 Section SphereMapInverses.
 Universes u p.
-Context {X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X Y : Fct (Δ^op) SetCat@{u p _ _}}.
 Context `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}.
 Context `{HY3 : !HasHornFillers Y 4 fin_first⁺⁺⁺}.
 Context `{HY4 : !HasHornFillers Y 4 fin_first⁺⁺⁺⁺}.
@@ -227,7 +227,7 @@ End SphereMapInverses.
 
 Section SphereEqualBaseInverses.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}).
 Context `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}.
 Context `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}.
 Context `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}.
@@ -271,7 +271,7 @@ End SphereEqualBaseInverses.
 
 Section SphereIsomorphismProducts.
 Universes u p.
-Context {X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X Y : Fct (Δ^op) SetCat@{u p _ _}}.
 Context `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}.
 
 (** The same base-corrected inverse of [two_sphere_class_iso] is used. *)

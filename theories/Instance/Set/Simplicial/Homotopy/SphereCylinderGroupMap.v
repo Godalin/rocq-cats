@@ -74,7 +74,7 @@ Local Open Scope ordinal_scope.
 
 Section CylinderMapOperations.
 Universes u p.
-Context {X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}} (α : X ⇒ Y) (b : X 0).
+Context {X Y : Fct (Δ^op) SetCat@{u p _ _}} (α : X ⇒ Y) (b : X 0).
 Context (KRX : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
   (simplex_triangle_horn_missing fin_first s)).
@@ -167,7 +167,7 @@ End CylinderMapOperations.
 
 Section CylinderMapIdentity.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context (KR : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
   (simplex_triangle_horn_missing fin_first s)).
@@ -202,7 +202,7 @@ End CylinderMapIdentity.
 
 Section CylinderMapComposition.
 Universes u p.
-Context {X Y Z : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X Y Z : Fct (Δ^op) SetCat@{u p _ _}}.
 Context (KRX : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
   (simplex_triangle_horn_missing fin_first s)).

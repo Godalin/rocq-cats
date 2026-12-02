@@ -21,7 +21,7 @@ From Cats Require Import
 
 Definition Prof@{u p +} (C D : Cat)
   : Type
-  := Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}).
+  := Fct ((C^op) ×C D) (SetCat@{u p _ _}).
 
 (** Ordinary natural transformations and their designated pointwise equality
     already form the required category; neither ends nor coends are needed. *)
@@ -30,7 +30,7 @@ Definition Prof@{u p +} (C D : Cat)
 
 Definition ProfCat@{u p +} (C D : Cat)
   : Cat
-  := FctCat ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}).
+  := FctCat ((C^op) ×C D) (SetCat@{u p _ _}).
 
 Declare Scope prof_scope.
 Delimit Scope prof_scope with profunctor.
@@ -86,7 +86,7 @@ Notation "'rmap[' P ';' g ']'" := (prof_rmap P g)
 
 Section Actions.
 Universes u p.
-Context {C D : Cat} (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context {C D : Cat} (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 
 (** Changing either arrow by specified equality changes no result. *)
 
@@ -247,7 +247,7 @@ Context (F : Fct C' C) (G : Fct D' D).
 
 (** 独立地在两个变元上预合成。 *)
 
-Definition ProfReindex (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}))
+Definition ProfReindex (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
   : Prof C' D'
   := P ∘F (F^opF ×F G).
 
@@ -256,7 +256,7 @@ Definition ProfReindex (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}))
 (** 重索引后的作用，是原作用施于两个映射后的箭头。 *)
 
 Lemma prof_reindex_dimap
-    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}))
+    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
     {X X' : @Ob C'} {Y Y' : @Ob D'} (f : Hom X' X) (g : Hom Y Y')
   : dimap[ProfReindex P; f; g] ≈f dimap[P; fmap F f; fmap G g].
 Proof. reflexivity. Defined.
@@ -266,7 +266,7 @@ Proof. reflexivity. Defined.
 (** 通过已有右须化运算重索引变换。 *)
 
 Definition ProfReindexN
-    {P Q : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})} (α : P ⇒ Q)
+    {P Q : Fct ((C^op) ×C D) (SetCat@{u p _ _})} (α : P ⇒ Q)
   : ProfReindex P ⇒ ProfReindex Q
   := α ∘Nr (F^opF ×F G).
 
@@ -275,7 +275,7 @@ Definition ProfReindexN
 (** 右须化保留选定自然逆。 *)
 
 Definition prof_reindex_iso
-    {P Q : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}
+    {P Q : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
     (α : P ⇒ Q) (Hα : α ⦂ P ≅N Q)
   : ProfReindexN α ⦂ ProfReindex P ≅N ProfReindex Q
   := nat_whisker_r_iso α (F^opF ×F G) Hα.
@@ -287,7 +287,7 @@ Definition prof_reindex_iso
 
 Definition ProfReindexF
   : Fct (ProfCat C D) (ProfCat C' D')
-  := AtRF (CompNF ((C'^op) ×C D') ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}))
+  := AtRF (CompNF ((C'^op) ×C D') ((C^op) ×C D) (SetCat@{u p _ _}))
       (F^opF ×F G).
 
 (** The inherited functor action agrees with right whiskering in natural
@@ -296,7 +296,7 @@ Definition ProfReindexF
 (** 继承的函子作用按自然相等与右须化一致，不识别变换记录。 *)
 
 Lemma prof_reindex_map
-    {P Q : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})} (α : P ⇒ Q)
+    {P Q : Fct ((C^op) ×C D) (SetCat@{u p _ _})} (α : P ⇒ Q)
   : fmap ProfReindexF α ≈N ProfReindexN α.
 Proof.
   intros [X Y] h.

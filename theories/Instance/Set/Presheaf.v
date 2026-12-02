@@ -95,7 +95,7 @@ End Psh.
 (** 将可表函子提升到独立选择的一对值宇宙；适用于小范畴上的较大预层。 *)
 
 Program Definition RaisedEmbedding@{u p +} {C : Cat}
-  : Fct C (FctCat (C^op) SetCat@{u p _ _ _ _ _})
+  : Fct C (FctCat (C^op) SetCat@{u p _ _})
   :=
   {|fobj X := LiftF ∘F Hom(-,X)
   ; fmap X Y f := LiftF ∘Nl f _*N
@@ -126,7 +126,7 @@ Qed.
 
 Theorem raised_embedding_fully_faithful@{u p +} {C : Cat}
   : is_fully_faithful
-      (RaisedEmbedding : Fct C (FctCat (C^op) SetCat@{u p _ _ _ _ _})).
+      (RaisedEmbedding : Fct C (FctCat (C^op) SetCat@{u p _ _})).
 Proof.
   split.
   - intros X Y α. exists (lower (presheaf_yoneda_resp

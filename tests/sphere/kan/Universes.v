@@ -17,7 +17,7 @@ Constraint l < u, u < p.
 (** Actual gluing at lower ambient equality. *)
 
 Definition lower_horn
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (i : Ordinal 3) (a : Ordinal 3 → TwoSphereS X b)
   : HornS X 3 i
   := SphereTetrahedronHornN X b i a.
@@ -25,7 +25,7 @@ Definition lower_horn
 (** Composite only needs missing face 2, at lower equality. *)
 
 Definition lower_composite
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX : !HasHornFillers X 3 fin_first⁺⁺}
     (x y : TwoSphereS X b)
   : ∃ z : TwoSphereS X b, TwoSphereComposite X b x y z
@@ -34,7 +34,7 @@ Definition lower_composite
 (** RightInverse only needs missing face 1, at lower equality. *)
 
 Definition lower_rightinverse
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX : !HasHornFillers X 3 fin_first⁺}
     (x : TwoSphereS X b)
   : ∃ y : TwoSphereS X b,
@@ -44,7 +44,7 @@ Definition lower_rightinverse
 (** LeftInverse only needs missing face 3, at lower equality. *)
 
 Definition lower_leftinverse
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX : !HasHornFillers X 3 fin_first⁺⁺⁺}
     (x : TwoSphereS X b)
   : ∃ y : TwoSphereS X b,
@@ -54,7 +54,7 @@ Definition lower_leftinverse
 (** Actual gluing at higher ambient equality. *)
 
 Definition higher_horn
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (i : Ordinal 3) (a : Ordinal 3 → TwoSphereS X b)
   : HornS X 3 i
   := SphereTetrahedronHornN X b i a.
@@ -62,7 +62,7 @@ Definition higher_horn
 (** Composite only needs missing face 2, at higher equality. *)
 
 Definition higher_composite
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX : !HasHornFillers X 3 fin_first⁺⁺}
     (x y : TwoSphereS X b)
   : ∃ z : TwoSphereS X b, TwoSphereComposite X b x y z
@@ -71,7 +71,7 @@ Definition higher_composite
 (** RightInverse only needs missing face 1, at higher equality. *)
 
 Definition higher_rightinverse
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX : !HasHornFillers X 3 fin_first⁺}
     (x : TwoSphereS X b)
   : ∃ y : TwoSphereS X b,
@@ -81,7 +81,7 @@ Definition higher_rightinverse
 (** LeftInverse only needs missing face 3, at higher equality. *)
 
 Definition higher_leftinverse
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX : !HasHornFillers X 3 fin_first⁺⁺⁺}
     (x : TwoSphereS X b)
   : ∃ y : TwoSphereS X b,

@@ -67,9 +67,9 @@ Context {B : Type@{b}}.
 
 Definition GluingSyntaxF (A : Ty B)
   : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{u p _ _ _ _ _}
+      SetCat@{u p _ _}
   := LiftF ∘F (TmRenamingPsh A : Fct
-      ((RenamingCat B)^op) SetCat@{b e _ _ _ _ _}).
+      ((RenamingCat B)^op) SetCat@{b e _ _}).
 
 (** Raise the existing semantic presheaf, preserving its value equality. *)
 
@@ -77,9 +77,9 @@ Definition GluingSyntaxF (A : Ty B)
 
 Definition GluingValuesF (A : Ty B)
   : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{u p _ _ _ _ _}
+      SetCat@{u p _ _}
   := LiftF ∘F (SemF A : Fct
-      ((RenamingCat B)^op) SetCat@{s s _ _ _ _ _}).
+      ((RenamingCat B)^op) SetCat@{s s _ _}).
 
 (** The same ambient category also contains lifted long normal syntax. *)
 
@@ -87,9 +87,9 @@ Definition GluingValuesF (A : Ty B)
 
 Definition GluingNormalF (A : Ty B)
   : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{u p _ _ _ _ _}
+      SetCat@{u p _ _}
   := LiftF ∘F (NfPsh A : Fct
-      ((RenamingCat B)^op) SetCat@{b e _ _ _ _ _}).
+      ((RenamingCat B)^op) SetCat@{b e _ _}).
 
 (** Realization is a respectful diagram relation: equation and semantic
     transport give respectfulness; world transport gives the arrow action.
@@ -105,7 +105,7 @@ Program Definition NormalizationRelation (A : Ty B)
   : DiagramRelation (GluingSyntaxF A) (GluingValuesF A)
   :=
   {|diagram_relation Γ t v := Realizes@{b r s l e
-      _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _}
+      _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _}
       A Γ (lower t) (lower v)
   ; diagram_relation_map Γ Δ ρ t v h :=
       realizes_rename A Γ Δ ρ (lower t) (lower v) h
@@ -121,7 +121,7 @@ Defined.
 
 Definition NormalizationGluingF (A : Ty B)
   : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{u p _ _ _ _ _}
+      SetCat@{u p _ _}
   := RelationGluingF (GluingSyntaxF A) (GluingValuesF A)
       (NormalizationRelation A).
 

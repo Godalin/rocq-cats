@@ -37,7 +37,7 @@ Local Open Scope ob_scope.
 Section FixedSquare.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context {Q Q' P P' : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})}.
+Context {Q Q' P P' : Fct ((C^op) ×C C) (SetCat@{u p _ _})}.
 Context (SQ : HasProfStrength MC Q) (SQ' : HasProfStrength MC Q').
 Context (SP : HasProfStrength MC P) (SP' : HasProfStrength MC P').
 Context (β : Q ⇒ Q') (α : P ⇒ P').
@@ -102,7 +102,7 @@ End FixedSquare.
 Section Preservation.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context {Q Q' P P' : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})}.
+Context {Q Q' P P' : Fct ((C^op) ×C C) (SetCat@{u p _ _})}.
 Context (SQ : HasProfStrength MC Q) (SQ' : HasProfStrength MC Q').
 Context (SP : HasProfStrength MC P) (SP' : HasProfStrength MC P').
 Context `{HC : !HasProfComp C C C Q P}.

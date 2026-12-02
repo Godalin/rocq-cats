@@ -113,7 +113,7 @@ Definition lift_reification@{u p +} {B : Type} {A : Ty B}
     {S : Fct ((RenamingCat B)^op) SetCat} (R : HasReification A S)
   : HasReification A
       (LiftF ∘F S : Fct ((RenamingCat B)^op)
-        SetCat@{u p _ _ _ _ _}).
+        SetCat@{u p _ _}).
 Proof.
   unshelve notypeclasses refine
     {|reflect_ne := _
@@ -140,7 +140,7 @@ Defined.
 
 Program Definition ReflectN@{b r u p l +} {B : Type@{b}} {A : Ty B}
     {S : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{u p _ _ _ _ _}} (R : HasReification A S)
+      SetCat@{u p _ _}} (R : HasReification A S)
   : LiftF ∘F NePsh A ⇒ S
   :=
   {|nt Γ :=
@@ -165,9 +165,9 @@ Defined.
 
 Program Definition ReifyN@{b r u p l q +} {B : Type@{b}} {A : Ty B}
     {S : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{u p _ _ _ _ _}} (R : HasReification A S)
+      SetCat@{u p _ _}} (R : HasReification A S)
   : S ⇒ LiftF ∘F (NfPsh A : Fct
-      ((RenamingCat B)^op) SetCat@{b q _ _ _ _ _})
+      ((RenamingCat B)^op) SetCat@{b q _ _})
   :=
   {|nt Γ :=
      {|func v := {|lower := reify_sem R Γ v
@@ -240,7 +240,7 @@ Context {B : Type@{b}}.
 Fixpoint TypeReification (A : Ty B)
   : HasReification A
       (SemF A : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{s s _ _ _ _ _}).
+        SetCat@{s s _ _}).
 Proof.
   destruct A as [b | | A U | A U].
   - unshelve notypeclasses refine

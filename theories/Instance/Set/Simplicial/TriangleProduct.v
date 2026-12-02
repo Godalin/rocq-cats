@@ -41,7 +41,7 @@ Local Open Scope ordinal_scope.
 
 Definition simplex_triangle_product_generator@{u p +} (i : Ordinal 5)
   : SimplicialParameterF
-      (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2 4
+      (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) 2 4
   := ({|lower := SimplexTriangleProductSpaceF i|},
       {|lower := SimplexTriangleProductTimeF i|}).
 
@@ -53,7 +53,7 @@ Definition simplex_triangle_product_generator@{u p +} (i : Ordinal 5)
 Definition simplex_triangle_product_cover@{u p +}
   : is_presheaf_cover
       (Q := SimplicialParameterF
-        (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2)
+        (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) 2)
       simplex_triangle_product_generator.
 Proof.
   intros n [[a] [b]].
@@ -74,11 +74,11 @@ Defined.
 
 Section ProductMaps.
 Universes u p.
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u p _ _}}.
 
 Let Q
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
-  := SimplicialParameterF (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2.
+  : Fct (Δ^op) SetCat@{u p _ _}
+  := SimplicialParameterF (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) 2.
 
 (** Evaluate at an actual maximal staircase. *)
 

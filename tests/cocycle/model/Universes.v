@@ -19,25 +19,25 @@ Context (M : Monoid@{h e l}) (N : Monoid@{e h l}).
 (** Ambient equality below the carrier, with lower native equality. *)
 
 Definition low_equality_model
-  : Fct (Δ^op) SetCat@{u o _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u o _ _}
   := Z²(M).
 
 (** Ambient equality above the carrier, keeping that native profile. *)
 
 Definition high_equality_model
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Z²(M).
 
 (** Exchange the coefficient profile without identifying its levels. *)
 
 Definition opposite_native_low_model
-  : Fct (Δ^op) SetCat@{u o _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u o _ _}
   := Z²(N).
 
 (** The exchanged native profile also permits higher ambient equality. *)
 
 Definition opposite_native_high_model
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Z²(N).
 
 (** The triangle constructor accepts coefficients in the exchanged profile. *)

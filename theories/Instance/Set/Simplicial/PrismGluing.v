@@ -53,7 +53,7 @@ Local Open Scope ordinal_scope.
 
 Definition simplex_prism_generator@{u p +} (m : nat) (i : Ordinal m)
   : SimplicialCylinderF
-      (Δ[m] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (S m)
+      (Δ[m] : Fct (Δ^op) SetCat@{u p _ _}) (S m)
   := ({|lower := σ[m; i]|}, {|lower := SimplexPrismTimeF i|}).
 
 (** Every degree is covered, including degenerate simplices. The witness
@@ -64,7 +64,7 @@ Definition simplex_prism_generator@{u p +} (m : nat) (i : Ordinal m)
 Definition simplex_prism_cover@{u p +} (m : nat)
   : is_presheaf_cover
       (Q := SimplicialCylinderF
-        (Δ[m] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}))
+        (Δ[m] : Fct (Δ^op) SetCat@{u p _ _}))
       (simplex_prism_generator m).
 Proof.
   intros n [[a] [t]]. destruct (SimplexPrismFactor a t) as [i [h [E F]]].
@@ -84,11 +84,11 @@ Defined.
 
 Section PrismGluing.
 Universes u p.
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}} {m : nat}.
+Context {X : Fct (Δ^op) SetCat@{u p _ _}} {m : nat}.
 
 Let Q
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
-  := SimplicialCylinderF (Δ[m] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+  : Fct (Δ^op) SetCat@{u p _ _}
+  := SimplicialCylinderF (Δ[m] : Fct (Δ^op) SetCat@{u p _ _}).
 
 Let e (i : Ordinal m)
   : Q (S m)
@@ -221,7 +221,7 @@ End PrismGluing.
 
 Section TrianglePrismGluing.
 Universes u p.
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u p _ _}}.
 Context (a : Ordinal 2 → X 3).
 Context (H0 : d[X; 2; fin_first⁺] (a fin_first) ≈S
   d[X; 2; fin_first⁺] (a fin_first⁺)).
@@ -244,7 +244,7 @@ Definition simplex_triangle_prism_values_compatible
 
 Definition SimplexTrianglePrismGluingN
   : SimplicialCylinderF
-      (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X
+      (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X
   := SimplexPrismGluingN a simplex_triangle_prism_values_compatible.
 
 (** Its three staircase values recover the supplied tetrahedra. *)
@@ -262,7 +262,7 @@ Proof. apply simplex_prism_gluing_β. Defined.
 Definition simplex_triangle_prism_gluing_universal
   : is_unique (R := @NatEq _ _ _ _)
       (λ K : SimplicialCylinderF
-        (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X,
+        (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X,
         ∀ i, simplex_prism_eval K i ≈S a i) SimplexTrianglePrismGluingN
   := simplex_prism_gluing_universal a simplex_triangle_prism_values_compatible.
 
@@ -274,7 +274,7 @@ End TrianglePrismGluing.
 (** 不同值和相邻方程见证仅按值的逐点指定相等比较。 *)
 
 Lemma simplex_triangle_prism_gluing_proper@{u p +}
-    {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}} (a b : Ordinal 2 → X 3)
+    {X : Fct (Δ^op) SetCat@{u p _ _}} (a b : Ordinal 2 → X 3)
     (H0 : d[X; 2; fin_first⁺] (a fin_first) ≈S
       d[X; 2; fin_first⁺] (a fin_first⁺))
     (H1 : d[X; 2; fin_first⁺⁺] (a fin_first⁺) ≈S
@@ -294,9 +294,9 @@ Proof. apply simplex_prism_gluing_proper. exact E. Defined.
 (** 读取实际三角柱并重新粘合，恢复该映射，与所导出相容证明无关。 *)
 
 Lemma simplex_triangle_prism_gluing_η@{u p +}
-    {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}
+    {X : Fct (Δ^op) SetCat@{u p _ _}}
     (K : SimplicialCylinderF
-      (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X)
+      (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X)
   : SimplexTrianglePrismGluingN (λ i, simplex_prism_eval K i)
       (simplex_prism_values_adjacent K fin_first)
       (simplex_prism_values_adjacent K fin_first⁺) ≈N K.
@@ -315,9 +315,9 @@ Defined.
     判据加强为粘合存在性，不使用 Kan。 *)
 
 Definition simplex_triangle_prism_gluing_iff@{u p +}
-    {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}} (a : Ordinal 2 → X 3)
+    {X : Fct (Δ^op) SetCat@{u p _ _}} (a : Ordinal 2 → X 3)
   : (∃ K : SimplicialCylinderF
-        (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X,
+        (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X,
         ∀ i, simplex_prism_eval K i ≈S a i) ↔
       (d[X; 2; fin_first⁺] (a fin_first) ≈S
         d[X; 2; fin_first⁺] (a fin_first⁺)) ∧

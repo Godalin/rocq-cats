@@ -27,7 +27,7 @@ From Cats.Set Require Export
 (** 指标不交和具有原反离散极限性质；生成相等无需 UIP 即给出保相等性。 *)
 
 Program Definition SetCat_IndexedCoproductColimit@{i u p +} {I : Type@{i}}
-    (D : Fct (DiscreteCat I) (SetCat@{u p _ _ _ _ _}))
+    (D : Fct (DiscreteCat I) (SetCat@{u p _ _}))
   : HasColimit SetCat D
   :=
   {|hasOpLimit :=
@@ -51,7 +51,7 @@ Defined.
 (** 显式启用给定索引类型上的全部余积；模型要求 [i ≤ u ≤ p]，不使用大小重设。 *)
 
 Program Definition SetCat_HasIndexedCoproducts@{i u p +} (I : Type@{i})
-  : HasColimitsOfShape (SetCat@{u p _ _ _ _ _}) (DiscreteCat I)
+  : HasColimitsOfShape (SetCat@{u p _ _}) (DiscreteCat I)
   :=
   {|hasOpLimits :=
       {|hasLimit D := @TransportedLimit _ (SetCat^op) _ D
@@ -67,7 +67,7 @@ Program Definition SetCat_HasIndexedCoproducts@{i u p +} (I : Type@{i})
 (** 有限余积使用始对象及二元和，因此不同于一般生成指标和模型，不需要 [u ≤ p]。 *)
 
 Definition SetCat_FiniteCoproductColimits@{u p +} (n : nat)
-  : HasColimitsOfShape (SetCat@{u p _ _ _ _ _}) (DiscreteCat (Fin n))
+  : HasColimitsOfShape (SetCat@{u p _ _}) (DiscreteCat (Fin n))
   := @FiniteCoproductColimits SetCat SetCat_HasInitial SetCat_HasCoproduct n.
 
 (** Nested indexed coproducts instantiate the dependent-index theorem with
@@ -76,7 +76,7 @@ Definition SetCat_FiniteCoproductColimits@{u p +} (n : nat)
 (** 嵌套指标余积以同样显式的模型大小界实例化依赖索引定理。 *)
 
 Definition SetCat_SigmaCoproductColimits@{u p +} {I : Type} (J : I → Type)
-  : HasColimitsOfShape (SetCat@{u p _ _ _ _ _}) (DiscreteCat (∃ i, J i))
+  : HasColimitsOfShape (SetCat@{u p _ _}) (DiscreteCat (∃ i, J i))
   := @SigmaCoproductColimits SetCat I J (SetCat_HasIndexedCoproducts I)
       (λ i, SetCat_HasIndexedCoproducts (J i)).
 
@@ -86,7 +86,7 @@ Definition SetCat_SigmaCoproductColimits@{u p +} {I : Type} (J : I → Type)
 (** 两个特定余积及选定余等化子通过共用抽象构造给出一般图式余极限。 *)
 
 Definition SetCat_DiagramColimit@{u p +} {J : Cat}
-    (D : Fct J (SetCat@{u p _ _ _ _ _}))
+    (D : Fct J (SetCat@{u p _ _}))
   : HasColimit SetCat D
   := @CoproductsCoequalizerColimit J SetCat D
       (SetCat_IndexedCoproductColimit (DiscreteF (CodiagramObj D)))
@@ -99,7 +99,7 @@ Definition SetCat_DiagramColimit@{u p +} {J : Cat}
 (** 通过原反积／等化子定理选择大小有界形状的全部余极限。 *)
 
 Definition SetCat_HasColimitsOfShape@{u p +} (J : Cat)
-  : HasColimitsOfShape (SetCat@{u p _ _ _ _ _}) J
+  : HasColimitsOfShape (SetCat@{u p _ _}) J
   := @IndexedCoproductsCoequalizerColimits J SetCat
       (SetCat_HasIndexedCoproducts (@Ob J))
       (SetCat_HasIndexedCoproducts (ArrowOb (J^op))) SetCat_HasCoequalizer.
@@ -110,7 +110,7 @@ Definition SetCat_HasColimitsOfShape@{u p +} (J : Cat)
 (** 图生成余极限使用顶点及反向生成边上的余积，而不按全部路径取余积。 *)
 
 Definition SetCat_GraphColimits@{u p +} (G : Graph)
-  : HasColimitsOfShape (SetCat@{u p _ _ _ _ _}) (FreeCat G)
+  : HasColimitsOfShape (SetCat@{u p _ _}) (FreeCat G)
   := @GraphCoproductsCoequalizerColimits G SetCat
       (SetCat_HasIndexedCoproducts (@Vtx G))
       (SetCat_HasIndexedCoproducts (GraphEdges (G^opG)))
@@ -124,7 +124,7 @@ Definition SetCat_GraphColimits@{u p +} (G : Graph)
 
 Definition SetCat_FiniteColimits@{u p +} {J : Cat}
     `{HJ : !HasFiniteHomCover J}
-  : HasColimitsOfShape (SetCat@{u p _ _ _ _ _}) J
+  : HasColimitsOfShape (SetCat@{u p _ _}) J
   := @FiniteColimits SetCat J SetCat_HasInitial SetCat_HasCoproduct
       SetCat_HasCoequalizer HJ.
 
@@ -135,7 +135,7 @@ Definition SetCat_FiniteColimits@{u p +} {J : Cat}
 
 Definition SetCat_GeneratedColimits@{u p +} {J : Cat}
     `{HJ : !HasFiniteGen J}
-  : HasColimitsOfShape (SetCat@{u p _ _ _ _ _}) J
+  : HasColimitsOfShape (SetCat@{u p _ _}) J
   := @GeneratedColimits SetCat J SetCat_HasInitial SetCat_HasCoproduct
       SetCat_HasCoequalizer HJ.
 
@@ -145,6 +145,6 @@ Definition SetCat_GeneratedColimits@{u p +} {J : Cat}
 
 Definition SetCat_FiniteGraphColimits@{u p +} {n : nat}
     (k : Fin n → Fin n → nat)
-  : HasColimitsOfShape (SetCat@{u p _ _ _ _ _}) (FreeCat (FiniteGraph k))
+  : HasColimitsOfShape (SetCat@{u p _ _}) (FreeCat (FiniteGraph k))
   := @FiniteGraphColimits SetCat SetCat_HasInitial SetCat_HasCoproduct
       SetCat_HasCoequalizer n k.

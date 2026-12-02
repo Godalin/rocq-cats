@@ -85,12 +85,12 @@ End Rewriting.
 
 Module HomModel.
 Definition C
-  := SetCat@{Set Set _ _ _ _ _}.
+  := SetCat@{Set Set _ _}.
 Definition MC
   : HasMonoidal C
   := SetCartMonoidal.
 Definition H
-  : Fct ((C^op) ×C C) (SetCat@{Set Set _ _ _ _ _})
+  : Fct ((C^op) ×C C) (SetCat@{Set Set _ _})
   := HomProf C.
 Definition S
   : HasProfStrength MC H

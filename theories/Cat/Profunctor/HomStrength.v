@@ -34,7 +34,7 @@ Section HomStrength.
 Universes o h e s u p.
 Context {C : Cat@{o h e s s}} (MC : HasMonoidal C).
 Let H
-  : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})
+  : Fct ((C^op) ×C C) (SetCat@{u p _ _})
   := HomProf C.
 
 (** The original Hom map of the original left-context functor supplies

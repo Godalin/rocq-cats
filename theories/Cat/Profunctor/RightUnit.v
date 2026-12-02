@@ -41,7 +41,7 @@ Local Open Scope prof_scope.
 Section Kernels.
 Universes u p.
 Context {C D : Cat}.
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context (X : @Ob C) (Z : @Ob D).
 
 (** Exchange the reversed kernel's Hom/value factors into co-Yoneda order. *)
@@ -151,7 +151,7 @@ End Kernels.
 (** 在原 [P] 值上显式选择此特殊复合；导入模块不选择全局复合模型。 *)
 
 Program Definition ProfRightUnitComp@{u p +} {C D : Cat}
-    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}))
+    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
   : HasProfComp C C D P (HomProf C)
   :=
   {|hasProfCompCoend X Z :=
@@ -177,7 +177,7 @@ Program Definition ProfRightUnitComp@{u p +} {C D : Cat}
 Section FixedCoend.
 Universes u p.
 Context {C D : Cat}.
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context (X : @Ob C) (Z : @Ob D).
 Context `{HC : !HasCoend SetCat
     (ProfCompKernel P (HomProf C) X Z)}.
@@ -199,7 +199,7 @@ Lemma prof_right_unit_β (Y : @Ob C) (h : Hom X Y) (x : P (Y,Z))
       ({|lower := h|},x)) ≈S lmap[P; h] x.
 Proof.
   transitivity (ProfRightUnitCowedge P X Z Y ({|lower := h|},x)).
-  - exact (@coend_β C (SetCat@{u p _ _ _ _ _})
+  - exact (@coend_β C (SetCat@{u p _ _})
       (ProfCompKernel P (HomProf C) X Z) HC (P (X,Z))
       (ProfRightUnitCowedge P X Z) Y ({|lower := h|},x)).
   - reflexivity.
@@ -271,7 +271,7 @@ End FixedCoend.
 Section OuterNaturality.
 Universes u p.
 Context {C D : Cat}.
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 
 (** The evaluation cowedges commute with the existing boundary maps. *)
 
@@ -308,7 +308,7 @@ Program Definition ProfRightUnitorN
   |}.
 Next Obligation.
   destruct X as [X Z], Y as [X' Z'], f as [f g]. cbn.
-  refine (@coend_hom_ext C (SetCat@{u p _ _ _ _ _})
+  refine (@coend_hom_ext C (SetCat@{u p _ _})
     (ProfCompKernel P (HomProf C) X Z)
     (@hasProfCompCoend C C D P (HomProf C) HC X Z) (P (X',Z'))
     (prof_right_unit_out P X' Z' ∘r
@@ -368,7 +368,7 @@ End OuterNaturality.
 Section InputNaturality.
 Universes u p.
 Context {C D : Cat}.
-Context {P Q : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}.
+Context {P Q : Fct ((C^op) ×C D) (SetCat@{u p _ _})}.
 Context (α : P ⇒ Q).
 
 (** Two fixed-boundary coends suffice for the input-transformation square. *)
@@ -382,7 +382,7 @@ Lemma prof_right_unit_out_input (X : @Ob C) (Z : @Ob D)
       coend_map (ProfCompInputN α (IdN (F := HomProf C)) X Z))
       ≈f (α (X,Z) ∘r prof_right_unit_out P X Z).
 Proof.
-  refine (@coend_hom_ext C (SetCat@{u p _ _ _ _ _})
+  refine (@coend_hom_ext C (SetCat@{u p _ _})
     (ProfCompKernel P (HomProf C) X Z) HP (Q (X,Z))
     (prof_right_unit_out Q X Z ∘r coend_map
       (ProfCompInputN α (IdN (F := HomProf C)) X Z))

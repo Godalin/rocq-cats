@@ -29,8 +29,8 @@ Local Open Scope applicative_scope.
 
 Section Pure.
 Universes u p.
-Context (F : Fct (SetCat@{u p _ _ _ _ _})
-    (SetCat@{u p _ _ _ _ _})) (e : F UnitS).
+Context (F : Fct (SetCat@{u p _ _})
+    (SetCat@{u p _ _})) (e : F UnitS).
 
 (** Map the chosen terminal value along the constant with the supplied value. *)
 
@@ -51,7 +51,7 @@ Defined.
 (** 函子复合律给出关于通常值类型的自然性。 *)
 
 Program Definition SetPureN
-  : (@IdF (SetCat@{u p _ _ _ _ _})) ⇒ F
+  : (@IdF (SetCat@{u p _ _})) ⇒ F
   :=
   {|nt X := set_pure_map X
   |}.
@@ -110,7 +110,7 @@ End Pure.
 Section Lax.
 Universes u p.
 Let SM
-  : HasMonoidal (SetCat@{u p _ _ _ _ _})
+  : HasMonoidal (SetCat@{u p _ _})
   := SetCartMonoidal.
 Context (L : @LaxMonoidalFct _ _ SM SM).
 
@@ -119,7 +119,7 @@ Context (L : @LaxMonoidalFct _ _ SM SM).
 (** Lax 单位决定纯值，无须另选强度。 *)
 
 Definition SetLaxPureN
-  : (@IdF (SetCat@{u p _ _ _ _ _})) ⇒ L
+  : (@IdF (SetCat@{u p _ _})) ⇒ L
   := SetPureN L (φ₀[L] tt).
 
 (** The recovered terminal component is the original lax unit map. *)
@@ -174,7 +174,7 @@ Defined.
 (** 显式选择原生 Applicative，父结构恰为 [L]；导入不添加全局选择或强制转换路径。 *)
 
 Program Definition SetLaxA
-  : Applicative (SetCat@{u p _ _ _ _ _})
+  : Applicative (SetCat@{u p _ _})
   := ApplicativeOfLaxMonoidalFct L
     {|applicative_pure := SetLaxPureN
     ; applicative_pure_unit := set_lax_pure_unit
@@ -198,7 +198,7 @@ Section Preservation.
 Universes u p.
 Let SC
   : Cat
-  := SetCat@{u p _ _ _ _ _}.
+  := SetCat@{u p _ _}.
 Let SM
   : HasMonoidal SC
   := SetCartMonoidal.

@@ -86,7 +86,7 @@ Local Open Scope ordinal_scope.
 
 Section CylinderPrismWitnesses.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context {x y : TwoSphereS X b} (H : TwoSphereCylinderHomotopy X b x y).
 
 (** Restrict the time coordinate as well as the spatial coface before
@@ -176,7 +176,7 @@ End CylinderPrismWitnesses.
 
 Section CylinderClassDescent.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context `{HX1 : !HasHornFillers X 4 fin_first⁺}.
 Context `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}.
 

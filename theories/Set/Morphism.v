@@ -219,17 +219,22 @@ Next Obligation. intros x x' Hx. exact Hx. Defined.
 
 (** Composition applies the right map first: [(f ∘r g) x] computes to
     [f (g x)]. Preservation follows by applying the preservation proofs
-    of [g] and then [f]. *)
+    of [g] and then [f]. This witness stays transparent because dependent
+    families can inspect the resulting target equality during transport. *)
 
 (** 复合先应用右侧映射：[(f ∘r g) x] 计算为 [f (g x)]。依次应用 [g] 与 [f]
-    的保相等证明即可得到复合的保相等性。 *)
+    的保相等证明即可得到复合的保相等性。此见证保持透明，因为依赖族运输时
+    可能检查所得目标相等。 *)
 
 Program Definition comp_resp {X Y Z} (f : Y →r Z) (g : X →r Y)
   : X →r Z
   :=
   {|func (x : X) := f (g x)
   |}.
-Next Obligation. intros x x' Hx. rewrite Hx. reflexivity. Defined.
+Next Obligation.
+  intros x x' Hx.
+  exact (@func_proper _ _ f _ _ (@func_proper _ _ g _ _ Hx)).
+Defined.
 
 Infix "∘r" := comp_resp
   (at level 50)

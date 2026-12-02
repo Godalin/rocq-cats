@@ -24,7 +24,7 @@ Constraint l < u, u < p.
 (** Two generated inputs transport supplied composites in both directions. *)
 
 Definition lower_transport
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -37,7 +37,7 @@ Definition lower_transport
 (** Supplied composites can be compared without a dimension-three choice. *)
 
 Definition lower_comparison
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -52,7 +52,7 @@ Definition lower_comparison
 (** Raw multiplication requires only its explicit three-horn choice. *)
 
 Definition lower_raw_mul
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (H : HasHornFillers X 3 fin_first⁺⁺)
   : TwoSphereClassS X b → TwoSphereClassS X b → TwoSphereClassS X b
   := two_sphere_kan_mul X b H.
@@ -60,7 +60,7 @@ Definition lower_raw_mul
 (** The chosen magma uses the same independently sized class setoid. *)
 
 Definition lower_magma
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -71,7 +71,7 @@ Definition lower_magma
 (** Independent three-horn choices give equal product-setoid maps. *)
 
 Definition lower_choice
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -83,7 +83,7 @@ Definition lower_choice
 (** Two generated inputs transport supplied composites in both directions. *)
 
 Definition higher_transport
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -96,7 +96,7 @@ Definition higher_transport
 (** Supplied composites can be compared without a dimension-three choice. *)
 
 Definition higher_comparison
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -111,7 +111,7 @@ Definition higher_comparison
 (** Raw multiplication requires only its explicit three-horn choice. *)
 
 Definition higher_raw_mul
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (H : HasHornFillers X 3 fin_first⁺⁺)
   : TwoSphereClassS X b → TwoSphereClassS X b → TwoSphereClassS X b
   := two_sphere_kan_mul X b H.
@@ -119,7 +119,7 @@ Definition higher_raw_mul
 (** The chosen magma uses the same independently sized class setoid. *)
 
 Definition higher_magma
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -130,7 +130,7 @@ Definition higher_magma
 (** Independent three-horn choices give equal product-setoid maps. *)
 
 Definition higher_choice
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}

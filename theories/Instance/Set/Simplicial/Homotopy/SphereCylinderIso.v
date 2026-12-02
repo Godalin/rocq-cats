@@ -83,7 +83,7 @@ Local Open Scope ordinal_scope.
 
 Section CylinderIsomorphism.
 Universes u p.
-Context {X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X Y : Fct (Δ^op) SetCat@{u p _ _}}.
 Context (α : X ⇒ Y) (A : α ⦂ X ≅N Y) (b : X 0).
 Context (KRX : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
@@ -225,7 +225,7 @@ Defined.
 
 Definition two_sphere_cylinder_iso@{v q +}
   : LiftS@{_ _ v q} (TwoSphereCylinderS X b KRX KCX)
-      ≅[SetCat@{v q _ _ _ _ _}]
+      ≅[SetCat@{v q _ _}]
       LiftS@{_ _ v q} (TwoSphereCylinderS Y (α 0 b) KRY KCY)
   := iso_trans (iso_symm (two_sphere_cylinder_class_iso X b KRX KCX))
       (iso_trans (two_sphere_class_iso α A b)

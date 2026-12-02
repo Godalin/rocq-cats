@@ -70,7 +70,7 @@ x \arrow[ur,"H"] \arrow[rr,dashed,"{\mathrm{composite}}"'] && z
 
 Section RelativeExtensions.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context (r : Ordinal 2).
 
 (** The one restriction equation supplies full relative boundary and all
@@ -141,7 +141,7 @@ End RelativeExtensions.
 
 Section CylinderOperations.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context {x y z : TwoSphereS X b}.
 
 Local Opaque SphereRelativeTriangleExtension.

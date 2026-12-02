@@ -23,7 +23,7 @@ Constraint l < u, u < p.
 (** The left unit tetrahedron needs no selected filler. *)
 
 Definition lower_left_witness
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x : TwoSphereS X b)
   : TwoSphereComposite X b (two_sphere_base X b) x x
   := SphereLeftUnitComposite X b x.
@@ -31,7 +31,7 @@ Definition lower_left_witness
 (** The right unit tetrahedron needs no selected filler. *)
 
 Definition lower_right_witness
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x : TwoSphereS X b)
   : TwoSphereComposite X b x (two_sphere_base X b) x
   := SphereRightUnitComposite X b x.
@@ -39,7 +39,7 @@ Definition lower_right_witness
 (** The left unit law uses only output comparison and multiplication. *)
 
 Definition lower_unit_l
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     (H : HasHornFillers X 3 fin_first⁺⁺) (x : TwoSphereClassS X b)
   : two_sphere_kan_mul X b H (two_sphere_base X b) x ≈S x
@@ -48,7 +48,7 @@ Definition lower_unit_l
 (** The right unit law uses only output comparison and multiplication. *)
 
 Definition lower_unit_r
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     (H : HasHornFillers X 3 fin_first⁺⁺) (x : TwoSphereClassS X b)
   : two_sphere_kan_mul X b H x (two_sphere_base X b) ≈S x
@@ -57,7 +57,7 @@ Definition lower_unit_r
 (** The left candidate needs only its own three-horn choice. *)
 
 Definition lower_inverse_l
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     (H : HasHornFillers X 3 fin_first⁺⁺)
     (K : HasHornFillers X 3 fin_first⁺⁺⁺) (x : TwoSphereClassS X b)
@@ -68,7 +68,7 @@ Definition lower_inverse_l
 (** The right candidate needs only its own three-horn choice. *)
 
 Definition lower_inverse_r
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     (H : HasHornFillers X 3 fin_first⁺⁺)
     (K : HasHornFillers X 3 fin_first⁺) (x : TwoSphereClassS X b)
@@ -79,7 +79,7 @@ Definition lower_inverse_r
 (** The left unit tetrahedron needs no selected filler. *)
 
 Definition higher_left_witness
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x : TwoSphereS X b)
   : TwoSphereComposite X b (two_sphere_base X b) x x
   := SphereLeftUnitComposite X b x.
@@ -87,7 +87,7 @@ Definition higher_left_witness
 (** The right unit tetrahedron needs no selected filler. *)
 
 Definition higher_right_witness
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x : TwoSphereS X b)
   : TwoSphereComposite X b x (two_sphere_base X b) x
   := SphereRightUnitComposite X b x.
@@ -95,7 +95,7 @@ Definition higher_right_witness
 (** The left unit law uses only output comparison and multiplication. *)
 
 Definition higher_unit_l
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     (H : HasHornFillers X 3 fin_first⁺⁺) (x : TwoSphereClassS X b)
   : two_sphere_kan_mul X b H (two_sphere_base X b) x ≈S x
@@ -104,7 +104,7 @@ Definition higher_unit_l
 (** The right unit law uses only output comparison and multiplication. *)
 
 Definition higher_unit_r
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     (H : HasHornFillers X 3 fin_first⁺⁺) (x : TwoSphereClassS X b)
   : two_sphere_kan_mul X b H x (two_sphere_base X b) ≈S x
@@ -113,7 +113,7 @@ Definition higher_unit_r
 (** The left candidate needs only its own three-horn choice. *)
 
 Definition higher_inverse_l
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     (H : HasHornFillers X 3 fin_first⁺⁺)
     (K : HasHornFillers X 3 fin_first⁺⁺⁺) (x : TwoSphereClassS X b)
@@ -124,7 +124,7 @@ Definition higher_inverse_l
 (** The right candidate needs only its own three-horn choice. *)
 
 Definition higher_inverse_r
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     (H : HasHornFillers X 3 fin_first⁺⁺)
     (K : HasHornFillers X 3 fin_first⁺) (x : TwoSphereClassS X b)

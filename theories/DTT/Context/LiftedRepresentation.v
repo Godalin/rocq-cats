@@ -35,8 +35,8 @@ Context {C : Cat} (T : Fct (C^op) FamCat)
 (** 提升泛配对，由已有替换律得到自然性，保留原生项与 Hom 宇宙的独立性。 *)
 
 Program Definition ContextPairLiftN@{v q +} {Γ : @Ob C} (A : Ty T Γ)
-  : ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF T A) ⇒
-      ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F Hom(-, Γ ▹[T] A))
+  : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF T A) ⇒
+      ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F Hom(-, Γ ▹[T] A))
   :=
   {|nt Δ := (context_pair_resp T A Δ)^↑S|}.
 Next Obligation.
@@ -52,8 +52,8 @@ Defined.
     仅显式包装使用共同上界。 *)
 
 Definition context_pair_lifted_nat_iso@{v q +} {Γ : @Ob C} (A : Ty T Γ)
-  : ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF T A) ≅N
-      ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F Hom(-, Γ ▹[T] A)).
+  : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF T A) ≅N
+      ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F Hom(-, Γ ▹[T] A)).
 Proof.
   exists (ContextPairLiftN A). intros Δ.
   exists ((context_unpair_resp T A Δ)^↑S). split.
@@ -71,8 +71,8 @@ Defined.
 (** 一般自然逆构造保留提升后的逆配对分量，无需另行提供自然性证明。 *)
 
 Definition ContextUnpairLiftN@{v q +} {Γ : @Ob C} (A : Ty T Γ)
-  : ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F Hom(-, Γ ▹[T] A)) ⇒
-      ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF T A)
+  : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F Hom(-, Γ ▹[T] A)) ⇒
+      ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF T A)
   := InvN (ContextPairLiftN A) (context_pair_lifted_nat_iso A).2.
 
 End LiftedContextRepresentation.

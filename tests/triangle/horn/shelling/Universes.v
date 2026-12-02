@@ -17,10 +17,10 @@ Universes l u p.
 Constraint l < u, u < p.
 Context (r : Ordinal 2) (s : Ordinal 8) (n : nat).
 Let Q
-  : Fct (Δ^op) SetCat@{u l _ _ _ _ _}
-  := SimplicialParameterF (Δ[2] : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) 2.
+  : Fct (Δ^op) SetCat@{u l _ _}
+  := SimplicialParameterF (Δ[2] : Fct (Δ^op) SetCat@{u l _ _}) 2.
 Let R
-  : Fct (Δ^op) SetCat@{u l _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u l _ _}
   := Λ[S (simplex_triangle_horn_face_dim s); simplex_triangle_horn_missing r s].
 
 Program Definition lower_old_horn
@@ -64,10 +64,10 @@ Universes l u p.
 Constraint l < u, u < p.
 Context (r : Ordinal 2) (s : Ordinal 8) (n : nat).
 Let Q
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
-  := SimplicialParameterF (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2.
+  : Fct (Δ^op) SetCat@{u p _ _}
+  := SimplicialParameterF (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) 2.
 Let R
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Λ[S (simplex_triangle_horn_face_dim s); simplex_triangle_horn_missing r s].
 
 Program Definition higher_old_horn

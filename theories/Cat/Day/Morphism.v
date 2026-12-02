@@ -31,7 +31,7 @@ Local Open Scope monoidal_scope.
 Section UnitPreservation.
 Universes u p.
 Context {C : Cat} (I : @Ob C)
-    (F G : Fct C (SetCat@{u p _ _ _ _ _}))
+    (F G : Fct C (SetCat@{u p _ _}))
     (η : DayUnitF I ⇒ F) (θ : DayUnitF I ⇒ G) (α : F ⇒ G).
 
 (** A unit square commutes exactly when the selected values are preserved. *)
@@ -72,7 +72,7 @@ End UnitPreservation.
 Section BinaryPreservation.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C)
-    (F G : Fct C (SetCat@{u p _ _ _ _ _}))
+    (F G : Fct C (SetCat@{u p _ _}))
     `{HF : !HasDay C T F F} `{HG : !HasDay C T G G}
     (μ : DayF T F F ⇒ F) (ν : DayF T G G ⇒ G) (α : F ⇒ G).
 
@@ -131,20 +131,20 @@ End BinaryPreservation.
 Section MonoidPreservation.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C)
-    `(HD : ∀ F G : Fct C (SetCat@{u p _ _ _ _ _}),
+    `(HD : ∀ F G : Fct C (SetCat@{u p _ _}),
       HasDay C (tensorF (C := C)) F G).
 Let DM
-  : HasMonoidal (FctCat C (SetCat@{u p _ _ _ _ _}))
+  : HasMonoidal (FctCat C (SetCat@{u p _ _}))
   := MonoidalDay MC HD.
 Let SM
-  : HasMonoidal (SetCat@{u p _ _ _ _ _})
+  : HasMonoidal (SetCat@{u p _ _})
   := @CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct.
 
 (** The selected tensor action agrees with the universal Day action. *)
 
 (** 选定张量作用与泛 Day 作用一致。 *)
 
-Local Lemma day_hom_tensor_map {F G : Fct C (SetCat@{u p _ _ _ _ _})}
+Local Lemma day_hom_tensor_map {F G : Fct C (SetCat@{u p _ _})}
     (α : F ⇒ G)
   : tensor_map (IM := HasMonoidal_interchange DM)
       (X := F) (X' := G) (Y := F) (Y' := G) α α ≈N

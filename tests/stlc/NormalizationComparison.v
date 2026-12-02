@@ -27,7 +27,7 @@ Constraint b < r, r < e, e < p, p < l.
 Context {B : Type@{b}} (A : Ty B).
 Context (I : (NfEmbedN A) ⦂
     (NfPsh A : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{b e _ _ _ _ _}) ≅N TmRenamingPsh A).
+      SetCat@{b e _ _}) ≅N TmRenamingPsh A).
 
 (** Neither endpoint's irreducibility is needed for agreement. *)
 
@@ -50,7 +50,7 @@ Constraint b < e, e < r, r < l, l < p.
 Context {B : Type@{b}} (A : Ty B).
 Context (I : (NfEmbedN A) ⦂
     (NfPsh A : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{b e _ _ _ _ _}) ≅N TmRenamingPsh A).
+      SetCat@{b e _ _}) ≅N TmRenamingPsh A).
 
 (** Irreducibility certificates and paths retain their own bounds. *)
 

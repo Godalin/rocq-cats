@@ -80,9 +80,9 @@ Defined.
 (** 替换相干性使前向比较自然；基底分量为恒等映射，相等使用相干运输。 *)
 
 Program Definition ContextElementsTyTmN@{v q +}
-  : ((FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q _ _ _ _ _ _})
+  : ((FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q})
       ∘F T) ⇒
-    ((FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q _ _ _ _ _ _})
+    ((FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q})
       ∘F @DisplayTyTmF C P HD)
   := {|nt Γ := fam_map_to_fam (ContextElementsFiberMap Γ)|}.
 Next Obligation.
@@ -100,9 +100,9 @@ Defined.
     不宣称函子记录或未提升的不同大小范畴原生相等。 *)
 
 Definition context_elements_ty_tm_iso@{v q +}
-  : ((FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q _ _ _ _ _ _})
+  : ((FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q})
       ∘F T) ≅N
-    ((FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q _ _ _ _ _ _})
+    ((FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q})
       ∘F @DisplayTyTmF C P HD).
 Proof.
   exists ContextElementsTyTmN. intros Γ.
@@ -116,9 +116,9 @@ Defined.
 (** 一般自然逆构造提供逆向比较，并保留同一显式逆向纤维映射。 *)
 
 Definition ContextElementsTyTmInvN@{v q +}
-  : ((FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q _ _ _ _ _ _})
+  : ((FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q})
       ∘F @DisplayTyTmF C P HD) ⇒
-    ((FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q _ _ _ _ _ _})
+    ((FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q})
       ∘F T)
   := InvN ContextElementsTyTmN (context_elements_ty_tm_iso).2.
 

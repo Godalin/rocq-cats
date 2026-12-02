@@ -81,10 +81,15 @@ On Rocq 9.0.1 the category signature is still `Cat@{o h p l q}`, with
 The carrier, equality and category universes match the previous interface.
 
 `SetCat@{u p +}` explicitly names the carrier and equality sizes of its
-objects first. Its inferred auxiliary parameters follow those two names;
-positional applications in fixed-size models were updated accordingly.
+objects first. Its complete application is `SetCat@{u p o h}`, with
+`u < o`, `p < o`, `u <= h` and `p <= h`, and target
+`Cat@{o h h h h}`. Carrier and equality sizes remain independent.
 The size of a respectful-map carrier includes its respectfulness witnesses,
 so the sizes of the resulting category's homs need not be the input `u` and `p`.
+Composition applies the two supplied preservation maps directly. This keeps
+Type-valued equality witnesses transparent for dependent transport and removes
+three auxiliary universe parameters previously introduced by setoid rewriting;
+explicit model applications retain the four mathematical parameters above.
 
 The local `p <= u` bound of the fixed-size family–slice equivalence remains:
 its fiber representation stores equality witnesses in the carrier. It is

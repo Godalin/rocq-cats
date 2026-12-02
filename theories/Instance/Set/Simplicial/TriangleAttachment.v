@@ -59,10 +59,10 @@ Universes u p.
 Context (r : Ordinal 2) (s : Ordinal 8).
 
 Let O
-  : PresheafRegion (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+  : PresheafRegion (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _})
   := TriangleHornRegion r (fin_rank s).
 Let N
-  : PresheafRegion (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+  : PresheafRegion (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _})
   := TriangleHornCellRegion r s.
 
 (** Transport the old membership to the retained cell coordinates before
@@ -86,7 +86,7 @@ Defined.
 Program Definition TriangleHornOverlapN
   : RegionPsh (RegionIntersection O N) ⇒
       (Λ[S (simplex_triangle_horn_face_dim s); simplex_triangle_horn_missing r s]
-        : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+        : Fct (Δ^op) SetCat@{u p _ _})
   :=
   {|nt n :=
       {|func x := {|lower := ((snd x.2).1; triangle_horn_overlap_member n x)|}
@@ -136,7 +136,7 @@ Defined.
     抽象映射，再代入任何计算得到的中介。 *)
 
 Definition triangle_horn_attachment_ext
-    {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}
+    {X : Fct (Δ^op) SetCat@{u p _ _}}
     (k l : TriangleHornStage r (S (fin_rank s)) ⇒ X)
     (E : (k ∘Nv TriangleHornStageInclusionN r s) ≈N
       (l ∘Nv TriangleHornStageInclusionN r s))
@@ -178,10 +178,10 @@ Defined.
 
 Local Opaque RegionUnionGluingN PresheafDescendN.
 
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u p _ _}}.
 Context (a : TriangleHornStage r (fin_rank s) ⇒ X)
     (b : (Δ[S (simplex_triangle_horn_face_dim s)] :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X).
+      Fct (Δ^op) SetCat@{u p _ _}) ⇒ X).
 Context (H : (a ∘Nv TriangleHornAttachingN r s) ≈N
     (b ∘Nv ιΛ[S (simplex_triangle_horn_face_dim s);
       simplex_triangle_horn_missing r s])).
@@ -215,7 +215,7 @@ Let TriangleHornUnionExtension
       ((t ∘Nv RegionUnionLeftN O N) ≈N a) ∧
       ((t ∘Nv RegionUnionRightN O N) ≈N
         (b ∘Nv TriangleHornCellInverseN r s))
-  := PushoutMapExtension (C := FctCat (Δ^op) SetCat@{u p _ _ _ _ _})
+  := PushoutMapExtension (C := FctCat (Δ^op) SetCat@{u p _ _})
       (region_union_pushout O N) a
       (b ∘Nv TriangleHornCellInverseN r s;
         symmetry triangle_horn_union_agreement).
@@ -303,7 +303,7 @@ End Attachment.
 
 Definition triangle_horn_attachment_pushout@{u p +}
     (r : Ordinal 2) (s : Ordinal 8)
-  : is_pushout (C := FctCat (Δ^op) SetCat@{u p _ _ _ _ _})
+  : is_pushout (C := FctCat (Δ^op) SetCat@{u p _ _})
       (TriangleHornAttachingN r s)
       ιΛ[S (simplex_triangle_horn_face_dim s); simplex_triangle_horn_missing r s]
       (TriangleHornStage r (S (fin_rank s)))
@@ -327,7 +327,7 @@ Defined.
     与缺面，保留原有两条恢复方程。 *)
 
 Definition TriangleHornStepExtension@{u p +}
-    {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}
+    {X : Fct (Δ^op) SetCat@{u p _ _}}
     (r : Ordinal 2) (s : Ordinal 8)
     (K : HasHornFillers X (S (simplex_triangle_horn_face_dim s))
       (simplex_triangle_horn_missing r s))

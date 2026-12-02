@@ -76,7 +76,7 @@ z \arrow[r,equal] & z
 
 Section FirstTransportFaces.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 (** Face zero of the middle degeneracy is constant. *)
 
@@ -270,7 +270,7 @@ End FirstTransportFaces.
 
 Section GivenFirstTransport.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 (** Missing face three composes x' with y and keeps output z. *)
 
@@ -388,7 +388,7 @@ End GivenFirstTransport.
 
 Section ChosenFirstTransport.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 (** Transport a composite along one elementary first-input homotopy. *)
 
@@ -439,7 +439,7 @@ End ChosenFirstTransport.
 
 Section FirstClassTransport.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}.
 Context `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}.
 

@@ -16,5 +16,5 @@ From Cats Require Import
 (** 复用对角拉回构造；载体保留相等见证，因而原模型要求 [p ≤ u]。 *)
 
 Definition SetCat_HasEqualizer@{u p +}
-  : HasEqualizer (SetCat@{u p _ _ _ _ _})
+  : HasEqualizer (SetCat@{u p _ _})
   := @ProductPullbackEqualizer SetCat SetCat_HasProduct SetCat_HasPullback.

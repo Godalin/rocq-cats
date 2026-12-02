@@ -112,7 +112,7 @@ Context {C : Cat} `{HT : !HasTerminal C}
 
 Definition classifier_truth_universal
   : @is_universal_element (C^op)
-      (LiftF ∘F @SubF C HPb : Fct (C^op) SetCat@{u p _ _ _ _ _})
+      (LiftF ∘F @SubF C HPb : Fct (C^op) SetCat@{u p _ _})
       (@SubOC C HT HSC) {|lower := @term_Sub C HT _ (@truth C HT HSC)|}.
 Proof.
   intros X [s]. exists (χ (sub_mono _ s)).
@@ -137,9 +137,9 @@ Defined.
 
 Definition SubobjectRepresentation
   : (@SubOC C HT HSC) ⦂ Rep↑ (
-      LiftF ∘F @SubF C HPb : Fct (C^op) SetCat@{u p _ _ _ _ _})
+      LiftF ∘F @SubF C HPb : Fct (C^op) SetCat@{u p _ _})
   := universal_element_lifted_representation
-      (LiftF ∘F @SubF C HPb : Fct (C^op) SetCat@{u p _ _ _ _ _})
+      (LiftF ∘F @SubF C HPb : Fct (C^op) SetCat@{u p _ _})
       (X := (@SubOC C HT HSC))
       (x := {|lower := @term_Sub C HT _ (@truth C HT HSC)|})
       classifier_truth_universal.

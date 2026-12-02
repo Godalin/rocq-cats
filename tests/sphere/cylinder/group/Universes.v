@@ -22,7 +22,7 @@ Local Opaque TwoSphereCylinderEquivalence TwoSphereClassCylinder
 Section Lower.
 Universes l u p.
 Constraint l < u, u < p.
-Context (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0).
 Context (KR : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
   (simplex_triangle_horn_missing fin_first s)).
@@ -192,7 +192,7 @@ End Lower.
 Section Higher.
 Universes l u p.
 Constraint l < u, u < p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context (KR : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
   (simplex_triangle_horn_missing fin_first s)).

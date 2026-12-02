@@ -75,7 +75,7 @@ Context {X : SetC} {Y : SetC} {C : Cat} {D : Cat}
 (** 目标为两个 nerve 的通常逐点广集积；选定广集积显式提供。 *)
 
 Definition VtxNerveProduct
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := @PointwiseProductF _ _ SetCat_HasProduct (Nᵥ(T)) (Nᵥ(U)).
 
 (** Projection of a simplex keeps both lifted diagrams separately. *)
@@ -84,7 +84,7 @@ Definition VtxNerveProduct
 
 Program Definition VtxNerveProductN
   : (Nᵥ(VtxProductObjF T U) :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ VtxNerveProduct
+      Fct (Δ^op) SetCat@{u p _ _}) ⇒ VtxNerveProduct
   :=
   {|nt n :=
       {|func x :=
@@ -121,7 +121,7 @@ Defined.
 Program Definition VtxNerveProductInvN
   : VtxNerveProduct ⇒
       (Nᵥ(VtxProductObjF T U) :
-        Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+        Fct (Δ^op) SetCat@{u p _ _})
   :=
   {|nt n :=
       {|func xy := ⟨vertex_diagram_product_pair_resp T U [Ord n]
@@ -154,7 +154,7 @@ Defined.
 
 Definition vertex_nerve_product_iso
   : (Nᵥ(VtxProductObjF T U) :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ≅N VtxNerveProduct.
+      Fct (Δ^op) SetCat@{u p _ _}) ≅N VtxNerveProduct.
 Proof.
   exists VtxNerveProductN. intros n. exists (VtxNerveProductInvN n).
   split.
@@ -176,7 +176,7 @@ Defined.
 
 Lemma vertex_nerve_product_β1 (n : nat)
     (x : (Nᵥ(VtxProductObjF T U) :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
+      Fct (Δ^op) SetCat@{u p _ _}) n)
   : fst (VtxNerveProductN n x) ≈S VtxNerveN (VtxFstF T U) n x.
 Proof. reflexivity. Defined.
 
@@ -186,7 +186,7 @@ Proof. reflexivity. Defined.
 
 Lemma vertex_nerve_product_β2 (n : nat)
     (x : (Nᵥ(VtxProductObjF T U) :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
+      Fct (Δ^op) SetCat@{u p _ _}) n)
   : snd (VtxNerveProductN n x) ≈S VtxNerveN (VtxSndF T U) n x.
 Proof. reflexivity. Defined.
 
@@ -204,7 +204,7 @@ Lemma vertex_nerve_product_natural@{u p +}
     (F : T →ᵥ T') (G : U →ᵥ U')
   : (VtxNerveProductN T' U' ∘Nv VtxNerveN (VtxProductF F G) :
       (Nᵥ(VtxProductObjF T U) :
-        Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ _) ≈N
+        Fct (Δ^op) SetCat@{u p _ _}) ⇒ _) ≈N
       (@PointwiseProductN _ _ SetCat_HasProduct _ _ _ _
         (VtxNerveN F) (VtxNerveN G) ∘Nv VtxNerveProductN T U).
 Proof.

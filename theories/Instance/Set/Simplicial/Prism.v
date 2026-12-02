@@ -50,10 +50,10 @@ Local Open Scope ordinal_scope.
 
 Section PrismMaps.
 Universes u p.
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}} {m : nat}.
+Context {X : Fct (Δ^op) SetCat@{u p _ _}} {m : nat}.
 
 Let D
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Δ[m].
 
 (** Read a map at one maximal staircase, retaining its actual value. *)

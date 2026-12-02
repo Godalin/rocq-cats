@@ -36,12 +36,12 @@ Local Open Scope prof_scope.
 Section Associativity.
 Universes u p.
 Context {C : Cat}.
-Context `(HC : ∀ Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _}),
+Context `(HC : ∀ Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _}),
     HasProfComp C C C Q P).
 
 Let K
   : Cat
-  := FctCat ((C^op) ×C C) (SetCat@{u p _ _ _ _ _}).
+  := FctCat ((C^op) ×C C) (SetCat@{u p _ _}).
 
 (** The tensor retains the chosen composites and their original input
     maps. All three functor laws are inherited from [ProfCompF]. *)
@@ -92,7 +92,7 @@ Proof.
   exact (nat_iso_is_iso (i.1 ^-1N i.2) (nat_inv_iso i.1 i.2)).
 Defined.
 
-Let ai (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _}))
+Let ai (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _}))
   : (R ∘Pr Q) ∘Pr P ⇒ R ∘Pr (Q ∘Pr P)
   := @ProfunctorAssociatorInvN C C C C R Q P
       (HC Q P) (HC R Q) (HC R (Q ∘Pr P)) (HC (R ∘Pr Q) P).
@@ -103,7 +103,7 @@ Let ai (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _}))
 (** 幺半五边形为已有路径方程的逆；两个须化后的逆来自普通函子性。 *)
 
 Lemma prof_monoidal_pentagon
-    (S R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _}))
+    (S R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _}))
   : (ai S R (Q ∘Pr P) ∘Nv ai (S ∘Pr R) Q P) ≈N
     (ProfCompMapN (IdN (F := S)) (ai R Q P) ∘Nv
       ((ai S (R ∘Pr Q) P) ∘Nv
@@ -181,12 +181,12 @@ End Associativity.
 Section MonoidalAssembly.
 Universes u p.
 Context {C : Cat}.
-Context `(HC : ∀ Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _}),
+Context `(HC : ∀ Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _}),
     HasProfComp C C C Q P).
 
 Let K
   : Cat
-  := FctCat ((C^op) ×C C) (SetCat@{u p _ _ _ _ _}).
+  := FctCat ((C^op) ×C C) (SetCat@{u p _ _}).
 
 (** Keep the same selected composites and input maps at the ambient
     levels of this assembly. The general composition bifunctor again
@@ -266,7 +266,7 @@ Defined.
 (** 将原结合子移过其三角形，恰好得到选定逆的三角形；单位子保持不变。 *)
 
 Lemma prof_monoidal_triangle
-    (Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _}))
+    (Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _}))
   : (ProfCompMapN (IdN (F := Q)) (ProfLeftUnitorN P) ∘Nv
       ProfAssociatorFctN (C := C) HC ((Q,I),P)) ≈N
     ProfCompMapN (ProfRightUnitorN Q) (IdN (F := P)).
@@ -302,7 +302,7 @@ Defined.
 (** 导出的张量映射在自然相等下等于原复合输入映射，不要求函子或定律记录相等。 *)
 
 Lemma prof_monoidal_map
-    {Q Q' P P' : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})}
+    {Q Q' P P' : Fct ((C^op) ×C C) (SetCat@{u p _ _})}
     (β : Q ⇒ Q') (α : P ⇒ P')
   : tensor_map (IM := HasMonoidal_interchange ProfMonoidal)
       (X := Q) (X' := Q') (Y := P) (Y' := P') β α ≈N

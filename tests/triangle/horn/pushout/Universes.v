@@ -17,29 +17,29 @@ Universes l u p.
 Constraint l < u, u < p.
 Context (r : Ordinal 2) (s : Ordinal 8).
 Let A
-  : Fct (Δ^op) SetCat@{u l _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u l _ _}
   := TriangleHornStage r (fin_rank s).
 Let P
-  : Fct (Δ^op) SetCat@{u l _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u l _ _}
   := TriangleHornStage r (S (fin_rank s)).
 Let D
-  : Fct (Δ^op) SetCat@{u l _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u l _ _}
   := Δ[S (simplex_triangle_horn_face_dim s)].
 Let L
-  : Fct (Δ^op) SetCat@{u l _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u l _ _}
   := Λ[S (simplex_triangle_horn_face_dim s); simplex_triangle_horn_missing r s].
 
 Definition lower_stage
-  : Fct (Δ^op) SetCat@{u l _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u l _ _}
   := P.
 
 Definition lower_cell_iso
-  : (D : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ≅N
+  : (D : Fct (Δ^op) SetCat@{u l _ _}) ≅N
       RegionPsh (TriangleHornCellRegion r s)
   := (TriangleHornCellImageN r s; triangle_horn_cell_image_iso r s).
 
 Definition lower_union_iso
-  : P ≅N (TriangleHornStepUnion r s : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+  : P ≅N (TriangleHornStepUnion r s : Fct (Δ^op) SetCat@{u l _ _})
   := (TriangleHornNextUnionN r s; triangle_horn_next_union_iso r s).
 
 Definition lower_overlap
@@ -54,18 +54,18 @@ Definition lower_comm
   := triangle_horn_attachment_comm r s.
 
 Definition lower_pushout
-  : is_pushout (C := FctCat (Δ^op) SetCat@{u l _ _ _ _ _})
+  : is_pushout (C := FctCat (Δ^op) SetCat@{u l _ _})
       (TriangleHornAttachingN r s) (ιΛ[S (simplex_triangle_horn_face_dim s);
         simplex_triangle_horn_missing r s] : L ⇒ D)
       P (TriangleHornStageInclusionN r s) (TriangleHornStageCellN r s)
   := triangle_horn_attachment_pushout r s.
 
 Definition lower_final_iso
-  : (TriangleHornStage r 9 : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ≅N
+  : (TriangleHornStage r 9 : Fct (Δ^op) SetCat@{u l _ _}) ≅N
       TriangleHornAmbient
   := (RegionInclusionN (TriangleHornRegion r 9); triangle_horn_final_iso r).
 
-Context {X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u l _ _}}.
 
 Definition lower_determine (k l : P ⇒ X)
     (E : (k ∘Nv TriangleHornStageInclusionN r s) ≈N
@@ -94,29 +94,29 @@ Universes l u p.
 Constraint l < u, u < p.
 Context (r : Ordinal 2) (s : Ordinal 8).
 Let A
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := TriangleHornStage r (fin_rank s).
 Let P
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := TriangleHornStage r (S (fin_rank s)).
 Let D
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Δ[S (simplex_triangle_horn_face_dim s)].
 Let L
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Λ[S (simplex_triangle_horn_face_dim s); simplex_triangle_horn_missing r s].
 
 Definition higher_stage
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := P.
 
 Definition higher_cell_iso
-  : (D : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ≅N
+  : (D : Fct (Δ^op) SetCat@{u p _ _}) ≅N
       RegionPsh (TriangleHornCellRegion r s)
   := (TriangleHornCellImageN r s; triangle_horn_cell_image_iso r s).
 
 Definition higher_union_iso
-  : P ≅N (TriangleHornStepUnion r s : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+  : P ≅N (TriangleHornStepUnion r s : Fct (Δ^op) SetCat@{u p _ _})
   := (TriangleHornNextUnionN r s; triangle_horn_next_union_iso r s).
 
 Definition higher_overlap
@@ -131,18 +131,18 @@ Definition higher_comm
   := triangle_horn_attachment_comm r s.
 
 Definition higher_pushout
-  : is_pushout (C := FctCat (Δ^op) SetCat@{u p _ _ _ _ _})
+  : is_pushout (C := FctCat (Δ^op) SetCat@{u p _ _})
       (TriangleHornAttachingN r s) (ιΛ[S (simplex_triangle_horn_face_dim s);
         simplex_triangle_horn_missing r s] : L ⇒ D)
       P (TriangleHornStageInclusionN r s) (TriangleHornStageCellN r s)
   := triangle_horn_attachment_pushout r s.
 
 Definition higher_final_iso
-  : (TriangleHornStage r 9 : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ≅N
+  : (TriangleHornStage r 9 : Fct (Δ^op) SetCat@{u p _ _}) ≅N
       TriangleHornAmbient
   := (RegionInclusionN (TriangleHornRegion r 9); triangle_horn_final_iso r).
 
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u p _ _}}.
 
 Definition higher_determine (k l : P ⇒ X)
     (E : (k ∘Nv TriangleHornStageInclusionN r s) ≈N

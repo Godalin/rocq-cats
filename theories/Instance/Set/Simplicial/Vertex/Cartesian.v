@@ -31,12 +31,12 @@ Universes u r x e o h p l a b.
 (** 选定终呈现的像由已有常值单元素图式比较得到终性。 *)
 
 Definition vertex_nerve_terminal_universal
-  : is_terminal (C := FctCat (Δ^op) SetCat@{u r _ _ _ _ _})
+  : is_terminal (C := FctCat (Δ^op) SetCat@{u r _ _})
       (Nᵥ(VtxPresentationTerminal@{x e o h p l a b})).
 Proof.
   pose (i := vertex_nerve_terminal_iso).
   pose (j := ((i.1; nat_iso_is_iso i.1 i.2) :
-    _ ≅[FctCat (Δ^op) SetCat@{u r _ _ _ _ _}] _)).
+    _ ≅[FctCat (Δ^op) SetCat@{u r _ _}] _)).
   exact (terminal_iso
     (@pointwise_terminal_universal (Δ^op) _ SetCat_HasTerminal)
     (iso_symm j)).
@@ -49,13 +49,13 @@ Defined.
 
 Definition vertex_nerve_product_universal
     (P Q : VtxPresentation@{x e o h p l a b})
-  : is_product (C := FctCat (Δ^op) SetCat@{u r _ _ _ _ _})
+  : is_product (C := FctCat (Δ^op) SetCat@{u r _ _})
       (Nᵥ(P)) (Nᵥ(Q)) (Nᵥ(VtxPresentationProduct P Q))
       (VtxNerveN (VtxFstF P Q)) (VtxNerveN (VtxSndF P Q)).
 Proof.
   pose (i := vertex_nerve_product_iso P Q).
   pose (j := ((i.1; nat_iso_is_iso i.1 i.2) :
-    _ ≅[FctCat (Δ^op) SetCat@{u r _ _ _ _ _}] _)).
+    _ ≅[FctCat (Δ^op) SetCat@{u r _ _}] _)).
   refine (product_apex_iso
     (@pointwise_product_universal (Δ^op) _ SetCat_HasProduct (Nᵥ(P)) (Nᵥ(Q)))
     (iso_symm j) _ _ _ _).
@@ -80,7 +80,7 @@ Program Definition VtxNerveF_IsCartF
   : IsCartF
       (VtxNerveF : Fct
         VtxPresentationCat@{x e o h p l a b _ _ _ _ _ _ _ _ _ _}
-        (FctCat (Δ^op) SetCat@{u r _ _ _ _ _}))
+        (FctCat (Δ^op) SetCat@{u r _ _}))
       VtxPresentationCat_HasTerminal VtxPresentationCat_HasProduct
   :=
   {|fct_terminal := vertex_nerve_terminal_universal
@@ -94,7 +94,7 @@ Program Definition VtxNerveF_IsCartF
 Definition VtxNerveCartF
   : @CartFct
       VtxPresentationCat@{x e o h p l a b _ _ _ _ _ _ _ _ _ _}
-      (FctCat (Δ^op) SetCat@{u r _ _ _ _ _})
+      (FctCat (Δ^op) SetCat@{u r _ _})
       VtxPresentationCat_HasTerminal VtxPresentationCat_HasProduct
   := MakeCartFct VtxNerveF VtxNerveF_IsCartF.
 

@@ -27,7 +27,7 @@ Context {X : SetC} {C : Cat} (T : Fct (EqGpd X) C).
     映射的填充。 *)
 
 Minks.Mixin HasHorn2Presentation {i : Ordinal 2}
-    (h : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2 i)
+    (h : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2 i)
   :=
   { horn2_vertex0 : X
   ; horn2_vertex1 : X
@@ -48,7 +48,7 @@ Minks.Mixin HasHorn2Presentation {i : Ordinal 2}
     读取一个包使用其保存的组件，而不是同一 horn 上另一个选定呈现。 *)
 
 Minks.Struct Horn2Presentation {i : Ordinal 2}
-    (h : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2 i)
+    (h : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2 i)
   with  hasHorn2Presentation as hasHorn2Presentation : HasHorn2Presentation [i, h].
 
 Coercion hasHorn2Presentation : Horn2Presentation >-> HasHorn2Presentation.
@@ -65,7 +65,7 @@ Arguments horn2_presentation {i h} _ _ _.
 (** 从任意实际 horn 映射提取局部呈现；同一端点调整操作处理两种外侧方向。 *)
 
 Definition horn2_reconstruct {i : Ordinal 2}
-    (h : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2 i)
+    (h : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2 i)
   : Horn2Presentation h.
 Proof.
   destruct i as [[] | [[] | [[] | []]]].
@@ -200,7 +200,7 @@ Defined.
 
 Program Definition vertex_horn2_HasFillers (i : Ordinal 2)
     `{HF : !HasHorn2Fillers (VtxCat T) i}
-  : HasHornFillers (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2 i
+  : HasHornFillers (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2 i
   :=
   {|horn_fill h := _
   |}.
@@ -217,7 +217,7 @@ Defined.
 (** 每个范畴均具有实际二维内 horn 填充。 *)
 
 Definition vertex_inner_horn2_HasFillers
-  : HasHornFillers (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2
+  : HasHornFillers (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2
       (fin_next fin_first)
   := @vertex_horn2_HasFillers (fin_next fin_first)
       (inner_horn2_HasFillers (VtxCat T)).
@@ -229,7 +229,7 @@ Definition vertex_inner_horn2_HasFillers
 
 Definition vertex_gpd_horn2_HasFillers
     `{HC : !IsGpd (VtxCat T)} (i : Ordinal 2)
-  : HasHornFillers (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2 i
+  : HasHornFillers (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2 i
   := @vertex_horn2_HasFillers i (@horn2_HasFillers (VtxCat T) HC i).
 
 End TwoHorns.

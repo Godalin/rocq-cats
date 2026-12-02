@@ -26,7 +26,7 @@ Local Open Scope monoidal_scope.
     载体宇宙可严格大于相等见证宇宙。 *)
 
 Program Definition ReaderF@{r e u p +} (R : SetC@{r e})
-  : Fct (SetCat@{u p _ _ _ _ _}) (SetCat@{u p _ _ _ _ _})
+  : Fct (SetCat@{u p _ _}) (SetCat@{u p _ _})
   :=
   {|fobj X := R →S X
   ; fmap X Y f := {|func g := f ∘r g|}
@@ -94,7 +94,7 @@ Qed.
 (** Reader 的 lax 结构使用已有笛卡尔幺半模型。 *)
 
 Program Definition ReaderLax@{r e u p +} (R : SetC@{r e})
-  : @LaxMonoidalFct SetCat@{u p _ _ _ _ _} SetCat@{u p _ _ _ _ _}
+  : @LaxMonoidalFct SetCat@{u p _ _} SetCat@{u p _ _}
       SetCartMonoidal SetCartMonoidal
   := MakeLaxMonoidalFct (ReaderF R)
     {|lax_unit := reader_pure R UnitS
@@ -129,7 +129,7 @@ Next Obligation. intros x r. reflexivity. Qed.
     环境的所在层级。 *)
 
 Program Definition ReaderA@{r e u p +} (R : SetC@{r e})
-  : @Applicative (SetCat@{u p _ _ _ _ _})
+  : @Applicative (SetCat@{u p _ _})
       SetCat_HasTerminal SetCat_HasProduct
   := ApplicativeOfLaxMonoidalFct (ReaderLax R)
     {|applicative_pure := ReaderPureN R

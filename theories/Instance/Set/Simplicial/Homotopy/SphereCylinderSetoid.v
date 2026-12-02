@@ -81,7 +81,7 @@ Local Open Scope ordinal_scope.
 
 Section CylinderPresentation.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context (KR : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
   (simplex_triangle_horn_missing fin_first s)).
@@ -135,7 +135,7 @@ Defined.
 
 Definition two_sphere_cylinder_class_iso@{v q +}
   : LiftS@{_ _ v q} (TwoSphereClassS X b)
-      ≅[SetCat@{v q _ _ _ _ _}] LiftS@{_ _ v q} TwoSphereCylinderS.
+      ≅[SetCat@{v q _ _}] LiftS@{_ _ v q} TwoSphereCylinderS.
 Proof.
   exists (two_sphere_cylinder_of_class_resp^↑S),
     (two_sphere_class_of_cylinder_resp^↑S).
@@ -152,7 +152,7 @@ End CylinderPresentation.
     不是选定填充函数。 *)
 
 Definition two_sphere_cylinder_choice_iso@{u p v q +}
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (KR : ∀ s, HasHornFillers X
       (S (simplex_triangle_horn_face_dim s))
       (simplex_triangle_horn_missing fin_first s))
@@ -166,7 +166,7 @@ Definition two_sphere_cylinder_choice_iso@{u p v q +}
       (S (simplex_triangle_horn_face_dim s))
       (simplex_triangle_horn_missing fin_first⁺ s))
   : LiftS@{_ _ v q} (TwoSphereCylinderS X b KR KC)
-      ≅[SetCat@{v q _ _ _ _ _}]
+      ≅[SetCat@{v q _ _}]
       LiftS@{_ _ v q} (TwoSphereCylinderS X b KR' KC')
   := iso_trans (iso_symm (two_sphere_cylinder_class_iso X b KR KC))
       (two_sphere_cylinder_class_iso X b KR' KC').
@@ -184,7 +184,7 @@ Definition two_sphere_cylinder_choice_iso@{u p v q +}
 
 Section CylinderPresentationMaps.
 Universes u p.
-Context {X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}} (α : X ⇒ Y) (b : X 0).
+Context {X Y : Fct (Δ^op) SetCat@{u p _ _}} (α : X ⇒ Y) (b : X 0).
 Context (KRX : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
   (simplex_triangle_horn_missing fin_first s)).

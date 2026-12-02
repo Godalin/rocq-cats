@@ -16,9 +16,9 @@ Section lowerSizes.
 Universes l u p.
 Constraint l < u, u < p.
 Let Q
-  : Fct (Δ^op) SetCat@{u l _ _ _ _ _}
-  := SimplicialParameterF (Δ[2] : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) 2.
-Context (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (K L : Q ⇒ X).
+  : Fct (Δ^op) SetCat@{u l _ _}
+  := SimplicialParameterF (Δ[2] : Fct (Δ^op) SetCat@{u l _ _}) 2.
+Context (X : Fct (Δ^op) SetCat@{u l _ _}) (K L : Q ⇒ X).
 
 Definition lower_cover
   : is_presheaf_cover
@@ -52,9 +52,9 @@ Section higherSizes.
 Universes l u p.
 Constraint l < u, u < p.
 Let Q
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
-  := SimplicialParameterF (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (K L : Q ⇒ X).
+  : Fct (Δ^op) SetCat@{u p _ _}
+  := SimplicialParameterF (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) 2.
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (K L : Q ⇒ X).
 
 Definition higher_cover
   : is_presheaf_cover

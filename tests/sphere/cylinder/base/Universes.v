@@ -20,7 +20,7 @@ Local Opaque TwoSphereClassCylinder TwoSphereCylinderEquivalence
 Section Lower.
 Universes l u p v q.
 Constraint l < u, u < p, p < v, v < q.
-Context (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}).
+Context (X : Fct (Δ^op) SetCat@{u l _ _}).
 Context (b c d : X 0) (E : b ≈S c) (F : c ≈S d).
 Context (KR KR' KR'' : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
@@ -73,13 +73,13 @@ Definition lower_minimal_inverse
 
 Definition lower_higher_final_iso
   : LiftS@{_ _ v q} (TwoSphereCylinderS X b KR KC)
-      ≅[SetCat@{v q _ _ _ _ _}]
+      ≅[SetCat@{v q _ _}]
       LiftS@{_ _ v q} (TwoSphereCylinderS X c KR' KC')
   := two_sphere_cylinder_change_base_iso X KR KC KR' KC' E.
 
 Definition lower_lower_final_iso
   : LiftS@{_ _ q v} (TwoSphereCylinderS X b KR KC)
-      ≅[SetCat@{q v _ _ _ _ _}]
+      ≅[SetCat@{q v _ _}]
       LiftS@{_ _ q v} (TwoSphereCylinderS X c KR' KC')
   := two_sphere_cylinder_change_base_iso X KR KC KR' KC' E.
 
@@ -103,7 +103,7 @@ End Lower.
 Section Higher.
 Universes l u p v q.
 Constraint l < u, u < p, p < v, v < q.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}).
 Context (b c d : X 0) (E : b ≈S c) (F : c ≈S d).
 Context (KR KR' KR'' : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
@@ -156,13 +156,13 @@ Definition higher_minimal_inverse
 
 Definition higher_higher_final_iso
   : LiftS@{_ _ v q} (TwoSphereCylinderS X b KR KC)
-      ≅[SetCat@{v q _ _ _ _ _}]
+      ≅[SetCat@{v q _ _}]
       LiftS@{_ _ v q} (TwoSphereCylinderS X c KR' KC')
   := two_sphere_cylinder_change_base_iso X KR KC KR' KC' E.
 
 Definition higher_lower_final_iso
   : LiftS@{_ _ q v} (TwoSphereCylinderS X b KR KC)
-      ≅[SetCat@{q v _ _ _ _ _}]
+      ≅[SetCat@{q v _ _}]
       LiftS@{_ _ q v} (TwoSphereCylinderS X c KR' KC')
   := two_sphere_cylinder_change_base_iso X KR KC KR' KC' E.
 

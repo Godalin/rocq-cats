@@ -57,7 +57,7 @@ Local Open Scope ordinal_scope.
 
 Section SphereHomotopyEquivalence.
 Universes u p.
-Context {X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X Y : Fct (Δ^op) SetCat@{u p _ _}}.
 Context (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0).
 Context (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X)).
 Context (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
@@ -192,7 +192,7 @@ Definition two_sphere_class_homotopy_iso@{v q +}
     `{HY1 : !HasHornFillers Y 4 fin_first⁺}
     `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}
   : LiftS@{_ _ v q} (TwoSphereClassS X b)
-      ≅[SetCat@{v q _ _ _ _ _}]
+      ≅[SetCat@{v q _ _}]
       LiftS@{_ _ v q} (TwoSphereClassS Y (f 0 b)).
 Proof.
   exists ((two_sphere_class_map_resp f b)^↑S),

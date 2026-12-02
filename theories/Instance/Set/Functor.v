@@ -90,7 +90,7 @@ Defined.
 
 Program Definition FctPsh@{u p +} {S : Cat}
     (J : Fct S CatCat) (C : Cat)
-  : Fct (S^op) SetCat@{u p _ _ _ _ _}
+  : Fct (S^op) SetCat@{u p _ _}
   :=
   {|fobj s := LiftS (FctS (J s) C)
   ; fmap s t θ := (fct_precomp_resp (fmap J θ))^↑S
@@ -126,7 +126,7 @@ Defined.
 
 Program Definition FctPshN@{u p +} {S : Cat}
     (J : Fct S CatCat) {C D : Cat} (F : Fct C D)
-  : (FctPsh J C : Fct (S^op) SetCat@{u p _ _ _ _ _}) ⇒
+  : (FctPsh J C : Fct (S^op) SetCat@{u p _ _}) ⇒
       FctPsh J D
   :=
   {|nt s := (fct_postcomp_resp F)^↑S
@@ -143,7 +143,7 @@ Defined.
 
 Program Definition FctPshF@{u p +} {S : Cat}
     (J : Fct S CatCat)
-  : Fct CatCat (FctCat (S^op) SetCat@{u p _ _ _ _ _})
+  : Fct CatCat (FctCat (S^op) SetCat@{u p _ _})
   :=
   {|fobj C := FctPsh J C
   ; fmap C D F := FctPshN J F

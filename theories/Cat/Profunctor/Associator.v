@@ -33,9 +33,9 @@ Local Open Scope prof_scope.
 Section LeftInsertion.
 Universes u p.
 Context {C D E B : Cat}.
-Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _ _ _ _})).
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context `{HI : !HasProfComp C D E Q P}.
 Context {X : @Ob C} {W : @Ob B}.
 Context `{HO : !HasCoend SetCat
@@ -88,9 +88,9 @@ End LeftInsertion.
 Section RightInsertion.
 Universes u p.
 Context {C D E B : Cat}.
-Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _ _ _ _})).
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context `{HI : !HasProfComp D E B R Q}.
 Context {X : @Ob C} {W : @Ob B}.
 Context `{HO : !HasCoend SetCat
@@ -144,9 +144,9 @@ End RightInsertion.
 Section FixedReassociation.
 Universes u p.
 Context {C D E B : Cat}.
-Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _ _ _ _})).
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context `{HPQ : !HasProfComp C D E Q P}.
 Context `{HQR : !HasProfComp D E B R Q}.
 Context {X : @Ob C} {W : @Ob B}.
@@ -265,9 +265,9 @@ End FixedReassociation.
 Section TripleBoundaries.
 Universes u p.
 Context {C D E B : Cat}.
-Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _ _ _ _})).
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context `{HPQ : !HasProfComp C D E Q P}.
 Context `{HQR : !HasProfComp D E B R Q}.
 Context `{HL : !HasProfComp C E B R (Q ∘Pr P)}.
@@ -406,9 +406,9 @@ End TripleBoundaries.
 Section InputNaturality.
 Universes u p.
 Context {C D E B : Cat}.
-Context {R R' : Fct ((E^op) ×C B) (SetCat@{u p _ _ _ _ _})}.
-Context {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})}.
-Context {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}.
+Context {R R' : Fct ((E^op) ×C B) (SetCat@{u p _ _})}.
+Context {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}.
+Context {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}.
 Context `{HPQ : !HasProfComp C D E Q P}.
 Context `{HQR : !HasProfComp D E B R Q}.
 Context `{HL : !HasProfComp C E B R (Q ∘Pr P)}.

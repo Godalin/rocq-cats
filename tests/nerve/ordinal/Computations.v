@@ -16,7 +16,7 @@ Local Open Scope nat_scope.
 
 Definition ordinal_triangle
   : (Nᵥ(OrdinalObjF 2) :
-      Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}) 2
+      Fct (Δ^op) SetCat@{Set Set _ _}) 2
   := StandardVtxNerveN 2 2 (simplex_generic 2).
 
 Example generic_vertex_computes (i : Ordinal 2)
@@ -35,7 +35,7 @@ Proof. reflexivity. Qed.
 
 Definition ordinal_middle_face
   : (Nᵥ(OrdinalObjF 2) :
-      Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}) 1
+      Fct (Δ^op) SetCat@{Set Set _ _}) 1
   := VtxNerveN (OrdinalVtxMapF (δ[1; fin_next fin_first])) 1
       (StandardVtxNerveN 1 1 (simplex_generic 1)).
 
@@ -52,7 +52,7 @@ Proof. reflexivity. Qed.
 
 Definition terminal_vertex
   : (Nᵥ(VtxTerminalObjF@{Set Set Set Set Set Set Set Set}) :
-      Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}) 0
+      Fct (Δ^op) SetCat@{Set Set _ _}) 0
   := ⟨ConstF [Ord 0]
       (C := VtxCat
         VtxTerminalObjF@{Set Set Set Set Set Set Set Set}) tt⟩ᵥ.

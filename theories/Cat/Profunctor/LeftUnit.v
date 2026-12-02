@@ -38,7 +38,7 @@ Local Open Scope prof_scope.
 Section Kernels.
 Universes u p.
 Context {C D : Cat}.
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context (X : @Ob C) (Z : @Ob D).
 
 (** Keep the same value and represented arrow in the co-Yoneda kernel. *)
@@ -141,7 +141,7 @@ End Kernels.
 (** 在原 [P] 值上显式选择这一特殊复合；导入模块不全局选择复合模型。 *)
 
 Program Definition ProfLeftUnitComp@{u p +} {C D : Cat}
-    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}))
+    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
   : HasProfComp C D D (HomProf D) P
   :=
   {|hasProfCompCoend X Z :=
@@ -167,7 +167,7 @@ Program Definition ProfLeftUnitComp@{u p +} {C D : Cat}
 Section FixedCoend.
 Universes u p.
 Context {C D : Cat}.
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context (X : @Ob C) (Z : @Ob D).
 Context `{HC : !HasCoend SetCat
     (ProfCompKernel (HomProf D) P X Z)}.
@@ -258,7 +258,7 @@ End FixedCoend.
 Section OuterNaturality.
 Universes u p.
 Context {C D : Cat}.
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 
 (** The evaluation cowedges commute with the original boundary maps. *)
 
@@ -295,7 +295,7 @@ Program Definition ProfLeftUnitorN
   |}.
 Next Obligation.
   destruct X as [X Z], Y as [X' Z'], f as [f g]. cbn.
-  refine (@coend_hom_ext D (SetCat@{u p _ _ _ _ _})
+  refine (@coend_hom_ext D (SetCat@{u p _ _})
     (ProfCompKernel (HomProf D) P X Z)
     (@hasProfCompCoend C D D (HomProf D) P HC X Z) (P (X',Z'))
     (prof_left_unit_out P X' Z' ∘r
@@ -356,7 +356,7 @@ End OuterNaturality.
 Section InputNaturality.
 Universes u p.
 Context {C D : Cat}.
-Context {P Q : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}.
+Context {P Q : Fct ((C^op) ×C D) (SetCat@{u p _ _})}.
 Context (α : P ⇒ Q).
 
 (** At one boundary, just two individual coends suffice for the square. *)
@@ -370,7 +370,7 @@ Lemma prof_left_unit_out_input (X : @Ob C) (Z : @Ob D)
       coend_map (ProfCompInputN (IdN (F := HomProf D)) α X Z))
       ≈f (α (X,Z) ∘r prof_left_unit_out P X Z).
 Proof.
-  refine (@coend_hom_ext D (SetCat@{u p _ _ _ _ _})
+  refine (@coend_hom_ext D (SetCat@{u p _ _})
     (ProfCompKernel (HomProf D) P X Z) HP (Q (X,Z))
     (prof_left_unit_out Q X Z ∘r coend_map
       (ProfCompInputN (IdN (F := HomProf D)) α X Z))

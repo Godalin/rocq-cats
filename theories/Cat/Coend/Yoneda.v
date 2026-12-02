@@ -26,9 +26,9 @@ From Cats Require Import
 (** 协变值在前，反变 Hom 权重在后；数据保留给定函子的独立辅助定律界。 *)
 
 Program Definition CoyonedaKernel@{u p a b +} {C : Cat}
-    (F : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _ _ _ _}))
+    (F : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _}))
     (Z : @Ob C)
-  : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})
+  : Fct ((C^op) ×C C) (SetCat@{u p _ _})
   :=
   {|fobj AB :=
     F (snd AB) ×S LiftS (@HomSet C (fst AB) Z)
@@ -79,7 +79,7 @@ Defined.
 Section Evaluation.
 Universes u p a b.
 Context {C : Cat}.
-Context (F : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _ _ _ _}))
+Context (F : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _}))
     (Z : @Ob C).
 
 (** Evaluate a value along its represented arrow. *)
@@ -225,7 +225,7 @@ End Evaluation.
 Section ChosenCoend.
 Universes u p a b.
 Context {C : Cat}.
-Context (F : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _ _ _ _}))
+Context (F : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _}))
     (Z : @Ob C).
 Context `{HC : !HasCoend SetCat (CoyonedaKernel F Z)}.
 
@@ -310,7 +310,7 @@ Context {C : Cat}.
 (** 变换值坐标，保留相同 Hom 权重。 *)
 
 Program Definition CoyonedaInputN
-    {F G : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _ _ _ _})}
+    {F G : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _})}
     (α : F ⇒ G) (Z : @Ob C)
   : CoyonedaKernel F Z ⇒ CoyonedaKernel G Z
   :=
@@ -332,7 +332,7 @@ Defined.
 (** 将所表示箭头与目标箭头后合成。 *)
 
 Program Definition CoyonedaPostN
-    (F : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _ _ _ _}))
+    (F : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _}))
     {Z Z' : @Ob C} (f : Hom Z Z')
   : CoyonedaKernel F Z ⇒ CoyonedaKernel F Z'
   :=
@@ -354,7 +354,7 @@ Defined.
 (** 求值与输入自然变换交换。 *)
 
 Lemma coyoneda_eval_input
-    {F G : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _ _ _ _})}
+    {F G : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _})}
     (α : F ⇒ G) (Z Y : @Ob C)
   : (α Z ∘r coyoneda_eval F Z Y) ≈f
       (coyoneda_eval G Z Y ∘r CoyonedaInputN α Z (Y,Y)).
@@ -365,7 +365,7 @@ Proof. intros [x [h]]. exact (nat_naturality α h x). Defined.
 (** 对后合成权重求值就是函子复合。 *)
 
 Lemma coyoneda_eval_post
-    (F : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _ _ _ _}))
+    (F : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _}))
     {Z Z' : @Ob C} (f : Hom Z Z') (Y : @Ob C)
   : (fmap F f ∘r coyoneda_eval F Z Y) ≈f
       (coyoneda_eval F Z' Y ∘r CoyonedaPostN F f (Y,Y)).
@@ -395,7 +395,7 @@ Context {C : Cat}.
 (** 选定求值比较关于输入函子自然。 *)
 
 Lemma coyoneda_out_input
-    {F G : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _ _ _ _})}
+    {F G : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _})}
     (α : F ⇒ G) (Z : @Ob C)
     `{HF : !HasCoend SetCat (CoyonedaKernel F Z)}
     `{HG : !HasCoend SetCat (CoyonedaKernel G Z)}
@@ -420,7 +420,7 @@ Defined.
 (** 选定比较也关于其求值对象自然。 *)
 
 Lemma coyoneda_out_post
-    (F : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _ _ _ _}))
+    (F : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _}))
     {Z Z' : @Ob C} (f : Hom Z Z')
     `{HF : !HasCoend SetCat (CoyonedaKernel F Z)}
     `{HG : !HasCoend SetCat (CoyonedaKernel F Z')}

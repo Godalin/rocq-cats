@@ -29,10 +29,10 @@ Context {B : Type@{b}}.
 Definition separated_gluing_projections (A : Ty B) (Γ : Ctx B)
     (x : (NormalizationGluingF A : Fct
       ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{u p _ _ _ _ _}) Γ)
+        SetCat@{u p _ _}) Γ)
   : (LiftS@{b e u p} (TmS@{b e} Γ A) *
       LiftS@{s s u p} ((SemF A : Fct
-        ((RenamingCat B)^op) SetCat@{s s _ _ _ _ _}) Γ))%type
+        ((RenamingCat B)^op) SetCat@{s s _ _}) Γ))%type
   := (GluingSyntaxN A Γ x, GluingValuesN A Γ x).
 
 (** Compare the full respectful projection arrows, including their
@@ -41,10 +41,10 @@ Definition separated_gluing_projections (A : Ty B) (Γ : Ctx B)
 
 Definition separated_gluing_projection_arrows (A : Ty B) (Γ : Ctx B)
   : let R : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{u p _ _ _ _ _} := NormalizationGluingF A in
+        SetCat@{u p _ _} := NormalizationGluingF A in
     ((R Γ →r LiftS@{b e u p} (TmS@{b e} Γ A)) *
      (R Γ →r LiftS@{s s u p} ((SemF A : Fct
-       ((RenamingCat B)^op) SetCat@{s s _ _ _ _ _}) Γ)))%type
+       ((RenamingCat B)^op) SetCat@{s s _ _}) Γ)))%type
   := (GluingSyntaxN A Γ, GluingValuesN A Γ).
 
 End LargeSemantics.
@@ -65,10 +65,10 @@ Context {B : Type@{b}}.
 Definition reversed_gluing_projections (A : Ty B) (Γ : Ctx B)
     (x : (NormalizationGluingF A : Fct
       ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{u p _ _ _ _ _}) Γ)
+        SetCat@{u p _ _}) Γ)
   : (LiftS@{b e u p} (TmS@{b e} Γ A) *
       LiftS@{s s u p} ((SemF A : Fct
-        ((RenamingCat B)^op) SetCat@{s s _ _ _ _ _}) Γ))%type
+        ((RenamingCat B)^op) SetCat@{s s _ _}) Γ))%type
   := (GluingSyntaxN A Γ x, GluingValuesN A Γ x).
 
 (** Compare the full respectful projection arrows, including their
@@ -77,10 +77,10 @@ Definition reversed_gluing_projections (A : Ty B) (Γ : Ctx B)
 
 Definition reversed_gluing_projection_arrows (A : Ty B) (Γ : Ctx B)
   : let R : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{u p _ _ _ _ _} := NormalizationGluingF A in
+        SetCat@{u p _ _} := NormalizationGluingF A in
     ((R Γ →r LiftS@{b e u p} (TmS@{b e} Γ A)) *
      (R Γ →r LiftS@{s s u p} ((SemF A : Fct
-       ((RenamingCat B)^op) SetCat@{s s _ _ _ _ _}) Γ)))%type
+       ((RenamingCat B)^op) SetCat@{s s _ _}) Γ)))%type
   := (GluingSyntaxN A Γ, GluingValuesN A Γ).
 
 End LargeEquations.
@@ -100,10 +100,10 @@ Context {B : Type@{b}}.
 Definition equal_gluing_projections (A : Ty B) (Γ : Ctx B)
     (x : (NormalizationGluingF A : Fct
       ((RenamingCat B : Cat@{b b b l l})^op)
-        SetCat@{b b _ _ _ _ _}) Γ)
+        SetCat@{b b _ _}) Γ)
   : (LiftS@{b b b b} (TmS@{b b} Γ A) *
       LiftS@{b b b b} ((SemF A : Fct
-        ((RenamingCat B)^op) SetCat@{b b _ _ _ _ _}) Γ))%type
+        ((RenamingCat B)^op) SetCat@{b b _ _}) Γ))%type
   := (GluingSyntaxN A Γ x, GluingValuesN A Γ x).
 
 End EqualLevels.

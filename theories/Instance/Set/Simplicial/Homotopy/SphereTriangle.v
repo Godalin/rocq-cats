@@ -59,10 +59,10 @@ Local Open Scope ordinal_scope.
 
 Section SphereTriangles.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 Let D
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Δ[2].
 
 (** Every parameter triangle simplex keeps the entire spatial boundary

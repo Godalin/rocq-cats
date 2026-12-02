@@ -43,7 +43,7 @@ Definition categorical_separated_values (A : Ty B) (Γ : Ctx B)
   : (LiftS@{b e u p} (TmS@{b e} Γ A) *
       LiftS@{s s u p} ((SemF A : Fct
         ((RenamingCat B : Cat@{b b r l l})^op)
-          SetCat@{s s _ _ _ _ _}) Γ))%type
+          SetCat@{s s _ _}) Γ))%type
   := let x := comma_left (CategoricalEvaluationM A) Γ {|lower := t
                                                       |} in
       (GluingSyntaxN A Γ x, GluingValuesN A Γ x).
@@ -53,7 +53,7 @@ Definition categorical_separated_values (A : Ty B) (Γ : Ctx B)
 Definition categorical_separated_comparison (A : Ty B)
   : @HomEq (Gluing (@IdF (FctCat
       ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{u p _ _ _ _ _}))) _ _
+        SetCat@{u p _ _}))) _ _
       (CategoricalQuoteM A ∘ CategoricalEvaluationM A)
       (CategoricalNormalizeM A)
   := categorical_evaluation_quote A.
@@ -64,11 +64,11 @@ Definition categorical_separated_comparison (A : Ty B)
 
 Definition categorical_separated_projection_arrows (A : Ty B) (Γ : Ctx B)
   : let R : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{u p _ _ _ _ _} :=
+        SetCat@{u p _ _} :=
         comma_left_ob (NormalizationRelationOb A) in
     ((R Γ →r LiftS@{b e u p} (TmS@{b e} Γ A)) *
      (R Γ →r LiftS@{s s u p} ((SemF A : Fct
-       ((RenamingCat B)^op) SetCat@{s s _ _ _ _ _}) Γ)))%type
+       ((RenamingCat B)^op) SetCat@{s s _ _}) Γ)))%type
   := (GluingSyntaxN A Γ, GluingValuesN A Γ).
 
 End LargeSemantics.
@@ -90,7 +90,7 @@ Definition categorical_reversed_values (A : Ty B) (Γ : Ctx B)
   : (LiftS@{b e u p} (TmS@{b e} Γ A) *
       LiftS@{s s u p} ((SemF A : Fct
         ((RenamingCat B : Cat@{b b r l l})^op)
-          SetCat@{s s _ _ _ _ _}) Γ))%type
+          SetCat@{s s _ _}) Γ))%type
   := let x := comma_left (CategoricalEvaluationM A) Γ {|lower := t
                                                       |} in
       (GluingSyntaxN A Γ x, GluingValuesN A Γ x).
@@ -100,7 +100,7 @@ Definition categorical_reversed_values (A : Ty B) (Γ : Ctx B)
 Definition categorical_reversed_inverse (A : Ty B)
   : @is_iso (Gluing (@IdF (FctCat
       ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{u p _ _ _ _ _}))) _ _ (CategoricalNormalizeM A)
+        SetCat@{u p _ _}))) _ _ (CategoricalNormalizeM A)
   := categorical_normalization_iso A.
 
 (** Compare the complete respectful projections of the categorical
@@ -109,11 +109,11 @@ Definition categorical_reversed_inverse (A : Ty B)
 
 Definition categorical_reversed_projection_arrows (A : Ty B) (Γ : Ctx B)
   : let R : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{u p _ _ _ _ _} :=
+        SetCat@{u p _ _} :=
         comma_left_ob (NormalizationRelationOb A) in
     ((R Γ →r LiftS@{b e u p} (TmS@{b e} Γ A)) *
      (R Γ →r LiftS@{s s u p} ((SemF A : Fct
-       ((RenamingCat B)^op) SetCat@{s s _ _ _ _ _}) Γ)))%type
+       ((RenamingCat B)^op) SetCat@{s s _ _}) Γ)))%type
   := (GluingSyntaxN A Γ, GluingValuesN A Γ).
 
 End LargeEquations.
@@ -139,7 +139,7 @@ Definition categorical_large_law_ccc
 Example categorical_large_law_ccc_category
   : (RenamingGluing_CCC B : Cat) = Gluing (@IdF (FctCat
       ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{u u _ _ _ _ _})).
+        SetCat@{u u _ _})).
 Proof. reflexivity. Qed.
 
 (** Application compares with the selected evaluation at these bounds. *)
@@ -148,7 +148,7 @@ Definition categorical_large_law_application (A U : Ty B)
   : SemanticApplyN A U ≈N
       (@Cats.Cat.Exponential.Core.eval (FctCat
         ((RenamingCat B : Cat@{b b r l l})^op)
-          SetCat@{u u _ _ _ _ _})
+          SetCat@{u u _ _})
         (@FctCat_HasProduct _ _ SetCat_HasProduct)
         (Psh_HasExponential (RenamingCat B)) (SemF A) (SemF U))
   := semantic_application_eval A U.
@@ -177,7 +177,7 @@ Definition categorical_small_law_ccc
 Example categorical_small_law_ccc_category
   : (RenamingGluing_CCC B : Cat) = Gluing (@IdF (FctCat
       ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{u u _ _ _ _ _})).
+        SetCat@{u u _ _})).
 Proof. reflexivity. Qed.
 
 (** The natural isomorphism uses the same selected exponential object. *)
@@ -185,7 +185,7 @@ Proof. reflexivity. Qed.
 Definition categorical_small_law_arrow (A U : Ty B)
   : SemF (A ⇒ U) ≅N
       (@exp (FctCat ((RenamingCat B : Cat@{b b r l l})^op)
-          SetCat@{u u _ _ _ _ _})
+          SetCat@{u u _ _})
         (@FctCat_HasProduct _ _ SetCat_HasProduct)
         (Psh_HasExponential (RenamingCat B)) (SemF U) (SemF A))
   := SemanticArrowIsoN A U.
@@ -194,12 +194,12 @@ Definition categorical_small_law_arrow (A U : Ty B)
 
 Definition categorical_small_law_curry (A U : Ty B)
     (H : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{u u _ _ _ _ _})
+      SetCat@{u u _ _})
     (α : PointwiseProductF H (SemF A) ⇒ SemF U)
   : SemanticCurryN A U H α ≈N
       (@Cats.Cat.Exponential.Core.curry (FctCat
         ((RenamingCat B : Cat@{b b r l l})^op)
-          SetCat@{u u _ _ _ _ _})
+          SetCat@{u u _ _})
         (@FctCat_HasProduct _ _ SetCat_HasProduct)
         (Psh_HasExponential (RenamingCat B)) (SemF A) (SemF U) H α)
   := semantic_abstraction_curry A U H α.

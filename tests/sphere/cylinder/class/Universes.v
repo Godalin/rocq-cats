@@ -22,7 +22,7 @@ Constraint l < u, u < p.
 (** All restricted diagonal edges are constant without choices. *)
 
 Definition lower_boundary
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereCylinderHomotopy X b x y)
     (i : Ordinal 1) (j : Ordinal 2)
   : d[X; 1; j] (two_sphere_cylinder_diagonal H i) ≈S
@@ -32,7 +32,7 @@ Definition lower_boundary
 (** The actual triangle is retained in the sphere subset. *)
 
 Definition lower_diagonal
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereCylinderHomotopy X b x y)
     (i : Ordinal 1)
   : TwoSphereS X b
@@ -41,7 +41,7 @@ Definition lower_diagonal
 (** The first witness requires no Kan structure. *)
 
 Definition lower_first
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereCylinderHomotopy X b x y)
   : TwoSphereLowHomotopy X b y (TwoSphereCylinderDiagonal X b H fin_first⁺)
   := SphereCylinderFirstLowHomotopy X b H.
@@ -49,7 +49,7 @@ Definition lower_first
 (** The middle is an unselected actual composite with constant first input. *)
 
 Definition lower_middle
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereCylinderHomotopy X b x y)
   : TwoSphereComposite X b (two_sphere_base X b)
       (TwoSphereCylinderDiagonal X b H fin_first⁺)
@@ -59,7 +59,7 @@ Definition lower_middle
 (** The last tetrahedron is a standard elementary homotopy. *)
 
 Definition lower_last
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereCylinderHomotopy X b x y)
   : TwoSphereHomotopy X b (TwoSphereCylinderDiagonal X b H fin_first) x
   := SphereCylinderLastHomotopy X b H.
@@ -67,7 +67,7 @@ Definition lower_last
 (** Only the two four-dimensional selections enter descent. *)
 
 Definition lower_descent
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereCylinderHomotopy X b x y)
     `{HX1 : !HasHornFillers X 4 fin_first⁺}
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
@@ -77,7 +77,7 @@ Definition lower_descent
 (** All restricted diagonal edges are constant without choices. *)
 
 Definition higher_boundary
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereCylinderHomotopy X b x y)
     (i : Ordinal 1) (j : Ordinal 2)
   : d[X; 1; j] (two_sphere_cylinder_diagonal H i) ≈S
@@ -87,7 +87,7 @@ Definition higher_boundary
 (** The actual triangle is retained in the sphere subset. *)
 
 Definition higher_diagonal
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereCylinderHomotopy X b x y)
     (i : Ordinal 1)
   : TwoSphereS X b
@@ -96,7 +96,7 @@ Definition higher_diagonal
 (** The first witness requires no Kan structure. *)
 
 Definition higher_first
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereCylinderHomotopy X b x y)
   : TwoSphereLowHomotopy X b y (TwoSphereCylinderDiagonal X b H fin_first⁺)
   := SphereCylinderFirstLowHomotopy X b H.
@@ -104,7 +104,7 @@ Definition higher_first
 (** The middle is an unselected actual composite with constant first input. *)
 
 Definition higher_middle
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereCylinderHomotopy X b x y)
   : TwoSphereComposite X b (two_sphere_base X b)
       (TwoSphereCylinderDiagonal X b H fin_first⁺)
@@ -114,7 +114,7 @@ Definition higher_middle
 (** The last tetrahedron is a standard elementary homotopy. *)
 
 Definition higher_last
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereCylinderHomotopy X b x y)
   : TwoSphereHomotopy X b (TwoSphereCylinderDiagonal X b H fin_first) x
   := SphereCylinderLastHomotopy X b H.
@@ -122,7 +122,7 @@ Definition higher_last
 (** Only the two four-dimensional selections enter descent. *)
 
 Definition higher_descent
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereCylinderHomotopy X b x y)
     `{HX1 : !HasHornFillers X 4 fin_first⁺}
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}

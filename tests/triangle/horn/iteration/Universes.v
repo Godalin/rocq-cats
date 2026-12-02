@@ -16,13 +16,13 @@ Section lower_sizes.
 Universes l u p.
 Constraint l < u, u < p.
 Context (r : Ordinal 2).
-Context {X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u l _ _}}.
 Context (K : ∀ s, HasHornFillers X (S (simplex_triangle_horn_face_dim s))
     (simplex_triangle_horn_missing r s)).
 Context (a : TriangleHornStage r 0 ⇒ X).
 
 Definition lower_chain
-  : Chain (FctCat (Δ^op) SetCat@{u l _ _ _ _ _}) 9
+  : Chain (FctCat (Δ^op) SetCat@{u l _ _}) 9
   := TriangleHornChain r.
 
 Definition lower_coordinates (i j : Ordinal 9) (f : (@Hom [Ord 9]) i j)
@@ -33,7 +33,7 @@ Definition lower_coordinates (i j : Ordinal 9) (f : (@Hom [Ord 9]) i j)
 
 Definition lower_initial
   : (((TriangleHornFinalN r :
-      (TriangleHornAmbient : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ⇒
+      (TriangleHornAmbient : Fct (Δ^op) SetCat@{u l _ _}) ⇒
         TriangleHornStage r 9) ∘Nv
       RegionInclusionN (TriangleHornRegion r 0))) ≈N
       chain_segment lower_chain fin_first (fin_first⁺⁺⁺⁺⁺⁺⁺⁺⁺)
@@ -44,7 +44,7 @@ Definition lower_iteration
   := triangle_horn_chain_extension_target r K a.
 
 Definition lower_product
-  : ∃ b : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ⇒ X,
+  : ∃ b : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u l _ _}) ⇒ X,
       (b ∘Nv RegionInclusionN (TriangleHornRegion r 0)) ≈N a
   := TriangleHornProductExtension r K a.
 
@@ -63,13 +63,13 @@ Section higher_sizes.
 Universes l u p.
 Constraint l < u, u < p.
 Context (r : Ordinal 2).
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u p _ _}}.
 Context (K : ∀ s, HasHornFillers X (S (simplex_triangle_horn_face_dim s))
     (simplex_triangle_horn_missing r s)).
 Context (a : TriangleHornStage r 0 ⇒ X).
 
 Definition higher_chain
-  : Chain (FctCat (Δ^op) SetCat@{u p _ _ _ _ _}) 9
+  : Chain (FctCat (Δ^op) SetCat@{u p _ _}) 9
   := TriangleHornChain r.
 
 Definition higher_coordinates (i j : Ordinal 9) (f : (@Hom [Ord 9]) i j)
@@ -80,7 +80,7 @@ Definition higher_coordinates (i j : Ordinal 9) (f : (@Hom [Ord 9]) i j)
 
 Definition higher_initial
   : (((TriangleHornFinalN r :
-      (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒
+      (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _}) ⇒
         TriangleHornStage r 9) ∘Nv
       RegionInclusionN (TriangleHornRegion r 0))) ≈N
       chain_segment higher_chain fin_first (fin_first⁺⁺⁺⁺⁺⁺⁺⁺⁺)
@@ -91,7 +91,7 @@ Definition higher_iteration
   := triangle_horn_chain_extension_target r K a.
 
 Definition higher_product
-  : ∃ b : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X,
+  : ∃ b : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X,
       (b ∘Nv RegionInclusionN (TriangleHornRegion r 0)) ≈N a
   := TriangleHornProductExtension r K a.
 

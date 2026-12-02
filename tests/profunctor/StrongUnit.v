@@ -35,10 +35,10 @@ End StoredMaps.
     rather than depend on their own canonical evaluation representation. *)
 
 Module HomModel.
-Definition C := SetCat@{Set Set _ _ _ _ _}.
+Definition C := SetCat@{Set Set _ _}.
 Definition MC : HasMonoidal C := SetCartMonoidal.
 Definition H
-  : Fct ((C^op) ×C C) (SetCat@{Set Set _ _ _ _ _})
+  : Fct ((C^op) ×C C) (SetCat@{Set Set _ _})
   := HomProf C.
 Definition A : StrongProf MC := MakeStrongProf H (HomProfStrength MC).
 Definition HL : HasProfComp C C C H H := ProfRightUnitComp H.

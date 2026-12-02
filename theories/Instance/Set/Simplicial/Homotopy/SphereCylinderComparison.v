@@ -92,7 +92,7 @@ x \arrow[ur,bend right=30,"{R\Pi(w)}"'] &
 
 Section GeneratedCylinders.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context (KR : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
   (simplex_triangle_horn_missing fin_first s)).
@@ -155,7 +155,7 @@ End GeneratedCylinders.
 
 Section CylinderClassComparison.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context (KR : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
   (simplex_triangle_horn_missing fin_first s)).

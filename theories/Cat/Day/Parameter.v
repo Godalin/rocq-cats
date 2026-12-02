@@ -36,13 +36,13 @@ From Cats Require Export
 Section ParameterExtension.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context {F G K : Fct C (SetCat@{u p _ _ _ _ _})} (W : SetC@{u p}).
+Context {F G K : Fct C (SetCat@{u p _ _})} (W : SetC@{u p}).
 
 (** Pair every value of a diagram with the fixed parameter. *)
 
 (** 将图式的每个值与固定参数配对。 *)
 
-Definition DayParameterF {J : Cat} (D : Fct J (SetCat@{u p _ _ _ _ _}))
+Definition DayParameterF {J : Cat} (D : Fct J (SetCat@{u p _ _}))
   : Fct J SetCat
   := @PointwiseProductF J SetCat SetCat_HasProduct D
       (@ConstF J SetCat W).
@@ -133,7 +133,7 @@ End ParameterExtension.
 Section ParameterDistinction.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context (F G : Fct C (SetCat@{u p _ _ _ _ _}))
+Context (F G : Fct C (SetCat@{u p _ _}))
     `{HD : !HasDay C T F G}.
 Context (W : SetC@{u p}) {Z : @Ob C} {E : SetC@{u p}}.
 
@@ -168,7 +168,7 @@ End ParameterDistinction.
 Section ParameterUniqueness.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context {F G K : Fct C (SetCat@{u p _ _ _ _ _})}
+Context {F G K : Fct C (SetCat@{u p _ _})}
     `{HD : !HasDay C T F G} (W : SetC@{u p}).
 
 (** Identity-generator values uniquely determine a natural transformation. *)
@@ -233,7 +233,7 @@ End ParameterUniqueness.
 Section ParameterChange.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context {F G K L : Fct C (SetCat@{u p _ _ _ _ _})}
+Context {F G K L : Fct C (SetCat@{u p _ _})}
     `{HD : !HasDay C T F G}.
 Context {W V : SetC@{u p}}
     (β : DayParameterF W (DayValuesF F G) ⇒ (K ∘F T))

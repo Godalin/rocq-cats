@@ -79,7 +79,7 @@ x & s_2x \arrow[l,"d_3"'] \arrow[r,"d_1"] \arrow[d,"d_2"'] & b_2 \\
 
 Section UnitComposites.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 (** The middle degeneracy composes the constant sphere with x to x. *)
 
@@ -129,7 +129,7 @@ End UnitComposites.
 
 Section ClassUnitLaws.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}.
 
 (** Any selected multiplication has the constant sphere as a left unit. *)

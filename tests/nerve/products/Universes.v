@@ -29,21 +29,21 @@ Context (X : SetC@{o e}) (Y : SetC@{e o})
 
 Definition low_eq_product_iso
   : (Nᵥ(VtxProductObjF T U) :
-      Fct (Δ^op) SetCat@{u o _ _ _ _ _}) ≅N VtxNerveProduct T U
+      Fct (Δ^op) SetCat@{u o _ _}) ≅N VtxNerveProduct T U
   := vertex_nerve_product_iso T U.
 
 (** Product comparison with value equality above the value carrier. *)
 
 Definition high_eq_product_iso
   : (Nᵥ(VtxProductObjF T U) :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ≅N VtxNerveProduct T U
+      Fct (Δ^op) SetCat@{u p _ _}) ≅N VtxNerveProduct T U
   := vertex_nerve_product_iso T U.
 
 (** Exchange the two native size profiles. *)
 
 Definition reverse_product_iso
   : (Nᵥ(VtxProductObjF U T) :
-      Fct (Δ^op) SetCat@{u o _ _ _ _ _}) ≅N VtxNerveProduct U T
+      Fct (Δ^op) SetCat@{u o _ _}) ≅N VtxNerveProduct U T
   := vertex_nerve_product_iso U T.
 
 (** The native correspondence also admits a larger arbitrary probe. *)
@@ -64,7 +64,7 @@ Definition native_diagram_terminal_iso (J : Cat@{e h o l l})
 Definition exchanged_product_naturality (F : T →ᵥ U) (G : U →ᵥ T)
   : (VtxNerveProductN U T ∘Nv VtxNerveN (VtxProductF F G) :
       (Nᵥ(VtxProductObjF T U) :
-        Fct (Δ^op) SetCat@{u o _ _ _ _ _}) ⇒ _) ≈N
+        Fct (Δ^op) SetCat@{u o _ _}) ⇒ _) ≈N
       (@PointwiseProductN _ _ SetCat_HasProduct _ _ _ _
         (VtxNerveN F) (VtxNerveN G) ∘Nv VtxNerveProductN T U)
   := vertex_nerve_product_natural F G.
@@ -79,13 +79,13 @@ Constraint u < p.
 
 Definition low_eq_terminal_iso
   : (Nᵥ(VtxTerminalObjF) :
-      Fct (Δ^op) SetCat@{p u _ _ _ _ _}) ≅N
+      Fct (Δ^op) SetCat@{p u _ _}) ≅N
       ConstF (Δ^op) UnitS@{p u}
   := vertex_nerve_terminal_iso.
 
 Definition high_eq_terminal_iso
   : (Nᵥ(VtxTerminalObjF) :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ≅N
+      Fct (Δ^op) SetCat@{u p _ _}) ≅N
       ConstF (Δ^op) UnitS@{u p}
   := vertex_nerve_terminal_iso.
 

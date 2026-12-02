@@ -27,10 +27,10 @@ Local Open Scope prof_scope.
 (** 分离 [Q] 的逆变指标与 [P] 的协变指标；单侧限制及逐点积提供全部函子律。 *)
 
 Definition ProfCompKernel@{u p +} {C D E : Cat}
-    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _}))
-    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}))
+    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _}))
+    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
     (X : @Ob C) (Z : @Ob E)
-  : Fct ((D^op) ×C D) (SetCat@{u p _ _ _ _ _})
+  : Fct ((D^op) ×C D) (SetCat@{u p _ _})
   := @PointwiseProductF _ SetCat SetCat_HasProduct
       (AtLF P X ∘F π2F (D^op) D) (AtRF Q Z ∘F π1F (D^op) D).
 
@@ -48,8 +48,8 @@ Definition ProfCompKernel@{u p +} {C D E : Cat}
 Section Boundaries.
 Universes u p.
 Context {C D E : Cat}.
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 
 (** Reindex the two outer ends without changing the intermediate index. *)
 
@@ -112,11 +112,11 @@ End Boundaries.
 (** 只选择由这些外部边界索引的 coend；这是额外选定数据，不是全局余完备或完整自索引假设。 *)
 
 Minks.Mixin HasProfComp@{u p +} (C D E : Cat)
-    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _}))
-    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}))
+    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _}))
+    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
   :=
   { hasProfCompCoend (X : @Ob C) (Z : @Ob E)
-      :: HasCoend (SetCat@{u p _ _ _ _ _}) (ProfCompKernel Q P X Z)
+      :: HasCoend (SetCat@{u p _ _}) (ProfCompKernel Q P X Z)
   }.
 
 (** ** The Composite Profunctor
@@ -133,8 +133,8 @@ Minks.Mixin HasProfComp@{u p +} (C D E : Cat)
 Section ChosenComposition.
 Universes u p.
 Context {C D E : Cat}.
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context `{HC : !HasProfComp C D E Q P}.
 
 (** The composite is written [Q] after [P]; representatives run [P] then [Q]. *)
@@ -142,7 +142,7 @@ Context `{HC : !HasProfComp C D E Q P}.
 (** 复合写作 [Q] 在 [P] 之后；代表的执行顺序为先 [P] 再 [Q]。 *)
 
 Program Definition ProfComp
-  : Fct ((C^op) ×C E) (SetCat@{u p _ _ _ _ _})
+  : Fct ((C^op) ×C E) (SetCat@{u p _ _})
   :=
   {|fobj XZ := coend[ProfCompKernel Q P (fst XZ) (snd XZ)]
   ; fmap XZ XZ' fg := coend_map (ProfCompBoundaryN Q P

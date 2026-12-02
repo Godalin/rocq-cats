@@ -25,7 +25,7 @@ From Cats Require Export
 (** 三个独立输入值，采用固定的左括号。 *)
 
 Definition DayTripleValuesF@{u p +} {C : Cat}
-    (F G H : Fct C (SetCat@{u p _ _ _ _ _}))
+    (F G H : Fct C (SetCat@{u p _ _}))
   : Fct ((C ×C C) ×C C) SetCat
   := @PointwiseProductF _ SetCat SetCat_HasProduct
       (DayValuesF F G ∘F π1F (C ×C C) C)
@@ -45,7 +45,7 @@ Definition DayTripleValuesF@{u p +} {C : Cat}
 Section LeftSlice.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context {F G H K : Fct C (SetCat@{u p _ _ _ _ _})}.
+Context {F G H K : Fct C (SetCat@{u p _ _})}.
 Context (β : DayTripleValuesF F G H ⇒ (K ∘F Tensor3LF T)).
 
 (** Fix the third object while retaining its value as a parameter. *)
@@ -196,7 +196,7 @@ End LeftSlice.
 Section RightSlice.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context {F G H K : Fct C (SetCat@{u p _ _ _ _ _})}.
+Context {F G H K : Fct C (SetCat@{u p _ _})}.
 Context (β : DayTripleValuesF F G H ⇒ (K ∘F Tensor3RF T)).
 
 (** Retain the first value as an external parameter of the remaining pair. *)
@@ -356,7 +356,7 @@ End RightSlice.
 Section LeftGenerators.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context (F G H : Fct C (SetCat@{u p _ _ _ _ _}))
+Context (F G H : Fct C (SetCat@{u p _ _}))
     `{HFG : !HasDay C T F G} `{HL : !HasDay C T (DayF T F G) H}.
 
 (** Insert both pairs with identity weights. *)
@@ -457,7 +457,7 @@ Defined.
 
 (** 自然性将变换相等归约到恒等三重值。 *)
 
-Lemma day_triple_left_nat_ext {K : Fct C (SetCat@{u p _ _ _ _ _})}
+Lemma day_triple_left_nat_ext {K : Fct C (SetCat@{u p _ _})}
     (α γ : DayF T (DayF T F G) H ⇒ K)
     (P : ∀ q (xyz : DayTripleValuesF F G H q),
       α (Tensor3LF T q) (DayTripleLeftGenN q xyz) ≈S
@@ -501,7 +501,7 @@ End LeftGenerators.
 Section RightGenerators.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context (F G H : Fct C (SetCat@{u p _ _ _ _ _}))
+Context (F G H : Fct C (SetCat@{u p _ _}))
     `{HGH : !HasDay C T G H} `{HR : !HasDay C T F (DayF T G H)}.
 
 (** Nest the second pair inside the first, retaining the same input order. *)
@@ -614,7 +614,7 @@ Defined.
 
 (** 自然性同样将右侧变换相等归约到恒等三重值。 *)
 
-Lemma day_triple_right_nat_ext {K : Fct C (SetCat@{u p _ _ _ _ _})}
+Lemma day_triple_right_nat_ext {K : Fct C (SetCat@{u p _ _})}
     (α γ : DayF T F (DayF T G H) ⇒ K)
     (P : ∀ q (xyz : DayTripleValuesF F G H q),
       α (Tensor3RF T q) (DayTripleRightGenN q xyz) ≈S
@@ -658,7 +658,7 @@ End RightGenerators.
 Section TernaryUniversal.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context {F G H K : Fct C (SetCat@{u p _ _ _ _ _})}.
+Context {F G H K : Fct C (SetCat@{u p _ _})}.
 
 (** Restricting a left extension to its ternary generators recovers the input. *)
 
@@ -758,7 +758,7 @@ End TernaryUniversal.
 Section TripleMaps.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context {F G H F' G' H' : Fct C (SetCat@{u p _ _ _ _ _})}.
+Context {F G H F' G' H' : Fct C (SetCat@{u p _ _})}.
 Context (α : F ⇒ F') (β : G ⇒ G') (γ : H ⇒ H').
 
 (** The left map first changes the inner pair, then the outer pair. *)

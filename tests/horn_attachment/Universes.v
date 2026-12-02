@@ -60,10 +60,10 @@ End highCategory.
 Section lowerHorn.
 Universes l u p.
 Constraint l < u, u < p.
-Context (A P X B : Fct (Δ^op) SetCat@{u l _ _ _ _ _}).
+Context (A P X B : Fct (Δ^op) SetCat@{u l _ _}).
 Context (n : nat) (r : Ordinal n) (K K' : HasHornFillers X n r).
 Context (h : Λ[n; r] ⇒ A) (i : A ⇒ P) (j : Δ[n] ⇒ P).
-Context (HP : is_pushout (C := FctCat (Δ^op) SetCat@{u l _ _ _ _ _})
+Context (HP : is_pushout (C := FctCat (Δ^op) SetCat@{u l _ _})
     h ιΛ[n; r] P i j).
 
 Definition lower_target
@@ -100,10 +100,10 @@ End lowerHorn.
 Section higherHorn.
 Universes l u p.
 Constraint l < u, u < p.
-Context (A P X B : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+Context (A P X B : Fct (Δ^op) SetCat@{u p _ _}).
 Context (n : nat) (r : Ordinal n) (K K' : HasHornFillers X n r).
 Context (h : Λ[n; r] ⇒ A) (i : A ⇒ P) (j : Δ[n] ⇒ P).
-Context (HP : is_pushout (C := FctCat (Δ^op) SetCat@{u p _ _ _ _ _})
+Context (HP : is_pushout (C := FctCat (Δ^op) SetCat@{u p _ _})
     h ιΛ[n; r] P i j).
 
 Definition higher_target
