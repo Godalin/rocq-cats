@@ -21,7 +21,7 @@ From Cats Require Import
 (** 到整个筛的限制就是填充方程。 *)
 
 Definition is_sieve_filler@{u p +} {C : Cat} {A : C}
-    (S : Sieve C A) {P : Fct (C^op) SetCat@{u p _ _ _ _ _}}
+    (S : Sieve C A) {P : Fct (C^op) SetCat@{u p _ _}}
     (h : SievePsh S ⇒ P) (x : P A)
   : Type
   := x↾Sv[P; S] ≈N h.
@@ -40,7 +40,7 @@ Definition is_sieve_filler@{u p +} {C : Cat} {A : C}
 Section MapFillers.
 Universes u p.
 Context {C : Cat} {A : C} (S : Sieve C A)
-    {P Q : Fct (C^op) SetCat@{u p _ _ _ _ _}}.
+    {P Q : Fct (C^op) SetCat@{u p _ _}}.
 
 (** Naturality commutes with restricting an element to a sieve. *)
 
@@ -78,7 +78,7 @@ End MapFillers.
 Section Retractions.
 Universes u p.
 Context {C : Cat} {A : C} (S : Sieve C A)
-    {P Q : Fct (C^op) SetCat@{u p _ _ _ _ _}}
+    {P Q : Fct (C^op) SetCat@{u p _ _}}
     (r : P ⇒ Q) (s : Q ⇒ P) (R : (r ∘Nv s) ≈N IdN).
 
 (** Pull the matching map back, use its supplied filler, then retract.
@@ -136,7 +136,7 @@ End Retractions.
 Section Products.
 Universes u p.
 Context {C : Cat} {A : C} (S : Sieve C A)
-    {P Q : Fct (C^op) SetCat@{u p _ _ _ _ _}}.
+    {P Q : Fct (C^op) SetCat@{u p _ _}}.
 
 Let PQ := @PointwiseProductF _ _ SetCat_HasProduct P Q.
 

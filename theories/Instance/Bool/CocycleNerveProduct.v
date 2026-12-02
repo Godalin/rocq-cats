@@ -31,7 +31,7 @@ Local Open Scope nat_scope.
 (** 点态积保留两种原有的指定相等。 *)
 
 Definition BoolCocycleNerveProduct
-  : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{Set Set _ _}
   := @PointwiseProductF _ _ SetCat_HasProduct BoolCocycleModel BoolVtxNerve.
 
 (** Select every positive-dimensional horn filler, without a global instance. *)
