@@ -18,3 +18,4 @@ StrongCompose.v
 StrongUnit.v
 StrongAssociator.v
 StrongCoherence.v
+StrongMonoidal.v

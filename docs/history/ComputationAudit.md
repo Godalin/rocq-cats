@@ -2782,5 +2782,33 @@ special coend presentations, and a small codiscrete indexing category with
 actual generated coends for every strong pair at a common bound. The latter
 instantiates both coherence paths and the natural family, and checks an actual
 setoid rewrite through the tensor bifunctor. These results form the coherent
-strong comparison layer; complete monoidal assembly, Arrow/connection
-comparisons and conditional free constructions remain subsequent milestones.
+strong comparison layer; the next section assembles the conditional monoidal
+structure. Arrow/connection comparisons and conditional free constructions
+remain subsequent milestones.
+
+### Monoidal assembly of strong profunctors
+
+[Strong monoidal assembly](../../theories/Cat/Profunctor/StrongMonoidal.v)
+uses the existing strong composition bifunctor, natural associator family and
+Hom unit comparisons. The tensor-oriented pentagon follows by reversing the
+accepted five-isomorphism path equation; the two whiskered inverses are its
+functorial images. This step needs no Hom-unit size bound. The Hom triangle
+then supplies the tensor-oriented triangle using the original specified
+associator inverse.
+
+`StrongProfMonoidal` supplies `HasMonoidal` on the same `StrongProfCat`, through
+the generic bifunctor assembly and its existing Minks hierarchy. It requires
+only chosen composites of strong pairs, with the actual base Hom carrier and
+equality independently fitting the value bounds. It chooses no new global
+model and assumes no symmetry, cartesian structure or preservation of coends
+by tensor. The unit, composite functors, stored strengths and structural maps
+are those already supplied by the coherent comparison layer.
+
+The derived tensor arrow agrees with the original `StrongProfCompMap` in
+specified equality. An identity-component natural isomorphism compares the
+reconstructed tensor functor with the original strong composition bifunctor;
+no function, functor-law or preservation-record equality is required. Focused
+actual generated-coend consumers check stored data, nontrivial tensor action,
+unit evaluation, structural inverse selection and setoid rewriting. This
+finishes the conditional strong monoidal construction; Arrow/connection
+characterizations and justified free constructions remain subsequent work.
