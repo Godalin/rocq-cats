@@ -183,8 +183,19 @@ existing adjunctions gives existential Beck–Chevalley. Their actual natural
 isomorphisms retain those two-way comparison factors. Projection
 specializations agree with the earlier comparisons in natural equality,
 including the boundaries between the two projection-forall presentations.
-No additional image-stability axiom or limit choice is imposed. Full doctrine
-packaging, a packaged regularity theory and meaningful models remain separate.
+No additional image-stability axiom or limit choice is imposed.
+The optional [base-change coherence](../../theories/Topos/BeckChevalleyCoherence.v)
+pastes both actual quantifier comparisons along successive base substitutions.
+Its forward and reverse paths explicitly retain the reindexing composition
+boundaries and functor associators; the pasted natural isomorphisms store those
+reverse paths. They agree with any supplied outer pullback comparison in
+specified natural equality. Three-square association includes both base-arrow
+associativity transports, and identity-square normalization includes both
+reindexing units and functor unitors. The general path operations apply to
+arbitrary predicate functors without products or exponentials. This establishes
+horizontal pasting and identity coherence; vertical quantifier composition,
+full doctrine packaging, a packaged regularity theory and meaningful models
+remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
 of two images in a double power object. They construct binary injections,
 copairs and their full universal property, then reuse the existing finite
