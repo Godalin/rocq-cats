@@ -22,7 +22,7 @@ Context (X : Fct (Δ^op) SetCat@{u l _ _}) (K L : Q ⇒ X).
 
 Definition lower_cover
   : is_presheaf_cover
-      (Q := Q) (simplex_triangle_product_generator@{u l _ _ _ _ _ _ _})
+      (Q := Q) (simplex_triangle_product_generator@{u l _ _ _ _ _})
   := simplex_triangle_product_cover.
 
 Definition lower_factor (n : nat) (a b : (@Hom Δ) n 2)
@@ -58,7 +58,7 @@ Context (X : Fct (Δ^op) SetCat@{u p _ _}) (K L : Q ⇒ X).
 
 Definition higher_cover
   : is_presheaf_cover
-      (Q := Q) (simplex_triangle_product_generator@{u p _ _ _ _ _ _ _})
+      (Q := Q) (simplex_triangle_product_generator@{u p _ _ _ _ _})
   := simplex_triangle_product_cover.
 
 Definition higher_factor (n : nat) (a b : (@Hom Δ) n 2)
