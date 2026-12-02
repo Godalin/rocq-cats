@@ -2709,6 +2709,31 @@ ordinary left-after-right order; forgetting its arrows gives the old input
 map in designated natural equality. Carrier and equality levels remain
 independent. Importing the module chooses no global coend model, and the
 construction does not assert fixed-size full-SetCat self-indexed existence.
-Strength compatibility of the unitors and associator, strong monoidal
-packaging, the strong-promonad/Arrow comparison and conditional free
-constructions remain subsequent stages.
+The next section establishes strength compatibility of the unitors.
+Associator compatibility, strong monoidal packaging, the strong-promonad/Arrow
+comparison and conditional free constructions remain subsequent stages.
+
+### Hom unit comparisons in the strong category
+
+[Strong unit comparisons](../../theories/Cat/Profunctor/StrongUnit.v) prove
+that the original left and right Hom evaluations commute with the supplied
+context strength. Each fixed-boundary equation needs only the source and
+target kernel coends, independently chosen. On generators the equations are
+exactly output and input naturality of that strength, respectively; original
+coend extensionality extends them to the complete source. The right comparison
+retains the existing opposite-co-Yoneda construction.
+
+A supplied composition family packages each equation as preservation of the
+original natural unitor. The original specified identity-insertion inverse
+preserves strength by the general inverse-square theorem. `StrongHomProf`
+bundles the existing Hom functor and its existing tensor-context strength;
+`StrongProfLeftUnitor` and `StrongProfRightUnitor` lift the same forward and
+inverse transformations into `StrongProfCat`, reading the selected strength
+stored in the supplied strong profunctor.
+
+The actual Hom carrier and equality levels must fit independently into the
+value bounds; the base object level has no additional bound. No symmetry,
+cartesian operation, tensor preservation of coends, equality of preservation
+witnesses or automatic composition model is required. Associator-strength
+compatibility, complete strong monoidal assembly, the strong-promonad/Arrow
+comparison and conditional free constructions remain subsequent milestones.

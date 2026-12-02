@@ -15,3 +15,4 @@ Coherence.v
 Monoidal.v
 ComposeStrength.v
 StrongCompose.v
+StrongUnit.v
