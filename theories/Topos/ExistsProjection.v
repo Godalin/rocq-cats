@@ -16,6 +16,7 @@ From Cats Require Import
   Topos.Conjunction
   Topos.PredicateOrder
   Topos.PredicateCategory
+  Topos.PredicateReindex
   Topos.Implication
   Topos.ImplicationLaws
   Topos.Forall
@@ -293,3 +294,162 @@ Proof.
 Qed.
 
 End ProjectionExistentials.
+
+(** ** Base Change and Coherent Predicate Functors
+
+    Use the equalizers derived from the same products and pullbacks to
+    express the image existential internally. Its substitution equation
+    supplies projection Beck–Chevalley without an extra equalizer choice.
+    The actual comparison maps and their pastings remain Type-valued data. *)
+
+(** ** 基变换与相干谓词函子
+
+    使用由同一积和拉回导出的等化子，内部表达像存在量词。其代入方程给出
+    投影 Beck–Chevalley 律，不增加等化子选择。实际比较映射及其拼接保持为
+    Type 值数据。 *)
+
+Section ProjectionBaseChange.
+Context {C : Cat} `{HT : !HasTerminal C}
+  `{HC : !HasSubObjClassifier HT} `{PB : !HasPullback C}
+  `{HP : !HasProduct C} `{HX : !HasExponential HP}.
+Let EQ : HasEqualizer C := @ProductPullbackEqualizer C HP PB.
+Local Existing Instance EQ.
+
+(** Existential quantification commutes with base change in the canonical
+    product-projection square. The bound object is unchanged. *)
+
+(** 在典范积投影方形中，存在量化与基变换相容，约束对象保持不变。 *)
+
+Theorem exists_projection_comp {X Y A : C}
+    (f : Hom (Y × A) Ω) (k : Hom X Y)
+  : (∃Ω[(π1 : Hom (Y × A) Y)] f) ∘ k
+    ≈ ∃Ω[(π1 : Hom (X × A) X)] (f ∘ (k × id[A])).
+Proof.
+  rewrite (exists_projection_as_formula f),
+    (exists_projection_as_formula (f ∘ (k × id[A]))).
+  apply exists_projection_formula_comp.
+Qed.
+
+(** The projection square commutes as a natural isomorphism of actual
+    predicate functors. Retain both classifier-reflection factors. *)
+
+(** 投影方形以实际谓词函子之间的自然同构交换，保留分类反射的两个因子。 *)
+
+Definition PredicateExistsProjectionBCIso (A : C) {X Y : C} (k : Hom X Y)
+  : PredicateReindexF k ∘F PredicateExistsF (π1 : Hom (Y × A) Y)
+    ≅N PredicateExistsF (π1 : Hom (X × A) X) ∘F PredicateReindexF (k × id[A])
+  := PreorderNatIso
+      (PredicateReindexF k ∘F PredicateExistsF (π1 : Hom (Y × A) Y))
+      (PredicateExistsF (π1 : Hom (X × A) X) ∘F PredicateReindexF (k × id[A]))
+      (λ f, classified_sub_congr (exists_projection_comp f k)).
+
+(** The forward comparison is exactly the selected classification factor. *)
+
+(** 正向比较恰为选定的分类因子。 *)
+
+Definition predicate_exists_projection_bc_data (A : C) {X Y : C}
+    (k : Hom X Y) (f : Hom (Y × A) Ω)
+  : (PredicateExistsProjectionBCIso A k).1 f
+    = fst (classified_sub_congr (exists_projection_comp f k))
+  := eq_refl.
+
+(** The general inverse construction preserves the other selected factor. *)
+
+(** 一般取逆构造保留另一个选定因子。 *)
+
+Definition predicate_exists_projection_bc_inv_data (A : C) {X Y : C}
+    (k : Hom X Y) (f : Hom (Y × A) Ω)
+  : InvN (PredicateExistsProjectionBCIso A k).1
+      (PredicateExistsProjectionBCIso A k).2 f
+    = snd (classified_sub_congr (exists_projection_comp f k))
+  := eq_refl.
+
+(** Paste two base-change factors, including the base associativity and
+    product-composition boundaries. No native witness equality is used. *)
+
+(** 拼接两个基变换因子，并包含基底结合及积复合边界；不使用见证的原生相等。 *)
+
+Definition predicate_exists_projection_paste (A : C) {X Y Z : C}
+    (k : Hom X Y) (l : Hom Y Z) (f : Hom (Z × A) Ω)
+  : (∃Ω[(π1 : Hom (Z × A) Z)] f) ∘ (l ∘ k)
+    ⊢Ω ∃Ω[(π1 : Hom (X × A) X)] (f ∘ ((l ∘ k) × id[A])).
+Proof.
+  assert (E : (f ∘ (l × id[A])) ∘ (k × id[A])
+    ≈ f ∘ ((l ∘ k) × id[A])).
+  { rewrite comp_assoc, <- cross_comp, comp_id_l. reflexivity. }
+  assert (K : ∃Ω[(π1 : Hom (X × A) X)] ((f ∘ (l × id[A])) ∘ (k × id[A]))
+    ≈ ∃Ω[(π1 : Hom (X × A) X)] (f ∘ ((l ∘ k) × id[A]))).
+  { rewrite E. reflexivity. }
+  exact (predicate_le_trans
+    (snd (classified_sub_congr
+      (predicate_reindex_comp k l (∃Ω[(π1 : Hom (Z × A) Z)] f))))
+    (predicate_le_trans
+      (predicate_le_subst k ((PredicateExistsProjectionBCIso A l).1 f))
+      (predicate_le_trans
+        ((PredicateExistsProjectionBCIso A k).1 (f ∘ (l × id[A])))
+        (fst (classified_sub_congr K))))).
+Defined.
+
+(** These pasted components form an actual natural transformation with
+    the same endpoints as the direct composite-square comparison. *)
+
+(** 这些拼接分量形成实际自然变换，其端点与直接复合方形比较相同。 *)
+
+Definition PredicateExistsProjectionPasteN (A : C) {X Y Z : C}
+    (k : Hom X Y) (l : Hom Y Z)
+  : PredicateReindexF (l ∘ k) ∘F PredicateExistsF (π1 : Hom (Z × A) Z)
+    ⇒ PredicateExistsF (π1 : Hom (X × A) X)
+      ∘F PredicateReindexF ((l ∘ k) × id[A])
+  := PreorderN
+      (PredicateReindexF (l ∘ k) ∘F PredicateExistsF (π1 : Hom (Z × A) Z))
+      (PredicateExistsF (π1 : Hom (X × A) X)
+        ∘F PredicateReindexF ((l ∘ k) × id[A]))
+      (predicate_exists_projection_paste A k l).
+
+(** Pasting agrees with direct base change in specified natural equality. *)
+
+(** 拼接与直接基变换按指定自然相等一致。 *)
+
+Theorem predicate_exists_projection_pasting (A : C) {X Y Z : C}
+    (k : Hom X Y) (l : Hom Y Z)
+  : PredicateExistsProjectionPasteN A k l
+    ≈N (PredicateExistsProjectionBCIso A (l ∘ k)).1.
+Proof. apply preorder_nat_eq. Qed.
+
+(** Normalize the identity square around its selected comparison factor. *)
+
+(** 围绕选定比较因子，正规化恒等方形。 *)
+
+Definition predicate_exists_projection_unit_path (A X : C) (f : Hom (X × A) Ω)
+  : ∃Ω[(π1 : Hom (X × A) X)] f ⊢Ω ∃Ω[(π1 : Hom (X × A) X)] f.
+Proof.
+  assert (E : ∃Ω[(π1 : Hom (X × A) X)] (f ∘ (id[X] × id[A]))
+    ≈ ∃Ω[(π1 : Hom (X × A) X)] f).
+  { rewrite cross_id, comp_id_r. reflexivity. }
+  exact (predicate_le_trans
+    (snd (classified_sub_congr (comp_id_r (∃Ω[(π1 : Hom (X × A) X)] f))))
+    (predicate_le_trans ((PredicateExistsProjectionBCIso A id[X]).1 f)
+      (fst (classified_sub_congr E)))).
+Defined.
+
+(** Keep the normalized identity-square factors as a natural endomorphism. *)
+
+(** 将正规化恒等方形因子保留为自然自态射。 *)
+
+Definition PredicateExistsProjectionUnitN (A X : C)
+  : PredicateExistsF (π1 : Hom (X × A) X)
+    ⇒ PredicateExistsF (π1 : Hom (X × A) X)
+  := PreorderN (PredicateExistsF (π1 : Hom (X × A) X))
+      (PredicateExistsF (π1 : Hom (X × A) X))
+      (predicate_exists_projection_unit_path A X).
+
+(** Identity-square normalization is the identity in natural equality. *)
+
+(** 恒等方形的正规化按自然相等为恒等。 *)
+
+Theorem predicate_exists_projection_unit (A X : C)
+  : PredicateExistsProjectionUnitN A X
+    ≈N IdN.
+Proof. apply preorder_nat_eq. Qed.
+
+End ProjectionBaseChange.

@@ -163,8 +163,17 @@ the same factors and transposes. Frobenius moves a substituted conjunct
 outside this existential, using the existing Heyting adjunction and equalizers
 derived from the same products and pullbacks. It needs no extra structure,
 choice principle or image-stability assumption. This supplies arbitrary-arrow
-existential quantification; Beck–Chevalley and a packaged hyperdoctrine
-remain separate.
+existential quantification; arbitrary pullback Beck–Chevalley and a packaged
+hyperdoctrine remain separate.
+The optional [projection existential stability](../../theories/Topos/ExistsProjection.v)
+expresses the image existential by quantifying its internal truth-value upper
+bounds. The formula commutes with base substitution, giving Beck–Chevalley
+for product-projection squares. The comparison is an actual natural
+isomorphism of predicate functors; identity and pasted-square laws include
+the product and reindexing boundaries in specified natural equality. Its
+introduction, leastness and comparison factors remain transparent. This
+establishes projection stability; arbitrary pullback Beck–Chevalley and
+full doctrine packaging remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
 of two images in a double power object. They construct binary injections,
 copairs and their full universal property, then reuse the existing finite
