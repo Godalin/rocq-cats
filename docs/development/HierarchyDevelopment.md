@@ -5,6 +5,16 @@ structures. Declare increments with `Minks.Mixin` and complete bundles with
 `Minks.Struct`. Rocq classes and records are the generated interfaces seen by
 clients. Construct values and prove laws with ordinary Rocq commands.
 
+For an existing interface, follow the [Minks migration workflow](MinksMigration.md).
+It traces Monoid, Monoidal and later interface migrations, with a complete
+consumer pilot and a change-driven review of layout, binders, Sections,
+construction, proof transparency, notation, modules and actual consumers.
+Schedule the library by complete application modules, then general
+constructions, shared interfaces and foundations. Within a module, use its
+local dependency order and retain existing native lower parents until their
+own migration. Do not confuse the component dependency graph with a requirement
+to rewrite every foundation before migrating an application.
+
 ## Components and shared choices
 
 - State the theorem for the components used by its statement and proof. In

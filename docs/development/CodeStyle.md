@@ -132,6 +132,14 @@ A proof in `Prop` may still drive dependent transport or be needed for
 conversion or guardedness. Document such a dependency near the proof and
 check the affected reduction or client.
 
+For a witness used by dependent transport, transparency alone is not enough:
+a rewrite-generated equality or a wrapper can obstruct the required reduction.
+Check an actual term in a nonconstant family, retaining an abstract source
+equality witness when relevant. Document any required primitive application
+beside the proof. See the [migration workflow](MinksMigration.md#5-migrate-construction-proofs-notation-and-registrations)
+for the distinction between pure laws, computational witnesses and dependent
+elaboration.
+
 Audit transparency changes in small batches. Build affected consumers and
 exercise relevant rewriting, instance search, strict universes and concrete
 reduction. Compare timing with the same targets, toolchain and cache

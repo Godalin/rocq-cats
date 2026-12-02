@@ -56,6 +56,21 @@ See the [documentation index](docs/README.md) for the theory guides and developm
 - Follow the [mathematical interface guide](docs/development/HierarchyDevelopment.md)
   for Minks components and relative exports, shared parents, implicit class
   binders, coercions, selected instances and migration checks.
+- For existing interfaces, follow the [Minks migration workflow](docs/development/MinksMigration.md).
+  Review handwritten layout, implicit arguments, Section discharge, construction,
+  proof transparency, notation and actual consumers together; a compiling Minks
+  declaration alone does not complete a migration. Apply the current global
+  conventions rather than copying historical intermediate APIs or proof endings.
+  Settle one complete consumer path before bulk edits, including selected
+  evidence and any dependent computation; review module/export changes and
+  newly integrated consumers before final validation.
+  Schedule complete application modules before general constructions and
+  shared foundational definitions. Inside a module, follow its local dependency
+  order and migrate its laws, models and actual consumers together. Existing
+  native lower interfaces may remain in use until their own module migrates;
+  importing them does not make a foundational rewrite a prerequisite.
+  Migrate Cats interfaces using Minks; changes to Minks itself are separate
+  work and require an independently coordinated prerequisite when needed.
 - Complete bundles share one underlying carrier or category. Reuse generated
   parent views and tie dependent choices to the same components. For example,
   CCC exponentials use the products selected by the cartesian parent.
