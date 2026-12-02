@@ -163,8 +163,8 @@ the same factors and transposes. Frobenius moves a substituted conjunct
 outside this existential, using the existing Heyting adjunction and equalizers
 derived from the same products and pullbacks. It needs no extra structure,
 choice principle or image-stability assumption. This supplies arbitrary-arrow
-existential quantification; arbitrary pullback Beck–Chevalley and a packaged
-hyperdoctrine remain separate.
+existential quantification. Full hyperdoctrine packaging and meaningful
+models remain separate.
 The optional [projection existential stability](../../theories/Topos/ExistsProjection.v)
 expresses the image existential by quantifying its internal truth-value upper
 bounds. The formula commutes with base substitution, giving Beck–Chevalley
@@ -172,8 +172,19 @@ for product-projection squares. The comparison is an actual natural
 isomorphism of predicate functors; identity and pasted-square laws include
 the product and reindexing boundaries in specified natural equality. Its
 introduction, leastness and comparison factors remain transparent. This
-establishes projection stability; arbitrary pullback Beck–Chevalley and
-full doctrine packaging remain separate.
+establishes projection stability.
+The optional [general quantifier base change](../../theories/Topos/BeckChevalley.v)
+works with any supplied candidate pullback square, retaining that square's
+mediators independently of the ambient selected pullbacks. A named graph
+lift reads the supplied mediator directly; its projection and witness-choice
+laws follow from the original universal property. Classifying its
+graph relation gives universal Beck–Chevalley; transposing through the
+existing adjunctions gives existential Beck–Chevalley. Their actual natural
+isomorphisms retain those two-way comparison factors. Projection
+specializations agree with the earlier comparisons in natural equality,
+including the boundaries between the two projection-forall presentations.
+No additional image-stability axiom or limit choice is imposed. Full doctrine
+packaging, a packaged regularity theory and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
 of two images in a double power object. They construct binary injections,
 copairs and their full universal property, then reuse the existing finite
