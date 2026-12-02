@@ -60,6 +60,28 @@ square. No general pullback choice or terminal context is required.
 [Context-map interface](../../theories/DTT/Comprehension.v) ·
 [Interface regressions](../../tests/dtt/ContextMapMinks.v)
 
+## Unit-type candidates
+
+For a fixed `A : Ty T Γ`, `is_unit_type T A` supplies a unique term of
+`A[σ]` for every substitution `σ : Δ → Γ`, using the specified term
+equality. The existential witnesses retain the selected terms. Their
+substitution coherence follows from uniqueness, so it is not an extra
+field. Designated type conversion and substitution preserve this property;
+these statements need only the family-valued presheaf.
+
+With chosen context extensions, this candidate property is constructively
+equivalent to invertibility of `context_proj T A : Γ.A → Γ`. Its inverse
+is the identity paired with the term supplied at identity substitution.
+Conversely, the generic variable evaluated along an inverse supplies terms
+over arbitrary substitutions, and pairing injectivity proves uniqueness.
+The maps remain transparent and the criterion keeps term and Hom sizes
+independent. No terminal context or global choice of unit codes is needed.
+This does not yet choose a substitution-stable family of unit codes or
+provide the dependent elimination interface for a complete unit-type theory.
+
+[Unit-type criterion](../../theories/DTT/Unit.v) ·
+[Strict-level clients](../../tests/dtt/Unit.v)
+
 ## Models and size
 
 The setoid model starts with a setoid of type codes and a coherent family
