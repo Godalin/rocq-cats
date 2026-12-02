@@ -19,3 +19,4 @@ StrongUnit.v
 StrongAssociator.v
 StrongCoherence.v
 StrongMonoidal.v
+Promonad

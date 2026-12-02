@@ -2812,3 +2812,47 @@ actual generated-coend consumers check stored data, nontrivial tensor action,
 unit evaluation, structural inverse selection and setoid rewriting. This
 finishes the conditional strong monoidal construction; Arrow/connection
 characterizations and justified free constructions remain subsequent work.
+
+### Coend-free promonad operations and computational Arrows
+
+[Operational promonads](../../theories/Cat/Profunctor/Promonad/Core.v)
+start with a supplied profunctor, pure lifting on each base Hom and respectful
+sequential pairing. Two general unit equations identify pure pre- and
+postcomposition with the original profunctor actions. These equations alone
+derive pure lifting's respectfulness, without requiring sequencing
+respectfulness or associativity for that argument. Associativity then derives
+balance at the middle index and compatibility at both endpoints. None of
+these constructions chooses a coend or bounds the base Hom levels by the
+profunctor's value levels.
+
+`PromonadOps` stores one native functor and one selected Minks operations
+component. The computation category keeps its original objects, value
+hom-setoids and specified equality; composition executes the first argument
+of sequential pairing before the second. Its pure functor retains the stored
+pure operation. The derived curried sequencing and pure-lifting instances
+support actual setoid rewriting, without requiring equality of law records.
+
+[Strength compatibility](../../theories/Cat/Profunctor/Promonad/Strength.v)
+is a fixed-data Minks component: the supplied strength preserves pure lifting
+and sequential pairing. [Arrow reconstruction](../../theories/Cat/Profunctor/Promonad/Arrow.v)
+uses exactly that strength as context action. The general unit equations
+convert endpoint naturality, the context unit and context associativity into
+the corresponding Arrow equations; pure and sequencing compatibility provide
+the two remaining preservation laws. No cartesian or symmetric structure is
+needed. This consumes the existing Arrow interface without migrating it.
+
+[A constant monoid model](../../theories/Instance/Set/Promonad.v) gives every
+computation hom-setoid the same supplied setoid monoid. Pure lifting forgets
+the value arrow and returns the selected unit; sequencing is the original
+multiplication and context action is identity. The construction reuses the
+general monoid laws and Arrow reconstruction. A concrete regression uses
+Boolean endomorphisms with opposite-category multiplication: reset after flip
+and flip after reset compute different results, while pure and context
+projections retain their chosen data. This is an effect-only model, not a
+claim about full state semantics.
+
+The present layer establishes one direction from coend-free strong operations
+to computational Arrows. Relating these operations to monoid objects for
+chosen profunctor composition, constructing the Arrow-to-promonad converse,
+round-trip comparisons, connection characterizations and free constructions
+remain subsequent work.
