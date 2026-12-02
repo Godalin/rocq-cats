@@ -54,7 +54,7 @@ Program Definition CoreCat_IsGpd (C : Cat)
 
 Definition CoreGpd (C : Cat)
   : Gpd
-  := GpdOfCat (CoreCat C) (CoreCat_IsGpd C).
+  := MakeGpd (CoreCat C) (CoreCat_IsGpd C).
 
 (** Forget invertibility evidence and retain the original arrow. *)
 

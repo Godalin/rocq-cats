@@ -39,7 +39,7 @@ Program Definition CodiscreteCat_IsGpd (X : Type)
 Definition PreorderGpd {X : Type} (R : crelation X)
     `{HR : !PreOrder R} `{HS : !Symmetric R}
   : Gpd
-  := GpdOfCat (PreorderCat R) (PreorderCat_IsGpd R).
+  := MakeGpd (PreorderCat R) (PreorderCat_IsGpd R).
 
 (** Package the codiscrete category with its unique reverse arrows. *)
 
@@ -47,5 +47,5 @@ Definition PreorderGpd {X : Type} (R : crelation X)
 
 Definition CodiscreteGpd (X : Type)
   : Gpd
-  := GpdOfCat (CodiscreteCat X)
+  := MakeGpd (CodiscreteCat X)
     (CodiscreteCat_IsGpd X).

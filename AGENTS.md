@@ -163,7 +163,7 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   descriptive prose and Rocq's `From ... Require` command are unaffected.
 - Name the reviewed complete algebra/groupoid constructors `TargetOfParent`,
   matching their `TargetToParent` projections: `MagmaOfSetC`,
-  `SemigroupOfMagma`, `MonoidOfSemigroup`, `GroupOfMonoid` and `GpdOfCat`.
+  `SemigroupOfMagma`, `MonoidOfSemigroup`, `GroupOfMonoid` and `MakeGpd`.
   Constructors take the parent and its extension/property witness directly;
   do not add a separate definition that only repacks those fields.
 - Use `Gpd`, `IsGpd`, `isGpd` and `gpd_*` for the reviewed groupoid

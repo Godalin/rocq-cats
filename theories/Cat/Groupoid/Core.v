@@ -14,41 +14,40 @@ From Cats Require Export
     相干性由逆的唯一性导出。[IsGpd] 为固定范畴提供见证；[Gpd] 将该范畴
     与这些见证打包。 *)
 
-Class IsGpd (C : Cat)
+(** Inverse witnesses on a fixed category form a Minks component. Their
+    respectfulness is derived below from inverse uniqueness, rather than
+    required as a second operation or an additional field. *)
+
+(** 固定范畴上的逆见证组成 Minks 组件。其保相等性在下文由逆的唯一性导出，
+    不另设运算，也不要求附加字段。 *)
+
+Minks.Mixin IsGpd (C : Cat)
   :=
   { gpd_iso {X Y : C} (f : Hom X Y)
     : is_iso f
   }.
 
-(** A complete groupoid owns one category. Its inherited inverse witnesses
-    use that category's hom equality and remain computational data in [Type].
-    The unique underlying chain is [Gpd] to [Cat] to the object type. *)
+(** A complete groupoid owns one native category and the component on
+    precisely that category. Its inverse witnesses use the stored hom
+    equality and remain computational data in [Type]. The unique underlying
+    chain is [Gpd] to [Cat] to the object type. *)
 
-(** 完整群胚保存唯一底层范畴。继承的逆见证使用该范畴的 Hom 相等，并保持为
-    [Type] 中的计算数据。唯一底层转换链由 [Gpd] 经 [Cat] 到对象类型。 *)
+(** 完整群胚保存一个原生范畴及恰好该范畴上的组件。逆见证使用保存的 Hom
+    相等，并保持为 [Type] 中的计算数据。唯一底层转换链由 [Gpd] 经 [Cat]
+    到对象类型。 *)
 
-Record Gpd
-  := GpdOfCat
+Minks.Struct Gpd
+  extends Cat
+  with  isGpd as isGpd : IsGpd.
 
-  (** The only category view stores the category once. *)
+(** The generated constructor takes the underlying category and its inverse
+    witnesses explicitly. [GpdToCat] and [isGpd] recover exactly those
+    supplied computational choices; no second inverse operation is stored. *)
 
-  (** 唯一范畴视图只保存一次底层范畴。 *)
+(** 生成构造器显式接受底层范畴及其逆见证。[GpdToCat] 与 [isGpd] 恰好恢复
+    这些给定的计算选择，不另存第二个逆运算。 *)
 
-  { GpdToCat :> Cat
-
-  (** Reuse the property interface on precisely that category. *)
-
-  (** 在恰好该底层范畴上复用性质接口。 *)
-
-  ; isGpd :: IsGpd GpdToCat
-  }.
-
-(** The constructor takes the underlying category and its inverse witnesses
-    explicitly, preserving exactly the supplied computational choices. *)
-
-(** 构造器显式接受底层范畴及其逆见证，恰好保留给定的计算选择。 *)
-
-Arguments GpdOfCat _ _ : clear implicits.
+Arguments MakeGpd _ _ : clear implicits.
 
 Notation "C '⦂' 'Gpd'" := (IsGpd C)
   (at level 1, no associativity)
@@ -206,7 +205,7 @@ Defined.
 
 Definition OpGpd (G : Gpd)
   : Gpd
-  := GpdOfCat (G^op) (@op_IsGpd G (@isGpd G)).
+  := MakeGpd (G^op) (@op_IsGpd G (@isGpd G)).
 
 (** The product groupoid inherits the componentwise inverses on the same
     product category. *)
@@ -215,5 +214,5 @@ Definition OpGpd (G : Gpd)
 
 Definition ProdGpd (G H : Gpd)
   : Gpd
-  := GpdOfCat (G ×C H)
+  := MakeGpd (G ×C H)
       (@ProdCat_IsGpd G H (@isGpd G) (@isGpd H)).

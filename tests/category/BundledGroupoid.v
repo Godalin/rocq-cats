@@ -56,20 +56,20 @@ Context (C : Cat) (H K : IsGpd C) {X Y : C} (f : Hom X Y).
     by conversion, independently of other witnesses on that category. *)
 
 Example first_parent_is_selected
-  : GpdToCat (GpdOfCat C H) = C.
+  : GpdToCat (MakeGpd C H) = C.
 Proof. reflexivity. Qed.
 
 Example first_property_is_selected
-  : isGpd (GpdOfCat C H) = H.
+  : isGpd (MakeGpd C H) = H.
 Proof. reflexivity. Qed.
 
 Example first_inverse_is_selected
-  : @gpd_inv _ (isGpd (GpdOfCat C H)) X Y f =
+  : @gpd_inv _ (isGpd (MakeGpd C H)) X Y f =
       @gpd_inv C H X Y f.
 Proof. reflexivity. Qed.
 
 Example second_inverse_is_selected
-  : @gpd_inv _ (isGpd (GpdOfCat C K)) X Y f =
+  : @gpd_inv _ (isGpd (MakeGpd C K)) X Y f =
       @gpd_inv C K X Y f.
 Proof. reflexivity. Qed.
 
@@ -141,11 +141,11 @@ Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l})
 
 Definition high_equality_bundle
   : Gpd
-  := GpdOfCat C HC.
+  := MakeGpd C HC.
 
 Definition low_equality_bundle
   : Gpd
-  := GpdOfCat D HD.
+  := MakeGpd D HD.
 
 Definition mixed_size_bundle
   : Gpd
