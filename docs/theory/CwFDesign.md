@@ -60,6 +60,26 @@ square. No general pullback choice or terminal context is required.
 [Context-map interface](../../theories/DTT/Comprehension.v) ·
 [Interface regressions](../../tests/dtt/ContextMapMinks.v)
 
+## Terms along context retractions
+
+Given context maps `σ : Δ → Γ` and `τ : Γ → Δ` with `σ ∘ τ ≈ id`,
+`tm_sub_retract_resp` substitutes along τ and uses composition and identity
+conversion to recover terms of a type over Γ. Recovery after substitution
+along σ is the identity in term equality. Consequently, substitution along
+σ reflects term equality. These results need only the given right inverse,
+with no context extensions or terminal object.
+
+If also `τ ∘ σ ≈ id`, substitution after recovery is the identity as well.
+`tm_sub_iso` packages the original substitution and the transparent recovery
+map as an isomorphism of term setoids. The term fibers keep their own
+carrier and equality sizes, independently of context Hom sizes. A unit-type
+projection below is one possible invertible context map; its terms can be
+compared by this general construction. This is a prerequisite for dependent
+elimination, without choosing an eliminator or unit codes here.
+
+[Context retractions](../../theories/DTT/Context/Isomorphism.v) ·
+[Strict-level and unit-projection clients](../../tests/dtt/ContextIsomorphism.v)
+
 ## Unit-type candidates
 
 For a fixed `A : Ty T Γ`, `is_unit_type T A` supplies a unique term of
