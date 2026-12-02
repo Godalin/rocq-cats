@@ -144,6 +144,21 @@ Proof.
   rewrite <- (snd topos_image_pullback).2. apply topos_image_factor_comm.
 Qed.
 
+(** The other projection recovers the original image factor after the
+    supplied top edge. Monicity determines this boundary from the first. *)
+
+(** 另一投影恢复原像分解因子与给定上边的复合；单态性由第一条边界确定此边界。 *)
+
+Theorem topos_image_pullback_factor_boundary
+  : pb2 k (ToposImage f) ∘ topos_image_pullback_factor
+    ≈ topos_image_factor f ∘ u.
+Proof.
+  apply (sub_mono _ (ToposImage f)).
+  rewrite <- !comp_assoc, <- (pullback_comm (f := k) (g := ToposImage f)).
+  rewrite comp_assoc, topos_image_pullback_factor_comm, topos_image_factor_comm.
+  symmetry. exact (fst H).
+Qed.
+
 (** Transfer the existing least-image property through the retained
     subobject comparison; its witnesses remain the actual factors. *)
 
