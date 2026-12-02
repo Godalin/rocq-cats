@@ -67,7 +67,7 @@ z \arrow[r,equal] & z
 
 Section SecondTransportFaces.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 (** The duplicated composite is a placeholder at the omitted position. *)
 
@@ -230,7 +230,7 @@ End SecondTransportFaces.
 
 Section GivenSecondTransport.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 (** Read the forward composite without changing x or z. *)
 
@@ -349,7 +349,7 @@ End GivenSecondTransport.
 
 Section ChosenSecondTransport.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 (** Transport forward along the supplied elementary homotopy. *)
 
@@ -397,7 +397,7 @@ End ChosenSecondTransport.
 
 Section SecondClassTransport.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}.
 Context `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}.
 
@@ -442,7 +442,7 @@ End SecondClassTransport.
 
 Section SecondClassMap.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}.
 Context `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}.
 Context `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}.

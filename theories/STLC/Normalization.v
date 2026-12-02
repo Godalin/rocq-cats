@@ -81,7 +81,7 @@ Context {B : Type@{b}}.
 Fixpoint reflected_env (Γ : Ctx B)
   : ∀ Δ : Ctx B, Ren Δ Γ →
       (EnvF Γ : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{s s _ _ _ _ _}) Δ.
+        SetCat@{s s _ _}) Δ.
 Proof.
   destruct Γ as [| Γ A]; intros Δ ρ.
   - exact tt.
@@ -406,7 +406,7 @@ Defined.
 
 Program Definition NormalizeN@{q +} (A : Ty B)
   : (TmRenamingPsh A : Fct
-      ((RenamingCat B : Cat@{b b r l l})^op) SetCat@{b q _ _ _ _ _})
+      ((RenamingCat B : Cat@{b b r l l})^op) SetCat@{b q _ _})
       ⇒ NfPsh A
   :=
   {|nt Γ :=

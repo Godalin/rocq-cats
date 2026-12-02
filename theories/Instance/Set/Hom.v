@@ -205,7 +205,7 @@ Next Obligation. destruct f as [f1 f2], g as [g1 g2]. intros k. simpl. repeat ca
     [HomF] 和复合继承，不再重证。 *)
 
 Definition LeftHomF@{u p +} {C D : Cat} (F : Fct C D)
-  : Fct ((C^op) ×C D) SetCat@{u p _ _ _ _ _}
+  : Fct ((C^op) ×C D) SetCat@{u p _ _}
   := LiftF ∘F (HomF ∘F (F^opF ×F IdF)).
 
 (** The hom functor on the right side of an adjunction correspondence. *)
@@ -213,7 +213,7 @@ Definition LeftHomF@{u p +} {C D : Cat} (F : Fct C D)
 (** 伴随对应右侧的 Hom 函子。 *)
 
 Definition RightHomF@{u p +} {C D : Cat} (G : Fct D C)
-  : Fct ((C^op) ×C D) SetCat@{u p _ _ _ _ _}
+  : Fct ((C^op) ×C D) SetCat@{u p _ _}
   := LiftF ∘F (HomF ∘F (IdF ×F G)).
 
 (** * Morphism Maps of Functors

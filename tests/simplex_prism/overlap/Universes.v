@@ -18,7 +18,7 @@ Constraint l < u, u < p.
 (** Arbitrary adjacent factors use only a supplied face equation. *)
 
 Definition lower_adjacent
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (m n : nat)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (m n : nat)
     (i : Ordinal m) (x y : X (S (S m)))
     (H : d[X; S m; i↑⁺] x ≈S d[X; S m; i↑⁺] y)
     (f g : (@Hom Δ) n (S (S m)))
@@ -30,9 +30,9 @@ Definition lower_adjacent
 (** A given actual cylinder supplies adjacent equations. *)
 
 Definition lower_actual
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (m : nat)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (m : nat)
     (K : SimplicialCylinderF
-      (Δ[S m] : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ⇒ X)
+      (Δ[S m] : Fct (Δ^op) SetCat@{u l _ _}) ⇒ X)
     (i : Ordinal m)
   : d[X; S m; i↑⁺] (simplex_prism_eval K i↑) ≈S
       d[X; S m; i↑⁺] (simplex_prism_eval K i⁺)
@@ -41,7 +41,7 @@ Definition lower_actual
 (** The outer pair uses both adjacent equations and an actual middle value. *)
 
 Definition lower_outer
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (n : nat)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (n : nat)
     (a : Ordinal 2 → X 3)
     (H0 : d[X; 2; fin_first⁺] (a fin_first) ≈S
       d[X; 2; fin_first⁺] (a fin_first⁺))
@@ -57,7 +57,7 @@ Definition lower_outer
 (** Every ordered pair and source degree is covered. *)
 
 Definition lower_all
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (n : nat)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (n : nat)
     (a : Ordinal 2 → X 3)
     (H0 : d[X; 2; fin_first⁺] (a fin_first) ≈S
       d[X; 2; fin_first⁺] (a fin_first⁺))
@@ -72,7 +72,7 @@ Definition lower_all
 (** The exact criterion retains the two supplied equality witnesses. *)
 
 Definition lower_criterion
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+    (X : Fct (Δ^op) SetCat@{u l _ _})
     (a : Ordinal 2 → X 3)
   : (∀ n (i j : Ordinal 2) (f g : (@Hom Δ) n 3),
       σ[2; i] ∘ f ≈ σ[2; j] ∘ g →
@@ -87,7 +87,7 @@ Definition lower_criterion
 (** Arbitrary adjacent factors use only a supplied face equation. *)
 
 Definition higher_adjacent
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (m n : nat)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (m n : nat)
     (i : Ordinal m) (x y : X (S (S m)))
     (H : d[X; S m; i↑⁺] x ≈S d[X; S m; i↑⁺] y)
     (f g : (@Hom Δ) n (S (S m)))
@@ -99,9 +99,9 @@ Definition higher_adjacent
 (** A given actual cylinder supplies adjacent equations. *)
 
 Definition higher_actual
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (m : nat)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (m : nat)
     (K : SimplicialCylinderF
-      (Δ[S m] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X)
+      (Δ[S m] : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X)
     (i : Ordinal m)
   : d[X; S m; i↑⁺] (simplex_prism_eval K i↑) ≈S
       d[X; S m; i↑⁺] (simplex_prism_eval K i⁺)
@@ -110,7 +110,7 @@ Definition higher_actual
 (** The outer pair uses both adjacent equations and an actual middle value. *)
 
 Definition higher_outer
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (n : nat)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (n : nat)
     (a : Ordinal 2 → X 3)
     (H0 : d[X; 2; fin_first⁺] (a fin_first) ≈S
       d[X; 2; fin_first⁺] (a fin_first⁺))
@@ -126,7 +126,7 @@ Definition higher_outer
 (** Every ordered pair and source degree is covered. *)
 
 Definition higher_all
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (n : nat)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (n : nat)
     (a : Ordinal 2 → X 3)
     (H0 : d[X; 2; fin_first⁺] (a fin_first) ≈S
       d[X; 2; fin_first⁺] (a fin_first⁺))
@@ -141,7 +141,7 @@ Definition higher_all
 (** The exact criterion retains the two supplied equality witnesses. *)
 
 Definition higher_criterion
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+    (X : Fct (Δ^op) SetCat@{u p _ _})
     (a : Ordinal 2 → X 3)
   : (∀ n (i j : Ordinal 2) (f g : (@Hom Δ) n 3),
       σ[2; i] ∘ f ≈ σ[2; j] ∘ g →

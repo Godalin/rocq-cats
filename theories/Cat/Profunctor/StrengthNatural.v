@@ -44,7 +44,7 @@ Context {C : Cat} {MC : HasMonoidal C}.
 (** 只增加上下文方块；端点自然性属于原自然变换，不重复存储。 *)
 
 Definition is_prof_strength_hom
-    {P Q : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})}
+    {P Q : Fct ((C^op) ×C C) (SetCat@{u p _ _})}
     (SP : HasProfStrength MC P) (SQ : HasProfStrength MC Q) (α : P ⇒ Q)
   : Type
   := ∀ Z X Y : @Ob C,
@@ -57,7 +57,7 @@ Definition is_prof_strength_hom
 (** 按指定自然相等改变变换可运输保持性见证，不识别其记录。 *)
 
 Lemma prof_strength_hom_equiv
-    {P Q : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})}
+    {P Q : Fct ((C^op) ×C C) (SetCat@{u p _ _})}
     (SP : HasProfStrength MC P) (SQ : HasProfStrength MC Q)
     (α β : P ⇒ Q) (E : α ≈N β)
   : is_prof_strength_hom SP SQ α ↔ is_prof_strength_hom SP SQ β.
@@ -84,7 +84,7 @@ Defined.
 (** 原恒等变换保持每个选定强度。 *)
 
 Lemma prof_strength_hom_id
-    {P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})}
+    {P : Fct ((C^op) ×C C) (SetCat@{u p _ _})}
     (SP : HasProfStrength MC P)
   : is_prof_strength_hom SP SP IdN.
 Proof. intros Z X Y v. reflexivity. Defined.
@@ -95,7 +95,7 @@ Proof. intros Z X Y v. reflexivity. Defined.
 (** 两个给定上下文方块逐点复合，底层变换恰为原竖直复合。 *)
 
 Lemma prof_strength_hom_comp
-    {P Q R : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})}
+    {P Q R : Fct ((C^op) ×C C) (SetCat@{u p _ _})}
     (SP : HasProfStrength MC P) (SQ : HasProfStrength MC Q)
     (SR : HasProfStrength MC R) (β : Q ⇒ R) (α : P ⇒ Q)
     (Hβ : is_prof_strength_hom SQ SR β)
@@ -116,7 +116,7 @@ Defined.
 (** 通过两个指定分量同构反转同一上下文方块，证明由一般逆方块定理提供。 *)
 
 Lemma prof_strength_hom_inverse
-    {P Q : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})}
+    {P Q : Fct ((C^op) ×C C) (SetCat@{u p _ _})}
     (SP : HasProfStrength MC P) (SQ : HasProfStrength MC Q)
     (α : P ⇒ Q) (Hα : is_prof_strength_hom SP SQ α) (I : α ⦂ P ≅N Q)
   : is_prof_strength_hom SQ SP (α ^-1N I).
@@ -141,7 +141,7 @@ End Preservation.
     选取强度。 *)
 
 Minks.Struct StrongProf@{u p +} {C : Cat} (MC : HasMonoidal C)
-  extends Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})
+  extends Fct ((C^op) ×C C) (SetCat@{u p _ _})
   with hasProfStrength as hasProfStrength
     : HasProfStrength [C, MC, carrier].
 

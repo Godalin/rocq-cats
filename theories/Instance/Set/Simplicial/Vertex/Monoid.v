@@ -49,7 +49,7 @@ Next Obligation. reflexivity. Qed.
 (** 将元组 nerve 解释到一般顶点 nerve；自然性就是已有的段积细分定律。 *)
 
 Program Definition MonoidVtxN@{u p v q +} {M : Monoid@{v q _}}
-  : (LiftF ∘F Nₘ(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒
+  : (LiftF ∘F Nₘ(M) : Fct (Δ^op) SetCat@{u p _ _}) ⇒
       Nᵥ(MonoidObjF M)
   :=
   {|nt n :=
@@ -82,7 +82,7 @@ Defined.
 
 Lemma monoid_vertex_reflects@{u p v q +} {M : Monoid@{v q _}} {n : nat} (xs ys : M ^S n)
   : (MonoidVtxN : (LiftF ∘F Nₘ(M) :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ _) n
+      Fct (Δ^op) SetCat@{u p _ _}) ⇒ _) n
         {|lower := xs
         |} ≈S MonoidVtxN n {|lower := ys
                            |} → xs ≈S ys.
@@ -100,7 +100,7 @@ Defined.
 
 Lemma monoid_vertex_diagram@{u p v q +} {M : Monoid@{v q _}}
   : (VtxDiagramN (MonoidObjF M) ∘Nv MonoidVtxN :
-      (LiftF ∘F Nₘ(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ _) ≈N
+      (LiftF ∘F Nₘ(M) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ _) ≈N
       MonoidDiagramN.
 Proof.
   intros n [xs]. refine {|lower := _
@@ -152,7 +152,7 @@ Defined.
 (** 相邻箭头提取与任意单纯限制交换。 *)
 
 Program Definition VtxMonoidN@{u p v q +} {M : Monoid@{v q _}}
-  : (Nᵥ(MonoidObjF M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒
+  : (Nᵥ(MonoidObjF M) : Fct (Δ^op) SetCat@{u p _ _}) ⇒
       (LiftF ∘F Nₘ(M))
   :=
   {|nt n :=
@@ -182,7 +182,7 @@ Defined.
 (** 在共同值大小中，单对象特化通过自然同构恰好恢复原来的元组 nerve。 *)
 
 Definition monoid_vertex_iso@{u p v q +} {M : Monoid@{v q _}}
-  : (LiftF ∘F Nₘ(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ≅N
+  : (LiftF ∘F Nₘ(M) : Fct (Δ^op) SetCat@{u p _ _}) ≅N
       Nᵥ(MonoidObjF M).
 Proof.
   exists MonoidVtxN. intros n. exists (VtxMonoidN n). split.

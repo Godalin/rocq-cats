@@ -38,7 +38,7 @@ From Cats Require Export
     幺半群。 *)
 
 Definition BoolCocycleModel
-  : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{Set Set _ _}
   := Z²(BoolS_Monoid).
 
 (** A two-simplex whose increasing triangle has coefficient [true]. *)

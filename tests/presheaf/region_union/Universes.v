@@ -26,7 +26,7 @@ Section HigherEquality.
 Universes l r s u p h o.
 Constraint l < r, r < s, s < u, u < p, p < h, h < o.
 Context {C : Cat@{o h l _ _}}
-    {Q P : Fct (C^op) SetCat@{u p _ _ _ _ _}}
+    {Q P : Fct (C^op) SetCat@{u p _ _}}
     (W : Type@{r}) (V : Type@{s}).
 Let R := ConstantRegion Q W.
 Let S := ConstantRegion Q V.
@@ -36,7 +36,7 @@ Context (a : RegionPsh R ⇒ P) (b : RegionPsh S ⇒ P)
 (** The stage carrier keeps both membership universes below its bound. *)
 
 Definition high_union
-  : Fct (C^op) SetCat@{u p _ _ _ _ _}
+  : Fct (C^op) SetCat@{u p _ _}
   := RegionPsh (RegionUnion R S).
 
 Definition high_glue
@@ -52,13 +52,13 @@ Definition high_right
   := region_union_gluing_β2 R S a b H.
 
 Definition high_pushout
-  : is_pushout (C := FctCat (C^op) SetCat@{u p _ _ _ _ _})
+  : is_pushout (C := FctCat (C^op) SetCat@{u p _ _})
       (RegionInterLeftN R S) (RegionInterRightN R S)
       high_union (RegionUnionLeftN R S) (RegionUnionRightN R S)
   := region_union_pushout R S.
 
 Definition high_mono
-  : @is_mono (FctCat (C^op) SetCat@{u p _ _ _ _ _}) _ _ (RegionInclusionN R)
+  : @is_mono (FctCat (C^op) SetCat@{u p _ _}) _ _ (RegionInclusionN R)
   := region_inclusion_mono R.
 
 Definition high_factor (α : P ⇒ Q) (K : ∀ X (x : P X), W)
@@ -89,7 +89,7 @@ Section LowerEquality.
 Universes l r s p u h o.
 Constraint l < r, r < p, p < s, s < u, u < h, h < o.
 Context {C : Cat@{o h l _ _}}
-    {Q P : Fct (C^op) SetCat@{u p _ _ _ _ _}}
+    {Q P : Fct (C^op) SetCat@{u p _ _}}
     (W : Type@{s}) (V : Type@{r}).
 Let R := ConstantRegion Q W.
 Let S := ConstantRegion Q V.
@@ -97,7 +97,7 @@ Context (a : RegionPsh R ⇒ P) (b : RegionPsh S ⇒ P)
     (H : (a ∘Nv RegionInterLeftN R S) ≈N (b ∘Nv RegionInterRightN R S)).
 
 Definition low_union
-  : Fct (C^op) SetCat@{u p _ _ _ _ _}
+  : Fct (C^op) SetCat@{u p _ _}
   := RegionPsh (RegionUnion R S).
 
 Definition low_glue
@@ -113,13 +113,13 @@ Definition low_right
   := region_union_gluing_β2 R S a b H.
 
 Definition low_pushout
-  : is_pushout (C := FctCat (C^op) SetCat@{u p _ _ _ _ _})
+  : is_pushout (C := FctCat (C^op) SetCat@{u p _ _})
       (RegionInterLeftN R S) (RegionInterRightN R S)
       low_union (RegionUnionLeftN R S) (RegionUnionRightN R S)
   := region_union_pushout R S.
 
 Definition low_mono
-  : @is_mono (FctCat (C^op) SetCat@{u p _ _ _ _ _}) _ _ (RegionInclusionN R)
+  : @is_mono (FctCat (C^op) SetCat@{u p _ _}) _ _ (RegionInclusionN R)
   := region_inclusion_mono R.
 
 Definition low_factor (α : P ⇒ Q) (K : ∀ X (x : P X), W)

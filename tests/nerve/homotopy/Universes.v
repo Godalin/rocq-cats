@@ -37,7 +37,7 @@ Definition native_prism
 Definition low_value_nerve_homotopy
   : SimplicialHomotopy
       (VtxNerveN F :
-        (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _ _ _ _}) ⇒ Nᵥ(U))
+        (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _}) ⇒ Nᵥ(U))
       (VtxNerveN G)
   := VtxNerveHomotopy α.
 
@@ -55,7 +55,7 @@ Definition low_value_nerve_endpoint
 Definition high_value_nerve_homotopy
   : SimplicialHomotopy
       (VtxNerveN F :
-        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Nᵥ(U))
+        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Nᵥ(U))
       (VtxNerveN G)
   := VtxNerveHomotopy α.
 
@@ -71,7 +71,7 @@ Definition low_value_nerve_identity
       (VtxNerveHomotopy (F := F) (IdN : F ⇒ F) :
         SimplicialHomotopy
           (VtxNerveN F :
-            (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _ _ _ _}) ⇒ Nᵥ(U))
+            (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _}) ⇒ Nᵥ(U))
           (VtxNerveN F))
       (SimplicialConstantHomotopy (VtxNerveN F))
   := vertex_nerve_homotopy_id F.

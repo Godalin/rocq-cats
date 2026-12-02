@@ -28,8 +28,8 @@ Universes x e o h q l a b.
 
 Program Definition VtxNerveTerminalN@{u p +}
   : (Nᵥ(VtxTerminalObjF@{x e o h q l a b}) :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒
-      ConstF (Δ^op) (C := SetCat@{u p _ _ _ _ _}) UnitS@{u p}
+      Fct (Δ^op) SetCat@{u p _ _}) ⇒
+      ConstF (Δ^op) (C := SetCat@{u p _ _}) UnitS@{u p}
   :=
   {|nt n :=
       {|func x := tt
@@ -43,9 +43,9 @@ Next Obligation. intros x. exact tt. Defined.
 (** 逆选取带单元素标签的常值序数图式。 *)
 
 Program Definition VtxNerveTerminalInvN@{u p +}
-  : ConstF (Δ^op) (C := SetCat@{u p _ _ _ _ _}) UnitS@{u p} ⇒
+  : ConstF (Δ^op) (C := SetCat@{u p _ _}) UnitS@{u p} ⇒
       (Nᵥ(VtxTerminalObjF@{x e o h q l a b}) :
-        Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+        Fct (Δ^op) SetCat@{u p _ _})
   :=
   {|nt n :=
       {|func x := ⟨ConstF [Ord n]
@@ -68,8 +68,8 @@ Defined.
 
 Definition vertex_nerve_terminal_iso@{u p +}
   : (Nᵥ(VtxTerminalObjF@{x e o h q l a b}) :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ≅N
-      ConstF (Δ^op) (C := SetCat@{u p _ _ _ _ _}) UnitS@{u p}.
+      Fct (Δ^op) SetCat@{u p _ _}) ≅N
+      ConstF (Δ^op) (C := SetCat@{u p _ _}) UnitS@{u p}.
 Proof.
   exists VtxNerveTerminalN. intros n. exists (VtxNerveTerminalInvN n).
   split.
@@ -87,7 +87,7 @@ Lemma vertex_nerve_terminal_natural@{u p +}
     {T : Fct (EqGpd X) C} {U : Fct (EqGpd Y) D} (F : T →ᵥ U)
   : (VtxNerveTerminalN ∘Nv VtxNerveN (VtxTerminalF U) ∘Nv
       VtxNerveN F :
-      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ _) ≈N
+      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ _) ≈N
       (VtxNerveTerminalN ∘Nv VtxNerveN (VtxTerminalF T)).
 Proof. intros n x. exact tt. Defined.
 

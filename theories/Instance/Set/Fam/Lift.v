@@ -67,7 +67,7 @@ Defined.
 (** 纤维提升保持族态射相等、恒等及复合；基底及其相等见证不作提升。 *)
 
 Program Definition FamLiftF@{v q +}
-  : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q _ _ _ _ _ _}
+  : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q}
   :=
   {|fobj := LiftFamC
   ; fmap U V f := lift_fam_map f
@@ -97,7 +97,7 @@ Qed.
 
 Program Definition FamLiftBaseN@{v q +}
   : (FamBaseF ∘F
-      (FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q _ _ _ _ _ _}))
+      (FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q}))
       ⇒ FamBaseF
   := {|nt U := id|}.
 Next Obligation. intros x. reflexivity. Defined.
@@ -110,7 +110,7 @@ Next Obligation. intros x. reflexivity. Defined.
 
 Definition fam_lift_base_iso@{v q +}
   : (FamBaseF ∘F
-      (FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q _ _ _ _ _ _}))
+      (FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q}))
       ≅N FamBaseF.
 Proof.
   exists FamLiftBaseN. intros U.

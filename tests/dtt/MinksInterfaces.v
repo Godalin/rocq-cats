@@ -72,8 +72,8 @@ Constraint b < c.
 Constraint c < d.
 Constraint d < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d _ _ _ _ _ _})
-  (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b _ _ _ _ _ _}).
+Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d})
+  (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b}).
 Context (HT : HasTerminal C) (KT : HasTerminal D)
   (HC : HasContextExtension T) (KC : HasContextExtension U).
 

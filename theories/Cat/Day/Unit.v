@@ -24,7 +24,7 @@ From Cats Require Export
     层级。以下构造只需二元函子及指定的自然单位同构，不需要结合性或强度。 *)
 
 Definition DayUnitF@{u p +} {C : Cat} (I : @Ob C)
-  : Fct C (SetCat@{u p _ _ _ _ _})
+  : Fct C (SetCat@{u p _ _})
   := LiftF ∘F Hom(I,-).
 
 (** ** Inserting a Representable Arrow on the Left
@@ -215,7 +215,7 @@ Section LeftOperation.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}.
 Context (L : AtLF T I ≅N IdF).
-Context (F : Fct C (SetCat@{u p _ _ _ _ _})).
+Context (F : Fct C (SetCat@{u p _ _})).
 
 (** The left operation is natural before any coend is selected. *)
 
@@ -271,7 +271,7 @@ Section RightOperation.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}.
 Context (R : AtRF T I ≅N IdF).
-Context (F : Fct C (SetCat@{u p _ _ _ _ _})).
+Context (F : Fct C (SetCat@{u p _ _})).
 
 (** Right insertion gives the natural operation for the other unitor. *)
 
@@ -329,7 +329,7 @@ Section LeftUnitor.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}.
 Context (L : AtLF T I ≅N IdF).
-Context (F : Fct C (SetCat@{u p _ _ _ _ _})).
+Context (F : Fct C (SetCat@{u p _ _})).
 Context `{HD : !HasDay C T (DayUnitF I) F}.
 
 (** Evaluate a left-unit convolution by the natural Day extension. *)
@@ -487,7 +487,7 @@ Section RightUnitor.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}.
 Context (R : AtRF T I ≅N IdF).
-Context (F : Fct C (SetCat@{u p _ _ _ _ _})).
+Context (F : Fct C (SetCat@{u p _ _})).
 Context `{HD : !HasDay C T F (DayUnitF I)}.
 
 (** Evaluate the right-unit convolution by the existing natural extension. *)
@@ -641,7 +641,7 @@ End RightUnitor.
 Section InputNaturality.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}.
-Context {F G : Fct C (SetCat@{u p _ _ _ _ _})}.
+Context {F G : Fct C (SetCat@{u p _ _})}.
 
 (** The left unitor commutes with a natural transformation of its input. *)
 
@@ -743,7 +743,7 @@ End InputNaturality.
 Section FunctorCategoryUnits.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}.
-Context (HD : ∀ F G : Fct C (SetCat@{u p _ _ _ _ _}), HasDay C T F G).
+Context (HD : ∀ F G : Fct C (SetCat@{u p _ _}), HasDay C T F G).
 
 (** The family of left unitors is itself a natural transformation. *)
 

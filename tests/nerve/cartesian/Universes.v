@@ -37,14 +37,14 @@ Definition NativeTerminal
 
 Definition low_eq_cartesian
   : @CartFct Presentations
-      (FctCat (Δ^op) SetCat@{u o _ _ _ _ _}) NativeTerminal NativeProducts
+      (FctCat (Δ^op) SetCat@{u o _ _}) NativeTerminal NativeProducts
   := VtxNerveCartF.
 
 (** The same source also permits value equality above its carrier. *)
 
 Definition high_eq_cartesian
   : @CartFct Presentations
-      (FctCat (Δ^op) SetCat@{u q _ _ _ _ _}) NativeTerminal NativeProducts
+      (FctCat (Δ^op) SetCat@{u q _ _}) NativeTerminal NativeProducts
   := VtxNerveCartF.
 
 (** Reverse the native label and arrow carrier/equality profiles. *)
@@ -63,25 +63,25 @@ Definition ReverseTerminal
 
 Definition reverse_native_cartesian
   : @CartFct ReversePresentations
-      (FctCat (Δ^op) SetCat@{u o _ _ _ _ _}) ReverseTerminal ReverseProducts
+      (FctCat (Δ^op) SetCat@{u o _ _}) ReverseTerminal ReverseProducts
   := VtxNerveCartF.
 
 (** The general pointwise structures retain both strict value-size orders. *)
 
 Definition low_eq_pointwise_products
-  : HasProduct (FctCat (Δ^op) SetCat@{u o _ _ _ _ _})
+  : HasProduct (FctCat (Δ^op) SetCat@{u o _ _})
   := @FctCat_HasProduct _ _ SetCat_HasProduct.
 
 Definition high_eq_pointwise_products
-  : HasProduct (FctCat (Δ^op) SetCat@{u q _ _ _ _ _})
+  : HasProduct (FctCat (Δ^op) SetCat@{u q _ _})
   := @FctCat_HasProduct _ _ SetCat_HasProduct.
 
 Definition low_eq_pointwise_terminal
-  : HasTerminal (FctCat (Δ^op) SetCat@{u o _ _ _ _ _})
+  : HasTerminal (FctCat (Δ^op) SetCat@{u o _ _})
   := @FctCat_HasTerminal _ _ SetCat_HasTerminal.
 
 Definition high_eq_pointwise_terminal
-  : HasTerminal (FctCat (Δ^op) SetCat@{u q _ _ _ _ _})
+  : HasTerminal (FctCat (Δ^op) SetCat@{u q _ _})
   := @FctCat_HasTerminal _ _ SetCat_HasTerminal.
 
 (** A probe larger than both value sizes does not resize pointwise values. *)
@@ -89,11 +89,11 @@ Definition high_eq_pointwise_terminal
 Context (J : Cat@{q q q q q}).
 
 Definition large_probe_products
-  : HasProduct (FctCat J SetCat@{u o _ _ _ _ _})
+  : HasProduct (FctCat J SetCat@{u o _ _})
   := @FctCat_HasProduct _ _ SetCat_HasProduct.
 
 Definition large_probe_terminal
-  : HasTerminal (FctCat J SetCat@{u o _ _ _ _ _})
+  : HasTerminal (FctCat J SetCat@{u o _ _})
   := @FctCat_HasTerminal _ _ SetCat_HasTerminal.
 
 End Levels.

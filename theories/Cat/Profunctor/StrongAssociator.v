@@ -34,7 +34,7 @@ Local Open Scope ob_scope.
 Section LeftGenerators.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})).
+Context (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
 Context (SR : HasProfStrength MC R) (SQ : HasProfStrength MC Q)
   (SP : HasProfStrength MC P).
 Context `{HI : !HasProfComp C C C Q P}.
@@ -83,7 +83,7 @@ End LeftGenerators.
 Section RightGenerators.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})).
+Context (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
 Context (SR : HasProfStrength MC R) (SQ : HasProfStrength MC Q)
   (SP : HasProfStrength MC P).
 Context `{HI : !HasProfComp C C C R Q}.
@@ -133,7 +133,7 @@ End RightGenerators.
 Section FixedSquare.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})).
+Context (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
 Context (SR : HasProfStrength MC R) (SQ : HasProfStrength MC Q)
   (SP : HasProfStrength MC P).
 Context `{HPQ : !HasProfComp C C C Q P}.
@@ -205,7 +205,7 @@ End FixedSquare.
 Section Preservation.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})).
+Context (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
 Context (SR : HasProfStrength MC R) (SQ : HasProfStrength MC Q)
   (SP : HasProfStrength MC P).
 Context `{HPQ : !HasProfComp C C C Q P}.

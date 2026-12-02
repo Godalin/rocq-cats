@@ -15,7 +15,7 @@ Local Open Scope ordinal_scope.
 Section lowerSizes.
 Universes l u p.
 Constraint l < u, u < p.
-Context (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0).
 Context (x y : TwoSphereS X b) (H : TwoSphereHomotopy X b x y).
 
 Definition lower_values
@@ -63,7 +63,7 @@ End lowerSizes.
 Section higherSizes.
 Universes l u p.
 Constraint l < u, u < p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context (x y : TwoSphereS X b) (H : TwoSphereHomotopy X b x y).
 
 Definition higher_values

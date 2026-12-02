@@ -22,7 +22,7 @@ From Cats Require Import
 Class Adj@{u p +} {C D : Cat}
     (F : Fct C D) (G : Fct D C)
   :=
-  { adj_hom : @NatIso _ SetCat@{u p _ _ _ _ _}
+  { adj_hom : @NatIso _ SetCat@{u p _ _}
       (LeftHomF F) (RightHomF G)
   }.
 

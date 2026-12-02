@@ -85,10 +85,10 @@ Local Open Scope ordinal_scope.
 
 Section SphereCylinders.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 Let D
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Δ[2].
 
 (** The full cylinder map is constant on the actual boundary subpresheaf
@@ -98,8 +98,8 @@ Let D
 
 Definition is_two_sphere_cylinder_relative (K : SimplicialCylinderF D ⇒ X)
   : Type
-  := ∀ n (a : (∂Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
-      (t : (Δ[1] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n),
+  := ∀ n (a : (∂Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) n)
+      (t : (Δ[1] : Fct (Δ^op) SetCat@{u p _ _}) n),
       K n (ι∂[2] n a, t) ≈S simplex_constant X b n.
 
 (** Retain an actual homotopy between the two represented triangle maps,
@@ -145,7 +145,7 @@ Defined.
 (** 球面沿实际边界的每个限制都是常值；保留余面分解将其归结为一条边界边。 *)
 
 Lemma two_sphere_boundary_constant (x : TwoSphereS X b) (n : nat)
-    (a : (∂Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
+    (a : (∂Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) n)
   : X[(lower a).1]Δ x.1 ≈S simplex_constant X b n.
 Proof.
   destruct a as [[θ [i [f Hf]]]].
@@ -188,7 +188,7 @@ Definition two_sphere_cylinder_eval {x y : TwoSphereS X b}
          |} : D n),
         ({|lower := t
           |} :
-          (Δ[1] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)).
+          (Δ[1] : Fct (Δ^op) SetCat@{u p _ _}) n)).
 
 (** Equal shape operators give equal values, without comparing their records. *)
 
@@ -307,7 +307,7 @@ Defined.
 
 Section SpherePrism.
 Universes u p.
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}} {b : X 0}
+Context {X : Fct (Δ^op) SetCat@{u p _ _}} {b : X 0}
     {x y : TwoSphereS X b} (H : TwoSphereCylinderHomotopy X b x y).
 
 (** The i-th actual tetrahedron of the staircase. *)
@@ -391,7 +391,7 @@ End SpherePrism.
 
 Section SphereCylinderFactorization.
 Universes u p.
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}} {b : X 0}
+Context {X : Fct (Δ^op) SetCat@{u p _ _}} {b : X 0}
     {x y : TwoSphereS X b} (H : TwoSphereCylinderHomotopy X b x y).
 
 (** Every value is the restriction of the computed original prism piece.

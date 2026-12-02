@@ -37,7 +37,7 @@ Local Open Scope ob_scope.
 Section CompositionStrength.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})).
+Context (Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
 Context (SQ : HasProfStrength MC Q) (SP : HasProfStrength MC P).
 
 (** ** Two Fixed Boundary Coends

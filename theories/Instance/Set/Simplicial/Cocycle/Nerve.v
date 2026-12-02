@@ -85,11 +85,11 @@ Context {M : Monoid}
     {A : SetC} {C : Cat} (T : Fct (EqGpd A) C).
 
 Let Z
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Z²(M).
 
 Let N
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := VtxNerve T.
 
 Context (f : Z ⇒ N) (g : N ⇒ Z).

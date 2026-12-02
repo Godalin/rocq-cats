@@ -26,7 +26,7 @@ From Cats.Set Require Export
 (** 依赖函数按逐点相等给出离散极限；索引宇宙须同时容纳于载体及相等宇宙。 *)
 
 Program Definition SetCat_IndexedProductLimit@{i u p +} {I : Type@{i}}
-    (D : Fct (DiscreteCat I) (SetCat@{u p _ _ _ _ _}))
+    (D : Fct (DiscreteCat I) (SetCat@{u p _ _}))
   : HasLimit SetCat D
   :=
   {|Lim := ∏S[λ i, D i]
@@ -46,7 +46,7 @@ Defined.
 (** 显式启用由给定离散类型索引的全部积。 *)
 
 Program Definition SetCat_HasIndexedProducts@{i u p +} (I : Type@{i})
-  : HasLimitsOfShape (SetCat@{u p _ _ _ _ _}) (DiscreteCat I)
+  : HasLimitsOfShape (SetCat@{u p _ _}) (DiscreteCat I)
   :=
   {|hasLimit := SetCat_IndexedProductLimit
   |}.
@@ -57,7 +57,7 @@ Program Definition SetCat_HasIndexedProducts@{i u p +} (I : Type@{i})
 (** 有限积也由二元模型得到，不要求比较载体与相等宇宙。 *)
 
 Definition SetCat_FiniteProductLimits@{u p +} (n : nat)
-  : HasLimitsOfShape (SetCat@{u p _ _ _ _ _}) (DiscreteCat (Fin n))
+  : HasLimitsOfShape (SetCat@{u p _ _}) (DiscreteCat (Fin n))
   := @FiniteProductLimits SetCat SetCat_HasTerminal SetCat_HasProduct n.
 
 (** Nested indexed products instantiate the general dependent-index theorem. *)
@@ -65,7 +65,7 @@ Definition SetCat_FiniteProductLimits@{u p +} (n : nat)
 (** 嵌套指标积实例化一般依赖索引定理。 *)
 
 Definition SetCat_SigmaProductLimits@{u p +} {I : Type} (J : I → Type)
-  : HasLimitsOfShape (SetCat@{u p _ _ _ _ _}) (DiscreteCat (∃ i, J i))
+  : HasLimitsOfShape (SetCat@{u p _ _}) (DiscreteCat (∃ i, J i))
   := @SigmaProductLimits SetCat I J (SetCat_HasIndexedProducts I)
       (λ i, SetCat_HasIndexedProducts (J i)).
 
@@ -75,7 +75,7 @@ Definition SetCat_SigmaProductLimits@{u p +} {I : Type} (J : I → Type)
 (** 复用对象／箭头指标积及选定等化子构造单个一般图式极限；大小界保留于形状。 *)
 
 Definition SetCat_DiagramLimit@{u p +} {J : Cat}
-    (D : Fct J (SetCat@{u p _ _ _ _ _}))
+    (D : Fct J (SetCat@{u p _ _}))
   : HasLimit SetCat D
   := @ProductsEqualizerLimit J SetCat D
       (@hasLimit SetCat _ (SetCat_HasIndexedProducts (@Ob J)) _)
@@ -87,7 +87,7 @@ Definition SetCat_DiagramLimit@{u p +} {J : Cat}
 (** 在模型推导出的大小界内选择一个形状的全部极限。 *)
 
 Definition SetCat_HasLimitsOfShape@{u p +} (J : Cat)
-  : HasLimitsOfShape (SetCat@{u p _ _ _ _ _}) J
+  : HasLimitsOfShape (SetCat@{u p _ _}) J
   := @IndexedProductsEqualizerLimits J SetCat
       (SetCat_HasIndexedProducts (@Ob J))
       (SetCat_HasIndexedProducts (ArrowOb J)) SetCat_HasEqualizer.
@@ -97,7 +97,7 @@ Definition SetCat_HasLimitsOfShape@{u p +} (J : Cat)
 (** 对自由形状，只要求顶点及生成边积。 *)
 
 Definition SetCat_GraphLimits@{u p +} (G : Graph)
-  : HasLimitsOfShape (SetCat@{u p _ _ _ _ _}) (FreeCat G)
+  : HasLimitsOfShape (SetCat@{u p _ _}) (FreeCat G)
   := @GraphProductsEqualizerLimits G SetCat
       (SetCat_HasIndexedProducts (@Vtx G))
       (SetCat_HasIndexedProducts (GraphEdges G)) SetCat_HasEqualizer.
@@ -109,7 +109,7 @@ Definition SetCat_GraphLimits@{u p +} (G : Graph)
 
 Definition SetCat_FiniteLimits@{u p +} {J : Cat}
     `{HJ : !HasFiniteHomCover J}
-  : HasLimitsOfShape (SetCat@{u p _ _ _ _ _}) J
+  : HasLimitsOfShape (SetCat@{u p _ _}) J
   := @FiniteLimits SetCat SetCat_HasTerminal SetCat_HasProduct
       SetCat_HasEqualizer J HJ.
 
@@ -119,7 +119,7 @@ Definition SetCat_FiniteLimits@{u p +} {J : Cat}
 
 Definition SetCat_GeneratedLimits@{u p +} {J : Cat}
     `{HJ : !HasFiniteGen J}
-  : HasLimitsOfShape (SetCat@{u p _ _ _ _ _}) J
+  : HasLimitsOfShape (SetCat@{u p _ _}) J
   := @GeneratedLimits SetCat SetCat_HasTerminal SetCat_HasProduct
       SetCat_HasEqualizer J HJ.
 
@@ -129,6 +129,6 @@ Definition SetCat_GeneratedLimits@{u p +} {J : Cat}
 
 Definition SetCat_FiniteGraphLimits@{u p +} {n : nat}
     (k : Fin n → Fin n → nat)
-  : HasLimitsOfShape (SetCat@{u p _ _ _ _ _}) (FreeCat (FiniteGraph k))
+  : HasLimitsOfShape (SetCat@{u p _ _}) (FreeCat (FiniteGraph k))
   := @FiniteGraphLimits SetCat SetCat_HasTerminal SetCat_HasProduct
       SetCat_HasEqualizer n k.

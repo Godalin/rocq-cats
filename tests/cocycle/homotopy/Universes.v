@@ -24,7 +24,7 @@ Context (M : Monoid@{h e _}) (N : Monoid@{e h _}).
     retains the whole generated map relation. *)
 
 Definition lower_native_lower_ambient_evaluation
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x : TwoSphereS X b)
   : @CocycleHomotopyMapS M X →r M
   := cocycle_homotopy_evaluation_resp b x.
@@ -33,7 +33,7 @@ Definition lower_native_lower_ambient_evaluation
     retains the whole generated map relation. *)
 
 Definition lower_native_higher_ambient_evaluation
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x : TwoSphereS X b)
   : @CocycleHomotopyMapS M X →r M
   := cocycle_homotopy_evaluation_resp b x.
@@ -42,7 +42,7 @@ Definition lower_native_higher_ambient_evaluation
     retains the whole generated map relation. *)
 
 Definition higher_native_lower_ambient_evaluation
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x : TwoSphereS X b)
   : @CocycleHomotopyMapS N X →r N
   := cocycle_homotopy_evaluation_resp b x.
@@ -51,7 +51,7 @@ Definition higher_native_lower_ambient_evaluation
     retains the whole generated map relation. *)
 
 Definition higher_native_higher_ambient_evaluation
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x : TwoSphereS X b)
   : @CocycleHomotopyMapS N X →r N
   := cocycle_homotopy_evaluation_resp b x.
@@ -70,7 +70,7 @@ Constraint l < u, u < p.
 (** The lower ambient equality admits the actual restricted cylinder. *)
 
 Definition lower_equality_restricted_cylinder
-    (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (c : Y 0)
+    (X Y : Fct (Δ^op) SetCat@{u l _ _}) (c : Y 0)
     (E1 : ∀ z : Y 1, z ≈S simplex_constant Y c 1)
     (f g : X ⇒ Y) (H : SimplicialHomotopy f g)
     (b : X 0) (x : TwoSphereS X b)
@@ -82,7 +82,7 @@ Definition lower_equality_restricted_cylinder
 (** The higher ambient equality admits the actual restricted cylinder. *)
 
 Definition higher_equality_restricted_cylinder
-    (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (c : Y 0)
+    (X Y : Fct (Δ^op) SetCat@{u p _ _}) (c : Y 0)
     (E1 : ∀ z : Y 1, z ≈S simplex_constant Y c 1)
     (f g : X ⇒ Y) (H : SimplicialHomotopy f g)
     (b : X 0) (x : TwoSphereS X b)
@@ -107,8 +107,8 @@ Context (A : SetC@{o e}) (C : Cat@{o h e l l})
 (** The lower ambient equality admits the obstruction for arbitrary maps. *)
 
 Definition lower_equality_nerve_obstruction
-    (f : (Z²(BoolS_Monoid) : Fct (Δ^op) SetCat@{u o _ _ _ _ _}) ⇒
-      (VtxNerve T : Fct (Δ^op) SetCat@{u o _ _ _ _ _}))
+    (f : (Z²(BoolS_Monoid) : Fct (Δ^op) SetCat@{u o _ _}) ⇒
+      (VtxNerve T : Fct (Δ^op) SetCat@{u o _ _}))
     (g : VtxNerve T ⇒ Z²(BoolS_Monoid))
   : ¬ SimplicialHomotopy (g ∘Nv f) IdN
   := bool_cocycle_no_nerve_forward_homotopy T f g.
@@ -116,8 +116,8 @@ Definition lower_equality_nerve_obstruction
 (** The higher ambient equality admits the obstruction for arbitrary maps. *)
 
 Definition higher_equality_nerve_obstruction
-    (f : (Z²(BoolS_Monoid) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒
-      (VtxNerve T : Fct (Δ^op) SetCat@{u p _ _ _ _ _}))
+    (f : (Z²(BoolS_Monoid) : Fct (Δ^op) SetCat@{u p _ _}) ⇒
+      (VtxNerve T : Fct (Δ^op) SetCat@{u p _ _}))
     (g : VtxNerve T ⇒ Z²(BoolS_Monoid))
   : ¬ SimplicialHomotopy (g ∘Nv f) IdN
   := bool_cocycle_no_nerve_forward_homotopy T f g.

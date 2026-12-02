@@ -21,7 +21,7 @@ Local Open Scope nat_scope.
 
 Definition vertex_edge_comparison@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C}
-    (x y : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 1)
+    (x y : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 1)
     (e0 : (lower x fin_first : X) ≈S lower y fin_first)
     (e1 : (lower x (fin_next fin_first) : X) ≈S lower y (fin_next fin_first))
     (H : T⟦e1⟧Ob ∘ fmap (lower x) (ordinal_step fin_first) ≈
@@ -45,7 +45,7 @@ Defined.
 
 Definition vertex_edge_square@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C}
-    (x y : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 1)
+    (x y : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 1)
     (e0 : (lower x fin_first : X) ≈S lower y fin_first)
     (e1 : (lower x (fin_next fin_first) : X) ≈S lower y (fin_next fin_first))
     (H : x ≈S y)
@@ -64,7 +64,7 @@ Defined.
 
 Definition vertex_edge_rebased_eq@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C}
-    (x y : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 1)
+    (x y : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 1)
     (e0 : (lower x fin_first : X) ≈S lower y fin_first)
     (e1 : (lower x (fin_next fin_first) : X) ≈S lower y (fin_next fin_first))
     (H : fmap (lower x) (ordinal_step fin_first) ≈
@@ -82,7 +82,7 @@ Defined.
 Program Definition edge_simplex_resp@{u p +} {X : SetC} {C : Cat}
     (T : Fct (EqGpd X) C) (A B : X)
   : (@HomSet (VtxCat T) A B) →r
-      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 1
+      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 1
   :=
   {|func f := ⟨⟦ArrowChain f⟧Ch⟩ᵥ
   |}.
@@ -104,7 +104,7 @@ Lemma edge_simplex_arrow@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} {A B : X}
     (f : (@Hom (VtxCat T)) A B)
   : fmap (lower ((△₁[T; A; B] : _ →r
-      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 1) f))
+      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 1) f))
       (ordinal_step fin_first) ≈ f.
 Proof. change (id ∘ f ≈ f). apply comp_id_l. Defined.
 
@@ -115,7 +115,7 @@ Proof. change (id ∘ f ≈ f). apply comp_id_l. Defined.
 
 Lemma vertex_edge_restrict@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} {n : nat}
-    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
+    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) n)
     (i j : Ordinal n) (h : (@Hom [Ord n]) i j)
   : △₁[T; lower x i; lower x j] (fmap (lower x) h) ≈S
       Nᵥ(T)[⟦ArrowChain h⟧Ch]Δ x.

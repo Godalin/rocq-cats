@@ -16,6 +16,6 @@ From Cats Require Import
 (** 使用一般反积／等化子构造；选定对象保留不交和代表及生成相等。 *)
 
 Definition SetCat_HasPushout@{u p +}
-  : HasPushout (SetCat@{u p _ _ _ _ _})
+  : HasPushout (SetCat@{u p _ _})
   := @CoproductCoequalizerPushout SetCat
       SetCat_HasCoproduct SetCat_HasCoequalizer.

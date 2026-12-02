@@ -54,7 +54,7 @@ Constraint o <= u.
 Constraint h <= u.
 Constraint e <= u.
 Context (C : Cat@{o h e l l}).
-Context (A B : Fct (C^op) SetCat@{u u _ _ _ _ _}).
+Context (A B : Fct (C^op) SetCat@{u u _ _}).
 
 (** Package the existing respectful evaluation as a component arrow. *)
 
@@ -95,7 +95,7 @@ Defined.
     值已经容纳于同一范畴；参数的包装与拆包透明，不向下重缩宇宙。 *)
 
 Section Transpose.
-Context {Z : Fct (C^op) SetCat@{u u _ _ _ _ _}}.
+Context {Z : Fct (C^op) SetCat@{u u _ _}}.
 
 (** Currying uses the original component function without wrapping values. *)
 
@@ -187,7 +187,7 @@ End Transpose.
     使用原先选定的逐点积及同一个 Kripke 函数预层；此处不需要终对象或拉回。 *)
 
 Local Instance psh_products
-  : HasProduct (FctCat (C^op) SetCat@{u u _ _ _ _ _})
+  : HasProduct (FctCat (C^op) SetCat@{u u _ _})
   := @FctCat_HasProduct _ _ SetCat_HasProduct.
 
 (** The original transposition laws give the full exponential property. *)
@@ -217,7 +217,7 @@ End PresheafExponential.
 
 Program Definition Psh_HasExponential@{o h e l u +}
     (C : Cat@{o h e l l})
-  : @HasExponential (FctCat (C^op) SetCat@{u u _ _ _ _ _})
+  : @HasExponential (FctCat (C^op) SetCat@{u u _ _})
       (@FctCat_HasProduct _ _ SetCat_HasProduct)
   :=
   {|exp B A := B ^K A
@@ -232,7 +232,7 @@ Next Obligation. apply psh_exp_universal. Defined.
 
 Program Definition Psh_CCC@{o h e l u +} (C : Cat@{o h e l l})
   : CCC
-  := MakeCCC (FctCat (C^op) SetCat@{u u _ _ _ _ _})
+  := MakeCCC (FctCat (C^op) SetCat@{u u _ _})
       (@FctCat_HasTerminal _ _ SetCat_HasTerminal)
       (@FctCat_HasProduct _ _ SetCat_HasProduct)
       (Psh_HasExponential C).

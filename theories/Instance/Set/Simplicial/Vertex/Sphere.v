@@ -44,7 +44,7 @@ Universes u p.
 Context {A : SetC} {C : Cat} (T : Fct (EqGpd A) C).
 
 Let N
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Nᵥ(T).
 
 (** Three equal corresponding faces force equality of whole triangles. *)

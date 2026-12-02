@@ -70,7 +70,7 @@ Defined.
 (** 选择像相等的坐标对作为广集拉回。 *)
 
 Program Definition SetCat_HasPullback@{u p +}
-  : HasPullback (SetCat@{u p _ _ _ _ _})
+  : HasPullback (SetCat@{u p _ _})
   :=
   {|Pb X Y Z f g := PbS f g
   ; pb1 X Y Z f g := pb1_resp f g

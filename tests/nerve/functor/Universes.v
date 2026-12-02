@@ -25,7 +25,7 @@ Constraint u < p.
 Definition low_eq_nerve_fct
   : Fct
       VtxPresentationCat@{o e o h e l h e _ _ _ _ _ _ _ _ _ _}
-      (FctCat (Δ^op) SetCat@{u o _ _ _ _ _})
+      (FctCat (Δ^op) SetCat@{u o _ _})
   := VtxNerveF.
 
 (** The same source supports equality strictly above the value carrier. *)
@@ -33,7 +33,7 @@ Definition low_eq_nerve_fct
 Definition high_eq_nerve_fct
   : Fct
       VtxPresentationCat@{o e o h e l h e _ _ _ _ _ _ _ _ _ _}
-      (FctCat (Δ^op) SetCat@{u p _ _ _ _ _})
+      (FctCat (Δ^op) SetCat@{u p _ _})
   := VtxNerveF.
 
 (** Reverse both native carrier/equality profiles. *)
@@ -41,7 +41,7 @@ Definition high_eq_nerve_fct
 Definition reverse_native_nerve_fct
   : Fct
       VtxPresentationCat@{e o e h o l o o _ _ _ _ _ _ _ _ _ _}
-      (FctCat (Δ^op) SetCat@{u o _ _ _ _ _})
+      (FctCat (Δ^op) SetCat@{u o _ _})
   := VtxNerveF.
 
 (** Full faithfulness retains all of these independent sizes. *)

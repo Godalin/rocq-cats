@@ -58,11 +58,11 @@ Universes u p.
 Context {A : SetC} {C : Cat} (T : Fct (EqGpd A) C).
 
 Let B
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Z²(BoolS_Monoid).
 
 Let N
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := VtxNerve T.
 
 Context (f : B ⇒ N) (g : N ⇒ B).

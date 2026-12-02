@@ -34,7 +34,7 @@ Context (Ht : ∀ X Y : @Ob C,
     fmap T (X := (X,T (I,Y))) (Y := (X,Y)) (id,L.1 Y) ∘
       A.1 ((X,I),Y) ≈
     fmap T (X := (T (X,I),Y)) (Y := (X,Y)) (R.1 X,id)).
-Context `(HD : ∀ F G : Fct C (SetCat@{u p _ _ _ _ _}), HasDay C T F G).
+Context `(HD : ∀ F G : Fct C (SetCat@{u p _ _}), HasDay C T F G).
 
 (** Reuse the tensor, representable unit, natural isomorphisms and their
     computed inverses. Interchange is inherited from the tensor bifunctor. *)
@@ -42,7 +42,7 @@ Context `(HD : ∀ F G : Fct C (SetCat@{u p _ _ _ _ _}), HasDay C T F G).
 (** 复用张量、可表单位、自然同构及其计算逆；交换律继承自张量双函子。 *)
 
 Definition DayMonoidal
-  : HasMonoidal (FctCat C (SetCat@{u p _ _ _ _ _}))
+  : HasMonoidal (FctCat C (SetCat@{u p _ _}))
   := BifctHasMonoidal (DayTensorF T HD) (DayUnitF I)
       (DayAssociatorFct T HD A)
       (DayLeftUnitorFct T HD L) (DayRightUnitorFct T HD R)
@@ -54,7 +54,7 @@ Definition DayMonoidal
 
 (** 重建张量映射在自然相等下等于给定 Day 双函子作用，无需函子记录相等。 *)
 
-Lemma day_monoidal_map {F F' G G' : Fct C (SetCat@{u p _ _ _ _ _})}
+Lemma day_monoidal_map {F F' G G' : Fct C (SetCat@{u p _ _})}
     (α : F ⇒ F') (β : G ⇒ G')
   : tensor_map (IM := HasMonoidal_interchange DayMonoidal)
       (X := F) (X' := F') (Y := G) (Y' := G') α β ≈N
@@ -92,7 +92,7 @@ End DayMonoidal.
 Section MonoidalBase.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C)
-    (HD : ∀ F G : Fct C (SetCat@{u p _ _ _ _ _}),
+    (HD : ∀ F G : Fct C (SetCat@{u p _ _}),
       HasDay C (tensorF (C := C)) F G).
 
 (** The inherited pentagon and triangle enable the full Day structure. *)
@@ -100,7 +100,7 @@ Context {C : Cat} (MC : HasMonoidal C)
 (** 继承的五边形与三角形启用完整 Day 结构。 *)
 
 Definition MonoidalDay
-  : HasMonoidal (FctCat C (SetCat@{u p _ _ _ _ _}))
+  : HasMonoidal (FctCat C (SetCat@{u p _ _}))
   := DayMonoidal (tensorF (C := C)) 𝐈
       (TensorAssocIsoN (IM := HasMonoidal_interchange MC))
       (TensorUnitorLIsoN (IM := HasMonoidal_interchange MC))

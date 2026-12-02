@@ -30,13 +30,13 @@ Local Open Scope monoidal_scope.
 Section Comparison.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C)
-    `(HD : ∀ F G : Fct C (SetCat@{u p _ _ _ _ _}),
+    `(HD : ∀ F G : Fct C (SetCat@{u p _ _}),
       HasDay C (tensorF (C := C)) F G).
 Let DM
-  : HasMonoidal (FctCat C (SetCat@{u p _ _ _ _ _}))
+  : HasMonoidal (FctCat C (SetCat@{u p _ _}))
   := MonoidalDay MC HD.
 Let SM
-  : HasMonoidal (SetCat@{u p _ _ _ _ _})
+  : HasMonoidal (SetCat@{u p _ _})
   := @CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct.
 
 (** Extend lax functors and their monoidal transformations to Day monoids. *)

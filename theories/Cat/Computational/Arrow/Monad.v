@@ -71,7 +71,7 @@ Proof. reflexivity. Qed.
 (** 诱导的 Monad 存储恰好该 Arrow 的全局计算。 *)
 
 Definition ArrowMonad
-  : Monad (SetCat@{u p _ _ _ _ _})
+  : Monad (SetCat@{u p _ _})
   := AdjMonad ArrowApplyAdj.
 
 (** Identity components compare the underlying functor with [ArrowGlobalF],

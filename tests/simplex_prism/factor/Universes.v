@@ -19,9 +19,9 @@ Constraint l < u, u < p.
 (** The all-degree factor law only requires a given cylinder map. *)
 
 Definition lower_factor
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (m n : nat)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (m n : nat)
     (K : SimplicialCylinderF
-      (Δ[m] : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ⇒ X)
+      (Δ[m] : Fct (Δ^op) SetCat@{u l _ _}) ⇒ X)
     (a : (@Hom Δ) n m) (t : (@Hom Δ) n 1%nat)
   : K n ({|lower := a|}, {|lower := t|}) ≈S
       X[SimplexPrismIndexF a t]Δ
@@ -31,16 +31,16 @@ Definition lower_factor
 (** Staircase values determine equality in every degree. *)
 
 Definition lower_maps
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (m : nat)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (m : nat)
     (K L : SimplicialCylinderF
-      (Δ[m] : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ⇒ X)
+      (Δ[m] : Fct (Δ^op) SetCat@{u l _ _}) ⇒ X)
   : (K ≈N L) ↔ ∀ k, simplex_prism_eval K k ≈S simplex_prism_eval L k
   := simplex_prism_map_eq_iff K L.
 
 (** The existing actual sphere prism table is consumed unchanged. *)
 
 Definition lower_sphere
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereCylinderHomotopy X b x y)
     (n : nat) (a : (@Hom Δ) n 2) (t : (@Hom Δ) n 1%nat)
   : two_sphere_cylinder_eval X b H a t ≈S
@@ -51,9 +51,9 @@ Definition lower_sphere
 (** The all-degree factor law only requires a given cylinder map. *)
 
 Definition higher_factor
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (m n : nat)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (m n : nat)
     (K : SimplicialCylinderF
-      (Δ[m] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X)
+      (Δ[m] : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X)
     (a : (@Hom Δ) n m) (t : (@Hom Δ) n 1%nat)
   : K n ({|lower := a|}, {|lower := t|}) ≈S
       X[SimplexPrismIndexF a t]Δ
@@ -63,16 +63,16 @@ Definition higher_factor
 (** Staircase values determine equality in every degree. *)
 
 Definition higher_maps
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (m : nat)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (m : nat)
     (K L : SimplicialCylinderF
-      (Δ[m] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X)
+      (Δ[m] : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X)
   : (K ≈N L) ↔ ∀ k, simplex_prism_eval K k ≈S simplex_prism_eval L k
   := simplex_prism_map_eq_iff K L.
 
 (** The existing actual sphere prism table is consumed unchanged. *)
 
 Definition higher_sphere
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereCylinderHomotopy X b x y)
     (n : nat) (a : (@Hom Δ) n 2) (t : (@Hom Δ) n 1%nat)
   : two_sphere_cylinder_eval X b H a t ≈S

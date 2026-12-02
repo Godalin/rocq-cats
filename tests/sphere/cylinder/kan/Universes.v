@@ -15,7 +15,7 @@ Local Opaque sphere_triangle_extension_recovery SphereTriangleInputN
 Section lower_sizes.
 Universes l u p.
 Constraint l < u, u < p.
-Context (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0).
 Context (r : Ordinal 2).
 Context (H : Ordinal 2 → SimplicialCylinderF (Δ[2]) ⇒ X).
 Context (R : ∀ j, ¬ j = r → is_two_sphere_cylinder_relative X b (H j)).
@@ -31,7 +31,7 @@ Context (K : ∀ s, HasHornFillers X (S (simplex_triangle_horn_face_dim s))
     (simplex_triangle_horn_missing r s)).
 
 Definition lower_extension
-  : ∃ Q : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ⇒ X,
+  : ∃ Q : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u l _ _}) ⇒ X,
       (is_two_sphere_triangle_relative X b Q *
         (∀ j, ¬ j = r → simplicial_triangle_edge Q j ≈N H j))%type
   := SphereRelativeTriangleExtension X b r K H R E.
@@ -98,7 +98,7 @@ End lower_sizes.
 Section higher_sizes.
 Universes l u p.
 Constraint l < u, u < p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context (r : Ordinal 2).
 Context (H : Ordinal 2 → SimplicialCylinderF (Δ[2]) ⇒ X).
 Context (R : ∀ j, ¬ j = r → is_two_sphere_cylinder_relative X b (H j)).
@@ -114,7 +114,7 @@ Context (K : ∀ s, HasHornFillers X (S (simplex_triangle_horn_face_dim s))
     (simplex_triangle_horn_missing r s)).
 
 Definition higher_extension
-  : ∃ Q : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X,
+  : ∃ Q : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X,
       (is_two_sphere_triangle_relative X b Q *
         (∀ j, ¬ j = r → simplicial_triangle_edge Q j ≈N H j))%type
   := SphereRelativeTriangleExtension X b r K H R E.

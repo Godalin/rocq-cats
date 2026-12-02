@@ -17,7 +17,7 @@ Constraint l < u, u < p.
 (** The actual comparison horn requires no filler choice. *)
 
 Definition lower_horn
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x y z z' : TwoSphereS X b)
     (H : TwoSphereComposite X b x y z)
     (K : TwoSphereComposite X b x y z')
@@ -25,7 +25,7 @@ Definition lower_horn
   := SphereCompositeComparisonHornN X b H K.
 
 Definition higher_horn
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x y z z' : TwoSphereS X b)
     (H : TwoSphereComposite X b x y z)
     (K : TwoSphereComposite X b x y z')
@@ -35,7 +35,7 @@ Definition higher_horn
 (** A supplied actual filler suffices, without selecting any fillers. *)
 
 Definition lower_given_filler
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x y z z' : TwoSphereS X b)
     (H : TwoSphereComposite X b x y z)
     (K : TwoSphereComposite X b x y z')
@@ -44,7 +44,7 @@ Definition lower_given_filler
   := SphereCompositeHomotopyOfFiller X b H K V HV.
 
 Definition higher_given_filler
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x y z z' : TwoSphereS X b)
     (H : TwoSphereComposite X b x y z)
     (K : TwoSphereComposite X b x y z')
@@ -55,7 +55,7 @@ Definition higher_given_filler
 (** Select only the required missing-face-two four-horn fillers. *)
 
 Definition lower_selected
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX : !HasHornFillers X 4 fin_first⁺⁺}
     (x y z z' : TwoSphereS X b)
     (H : TwoSphereComposite X b x y z)
@@ -64,7 +64,7 @@ Definition lower_selected
   := SphereCompositeOutputHomotopy X b H K.
 
 Definition higher_selected
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX : !HasHornFillers X 4 fin_first⁺⁺}
     (x y z z' : TwoSphereS X b)
     (H : TwoSphereComposite X b x y z)
@@ -76,7 +76,7 @@ Definition higher_selected
     output classes, without assuming a three-horn class is registered. *)
 
 Definition lower_choices
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX : !HasHornFillers X 4 fin_first⁺⁺}
     (H K : HasHornFillers X 3 fin_first⁺⁺)
     (x y x' y' : TwoSphereS X b) (E : x ≈S x') (F : y ≈S y')
@@ -85,7 +85,7 @@ Definition lower_choices
   := two_sphere_kan_composite_eq X b H K E F.
 
 Definition higher_choices
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX : !HasHornFillers X 4 fin_first⁺⁺}
     (H K : HasHornFillers X 3 fin_first⁺⁺)
     (x y x' y' : TwoSphereS X b) (E : x ≈S x') (F : y ≈S y')

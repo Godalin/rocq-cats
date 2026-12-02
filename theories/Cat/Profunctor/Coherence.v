@@ -37,8 +37,8 @@ Local Open Scope prof_scope.
 Section Triangle.
 Universes u p.
 Context {C D E : Cat}.
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context `{HP : !HasProfComp C D D (HomProf D) P}.
 Context `{HQ : !HasProfComp D D E Q (HomProf D)}.
 Context `{HL : !HasProfComp C D E Q (HomProf D ∘Pr P)}.
@@ -119,10 +119,10 @@ End Triangle.
 Section QuadDistinction.
 Universes u p.
 Context {C D E B A : Cat}.
-Context (S : Fct ((B^op) ×C A) (SetCat@{u p _ _ _ _ _})).
-Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _ _ _ _})).
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (S : Fct ((B^op) ×C A) (SetCat@{u p _ _})).
+Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context `{HPQ : !HasProfComp C D E Q P}.
 Context `{HPQR : !HasProfComp C E B R (Q ∘Pr P)}.
 Context {X : @Ob C} {V : @Ob A}.
@@ -184,10 +184,10 @@ End QuadDistinction.
 Section Pentagon.
 Universes u p.
 Context {C D E B A : Cat}.
-Context (S : Fct ((B^op) ×C A) (SetCat@{u p _ _ _ _ _})).
-Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _ _ _ _})).
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (S : Fct ((B^op) ×C A) (SetCat@{u p _ _})).
+Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context `{HPQ : !HasProfComp C D E Q P}.
 Context `{HQR : !HasProfComp D E B R Q}.
 Context `{HRS : !HasProfComp E B A S R}.

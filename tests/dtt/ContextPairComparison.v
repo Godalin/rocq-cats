@@ -23,8 +23,8 @@ Constraint c < d.
 Constraint l < a.
 Constraint d < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d _ _ _ _ _ _})
-  (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b _ _ _ _ _ _}).
+Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d})
+  (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b}).
 Context (HC : HasContextExtension T) (HU : HasContextExtension U).
 Definition canonical_substitution_pair_high_eq_map
   := @context_elements_pair_resp C T HC.

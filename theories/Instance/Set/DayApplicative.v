@@ -42,7 +42,7 @@ Section Operations.
 Universe u.
 Let SC
   : Cat
-  := SetCat@{u u _ _ _ _ _}.
+  := SetCat@{u u _ _}.
 Let SM
   : HasMonoidal SC
   := SetCartMonoidal.
@@ -188,7 +188,7 @@ Section Structures.
 Universe u.
 Let SC
   : Cat
-  := SetCat@{u u _ _ _ _ _}.
+  := SetCat@{u u _ _}.
 Let SM
   : HasMonoidal SC
   := SetCartMonoidal.

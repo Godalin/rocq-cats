@@ -24,7 +24,7 @@ Local Open Scope nat_scope.
 
 Program Definition vertex_IsCoskeletal@{u p +}
     {X : SetC} {C : Cat} (T : Fct (EqGpd X) C)
-  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⦂ Cosk[2]
+  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⦂ Cosk[2]
   :=
   {|coskeletal_boundary_universal n b :=
       vertex_sieve_universal T (BoundarySieve (S (S (S n)))) b

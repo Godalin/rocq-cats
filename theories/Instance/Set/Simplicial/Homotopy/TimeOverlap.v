@@ -68,7 +68,7 @@ Definition triangle_time_overlap_vertex (j k : Ordinal 2) (E : ¬ j = k)
 
 Section TimeOverlap.
 Universes u p.
-Context {A X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {A X : Fct (Δ^op) SetCat@{u p _ _}}.
 Context (r : Ordinal 2).
 
 (** The two maps agree at the actual shared endpoint, as maps from A.

@@ -29,14 +29,14 @@ Definition SmallTerminal
   := VtxPresentationCat_HasTerminal.
 
 Definition SmallPointwiseProducts
-  : HasProduct (FctCat (Δ^op) SetCat@{Set Set _ _ _ _ _})
+  : HasProduct (FctCat (Δ^op) SetCat@{Set Set _ _})
   := @FctCat_HasProduct _ _ SetCat_HasProduct.
 
 (** The bundle's coercion exposes the original computational nerve. *)
 
 Definition SmallNerve
   : @CartFct SmallPresentations
-      (FctCat (Δ^op) SetCat@{Set Set _ _ _ _ _}) SmallTerminal SmallProducts
+      (FctCat (Δ^op) SetCat@{Set Set _ _}) SmallTerminal SmallProducts
   := VtxNerveCartF.
 
 (** The original full-faithfulness interface remains usable by coercion. *)

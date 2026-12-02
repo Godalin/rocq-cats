@@ -25,8 +25,8 @@ From Cats Require Import
 
 Program Definition SetCat_ProfComp@{o h e u p +}
     {C E : Cat} (D : Cat@{o h e _ _})
-    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _}))
-    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}))
+    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _}))
+    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
   : HasProfComp C D E Q P
   :=
   {|hasProfCompCoend X Z :=

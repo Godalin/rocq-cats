@@ -79,7 +79,7 @@ Proof. intros k r. split; reflexivity. Defined.
     层级，而后者可严格小于载体层级。以下接口显式保留这两个所在层级。 *)
 
 Program Definition StateF@{r e u p +} (R : SetC@{r e})
-  : Fct (SetCat@{u p _ _ _ _ _}) (SetCat@{u p _ _ _ _ _})
+  : Fct (SetCat@{u p _ _}) (SetCat@{u p _ _})
   :=
   {|fobj X := R →S (X ×S R)
   ; fmap X Y f := state_map f
@@ -154,7 +154,7 @@ Next Obligation. intros k r. split; reflexivity. Qed.
 (** 显式选择普通状态 Monad。 *)
 
 Program Definition StateM@{r e u p +} (R : SetC@{r e})
-  : Monad (SetCat@{u p _ _ _ _ _})
+  : Monad (SetCat@{u p _ _})
   :=
   {|MonadF := StateF R
   ; monad_unit := StatePureN R
@@ -213,7 +213,7 @@ Qed.
 (** 显式选择状态函子的相干强度。 *)
 
 Program Definition StateStrength@{r e u p +} (R : SetC@{r e})
-  : @HasStrength (SetCat@{u p _ _ _ _ _}) SetCartMonoidal (StateF R)
+  : @HasStrength (SetCat@{u p _ _}) SetCartMonoidal (StateF R)
   :=
   {|strengthN := StateStrengthN R
   |}.
@@ -230,7 +230,7 @@ Defined.
 (** 返回及压平保持此选定状态强度。 *)
 
 Program Definition StateStrongM@{r e u p +} (R : SetC@{r e})
-  : StrongMonad (SetCat@{u p _ _ _ _ _}) SetCartMonoidal
+  : StrongMonad (SetCat@{u p _ _}) SetCartMonoidal
   :=
   {|StrongMonadM := StateM R
   ; hasStrength := StateStrength R
@@ -248,7 +248,7 @@ Defined.
 (** 通过一般转换导出带定律的状态 Applicative；先运行左状态转移，再运行右侧。 *)
 
 Definition StateA@{r e u p +} (R : SetC@{r e})
-  : @Applicative (SetCat@{u p _ _ _ _ _})
+  : @Applicative (SetCat@{u p _ _})
       SetCat_HasTerminal SetCat_HasProduct
   := MonadA (StateStrongM R).
 
@@ -258,7 +258,7 @@ Definition StateA@{r e u p +} (R : SetC@{r e})
 (** 从同一个选定强 Monad 导出状态 Arrow，上下文作用继承自一般幺半构造。 *)
 
 Definition StateArrow@{r e u p +} (R : SetC@{r e})
-  : Arrow (SetCat@{u p _ _ _ _ _}) (KleisliCat (StateM R))
+  : Arrow (SetCat@{u p _ _}) (KleisliCat (StateM R))
       SetCartMonoidal
   := KleisliArrow (StateStrongM R).
 

@@ -76,7 +76,7 @@ Local Open Scope ordinal_scope.
 
 Section CylinderHomotopyComparison.
 Universes u p.
-Context {X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X Y : Fct (Δ^op) SetCat@{u p _ _}}.
 Context (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0).
 Context (T : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X)).
 Context (E : HomotopyToHom T 1 (simplex_constant X b 1, simplex_generic 1)
@@ -270,7 +270,7 @@ Definition two_sphere_cylinder_homotopy_iso@{v q +}
       (simplex_constant Y (f 0 b) 1, simplex_generic 1)
       ≈S simplex_constant Y (f 0 b) 1)
   : LiftS@{_ _ v q} (TwoSphereCylinderS X b KRX KCX)
-      ≅[SetCat@{v q _ _ _ _ _}]
+      ≅[SetCat@{v q _ _}]
       LiftS@{_ _ v q} (TwoSphereCylinderS Y (f 0 b) KRY KCY)
   := iso_trans (iso_symm (two_sphere_cylinder_class_iso X b KRX KCX))
       (iso_trans (@two_sphere_class_homotopy_iso X Y f g b T E U F

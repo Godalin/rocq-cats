@@ -60,7 +60,7 @@ From Cats Require Import
 
 Fixpoint SemF@{b r s l +} {B : Type@{b}} (A : Ty B)
   : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{s s _ _ _ _ _}
+      SetCat@{s s _ _}
   := match A with
   | ty_base b => LiftF ∘F NePsh (ty_base b)
   | ty_unit => ConstF ((RenamingCat B)^op) (C := SetCat) UnitS
@@ -77,7 +77,7 @@ Fixpoint SemF@{b r s l +} {B : Type@{b}} (A : Ty B)
 
 Definition RaisedSemF@{b r s l u p +} {B : Type@{b}} (A : Ty B)
   : Fct ((RenamingCat B)^op)
-      SetCat@{u p _ _ _ _ _}
+      SetCat@{u p _ _}
   := LiftF ∘F
       (SemF A : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-        SetCat@{s s _ _ _ _ _}).
+        SetCat@{s s _ _}).

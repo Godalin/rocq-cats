@@ -29,7 +29,7 @@ Local Open Scope applicative_scope.
 Section SetBase.
 Universes o u p.
 Context (K : Cat@{o u p _ _})
-    (A : Arrow (SetCat@{u p _ _ _ _ _}) K
+    (A : Arrow (SetCat@{u p _ _}) K
       (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct)).
 
 (** Embed a setoid value as the pure constant computation from the

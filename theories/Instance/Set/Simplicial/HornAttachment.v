@@ -58,7 +58,7 @@ Local Open Scope nat_scope.
 
 Section HornExtensionTargets.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+Context (X : Fct (Δ^op) SetCat@{u p _ _})
     (n : nat) (r : Ordinal n).
 
 (** Yoneda exposes the selected filler as an actual extension map. *)
@@ -66,7 +66,7 @@ Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
 (** Yoneda 将选定填充暴露为实际延拓映射。 *)
 
 Definition horn_extension_target (K : HasHornFillers X n r)
-  : is_extension_target (C := FctCat (Δ^op) SetCat@{u p _ _ _ _ _})
+  : is_extension_target (C := FctCat (Δ^op) SetCat@{u p _ _})
       ιΛ[n; r] X.
 Proof.
   intros h. exists ⟦(@horn_fill X n r K h).1⟧Δ[X; n].
@@ -88,10 +88,10 @@ End HornExtensionTargets.
 
 Section HornAttachments.
 Universes u p.
-Context {A P X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {A P X : Fct (Δ^op) SetCat@{u p _ _}}.
 Context {n : nat} {r : Ordinal n}.
 Context (h : Λ[n; r] ⇒ A) (i : A ⇒ P) (j : Δ[n] ⇒ P).
-Context (HP : is_pushout (C := FctCat (Δ^op) SetCat@{u p _ _ _ _ _})
+Context (HP : is_pushout (C := FctCat (Δ^op) SetCat@{u p _ _})
     h ιΛ[n; r] P i j).
 
 (** Construct the total map from the selected actual horn filler,
@@ -110,12 +110,12 @@ Definition HornAttachmentExtension (K : HasHornFillers X n r) (a : A ⇒ X)
 (** 构造映射保持进一步旧子域上的任意相干给定值，不只是保持其顶点。 *)
 
 Lemma horn_attachment_extension_relative (K : HasHornFillers X n r)
-    (a : A ⇒ X) {B : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}
+    (a : A ⇒ X) {B : Fct (Δ^op) SetCat@{u p _ _}}
     (s : B ⇒ A) (c : B ⇒ X) (R : (a ∘Nv s) ≈N c)
   : ((HornAttachmentExtension K a).1 ∘Nv (i ∘Nv s)) ≈N c.
 Proof.
   exact (map_extension_preserves
-    (C := FctCat (Δ^op) SetCat@{u p _ _ _ _ _})
+    (C := FctCat (Δ^op) SetCat@{u p _ _})
     (fst (HornAttachmentExtension K a).2) s c R).
 Defined.
 

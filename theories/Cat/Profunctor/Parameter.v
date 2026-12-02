@@ -36,8 +36,8 @@ Local Open Scope prof_scope.
 Section BalancedLegs.
 Universes u p.
 Context {C D E : Cat}.
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context {X : @Ob C} {Z : @Ob E} {W : SetC@{u p}}.
 
 (** Every kernel cowedge balances the two one-sided intermediate actions. *)
@@ -110,8 +110,8 @@ End BalancedLegs.
 Section ParameterDescent.
 Universes u p.
 Context {C D E : Cat}.
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context {X : @Ob C} {Z : @Ob E}.
 Context `{HC : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 Context {V W : SetC@{u p}}.
@@ -257,8 +257,8 @@ End ParameterDescent.
 Section ParameterChange.
 Universes u p.
 Context {C D E : Cat}.
-Context {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})}.
-Context {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}.
+Context {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}.
+Context {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}.
 Context {X X' : @Ob C} {Z Z' : @Ob E}.
 Context `{HF : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 Context `{HG : !HasCoend SetCat (ProfCompKernel Q' P' X' Z')}.
@@ -339,8 +339,8 @@ End ParameterChange.
 Section InputChange.
 Universes u p.
 Context {C D E : Cat}.
-Context {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})}.
-Context {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}.
+Context {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}.
+Context {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}.
 Context {X : @Ob C} {Z : @Ob E}.
 Context `{HF : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 Context `{HG : !HasCoend SetCat (ProfCompKernel Q' P' X Z)}.
@@ -384,8 +384,8 @@ End InputChange.
 Section BoundaryChange.
 Universes u p.
 Context {C D E : Cat}.
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context {X X' : @Ob C} {Z Z' : @Ob E}.
 Context `{HF : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 Context `{HG : !HasCoend SetCat (ProfCompKernel Q P X' Z')}.

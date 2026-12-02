@@ -22,7 +22,7 @@ Constraint l < u, u < p.
 (** The existing Semigroup interface retains independently sized classes. *)
 
 Definition lower_semigroup
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -33,7 +33,7 @@ Definition lower_semigroup
 (** The existing Monoid interface retains independently sized classes. *)
 
 Definition lower_monoid
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -44,7 +44,7 @@ Definition lower_monoid
 (** The existing Group interface retains independently sized classes. *)
 
 Definition lower_group
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -57,7 +57,7 @@ Definition lower_group
 (** General monoid uniqueness compares independent candidate choices. *)
 
 Definition lower_candidates
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -72,7 +72,7 @@ Definition lower_candidates
 (** Reuse the generic respectful inverse map directly. *)
 
 Definition lower_inverse_resp
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -85,7 +85,7 @@ Definition lower_inverse_resp
 (** Six independent choices induce pointwise equal inverse maps. *)
 
 Definition lower_choice
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -99,7 +99,7 @@ Definition lower_choice
 (** A supplied left inverse is compared by existing group uniqueness. *)
 
 Definition lower_unique
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -115,7 +115,7 @@ Definition lower_unique
 (** The existing Semigroup interface retains independently sized classes. *)
 
 Definition higher_semigroup
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -126,7 +126,7 @@ Definition higher_semigroup
 (** The existing Monoid interface retains independently sized classes. *)
 
 Definition higher_monoid
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -137,7 +137,7 @@ Definition higher_monoid
 (** The existing Group interface retains independently sized classes. *)
 
 Definition higher_group
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -150,7 +150,7 @@ Definition higher_group
 (** General monoid uniqueness compares independent candidate choices. *)
 
 Definition higher_candidates
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -165,7 +165,7 @@ Definition higher_candidates
 (** Reuse the generic respectful inverse map directly. *)
 
 Definition higher_inverse_resp
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -178,7 +178,7 @@ Definition higher_inverse_resp
 (** Six independent choices induce pointwise equal inverse maps. *)
 
 Definition higher_choice
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
@@ -192,7 +192,7 @@ Definition higher_choice
 (** A supplied left inverse is compared by existing group uniqueness. *)
 
 Definition higher_unique
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}

@@ -17,7 +17,7 @@ Constraint l < u, u < p.
 (** Forward transport needs only missing-face-four fillers. *)
 
 Definition lower_forward
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
     (x y y' z : TwoSphereS X b)
     (G : TwoSphereHomotopy X b y y') (H : TwoSphereComposite X b x y z)
@@ -27,7 +27,7 @@ Definition lower_forward
 (** Backward transport needs only missing-face-three fillers. *)
 
 Definition lower_backward
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX : !HasHornFillers X 4 fin_first⁺⁺⁺}
     (x y y' z : TwoSphereS X b)
     (G : TwoSphereHomotopy X b y y') (H : TwoSphereComposite X b x y' z)
@@ -37,7 +37,7 @@ Definition lower_backward
 (** An actual supplied filler requires no selected structure. *)
 
 Definition lower_given_filler
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x y y' z : TwoSphereS X b)
     (G : TwoSphereHomotopy X b y y') (H : TwoSphereComposite X b x y z)
     (V : X 4) (HV : is_horn_filler (SphereSecondForwardHornN X b G H) V)
@@ -47,7 +47,7 @@ Definition lower_given_filler
 (** Generated second-input equality retains two-way computational transport. *)
 
 Definition lower_generated
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
     (x y y' z : TwoSphereS X b) (E : (y : TwoSphereClassS X b) ≈S y')
@@ -57,7 +57,7 @@ Definition lower_generated
 (** The second partial operation is an actual respectful class map. *)
 
 Definition lower_partial
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
     `{HXcompare : !HasHornFillers X 4 fin_first⁺⁺}
@@ -68,7 +68,7 @@ Definition lower_partial
 (** Forward transport needs only missing-face-four fillers. *)
 
 Definition higher_forward
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
     (x y y' z : TwoSphereS X b)
     (G : TwoSphereHomotopy X b y y') (H : TwoSphereComposite X b x y z)
@@ -78,7 +78,7 @@ Definition higher_forward
 (** Backward transport needs only missing-face-three fillers. *)
 
 Definition higher_backward
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX : !HasHornFillers X 4 fin_first⁺⁺⁺}
     (x y y' z : TwoSphereS X b)
     (G : TwoSphereHomotopy X b y y') (H : TwoSphereComposite X b x y' z)
@@ -88,7 +88,7 @@ Definition higher_backward
 (** An actual supplied filler requires no selected structure. *)
 
 Definition higher_given_filler
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x y y' z : TwoSphereS X b)
     (G : TwoSphereHomotopy X b y y') (H : TwoSphereComposite X b x y z)
     (V : X 4) (HV : is_horn_filler (SphereSecondForwardHornN X b G H) V)
@@ -98,7 +98,7 @@ Definition higher_given_filler
 (** Generated second-input equality retains two-way computational transport. *)
 
 Definition higher_generated
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
     (x y y' z : TwoSphereS X b) (E : (y : TwoSphereClassS X b) ≈S y')
@@ -108,7 +108,7 @@ Definition higher_generated
 (** The second partial operation is an actual respectful class map. *)
 
 Definition higher_partial
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}
     `{HXcompare : !HasHornFillers X 4 fin_first⁺⁺}

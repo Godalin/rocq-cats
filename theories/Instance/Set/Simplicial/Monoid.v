@@ -23,7 +23,7 @@ Local Open Scope algebra_scope.
     各像段中的箭头；六类单纯恒等式全部由函子性导出。 *)
 
 Program Definition MonoidNerve@{u p +} (M : Monoid@{u p _})
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   :=
   {|fobj n := M ^S n
   ; fmap n m θ :=
@@ -165,7 +165,7 @@ Defined.
     图式值可以大于原生箭头链广集；显式提升源，保持其自身载体与相等层级独立。 *)
 
 Program Definition MonoidDiagramN@{u p v q +} {M : Monoid@{v q _}}
-  : (LiftF ∘F Nₘ(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒
+  : (LiftF ∘F Nₘ(M) : Fct (Δ^op) SetCat@{u p _ _}) ⇒
       N≅(B(M))
   :=
   {|nt n :=

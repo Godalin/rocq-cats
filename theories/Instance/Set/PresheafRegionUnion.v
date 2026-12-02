@@ -56,7 +56,7 @@ S \arrow[r] \arrow[drr,bend right=20,"b"'] & R\cup S
 
 Section UnionPushout.
 Universes u p.
-Context {C : Cat} {Q : Fct (C^op) SetCat@{u p _ _ _ _ _}}.
+Context {C : Cat} {Q : Fct (C^op) SetCat@{u p _ _}}.
 Context (R : PresheafRegion Q).
 Context (S : PresheafRegion Q).
 
@@ -95,7 +95,7 @@ Proof.
     change (fmap Q (id : (@Hom C) X X) x ≈S x). exact (fmap_id (IsFct := isFct Q) x).
 Defined.
 
-Context {P : Fct (C^op) SetCat@{u p _ _ _ _ _}}.
+Context {P : Fct (C^op) SetCat@{u p _ _}}.
 
 (** The values are exactly the given maps, with no extra new values. *)
 
@@ -219,9 +219,9 @@ End UnionPushout.
     任意目标。 *)
 
 Definition region_union_pushout@{u p +} {C : Cat}
-    {Q : Fct (C^op) SetCat@{u p _ _ _ _ _}}
+    {Q : Fct (C^op) SetCat@{u p _ _}}
     (R : PresheafRegion Q) (S : PresheafRegion Q)
-  : is_pushout (C := FctCat (C^op) SetCat@{u p _ _ _ _ _})
+  : is_pushout (C := FctCat (C^op) SetCat@{u p _ _})
       (RegionInterLeftN R S) (RegionInterRightN R S)
       (RegionPsh (RegionUnion R S)) (RegionUnionLeftN R S) (RegionUnionRightN R S).
 Proof.

@@ -39,7 +39,7 @@ Program Definition HC
   := {|hasProfCompCoend X Y := SetCat_Coend C (ProfCompKernel Q P X Y)|}.
 #[local] Existing Instance HC.
 
-Definition P : Fct ((C^op) ×C C) (SetCat@{Set Set _ _ _ _ _})
+Definition P : Fct ((C^op) ×C C) (SetCat@{Set Set _ _})
   := ConstF ((C^op) ×C C) (C := SetCat) BoolS.
 Program Definition contextN (K : C) : P ⇒ ProfContext MC P K
   := {|nt _ := id_resp|}.

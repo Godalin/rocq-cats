@@ -20,7 +20,7 @@ Constraint l < u, u < p, p < v, v < q.
 (** The corrected reverse map requires no filling choices. *)
 
 Definition lower_inverse
-    (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+    (X Y : Fct (Δ^op) SetCat@{u l _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
@@ -31,7 +31,7 @@ Definition lower_inverse
 (** No target horn choices occur in the left law. *)
 
 Definition lower_left
-    (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+    (X Y : Fct (Δ^op) SetCat@{u l _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
@@ -46,7 +46,7 @@ Definition lower_left
 (** Reflection consumes arbitrary generated equality, not native equality. *)
 
 Definition lower_reflect
-    (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+    (X Y : Fct (Δ^op) SetCat@{u l _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
@@ -61,7 +61,7 @@ Definition lower_reflect
 (** The right law uses only Y's comparisons, independently of X's. *)
 
 Definition lower_right
-    (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+    (X Y : Fct (Δ^op) SetCat@{u l _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
@@ -80,7 +80,7 @@ Definition lower_right
 (** Common upward carrier/equality bounds are explicit and independent. *)
 
 Definition lower_iso_v_q
-    (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+    (X Y : Fct (Δ^op) SetCat@{u l _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
@@ -94,14 +94,14 @@ Definition lower_iso_v_q
     `{HY1 : !HasHornFillers Y 4 fin_first⁺}
     `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}
   : LiftS@{_ _ v q} (TwoSphereClassS X b)
-      ≅[SetCat@{v q _ _ _ _ _}]
+      ≅[SetCat@{v q _ _}]
       LiftS@{_ _ v q} (TwoSphereClassS Y (f 0 b))
   := two_sphere_class_homotopy_iso f g b H E K F.
 
 (** Common upward carrier/equality bounds are explicit and independent. *)
 
 Definition lower_iso_q_v
-    (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+    (X Y : Fct (Δ^op) SetCat@{u l _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
@@ -115,14 +115,14 @@ Definition lower_iso_q_v
     `{HY1 : !HasHornFillers Y 4 fin_first⁺}
     `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}
   : LiftS@{_ _ q v} (TwoSphereClassS X b)
-      ≅[SetCat@{q v _ _ _ _ _}]
+      ≅[SetCat@{q v _ _}]
       LiftS@{_ _ q v} (TwoSphereClassS Y (f 0 b))
   := two_sphere_class_homotopy_iso f g b H E K F.
 
 (** The corrected reverse map requires no filling choices. *)
 
 Definition higher_inverse
-    (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+    (X Y : Fct (Δ^op) SetCat@{u p _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
@@ -133,7 +133,7 @@ Definition higher_inverse
 (** No target horn choices occur in the left law. *)
 
 Definition higher_left
-    (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+    (X Y : Fct (Δ^op) SetCat@{u p _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
@@ -148,7 +148,7 @@ Definition higher_left
 (** Reflection consumes arbitrary generated equality, not native equality. *)
 
 Definition higher_reflect
-    (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+    (X Y : Fct (Δ^op) SetCat@{u p _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
@@ -163,7 +163,7 @@ Definition higher_reflect
 (** The right law uses only Y's comparisons, independently of X's. *)
 
 Definition higher_right
-    (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+    (X Y : Fct (Δ^op) SetCat@{u p _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
@@ -182,7 +182,7 @@ Definition higher_right
 (** Common upward carrier/equality bounds are explicit and independent. *)
 
 Definition higher_iso_v_q
-    (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+    (X Y : Fct (Δ^op) SetCat@{u p _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
@@ -196,14 +196,14 @@ Definition higher_iso_v_q
     `{HY1 : !HasHornFillers Y 4 fin_first⁺}
     `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}
   : LiftS@{_ _ v q} (TwoSphereClassS X b)
-      ≅[SetCat@{v q _ _ _ _ _}]
+      ≅[SetCat@{v q _ _}]
       LiftS@{_ _ v q} (TwoSphereClassS Y (f 0 b))
   := two_sphere_class_homotopy_iso f g b H E K F.
 
 (** Common upward carrier/equality bounds are explicit and independent. *)
 
 Definition higher_iso_q_v
-    (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+    (X Y : Fct (Δ^op) SetCat@{u p _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
@@ -217,7 +217,7 @@ Definition higher_iso_q_v
     `{HY1 : !HasHornFillers Y 4 fin_first⁺}
     `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}
   : LiftS@{_ _ q v} (TwoSphereClassS X b)
-      ≅[SetCat@{q v _ _ _ _ _}]
+      ≅[SetCat@{q v _ _}]
       LiftS@{_ _ q v} (TwoSphereClassS Y (f 0 b))
   := two_sphere_class_homotopy_iso f g b H E K F.
 

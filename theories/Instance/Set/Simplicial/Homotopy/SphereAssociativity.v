@@ -75,7 +75,7 @@ l && t
 
 Section AssociativityHorn.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 (** Retain B, C and A, in that order, at positions one, two and four. *)
 
@@ -235,7 +235,7 @@ End AssociativityHorn.
 
 Section ChosenReassociation.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}.
 
 (** Fill the actual associativity horn and retain its missing tetrahedron. *)
@@ -269,7 +269,7 @@ End ChosenReassociation.
 
 Section ClassAssociativity.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}.
 Context `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}.
 

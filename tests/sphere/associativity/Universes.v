@@ -22,7 +22,7 @@ Constraint l < u, u < p.
 (** Read a supplied filler without any chosen structure. *)
 
 Definition lower_given
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x y z s t l : TwoSphereS X b)
     (A : TwoSphereComposite X b x y s)
     (B : TwoSphereComposite X b y z t)
@@ -34,7 +34,7 @@ Definition lower_given
 (** Rebracketing needs only missing-face-three four-horns. *)
 
 Definition lower_rebracket
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     (x y z s t l : TwoSphereS X b)
     (A : TwoSphereComposite X b x y s)
@@ -46,7 +46,7 @@ Definition lower_rebracket
 (** Compare arbitrary supplied composites without a three-horn selection. *)
 
 Definition lower_comparison
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     (x y z s t l : TwoSphereS X b)
@@ -60,7 +60,7 @@ Definition lower_comparison
 (** The selected associativity law uses no missing-face-four selection. *)
 
 Definition lower_selected
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     (H : HasHornFillers X 3 fin_first⁺⁺) (x y z : TwoSphereClassS X b)
@@ -72,7 +72,7 @@ Definition lower_selected
     composite theorem, without identifying their choices or witnesses. *)
 
 Definition lower_independent
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     (H1 H2 H3 H4 : HasHornFillers X 3 fin_first⁺⁺)
@@ -90,7 +90,7 @@ Defined.
 (** Read a supplied filler without any chosen structure. *)
 
 Definition higher_given
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x y z s t l : TwoSphereS X b)
     (A : TwoSphereComposite X b x y s)
     (B : TwoSphereComposite X b y z t)
@@ -102,7 +102,7 @@ Definition higher_given
 (** Rebracketing needs only missing-face-three four-horns. *)
 
 Definition higher_rebracket
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     (x y z s t l : TwoSphereS X b)
     (A : TwoSphereComposite X b x y s)
@@ -114,7 +114,7 @@ Definition higher_rebracket
 (** Compare arbitrary supplied composites without a three-horn selection. *)
 
 Definition higher_comparison
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     (x y z s t l : TwoSphereS X b)
@@ -128,7 +128,7 @@ Definition higher_comparison
 (** The selected associativity law uses no missing-face-four selection. *)
 
 Definition higher_selected
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     (H : HasHornFillers X 3 fin_first⁺⁺) (x y z : TwoSphereClassS X b)
@@ -140,7 +140,7 @@ Definition higher_selected
     composite theorem, without identifying their choices or witnesses. *)
 
 Definition higher_independent
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}
     (H1 H2 H3 H4 : HasHornFillers X 3 fin_first⁺⁺)

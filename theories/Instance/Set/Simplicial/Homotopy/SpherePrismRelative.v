@@ -59,11 +59,11 @@ Local Open Scope ordinal_scope.
 
 Section RelativeBoundary.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 Let Q
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
-  := SimplicialCylinderF (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+  : Fct (Δ^op) SetCat@{u p _ _}
+  := SimplicialCylinderF (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}).
 
 (** Read one staircase of the cylinder on a spatial boundary edge. *)
 
@@ -201,10 +201,10 @@ End RelativeBoundary.
 
 Section PrismEndpoints.
 Universes u p.
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u p _ _}}.
 
 Let D
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Δ[2].
 
 (** Evaluation of the endpoint map is the corresponding outer face. *)
@@ -257,7 +257,7 @@ End PrismEndpoints.
 
 Section RelativePrismGluing.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context (a : Ordinal 2 → X 3).
 Context (H0 : d[X; 2; fin_first⁺] (a fin_first) ≈S
   d[X; 2; fin_first⁺] (a fin_first⁺)).
@@ -343,11 +343,11 @@ End RelativePrismGluing.
 
 Section RelativePrismRecovery.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context {x y : TwoSphereS X b} (H : TwoSphereCylinderHomotopy X b x y).
 
 Let K
-  : SimplicialCylinderF (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X
+  : SimplicialCylinderF (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X
   := HomotopyToHom H.1.
 
 (** The recovered witness has the same endpoints, with freshly derived

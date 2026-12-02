@@ -39,7 +39,7 @@ Definition DirectedHomotopy
   : SimplicialHomotopy
       (VtxNerveN InitialF :
         (Nᵥ(VtxTerminalObjF@{Set Set Set Set Set Set Set Set}) :
-          Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}) ⇒ Nᵥ(OrdinalObjF 1))
+          Fct (Δ^op) SetCat@{Set Set _ _}) ⇒ Nᵥ(OrdinalObjF 1))
       (VtxNerveN FinalF)
   := VtxNerveHomotopy DirectedN.
 

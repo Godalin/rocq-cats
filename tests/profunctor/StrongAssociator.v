@@ -30,10 +30,10 @@ End OriginalMaps.
     the inner pairs. Negation followed by a constant distinguishes order. *)
 
 Module HomModel.
-Definition C := SetCat@{Set Set _ _ _ _ _}.
+Definition C := SetCat@{Set Set _ _}.
 Definition MC : HasMonoidal C := SetCartMonoidal.
 Definition H
-  : Fct ((C^op) ×C C) (SetCat@{Set Set _ _ _ _ _})
+  : Fct ((C^op) ×C C) (SetCat@{Set Set _ _})
   := HomProf C.
 Definition A : StrongProf MC := StrongHomProf MC.
 Definition HPQ : HasProfComp C C C H H := ProfLeftUnitComp H.

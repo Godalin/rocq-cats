@@ -27,7 +27,7 @@ Definition generated_sieve_cover@{u p +} {C : Cat} {A : @Ob C}
     {I : Type} {D : I → @Ob C} (g : ∀ i, Hom (D i) A)
   : is_presheaf_cover
       (Q := SievePsh (GeneratedSieve D g) :
-        Fct (C^op) SetCat@{u p _ _ _ _ _})
+        Fct (C^op) SetCat@{u p _ _})
       (λ i, {|lower := (g i; generated_sieve_member g i)
              |}).
 Proof.
@@ -51,7 +51,7 @@ Section Matching.
 Universes v q.
 Context {C : Cat} {A : @Ob C} {I : Type} {D : I → @Ob C}
     (g : ∀ i, Hom (D i) A)
-    (P : Fct (C^op) SetCat@{v q _ _ _ _ _}).
+    (P : Fct (C^op) SetCat@{v q _ _}).
 
 (** Matching values satisfy the restriction equation on every overlap.
     Coercion evaluates the matching data at a generator as [a i]. *)
@@ -266,7 +266,7 @@ End Matching.
 
 Definition sieve_matching_iso@{u p v q +} {C : Cat} {A : @Ob C}
     {I : Type} {D : I → @Ob C} (g : ∀ i, Hom (D i) A)
-    (P : Fct (C^op) SetCat@{v q _ _ _ _ _})
+    (P : Fct (C^op) SetCat@{v q _ _})
   : LiftS@{_ _ u p} (SieveMatchingS g P) ≅[SetCat]
       LiftS@{_ _ u p} (Nat_SetS (SievePsh (GeneratedSieve D g)) P).
 Proof.

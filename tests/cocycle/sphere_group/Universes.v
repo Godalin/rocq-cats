@@ -16,7 +16,7 @@ Context (M : Group@{h e _}) (N : Group@{e h _}).
 
 Definition lower_native_lower_ambient_group
   : ∃ G : Group, (G : SetC) =
-      TwoSphereClassS (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+      TwoSphereClassS (Z²(M) : Fct (Δ^op) SetCat@{u l _ _})
         (two_cocycle_simplex_unit 0)
   := (cocycle_two_sphere_Group (M := M); eq_refl).
 
@@ -24,7 +24,7 @@ Definition lower_native_lower_ambient_group
 
 Definition lower_native_higher_ambient_group
   : ∃ G : Group, (G : SetC) =
-      TwoSphereClassS (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+      TwoSphereClassS (Z²(M) : Fct (Δ^op) SetCat@{u p _ _})
         (two_cocycle_simplex_unit 0)
   := (cocycle_two_sphere_Group (M := M); eq_refl).
 
@@ -32,7 +32,7 @@ Definition lower_native_higher_ambient_group
 
 Definition higher_native_lower_ambient_group
   : ∃ G : Group, (G : SetC) =
-      TwoSphereClassS (Z²(N) : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+      TwoSphereClassS (Z²(N) : Fct (Δ^op) SetCat@{u l _ _})
         (two_cocycle_simplex_unit 0)
   := (cocycle_two_sphere_Group (M := N); eq_refl).
 
@@ -40,7 +40,7 @@ Definition higher_native_lower_ambient_group
 
 Definition higher_native_higher_ambient_group
   : ∃ G : Group, (G : SetC) =
-      TwoSphereClassS (Z²(N) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+      TwoSphereClassS (Z²(N) : Fct (Δ^op) SetCat@{u p _ _})
         (two_cocycle_simplex_unit 0)
   := (cocycle_two_sphere_Group (M := N); eq_refl).
 
@@ -76,7 +76,7 @@ Context (M : Monoid@{h e _}).
 
 Definition lower_ambient_composite
     (x y : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _})
       (two_cocycle_simplex_unit 0))
   : TwoSphereComposite _ _ x y (cocycle_two_sphere_mul x y)
   := CocycleTwoSphereMul x y.
@@ -85,7 +85,7 @@ Definition lower_ambient_composite
 
 Definition higher_ambient_composite
     (x y : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _})
       (two_cocycle_simplex_unit 0))
   : TwoSphereComposite _ _ x y (cocycle_two_sphere_mul x y)
   := CocycleTwoSphereMul x y.

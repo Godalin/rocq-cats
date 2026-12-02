@@ -13,7 +13,7 @@ Local Open Scope ordinal_scope.
 Section lower_sizes.
 Universes l u p.
 Constraint l < u, u < p.
-Context (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0).
 Context (r : Ordinal 2).
 Context (H K : Ordinal 2 → SimplicialCylinderF (Δ[2]) ⇒ X).
 Context (R : ∀ j, ¬ j = r → is_two_sphere_cylinder_relative X b (H j)).
@@ -88,7 +88,7 @@ Definition lower_reverse_initial
 Definition lower_actual_extension_client
     (Q : ∀ s, HasHornFillers X (S (simplex_triangle_horn_face_dim s))
       (simplex_triangle_horn_missing fin_first s))
-  : ∃ T : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) ⇒ X,
+  : ∃ T : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u l _ _}) ⇒ X,
       (T ∘Nv RegionInclusionN (TriangleHornRegion fin_first 0)) ≈N
         lower_reverse_initial
   := TriangleHornProductExtension fin_first Q lower_reverse_initial.
@@ -103,7 +103,7 @@ End lower_sizes.
 Section higher_sizes.
 Universes l u p.
 Constraint l < u, u < p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context (r : Ordinal 2).
 Context (H K : Ordinal 2 → SimplicialCylinderF (Δ[2]) ⇒ X).
 Context (R : ∀ j, ¬ j = r → is_two_sphere_cylinder_relative X b (H j)).
@@ -178,7 +178,7 @@ Definition higher_reverse_initial
 Definition higher_actual_extension_client
     (Q : ∀ s, HasHornFillers X (S (simplex_triangle_horn_face_dim s))
       (simplex_triangle_horn_missing fin_first s))
-  : ∃ T : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X,
+  : ∃ T : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X,
       (T ∘Nv RegionInclusionN (TriangleHornRegion fin_first 0)) ≈N
         higher_reverse_initial
   := TriangleHornProductExtension fin_first Q higher_reverse_initial.

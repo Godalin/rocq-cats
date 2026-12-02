@@ -16,7 +16,7 @@ Constraint l < u, u < p, p < r.
 (** Lower equality, with large Type-valued membership. *)
 
 Definition lower_matching
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (n : nat)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (n : nat)
     (P : Ordinal (S (S n)) → Type@{r})
     (a : Ordinal (S (S n)) → X (S n))
     (H : ∀ j k, P j → P k → ∀ E : ¬ j = k,
@@ -30,7 +30,7 @@ Definition lower_matching
 (** Higher equality with the same independent membership size. *)
 
 Definition higher_matching
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (n : nat)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (n : nat)
     (P : Ordinal (S (S n)) → Type@{r})
     (a : Ordinal (S (S n)) → X (S n))
     (H : ∀ j k, P j → P k → ∀ E : ¬ j = k,
@@ -44,14 +44,14 @@ Definition higher_matching
 (** Actual horns at both equality levels. *)
 
 Definition lower_horn
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (n : nat)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (n : nat)
     (i : Ordinal (S (S n))) (z : X (S (S n)))
   : HornS X (S (S n)) i
   := HornFacesN X n i (λ j, d[X; S n; j] z)
       (λ j k _ _ E, simplex_faces_pairwise X z j k E).
 
 Definition higher_horn
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (n : nat)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (n : nat)
     (i : Ordinal (S (S n))) (z : X (S (S n)))
   : HornS X (S (S n)) i
   := HornFacesN X n i (λ j, d[X; S n; j] z)
@@ -60,13 +60,13 @@ Definition higher_horn
 (** The supplied simplex really fills each whole descended horn. *)
 
 Definition lower_filler
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (n : nat)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (n : nat)
     (i : Ordinal (S (S n))) (z : X (S (S n)))
   : is_horn_filler (lower_horn X n i z) z
   := symmetry (horn_faces_of_simplex X n i z).
 
 Definition higher_filler
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (n : nat)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (n : nat)
     (i : Ordinal (S (S n))) (z : X (S (S n)))
   : is_horn_filler (higher_horn X n i z) z
   := symmetry (horn_faces_of_simplex X n i z).
@@ -74,14 +74,14 @@ Definition higher_filler
 (** Boundary gluing retains its actual restriction equations at both sizes. *)
 
 Definition lower_boundary
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (n : nat)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (n : nat)
     (z : X (S (S n)))
   : BoundaryFacesN X n (λ j, d[X; S n; j] z)
       (simplex_faces_pairwise X z) ≈S z↾∂[X; S (S n)]
   := boundary_faces_of_simplex X n z.
 
 Definition higher_boundary
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (n : nat)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (n : nat)
     (z : X (S (S n)))
   : BoundaryFacesN X n (λ j, d[X; S n; j] z)
       (simplex_faces_pairwise X z) ≈S z↾∂[X; S (S n)]

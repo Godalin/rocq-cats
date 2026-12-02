@@ -15,10 +15,10 @@ Local Open Scope ordinal_scope.
 Section lowerSizes.
 Universes l u p.
 Constraint l < u, u < p.
-Context (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0).
 Let Q
-  : Fct (Δ^op) SetCat@{u l _ _ _ _ _}
-  := SimplicialCylinderF (Δ[2] : Fct (Δ^op) SetCat@{u l _ _ _ _ _}).
+  : Fct (Δ^op) SetCat@{u l _ _}
+  := SimplicialCylinderF (Δ[2] : Fct (Δ^op) SetCat@{u l _ _}).
 
 (** The criterion applies to arbitrary maps, before endpoints are supplied. *)
 
@@ -106,10 +106,10 @@ End lowerSizes.
 Section higherSizes.
 Universes l u p.
 Constraint l < u, u < p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Let Q
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
-  := SimplicialCylinderF (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+  : Fct (Δ^op) SetCat@{u p _ _}
+  := SimplicialCylinderF (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}).
 
 (** The criterion applies to arbitrary maps, before endpoints are supplied. *)
 

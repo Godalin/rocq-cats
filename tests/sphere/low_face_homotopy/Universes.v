@@ -21,7 +21,7 @@ Constraint l < u, u < p.
 (** The actual horn retains the independent value/equality profile. *)
 
 Definition lower_horn
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereLowHomotopy X b x y)
   : HornS X 4 fin_first⁺
   := SphereLowHomotopyHornN X b H.
@@ -29,7 +29,7 @@ Definition lower_horn
 (** A supplied actual filler needs no chosen filling structure. *)
 
 Definition lower_supplied
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereLowHomotopy X b x y)
     (V : X 4) (HV : is_horn_filler (SphereLowHomotopyHornN X b H) V)
   : TwoSphereHomotopy X b x y
@@ -38,7 +38,7 @@ Definition lower_supplied
 (** Only the single four-dimensional horn choice is assumed. *)
 
 Definition lower_chosen
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX1 : !HasHornFillers X 4 fin_first⁺}
     (x y : TwoSphereS X b) (H : TwoSphereLowHomotopy X b x y)
   : TwoSphereHomotopy X b x y
@@ -47,7 +47,7 @@ Definition lower_chosen
 (** Descent uses the same actual conversion and generated relation. *)
 
 Definition lower_class
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     `{HX1 : !HasHornFillers X 4 fin_first⁺}
     (x y : TwoSphereS X b) (H : TwoSphereLowHomotopy X b x y)
   : (x : TwoSphereClassS X b) ≈S y
@@ -56,7 +56,7 @@ Definition lower_class
 (** Endpoint respectfulness does not require any selected filler. *)
 
 Definition lower_endpoints
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x x' y y' : TwoSphereS X b) (E : x ≈S x') (F : y ≈S y')
   : TwoSphereLowHomotopy X b x y ↔ TwoSphereLowHomotopy X b x' y'
   := TwoSphereLowHomotopy_proper X b x x' E y y' F.
@@ -64,7 +64,7 @@ Definition lower_endpoints
 (** The actual horn retains the independent value/equality profile. *)
 
 Definition higher_horn
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereLowHomotopy X b x y)
   : HornS X 4 fin_first⁺
   := SphereLowHomotopyHornN X b H.
@@ -72,7 +72,7 @@ Definition higher_horn
 (** A supplied actual filler needs no chosen filling structure. *)
 
 Definition higher_supplied
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x y : TwoSphereS X b) (H : TwoSphereLowHomotopy X b x y)
     (V : X 4) (HV : is_horn_filler (SphereLowHomotopyHornN X b H) V)
   : TwoSphereHomotopy X b x y
@@ -81,7 +81,7 @@ Definition higher_supplied
 (** Only the single four-dimensional horn choice is assumed. *)
 
 Definition higher_chosen
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX1 : !HasHornFillers X 4 fin_first⁺}
     (x y : TwoSphereS X b) (H : TwoSphereLowHomotopy X b x y)
   : TwoSphereHomotopy X b x y
@@ -90,7 +90,7 @@ Definition higher_chosen
 (** Descent uses the same actual conversion and generated relation. *)
 
 Definition higher_class
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     `{HX1 : !HasHornFillers X 4 fin_first⁺}
     (x y : TwoSphereS X b) (H : TwoSphereLowHomotopy X b x y)
   : (x : TwoSphereClassS X b) ≈S y
@@ -99,7 +99,7 @@ Definition higher_class
 (** Endpoint respectfulness does not require any selected filler. *)
 
 Definition higher_endpoints
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x x' y y' : TwoSphereS X b) (E : x ≈S x') (F : y ≈S y')
   : TwoSphereLowHomotopy X b x y ↔ TwoSphereLowHomotopy X b x' y'
   := TwoSphereLowHomotopy_proper X b x x' E y y' F.

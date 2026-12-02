@@ -58,14 +58,14 @@ f \arrow[ur,"H"] \arrow[rr,"{\mathrm{constant}}"'] && f
 
 Section Parameters.
 Universes u p.
-Context (A : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+Context (A : Fct (Δ^op) SetCat@{u p _ _}).
 
 (** The parameter object is an actual product presheaf. *)
 
 (** 参数对象是实际的积预层。 *)
 
 Definition SimplicialParameterF (m : nat)
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := PointwiseProductF A (Δ[m]).
 
 (** Postcompose the parameter shape, retaining the source coordinate. *)
@@ -125,7 +125,7 @@ End Parameters.
 
 Section TriangleEdges.
 Universes u p.
-Context {A X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {A X : Fct (Δ^op) SetCat@{u p _ _}}.
 Context (T : SimplicialParameterF A 2 ⇒ X).
 
 (** Read the edge opposite vertex i: indices 2,0,1 give 01,12,02. *)
@@ -257,7 +257,7 @@ End TriangleEdges.
 
 Section RelativeParameters.
 Universes u p.
-Context {A B X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {A B X : Fct (Δ^op) SetCat@{u p _ _}}.
 Context (i : B ⇒ A) (c : B ⇒ X).
 
 (** All parameter simplices over the prescribed domain have value c. *)

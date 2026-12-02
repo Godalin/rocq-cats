@@ -44,7 +44,7 @@ Defined.
 (** 指数 Hom 广集对应在上下文和结果对象上自然。 *)
 
 Definition exp_hom_nat_iso@{u p +} (X : @Ob C)
-  : @NatIso _ SetCat@{u p _ _ _ _ _}
+  : @NatIso _ SetCat@{u p _ _}
       (LeftHomF (-× X)) (RightHomF (-^ X))
   := adj_hom_nat_iso (ProdExpAdj X).
 

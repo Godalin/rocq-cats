@@ -19,7 +19,7 @@ From Cats Require Export
 (** 插入固定 Hom 权重而保留值对可变；独立的权重和值指标也描述非对角项。 *)
 
 Program Definition day_weight@{u p +} {C : Cat} (T : Fct (C ×C C) C)
-    (F G : Fct C (SetCat@{u p _ _ _ _ _})) {Z : @Ob C}
+    (F G : Fct C (SetCat@{u p _ _})) {Z : @Ob C}
     (p q : @Ob (C ×C C)) (h : Hom (T p) Z)
   : DayValuesF F G q →r DayKernel T F G Z (p, q)
   :=
@@ -41,7 +41,7 @@ Qed.
 Section WeightLaws.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context (F G : Fct C (SetCat@{u p _ _ _ _ _})).
+Context (F G : Fct C (SetCat@{u p _ _})).
 
 (** A contravariant change precomposes the weight. *)
 
@@ -86,7 +86,7 @@ End WeightLaws.
 Section Injections.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context (F G : Fct C (SetCat@{u p _ _ _ _ _})) `{HD : !HasDay C T F G}.
+Context (F G : Fct C (SetCat@{u p _ _})) `{HD : !HasDay C T F G}.
 
 (** A value pair and a weight give an element of the chosen convolution. *)
 
@@ -179,7 +179,7 @@ End Injections.
 (** 卷积映射作用于两个生成元值并保留权重；这是一般 coend 映射计算律的特化。 *)
 
 Lemma day_map_inject@{u p +} {C : Cat} (T : Fct (C ×C C) C)
-    {F F' G G' : Fct C (SetCat@{u p _ _ _ _ _})}
+    {F F' G G' : Fct C (SetCat@{u p _ _})}
     `{HD : !HasDay C T F G} `{HD' : !HasDay C T F' G'}
     (α : F ⇒ F') (β : G ⇒ G') (q : @Ob (C ×C C))
     {Z : @Ob C} (h : Hom (T q) Z) (x : F (fst q)) (y : G (snd q))
@@ -204,7 +204,7 @@ Defined.
 Section Extension.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context {F G H : Fct C (SetCat@{u p _ _ _ _ _})}.
+Context {F G H : Fct C (SetCat@{u p _ _})}.
 Context (β : DayValuesF F G ⇒ (H ∘F T)).
 
 (** Evaluate the binary operation and then apply the weight. *)
@@ -294,7 +294,7 @@ End Extension.
 Section UniversalCorrespondence.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context {F G H : Fct C (SetCat@{u p _ _ _ _ _})}.
+Context {F G H : Fct C (SetCat@{u p _ _})}.
 Context `{HD : !HasDay C T F G}.
 
 (** Restrict an outgoing natural transformation to the generating pairs. *)

@@ -47,7 +47,7 @@ Local Open Scope ordinal_scope.
 
 Section AdjacentPrismValues.
 Universes u p.
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}} {m : nat}.
+Context {X : Fct (Δ^op) SetCat@{u p _ _}} {m : nat}.
 
 (** The given equality on the shared face controls arbitrary common
     spatial/time factors, including high-dimensional degenerate ones. *)
@@ -81,7 +81,7 @@ Defined.
 
 Lemma simplex_prism_values_adjacent
     (K : SimplicialCylinderF
-      (Δ[S m] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X)
+      (Δ[S m] : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X)
     (i : Ordinal m)
   : d[X; S m; i↑⁺] (simplex_prism_eval K i↑) ≈S
       d[X; S m; i↑⁺] (simplex_prism_eval K i⁺).
@@ -116,7 +116,7 @@ End AdjacentPrismValues.
 
 Section TrianglePrismValues.
 Universes u p.
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u p _ _}}.
 Context (a : Ordinal 2 → X 3).
 Context (H0 : d[X; 2; fin_first⁺] (a fin_first) ≈S
   d[X; 2; fin_first⁺] (a fin_first⁺)).
@@ -178,7 +178,7 @@ End TrianglePrismValues.
     三个四面体的相容性，尚不声称粘合存在。 *)
 
 Lemma simplex_triangle_prism_overlap_iff@{u p +}
-    {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}} (a : Ordinal 2 → X 3)
+    {X : Fct (Δ^op) SetCat@{u p _ _}} (a : Ordinal 2 → X 3)
   : (∀ n (i j : Ordinal 2) (f g : (@Hom Δ) n 3),
       σ[2; i] ∘ f ≈ σ[2; j] ∘ g →
       SimplexPrismTimeF i ∘ f ≈ SimplexPrismTimeF j ∘ g →

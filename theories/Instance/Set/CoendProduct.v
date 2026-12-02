@@ -35,7 +35,7 @@ From Cats Require Import
 Section ParameterDescent.
 Universes u p.
 Context {C : Cat} {F : Fct ((C^op) ×C C)
-    (SetCat@{u p _ _ _ _ _})} `{HC : !HasCoend SetCat F}.
+    (SetCat@{u p _ _})} `{HC : !HasCoend SetCat F}.
 
 (** Descend separately at each parameter. Respectfulness in the parameter
     follows from uniqueness, rather than equality of mediator functions. *)
@@ -131,7 +131,7 @@ End ParameterDescent.
 Section RightProduct.
 Universes u p.
 Context {C : Cat} (F : Fct ((C^op) ×C C)
-    (SetCat@{u p _ _ _ _ _})) (W : SetC@{u p}).
+    (SetCat@{u p _ _})) (W : SetC@{u p}).
 
 (** Multiply each bifunctor value by the same right factor. *)
 
@@ -262,7 +262,7 @@ End RightProduct.
 Section LeftProduct.
 Universes u p.
 Context {C : Cat} (F : Fct ((C^op) ×C C)
-    (SetCat@{u p _ _ _ _ _})) (W : SetC@{u p}).
+    (SetCat@{u p _ _})) (W : SetC@{u p}).
 
 (** Multiply each bifunctor value by the same left factor. *)
 
@@ -385,7 +385,7 @@ End LeftProduct.
 Section ProductComparisons.
 Universes u p.
 Context {C : Cat} (F : Fct ((C^op) ×C C)
-    (SetCat@{u p _ _ _ _ _})) (W : SetC@{u p})
+    (SetCat@{u p _ _})) (W : SetC@{u p})
     `{HC : !HasCoend SetCat F}.
 
 (** Any chosen right-product coend is canonically isomorphic to the product. *)

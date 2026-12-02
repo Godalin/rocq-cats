@@ -28,7 +28,7 @@ Context {C D : Cat} {F : Fct C D} {G : Fct D C} (A : F ⊣ G).
 (** 将伴随转置映射提升到共同环境集合范畴并保留自然性。 *)
 
 Program Definition AdjunctN@{u p +}
-  : @Nat _ SetCat@{u p _ _ _ _ _} (LeftHomF F) (RightHomF G)
+  : @Nat _ SetCat@{u p _ _} (LeftHomF F) (RightHomF G)
   :=
   {|nt X := (adjunct_resp A)^↑S
   |}.
@@ -45,7 +45,7 @@ Defined.
 (** 在选定环境集合宇宙中表达伴随的 Hom 自然同构。 *)
 
 Definition adj_hom_nat_iso@{u p +}
-  : @NatIso _ SetCat@{u p _ _ _ _ _} (LeftHomF F) (RightHomF G).
+  : @NatIso _ SetCat@{u p _ _} (LeftHomF F) (RightHomF G).
 Proof.
   exists AdjunctN. intros [X Y].
   exists ((unadjunct_resp A)^↑S). split; intros [f];

@@ -368,7 +368,7 @@ End PresheafRepresentations.
     保留原指定相等；不要求大小重设或原生宇宙相同。 *)
 
 Definition represents_lifted@{u p +} {C : Cat}
-    (F : Fct C SetCat@{u p _ _ _ _ _}) (X : @Ob C)
+    (F : Fct C SetCat@{u p _ _}) (X : @Ob C)
   : Type
   := (LiftF ∘F Hom(X,-)) ≅N F.
 
@@ -383,7 +383,7 @@ Notation "X '⦂' 'Rep↑' F" := (represents_lifted F X)
 
 Section LiftedRepresentations.
 Universe u p.
-Context {C : Cat} (F : Fct C SetCat@{u p _ _ _ _ _}).
+Context {C : Cat} (F : Fct C SetCat@{u p _ _}).
 
 (** Reuse presheaf Yoneda on the opposite category for the covariant
     lifted hom functor. Only its endpoints are repackaged. *)

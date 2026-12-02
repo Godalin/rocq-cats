@@ -25,7 +25,7 @@ From Cats Require Import
 
 Program Definition VtxNerveF@{u r x e o h p l a b +}
   : Fct VtxPresentationCat@{x e o h p l a b _ _ _ _ _ _ _ _ _ _}
-      (FctCat (Δ^op) SetCat@{u r _ _ _ _ _})
+      (FctCat (Δ^op) SetCat@{u r _ _})
   :=
   {|fobj P := Nᵥ(P)
   ; fmap P Q F := VtxNerveN F
@@ -46,7 +46,7 @@ Next Obligation. exact (vertex_nerve_comp f g). Qed.
 Definition vertex_nerve_full@{u r x e o h p l a b +}
   : is_full (VtxNerveF :
       Fct VtxPresentationCat@{x e o h p l a b _ _ _ _ _ _ _ _ _ _}
-        (FctCat (Δ^op) SetCat@{u r _ _ _ _ _})).
+        (FctCat (Δ^op) SetCat@{u r _ _})).
 Proof.
   intros P Q α. exists (VtxNerveInvF α). exact (vertex_nerve_β α).
 Defined.
@@ -59,7 +59,7 @@ Defined.
 Definition vertex_nerve_faithful@{u r x e o h p l a b +}
   : is_faithful (VtxNerveF :
       Fct VtxPresentationCat@{x e o h p l a b _ _ _ _ _ _ _ _ _ _}
-        (FctCat (Δ^op) SetCat@{u r _ _ _ _ _})).
+        (FctCat (Δ^op) SetCat@{u r _ _})).
 Proof.
   intros P Q F G H.
   transitivity (VtxNerveInvF (VtxNerveN F)).
@@ -79,5 +79,5 @@ Defined.
 Definition vertex_nerve_fully_faithful@{u r x e o h p l a b +}
   : is_fully_faithful (VtxNerveF :
       Fct VtxPresentationCat@{x e o h p l a b _ _ _ _ _ _ _ _ _ _}
-        (FctCat (Δ^op) SetCat@{u r _ _ _ _ _}))
+        (FctCat (Δ^op) SetCat@{u r _ _}))
   := (vertex_nerve_full, vertex_nerve_faithful).

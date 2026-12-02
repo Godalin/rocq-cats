@@ -35,7 +35,7 @@ Context (C : Cat@{o h e l l}).
 (** Explicitly chosen exponentials keep these native world levels. *)
 
 Definition presheaf_large_law_exponentials
-  : @HasExponential (FctCat (C^op) SetCat@{u u _ _ _ _ _})
+  : @HasExponential (FctCat (C^op) SetCat@{u u _ _})
       (@FctCat_HasProduct _ _ SetCat_HasProduct)
   := Psh_HasExponential C.
 
@@ -48,7 +48,7 @@ Definition presheaf_large_law_ccc
 (** The complete bundle retains the original category at these native bounds. *)
 
 Example presheaf_large_law_ccc_category
-  : (Psh_CCC C : Cat) = FctCat (C^op) SetCat@{u u _ _ _ _ _}.
+  : (Psh_CCC C : Cat) = FctCat (C^op) SetCat@{u u _ _}.
 Proof. reflexivity. Qed.
 
 End LargeLaws.
@@ -74,7 +74,7 @@ Definition presheaf_small_law_ccc
 (** The complete bundle retains the original category at these native bounds. *)
 
 Example presheaf_small_law_ccc_category
-  : (Psh_CCC C : Cat) = FctCat (C^op) SetCat@{u u _ _ _ _ _}.
+  : (Psh_CCC C : Cat) = FctCat (C^op) SetCat@{u u _ _}.
 Proof. reflexivity. Qed.
 
 End SmallLaws.

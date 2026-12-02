@@ -27,92 +27,92 @@ Constraint d < v.
 Constraint v < q.
 Constraint q < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d _ _ _ _ _ _})
-  (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b _ _ _ _ _ _}).
+Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d})
+  (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b}).
 Context (HC : HasContextExtension T) (HU : HasContextExtension U).
 Fail Definition native_pair_rep_high_eq := @context_extension_nat_iso C T HC.
 Fail Definition native_pair_rep_low_eq := @context_extension_nat_iso D U HU.
 
 Definition lifted_context_high_eq_high_target_eq_pair {Γ : @Ob C}
     (A : Ty T Γ)
-  : ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF T A) ⇒
-      ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F Hom(-, Γ ▹[T] A))
+  : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF T A) ⇒
+      ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F Hom(-, Γ ▹[T] A))
   := @ContextPairLiftN C T HC Γ A.
 
 Definition lifted_context_high_eq_high_target_eq_iso {Γ : @Ob C}
     (A : Ty T Γ)
-  : ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF T A) ≅N
-      ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F Hom(-, Γ ▹[T] A))
+  : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF T A) ≅N
+      ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F Hom(-, Γ ▹[T] A))
   := @context_pair_lifted_nat_iso C T HC Γ A.
 
 Definition lifted_context_high_eq_high_target_eq_unpair {Γ : @Ob C}
     (A : Ty T Γ)
-  : ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F Hom(-, Γ ▹[T] A)) ⇒
-      ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF T A)
+  : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F Hom(-, Γ ▹[T] A)) ⇒
+      ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF T A)
   := @ContextUnpairLiftN C T HC Γ A.
 
 Definition lifted_context_high_eq_low_target_eq_pair {Γ : @Ob C}
     (A : Ty T Γ)
-  : ((LiftF : Fct SetCat SetCat@{q v _ _ _ _ _}) ∘F ContextPairF T A) ⇒
-      ((LiftF : Fct SetCat SetCat@{q v _ _ _ _ _}) ∘F Hom(-, Γ ▹[T] A))
+  : ((LiftF : Fct SetCat SetCat@{q v _ _}) ∘F ContextPairF T A) ⇒
+      ((LiftF : Fct SetCat SetCat@{q v _ _}) ∘F Hom(-, Γ ▹[T] A))
   := @ContextPairLiftN C T HC Γ A.
 
 Definition lifted_context_high_eq_low_target_eq_iso {Γ : @Ob C}
     (A : Ty T Γ)
-  : ((LiftF : Fct SetCat SetCat@{q v _ _ _ _ _}) ∘F ContextPairF T A) ≅N
-      ((LiftF : Fct SetCat SetCat@{q v _ _ _ _ _}) ∘F Hom(-, Γ ▹[T] A))
+  : ((LiftF : Fct SetCat SetCat@{q v _ _}) ∘F ContextPairF T A) ≅N
+      ((LiftF : Fct SetCat SetCat@{q v _ _}) ∘F Hom(-, Γ ▹[T] A))
   := @context_pair_lifted_nat_iso C T HC Γ A.
 
 Definition lifted_context_high_eq_low_target_eq_unpair {Γ : @Ob C}
     (A : Ty T Γ)
-  : ((LiftF : Fct SetCat SetCat@{q v _ _ _ _ _}) ∘F Hom(-, Γ ▹[T] A)) ⇒
-      ((LiftF : Fct SetCat SetCat@{q v _ _ _ _ _}) ∘F ContextPairF T A)
+  : ((LiftF : Fct SetCat SetCat@{q v _ _}) ∘F Hom(-, Γ ▹[T] A)) ⇒
+      ((LiftF : Fct SetCat SetCat@{q v _ _}) ∘F ContextPairF T A)
   := @ContextUnpairLiftN C T HC Γ A.
 
 Definition lifted_context_low_eq_high_target_eq_pair {Γ : @Ob D}
     (A : Ty U Γ)
-  : ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF U A) ⇒
-      ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F Hom(-, Γ ▹[U] A))
+  : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF U A) ⇒
+      ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F Hom(-, Γ ▹[U] A))
   := @ContextPairLiftN D U HU Γ A.
 
 Definition lifted_context_low_eq_high_target_eq_iso {Γ : @Ob D}
     (A : Ty U Γ)
-  : ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF U A) ≅N
-      ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F Hom(-, Γ ▹[U] A))
+  : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF U A) ≅N
+      ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F Hom(-, Γ ▹[U] A))
   := @context_pair_lifted_nat_iso D U HU Γ A.
 
 Definition lifted_context_low_eq_high_target_eq_unpair {Γ : @Ob D}
     (A : Ty U Γ)
-  : ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F Hom(-, Γ ▹[U] A)) ⇒
-      ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF U A)
+  : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F Hom(-, Γ ▹[U] A)) ⇒
+      ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF U A)
   := @ContextUnpairLiftN D U HU Γ A.
 
 Definition lifted_context_low_eq_low_target_eq_pair {Γ : @Ob D}
     (A : Ty U Γ)
-  : ((LiftF : Fct SetCat SetCat@{q v _ _ _ _ _}) ∘F ContextPairF U A) ⇒
-      ((LiftF : Fct SetCat SetCat@{q v _ _ _ _ _}) ∘F Hom(-, Γ ▹[U] A))
+  : ((LiftF : Fct SetCat SetCat@{q v _ _}) ∘F ContextPairF U A) ⇒
+      ((LiftF : Fct SetCat SetCat@{q v _ _}) ∘F Hom(-, Γ ▹[U] A))
   := @ContextPairLiftN D U HU Γ A.
 
 Definition lifted_context_low_eq_low_target_eq_iso {Γ : @Ob D}
     (A : Ty U Γ)
-  : ((LiftF : Fct SetCat SetCat@{q v _ _ _ _ _}) ∘F ContextPairF U A) ≅N
-      ((LiftF : Fct SetCat SetCat@{q v _ _ _ _ _}) ∘F Hom(-, Γ ▹[U] A))
+  : ((LiftF : Fct SetCat SetCat@{q v _ _}) ∘F ContextPairF U A) ≅N
+      ((LiftF : Fct SetCat SetCat@{q v _ _}) ∘F Hom(-, Γ ▹[U] A))
   := @context_pair_lifted_nat_iso D U HU Γ A.
 
 Definition lifted_context_low_eq_low_target_eq_unpair {Γ : @Ob D}
     (A : Ty U Γ)
-  : ((LiftF : Fct SetCat SetCat@{q v _ _ _ _ _}) ∘F Hom(-, Γ ▹[U] A)) ⇒
-      ((LiftF : Fct SetCat SetCat@{q v _ _ _ _ _}) ∘F ContextPairF U A)
+  : ((LiftF : Fct SetCat SetCat@{q v _ _}) ∘F Hom(-, Γ ▹[U] A)) ⇒
+      ((LiftF : Fct SetCat SetCat@{q v _ _}) ∘F ContextPairF U A)
   := @ContextUnpairLiftN D U HU Γ A.
 
 Fail Definition lifted_context_target_too_small {Γ : @Ob C} (A : Ty T Γ)
-  : ((LiftF : Fct SetCat SetCat@{h p _ _ _ _ _}) ∘F ContextPairF T A) ⇒
-      ((LiftF : Fct SetCat SetCat@{h p _ _ _ _ _}) ∘F Hom(-, Γ ▹[T] A))
+  : ((LiftF : Fct SetCat SetCat@{h p _ _}) ∘F ContextPairF T A) ⇒
+      ((LiftF : Fct SetCat SetCat@{h p _ _}) ∘F Hom(-, Γ ▹[T] A))
   := @ContextPairLiftN C T HC Γ A.
 Fail Definition lifted_context_reverse_target_too_small {Γ : @Ob D}
     (A : Ty U Γ)
-  : ((LiftF : Fct SetCat SetCat@{p h _ _ _ _ _}) ∘F Hom(-, Γ ▹[U] A)) ⇒
-      ((LiftF : Fct SetCat SetCat@{p h _ _ _ _ _}) ∘F ContextPairF U A)
+  : ((LiftF : Fct SetCat SetCat@{p h _ _}) ∘F Hom(-, Γ ▹[U] A)) ⇒
+      ((LiftF : Fct SetCat SetCat@{p h _ _}) ∘F ContextPairF U A)
   := @ContextUnpairLiftN D U HU Γ A.
 
 End LiftedContextRepresentationLevels.

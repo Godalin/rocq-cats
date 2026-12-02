@@ -8,7 +8,7 @@ From Cats Require Import
     deliberately distinct choices for the same horn. *)
 
 Minks.Struct TwoHornSelections@{u p +}
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+    (X : Fct (Δ^op) SetCat@{u p _ _})
     (n : nat) (i : Ordinal n)
   with  firstHorn : HasHornFillers [X, n, i],
         secondHorn : HasHornFillers [X, n, i].
@@ -31,11 +31,11 @@ End SelectionRecovery.
     members are obtained by the original projection. *)
 
 Minks.Struct SelectedKan@{u p +}
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+    (X : Fct (Δ^op) SetCat@{u p _ _})
   with  kan : HasKanFillers [X].
 
 Minks.Struct SelectedCoskeleton@{u p +}
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (k : nat)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (k : nat)
   with  coskeleton : IsCoskeletal [X, k].
 
 Minks.Struct SelectedLocalHorn (C : Cat) (i : Ordinal 2)
@@ -59,8 +59,8 @@ End FamilyRecovery.
 Section IndependentSizes.
 Universes l u p.
 Constraint l < u, u < p.
-Context (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
-    (Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+Context (X : Fct (Δ^op) SetCat@{u l _ _})
+    (Y : Fct (Δ^op) SetCat@{u p _ _}).
 
 Check TwoHornSelections X.
 Check TwoHornSelections Y.

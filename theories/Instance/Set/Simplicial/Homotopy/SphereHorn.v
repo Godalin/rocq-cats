@@ -53,7 +53,7 @@ Local Open Scope ordinal_scope.
 
 Section SphereHornMatching.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 (** A common factor of distinct faces lies in the sphere's boundary. *)
 
@@ -205,7 +205,7 @@ Defined.
 
 Section SphereHornFillers.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 
 (** A filler recovers every prescribed retained triangle. *)
 

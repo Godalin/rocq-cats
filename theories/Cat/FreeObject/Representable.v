@@ -19,7 +19,7 @@ From Cats Require Import
     原生载体与相等大小保持独立。逗号／伴随定理本身不需要共同大小的假设。 *)
 
 Definition FreeHomF@{u p +} {C D : Cat} (U : Fct D C) (X : @Ob C)
-  : Fct D SetCat@{u p _ _ _ _ _}
+  : Fct D SetCat@{u p _ _}
   := LiftF ∘F (Hom(X,-) ∘F U).
 
 (** ** Representing Universal Arrows
@@ -43,7 +43,7 @@ Context {C D : Cat} (U : Fct D C).
 Definition universal_arrow_element {X : @Ob C} {A : @Ob D}
     {η : Hom X (U A)} (Hη : η ⦂ UnivArr(U))
   : {|lower := η|} ⦂ Univ(
-      (FreeHomF U X : Fct D SetCat@{u p _ _ _ _ _})).
+      (FreeHomF U X : Fct D SetCat@{u p _ _})).
 Proof.
   intros B [f]. destruct (Hη B f) as [g Hg]. exists g.
   refine {|this := {|lower := this Hg|}
@@ -57,7 +57,7 @@ Defined.
 (** 拆开泛元素恢复直接泛箭头。 *)
 
 Definition universal_element_arrow {X : @Ob C} {A : @Ob D}
-    {η : (FreeHomF U X : Fct D SetCat@{u p _ _ _ _ _}) A}
+    {η : (FreeHomF U X : Fct D SetCat@{u p _ _}) A}
     (Hη : η ⦂ Univ(FreeHomF U X))
   : (lower η) ⦂ UnivArr(U).
 Proof.
@@ -77,7 +77,7 @@ Defined.
 
 Definition universal_arrow_representation {X : @Ob C} {A : @Ob D}
     {η : Hom X (U A)} (Hη : η ⦂ UnivArr(U))
-  : A ⦂ Rep↑ (FreeHomF U X : Fct D SetCat@{u p _ _ _ _ _})
+  : A ⦂ Rep↑ (FreeHomF U X : Fct D SetCat@{u p _ _})
   := universal_element_lifted_representation _ (universal_arrow_element Hη).
 
 (** The generic element of a representation gives the candidate unit. *)
@@ -85,7 +85,7 @@ Definition universal_arrow_representation {X : @Ob C} {A : @Ob D}
 (** 表示的泛元素给出候选单位。 *)
 
 Definition representation_universal_arrow {X : @Ob C} {A : @Ob D}
-    (R : A ⦂ Rep↑ (FreeHomF U X : Fct D SetCat@{u p _ _ _ _ _}))
+    (R : A ⦂ Rep↑ (FreeHomF U X : Fct D SetCat@{u p _ _}))
   : ∃ η : Hom X (U A), η ⦂ UnivArr(U).
 Proof.
   exists (lower (lifted_representation_generic _ R)).
@@ -98,7 +98,7 @@ Defined.
 
 Definition PointwiseFreeObj
     (R : ∀ X : @Ob C, ∃ A : @Ob D,
-      A ⦂ Rep↑ (FreeHomF U X : Fct D SetCat@{u p _ _ _ _ _}))
+      A ⦂ Rep↑ (FreeHomF U X : Fct D SetCat@{u p _ _}))
   : HasFreeObj U
   := FreeObjOfUniversal U (λ X, (R X).1)
       (λ X, (representation_universal_arrow (R X).2).1)
@@ -111,7 +111,7 @@ Definition PointwiseFreeObj
 
 Theorem pointwise_representable_iff_left_adjoint
   : (∀ X : @Ob C, ∃ A : @Ob D,
-      A ⦂ Rep↑ (FreeHomF U X : Fct D SetCat@{u p _ _ _ _ _}))
+      A ⦂ Rep↑ (FreeHomF U X : Fct D SetCat@{u p _ _}))
       ↔ ∃ F : Fct C D, F ⊣ U.
 Proof.
   split.
@@ -133,7 +133,7 @@ Theorem pointwise_representable_iff_right_adjoint@{u p +}
     {C D : Cat} (U : Fct D C)
   : (∀ X : @Ob C, ∃ A : @Ob D,
       A ⦂ Rep↑ (FreeHomF (U^opF) X :
-        Fct (D^op) SetCat@{u p _ _ _ _ _}))
+        Fct (D^op) SetCat@{u p _ _}))
       ↔ ∃ R : Fct C D, U ⊣ R.
 Proof.
   split.

@@ -80,7 +80,7 @@ Context {X Y : SetC} {C D : Cat}
 
 Program Definition VtxNerveHomotopyN (α : F ⇒ G)
   : SimplicialCylinderF
-      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Nᵥ(U)
+      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Nᵥ(U)
   :=
   {|nt n :=
       {|func z := ⟨PrismDiagramF α (lower (fst z)) (lower (snd z))⟩ᵥ
@@ -109,7 +109,7 @@ Defined.
 Program Definition VtxNerveHomotopy (α : F ⇒ G)
   : SimplicialHomotopy
       (VtxNerveN F :
-        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Nᵥ(U))
+        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Nᵥ(U))
       (VtxNerveN G)
   := MakeHomotopy (VtxNerveHomotopyN α)
     {|homotopy_endpoint b := _|}.
@@ -164,7 +164,7 @@ Lemma vertex_nerve_homotopy_id@{u p +} {X Y : SetC} {C D : Cat}
       (VtxNerveHomotopy (F := F) (G := F)
         (IdN : F ⇒ F) : SimplicialHomotopy
           (VtxNerveN F :
-            (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Nᵥ(U))
+            (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Nᵥ(U))
           (VtxNerveN F))
       (SimplicialConstantHomotopy (VtxNerveN F)).
 Proof.

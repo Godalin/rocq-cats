@@ -22,7 +22,7 @@ Local Open Scope nat_scope.
 
 Program Definition point_simplex_resp@{u p +} {X : SetC} {C : Cat}
     (T : Fct (EqGpd X) C)
-  : X →r (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 0
+  : X →r (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 0
   :=
   {|func x := ⟨ConstF [Ord 0] (C := VtxCat T) x⟩ᵥ
   |}.
@@ -38,7 +38,7 @@ Notation "'△₀[' T ']'" := (point_simplex_resp T) : hom_scope.
 
 Program Definition vertex_zero_resp@{u p +} {X : SetC} {C : Cat}
     (T : Fct (EqGpd X) C)
-  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 0 →r X
+  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 0 →r X
   :=
   {|func x := lower x fin_first
   |}.
@@ -53,7 +53,7 @@ Defined.
 Lemma vertex_zero_β@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} (x : X)
   : vertex_zero_resp T ((△₀[T] : _ →r
-      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 0) x) ≈S x.
+      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 0) x) ≈S x.
 Proof. reflexivity. Defined.
 
 (** Rebuilding a zero-simplex from its vertex loses no specified data. *)
@@ -62,6 +62,6 @@ Proof. reflexivity. Defined.
 
 Lemma vertex_zero_η@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C}
-    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 0)
+    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 0)
   : △₀[T] (vertex_zero_resp T x) ≈S x.
 Proof. apply (snd (vertex_nerve_zero_eq_iff _ _)). reflexivity. Defined.

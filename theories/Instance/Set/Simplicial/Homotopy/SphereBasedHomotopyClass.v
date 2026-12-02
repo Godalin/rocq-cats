@@ -43,7 +43,7 @@ Local Open Scope ordinal_scope.
 
 Section BasedHomotopyClassMaps.
 Universes u p.
-Context {X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}} {f g : X ⇒ Y}.
+Context {X Y : Fct (Δ^op) SetCat@{u p _ _}} {f g : X ⇒ Y}.
 Context `{HY1 : !HasHornFillers Y 4 fin_first⁺}.
 Context `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}.
 

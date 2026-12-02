@@ -21,18 +21,18 @@ Constraint l < u, u < p.
 (** The zero-dimensional constant law uses specified equality. *)
 
 Definition lower_constant_zero
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
   : simplex_constant X b 0 ≈S b
   := simplex_constant_zero X b.
 
 (** No edge-uniqueness law or filling choice is assumed. *)
 
 Definition lower_trace
-    (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (f g : X ⇒ Y)
+    (X Y : Fct (Δ^op) SetCat@{u l _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
-    (n : nat) (t : (Δ[1] : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) n)
+    (n : nat) (t : (Δ[1] : Fct (Δ^op) SetCat@{u l _ _}) n)
   : HomotopyToHom H n (simplex_constant X b n, t) ≈S
       simplex_constant Y c n
   := sphere_homotopy_trace H b c E n t.
@@ -40,7 +40,7 @@ Definition lower_trace
 (** Both image-base equations are derived at these same bounds. *)
 
 Definition lower_base
-    (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (f g : X ⇒ Y)
+    (X Y : Fct (Δ^op) SetCat@{u l _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
@@ -51,7 +51,7 @@ Definition lower_base
 (** The whole relative cylinder is constructed without any Kan choice. *)
 
 Definition lower_cylinder
-    (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (f g : X ⇒ Y)
+    (X Y : Fct (Δ^op) SetCat@{u l _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
@@ -66,7 +66,7 @@ Definition lower_cylinder
 (** Only the target's two four-dimensional comparison choices are used. *)
 
 Definition lower_class_maps
-    (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (f g : X ⇒ Y)
+    (X Y : Fct (Δ^op) SetCat@{u l _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
@@ -81,18 +81,18 @@ Definition lower_class_maps
 (** The zero-dimensional constant law uses specified equality. *)
 
 Definition higher_constant_zero
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
   : simplex_constant X b 0 ≈S b
   := simplex_constant_zero X b.
 
 (** No edge-uniqueness law or filling choice is assumed. *)
 
 Definition higher_trace
-    (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (f g : X ⇒ Y)
+    (X Y : Fct (Δ^op) SetCat@{u p _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
-    (n : nat) (t : (Δ[1] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
+    (n : nat) (t : (Δ[1] : Fct (Δ^op) SetCat@{u p _ _}) n)
   : HomotopyToHom H n (simplex_constant X b n, t) ≈S
       simplex_constant Y c n
   := sphere_homotopy_trace H b c E n t.
@@ -100,7 +100,7 @@ Definition higher_trace
 (** Both image-base equations are derived at these same bounds. *)
 
 Definition higher_base
-    (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (f g : X ⇒ Y)
+    (X Y : Fct (Δ^op) SetCat@{u p _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
@@ -111,7 +111,7 @@ Definition higher_base
 (** The whole relative cylinder is constructed without any Kan choice. *)
 
 Definition higher_cylinder
-    (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (f g : X ⇒ Y)
+    (X Y : Fct (Δ^op) SetCat@{u p _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
@@ -126,7 +126,7 @@ Definition higher_cylinder
 (** Only the target's two four-dimensional comparison choices are used. *)
 
 Definition higher_class_maps
-    (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (f g : X ⇒ Y)
+    (X Y : Fct (Δ^op) SetCat@{u p _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
     (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)

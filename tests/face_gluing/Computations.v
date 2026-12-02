@@ -12,7 +12,7 @@ Local Open Scope ordinal_scope.
     no higher-dimensional filler is selected. *)
 
 Definition T
-  : Fct (Δ^op) SetCat@{Set Set _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{Set Set _ _}
   := Δ[4].
 
 Definition actual_faces (j : Ordinal 4)

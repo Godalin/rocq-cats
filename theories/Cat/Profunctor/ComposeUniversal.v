@@ -23,8 +23,8 @@ Local Open Scope prof_scope.
 (** 保留原 coend 注入作为值对上的尊重映射。 *)
 
 Definition prof_comp_inject@{u p +} {C D E : Cat}
-    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _}))
-    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}))
+    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _}))
+    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
     {X : @Ob C} {Z : @Ob E}
     `{HC : !HasCoend SetCat (ProfCompKernel Q P X Z)} (Y : @Ob D)
   : (P (X,Y) ×S Q (Y,Z)) →r coend[ProfCompKernel Q P X Z]
@@ -47,8 +47,8 @@ Notation "'ιPr[' Q ';' P ';' Y ']'" := (prof_comp_inject Q P Y)
 Section Generators.
 Universes u p.
 Context {C D E : Cat}.
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context {X : @Ob C} {Z : @Ob E}.
 Context `{HC : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 
@@ -138,8 +138,8 @@ End Generators.
 Section BoundaryInjection.
 Universes u p.
 Context {C D E : Cat}.
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context {X X' : @Ob C} {Z Z' : @Ob E}.
 Context `{HF : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 Context `{HG : !HasCoend SetCat (ProfCompKernel Q P X' Z')}.
@@ -161,8 +161,8 @@ End BoundaryInjection.
 (** 选定复合的 dimap 在生成元上恰为其边界映射。 *)
 
 Lemma prof_comp_dimap_inject@{u p +} {C D E : Cat}
-    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _}))
-    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}))
+    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _}))
+    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
     `{HC : !HasProfComp C D E Q P}
     {X X' : @Ob C} {Z Z' : @Ob E} (f : Hom X' X) (g : Hom Z Z')
     (Y : @Ob D) (x : P (X,Y)) (y : Q (Y,Z))

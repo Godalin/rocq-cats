@@ -35,7 +35,7 @@ Section Recovery.
 Universe u.
 Let C
   : Cat
-  := SetCat@{u u _ _ _ _ _}.
+  := SetCat@{u u _ _}.
 Local Existing Instance SetCat_HasExponential.
 Context (B : Applicative C).
 

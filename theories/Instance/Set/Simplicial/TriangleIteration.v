@@ -81,7 +81,7 @@ Context (r : Ordinal 2).
     编号相等证明运输。 *)
 
 Program Definition TriangleHornChain
-  : Chain (FctCat (Δ^op) SetCat@{u p _ _ _ _ _}) 9
+  : Chain (FctCat (Δ^op) SetCat@{u p _ _}) 9
   :=
   {|chain_vertex i :=
       TriangleHornStage@{u p _ _ _ _ _ _ _ _ _ _ _ _} r (fin_rank i)
@@ -111,16 +111,16 @@ Next Obligation.
 Defined.
 
 Let c
-  : Chain (FctCat (Δ^op) SetCat@{u p _ _ _ _ _}) 9
+  : Chain (FctCat (Δ^op) SetCat@{u p _ _}) 9
   := TriangleHornChain.
 
 Let chain_inclusions
   : ⟦c⟧Ch ⇒
-      ConstF (C := FctCat (Δ^op) SetCat@{u p _ _ _ _ _}) [Ord 9]
-      (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+      ConstF (C := FctCat (Δ^op) SetCat@{u p _ _}) [Ord 9]
+      (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _}).
 Proof.
   refine (ChainCompareN c
-    (ConstF (C := FctCat (Δ^op) SetCat@{u p _ _ _ _ _}) [Ord 9]
+    (ConstF (C := FctCat (Δ^op) SetCat@{u p _ _}) [Ord 9]
       TriangleHornAmbient)
     (λ i, RegionInclusionN (TriangleHornRegion r (fin_rank i))) _).
   intros s. destruct s as [[] | [[] | [[] | [[] |
@@ -153,7 +153,7 @@ Let last
 
 Let total_segment
   : TriangleHornStage r 0 ⇒
-      (TriangleHornStage r 9 : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+      (TriangleHornStage r 9 : Fct (Δ^op) SetCat@{u p _ _})
   := chain_segment c fin_first last
       (ordinal_from_first last).
 
@@ -184,7 +184,7 @@ Defined.
     固定目标，只为每个实际步骤给定对应维数/缺面的选择。这些选择是任意函数，
     不假设它们之间的方程或选择操作保相等。 *)
 
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u p _ _}}.
 Context (K : ∀ s, HasHornFillers X (S (simplex_triangle_horn_face_dim s))
     (simplex_triangle_horn_missing r s)).
 
@@ -248,11 +248,11 @@ Local Opaque chain_extension_target.
 (** 已集成的一般有限链延拓构造最终阶段映射，保留原区间限制方程。 *)
 
 Definition triangle_horn_chain_extension_target
-  : is_extension_target (C := FctCat (Δ^op) SetCat@{u p _ _ _ _ _})
+  : is_extension_target (C := FctCat (Δ^op) SetCat@{u p _ _})
       total_segment X.
 Proof.
   intros a.
-  refine (@chain_extension_target (FctCat (Δ^op) SetCat@{u p _ _ _ _ _}) 9
+  refine (@chain_extension_target (FctCat (Δ^op) SetCat@{u p _ _}) 9
     c X _ fin_first last (ordinal_from_first last) a).
   exact triangle_horn_edge_extensions.
 Defined.

@@ -24,12 +24,12 @@ Context (X : SetC@{o e}) (Y : SetC@{h o})
     (F G : T →ᵥ U) (α : F ⇒ G)
     (H K : SimplicialHomotopy
       (VtxNerveN F :
-        (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _ _ _ _}) ⇒ Nᵥ(U))
+        (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _}) ⇒ Nᵥ(U))
       (VtxNerveN G))
     (E : HomotopyEq H K)
     (L : SimplicialHomotopy
       (VtxNerveN F :
-        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Nᵥ(U))
+        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Nᵥ(U))
       (VtxNerveN G)).
 
 (** Value equality below the carrier still recovers an ordinary transformation. *)
@@ -42,7 +42,7 @@ Definition low_value_homotopy_roundtrip
   : ∃ β : F ⇒ G, HomotopyEq
       (VtxNerveHomotopy (F := F) (G := G) β : SimplicialHomotopy
         (VtxNerveN F :
-          (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _ _ _ _}) ⇒ Nᵥ(U))
+          (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _}) ⇒ Nᵥ(U))
         (VtxNerveN G)) H.
 Proof.
   exists (VtxNerveInvHomotopyN H).
@@ -63,7 +63,7 @@ Definition high_value_homotopy_roundtrip
   : ∃ β : F ⇒ G, HomotopyEq
       (VtxNerveHomotopy (F := F) (G := G) β : SimplicialHomotopy
         (VtxNerveN F :
-          (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Nᵥ(U))
+          (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Nᵥ(U))
         (VtxNerveN G)) L.
 Proof.
   exists (VtxNerveInvHomotopyN L).
@@ -76,7 +76,7 @@ Definition low_value_transformation_roundtrip
   : VtxNerveInvHomotopyN
       (VtxNerveHomotopy α : SimplicialHomotopy
         (VtxNerveN F :
-          (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _ _ _ _}) ⇒ Nᵥ(U))
+          (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _}) ⇒ Nᵥ(U))
         (VtxNerveN G)) ≈N α
   := vertex_nerve_homotopy_η α.
 
@@ -84,7 +84,7 @@ Definition high_value_transformation_roundtrip
   : VtxNerveInvHomotopyN
       (VtxNerveHomotopy α : SimplicialHomotopy
         (VtxNerveN F :
-          (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Nᵥ(U))
+          (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Nᵥ(U))
         (VtxNerveN G)) ≈N α
   := vertex_nerve_homotopy_η α.
 

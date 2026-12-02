@@ -37,7 +37,7 @@ Local Open Scope ob_scope.
 Section FixedBoundaries.
 Universes o h e s u p.
 Context {C : Cat@{o h e s s}} (MC : HasMonoidal C).
-Context (P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})).
+Context (P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
 Context (SP : HasProfStrength MC P).
 Context (Z X Y : C).
 
@@ -124,7 +124,7 @@ End FixedBoundaries.
 Section Preservation.
 Universes o h e s u p.
 Context {C : Cat@{o h e s s}} (MC : HasMonoidal C).
-Context (P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})).
+Context (P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
 Context (SP : HasProfStrength MC P).
 
 (** The original left natural unitor preserves the selected strength. *)

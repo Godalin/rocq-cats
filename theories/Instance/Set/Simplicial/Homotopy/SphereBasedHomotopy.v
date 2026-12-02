@@ -73,7 +73,7 @@ H_1(b_1,\operatorname{id}_{[1]}) \arrow[d,mapsto,"{\tau^*}"] \\
 
 Section BasedSphereHomotopy.
 Universes u p.
-Context {X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}} {f g : X ⇒ Y}.
+Context {X Y : Fct (Δ^op) SetCat@{u p _ _}} {f g : X ⇒ Y}.
 Context (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0).
 Context (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
     ≈S simplex_constant Y c 1).
@@ -83,7 +83,7 @@ Context (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
 (** 全部时间形状都是给定轨迹边的限制。 *)
 
 Lemma sphere_homotopy_trace (n : nat)
-    (t : (Δ[1] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
+    (t : (Δ[1] : Fct (Δ^op) SetCat@{u p _ _}) n)
   : HomotopyToHom H n (simplex_constant X b n, t) ≈S
       simplex_constant Y c n.
 Proof.

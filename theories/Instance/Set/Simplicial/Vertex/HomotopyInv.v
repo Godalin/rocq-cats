@@ -105,7 +105,7 @@ Context {X : SetC} {C : Cat} (T : Fct (EqGpd X) C).
 
 Definition VtxNerveCylinderN
   : (Nᵥ(VtxProductObjF T (OrdinalObjF 1)) :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ SimplicialCylinderF Nᵥ(T)
+      Fct (Δ^op) SetCat@{u p _ _}) ⇒ SimplicialCylinderF Nᵥ(T)
   := @PointwiseProductN _ _ SetCat_HasProduct _ _ _ _
       IdN (OrdinalVtxNerveN 1) ∘Nv
       VtxNerveProductN T (OrdinalObjF 1).
@@ -142,7 +142,7 @@ Context {X Y : SetC} {C D : Cat}
     {F G : T →ᵥ U}
     (H : SimplicialHomotopy
       (VtxNerveN F :
-        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Nᵥ(U))
+        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Nᵥ(U))
       (VtxNerveN G)).
 
 (** View the cylinder map as a map out of the product presentation's nerve. *)
@@ -151,7 +151,7 @@ Context {X Y : SetC} {C D : Cat}
 
 Definition nerve_homotopy_product_map
   : (Nᵥ(VtxProductObjF T (OrdinalObjF 1)) :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Nᵥ(U)
+      Fct (Δ^op) SetCat@{u p _ _}) ⇒ Nᵥ(U)
   := HomotopyToHom H ∘Nv VtxNerveCylinderN T.
 
 (** Recover the ordinary categorical prism by the existing nerve inverse. *)
@@ -260,7 +260,7 @@ Lemma nerve_homotopy_boundary_arrow (t : bool) {x y : X}
       fmap (if t then G else F) f.
 Proof.
   pose (e := △₁[T; x; y] f :
-    (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 1).
+    (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 1).
   pose (E := nerve_homotopy_boundary (lower e) t).
   transitivity (U⟦a; fmap NerveHomotopyPrismF
     (X := (x, simplex_interval_position t))
@@ -427,7 +427,7 @@ Lemma vertex_nerve_homotopy_faithful@{u p +}
     (E : HomotopyEq
       (VtxNerveHomotopy α : SimplicialHomotopy
         (VtxNerveN F :
-          (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Nᵥ(U))
+          (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Nᵥ(U))
         (VtxNerveN G)) (VtxNerveHomotopy β))
   : α ≈N β.
 Proof.
@@ -465,7 +465,7 @@ Lemma vertex_nerve_homotopy_η@{u p +}
   : VtxNerveInvHomotopyN
       (VtxNerveHomotopy α : SimplicialHomotopy
         (VtxNerveN F :
-          (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Nᵥ(U))
+          (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Nᵥ(U))
         (VtxNerveN G)) ≈N α.
 Proof.
   apply vertex_nerve_homotopy_faithful.
@@ -510,7 +510,7 @@ Global Instance vertex_nerve_inv_homotopy_proper@{u p +}
       (@VtxNerveInvHomotopyN _ _ _ _ T U F G :
         SimplicialHomotopy
           (VtxNerveN F :
-            (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Nᵥ(U))
+            (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Nᵥ(U))
           (VtxNerveN G) → _).
 Proof.
   intros H K E. apply vertex_nerve_homotopy_faithful.

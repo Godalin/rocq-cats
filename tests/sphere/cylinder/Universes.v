@@ -18,7 +18,7 @@ Context (M : Monoid@{h e _}) (N : Monoid@{e h _}).
 
 Definition lower_native_lower_ambient_cylinder
     (x y : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _})
       (two_cocycle_simplex_unit 0))
   : TwoSphereCylinderHomotopy _ _ x y ↔ x ≈S y
   := cocycle_two_sphere_cylinder_iff x y.
@@ -27,7 +27,7 @@ Definition lower_native_lower_ambient_cylinder
 
 Definition lower_native_higher_ambient_cylinder
     (x y : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _})
       (two_cocycle_simplex_unit 0))
   : TwoSphereCylinderHomotopy _ _ x y ↔ x ≈S y
   := cocycle_two_sphere_cylinder_iff x y.
@@ -36,7 +36,7 @@ Definition lower_native_higher_ambient_cylinder
 
 Definition higher_native_lower_ambient_cylinder
     (x y : TwoSphereClassS
-      (Z²(N) : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+      (Z²(N) : Fct (Δ^op) SetCat@{u l _ _})
       (two_cocycle_simplex_unit 0))
   : TwoSphereCylinderHomotopy _ _ x y ↔ x ≈S y
   := cocycle_two_sphere_cylinder_iff x y.
@@ -45,7 +45,7 @@ Definition higher_native_lower_ambient_cylinder
 
 Definition higher_native_higher_ambient_cylinder
     (x y : TwoSphereClassS
-      (Z²(N) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+      (Z²(N) : Fct (Δ^op) SetCat@{u p _ _})
       (two_cocycle_simplex_unit 0))
   : TwoSphereCylinderHomotopy _ _ x y ↔ x ≈S y
   := cocycle_two_sphere_cylinder_iff x y.
@@ -65,7 +65,7 @@ Constraint l < u, u < p.
 (** Lower ambient equality accepts the generic constant-cylinder map. *)
 
 Definition lower_ambient_constant_cylinder
-    (X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u l _ _}) (b : X 0)
     (x y : TwoSphereS X b) (E : x ≈S y)
   : TwoSphereCylinderHomotopy X b x y
   := TwoSphereConstantCylinder X b x y E.
@@ -73,7 +73,7 @@ Definition lower_ambient_constant_cylinder
 (** Higher ambient equality accepts the same transparent construction. *)
 
 Definition higher_ambient_constant_cylinder
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0)
+    (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0)
     (x y : TwoSphereS X b) (E : x ≈S y)
   : TwoSphereCylinderHomotopy X b x y
   := TwoSphereConstantCylinder X b x y E.

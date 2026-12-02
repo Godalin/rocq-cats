@@ -116,6 +116,12 @@ Proof. reflexivity. Qed.
     在全空间上，第二坐标是沿投影重索引族的截面。基底映射与其重索引族的截面唯一
     确定指向全空间的映射。 *)
 
+(** Read a total map's fiber components as a coherent section. Witness
+    independence compares its stored base equality with the projected one. *)
+
+(** 将全空间映射的纤维分量读作相干截面。见证独立性把映射保存的基底相等
+    与投影所得的相等作比较。 *)
+
 Program Definition section_of_total {X Y : SetC} (A : FamS Y)
     (h : X →r SigS Y A)
   : SectionS_resp A[sig_base_resp A ∘r h]S
@@ -123,12 +129,10 @@ Program Definition section_of_total {X Y : SetC} (A : FamS Y)
   {|section x := (h x).2
   |}.
 Next Obligation.
-  destruct (@func_proper _ _ h x y p) as [q Hq].
-  change (transpS A (@func_proper _ _ (sig_base_resp A ∘r h) x y p)
-    (h x).2 ≈S (h y).2).
-  transitivity (transpS A q (h x).2).
+  pose (Hh := @func_proper _ _ h x y p).
+  transitivity (transpS A Hh.1 (h x).2).
   - apply transpS_witness_independent.
-  - exact Hq.
+  - exact Hh.2.
 Defined.
 
 (** The second projection is the generic section over the total space. *)

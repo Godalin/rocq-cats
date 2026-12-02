@@ -128,7 +128,7 @@ Defined.
 
 Program Definition VtxNerve@{u p +} {X : SetC} {C : Cat}
     (T : Fct (EqGpd X) C)
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   :=
   {|fobj n := LiftS (VtxDiagramS T [Ord n])
   ; fmap n m θ := (vertex_diagram_precomp_resp T θ)^↑S
@@ -165,7 +165,7 @@ Notation "'Nᵥ(' T ')'" := (VtxNerve T) : ob_scope.
 Definition VtxSimplex@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} {n : nat}
     (F : Fct [Ord n] (VtxCat T))
-  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n
+  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) n
   :=
   {|lower := F
   |}.
@@ -179,7 +179,7 @@ Notation "'⟨' F '⟩ᵥ'" := (VtxSimplex F) : hom_scope.
 Global Instance vertex_simplex_proper@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} {n : nat}
   : Proper (VtxDiagramEq T ==>
-      carrier_equiv ((Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n))
+      carrier_equiv ((Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) n))
       (@VtxSimplex X C T n).
 Proof.
   intros F G e. exact {|lower := e
@@ -195,7 +195,7 @@ Defined.
 
 Lemma vertex_simplex_eq_steps@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} {n : nat}
-    (x y : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
+    (x y : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) n)
   : x ≈S y ↔
       ∃ e : ∀ i, (lower x i : X) ≈S lower y i,
         ∀ i : Fin@{Set} n,
@@ -216,7 +216,7 @@ Defined.
 
 Lemma vertex_nerve_zero_eq_iff@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C}
-    (x y : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 0)
+    (x y : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 0)
   : x ≈S y ↔ (lower x fin_first : X) ≈S lower y fin_first.
 Proof.
   split.
@@ -233,7 +233,7 @@ Defined.
 
 Lemma vertex_nerve_restrict@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} {m n : nat} (θ : (@Hom Δ) m n)
-    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
+    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) n)
   : Nᵥ(T)[θ]Δ x ≈S ⟨lower x ∘F θ⟩ᵥ.
 Proof. reflexivity. Defined.
 
@@ -243,7 +243,7 @@ Proof. reflexivity. Defined.
 
 Lemma vertex_nerve_face@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} {n : nat} (i : Ordinal (S n))
-    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (S n))
+    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) (S n))
   : d[Nᵥ(T); n; i] x ≈S ⟨lower x ∘F δ[n; i]⟩ᵥ.
 Proof. apply vertex_nerve_restrict. Defined.
 
@@ -253,7 +253,7 @@ Proof. apply vertex_nerve_restrict. Defined.
 
 Lemma vertex_nerve_degeneracy@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} {n : nat} (i : Ordinal n)
-    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
+    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) n)
   : s[Nᵥ(T); n; i] x ≈S ⟨lower x ∘F σ[n; i]⟩ᵥ.
 Proof. apply vertex_nerve_restrict. Defined.
 
@@ -264,7 +264,7 @@ Proof. apply vertex_nerve_restrict. Defined.
 
 Program Definition VtxDiagramN@{u p +} {X : SetC} {C : Cat}
     (T : Fct (EqGpd X) C)
-  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ N≅(C)
+  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ N≅(C)
   :=
   {|nt n := (vertex_diagram_forget_resp T)^↑S
   |}.

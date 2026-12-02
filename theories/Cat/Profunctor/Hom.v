@@ -25,7 +25,7 @@ Local Open Scope prof_scope.
 (** 提升已有 Hom 函子，不重新证明其复合定律。 *)
 
 Definition HomProf@{u p +} (C : Cat)
-  : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})
+  : Fct ((C^op) ×C C) (SetCat@{u p _ _})
   := LiftF ∘F (@HomF C).
 
 (** Evaluate the same raised Hom on two independently supplied functors. *)
@@ -34,7 +34,7 @@ Definition HomProf@{u p +} (C : Cat)
 
 Definition FctHomProf@{u p +} {C D K : Cat}
     (F : Fct C K) (G : Fct D K)
-  : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})
+  : Fct ((C^op) ×C D) (SetCat@{u p _ _})
   := ProfReindex F G (HomProf K).
 
 (** A functor maps represented Hom arrows into the corresponding reindexed
@@ -46,7 +46,7 @@ Definition FctHomProf@{u p +} {C D K : Cat}
 
 Program Definition HomProfMapN@{u p a b +} {C D : Cat}
     (F : Fct@{_ _ _ _ a b _ _ _ _} C D)
-  : (HomProf C : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})) ⇒
+  : (HomProf C : Fct ((C^op) ×C C) (SetCat@{u p _ _})) ⇒
       (FctHomProf F F)
   :=
   {|nt XY :=
@@ -84,7 +84,7 @@ Section HomActions.
 Universes u p.
 Context (C : Cat).
 Let H
-  : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})
+  : Fct ((C^op) ×C C) (SetCat@{u p _ _})
   := HomProf C.
 
 (** Two-sided action postcomposes and precomposes the represented arrow. *)
@@ -137,7 +137,7 @@ Section FunctorHomAction.
 Universes u p.
 Context {C D K : Cat} (F : Fct C K) (G : Fct D K).
 Let H
-  : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})
+  : Fct ((C^op) ×C D) (SetCat@{u p _ _})
   := FctHomProf F G.
 
 (** Dimap on computation Hom values uses exactly the functor images of

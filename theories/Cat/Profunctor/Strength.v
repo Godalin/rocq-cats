@@ -28,8 +28,8 @@ Local Open Scope ob_scope.
 (** 用同一选定左上下文扩展 profunctor 两端；这只是值界显式的已有重索引。 *)
 
 Definition ProfContext@{u p +} {C : Cat} (MC : HasMonoidal C)
-    (P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})) (Z : @Ob C)
-  : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})
+    (P : Fct ((C^op) ×C C) (SetCat@{u p _ _})) (Z : @Ob C)
+  : Fct ((C^op) ×C C) (SetCat@{u p _ _})
   := ProfReindex (@TensorAtLF C _ Z) (@TensorAtLF C _ Z) P.
 
 (** ** Chosen Strength on a Supplied Profunctor
@@ -46,7 +46,7 @@ Definition ProfContext@{u p +} {C : Cat} (MC : HasMonoidal C)
 Section Interface.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (P : Fct ((C^op) ×C C) (SetCat@{u p _ _ _ _ _})).
+Context (P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
 
 Minks.Mixin HasProfStrength
   :=

@@ -18,8 +18,8 @@ Section LowerEquality.
 Universes l u p r s.
 Constraint l < u, u < p, p < r, r < s.
 Context {C : Cat@{r r s _ _}}
-    {Q : Fct (C^op) SetCat@{p u _ _ _ _ _}}
-    {P : Fct (C^op) SetCat@{p u _ _ _ _ _}}
+    {Q : Fct (C^op) SetCat@{p u _ _}}
+    {P : Fct (C^op) SetCat@{p u _ _}}
     {I : Type@{r}} {D : I → @Ob C} (e : ∀ i, Q (D i))
     (cover cover' : is_presheaf_cover e)
     (a b : ∀ i, P (D i))
@@ -90,8 +90,8 @@ Section HigherEquality.
 Universes l u p r s.
 Constraint l < u, u < p, p < r, r < s.
 Context {C : Cat@{r s r _ _}}
-    {Q : Fct (C^op) SetCat@{u p _ _ _ _ _}}
-    {P : Fct (C^op) SetCat@{u p _ _ _ _ _}}
+    {Q : Fct (C^op) SetCat@{u p _ _}}
+    {P : Fct (C^op) SetCat@{u p _ _}}
     {I : Type@{r}} {D : I → @Ob C} (e : ∀ i, Q (D i))
     (cover cover' : is_presheaf_cover e)
     (a b : ∀ i, P (D i))
@@ -162,13 +162,13 @@ Universes l u p r s.
 Constraint l < u, u < p, p < r, r < s.
 Context {C : Cat@{r p u _ _}} {A : @Ob C}
     {I : Type@{r}} {D : I → @Ob C} (g : ∀ i, Hom (D i) A)
-    (P : Fct (C^op) SetCat@{s u _ _ _ _ _}).
+    (P : Fct (C^op) SetCat@{s u _ _}).
 
 (** The old interface still constructs a map with a large source. *)
 
 Definition strict_sieve_descent (a : SieveMatching g P)
   : (SievePsh (GeneratedSieve D g) :
-      Fct (C^op) SetCat@{s u _ _ _ _ _}) ⇒ P
+      Fct (C^op) SetCat@{s u _ _}) ⇒ P
   := SieveMatchingN g P a.
 
 (** Retain the pre-refactor component expression, including Program's
@@ -177,7 +177,7 @@ Definition strict_sieve_descent (a : SieveMatching g P)
 
 Program Definition original_sieve_evaluation (a : SieveMatching g P)
     X (x : (SievePsh (GeneratedSieve D g) :
-      Fct (C^op) SetCat@{s u _ _ _ _ _}) X)
+      Fct (C^op) SetCat@{s u _ _}) X)
   : P X
   := match (lower x).2 with
       | (i; (h; _)) => fmap P h (a i)
@@ -187,7 +187,7 @@ Program Definition original_sieve_evaluation (a : SieveMatching g P)
 
 Definition sieve_evaluation_unchanged (a : SieveMatching g P)
     X (x : (SievePsh (GeneratedSieve D g) :
-      Fct (C^op) SetCat@{s u _ _ _ _ _}) X)
+      Fct (C^op) SetCat@{s u _ _}) X)
   : strict_sieve_descent a X x = original_sieve_evaluation a X x
   := eq_refl.
 
@@ -203,14 +203,14 @@ Section NativeSizes.
 Universes l u p r s.
 Constraint l < u, u < p, p < r, r < s.
 Context {C : Cat} {I : Type} {D : I → @Ob C}
-    (Q : Fct (C^op) SetCat@{u l _ _ _ _ _})
-    (P : Fct (C^op) SetCat@{l p _ _ _ _ _})
+    (Q : Fct (C^op) SetCat@{u l _ _})
+    (P : Fct (C^op) SetCat@{l p _ _})
     (e : ∀ i, Q (D i)) (a : ∀ i, P (D i)).
 Let Q'
-  : Fct (C^op) SetCat@{r s _ _ _ _ _}
+  : Fct (C^op) SetCat@{r s _ _}
   := LiftF ∘F Q.
 Let P'
-  : Fct (C^op) SetCat@{r s _ _ _ _ _}
+  : Fct (C^op) SetCat@{r s _ _}
   := LiftF ∘F P.
 Let e' (i : I)
   : Q' (D i)

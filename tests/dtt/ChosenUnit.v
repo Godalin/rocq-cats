@@ -23,8 +23,8 @@ Constraint b < c.
 Constraint c < d.
 Constraint d < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d _ _ _ _ _ _})
-  (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b _ _ _ _ _ _}).
+Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d})
+  (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b}).
 
 Fail Definition no_automatic_units : HasUnitType T := ltac:(typeclasses eauto).
 
@@ -103,12 +103,12 @@ Context (Code : SetC@{a c}) (El : FamS@{a c l b d} Code)
 
 Definition code_units_high_equality
   : HasUnitType (CodeTyTmF El
-      : Fct ((SetCat@{u r _ _ _ _ _})^op) FamCat)
+      : Fct ((SetCat@{u r _ _})^op) FamCat)
   := CodeUnitTypes El code v Hv.
 
 Definition code_units_low_equality
   : HasUnitType (CodeTyTmF El
-      : Fct ((SetCat@{r u _ _ _ _ _})^op) FamCat)
+      : Fct ((SetCat@{r u _ _})^op) FamCat)
   := CodeUnitTypes El code v Hv.
 
 Context (OtherCode : SetC@{c a}) (OtherEl : FamS@{c a l d b} OtherCode)
@@ -117,12 +117,12 @@ Context (OtherCode : SetC@{c a}) (OtherEl : FamS@{c a l d b} OtherCode)
 
 Definition opposite_code_units_high_equality
   : HasUnitType (CodeTyTmF OtherEl
-      : Fct ((SetCat@{u r _ _ _ _ _})^op) FamCat)
+      : Fct ((SetCat@{u r _ _})^op) FamCat)
   := CodeUnitTypes OtherEl other_code other_v other_unique.
 
 Definition opposite_code_units_low_equality
   : HasUnitType (CodeTyTmF OtherEl
-      : Fct ((SetCat@{r u _ _ _ _ _})^op) FamCat)
+      : Fct ((SetCat@{r u _ _})^op) FamCat)
   := CodeUnitTypes OtherEl other_code other_v other_unique.
 
 End CodeUnitLevels.

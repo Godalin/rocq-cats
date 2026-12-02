@@ -26,7 +26,7 @@ From Cats Require Import
 
 Program Definition SetCat_Day@{o h e u p +} (C : Cat@{o h e _ _})
     (T : Fct (C ×C C) C)
-    (F G : Fct C (SetCat@{u p _ _ _ _ _}))
+    (F G : Fct C (SetCat@{u p _ _}))
   : HasDay C T F G
   :=
   {|hasDayCoend Z := SetCat_Coend (C ×C C) (DayKernel T F G Z)

@@ -83,8 +83,8 @@ End Pointwise.
 
 Section Construction.
 Universes u p.
-Context (F : Fct (SetCat@{u p _ _ _ _ _})
-    (SetCat@{u p _ _ _ _ _})).
+Context (F : Fct (SetCat@{u p _ _})
+    (SetCat@{u p _ _})).
 
 (** Pair a fixed ordinary context with every functor result. Respectfulness
     uses the functor on both equal pairing maps and equal effectful values. *)
@@ -177,7 +177,7 @@ End Construction.
 Section Monads.
 Local Open Scope monad_scope.
 Universes u p.
-Context (M : Monad (SetCat@{u p _ _ _ _ _})).
+Context (M : Monad (SetCat@{u p _ _})).
 
 (** Give the supplied Monad its canonical setoid strength. Both compatibility
     diagrams follow from naturality, without commutativity or exponentials. *)

@@ -25,8 +25,8 @@ Local Open Scope prof_scope.
 (** 在分离的中间指标处配对两个变换分量；自然性就是各值坐标的原自然性。 *)
 
 Program Definition ProfCompInputN@{u p +} {C D E : Cat}
-    {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})}
-    {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}
+    {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}
+    {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
     (β : Q ⇒ Q') (α : P ⇒ P') (X : @Ob C) (Z : @Ob E)
   : ProfCompKernel Q P X Z ⇒ ProfCompKernel Q' P' X Z
   :=
@@ -60,8 +60,8 @@ Context {C D E : Cat}.
 (** 相等的变换诱导相等的核映射。 *)
 
 Global Instance prof_comp_input_proper
-    {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})}
-    {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}
+    {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}
+    {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
     (X : @Ob C) (Z : @Ob E)
   : Proper (NatEq ==> NatEq ==> NatEq)
       (λ (β : Q ⇒ Q') (α : P ⇒ P'), ProfCompInputN β α X Z).
@@ -76,8 +76,8 @@ Defined.
 (** 输入恒等保持两个坐标。 *)
 
 Lemma prof_comp_input_id
-    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _}))
-    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}))
+    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _}))
+    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
     (X : @Ob C) (Z : @Ob E)
   : ProfCompInputN (IdN (F := Q)) (IdN (F := P)) X Z ≈N IdN.
 Proof. intros [A B] [x y]. split; reflexivity. Defined.
@@ -87,8 +87,8 @@ Proof. intros [A B] [x y]. split; reflexivity. Defined.
 (** 连续输入变换按坐标复合。 *)
 
 Lemma prof_comp_input_comp
-    {Q Q' Q'' : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})}
-    {P P' P'' : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}
+    {Q Q' Q'' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}
+    {P P' P'' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
     (β' : Q' ⇒ Q'') (β : Q ⇒ Q')
     (α' : P' ⇒ P'') (α : P ⇒ P') (X : @Ob C) (Z : @Ob E)
   : ProfCompInputN (β' ∘Nv β) (α' ∘Nv α) X Z ≈N
@@ -100,8 +100,8 @@ Proof. intros [A B] [x y]. split; reflexivity. Defined.
 (** 输入变换与外部重索引组成交换方块。 *)
 
 Lemma prof_comp_input_boundary
-    {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})}
-    {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}
+    {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}
+    {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
     (β : Q ⇒ Q') (α : P ⇒ P')
     {X X' : @Ob C} {Z Z' : @Ob E} (f : Hom X' X) (g : Hom Z Z')
   : (ProfCompInputN β α X' Z' ∘Nv ProfCompBoundaryN Q P f g)
@@ -124,8 +124,8 @@ End InputLaws.
     端点的复合选择，不要求强度或覆盖全部 profunctor 的统一选择。 *)
 
 Program Definition ProfCompMapN@{u p +} {C D E : Cat}
-    {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})}
-    {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}
+    {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}
+    {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
     `{HC : !HasProfComp C D E Q P}
     `{HC' : !HasProfComp C D E Q' P'}
     (β : Q ⇒ Q') (α : P ⇒ P')
@@ -164,8 +164,8 @@ Context {C D E : Cat}.
 (** 复合映射保持两个变换的指定相等。 *)
 
 Global Instance prof_comp_map_proper
-    {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})}
-    {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}
+    {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}
+    {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
     `{HC : !HasProfComp C D E Q P}
     `{HC' : !HasProfComp C D E Q' P'}
   : Proper (NatEq ==> NatEq ==> NatEq)
@@ -184,8 +184,8 @@ Defined.
 (** 恒等变换给出同一选定复合上的恒等。 *)
 
 Lemma prof_comp_map_id
-    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _}))
-    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}))
+    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _}))
+    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
     `{HC : !HasProfComp C D E Q P}
   : ProfCompMapN (IdN (F := Q)) (IdN (F := P)) ≈N IdN.
 Proof.
@@ -203,8 +203,8 @@ Defined.
 (** 只需三个端点选择即可保持输入复合。 *)
 
 Lemma prof_comp_map_comp
-    {Q Q' Q'' : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})}
-    {P P' P'' : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}
+    {Q Q' Q'' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}
+    {P P' P'' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
     `{HC : !HasProfComp C D E Q P}
     `{HC' : !HasProfComp C D E Q' P'}
     `{HC'' : !HasProfComp C D E Q'' P''}
@@ -228,8 +228,8 @@ Defined.
 (** 给定自然逆在反向诱导同一映射构造；两条互逆方程使用原指定自然相等。 *)
 
 Definition prof_comp_map_iso
-    {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})}
-    {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}
+    {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}
+    {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
     `{HC : !HasProfComp C D E Q P}
     `{HC' : !HasProfComp C D E Q' P'}
     (β : Q ⇒ Q') (α : P ⇒ P') (Hβ : β ⦂ Q ≅N Q') (Hα : α ⦂ P ≅N P')
@@ -273,8 +273,8 @@ End MapLaws.
 Section InputGenerators.
 Universes u p.
 Context {C D E : Cat}.
-Context {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})}.
-Context {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}.
+Context {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}.
+Context {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}.
 Context (β : Q ⇒ Q') (α : P ⇒ P').
 Context {X : @Ob C} {Z : @Ob E}.
 Context `{HC : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
@@ -310,8 +310,8 @@ End InputGenerators.
 (** 完整复合的自然映射具有同一生成元方程。 *)
 
 Lemma prof_comp_map_inject@{u p +} {C D E : Cat}
-    {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})}
-    {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})}
+    {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}
+    {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
     `{HC : !HasProfComp C D E Q P}
     `{HC' : !HasProfComp C D E Q' P'}
     (β : Q ⇒ Q') (α : P ⇒ P') (X : @Ob C) (Y : @Ob D) (Z : @Ob E)
@@ -331,8 +331,8 @@ Proof. exact (prof_comp_input_inject β α Y x y). Defined.
     单位、相干及复合上的强度仍为独立构造。 *)
 
 Program Definition ProfCompF@{u p +} (C D E : Cat)
-    (HC : ∀ (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _}))
-      (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})),
+    (HC : ∀ (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _}))
+      (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})),
       HasProfComp C D E Q P)
   : Fct (ProfCat D E ×C ProfCat C D) (ProfCat C E)
   :=

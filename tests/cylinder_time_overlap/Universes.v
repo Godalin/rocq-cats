@@ -14,7 +14,7 @@ Local Open Scope ordinal_scope.
 Section lower_sizes.
 Universes l u p.
 Constraint l < u, u < p.
-Context {A X : Fct (Δ^op) SetCat@{u l _ _ _ _ _}}.
+Context {A X : Fct (Δ^op) SetCat@{u l _ _}}.
 Context (r : Ordinal 2).
 Context (H K : Ordinal 2 → SimplicialCylinderF A ⇒ X).
 Context (EP : cylinder_time_endpoint_matching r H).
@@ -46,7 +46,7 @@ End lower_sizes.
 Section higher_sizes.
 Universes l u p.
 Constraint l < u, u < p.
-Context {A X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {A X : Fct (Δ^op) SetCat@{u p _ _}}.
 Context (r : Ordinal 2).
 Context (H K : Ordinal 2 → SimplicialCylinderF A ⇒ X).
 Context (EP : cylinder_time_endpoint_matching r H).
@@ -78,7 +78,7 @@ End higher_sizes.
 Section InitialRegion.
 Universes l u p.
 Constraint l < u, u < p.
-Context {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X : Fct (Δ^op) SetCat@{u p _ _}}.
 Context (r : Ordinal 2).
 Context (B : SimplicialParameterF (∂Δ[2]) 2 ⇒ X).
 Context (H : Ordinal 2 → SimplicialCylinderF (Δ[2]) ⇒ X).
@@ -101,7 +101,7 @@ Definition actual_initial_face j (Hj : ¬ j = r) n z
 Definition actual_nine_step_extension
     (C : ∀ s, HasHornFillers X (S (simplex_triangle_horn_face_dim s))
       (simplex_triangle_horn_missing r s))
-  : ∃ T : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X,
+  : ∃ T : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _}) ⇒ X,
       (T ∘Nv RegionInclusionN (TriangleHornRegion r 0)) ≈N actual_initial_map
   := TriangleHornProductExtension r C actual_initial_map.
 

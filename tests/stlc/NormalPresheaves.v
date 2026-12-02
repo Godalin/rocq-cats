@@ -28,17 +28,17 @@ Context (B : Type@{b}) (A : Ty B).
 
 Definition larger_world_NePsh
   : Fct ((RenamingCat@{b r l _ _ _ _ _} B)^op)
-      SetCat@{b q _ _ _ _ _}
+      SetCat@{b q _ _}
   := NePsh A.
 
 Definition larger_world_eta
   : @Nat ((RenamingCat@{b r l _ _ _ _ _} B)^op)
-      SetCat@{b q _ _ _ _ _} (NePsh A) (NfPsh A)
+      SetCat@{b q _ _} (NePsh A) (NfPsh A)
   := NeutralEtaN A.
 
 Definition larger_world_triangle
   : @NatEq ((RenamingCat@{b r l _ _ _ _ _} B)^op)
-      SetCat@{b q _ _ _ _ _} (NePsh A) (TmRenamingPsh A)
+      SetCat@{b q _ _} (NePsh A) (TmRenamingPsh A)
       (NeEmbedN A) (NfEmbedN A ∘Nv NeutralEtaN A)
   := neutral_eta_triangle A.
 
@@ -61,12 +61,12 @@ Context (B : Type@{b}) (A : Ty B).
 
 Definition larger_value_TmPsh
   : Fct ((RenamingCat@{b r l _ _ _ _ _} B)^op)
-      SetCat@{b q _ _ _ _ _}
+      SetCat@{b q _ _}
   := TmRenamingPsh A.
 
 Definition larger_value_triangle
   : @NatEq ((RenamingCat@{b r l _ _ _ _ _} B)^op)
-      SetCat@{b q _ _ _ _ _} (NePsh A) (TmRenamingPsh A)
+      SetCat@{b q _ _} (NePsh A) (TmRenamingPsh A)
       (NeEmbedN A) (NfEmbedN A ∘Nv NeutralEtaN A)
   := neutral_eta_triangle A.
 
@@ -94,7 +94,7 @@ Context (B : Type@{b}) (A : Ty B).
 
 Definition small_world_triangle
   : @NatEq ((RenamingCat@{b r l _ _ _ _ _} B)^op)
-      SetCat@{b q _ _ _ _ _} (NePsh A) (TmRenamingPsh A)
+      SetCat@{b q _ _} (NePsh A) (TmRenamingPsh A)
       (NeEmbedN A) (NfEmbedN A ∘Nv NeutralEtaN A)
   := neutral_eta_triangle A.
 

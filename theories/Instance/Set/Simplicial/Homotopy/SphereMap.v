@@ -54,7 +54,7 @@ Local Open Scope ordinal_scope.
 
 Section SphereBaseEquality.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}).
 
 (** Constants respect the specified equality of their vertices. *)
 
@@ -159,7 +159,7 @@ Defined.
 Definition two_sphere_class_change_base_iso@{v q +}
     {b c : X 0} (E : b ≈S c)
   : LiftS@{_ _ v q} (TwoSphereClassS X b)
-      ≅[SetCat@{v q _ _ _ _ _}] LiftS@{_ _ v q} (TwoSphereClassS X c).
+      ≅[SetCat@{v q _ _}] LiftS@{_ _ v q} (TwoSphereClassS X c).
 Proof.
   exists ((two_sphere_class_change_base_resp E)^↑S),
     ((two_sphere_class_change_base_resp (symmetry E))^↑S).
@@ -205,7 +205,7 @@ End SphereBaseEquality.
 (** 映射保留代表及每个初等生成元。 *)
 
 Definition two_sphere_class_map_resp@{u p +}
-    {X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}
+    {X Y : Fct (Δ^op) SetCat@{u p _ _}}
     (α : X ⇒ Y) (b : X 0)
   : TwoSphereClassS X b →r TwoSphereClassS Y (α 0 b).
 Proof.
@@ -248,7 +248,7 @@ Defined.
 
 Section SphereClassMaps.
 Universes u p.
-Context {X Y Z : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
+Context {X Y Z : Fct (Δ^op) SetCat@{u p _ _}}.
 
 (** The distinguished class goes to the distinguished image class. *)
 
@@ -357,7 +357,7 @@ End SphereClassMaps.
 
 Section SphereClassIsomorphism.
 Universes u p.
-Context {X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}
+Context {X Y : Fct (Δ^op) SetCat@{u p _ _}}
     (α : X ⇒ Y) (Hα : α ⦂ X ≅N Y) (b : X 0).
 
 (** The inverse class map includes its explicit basepoint correction. *)
@@ -391,7 +391,7 @@ Proof. apply two_sphere_class_eq. exact (snd (Hα 2).2 y.1). Defined.
 
 Definition two_sphere_class_iso@{v q +}
   : LiftS@{_ _ v q} (TwoSphereClassS X b)
-      ≅[SetCat@{v q _ _ _ _ _}] LiftS@{_ _ v q} (TwoSphereClassS Y (α 0 b)).
+      ≅[SetCat@{v q _ _}] LiftS@{_ _ v q} (TwoSphereClassS Y (α 0 b)).
 Proof.
   exists ((two_sphere_class_map_resp α b)^↑S),
     (two_sphere_class_inverse_resp^↑S). split.

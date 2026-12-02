@@ -300,7 +300,7 @@ Defined.
 Program Definition triangle_simplex_resp@{u p +} {X : SetC} {C : Cat}
     (T : Fct (EqGpd X) C) (A B D : X)
   : TriangleS (VtxCat T) A B D →r
-      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2
+      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2
   :=
   {|func p := ⟦{|lower := @PairChain (VtxCat T) A B D (fst p) (snd p)
                 |}⟧Sp[T; 2]
@@ -331,7 +331,7 @@ Lemma triangle_simplex_eq_iff@{u p +} {X : SetC} {C : Cat}
     (p q : TriangleS (VtxCat T) A B D)
   : p ≈S q ↔
       (△₂[T; A; B; D] : _ →r
-        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2) p ≈S
+        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2) p ≈S
       △₂[T; A; B; D] q.
 Proof.
   split.
@@ -359,7 +359,7 @@ Lemma triangle_face_0@{u p +} {X : SetC} {C : Cat}
     (p : TriangleS (VtxCat T) A B D)
   : fmap (lower (d[Nᵥ(T); 1; fin_first]
       ((△₂[T; A; B; D] : _ →r
-        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2) p)))
+        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2) p)))
       (ordinal_step fin_first) ≈ snd p.
 Proof. change (id ∘ snd p ≈ snd p). apply comp_id_l. Defined.
 
@@ -372,7 +372,7 @@ Lemma triangle_face_1@{u p +} {X : SetC} {C : Cat}
     (p : TriangleS (VtxCat T) A B D)
   : fmap (lower (d[Nᵥ(T); 1; fin_next fin_first]
       ((△₂[T; A; B; D] : _ →r
-        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2) p)))
+        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2) p)))
       (ordinal_step fin_first) ≈ snd p ∘ fst p.
 Proof. change ((id ∘ snd p) ∘ fst p ≈ snd p ∘ fst p).
   rewrite comp_id_l. reflexivity. Defined.
@@ -386,7 +386,7 @@ Lemma triangle_face_2@{u p +} {X : SetC} {C : Cat}
     (p : TriangleS (VtxCat T) A B D)
   : fmap (lower (d[Nᵥ(T); 1; fin_next (fin_next fin_first)]
       ((△₂[T; A; B; D] : _ →r
-        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2) p)))
+        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2) p)))
       (ordinal_step fin_first) ≈ fst p.
 Proof. change (id ∘ fst p ≈ fst p). apply comp_id_l. Defined.
 
@@ -411,7 +411,7 @@ Definition VtxCat_IsGpd {X : SetC} {C : Cat}
 Definition is_local_horn2_filler@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} {A B D : X} {i : Ordinal 2}
     (h : Horn2S (VtxCat T) A B D i)
-    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2)
+    (x : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2)
   : Type
   := ∃ q : TriangleS (VtxCat T) A B D,
       (△₂[T; A; B; D] q ≈S x) ∧ is_horn2_filler h q.
@@ -425,7 +425,7 @@ Definition local_horn2_resp@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} `{HC : !IsGpd (VtxCat T)}
     {A B D : X} (i : Ordinal 2)
   : Horn2S (VtxCat T) A B D i →r
-      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2
+      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2
   := △₂[T; A; B; D] ∘r (horn2_iso i).2.1.
 
 Notation "'fill₂[' T ';' A ';' B ';' D ';' i ']'" :=
@@ -440,7 +440,7 @@ Definition local_inner_horn2_universal@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} {A B D : X}
     (h : Horn2S (VtxCat T) A B D (fin_next fin_first))
   : is_unique (R := carrier_equiv
-      ((Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2))
+      ((Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2))
       (is_local_horn2_filler h) (△₂[T; A; B; D] h)
   := iso_fiber_image_universal inner_horn2_iso △₂[T; A; B; D] h.
 
@@ -453,7 +453,7 @@ Definition local_horn2_universal@{u p +} {X : SetC} {C : Cat}
     {T : Fct (EqGpd X) C} `{HC : !IsGpd (VtxCat T)}
     {A B D : X} (i : Ordinal 2) (h : Horn2S (VtxCat T) A B D i)
   : is_unique (R := carrier_equiv
-      ((Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2))
+      ((Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2))
       (is_local_horn2_filler h)
       (△₂[T; A; B; D] ((horn2_iso i).2.1 h)).
 Proof.
@@ -477,7 +477,7 @@ Lemma triangle_face_edge_eq@{u p +} {X : SetC} {C : Cat}
     (p q : TriangleS (VtxCat T) A B D) (j : Ordinal 2)
     (H : fmap (lower (d[Nᵥ(T); 1; j]
       ((△₂[T; A; B; D] : _ →r
-        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2) p)))
+        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2) p)))
         (ordinal_step fin_first) ≈
       fmap (lower (d[Nᵥ(T); 1; j] (△₂[T; A; B; D] q)))
         (ordinal_step fin_first))
@@ -503,7 +503,7 @@ Lemma triangle_retained_face_eq@{u p +} {X : SetC} {C : Cat}
       ρ₂[VtxCat T; A; B; D; i] q)
   : d[Nᵥ(T); 1; j]
       ((△₂[T; A; B; D] : _ →r
-        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2) p) ≈S
+        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2) p) ≈S
       d[Nᵥ(T); 1; j] (△₂[T; A; B; D] q).
 Proof.
   destruct p as [f g], q as [f' g'].
@@ -532,11 +532,11 @@ Lemma triangle_horn_restrict_eq@{u p +} {X : SetC} {C : Cat}
     (H : ρ₂[VtxCat T; A; B; D; i] p ≈S
       ρ₂[VtxCat T; A; B; D; i] q)
   : ((△₂[T; A; B; D] : _ →r
-      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2) p)↾Λ[Nᵥ(T); 2; i]
+      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2) p)↾Λ[Nᵥ(T); 2; i]
       ≈N (△₂[T; A; B; D] q)↾Λ[Nᵥ(T); 2; i].
 Proof.
   apply (snd (@generated_sieve_map_eq Δ 2
     (∃ j : Ordinal 2, ¬ j = i) (λ _, 1) (λ j, δ[1; j.1])
-    (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) _ _)).
+    (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) _ _)).
   intros [j Hj]. exact (triangle_retained_face_eq p q i j Hj H).
 Defined.

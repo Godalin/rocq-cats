@@ -70,14 +70,14 @@ Arguments region_precomp {_ _} _ {_ _} _ _ _.
 
 Section Regions.
 Universes u p.
-Context {C : Cat} {Q : Fct (C^op) SetCat@{u p _ _ _ _ _}}.
+Context {C : Cat} {Q : Fct (C^op) SetCat@{u p _ _}}.
 
 (** Realize the region by the existing setoid subset in each degree. *)
 
 (** 在每维使用已有广集子集实现区域。 *)
 
 Program Definition RegionPsh (R : PresheafRegion Q)
-  : Fct (C^op) SetCat@{u p _ _ _ _ _}
+  : Fct (C^op) SetCat@{u p _ _}
   :=
   {|fobj X := SubsetS (Q X) (region_member R)
   ; fmap X Y f :=
@@ -138,14 +138,14 @@ Proof. intros X x. reflexivity. Defined.
 (** 实现后的包含是单态射，无需比较隶属记录。 *)
 
 Definition region_inclusion_mono (R : PresheafRegion Q)
-  : @is_mono (FctCat (C^op) SetCat@{u p _ _ _ _ _}) _ _ (RegionInclusionN R).
+  : @is_mono (FctCat (C^op) SetCat@{u p _ _}) _ _ (RegionInclusionN R).
 Proof. intros P α β E X x. exact (E X x). Defined.
 
 (** A given map whose values belong to the region lifts transparently. *)
 
 (** 给定映射若取值属于区域，则透明地提升到该区域。 *)
 
-Program Definition RegionFactorN {P : Fct (C^op) SetCat@{u p _ _ _ _ _}}
+Program Definition RegionFactorN {P : Fct (C^op) SetCat@{u p _ _}}
     (R : PresheafRegion Q) (α : P ⇒ Q)
     (H : ∀ X x, region_member R (α X x))
   : P ⇒ RegionPsh R
@@ -158,7 +158,7 @@ Next Obligation. intros x. exact (nat_naturality α f x). Qed.
 
 (** 提升的底层映射恰为给定映射。 *)
 
-Definition region_factor_comm {P : Fct (C^op) SetCat@{u p _ _ _ _ _}}
+Definition region_factor_comm {P : Fct (C^op) SetCat@{u p _ _}}
     (R : PresheafRegion Q) (α : P ⇒ Q)
     (H : ∀ X x, region_member R (α X x))
   : (RegionInclusionN R ∘Nv RegionFactorN R α H) ≈N α.

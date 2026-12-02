@@ -68,7 +68,7 @@ Defined.
 
 Definition horn_vertex_overlap {n : nat} {i j k : Ordinal (S n)}
     (Hj : ¬ j = i) (Hk : ¬ k = i)
-    (h : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (S n) i)
+    (h : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) (S n) i)
     (a b : Ordinal n) (E : δ[n; j] a = δ[n; k] b)
   : (lower (face[i; j; Hj] h) a : X) ≈S lower (face[i; k; Hk] h) b.
 Proof.
@@ -88,7 +88,7 @@ Defined.
 
 Lemma horn_radial_overlap_ordered {n : nat} {i j k : Ordinal (S n)}
     (Hj : ¬ j = i) (Hk : ¬ k = i)
-    (h : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (S n) i)
+    (h : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) (S n) i)
     (a b c d : Ordinal n)
     (Ea : δ[n; j] a = δ[n; k] b)
     (Ec : δ[n; j] c = δ[n; k] d) (Hac : fin_rank a ≤ fin_rank c)
@@ -131,7 +131,7 @@ Defined.
 
 Lemma horn_radial_overlap {n : nat} {i j k : Ordinal (S n)}
     (Hj : ¬ j = i) (Hk : ¬ k = i)
-    (h : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (S n) i)
+    (h : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) (S n) i)
     (a b c d : Ordinal n)
     (Ea : δ[n; j] a = δ[n; k] b)
     (Ec : δ[n; j] c = δ[n; k] d)

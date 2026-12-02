@@ -69,7 +69,7 @@ Universes u p.
 Context {M : Monoid}.
 
 Let Z
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Z²(M).
 
 Let Q
@@ -443,7 +443,7 @@ Universes u p.
 Context {M : Group}.
 
 Let Z
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Z²(M).
 
 Let Q
@@ -555,7 +555,7 @@ Universes u p.
 Context {M : Monoid} `{HC : !IsCommMagma M}.
 
 Let Z
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Z²(M).
 
 Let Q

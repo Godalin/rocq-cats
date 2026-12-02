@@ -51,8 +51,8 @@ Local Obligation Tactic := idtac.
 (** 已有重索引方块使提升的前向配对映射自然，原生基底替换保持不变。 *)
 
 Program Definition ContextElementsPairN@{v q +} {Γ : @Ob C} (A : Ty T Γ)
-  : ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF T A) ⇒
-      ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF R A)
+  : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF T A) ⇒
+      ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF R A)
   :=
   {|nt Δ := (@context_elements_pair_resp C T HC Γ A Δ)^↑S|}.
 Next Obligation.
@@ -68,8 +68,8 @@ Local Obligation Tactic := cats_obligation.
 (** 逐点配对互逆律给出自然同构，仅显式包装共享环境大小，原项纤维不必同层。 *)
 
 Definition context_elements_pair_nat_iso@{v q +} {Γ : @Ob C} (A : Ty T Γ)
-  : ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF T A) ≅N
-      ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF R A).
+  : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF T A) ≅N
+      ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF R A).
 Proof.
   exists (ContextElementsPairN A). intros Δ.
   exists ((@context_elements_pair_inv_resp C T HC Γ A Δ)^↑S).
@@ -83,8 +83,8 @@ Defined.
 (** 自然取逆保留已有逆向配对分量。 *)
 
 Definition ContextElementsPairInvN@{v q +} {Γ : @Ob C} (A : Ty T Γ)
-  : ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF R A) ⇒
-      ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF T A)
+  : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF R A) ⇒
+      ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF T A)
   := InvN (ContextElementsPairN A) (context_elements_pair_nat_iso A).2.
 
 (** The comparison preserves the chosen representing arrows, as an
@@ -95,8 +95,8 @@ Definition ContextElementsPairInvN@{v q +} {Γ : @Ob C} (A : Ty T Γ)
 Theorem context_elements_pair_natural_square@{v q +} {Γ : @Ob C}
     (A : Ty T Γ)
   : (@ContextPairLiftN C R HR Γ A ∘Nv ContextElementsPairN A
-      : ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF T A) ⇒
-          ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F Hom(-, Γ ▹[T] A)))
+      : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF T A) ⇒
+          ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F Hom(-, Γ ▹[T] A)))
       ≈N ContextPairLiftN T A.
 Proof.
   intros Δ [[σ t]]. constructor.
@@ -113,8 +113,8 @@ Defined.
 Theorem context_elements_unpair_natural_square@{v q +} {Γ : @Ob C}
     (A : Ty T Γ)
   : (ContextElementsPairN A ∘Nv ContextUnpairLiftN T A
-      : ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F Hom(-, Γ ▹[T] A)) ⇒
-          ((LiftF : Fct SetCat SetCat@{v q _ _ _ _ _}) ∘F ContextPairF R A))
+      : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F Hom(-, Γ ▹[T] A)) ⇒
+          ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF R A))
       ≈N @ContextUnpairLiftN C R HR Γ A.
 Proof.
   pose (i := (ContextPairLiftN T A;

@@ -35,7 +35,7 @@ Section Associator.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
 Context (A : Tensor3LF T ≅N Tensor3RF T).
-Context (F G H : Fct C (SetCat@{u p _ _ _ _ _}))
+Context (F G H : Fct C (SetCat@{u p _ _}))
     `{HFG : !HasDay C T F G} `{HGH : !HasDay C T G H}
     `{HL : !HasDay C T (DayF T F G) H}
     `{HR : !HasDay C T F (DayF T G H)}.
@@ -215,7 +215,7 @@ Section AssociatorInputs.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
 Context (A : Tensor3LF T ≅N Tensor3RF T).
-Context {F G H F' G' H' : Fct C (SetCat@{u p _ _ _ _ _})}
+Context {F G H F' G' H' : Fct C (SetCat@{u p _ _})}
     `{HFG : !HasDay C T F G} `{HGH : !HasDay C T G H}
     `{HL : !HasDay C T (DayF T F G) H}
     `{HR : !HasDay C T F (DayF T G H)}
@@ -303,7 +303,7 @@ End AssociatorInputs.
 Section FunctorCategoryAssociator.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context (HD : ∀ F G : Fct C (SetCat@{u p _ _ _ _ _}), HasDay C T F G).
+Context (HD : ∀ F G : Fct C (SetCat@{u p _ _}), HasDay C T F G).
 Context (A : Tensor3LF T ≅N Tensor3RF T).
 
 (** The family of associators is natural on the triple functor category. *)

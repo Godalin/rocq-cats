@@ -26,9 +26,9 @@ Constraint e < h, h < l, l < u, u < p, p < v, v < q.
 Definition lower_product
     (M : Monoid@{h e _})
     (H : HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) 3 fin_first⁺⁺)
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _}) 3 fin_first⁺⁺)
     (x y : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _})
       (two_cocycle_simplex_unit 0))
   : two_sphere_kan_mul _ (two_cocycle_simplex_unit 0) H x y ≈S
       cocycle_two_sphere_mul x y
@@ -39,9 +39,9 @@ Definition lower_product
 Definition lower_decode
     (M : Monoid@{h e _})
     (H : HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) 3 fin_first⁺⁺)
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _}) 3 fin_first⁺⁺)
     (x y : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _})
       (two_cocycle_simplex_unit 0))
   : cocycle_two_sphere_class_value_resp
       (two_sphere_kan_mul _ (two_cocycle_simplex_unit 0) H x y) ≈S
@@ -54,7 +54,7 @@ Definition lower_decode
 Definition lower_encode
     (M : Monoid@{h e _})
     (H : HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) 3 fin_first⁺⁺)
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _}) 3 fin_first⁺⁺)
     (a b : M)
   : cocycle_two_sphere_class_resp (a ⋅ b) ≈S
       two_sphere_kan_mul _ (two_cocycle_simplex_unit 0) H
@@ -66,12 +66,12 @@ Definition lower_encode
 Definition lower_inverse
     (M : Group@{h e _})
     (K : HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) 3 fin_first⁺⁺⁺)
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _}) 3 fin_first⁺⁺⁺)
     (x : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _})
       (two_cocycle_simplex_unit 0))
   : ((@SphereKanLeftInverse _ (two_cocycle_simplex_unit 0) K x).1 : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _})
       (two_cocycle_simplex_unit 0)) ≈S
       cocycle_two_sphere_inv x
   := cocycle_kan_left_inverse_eq K x.
@@ -81,9 +81,9 @@ Definition lower_inverse
 Definition lower_inverse_value
     (M : Group@{h e _})
     (K : HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) 3 fin_first⁺⁺⁺)
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _}) 3 fin_first⁺⁺⁺)
     (x : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _})
       (two_cocycle_simplex_unit 0))
   : cocycle_two_sphere_class_value_resp
       (@SphereKanLeftInverse _ (two_cocycle_simplex_unit 0) K x).1 ≈S
@@ -96,9 +96,9 @@ Definition lower_commutative_product
     (M : Monoid@{h e _})
     `{HC : !IsCommMagma M}
     (H : HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) 3 fin_first⁺⁺)
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _}) 3 fin_first⁺⁺)
     (x y : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _})
       (two_cocycle_simplex_unit 0))
   : two_sphere_kan_mul _ (two_cocycle_simplex_unit 0) H x y ≈S
       two_sphere_kan_mul _ (two_cocycle_simplex_unit 0) H y x
@@ -110,13 +110,13 @@ Definition lower_commutative_monoid
     (M : Monoid@{h e _})
     `{HC : !IsCommMagma M}
     `{HX2 : !HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) 4 fin_first⁺⁺}
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _}) 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) 4 fin_first⁺⁺⁺}
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _}) 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) 4 fin_first⁺⁺⁺⁺}
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _}) 4 fin_first⁺⁺⁺⁺}
     (H : HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) 3 fin_first⁺⁺)
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _}) 3 fin_first⁺⁺)
   : @IsCommMagma (TwoSphereClassMonoid _ (two_cocycle_simplex_unit 0) H)
       (Monoid_hasMagma (TwoSphereClassMonoid _ (two_cocycle_simplex_unit 0) H))
   := cocycle_kan_IsCommMagma H.
@@ -126,7 +126,7 @@ Definition lower_commutative_monoid
 Definition lower_common_iso
     (M : Monoid@{h e _})
   : LiftS@{_ _ v q} (TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u l _ _})
       (two_cocycle_simplex_unit 0)) ≅[SetCat]
       LiftS@{_ _ v q} M
   := cocycle_two_sphere_class_iso.
@@ -136,9 +136,9 @@ Definition lower_common_iso
 Definition higher_product
     (M : Monoid@{e h _})
     (H : HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 3 fin_first⁺⁺)
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) 3 fin_first⁺⁺)
     (x y : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _})
       (two_cocycle_simplex_unit 0))
   : two_sphere_kan_mul _ (two_cocycle_simplex_unit 0) H x y ≈S
       cocycle_two_sphere_mul x y
@@ -149,9 +149,9 @@ Definition higher_product
 Definition higher_decode
     (M : Monoid@{e h _})
     (H : HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 3 fin_first⁺⁺)
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) 3 fin_first⁺⁺)
     (x y : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _})
       (two_cocycle_simplex_unit 0))
   : cocycle_two_sphere_class_value_resp
       (two_sphere_kan_mul _ (two_cocycle_simplex_unit 0) H x y) ≈S
@@ -164,7 +164,7 @@ Definition higher_decode
 Definition higher_encode
     (M : Monoid@{e h _})
     (H : HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 3 fin_first⁺⁺)
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) 3 fin_first⁺⁺)
     (a b : M)
   : cocycle_two_sphere_class_resp (a ⋅ b) ≈S
       two_sphere_kan_mul _ (two_cocycle_simplex_unit 0) H
@@ -176,12 +176,12 @@ Definition higher_encode
 Definition higher_inverse
     (M : Group@{e h _})
     (K : HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 3 fin_first⁺⁺⁺)
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) 3 fin_first⁺⁺⁺)
     (x : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _})
       (two_cocycle_simplex_unit 0))
   : ((@SphereKanLeftInverse _ (two_cocycle_simplex_unit 0) K x).1 : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _})
       (two_cocycle_simplex_unit 0)) ≈S
       cocycle_two_sphere_inv x
   := cocycle_kan_left_inverse_eq K x.
@@ -191,9 +191,9 @@ Definition higher_inverse
 Definition higher_inverse_value
     (M : Group@{e h _})
     (K : HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 3 fin_first⁺⁺⁺)
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) 3 fin_first⁺⁺⁺)
     (x : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _})
       (two_cocycle_simplex_unit 0))
   : cocycle_two_sphere_class_value_resp
       (@SphereKanLeftInverse _ (two_cocycle_simplex_unit 0) K x).1 ≈S
@@ -206,9 +206,9 @@ Definition higher_commutative_product
     (M : Monoid@{e h _})
     `{HC : !IsCommMagma M}
     (H : HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 3 fin_first⁺⁺)
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) 3 fin_first⁺⁺)
     (x y : TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _})
       (two_cocycle_simplex_unit 0))
   : two_sphere_kan_mul _ (two_cocycle_simplex_unit 0) H x y ≈S
       two_sphere_kan_mul _ (two_cocycle_simplex_unit 0) H y x
@@ -220,13 +220,13 @@ Definition higher_commutative_monoid
     (M : Monoid@{e h _})
     `{HC : !IsCommMagma M}
     `{HX2 : !HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 4 fin_first⁺⁺}
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) 4 fin_first⁺⁺}
     `{HX3 : !HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 4 fin_first⁺⁺⁺}
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) 4 fin_first⁺⁺⁺}
     `{HX4 : !HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 4 fin_first⁺⁺⁺⁺}
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) 4 fin_first⁺⁺⁺⁺}
     (H : HasHornFillers
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 3 fin_first⁺⁺)
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) 3 fin_first⁺⁺)
   : @IsCommMagma (TwoSphereClassMonoid _ (two_cocycle_simplex_unit 0) H)
       (Monoid_hasMagma (TwoSphereClassMonoid _ (two_cocycle_simplex_unit 0) H))
   := cocycle_kan_IsCommMagma H.
@@ -236,7 +236,7 @@ Definition higher_commutative_monoid
 Definition higher_common_iso
     (M : Monoid@{e h _})
   : LiftS@{_ _ q v} (TwoSphereClassS
-      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+      (Z²(M) : Fct (Δ^op) SetCat@{u p _ _})
       (two_cocycle_simplex_unit 0)) ≅[SetCat]
       LiftS@{_ _ q v} M
   := cocycle_two_sphere_class_iso.

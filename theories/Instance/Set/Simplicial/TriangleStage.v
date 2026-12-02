@@ -60,8 +60,8 @@ A_{s+1} \arrow[r,"\cong"] & A_s\cup N_s
 (** 共同环境预层保持两个取值界独立。 *)
 
 Definition TriangleHornAmbient@{u p +}
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
-  := SimplicialParameterF (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2.
+  : Fct (Δ^op) SetCat@{u p _ _}
+  := SimplicialParameterF (Δ[2] : Fct (Δ^op) SetCat@{u p _ _}) 2.
 
 (** The raw stage's existing transport and restriction realize its region. *)
 
@@ -87,7 +87,7 @@ Defined.
 (** 实际载体保留阶段隶属。 *)
 
 Definition TriangleHornStage@{u p +} (r : Ordinal 2) (k : nat)
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := RegionPsh (TriangleHornRegion r k).
 
 (** ** One Supplied Cell
@@ -135,7 +135,7 @@ Defined.
 
 Definition TriangleHornCellN
   : (Δ[S (simplex_triangle_horn_face_dim s)] :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ TriangleHornAmbient
+      Fct (Δ^op) SetCat@{u p _ _}) ⇒ TriangleHornAmbient
   := ⟦({|lower := SimplexTriangleHornSpaceF r s|},
         {|lower := SimplexTriangleHornTimeF r s|})⟧Δ[TriangleHornAmbient;
       S (simplex_triangle_horn_face_dim s)].
@@ -146,7 +146,7 @@ Definition TriangleHornCellN
 
 Definition TriangleHornCellImageN
   : (Δ[S (simplex_triangle_horn_face_dim s)] :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ RegionPsh TriangleHornCellRegion
+      Fct (Δ^op) SetCat@{u p _ _}) ⇒ RegionPsh TriangleHornCellRegion
   := RegionFactorN TriangleHornCellRegion TriangleHornCellN
       (λ n h, (lower h; (reflexivity _, reflexivity _))).
 
@@ -158,7 +158,7 @@ Definition TriangleHornCellImageN
 Program Definition TriangleHornCellInverseN
   : RegionPsh TriangleHornCellRegion ⇒
       (Δ[S (simplex_triangle_horn_face_dim s)] :
-        Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+        Fct (Δ^op) SetCat@{u p _ _})
   :=
   {|nt n := {|func x := {|lower := x.2.1|}|}
   |}.
@@ -191,7 +191,7 @@ Defined.
 (** 旧阶段与本单形像有实际的并。 *)
 
 Definition TriangleHornStepUnion
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := RegionPsh (RegionUnion (TriangleHornRegion r (fin_rank s))
       TriangleHornCellRegion).
 
@@ -284,7 +284,7 @@ Definition TriangleHornStageInclusionN
 
 Definition TriangleHornStageCellN
   : (Δ[S (simplex_triangle_horn_face_dim s)] :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ TriangleHornStage r (S (fin_rank s)).
+      Fct (Δ^op) SetCat@{u p _ _}) ⇒ TriangleHornStage r (S (fin_rank s)).
 Proof.
   refine (RegionFactorN (TriangleHornRegion r (S (fin_rank s)))
     TriangleHornCellN _).
@@ -298,7 +298,7 @@ Defined.
 
 Definition TriangleHornAttachingN
   : (Λ[S (simplex_triangle_horn_face_dim s); simplex_triangle_horn_missing r s] :
-      Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ TriangleHornStage r (fin_rank s)
+      Fct (Δ^op) SetCat@{u p _ _}) ⇒ TriangleHornStage r (fin_rank s)
   := RegionFactorN (TriangleHornRegion r (fin_rank s))
       (TriangleHornCellN ∘Nv ιΛ[S (simplex_triangle_horn_face_dim s);
         simplex_triangle_horn_missing r s])
@@ -322,7 +322,7 @@ End StageCell.
 (** 已有覆盖使每个实际积单形属于第九阶段；包含的逆保留两个坐标。 *)
 
 Definition TriangleHornFinalN@{u p +} (r : Ordinal 2)
-  : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒
+  : (TriangleHornAmbient : Fct (Δ^op) SetCat@{u p _ _}) ⇒
       TriangleHornStage r 9
   := RegionFactorN (TriangleHornRegion r 9) IdN
       (λ n x, triangle_horn_stage_complete r (lower (fst x)) (lower (snd x))).
@@ -334,7 +334,7 @@ Definition TriangleHornFinalN@{u p +} (r : Ordinal 2)
 
 Definition triangle_horn_final_iso@{u p +} (r : Ordinal 2)
   : RegionInclusionN (TriangleHornRegion r 9) ⦂
-      (TriangleHornStage r 9 : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ≅N
+      (TriangleHornStage r 9 : Fct (Δ^op) SetCat@{u p _ _}) ≅N
       TriangleHornAmbient.
 Proof.
   apply is_iso_nat_iso. exists (TriangleHornFinalN r). split.

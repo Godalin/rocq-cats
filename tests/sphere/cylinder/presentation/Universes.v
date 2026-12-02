@@ -21,7 +21,7 @@ Local Opaque TwoSphereCylinderEquivalence TwoSphereClassCylinder
 Section Lower.
 Universes l u p v q.
 Constraint l < u, u < p, p < v, v < q.
-Context (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (α : X ⇒ Y) (b : X 0).
+Context (X Y : Fct (Δ^op) SetCat@{u l _ _}) (α : X ⇒ Y) (b : X 0).
 Context (KR KR' : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
   (simplex_triangle_horn_missing fin_first s)).
@@ -53,22 +53,22 @@ Definition lower_backward
   := two_sphere_class_of_cylinder_resp X b KR KC.
 
 Definition lower_higher_final_iso
-  : LiftS@{_ _ v q} (TwoSphereClassS X b) ≅[SetCat@{v q _ _ _ _ _}]
+  : LiftS@{_ _ v q} (TwoSphereClassS X b) ≅[SetCat@{v q _ _}]
       LiftS@{_ _ v q} (TwoSphereCylinderS X b KR KC)
   := two_sphere_cylinder_class_iso X b KR KC.
 
 Definition lower_lower_final_iso
-  : LiftS@{_ _ q v} (TwoSphereClassS X b) ≅[SetCat@{q v _ _ _ _ _}]
+  : LiftS@{_ _ q v} (TwoSphereClassS X b) ≅[SetCat@{q v _ _}]
       LiftS@{_ _ q v} (TwoSphereCylinderS X b KR KC)
   := two_sphere_cylinder_class_iso X b KR KC.
 
 Definition lower_higher_final_choice
-  : LiftS@{_ _ v q} (TwoSphereCylinderS X b KR KC) ≅[SetCat@{v q _ _ _ _ _}]
+  : LiftS@{_ _ v q} (TwoSphereCylinderS X b KR KC) ≅[SetCat@{v q _ _}]
       LiftS@{_ _ v q} (TwoSphereCylinderS X b KR' KC')
   := two_sphere_cylinder_choice_iso X b KR KC KR' KC'.
 
 Definition lower_lower_final_choice
-  : LiftS@{_ _ q v} (TwoSphereCylinderS X b KR KC) ≅[SetCat@{q v _ _ _ _ _}]
+  : LiftS@{_ _ q v} (TwoSphereCylinderS X b KR KC) ≅[SetCat@{q v _ _}]
       LiftS@{_ _ q v} (TwoSphereCylinderS X b KR' KC')
   := two_sphere_cylinder_choice_iso X b KR KC KR' KC'.
 
@@ -117,7 +117,7 @@ End Lower.
 Section Higher.
 Universes l u p v q.
 Constraint l < u, u < p, p < v, v < q.
-Context (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (α : X ⇒ Y) (b : X 0).
+Context (X Y : Fct (Δ^op) SetCat@{u p _ _}) (α : X ⇒ Y) (b : X 0).
 Context (KR KR' : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
   (simplex_triangle_horn_missing fin_first s)).
@@ -149,22 +149,22 @@ Definition higher_backward
   := two_sphere_class_of_cylinder_resp X b KR KC.
 
 Definition higher_higher_final_iso
-  : LiftS@{_ _ v q} (TwoSphereClassS X b) ≅[SetCat@{v q _ _ _ _ _}]
+  : LiftS@{_ _ v q} (TwoSphereClassS X b) ≅[SetCat@{v q _ _}]
       LiftS@{_ _ v q} (TwoSphereCylinderS X b KR KC)
   := two_sphere_cylinder_class_iso X b KR KC.
 
 Definition higher_lower_final_iso
-  : LiftS@{_ _ q v} (TwoSphereClassS X b) ≅[SetCat@{q v _ _ _ _ _}]
+  : LiftS@{_ _ q v} (TwoSphereClassS X b) ≅[SetCat@{q v _ _}]
       LiftS@{_ _ q v} (TwoSphereCylinderS X b KR KC)
   := two_sphere_cylinder_class_iso X b KR KC.
 
 Definition higher_higher_final_choice
-  : LiftS@{_ _ v q} (TwoSphereCylinderS X b KR KC) ≅[SetCat@{v q _ _ _ _ _}]
+  : LiftS@{_ _ v q} (TwoSphereCylinderS X b KR KC) ≅[SetCat@{v q _ _}]
       LiftS@{_ _ v q} (TwoSphereCylinderS X b KR' KC')
   := two_sphere_cylinder_choice_iso X b KR KC KR' KC'.
 
 Definition higher_lower_final_choice
-  : LiftS@{_ _ q v} (TwoSphereCylinderS X b KR KC) ≅[SetCat@{q v _ _ _ _ _}]
+  : LiftS@{_ _ q v} (TwoSphereCylinderS X b KR KC) ≅[SetCat@{q v _ _}]
       LiftS@{_ _ q v} (TwoSphereCylinderS X b KR' KC')
   := two_sphere_cylinder_choice_iso X b KR KC KR' KC'.
 

@@ -19,7 +19,7 @@ From Cats Require Import
 Section LargeWitnesses.
 Universes q w u.
 Constraint q < w, w < u.
-Context {J : Cat} (F G : Fct J SetCat@{u q _ _ _ _ _}).
+Context {J : Cat} (F G : Fct J SetCat@{u q _ _}).
 Context (W : Type@{w}).
 
 (** No equation between the retained witnesses is required. *)
@@ -35,7 +35,7 @@ Next Obligation. intros x x' hx y y' hy. exact ((λ h, h), (λ h, h)). Defined.
 (** Gluing does not raise the specified equality bound to [w]. *)
 
 Definition large_witness_gluing
-  : Fct J SetCat@{u q _ _ _ _ _}
+  : Fct J SetCat@{u q _ _}
   := RelationGluingF F G LargeRelation.
 
 End LargeWitnesses.
@@ -48,7 +48,7 @@ End LargeWitnesses.
 Section LargeEquality.
 Universes w u q.
 Constraint w < u, u < q.
-Context {J : Cat} (F G : Fct J SetCat@{u q _ _ _ _ _}).
+Context {J : Cat} (F G : Fct J SetCat@{u q _ _}).
 Context (W : Type@{w}).
 
 (** Membership stays at the smaller witness bound. *)
@@ -64,7 +64,7 @@ Next Obligation. intros x x' hx y y' hy. exact ((λ h, h), (λ h, h)). Defined.
 (** Large equality does not enlarge the glued carrier. *)
 
 Definition large_equality_gluing
-  : Fct J SetCat@{u q _ _ _ _ _}
+  : Fct J SetCat@{u q _ _}
   := RelationGluingF F G SmallRelation.
 
 End LargeEquality.

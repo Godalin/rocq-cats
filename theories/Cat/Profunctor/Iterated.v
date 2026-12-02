@@ -26,9 +26,9 @@ Local Open Scope prof_scope.
 (** 带两个通常平衡律的尊重三段操作；定律保留独立于值大小的 Type 值见证。 *)
 
 Minks.Mixin ProfunctorTripleCowedge@{u p +} {C D E B : Cat}
-    (R : Fct ((E^op) ×C B) (SetCat@{u p _ _ _ _ _}))
-    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _}))
-    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _}))
+    (R : Fct ((E^op) ×C B) (SetCat@{u p _ _}))
+    (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _}))
+    (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
     (X : @Ob C) (W : @Ob B) (V : SetC@{u p})
   :=
   { triple_cowedge_leg :> ∀ (Y : @Ob D) (Z : @Ob E),
@@ -69,8 +69,8 @@ Arguments triple_cowedge_gluing_r {_ _ _ _ _ _ _ _ _ _} _ _ _ _ _ _ _ _.
 Section SingleActions.
 Universes u p.
 Context {C D E : Cat}.
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context `{HC : !HasProfComp C D E Q P}.
 
 (** Input preprocessing acts only on the first generating value. *)
@@ -119,9 +119,9 @@ End SingleActions.
 Section LeftInner.
 Universes u p.
 Context {C D E B : Cat}.
-Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _ _ _ _})).
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context {X : @Ob C} {W : @Ob B} {V : SetC@{u p}}.
 Context (κ : ProfunctorTripleCowedge R Q P X W V).
 
@@ -263,9 +263,9 @@ End LeftInner.
 Section LeftDistinction.
 Universes u p.
 Context {C D E B : Cat}.
-Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _ _ _ _})).
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context `{HI : !HasProfComp C D E Q P}.
 Context {X : @Ob C} {W : @Ob B}.
 Context `{HO : !HasCoend SetCat
@@ -306,9 +306,9 @@ End LeftDistinction.
 Section RightInner.
 Universes u p.
 Context {C D E B : Cat}.
-Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _ _ _ _})).
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context {X : @Ob C} {W : @Ob B} {V : SetC@{u p}}.
 Context (κ : ProfunctorTripleCowedge R Q P X W V).
 
@@ -444,9 +444,9 @@ End RightInner.
 Section RightDistinction.
 Universes u p.
 Context {C D E B : Cat}.
-Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _ _ _ _})).
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _ _ _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _ _ _ _})).
+Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _})).
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context `{HI : !HasProfComp D E B R Q}.
 Context {X : @Ob C} {W : @Ob B}.
 Context `{HO : !HasCoend SetCat

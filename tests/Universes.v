@@ -148,37 +148,37 @@ Constraint u < p.
 Constraint p < s.
 
 Definition high_eq_set_coproducts
-  : HasCoproduct (SetCat@{u p _ _ _ _ _})
+  : HasCoproduct (SetCat@{u p _ _})
   := SetCat_HasCoproduct.
 Definition low_eq_set_coproducts
-  : HasCoproduct (SetCat@{p u _ _ _ _ _})
+  : HasCoproduct (SetCat@{p u _ _})
   := SetCat_HasCoproduct.
 
 Definition high_eq_set_finite_products (n : nat)
-  : HasLimitsOfShape (SetCat@{u p _ _ _ _ _}) (DiscreteCat (Fin n))
+  : HasLimitsOfShape (SetCat@{u p _ _}) (DiscreteCat (Fin n))
   := SetCat_FiniteProductLimits n.
 Definition low_eq_set_finite_products (n : nat)
-  : HasLimitsOfShape (SetCat@{p u _ _ _ _ _}) (DiscreteCat (Fin n))
+  : HasLimitsOfShape (SetCat@{p u _ _}) (DiscreteCat (Fin n))
   := SetCat_FiniteProductLimits n.
 Definition high_eq_set_finite_coproducts (n : nat)
-  : HasColimitsOfShape (SetCat@{u p _ _ _ _ _}) (DiscreteCat (Fin n))
+  : HasColimitsOfShape (SetCat@{u p _ _}) (DiscreteCat (Fin n))
   := SetCat_FiniteCoproductColimits n.
 Definition low_eq_set_finite_coproducts (n : nat)
-  : HasColimitsOfShape (SetCat@{p u _ _ _ _ _}) (DiscreteCat (Fin n))
+  : HasColimitsOfShape (SetCat@{p u _ _}) (DiscreteCat (Fin n))
   := SetCat_FiniteCoproductColimits n.
 
 Definition high_eq_set_pushouts
-  : HasPushout (SetCat@{u p _ _ _ _ _})
+  : HasPushout (SetCat@{u p _ _})
   := SetCat_HasPushout.
 Definition low_eq_set_equalizers
-  : HasEqualizer (SetCat@{p u _ _ _ _ _})
+  : HasEqualizer (SetCat@{p u _ _})
   := SetCat_HasEqualizer.
 
 Fail Definition incompatible_set_coequalizers
-  : HasCoequalizer (SetCat@{p u _ _ _ _ _})
+  : HasCoequalizer (SetCat@{p u _ _})
   := SetCat_HasCoequalizer.
 Fail Definition incompatible_set_equalizers
-  : HasEqualizer (SetCat@{u p _ _ _ _ _})
+  : HasEqualizer (SetCat@{u p _ _})
   := SetCat_HasEqualizer.
 
 Context (J : Cat@{u u s _ _}) (G : Graph@{u u s}).
@@ -187,16 +187,16 @@ Context (J : Cat@{u u s _ _}) (G : Graph@{u u s}).
     carrier required by either model. *)
 
 Definition high_eq_set_diagram_colimits
-  : HasColimitsOfShape (SetCat@{u p _ _ _ _ _}) J
+  : HasColimitsOfShape (SetCat@{u p _ _}) J
   := SetCat_HasColimitsOfShape J.
 Definition low_eq_set_diagram_limits
-  : HasLimitsOfShape (SetCat@{p u _ _ _ _ _}) J
+  : HasLimitsOfShape (SetCat@{p u _ _}) J
   := SetCat_HasLimitsOfShape J.
 Definition high_eq_set_graph_colimits
-  : HasColimitsOfShape (SetCat@{u p _ _ _ _ _}) (FreeCat G)
+  : HasColimitsOfShape (SetCat@{u p _ _}) (FreeCat G)
   := SetCat_GraphColimits G.
 Definition low_eq_set_graph_limits
-  : HasLimitsOfShape (SetCat@{p u _ _ _ _ _}) (FreeCat G)
+  : HasLimitsOfShape (SetCat@{p u _ _}) (FreeCat G)
   := SetCat_GraphLimits G.
 
 Context (K : Cat@{s s s _ _}) (HK : HasFiniteHomCover K)
@@ -205,16 +205,16 @@ Context (K : Cat@{s s s _ _}) (HK : HasFiniteHomCover K)
 (** Finite covers and generators bypass the larger raw shape carriers. *)
 
 Definition high_eq_set_finite_colimits
-  : HasColimitsOfShape (SetCat@{u p _ _ _ _ _}) K
+  : HasColimitsOfShape (SetCat@{u p _ _}) K
   := @SetCat_FiniteColimits K HK.
 Definition low_eq_set_finite_limits
-  : HasLimitsOfShape (SetCat@{p u _ _ _ _ _}) K
+  : HasLimitsOfShape (SetCat@{p u _ _}) K
   := @SetCat_FiniteLimits K HK.
 Definition high_eq_set_generated_colimits
-  : HasColimitsOfShape (SetCat@{u p _ _ _ _ _}) K
+  : HasColimitsOfShape (SetCat@{u p _ _}) K
   := @SetCat_GeneratedColimits K HG.
 Definition low_eq_set_generated_limits
-  : HasLimitsOfShape (SetCat@{p u _ _ _ _ _}) K
+  : HasLimitsOfShape (SetCat@{p u _ _}) K
   := @SetCat_GeneratedLimits K HG.
 End ConcreteSetModelLevels.
 
@@ -233,9 +233,9 @@ Definition low_eq_set_id
   : Y →r Y
   := id_resp.
 Definition high_eq_sets
-  := SetCat@{u p _ _ _ _ _}.
+  := SetCat@{u p _ _}.
 Definition low_eq_sets
-  := SetCat@{p u _ _ _ _ _}.
+  := SetCat@{p u _ _}.
 Definition high_eq_finite_positions (n : nat)
   : SetC@{u p}
   := FinS n.
@@ -362,10 +362,10 @@ Definition low_eq_uncurry (X Y Z : @Ob D)
   : HomSet Z (Y ^ X) →r HomSet (Z × X) Y
   := exp_uncurry_resp.
 Definition high_eq_exp_hom (X Y Z : @Ob C)
-  : HomSet (Z × X) Y ≅[SetCat@{h p _ _ _ _ _}] HomSet Z (Y ^ X)
+  : HomSet (Z × X) Y ≅[SetCat@{h p _ _}] HomSet Z (Y ^ X)
   := exp_hom_iso.
 Definition low_eq_exp_hom (X Y Z : @Ob D)
-  : HomSet (Z × X) Y ≅[SetCat@{p h _ _ _ _ _}] HomSet Z (Y ^ X)
+  : HomSet (Z × X) Y ≅[SetCat@{p h _ _}] HomSet Z (Y ^ X)
   := exp_hom_iso.
 Definition high_eq_exp_adj (X : @Ob C)
   : (-× X) ⊣ (-^ X)
@@ -374,10 +374,10 @@ Definition low_eq_exp_adj (X : @Ob D)
   : (-× X) ⊣ (-^ X)
   := ProdExpAdj X.
 Definition high_eq_exp_nat (X : @Ob C)
-  : @NatIso _ SetCat@{h p _ _ _ _ _} (LeftHomF (-× X)) (RightHomF (-^ X))
+  : @NatIso _ SetCat@{h p _ _} (LeftHomF (-× X)) (RightHomF (-^ X))
   := exp_hom_nat_iso X.
 Definition low_eq_exp_nat (X : @Ob D)
-  : @NatIso _ SetCat@{p h _ _ _ _ _} (LeftHomF (-× X)) (RightHomF (-^ X))
+  : @NatIso _ SetCat@{p h _ _} (LeftHomF (-× X)) (RightHomF (-^ X))
   := exp_hom_nat_iso X.
 Definition high_eq_exp_bifunctor
   : Fct ((C^op) ×C C) C
@@ -412,19 +412,19 @@ Definition low_eq_exp_laws (X Y Z : @Ob D)
       (exp_iterated_iso X Z Y,
         (exp_unit_iso Y, exp_terminal_iso X))).
 Definition high_eq_product_hom (X Y Z : @Ob C)
-  : HomSet Z (X × Y) ≅[SetCat@{h p _ _ _ _ _}]
+  : HomSet Z (X × Y) ≅[SetCat@{h p _ _}]
       (HomSet Z X ×S HomSet Z Y)
   := product_hom_iso X Y Z.
 Definition low_eq_product_hom (X Y Z : @Ob D)
-  : HomSet Z (X × Y) ≅[SetCat@{p h _ _ _ _ _}]
+  : HomSet Z (X × Y) ≅[SetCat@{p h _ _}]
       (HomSet Z X ×S HomSet Z Y)
   := product_hom_iso X Y Z.
 Definition high_eq_iterated_hom (X Y Z W : @Ob C)
-  : HomSet W ((Y ^ X) ^ Z) ≅[SetCat@{h p _ _ _ _ _}]
+  : HomSet W ((Y ^ X) ^ Z) ≅[SetCat@{h p _ _}]
       HomSet W (Y ^ (X × Z))
   := exp_iterated_hom_iso X Z Y W.
 Definition low_eq_iterated_hom (X Y Z W : @Ob D)
-  : HomSet W ((Y ^ X) ^ Z) ≅[SetCat@{p h _ _ _ _ _}]
+  : HomSet W ((Y ^ X) ^ Z) ≅[SetCat@{p h _ _}]
       HomSet W (Y ^ (X × Z))
   := exp_iterated_hom_iso X Z Y W.
 
@@ -505,10 +505,10 @@ Definition mixed_adj_comp
   : (F ∘F IdF) ⊣ (IdF ∘F G)
   := CompAdj A (IdAdj C).
 Definition high_eq_adj_hom
-  : @NatIso _ SetCat@{n e _ _ _ _ _} (LeftHomF F) (RightHomF G)
+  : @NatIso _ SetCat@{n e _ _} (LeftHomF F) (RightHomF G)
   := adj_hom_nat_iso A.
 Definition low_eq_adj_hom
-  : @NatIso _ SetCat@{e n _ _ _ _ _} (LeftHomF F) (RightHomF G)
+  : @NatIso _ SetCat@{e n _ _} (LeftHomF F) (RightHomF G)
   := adj_hom_nat_iso A.
 End AdjunctionLevels.
 
@@ -707,12 +707,12 @@ Constraint l < a.
 Constraint a < b.
 
 Definition high_eq_cone_comparison
-  : @NatIso (C^op) SetCat@{a b _ _ _ _ _}
+  : @NatIso (C^op) SetCat@{a b _ _}
       (ConeF K) (ConeF (K ∘F Q))
   := cone_reindex_nat_iso HF HQ K.
 
 Definition low_eq_cone_comparison
-  : @NatIso (D^op) SetCat@{b a _ _ _ _ _}
+  : @NatIso (D^op) SetCat@{b a _ _}
       (ConeF K') (ConeF (K' ∘F Q))
   := cone_reindex_nat_iso HF HQ K'.
 
@@ -1081,8 +1081,8 @@ Constraint Set < h.
 Constraint h < p.
 Constraint p < l.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (F : Fct C SetCat@{h p _ _ _ _ _}).
-Context (P : Fct (D^op) SetCat@{p h _ _ _ _ _}).
+Context (F : Fct C SetCat@{h p _ _}).
+Context (P : Fct (D^op) SetCat@{p h _ _}).
 
 Definition high_eq_universal_elements
   := @represents_iff_universal_element C F.
@@ -1105,7 +1105,7 @@ Universe u p.
 Constraint p < u.
 Context (X Y : SetC@{u p}) (f : X →r Y).
 Definition distinct_setoid_pullbacks
-  : HasPullback (SetCat@{u p _ _ _ _ _})
+  : HasPullback (SetCat@{u p _ _})
   := SetCat_HasPullback.
 Definition distinct_sum_reindex
   := fam_sum_reindex_nat_iso f.
@@ -1128,13 +1128,13 @@ Context (El : FamS@{c q l u p} Code) (El' : FamS@{c q l p u} Code).
 Context (El'' : FamS@{q c l u p} Code').
 
 Definition high_eq_code_model
-  : CwF (SetCat@{u p _ _ _ _ _})
+  : CwF (SetCat@{u p _ _})
   := SetCwF El.
 Definition low_eq_code_model
-  : CwF (SetCat@{p u _ _ _ _ _})
+  : CwF (SetCat@{p u _ _})
   := SetCwF El'.
 Definition reverse_code_model
-  : CwF (SetCat@{u p _ _ _ _ _})
+  : CwF (SetCat@{u p _ _})
   := SetCwF El''.
 End CodeModelLevels.
 
@@ -1246,15 +1246,15 @@ Constraint h < p.
 Constraint p < l.
 Constraint l < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (P : Fct (C^op) SetCat@{Set Set _ _ _ _ _})
-    (Q : Fct (D^op) SetCat@{Set Set _ _ _ _ _}).
+Context (P : Fct (C^op) SetCat@{Set Set _ _})
+    (Q : Fct (D^op) SetCat@{Set Set _ _}).
 Context (HD : HasDisplay C P) (HE : HasDisplay D Q).
 
 Let T
-  : Fct (C^op) FamCat@{_ _ _ _ _ Set Set p p p _ _ _ _ _ _}
+  : Fct (C^op) FamCat@{_ _ _ _ _ Set Set p p p}
   := @DisplayTyTmF C P HD.
 Let U
-  : Fct (D^op) FamCat@{_ _ _ _ _ Set Set p p h _ _ _ _ _ _}
+  : Fct (D^op) FamCat@{_ _ _ _ _ Set Set p p h}
   := @DisplayTyTmF D Q HE.
 
 Definition high_eq_universal_terms (Γ : @Ob C) (A : Ty T Γ)
@@ -1316,8 +1316,8 @@ Constraint l < a.
 Constraint a < b.
 Constraint b < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (P : Fct (C^op) SetCat@{a b _ _ _ _ _})
-    (Q : Fct (D^op) SetCat@{b a _ _ _ _ _}).
+Context (P : Fct (C^op) SetCat@{a b _ _})
+    (Q : Fct (D^op) SetCat@{b a _ _}).
 Definition high_eq_elements
   : Cat@{o b p _ _}
   := ElementsCat P.
@@ -1579,11 +1579,11 @@ Definition low_eq_group_category_structure
   := MonoidCat_IsGpd Y.
 
 Definition high_eq_regular_action
-  : Fct high_eq_group_category SetCat@{u p _ _ _ _ _}
+  : Fct high_eq_group_category SetCat@{u p _ _}
   := RegularActionF X.
 
 Definition low_eq_regular_action
-  : Fct low_eq_group_category SetCat@{p u _ _ _ _ _}
+  : Fct low_eq_group_category SetCat@{p u _ _}
   := RegularActionF Y.
 
 Definition high_eq_endomorphism_group
@@ -1617,19 +1617,19 @@ Constraint e < l.
 Context (X : SetC@{b e}) (Y : SetC@{e b}).
 
 Definition high_eq_family_action_equivalence
-  : FamSCat X ≃C FctCat (EqGpd X) SetCat@{u p _ l _ _ _}
+  : FamSCat X ≃C FctCat (EqGpd X) SetCat@{u p _ l}
   := fam_action_equiv X.
 
 Definition low_eq_family_action_equivalence
-  : FamSCat X ≃C FctCat (EqGpd X) SetCat@{p u _ l _ _ _}
+  : FamSCat X ≃C FctCat (EqGpd X) SetCat@{p u _ l}
   := fam_action_equiv X.
 
 Definition reversed_base_family_action_equivalence
-  : FamSCat Y ≃C FctCat (EqGpd Y) SetCat@{u p _ l _ _ _}
+  : FamSCat Y ≃C FctCat (EqGpd Y) SetCat@{u p _ l}
   := fam_action_equiv Y.
 
 Definition reversed_base_low_eq_family_action_equivalence
-  : FamSCat Y ≃C FctCat (EqGpd Y) SetCat@{p u _ l _ _ _}
+  : FamSCat Y ≃C FctCat (EqGpd Y) SetCat@{p u _ l}
   := fam_action_equiv Y.
 End FamilyActionLevels.
 
@@ -1642,8 +1642,8 @@ Constraint p < u.
 Context (X : SetC@{u p}).
 
 Definition distinct_action_slice_equivalence
-  : FctCat (EqGpd X) SetCat@{u p _ _ _ _ _} ≃C
-      (SetCat@{u p _ _ _ _ _} /C X)
+  : FctCat (EqGpd X) SetCat@{u p _ _} ≃C
+      (SetCat@{u p _ _} /C X)
   := action_slice_equiv X.
 End ActionSliceLevels.
 
@@ -1660,15 +1660,15 @@ Definition small_simplex_category
 Section SimplicialLevels.
 Universes u p.
 Constraint u < p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
-    (Y : Fct (Δ^op) SetCat@{p u _ _ _ _ _}).
+Context (X : Fct (Δ^op) SetCat@{u p _ _})
+    (Y : Fct (Δ^op) SetCat@{p u _ _}).
 
 Definition high_eq_standard_simplex (n : nat)
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Δ[n].
 
 Definition low_eq_standard_simplex (n : nat)
-  : Fct (Δ^op) SetCat@{p u _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{p u _ _}
   := Δ[n].
 
 Definition high_eq_simplex_yoneda (n : nat)
@@ -1683,11 +1683,11 @@ Definition low_eq_simplex_yoneda (n : nat)
     the general category-probe construction. *)
 
 Definition high_eq_standard_nerve (n : nat)
-  : (Δ[n] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ≅N N≅([Ord n])
+  : (Δ[n] : Fct (Δ^op) SetCat@{u p _ _}) ≅N N≅([Ord n])
   := standard_nerve_iso n.
 
 Definition low_eq_standard_nerve (n : nat)
-  : (Δ[n] : Fct (Δ^op) SetCat@{p u _ _ _ _ _}) ≅N N≅([Ord n])
+  : (Δ[n] : Fct (Δ^op) SetCat@{p u _ _}) ≅N N≅([Ord n])
   := standard_nerve_iso n.
 End SimplicialLevels.
 
@@ -1705,11 +1705,11 @@ Constraint u < p.
 Context (C : Cat@{o h e l l}) (D : Cat@{e h o l l}).
 
 Definition low_eq_large_diagram_nerve
-  : Fct (Δ^op) SetCat@{u h _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u h _ _}
   := N≅(C).
 
 Definition high_eq_large_diagram_nerve
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := N≅(D).
 End NerveLevels.
 
@@ -1725,19 +1725,19 @@ Constraint c < e.
 Context (M : Monoid@{u p _}) (N : Monoid@{p u _}).
 
 Definition high_eq_monoid_nerve
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Nₘ(M).
 
 Definition low_eq_monoid_nerve
-  : Fct (Δ^op) SetCat@{p u _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{p u _ _}
   := Nₘ(N).
 
 Definition high_eq_monoid_comparison
-  : (LiftF ∘F Nₘ(M) : Fct (Δ^op) SetCat@{c e _ _ _ _ _}) ⇒ N≅(B(M))
+  : (LiftF ∘F Nₘ(M) : Fct (Δ^op) SetCat@{c e _ _}) ⇒ N≅(B(M))
   := MonoidDiagramN.
 
 Definition low_eq_monoid_comparison
-  : (LiftF ∘F Nₘ(N) : Fct (Δ^op) SetCat@{e c _ _ _ _ _}) ⇒ N≅(B(N))
+  : (LiftF ∘F Nₘ(N) : Fct (Δ^op) SetCat@{e c _ _}) ⇒ N≅(B(N))
   := MonoidDiagramN.
 End MonoidNerveLevels.
 
@@ -1774,29 +1774,29 @@ Definition reverse_vertex_fct_set
 
 Definition low_eq_vertex_fct_map
   : VtxFctS T S →r Nat_SetS
-      (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _ _ _ _}) (Nᵥ(S))
+      (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _}) (Nᵥ(S))
   := vertex_nerve_resp T S.
 
 Definition high_eq_vertex_fct_map
   : VtxFctS T S →r Nat_SetS
-      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (Nᵥ(S))
+      (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) (Nᵥ(S))
   := vertex_nerve_resp T S.
 
 (** Reconstruction returns to the native hom-setoid even when the nerve
     equality universe lies below or above its carrier universe. *)
 
 Definition low_eq_vertex_fct_inverse
-  : Nat_SetS (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _ _ _ _}) (Nᵥ(S)) →r
+  : Nat_SetS (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _}) (Nᵥ(S)) →r
       VtxFctS T S
   := vertex_nerve_inv_resp T S.
 
 Definition high_eq_vertex_fct_inverse
-  : Nat_SetS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (Nᵥ(S)) →r
+  : Nat_SetS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) (Nᵥ(S)) →r
       VtxFctS T S
   := vertex_nerve_inv_resp T S.
 
 Definition reverse_vertex_fct_inverse
-  : Nat_SetS (Nᵥ(S) : Fct (Δ^op) SetCat@{u o _ _ _ _ _}) (Nᵥ(T)) →r
+  : Nat_SetS (Nᵥ(S) : Fct (Δ^op) SetCat@{u o _ _}) (Nᵥ(T)) →r
       VtxFctS S T
   := vertex_nerve_inv_resp S T.
 
@@ -1806,29 +1806,29 @@ Definition reverse_vertex_fct_inverse
 Definition low_eq_vertex_hom_isomorphism
   : LiftS@{_ _ v p} (VtxFctS T S) ≅[SetCat]
       LiftS@{_ _ v p} (Nat_SetS
-        (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _ _ _ _}) (Nᵥ(S)))
+        (Nᵥ(T) : Fct (Δ^op) SetCat@{u o _ _}) (Nᵥ(S)))
   := vertex_nerve_hom_iso T S.
 
 Definition high_eq_vertex_hom_isomorphism
   : LiftS@{_ _ v q} (VtxFctS T S) ≅[SetCat]
       LiftS@{_ _ v q} (Nat_SetS
-        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (Nᵥ(S)))
+        (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) (Nᵥ(S)))
   := vertex_nerve_hom_iso T S.
 
 Definition low_eq_vertex_nerve
-  : Fct (Δ^op) SetCat@{u h _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u h _ _}
   := Nᵥ(T).
 
 Definition high_eq_vertex_nerve
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Nᵥ(S).
 
 Definition low_eq_vertex_diagram_comparison
-  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u h _ _ _ _ _}) ⇒ N≅(C)
+  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u h _ _}) ⇒ N≅(C)
   := VtxDiagramN T.
 
 Definition high_eq_vertex_diagram_comparison
-  : (Nᵥ(S) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ N≅(D)
+  : (Nᵥ(S) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ N≅(D)
   := VtxDiagramN S.
 
 (** Chain data need not carry the larger diagram-law universe. Equality
@@ -1845,12 +1845,12 @@ Definition high_eq_vertex_chains (n : nat)
 (** The spine isomorphism also admits both orderings of value sizes. *)
 
 Definition low_eq_vertex_spine (n : nat)
-  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u h _ _ _ _ _}) n ≅[SetCat]
+  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u h _ _}) n ≅[SetCat]
       LiftS (VtxChainS T n)
   := vertex_spine_iso T n.
 
 Definition high_eq_vertex_spine (n : nat)
-  : (Nᵥ(S) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n ≅[SetCat]
+  : (Nᵥ(S) : Fct (Δ^op) SetCat@{u p _ _}) n ≅[SetCat]
       LiftS (VtxChainS S n)
   := vertex_spine_iso S n.
 
@@ -1858,11 +1858,11 @@ Definition high_eq_vertex_spine (n : nat)
     universe orders, without assuming either category is a groupoid. *)
 
 Definition low_eq_vertex_coskeletal
-  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u h _ _ _ _ _}) ⦂ Cosk[2%nat]
+  : (Nᵥ(T) : Fct (Δ^op) SetCat@{u h _ _}) ⦂ Cosk[2%nat]
   := vertex_IsCoskeletal T.
 
 Definition high_eq_vertex_coskeletal
-  : (Nᵥ(S) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⦂ Cosk[2%nat]
+  : (Nᵥ(S) : Fct (Δ^op) SetCat@{u p _ _}) ⦂ Cosk[2%nat]
   := vertex_IsCoskeletal S.
 
 (** Local horn isomorphisms retain native hom and equality sizes. Their
@@ -1881,12 +1881,12 @@ Definition high_eq_outer_horn (A B E : @Ob D)
 
 Definition low_eq_local_horn (A B E : X)
   : Horn2S (VtxCat T) A B E fin_first →r
-      (Nᵥ(T) : Fct (Δ^op) SetCat@{u h _ _ _ _ _}) 2%nat
+      (Nᵥ(T) : Fct (Δ^op) SetCat@{u h _ _}) 2%nat
   := @local_horn2_resp _ _ T (VtxCat_IsGpd T) A B E fin_first.
 
 Definition high_eq_local_horn (A B E : Y)
   : Horn2S (VtxCat S) A B E (fin_next (fin_next fin_first)) →r
-      (Nᵥ(S) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2%nat
+      (Nᵥ(S) : Fct (Δ^op) SetCat@{u p _ _}) 2%nat
   := @local_horn2_resp _ _ S (VtxCat_IsGpd S)
       A B E (fin_next (fin_next fin_first)).
 
@@ -1894,22 +1894,22 @@ Definition high_eq_local_horn (A B E : Y)
     ordering of carrier and equality sizes. *)
 
 Definition low_eq_actual_horn (i : Ordinal 2%nat)
-  : HasHornFillers (Nᵥ(T) : Fct (Δ^op) SetCat@{u h _ _ _ _ _}) 2%nat i
+  : HasHornFillers (Nᵥ(T) : Fct (Δ^op) SetCat@{u h _ _}) 2%nat i
   := vertex_gpd_horn2_HasFillers T (HC := VtxCat_IsGpd T) i.
 
 Definition high_eq_actual_horn (i : Ordinal 2%nat)
-  : HasHornFillers (Nᵥ(S) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) 2%nat i
+  : HasHornFillers (Nᵥ(S) : Fct (Δ^op) SetCat@{u p _ _}) 2%nat i
   := vertex_gpd_horn2_HasFillers S (HC := VtxCat_IsGpd S) i.
 
 (** The all-dimensional Kan structures retain both strict orderings of
     value carrier and equality universes. *)
 
 Definition low_eq_vertex_kan
-  : HasKanFillers (Nᵥ(T) : Fct (Δ^op) SetCat@{u h _ _ _ _ _})
+  : HasKanFillers (Nᵥ(T) : Fct (Δ^op) SetCat@{u h _ _})
   := vertex_gpd_HasKanFillers T (HC := VtxCat_IsGpd T).
 
 Definition high_eq_vertex_kan
-  : HasKanFillers (Nᵥ(S) : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+  : HasKanFillers (Nᵥ(S) : Fct (Δ^op) SetCat@{u p _ _})
   := vertex_gpd_HasKanFillers S (HC := VtxCat_IsGpd S).
 
 End VertexNerveLevels.
@@ -1923,21 +1923,21 @@ Constraint e < u.
 Constraint u < p.
 
 Definition low_eq_boundary (n : nat)
-  : Fct (Δ^op) SetCat@{u e _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u e _ _}
   := ∂Δ[n].
 
 Definition high_eq_horn (n : nat) (i : Ordinal n)
-  : Fct (Δ^op) SetCat@{u p _ _ _ _ _}
+  : Fct (Δ^op) SetCat@{u p _ _}
   := Λ[n; i].
 
 Definition low_eq_horn_restriction
-    (X : Fct (Δ^op) SetCat@{u e _ _ _ _ _})
+    (X : Fct (Δ^op) SetCat@{u e _ _})
     (n : nat) (i : Ordinal n)
   : X n →r HornS X n i
   := horn_restrict_resp i.
 
 Definition high_eq_horn_matching
-    (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
+    (X : Fct (Δ^op) SetCat@{u p _ _})
     (n : nat) (i : Ordinal n)
   : SetC
   := HornS X n i.
@@ -1952,8 +1952,8 @@ Constraint e < u.
 Constraint u < p.
 Constraint p < v.
 Constraint v < q.
-Context (X : Fct (Δ^op) SetCat@{u e _ _ _ _ _})
-    (Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
+Context (X : Fct (Δ^op) SetCat@{u e _ _})
+    (Y : Fct (Δ^op) SetCat@{u p _ _}).
 
 Definition low_eq_matching (n : nat) (i : Ordinal (S n))
   : LiftS@{_ _ v q} (HornMatchingS X n i) ≅[SetCat]
@@ -2090,7 +2090,7 @@ Context (C : Cat@{o h e _ _}) (D : Cat@{o h p _ _})
 
 Definition mixed_free_representation
   : FreeOb U X ⦂ Rep↑
-      (FreeHomF U X : Fct D SetCat@{v q _ _ _ _ _})
+      (FreeHomF U X : Fct D SetCat@{v q _ _})
   := universal_arrow_representation U (free_universal U X).
 
 (** A second model separates the native hom carriers as well. *)
@@ -2100,7 +2100,7 @@ Context (E : Cat@{o p h _ _}) (V : Fct E C)
 
 Definition mixed_free_carrier_representation
   : FreeOb V X ⦂ Rep↑
-      (FreeHomF V X : Fct E SetCat@{v q _ _ _ _ _})
+      (FreeHomF V X : Fct E SetCat@{v q _ _})
   := universal_arrow_representation V (free_universal V X).
 End FreeRepresentationLevels.
 
@@ -2226,8 +2226,8 @@ Constraint a < b.
 Constraint b < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l})
     (E : Cat@{o a b o o}) (E' : Cat@{o b a o o})
-    (A : Fct (C^op) SetCat@{a b _ _ _ _ _})
-    (A' : Fct (D^op) SetCat@{b a _ _ _ _ _}).
+    (A : Fct (C^op) SetCat@{a b _ _})
+    (A' : Fct (D^op) SetCat@{b a _ _}).
 Context (P T : Fct E C) (S : Fct (ElementsCat A) E)
     (β : (P ∘F S) ≅N ElementsBaseF A)
     (π : T ⇒ P) (Hπ : is_comprehension π)
@@ -2279,8 +2279,8 @@ Constraint c < d.
 Constraint d < l.
 Constraint l < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l})
-    (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d _ _ _ _ _ _})
-    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b _ _ _ _ _ _})
+    (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d})
+    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b})
     (HC : HasContextExtension T) (HU : HasContextExtension U).
 Definition high_eq_pairing_composition
   := @context_pair_comp C T HC.
@@ -2321,8 +2321,8 @@ Constraint c < d.
 Constraint d < l.
 Constraint l < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d _ _ _ _ _ _})
-    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b _ _ _ _ _ _}).
+Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d})
+    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b}).
 Context (HC : HasContextExtension T) (HU : HasContextExtension U).
 Definition high_eq_original_types (Γ : @Ob C)
   : SetC@{a c}
@@ -2388,8 +2388,8 @@ Constraint c < d.
 Constraint d < l.
 Constraint l < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d _ _ _ _ _ _})
-    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b _ _ _ _ _ _}).
+Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d})
+    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b}).
 Context (HC : HasContextExtension T) (HU : HasContextExtension U).
 Definition high_eq_context_inverse_square
   := @context_elements_term_square_inv C T HC.
@@ -2446,12 +2446,12 @@ Definition low_eq_family_map (f : FamF W Z)
       (LiftFamC Z : FamC@{p u l d c})
   := lift_fam_map f.
 Definition high_eq_family_fct
-  : Fct FamCat@{o l l o l u p l a b l l l l l l}
-      FamCat@{o l l o l u p l c d l l l l l l}
+  : Fct FamCat@{o l l o l u p l a b}
+      FamCat@{o l l o l u p l c d}
   := FamLiftF.
 Definition low_eq_family_fct
-  : Fct FamCat@{o l l o l p u l b a l l l l l l}
-      FamCat@{o l l o l p u l d c l l l l l l}
+  : Fct FamCat@{o l l o l p u l b a}
+      FamCat@{o l l o l p u l d c}
   := FamLiftF.
 Definition high_eq_base_comparison
   : (FamBaseF ∘F high_eq_family_fct) ⇒ FamBaseF
@@ -2509,8 +2509,8 @@ Constraint e < f.
 Constraint f < l.
 Constraint l < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (T : Fct (C^op) FamCat@{_ _ _ _ _ e f _ a b _ _ _ _ _ _})
-    (U : Fct (D^op) FamCat@{_ _ _ _ _ f e _ b a _ _ _ _ _ _}).
+Context (T : Fct (C^op) FamCat@{_ _ _ _ _ e f _ a b})
+    (U : Fct (D^op) FamCat@{_ _ _ _ _ f e _ b a}).
 Context (HC : HasContextExtension T) (HU : HasContextExtension U).
 Definition high_type_forward_fiber Γ
   : (LiftFamS (Tm T Γ) : FamS@{e f l c d} (Ty T Γ)) →Fam
@@ -2537,40 +2537,40 @@ Definition low_type_backward_fiber Γ
       (LiftFamS (Tm U Γ) : FamS@{f e l d c} (Ty U Γ))
   := @ContextElementsFiberInvMap D U HU Γ.
 Definition high_type_forward
-  : ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ e f _ c d _ _ _ _ _ _}) ∘F T)
-      ⇒ ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ e f _ c d _ _ _ _ _ _})
+  : ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ e f _ c d}) ∘F T)
+      ⇒ ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ e f _ c d})
         ∘F @DisplayTyTmF C (FamBaseF ∘F T)
           (@ContextElements_HasDisplay C T HC))
   := @ContextElementsTyTmN C T HC.
 Definition low_type_forward
-  : ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ f e _ d c _ _ _ _ _ _}) ∘F U)
-      ⇒ ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ f e _ d c _ _ _ _ _ _})
+  : ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ f e _ d c}) ∘F U)
+      ⇒ ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ f e _ d c})
         ∘F @DisplayTyTmF D (FamBaseF ∘F U)
           (@ContextElements_HasDisplay D U HU))
   := @ContextElementsTyTmN D U HU.
 Definition high_type_iso
-  : ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ e f _ c d _ _ _ _ _ _}) ∘F T)
-      ≅N ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ e f _ c d _ _ _ _ _ _})
+  : ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ e f _ c d}) ∘F T)
+      ≅N ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ e f _ c d})
         ∘F @DisplayTyTmF C (FamBaseF ∘F T)
           (@ContextElements_HasDisplay C T HC))
   := @context_elements_ty_tm_iso C T HC.
 Definition low_type_iso
-  : ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ f e _ d c _ _ _ _ _ _}) ∘F U)
-      ≅N ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ f e _ d c _ _ _ _ _ _})
+  : ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ f e _ d c}) ∘F U)
+      ≅N ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ f e _ d c})
         ∘F @DisplayTyTmF D (FamBaseF ∘F U)
           (@ContextElements_HasDisplay D U HU))
   := @context_elements_ty_tm_iso D U HU.
 Definition high_type_inverse
-  : ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ e f _ c d _ _ _ _ _ _})
+  : ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ e f _ c d})
         ∘F @DisplayTyTmF C (FamBaseF ∘F T)
           (@ContextElements_HasDisplay C T HC))
-      ⇒ ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ e f _ c d _ _ _ _ _ _}) ∘F T)
+      ⇒ ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ e f _ c d}) ∘F T)
   := @ContextElementsTyTmInvN C T HC.
 Definition low_type_inverse
-  : ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ f e _ d c _ _ _ _ _ _})
+  : ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ f e _ d c})
         ∘F @DisplayTyTmF D (FamBaseF ∘F U)
           (@ContextElements_HasDisplay D U HU))
-      ⇒ ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ f e _ d c _ _ _ _ _ _}) ∘F U)
+      ⇒ ((FamLiftF : Fct _ FamCat@{_ _ _ _ _ f e _ d c}) ∘F U)
   := @ContextElementsTyTmInvN D U HU.
 Definition high_type_fiber_iso Γ
   : @is_iso (FamSCat (Ty T Γ)) _ _ (high_type_forward_fiber Γ)
@@ -2597,8 +2597,8 @@ Constraint c < d.
 Constraint d < l.
 Constraint l < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d _ _ _ _ _ _})
-    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b _ _ _ _ _ _}).
+Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d})
+    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b}).
 Context (HC : HasContextExtension T) (HU : HasContextExtension U).
 Definition high_eq_lift_term_section
   := @context_lift_term_section C T HC.
@@ -2627,8 +2627,8 @@ Constraint c < d.
 Constraint d < l.
 Constraint l < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d _ _ _ _ _ _})
-    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b _ _ _ _ _ _}).
+Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d})
+    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b}).
 Context (HC : HasContextExtension T) (HU : HasContextExtension U).
 Definition high_eq_canonical_projection
   := @context_elements_context_proj C T HC.
@@ -2664,8 +2664,8 @@ Constraint a < b.
 Constraint b < l.
 Constraint l < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (P : Fct (C^op) SetCat@{a b _ _ _ _ _})
-    (Q : Fct (D^op) SetCat@{b a _ _ _ _ _}).
+Context (P : Fct (C^op) SetCat@{a b _ _})
+    (Q : Fct (D^op) SetCat@{b a _ _}).
 Context (HP : HasDisplay C P) (HQ : HasDisplay D Q).
 Definition high_eq_display_context_action_terms (Γ : @Ob C) (A : P Γ)
   : SetC@{p p}
@@ -2695,8 +2695,8 @@ Constraint a < b.
 Constraint l < a.
 Constraint b < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (P : Fct (C^op) SetCat@{a b _ _ _ _ _})
-    (Q : Fct (D^op) SetCat@{b a _ _ _ _ _}).
+Context (P : Fct (C^op) SetCat@{a b _ _})
+    (Q : Fct (D^op) SetCat@{b a _ _}).
 Context (HP : HasDisplay C P) (HQ : HasDisplay D Q).
 Definition large_type_high_eq_display_terms (Γ : @Ob C) (A : P Γ)
   : SetC@{p p}
@@ -2728,8 +2728,8 @@ Constraint c < d.
 Constraint d < l.
 Constraint l < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d _ _ _ _ _ _})
-    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b _ _ _ _ _ _}).
+Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d})
+    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b}).
 Context (HC : HasContextExtension T) (HU : HasContextExtension U).
 Definition canonical_action_high_eq_context_conv
   := @context_elements_context_conv C T HC.
@@ -2763,8 +2763,8 @@ Constraint c < d.
 Constraint l < a.
 Constraint d < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d _ _ _ _ _ _})
-    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b _ _ _ _ _ _}).
+Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d})
+    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b}).
 Context (HC : HasContextExtension T) (HU : HasContextExtension U).
 Definition canonical_large_action_high_eq_context_conv
   := @context_elements_context_conv C T HC.
@@ -2798,8 +2798,8 @@ Constraint c < d.
 Constraint d < l.
 Constraint l < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d _ _ _ _ _ _})
-    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b _ _ _ _ _ _}).
+Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d})
+    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b}).
 Context (HC : HasContextExtension T) (HU : HasContextExtension U).
 Definition canonical_factor_high_eq_cone
   := @context_elements_lift_cone C T HC.
@@ -2825,8 +2825,8 @@ Constraint c < d.
 Constraint l < a.
 Constraint d < o.
 Context (C : Cat@{o h p l l}) (D : Cat@{o p h l l}).
-Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d _ _ _ _ _ _})
-    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b _ _ _ _ _ _}).
+Context (T : Fct (C^op) FamCat@{_ _ _ _ _ a c _ b d})
+    (U : Fct (D^op) FamCat@{_ _ _ _ _ c a _ d b}).
 Context (HC : HasContextExtension T) (HU : HasContextExtension U).
 Definition canonical_large_factor_high_eq_cone
   := @context_elements_lift_cone C T HC.

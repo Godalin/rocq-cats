@@ -30,7 +30,7 @@ Definition ConeS {J C : Cat} (D : Fct J C) (X : @Ob C)
     形状取值于同一集合范畴；函子律直接继承。 *)
 
 Definition ConeF@{u p +} {J C : Cat} (D : Fct J C)
-  : Fct (C^op) SetCat@{u p _ _ _ _ _}
+  : Fct (C^op) SetCat@{u p _ _}
   := LiftF ∘F (@ℎ2F (FctCat J C) D ∘F (Δ[J,C])^opF).
 
 Notation "'Cone(-,' D ')'" := (ConeF D) : cat_scope.

@@ -77,7 +77,7 @@ z \arrow[r,dashed,"{[z]=[z']}"'] & z'
 
 Section BinaryClassTransport.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}.
 Context `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}.
 Context `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}.
@@ -157,7 +157,7 @@ End BinaryClassTransport.
 
 Section ClassMagma.
 Universes u p.
-Context (X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (b : X 0).
+Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Context `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}.
 Context `{HX3 : !HasHornFillers X 4 fin_first⁺⁺⁺}.
 Context `{HX4 : !HasHornFillers X 4 fin_first⁺⁺⁺⁺}.
