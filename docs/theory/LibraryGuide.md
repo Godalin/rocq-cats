@@ -76,6 +76,19 @@ and dependent type theory.
   with all simplex operators and identifies the two chosen interval points
   with the existing simplicial endpoints.
 
+  [Sieve filling](../../theories/Instance/Set/Sieve/Filling.v) transports
+  actual extension witnesses and unique fibers along specified natural
+  retractions and pointwise products. Its
+  [simplicial specialization](../../theories/Instance/Set/Simplicial/Filling.v)
+  gives Kan and coskeletal closure, including natural-isomorphism transport.
+  Arbitrary horn choices remain independent; unique boundary filling gives
+  pointwise comparisons between different coskeletal choices. The actual
+  [Boolean cocycle–nerve product](../../theories/Instance/Bool/CocycleNerveProduct.v)
+  retains the cocycle's nonzero sphere class and the nerve's distinct loops.
+  Its cocycle projection has a section, while the reverse composite loses
+  the nontrivial nerve loop, so the filling transport uses only a one-sided
+  retraction.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and

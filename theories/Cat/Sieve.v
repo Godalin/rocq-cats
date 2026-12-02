@@ -12,11 +12,13 @@ From Cats Require Export
     A 上的筛是指向 A 的箭头族，保持指定相等并在预合成下封闭。隶属及分解见证
     均保留在 Type 中，不要求这些见证相等。 *)
 
-(** Membership respects hom equality and restriction. *)
+(** Membership respects hom equality and restriction. This fixed-category,
+    fixed-apex Minks component retains its Type-valued membership data. *)
 
-(** 隶属保持 Hom 相等及限制。 *)
+(** 隶属保持 Hom 相等及限制。这个固定范畴、固定顶点的 Minks 组件保留其
+    Type 值隶属数据。 *)
 
-Class Sieve (C : Cat) (A : @Ob C)
+Minks.Mixin Sieve (C : Cat) (A : @Ob C)
   :=
   { sieve_member {X : @Ob C} : Hom X A → Type
   ; sieve_member_proper {X}
