@@ -211,8 +211,9 @@ The optional [image stability](../../theories/Topos/ImageStability.v) identifies
 the image predicate with existential quantification of truth. Existential BC
 then compares the inverse image of the existing chosen image with the image
 of the pulled-back arrow, retaining the actual two-way factors. The induced
-factor through that inverse-image subobject is epimorphic by the existing
-general image theorem. Image truth characterizes epimorphisms and proves
+factor through that inverse-image subobject satisfies both projection
+boundaries, including the original selected image factor, and is epimorphic
+by the existing general image theorem. Image truth characterizes epimorphisms and proves
 their stability under arbitrary supplied pullbacks. This requires neither
 choice nor a new image-stability axiom. Full doctrine packaging, a packaged
 regularity theory and meaningful models remain separate.
