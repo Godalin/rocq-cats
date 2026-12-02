@@ -206,8 +206,16 @@ uses these composition comparisons to cross two stacked pullback squares.
 The seven-factor forward and reverse paths agree with the direct comparison
 on the outer square supplied by the existing pullback-pasting theorem.
 The general path construction only needs supplied predicate functors and
-natural comparisons, without products or exponentials. Full doctrine
-packaging, a packaged regularity theory and meaningful models remain separate.
+natural comparisons, without products or exponentials.
+The optional [image stability](../../theories/Topos/ImageStability.v) identifies
+the image predicate with existential quantification of truth. Existential BC
+then compares the inverse image of the existing chosen image with the image
+of the pulled-back arrow, retaining the actual two-way factors. The induced
+factor through that inverse-image subobject is epimorphic by the existing
+general image theorem. Image truth characterizes epimorphisms and proves
+their stability under arbitrary supplied pullbacks. This requires neither
+choice nor a new image-stability axiom. Full doctrine packaging, a packaged
+regularity theory and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
 of two images in a double power object. They construct binary injections,
 copairs and their full universal property, then reuse the existing finite
