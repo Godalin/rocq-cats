@@ -2734,6 +2734,53 @@ stored in the supplied strong profunctor.
 The actual Hom carrier and equality levels must fit independently into the
 value bounds; the base object level has no additional bound. No symmetry,
 cartesian operation, tensor preservation of coends, equality of preservation
-witnesses or automatic composition model is required. Associator-strength
-compatibility, complete strong monoidal assembly, the strong-promonad/Arrow
-comparison and conditional free constructions remain subsequent milestones.
+witnesses or automatic composition model is required. The next section
+establishes associator-strength compatibility. Complete strong monoidal
+assembly, the strong-promonad/Arrow comparison and conditional free
+constructions remain subsequent milestones.
+
+### Strength-compatible reassociation
+
+[Strong reassociation](../../theories/Cat/Profunctor/StrongAssociator.v) first
+exposes the strength equations on nested left and right generators. Each needs
+only its inner composition family and the two outer coends at a fixed context
+and boundary. Both equations strengthen the three original values in order
+and extend the two middle indices by the same context.
+
+The fixed reassociation square needs two inner composition families and four
+outer coends: each parenthesization before and after context extension. The
+original double-generator extensionality and reassociation equation prove that
+square on the full source coend. Four composition families then package the
+same square as preservation by the original natural associator. The specified
+inverse preserves strength through the existing general inverse-square theorem.
+
+`StrongProfAssociator` lifts those same forward and inverse mediators to the
+strong category, using exactly the stored strengths of its three arguments
+and the supplied coend choices. It adds no tensor-preserves-coend, symmetry,
+cartesian or coend-existence hypothesis, no global model choice and no bound
+on base objects or Homs relative to abstract values. Value carrier and equality
+bounds remain independent. Complete strong monoidal assembly, Arrow/connection
+comparisons and conditional free constructions remain subsequent milestones.
+
+### Natural and coherent strong comparisons
+
+[Strong coherence](../../theories/Cat/Profunctor/StrongCoherence.v) packages the
+inverse ordered-value reassociation as a natural associator family for the
+existing strong composition bifunctor. Its component inverse remains the
+original forward reassociation. Uniform coend choices are needed only for
+strong profunctor pairs, without choosing composites for all ordinary Prof.
+
+The strong Hom triangle uses exactly the five indicated composition families;
+its Hom carrier and equality bounds remain those of the actual unit model.
+The strong pentagon uses exactly the twelve indicated families and adds no Hom
+unit or base-category size premise. Both full-source equations reuse the
+original coherence laws on underlying transformations. Subset equality retains
+all strength-preservation witnesses and never identifies their records.
+
+The focused clients include noncommuting Boolean Hom maps with two different
+special coend presentations, and a small codiscrete indexing category with
+actual generated coends for every strong pair at a common bound. The latter
+instantiates both coherence paths and the natural family, and checks an actual
+setoid rewrite through the tensor bifunctor. These results form the coherent
+strong comparison layer; complete monoidal assembly, Arrow/connection
+comparisons and conditional free constructions remain subsequent milestones.
