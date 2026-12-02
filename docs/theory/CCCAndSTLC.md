@@ -108,5 +108,48 @@ categories at opposite strict size orders. A Boolean Reader boundary
 reverses environments; a distinct, specified-equal base inverse remains
 observable in the actual exponential mediator. Inverse maps, lifted
 operations and selected universal mediators retain native computation.
-This local image criterion does not yet package a global `IsCCCF` or claim
-model equivalence or the categorical logical-relations fundamental lemma.
+The local image criterion supplies the global preservation construction below;
+it does not claim model equivalence or the categorical logical-relations
+fundamental lemma.
+
+## Cartesian closed gluing model changes
+
+[Candidate comparison](../../theories/Cat/Exponential/Comparison.v) reads an
+exponential candidate as a universal arrow for the product functor on the
+opposite category. Universal-arrow uniqueness then supplies its comparison
+isomorphism, with the two selected transposes as forward and inverse maps.
+Evaluation, identity and composition laws use the specified Hom equality;
+neither vertices nor universal-property witnesses are identified by native
+equality. The [abstract selection regression](../../tests/category/ExponentialPreservation.v)
+checks primitive projection of both selected transposes and of the functor
+comparison's inverse without inspecting their law witnesses.
+
+[Exponential preservation](../../theories/Cat/Functor/ExponentialPreservation.v)
+characterizes invertibility of the canonical functor comparison by the full
+universal property of mapped evaluation, after the selected inverse product
+comparison. Both directions retain their Type-valued data. The criterion
+requires binary products and exponentials, without terminal preservation.
+
+[ChangeCCC](../../theories/Cat/Gluing/ChangeCCC.v) first applies this criterion
+to an explicit source family of Gluing comparison pullbacks. Only those
+pullbacks' images under `K`, the three local cospan inverses and the base
+exponential-comparison inverses are required. Any target exponential choice
+on the existing target Gluing products is allowed; its vertices need not be
+the transported source vertices. The actual image's selected universal
+mediator supplies the inverse canonical comparison.
+
+For `GluingChange_IsCCCF` and `GluingChangeCCCF`, independently choose a target
+pullback family and the two base terminal objects. Reuse the existing local
+terminal criterion: the `H`-image of the source terminal is terminal and the
+boundary there is invertible. The cartesian and exponential components use
+exactly the same product-preservation witness. No terminal object in either
+left category, preservation of all pullbacks, a default model or resizing
+is added.
+
+The [Reader regression](../../tests/gluing/GluingChangeCCC.v) reverses Boolean
+environments and independently tags target pullback vertices. The canonical
+comparison selects the target's tag while its saved inverse recovers source
+data. The complete CCC functor also feeds the existing STLC interpretation
+comparison. [Universe checks](../../tests/gluing/GluingChangeCCCUniverses.v)
+separate all four endpoint categories in both strict orders. Model equivalence
+and the categorical logical-relations fundamental lemma remain later units.
