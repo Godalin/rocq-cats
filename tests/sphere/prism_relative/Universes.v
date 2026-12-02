@@ -84,7 +84,7 @@ Definition lower_map_conversion (a : Ordinal 2 → X 3)
     (E0 : d[X; 2; fin_first⁺⁺⁺] (a fin_first⁺⁺) ≈S x.1)
     (E1 : d[X; 2; fin_first] (a fin_first) ≈S y.1)
     (R : is_two_sphere_prism_relative X b a)
-  : homotopy_map (lower_cylinder a H0 H1 x y E0 E1 R).1 =
+  : HomotopyToHom (lower_cylinder a H0 H1 x y E0 E1 R).1 =
       SimplexTrianglePrismGluingN a H0 H1
   := eq_refl.
 
@@ -92,7 +92,7 @@ Definition lower_map_conversion (a : Ordinal 2 → X 3)
 
 Definition lower_recovery (x y : TwoSphereS X b)
     (H : TwoSphereCylinderHomotopy X b x y)
-  : homotopy_map (SpherePrismReconstruct X b H).1 ≈N homotopy_map H.1
+  : HomotopyToHom (SpherePrismReconstruct X b H).1 ≈N HomotopyToHom H.1
   := two_sphere_prism_reconstruct_map X b H.
 
 End lowerSizes.
@@ -175,7 +175,7 @@ Definition higher_map_conversion (a : Ordinal 2 → X 3)
     (E0 : d[X; 2; fin_first⁺⁺⁺] (a fin_first⁺⁺) ≈S x.1)
     (E1 : d[X; 2; fin_first] (a fin_first) ≈S y.1)
     (R : is_two_sphere_prism_relative X b a)
-  : homotopy_map (higher_cylinder a H0 H1 x y E0 E1 R).1 =
+  : HomotopyToHom (higher_cylinder a H0 H1 x y E0 E1 R).1 =
       SimplexTrianglePrismGluingN a H0 H1
   := eq_refl.
 
@@ -183,7 +183,7 @@ Definition higher_map_conversion (a : Ordinal 2 → X 3)
 
 Definition higher_recovery (x y : TwoSphereS X b)
     (H : TwoSphereCylinderHomotopy X b x y)
-  : homotopy_map (SpherePrismReconstruct X b H).1 ≈N homotopy_map H.1
+  : HomotopyToHom (SpherePrismReconstruct X b H).1 ≈N HomotopyToHom H.1
   := two_sphere_prism_reconstruct_map X b H.
 
 End higherSizes.

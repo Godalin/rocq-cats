@@ -120,26 +120,24 @@ Next Obligation. intros z. exact false. Defined.
 
 Program Definition left_homotopy
   : SimplicialHomotopy ((IdN : W ⇒ W) ∘Nv FlipN) IdN
-  :=
-  {|homotopy_map := MovingN
-  |}.
+  := MakeHomotopy (MovingN)
+    {|homotopy_endpoint b := _|}.
 Next Obligation. intros n z. exact true. Defined.
 
 Program Definition right_homotopy
   : SimplicialHomotopy (FlipN ∘Nv (IdN : W ⇒ W)) IdN
-  :=
-  {|homotopy_map := MovingN
-  |}.
+  := MakeHomotopy (MovingN)
+    {|homotopy_endpoint b := _|}.
 Next Obligation. intros n z. exact false. Defined.
 
 Definition left_trajectory
-  : homotopy_map left_homotopy 1
+  : HomotopyToHom left_homotopy 1
       (simplex_constant W false 1, simplex_generic 1) ≈S
       simplex_constant W false 1
   := false.
 
 Definition right_trajectory
-  : homotopy_map right_homotopy 1
+  : HomotopyToHom right_homotopy 1
       (simplex_constant W (FlipN 0 false) 1, simplex_generic 1) ≈S
       simplex_constant W (FlipN 0 false) 1
   := true.
@@ -264,9 +262,9 @@ Proof. vm_compute. reflexivity. Defined.
 
 Example trajectory_data_compute
   : (left_trajectory, right_trajectory,
-     homotopy_map left_homotopy 1
+     HomotopyToHom left_homotopy 1
        (simplex_constant W false 1, simplex_generic 1),
-     homotopy_map right_homotopy 1
+     HomotopyToHom right_homotopy 1
        (simplex_constant W true 1, simplex_generic 1)) =
     (false, true, true, false).
 Proof. vm_compute. reflexivity. Defined.
@@ -413,17 +411,16 @@ Definition GZ
 Program Definition bool_identity_homotopy
   : SimplicialHomotopy
       ((IdN : BoolCocycleModel ⇒ BoolCocycleModel) ∘Nv IdN) IdN
-  :=
-  {|homotopy_map := homotopy_map
-      (SimplicialConstantHomotopy (IdN : BoolCocycleModel ⇒ BoolCocycleModel))
-  |}.
+  := MakeHomotopy (HomotopyToHom
+      (SimplicialConstantHomotopy (IdN : BoolCocycleModel ⇒ BoolCocycleModel)))
+    {|homotopy_endpoint b := _|}.
 Next Obligation.
   match goal with t : bool |- _ => destruct t end;
     intros n z; reflexivity.
 Defined.
 
 Definition bool_identity_trajectory
-  : homotopy_map bool_identity_homotopy 1
+  : HomotopyToHom bool_identity_homotopy 1
       (simplex_constant BoolCocycleModel (two_cocycle_simplex_unit (M := BoolS_Monoid) 0) 1,
        simplex_generic 1) ≈S
       simplex_constant BoolCocycleModel (two_cocycle_simplex_unit (M := BoolS_Monoid) 0) 1.

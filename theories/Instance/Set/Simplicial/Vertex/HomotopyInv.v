@@ -152,7 +152,7 @@ Context {X Y : SetC} {C D : Cat}
 Definition nerve_homotopy_product_map
   : (Nᵥ(VtxProductObjF T (OrdinalObjF 1)) :
       Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Nᵥ(U)
-  := homotopy_map H ∘Nv VtxNerveCylinderN T.
+  := HomotopyToHom H ∘Nv VtxNerveCylinderN T.
 
 (** Recover the ordinary categorical prism by the existing nerve inverse. *)
 
@@ -170,13 +170,13 @@ Definition NerveHomotopyPrismF
 Lemma nerve_homotopy_prism_β {n : nat}
     (P : Fct [Ord n] (VtxCat T)) (θ : Fct [Ord n] [Ord 1])
   : VtxDiagramEq U (NerveHomotopyPrismF ∘F PairF P θ)
-      (lower (homotopy_map H n (⟨P⟩ᵥ, {|lower := θ|}))).
+      (lower (HomotopyToHom H n (⟨P⟩ᵥ, {|lower := θ|}))).
 Proof.
   pose (Q := VtxIntervalProductF T ∘F PairF P θ).
   transitivity (lower (nerve_homotopy_product_map n ⟨Q⟩ᵥ)).
   - exact (lower (vertex_nerve_β nerve_homotopy_product_map n ⟨Q⟩ᵥ)).
   - apply (λ e, lower e).
-    apply (@func_proper _ _ (homotopy_map H n)).
+    apply (@func_proper _ _ (HomotopyToHom H n)).
     split.
     + refine {|lower := _
               |}.
@@ -202,7 +202,7 @@ Definition nerve_homotopy_boundary {n : nat}
           (simplex_interval_position b)))
       ((if b then G else F) ∘F P).
 Proof.
-  transitivity (lower (homotopy_map H n (⟨P⟩ᵥ,
+  transitivity (lower (HomotopyToHom H n (⟨P⟩ᵥ,
     {|lower := ConstF [Ord n] (C := [Ord 1])
       (simplex_interval_position b)|}))).
   - apply nerve_homotopy_prism_β.

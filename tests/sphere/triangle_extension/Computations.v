@@ -50,9 +50,9 @@ Definition two_ranks (K : SimplicialCylinderF P ⇒ Δ[2])
       (fin_rank (w fin_first), fin_rank (w fin_first⁺)).
 
 Example actual_triangle_composition
-  : (two_ranks (homotopy_map shape_first),
-     two_ranks (homotopy_map shape_second),
-     two_ranks (homotopy_map shape_composite)) = ((0, 1), (1, 2), (0, 2)).
+  : (two_ranks (HomotopyToHom shape_first),
+     two_ranks (HomotopyToHom shape_second),
+     two_ranks (HomotopyToHom shape_composite)) = ((0, 1), (1, 2), (0, 2)).
 Proof. vm_compute. reflexivity. Defined.
 
 (** ** An Actual Relative Extension with Independent Witnesses
@@ -117,12 +117,12 @@ Definition first_cylinder
 
 Definition first_edge
   : simplicial_triangle_edge triangle fin_first⁺⁺ ≈N
-      homotopy_map first_cylinder.1
+      HomotopyToHom first_cylinder.1
   := λ n z, true.
 
 Definition constant_edge
   : simplicial_triangle_edge triangle fin_first⁺ ≈N
-      homotopy_map (SimplicialConstantHomotopy ⟦x.1⟧Δ[W; 2])
+      HomotopyToHom (SimplicialConstantHomotopy ⟦x.1⟧Δ[W; 2])
   := λ n z, false.
 
 Definition reversed
@@ -136,20 +136,20 @@ Definition composite
       first_cylinder reversed first_edge (λ n z, true).
 
 Example reverse_keeps_the_read_edge_definition
-  : homotopy_map reversed.1 = simplicial_triangle_edge triangle fin_first
+  : HomotopyToHom reversed.1 = simplicial_triangle_edge triangle fin_first
   := eq_refl.
 
 Example composite_keeps_the_read_edge_definition
-  : homotopy_map composite.1 = simplicial_triangle_edge triangle fin_first⁺
+  : HomotopyToHom composite.1 = simplicial_triangle_edge triangle fin_first⁺
   := eq_refl.
 
 Definition endpoint_values {a b : TwoSphereS W false}
     (H : TwoSphereCylinderHomotopy W false a b)
   : bool * bool
   := (simplex_element_resp
-       (homotopy_map H.1 ∘Nv SimplicialEndpointN (Δ[2]) false),
+       (HomotopyToHom H.1 ∘Nv SimplicialEndpointN (Δ[2]) false),
       simplex_element_resp
-       (homotopy_map H.1 ∘Nv SimplicialEndpointN (Δ[2]) true)).
+       (HomotopyToHom H.1 ∘Nv SimplicialEndpointN (Δ[2]) true)).
 
 Example actual_reverse_and_composite_endpoints
   : (endpoint_values first_cylinder, endpoint_values reversed,
@@ -161,7 +161,7 @@ Definition other_reversed
       (λ n z, false) (λ n z, true).
 
 Example independent_laws_leave_the_actual_map_unchanged
-  : homotopy_map reversed.1 = homotopy_map other_reversed.1
+  : HomotopyToHom reversed.1 = HomotopyToHom other_reversed.1
   := eq_refl.
 
 Definition boundary_datum

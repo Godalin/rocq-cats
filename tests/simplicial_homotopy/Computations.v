@@ -26,21 +26,21 @@ Definition PointPath
 (** The stored witness retains the whole nonconstant time edge. *)
 
 Example interval_path_computes
-  : fin_rank (lower (homotopy_map PointPath 1
+  : fin_rank (lower (HomotopyToHom PointPath 1
       (tt, simplex_generic 1)) (fin_next fin_first)) = 1.
 Proof. reflexivity. Qed.
 
 (** Its first restriction chooses vertex zero. *)
 
 Example initial_endpoint_computes
-  : fin_rank (lower ((homotopy_map PointPath ∘Nv
+  : fin_rank (lower ((HomotopyToHom PointPath ∘Nv
       SimplicialEndpointN SmallPoint false) 0 tt) fin_first) = 0.
 Proof. reflexivity. Qed.
 
 (** Its second restriction chooses vertex one. *)
 
 Example final_endpoint_computes
-  : fin_rank (lower ((homotopy_map PointPath ∘Nv
+  : fin_rank (lower ((HomotopyToHom PointPath ∘Nv
       SimplicialEndpointN SmallPoint true) 0 tt) fin_first) = 1.
 Proof. reflexivity. Qed.
 
@@ -48,7 +48,7 @@ Proof. reflexivity. Qed.
 
 Example constant_homotopy_computes
   : let H := SimplicialConstantHomotopy (@IdN _ _ SmallInterval) in
-    fin_rank (lower (homotopy_map H 1
+    fin_rank (lower (HomotopyToHom H 1
       (simplex_generic 1, SimplicialIntervalPointN false 1 tt))
       (fin_next fin_first)) = 1.
 Proof. reflexivity. Qed.
@@ -57,7 +57,7 @@ Proof. reflexivity. Qed.
 
 Example precomposition_computes
   : let H := SimplicialPreHomotopy PointPath (@IdN _ _ SmallPoint) in
-    fin_rank (lower (homotopy_map H 1 (tt, simplex_generic 1))
+    fin_rank (lower (HomotopyToHom H 1 (tt, simplex_generic 1))
       (fin_next fin_first)) = 1.
 Proof. reflexivity. Qed.
 
@@ -65,7 +65,7 @@ Proof. reflexivity. Qed.
 
 Example postcomposition_computes
   : let H := SimplicialPostHomotopy (@IdN _ _ SmallInterval) PointPath in
-    fin_rank (lower (homotopy_map H 1 (tt, simplex_generic 1))
+    fin_rank (lower (HomotopyToHom H 1 (tt, simplex_generic 1))
       (fin_next fin_first)) = 1.
 Proof. reflexivity. Qed.
 
@@ -74,7 +74,7 @@ Proof. reflexivity. Qed.
 Example horizontal_composition_computes
   : let K := SimplicialIntervalHomotopy SmallInterval in
     let H := SimplicialConstantHomotopy (@IdN _ _ SmallInterval) in
-    fin_rank (lower (homotopy_map (SimplicialCompHomotopy K H) 1
+    fin_rank (lower (HomotopyToHom (SimplicialCompHomotopy K H) 1
       (SimplicialIntervalPointN false 1 tt, simplex_generic 1))
       (fin_next fin_first)) = 1.
 Proof. reflexivity. Qed.

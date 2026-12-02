@@ -24,10 +24,10 @@ Constraint l < u, u < p, p < v, v < q.
 Context (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}).
 Context (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0).
 Context (T : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X)).
-Context (E : homotopy_map T 1 (simplex_constant X b 1, simplex_generic 1)
+Context (E : HomotopyToHom T 1 (simplex_constant X b 1, simplex_generic 1)
   ≈S simplex_constant X b 1).
 Context (U : SimplicialHomotopy (f ∘Nv g) (IdN : Y ⇒ Y)).
-Context (F : homotopy_map U 1
+Context (F : HomotopyToHom U 1
   (simplex_constant Y (f 0 b) 1, simplex_generic 1)
   ≈S simplex_constant Y (f 0 b) 1).
 Context (KRX : ∀ s, HasHornFillers X
@@ -123,10 +123,10 @@ Constraint l < u, u < p, p < v, v < q.
 Context (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}).
 Context (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0).
 Context (T : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X)).
-Context (E : homotopy_map T 1 (simplex_constant X b 1, simplex_generic 1)
+Context (E : HomotopyToHom T 1 (simplex_constant X b 1, simplex_generic 1)
   ≈S simplex_constant X b 1).
 Context (U : SimplicialHomotopy (f ∘Nv g) (IdN : Y ⇒ Y)).
-Context (F : homotopy_map U 1
+Context (F : HomotopyToHom U 1
   (simplex_constant Y (f 0 b) 1, simplex_generic 1)
   ≈S simplex_constant Y (f 0 b) 1).
 Context (KRX : ∀ s, HasHornFillers X

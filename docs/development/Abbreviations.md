@@ -2025,3 +2025,28 @@ registrations nor the complete package select a global model or identify
 distinct choices of inverse arrows, division solutions or Type-valued law
 witnesses. The existing thin, single-object, opposite, product, functor and
 horn/Kan clients use these same supplied choices.
+
+## Interval homotopy package
+
+In [Cat.Homotopy.Core](../../theories/Cat/Homotopy/Core.v), `IsHomotopy I f g h`
+contains the endpoint laws of the supplied cylinder map `h`. The complete
+`Homotopy I f g` reuses that native map as its parent and stores this one
+component. Its generated constructor infers the fixed interval and boundary
+maps from the expected type, then takes the actual map and its endpoint
+component. `isHomotopy` recovers that selected component; the existing
+`homotopy_endpoint` law belongs only to the component and can read a package
+through its component coercion. No endpoint-law forwarding lemma is added.
+
+| Previous name | Current name | Owner |
+| --- | --- | --- |
+| `Build_Homotopy` | `MakeHomotopy` | [Cat/Homotopy/Core.v](../../theories/Cat/Homotopy/Core.v) |
+| `homotopy_map` | `HomotopyToHom` | [Cat/Homotopy/Core.v](../../theories/Cat/Homotopy/Core.v) |
+
+Use `MakeHomotopy h {|homotopy_endpoint b := ...|}` to package a map.
+The data coercion reads that same `h`, while `HomotopyEq` still compares
+only underlying maps in the specified hom equality. Constant, endpoint
+replacement, pre/postcomposition and same-time horizontal composition use
+the generated constructor. The native `Interval` record, chosen terminal
+and product structures, and all original operations and laws are retained.
+No old constructor or projection alias is kept; no global interval or
+homotopy is selected.

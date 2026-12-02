@@ -76,7 +76,7 @@ Definition terminal_edge
 
 Definition prism_edge
   : ArrowNerve 1
-  := homotopy_map ArrowHomotopy 1 (terminal_edge, simplex_generic 1).
+  := HomotopyToHom ArrowHomotopy 1 (terminal_edge, simplex_generic 1).
 
 Example prism_initial_vertex_computes
   : lower prism_edge fin_first = false.
@@ -97,13 +97,13 @@ Proof. intros [g H]. destruct g. Qed.
 (** Evaluate both endpoint restrictions of the actual stored map. *)
 
 Example initial_restriction_computes
-  : lower (homotopy_map ArrowHomotopy 1
+  : lower (HomotopyToHom ArrowHomotopy 1
       (SimplicialEndpointN TerminalNerve false 1 terminal_edge))
       fin_first = false.
 Proof. reflexivity. Qed.
 
 Example final_restriction_computes
-  : lower (homotopy_map ArrowHomotopy 1
+  : lower (HomotopyToHom ArrowHomotopy 1
       (SimplicialEndpointN TerminalNerve true 1 terminal_edge))
       fin_first = true.
 Proof. reflexivity. Qed.
@@ -155,13 +155,13 @@ Definition boolean_constant_edge
   := ⟨ConstF [Ord 1] (C := VtxCat BooleanObjectsF) tt⟩ᵥ.
 
 Example nonidentity_component_is_retained
-  : fmap (lower (homotopy_map BooleanLoopHomotopy 1
+  : fmap (lower (HomotopyToHom BooleanLoopHomotopy 1
       (boolean_constant_edge, simplex_generic 1)))
       (ordinal_step fin_first) = true.
 Proof. reflexivity. Qed.
 
 Example identity_component_is_constant
-  : fmap (lower (homotopy_map
+  : fmap (lower (HomotopyToHom
       (VtxNerveHomotopy (F := BooleanIdentityF)
         (IdN : BooleanIdentityF ⇒ BooleanIdentityF) :
           SimplicialHomotopy

@@ -43,12 +43,12 @@ Definition lower_fold (H : (x : TwoSphereClassS X b) ≈S y)
 
 Definition lower_boundary (H : (x : TwoSphereClassS X b) ≈S y)
     (n : nat) (a : (∂Δ[2]) n) (t : (Δ[1]) n)
-  : homotopy_map (lower_fold H).1 n (ι∂[2] n a, t) ≈S
+  : HomotopyToHom (lower_fold H).1 n (ι∂[2] n a, t) ≈S
       simplex_constant X b n
   := (lower_fold H).2 n a t.
 
 Definition lower_endpoint (H : (x : TwoSphereClassS X b) ≈S y)
-  : (homotopy_map (lower_fold H).1 ∘Nv
+  : (HomotopyToHom (lower_fold H).1 ∘Nv
       SimplicialEndpointN (Δ[2]) false) ≈N (@simplex_map_resp X 2 x.1)
   := simplicial_homotopy_0 (lower_fold H).1.
 
@@ -103,12 +103,12 @@ Definition higher_fold (H : (x : TwoSphereClassS X b) ≈S y)
 
 Definition higher_boundary (H : (x : TwoSphereClassS X b) ≈S y)
     (n : nat) (a : (∂Δ[2]) n) (t : (Δ[1]) n)
-  : homotopy_map (higher_fold H).1 n (ι∂[2] n a, t) ≈S
+  : HomotopyToHom (higher_fold H).1 n (ι∂[2] n a, t) ≈S
       simplex_constant X b n
   := (higher_fold H).2 n a t.
 
 Definition higher_endpoint (H : (x : TwoSphereClassS X b) ≈S y)
-  : (homotopy_map (higher_fold H).1 ∘Nv
+  : (HomotopyToHom (higher_fold H).1 ∘Nv
       SimplicialEndpointN (Δ[2]) false) ≈N (@simplex_map_resp X 2 x.1)
   := simplicial_homotopy_0 (higher_fold H).1.
 

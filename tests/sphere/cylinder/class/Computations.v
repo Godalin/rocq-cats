@@ -157,9 +157,8 @@ Definition final_sphere
 Program Definition actual_time_homotopy
   : SimplicialHomotopy (⟦initial_sphere.1⟧Δ[WitnessX; 2])
       (⟦final_sphere.1⟧Δ[WitnessX; 2])
-  :=
-  {|homotopy_map := TimeN
-  |}.
+  := MakeHomotopy (TimeN)
+    {|homotopy_endpoint b := _|}.
 Next Obligation. intros n z. exact true. Defined.
 
 Definition changing_cylinder

@@ -70,7 +70,7 @@ Definition other_cylinder
 
 Definition K
   : SimplicialCylinderF (Δ[2]) ⇒ W
-  := homotopy_map cylinder.1.
+  := HomotopyToHom cylinder.1.
 
 Example actual_values_and_endpoints
   : (simplex_prism_eval K fin_first, simplex_prism_eval K fin_first⁺,
@@ -91,12 +91,12 @@ Example six_actual_boundary_values
 Proof. vm_compute. reflexivity. Defined.
 
 Definition independent_law_witnesses
-  : homotopy_map cylinder.1 ≈N homotopy_map other_cylinder.1
+  : HomotopyToHom cylinder.1 ≈N HomotopyToHom other_cylinder.1
   := simplex_triangle_prism_gluing_proper values values
       true false false true (λ i, true).
 
 Definition roundtrip_map
-  : homotopy_map (SpherePrismReconstruct W false cylinder).1 ≈N K
+  : HomotopyToHom (SpherePrismReconstruct W false cylinder).1 ≈N K
   := two_sphere_prism_reconstruct_map W false cylinder.
 
 Fail Definition boundary_is_native_constant
@@ -159,7 +159,7 @@ Definition coefficient_reconstructed
       coefficient_cylinder.
 
 Definition coefficient_map
-  := homotopy_map coefficient_reconstructed.1.
+  := HomotopyToHom coefficient_reconstructed.1.
 
 Definition coefficient_side (j : Ordinal 2) (k : Ordinal 1)
   : bool
@@ -184,7 +184,7 @@ Example coefficient_sides_zero
 Proof. vm_compute. reflexivity. Defined.
 
 Definition coefficient_roundtrip
-  : coefficient_map ≈N homotopy_map coefficient_cylinder.1
+  : coefficient_map ≈N HomotopyToHom coefficient_cylinder.1
   := two_sphere_prism_reconstruct_map BoolCocycleModel
       (two_cocycle_simplex_unit (M := BoolS_Monoid) 0) coefficient_cylinder.
 

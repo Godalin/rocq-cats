@@ -37,7 +37,7 @@ Definition lower_cylinder
   := TwoSphereHomotopyCylinder X b H.
 
 Definition lower_original_tetrahedron
-  : simplex_prism_eval (homotopy_map lower_cylinder.1) fin_first⁺⁺ ≈S H.1
+  : simplex_prism_eval (HomotopyToHom lower_cylinder.1) fin_first⁺⁺ ≈S H.1
   := two_sphere_homotopy_cylinder_prism X b H fin_first⁺⁺.
 
 Definition lower_values_proper (x' y' : TwoSphereS X b)
@@ -48,8 +48,8 @@ Definition lower_values_proper (x' y' : TwoSphereS X b)
 
 Definition lower_map_proper (x' y' : TwoSphereS X b)
     (H' : TwoSphereHomotopy X b x' y') (E : x ≈S x') (W : H.1 ≈S H'.1)
-  : homotopy_map lower_cylinder.1 ≈N
-      homotopy_map (TwoSphereHomotopyCylinder X b H').1
+  : HomotopyToHom lower_cylinder.1 ≈N
+      HomotopyToHom (TwoSphereHomotopyCylinder X b H').1
   := two_sphere_homotopy_cylinder_map_proper X b H H' E W.
 
 End lowerSizes.
@@ -85,7 +85,7 @@ Definition higher_cylinder
   := TwoSphereHomotopyCylinder X b H.
 
 Definition higher_original_tetrahedron
-  : simplex_prism_eval (homotopy_map higher_cylinder.1) fin_first⁺⁺ ≈S H.1
+  : simplex_prism_eval (HomotopyToHom higher_cylinder.1) fin_first⁺⁺ ≈S H.1
   := two_sphere_homotopy_cylinder_prism X b H fin_first⁺⁺.
 
 Definition higher_values_proper (x' y' : TwoSphereS X b)
@@ -96,8 +96,8 @@ Definition higher_values_proper (x' y' : TwoSphereS X b)
 
 Definition higher_map_proper (x' y' : TwoSphereS X b)
     (H' : TwoSphereHomotopy X b x' y') (E : x ≈S x') (W : H.1 ≈S H'.1)
-  : homotopy_map higher_cylinder.1 ≈N
-      homotopy_map (TwoSphereHomotopyCylinder X b H').1
+  : HomotopyToHom higher_cylinder.1 ≈N
+      HomotopyToHom (TwoSphereHomotopyCylinder X b H').1
   := two_sphere_homotopy_cylinder_map_proper X b H H' E W.
 
 End higherSizes.

@@ -75,7 +75,7 @@ Section BasedSphereHomotopy.
 Universes u p.
 Context {X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}} {f g : X ⇒ Y}.
 Context (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0).
-Context (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+Context (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
     ≈S simplex_constant Y c 1).
 
 (** All time shapes are restrictions of the supplied trajectory edge. *)
@@ -84,20 +84,20 @@ Context (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
 
 Lemma sphere_homotopy_trace (n : nat)
     (t : (Δ[1] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
-  : homotopy_map H n (simplex_constant X b n, t) ≈S
+  : HomotopyToHom H n (simplex_constant X b n, t) ≈S
       simplex_constant Y c n.
 Proof.
   pose (τ := lower t).
   pose (z := (simplex_constant X b 1, simplex_generic 1)
     : SimplicialCylinderF X 1).
-  transitivity (homotopy_map H n ((SimplicialCylinderF X)[τ]Δ z)).
+  transitivity (HomotopyToHom H n ((SimplicialCylinderF X)[τ]Δ z)).
   - apply func_proper. split.
     + symmetry. exact (simplex_constant_restrict X b τ).
     + refine {|lower := _
               |}. symmetry.
       change (@HomEq Δ n 1%nat ((@Cat.Core.id Δ 1%nat) ∘ τ) τ). apply comp_id_l.
-  - transitivity (Y[τ]Δ (homotopy_map H 1 z)).
-    + exact (simplex_restrict_natural (homotopy_map H) τ z).
+  - transitivity (Y[τ]Δ (HomotopyToHom H 1 z)).
+    + exact (simplex_restrict_natural (HomotopyToHom H) τ z).
     + transitivity (Y[τ]Δ (simplex_constant Y c 1)).
       * apply func_proper. exact E.
       * apply simplex_constant_restrict.
@@ -111,9 +111,9 @@ Defined.
 Lemma sphere_homotopy_base (t : bool)
   : (if t then g else f) 0 b ≈S c.
 Proof.
-  transitivity (homotopy_map H 0 (b, SimplicialIntervalPointN t 0 tt)).
+  transitivity (HomotopyToHom H 0 (b, SimplicialIntervalPointN t 0 tt)).
   - symmetry. exact (homotopy_endpoint H t 0 b).
-  - transitivity (homotopy_map H 0
+  - transitivity (HomotopyToHom H 0
       (simplex_constant X b 0, SimplicialIntervalPointN t 0 tt)).
     + apply func_proper. split.
       * symmetry. exact (simplex_constant_zero X b).
@@ -142,9 +142,9 @@ Proof.
   exists (HomotopyChangeEndpoints
     (SimplicialPreHomotopy H ⟦x.1⟧Δ[X; 2]) Ef Eg).
   intros n a t.
-  change (homotopy_map H n (X[(lower a).1]Δ x.1, t) ≈S
+  change (HomotopyToHom H n (X[(lower a).1]Δ x.1, t) ≈S
     simplex_constant Y c n).
-  transitivity (homotopy_map H n (simplex_constant X b n, t)).
+  transitivity (HomotopyToHom H n (simplex_constant X b n, t)).
   - apply func_proper. split.
     + apply two_sphere_boundary_constant.
     + reflexivity.

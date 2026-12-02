@@ -30,10 +30,10 @@ Definition lower_constant_zero
 Definition lower_trace
     (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
     (n : nat) (t : (Δ[1] : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) n)
-  : homotopy_map H n (simplex_constant X b n, t) ≈S
+  : HomotopyToHom H n (simplex_constant X b n, t) ≈S
       simplex_constant Y c n
   := sphere_homotopy_trace H b c E n t.
 
@@ -42,7 +42,7 @@ Definition lower_trace
 Definition lower_base
     (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
     (t : bool)
   : (if t then g else f) 0 b ≈S c
@@ -53,7 +53,7 @@ Definition lower_base
 Definition lower_cylinder
     (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
     (x : TwoSphereS X b)
   : TwoSphereCylinderHomotopy Y c
@@ -68,7 +68,7 @@ Definition lower_cylinder
 Definition lower_class_maps
     (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
     `{HY1 : !HasHornFillers Y 4 fin_first⁺}
     `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}
@@ -90,10 +90,10 @@ Definition higher_constant_zero
 Definition higher_trace
     (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
     (n : nat) (t : (Δ[1] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
-  : homotopy_map H n (simplex_constant X b n, t) ≈S
+  : HomotopyToHom H n (simplex_constant X b n, t) ≈S
       simplex_constant Y c n
   := sphere_homotopy_trace H b c E n t.
 
@@ -102,7 +102,7 @@ Definition higher_trace
 Definition higher_base
     (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
     (t : bool)
   : (if t then g else f) 0 b ≈S c
@@ -113,7 +113,7 @@ Definition higher_base
 Definition higher_cylinder
     (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
     (x : TwoSphereS X b)
   : TwoSphereCylinderHomotopy Y c
@@ -128,7 +128,7 @@ Definition higher_cylinder
 Definition higher_class_maps
     (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) (f g : X ⇒ Y)
     (H : SimplicialHomotopy f g) (b : X 0) (c : Y 0)
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
     `{HY1 : !HasHornFillers Y 4 fin_first⁺}
     `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}

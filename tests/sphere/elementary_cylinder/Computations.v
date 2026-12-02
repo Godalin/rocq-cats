@@ -48,7 +48,7 @@ Definition cylinder
   := TwoSphereHomotopyCylinder W false elementary.
 
 Definition K
-  := homotopy_map cylinder.1.
+  := HomotopyToHom cylinder.1.
 
 Example actual_pieces_and_reversed_endpoints
   : (simplex_prism_eval K fin_first, simplex_prism_eval K fin_first⁺,
@@ -78,7 +78,7 @@ Definition independent_laws
   := (true; (true, (false, (true, false)))).
 
 Definition independent_laws_same_map
-  : K ≈N homotopy_map (TwoSphereHomotopyCylinder W false independent_laws).1
+  : K ≈N HomotopyToHom (TwoSphereHomotopyCylinder W false independent_laws).1
   := two_sphere_homotopy_cylinder_map_proper W false
       elementary independent_laws true false.
 
@@ -87,14 +87,14 @@ Definition different_representatives
   := (false; (true, (false, (true, false)))).
 
 Definition different_representatives_equal_map
-  : K ≈N homotopy_map
+  : K ≈N HomotopyToHom
       (TwoSphereHomotopyCylinder W false different_representatives).1
   := two_sphere_homotopy_cylinder_map_proper W false
       elementary different_representatives false true.
 
 Example native_distinct_tetrahedra_are_retained
   : (simplex_prism_eval K fin_first⁺⁺,
-     simplex_prism_eval (homotopy_map
+     simplex_prism_eval (HomotopyToHom
        (TwoSphereHomotopyCylinder W false different_representatives).1)
        fin_first⁺⁺) = (true, false).
 Proof. vm_compute. reflexivity. Defined.
@@ -158,7 +158,7 @@ Definition coefficient_cylinder
       coefficient_elementary.
 
 Definition coefficient_map
-  := homotopy_map coefficient_cylinder.1.
+  := HomotopyToHom coefficient_cylinder.1.
 
 Definition coefficient_faces (i : Ordinal 2)
   : bool * bool * bool * bool

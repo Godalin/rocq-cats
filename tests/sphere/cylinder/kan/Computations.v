@@ -49,9 +49,8 @@ Next Obligation. intros a. exact false. Defined.
 Program Definition actual_homotopy (a b : TwoSphereS W false) (q : nat)
   : SimplicialHomotopy (@simplex_map_resp W 2 a.1)
       (@simplex_map_resp W 2 b.1)
-  :=
-  {|homotopy_map := actual_map q
-  |}.
+  := MakeHomotopy (actual_map q)
+    {|homotopy_endpoint b := _|}.
 Next Obligation. intros n z. exact true. Defined.
 
 Definition H
@@ -90,10 +89,10 @@ Definition parameter_time
   := {|lower := σ[1; fin_first]|}.
 
 Example actual_missing_edges_compute
-  : (homotopy_map (reversed false).1 2 (simplex_generic 2, parameter_time),
-     homotopy_map (reversed true).1 2 (simplex_generic 2, parameter_time),
-     homotopy_map (composite false).1 2 (simplex_generic 2, parameter_time),
-     homotopy_map (composite true).1 2 (simplex_generic 2, parameter_time))
+  : (HomotopyToHom (reversed false).1 2 (simplex_generic 2, parameter_time),
+     HomotopyToHom (reversed true).1 2 (simplex_generic 2, parameter_time),
+     HomotopyToHom (composite false).1 2 (simplex_generic 2, parameter_time),
+     HomotopyToHom (composite true).1 2 (simplex_generic 2, parameter_time))
       = (false, true, false, true).
 Proof. vm_compute. reflexivity. Defined.
 
@@ -118,39 +117,39 @@ Definition varying_time
   := {|lower := SimplexPrismTimeF (fin_first⁺ : Ordinal 4)|}.
 
 Definition actual_full_reverse_boundary (v : bool)
-  : homotopy_map (reversed v).1 5 (ι∂[2] 5 boundary_space, varying_time) ≈S
+  : HomotopyToHom (reversed v).1 5 (ι∂[2] 5 boundary_space, varying_time) ≈S
       simplex_constant W false 5
   := (reversed v).2 5 boundary_space varying_time.
 
 Definition actual_full_composite_boundary (v : bool)
-  : homotopy_map (composite v).1 5 (ι∂[2] 5 boundary_space, varying_time) ≈S
+  : HomotopyToHom (composite v).1 5 (ι∂[2] 5 boundary_space, varying_time) ≈S
       simplex_constant W false 5
   := (composite v).2 5 boundary_space varying_time.
 
 Example fifth_degree_output_values_compute
-  : (homotopy_map (reversed false).1 5
+  : (HomotopyToHom (reversed false).1 5
        (ι∂[2] 5 boundary_space, varying_time),
-     homotopy_map (reversed true).1 5
+     HomotopyToHom (reversed true).1 5
        (ι∂[2] 5 boundary_space, varying_time)) = (false, true).
 Proof. vm_compute. reflexivity. Defined.
 
 Definition full_retained_recovery (v : bool)
   : simplicial_triangle_edge (reverse_triangle v).1 fin_first⁺⁺ ≈N
-      homotopy_map H.1
+      HomotopyToHom H.1
   := snd (reverse_triangle v).2 fin_first⁺⁺ (ltac:(discriminate)).
 
 Example the_same_selected_triangle_supplies_the_output (v : bool)
-  : homotopy_map (reversed v).1 =
+  : HomotopyToHom (reversed v).1 =
       simplicial_triangle_edge (reverse_triangle v).1 fin_first
   := eq_refl.
 
 Fail Definition choice_outputs_are_native_equal
-  : homotopy_map (reversed false).1 2 (simplex_generic 2, parameter_time) =
-      homotopy_map (reversed true).1 2 (simplex_generic 2, parameter_time)
+  : HomotopyToHom (reversed false).1 2 (simplex_generic 2, parameter_time) =
+      HomotopyToHom (reversed true).1 2 (simplex_generic 2, parameter_time)
   := ltac:(vm_compute; reflexivity).
 
 Fail Definition boundary_recovery_is_native
-  : homotopy_map (reversed true).1 5
+  : HomotopyToHom (reversed true).1 5
       (ι∂[2] 5 boundary_space, varying_time) = simplex_constant W false 5
   := ltac:(vm_compute; reflexivity).
 
@@ -213,11 +212,11 @@ Proof.
 Defined.
 
 Definition actual_nonzero_reverse_endpoint
-  := nonzero_endpoint_from (homotopy_map actual_nonzero_reverse.1)
+  := nonzero_endpoint_from (HomotopyToHom actual_nonzero_reverse.1)
       (simplicial_homotopy_0 actual_nonzero_reverse.1).
 
 Definition actual_nonzero_composite_endpoint
-  := nonzero_endpoint_from (homotopy_map actual_nonzero_composite.1)
+  := nonzero_endpoint_from (HomotopyToHom actual_nonzero_composite.1)
       (simplicial_homotopy_0 actual_nonzero_composite.1).
 
 Definition actual_nonzero_reverse_boundary

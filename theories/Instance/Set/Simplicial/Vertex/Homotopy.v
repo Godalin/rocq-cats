@@ -111,9 +111,8 @@ Program Definition VtxNerveHomotopy (α : F ⇒ G)
       (VtxNerveN F :
         (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ Nᵥ(U))
       (VtxNerveN G)
-  :=
-  {|homotopy_map := VtxNerveHomotopyN α
-  |}.
+  := MakeHomotopy (VtxNerveHomotopyN α)
+    {|homotopy_endpoint b := _|}.
 Next Obligation.
   destruct b; intros n [P]; refine {|lower := _
                                    |}.

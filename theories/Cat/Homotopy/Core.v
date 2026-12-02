@@ -18,6 +18,17 @@ From Cats Require Import
     同伦保留实际的积柱映射及其两个端点方程，不假设反向、拼接或等价关系定律。
     同伦见证之间的相等比较底层映射，不比较端点证明字段。 *)
 
+(** ** Choosing an Interval
+
+    Fix a category and its selected terminal object. An interval is native
+    dependent data: one object and two arrows from that same terminal
+    object. No additional laws or globally selected interval are needed. *)
+
+(** ** 选取区间
+
+    固定范畴及其选定终对象。区间是原生依赖数据：一个对象及从同一终对象
+    出发的两条箭头，不要求额外定律或全局选定的区间。 *)
+
 Section Interval.
 Context (C : Cat) `{TC : !HasTerminal C}.
 
@@ -91,28 +102,42 @@ Lemma cylinder_endpoint_projection (b : bool) (X : @Ob C)
   : π1 ∘ CylinderEndpointN b X ≈ id.
 Proof. apply product_β1. Defined.
 
-(** A witness has one underlying map and endpoint equations in the
-    specified hom equality. No equality of objects or functions is required. *)
+(** The endpoint laws concern a supplied cylinder map. They use the
+    specified hom equality and retain its Type-valued witnesses, without
+    storing another map or requiring equality of objects or functions. *)
 
-(** 见证具有唯一底层映射，端点方程使用指定 Hom 相等，不要求对象或函数相等。 *)
+(** 端点律针对给定柱映射，使用指定 Hom 相等并保留其 Type 值见证，不另存
+    映射，也不要求对象或函数相等。 *)
 
-Record Homotopy {X Y : @Ob C} (f g : Hom X Y)
+Minks.Mixin IsHomotopy {X Y : @Ob C} (f g : Hom X Y)
+    (h : Hom (CylinderF X) Y)
   :=
-  (** The unique coercion exposes the actual cylinder map. *)
-
-  (** 唯一强制转换暴露实际柱映射。 *)
-
-  { homotopy_map :> Hom (CylinderF X) Y
   (** Restricting at each endpoint recovers its specified boundary map. *)
 
   (** 沿每个端点限制，恢复相应的指定边界映射。 *)
 
-  ; homotopy_endpoint (b : bool)
-      : homotopy_map ∘ CylinderEndpointN b X ≈ if b then g else f
+  { homotopy_endpoint (b : bool)
+      : h ∘ CylinderEndpointN b X ≈ if b then g else f
   }.
 
-Arguments homotopy_map {X Y f g} _.
-Arguments homotopy_endpoint {X Y f g} _ _.
+Arguments homotopy_endpoint {X Y f g h} _ _.
+
+(** A complete homotopy stores one native cylinder map and the endpoint
+    component on exactly that map. Its primary view is [HomotopyToHom];
+    [isHomotopy] recovers the supplied endpoint witnesses. *)
+
+(** 完整同伦保存一个原生柱映射及恰好该映射上的端点组件。其主要视图为
+    [HomotopyToHom]；[isHomotopy] 恢复给定的端点见证。 *)
+
+Minks.Struct Homotopy {X Y : @Ob C} (f g : Hom X Y)
+  extends @Hom C (CylinderF X) Y
+  with  isHomotopy as isHomotopy : IsHomotopy [X, Y, f, g, carrier].
+
+Arguments MakeHomotopy {X Y f g} _ _.
+Arguments HomotopyToHom {X Y f g} _.
+Arguments isHomotopy {X Y f g} _.
+
+Coercion isHomotopy : Homotopy >-> IsHomotopy.
 
 (** Homotopy witnesses compare by their maps alone. *)
 
@@ -121,7 +146,7 @@ Arguments homotopy_endpoint {X Y f g} _ _.
 Definition HomotopyEq {X Y : @Ob C} {f g : Hom X Y}
     (H K : Homotopy f g)
   : Type
-  := homotopy_map H ≈ homotopy_map K.
+  := HomotopyToHom H ≈ HomotopyToHom K.
 
 (** Map equality is an equivalence on fixed-boundary homotopy witnesses. *)
 
@@ -133,7 +158,7 @@ Proof.
   unfold HomotopyEq. split.
   - intros H. reflexivity.
   - intros H K e. symmetry. exact e.
-  - intros H K L e d. transitivity (homotopy_map K); assumption.
+  - intros H K L e d. transitivity (HomotopyToHom K); assumption.
 Defined.
 
 (** Projection gives a constant homotopy of every map. *)
@@ -142,9 +167,8 @@ Defined.
 
 Program Definition ConstantHomotopy {X Y : @Ob C} (f : Hom X Y)
   : Homotopy f f
-  :=
-  {|homotopy_map := f ∘ π1
-  |}.
+  := MakeHomotopy (f ∘ π1)
+    {|homotopy_endpoint b := _|}.
 Next Obligation.
   rewrite comp_assoc, product_β1, comp_id_r.
   destruct b; reflexivity.
@@ -157,7 +181,7 @@ Defined.
 
 Lemma constant_homotopy_map_proper {X Y : @Ob C}
     {f g : Hom X Y} (e : f ≈ g)
-  : homotopy_map (ConstantHomotopy f) ≈ homotopy_map (ConstantHomotopy g).
+  : HomotopyToHom (ConstantHomotopy f) ≈ HomotopyToHom (ConstantHomotopy g).
 Proof. apply comp_proper; [exact e | reflexivity]. Defined.
 
 (** The interval coordinate is a homotopy between the two constant points. *)
@@ -167,9 +191,8 @@ Proof. apply comp_proper; [exact e | reflexivity]. Defined.
 Program Definition IntervalHomotopy (X : @Ob C)
   : Homotopy (interval_point I false ∘ (@term C TC X))
       (interval_point I true ∘ (@term C TC X))
-  :=
-  {|homotopy_map := π2
-  |}.
+  := MakeHomotopy π2
+    {|homotopy_endpoint b := _|}.
 Next Obligation. rewrite product_β2. destruct b; reflexivity. Defined.
 
 (** Replace the boundary maps by equal ones, keeping the witness map. *)
@@ -180,12 +203,11 @@ Program Definition HomotopyChangeEndpoints {X Y : @Ob C}
     {f g f' g' : Hom X Y} (H : Homotopy f g)
     (Hf : f ≈ f') (Hg : g ≈ g')
   : Homotopy f' g'
-  :=
-  {|homotopy_map := homotopy_map H
-  |}.
+  := MakeHomotopy (HomotopyToHom H)
+    {|homotopy_endpoint b := _|}.
 Next Obligation.
-  change (homotopy_map H ∘ CylinderEndpointN b X ≈ if b then g' else f').
-  rewrite homotopy_endpoint. destruct b; assumption.
+  change (HomotopyToHom H ∘ CylinderEndpointN b X ≈ if b then g' else f').
+  rewrite (homotopy_endpoint H). destruct b; assumption.
 Defined.
 
 (** Endpoint replacement respects the fixed-boundary witness comparison. *)
@@ -205,14 +227,13 @@ Proof. intros H K e. exact e. Defined.
 Program Definition PreHomotopy {W X Y : @Ob C} {f g : Hom X Y}
     (H : Homotopy f g) (a : Hom W X)
   : Homotopy (f ∘ a) (g ∘ a)
-  :=
-  {|homotopy_map := homotopy_map H ∘ fmap CylinderF a
-  |}.
+  := MakeHomotopy (HomotopyToHom H ∘ fmap CylinderF a)
+    {|homotopy_endpoint b := _|}.
 Next Obligation.
-  change ((homotopy_map H ∘ fmap CylinderF a) ∘ CylinderEndpointN b W ≈
+  change ((HomotopyToHom H ∘ fmap CylinderF a) ∘ CylinderEndpointN b W ≈
     if b then g ∘ a else f ∘ a).
   rewrite comp_assoc, <- (nat_naturality (CylinderEndpointN b) a),
-    <- comp_assoc, homotopy_endpoint. destruct b; reflexivity.
+    <- comp_assoc, (homotopy_endpoint H). destruct b; reflexivity.
 Defined.
 
 (** Postcomposition preserves each endpoint equation. *)
@@ -222,13 +243,12 @@ Defined.
 Program Definition PostHomotopy {X Y Z : @Ob C} {f g : Hom X Y}
     (a : Hom Y Z) (H : Homotopy f g)
   : Homotopy (a ∘ f) (a ∘ g)
-  :=
-  {|homotopy_map := a ∘ homotopy_map H
-  |}.
+  := MakeHomotopy (a ∘ HomotopyToHom H)
+    {|homotopy_endpoint b := _|}.
 Next Obligation.
-  change ((a ∘ homotopy_map H) ∘ CylinderEndpointN b X ≈
+  change ((a ∘ HomotopyToHom H) ∘ CylinderEndpointN b X ≈
     if b then a ∘ g else a ∘ f).
-  rewrite comp_assoc, homotopy_endpoint. destruct b; reflexivity.
+  rewrite comp_assoc, (homotopy_endpoint H). destruct b; reflexivity.
 Defined.
 
 (** Pairing the witness with its interval coordinate respects endpoints. *)
@@ -237,10 +257,10 @@ Defined.
 
 Lemma homotopy_graph_endpoint {X Y : @Ob C} {f g : Hom X Y}
     (H : Homotopy f g) (b : bool)
-  : ⟨homotopy_map H, π2⟩ ∘ CylinderEndpointN b X ≈
+  : ⟨HomotopyToHom H, π2⟩ ∘ CylinderEndpointN b X ≈
       CylinderEndpointN b Y ∘ (if b then g else f).
 Proof.
-  rewrite product_comp_r, homotopy_endpoint.
+  rewrite product_comp_r, (homotopy_endpoint H).
   change (⟨(if b then g else f),
     π2 ∘ ⟨id, interval_point I b ∘ !⟩⟩ ≈
     ⟨id, interval_point I b ∘ !⟩ ∘ (if b then g else f)).
@@ -257,14 +277,13 @@ Program Definition CompHomotopy {X Y Z : @Ob C}
     {f g : Hom X Y} {a b : Hom Y Z}
     (K : Homotopy a b) (H : Homotopy f g)
   : Homotopy (a ∘ f) (b ∘ g)
-  :=
-  {|homotopy_map := homotopy_map K ∘ ⟨homotopy_map H, π2⟩
-  |}.
+  := MakeHomotopy (HomotopyToHom K ∘ ⟨HomotopyToHom H, π2⟩)
+    {|homotopy_endpoint b0 := _|}.
 Next Obligation.
-  change ((homotopy_map K ∘ ⟨homotopy_map H, π2⟩) ∘
+  change ((HomotopyToHom K ∘ ⟨HomotopyToHom H, π2⟩) ∘
     CylinderEndpointN b0 X ≈ if b0 then b ∘ g else a ∘ f).
   rewrite comp_assoc, (homotopy_graph_endpoint H b0), <- comp_assoc,
-    homotopy_endpoint. destruct b0; reflexivity.
+    (homotopy_endpoint K). destruct b0; reflexivity.
 Defined.
 
 (** Precomposition respects equality of fixed-boundary homotopy witnesses. *)
@@ -301,7 +320,7 @@ Defined.
 
 Lemma pre_homotopy_map_proper {W X Y : @Ob C} {f g : Hom X Y}
     (H : Homotopy f g) {a a' : Hom W X} (e : a ≈ a')
-  : homotopy_map (PreHomotopy H a) ≈ homotopy_map (PreHomotopy H a').
+  : HomotopyToHom (PreHomotopy H a) ≈ HomotopyToHom (PreHomotopy H a').
 Proof.
   apply comp_proper; [reflexivity | apply fmap_proper; exact e].
 Defined.
@@ -312,7 +331,7 @@ Defined.
 
 Lemma post_homotopy_map_proper {X Y Z : @Ob C} {f g : Hom X Y}
     (H : Homotopy f g) {a a' : Hom Y Z} (e : a ≈ a')
-  : homotopy_map (PostHomotopy a H) ≈ homotopy_map (PostHomotopy a' H).
+  : HomotopyToHom (PostHomotopy a H) ≈ HomotopyToHom (PostHomotopy a' H).
 Proof. apply comp_proper; [exact e | reflexivity]. Defined.
 
 (** Horizontal composition respects equality of both homotopies. *)
@@ -332,8 +351,10 @@ Defined.
 
 End Homotopy.
 
-Arguments homotopy_map {_ _ _ _ _ _ _ _} _.
-Arguments homotopy_endpoint {_ _ _ _ _ _ _ _} _ _.
+Arguments MakeHomotopy {_ _ _ _ _ _ _ _} _ _.
+Arguments HomotopyToHom {_ _ _ _ _ _ _ _} _.
+Arguments isHomotopy {_ _ _ _ _ _ _ _} _.
+Arguments homotopy_endpoint {_ _ _ _ _ _ _ _ _} _ _.
 Arguments HomotopyEq {_ _ _ _ _ _ _ _} _ _.
 Arguments HomotopyChangeEndpoints {_ _ _ _ _ _ _ _ _ _} _ _ _.
 Arguments PreHomotopy {_ _ _ _ _ _ _ _ _} _ _.

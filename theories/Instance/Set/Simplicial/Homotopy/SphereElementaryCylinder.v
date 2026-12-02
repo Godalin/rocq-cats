@@ -197,7 +197,7 @@ Definition TwoSphereHomotopyCylinder
 (** 实际柱求值恢复每个给定块，包括位置二处原有的初等四面体。 *)
 
 Lemma two_sphere_homotopy_cylinder_prism (i : Ordinal 2)
-  : simplex_prism_eval (homotopy_map TwoSphereHomotopyCylinder.1) i ≈S
+  : simplex_prism_eval (HomotopyToHom TwoSphereHomotopyCylinder.1) i ≈S
       two_sphere_homotopy_prism i.
 Proof. apply simplex_triangle_prism_gluing_β. Defined.
 
@@ -244,8 +244,8 @@ Defined.
 (** 即使端点及相对边界见证独立给定，所得实际映射仍自然相等。 *)
 
 Lemma two_sphere_homotopy_cylinder_map_proper (E : x ≈S x') (W : H.1 ≈S H'.1)
-  : homotopy_map (TwoSphereHomotopyCylinder X b H).1 ≈N
-      homotopy_map (TwoSphereHomotopyCylinder X b H').1.
+  : HomotopyToHom (TwoSphereHomotopyCylinder X b H).1 ≈N
+      HomotopyToHom (TwoSphereHomotopyCylinder X b H').1.
 Proof.
   apply simplex_triangle_prism_gluing_proper.
   exact (two_sphere_homotopy_prism_proper E W).

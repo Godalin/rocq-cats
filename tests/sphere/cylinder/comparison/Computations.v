@@ -67,26 +67,26 @@ Definition parameter_time
   := {|lower := σ[1; fin_first]|}.
 
 Example constant_cases_compute
-  : (homotopy_map (folded true true (closure_refl x)).1 2
+  : (HomotopyToHom (folded true true (closure_refl x)).1 2
        (simplex_generic 2, parameter_time),
-     homotopy_map (folded true true
+     HomotopyToHom (folded true true
        (two_sphere_class_eq W false (x := x) (y := y) false)).1 2
        (simplex_generic 2, parameter_time)) = (false, false).
 Proof. vm_compute. reflexivity. Defined.
 
 Example elementary_direction_is_corrected_and_computes
-  : (homotopy_map (folded false true
+  : (HomotopyToHom (folded false true
        (two_sphere_class_step W false elementary)).1 2
        (simplex_generic 2, parameter_time),
-     homotopy_map (folded true false
+     HomotopyToHom (folded true false
        (two_sphere_class_step W false elementary)).1 2
        (simplex_generic 2, parameter_time)) = (false, true).
 Proof. vm_compute. reflexivity. Defined.
 
 Example composite_chain_uses_the_composition_choices
-  : (homotopy_map (folded false true mixed_chain).1 2
+  : (HomotopyToHom (folded false true mixed_chain).1 2
        (simplex_generic 2, parameter_time),
-     homotopy_map (folded true false mixed_chain).1 2
+     HomotopyToHom (folded true false mixed_chain).1 2
        (simplex_generic 2, parameter_time)) = (true, false).
 Proof. vm_compute. reflexivity. Defined.
 
@@ -103,12 +103,12 @@ Definition varying_time
   := {|lower := SimplexPrismTimeF (fin_first⁺ : Ordinal 4)|}.
 
 Definition mixed_chain_full_boundary
-  : homotopy_map (folded false true mixed_chain).1 5
+  : HomotopyToHom (folded false true mixed_chain).1 5
       (ι∂[2] 5 boundary_space, varying_time) ≈S simplex_constant W false 5
   := (folded false true mixed_chain).2 5 boundary_space varying_time.
 
 Definition original_endpoints_are_retained
-  : (homotopy_map (folded false true mixed_chain).1 ∘Nv
+  : (HomotopyToHom (folded false true mixed_chain).1 ∘Nv
       SimplicialEndpointN (Δ[2]) true) ≈N (@simplex_map_resp W 2 y.1)
   := simplicial_homotopy_1 (folded false true mixed_chain).1.
 
@@ -117,7 +117,7 @@ Fail Definition class_equality_is_not_native_endpoint_equality
   := ltac:(reflexivity).
 
 Fail Definition computed_recovery_is_not_native
-  : homotopy_map (folded false true mixed_chain).1 5
+  : HomotopyToHom (folded false true mixed_chain).1 5
       (ι∂[2] 5 boundary_space, varying_time) = simplex_constant W false 5
   := ltac:(vm_compute; reflexivity).
 
@@ -178,7 +178,7 @@ Proof.
 Defined.
 
 Definition real_fold_retains_nonzero_endpoint
-  := nonzero_endpoint_from (homotopy_map real_fold.1)
+  := nonzero_endpoint_from (HomotopyToHom real_fold.1)
       (simplicial_homotopy_0 real_fold.1).
 
 Definition real_two_way_comparison

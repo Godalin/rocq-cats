@@ -53,7 +53,7 @@ Context `{HY2 : !HasHornFillers Y 4 fin_first⁺⁺}.
 
 Lemma two_sphere_class_map_homotopy (H : SimplicialHomotopy f g)
     (b : X 0) (c : Y 0)
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant Y c 1)
   : (two_sphere_class_change_base_resp Y (sphere_homotopy_base H b c E false)
       ∘r two_sphere_class_map_resp f b) ≈f

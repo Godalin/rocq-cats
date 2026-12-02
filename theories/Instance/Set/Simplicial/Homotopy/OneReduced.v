@@ -99,11 +99,11 @@ Lemma one_reduced_homotopy_trace
     {X : Fct (Δ^op) SetCat@{u p _ _ _ _ _}} {f g : X ⇒ Y}
     (H : SimplicialHomotopy f g) (b : X 0) (n : nat)
     (t : (Δ[1] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) n)
-  : homotopy_map H n (simplex_constant X b n, t) ≈S
+  : HomotopyToHom H n (simplex_constant X b n, t) ≈S
       simplex_constant Y c n.
 Proof.
   exact (sphere_homotopy_trace H b c
-    (E1 (homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1))) n t).
+    (E1 (HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1))) n t).
 Defined.
 
 (** Restrict a whole homotopy to a source sphere. The relative boundary
@@ -122,7 +122,7 @@ Definition OneReducedSphereCylinder
 Proof.
   refine (TwoSphereCylinderChangeEndpoints Y c
     (SphereBasedHomotopyCylinder H b c
-      (E1 (homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1))) x)
+      (E1 (HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1))) x)
     _ _).
   - change (f 2 x.1 ≈S f 2 x.1). reflexivity.
   - change (g 2 x.1 ≈S g 2 x.1). reflexivity.

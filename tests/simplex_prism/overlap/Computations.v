@@ -243,7 +243,7 @@ Fail Definition unchosen_Kan
 
 Definition constant_sphere_map
   : SimplicialCylinderF (Δ[2]) ⇒ BoolCocycleModel
-  := homotopy_map (SimplicialConstantHomotopy (⟦bool_cocycle_sphere.1⟧Δ[BoolCocycleModel; 2])).
+  := HomotopyToHom (SimplicialConstantHomotopy (⟦bool_cocycle_sphere.1⟧Δ[BoolCocycleModel; 2])).
 
 Definition cocycle_values
   := simplex_prism_eval constant_sphere_map.

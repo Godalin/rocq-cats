@@ -110,7 +110,7 @@ Definition is_two_sphere_cylinder_relative (K : SimplicialCylinderF D ⇒ X)
 Definition TwoSphereCylinderHomotopy (x y : TwoSphereS X b)
   : Type
   := ∃ H : SimplicialHomotopy ⟦x.1⟧Δ[X; 2] ⟦y.1⟧Δ[X; 2],
-      is_two_sphere_cylinder_relative (homotopy_map H).
+      is_two_sphere_cylinder_relative (HomotopyToHom H).
 
 (** Endpoint changes retain exactly the same cylinder map. *)
 
@@ -183,7 +183,7 @@ Definition two_sphere_cylinder_eval {x y : TwoSphereS X b}
     (H : TwoSphereCylinderHomotopy x y) {n : nat}
     (a : (@Hom Δ) n 2) (t : (@Hom Δ) n 1%nat)
   : X n
-  := homotopy_map H.1 n
+  := HomotopyToHom H.1 n
       (({|lower := a
          |} : D n),
         ({|lower := t
@@ -200,7 +200,7 @@ Lemma two_sphere_cylinder_eval_proper {x y : TwoSphereS X b}
     (E : a ≈ a') (F : t ≈ t')
   : two_sphere_cylinder_eval H a t ≈S two_sphere_cylinder_eval H a' t'.
 Proof.
-  apply (@func_proper _ _ (homotopy_map H.1 n)).
+  apply (@func_proper _ _ (HomotopyToHom H.1 n)).
   split.
   - exact {|lower := E
            |}.
@@ -218,7 +218,7 @@ Lemma two_sphere_cylinder_restrict {x y : TwoSphereS X b}
   : X[θ]Δ (two_sphere_cylinder_eval H a t) ≈S
       two_sphere_cylinder_eval H (a ∘ θ) (t ∘ θ).
 Proof.
-  symmetry. exact (simplex_restrict_natural (homotopy_map H.1) θ
+  symmetry. exact (simplex_restrict_natural (HomotopyToHom H.1) θ
     ({|lower := a
       |}, {|lower := t
             |})).
@@ -406,10 +406,10 @@ Lemma two_sphere_cylinder_factor {n : nat}
         (two_sphere_prism H (simplex_prism_pivot a t)).
 Proof.
   transitivity (X[SimplexPrismIndexF a t]Δ
-    (simplex_prism_eval (homotopy_map H.1) (simplex_prism_pivot a t))).
-  - exact (simplex_prism_eval_factor (homotopy_map H.1) a t).
+    (simplex_prism_eval (HomotopyToHom H.1) (simplex_prism_pivot a t))).
+  - exact (simplex_prism_eval_factor (HomotopyToHom H.1) a t).
   - apply func_proper.
-    apply (@func_proper _ _ (homotopy_map H.1 3)). split;
+    apply (@func_proper _ _ (HomotopyToHom H.1 3)). split;
       refine {|lower := _|}.
     + reflexivity.
     + apply two_sphere_prism_time_eq.

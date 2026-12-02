@@ -80,7 +80,7 @@ Definition low_value_composition
   := SimplicialCompHomotopy K H.
 
 Definition low_value_endpoint
-  : (homotopy_map H ∘Nv SimplicialEndpointN X false) ≈N f
+  : (HomotopyToHom H ∘Nv SimplicialEndpointN X false) ≈N f
   := simplicial_homotopy_0 H.
 
 End LowValueEquality.

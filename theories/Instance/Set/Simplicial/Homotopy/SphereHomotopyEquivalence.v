@@ -60,7 +60,7 @@ Universes u p.
 Context {X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
 Context (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0).
 Context (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X)).
-Context (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+Context (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
   ≈S simplex_constant X b 1).
 
 (** Apply g, then transport along the base equality derived from H.
@@ -136,7 +136,7 @@ Defined.
 
 Lemma two_sphere_class_homotopy_inverse_r
     (K : SimplicialHomotopy (f ∘Nv g) (IdN : Y ⇒ Y))
-    (F : homotopy_map K 1
+    (F : HomotopyToHom K 1
       (simplex_constant Y (f 0 b) 1, simplex_generic 1)
       ≈S simplex_constant Y (f 0 b) 1)
     `{HY1 : !HasHornFillers Y 4 fin_first⁺}
@@ -184,7 +184,7 @@ Defined.
 
 Definition two_sphere_class_homotopy_iso@{v q +}
     (K : SimplicialHomotopy (f ∘Nv g) (IdN : Y ⇒ Y))
-    (F : homotopy_map K 1
+    (F : HomotopyToHom K 1
       (simplex_constant Y (f 0 b) 1, simplex_generic 1)
       ≈S simplex_constant Y (f 0 b) 1)
     `{HX1 : !HasHornFillers X 4 fin_first⁺}

@@ -194,7 +194,7 @@ Definition sphere_cylinder_composite_map
       (simplex_triangle_horn_missing fin_first⁺ s))
     (H : TwoSphereCylinderHomotopy X b x y)
     (L : TwoSphereCylinderHomotopy X b y z)
-  : homotopy_map (SphereCylinderComposite K H L).1 ≈N
+  : HomotopyToHom (SphereCylinderComposite K H L).1 ≈N
       simplicial_triangle_edge
         (SphereRelativeTriangleExtension X b fin_first⁺ K
           (SphereCompositeEdges X b H L)
@@ -210,7 +210,7 @@ Definition sphere_cylinder_reverse_map
     (K : ∀ s, HasHornFillers X (S (simplex_triangle_horn_face_dim s))
       (simplex_triangle_horn_missing fin_first s))
     (H : TwoSphereCylinderHomotopy X b x y)
-  : homotopy_map (SphereCylinderReverse K H).1 ≈N
+  : HomotopyToHom (SphereCylinderReverse K H).1 ≈N
       simplicial_triangle_edge
         (SphereRelativeTriangleExtension X b fin_first K
           (SphereReverseEdges X b H)

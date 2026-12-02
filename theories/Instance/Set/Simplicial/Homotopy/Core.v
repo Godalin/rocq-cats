@@ -168,7 +168,7 @@ Definition SimplicialHomotopy
 Lemma simplicial_homotopy_0
     {X Y : Fct (Δ^op) SetCat@{u r _ _ _ _ _}} {f g : X ⇒ Y}
     (H : SimplicialHomotopy f g)
-  : (homotopy_map H ∘Nv SimplicialEndpointN X false) ≈N f.
+  : (HomotopyToHom H ∘Nv SimplicialEndpointN X false) ≈N f.
 Proof. exact (homotopy_endpoint H false). Defined.
 
 (** The second restriction recovers the final map. *)
@@ -178,7 +178,7 @@ Proof. exact (homotopy_endpoint H false). Defined.
 Lemma simplicial_homotopy_1
     {X Y : Fct (Δ^op) SetCat@{u r _ _ _ _ _}} {f g : X ⇒ Y}
     (H : SimplicialHomotopy f g)
-  : (homotopy_map H ∘Nv SimplicialEndpointN X true) ≈N g.
+  : (HomotopyToHom H ∘Nv SimplicialEndpointN X true) ≈N g.
 Proof. exact (homotopy_endpoint H true). Defined.
 
 (** Every simplicial map has a constant homotopy. *)

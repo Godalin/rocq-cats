@@ -59,26 +59,24 @@ Next Obligation. intros z. exact false. Defined.
 
 Program Definition left_homotopy
   : SimplicialHomotopy ((IdN : WitnessX ⇒ WitnessX) ∘Nv FlipN) IdN
-  :=
-  {|homotopy_map := MovingN
-  |}.
+  := MakeHomotopy (MovingN)
+    {|homotopy_endpoint b := _|}.
 Next Obligation. intros n z. exact true. Defined.
 
 Program Definition right_homotopy
   : SimplicialHomotopy (FlipN ∘Nv (IdN : WitnessX ⇒ WitnessX)) IdN
-  :=
-  {|homotopy_map := MovingN
-  |}.
+  := MakeHomotopy (MovingN)
+    {|homotopy_endpoint b := _|}.
 Next Obligation. intros n z. exact false. Defined.
 
 Definition left_trajectory
-  : homotopy_map left_homotopy 1
+  : HomotopyToHom left_homotopy 1
       (simplex_constant WitnessX false 1, simplex_generic 1) ≈S
       simplex_constant WitnessX false 1
   := false.
 
 Definition right_trajectory
-  : homotopy_map right_homotopy 1
+  : HomotopyToHom right_homotopy 1
       (simplex_constant WitnessX (FlipN 0 false) 1, simplex_generic 1) ≈S
       simplex_constant WitnessX (FlipN 0 false) 1
   := true.
@@ -110,9 +108,9 @@ Example actual_roundtrip_values
 Proof. vm_compute. reflexivity. Defined.
 
 Example actual_trajectories_and_correction_compute
-  : (homotopy_map left_homotopy 1
+  : (HomotopyToHom left_homotopy 1
        (simplex_constant WitnessX false 1, simplex_generic 1),
-     homotopy_map right_homotopy 1
+     HomotopyToHom right_homotopy 1
        (simplex_constant WitnessX true 1, simplex_generic 1),
      sphere_homotopy_base left_homotopy false false left_trajectory false,
      sphere_homotopy_base right_homotopy true true right_trajectory false)
@@ -202,14 +200,13 @@ Local Existing Instance BoolCocycleModel_HasKanFillers.
 Program Definition bool_identity_homotopy
   : SimplicialHomotopy
       ((IdN : BoolCocycleModel ⇒ BoolCocycleModel) ∘Nv IdN) IdN
-  :=
-  {|homotopy_map := homotopy_map
-      (SimplicialConstantHomotopy (IdN : BoolCocycleModel ⇒ BoolCocycleModel))
-  |}.
+  := MakeHomotopy (HomotopyToHom
+      (SimplicialConstantHomotopy (IdN : BoolCocycleModel ⇒ BoolCocycleModel)))
+    {|homotopy_endpoint b := _|}.
 Next Obligation. destruct b; intros n z; reflexivity. Defined.
 
 Definition bool_identity_trajectory
-  : homotopy_map bool_identity_homotopy 1
+  : HomotopyToHom bool_identity_homotopy 1
       (simplex_constant BoolCocycleModel (two_cocycle_simplex_unit (M := BoolS_Monoid) 0) 1,
        simplex_generic 1) ≈S
       simplex_constant BoolCocycleModel (two_cocycle_simplex_unit (M := BoolS_Monoid) 0) 1.

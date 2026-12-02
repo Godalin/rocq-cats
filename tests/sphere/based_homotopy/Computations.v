@@ -64,19 +64,18 @@ Next Obligation. intros z. exact false. Defined.
 
 Program Definition moving_homotopy
   : SimplicialHomotopy (IdN : WitnessX ⇒ WitnessX) FlipN
-  :=
-  {|homotopy_map := MovingN
-  |}.
+  := MakeHomotopy (MovingN)
+    {|homotopy_endpoint b := _|}.
 Next Obligation. intros n z. exact true. Defined.
 
 Definition false_trajectory
-  : homotopy_map moving_homotopy 1
+  : HomotopyToHom moving_homotopy 1
       (simplex_constant WitnessX false 1, simplex_generic 1) ≈S
       simplex_constant WitnessX true 1
   := false.
 
 Definition true_trajectory
-  : homotopy_map moving_homotopy 1
+  : HomotopyToHom moving_homotopy 1
       (simplex_constant WitnessX false 1, simplex_generic 1) ≈S
       simplex_constant WitnessX true 1
   := true.
@@ -97,7 +96,7 @@ Definition true_cylinder
 
 Example trajectory_and_endpoints_compute
   : ((IdN : WitnessX ⇒ WitnessX) 0 false, FlipN 0 (false : WitnessX 0),
-     homotopy_map moving_homotopy 1
+     HomotopyToHom moving_homotopy 1
        (simplex_constant WitnessX false 1, simplex_generic 1),
      simplex_constant WitnessX true 1) = (false, true, false, true).
 Proof. vm_compute. reflexivity. Defined.
@@ -132,8 +131,8 @@ Proof. vm_compute. reflexivity. Defined.
 
 Example legacy_map_agrees (n : nat)
     (z : SimplicialCylinderF (Δ[2]) n)
-  : homotopy_map legacy_cylinder.1 n z =
-      homotopy_map false_cylinder.1 n z.
+  : HomotopyToHom legacy_cylinder.1 n z =
+      HomotopyToHom false_cylinder.1 n z.
 Proof. reflexivity. Defined.
 
 Definition derived_initial_base
@@ -200,7 +199,7 @@ Definition constant_interval_homotopy
   := SimplicialConstantHomotopy IdN.
 
 Definition constant_interval_trace
-  : homotopy_map constant_interval_homotopy 1
+  : HomotopyToHom constant_interval_homotopy 1
       (simplex_constant interval_model interval_base 1, simplex_generic 1) ≈S
       simplex_constant interval_model interval_base 1.
 Proof. reflexivity. Defined.
@@ -220,7 +219,7 @@ Proof. vm_compute. reflexivity. Defined.
     the explicit trajectory hypothesis therefore cannot be omitted. *)
 
 Example moving_point_trace_not_constant
-  : ¬ (homotopy_map SimplicialPointHomotopy 1
+  : ¬ (HomotopyToHom SimplicialPointHomotopy 1
       (simplex_constant (ConstF (Δ^op) UnitS) tt 1, simplex_generic 1) ≈S
       simplex_constant interval_model interval_base 1).
 Proof.

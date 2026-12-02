@@ -67,12 +67,12 @@ Definition lower_reverse_map
   := sphere_cylinder_reverse_map X b D A.
 
 Definition lower_reverse_initial_endpoint
-  : (homotopy_map lower_reverse.1 ∘Nv SimplicialEndpointN (Δ[2]) false)
+  : (HomotopyToHom lower_reverse.1 ∘Nv SimplicialEndpointN (Δ[2]) false)
       ≈N ⟦y.1⟧Δ[X; 2]
   := simplicial_homotopy_0 lower_reverse.1.
 
 Definition lower_reverse_final_endpoint
-  : (homotopy_map lower_reverse.1 ∘Nv SimplicialEndpointN (Δ[2]) true)
+  : (HomotopyToHom lower_reverse.1 ∘Nv SimplicialEndpointN (Δ[2]) true)
       ≈N ⟦x.1⟧Δ[X; 2]
   := simplicial_homotopy_1 lower_reverse.1.
 
@@ -150,12 +150,12 @@ Definition higher_reverse_map
   := sphere_cylinder_reverse_map X b D A.
 
 Definition higher_reverse_initial_endpoint
-  : (homotopy_map higher_reverse.1 ∘Nv SimplicialEndpointN (Δ[2]) false)
+  : (HomotopyToHom higher_reverse.1 ∘Nv SimplicialEndpointN (Δ[2]) false)
       ≈N ⟦y.1⟧Δ[X; 2]
   := simplicial_homotopy_0 higher_reverse.1.
 
 Definition higher_reverse_final_endpoint
-  : (homotopy_map higher_reverse.1 ∘Nv SimplicialEndpointN (Δ[2]) true)
+  : (HomotopyToHom higher_reverse.1 ∘Nv SimplicialEndpointN (Δ[2]) true)
       ≈N ⟦x.1⟧Δ[X; 2]
   := simplicial_homotopy_1 higher_reverse.1.
 

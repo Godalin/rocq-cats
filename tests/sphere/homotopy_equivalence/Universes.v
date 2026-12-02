@@ -23,7 +23,7 @@ Definition lower_inverse
     (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant X b 1)
   : TwoSphereClassS Y (f 0 b) →r TwoSphereClassS X b
   := two_sphere_class_homotopy_inverse_resp f g b H E.
@@ -34,7 +34,7 @@ Definition lower_left
     (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant X b 1)
     `{HX1 : !HasHornFillers X 4 fin_first⁺}
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
@@ -49,7 +49,7 @@ Definition lower_reflect
     (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant X b 1)
     `{HX1 : !HasHornFillers X 4 fin_first⁺}
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
@@ -64,10 +64,10 @@ Definition lower_right
     (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant X b 1)
     (K : SimplicialHomotopy (f ∘Nv g) (IdN : Y ⇒ Y))
-    (F : homotopy_map K 1
+    (F : HomotopyToHom K 1
       (simplex_constant Y (f 0 b) 1, simplex_generic 1)
       ≈S simplex_constant Y (f 0 b) 1)
     `{HY1 : !HasHornFillers Y 4 fin_first⁺}
@@ -83,10 +83,10 @@ Definition lower_iso_v_q
     (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant X b 1)
     (K : SimplicialHomotopy (f ∘Nv g) (IdN : Y ⇒ Y))
-    (F : homotopy_map K 1
+    (F : HomotopyToHom K 1
       (simplex_constant Y (f 0 b) 1, simplex_generic 1)
       ≈S simplex_constant Y (f 0 b) 1)
     `{HX1 : !HasHornFillers X 4 fin_first⁺}
@@ -104,10 +104,10 @@ Definition lower_iso_q_v
     (X Y : Fct (Δ^op) SetCat@{u l _ _ _ _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant X b 1)
     (K : SimplicialHomotopy (f ∘Nv g) (IdN : Y ⇒ Y))
-    (F : homotopy_map K 1
+    (F : HomotopyToHom K 1
       (simplex_constant Y (f 0 b) 1, simplex_generic 1)
       ≈S simplex_constant Y (f 0 b) 1)
     `{HX1 : !HasHornFillers X 4 fin_first⁺}
@@ -125,7 +125,7 @@ Definition higher_inverse
     (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant X b 1)
   : TwoSphereClassS Y (f 0 b) →r TwoSphereClassS X b
   := two_sphere_class_homotopy_inverse_resp f g b H E.
@@ -136,7 +136,7 @@ Definition higher_left
     (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant X b 1)
     `{HX1 : !HasHornFillers X 4 fin_first⁺}
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
@@ -151,7 +151,7 @@ Definition higher_reflect
     (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant X b 1)
     `{HX1 : !HasHornFillers X 4 fin_first⁺}
     `{HX2 : !HasHornFillers X 4 fin_first⁺⁺}
@@ -166,10 +166,10 @@ Definition higher_right
     (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant X b 1)
     (K : SimplicialHomotopy (f ∘Nv g) (IdN : Y ⇒ Y))
-    (F : homotopy_map K 1
+    (F : HomotopyToHom K 1
       (simplex_constant Y (f 0 b) 1, simplex_generic 1)
       ≈S simplex_constant Y (f 0 b) 1)
     `{HY1 : !HasHornFillers Y 4 fin_first⁺}
@@ -185,10 +185,10 @@ Definition higher_iso_v_q
     (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant X b 1)
     (K : SimplicialHomotopy (f ∘Nv g) (IdN : Y ⇒ Y))
-    (F : homotopy_map K 1
+    (F : HomotopyToHom K 1
       (simplex_constant Y (f 0 b) 1, simplex_generic 1)
       ≈S simplex_constant Y (f 0 b) 1)
     `{HX1 : !HasHornFillers X 4 fin_first⁺}
@@ -206,10 +206,10 @@ Definition higher_iso_q_v
     (X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _})
     (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0)
     (H : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X))
-    (E : homotopy_map H 1 (simplex_constant X b 1, simplex_generic 1)
+    (E : HomotopyToHom H 1 (simplex_constant X b 1, simplex_generic 1)
       ≈S simplex_constant X b 1)
     (K : SimplicialHomotopy (f ∘Nv g) (IdN : Y ⇒ Y))
-    (F : homotopy_map K 1
+    (F : HomotopyToHom K 1
       (simplex_constant Y (f 0 b) 1, simplex_generic 1)
       ≈S simplex_constant Y (f 0 b) 1)
     `{HX1 : !HasHornFillers X 4 fin_first⁺}

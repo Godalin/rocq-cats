@@ -176,9 +176,9 @@ Definition SphereCompositeEdges
   : SimplicialCylinderF (Δ[2]) ⇒ X.
 Proof.
   destruct j as [[] | [[] | [[] | []]]].
-  - exact (homotopy_map K.1).
-  - exact (homotopy_map (SimplicialConstantHomotopy ⟦x.1⟧Δ[X; 2])).
-  - exact (homotopy_map H.1).
+  - exact (HomotopyToHom K.1).
+  - exact (HomotopyToHom (SimplicialConstantHomotopy ⟦x.1⟧Δ[X; 2])).
+  - exact (HomotopyToHom H.1).
 Defined.
 
 (** The two retained maps keep the whole spatial boundary fixed. *)
@@ -238,9 +238,9 @@ Definition SphereReverseEdges (H : TwoSphereCylinderHomotopy X b x y)
   : SimplicialCylinderF (Δ[2]) ⇒ X.
 Proof.
   destruct j as [[] | [[] | [[] | []]]].
-  - exact (homotopy_map (SimplicialConstantHomotopy ⟦x.1⟧Δ[X; 2])).
-  - exact (homotopy_map (SimplicialConstantHomotopy ⟦x.1⟧Δ[X; 2])).
-  - exact (homotopy_map H.1).
+  - exact (HomotopyToHom (SimplicialConstantHomotopy ⟦x.1⟧Δ[X; 2])).
+  - exact (HomotopyToHom (SimplicialConstantHomotopy ⟦x.1⟧Δ[X; 2])).
+  - exact (HomotopyToHom H.1).
 Defined.
 
 (** H and the supplied constant map satisfy the relative law. *)

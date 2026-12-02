@@ -104,7 +104,7 @@ Definition actual_equality_full_boundary
   := actual_equality.2 5 boundary_space varying_time.
 
 Fail Definition specified_boundary_is_not_native
-  : homotopy_map actual_equality.1 5
+  : HomotopyToHom actual_equality.1 5
       (ι∂[2] 5 boundary_space, varying_time) = simplex_constant W false 5
   := ltac:(vm_compute; reflexivity).
 

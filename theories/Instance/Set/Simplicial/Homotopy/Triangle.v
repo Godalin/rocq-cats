@@ -157,9 +157,8 @@ Program Definition SimplicialTriangleEdge (i : Ordinal 2)
   : SimplicialHomotopy
       (T ∘Nv SimplicialParameterPointN A (m := 2) (δ[1; i] fin_first))
       (T ∘Nv SimplicialParameterPointN A (m := 2) (δ[1; i] fin_first⁺))
-  :=
-  {|homotopy_map := simplicial_triangle_edge i
-  |}.
+  := MakeHomotopy (simplicial_triangle_edge i)
+    {|homotopy_endpoint b := _|}.
 Next Obligation.
   destruct b; apply simplicial_triangle_edge_endpoint.
 Defined.
@@ -171,12 +170,11 @@ Defined.
 
 Program Definition SimplicialTriangleComposite {f g h : A ⇒ X}
     (H : SimplicialHomotopy f g) (K : SimplicialHomotopy g h)
-    (E01 : simplicial_triangle_edge fin_first⁺⁺ ≈N homotopy_map H)
-    (E12 : simplicial_triangle_edge fin_first ≈N homotopy_map K)
+    (E01 : simplicial_triangle_edge fin_first⁺⁺ ≈N HomotopyToHom H)
+    (E12 : simplicial_triangle_edge fin_first ≈N HomotopyToHom K)
   : SimplicialHomotopy f h
-  :=
-  {|homotopy_map := simplicial_triangle_edge fin_first⁺
-  |}.
+  := MakeHomotopy (simplicial_triangle_edge fin_first⁺)
+    {|homotopy_endpoint b := _|}.
 Next Obligation.
   destruct b.
   - transitivity (T ∘Nv SimplicialParameterPointN A (fin_first⁺⁺ : Ordinal 2)).
@@ -184,7 +182,7 @@ Next Obligation.
     + transitivity (simplicial_triangle_edge fin_first ∘Nv
         SimplicialEndpointN A true).
       * symmetry. exact (simplicial_triangle_edge_endpoint fin_first true).
-      * transitivity (homotopy_map K ∘Nv SimplicialEndpointN A true).
+      * transitivity (HomotopyToHom K ∘Nv SimplicialEndpointN A true).
         -- intros n a. exact (E12 n (SimplicialEndpointN A true n a)).
         -- apply simplicial_homotopy_1.
   - transitivity (T ∘Nv SimplicialParameterPointN A (fin_first : Ordinal 2)).
@@ -192,7 +190,7 @@ Next Obligation.
     + transitivity (simplicial_triangle_edge fin_first⁺⁺ ∘Nv
         SimplicialEndpointN A false).
       * symmetry. exact (simplicial_triangle_edge_endpoint fin_first⁺⁺ false).
-      * transitivity (homotopy_map H ∘Nv SimplicialEndpointN A false).
+      * transitivity (HomotopyToHom H ∘Nv SimplicialEndpointN A false).
         -- intros n a. exact (E01 n (SimplicialEndpointN A false n a)).
         -- apply simplicial_homotopy_0.
 Defined.
@@ -204,13 +202,12 @@ Defined.
 
 Program Definition SimplicialTriangleReverse {f g : A ⇒ X}
     (H : SimplicialHomotopy f g)
-    (E01 : simplicial_triangle_edge fin_first⁺⁺ ≈N homotopy_map H)
+    (E01 : simplicial_triangle_edge fin_first⁺⁺ ≈N HomotopyToHom H)
     (E02 : simplicial_triangle_edge fin_first⁺ ≈N
-      homotopy_map (SimplicialConstantHomotopy f))
+      HomotopyToHom (SimplicialConstantHomotopy f))
   : SimplicialHomotopy g f
-  :=
-  {|homotopy_map := simplicial_triangle_edge fin_first
-  |}.
+  := MakeHomotopy (simplicial_triangle_edge fin_first)
+    {|homotopy_endpoint b := _|}.
 Next Obligation.
   destruct b.
   - transitivity (T ∘Nv SimplicialParameterPointN A (fin_first⁺⁺ : Ordinal 2)).
@@ -218,7 +215,7 @@ Next Obligation.
     + transitivity (simplicial_triangle_edge fin_first⁺ ∘Nv
         SimplicialEndpointN A true).
       * symmetry. exact (simplicial_triangle_edge_endpoint fin_first⁺ true).
-      * transitivity (homotopy_map (SimplicialConstantHomotopy f) ∘Nv
+      * transitivity (HomotopyToHom (SimplicialConstantHomotopy f) ∘Nv
           SimplicialEndpointN A true).
         -- intros n a. exact (E02 n (SimplicialEndpointN A true n a)).
         -- apply simplicial_homotopy_1.
@@ -227,7 +224,7 @@ Next Obligation.
     + transitivity (simplicial_triangle_edge fin_first⁺⁺ ∘Nv
         SimplicialEndpointN A true).
       * symmetry. exact (simplicial_triangle_edge_endpoint fin_first⁺⁺ true).
-      * transitivity (homotopy_map H ∘Nv SimplicialEndpointN A true).
+      * transitivity (HomotopyToHom H ∘Nv SimplicialEndpointN A true).
         -- intros n a. exact (E01 n (SimplicialEndpointN A true n a)).
         -- apply simplicial_homotopy_1.
 Defined.

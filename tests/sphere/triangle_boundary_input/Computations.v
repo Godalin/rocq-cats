@@ -56,9 +56,8 @@ Program Definition actual_homotopy (a b : TwoSphereS W false)
     (q : nat) (v : bool)
   : SimplicialHomotopy (@simplex_map_resp W 2 a.1)
       (@simplex_map_resp W 2 b.1)
-  :=
-  {|homotopy_map := actual_map q
-  |}.
+  := MakeHomotopy (actual_map q)
+    {|homotopy_endpoint b := _|}.
 Next Obligation. intros n z. exact v. Defined.
 
 Definition actual_cylinder (a b : TwoSphereS W false) (q : nat) (v : bool)
@@ -121,9 +120,9 @@ Proof. vm_compute. reflexivity. Defined.
 
 Example actual_endpoint_values_are_native_distinct
   : (simplex_element_resp
-       (homotopy_map H.1 ∘Nv SimplicialEndpointN (Δ[2]) false),
+       (HomotopyToHom H.1 ∘Nv SimplicialEndpointN (Δ[2]) false),
      simplex_element_resp
-       (homotopy_map H.1 ∘Nv SimplicialEndpointN (Δ[2]) true),
+       (HomotopyToHom H.1 ∘Nv SimplicialEndpointN (Δ[2]) true),
      x.1, y.1) = (true, false, false, true).
 Proof. vm_compute. reflexivity. Defined.
 
@@ -179,7 +178,7 @@ Proof. vm_compute. reflexivity. Defined.
 
 Fail Definition matching_is_native_endpoint_equality
   : simplex_element_resp
-      (homotopy_map H.1 ∘Nv SimplicialEndpointN (Δ[2]) true) = y.1
+      (HomotopyToHom H.1 ∘Nv SimplicialEndpointN (Δ[2]) true) = y.1
   := ltac:(vm_compute; reflexivity).
 
 Fail Definition no_automatic_Kan

@@ -23,15 +23,15 @@ Definition lower_endpoint (j : Ordinal 2) (t : bool)
 
 Definition lower_composite (f g h : A ⇒ X)
     (H : SimplicialHomotopy f g) (K : SimplicialHomotopy g h)
-    (E01 : simplicial_triangle_edge T fin_first⁺⁺ ≈N homotopy_map H)
-    (E12 : simplicial_triangle_edge T fin_first ≈N homotopy_map K)
+    (E01 : simplicial_triangle_edge T fin_first⁺⁺ ≈N HomotopyToHom H)
+    (E12 : simplicial_triangle_edge T fin_first ≈N HomotopyToHom K)
   : SimplicialHomotopy f h
   := SimplicialTriangleComposite T H K E01 E12.
 
 Definition lower_reverse (f g : A ⇒ X) (H : SimplicialHomotopy f g)
-    (E01 : simplicial_triangle_edge T fin_first⁺⁺ ≈N homotopy_map H)
+    (E01 : simplicial_triangle_edge T fin_first⁺⁺ ≈N HomotopyToHom H)
     (E02 : simplicial_triangle_edge T fin_first⁺ ≈N
-      homotopy_map (SimplicialConstantHomotopy f))
+      HomotopyToHom (SimplicialConstantHomotopy f))
   : SimplicialHomotopy g f
   := SimplicialTriangleReverse T H E01 E02.
 
@@ -56,16 +56,16 @@ Context (b : X 0) (S : SimplicialParameterF (Δ[2]) 2 ⇒ X)
 Definition lower_sphere_composite (x y z : TwoSphereS X b)
     (H : TwoSphereCylinderHomotopy X b x y)
     (K : TwoSphereCylinderHomotopy X b y z)
-    (E01 : simplicial_triangle_edge S fin_first⁺⁺ ≈N homotopy_map H.1)
-    (E12 : simplicial_triangle_edge S fin_first ≈N homotopy_map K.1)
+    (E01 : simplicial_triangle_edge S fin_first⁺⁺ ≈N HomotopyToHom H.1)
+    (E12 : simplicial_triangle_edge S fin_first ≈N HomotopyToHom K.1)
   : TwoSphereCylinderHomotopy X b x z
   := SphereTriangleComposite X b S R H K E01 E12.
 
 Definition lower_sphere_reverse (x y : TwoSphereS X b)
     (H : TwoSphereCylinderHomotopy X b x y)
-    (E01 : simplicial_triangle_edge S fin_first⁺⁺ ≈N homotopy_map H.1)
+    (E01 : simplicial_triangle_edge S fin_first⁺⁺ ≈N HomotopyToHom H.1)
     (E02 : simplicial_triangle_edge S fin_first⁺ ≈N
-      homotopy_map (SimplicialConstantHomotopy ⟦x.1⟧Δ[X; 2]))
+      HomotopyToHom (SimplicialConstantHomotopy ⟦x.1⟧Δ[X; 2]))
   : TwoSphereCylinderHomotopy X b y x
   := SphereTriangleReverse X b S R H E01 E02.
 
@@ -88,15 +88,15 @@ Definition higher_endpoint (j : Ordinal 2) (t : bool)
 
 Definition higher_composite (f g h : A ⇒ X)
     (H : SimplicialHomotopy f g) (K : SimplicialHomotopy g h)
-    (E01 : simplicial_triangle_edge T fin_first⁺⁺ ≈N homotopy_map H)
-    (E12 : simplicial_triangle_edge T fin_first ≈N homotopy_map K)
+    (E01 : simplicial_triangle_edge T fin_first⁺⁺ ≈N HomotopyToHom H)
+    (E12 : simplicial_triangle_edge T fin_first ≈N HomotopyToHom K)
   : SimplicialHomotopy f h
   := SimplicialTriangleComposite T H K E01 E12.
 
 Definition higher_reverse (f g : A ⇒ X) (H : SimplicialHomotopy f g)
-    (E01 : simplicial_triangle_edge T fin_first⁺⁺ ≈N homotopy_map H)
+    (E01 : simplicial_triangle_edge T fin_first⁺⁺ ≈N HomotopyToHom H)
     (E02 : simplicial_triangle_edge T fin_first⁺ ≈N
-      homotopy_map (SimplicialConstantHomotopy f))
+      HomotopyToHom (SimplicialConstantHomotopy f))
   : SimplicialHomotopy g f
   := SimplicialTriangleReverse T H E01 E02.
 
@@ -121,16 +121,16 @@ Context (b : X 0) (S : SimplicialParameterF (Δ[2]) 2 ⇒ X)
 Definition higher_sphere_composite (x y z : TwoSphereS X b)
     (H : TwoSphereCylinderHomotopy X b x y)
     (K : TwoSphereCylinderHomotopy X b y z)
-    (E01 : simplicial_triangle_edge S fin_first⁺⁺ ≈N homotopy_map H.1)
-    (E12 : simplicial_triangle_edge S fin_first ≈N homotopy_map K.1)
+    (E01 : simplicial_triangle_edge S fin_first⁺⁺ ≈N HomotopyToHom H.1)
+    (E12 : simplicial_triangle_edge S fin_first ≈N HomotopyToHom K.1)
   : TwoSphereCylinderHomotopy X b x z
   := SphereTriangleComposite X b S R H K E01 E12.
 
 Definition higher_sphere_reverse (x y : TwoSphereS X b)
     (H : TwoSphereCylinderHomotopy X b x y)
-    (E01 : simplicial_triangle_edge S fin_first⁺⁺ ≈N homotopy_map H.1)
+    (E01 : simplicial_triangle_edge S fin_first⁺⁺ ≈N HomotopyToHom H.1)
     (E02 : simplicial_triangle_edge S fin_first⁺ ≈N
-      homotopy_map (SimplicialConstantHomotopy ⟦x.1⟧Δ[X; 2]))
+      HomotopyToHom (SimplicialConstantHomotopy ⟦x.1⟧Δ[X; 2]))
   : TwoSphereCylinderHomotopy X b y x
   := SphereTriangleReverse X b S R H E01 E02.
 

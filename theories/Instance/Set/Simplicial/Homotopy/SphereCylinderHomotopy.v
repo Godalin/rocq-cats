@@ -79,7 +79,7 @@ Universes u p.
 Context {X Y : Fct (Δ^op) SetCat@{u p _ _ _ _ _}}.
 Context (f : X ⇒ Y) (g : Y ⇒ X) (b : X 0).
 Context (T : SimplicialHomotopy (g ∘Nv f) (IdN : X ⇒ X)).
-Context (E : homotopy_map T 1 (simplex_constant X b 1, simplex_generic 1)
+Context (E : HomotopyToHom T 1 (simplex_constant X b 1, simplex_generic 1)
   ≈S simplex_constant X b 1).
 Context (KRX : ∀ s, HasHornFillers X
   (S (simplex_triangle_horn_face_dim s))
@@ -125,7 +125,7 @@ Defined.
 
 Lemma two_sphere_cylinder_homotopy_inverse_r
     (U : SimplicialHomotopy (f ∘Nv g) (IdN : Y ⇒ Y))
-    (F : homotopy_map U 1
+    (F : HomotopyToHom U 1
       (simplex_constant Y (f 0 b) 1, simplex_generic 1)
       ≈S simplex_constant Y (f 0 b) 1)
     (y : TwoSphereS Y (f 0 b))
@@ -266,7 +266,7 @@ Defined.
 
 Definition two_sphere_cylinder_homotopy_iso@{v q +}
     (U : SimplicialHomotopy (f ∘Nv g) (IdN : Y ⇒ Y))
-    (F : homotopy_map U 1
+    (F : HomotopyToHom U 1
       (simplex_constant Y (f 0 b) 1, simplex_generic 1)
       ≈S simplex_constant Y (f 0 b) 1)
   : LiftS@{_ _ v q} (TwoSphereCylinderS X b KRX KCX)

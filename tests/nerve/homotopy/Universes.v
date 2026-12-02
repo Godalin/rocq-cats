@@ -46,7 +46,7 @@ Definition low_value_nerve_homotopy_eq
   := vertex_nerve_homotopy_proper α β H.
 
 Definition low_value_nerve_endpoint
-  : (homotopy_map low_value_nerve_homotopy ∘Nv
+  : (HomotopyToHom low_value_nerve_homotopy ∘Nv
       SimplicialEndpointN Nᵥ(T) false) ≈N VtxNerveN F
   := vertex_nerve_homotopy_0 α.
 
@@ -60,7 +60,7 @@ Definition high_value_nerve_homotopy
   := VtxNerveHomotopy α.
 
 Definition high_value_nerve_endpoint
-  : (homotopy_map high_value_nerve_homotopy ∘Nv
+  : (HomotopyToHom high_value_nerve_homotopy ∘Nv
       SimplicialEndpointN Nᵥ(T) true) ≈N VtxNerveN G
   := vertex_nerve_homotopy_1 α.
 

@@ -297,9 +297,8 @@ Program Definition SpherePrismHomotopy (x y : TwoSphereS X b)
     (E0 : d[X; 2; fin_first⁺⁺⁺] (a fin_first⁺⁺) ≈S x.1)
     (E1 : d[X; 2; fin_first] (a fin_first) ≈S y.1)
   : SimplicialHomotopy ⟦x.1⟧Δ[X; 2] ⟦y.1⟧Δ[X; 2]
-  :=
-  {|homotopy_map := SimplexTrianglePrismGluingN a H0 H1
-  |}.
+  := MakeHomotopy (SimplexTrianglePrismGluingN a H0 H1)
+    {|homotopy_endpoint b := _|}.
 Next Obligation.
   change (Ordinal 2 → X 3) in a.
   apply (snd (simplex_map_unique _ _)).
@@ -349,7 +348,7 @@ Context {x y : TwoSphereS X b} (H : TwoSphereCylinderHomotopy X b x y).
 
 Let K
   : SimplicialCylinderF (Δ[2] : Fct (Δ^op) SetCat@{u p _ _ _ _ _}) ⇒ X
-  := homotopy_map H.1.
+  := HomotopyToHom H.1.
 
 (** The recovered witness has the same endpoints, with freshly derived
     endpoint and relative proofs. No equality of these proofs is claimed. *)
@@ -382,7 +381,7 @@ Defined.
 (** 往返只比较既有底层映射。 *)
 
 Lemma two_sphere_prism_reconstruct_map
-  : homotopy_map SpherePrismReconstruct.1 ≈N homotopy_map H.1.
+  : HomotopyToHom SpherePrismReconstruct.1 ≈N HomotopyToHom H.1.
 Proof. exact (simplex_triangle_prism_gluing_η K). Defined.
 
 End RelativePrismRecovery.

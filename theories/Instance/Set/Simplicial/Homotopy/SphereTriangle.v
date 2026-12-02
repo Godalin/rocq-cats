@@ -103,8 +103,8 @@ Definition SphereTriangleComposite
     {x y z : TwoSphereS X b}
     (H : TwoSphereCylinderHomotopy X b x y)
     (K : TwoSphereCylinderHomotopy X b y z)
-    (E01 : simplicial_triangle_edge T fin_first⁺⁺ ≈N homotopy_map H.1)
-    (E12 : simplicial_triangle_edge T fin_first ≈N homotopy_map K.1)
+    (E01 : simplicial_triangle_edge T fin_first⁺⁺ ≈N HomotopyToHom H.1)
+    (E12 : simplicial_triangle_edge T fin_first ≈N HomotopyToHom K.1)
   : TwoSphereCylinderHomotopy X b x z.
 Proof.
   exists (SimplicialTriangleComposite T H.1 K.1 E01 E12).
@@ -120,9 +120,9 @@ Defined.
 Definition SphereTriangleReverse
     (T : SimplicialParameterF D 2 ⇒ X) (R : is_two_sphere_triangle_relative T)
     {x y : TwoSphereS X b} (H : TwoSphereCylinderHomotopy X b x y)
-    (E01 : simplicial_triangle_edge T fin_first⁺⁺ ≈N homotopy_map H.1)
+    (E01 : simplicial_triangle_edge T fin_first⁺⁺ ≈N HomotopyToHom H.1)
     (E02 : simplicial_triangle_edge T fin_first⁺ ≈N
-      homotopy_map (SimplicialConstantHomotopy ⟦x.1⟧Δ[X; 2]))
+      HomotopyToHom (SimplicialConstantHomotopy ⟦x.1⟧Δ[X; 2]))
   : TwoSphereCylinderHomotopy X b y x.
 Proof.
   exists (SimplicialTriangleReverse T H.1 E01 E02).
