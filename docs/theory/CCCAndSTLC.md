@@ -60,3 +60,23 @@ is required.
 The flat modules [Equational](../../theories/STLC/Equational.v) and
 [Inhabitation](../../theories/STLC/Inhabitation.v) share the syntactic CCC and
 comparison theory; each states soundness and completeness for its own goal.
+
+
+## Chosen reflection and reification
+
+[STLC.Reification](../../theories/STLC/Reification.v) supplies the Minks mixin
+`HasReification A S` on a fixed semantic presheaf `S`. It selects reflection
+of neutral terms and reification of semantic values, with their renaming
+coherence and reification's respect for the semantic setoid equality.
+Reflection's respect for native syntax equality is a derived instance;
+callers do not provide that redundant law.
+
+`TypeReification A` constructs this choice recursively, and
+`lift_reification` raises its carrier and equality bounds independently.
+`ReflectN` and `ReifyN` retain the supplied choice when presenting its
+operations as natural transformations. These constructions remain explicit;
+importing the module selects no default reification. Semantic operations and
+normal syntax still compute through the recursive choice, independently of
+its proof fields. The focused [regression](../../tests/stlc/Reification.v)
+checks separated universes, selected operations, setoid rewriting and native
+higher-order computation.

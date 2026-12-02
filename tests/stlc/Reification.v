@@ -34,7 +34,7 @@ Context (B : Type@{b}) (A : Ty B) (Γ : Ctx B).
     category laws all accept distinct bounds. *)
 
 Definition separated_type_reification
-  : Reification A
+  : HasReification A
       (SemF@{b r s l _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} A)
   := TypeReification A.
 
@@ -42,7 +42,7 @@ Definition separated_type_reification
     internal semantic presheaf and all reflection/reification laws. *)
 
 Definition separated_raised_reification
-  : Reification A (LiftF@{u p _ _ _ _ _ _ _ _ _ _ _ _ _} ∘F
+  : HasReification A (LiftF@{u p _ _ _ _ _ _ _ _ _ _ _ _ _} ∘F
       SemF@{b r s l _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} A)
   := lift_reification separated_type_reification.
 
@@ -79,7 +79,7 @@ Context (B : Type@{b}) (A : Ty B).
 (** The raised equality bound may also be below the raised carrier bound. *)
 
 Definition smaller_raised_equality_reification
-  : Reification A (LiftF@{u p _ _ _ _ _ _ _ _ _ _ _ _ _} ∘F
+  : HasReification A (LiftF@{u p _ _ _ _ _ _ _ _ _ _ _ _ _} ∘F
       SemF@{b r s l _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} A)
   := lift_reification (TypeReification A).
 
@@ -106,7 +106,7 @@ Context (B : Type@{b}) (A : Ty B) (Γ : Ctx B).
     evidence is still enough for the neutral round-trip theorem. *)
 
 Definition smaller_world_law_reification
-  : Reification A
+  : HasReification A
       (SemF@{b r s l _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} A)
   := TypeReification A.
 
@@ -198,3 +198,48 @@ Example reification_renaming_interface (A : Ty B)
 Proof. apply reify_sem_rename. Qed.
 
 End Computations.
+
+(** ** Explicit Minks Choices on a Fixed Presheaf
+
+    A chosen reification is ordinary input. Its generated class does not
+    make the type-directed construction a default instance. These probes
+    retain supplied operations through lifting and natural transformations,
+    and use semantic setoid rewriting rather than function equality. *)
+
+Section SelectedReification.
+Context {B : Type} (A : Ty B)
+    (S : Fct ((RenamingCat B)^op) SetCat).
+Context (R T : HasReification A S).
+Context (Γ : Ctx B).
+
+(** Reflection's derived instance needs no caller-supplied law field. *)
+
+Example selected_reflection_proper
+  : Proper (eq ==> [≈S]) (reflect_ne R Γ).
+Proof. typeclasses eauto. Qed.
+
+(** The semantic respectfulness field supports an actual setoid rewrite. *)
+
+Example selected_reification_rewrite (f : Ne Γ (A ⇒ A))
+    (v w : S Γ) (h : v ≈S w)
+  : reflect_ne R Γ (ne_app f (reify_sem T Γ v)) ≈S
+      reflect_ne R Γ (ne_app f (reify_sem T Γ w)).
+Proof. rewrite h. reflexivity. Qed.
+
+(** Each lifted operation reduces to the explicitly supplied choice. *)
+
+Example lifted_selected_reflection (n : Ne Γ A)
+  : lower (reflect_ne (lift_reification R) Γ n) = reflect_ne R Γ n.
+Proof. reflexivity. Qed.
+
+Example lifted_selected_reification (v : S Γ)
+  : reify_sem (lift_reification T) Γ {|lower := v|} = reify_sem T Γ v.
+Proof. reflexivity. Qed.
+
+End SelectedReification.
+
+(** Merely importing the module does not select even its canonical
+    type-directed reification; clients must provide that witness. *)
+
+Fail Definition automatic_type_reification {B : Type} (A : Ty B)
+  : HasReification A (SemF A) := ltac:(typeclasses eauto).

@@ -35,23 +35,50 @@ Local Open Scope stlc_ctx_scope.
 Local Open Scope stlc_ren_scope.
 Local Open Scope stlc_tm_scope.
 
-(** A pair of operations with their equality and context coherence laws.
-    The semantic presheaf is a parameter, not a second presheaf interface.
-    The two competing function views remain explicit. *)
+(** Chosen reflection and reification on a fixed semantic presheaf. The
+    operations carry their equality and context coherence laws; the
+    presheaf is ordinary input, not a second functor bundle. No default
+    reification is selected. Reflection's native-equality respectfulness
+    follows automatically and is derived below. *)
 
-(** 一对操作及其相等与上下文相容律。语义预层是参数，不另建预层接口；两种
-    函数观察方式均保持显式。 *)
+(** 在固定语义预层上选择反射与实化。运算携带相等与上下文相容律；预层作为
+    普通输入，而非第二个函子打包。不选择默认实化；反射对原生相等的保持性
+    自动成立，在下方导出。 *)
 
-Record Reification {B : Type} (A : Ty B)
+Minks.Mixin HasReification {B : Type} (A : Ty B)
     (S : Fct ((RenamingCat B)^op) SetCat)
   :=
+  (** Reflect a neutral term in its current world. *)
+
+  (** 在当前世界反射中性项。 *)
+
   { reflect_ne : ∀ Γ : Ctx B, Ne Γ A → S Γ
+
+  (** Reify a semantic value as a normal tree in the same world. *)
+
+  (** 将语义值实化为同一世界中的正规树。 *)
+
   ; reify_sem : ∀ Γ : Ctx B, S Γ → Nf Γ A
-  ; reflect_ne_proper Γ :: Proper (eq ==> [≈S]) (reflect_ne Γ)
+
+  (** Specified-equal values have the same normal tree. This is required
+      for the chosen operation on the semantic setoid. *)
+
+  (** 指定相等的值具有同一正规树；这是语义广集上所选运算所需的条件。 *)
+
   ; reify_sem_proper Γ :: Proper ([≈S] ==> eq) (reify_sem Γ)
+
+  (** Reflection commutes with the presheaf's renaming action. *)
+
+  (** 反射与预层的重命名作用交换。 *)
+
   ; reflect_ne_rename
       : ∀ (Γ Δ : Ctx B) (ρ : Ren Δ Γ) (n : Ne Γ A),
         fmap S ρ (reflect_ne Γ n) ≈S reflect_ne Δ (n⟨ρ⟩ne)
+
+  (** Reification commutes with renaming of normal syntax. *)
+
+  (** 实化与正规语法的重命名交换。 *)
+
   ; reify_sem_rename
       : ∀ (Γ Δ : Ctx B) (ρ : Ren Δ Γ) (v : S Γ),
         reify_sem Δ (fmap S ρ v) = (reify_sem Γ v)⟨ρ⟩nf
@@ -59,10 +86,21 @@ Record Reification {B : Type} (A : Ty B)
 
 Arguments reflect_ne {_ _ _} _ _ _.
 Arguments reify_sem {_ _ _} _ _ _.
-Arguments reflect_ne_proper {_ _ _} _ _ _ _ _.
 Arguments reify_sem_proper {_ _ _} _ _ _ _ _.
 Arguments reflect_ne_rename {_ _ _} _ _ _ _ _.
 Arguments reify_sem_rename {_ _ _} _ _ _ _ _.
+
+(** Any map out of native syntax equality is respectful. Only reflexivity
+    of the target's specified equality is used; no extra field is needed. *)
+
+(** 任意从原生语法相等出发的映射均保持相等；只使用目标指定相等的自反性，
+    无须额外字段。 *)
+
+Global Instance reflect_ne_proper {B : Type} {A : Ty B}
+    {S : Fct ((RenamingCat B)^op) SetCat} (R : HasReification A S)
+    (Γ : Ctx B)
+  : Proper (eq ==> [≈S]) (reflect_ne R Γ).
+Proof. intros n m h. destruct h. reflexivity. Qed.
 
 (** Lift any reflection/reification pair to independently larger carrier
     and equality universes. Reification removes the outer wrapper, and all
@@ -72,15 +110,14 @@ Arguments reify_sem_rename {_ _ _} _ _ _ _ _.
     全部相容律直接继承，不比较其见证。 *)
 
 Definition lift_reification@{u p +} {B : Type} {A : Ty B}
-    {S : Fct ((RenamingCat B)^op) SetCat} (R : Reification A S)
-  : Reification A
+    {S : Fct ((RenamingCat B)^op) SetCat} (R : HasReification A S)
+  : HasReification A
       (LiftF ∘F S : Fct ((RenamingCat B)^op)
         SetCat@{u p _ _ _ _ _}).
 Proof.
   unshelve notypeclasses refine
     {|reflect_ne := _
     ; reify_sem := _
-    ; reflect_ne_proper := _
     ; reify_sem_proper := _
     ; reflect_ne_rename := _
     ; reify_sem_rename := _
@@ -88,8 +125,6 @@ Proof.
   - intros Γ n. exact {|lower := reflect_ne R Γ n
                        |}.
   - intros Γ v. exact (reify_sem R Γ (lower v)).
-  - intros Γ n m h. exact {|lower := reflect_ne_proper R Γ n m h
-                           |}.
   - intros Γ [v] [w] [h]. exact (reify_sem_proper R Γ v w h).
   - intros Γ Δ ρ n. exact {|lower := reflect_ne_rename R Γ Δ ρ n
                            |}.
@@ -105,7 +140,7 @@ Defined.
 
 Program Definition ReflectN@{b r u p l +} {B : Type@{b}} {A : Ty B}
     {S : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{u p _ _ _ _ _}} (R : Reification A S)
+      SetCat@{u p _ _ _ _ _}} (R : HasReification A S)
   : LiftF ∘F NePsh A ⇒ S
   :=
   {|nt Γ :=
@@ -130,7 +165,7 @@ Defined.
 
 Program Definition ReifyN@{b r u p l q +} {B : Type@{b}} {A : Ty B}
     {S : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{u p _ _ _ _ _}} (R : Reification A S)
+      SetCat@{u p _ _ _ _ _}} (R : HasReification A S)
   : S ⇒ LiftF ∘F (NfPsh A : Fct
       ((RenamingCat B)^op) SetCat@{b q _ _ _ _ _})
   :=
@@ -156,7 +191,7 @@ Defined.
     相容性来自两个较小类型处的相容律。 *)
 
 Definition reflect_function_value {B : Type} (A U : Ty B)
-    (RA : Reification A (SemF A)) (RU : Reification U (SemF U))
+    (RA : HasReification A (SemF A)) (RU : HasReification U (SemF U))
     (Γ : Ctx B) (n : Ne Γ (A ⇒ U))
   : SemF (A ⇒ U) Γ.
 Proof.
@@ -203,7 +238,7 @@ Context {B : Type@{b}}.
     情形构造既有的相容 Kripke 函数记录。 *)
 
 Fixpoint TypeReification (A : Ty B)
-  : Reification A
+  : HasReification A
       (SemF A : Fct ((RenamingCat B : Cat@{b b r l l})^op)
         SetCat@{s s _ _ _ _ _}).
 Proof.
@@ -211,7 +246,6 @@ Proof.
   - unshelve notypeclasses refine
       {|reflect_ne := _
       ; reify_sem := _
-      ; reflect_ne_proper := _
       ; reify_sem_proper := _
       ; reflect_ne_rename := _
       ; reify_sem_rename := _
@@ -219,8 +253,6 @@ Proof.
     + intros Γ n. exact {|lower := n
                          |}.
     + intros Γ v. exact (nf_base (lower v)).
-    + intros Γ n m h. exact {|lower := h
-                             |}.
     + intros Γ [n] [m] [h]. cbn in h |- *. now rewrite h.
     + intros Γ Δ ρ n. exact {|lower := reflexivity _
                              |}.
@@ -228,14 +260,12 @@ Proof.
   - unshelve notypeclasses refine
       {|reflect_ne := _
       ; reify_sem := _
-      ; reflect_ne_proper := _
       ; reify_sem_proper := _
       ; reflect_ne_rename := _
       ; reify_sem_rename := _
       |}.
     + intros Γ n. exact tt.
     + intros Γ v. exact nf_unit.
-    + intros Γ n m h. exact tt.
     + intros Γ v w h. reflexivity.
     + intros Γ Δ ρ n. exact tt.
     + intros Γ Δ ρ v. reflexivity.
@@ -244,7 +274,6 @@ Proof.
     unshelve notypeclasses refine
       {|reflect_ne := _
       ; reify_sem := _
-      ; reflect_ne_proper := _
       ; reify_sem_proper := _
       ; reflect_ne_rename := _
       ; reify_sem_rename := _
@@ -253,7 +282,6 @@ Proof.
       exact (reflect_ne RA Γ (ne_fst n), reflect_ne RU Γ (ne_snd n)).
     + intros Γ v.
       exact (nf_pair (reify_sem RA Γ (fst v)) (reify_sem RU Γ (snd v))).
-    + intros Γ n m h. destruct h. split; reflexivity.
     + intros Γ [v w] [v' w'] [h k]. cbn. f_equal.
       * apply reify_sem_proper. exact h.
       * apply reify_sem_proper. exact k.
@@ -269,7 +297,6 @@ Proof.
     unshelve notypeclasses refine
       {|reflect_ne := _
       ; reify_sem := _
-      ; reflect_ne_proper := _
       ; reify_sem_proper := _
       ; reflect_ne_rename := _
       ; reify_sem_rename := _
@@ -278,7 +305,6 @@ Proof.
     + intros Γ v.
       exact (nf_lam (reify_sem RU (Γ ▻ A)
         (v (Γ ▻ A) wkRen (reflect_ne RA (Γ ▻ A) (ne_var var_zero))))).
-    + intros Γ n m h. destruct h. reflexivity.
     + intros Γ v w h. f_equal. apply reify_sem_proper. apply h.
     + intros Γ Δ ρ n Θ τ x. cbn. apply reflect_ne_proper.
       rewrite rename_ne_comp. reflexivity.
