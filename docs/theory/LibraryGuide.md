@@ -93,7 +93,7 @@ for elementary topos theory without well-pointedness, choice or a
 natural-numbers object. Import `Cats.Topos.Sub` directly for the classifier
 interface and its existing proofs. Optional natural-numbers structures live
 in `Cats.Topos.Nat`, and the stronger set-theory bundle in `Cats.Topos.ETCS`.
-All nineteen modules are under `Topos/`; there are no ETCS compatibility imports.
+The modules live under `Topos/`; there are no ETCS compatibility imports.
 Characteristic arrows respect monomorphism equality, detect subobject
 equivalence and turn pullback into precomposition. These laws need only a
 chosen terminal object and classifier; [pullback monicity](../../theories/Cat/Subobject.v)
@@ -143,6 +143,16 @@ internal family of predicates containing an arbitrary arrow. It gives its
 least containing subobject and an actual epimorphic factor, with unique
 mediators into other containing subobjects. The general
 [image property and epi proof](../../theories/Cat/Image.v) stay outside Topos.
+The optional [existential quantifier](../../theories/Topos/Exists.v) takes the
+image of a classified subobject followed by an arbitrary base arrow. The
+existing image and inverse-image correspondences give a Type-valued left
+adjunction to substitution. Its predicate functor and actual adjunction retain
+the same factors and transposes. Frobenius moves a substituted conjunct
+outside this existential, using the existing Heyting adjunction and equalizers
+derived from the same products and pullbacks. It needs no extra structure,
+choice principle or image-stability assumption. This supplies arbitrary-arrow
+existential quantification; arbitrary-arrow universal quantification,
+Beck–Chevalley and a packaged hyperdoctrine remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
 of two images in a double power object. They construct binary injections,
 copairs and their full universal property, then reuse the existing finite
