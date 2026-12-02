@@ -277,4 +277,17 @@ Fail Example reader_closed_target_is_original_tag
   : snd (comma_left reader_closed_comparison ExpChangePoint) = false
   := eq_refl.
 
+(** The complete package preserves each supplied Type equality token.
+    Primitive projections through composition must inspect no rewrite-generated
+    transport witness; both Boolean choices remain observable. *)
+
+Example reader_closed_inverse_false_token
+  : snd (@func_proper _ _ (comma_right reader_closed_inverse)
+      id_resp id_resp (λ x, (eq_refl, false)) (3%nat, false)) = false
+  := eq_refl.
+Example reader_closed_inverse_true_token
+  : snd (@func_proper _ _ (comma_right reader_closed_inverse)
+      id_resp id_resp (λ x, (eq_refl, true)) (3%nat, false)) = true
+  := eq_refl.
+
 End ReaderCCCF.
