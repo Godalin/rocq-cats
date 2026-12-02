@@ -193,9 +193,21 @@ specified natural equality. Three-square association includes both base-arrow
 associativity transports, and identity-square normalization includes both
 reindexing units and functor unitors. The general path operations apply to
 arbitrary predicate functors without products or exponentials. This establishes
-horizontal pasting and identity coherence; vertical quantifier composition,
-full doctrine packaging, a packaged regularity theory and meaningful models
-remain separate.
+horizontal pasting and identity coherence.
+The optional [quantifier composition](../../theories/Topos/QuantifierComposition.v)
+uses the generic composition of the existing adjunctions to compare iterated
+quantification with quantification along a composite arrow. Identity,
+base-arrow equality, both unit diagrams and three-arrow association retain
+the selected natural comparisons. Its Type-valued factors are transparent
+transposes of the composite adjunction's units and counits through the existing
+reindexing boundaries.
+The optional [vertical base change](../../theories/Topos/BeckChevalleyVertical.v)
+uses these composition comparisons to cross two stacked pullback squares.
+The seven-factor forward and reverse paths agree with the direct comparison
+on the outer square supplied by the existing pullback-pasting theorem.
+The general path construction only needs supplied predicate functors and
+natural comparisons, without products or exponentials. Full doctrine
+packaging, a packaged regularity theory and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
 of two images in a double power object. They construct binary injections,
 copairs and their full universal property, then reuse the existing finite
