@@ -18,7 +18,8 @@ From Cats Require Import
 (** * 协变 co-Yoneda Coend
 
     对广集值函子，将值与通往求值对象的提升箭头配对。求值本身就是泛余楔，不受
-    对象指标大小限制。Hom 载体和相等须分别容纳于对应值界，不要求两值界间有次序。 *)
+    对象指标大小限制。Hom 载体和相等须分别容纳于对应值界，
+    不要求两值界间有次序。 *)
 
 (** The covariant value is first and the contravariant Hom weight second.
     The data retain the supplied functor's independent auxiliary law bounds. *)
@@ -178,7 +179,8 @@ Proof.
   refine {|this := coyoneda_desc_β κ; that := _|}.
   intros f H x.
   transitivity (f (fmap F (id[Z]) x)).
-  - apply (@func_proper _ _ f). symmetry. exact (@fmap_id _ _ _ _ (@isFct C SetCat F) Z x).
+  - apply (@func_proper _ _ f). symmetry.
+    exact (@fmap_id _ _ _ _ (@isFct C SetCat F) Z x).
   - exact (H Z (coyoneda_seed x)).
 Defined.
 
@@ -215,7 +217,7 @@ End Evaluation.
 
     Now select just this kernel's coend. Its ordinary descent map evaluates
     generators; reinserting the identity gives the transparent inverse.
-    Both inverse laws use specified equality, not equality of representatives. *)
+    Both inverse laws use the specified setoid equality. *)
 
 (** ** 与任意给定 Coend 比较
 
@@ -370,7 +372,8 @@ Lemma coyoneda_eval_post
   : (fmap F f ∘r coyoneda_eval F Z Y) ≈f
       (coyoneda_eval F Z' Y ∘r CoyonedaPostN F f (Y,Y)).
 Proof.
-  intros [x [h]]. symmetry. exact (@fmap_comp _ _ _ _ (@isFct C SetCat F) Y Z Z' f h x).
+  intros [x [h]]. symmetry.
+  exact (@fmap_comp _ _ _ _ (@isFct C SetCat F) Y Z Z' f h x).
 Defined.
 
 End KernelMaps.

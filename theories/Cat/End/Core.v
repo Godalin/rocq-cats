@@ -28,7 +28,7 @@ Definition is_end {C D : Cat}
 
 (** 选定 end 存储一个顶点、其楔及候选泛性质。 *)
 
-Class HasEnd (D : Cat) {C : Cat} (F : Fct ((C^op) ×C C) D)
+Minks.Mixin HasEnd (D : Cat) {C : Cat} (F : Fct ((C^op) ×C C) D)
   :=
   (** The chosen apex is an object of the supplied codomain. *)
 
@@ -80,10 +80,12 @@ Notation "'end⟨' κ '⟩'" := (end_lift κ)
 
 (** ** 指向选定 end 的中介
 
-    固定具有选定 end 的混合变元双函子，由其泛性质导出中介的计算、唯一性及复合。 *)
+    固定具有选定 end 的混合变元双函子，由其泛性质导出中介的计算、
+    唯一性及复合。 *)
 
 Section ChosenEnd.
-Context {C D : Cat} {F : Fct ((C^op) ×C C) D} `{HE : !HasEnd D F}.
+Context {C D : Cat} {F : Fct ((C^op) ×C C) D}
+  `{HE : !HasEnd D F}.
 
 (** The selected mediator is the unique map with the prescribed legs. *)
 
@@ -114,8 +116,11 @@ Proof. symmetry. apply end_lift_unique. reflexivity. Qed.
 (** 中介保持输入楔的逐点相等。 *)
 
 Global Instance end_lift_proper {W}
-  : Proper (WedgeEq ==> ≈[W, end[F]]) (@end_lift C D F HE W).
-Proof. intros κ μ H. apply end_lift_unique. rewrite end_β. exact H. Qed.
+  : Proper (WedgeEq ==> ≈[W, end[F]]) (end_lift (F := F) (W := W)).
+Proof.
+  intros κ μ H. apply end_lift_unique.
+  rewrite end_β. exact H.
+Qed.
 
 (** Mediators commute with precomposition of the input wedge. *)
 
@@ -135,7 +140,10 @@ Qed.
 Lemma end_hom_ext {W} (f g : Hom W (end[F]))
     (H : ∀ X, πend[F] X ∘ f ≈ πend[F] X ∘ g)
   : f ≈ g.
-Proof. rewrite <- (end_η f), <- (end_η g). apply end_lift_proper. exact H. Qed.
+Proof.
+  rewrite <- (end_η f), <- (end_η g).
+  apply end_lift_proper. exact H.
+Qed.
 
 End ChosenEnd.
 
@@ -210,8 +218,11 @@ Qed.
 
 (** 普通自然变换诱导两个选定 end 之间的映射，只要求这两个 end 存在。 *)
 
-Definition end_map {C D : Cat} {F G : Fct ((C^op) ×C C) D}
-    `{HF : !HasEnd D F} `{HG : !HasEnd D G} (α : F ⇒ G)
+Section ChosenEndMaps.
+Context {C D : Cat} {F G : Fct ((C^op) ×C C) D}
+  `{HF : !HasEnd D F} `{HG : !HasEnd D G}.
+
+Definition end_map (α : F ⇒ G)
   : Hom (end[F]) (end[G])
   := end⟨wedge_map α πend[F]⟩.
 
@@ -219,8 +230,7 @@ Definition end_map {C D : Cat} {F G : Fct ((C^op) ×C C) D}
 
 (** 诱导映射与每个对角分量交换。 *)
 
-Lemma end_map_β {C D : Cat} {F G : Fct ((C^op) ×C C) D}
-    `{HF : !HasEnd D F} `{HG : !HasEnd D G} (α : F ⇒ G) (X : C)
+Lemma end_map_β (α : F ⇒ G) (X : C)
   : πend[G] X ∘ end_map α ≈ α (X, X) ∘ πend[F] X.
 Proof. exact (end_β (wedge_map α πend[F]) X). Qed.
 
@@ -228,14 +238,14 @@ Proof. exact (end_β (wedge_map α πend[F]) X). Qed.
 
 (** end 映射保持自然变换相等。 *)
 
-Global Instance end_map_proper {C D : Cat}
-    {F G : Fct ((C^op) ×C C) D}
-    `{HF : !HasEnd D F} `{HG : !HasEnd D G}
-  : Proper (NatEq ==> ≈[end[F], end[G]]) (@end_map C D F G HF HG).
+Global Instance end_map_proper
+  : Proper (NatEq ==> ≈[end[F], end[G]]) end_map.
 Proof.
   intros α β H. apply end_lift_proper. apply wedge_map_proper;
     [exact H | reflexivity].
 Qed.
+
+End ChosenEndMaps.
 
 (** Identity transformations induce identity end maps. *)
 
@@ -244,19 +254,25 @@ Qed.
 Lemma end_map_id {C D : Cat} {F : Fct ((C^op) ×C C) D}
     `{HF : !HasEnd D F}
   : end_map (IdN (F := F)) ≈ id.
-Proof. apply end_hom_ext. intros X. rewrite end_map_β. cbn. carw. Qed.
+Proof.
+  apply end_hom_ext. intros X.
+  rewrite end_map_β. cbn. carw.
+Qed.
 
 (** Vertical composition induces composition of end maps. *)
 
 (** 垂直复合诱导 end 映射的复合。 *)
 
-Lemma end_map_comp {C D : Cat} {F G K : Fct ((C^op) ×C C) D}
-    `{HF : !HasEnd D F} `{HG : !HasEnd D G} `{HK : !HasEnd D K}
+Lemma end_map_comp {C D : Cat}
+    {F G K : Fct ((C^op) ×C C) D}
+    `{HF : !HasEnd D F} `{HG : !HasEnd D G}
+    `{HK : !HasEnd D K}
     (β : G ⇒ K) (α : F ⇒ G)
   : end_map (β ∘Nv α) ≈ end_map β ∘ end_map α.
 Proof.
   apply end_hom_ext. intros X.
-  rewrite end_map_β, <- comp_assoc, end_map_β, comp_assoc, end_map_β.
+  rewrite end_map_β, <- comp_assoc,
+    end_map_β, comp_assoc, end_map_β.
   apply comp_assoc.
 Qed.
 
@@ -265,18 +281,22 @@ Qed.
 
 (** 自然同构诱导两个选定 end 的同构，其逆是逆自然变换诱导的映射。 *)
 
-Definition end_map_is_iso {C D : Cat} {F G : Fct ((C^op) ×C C) D}
+Definition end_map_is_iso {C D : Cat}
+    {F G : Fct ((C^op) ×C C) D}
     `{HF : !HasEnd D F} `{HG : !HasEnd D G}
     (α : F ⇒ G) (Hα : α ⦂ F ≅N G)
   : is_iso (end_map α).
 Proof.
   exists (end_map (α^-1N Hα)).
-  split; unfold is_linv_of, is_rinv_of; rewrite <- end_map_comp.
+  split; unfold is_linv_of, is_rinv_of;
+    rewrite <- end_map_comp.
   - transitivity (end_map (IdN (F := F))).
-    + apply end_map_proper. intros X. exact (fst (Hα X).2).
+    + apply end_map_proper. intros X.
+      exact (fst (Hα X).2).
     + apply end_map_id.
   - transitivity (end_map (IdN (F := G))).
-    + apply end_map_proper. intros X. exact (snd (Hα X).2).
+    + apply end_map_proper. intros X.
+      exact (snd (Hα X).2).
     + apply end_map_id.
 Defined.
 

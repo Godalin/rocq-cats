@@ -21,18 +21,19 @@ From Cats Require Export
 (** 对角族就是将反 end 的对角族读回 [D]。 *)
 
 Definition CoendDiag {C D : Cat} (F : Fct ((C^op) ×C C) D)
-    (X : @Ob C)
-  : @Ob D
+    (X : C)
+  : D
   := EndDiag (BifunctorOpF F) X.
 
 (** Reversed arrows index the original opposite constraints. An original
     arrow [X → Y] contributes [F (Y,X)], without storing an equality proof. *)
 
-(** 反向箭头为原反约束提供指标。原箭头 [X → Y] 贡献 [F (Y,X)]，不存储相等证明。 *)
+(** 反向箭头为原反约束提供指标。原箭头 [X → Y] 贡献 [F (Y,X)]，
+    不存储相等证明。 *)
 
 Definition CoendSources {C D : Cat} (F : Fct ((C^op) ×C C) D)
     (a : ArrowOb (C^op))
-  : @Ob D
+  : D
   := EndTargets (BifunctorOpF F) a.
 
 (** ** Coproduct Constraints
@@ -42,7 +43,8 @@ Definition CoendSources {C D : Cat} (F : Fct ((C^op) ×C C) D)
 
 (** ** 余积约束
 
-    固定双函子及其对角族和箭头族的选定余积。将这些选择适配为反积，复用 end 构造。 *)
+    固定双函子及其对角族和箭头族的选定余积。
+    将这些选择适配为反积，复用 end 构造。 *)
 
 Section CoproductsCoequalizer.
 Context {C D : Cat} (F : Fct ((C^op) ×C C) D).
@@ -89,7 +91,7 @@ Definition coend_coproduct_target
 
 (** 余等化箭头通过同一个反楔给出余楔。 *)
 
-Definition CoproductsCoequalizerCowedge {E : @Ob D}
+Definition CoproductsCoequalizerCowedge {E : D}
     (e : Hom ∐[CoendDiag F] E)
     (H : e ∘ coend_coproduct_target ≈ e ∘ coend_coproduct_source)
   : Cowedge F E
@@ -103,7 +105,7 @@ Definition CoproductsCoequalizerCowedge {E : @Ob D}
 
 (** 候选余等化子由反 end 定理得到 coend 性质，不重复中介或唯一性论证。 *)
 
-Definition coproducts_coequalizer_coend {E : @Ob D}
+Definition coproducts_coequalizer_coend {E : D}
     (e : Hom ∐[CoendDiag F] E)
     (H : e ∘ coend_coproduct_target ≈ e ∘ coend_coproduct_source)
     (HE : is_coequalizer coend_coproduct_target coend_coproduct_source E e)
@@ -115,20 +117,22 @@ Definition coproducts_coequalizer_coend {E : @Ob D}
 
 (** 一个候选余等化子选取同一个反 end。 *)
 
-Program Definition CoproductsCoequalizerCoendOf {E : @Ob D}
+Definition CoproductsCoequalizerCoendOf {E : D}
     (e : Hom ∐[CoendDiag F] E)
     (HE : is_coequalizer coend_coproduct_target coend_coproduct_source E e)
   : HasCoend D F
-  := HasCoendOfOpEnd
-      (@ProductsEqualizerEndOf (C^op) (D^op) (BifunctorOpF F)
-        coend_diagonal_product coend_sources_product E e HE).
+  :=
+  {|hasOpEnd :=
+      @ProductsEqualizerEndOf (C^op) (D^op) (BifunctorOpF F)
+        coend_diagonal_product coend_sources_product E e HE
+  |}.
 
 (** Two coproducts and chosen coequalizers select a coend. Its sole stored
     universal object is the end already constructed in the opposite category. *)
 
-(** 两个余积及选定余等化子选取 coend；唯一存储的泛对象是反范畴中已经构造的 end。 *)
+(** 两个余积及选定余等化子选取 coend，存储的泛对象是反范畴中已构造的 end。 *)
 
-Program Definition CoproductsCoequalizerCoend `{HE : !HasCoequalizer D}
+Definition CoproductsCoequalizerCoend `{HE : !HasCoequalizer D}
   : HasCoend D F
   := CoproductsCoequalizerCoendOf
       πcoeq[coend_coproduct_target, coend_coproduct_source]

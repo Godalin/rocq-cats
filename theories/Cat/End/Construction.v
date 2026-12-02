@@ -60,7 +60,7 @@ Definition end_product_covariant
       (Y := (arrow_dom a, arrow_cod a)) (id, arrow_map a)
       ∘ π∏[EndDiag F] (arrow_dom a)).
 
-(** Apply the contravariant arrow action after the target diagonal projection. *)
+(** Apply the contravariant action after the target diagonal projection. *)
 
 (** 在目标的对角投影后应用逆变箭头作用。 *)
 
@@ -124,7 +124,7 @@ Proof.
   exact (wedge_comm κ (arrow_map a)).
 Qed.
 
-(** The full end property reuses unique factorization of constrained families. *)
+(** The end property reuses unique factorization of constrained families. *)
 
 (** 完整 end 性质复用受约束族的唯一分解。 *)
 
