@@ -131,7 +131,7 @@ Defined.
 (** 状态返回在通常结果类型上自然。 *)
 
 Program Definition StatePureN@{r e u p +} (R : SetC@{r e})
-  : IdF ⇒ StateF@{r e u p _ _ _ _} R
+  : IdF ⇒ StateF@{r e u p _} R
   :=
   {|nt X := state_pure R X
   |}.
@@ -142,7 +142,7 @@ Next Obligation. intros x r. split; reflexivity. Qed.
 (** 状态压平在通常结果类型上自然。 *)
 
 Program Definition StateJoinN@{r e u p +} (R : SetC@{r e})
-  : (StateF@{r e u p _ _ _ _} R ∘F
+  : (StateF@{r e u p _} R ∘F
       StateF R) ⇒ StateF R
   :=
   {|nt X := state_join R X
@@ -197,7 +197,7 @@ Defined.
 
 Program Definition StateStrengthN@{r e u p +} (R : SetC@{r e})
   : (tensorF (IM := HasMonoidal_interchange SetCartMonoidal) ∘F
-      (IdF ×F StateF@{r e u p _ _ _ _} R)) ⇒
+      (IdF ×F StateF@{r e u p _} R)) ⇒
       (StateF R ∘F tensorF (IM := HasMonoidal_interchange SetCartMonoidal))
   :=
   {|nt p := state_strength R (fst p) (snd p)
@@ -271,5 +271,5 @@ Definition StateArrow@{r e u p +} (R : SetC@{r e})
     模型值，导入不会选取实例。 *)
 
 Definition StateArrowApply@{r e u +} (R : SetC@{r e})
-  : ArrowApply (KleisliCat (StateM@{r e u u _ _ _ _ _} R))
+  : ArrowApply (KleisliCat (StateM@{r e u u _ _ _} R))
   := KleisliArrowApply (StateStrongM R).
