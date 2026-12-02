@@ -40,6 +40,10 @@ Example stable_factor_comm
   : Sub_fmap k (ToposImage f) ∘ stable_image_factor ≈ v.
 Proof. exact (topos_image_pullback_factor_comm H). Qed.
 
+Example stable_factor_boundary
+  : pb2 k (ToposImage f) ∘ stable_image_factor ≈ topos_image_factor f ∘ u.
+Proof. exact (topos_image_pullback_factor_boundary H). Qed.
+
 Example stable_factor_cancel {D : C}
     (a b : Hom (Sub_fmap k (ToposImage f)) D)
     (E : a ∘ stable_image_factor ≈ b ∘ stable_image_factor)
