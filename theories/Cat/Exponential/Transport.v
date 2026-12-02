@@ -6,12 +6,12 @@ From Cats Require Import
 
 (** * Transport of Exponential Objects
 
-    Changing the argument and result by isomorphisms preserves the full
-    exponential property, with the same representing object. *)
+    Isomorphisms transport the full exponential property in its argument,
+    result or representing object, with the corresponding evaluation map. *)
 
 (** * 指数对象的同构运输
 
-    沿参数与结果的同构变换保持完整指数泛性质，表示对象保持相同。 *)
+    沿参数、结果或表示对象的同构运输完整指数泛性质，并相应改变求值映射。 *)
 
 Section ExponentialTransport.
 Context {C : Cat} `{HP : !HasProduct C}.
@@ -33,6 +33,35 @@ Proof.
          |}.
   - rewrite <- H. exact Hh.
   - intros k Hk. apply Hunique. rewrite H. exact Hk.
+Defined.
+
+(** Transport the representing object along an isomorphism that commutes
+    with evaluation. The new transpose composes the old one with the
+    forward isomorphism; argument and result objects remain fixed. *)
+
+(** 沿与求值交换的同构运输表示对象。新转置由旧转置后接正向同构得到；参数
+    与结果对象保持不变。 *)
+
+Definition exp_apex_iso {X Y E E' : @Ob C}
+    {ev : Hom (E × X) Y} (HE : is_exp X Y E ev)
+    (i : E ≅ E') (ev' : Hom (E' × X) Y)
+    (H : ev' ∘ (i.1 × id) ≈ ev)
+  : is_exp X Y E' ev'.
+Proof.
+  intros Z f. destruct (HE Z f) as [h [Hh Hu]].
+  exists (i.1 ∘ h). refine {|this := _
+                           ; that := _
+                           |}.
+  - transitivity ((ev' ∘ (i.1 × id)) ∘ (h × id)).
+    + rewrite comp_assoc, <- cross_comp, comp_id_l. reflexivity.
+    + rewrite H. exact Hh.
+  - intros k Hk.
+    assert (K : i.2.1 ∘ k ≈ h).
+    { apply Hu.
+      rewrite <- H, comp_assoc, <- cross_comp, comp_id_l,
+        <- comp_assoc, (snd i.2.2), comp_id_l.
+      exact Hk. }
+    rewrite <- K, <- comp_assoc, (snd i.2.2), comp_id_l. reflexivity.
 Defined.
 
 (** Transport evaluation contravariantly in its argument and covariantly in
