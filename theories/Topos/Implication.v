@@ -139,6 +139,47 @@ Proof.
       (snd U (sub_factor_comp (snd F) (sub_factor_comp H (fst G))))).
 Defined.
 
+(** Restrict the same entailment to any displayed monomorphism. Transport
+    the classified restriction along the existing mutual factors, without
+    equating the selected inverse image with the supplied domain. Apply
+    the derived [predicate_le_proper] maps directly to keep factors reducible. *)
+
+(** 将同一蕴含限制到任意展示单态射。沿已有相互因子运输分类限制，
+    不将选定逆像与给定定义域识别为相等。直接应用导出的
+    [predicate_le_proper] 映射，使因子保持可归约。 *)
+
+Definition predicate_le_mono_restriction {X Y : C} (m : X ↣ Y)
+    (f g : Hom Y Ω)
+  : f ∧Ω χ m ⊢Ω g ↔ f ∘ m ⊢Ω g ∘ m.
+Proof.
+  pose (s := {|sub := X; sub_mono := m|}).
+  pose (E := classified_char_sub s).
+  pose (R := predicate_le_restriction (χ m) f g).
+  pose (K := classified_sub_congr (conjunction_comm f (χ m))). split.
+  - intros H.
+    assert (Hv : ClassifiedSub (χ m) ∘ (snd E).1 ≈ m).
+    { symmetry. exact (snd E).2. }
+    assert (L : (f ∘ ClassifiedSub (χ m)) ∘ (snd E).1
+      ⊢Ω (g ∘ ClassifiedSub (χ m)) ∘ (snd E).1).
+    { exact (predicate_le_subst (snd E).1
+        (fst R (sub_factor_comp (snd K) H))). }
+    assert (Ef : (f ∘ ClassifiedSub (χ m)) ∘ (snd E).1 ≈ f ∘ m).
+    { rewrite comp_assoc, Hv. reflexivity. }
+    assert (Eg : (g ∘ ClassifiedSub (χ m)) ∘ (snd E).1 ≈ g ∘ m).
+    { rewrite comp_assoc, Hv. reflexivity. }
+    exact (fst (predicate_le_proper _ _ Ef _ _ Eg) L).
+  - intros H. apply (sub_factor_comp (fst K)). apply (snd R).
+    assert (Hu : m ∘ (fst E).1 ≈ ClassifiedSub (χ m)).
+    { symmetry. exact (fst E).2. }
+    assert (L : (f ∘ m) ∘ (fst E).1 ⊢Ω (g ∘ m) ∘ (fst E).1).
+    { exact (predicate_le_subst (fst E).1 H). }
+    assert (Ef : (f ∘ m) ∘ (fst E).1 ≈ f ∘ ClassifiedSub (χ m)).
+    { rewrite comp_assoc, Hu. reflexivity. }
+    assert (Eg : (g ∘ m) ∘ (fst E).1 ≈ g ∘ ClassifiedSub (χ m)).
+    { rewrite comp_assoc, Hu. reflexivity. }
+    exact (fst (predicate_le_proper _ _ Ef _ _ Eg) L).
+Defined.
+
 (** Internal implication is true exactly when its antecedent entails its
     consequent. Both directions preserve Type-valued witnesses. *)
 

@@ -130,6 +130,18 @@ Adding products and exponentials, the
 [projection adjunction client](../../theories/Topos/ForallAdjunction.v) applies
 the general preorder bridge to assemble an actual right adjunction,
 retaining the same transposes and quantifier evaluation counit.
+The optional [arbitrary-arrow universal quantifier](../../theories/Topos/ForallAlong.v)
+uses the existing equalizer to classify an arrow's graph. Projection
+quantification of the implication from the graph to the source predicate
+gives a right adjoint to arbitrary substitution. Its Type-valued correspondence,
+functor and actual adjunction retain the restriction and quantification maps.
+The graph and implication use the equalizers derived from the same products
+and pullbacks; callers supply no additional choice. On a product projection,
+the result agrees with the original quantifier in predicate equality.
+`∀Ω⟦k; f⟧` denotes quantification along an arrow, while `∀Ω[A] f` retains
+its original meaning of quantifying a fixed product factor. The reusable
+[monomorphism restriction](../../theories/Topos/Implication.v) transports the
+existing classified restriction through retained mutual factors.
 The optional [bottom module](../../theories/Topos/Bottom.v) quantifies over truth
 values to obtain false, the least predicate and least subobject in each
 context. Inverse image preserves these subobjects; their initial structure
@@ -151,8 +163,8 @@ the same factors and transposes. Frobenius moves a substituted conjunct
 outside this existential, using the existing Heyting adjunction and equalizers
 derived from the same products and pullbacks. It needs no extra structure,
 choice principle or image-stability assumption. This supplies arbitrary-arrow
-existential quantification; arbitrary-arrow universal quantification,
-Beck–Chevalley and a packaged hyperdoctrine remain separate.
+existential quantification; Beck–Chevalley and a packaged hyperdoctrine
+remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
 of two images in a double power object. They construct binary injections,
 copairs and their full universal property, then reuse the existing finite
