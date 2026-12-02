@@ -68,7 +68,7 @@ Definition TriangleHornAmbient@{u p +}
 (** 原阶段已有的运输与限制给出其实际区域。 *)
 
 Program Definition TriangleHornRegion@{u p +} (r : Ordinal 2) (k : nat)
-  : PresheafRegion (TriangleHornAmbient@{u p _ _ _ _ _ _ _})
+  : PresheafRegion (TriangleHornAmbient@{u p _ _ _ _ _})
   :=
   {|region_member n x := is_triangle_horn_stage r k
       (lower (fst x)) (lower (snd x))
@@ -110,7 +110,7 @@ Context (r : Ordinal 2) (s : Ordinal 8).
 (** 像中的点给出一个实际因子，而非仅有存在性。 *)
 
 Program Definition TriangleHornCellRegion
-  : PresheafRegion (TriangleHornAmbient@{u p _ _ _ _ _ _ _})
+  : PresheafRegion (TriangleHornAmbient@{u p _ _ _ _ _})
   :=
   {|region_member n x :=
       ∃ h : (@Hom Δ) n (S (simplex_triangle_horn_face_dim s)),
@@ -203,7 +203,7 @@ Definition TriangleHornStepUnion
     旧阶段的界，不用于运输单形数据。 *)
 
 Definition triangle_horn_next_union n
-    (x : TriangleHornAmbient@{u p _ _ _ _ _ _ _} n)
+    (x : TriangleHornAmbient@{u p _ _ _ _ _} n)
     (H : region_member (TriangleHornRegion r (S (fin_rank s))) x)
   : region_member (RegionUnion (TriangleHornRegion r (fin_rank s))
       TriangleHornCellRegion) x.
@@ -223,7 +223,7 @@ Defined.
 (** 反之，并的两个分支都属于下一阶段。 *)
 
 Definition triangle_horn_union_next n
-    (x : TriangleHornAmbient@{u p _ _ _ _ _ _ _} n)
+    (x : TriangleHornAmbient@{u p _ _ _ _ _} n)
     (H : region_member (RegionUnion (TriangleHornRegion r (fin_rank s))
       TriangleHornCellRegion) x)
   : region_member (TriangleHornRegion r (S (fin_rank s))) x.
