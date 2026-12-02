@@ -89,8 +89,8 @@ End NaturalFamily.
 Section Triangle.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC).
-Let I : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC
+Context (Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC).
+Let I : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC
   := StrongHomProf MC.
 Context `{HP : !HasProfComp C C C I P}.
 Context `{HQ : !HasProfComp C C C Q I}.

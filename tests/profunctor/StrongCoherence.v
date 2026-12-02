@@ -34,7 +34,7 @@ Definition MC : HasMonoidal C
       (λ _ _ _ _, tt) (λ _ _, tt).
 
 Program Definition HC
-    (Q P : StrongProf@{Set Set _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC)
+    (Q P : StrongProf@{Set Set _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC)
   : HasProfComp C C C Q P
   := {|hasProfCompCoend X Y := SetCat_Coend C (ProfCompKernel Q P X Y)|}.
 #[local] Existing Instance HC.
