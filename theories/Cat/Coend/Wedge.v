@@ -49,8 +49,7 @@ Lemma cowedge_comm {C D : Cat} {F : Fct ((C^op) ×C C) D} {W}
     ≈ κ Y ∘ fmap F (X := (Y, X)) (Y := (Y, Y)) (id, f).
 Proof.
   symmetry.
-  exact (@wedge_comm (C^op) (D^op) (BifunctorOpF F) W
-    (op_wedge κ) Y X f).
+  exact (wedge_comm (op_wedge κ) f).
 Qed.
 
 (** Ordinary cowedge legs with their commuting equation enable the same
@@ -65,11 +64,8 @@ Program Definition CowedgeOf {C D : Cat}
       κ X ∘ fmap F (X := (Y, X)) (Y := (X, X)) (f, id)
       ≈ κ Y ∘ fmap F (X := (Y, X)) (Y := (Y, Y)) (id, f))
   : Cowedge F W
-  :=
-  {|op_wedge :=
-      {|wedge_leg X := κ X
-      |}
-  |}.
+  := CowedgeOfOpWedge
+      (MakeWedge κ {|wedge_comm := _|}).
 Next Obligation. symmetry. exact (Hκ Y X f). Qed.
 
 (** Compare cowedges using the equality of the stored opposite wedges. *)

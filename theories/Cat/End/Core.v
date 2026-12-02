@@ -28,7 +28,7 @@ Definition is_end {C D : Cat}
 
 (** 选定 end 存储一个顶点、其楔及候选泛性质。 *)
 
-Class HasEnd (D : Cat) {C : Cat} (F : Fct ((C^op) ×C C) D)
+Minks.Mixin HasEnd (D : Cat) {C : Cat} (F : Fct ((C^op) ×C C) D)
   :=
   (** The chosen apex is an object of the supplied codomain. *)
 
@@ -83,7 +83,8 @@ Notation "'end⟨' κ '⟩'" := (end_lift κ)
     固定具有选定 end 的混合变元双函子，由其泛性质导出中介的计算、唯一性及复合。 *)
 
 Section ChosenEnd.
-Context {C D : Cat} {F : Fct ((C^op) ×C C) D} `{HE : !HasEnd D F}.
+Context {C D : Cat} {F : Fct ((C^op) ×C C) D}
+  `{HE : !HasEnd D F}.
 
 (** The selected mediator is the unique map with the prescribed legs. *)
 
@@ -205,13 +206,25 @@ Proof.
   exact ((terminal_unique (end_terminal Hκ) (end_terminal Hμ)).1.2 X).
 Qed.
 
+(** ** Maps between Chosen Ends
+
+    Fix two mixed-variance bifunctors and their respective choices. A
+    natural transformation induces a map through the selected mediator. *)
+
+(** ** 选定 end 之间的映射
+
+    固定两个混合变元双函子及其各自的选择。自然变换通过选定中介诱导映射。 *)
+
+Section ChosenEndMaps.
+Context {C D : Cat} {F G : Fct ((C^op) ×C C) D}
+  `{HF : !HasEnd D F} `{HG : !HasEnd D G}.
+
 (** An ordinary natural transformation induces a map of the two selected
     ends. Only these two ends need to exist. *)
 
 (** 普通自然变换诱导两个选定 end 之间的映射，只要求这两个 end 存在。 *)
 
-Definition end_map {C D : Cat} {F G : Fct ((C^op) ×C C) D}
-    `{HF : !HasEnd D F} `{HG : !HasEnd D G} (α : F ⇒ G)
+Definition end_map (α : F ⇒ G)
   : Hom (end[F]) (end[G])
   := end⟨wedge_map α πend[F]⟩.
 
@@ -219,8 +232,7 @@ Definition end_map {C D : Cat} {F G : Fct ((C^op) ×C C) D}
 
 (** 诱导映射与每个对角分量交换。 *)
 
-Lemma end_map_β {C D : Cat} {F G : Fct ((C^op) ×C C) D}
-    `{HF : !HasEnd D F} `{HG : !HasEnd D G} (α : F ⇒ G) (X : C)
+Lemma end_map_β (α : F ⇒ G) (X : C)
   : πend[G] X ∘ end_map α ≈ α (X, X) ∘ πend[F] X.
 Proof. exact (end_β (wedge_map α πend[F]) X). Qed.
 
@@ -228,14 +240,14 @@ Proof. exact (end_β (wedge_map α πend[F]) X). Qed.
 
 (** end 映射保持自然变换相等。 *)
 
-Global Instance end_map_proper {C D : Cat}
-    {F G : Fct ((C^op) ×C C) D}
-    `{HF : !HasEnd D F} `{HG : !HasEnd D G}
-  : Proper (NatEq ==> ≈[end[F], end[G]]) (@end_map C D F G HF HG).
+Global Instance end_map_proper
+  : Proper (NatEq ==> ≈[end[F], end[G]]) end_map.
 Proof.
   intros α β H. apply end_lift_proper. apply wedge_map_proper;
     [exact H | reflexivity].
 Qed.
+
+End ChosenEndMaps.
 
 (** Identity transformations induce identity end maps. *)
 

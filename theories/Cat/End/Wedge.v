@@ -15,27 +15,45 @@ From Cats Require Import
 (** 楔具有固定顶点及对角腿。对于箭头 [f : X → Y]，两条腿映射到 [F (X,Y)] 后
     相等。这种特殊的双自然性足以定义 end，不假定任意双自然变换可复合。 *)
 
-Record Wedge {C D : Cat}
-  (F : Fct ((C^op) ×C C) D) (W : D)
-  := WedgeOfLegs
-  (** The primary view is the family of arrows to diagonal values. *)
+(** A diagonal leg family is native dependent function data. *)
 
-  (** 主视图是指向对角值的箭头族。 *)
+(** 对角腿族是原生依赖函数数据。 *)
 
-  { wedge_leg (X : C) :> Hom W (F (X, X))
+Definition WedgeLegs {C D : Cat}
+    (F : Fct ((C^op) ×C C) D) (W : D)
+  := ∀ X : C, Hom W (F (X, X)).
 
-  (** The covariant and contravariant actions agree on the two legs. *)
+Identity Coercion wedge_legs_fun : WedgeLegs >-> Funclass.
 
-  (** 协变和逆变作用将两条腿映成相等的箭头。 *)
+(** Dinaturality is a law on the supplied legs, using the specified Hom
+    equality. It selects no second leg family. *)
 
-  ; wedge_comm {X Y : C} (f : Hom X Y)
-    : fmap (AtLF F X) f ∘ wedge_leg X
-      ≈ fmap (AtRF F Y) f ∘ wedge_leg Y
+(** 双自然性是给定腿族上的定律，使用指定 Hom 相等，不另选腿族。 *)
+
+Minks.Mixin IsWedge {C D : Cat}
+    (F : Fct ((C^op) ×C C) D) (W : D) (legs : WedgeLegs F W)
+  :=
+  { wedge_comm {X Y : C} (f : Hom X Y)
+    : fmap (AtLF F X) f ∘ legs X
+      ≈ fmap (AtRF F Y) f ∘ legs Y
   }.
 
-Arguments WedgeOfLegs {_ _ _ _} _ _.
-Arguments wedge_leg {_ _ _ _} _ _.
-Arguments wedge_comm {_ _ _ _} _ {_ _} _.
+(** A complete wedge retains the native leg family and its own
+    dinaturality component. Its primary view evaluates those same legs. *)
+
+(** 完整楔保留原生腿族及其自身的双自然性组件；主要视图求值同一份腿族。 *)
+
+Minks.Struct Wedge {C D : Cat}
+    (F : Fct ((C^op) ×C C) D) (W : D)
+  extends @WedgeLegs C D F W
+  with  isWedge as isWedge : IsWedge [C, D, F, W, carrier].
+
+Arguments MakeWedge {_ _ _ _} _ _.
+Arguments WedgeToWedgeLegs {_ _ _ _} _ _.
+Arguments isWedge {_ _ _ _} _.
+Arguments wedge_comm {_ _ _ _ _} _ {_ _} _.
+
+Coercion isWedge : Wedge >-> IsWedge.
 
 (** Compare only the legs, using the specified equality in the codomain. *)
 
@@ -71,9 +89,8 @@ Program Definition wedge_comp {C D : Cat}
     {F : Fct ((C^op) ×C C) D} {W V : D}
     (κ : Wedge F W) (f : Hom V W)
   : Wedge F V
-  :=
-  {|wedge_leg X := κ X ∘ f
-  |}.
+  := MakeWedge (λ X, κ X ∘ f)
+      {|wedge_comm := _|}.
 Next Obligation.
   rewrite <- !comp_assoc, (wedge_comm κ f0). reflexivity.
 Qed.
@@ -102,7 +119,7 @@ Lemma wedge_comp_id {C D : Cat}
     {F : Fct ((C^op) ×C C) D} {W}
     (κ : Wedge F W)
   : κ ∘Wedge id ≈W κ.
-Proof. intros X. apply comp_id_r. Qed.
+Proof. intros X. cbn. apply comp_id_r. Qed.
 
 (** Successive precomposition agrees with composition of the apex maps. *)
 
@@ -112,7 +129,7 @@ Lemma wedge_comp_assoc {C D : Cat}
     {F : Fct ((C^op) ×C C) D} {W V U}
     (κ : Wedge F W) (f : Hom V W) (g : Hom U V)
   : (κ ∘Wedge f) ∘Wedge g ≈W κ ∘Wedge (f ∘ g).
-Proof. intros X. apply comp_assoc. Qed.
+Proof. intros X. cbn. apply comp_assoc. Qed.
 
 (** An ordinary natural transformation maps wedges to wedges. Only its
     naturality and the original wedge equation are needed. *)
@@ -123,9 +140,8 @@ Program Definition wedge_map {C D : Cat}
     {F G : Fct ((C^op) ×C C) D} {W} (α : F ⇒ G)
     (κ : Wedge F W)
   : Wedge G W
-  :=
-  {|wedge_leg X := α (X, X) ∘ κ X
-  |}.
+  := MakeWedge (λ X, α (X, X) ∘ κ X)
+      {|wedge_comm := _|}.
 Next Obligation.
   rewrite <- !comp_assoc, <- !nat_naturality, !comp_assoc,
     (wedge_comm κ f). reflexivity.

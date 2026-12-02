@@ -103,9 +103,8 @@ Program Definition ProductsEqualizerWedge {E : @Ob D}
     (e : Hom E ∏[EndDiag F])
     (H : end_product_covariant ∘ e ≈ end_product_contravariant ∘ e)
   : Wedge F E
-  :=
-  {|wedge_leg X := π∏[EndDiag F] X ∘ e
-  |}.
+  := MakeWedge (λ X, π∏[EndDiag F] X ∘ e)
+      {|wedge_comm := _|}.
 Next Obligation. apply end_product_comm. exact H. Qed.
 
 (** Every wedge equalizes the two constraints after diagonal pairing. *)

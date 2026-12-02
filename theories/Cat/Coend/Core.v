@@ -39,8 +39,8 @@ Defined.
 
 (** 选定 coend 仅存储反范畴中的一个选定 end。 *)
 
-Class HasCoend (D : Cat) {C : Cat} (F : Fct ((C^op) ×C C) D)
-  := HasCoendOfOpEnd
+Minks.Mixin HasCoend (D : Cat) {C : Cat} (F : Fct ((C^op) ×C C) D)
+  :=
   (** Inherit exactly the chosen opposite end and its witnesses. *)
 
   (** 恰好继承选定反 end 及其见证。 *)
@@ -48,44 +48,51 @@ Class HasCoend (D : Cat) {C : Cat} (F : Fct ((C^op) ×C C) D)
   { hasOpEnd :: HasEnd (D^op) (BifunctorOpF F)
   }.
 
-Arguments HasCoendOfOpEnd {_ _ _} _.
+(** ** The Selected Opposite End
+
+    Fix a bifunctor and its chosen coend. Read its object, injections and
+    universal property from that choice's stored end in the opposite category. *)
+
+(** ** 选定的反范畴 end
+
+    固定双函子及其选定 coend。从该选择所存的反范畴 end 读取对象、注入和泛性质。 *)
+
+Section CoendData.
+Context {C D : Cat} (F : Fct ((C^op) ×C C) D)
+  `{HC : !HasCoend D F}.
 
 (** The selected coend object is the same selected opposite-end object. *)
 
 (** 选定 coend 对象就是同一个选定反 end 对象。 *)
 
-Definition CoendObj {C D : Cat} (F : Fct ((C^op) ×C C) D)
-    `{HC : !HasCoend D F}
+Definition CoendObj
   : D
   := end[BifunctorOpF F].
-
-Arguments CoendObj {_ _} _ {_}.
-Notation "'coend[' F ']'" := (CoendObj F)
-  (at level 0, format "coend[ F ]")
-  : ob_scope.
 
 (** The chosen cowedge reads the stored opposite-end projections as injections. *)
 
 (** 选定余楔将存储的反 end 投影读作注入。 *)
 
-Definition coend_cowedge {C D : Cat} (F : Fct ((C^op) ×C C) D)
-    `{HC : !HasCoend D F}
-  : Cowedge F (coend[F])
+Definition coend_cowedge
+  : Cowedge F CoendObj
   := CowedgeOfOpWedge πend[BifunctorOpF F].
-
-Arguments coend_cowedge {_ _} _ {_}.
-Notation "'ιcoend[' F ']'" := (coend_cowedge F)
-  (at level 0, format "ιcoend[ F ]")
-  : hom_scope.
 
 (** Universality reuses the same witness without rebuilding mediators. *)
 
 (** 泛性质复用同一个见证，不重建中介。 *)
 
-Definition coend_universal {C D : Cat} (F : Fct ((C^op) ×C C) D)
-    `{HC : !HasCoend D F}
-  : is_coend ιcoend[F]
+Definition coend_universal
+  : is_coend coend_cowedge
   := end_universal (BifunctorOpF F).
+
+End CoendData.
+
+Notation "'coend[' F ']'" := (CoendObj F)
+  (at level 0, format "coend[ F ]")
+  : ob_scope.
+Notation "'ιcoend[' F ']'" := (coend_cowedge F)
+  (at level 0, format "ιcoend[ F ]")
+  : hom_scope.
 
 (** Descending from a coend is lifting into the original opposite end. *)
 
@@ -110,7 +117,8 @@ Notation "'coend⟨' κ '⟩'" := (coend_desc κ)
     固定具有选定 coend 的双函子，以下下降定律均为反范畴中已有的 end 定律。 *)
 
 Section ChosenCoend.
-Context {C D : Cat} {F : Fct ((C^op) ×C C) D} `{HC : !HasCoend D F}.
+Context {C D : Cat} {F : Fct ((C^op) ×C C) D}
+  `{HC : !HasCoend D F}.
 
 (** The inherited mediator is unique with its prescribed injection equations. *)
 
@@ -191,13 +199,25 @@ Lemma coend_unique_β {C D : Cat} {F : Fct ((C^op) ×C C) D} {E K}
   : (coend_unique Hκ Hμ).1 ∘ κ X ≈ μ X.
 Proof. exact (end_unique_β Hμ Hκ X). Qed.
 
+(** ** Maps between Chosen Coends
+
+    Fix two bifunctors and their chosen coends. Maps and their laws come
+    from the corresponding selected end maps in the opposite category. *)
+
+(** ** 选定 coend 之间的映射
+
+    固定两个双函子及其选定 coend。映射和定律均来自反范畴中对应的选定 end 映射。 *)
+
+Section ChosenCoendMaps.
+Context {C D : Cat} {F G : Fct ((C^op) ×C C) D}
+  `{HF : !HasCoend D F} `{HG : !HasCoend D G}.
+
 (** A bifunctor transformation induces the opposite end map. Only its two
     endpoint coends are required. *)
 
 (** 双函子自然变换诱导反 end 映射，只要求两端的 coend。 *)
 
-Definition coend_map {C D : Cat} {F G : Fct ((C^op) ×C C) D}
-    `{HF : !HasCoend D F} `{HG : !HasCoend D G} (α : F ⇒ G)
+Definition coend_map (α : F ⇒ G)
   : Hom (coend[F]) (coend[G])
   := end_map (bifunctor_op_nt α).
 
@@ -205,8 +225,7 @@ Definition coend_map {C D : Cat} {F G : Fct ((C^op) ×C C) D}
 
 (** 诱导 coend 映射具有指定的注入分量。 *)
 
-Lemma coend_map_β {C D : Cat} {F G : Fct ((C^op) ×C C) D}
-    `{HF : !HasCoend D F} `{HG : !HasCoend D G} (α : F ⇒ G) (X : C)
+Lemma coend_map_β (α : F ⇒ G) (X : C)
   : coend_map α ∘ ιcoend[F] X ≈ ιcoend[G] X ∘ α (X, X).
 Proof. exact (end_map_β (bifunctor_op_nt α) X). Qed.
 
@@ -214,17 +233,16 @@ Proof. exact (end_map_β (bifunctor_op_nt α) X). Qed.
 
 (** coend 映射保持同样的自然变换相等。 *)
 
-Global Instance coend_map_proper {C D : Cat}
-    {F G : Fct ((C^op) ×C C) D}
-    `{HF : !HasCoend D F} `{HG : !HasCoend D G}
-  : Proper (NatEq ==> ≈[coend[F], coend[G]])
-      (@coend_map C D F G HF HG).
+Global Instance coend_map_proper
+  : Proper (NatEq ==> ≈[coend[F], coend[G]]) coend_map.
 Proof.
   intros α β H.
   apply (@end_map_proper (C^op) (D^op)
     (BifunctorOpF G) (BifunctorOpF F)).
   exact (bifunctor_op_nt_proper α β H).
 Qed.
+
+End ChosenCoendMaps.
 
 (** The coend identity law is the opposite end identity law. *)
 

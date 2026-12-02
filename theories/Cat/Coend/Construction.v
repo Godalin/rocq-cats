@@ -119,9 +119,10 @@ Program Definition CoproductsCoequalizerCoendOf {E : @Ob D}
     (e : Hom ∐[CoendDiag F] E)
     (HE : is_coequalizer coend_coproduct_target coend_coproduct_source E e)
   : HasCoend D F
-  := HasCoendOfOpEnd
-      (@ProductsEqualizerEndOf (C^op) (D^op) (BifunctorOpF F)
-        coend_diagonal_product coend_sources_product E e HE).
+  :=
+  {|hasOpEnd := @ProductsEqualizerEndOf (C^op) (D^op) (BifunctorOpF F)
+      coend_diagonal_product coend_sources_product E e HE
+  |}.
 
 (** Two coproducts and chosen coequalizers select a coend. Its sole stored
     universal object is the end already constructed in the opposite category. *)

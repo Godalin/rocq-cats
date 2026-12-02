@@ -18,35 +18,39 @@ From Cats Require Import
     也保留各余楔的腿、选定顶点和下降见证，不引入独立的对偶泛性质或选择。 *)
 
 (** Read forward end reorientation as cowedge reorientation, rebundling
-    only the stored wedge presentation, without equating functor records. *)
+    only the stored wedge presentation, without equating functor records.
+    Read its commuting witness directly from the stored wedge: descent
+    may rebuild the cowedge wrapper around that same wedge. *)
 
-(** 将正向 end 重定向读作余楔重定向，只重包装存储的楔表示，不等同函子记录。 *)
+(** 将正向 end 重定向读作余楔重定向，只重包装存储的楔表示，不等同函子记录。
+    直接从存储的楔读取交换见证，因为下降运算可能在同一个楔外重建余楔包装。 *)
 
-Program Definition cowedge_index_op {C D : Cat}
+Definition cowedge_index_op {C D : Cat}
     {F : Fct ((C^op) ×C C) D} {W} (κ : Cowedge F W)
-  : Cowedge (BifunctorIndexOpF F) W
-  :=
-  {|op_wedge :=
-      {|wedge_leg X := wedge_index_op (op_wedge κ) X
-      |}
-  |}.
-Next Obligation. exact (wedge_comm (wedge_index_op (op_wedge κ)) f). Defined.
+  : Cowedge (BifunctorIndexOpF F) W.
+Proof.
+  refine (CowedgeOfOpWedge
+    (MakeWedge (F := BifunctorOpF (BifunctorIndexOpF F))
+      (λ X, wedge_index_op (op_wedge κ) X) {|wedge_comm := _|})).
+  intros X Y f. exact (wedge_comm (wedge_index_op (op_wedge κ)) f).
+Defined.
 
 (** The backward wrapper retains the stored legs and reverses the same end
-    commuting equation. *)
+    commuting equation. Both wrappers let an abstract universal mediator
+    compute with the reconstructed cowedge, as in [coend_index_op_desc]. *)
 
-(** 反向包装保留存储的腿，并反转同一 end 交换方程。 *)
+(** 反向包装保留存储的腿，并反转同一 end 交换方程。两个包装都使抽象泛中介可在
+    重建的余楔上计算，如 [coend_index_op_desc] 所示。 *)
 
-Program Definition cowedge_index_unop {C D : Cat}
+Definition cowedge_index_unop {C D : Cat}
     {F : Fct ((C^op) ×C C) D} {W}
     (κ : Cowedge (BifunctorIndexOpF F) W)
-  : Cowedge F W
-  :=
-  {|op_wedge :=
-      {|wedge_leg X := κ X
-      |}
-  |}.
-Next Obligation. symmetry. exact (wedge_comm (op_wedge κ) f). Defined.
+  : Cowedge F W.
+Proof.
+  refine (CowedgeOfOpWedge
+    (MakeWedge (F := BifunctorOpF F) (λ X, κ X) {|wedge_comm := _|})).
+  intros X Y f. exact (symmetry (wedge_comm (op_wedge κ) f)).
+Defined.
 
 (** ** Equality and Round Trips
 
@@ -66,7 +70,7 @@ Context {C D : Cat} {F : Fct ((C^op) ×C C) D} {W : @Ob D}.
 
 Lemma cowedge_index_op_proper (κ μ : Cowedge F W) (H : κ ≈CW μ)
   : cowedge_index_op κ ≈CW cowedge_index_op μ.
-Proof. exact H. Defined.
+Proof. exact H. Qed.
 
 (** Backward reorientation preserves the same equality. *)
 
@@ -75,7 +79,7 @@ Proof. exact H. Defined.
 Lemma cowedge_index_unop_proper
     (κ μ : Cowedge (BifunctorIndexOpF F) W) (H : κ ≈CW μ)
   : cowedge_index_unop κ ≈CW cowedge_index_unop μ.
-Proof. exact H. Defined.
+Proof. exact H. Qed.
 
 (** Forward then backward retains the original legs. *)
 
@@ -83,7 +87,7 @@ Proof. exact H. Defined.
 
 Lemma cowedge_index_op_inv_l (κ : Cowedge F W)
   : cowedge_index_unop (cowedge_index_op κ) ≈CW κ.
-Proof. intros X. reflexivity. Defined.
+Proof. intros X. reflexivity. Qed.
 
 (** Backward then forward retains the supplied opposite-index legs. *)
 
@@ -91,7 +95,7 @@ Proof. intros X. reflexivity. Defined.
 
 Lemma cowedge_index_op_inv_r (κ : Cowedge (BifunctorIndexOpF F) W)
   : cowedge_index_op (cowedge_index_unop κ) ≈CW κ.
-Proof. intros X. reflexivity. Defined.
+Proof. intros X. reflexivity. Qed.
 
 End CowedgeLaws.
 
@@ -158,7 +162,7 @@ Lemma coend_index_op_desc {C D : Cat}
     (κ : Cowedge (BifunctorIndexOpF F) W)
   : @coend_desc (C^op) D (BifunctorIndexOpF F) CoendIndexOp W κ
       ≈ coend⟨cowedge_index_unop κ⟩.
-Proof. reflexivity. Defined.
+Proof. reflexivity. Qed.
 
 (** Descending after backward reorientation uses the forward wrapper. *)
 
@@ -169,4 +173,4 @@ Lemma coend_index_unop_desc {C D : Cat}
     `{HC : !HasCoend D (BifunctorIndexOpF F)} {W} (κ : Cowedge F W)
   : @coend_desc C D F CoendIndexUnop W κ
       ≈ coend⟨cowedge_index_op κ⟩.
-Proof. reflexivity. Defined.
+Proof. reflexivity. Qed.

@@ -24,10 +24,9 @@ From Cats Require Import
 Program Definition wedge_index_op {C D : Cat}
     {F : Fct ((C^op) ×C C) D} {W} (κ : Wedge F W)
   : Wedge (BifunctorIndexOpF F) W
-  :=
-  {|wedge_leg X := κ X
-  |}.
-Next Obligation. symmetry. exact (wedge_comm κ f). Defined.
+  := MakeWedge (λ X, κ X)
+      {|wedge_comm := _|}.
+Next Obligation. symmetry. exact (wedge_comm κ f). Qed.
 
 (** Recover the original presentation without equating the double-flipped
     functor record with the original one. *)
@@ -38,10 +37,9 @@ Program Definition wedge_index_unop {C D : Cat}
     {F : Fct ((C^op) ×C C) D} {W}
     (κ : Wedge (BifunctorIndexOpF F) W)
   : Wedge F W
-  :=
-  {|wedge_leg X := κ X
-  |}.
-Next Obligation. symmetry. exact (wedge_comm κ f). Defined.
+  := MakeWedge (λ X, κ X)
+      {|wedge_comm := _|}.
+Next Obligation. symmetry. exact (wedge_comm κ f). Qed.
 
 (** ** Pointwise Laws of the Two Presentations
 
@@ -61,7 +59,7 @@ Context {C D : Cat} {F : Fct ((C^op) ×C C) D} {W : @Ob D}.
 
 Lemma wedge_index_op_proper (κ μ : Wedge F W) (H : κ ≈W μ)
   : wedge_index_op κ ≈W wedge_index_op μ.
-Proof. exact H. Defined.
+Proof. exact H. Qed.
 
 (** Backward reorientation respects the same equality. *)
 
@@ -70,7 +68,7 @@ Proof. exact H. Defined.
 Lemma wedge_index_unop_proper
     (κ μ : Wedge (BifunctorIndexOpF F) W) (H : κ ≈W μ)
   : wedge_index_unop κ ≈W wedge_index_unop μ.
-Proof. exact H. Defined.
+Proof. exact H. Qed.
 
 (** Reorientation and its wrapper recover the original legs. *)
 
@@ -78,7 +76,7 @@ Proof. exact H. Defined.
 
 Lemma wedge_index_op_inv_l (κ : Wedge F W)
   : wedge_index_unop (wedge_index_op κ) ≈W κ.
-Proof. intros X. reflexivity. Defined.
+Proof. intros X. reflexivity. Qed.
 
 (** The reverse round trip also recovers the supplied legs. *)
 
@@ -86,7 +84,7 @@ Proof. intros X. reflexivity. Defined.
 
 Lemma wedge_index_op_inv_r (κ : Wedge (BifunctorIndexOpF F) W)
   : wedge_index_op (wedge_index_unop κ) ≈W κ.
-Proof. intros X. reflexivity. Defined.
+Proof. intros X. reflexivity. Qed.
 
 End WedgeLaws.
 
@@ -149,7 +147,7 @@ Lemma end_index_op_lift {C D : Cat}
     (κ : Wedge (BifunctorIndexOpF F) W)
   : @end_lift (C^op) D (BifunctorIndexOpF F) EndIndexOp W κ
       ≈ end⟨wedge_index_unop κ⟩.
-Proof. reflexivity. Defined.
+Proof. reflexivity. Qed.
 
 (** Backward transport uses the original mediator on the forward wrapper. *)
 
@@ -159,4 +157,4 @@ Lemma end_index_unop_lift {C D : Cat}
     {F : Fct ((C^op) ×C C) D}
     `{HE : !HasEnd D (BifunctorIndexOpF F)} {W} (κ : Wedge F W)
   : @end_lift C D F EndIndexUnop W κ ≈ end⟨wedge_index_op κ⟩.
-Proof. reflexivity. Defined.
+Proof. reflexivity. Qed.

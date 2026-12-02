@@ -95,17 +95,18 @@ choice reads the same components through [MonoidalCatToHasMonoidal](../../theori
 
 ### Wedges and selected ends
 
-[Wedge](../../theories/Cat/End/Wedge.v) is a record at a fixed bifunctor
-and apex. `WedgeOfLegs` packages the diagonal legs and their commuting
-equation, and the leg projection still gives the function view.
+[Wedge](../../theories/Cat/End/Wedge.v) is a Minks bundle at a fixed bifunctor
+and apex. `MakeWedge` packages native diagonal legs and the `IsWedge`
+component on those same legs. The generated leg projection gives the
+function view; the stored component gives the Type-valued commuting law.
 [Cowedge](../../theories/Cat/Coend/Wedge.v) stores the corresponding opposite
 wedge, with `CowedgeOfOpWedge` as its constructor. `CowedgeOf` assembles
 that same record from legs and equations in the original category.
 
-`HasEnd` and `HasCoend` are classes for selected universal wedges of
+`HasEnd` and `HasCoend` are Minks mixins for selected universal wedges of
 a supplied bifunctor. `is_end` and `is_coend` describe the candidate
-properties. `HasCoendOfOpEnd` uses the supplied opposite-end choice
-directly, preserving its Type-valued mediator witnesses. Day convolution
+properties. The named `hasOpEnd` field stores the supplied opposite-end
+choice directly, preserving its Type-valued mediator witnesses. Day convolution
 and profunctor composition continue to use their particular coend choices.
 
 ## Pre-stable refactoring policy

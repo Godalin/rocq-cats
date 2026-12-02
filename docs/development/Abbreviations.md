@@ -1907,9 +1907,15 @@ values. Fixed-category clients such as strength and monoid objects take
 
 | Previous identifier | Current identifier |
 | --- | --- |
-| `Build_Wedge` | `WedgeOfLegs` |
+| `Build_Wedge`, `WedgeOfLegs` | `MakeWedge` with native legs and an `IsWedge` component |
+| `wedge_leg` | `WedgeToWedgeLegs`; evaluate a wedge directly as `κ X` |
 | `Build_Cowedge` | `CowedgeOfOpWedge` |
-| `Build_HasCoend`, `OpEndCoend` | `HasCoendOfOpEnd` with explicit opposite-end evidence |
+| `Build_HasCoend`, `OpEndCoend`, `HasCoendOfOpEnd` | A named `hasOpEnd` field with the supplied opposite-end evidence |
+
+`wedge_comm κ f` selects the bundled wedge's own component; a caller
+with a fixed leg family can also apply the law directly to its `IsWedge`
+component. Cowedge construction and the ordinary-direction laws still read
+the same opposite wedge.
 
 ## Clients added after the packed-hierarchy baseline
 
