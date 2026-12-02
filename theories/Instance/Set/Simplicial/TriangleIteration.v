@@ -84,29 +84,29 @@ Program Definition TriangleHornChain
   : Chain (FctCat (Δ^op) SetCat@{u p _ _}) 9
   :=
   {|chain_vertex i :=
-      TriangleHornStage@{u p _ _ _ _ _ _ _ _ _ _ _ _} r (fin_rank i)
+      TriangleHornStage@{u p _ _ _ _ _ _ _ _ _ _} r (fin_rank i)
   ; chain_edge s := _
   |}.
 Next Obligation.
   destruct s as [[] | [[] | [[] | [[] |
       [[] | [[] | [[] | [[] | [[] | []]]]]]]]]].
-  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ _ _ u _ _} r
+  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ u _ _} r
       (fin_first : Ordinal 8)).
-  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ _ _ u _ _} r
+  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ u _ _} r
       (fin_first⁺ : Ordinal 8)).
-  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ _ _ u _ _} r
+  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ u _ _} r
       (fin_first⁺⁺ : Ordinal 8)).
-  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ _ _ u _ _} r
+  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ u _ _} r
       (fin_first⁺⁺⁺ : Ordinal 8)).
-  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ _ _ u _ _} r
+  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ u _ _} r
       (fin_first⁺⁺⁺⁺ : Ordinal 8)).
-  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ _ _ u _ _} r
+  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ u _ _} r
       (fin_first⁺⁺⁺⁺⁺ : Ordinal 8)).
-  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ _ _ u _ _} r
+  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ u _ _} r
       (fin_first⁺⁺⁺⁺⁺⁺ : Ordinal 8)).
-  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ _ _ u _ _} r
+  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ u _ _} r
       (fin_first⁺⁺⁺⁺⁺⁺⁺ : Ordinal 8)).
-  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ _ _ u _ _} r
+  - exact (TriangleHornStageInclusionN@{u p _ _ _ p _ _ _ u _ _} r
       (fin_first⁺⁺⁺⁺⁺⁺⁺⁺ : Ordinal 8)).
 Defined.
 
