@@ -83,12 +83,12 @@ End Associativity.
 Section Assembly.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC,
+Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC,
     HasProfComp C C C Q P).
 
 Let K : Cat := StrongProfCat MC.
 Let T : Fct (K ×C K) K := StrongProfCompF MC HC.
-Let I : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC
+Let I : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC
   := StrongHomProf MC.
 Let t Q P := @StrongProfComp C MC Q P (HC Q P).
 

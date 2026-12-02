@@ -199,7 +199,7 @@ Context {C : Cat} (MC : HasMonoidal C).
 (** 带原张量上下文强度的 Hom，不作全局选择。 *)
 
 Definition StrongHomProf
-  : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC
+  : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC
   := MakeStrongProf (HomProf C) (HomProfStrength MC).
 
 (** Lift the original left unitor and retain its same specified inverse. *)
@@ -207,7 +207,7 @@ Definition StrongHomProf
 (** 提升原左单位子，保留同一指定逆。 *)
 
 Definition StrongProfLeftUnitor
-    (P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC)
+    (P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC)
     `{HC : !HasProfComp C C C StrongHomProf P}
   : StrongProfComp MC StrongHomProf P ≅[StrongProfCat MC] P
   := StrongProfIso MC (StrongProfComp MC StrongHomProf P) P
@@ -220,7 +220,7 @@ Definition StrongProfLeftUnitor
 (** 用该 profunctor 存储的强度提升原右单位子。 *)
 
 Definition StrongProfRightUnitor
-    (P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC)
+    (P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC)
     `{HC : !HasProfComp C C C P StrongHomProf}
   : StrongProfComp MC P StrongHomProf ≅[StrongProfCat MC] P
   := StrongProfIso MC (StrongProfComp MC P StrongHomProf) P
