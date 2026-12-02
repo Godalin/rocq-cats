@@ -80,3 +80,33 @@ normal syntax still compute through the recursive choice, independently of
 its proof fields. The focused [regression](../../tests/stlc/Reification.v)
 checks separated universes, selected operations, setoid rewriting and native
 higher-order computation.
+
+
+## Exponential candidates under a change of gluing models
+
+[ChangeExponentialImage](../../theories/Cat/Gluing/ChangeExponentialImage.v)
+compares the actual image of a source exponential, with base `H(B^A)`,
+to the target pullback candidate, with base `HB^HA`. The left map is
+identity on the image pullback vertex; the right map is the base
+exponential comparison. This square, its evaluation law and its contextual
+transposition law require no invertible boundary. The two candidate
+pullbacks remain explicit inputs.
+
+If the base exponential comparison is invertible, the integrated
+[comma criterion](../../theories/Cat/Comma/Isomorphism.v) makes this square
+invertible. General
+[exponential apex transport](../../theories/Cat/Exponential/Transport.v)
+then gives the full universal property for the **actual image object and
+mapped evaluation**, through the selected inverse product comparison.
+The target candidate can be supplied directly, or obtained from the earlier
+[cospan transport](../../theories/Cat/Gluing/ChangeExponential.v) using a
+particular image pullback and three local comparison inverses. No global
+pullback family, terminal choice or additional default model is selected.
+
+The [regression](../../tests/gluing/GluingExponentialImage.v) keeps the four
+categories at opposite strict size orders. A Boolean Reader boundary
+reverses environments; a distinct, specified-equal base inverse remains
+observable in the actual exponential mediator. Inverse maps, lifted
+operations and selected universal mediators retain native computation.
+This local image criterion does not yet package a global `IsCCCF` or claim
+model equivalence or the categorical logical-relations fundamental lemma.

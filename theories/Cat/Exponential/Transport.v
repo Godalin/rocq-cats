@@ -35,35 +35,6 @@ Proof.
   - intros k Hk. apply Hunique. rewrite H. exact Hk.
 Defined.
 
-(** Transport the representing object along an isomorphism that commutes
-    with evaluation. The new transpose composes the old one with the
-    forward isomorphism; argument and result objects remain fixed. *)
-
-(** 沿与求值交换的同构运输表示对象。新转置由旧转置后接正向同构得到；参数
-    与结果对象保持不变。 *)
-
-Definition exp_apex_iso {X Y E E' : @Ob C}
-    {ev : Hom (E × X) Y} (HE : is_exp X Y E ev)
-    (i : E ≅ E') (ev' : Hom (E' × X) Y)
-    (H : ev' ∘ (i.1 × id) ≈ ev)
-  : is_exp X Y E' ev'.
-Proof.
-  intros Z f. destruct (HE Z f) as [h [Hh Hu]].
-  exists (i.1 ∘ h). refine {|this := _
-                           ; that := _
-                           |}.
-  - transitivity ((ev' ∘ (i.1 × id)) ∘ (h × id)).
-    + rewrite comp_assoc, <- cross_comp, comp_id_l. reflexivity.
-    + rewrite H. exact Hh.
-  - intros k Hk.
-    assert (K : i.2.1 ∘ k ≈ h).
-    { apply Hu.
-      rewrite <- H, comp_assoc, <- cross_comp, comp_id_l,
-        <- comp_assoc, (snd i.2.2), comp_id_l.
-      exact Hk. }
-    rewrite <- K, <- comp_assoc, (snd i.2.2), comp_id_l. reflexivity.
-Defined.
-
 (** Transport evaluation contravariantly in its argument and covariantly in
     its result. The original universal property supplies the mediator; its
     input change uses explicit pairing to retain computation. All inverse and
@@ -155,3 +126,44 @@ Proof.
   rewrite !comp_assoc, <- !cross_comp, !comp_id_r, (snd i.2.2) in K.
   exact K.
 Qed.
+
+(** ** Changing the Representing Object
+
+    Fix only chosen binary products and a candidate exponential. An apex
+    isomorphism commuting with evaluation transports its universal property;
+    no globally selected exponentials or terminal object is needed. *)
+
+(** ** 改变表示对象
+
+    只固定选定二元积和一个候选指数。与求值交换的顶点同构运输其泛性质；
+    不需要全局选定指数或终对象。 *)
+
+(** Transport the representing object along an isomorphism that commutes
+    with evaluation. The new transpose composes the old one with the
+    forward isomorphism; argument and result objects remain fixed. *)
+
+(** 沿与求值交换的同构运输表示对象。新转置由旧转置后接正向同构得到；参数
+    与结果对象保持不变。 *)
+
+Definition exp_apex_iso {C : Cat} `{HP : !HasProduct C}
+    {X Y E E' : @Ob C}
+    {ev : Hom (E × X) Y} (HE : is_exp X Y E ev)
+    (i : E ≅ E') (ev' : Hom (E' × X) Y)
+    (H : ev' ∘ (i.1 × id) ≈ ev)
+  : is_exp X Y E' ev'.
+Proof.
+  intros Z f. destruct (HE Z f) as [h [Hh Hu]].
+  exists (i.1 ∘ h). refine {|this := _
+                           ; that := _
+                           |}.
+  - transitivity ((ev' ∘ (i.1 × id)) ∘ (h × id)).
+    + rewrite comp_assoc, <- cross_comp, comp_id_l. reflexivity.
+    + rewrite H. exact Hh.
+  - intros k Hk.
+    assert (K : i.2.1 ∘ k ≈ h).
+    { apply Hu.
+      rewrite <- H, comp_assoc, <- cross_comp, comp_id_l,
+        <- comp_assoc, (snd i.2.2), comp_id_l.
+      exact Hk. }
+    rewrite <- K, <- comp_assoc, (snd i.2.2), comp_id_l. reflexivity.
+Defined.
