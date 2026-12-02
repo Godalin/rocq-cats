@@ -79,7 +79,7 @@ Defined.
 
 Program Definition ReaderTensorN@{r e u p +} (R : SetC@{r e})
   : (tensorF (IM := HasMonoidal_interchange SetCartMonoidal) ∘F
-      (ReaderF@{r e u p _ _ _ _ _ _ _} R ×F ReaderF R)) ⇒
+      (ReaderF@{r e u p _ _ _ _} R ×F ReaderF R)) ⇒
       (ReaderF R ∘F tensorF (IM := HasMonoidal_interchange SetCartMonoidal))
   :=
   {|nt p := reader_pair R (fst p) (snd p)
@@ -116,7 +116,7 @@ Defined.
 (** Reader 纯值组成自然变换。 *)
 
 Program Definition ReaderPureN@{r e u p +} (R : SetC@{r e})
-  : IdF ⇒ ReaderF@{r e u p _ _ _ _ _ _ _} R
+  : IdF ⇒ ReaderF@{r e u p _ _ _ _} R
   :=
   {|nt X := reader_pure R X
   |}.
