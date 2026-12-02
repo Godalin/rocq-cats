@@ -102,6 +102,38 @@ provide the dependent elimination interface for a complete unit-type theory.
 [Unit-type criterion](../../theories/DTT/Unit.v) ·
 [Strict-level clients](../../tests/dtt/Unit.v)
 
+## Chosen stable unit types
+
+The Minks mixin `HasUnitType T` chooses `UnitTy T Γ`, its introduction term,
+designated equality between a substituted unit code and the selected code
+at the source, and uniqueness of terms. Code stability is explicit: an
+isomorphism of decoded fibers alone does not give designated type equality.
+Introduction substitution coherence follows from uniqueness and is not a
+separate field. These data require neither context extensions nor a terminal
+context, and importing the theory does not select a model.
+
+`chosen_unit_type` recovers the candidate property. With supplied context
+extensions, `unit_context_section` pairs identity with the transported
+introduction; `unit_context_iso` uses that same section as projection inverse.
+The sections commute with substitution after unit-code conversion, by
+cancellation against the invertible projection and the existing lift and
+conversion projection laws. All term and inverse choices remain explicit.
+
+For a coherent decoding family, `CodeUnitTypes El u v Hv` uses a supplied
+code `u`, decoded element `v`, and its uniqueness witness `Hv`. The resulting
+codes and terms are constant maps and sections. The model is an explicit
+value, with no default registration. Nonconstant decoding can inspect type
+equality witnesses during transport, so the Code/El presheaf's identity and
+composition witnesses use primitive reflexivity. The model regression checks
+native unit sections and lifted sections, two distinct but equivalent chosen
+introductions, and rejects a discrete two-element fiber as a unit-code choice.
+This still leaves dependent unit elimination and its interface to later work.
+
+[Chosen-unit theory](../../theories/DTT/Unit.v) ·
+[Code/El unit model](../../theories/Instance/Set/UnitTypes.v) ·
+[Chosen-unit levels](../../tests/dtt/ChosenUnit.v) ·
+[Nonconstant decoding regression](../../tests/dtt/UnitModel.v)
+
 ## Models and size
 
 The setoid model starts with a setoid of type codes and a coherent family

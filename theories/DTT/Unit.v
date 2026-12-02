@@ -5,7 +5,9 @@ From Cats Require Import
   Instance.Set.Fam.Core
   Instance.Set.Fam.Cat
   DTT.CwF
-  DTT.Context.Extension.
+  DTT.Context.Extension
+  DTT.Context.Conversion
+  DTT.Context.Pullback.
 
 (** * Unit-Type Candidates
 
@@ -168,3 +170,141 @@ Theorem unit_type_iff_proj_iso {Γ : C} (A : Ty T Γ)
 Proof. split; [apply unit_type_proj_iso | apply unit_type_of_proj_iso]. Defined.
 
 End UnitContextProjections.
+
+(** ** Chosen Unit Types
+
+    Choose a unit type in each context, with designated type equality under
+    substitution and a unique introduction term. Equality of unit codes is
+    supplied explicitly; it does not follow just from isomorphic fibers.
+    Term substitution coherence will follow from uniqueness. *)
+
+(** ** 选定单位类型
+
+    在每个上下文选择单位类型，给出替换下的指定类型相等及唯一的引入项。
+    单位代码的相等须显式提供，不能仅由纤维同构推出；项的替换相干性由唯一性导出。 *)
+
+Section ChosenUnitTypes.
+Context {C : Cat} (T : Fct (C^op) FamCat).
+
+(** Select substitution-stable unit types and their introductions. The
+    final field is uniqueness in the specified term equality. *)
+
+(** 选取替换稳定的单位类型及其引入项，最后一个字段表达指定项相等下的唯一性。 *)
+
+Minks.Mixin HasUnitType
+  :=
+  (** The selected unit code in each context. *)
+
+  (** 每个上下文中的选定单位代码。 *)
+
+  { UnitTy (Γ : C) : Ty T Γ
+
+  (** Substitution preserves the selected code by designated equality. *)
+
+  (** 替换在指定相等下保持选定代码。 *)
+
+  ; unit_ty_sub {Γ Δ : C} (σ : Hom Δ Γ)
+    : (UnitTy Γ)[σ]Ty[T] ≈S UnitTy Δ
+
+  (** The selected introduction term. *)
+
+  (** 选定引入项。 *)
+
+  ; unit_intro (Γ : C) : Tm T Γ (UnitTy Γ)
+
+  (** Every term of a selected unit type equals its introduction. *)
+
+  (** 选定单位类型中的每个项都等于其引入项。 *)
+
+  ; unit_intro_η {Γ : C} (t : Tm T Γ (UnitTy Γ)) : t ≈S unit_intro Γ
+  }.
+
+Context `{HU : !HasUnitType}.
+
+(** Introduction commutes with substitution after the given type
+    conversion. It is a consequence of uniqueness, not a further field. *)
+
+(** 引入在给定类型转换后与替换交换，此为唯一性的推论，不是额外字段。 *)
+
+Theorem unit_intro_sub {Γ Δ : C} (σ : Hom Δ Γ)
+  : unit_ty_sub σ ▸[T] (unit_intro Γ)[σ]Tm[T] ≈S unit_intro Δ.
+Proof. apply unit_intro_η. Qed.
+
+(** Every selected unit type satisfies the substitution-wise candidate
+    property. The selected term is the transported introduction. *)
+
+(** 每个选定单位类型都满足沿任意替换的候选性质，选定项为运输后的引入项。 *)
+
+Definition chosen_unit_type (Γ : C)
+  : is_unit_type T (UnitTy Γ).
+Proof.
+  intros Δ σ. exists (symmetry (unit_ty_sub σ) ▸[T] unit_intro Δ).
+  split; [exact I |]. intros t _.
+  apply (tm_conv_inj T (unit_ty_sub σ)).
+  transitivity (unit_intro Δ).
+  - apply unit_intro_η.
+  - symmetry. apply transpS_inv.
+Defined.
+
+End ChosenUnitTypes.
+
+Arguments UnitTy {_} _ {_} _.
+Arguments unit_ty_sub {_} _ {_ _ _} _.
+Arguments unit_intro {_} _ {_} _.
+Arguments unit_intro_η {_} _ {_ _} _.
+
+(** ** Context Sections of Chosen Units
+
+    Fix the chosen unit types and context extensions of the same presheaf.
+    Their introduction sections are inverse to projection. Type conversion
+    and substitution lifts compare these sections under any base map. *)
+
+(** ** 选定单位的上下文截面
+
+    固定同一预层的选定单位类型与上下文扩张，引入截面是投影的逆；
+    类型转换和替换提升比较这些截面在任意基底映射下的行为。 *)
+
+Section ChosenUnitContexts.
+Context {C : Cat} (T : Fct (C^op) FamCat)
+  `{HU : !HasUnitType T} `{HC : !HasContextExtension T}.
+
+(** Pair the chosen introduction with identity, using the supplied unit
+    stability witness. This retains the same term choice as the candidate
+    construction. *)
+
+(** 使用给定单位稳定性见证，将选定引入项与恒等配对，保留与候选构造相同的项选择。 *)
+
+Definition unit_context_section (Γ : C)
+  : Hom Γ (Γ ▹[T] UnitTy T Γ)
+  := ⟨id; symmetry (unit_ty_sub T id) ▸[T] unit_intro T Γ⟩[T, UnitTy T Γ].
+
+(** The selected introduction section is an inverse of projection.
+    The candidate criterion already selects this same inverse. *)
+
+(** 选定引入截面是投影的逆，候选准则已选取同一个逆映射。 *)
+
+Definition unit_context_iso (Γ : C)
+  : is_iso (context_proj T (UnitTy T Γ))
+  := unit_type_proj_iso T (chosen_unit_type T Γ).
+
+(** Introduction sections commute with context substitution, after
+    converting the selected unit code at the source. Invertibility of the
+    target projection reduces the comparison to its base equation. *)
+
+(** 引入截面在来源处转换选定单位代码后与上下文替换交换；
+    目标投影的可逆性将比较化为基底方程。 *)
+
+Theorem unit_context_section_sub {Γ Δ : C} (σ : Hom Δ Γ)
+  : σ^+[T, UnitTy T Γ] ∘ (symmetry (unit_ty_sub T σ))^Ext[T]
+      ∘ unit_context_section Δ ≈ unit_context_section Γ ∘ σ.
+Proof.
+  apply (iso_cancel_l (context_proj T (UnitTy T Γ); unit_context_iso Γ)).
+  rewrite <- !comp_assoc, context_lift_proj.
+  rewrite (comp_assoc σ (context_proj T (UnitTy T Γ)[σ]Ty[T])
+    ((symmetry (unit_ty_sub T σ))^Ext[T])), context_conv_proj.
+  rewrite comp_assoc.
+  unfold unit_context_section. rewrite !context_pair_β1.
+  rewrite comp_id_l, comp_id_r. reflexivity.
+Qed.
+
+End ChosenUnitContexts.

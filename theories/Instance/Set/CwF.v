@@ -71,10 +71,13 @@ Next Obligation. intros δ. cbn. apply transpS_witness_independent. Defined.
 
 (** Codes and decoded sections form the type-and-term family-valued
     presheaf. Its functoriality witnesses compute the transports for
-    identity and composite substitutions. *)
+    identity and composite substitutions. The type components use primitive
+    reflexivity: context lifts transport through these witnesses in
+    nonconstant decoding families. *)
 
 (** 代码与解码截面组成类型和项的族值预层。其函子律见证计算恒等与
-    复合替换的运输。 *)
+    复合替换的运输；类型分量使用原始自反应用，因为非恒定解码族中的
+    上下文提升会沿这些见证运输。 *)
 
 Program Definition CodeTyTmF
   : Fct (SetCat^op) FamCat
@@ -92,11 +95,11 @@ Next Obligation.
   intros A s δ. cbn. exact (section_proper s (H δ)).
 Defined.
 Next Obligation.
-  exists (λ (A : X →r Code) δ, reflS (x := A δ)).
+  exists (λ (A : X →r Code) δ, reflexivity (A δ)).
   intros A s δ. cbn. apply transpS_id.
 Defined.
 Next Obligation.
-  exists (λ (A : X →r Code) δ, reflS (x := A (g (f δ)))).
+  exists (λ (A : X →r Code) δ, reflexivity (A (g (f δ)))).
   intros A s δ. cbn. apply transpS_id.
 Defined.
 
