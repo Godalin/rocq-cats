@@ -199,6 +199,47 @@ Notation "e '[' σ ']Eq[' T ']'" := (ty_eq_sub T σ e)
 Notation "e '▸[' T ']' t" := (tm_conv T e t)
   (at level 40, left associativity, format "e  ▸[ T ]  t") : cat_scope.
 
+(** ** Substitution around a Commuting Square
+
+    Fix only the family-valued presheaf. Equal composites of context maps
+    act equally on terms after any supplied comparison of the resulting
+    types. Coherent transport does not identify comparison witnesses. *)
+
+(** ** 沿交换方形替换
+
+    只固定族值预层。上下文映射的相等复合在项上的作用，在沿任意给定的结果类型
+    比较转换后相等；相干运输不识别比较见证。 *)
+
+Section SubstitutionSquares.
+Context {C : Cat} (T : Fct (C^op) FamCat).
+
+(** A commuting context square gives the corresponding term equation.
+    The type comparison is arbitrary with the stated endpoints. *)
+
+(** 交换上下文方形给出相应项方程，类型比较可取具有所述端点的任意见证。 *)
+
+Theorem tm_sub_square {Γ Δ Ξ Θ : C}
+    (σ : Hom Δ Γ) (τ : Hom Θ Δ) (σ' : Hom Ξ Γ) (τ' : Hom Θ Ξ)
+    (H : σ ∘ τ ≈ σ' ∘ τ') (A : Ty T Γ)
+    (e : A[σ]Ty[T][τ]Ty[T] ≈S A[σ']Ty[T][τ']Ty[T]) (t : Tm T Γ A)
+  : e ▸[T] t[σ]Tm[T][τ]Tm[T] ≈S t[σ']Tm[T][τ']Tm[T].
+Proof.
+  apply (tm_conv_inj T (ty_sub_comp T σ' τ' A)).
+  transitivity (ty_sub_equiv T H A ▸[T]
+    (ty_sub_comp T σ τ A ▸[T] t[σ]Tm[T][τ]Tm[T])).
+  - transitivity (transitivity (ty_sub_comp T σ τ A) (ty_sub_equiv T H A)
+      ▸[T] t[σ]Tm[T][τ]Tm[T]).
+    + symmetry. apply tm_conv_comp.
+    + apply tm_conv_comp.
+  - transitivity (ty_sub_equiv T H A ▸[T] t[σ ∘ τ]Tm[T]).
+    + apply func_proper. apply tm_sub_comp.
+    + transitivity t[σ' ∘ τ']Tm[T].
+      * apply tm_sub_equiv.
+      * symmetry. apply tm_sub_comp.
+Qed.
+
+End SubstitutionSquares.
+
 (** ** Candidate Context Extensions
 
     A pairing equation retains the base equality witness. Its second law

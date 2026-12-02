@@ -127,12 +127,43 @@ equality witnesses during transport, so the Code/El presheaf's identity and
 composition witnesses use primitive reflexivity. The model regression checks
 native unit sections and lifted sections, two distinct but equivalent chosen
 introductions, and rejects a discrete two-element fiber as a unit-code choice.
-This still leaves dependent unit elimination and its interface to later work.
+Dependent elimination from these candidates is developed below.
 
 [Chosen-unit theory](../../theories/DTT/Unit.v) ·
 [Code/El unit model](../../theories/Instance/Set/UnitTypes.v) ·
 [Chosen-unit levels](../../tests/dtt/ChosenUnit.v) ·
 [Nonconstant decoding regression](../../tests/dtt/UnitModel.v)
+
+## Dependent unit elimination
+
+Fix a unit-type candidate A, its context projection p and the selected
+inverse section s. A motive B is a type over Γ.A; a base case is a term
+of B[s] over Γ. `unit_elim_resp` extends that base case to a term of B by
+the general recovery operation along the inverse context maps. Restriction
+back to s satisfies β; eliminating the restriction of a term satisfies η.
+The β equation determines the extension uniquely in term equality.
+`unit_elim_iso` packages these same elimination and restriction maps, with
+transparent operations and the given inverse choice. No global unit codes
+or terminal context are required. A `HasUnitType T` model uses its existing
+`chosen_unit_type`, without selecting another elimination field.
+
+For any commuting unit-projection square `p_A ∘ k ≈ σ ∘ p_D`, invertibility
+gives `k ∘ s_D ≈ s_A ∘ σ`. Elimination therefore commutes with k and σ,
+after comparing `B[k][s_D]` with `B[s_A][σ]`. The motive comparison remains
+an explicit Type-valued witness: a canonical one is supplied, but clients
+can use a different witness with those endpoints. No witness equality or
+extra pullback property is imposed. This includes ordinary substitution
+lifts and the conversion needed by chosen stable unit codes.
+
+The general `tm_sub_square` law in the CwF core handles the underlying term
+substitution equation once, using only the presheaf's coherence. The unit
+theory reuses it and the accepted retraction laws. The model consumer uses
+a nonconstant Code/El family and a nonunit Boolean motive, so its eliminated
+terms can distinguish different base cases.
+
+[Dependent elimination](../../theories/DTT/UnitElimination.v) ·
+[Strict and canonical-substitution clients](../../tests/dtt/UnitElimination.v) ·
+[Code/El consumer](../../tests/dtt/UnitEliminationModel.v)
 
 ## Models and size
 
