@@ -4,7 +4,7 @@ From Cats Require Export
   Cat.Profunctor.ComposeStrength.
 From Cats Require Import
   Cat.Core
-  Cat.Profunctor.ComposeMap
+  Cat.Profunctor.Compose
   Cat.Profunctor.Associator
   Cat.Profunctor.Strength
   Instance.Set.Core.

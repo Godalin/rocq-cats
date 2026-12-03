@@ -2439,7 +2439,7 @@ and composition laws. Carrier and equality value levels remain independent;
 there is no implicit size order or completeness assumption. No strength is
 needed to compose ordinary profunctors.
 
-[Generators and descent](../../theories/Cat/Profunctor/ComposeUniversal.v) retain
+[Generators and descent](../../theories/Cat/Profunctor/Compose.v) retain
 the original diagonal coend injections. Intermediate arrows move from the
 output action on `P` to the input action on `Q` by the original cowedge
 law; identity actions are removed using the existing functor laws.
@@ -2464,7 +2464,7 @@ free constructions remain subsequent independent stages.
 
 ### Input transformations and the profunctor composition bifunctor
 
-[Natural maps](../../theories/Cat/Profunctor/ComposeMap.v) transform the two
+[Natural maps](../../theories/Cat/Profunctor/Compose.v) transform the two
 kernel value coordinates by the supplied ordinary natural transformations.
 Their order is `P` then `Q`, while the composite and bifunctor arguments are
 written `Q` after `P`. The original naturality equations give the commuting

@@ -2,8 +2,6 @@ Core.v
 Strength.v
 Hom.v
 Compose.v
-ComposeUniversal.v
-ComposeMap.v
 Parameter.v
 LeftUnit.v
 RightUnit.v

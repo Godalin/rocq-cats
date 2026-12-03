@@ -1,5 +1,5 @@
 From Cats Require Export
-  Cat.Profunctor.ComposeMap
+  Cat.Profunctor.Compose
   Cat.Profunctor.Hom.
 From Cats Require Import
   Cat.Core

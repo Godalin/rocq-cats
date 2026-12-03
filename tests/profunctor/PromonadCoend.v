@@ -2,7 +2,7 @@ From Cats Require Import
   Cat.Core
   Cat.Profunctor.Promonad.Coend
   Cat.Profunctor.Associator
-  Cat.Profunctor.ComposeMap
+  Cat.Profunctor.Compose
   Algebra.Monoid.Category
   Instance.Set.Core
   Instance.Set.Coend

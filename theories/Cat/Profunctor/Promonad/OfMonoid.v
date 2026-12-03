@@ -4,7 +4,7 @@ From Cats Require Import
   Cat.Core
   Cat.Isomorphism
   Cat.Profunctor.Associator
-  Cat.Profunctor.ComposeMap
+  Cat.Profunctor.Compose
   Instance.Set.Core
   Instance.Set.Product.
 

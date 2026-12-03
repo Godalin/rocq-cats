@@ -2,7 +2,7 @@ From Cats Require Export
   Cat.Profunctor.Iterated.
 From Cats Require Import
   Cat.Core
-  Cat.Profunctor.ComposeMap
+  Cat.Profunctor.Compose
   Cat.Isomorphism
   Instance.Set.Core
   Instance.Set.Product.

@@ -1,8 +1,7 @@
 From Cats Require Export
-  Cat.Profunctor.ComposeUniversal.
+  Cat.Profunctor.Compose.
 From Cats Require Import
   Cat.Core
-  Cat.Profunctor.ComposeMap
   Instance.Set.Core
   Instance.Set.Product
   Instance.Set.CoendProduct.

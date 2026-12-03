@@ -6,7 +6,7 @@ From Cats Require Export
   Cat.Profunctor.RightUnit.
 From Cats Require Import
   Cat.Core
-  Cat.Profunctor.ComposeMap
+  Cat.Profunctor.Compose
   Instance.Set.Core.
 
 Local Open Scope monoidal_scope.
