@@ -356,6 +356,13 @@ and dependent type theory.
   is the original actual map or zero according to the same scalar. The
   nilpotent/coordinate-projection consumer checks both noncommuting orders.
 
+  [Explicit rank-one conjugacy](../../theories/Instance/Bool/CocyclePairRankOneConjugacy.v)
+  corrects the original left change by a shear when needed. Its decoded
+  adjugate is the stored inverse. The existing endomorphism conjugation
+  sends the original actual map to coordinate projection or the nilpotent
+  representative according to self-interaction, without a global action
+  or a chosen image structure.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
