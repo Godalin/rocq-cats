@@ -327,6 +327,14 @@ inverse that also preserves the relations induces the stored quotient
 inverse. Equivalent subobject presentations compare by identity-base
 quotient maps in both directions, not equality of quotient objects or
 relation-law witnesses. No relation category or bundled functor is selected.
+The optional [quotient morphism criteria](../../theories/Topos/QuotientMorphism.v)
+first detects monicity along an epi cover by two supplied-choice pullbacks
+and stable epi cancellation. A quotient map is epi exactly when its base
+map followed by the target quotient covers that quotient; a base epi is
+sufficient. It is mono exactly when target relation membership reflects to
+an actual source relation factor. Coverage and reflection produce a stored
+quotient inverse by the existing classifier balancedness theorem, without
+a chosen inverse or a section of the base map.
 Full doctrine packaging, a packaged
 regularity theory and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
