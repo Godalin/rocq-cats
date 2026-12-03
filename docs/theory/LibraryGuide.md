@@ -509,6 +509,11 @@ and dependent type theory.
   Projection and nilpotent tests force scalar coefficients; actual maps are
   compared by NatEq, with no selected algebra structure.
 
+  [Unique Boolean polynomial coordinates](../../theories/Instance/Bool/CocyclePairPolynomialCoordinates.v)
+  compute the two coefficients directly from original matrix entries.
+  For non-scalar maps evaluation and coordinate extraction recover one another;
+  scalar collisions remain explicit, without selecting an algebra structure.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
