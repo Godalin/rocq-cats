@@ -407,3 +407,40 @@ compatibility: a route identifying the entire original relation family
 with the ambient chosen exponentials needs a different model/comparison
 interface, not an unproved base clause. No replacement family, strengthened
 morphism category, or full C construction is introduced here.
+
+### Syntax natural under all substitutions
+
+[SubstitutionRepresentation](../../theories/STLC/SubstitutionRepresentation.v)
+uses the existing `CtxCat`, not a replacement Gluing base. A map from its
+opposite-category representable at a parameter context to the singleton
+syntax representable accepts **every** simultaneous assignment into that
+context. The opposite Hom comparison identifies this presentation with the
+usual contravariant Hom presentation, without equating functor-law records.
+A context containing a function and an argument therefore represents binary
+syntax inputs, including assignments by arbitrary terms.
+
+The existing Yoneda evaluation recovers an actual singleton-valued
+assignment at the identity. Its newest component is an actual open term;
+Yoneda reconstruction computes every component by substitution into this
+term. For a parameter context extended by an argument, `singleton_exp`
+provides the original transparent lambda transpose, beta and uniqueness.
+Beta followed by Yoneda reconstruction holds at every assignment, not only
+at renamings. Restriction along the actual `RenamingToContextF` satisfies the
+same naturality equation. There is no new exponential universal-property
+proof, quotient representative selection or equality of naturality records.
+
+[SubstitutionProbe](../../theories/STLC/SubstitutionProbe.v) tests the
+**original** Boolean probe on the universal context `f : base ⇒ base,
+x : base`. The assignment fixing `f` and sending `x` to `f x` is admitted
+by `CtxCat`. If the probe were components of a substitution-natural syntax
+map, its identity and substituted components would force
+`f (f x) ≈βη f x`. The accepted normal-form retraction distinguishes these
+trees. Thus the old renaming-natural probe does not extend to this syntax
+interface; the normalizer is used only as the accepted counter-consumer.
+
+This is a syntax-only feasibility result. It does **not** define a
+substitution action on semantic values or `Realizes`, whose Type-valued
+witness transports and coherence still need a separate model step. The
+formal Gluing base, its Hom sets and the explicit-ambient-exponential
+one-way comparison remain unchanged. Accepted unit/product results and
+#40 are unaffected; neither general original-family CCC nor full C follows.
