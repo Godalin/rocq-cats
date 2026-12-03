@@ -1,6 +1,6 @@
 From Cats Require Import
   Cat.Profunctor.StrongCompose
-  Cat.Profunctor.HomStrength
+  Cat.Profunctor.Hom
   Cat.Profunctor.LeftUnit
   Instance.Set.Core
   Instance.Set.Monoid

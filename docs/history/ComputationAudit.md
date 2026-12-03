@@ -2406,7 +2406,7 @@ the existing computational Arrow context. It does not assume symmetry,
 cartesian products or effect interchange, and it does not choose a strength
 from an arbitrary ordinary profunctor.
 
-[The Hom client](../../theories/Cat/Profunctor/HomStrength.v) explicitly selects
+[The Hom client](../../theories/Cat/Profunctor/Hom.v) explicitly selects
 the original fixed-context functor's arrow map as Hom strength.
 `HomProfunctorMapN`, added to the [Hom module](../../theories/Cat/Profunctor/Hom.v),
 first makes any supplied functor's lifted Hom map a natural transformation.

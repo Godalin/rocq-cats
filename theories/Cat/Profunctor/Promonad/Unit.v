@@ -1,7 +1,7 @@
 From Cats Require Export
   Cat.Profunctor.Promonad.Coend
   Cat.Profunctor.Promonad.RoundTrip
-  Cat.Profunctor.HomStrength
+  Cat.Profunctor.Hom
   Cat.Profunctor.LeftUnit
   Cat.Profunctor.RightUnit.
 From Cats Require Import
