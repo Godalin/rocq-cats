@@ -243,7 +243,16 @@ this beta law needs no epimorphism. For an epimorphism the descended predicate
 is unique, substitution followed by existential quantification recovers the
 original target predicate, and descent preserves invariant conjunctions.
 The kernel square may be supplied independently of the ambient pullback
-selection. This is predicate descent, not effectiveness for arbitrary arrows.
+selection.
+The optional [effective epimorphisms](../../theories/Topos/EffectiveEpi.v)
+extends this to arbitrary arrows: uncurry their monic double-dual evaluations,
+descend the resulting parameterized predicates, transpose, and use the
+epi/mono diagonal to return to the original target. The transparent descent
+recovers the input arrow, is unique, respects specified equality and
+postcomposition, and compares independent supplied kernel choices.
+The original epi, with its original codomain, is a coequalizer of every
+supplied kernel pair; no fresh quotient or global choice is introduced.
+Existing selected image factors and pullbacks of epis are actual consumers.
 Full doctrine packaging, a packaged
 regularity theory and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
