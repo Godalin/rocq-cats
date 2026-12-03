@@ -187,6 +187,15 @@ and dependent type theory.
   identifies the existing pair model with two actual Boolean cocycles and
   intertwines its original swap with exchange of the factors.
 
+  [Independent product coefficient changes](../../theories/Cat/Diagram/CocycleProductMap.v)
+  reuse the product functor and commute with arbitrary-shape pairing and
+  projections. [Both comparison squares](../../theories/Instance/Set/Simplicial/Cocycle/ProductNaturality.v)
+  commute with these changes, including the specified join, and actual model
+  identity/composition laws are retained.
+  [Independent Boolean collapses](../../theories/Instance/Bool/CocycleProductMaps.v)
+  are commuting idempotents with distinct generated homotopy classes;
+  exchange transports the first-coordinate collapse to the second.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and

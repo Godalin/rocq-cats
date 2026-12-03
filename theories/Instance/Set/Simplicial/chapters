@@ -84,6 +84,7 @@ Cocycle/Sieve.v
 Cocycle/Coskeletal.v
 Cocycle/Coefficients.v
 Cocycle/Product.v
+Cocycle/ProductNaturality.v
 Cocycle/Four.v
 Cocycle/Kan.v
 Cocycle/Sphere.v
