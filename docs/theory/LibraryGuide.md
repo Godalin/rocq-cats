@@ -349,6 +349,13 @@ and dependent type theory.
   inclusion sends the single Boolean generator to this native direction;
   equal directions retain the previously computed image comparison inverse.
 
+  [Rank-one composition](../../theories/Instance/Bool/CocyclePairRankOneComposition.v)
+  evaluates the original left projection on the right image direction.
+  This Boolean interaction detects a zero composite; otherwise the composite
+  remains rank one with the original left image direction. Self-composition
+  is the original actual map or zero according to the same scalar. The
+  nilpotent/coordinate-projection consumer checks both noncommuting orders.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
