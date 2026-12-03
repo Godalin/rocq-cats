@@ -705,3 +705,21 @@ and native equality.
 This is finite-product preservation of the existing syntax representation,
 not exponential preservation, a semantic or `Realizes` action, or full C.
 Formal Gluing/Hom and the model pause boundary remain unchanged.
+
+### Selected syntax curry under the representation
+
+[TermCurryEmbedding](../../theories/STLC/TermCurryEmbedding.v) compares the
+original selected syntax evaluation, after the canonical inverse product
+comparison, with the original application transformation. Product beta gives
+their specified boundary; native syntax retains its projection/pair redexes.
+The image of the original syntax curry satisfies the mapped beta equation by
+product-comparison naturality and the existing source exponential beta law.
+Existing representable-parameter curry uniqueness then compares the two
+transposes by `NatEq`, without comparing lambdas or law records by native equality.
+
+Consumers retain the actual selected lambda for a second-projection body,
+including its uncontracted product beta redex, and exercise actual renaming,
+natural-equality rewriting and both strict renaming/equality orders. No
+exponential property for arbitrary presheaf parameters or new global CCC
+structure is asserted. This is syntax-only coherence, not a Gluing/Hom,
+semantic-value or `Realizes` transport; the model pause boundary is unchanged.
