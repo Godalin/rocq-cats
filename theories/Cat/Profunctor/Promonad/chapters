@@ -1,3 +1,5 @@
 Core.v
 Strength.v
 Arrow.v
+Functor.v
+OfArrow.v

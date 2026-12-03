@@ -2856,3 +2856,34 @@ to computational Arrows. Relating these operations to monoid objects for
 chosen profunctor composition, constructing the Arrow-to-promonad converse,
 round-trip comparisons, connection characterizations and free constructions
 remain subsequent work.
+
+### Functor-induced operations and the Arrow converse
+
+[Functor-induced operations](../../theories/Cat/Profunctor/Promonad/Functor.v)
+reuse `FctHomProf F F`: pure lifting is the original functor image and
+sequencing is target composition, executed in order. Only target Hom carrier
+and equality levels must fit the independent value bounds; source Hom sizes
+need no comparison with values. Raising and lowering functors compare the
+resulting computation category with the existing `InducedCat`. Both composites
+have identity-component natural isomorphisms, and lowering the pure functor
+has its own natural isomorphism to `InducedF F`. No equality of law records or
+representative choices is required.
+
+[The Arrow converse](../../theories/Cat/Profunctor/Promonad/OfArrow.v) takes
+its strength from the original context operation. Its naturality uses the
+original context composition and pure preservation laws; context substitution,
+unit and associator laws retain their specified pure boundaries. The selected
+operations and strength satisfy the fixed compatibility component, giving an
+Arrow again by the accepted reconstruction. Lowering its pure maps and
+context actions recovers the original ones. This supplies the Arrow-side
+operational round trip and comparison of indexed computation categories;
+it does not identify complete structure records or claim the converse
+round trip for arbitrary supplied profunctor presentations.
+
+The regression transports the existing constant-monoid Boolean effect model
+through the converse and reconstruction. Flip and reset remain noncommuting;
+context, pure lifting and both comparison components compute on the same
+original effect values. This unit uses no End/Coend interface or existence
+premise. Monoid-object comparisons, the other operational round trip,
+connection characterizations and justified free constructions remain later
+work.
