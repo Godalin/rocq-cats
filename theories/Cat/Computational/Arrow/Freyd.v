@@ -29,28 +29,26 @@ Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
 
 Program Definition ArrowFreyd
   : FreydCat C K
-  :=
-  {|FreydF := A
-  ; hasValueTerminal := HT
-  ; hasValueProduct := HP
-  ; hasSymPremonoidal :=
-      SymPremonoidalCatToHasSymPremonoidal
-        (ArrowSymPremonoidal A)
-  ; freyd_tensor_objects X Y := eq_refl
-  ; freyd_unit_object := eq_refl
-  ; freyd_pure_central X Y f := arrow_pure_central A f
-  |}.
+  := MakeFreydCat A
+      {|hasValueTerminal := HT
+      ; hasValueProduct := HP
+      ; hasSymPremonoidal :=
+          SymPremonoidalCatToHasSymPremonoidal (ArrowSymPremonoidal A)
+      ; freyd_tensor_objects X Y := eq_refl
+      ; freyd_unit_object := eq_refl
+      ; freyd_pure_central X Y f := arrow_pure_central A f
+      |}.
 Next Obligation.
   change (id ∘ arr[A; id[Z] × f] ≈ second[A; arr[A; f]; Z] ∘ id).
   rewrite comp_id_l, comp_id_r. symmetry. apply arrow_second_arr.
-Defined.
+Qed.
 Next Obligation.
   change (id ∘ arr[A; f × id[Z]] ≈ first[A; arr[A; f]; Z] ∘ id).
   rewrite comp_id_l, comp_id_r. symmetry. apply arrow_first_arr.
-Defined.
-Next Obligation. symmetry. apply comp_id_r. Defined.
-Next Obligation. symmetry. apply comp_id_r. Defined.
-Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Defined.
-Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Defined.
+Qed.
+Next Obligation. symmetry. apply comp_id_r. Qed.
+Next Obligation. symmetry. apply comp_id_r. Qed.
+Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
+Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 End Cartesian.

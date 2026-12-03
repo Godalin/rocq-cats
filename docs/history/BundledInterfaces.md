@@ -1632,7 +1632,7 @@ and [computational Arrows](../../theories/Cat/Computational/Arrow/Symmetric.v)
 supply all three mixins on their existing premonoidal choices.
 
 [FreydCat C K](../../theories/Cat/Computational/Freyd/Core.v) has the pure
-ambient functor `FreydF :> Fct C K` as its unique primary view.
+ambient functor through `FreydCatToFct` as its unique primary view.
 Its computed `FreydComputations` reindexes ambient hom-sets by value
 objects, rather than choosing a second category. Supplementary named
 `hasValueTerminal`, `hasValueProduct` and `hasSymPremonoidal`

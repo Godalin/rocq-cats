@@ -26,10 +26,13 @@ Context {C K : Cat} (F : FreydCat C K).
 Let D
   : Cat
   := FreydComputations F.
-Local Existing Instance F.
+Let HF := hasFreyd F.
+Let HT : HasTerminal C := @hasValueTerminal C K F HF.
+Let HP : HasProduct C := @hasValueProduct C K F HF.
+Local Existing Instances HF HT HP.
 Let SP
   : HasSymPremonoidal D
-  := @hasSymPremonoidal C K F.
+  := @hasSymPremonoidal C K F HF.
 Local Existing Instance SP.
 
 (** The tensor boundary uses precisely the Freyd structure's chosen path. *)
@@ -37,8 +40,8 @@ Local Existing Instance SP.
 (** 张量边界恰好使用 Freyd 结构选定的路径。 *)
 
 Definition FreydTensorIso (X Y : @Ob C)
-  : (@Prod C (@hasValueProduct C K F) X Y) ≅[D] (tensor (C := D) X Y)
-  := @EqualityIso D _ _ (@freyd_tensor_objects C K F X Y).
+  : (@Prod C HP X Y) ≅[D] (tensor (C := D) X Y)
+  := @EqualityIso D _ _ (@freyd_tensor_objects C K F HF X Y).
 
 (** Conjugation makes the original left action a functor on value products. *)
 
@@ -47,7 +50,7 @@ Definition FreydTensorIso (X Y : @Ob C)
 Definition FreydContextF (Z : @Ob C)
   : Fct D D
   := TransportF (TensorAtLF (C := D) Z)
-    (λ X, @Prod C (@hasValueProduct C K F) Z X) (FreydTensorIso Z).
+    (λ X, @Prod C HP Z X) (FreydTensorIso Z).
 
 (** The computation passes through the same forward and inverse boundaries. *)
 
@@ -55,7 +58,7 @@ Definition FreydContextF (Z : @Ob C)
 
 Definition freyd_context {X Y : @Ob C} (Z : @Ob C)
     (f : (@Hom D) X Y)
-  : (@Hom D) (@Prod C (@hasValueProduct C K F) Z X) (@Prod C (@hasValueProduct C K F) Z Y)
+  : (@Hom D) (@Prod C HP Z X) (@Prod C HP Z Y)
   := fmap (FreydContextF Z) f.
 
 (** The original and transported actions form a natural boundary square. *)
@@ -69,7 +72,7 @@ Lemma freyd_context_boundary {X Y : @Ob C} (Z : @Ob C)
 Proof.
   exact (nat_naturality
     (TransportN (TensorAtLF (C := D) Z)
-      (λ X, @Prod C (@hasValueProduct C K F) Z X) (FreydTensorIso Z)) f).
+      (λ X, @Prod C HP Z X) (FreydTensorIso Z)) f).
 Qed.
 
 (** Pure maps recover the chosen value-product map under transport. *)
@@ -81,7 +84,7 @@ Lemma freyd_context_pure {X Y : @Ob C} (Z : @Ob C) (f : Hom X Y)
 Proof.
   apply (iso_cancel_l (FreydTensorIso Z Y)).
   rewrite freyd_context_boundary. symmetry.
-  exact (@freyd_map_left C K F X Y Z f).
+  exact (@freyd_map_left C K F HF X Y Z f).
 Qed.
 
 (** Express pure right-context preservation using the selected boundary
@@ -93,7 +96,7 @@ Lemma freyd_pure_right_boundary {X Y : @Ob C} (Z : @Ob C)
     (f : Hom X Y)
   : (FreydTensorIso Y Z).1 ∘ fmap (FreydPureF F) (f × id[Z]) ≈
       (@tensor_r D _ X Y Z (fmap (FreydPureF F) f)) ∘ (FreydTensorIso X Z).1.
-Proof. exact (@freyd_map_right C K F X Y Z f). Qed.
+Proof. exact (@freyd_map_right C K F HF X Y Z f). Qed.
 
 (** Ordinary changes of context commute with an arbitrary computation. *)
 
@@ -109,7 +112,7 @@ Proof.
       (@tensor_l D _ X Y Z f) ≈
     (@tensor_l D _ X Y W f) ∘
       (@tensor_r D _ Z W X (fmap (FreydPureF F) h))).
-  { exact (fst (@freyd_pure_central C K F Z W h X Y f)). }
+  { exact (fst (@freyd_pure_central C K F HF Z W h X Y f)). }
   apply (iso_cancel_l (FreydTensorIso W Y)).
   fold D.
   rewrite <- !(@comp_assoc D), (freyd_pure_right_boundary Y h).
@@ -125,9 +128,9 @@ Qed.
 (** 沿一个选定对象相等移动固定上下文。 *)
 
 Definition FreydContextBoundary {Z W : @Ob C} (p : Z = W) (X : @Ob C)
-  : (@Prod C (@hasValueProduct C K F) Z X) ≅[D] (tensor (C := D) W X)
+  : (@Prod C HP Z X) ≅[D] (tensor (C := D) W X)
   := @EqualityIso D _ _
-    (eq_trans (@freyd_tensor_objects C K F Z X)
+    (eq_trans (@freyd_tensor_objects C K F HF Z X)
       (f_equal (λ Q, tensor (C := D) Q X) p)).
 
 (** Decompose the boundary using the same context path and tensor path. *)
@@ -141,7 +144,7 @@ Lemma freyd_context_boundary_decompose {Z W : @Ob C}
         (f_equal (λ Q, tensor (C := D) Q X) p) ∘
         (FreydTensorIso Z X).1.
 Proof.
-  exact (@eq_to_hom_comp D _ _ _ (@freyd_tensor_objects C K F Z X)
+  exact (@eq_to_hom_comp D _ _ _ (@freyd_tensor_objects C K F HF Z X)
     (f_equal (λ Q, tensor (C := D) Q X) p)).
 Qed.
 
@@ -175,12 +178,12 @@ Next Obligation. exact (freyd_context_changed_boundary p f). Qed.
 (** 两个值上下文具有到嵌套计算张量的边界。 *)
 
 Definition FreydNestedBoundary (Z W X : @Ob C)
-  : (@Prod C (@hasValueProduct C K F) Z (@Prod C (@hasValueProduct C K F) W X)) ≅[D]
+  : (@Prod C HP Z (@Prod C HP W X)) ≅[D]
       (tensor (C := D) Z (tensor (C := D) W X))
   := @EqualityIso D _ _
-    (eq_trans (@freyd_tensor_objects C K F Z (@Prod C (@hasValueProduct C K F) W X))
+    (eq_trans (@freyd_tensor_objects C K F HF Z (@Prod C HP W X))
       (f_equal (λ Q, tensor (C := D) Z Q)
-        (@freyd_tensor_objects C K F W X))).
+        (@freyd_tensor_objects C K F HF W X))).
 
 (** Nested boundaries compose the inner and outer selected boundaries. *)
 
@@ -189,24 +192,24 @@ Definition FreydNestedBoundary (Z W X : @Ob C)
 Lemma freyd_nested_boundary_decompose (Z W X : @Ob C)
   : (FreydNestedBoundary Z W X).1 ≈
       (@tensor_l D _ _ _ Z (FreydTensorIso W X).1) ∘
-        (FreydTensorIso Z (@Prod C (@hasValueProduct C K F) W X)).1.
+        (FreydTensorIso Z (@Prod C HP W X)).1.
 Proof.
   change (@eq_to_hom D _ _
-    (eq_trans (@freyd_tensor_objects C K F Z (@Prod C (@hasValueProduct C K F) W X))
+    (eq_trans (@freyd_tensor_objects C K F HF Z (@Prod C HP W X))
       (f_equal (λ Q, tensor (C := D) Z Q)
-        (@freyd_tensor_objects C K F W X))) ≈
+        (@freyd_tensor_objects C K F HF W X))) ≈
     (@tensor_l D _ _ _ Z
-      (@eq_to_hom D _ _ (@freyd_tensor_objects C K F W X))) ∘
+      (@eq_to_hom D _ _ (@freyd_tensor_objects C K F HF W X))) ∘
       @eq_to_hom D _ _
-        (@freyd_tensor_objects C K F Z (@Prod C (@hasValueProduct C K F) W X))).
+        (@freyd_tensor_objects C K F HF Z (@Prod C HP W X))).
   etransitivity.
   - exact (@eq_to_hom_comp D _ _ _
-      (@freyd_tensor_objects C K F Z (@Prod C (@hasValueProduct C K F) W X))
+      (@freyd_tensor_objects C K F HF Z (@Prod C HP W X))
       (f_equal (λ Q, tensor (C := D) Z Q)
-        (@freyd_tensor_objects C K F W X))).
+        (@freyd_tensor_objects C K F HF W X))).
   - apply (@comp_proper D); [| reflexivity]. symmetry.
     exact (@tensor_l_eq_to_hom D _ Z _ _
-      (@freyd_tensor_objects C K F W X)).
+      (@freyd_tensor_objects C K F HF W X)).
 Qed.
 
 (** Nested transported contexts recover the original two left actions. *)
@@ -255,14 +258,14 @@ Lemma freyd_context_unit {X Y : @Ob C} (f : (@Hom D) X Y)
       f ∘ fmap (FreydPureF F) (π2 : Hom (1 × X) X).
 Proof.
   apply (nt_naturality_boundary
-    (FreydContextBoundaryN (@freyd_unit_object C K F))
+    (FreydContextBoundaryN (@freyd_unit_object C K F HF))
     (@IdN D D (@IdF D); nat_id_iso (@IdF D))
     (@TensorUnitorLIso D _ _).1
     (λ T : @Ob C, fmap (FreydPureF F) (π2 : Hom (1 × T) T))).
   intro T. etransitivity.
   - exact (@comp_id_l D _ _ (fmap (FreydPureF F)
-      (π2 : (@Hom C) (@Prod C (@hasValueProduct C K F) (@Term C (@hasValueTerminal C K F)) T) T))).
-  - exact (@freyd_unit_l C K F T).
+      (π2 : (@Hom C) (@Prod C HP (@Term C HT) T) T))).
+  - exact (@freyd_unit_l C K F HF T).
 Qed.
 
 (** Value reassociation preserves two transported contexts coherently. *)
@@ -271,18 +274,18 @@ Qed.
 
 Lemma freyd_context_assoc {X Y : @Ob C} (Z W : @Ob C)
     (f : (@Hom D) X Y)
-  : fmap (FreydPureF F) (@product_assoc C (@hasValueProduct C K F) Z W Y).1 ∘
+  : fmap (FreydPureF F) (@product_assoc C HP Z W Y).1 ∘
       freyd_context (Z × W)%ob f ≈
       freyd_context Z (freyd_context W f) ∘
-        fmap (FreydPureF F) (@product_assoc C (@hasValueProduct C K F) Z W X).1.
+        fmap (FreydPureF F) (@product_assoc C HP Z W X).1.
 Proof.
   apply (nt_naturality_boundary
-    (FreydContextBoundaryN (@freyd_tensor_objects C K F Z W))
+    (FreydContextBoundaryN (@freyd_tensor_objects C K F HF Z W))
     (FreydNestedBoundaryIso Z W)
     (@TensorAssocRIso D _ _ Z W).1
     (λ T : @Ob C, fmap (FreydPureF F)
-      (@product_assoc C (@hasValueProduct C K F) Z W T).1)).
-  intro T. exact (@freyd_assoc C K F Z W T).
+      (@product_assoc C HP Z W T).1)).
+  intro T. exact (@freyd_assoc C K F HF Z W T).
 Qed.
 
 End Contexts.

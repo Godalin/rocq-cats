@@ -21,7 +21,10 @@ Local Open Scope computation_scope.
 
 Section Reconstruction.
 Context {C K : Cat} (F : FreydCat C K).
-Local Existing Instance F.
+Let HF := hasFreyd F.
+Let HT : HasTerminal C := @hasValueTerminal C K F HF.
+Let HP : HasProduct C := @hasValueProduct C K F HF.
+Local Existing Instances HF HT HP.
 Let D
   : Cat
   := FreydComputations F.
@@ -32,7 +35,7 @@ Let D
 (** 重建作用为沿选定张量边界的共轭，其见证及反向边界映射保持透明。 *)
 
 Program Definition FreydArrow
-  : Arrow C D (@CartHasMonoidal C (@hasValueTerminal C K F) (@hasValueProduct C K F))
+  : Arrow C D (@CartHasMonoidal C HT HP)
   := MakeArrow (FreydPureF F)
       {|arrow_context X Y Z f := freyd_context F Z f
       ; arrow_context_proper X Y Z :=
@@ -42,7 +45,7 @@ Program Definition FreydArrow
       |}.
 Next Obligation.
   etransitivity; [exact (freyd_context_pure F Z f) |].
-  pose proof (@cartesian_tensor_map C (@hasValueTerminal C K F) (@hasValueProduct C K F)
+  pose proof (@cartesian_tensor_map C HT HP
     Z Z X Y (id[Z]) f) as H. symmetry in H.
   exact (@fmap_proper _ _ _ _ (@isFct C K F) _ _ _ _ H).
 Qed.

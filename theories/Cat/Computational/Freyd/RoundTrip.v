@@ -86,10 +86,13 @@ Context {C K : Cat} (F : FreydCat C K).
 Let D
   : Cat
   := FreydComputations F.
-Local Existing Instance F.
+Let HF := hasFreyd F.
+Let HT : HasTerminal C := @hasValueTerminal C K F HF.
+Let HP : HasProduct C := @hasValueProduct C K F HF.
+Local Existing Instances HF HT HP.
 Let SP
   : HasSymPremonoidal D
-  := @hasSymPremonoidal C K F.
+  := @hasSymPremonoidal C K F HF.
 Local Existing Instance SP.
 
 (** The returned Freyd structure uses value products as literal tensors. *)
@@ -99,7 +102,17 @@ Local Existing Instance SP.
 Definition FreydRoundTrip
   : FreydCat C D
   := ArrowFreyd (FreydArrow F).
-Local Existing Instance FreydRoundTrip.
+
+(** Select the returned tensor explicitly. Both computation categories
+    have the same value objects, but their selected tensors need not agree. *)
+
+(** 显式选取往返所得的张量。两个计算范畴有相同的值对象，但各自选定的张量
+    不必一致。 *)
+
+Let R := FreydComputations FreydRoundTrip.
+Let SR : HasSymPremonoidal R
+  := @hasSymPremonoidal C D FreydRoundTrip (hasFreyd FreydRoundTrip).
+Let RB := HasSymPremonoidal_hasBinoidal SR.
 
 (** The comparison includes the second indexing, acting identically on
     both value objects and computational arrows. *)
@@ -192,7 +205,7 @@ Lemma freyd_round_trip_left {X Y : @Ob C} (Z : @Ob C)
     (f : (@Hom D) X Y)
   : (FreydTensorIso F Z Y).1 ∘
       fmap FreydRoundTripToF
-        (tensor_l (C := FreydComputations FreydRoundTrip) Z f) ≈
+        (@tensor_l R RB _ _ Z f) ≈
       (tensor_l (C := D) Z f) ∘ (FreydTensorIso F Z X).1.
 Proof. exact (freyd_context_boundary F Z f). Qed.
 
@@ -205,7 +218,7 @@ Lemma freyd_exchange_boundary (X Y : @Ob C)
   : (FreydTensorIso F Y X).1 ∘
       fmap (FreydPureF F) (⟨π2, π1⟩ : Hom (X × Y) (Y × X)) ≈
       (tensor_sym (C := D) X Y) ∘ (FreydTensorIso F X Y).1.
-Proof. exact (@freyd_symmetry C K F X Y). Qed.
+Proof. exact (@freyd_symmetry C K F HF X Y). Qed.
 
 (** The right action is also preserved, using exchange and the already
     established left boundary square. No effect interchange is needed. *)
@@ -216,7 +229,7 @@ Lemma freyd_round_trip_right {X Y : @Ob C} (Z : @Ob C)
     (f : (@Hom D) X Y)
   : (FreydTensorIso F Y Z).1 ∘
       fmap FreydRoundTripToF
-        (tensor_r (C := FreydComputations FreydRoundTrip) Z f) ≈
+        (@tensor_r R RB _ _ Z f) ≈
       (tensor_r (C := D) Z f) ∘ (FreydTensorIso F X Z).1.
 Proof.
   change ((FreydTensorIso F Y Z).1 ∘
@@ -254,10 +267,10 @@ Qed.
 
 Lemma freyd_round_trip_unit_l (X : @Ob C)
   : fmap FreydRoundTripToF
-      (tensor_unitor_l (C := FreydComputations FreydRoundTrip) X).1 ≈
+      (@tensor_unitor_l R RB (HasSymPremonoidal_unitors SR) X).1 ≈
       (tensor_unitor_l (C := D) X).1 ∘
-        (FreydContextBoundary F (@freyd_unit_object C K F) X).1.
-Proof. exact (@freyd_unit_l C K F X). Qed.
+        (FreydContextBoundary F (@freyd_unit_object C K F HF) X).1.
+Proof. exact (@freyd_unit_l C K F HF X). Qed.
 
 (** Right-unit preservation retains the specified tensor and unit path. *)
 
@@ -265,13 +278,13 @@ Proof. exact (@freyd_unit_l C K F X). Qed.
 
 Lemma freyd_round_trip_unit_r (X : @Ob C)
   : fmap FreydRoundTripToF
-      (tensor_unitor_r (C := FreydComputations FreydRoundTrip) X).1 ≈
+      (@tensor_unitor_r R RB (HasSymPremonoidal_unitors SR) X).1 ≈
       (tensor_unitor_r (C := D) X).1 ∘
         @eq_to_hom D _ _
-          (eq_trans (@freyd_tensor_objects C K F X (@Term C (@hasValueTerminal C K F)))
+          (eq_trans (@freyd_tensor_objects C K F HF X (@Term C HT))
             (f_equal (λ Q, tensor (C := D) X Q)
-              (@freyd_unit_object C K F))).
-Proof. exact (@freyd_unit_r C K F X). Qed.
+              (@freyd_unit_object C K F HF))).
+Proof. exact (@freyd_unit_r C K F HF X). Qed.
 
 (** Associators are preserved across both nested tensor boundaries. *)
 
@@ -280,10 +293,10 @@ Proof. exact (@freyd_unit_r C K F X). Qed.
 Lemma freyd_round_trip_assoc (X Y Z : @Ob C)
   : (FreydNestedBoundary F X Y Z).1 ∘
       fmap FreydRoundTripToF
-        (tensor_assoc (C := FreydComputations FreydRoundTrip) X Y Z).1 ≈
+        (@tensor_assoc R RB (HasSymPremonoidal_associator SR) X Y Z).1 ≈
       (tensor_assoc (C := D) X Y Z).1 ∘
-        (FreydContextBoundary F (@freyd_tensor_objects C K F X Y) Z).1.
-Proof. exact (@freyd_assoc C K F X Y Z). Qed.
+        (FreydContextBoundary F (@freyd_tensor_objects C K F HF X Y) Z).1.
+Proof. exact (@freyd_assoc C K F HF X Y Z). Qed.
 
 (** Symmetry is preserved across the original selected tensor boundaries. *)
 
@@ -292,8 +305,8 @@ Proof. exact (@freyd_assoc C K F X Y Z). Qed.
 Lemma freyd_round_trip_symmetry (X Y : @Ob C)
   : (FreydTensorIso F Y X).1 ∘
       fmap FreydRoundTripToF
-        (tensor_sym (C := FreydComputations FreydRoundTrip) X Y) ≈
+        (@tensor_sym R RB (HasSymPremonoidal_hasTensorSym SR) X Y) ≈
       (tensor_sym (C := D) X Y) ∘ (FreydTensorIso F X Y).1.
-Proof. exact (@freyd_symmetry C K F X Y). Qed.
+Proof. exact (@freyd_symmetry C K F HF X Y). Qed.
 
 End FreydRoundTrip.
