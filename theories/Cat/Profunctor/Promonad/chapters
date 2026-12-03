@@ -12,3 +12,4 @@ Morphism.v
 Map.v
 Inverse.v
 MapComposition.v
+MapEquality.v

@@ -3047,3 +3047,19 @@ noncommuting Boolean effect model, verifies the identical composite arrow
 map, and computes sequence and comparison components. Existing strength
 composition supplies the original composite square. No coends, new structure
 or global category equivalence is introduced.
+
+### Specified equality and inverse choices of computational liftings
+
+[Operational map equality](../../theories/Cat/Profunctor/Promonad/MapEquality.v)
+compares the liftings of two given naturally equal operation-preserving maps
+by identity-component natural isomorphisms. Each original map and its own
+preservation witnesses remain selected; the pure comparisons agree after
+pasting. Componentwise categorical inverse uniqueness compares two selected
+backwards maps of the same forward map, and the same lifting construction
+compares their computational functors. No equality of functions, inverse
+records or Type-valued law witnesses is required.
+
+The effect consumer compares double flip conjugation with identity and checks
+both noncommuting sequencing orders. Separate Type-valued equality checks
+retain native-distinct backwards maps and their original respectfulness
+tokens. No coends, global structure category or equivalence are introduced.
