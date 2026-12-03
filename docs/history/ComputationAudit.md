@@ -3126,3 +3126,17 @@ computation functor and both composite comparisons. No choice axiom or global
 equivalence of structure categories is introduced. The effect consumer recovers
 conjugation from explicit full preimages, while erasure is neither full nor
 faithful. Separate Type-valued checks retain native-distinct preimage choices.
+
+### Full-faithfulness recognition and inverse-choice coherence
+
+[Full recognition](../../theories/Cat/Profunctor/Promonad/FullRecognition.v)
+uses the general hom-isomorphism criterion to turn a given natural inverse
+of the original operational map into Type-valued full-faithfulness of its
+computation lifting. The supplied inverse values become the actual fullness
+preimages. Together with full inverse recovery this gives a local criterion
+for that same forward map, not a global equivalence of structure categories.
+For independent fullness and inverse presentations, inverse uniqueness supplies
+NatEq and the accepted identity-component comparison relates the two backwards
+computation functors, without equating native inverse functions or witnesses.
+The effect consumer checks retained preimages and conjugation; separate
+Type-valued tests compare native-distinct backwards choices.

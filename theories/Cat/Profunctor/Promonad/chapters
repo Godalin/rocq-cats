@@ -18,3 +18,4 @@ MapRecovery.v
 PureRecovery.v
 StrongRecovery.v
 FullInverse.v
+FullRecognition.v
