@@ -1,5 +1,5 @@
 From Cats Require Export
-  Cat.Profunctor.StrengthNatural
+  Cat.Profunctor.Strength
   Cat.Profunctor.ComposeStrength.
 From Cats Require Import
   Cat.Profunctor.ComposeMap

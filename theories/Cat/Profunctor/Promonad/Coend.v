@@ -6,7 +6,7 @@ From Cats Require Import
   Cat.Core
   Cat.Profunctor.ComposeMap
   Cat.Profunctor.Associator
-  Cat.Profunctor.StrengthNatural
+  Cat.Profunctor.Strength
   Instance.Set.Core.
 
 Local Open Scope monoidal_scope.

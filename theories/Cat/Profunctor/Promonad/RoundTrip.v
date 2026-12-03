@@ -1,6 +1,6 @@
 From Cats Require Export
   Cat.Profunctor.Promonad.OfArrow
-  Cat.Profunctor.StrengthNatural.
+  Cat.Profunctor.Strength.
 From Cats Require Import
   Cat.Core
   Instance.Set.Core.

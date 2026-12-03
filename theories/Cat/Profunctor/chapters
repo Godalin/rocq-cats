@@ -1,7 +1,6 @@
 Core.v
 Strength.v
 Hom.v
-StrengthNatural.v
 Compose.v
 ComposeUniversal.v
 ComposeMap.v

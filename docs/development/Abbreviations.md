@@ -2004,8 +2004,8 @@ No compatibility aliases are retained.
 
 | Previous identifier | Current identifier | Source |
 | --- | --- | --- |
-| `Build_StrongProf` | `MakeStrongProf` | [StrengthNatural.v](../../theories/Cat/Profunctor/StrengthNatural.v) |
-| `StrongProfF` | `StrongProfToFct` | [StrengthNatural.v](../../theories/Cat/Profunctor/StrengthNatural.v) |
+| `Build_StrongProf` | `MakeStrongProf` | [Strength.v](../../theories/Cat/Profunctor/Strength.v) |
+| `StrongProfF` | `StrongProfToFct` | [Strength.v](../../theories/Cat/Profunctor/Strength.v) |
 
 ## Vertex-functor package
 

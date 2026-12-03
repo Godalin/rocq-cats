@@ -2663,7 +2663,7 @@ remain subsequent stages.
 
 ### Strength-preserving transformations and their category
 
-[Strength-preserving natural transformations](../../theories/Cat/Profunctor/StrengthNatural.v)
+[Strength-preserving natural transformations](../../theories/Cat/Profunctor/Strength.v)
 commute with extending both profunctor ends by the same left context. The
 Type-valued predicate is placed on the original transformation, whose endpoint
 naturality is already supplied. Natural equality transports preservation;
