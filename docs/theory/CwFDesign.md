@@ -450,3 +450,32 @@ unchanged, with general diagrams compared by the specified equality.
 [First-presentation and type conversion](../../theories/DTT/SigmaConversion.v) ·
 [Strict clients](../../tests/dtt/SigmaConversion.v) ·
 [Alias-code and specified-inverse consumers](../../tests/dtt/SigmaConversionModel.v)
+
+## Fixed sums as universal substitution-term pairs
+
+A fixed sum candidate is equivalently a universal element of the existing
+substitution-term presheaf on the double extension, together with equality of
+its base map and the composite display projection. That base equation is
+specified Hom equality, not native equality of maps. Its term therefore keeps
+its own substitution boundary; the criterion does not silently identify fibers.
+
+The general DTT construction first transports the chosen generic pair along a
+supplied context isomorphism. Its mediator is transparently the supplied inverse
+composed with the original extension pairing, even for an abstract input pair.
+Conversely the existing universal-element isomorphism, read in the opposite
+category, gives the comparison with the chosen extension. The generic-pair
+square supplies its projection law. Specializing these constructions gives the
+fixed-sum criterion without repeating a universal-property proof in a model.
+
+Both candidate arrows are recovered by Hom equality. The reverse round trip
+recovers the whole dependent pair in its specified setoid equality, including
+the type boundary of its term. Neither round trip compares universal-property
+records or equality witnesses. The supplied-code model uses nonconstant decoding
+and two inverses with distinct native false-fiber values; their universal
+mediators, recovered inverse values and independent Type-valued tokens are
+checked directly. This is not global/stable Sigma selection, resizing, or a
+change to the earlier deep-forward-coordinate native-reduction boundary.
+
+[Universal-pair criterion](../../theories/DTT/SigmaRepresentation.v) ·
+[Strict clients](../../tests/dtt/SigmaRepresentation.v) ·
+[Decoded universal elements](../../tests/dtt/SigmaRepresentationModel.v)
