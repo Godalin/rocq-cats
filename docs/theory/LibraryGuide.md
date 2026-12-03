@@ -227,6 +227,15 @@ and dependent type theory.
   compute adjacent swaps, the three-cycle and its selected inverse without
   resizing the coefficient set or classifying all automorphisms.
 
+  [The complete coefficient invertibility criterion](../../theories/Instance/Set/Simplicial/Cocycle/Invertibility.v)
+  identifies actual two-sided homotopy invertibility with full faithfulness
+  of the supplied coefficient functor, or of the recovered functor for any
+  actual map. The inverse reuses the general indexed-image inverse's same
+  Type-valued fullness preimages, with independent native Hom sizes.
+  [Boolean consumers](../../theories/Instance/Bool/CocycleInvertibility.v)
+  reconstruct the original swap inverse from those choices and reject both
+  coefficient and recovered-coefficient full faithfulness for collapse.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and
