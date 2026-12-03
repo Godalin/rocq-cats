@@ -392,6 +392,14 @@ by the forward diagonal, with the reverse diagonal as specified inverse;
 both source factors and target inclusions are preserved in Hom equality.
 The optional [Topos comparison](../../theories/Topos/RegularImage.v) uses the
 unchanged old image factor and inclusion, without choosing another image.
+The general [regular-image maps](../../theories/Cat/RegularImageMap.v)
+use a given two-sided square and the original source diagonal. Their two
+boundaries give witness-independent congruence, identity/composition laws
+and coherence with changes of factorization. An explicit reverse square
+and both source inverse laws retain the reverse map as specified inverse;
+a forward square alone does not assert invertibility. The optional
+[Topos action](../../theories/Topos/RegularImageMap.v) keeps the old image
+factors and inclusions, with no new choice or global functor.
 Full doctrine packaging, a packaged
 regularity theory and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
