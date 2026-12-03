@@ -165,6 +165,37 @@ terms can distinguish different base cases.
 [Strict and canonical-substitution clients](../../tests/dtt/UnitElimination.v) ·
 [Code/El consumer](../../tests/dtt/UnitEliminationModel.v)
 
+## Initial contexts and empty-type candidates
+
+A supplied initiality witness for a context Γ gives a unique dependent term
+in every type over Γ. Its universal arrow to Γ.A is a section: its composite
+with the projection equals identity by initiality. The existing term/section
+correspondence extracts the term without another choice or universal-property
+proof. Uniqueness derives conversion and substitution coherence; substitution
+between two initial contexts explicitly receives both initiality witnesses.
+The selected universal arrow remains the section's actual underlying map.
+
+`is_empty_type T A` asks that the chosen context Γ.A be initial. It supplies
+`empty_elim` into every motive over Γ.A, uniqueness and compatibility with
+any specified motive conversion. A map between two supplied empty contexts
+preserves elimination. This is candidate-level semantics: no global initial
+context, empty-code family or automatic reindexing stability is installed.
+In particular, ordinary initiality is not silently treated as strict initiality.
+
+`code_empty_type` gives explicit candidates in Code/El from a code u and a
+map `El u → Empty_set`. Its context is the actual dependent sum with an empty
+fiber; its universal maps eliminate that fiber. The regression uses both a
+truly empty code and a nonempty Boolean code, preserves the stored universal
+arrow by conversion and rules out initiality of the nonempty Boolean context.
+There is no closed element of the empty context on which to claim a native
+value computation. The model and its chosen context extensions stay explicit.
+
+[Initial-context terms](../../theories/DTT/Context/Initial.v) ·
+[Empty candidates](../../theories/DTT/Empty.v) ·
+[Empty-code model](../../theories/Instance/Set/EmptyTypes.v) ·
+[Independent levels](../../tests/dtt/EmptyTypes.v) ·
+[Concrete model](../../tests/dtt/EmptyTypeModel.v)
+
 ## Models and size
 
 The setoid model starts with a setoid of type codes and a coherent family

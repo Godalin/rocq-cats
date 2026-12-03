@@ -1,0 +1,44 @@
+From Cats.Set Require Import Constant.
+From Cats Require Import
+  Cat.Core
+  Cat.Terminal
+  Instance.Set.Core
+  Instance.Set.Fam.Core
+  Instance.Set.CwF
+  DTT.CwF
+  DTT.Empty.
+
+(** * Empty Codes Give Initial Extension Contexts
+
+    A supplied map from the decoded code to the empty type suffices. No
+    global empty code or new initial-object selection is installed. *)
+
+(** * 空代码给出始扩张上下文
+
+    只需给定从解码代码到空类型的映射，不安装全局空代码或新的始对象选择。 *)
+
+Section CodeEmptyTypes.
+Context {Code : SetC} (El : FamS Code) (u : Code)
+  (Hu : El u → Empty_set).
+Let HC := CodeExtensions El.
+Local Existing Instance HC.
+
+(** The context of the constant empty code is initial by empty elimination.
+    Its universal maps retain the supplied decoded emptiness operation. *)
+
+(** 常值空代码的上下文由空消去而为始对象；其泛映射保留给定的解码空性运算。 *)
+
+Definition code_empty_type (Γ : SetC)
+  : is_empty_type (CodeTyTmF El) (HC := CodeExtensions El)
+      (@const_resp Γ Code u).
+Proof.
+  intros X.
+  assert (h : (Γ ▹[CodeTyTmF El] (@const_resp Γ Code u)) →r X).
+  { unshelve refine {|func (x : Γ ▹[CodeTyTmF El] (@const_resp Γ Code u)) :=
+        match Hu x.2 with end|}.
+    intros x y p. destruct (Hu x.2). }
+  exists h. split; [exact I |].
+  intros f _ x. destruct (Hu x.2).
+Defined.
+
+End CodeEmptyTypes.
