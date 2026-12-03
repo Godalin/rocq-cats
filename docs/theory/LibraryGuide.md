@@ -399,6 +399,14 @@ and dependent type theory.
   iterate. Nilpotent, projected and invertible consumers have respectively
   zero, projected and full stable parts; no image object is chosen.
 
+  [The stable-part inverse](../../theories/Instance/Bool/CocyclePairStableInverse.v)
+  retains the original fifth iterate. Both products with the original map
+  are the sixth-iterate projector; its inverse sandwich is unchanged and
+  it cancels an additional step after the transient part. For invertible
+  maps it is an actual inverse and agrees with any given inverse in NatEq.
+  Nilpotent consumers distinguish this from an inverse on the whole model;
+  no shared inverse structure or image object is chosen.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
