@@ -3328,3 +3328,16 @@ maps its nonidentity boundary to flip and preserves fixedness of its image.
 Erasure maps flip to identity and hides original non-fixedness, showing why
 faithfulness is essential for reflection. Type-valued fixtures retain original
 boundary/inverse image computations. No shared structure is introduced.
+
+### Strong handlers and actual conjugated monoid arrows
+
+[Strong handler compatibility](../../theories/Cat/Profunctor/Promonad/StrongConjugationHandler.v)
+derives the context equation of the handler-image boundary from the original
+strong-handler square and boundary equation. Strong postcomposition and direct
+image-boundary conjugation agree in inherited natural equality. With the given
+coends and source compatibility, general monoid-hom composition constructs the
+actual postcomposite arrow; it equals the separately constructed direct arrow
+without identifying their law records. No extra inverse-context, fullness or
+faithfulness hypothesis is added. The nonfull xor embedding consumer checks
+both routes' original image computations and the full multiplication diagram
+on a generated coend element. No shared structure is introduced.
