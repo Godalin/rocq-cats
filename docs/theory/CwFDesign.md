@@ -365,3 +365,31 @@ requires witness equality, or installs stable/global Sigma choices.
 [Elimination compatibility](../../theories/DTT/SigmaEliminationSubstitution.v) ·
 [Strict clients](../../tests/dtt/SigmaEliminationSubstitution.v) ·
 [Varying-motive and token consumers](../../tests/dtt/SigmaEliminationSubstitutionModel.v)
+
+## Changing the fixed sum candidate
+
+For two candidates for the same dependent pair, `sigma_context_iso` compares
+their extension contexts by composing the original comparison with the target's
+specified inverse. Its stored inverse is the reverse comparison. The maps lie
+over the original base, preserve the double-extension coordinates and universal
+pairing, and satisfy identity/composition equations in Hom equality. Their action
+on sections agrees with the earlier term comparison by the existing section eta
+law; no equality of codes, inverse witnesses or function records is assumed.
+
+A motive on the source sum context pulls back along the reverse comparison.
+`sigma_elim_compare` then identifies substituted source elimination with target
+elimination of the branch converted along any supplied motive boundary. The
+public branch operation has no redundant identity-substitution wrapper; its proof
+uses general recovery-square naturality and existing identity coherence. Boundary
+witness independence is derived from coherent transport.
+
+The actual given-code consumers retain different native context values for
+different valid choices, check both stored maps, and evaluate target elimination.
+A genuinely varying decoded motive also instantiates the two branch equations.
+This fixed-pair comparison is not global/stable Sigma selection, and does not
+change the earlier deep-forward-coordinate native-reduction boundary.
+
+[Context and term comparisons](../../theories/DTT/SigmaComparison.v) ·
+[Dependent elimination comparison](../../theories/DTT/SigmaEliminationComparison.v) ·
+[Strict clients](../../tests/dtt/SigmaEliminationComparison.v) ·
+[Specified-choice consumers](../../tests/dtt/SigmaEliminationComparisonModel.v)

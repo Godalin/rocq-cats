@@ -1,5 +1,5 @@
 From Cats Require Import
-  Cat.Core Cat.Functor.Core
+  Cat.Core Cat.Section Cat.Functor.Core
   Instance.Set.Core Instance.Set.Fam.Core Instance.Set.Fam.Cat
   DTT.CwF DTT.Context.Section DTT.Sigma.
 
@@ -107,5 +107,107 @@ Proof.
   exists ((sigma_compare_resp HS HR)^↑S), ((sigma_compare_resp HR HS)^↑S). split;
     intros [t]; constructor; apply sigma_compare_inv.
 Defined.
+
+(** The common double extension compares the contexts over the same base.
+    Its specified inverse is the reverse comparison, not a fresh choice. *)
+
+(** 共同双重扩张在同一基底上比较上下文，指定逆为反向比较，并非重新选择。 *)
+
+Definition sigma_context_iso {S R : Ty T Γ}
+    (HS : is_sigma_type T A S B) (HR : is_sigma_type T A R B)
+  : (Γ ▹[T] S) ≅ (Γ ▹[T] R)
+  := iso_trans HS.1 (iso_symm HR.1).
+
+(** The comparison commutes with projection to the original base. *)
+
+(** 比较与到原基底的投影交换。 *)
+
+Theorem sigma_context_base {S R : Ty T Γ}
+    (HS : is_sigma_type T A S B) (HR : is_sigma_type T A R B)
+  : context_proj T R ∘ (sigma_context_iso HS HR).1 ≈ context_proj T S.
+Proof.
+  change (context_proj T R ∘ (HR.1.2.1 ∘ HS.1.1) ≈ context_proj T S).
+  rewrite <- comp_assoc, sigma_inverse_base. exact HS.2.
+Qed.
+
+(** Both context presentations retain the same double-extension coordinates. *)
+
+(** 两种上下文呈现保留相同的双重扩张坐标。 *)
+
+Theorem sigma_context_coordinates {S R : Ty T Γ}
+    (HS : is_sigma_type T A S B) (HR : is_sigma_type T A R B)
+  : HR.1.1 ∘ (sigma_context_iso HS HR).1 ≈ HS.1.1.
+Proof.
+  change (HR.1.1 ∘ (HR.1.2.1 ∘ HS.1.1) ≈ HS.1.1).
+  rewrite <- comp_assoc, (snd HR.1.2.2), comp_id_l. reflexivity.
+Qed.
+
+(** Comparing back commutes with the supplied inverse presentation. *)
+
+(** 反向比较与给定逆呈现交换。 *)
+
+Theorem sigma_context_inverse {S R : Ty T Γ}
+    (HS : is_sigma_type T A S B) (HR : is_sigma_type T A R B)
+  : (sigma_context_iso HR HS).1 ∘ HR.1.2.1 ≈ HS.1.2.1.
+Proof.
+  change ((HS.1.2.1 ∘ HR.1.1) ∘ HR.1.2.1 ≈ HS.1.2.1).
+  rewrite comp_assoc, (snd HR.1.2.2), comp_id_r. reflexivity.
+Qed.
+
+(** The context comparison is an identity for the same candidate. *)
+
+(** 同一候选的上下文比较为恒等。 *)
+
+Theorem sigma_context_id {S : Ty T Γ} (HS : is_sigma_type T A S B)
+  : (sigma_context_iso HS HS).1 ≈ id.
+Proof. exact (fst HS.1.2.2). Qed.
+
+(** Comparisons compose coherently in specified Hom equality. *)
+
+(** 比较的复合在指定 Hom 相等下相干。 *)
+
+Theorem sigma_context_comp {S R Q : Ty T Γ}
+    (HS : is_sigma_type T A S B) (HR : is_sigma_type T A R B)
+    (HQ : is_sigma_type T A Q B)
+  : (sigma_context_iso HR HQ).1 ∘ (sigma_context_iso HS HR).1
+      ≈ (sigma_context_iso HS HQ).1.
+Proof.
+  change ((HQ.1.2.1 ∘ HR.1.1) ∘ (HR.1.2.1 ∘ HS.1.1)
+    ≈ HQ.1.2.1 ∘ HS.1.1).
+  rewrite comp_assoc, <- (comp_assoc HR.1.1), (snd HR.1.2.2), comp_id_l.
+  reflexivity.
+Qed.
+
+(** Universal pairing retains both supplied coordinates under comparison. *)
+
+(** 泛配对在比较下保留两个给定坐标。 *)
+
+Theorem sigma_context_pair {S R : Ty T Γ}
+    (HS : is_sigma_type T A S B) (HR : is_sigma_type T A R B)
+    {Θ : C} (h : Hom Θ (Γ ▹[T] A)) (b : Tm T Θ B[h]Ty[T])
+  : (sigma_context_iso HS HR).1 ∘ sigma_pair_arrow T HS h b
+      ≈ sigma_pair_arrow T HR h b.
+Proof.
+  change ((HR.1.2.1 ∘ HS.1.1) ∘ (HS.1.2.1 ∘ ⟨h; b⟩[T, B])
+    ≈ HR.1.2.1 ∘ ⟨h; b⟩[T, B]).
+  rewrite comp_assoc, <- (comp_assoc HS.1.1), (snd HS.1.2.2), comp_id_l.
+  reflexivity.
+Qed.
+
+(** The existing term comparison is precisely the induced section map,
+    up to the original term-section eta equation. *)
+
+(** 已有项比较恰为诱导截面映射，比较使用原项—截面的 eta 方程。 *)
+
+Theorem sigma_context_term {S R : Ty T Γ}
+    (HS : is_sigma_type T A S B) (HR : is_sigma_type T A R B) (t : Tm T Γ S)
+  : ((sigma_compare_resp HS HR t)^Sec[T, R]).1
+      ≈ (sigma_context_iso HS HR).1 ∘ (t^Sec[T, S]).1.
+Proof.
+  transitivity (HR.1.2.1 ∘ (HS.1.1 ∘ (t^Sec[T, S]).1)).
+  - exact (term_section_η T R
+      (section_of_map_resp HR.1.2.1 (sigma_inverse_base T HR) (sigma_split_resp T HS t))).
+  - symmetry. apply comp_assoc.
+Qed.
 
 End SigmaComparison.
