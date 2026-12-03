@@ -643,3 +643,27 @@ This is an ordinary syntax representation functor, not a new CCC or model
 bundle. It selects no representative outside the indexed image and asserts
 no essential surjectivity onto all presheaves. Formal Gluing/Hom, semantic
 values, `Realizes` and the model pause boundary remain unchanged.
+
+### Reflecting given term-presheaf isomorphisms
+
+[TermIsoReflection](../../theories/STLC/TermIsoReflection.v) applies the existing
+fully faithful indexed-image inverse to a supplied natural isomorphism between
+two selected term presheaves. Its forward substitution and its stored inverse
+are the actual singleton-variable preimages of the two supplied natural maps.
+The reverse construction images a syntax isomorphism with its given inverse.
+Generic functor isomorphism preservation supplies both constructions; no
+inverse laws or universal properties are independently rebuilt.
+
+The two round trips recover both forward and inverse arrows in `HomEq` and
+`NatEq`. They do not identify isomorphism records or replace a supplied inverse
+by a default. Consumers retain a nonidentity product swap and an identity
+forward map whose chosen inverse is the product eta expansion. The expanded
+inverse still computes through the complete reflected and reimaged packages.
+Two strict renaming/equality universe orders, actual renaming substitutions
+and a natural-equality rewrite check the interface; negative controls separate
+specified equality from native conversion.
+
+These comparisons only concern the existing syntax image. They assert no
+essential surjectivity onto arbitrary presheaves and change neither formal
+Gluing/Hom nor semantic values or `Realizes`. The original renaming-model
+obstruction and the model pause boundary are unchanged; this is not full C.
