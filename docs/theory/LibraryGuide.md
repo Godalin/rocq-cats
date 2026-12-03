@@ -123,6 +123,17 @@ and dependent type theory.
   representatives, and sphere evaluation gives the inverse. This concerns
   that saturated image, not all simplicial self-maps.
 
+  [Generated map composition](../../theories/Instance/Set/Simplicial/Cocycle/MapComposition.v)
+  descends pre/postcomposition along actual homotopy generators and gives
+  an explicitly selected monoid on all cocycle-model self-maps. The
+  [Boolean coefficient-class monoid](../../theories/Instance/Bool/CocycleClassComposition.v)
+  retains actual composite representatives and inducing composite functors.
+  Its sphere-value classifier sends multiplication to conjunction and its
+  unit to true; collapse is absorbing, and these two classes are commutative
+  and idempotent. The general self-map monoid need not be commutative:
+  projection and exchange on the two-Boolean coefficient model distinguish
+  the two composition orders even under generated homotopy.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and

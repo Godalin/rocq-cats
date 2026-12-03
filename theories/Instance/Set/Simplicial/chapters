@@ -90,5 +90,6 @@ Cocycle/SphereGroup.v
 Cocycle/SphereKanGroup.v
 Cocycle/SphereCylinder.v
 Cocycle/Homotopy.v
+Cocycle/MapComposition.v
 Cocycle/CoefficientHomotopy.v
 Cocycle/Nerve.v
