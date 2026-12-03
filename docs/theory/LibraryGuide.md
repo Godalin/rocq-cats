@@ -426,6 +426,13 @@ and dependent type theory.
   Boolean-pair candidates show that none of these equations can be omitted;
   no shared generalized-inverse structure or default is introduced.
 
+  [Stable composition](../../theories/Instance/Bool/CocyclePairStableComposition.v)
+  proves reverse-order composition for stable inverses and same-order
+  composition for stable projectors when the original maps commute.
+  Existing intertwining also makes their stable dynamics commute with the
+  other map. Two noncommuting nilpotent maps disprove either product law
+  without the supplied commutation equation; no shared power theory is added.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
