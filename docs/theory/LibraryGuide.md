@@ -443,6 +443,11 @@ internal family of predicates containing an arbitrary arrow. It gives its
 least containing subobject and an actual epimorphic factor, with unique
 mediators into other containing subobjects. The general
 [image property and epi proof](../../theories/Cat/Image.v) stay outside Topos.
+The optional [split-factor image](../../theories/Cat/SplitImage.v) uses a given
+right inverse of the source factor and a given monomorphism, without limits,
+regularity or a second inverse law. It retains the original source factor;
+minimality sends each supplied factor to its composite with the same section.
+The left-inverse mono helper reuses existing cancellation.
 The optional [existential quantifier](../../theories/Topos/Exists.v) takes the
 image of a classified subobject followed by an arbitrary base arrow. The
 existing image and inverse-image correspondences give a Type-valued left
