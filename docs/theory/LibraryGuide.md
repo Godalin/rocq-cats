@@ -307,6 +307,14 @@ with actual relation factors retained. Effective-epi descent then gives the
 quotient universal property. General coequalizer uniqueness compares it to
 the existing ambient coequalizer by isomorphism, not native object equality.
 Only the new class-map operation gains a derived `Proper` instance.
+The optional [quotient maps](../../theories/Topos/QuotientMap.v) descend maps
+preserving the supplied relations, retaining actual identity/composite
+relation factors. Projection boundaries determine quotient maps uniquely
+and give identity, composition and specified-equality laws. A supplied
+inverse that also preserves the relations induces the stored quotient
+inverse. Equivalent subobject presentations compare by identity-base
+quotient maps in both directions, not equality of quotient objects or
+relation-law witnesses. No relation category or bundled functor is selected.
 Full doctrine packaging, a packaged
 regularity theory and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
