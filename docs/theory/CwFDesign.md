@@ -313,3 +313,27 @@ at one fixed context, not substitution stability or a global Sigma selection.
 [Comparison and coherence](../../theories/DTT/SigmaComparison.v) ·
 [Strict clients](../../tests/dtt/SigmaComparison.v) ·
 [Selected-inverse consumer](../../tests/dtt/SigmaComparisonModel.v)
+
+## Reindexing a supplied sum candidate
+
+For one substitution σ, the two display pullbacks paste using the accepted
+swap/composition/swap operations. The given comparison makes the single
+substituted extension another pullback of that same cospan. Existing pullback
+uniqueness therefore gives a comparison between Δ.(S[σ]) and
+(Δ.(A[σ])).(B[σ⁺]). Both projection equations retain the actual display lifts;
+the inverse square and universal-pair equation use the designated composition
+conversion on the second coordinate.
+
+This derives a candidate from supplied data; it does not choose sum codes
+for all pairs, or package identity/composite reindexing coherence as a stable
+Sigma structure. The actual given-code model tests nonidentity and noninvertible substitutions,
+both dependent branches, and different supplied inverse choices. Its base,
+first coordinate and inverse values have native computation checks. The deep
+forward second-coordinate probe is not claimed to reduce by native equality:
+existing coherent transports can retain opaque equality witnesses. That branch
+is compared by the actual specified square, without changing shared Set
+transparency or identifying witnesses.
+
+[Conditional reindexing](../../theories/DTT/SigmaSubstitution.v) ·
+[Strict clients](../../tests/dtt/SigmaSubstitution.v) ·
+[Nonidentity decoded consumer](../../tests/dtt/SigmaSubstitutionModel.v)
