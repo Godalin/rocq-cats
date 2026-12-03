@@ -485,6 +485,13 @@ and dependent type theory.
   the original supplied maps. Parameters may be redundant; no algebra
   substructure, default or global action is selected.
 
+  [Invertible commuting members](../../theories/Instance/Bool/CocyclePairCentralizerInverse.v)
+  have explicit native determinant flags in the same six normal families.
+  Positive parameters retain the original family map and its decoded
+  adjugate inverse, which also commutes. Any separately given reverse agrees
+  only in NatEq. The actual iff distinguishes these from singular commuting
+  maps without selecting a subgroup or global action.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
