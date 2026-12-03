@@ -3232,3 +3232,16 @@ The effect consumer recovers flip conjugation of the identity handler: reset
 changes, and both comparison directions compute as flip. Type-valued fixtures
 retain independent native boundary/inverse choices. No new shared structures
 or global equivalence are introduced.
+
+### Ordered coherence of operational conjugation
+
+[Conjugation coherence](../../theories/Cat/Profunctor/Promonad/ConjugationCoherence.v)
+compares identity-boundary conjugation with the original operational map and
+compares successive E-then-D conjugation with the single forward boundary
+E-after-D, whose selected inverse is D-inverse-after-E-inverse. Associativity,
+not commutation or equality of law records, supplies NatEq and identity-component
+isomorphisms of the actual computation liftings. Pasted nonidentity comparison
+components agree with the direct combined component in target hom equality.
+The concrete two-bit state model uses first-bit flip and swap: the two orders
+produce different reset outputs. No action structure or global equivalence is
+introduced; native-distinct inverse choices remain visible in Type-valued checks.
