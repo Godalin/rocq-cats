@@ -24,3 +24,4 @@ StrengthDescent.v
 MapCancellation.v
 StrongCancellation.v
 StrongFullInverse.v
+StrongIsoRecognition.v

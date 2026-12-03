@@ -3204,3 +3204,17 @@ monoid layer needs compatible operations and the selected strong-pair coends.
 The effect consumer retains forward/backwards maps and computes the inverse
 multiplication diagram on a generated coend element. Type-valued fixtures
 retain native-distinct full-preimage choices without equating law records.
+
+### Recognizing a given local strong monoid isomorphism
+
+[Strong iso recognition](../../theories/Cat/Profunctor/Promonad/StrongIsoRecognition.v)
+reads the supplied monoid inverse through the existing monoid and strong
+forgetful functors. Functorial preservation of inverses gives the same stored
+backwards natural map, and the general hom-isomorphism criterion supplies
+Type-valued full-faithfulness of the original computation lifting. The local
+iff permits an arbitrary given monoid-preservation record, transporting only
+specified arrow equality in the reverse direction. Recovered inverses compare
+with the original strong inverse without equating strength/monoid witnesses.
+The effect consumer checks exact inverse/preimage/recovered value conversion;
+Type-valued fixtures retain native-distinct supplied inverse choices. This is
+a local criterion in existing categories, not a new structure or global equivalence.
