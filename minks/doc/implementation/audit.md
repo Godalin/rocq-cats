@@ -58,9 +58,14 @@ lookup uses the same protected import mechanism as declaration metadata.
 check origins across aliases, functor application, inheritance and discharge.
 [Key inspection](../../theories/Struct.v) resolves visible spellings, aliases
 and projection paths through the same origin relation. It groups the paths by
-origin and qualifies ambiguous names. The [native descriptor printer](../../plugin/component_keys.ml)
-takes the same Elpi entry as compatibility checking and reads the current
-constructor from Rocq. It keeps no registry or projection map of its own.
+origin and qualifies ambiguous names. For computations in Elpi,
+[`key-descriptor`](../../theories/Spec.v) returns the first owner, canonical
+key, ordinary binder modes, direct and transitive component identities, and
+the current Rocq field type closed over those binders. The type is obtained
+on demand, not stored in the database. Inspection and reuse checking pass
+only registration entries to [OCaml](../../plugin/component_keys.ml), which
+uses the same descriptor function to print or compare the native types
+without sending them through Elpi.
 
 The first declaration is recorded once, not replaced by a compatible reuse.
 Later `Arguments` commands do not change its registered binder kinds.
@@ -71,6 +76,16 @@ Elpi checks the substituted layout against the actual argument's origins.
 This matters even when the Rocq module signature matches: the actual record
 can have different implicit parameters. See [Modules.v](../../tests/Modules.v)
 and the nested Section tests in [Sections.v](../../tests/Sections.v).
+
+The relative-export closure and the key descriptor use different orders.
+For `ReorderedPair`, fixing `flagComparison` retains its prerequisites in
+layout order (right, left), while the field application still takes (left,
+right). Key reuse instead aligns dependency binders by component identity
+before comparing the actual field types. Likewise, the discharged parameter
+of `hasLabel` belongs in its ordinary header, not its component context.
+The [descriptor](../../plugin/component_keys.ml) reads those references from
+the constructor it must already reindex for Rocq conversion; it does not
+need a second stored dependency graph.
 
 ## Relative interfaces
 

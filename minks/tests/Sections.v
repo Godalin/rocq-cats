@@ -225,9 +225,10 @@ Fail Minks.Struct ChangedHeader (A B C : Type)
   with chosenTriple : Triple [A, B, C].
 
 Elpi Query minks.inspect lp:{{
-  coq.locate "Again_chosenTriple" P, projection-origin P Origin,
-  coq.locate "First" (indt I),
-  first-entry Origin (pr I (pr 0 (pr [explicit, explicit, maximal] _))).
+  coq.locate "Again_chosenTriple" P, coq.locate "First" (indt I),
+  key-descriptor P (triple I (quadruple _ [some explicit, some explicit, some maximal] [] []) Ty),
+  Ty = prod _ _ (a\ prod _ _ (b\ prod _ _ (c\ app [Head,a,b,c]))),
+  coq.locate "Triple" Ref, coq.env.global Ref Head.
 }}.
 End FirstDeclaration.
 

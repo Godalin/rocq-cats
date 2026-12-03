@@ -12,12 +12,6 @@ module Identity = struct
     | Native _, Named _ -> 1
 end
 
-type layout = {
-  owner : inductive;
-  keys : identity array;
-  header_kinds : Glob_term.binding_kind list;
-}
-
 let header_kinds ind =
   let count = (Global.lookup_mind (fst ind)).mind_nparams in
   let statuses = Impargs.select_stronger_impargs
@@ -30,25 +24,22 @@ let header_kinds ind =
 
 (* Decode the first declaration supplied by Elpi without consulting a
    second registry. Module aliases keep the canonical origin's identity. *)
-let entry (owner, (index, (header_kinds, fields))) =
-  let env = Global.env () in
-  if index < 0 || index >= List.length fields ||
-     List.length header_kinds <> (Environ.lookup_mind (fst owner) env).mind_nparams then
-    CErrors.user_err (Pp.str "Invalid component descriptor position or header arity.");
-  let key (projection, (named, name)) =
-    match Environ.QGlobRef.canonize env projection with
-    | GlobRef.ConstRef c as origin ->
-      if named then Named (KerName.make (Constant.modpath c) (Id.of_string name))
-      else Native (origin, name)
-    | _ -> CErrors.user_err (Pp.str "Expected a component origin projection.") in
-  { owner; keys = Array.of_list (List.map key fields); header_kinds }, index
+let identity env (projection, (named, name)) =
+  match Environ.QGlobRef.canonize env projection with
+  | GlobRef.ConstRef c as origin ->
+    if named then Named (KerName.make (Constant.modpath c) (Id.of_string name))
+    else Native (origin, name)
+  | _ -> CErrors.user_err (Pp.str "Expected a component origin projection.")
 
 (* Close the selected field over the complete ordinary telescope and its
    transitive field dependencies. Visit siblings by key so an unrelated
    field or another constructor order cannot change this judgment. *)
-let descriptor env sigma layout index =
-  let ind = layout.owner in
+let descriptor env sigma (ind, (index, (header_kinds, origins))) =
   let block = Environ.lookup_mind (fst ind) env in
+  let origins = Array.of_list origins in
+  if index < 0 || index >= Array.length origins || List.length header_kinds <> block.mind_nparams then
+    CErrors.user_err (Pp.str "Invalid component descriptor position or header arity.");
+  let keys = Array.map (identity env) origins in
   let sigma, ctor = Evd.fresh_global env sigma (GlobRef.ConstructRef (ind, 1)) in
   let ty = EConstr.to_constr sigma (Retyping.get_type_of env sigma ctor) in
   let params, body = Term.decompose_prod_n block.mind_nparams ty in
@@ -57,11 +48,12 @@ let descriptor env sigma layout index =
   let dependencies i =
     Termops.free_rels sigma (EConstr.of_constr (snd fields.(i)))
     |> Int.Set.elements |> List.filter_map (fun r -> if r <= i then Some (i - r) else None)
-    |> List.sort (fun a b -> Identity.compare layout.keys.(a) layout.keys.(b)) in
+    |> List.sort (fun a b -> Identity.compare keys.(a) keys.(b)) in
   let rec visit done_ i =
     if List.mem i done_ then done_
     else i :: List.fold_left visit done_ (dependencies i) in
-  let order = List.rev (List.fold_left visit [] (dependencies index)) in
+  let direct = dependencies index in
+  let order = List.rev (List.fold_left visit [] direct) in
   (* Prior fields occupy the innermost de Bruijn positions. Reindex
      references into the dependency telescope, keeping inner binders and
      the relative order of ordinary parameters intact. *)
@@ -84,19 +76,17 @@ let descriptor env sigma layout index =
   (* Closing a Section replays registration with its discharged binder kinds. *)
   let kinds = List.filter_map (fun d ->
     if Context.Named.Declaration.is_local_assum d then Some None else None)
-    block.mind_hyps @ List.map (fun k -> Some k) layout.header_kinds in
-  let identities indices = List.map (Array.get layout.keys) indices in
-  sigma, (kinds, identities (dependencies index), identities order, EConstr.of_constr closed)
+    block.mind_hyps @ List.map (fun k -> Some k) header_kinds in
+  let selected indices = List.map (Array.get origins) indices in
+  sigma, (ind, (origins.(index), kinds, selected direct, selected order), EConstr.of_constr closed)
 
 (* Present the same closed telescope that Key-Reuse compares. Give its
    field binders the registered key names so dependencies remain readable
    even when their originating projections were renamed. *)
 let key_name = function Named k -> Id.to_string (KerName.label k) | Native (_, k) -> k
 
-let describe title (layout, index) =
-  let env = Global.env () in
-  let sigma, (kinds, direct, deps, ty) =
-    descriptor env (Evd.from_env env) layout index in
+let describe env sigma title (owner, (_, kinds, direct, deps), ty) =
+  let direct = List.map (identity env) direct and deps = List.map (identity env) deps in
   let flags = PrintingFlags.current () in
   let flags = { flags with extern = { flags.extern with implicits = true;
     implicits_explicit_args = false } } in
@@ -131,7 +121,7 @@ let describe title (layout, index) =
     if List.exists (fun k -> Identity.compare dep k = 0) direct then Some id else None
   ) (List.combine deps ids) in
   let open Pp in
-  let first = Nametab.path_of_global (GlobRef.IndRef layout.owner) in
+  let first = Nametab.path_of_global (GlobRef.IndRef owner) in
   v 0 (str "Minks key " ++ str title ++ fnl ()
     ++ str "First declared in: " ++ Libnames.pr_path first ++ fnl ()
     ++ str "Parameters: " ++ params ++ fnl ()
@@ -143,11 +133,12 @@ let describe title (layout, index) =
 (* Elpi has resolved and grouped the paths. Render the same native
    telescope used for compatibility checks, in the existing display order. *)
 let print_reports name qualify groups =
+  let env = Global.env () in
   let open Pp in
   let path r = Libnames.pr_path (Nametab.path_of_global r) in
   let report (stored, (aliases, references)) =
-    let ((layout, index) as entry) = entry stored in
-    let key = layout.keys.(index) in
+    let sigma, ((owner, (origin, _, _, _), _) as desc) = descriptor env (Evd.from_env env) stored in
+    let key = identity env origin in
     let alias_line p =
       let owner = Structures.Structure.find_from_projection (Global.env ()) (Globnames.destConstRef p) in
       str name ++ str " is an alias for " ++ str (key_name key)
@@ -157,24 +148,24 @@ let print_reports name qualify groups =
     let lines f ps = List.map f (List.sort_uniq GlobRef.UserOrd.compare ps) in
     let title = match key with
       | Named kn when qualify ->
-        let owner = Nametab.path_of_global (GlobRef.IndRef layout.owner) in
+        let owner = Nametab.path_of_global (GlobRef.IndRef owner) in
         let dir, _ = Libnames.repr_path owner in
         Libnames.string_of_path (Libnames.make_path dir (KerName.label kn))
       | _ -> key_name key in
     key, v 0 (prlist_with_sep fnl Fun.id
-      (lines alias_line aliases @ lines projection_line references @ [describe title entry])) in
+      (lines alias_line aliases @ lines projection_line references @ [describe env sigma title desc])) in
   List.map report groups
   |> List.sort (fun (a, _) (b, _) -> Identity.compare a b)
   |> List.iter (fun (_, msg) -> Feedback.msg_notice msg)
 
-let check key (old, i) (current, j) =
+let check key first candidate =
   let env = Global.env () in
-  let sigma, (ks, direct, ds, t) = descriptor env (Evd.from_env env) old i in
-  let sigma, (ls, other, es, u) = descriptor env sigma current j in
+  let sigma, (old, (_, ks, direct, ds), t) = descriptor env (Evd.from_env env) first in
+  let sigma, (current, (_, ls, other, es), u) = descriptor env sigma candidate in
   let reject reason = CErrors.user_err Pp.(str "Incompatible component key " ++ str key
-    ++ str " in " ++ Printer.pr_inductive env current.owner ++ str " ("
-    ++ str reason ++ str "). First declared in " ++ Printer.pr_inductive env old.owner) in
-  let same_keys = List.equal (fun d e -> Identity.compare d e = 0) in
+    ++ str " in " ++ Printer.pr_inductive env current ++ str " ("
+    ++ str reason ++ str "). First declared in " ++ Printer.pr_inductive env old) in
+  let same_keys = List.equal (fun d e -> Identity.compare (identity env d) (identity env e) = 0) in
   if not (List.equal (fun a b -> a = None || b = None || a = b) ks ls) then
     reject "different ordinary parameter count or binding kinds";
   if not (same_keys direct other && same_keys ds es) then

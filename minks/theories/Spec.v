@@ -70,6 +70,10 @@ Elpi Db minks.flat.db lp:{{
   :index (1 2)
   pred recorded-origin o:gref, o:option id, o:key-identity.
   typeabbrev key-entry (pair inductive (pair int (pair (list implicit_kind) (list key-identity)))).
+  % Owner, component identity, ordinary binding kinds, direct and transitive
+  % dependencies, and the current field type closed over that context.
+  typeabbrev key-description (triple inductive
+    (quadruple key-identity (list (option implicit_kind)) (list key-identity) (list key-identity)) term).
   pred first-slot i:gref, o:inductive, o:int.
   pred registered-layout i:inductive, o:list key-identity.
   pred reused-slot i:inductive, o:int, o:id, o:gref.
@@ -161,6 +165,11 @@ Elpi File minks.spec lp:{{
   pred first-entry i:gref, o:key-entry.
   first-entry Origin Entry :- minks.local-entry Origin Local, !, Entry = Local.
   first-entry Origin Entry :- minks.scoped-entry Origin Entry.
+
+  pred key-descriptor i:gref, o:key-description.
+  key-descriptor Projection Description :-
+    projection-origin Projection Origin, first-entry Origin Entry,
+    minks.describe-entry Entry Description.
 
   % Validate the substituted declaration against the actual arguments'
   % first descriptors, rather than the descriptors of its formal modules.

@@ -407,6 +407,19 @@ Minks.Struct ReorderedPair
         leftFlag : HasFlag,
         flagComparison : FlagPair [leftFlag, rightFlag].
 
+(** Querying a reused projection gives the first owner and the actual
+    Rocq type. Its two arguments still refer to the original key order. *)
+
+Elpi Query minks.inspect lp:{{
+  coq.locate "ReorderedPair_flagComparison" Projection,
+  key-descriptor Projection (triple Owner (quadruple Key [] Direct Context) Ty),
+  coq.locate "PairedFlags" (indt Owner), coq.locate "PairedFlags_flagComparison" Origin,
+  Key = pr Origin (pr tt "flagComparison"),
+  Direct = [pr _ (pr tt "leftFlag"), pr _ (pr tt "rightFlag")], Context = Direct,
+  Ty = prod _ _ (left\ prod _ _ (right\ app [Head,left,right])),
+  coq.locate "FlagPair" Ref, coq.env.global Ref Head.
+}}.
+
 Fail Minks.Struct ReversedPair
   with  rightFlag : HasFlag,
         leftFlag : HasFlag,
