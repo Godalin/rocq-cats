@@ -3397,3 +3397,20 @@ equal conjugations, so the criterion must not demand equality of boundaries.
 Type-valued audits retain arbitrary forward/inverse values in the relative
 boundary and check cancellation in both directions. No global action,
 structure-category equivalence, coends or extra assumptions are introduced.
+
+### Strong relative automorphisms and actual monoid arrows
+
+[Strong relative comparison](../../theories/Cat/Profunctor/Promonad/StrongConjugationComparison.v)
+derives the ordered relative boundary's context square from the original two
+forward squares and the derived inverse-context law. Equality of the strong
+conjugates gives a relative automorphism of the original computation lifting,
+retaining its original forward and inverse components. Both context equations
+are derived, not additional fields. Only the final layer assumes source
+compatibility and the given coends to package the two actual monoid arrows;
+the ordinary relative commutation criterion still characterizes their equality.
+The State consumer separates these arrows on reset. The xor consumer has equal
+arrows but a nonidentity relative automorphism, and checks both complete
+multiplication paths for each arrow on an actual generated coend element.
+Type-valued audits retain distinct native arrow outputs, independent context
+tokens and selected relative inverse values. No new structure or global
+structure-category equivalence is introduced.

@@ -38,3 +38,4 @@ ConjugationHandlerCoherence.v
 ConjugationHandlerRespect.v
 ConjugationHandlerRecovery.v
 ConjugationComparison.v
+StrongConjugationComparison.v
