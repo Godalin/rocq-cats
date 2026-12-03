@@ -329,6 +329,13 @@ and dependent type theory.
   retraction-based factor, unique by the split law. The nilpotent example
   distinguishes this projector from the original map. No chosen image is installed.
 
+  [Comparison of image inclusions](../../theories/Instance/Bool/CocyclePairImageComparison.v)
+  retains the second retraction after the first inclusion. Mutual fixed-image
+  equations give inverse factors via the existing fixed-factor uniqueness;
+  the inverse witness stores the computed reverse factor. Actual nilpotent
+  and first-coordinate maps demonstrate the same image with different maps,
+  without identifying their records or installing chosen images.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
