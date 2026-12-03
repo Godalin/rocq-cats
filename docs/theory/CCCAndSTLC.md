@@ -348,3 +348,27 @@ product codomain, and candidate uniqueness compares it with the already
 accepted original unit-input arrow object. The saved inverse is exactly
 that original candidate's transpose, not an equality of proof records.
 General arrow-object comparison and base-codomain closure remain separate.
+
+
+### Decomposing the original functions into a product
+
+[RealizationFunctionProduct](../../theories/STLC/RealizationFunctionProduct.v)
+constructs the missing comparison on the original objects for arbitrary
+input and result types. Projection abstracts each observed function result;
+reassembly abstracts the pair of the two applications. Syntax beta/eta
+proves the inverse equations. Semantic functions project or pair their
+original future-world results, reusing their stored respectfulness and
+naturality; their coherence records are never compared.
+
+The natural maps retain the original realization witnesses as inputs and
+transport their observations along the explicitly proved beta equations.
+The comma isomorphism criterion combines these with the syntax maps into a
+full Gluing isomorphism. Compatibility is checked against the **original**
+application square in both forward and inverse directions.
+
+Only after these equations, apex transport applies the accepted
+product-codomain candidate theorem: two supplied original exponential
+clauses for `A ⇒ U` and `A ⇒ V` give the original clause for
+`A ⇒ (U × V)`. The theorem does not select or prove arbitrary base-codomain
+clauses. This is conditional product closure, not a chosen CCC on the
+whole relation family or a new categorical fundamental lemma.
