@@ -325,3 +325,26 @@ candidate's transpose, checked by conversion in both strict-level consumers.
 This complements the unit-codomain case but does not establish general arrow
 closure, a chosen CCC for the relation family or the categorical fundamental
 lemma.
+
+
+### Composing two candidate codomain clauses
+
+[Exponential.Product](../../theories/Cat/Exponential/Product.v) constructs a
+product-codomain exponential from two explicitly supplied candidate
+properties at the same argument. Evaluation observes both function
+components at that argument. The mediator pairs the two originally selected
+transposes; its evaluation, uniqueness and projection laws follow from the
+two candidate properties and products. Respectfulness is derived from
+uniqueness, not required as additional input. No global `HasExponential`
+choice is used.
+
+[RealizationProductCodomain](../../theories/STLC/RealizationProductCodomain.v)
+transports this result to the **original** relation product object, retaining
+the product representing object and the supplied component candidates. This
+is not yet a comparison with `O(A ⇒ (U × V))` for arbitrary `A`.
+As a real consumer without ambient exponentials, the accepted unit-input
+candidates provide both clauses: their product represents the original
+product codomain, and candidate uniqueness compares it with the already
+accepted original unit-input arrow object. The saved inverse is exactly
+that original candidate's transpose, not an equality of proof records.
+General arrow-object comparison and base-codomain closure remain separate.
