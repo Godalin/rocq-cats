@@ -229,3 +229,30 @@ native identity is correctly rejected. This establishes finite-product
 comparisons for the specified relation diagrams. Comparison with the complete
 Gluing objects and the arrow-type/function-space clause remains later work;
 no exponential closure of the original relation family is claimed.
+
+## Finite products of the actual relation objects
+
+[RealizationCartesian](../../theories/STLC/RealizationCartesian.v) combines the
+accepted relation-diagram comparisons with explicit syntax beta/eta comparisons
+on the base. The original `NormalizationRelationOb` objects then compare with
+the chosen Gluing terminal and product by actual commuting squares. Their
+inverses retain the independent supplied diagram inverses, using the general
+comma isomorphism criterion without comparing square-law records.
+
+`RealizationCat` uses the existing object-indexed `InducedCat` on exactly those
+original relation objects. Terminal and product properties are transported from
+the chosen ambient Gluing structures and restricted to these object indices.
+`RealizationCartCat` packages this same category with the literal unit and
+product type indices; the identity-on-Hom inclusion explicitly preserves those
+finite products. No exponential, global choice or new category implementation
+is introduced.
+
+[Regressions](../../tests/stlc/RealizationCartesian.v) instantiate both strict
+semantic/equation and ambient size orders, with world equality also below the
+signature bound. Complete models use the declared semantic universe roles when
+compared with independently selected objects. The selected projection retains
+its original Type witness, and the complete product mediator computes on syntax.
+A whole-object round trip gives matching left/base eta-expanded syntax and
+specified equality, while native identity is correctly rejected. Importing the
+module alone selects no product structure. Arrow-type comparison and closure
+remain separate work; the finite-product model is not asserted to be a CCC.
