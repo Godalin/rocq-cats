@@ -662,6 +662,11 @@ let () =
   let pair = Elpi.Builtin.pair and list = BuiltInData.list in
   let key_id = pair Rocq.gref (pair Elpi.Builtin.bool BuiltInData.string) in
   let entry = pair Rocq.inductive (pair BuiltInData.int (pair (list Rocq.implicit_kind) (list key_id))) in
+  let open ContextualConversion in
+  let metadata = Elpi.Builtin.quadruple key_id (list (Elpi.Builtin.option Rocq.implicit_kind))
+      (list key_id) (list key_id) in
+  let description = Elpi.Builtin.PPX.triple (!> Rocq.inductive) (!> metadata)
+      Elpi_plugin.Rocq_elpi_builtins.closed_term in
   let global ~depth hyps constraints state =
     let state, context, _, goals =
       Rocq.get_global_env_current_sigma ~depth hyps constraints state in
@@ -708,11 +713,18 @@ let () =
       In (Rocq.inductive, "Record", Out (list Rocq.implicit_kind, "Ordinary binder kinds",
       Easy "Read the binding kinds in the current Rocq header.")),
       (fun ind _ ~depth:_ -> (), Some (Component_keys.header_kinds ind))), BuiltIn.DocAbove);
+    BuiltIn.MLCode (Pred ("minks.describe-entry",
+      In (entry, "Registered field", COut (description, "Current component description",
+      Full (global, "Read the checked field type, closed over its header and dependencies."))),
+      (fun stored _ ~depth _ _ state ->
+        let sigma, desc = Component_keys.descriptor (Global.env ()) (Rocq.get_sigma state) stored in
+        let state, goals = Rocq.set_current_sigma ~depth state sigma in
+        state, ((), Some desc), goals)), BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.check-key",
       In (BuiltInData.string, "Key", In (entry, "First declaration", In (entry, "Current declaration",
       Easy "Compare checked native telescopes under their registered component identities."))),
       (fun name old current ~depth:_ ->
-        Component_keys.check name (Component_keys.entry old) (Component_keys.entry current))),
+        Component_keys.check name old current)),
       BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.print-key-reports",
       In (BuiltInData.string, "Inspected name",
