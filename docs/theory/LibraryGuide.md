@@ -237,6 +237,18 @@ and dependent type theory.
   compute adjacent swaps, the three-cycle and its selected inverse without
   resizing the coefficient set or classifying all automorphisms.
 
+  [Transport of actual automorphisms](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismTransport.v)
+  reuses endomorphism conjugation in the model core, retaining the supplied
+  actual equivalence and its chosen reverse. The same generic reverse functor
+  and natural inverse comparisons give a category isomorphism of the
+  one-object automorphism categories; selected inverses and coefficient
+  actions are preserved. Independent inverse witnesses are compared only
+  through specified arrow equality.
+  [The noncommutative Boolean consumer](../../theories/Instance/Bool/CocycleAutomorphismTransport.v)
+  transports the second adjacent swap along the first to exchange the outer
+  coordinates. It computes the original group multiplication order and
+  distinguishes this transport from the identity.
+
   [The complete coefficient invertibility criterion](../../theories/Instance/Set/Simplicial/Cocycle/Invertibility.v)
   identifies actual two-sided homotopy invertibility with full faithfulness
   of the supplied coefficient functor, or of the recovered functor for any
