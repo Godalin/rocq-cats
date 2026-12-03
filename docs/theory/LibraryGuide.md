@@ -517,6 +517,16 @@ quotient, image factor and universal property. Existing pullback boundary
 transport keeps the actual legs as its kernel; received regular-kernel
 descent reads that same old UP. This does not choose another quotient or
 presuppose an exactness interface.
+The [relation-span maps](../../theories/Cat/RelationSpanMap.v) take a base
+arrow and an actual relation-object arrow with both leg squares. Raw
+witness transport, identity/composition and reindex coherence need no
+products. Target joint monicity derives uniqueness of the relation arrow;
+only the Sub bridge uses products and retains that very arrow as factor.
+The [induced quotient maps](../../theories/Topos/RelationSpanMap.v) reuse the
+old QuotientMap, its congruence/identity/composition laws and selected
+reverse construction when an inverse base map and reverse span map are
+given. They select no new quotient and build no relation category or
+global functor; witness records are not equated.
 Full doctrine packaging, exactness and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
 of two images in a double power object. They construct binary injections,
