@@ -19,6 +19,12 @@ and dependent type theory.
 
 - [Categories](../../theories/Cat/Core.v) carry setoids of morphisms. Composition respects their specified equality.
 
+- Optional [endomorphism iteration](../../theories/Cat/Iteration.v) uses the
+  original identity and left composition transparently. A given arrow
+  intertwining two endomorphisms also intertwines all their iterates, even
+  between different objects, using only specified Hom equality. No inverse,
+  chosen structure or order between Hom universes is required.
+
 - [CCC](../../theories/Cat/CCC/Core.v), [Topos](../../theories/Topos/Core.v) and
   [ETCS](../../theories/Topos/ETCS.v) extend the theory with chosen universal constructions.
 
