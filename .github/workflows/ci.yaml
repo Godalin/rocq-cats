@@ -6,7 +6,9 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Integration can land faster than a full matrix run. Let the active
+  # typeprop run finish; GitHub keeps only the latest pending run.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/typeprop' }}
 
 jobs:
   build:
@@ -38,7 +40,7 @@ jobs:
         run: |
           sh tools/ci/toolchain.sh > "$RUNNER_TEMP/toolchain.actual"
           diff -u tools/ci/toolchain.lock "$RUNNER_TEMP/toolchain.actual"
-      - name: Validate checkout and bilingual documentation
-        run: |
-          opam exec -- dune build -j 2 @all @runtest @install
-          opam exec -- dune exec tools/docs/docs.exe -- build --strict
+      - name: Build, test and check installation
+        run: opam exec -- dune build -j 2 @all @runtest @install
+      - name: Check strict bilingual HTML
+        run: opam exec -- dune exec tools/docs/docs.exe -- build --strict

@@ -84,6 +84,13 @@ dependencies needed by those tests. Tooling tests under
 `tools/docs` remain covered by the existing `@runtest` CI command.
 Neither alias invokes HTML/PDF exports or installation.
 
+On `typeprop`, a new push does not interrupt a running CI matrix. If several
+revisions arrive while it runs, the newest pending run replaces the previous
+pending run. Check the run's SHA before treating a result as evidence for
+the latest revision. Other refs still cancel superseded runs. CI reports the
+checkout build, tests and install targets separately from strict bilingual
+HTML, so an export failure can be distinguished from a proof or test failure.
+
 The existing `dune build @all @runtest @install` remains a complete
 repository/package check, not the default edit loop. Library proofs themselves
 are checked when their `.vo` files are built; skipping regression modules
