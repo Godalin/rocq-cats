@@ -3367,3 +3367,18 @@ and supplies the computation-lifting isomorphism. The two-bit state consumer
 uses factored boundary presentations and nonidentity conjugation handlers.
 Type-valued audits allow native-distinct forward and inverse images and retain
 the original Proper tokens. No full/faithful or coend assumption is added.
+
+### Boundary recovery along a given handler retraction
+
+[Boundary recovery](../../theories/Cat/Profunctor/Promonad/ConjugationHandlerRecovery.v)
+uses a specified operational left inverse to recover original pure boundaries
+and their selected inverse images in specified equality. This same one-sided
+law reflects equality between mapped boundaries; the returning handler needs
+no preservation laws for that reflection. General conjugation respectfulness
+then compares incoming computations conjugated by recovered and original
+boundaries, with their separately witnessed computation liftings. The two-bit
+state consumer uses a nonidentity swap-conjugation handler: intermediate
+boundary images differ from the recovered boundary, and reset computations
+recover the original nontrivial effect. Type-valued audits keep native-distinct
+recovered forward/inverse values under designated recovery equations. No
+second inverse law, global equivalence, new structure or coend is assumed.
