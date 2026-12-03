@@ -175,3 +175,30 @@ The [boundary regression](../../tests/gluing/BoundaryEquivalence.v) uses the
 nonidentity Boolean Reader reversal, native round-trip computation, the saved
 unit inverse's Type token and actual setoid rewriting. Three endpoint categories
 remain independent in both strict universe orders.
+
+## Projecting free interpretations from Gluing
+
+[ProjectionCCC](../../theories/Cat/Gluing/ProjectionCCC.v) packages the original
+base projection as an explicit CCC functor. Its product inverse and canonical
+exponential comparison are identity in the specified Hom equality; the saved
+exponential inverse is the actual identity map. This uses the original base
+CCC, left products/exponentials and comparison pullbacks, with no terminal in
+the left category and no equality of chosen pullback vertices.
+
+[GluingInterpretation](../../theories/STLC/GluingInterpretation.v) interprets a
+base assignment in that full Gluing CCC and projects it. The existing free-CCC
+interpretation comparison gives a natural isomorphism with the interpretation
+of the projected base assignment, uniquely among natural comparisons with
+identity components at base types. Transporting the stored Gluing arrows along
+its inverse produces `GluingInterpretationN`: a natural comparison for all
+syntactic arrows, whose base components recover the supplied structure arrows.
+No new term induction or normalization argument is involved.
+
+The [actual relation consumer](../../tests/stlc/GluingInterpretation.v) supplies
+`NormalizationRelationOb` as its base relation and uses a related variable from
+the existing fundamental lemma. [Projection checks](../../tests/gluing/ProjectionCCC.v)
+retain independent category universes and the selected identity inverse.
+This is a categorical lifting/projection prerequisite for logical relations;
+it does not identify the freely generated relation objects at all compound
+types with the existing `Realizes` family, or prove that family exponentially
+closed. Those compatibility comparisons remain separate work.
