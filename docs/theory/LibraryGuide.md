@@ -236,6 +236,15 @@ and dependent type theory.
   reconstruct the original swap inverse from those choices and reject both
   coefficient and recovered-coefficient full faithfulness for collapse.
 
+  [The coefficient-action image](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismImage.v)
+  consists exactly of fully faithful coefficient functors up to specified
+  action equality. Computational constructors retain fullness preimages or
+  the chosen representative's inverse; beta/eta and unit/composite/inverse
+  laws compare actions without equating fullness records.
+  [Actual Boolean representatives](../../theories/Instance/Bool/CocycleAutomorphismImage.v)
+  reconstruct the original swap and every actual group element, while the
+  collapse coefficient functor has no automorphism-action representative.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and

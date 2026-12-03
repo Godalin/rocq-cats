@@ -104,4 +104,5 @@ Cocycle/AutomorphismAction.v
 Cocycle/CoefficientInverses.v
 Cocycle/InverseCriterion.v
 Cocycle/Invertibility.v
+Cocycle/AutomorphismImage.v
 Cocycle/Nerve.v
