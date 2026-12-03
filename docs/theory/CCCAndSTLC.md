@@ -588,3 +588,27 @@ These operations act only on the existing full-substitution term
 presheaves. They do not enlarge the parameter class, change formal
 Gluing/Hom or `Realizes`, add semantic substitution transports, or resolve
 full C or the original model's paused route.
+
+### Function images of explicitly given syntax isomorphisms
+
+[TermFunctionIso](../../theories/STLC/TermFunctionIso.v) takes explicitly
+supplied natural isomorphisms between term presheaves. The forward function
+map is the accepted two-sided operation; its inverse applies that same
+operation to the two actual stored inverse transformations, in the required
+contravariant/covariant directions. Both inverse paths use the existing
+identity/composition laws. `TermFunctionNatIso` stores this exact inverse,
+not a default selected from another witness. Successive inverse maps obey
+the displayed reversed-composition comparison without record equality.
+
+The inverse remains unique up to the specified natural equality, while its
+raw syntax may differ. Consumers give the same identity forward map either
+an identity inverse or an eta-expanded product inverse. The function image
+retains these distinct native data and compares them by `NatEq`, not native
+equality. Nonidentity product-swap isomorphisms between different type
+presentations also preserve their actual selected inverse computations.
+Both strict renaming/equality orders and real renaming substitutions pass.
+
+No global inverse/default, new CCC bundle or arbitrary-presheaf exponential
+is introduced. These are function images of given syntax isomorphisms,
+not semantic/`Realizes` transports, changes of the formal Gluing/Hom, or a
+resolution of the model's paused route or full C.
