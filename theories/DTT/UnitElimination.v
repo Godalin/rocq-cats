@@ -142,17 +142,8 @@ Theorem unit_elim_square (B : Ty T (Γ ▹[T] A))
   : (unit_elim_resp T HU B b)[k]Tm[T] ≈S
       unit_elim_resp T HK B[k]Ty[T] (symmetry e ▸[T] b[σ]Tm[T]).
 Proof.
-  apply (tm_sub_inj T j.1 (context_proj T D) (fst j.2) B[k]Ty[T]).
-  apply (tm_conv_inj T e).
-  transitivity b[σ]Tm[T].
-  - transitivity (unit_elim_resp T HU B b)[i.1]Tm[T][σ]Tm[T].
-    + exact (tm_sub_square T k j.1 i.1 σ unit_elim_section_square B e
-        (unit_elim_resp T HU B b)).
-    + apply func_proper. apply unit_elim_β.
-  - symmetry.
-    transitivity (e ▸[T] (symmetry e ▸[T] b[σ]Tm[T])).
-    + apply func_proper. apply unit_elim_β.
-    + apply transpS_inv.
+  exact (tm_sub_retract_square T i.1 (context_proj T A) (fst i.2) (snd i.2)
+    j.1 (context_proj T D) (fst j.2) (snd j.2) k σ unit_elim_section_square B e b).
 Qed.
 
 End UnitEliminationSquares.

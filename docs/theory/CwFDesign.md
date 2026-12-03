@@ -337,3 +337,31 @@ transparency or identifying witnesses.
 [Conditional reindexing](../../theories/DTT/SigmaSubstitution.v) ·
 [Strict clients](../../tests/dtt/SigmaSubstitution.v) ·
 [Nonidentity decoded consumer](../../tests/dtt/SigmaSubstitutionModel.v)
+
+## Elimination commutes with reindexing
+
+General term recovery across invertible context substitutions is natural
+for a commuting square. The new `tm_sub_retract_square` needs only the
+family-valued presheaf, not chosen context extensions; the unit elimination
+square now reuses this proof, without changing its public signature.
+
+For a fixed Sigma candidate, the accepted inverse reindexing square supplies
+a motive boundary. `sigma_elim_branch_sub_resp` substitutes a branch and
+converts along any caller-supplied boundary with those endpoints. Its
+respectfulness and boundary-witness independence follow from existing term
+substitution and coherent transport. `sigma_elim_sub` compares elimination
+then reindexing with elimination of that transported branch. It does not
+require that the branch already be exhibited as a restricted term, or that
+the supplied boundary equal the generated one.
+
+The actual Code/El consumer uses a motive whose decoded fiber varies with
+the first sum coordinate. Both branches instantiate the specified equation.
+A separate computational fixture passes genuinely different Boolean-valued
+Type boundary tokens through general recovery. Neither this theorem nor the
+fixture changes the earlier deep-forward-coordinate reduction limitation,
+requires witness equality, or installs stable/global Sigma choices.
+
+[General recovery](../../theories/DTT/Context/Isomorphism.v) ·
+[Elimination compatibility](../../theories/DTT/SigmaEliminationSubstitution.v) ·
+[Strict clients](../../tests/dtt/SigmaEliminationSubstitution.v) ·
+[Varying-motive and token consumers](../../tests/dtt/SigmaEliminationSubstitutionModel.v)
