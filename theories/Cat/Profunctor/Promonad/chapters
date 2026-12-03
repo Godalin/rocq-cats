@@ -15,3 +15,4 @@ MapComposition.v
 MapEquality.v
 MapCoherence.v
 MapRecovery.v
+PureRecovery.v

@@ -3087,3 +3087,16 @@ Its computational lifting compares by identity components with the functor
 carrying the original fixed-data law witness. The noncommuting Boolean effect
 consumer recovers flip conjugation and computes both sequencing orders and the
 selected comparison inverse. No new structure or global equivalence is chosen.
+
+### Recognizing pure preservation from a comparison
+
+[Pure comparison recovery](../../theories/Cat/Profunctor/Promonad/PureRecovery.v)
+characterizes preservation of selected pure lifting by a natural comparison
+whose components equal computation identities in the specified hom equality.
+It retains the comparison and its Type-valued identity evidence; native
+identity components and selected inverses are not hypotheses. Naturality yields
+the pure law needed by computational recovery. The given comparison normalizes
+in NatEq, and pasting it with the recovery comparison agrees with the recovered
+map's pure comparison. The actual effect consumer recovers conjugation;
+a separate Type-valued fixture uses a native nonidentity comparison component.
+No shared structure or global equivalence is introduced.
