@@ -419,6 +419,13 @@ and dependent type theory.
   sixth-iterate projector and fifth-iterate stable inverse. It need not be
   invertible, and the two self-maps may differ; no global action is formed.
 
+  [The stable-inverse criterion](../../theories/Instance/Bool/CocyclePairStableInverseCriterion.v)
+  characterizes the original fifth iterate by three specified equations:
+  commutation, the inverse sandwich and cancellation after the transient
+  part. This includes singular maps without a full inverse. Concrete
+  Boolean-pair candidates show that none of these equations can be omitted;
+  no shared generalized-inverse structure or default is introduced.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
