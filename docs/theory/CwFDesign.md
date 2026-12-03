@@ -283,3 +283,17 @@ transport computation is introduced. Stable substitution of a *family of*
 [Candidate construction and laws](../../theories/DTT/Sigma.v) ·
 [Strict clients](../../tests/dtt/Sigma.v) ·
 [Given-code dependent model](../../tests/dtt/SigmaModel.v)
+
+## Dependent elimination for a fixed sum candidate
+
+For a motive P on Γ.S, a branch lives on (Γ.A).B with type P restricted
+along the candidate's specified inverse. `sigma_elim_resp` reuses general
+term recovery along that inverse; its beta, eta and uniqueness laws reuse
+the existing retraction theory. Evaluation at arbitrary arguments is term
+substitution. The universal-pair beta equation retains the original
+composition conversion, rather than identifying type-equality witnesses.
+This does not select stable Sigma codes or new shared foundations.
+
+[Elimination](../../theories/DTT/SigmaElimination.v) ·
+[Strict clients](../../tests/dtt/SigmaElimination.v) ·
+[Actual decoded-sum consumer](../../tests/dtt/SigmaEliminationModel.v)
