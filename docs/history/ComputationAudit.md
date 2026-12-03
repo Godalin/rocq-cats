@@ -2955,3 +2955,26 @@ choices and the actual Hom-unit bounds are used; no symmetry, cartesian
 structure or tensor preservation of coends is required. The monoid-object
 converse, connections and justified free constructions remain subsequent
 work.
+
+### Extracting operations from a supplied strong monoid
+
+[The monoid-object converse](../../theories/Cat/Profunctor/Promonad/OfMonoid.v)
+keeps the supplied strong profunctor, composition choices and monoid witness.
+Pure lifting evaluates its stored unit on a represented base arrow;
+sequencing evaluates its stored multiplication on the original generating
+pair. Stored unit diagrams yield the general operational unit equations.
+Moving the specified reassociation inverse across the stored monoid diagram
+and evaluating the original double generator yields operational associativity.
+The stored strength squares supply pure and sequencing compatibility; pure
+respectfulness remains derived from unit equations by the accepted interface.
+
+Reassembly recovers unit and multiplication as underlying strong-category
+arrows: the first by component computation, the second on the entire original
+coend by generator extensionality. Starting instead from compatible operations,
+pure lifting returns directly and sequencing returns by the original mediator
+beta equation. These are designated data comparisons, without equality of
+operation, strength or monoid-law records. A concrete regression extracts and
+rebuilds the generated-coend Boolean effect model, retaining noncommuting
+execution and the original context action. All choices remain explicit;
+there is no new coend model, default structure or global instance. Connections
+and justified free constructions remain subsequent work.

@@ -7,3 +7,4 @@ RoundTrip.v
 Coend.v
 Unit.v
 Monoid.v
+OfMonoid.v
