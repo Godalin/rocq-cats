@@ -1,5 +1,5 @@
 From Cats Require Export
-  Cat.Computational.Arrow.Monad
+  Cat.Computational.Arrow.Dynamic
   Cat.Monad.Category
   Instance.Set.KleisliApply.
 From Cats Require Import

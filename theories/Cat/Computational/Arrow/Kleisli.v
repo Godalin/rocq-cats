@@ -44,11 +44,10 @@ Proof. intros f g H. unfold kleisli_context. rewrite H. reflexivity. Qed.
 
 Program Definition KleisliArrow
   : Arrow C (KleisliCat M) MC
-  :=
-  {|ArrowF := KleisliPureF M
-  ; arrow_context X Y Z f := kleisli_context Z f
-  ; arrow_context_proper X Y Z := kleisli_context_proper Z
-  |}.
+  := MakeArrow (KleisliPureF M)
+      {|arrow_context X Y Z f := kleisli_context Z f
+      ; arrow_context_proper X Y Z := kleisli_context_proper Z
+      |}.
 Next Obligation.
   change (kleisli_context Z (return[M; f]) ≈ return[M; id ⊗ f]).
   unfold kleisli_context, monad_return.
@@ -59,7 +58,7 @@ Next Obligation.
       id id (η[M] Y) f) as H.
     rewrite comp_id_l in H. exact H.
   - rewrite (strongmonad_unit M Z Y). reflexivity.
-Defined.
+Qed.
 Next Obligation.
   change ((@Hom C) X (M Y)) in f.
   change ((@Hom C) Y (M W)) in g.
@@ -73,7 +72,7 @@ Next Obligation.
       id id (kleisli_extend M g) f) as H.
     rewrite comp_id_l in H. exact H.
   - rewrite (strength_kleisli M g), !comp_assoc. reflexivity.
-Defined.
+Qed.
 Next Obligation.
   change ((@Hom C) X (M Y)) in f.
   change (return[M; h ⊗ id] ∘K[M] kleisli_context Z f ≈
@@ -90,7 +89,7 @@ Next Obligation.
   - pose proof (@tensor_map_comp C _ (HasMonoidal_interchange MC) Z W W X X (M Y)
       id h f id) as H.
     rewrite comp_id_l, comp_id_r in H. exact H.
-Defined.
+Qed.
 Next Obligation.
   change ((@Hom C) X (M Y)) in f.
   change (return[M; λ[Y]] ∘K[M] kleisli_context 𝐈 f ≈
@@ -100,7 +99,7 @@ Next Obligation.
     (strength_unit (hasStrength M) Y).
   unfold tensor_map. rewrite tensor_sequence_left.
   apply tensor_unitor_l_natural.
-Defined.
+Qed.
 Next Obligation.
   change ((@Hom C) X (M Y)) in f.
   change (return[M; α[Z; W; Y]] ∘K[M] kleisli_context (Z ⊗ W) f ≈
@@ -118,6 +117,6 @@ Next Obligation.
   rewrite tensor_sequence_id in Ha.
   rewrite Ht, !comp_assoc.
   rewrite Ha. repeat rewrite comp_assoc. reflexivity.
-Defined.
+Qed.
 
 End Kleisli.

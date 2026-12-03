@@ -156,7 +156,7 @@ renamed bundles and adjunctions have consistent direct clients.
 | `AdjunctionMonadMul` | `AdjMonadMul` | [Cat/Monad/Adjunction.v](../../theories/Cat/Monad/Adjunction.v) |
 | `AdjunctionKleisliF` | `AdjKleisliF` | [Cat/Monad/KleisliComparison.v](../../theories/Cat/Monad/KleisliComparison.v) |
 | `KleisliAdjunction` | `KleisliAdj` | [Cat/Monad/KleisliAdjunction.v](../../theories/Cat/Monad/KleisliAdjunction.v) |
-| `ArrowApplyAdjunction` | `ArrowApplyAdj` | [Cat/Computational/Arrow/Monad.v](../../theories/Cat/Computational/Arrow/Monad.v) |
+| `ArrowApplyAdjunction` | `ArrowApplyAdj` | [Cat/Computational/Arrow/Dynamic.v](../../theories/Cat/Computational/Arrow/Dynamic.v) |
 | `FreeAdjunction` | `FreeAdj` | [Cat/FreeObject/Adjunction.v](../../theories/Cat/FreeObject/Adjunction.v) |
 | `CofreeAdjunction` | `CofreeAdj` | [Cat/FreeObject/Adjunction.v](../../theories/Cat/FreeObject/Adjunction.v) |
 | `AdjunctionFreeObjects` | `AdjFreeObj` | [Cat/FreeObject/Adjunction.v](../../theories/Cat/FreeObject/Adjunction.v) |
@@ -212,6 +212,26 @@ explicitly identifies its source and target as functor categories.
 Use `η[M]` and `μ[M]` in `monad_scope` to read the stored choice
 from a bundle. On a fixed endofunctor `T`, `monad_fct_scope` reads the
 `HasMonad T` selected in the current context.
+
+### Packed computational Arrows
+
+| Previous interface | Current interface |
+| --- | --- |
+| `ArrowF`, `Build_Arrow` | [`ArrowToFct`, `MakeArrow`](../../theories/Cat/Computational/Arrow/Core.v) |
+| `ArrowApplyA`, `Build_ArrowApply` | [`ArrowApplyToArrow`, `ArrowApplyOfArrow`](../../theories/Cat/Computational/Arrow/Apply.v) |
+
+The pure functor is the native parent. The context action and its laws
+are read from `hasArrow`; dynamic application and its laws are read from
+`hasArrowApply` on that very action. The bundled notations select these
+stored components.
+
+The computational Arrow modules group extensions by subject:
+
+| Previous module suffixes | Current module |
+| --- | --- |
+| `Monad`, `DynamicRecovery`, `DynamicApplicative` | [`Dynamic`](../../theories/Cat/Computational/Arrow/Dynamic.v) |
+| `GlobalContext` | [`Global`](../../theories/Cat/Computational/Arrow/Global.v) |
+| `StaticValues`, `StaticCartesian`, `StaticEvaluation`, `StaticRepresentation` | [`Static`](../../theories/Cat/Computational/Arrow/Static.v) |
 
 ## Batch 2: Diag, Gen and Obj
 

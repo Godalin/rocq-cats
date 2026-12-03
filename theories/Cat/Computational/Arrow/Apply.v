@@ -1,6 +1,7 @@
 From Cats Require Export
   Cat.Computational.Arrow.Cartesian.
 From Cats Require Import
+  Cat.Monoidal.Cartesian
   Instance.Set.Core
   Instance.Set.Terminal
   Instance.Set.Product.
@@ -8,26 +9,26 @@ From Cats.Set Require Import
   Constant.
 Import Cats.Cat.Core Cats.Cat.Product.Core.
 
+Local Open Scope set_scope.
 Local Open Scope computation_scope.
 
 (** * Pure Names for Dynamic Application
 
-    Fix a cartesian Arrow from setoids to a computation category whose
+    Fix a pure functor from setoids to a computation category whose
     native hom carrier/equality levels fit the same ambient setoids.
     Computation objects retain their own size. Package pure pairing as a
     value before introducing dynamic application; no exponential is needed. *)
 
 (** * 动态应用的纯命名
 
-    固定从广集到计算范畴的笛卡尔 Arrow，计算原生 Hom 载体／相等层级使用同一
+    固定从广集到计算范畴的纯函子，计算原生 Hom 载体／相等层级使用同一
     所在广集界。计算对象保留独立大小。引入动态应用前，先将纯配对打包为值；
     不要求指数。 *)
 
 Section PureNames.
 Universes o u p.
 Context {K : Cat@{o u p _ _}}
-    (A : Arrow (SetCat@{u p _ _}) K
-      (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct)).
+  (F : Fct (SetCat@{u p _ _}) K).
 
 (** Name the pure arrow that pairs a fixed value with its ordinary input.
     Both the ordinary value and the resulting computation use specified
@@ -36,14 +37,14 @@ Context {K : Cat@{o u p _ _}}
 (** 命名将固定值与通常输入配对的纯箭头；通常值及所得计算均使用指定相等。 *)
 
 Program Definition arrow_apply_pair (X Y : SetC@{u p})
-  : X →r HomSet (A Y) (A (X ×S Y))
+  : X →r HomSet (F Y) (F (X ×S Y))
   :=
-  {|func x := arr[A; ⟨const_resp Y x, id⟩]
+  {|func x := arr[F; ⟨const[Y] x, id⟩]
   |}.
 Next Obligation.
   intros x x' H. apply fmap_proper. intros y.
   split; [exact H | reflexivity].
-Defined.
+Qed.
 
 End PureNames.
 
@@ -61,35 +62,29 @@ End PureNames.
     应用及 Control.Arrow 的三条定律：纯配对、输入计算代入及计算后合成。
     逆向表示与回收 Monad 属于导出问题，不另存为类字段。 *)
 
-Section Interface.
+Section DynamicApplication.
 Universes o u p.
-Context (K : Cat@{o u p _ _}).
 
-Class ArrowApply
+Minks.Mixin HasArrowApply {K : Cat@{o u p _ _}}
+    (F : Fct (SetCat@{u p _ _}) K)
+  extends @HasArrow _ _ (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct) F
   :=
-  (** The unique immediate parent supplies pure arrows and context. *)
-
-  (** 唯一直接父结构提供纯箭头与上下文。 *)
-
-  { ArrowApplyA :> Arrow (SetCat@{u p _ _}) K
-      (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct)
-
   (** Run the computation supplied in the first input on the second input.
       Computations are values in their native Hom setoid. *)
 
   (** 将第一输入提供的计算运行于第二输入；计算是其原生 Hom 广集中的值。 *)
 
-  ; arrow_apply {X Y : SetC@{u p}}
-    : Hom (ArrowApplyA (HomSet (ArrowApplyA X) (ArrowApplyA Y) ×S X))
-        (ArrowApplyA Y)
+  { arrow_apply {X Y : SetC@{u p}}
+    : Hom (F (HomSet (F X) (F Y) ×S X)) (F Y)
 
   (** Applying a dynamically named pure pairing leaves both inputs intact. *)
 
   (** 应用动态命名的纯配对，保留两个输入。 *)
 
   ; arrow_apply_pair_id (X Y : SetC@{u p})
-    : arrow_apply ∘ arr[ArrowApplyA;
-        arrow_apply_pair ArrowApplyA X Y × id_resp (X := Y)] ≈ id
+    : arrow_apply
+        ∘ arr[F; arrow_apply_pair F X Y × id[Y]]
+      ≈ id
 
   (** Moving an input computation into the supplied computation preserves
       execution order. The context contains that computation as a value. *)
@@ -97,11 +92,10 @@ Class ArrowApply
   (** 将输入计算移入所给计算，保持执行次序；上下文将该计算作为值携带。 *)
 
   ; arrow_apply_pre {X Y Z : SetC@{u p}}
-      (g : Hom (ArrowApplyA X) (ArrowApplyA Y))
-    : arrow_apply ∘ arr[ArrowApplyA;
-        (comp_r_resp (Z := ArrowApplyA Z) (f := g)) × id_resp (X := X)] ≈
-      arrow_apply ∘ context[ArrowApplyA;
-        HomSet (ArrowApplyA Y) (ArrowApplyA Z); g]
+      (g : Hom (F X) (F Y))
+    : arrow_apply ∘ arr[F; g^* × id[X]]
+      ≈ arrow_apply
+        ∘ @arrow_context _ _ _ F _ X Y (HomSet (F Y) (F Z)) g
 
   (** Postcomposing the supplied computation agrees with postcomposing
       the result of dynamic application. *)
@@ -109,23 +103,31 @@ Class ArrowApply
   (** 后合成所给计算，等于后合成动态应用的结果。 *)
 
   ; arrow_apply_post {X Y Z : SetC@{u p}}
-      (h : Hom (ArrowApplyA Y) (ArrowApplyA Z))
-    : arrow_apply ∘ arr[ArrowApplyA;
-        (comp_l_resp (X := ArrowApplyA X) (f := h)) × id_resp (X := X)] ≈
-      h ∘ arrow_apply
+      (h : Hom (F Y) (F Z))
+    : arrow_apply ∘ arr[F; h _* × id[X]]
+      ≈ h ∘ arrow_apply
   }.
 
-End Interface.
+(** Bundle the application laws with their selected parent Arrow. *)
 
-Arguments ArrowApplyA {_} _.
-Arguments arrow_apply {_} _ {_ _}.
-Arguments arrow_apply_pair_id {_} _ _ _.
-Arguments arrow_apply_pre {_} _ {_ _ _} _.
-Arguments arrow_apply_post {_} _ {_ _ _} _.
+(** 将应用定律及其选定的父 Arrow 打包。 *)
 
-Notation "'apply[' A ';' X ';' Y ']'" := (arrow_apply A (X := X) (Y := Y))
+Minks.Struct ArrowApply (K : Cat@{o u p _ _})
+  extends @Arrow (SetCat@{u p _ _}) K
+    (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct)
+  with  hasArrowApply as hasArrowApply
+        : HasArrowApply [K, carrier, hasArrow].
+
+End DynamicApplication.
+
+Arguments ArrowApplyToArrow {_} _.
+Arguments ArrowApplyOfArrow {_} _ _.
+Arguments hasArrowApply {_} _.
+
+Notation "'apply[' A ';' X ';' Y ']'"
+  := (@arrow_apply _ _ _ (hasArrowApply A) X Y)
+  (at level 0, format "apply[ A ;  X ;  Y ]")
   : computation_scope.
-
 
 (** * Applying a Fixed Computation
 

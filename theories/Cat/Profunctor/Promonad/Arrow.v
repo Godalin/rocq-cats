@@ -49,10 +49,9 @@ Context (HS : IsPromonadStrength MC H SP).
 
 Program Definition ArrowOfPromonadOps
   : Arrow C (PromonadCompCat P H) MC
-  :=
-  {|ArrowF := PromonadPureF P H
-  ; arrow_context X Y Z f := pstrength[SP; Z] f
-  |}.
+  := MakeArrow (PromonadPureF P H)
+      {|arrow_context X Y Z f := pstrength[SP; Z] f
+      |}.
 Next Obligation.
   intros f g E. exact (@func_proper _ _ (pstrength[SP; Z]) f g E).
 Qed.

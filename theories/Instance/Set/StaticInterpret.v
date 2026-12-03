@@ -1,8 +1,7 @@
 From Cats Require Export
-  Cat.Computational.Arrow.StaticEvaluation
+  Cat.Computational.Arrow.Static
   Instance.Set.Arrow.
 From Cats Require Import
-  Cat.Computational.Arrow.Static
   Cat.Natural
   Instance.Set.Core
   Instance.Set.Terminal

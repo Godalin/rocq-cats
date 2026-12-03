@@ -64,7 +64,7 @@ Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
 
 Global Instance arrow_second_proper {X Y : @Ob C} (Z : @Ob C)
   : Proper (HomEq ==> HomEq) (@arrow_second C K HT HP A X Y Z).
-Proof. exact (arrow_context_proper A Z). Qed.
+Proof. exact (arrow_context_proper (hasArrow A) Z). Qed.
 
 (** Right-context action also respects computation equality. *)
 
@@ -93,7 +93,7 @@ Qed.
 Lemma arrow_second_arr {X Y : @Ob C} (f : Hom X Y) (Z : @Ob C)
   : second[A; arr[A; f]; Z] ≈ arr[A; id[Z] × f].
 Proof.
-  pose proof (arrow_context_arr A Z f) as H.
+  pose proof (arrow_context_arr (hasArrow A) Z f) as H.
   rewrite cartesian_tensor_map in H. exact H.
 Qed.
 
@@ -104,7 +104,7 @@ Qed.
 Lemma arrow_second_comp {X Y W : @Ob C}
     (g : Hom (A Y) (A W)) (f : Hom (A X) (A Y)) (Z : @Ob C)
   : second[A; g ∘ f; Z] ≈ second[A; g; Z] ∘ second[A; f; Z].
-Proof. exact (arrow_context_comp A Z g f). Qed.
+Proof. exact (arrow_context_comp (hasArrow A) Z g f). Qed.
 
 (** Ordinary context maps commute with left-context action. *)
 
@@ -115,7 +115,7 @@ Lemma arrow_second_natural {X Y Z W : @Ob C}
   : arr[A; h × id[Y]] ∘ second[A; f; Z] ≈
       second[A; f; W] ∘ arr[A; h × id[X]].
 Proof.
-  pose proof (arrow_context_natural A f h) as H.
+  pose proof (arrow_context_natural (hasArrow A) f h) as H.
   rewrite !cartesian_tensor_map in H. exact H.
 Qed.
 
@@ -158,7 +158,7 @@ Lemma arrow_second_projection {X Y : @Ob C}
   : arr[A; (π2 : Hom (Z × Y) Y)] ∘ second[A; f; Z] ≈
       f ∘ arr[A; (π2 : Hom (Z × X) X)].
 Proof.
-  pose proof (arrow_context_unit A f) as Hu.
+  pose proof (arrow_context_unit (hasArrow A) f) as Hu.
   change (arr[A; (π2 : Hom (1 × Y) Y)] ∘ second[A; f; 1] ≈
     f ∘ arr[A; (π2 : Hom (1 × X) X)]) in Hu.
   pose proof (arrow_second_natural f (! : Hom Z 1)) as Hn.
@@ -226,7 +226,7 @@ Lemma arrow_second_nested {X Y : @Ob C}
       second[A; f; (Z × W)%ob] ∘
       arr[A; (@product_assoc C HP Z W X).2.1].
 Proof.
-  pose proof (arrow_context_assoc A (Z := Z) (W := W) f) as H.
+  pose proof (arrow_context_assoc (hasArrow A) (Z := Z) (W := W) f) as H.
   change (arr[A; (@product_assoc C HP Z W Y).1] ∘
     second[A; f; (Z × W)%ob] ≈ second[A; second[A; f; W]; Z] ∘
       arr[A; (@product_assoc C HP Z W X).1]) in H.

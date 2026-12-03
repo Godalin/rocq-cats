@@ -47,7 +47,7 @@ Program Definition ArrowHasAssociator
   :=
   {|TensorAssocRIso X Y :=
       ({|nt Z := fmap J (@tensor_assoc C _ _ X Y Z).1
-        ; nat_naturality Z Z' h := arrow_context_assoc A h
+        ; nat_naturality Z Z' h := arrow_context_assoc (hasArrow A) h
         |}; λ Z,
           let i := @tensor_assoc C _ _ X Y Z in
           fct_is_iso J i.1 i.2)

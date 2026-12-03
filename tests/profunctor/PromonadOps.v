@@ -68,7 +68,7 @@ Example context_functor_selected (f : M)
       context_fct BoolS BoolS f = f
   := eq_refl.
 Example selected_context (f : M)
-  : @arrow_context C K MC A BoolS BoolS BoolS f = f
+  : @arrow_context C K MC A (hasArrow A) BoolS BoolS BoolS f = f
   := eq_refl.
 
 Example sequence_computes (b : bool)
@@ -82,10 +82,10 @@ Example pure_computes (b : bool)
   : (@fmap C K A BoolS BoolS flip) b = b.
 Proof. destruct b; vm_compute; reflexivity. Qed.
 Example context_computes (b : bool)
-  : (@arrow_context C K MC A BoolS BoolS BoolS flip) b = negb b.
+  : (@arrow_context C K MC A (hasArrow A) BoolS BoolS BoolS flip) b = negb b.
 Proof. destruct b; vm_compute; reflexivity. Qed.
 Example contextual_sequence_computes (b : bool)
-  : (@arrow_context C K MC A BoolS BoolS BoolS
+  : (@arrow_context C K MC A (hasArrow A) BoolS BoolS BoolS
       (@comp K BoolS BoolS BoolS reset flip)) b = false.
 Proof. destruct b; vm_compute; reflexivity. Qed.
 End Effects.

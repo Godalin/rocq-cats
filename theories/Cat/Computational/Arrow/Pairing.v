@@ -81,7 +81,7 @@ Proof.
     second[A; h; (X' × Y')%ob] ≈
     second[A; second[A; h; Y']; X'] ∘
       arr[A; (@product_assoc C HP X' Y' Z).1]).
-  { exact (arrow_context_assoc A h). }
+  { exact (arrow_context_assoc (hasArrow A) h). }
   pose proof (comp_square _ _ _ _ _ _ _ (arrow_first_assoc A (Z := Y) (W := Z) f)
     (arrow_middle_assoc A (X := X') (Z := Z) g)) as Hfg.
   pose proof (comp_square _ _ _ _ _ _ _ Hfg Hh) as H.

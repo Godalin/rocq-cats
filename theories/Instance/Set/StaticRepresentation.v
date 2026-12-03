@@ -1,9 +1,8 @@
 From Cats Require Export
-  Cat.Computational.Arrow.StaticRepresentation
+  Cat.Computational.Arrow.Static
   Instance.Set.StaticInterpret.
 From Cats Require Import
   Cat.Functor.FullyFaithful
-  Cat.Computational.Arrow.Static
   Cat.Induced
   Instance.Set.Core
   Instance.Set.Terminal

@@ -1,5 +1,5 @@
 From Cats Require Export
-  Cat.Computational.Arrow.DynamicApplicative
+  Cat.Computational.Arrow.Dynamic
   Instance.Set.KleisliRecovery.
 From Cats Require Import
   Cat.Computational.Arrow.Applicative

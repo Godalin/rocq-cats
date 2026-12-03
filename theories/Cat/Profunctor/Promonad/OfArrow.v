@@ -36,7 +36,7 @@ Program Definition ArrowProfStrengthN (Z : C)
   := {|nt XY := {|func f := {|lower := context[A; Z; lower f]|}|}|}.
 Next Obligation.
   intros f g E. refine {|lower := _|}.
-  exact (arrow_context_proper A Z _ _ (lower E)).
+  exact (arrow_context_proper (hasArrow A) Z _ _ (lower E)).
 Qed.
 Next Obligation.
   intros k. refine {|lower := _|}. cbn.
@@ -53,17 +53,17 @@ Program Definition ArrowProfStrength : HasProfStrength MC P
 Next Obligation.
   intros f. refine {|lower := _|}. cbn.
   rewrite !fmap_id, comp_id_l, comp_id_r.
-  symmetry. exact (arrow_context_natural A (lower f) h).
+  symmetry. exact (arrow_context_natural (hasArrow A) (lower f) h).
 Qed.
 Next Obligation.
   intros f. refine {|lower := _|}. cbn.
   rewrite !fmap_id, comp_id_l, comp_id_r.
-  exact (arrow_context_unit A (lower f)).
+  exact (arrow_context_unit (hasArrow A) (lower f)).
 Qed.
 Next Obligation.
   intros f. refine {|lower := _|}. cbn.
   rewrite !fmap_id, comp_id_l, comp_id_r.
-  symmetry. exact (@arrow_context_assoc C K MC A X Y Z W (lower f)).
+  symmetry. exact (@arrow_context_assoc C K MC A (hasArrow A) X Y Z W (lower f)).
 Qed.
 
 (** Strength preserves the same pure images and target composition. *)
@@ -79,11 +79,11 @@ Program Definition ArrowPromonadIsStrength
 Next Obligation.
   refine {|lower := _|}.
   transitivity (fmap A (id[Z] ⊗ f)).
-  - exact (arrow_context_arr A Z f).
+  - exact (arrow_context_arr (hasArrow A) Z f).
   - unfold tensor_map. rewrite tensor_sequence_left. reflexivity.
 Qed.
 Next Obligation.
-  refine {|lower := _|}. exact (arrow_context_comp A Z (lower y) (lower x)).
+  refine {|lower := _|}. exact (arrow_context_comp (hasArrow A) Z (lower y) (lower x)).
 Qed.
 
 (** Returning to an Arrow retains the lifted original pure and context
@@ -111,7 +111,7 @@ Proof. reflexivity. Qed.
 (** 上下文扩展降低为原选定上下文作用。 *)
 
 Lemma arrow_promonad_round_trip_context {X Y : C} (Z : C) (f : P (X,Y))
-  : lower (@arrow_context C _ MC ArrowPromonadRoundTrip X Y Z f) ≈
+  : lower (context[ArrowPromonadRoundTrip; Z; f]) ≈
       context[A; Z; lower f].
 Proof. reflexivity. Qed.
 

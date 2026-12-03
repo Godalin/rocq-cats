@@ -2,7 +2,7 @@ From Cats Require Export
   Instance.Set.Arrow.
 From Cats Require Import
   Cat.Applicative.Morphism
-  Cat.Computational.Arrow.StaticCartesian
+  Cat.Computational.Arrow.Static
   Cat.Exponential.Laws
   Cat.Isomorphism
   Cat.Natural

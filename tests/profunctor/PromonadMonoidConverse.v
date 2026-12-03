@@ -43,6 +43,6 @@ Example rebuilt_mul (b : bool)
   : (m[O]).1 (tt,tt) (pair B.M.E.flip B.M.E.reset) b = false.
 Proof. destruct b; vm_compute; reflexivity. Qed.
 Example extracted_context (b : bool)
-  : (@arrow_context B.S.C (PromonadCompCat B.Q H) B.S.MC A tt tt tt B.M.E.flip) b = negb b.
+  : (@arrow_context B.S.C (PromonadCompCat B.Q H) B.S.MC A (hasArrow A) tt tt tt B.M.E.flip) b = negb b.
 Proof. destruct b; vm_compute; reflexivity. Qed.
 End Model.
