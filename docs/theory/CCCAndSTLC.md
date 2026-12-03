@@ -834,3 +834,28 @@ separate specified beta/eta paths from native equality at strict levels.
 Parameters still range only over syntax term presheaves. This does not assert
 arbitrary-presheaf exponentials, a new global structure, semantic/`Realizes`
 action or full C. Formal Gluing/Hom and the model pause boundary are unchanged.
+
+### Original internal composition on natural function maps
+
+[TermInternalComposition](../../theories/STLC/TermInternalComposition.v) images
+the original internal Hom composition through the accepted binary term
+representation. `TermComposeN` applies that same operation to two natural
+function maps with one syntax term-presheaf parameter; `TermIdentityN` keeps
+the original selected contextual identity, and `TermApplyN` uses original
+application on the two supplied maps.
+
+Product preservation identifies source application and composition with these
+operations. Existing Type-valued fullness then supplies source representatives
+of arbitrary natural function maps, transporting the original internal Hom
+evaluation, left/right unit and associativity laws. Identity evaluation and
+parameter-change laws also reuse the original theory. This does not repeat
+lambda beta/eta or internal Hom universal-property proofs, nor enable a new
+category/model structure automatically.
+
+Complete-data consumers retain the original internal-composition map and the
+chosen identity lambda, including its uncontracted product projections. Actual
+projection-valued functions satisfy the transported unit equation. Strict
+renaming/equality orders, actual renaming and derived `Proper` rewrites pass;
+unit equations are not native equality of lambda trees. All parameters remain
+syntax term presheaves. Gluing/Hom, semantic values, `Realizes` and the model
+pause boundary remain unchanged; this is not full C.
