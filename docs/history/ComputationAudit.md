@@ -3164,3 +3164,16 @@ strengths remain unchanged. The actual quotient from noncommuting Boolean
 effects to singleton effects is full but not faithful; distinct flip/reset
 preimages both supply a reconstructed target Arrow with computing context.
 No shared structure or global equivalence is introduced.
+
+### Cancellation of operational preservation
+
+[Map cancellation](../../theories/Cat/Profunctor/Promonad/MapCancellation.v)
+recovers pure and sequencing preservation of an inner natural map when the
+outer operational computation lifting is faithful, or of an outer map when
+the inner operational lifting is full. Pure descent needs only the inner
+pure law, not fullness or sequencing. Sequencing descent uses the supplied
+Type-valued preimages. The recovered computation functors retain the original
+maps. Concrete consumers cancel conjugation around erasure and descend through
+the full, nonfaithful singleton quotient with distinct preimage choices.
+A constant-reset map whose invalid pure law is hidden by erasure shows why
+faithfulness cannot simply be omitted. No coends or shared structures are added.
