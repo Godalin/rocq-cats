@@ -372,3 +372,38 @@ clauses for `A ⇒ U` and `A ⇒ V` give the original clause for
 `A ⇒ (U × V)`. The theorem does not select or prove arbitrary base-codomain
 clauses. This is conditional product closure, not a chosen CCC on the
 whole relation family or a new categorical fundamental lemma.
+
+
+### A base-codomain obstruction in the identity-gluing model
+
+[RenamingBaseObstruction](../../theories/STLC/RenamingBaseObstruction.v)
+shows why the remaining base clause cannot simply be assumed. Given any
+base label, observe whether an argument's accepted normal form is a variable.
+The consumer returns `f a` at a variable head, otherwise `a`. Normalization
+respectfulness and renaming naturality make this a genuine natural syntax
+map. The accepted open-evaluation lift then makes it a morphism of the
+**original** identity-on-renaming-presheaves Gluing, retaining Type-valued
+membership in its output.
+
+No mediator into the specified original function object can implement this
+consumer. Start with the blocked variable `f` and extend by a fresh base
+variable `x`. A hypothetical mediator gives an actual function term in the
+old `f` context, so weakening makes it unchanged by substitution of `f x`
+for the new `x`. Its two required observations would therefore imply
+`f (f x) ≈βη f x`, contradicting the distinct long normal forms. The proof
+uses the already accepted normalization retraction to distinguish these
+terms; it is not a new categorical normalization proof.
+
+Consequently, with a base label present, the original object for
+`base ⇒ base` with the original application is not an exponential in this
+particular Gluing. If ambient exponentials are supplied, the accepted
+arrow comparison is not invertible. A regression supplies the existing
+full ambient Gluing CCC explicitly, so this is **not** a denial of its CCC
+structure or a vacuous test of an absent choice.
+
+All accepted unit, product, and conditional closure results remain valid.
+The obstruction distinguishes renaming naturality from substitution
+compatibility: a route identifying the entire original relation family
+with the ambient chosen exponentials needs a different model/comparison
+interface, not an unproved base clause. No replacement family, strengthened
+morphism category, or full C construction is introduced here.
