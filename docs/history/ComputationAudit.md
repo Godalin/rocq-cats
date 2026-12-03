@@ -3286,3 +3286,17 @@ No function, naturality or inverse-witness records are identified. The two-bit
 state consumer compares flip with flip-after-swap-after-swap; Type-valued
 fixtures allow both original maps and selected inverse values to differ natively
 while retaining specified equality. No new shared structure is introduced.
+
+### Fixed conjugation and extension to computations
+
+[Fixed conjugation](../../theories/Cat/Profunctor/Promonad/ConjugationFixed.v)
+recognizes when a given pure boundary commutes with the image of an operational
+map. This is exactly when conjugation fixes that map in NatEq, or equivalently
+when the boundary extends to a natural automorphism of its actual computation
+lifting with specified forward components. The construction retains the given
+boundary and selected inverse; its pure restriction satisfies the original
+boundary square. Witnesses remain Type-valued and no law records are equated.
+In the two-bit effect model, nonidentity flip extends over the erasure handler,
+but not the identity handler: reset detects the failure. Type-valued fixtures
+permit native non-fixedness while the specified fixedness criterion holds.
+No centrality structure or global equivalence is introduced.

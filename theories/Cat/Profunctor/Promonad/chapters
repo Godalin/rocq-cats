@@ -30,3 +30,4 @@ ConjugationCoherence.v
 StrongConjugation.v
 StrongConjugationCoherence.v
 ConjugationRespect.v
+ConjugationFixed.v
