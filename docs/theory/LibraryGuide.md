@@ -112,6 +112,17 @@ and dependent type theory.
   is distinguished from identity even by the entire generated homotopy
   relation, using the existing nonzero sphere invariant.
 
+  [Coefficient-map rigidity](../../theories/Instance/Set/Simplicial/Cocycle/CoefficientHomotopy.v)
+  proves that generated homotopy identifies two coefficient-induced maps
+  exactly when their arrow actions agree. The
+  [Boolean coefficient classes](../../theories/Instance/Bool/CocycleCoefficientClasses.v)
+  classify the homotopy-saturated image of coefficient endomorphisms by
+  an explicit setoid isomorphism with Boolean coefficients. Membership
+  retains an inducing functor and an actual generated homotopy witness;
+  equality ignores those witnesses. Identity and collapse are selected
+  representatives, and sphere evaluation gives the inverse. This concerns
+  that saturated image, not all simplicial self-maps.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and
