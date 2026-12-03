@@ -377,6 +377,13 @@ and dependent type theory.
   The native representative is invariant under invertible coordinate changes;
   actual shear and reverse-cycle consumers verify order two and order three.
 
+  [The exact invertible conjugacy criterion](../../theories/Instance/Bool/CocyclePairInvertibleConjugacyCriterion.v)
+  equates actual conjugacy with equality of the native normal representatives.
+  Sufficiency retains the explicit between-map coordinate change and adjugate;
+  necessity accepts any supplied actual isomorphism. An encoded-conjugation
+  lemma compares its reverse only in NatEq and needs no invertibility of
+  the conjugated map. Identity, order-two and order-three types are distinct.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
