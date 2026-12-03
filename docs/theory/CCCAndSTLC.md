@@ -790,3 +790,25 @@ selected inverse data, real rewriting through the new operation's derived
 round trips are specified equalities, not native computations. Inputs remain
 syntax term presheaves; Gluing/Hom, semantics, `Realizes` and the model pause
 boundary are unchanged. No arbitrary-presheaf exponential or full C is claimed.
+
+### Curry coherence for parameter, argument and result changes
+
+[TermCurrySubstitution](../../theories/STLC/TermCurrySubstitution.v) compares
+curry after simultaneous binary substitution with the original two-sided
+function map after curry and parameter substitution. The shared application
+equation invokes existing transpose uniqueness; it does not create a new
+transpose or universal property. For actual recovered source substitutions,
+the same square follows from accepted binary recovery coherence and the
+original exponential parameter/dimap laws.
+
+Successive changes retain the displayed nested function-map path, while both
+undo paths for given natural isomorphisms transport their original inverse
+equations through respectful curry. Neither source lambdas nor coherence
+records are equated natively. A concrete application consumer projects both
+the parameter and argument, duplicates the result, and retains its selected
+lambda tree and source-recovery comparison. Strict-level consumers exercise
+actual renaming, rewriting and native/non-native distinctions.
+
+This remains coherence for syntax term presheaves, not arbitrary-presheaf
+exponential preservation, a semantic/`Realizes` action or full C. Formal
+Gluing/Hom and the model pause boundary remain unchanged.
