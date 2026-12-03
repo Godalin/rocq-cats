@@ -82,6 +82,7 @@ Cocycle/Low.v
 Cocycle/Finite.v
 Cocycle/Sieve.v
 Cocycle/Coskeletal.v
+Cocycle/Coefficients.v
 Cocycle/Four.v
 Cocycle/Kan.v
 Cocycle/Sphere.v

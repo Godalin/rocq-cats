@@ -57,7 +57,14 @@ c_{012}c_{023}=c_{123}c_{013}.
 \]
 % *)
 
-Record TwoCocycle (J : Cat) (M : Monoid)
+(** For the fixed shape category and coefficient monoid, register the
+    chosen labels and their laws as one component. Equality below still
+    compares labels alone, never the stored law witnesses. *)
+
+(** 对固定形状范畴与系数幺半群，将选定标签及其定律注册为同一组件。下文
+    相等仍只比较标签，不比较所存定律见证。 *)
+
+Minks.Mixin TwoCocycle (J : Cat) (M : Monoid)
   :=
   { two_cocycle_triangle :> ∀ {x y z : @Ob J},
       Hom x y → Hom y z → M

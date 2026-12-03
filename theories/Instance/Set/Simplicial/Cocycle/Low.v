@@ -60,7 +60,7 @@ Lemma ordinal_cocycle_zero_unit (c : TwoCocycle [Ord 0] M)
   : TwoCocycleEq c UnitTwoCocycle.
 Proof.
   intros [[] | []] [[] | []] [[] | []] f g.
-  cbn in f, g. destruct f, g. apply two_cocycle_unit_l.
+  cbn in f, g. destruct f, g. apply (@two_cocycle_unit_l [Ord 0] M c).
 Defined.
 
 (** Every triangle on two ordered positions repeats a consecutive position. *)
@@ -73,7 +73,8 @@ Proof.
   intros x y z f g.
   destruct x as [[] | [[] | []]], y as [[] | [[] | []]],
     z as [[] | [[] | []]]; cbn in f, g; destruct f, g;
-    first [apply two_cocycle_unit_l | apply two_cocycle_unit_r].
+    first [apply (@two_cocycle_unit_l [Ord 1] M c) |
+      apply (@two_cocycle_unit_r [Ord 1] M c)].
 Defined.
 
 (** Give the strictly increasing triangle its chosen coefficient; every
@@ -145,7 +146,8 @@ Proof.
   destruct x as [[] | [[] | [[] | []]]], y as [[] | [[] | [[] | []]]],
     z as [[] | [[] | [[] | []]]]; cbn in f, g; destruct f, g;
     try reflexivity; symmetry;
-    first [apply two_cocycle_unit_l | apply two_cocycle_unit_r].
+    first [apply (@two_cocycle_unit_l [Ord 2] M c) |
+      apply (@two_cocycle_unit_r [Ord 2] M c)].
 Defined.
 
 End NativeLow.

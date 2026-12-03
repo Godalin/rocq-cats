@@ -161,8 +161,10 @@ Proof.
     z as [[] | [[] | [[] | [[] | []]]]];
     cbn in f, g; destruct f, g;
     try solve [transitivity (1 : M);
-      [first [apply two_cocycle_unit_l | apply two_cocycle_unit_r]
-      | symmetry; first [apply two_cocycle_unit_l | apply two_cocycle_unit_r]]];
+      [first [apply (@two_cocycle_unit_l [Ord 3] M c) |
+        apply (@two_cocycle_unit_r [Ord 3] M c)]
+      | symmetry; first [apply (@two_cocycle_unit_l [Ord 3] M d) |
+        apply (@two_cocycle_unit_r [Ord 3] M d)]]];
     first [exact (H fin_first) | exact (H (fin_first⁺)) |
       exact (H (fin_first⁺⁺)) |
       exact (H (fin_first⁺⁺⁺))].

@@ -100,6 +100,18 @@ and dependent type theory.
   obstructed boundary has no filler. This boundary obstruction is distinct
   from horn filling and does not contradict the model's Kan structure.
 
+  [Coefficient change](../../theories/Cat/Diagram/CocycleMap.v) maps labels
+  by a functor between the existing single-object monoid categories. It
+  commutes with shape pullback and satisfies identity/composition laws.
+  The [actual model map](../../theories/Instance/Set/Simplicial/Cocycle/Coefficients.v)
+  is natural in all simplex operators; unique high-dimensional boundary
+  filling commutes with it in specified equality. Triangle evaluation
+  detects equality of these maps through their coefficient arrow actions,
+  without identifying naturally isomorphic coefficient functors. The
+  [Boolean collapse](../../theories/Instance/Bool/CocycleCoefficients.v)
+  is distinguished from identity even by the entire generated homotopy
+  relation, using the existing nonzero sphere invariant.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and
