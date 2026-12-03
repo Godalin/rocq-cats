@@ -471,3 +471,24 @@ retaining its original lambda term, beta, all-assignment reconstruction and
 uniqueness. Ordinary syntactic application is a concrete consumer of this
 round trip. These results are still syntax-only: no action on semantic
 values or `Realizes`, no changed Gluing base/Hom, and no full C assertion.
+
+### Finite-product comparisons in full-substitution syntax
+
+[TermCartesianPresheaf](../../theories/STLC/TermCartesianPresheaf.v) compares
+the actual term presheaf at a product type with the pointwise product of
+the component term presheaves. The forward map projects the actual syntax;
+the stored inverse forms its original pair. The two original product beta
+laws and eta law give the specified inverse paths, not native equality of
+syntax trees. Both maps commute with all simultaneous substitutions.
+
+The unit comparison similarly retains the original unit constructor as its
+stored inverse and uses the original unit eta law. No universal property
+is reproved. Both comparisons keep the respectful-map packaging bound
+independent of the term equality and context-law bounds. Consumers check
+both strict orders of packaging and context-law bounds, actual stored
+inverse computation, substitution of non-variable terms and specified
+setoid rewrites. Native beta/eta equality is deliberately rejected.
+
+These are finite-product comparisons of syntax presheaves, not an
+exponential-closure or CCC claim about the original relation family. No
+formal Gluing base, Hom, semantic action or `Realizes` transport changes.
