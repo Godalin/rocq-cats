@@ -249,6 +249,12 @@ and dependent type theory.
   coordinates. It computes the original group multiplication order and
   distinguishes this transport from the identity.
 
+  [Equivariance of the coefficient actions](../../theories/Instance/Set/Simplicial/Cocycle/EquivariantAction.v)
+  upgrades the transport action formula to a natural isomorphism from the
+  original coefficient action to the transported action. Its forward and
+  inverse components are exactly the recovered maps of the supplied actual
+  equivalence; inverse naturality is inherited, not additional input.
+
   [The complete coefficient invertibility criterion](../../theories/Instance/Set/Simplicial/Cocycle/Invertibility.v)
   identifies actual two-sided homotopy invertibility with full faithfulness
   of the supplied coefficient functor, or of the recovered functor for any

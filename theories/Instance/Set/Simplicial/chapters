@@ -106,4 +106,5 @@ Cocycle/InverseCriterion.v
 Cocycle/Invertibility.v
 Cocycle/AutomorphismImage.v
 Cocycle/AutomorphismTransport.v
+Cocycle/EquivariantAction.v
 Cocycle/Nerve.v
