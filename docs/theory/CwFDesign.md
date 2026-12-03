@@ -502,3 +502,28 @@ identity/composition coherence of a globally selected family.
 [Comparison/substitution coherence](../../theories/DTT/SigmaComparisonSubstitution.v) ·
 [Strict clients](../../tests/dtt/SigmaComparisonSubstitution.v) ·
 [Nonconstant decoded consumers](../../tests/dtt/SigmaComparisonSubstitutionModel.v)
+
+## Identity reindexing is specified conversion
+
+Identity reindexing retains `A[id]`, `S[id]` and the second type along the
+actual identity display lift. Compare it with conversion of the original
+candidate along the specified type identity witnesses. The second conversion
+explicitly uses equality of that lift with the first type's conversion map;
+those maps and witnesses are not identified natively.
+
+The original reindex and conversion squares agree after this double boundary.
+Its existing inverse permits cancellation, giving equality of both comparison
+arrows. Universal pairing consequently agrees, and the term comparison between
+the two normalized presentations acts as the identity in specified term equality.
+No equality of candidate records, global/stable Sigma choice or shared interface
+is needed. These are identity coherence laws for a fixed candidate, not the
+composition coherence of a globally selected family.
+
+Strict high/low-fiber clients and actual nonconstant Code/El consumers cover two
+supplied candidates, pair recovery and real setoid rewriting. Native checks cover
+base/first coordinates and their distinction; no stronger deep-second-coordinate
+reduction claim is added.
+
+[Identity coherence](../../theories/DTT/SigmaIdentity.v) ·
+[Strict clients](../../tests/dtt/SigmaIdentity.v) ·
+[Decoded consumers](../../tests/dtt/SigmaIdentityModel.v)
