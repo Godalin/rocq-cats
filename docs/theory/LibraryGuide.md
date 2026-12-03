@@ -433,6 +433,14 @@ and dependent type theory.
   other map. Two noncommuting nilpotent maps disprove either product law
   without the supplied commutation equation; no shared power theory is added.
 
+  [Removing the transient part](../../theories/Instance/Bool/CocyclePairStableCore.v)
+  retains the original seventh iterate as stable core. Applying the stable
+  inverse twice gives this core; normalizing twice makes no further change,
+  while the original stable inverse and projector are preserved. A fixed
+  core is characterized by the other reflexive inverse equation. Cycles
+  remain cycles: idempotence of normalization does not mean its output map
+  is idempotent. No image object or general inverse structure is chosen.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
