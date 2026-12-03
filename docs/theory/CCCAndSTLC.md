@@ -525,3 +525,36 @@ The parameter is a singleton-representable **term** presheaf. This unit
 does not assert an exponential property for arbitrary presheaf parameters,
 change the formal Gluing base or Hom, equip semantic values or `Realizes`
 with substitution, or construct full C. Original model boundaries remain.
+
+### Naturality and coherence of syntax currying
+
+[TermCurryNaturality](../../theories/STLC/TermCurryNaturality.v) develops
+parameter precomposition and result covariance for the accepted
+singleton-term-parameter curry. `TermCodomainMapN` maps a function's result
+by transposing postcomposition of its application. Its beta law keeps the
+actual selected lambda; identity and composition agree by `NatEq`, not by
+native equality of syntax or stored law records.
+
+Parameter naturality compares currying after a natural term-parameter map
+with composing that map after currying. Its identity and composite paths
+reuse the ordinary functor-category unit and associativity laws. Result
+naturality compares currying a postcomposed binary map with the selected
+codomain map after curry. The mixed square retains its displayed vertical
+association and follows by these two comparisons. All evaluation arguments
+consume the existing representable curry beta/uniqueness; the original
+syntactic exponential universal property is not reproved.
+
+Concrete consumers combine the accepted product split/pair comparisons
+with pointwise projections and pairing: projection changes the captured
+parameter, while duplication changes a function's result. The resulting
+lambda trees and the mixed captured-pair path compute on actual syntax.
+Composition and identity may retain beta redexes or eta expansions; strict
+native-equality negative controls distinguish them from their specified
+equalities. Actual renaming substitutions are checked with their witness
+bound on either side of the term-equality bound.
+
+This unit treats term-parameter changes and result covariance only. It
+does not add an arbitrary-presheaf exponential, an argument-contravariant
+bundle, a new formal Gluing/Hom or a semantic/`Realizes` substitution action.
+The original model and its pause boundary, and the status of full C, remain
+unchanged.
