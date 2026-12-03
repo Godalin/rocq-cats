@@ -3382,3 +3382,18 @@ boundary images differ from the recovered boundary, and reset computations
 recover the original nontrivial effect. Type-valued audits keep native-distinct
 recovered forward/inverse values under designated recovery equations. No
 second inverse law, global equivalence, new structure or coend is assumed.
+
+### Relative comparison of two conjugations
+
+[Conjugation comparison](../../theories/Cat/Profunctor/Promonad/ConjugationComparison.v)
+cancels a supplied boundary on specified operational equality using its original
+selected inverse. Ordered composition reduces equality of conjugations by E
+and D to fixedness under E after the selected inverse of D. The existing
+fixedness theorem turns this into an image-effect commutation criterion. No
+boundary, function or proof-record equality is asserted. In the two-bit State
+model, reset separates the two conjugations and their relative boundary is
+not fixed. Conversely, the xor consumer has different native boundaries but
+equal conjugations, so the criterion must not demand equality of boundaries.
+Type-valued audits retain arbitrary forward/inverse values in the relative
+boundary and check cancellation in both directions. No global action,
+structure-category equivalence, coends or extra assumptions are introduced.
