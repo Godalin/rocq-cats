@@ -1174,8 +1174,8 @@ flowchart LR
   HasMonoidal -->|HasMonoidal_isPremonoidal| IsPremonoidal
   BinoidalCat -->|BinoidalCatToCat| Cat
   BinoidalCat -->|hasBinoidal| HasBinoidal
-  StrongMonad -->|StrongMonadM| Monad
-  Monad -->|MonadF| Fct
+  StrongMonad -->|StrongMonadToMonad| Monad
+  Monad -->|MonadToFct| Fct
   CCCFct -->|CCCFctToCartFct| CartFct
   CartFct -->|CartFctToFct| Fct
   Applicative -->|ApplicativeToLaxMonoidalFct| LaxMonoidalFct

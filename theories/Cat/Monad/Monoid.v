@@ -46,10 +46,9 @@ Global Instance EndofunctorMonoidal (C : Cat)
 
 Theorem monad_monoid_laws {C : Cat} (T : Fct C C)
     (η : IdF ⇒ T) (μ : T ∘F T ⇒ T)
-  : is_monad T η μ ↔ IsMonoidObj T η μ.
+  : IsMonad T η μ ↔ IsMonoidObj T η μ.
 Proof.
-  split; [intros [Hu [Hv Ha]]; constructor
-    | intros [Hu Hv Ha]; split; [| split]].
+  split; intros [Hu Hv Ha]; constructor.
   - rewrite (@endomorphism_tensor_map CatBicat C _ _ _ _ η id).
     intros X.
     change (μ X ∘ (η (T X) ∘ id) ≈ id).
@@ -85,7 +84,7 @@ Proof.
     rewrite (@fmap_id _ _ _ _ (@isFct C C T) (T X)), (@fmap_id _ _ _ _ (@isFct C C T) (T (T X))) in Ha.
     rewrite (comp_id_r (μ (T X))), (comp_id_l (fmap T (μ X))),
       (comp_id_r (μ X ∘ fmap T (μ X))) in Ha. exact Ha.
-Defined.
+Qed.
 
 (** Regard an ordinary monad as a monoid, reusing the fixed-data theorem. *)
 
@@ -96,7 +95,7 @@ Program Definition MonadMonoid {C : Cat} (M : Monad C)
   := MakeMonoidObj M
     {|monoid_obj_unit := η[M]
     ; monoid_obj_mul := μ[M]
-    ; isMonoidObj := fst (monad_monoid_laws _ _ _) (monad_axioms M)
+    ; isMonoidObj := fst (monad_monoid_laws _ _ _) (@isMonad C M (hasMonad M))
     |}.
 
 (** Recover the ordinary axioms from a monoid, preserving all its data. *)
@@ -105,13 +104,11 @@ Program Definition MonadMonoid {C : Cat} (M : Monad C)
 
 Program Definition MonoidMonad {C : Cat} (A : MonoidObj _)
   : Monad C
-  :=
-  {|MonadF := (A : Ob _)
-  ; monad_unit := e[A]
-  ; monad_mul := m[A]
-  ; monad_axioms :=
-    snd (monad_monoid_laws _ _ _) (isMonoidObj A)
-  |}.
+  := MakeMonad (A : FctCat C C)
+      {|monad_unit := e[A]
+      ; monad_mul := m[A]
+      ; isMonad := snd (monad_monoid_laws _ _ _) (isMonoidObj A)
+      |}.
 
 (** The two independently stated preservation predicates coincide on the
     same natural transformation. Both directions retain the witnesses. *)

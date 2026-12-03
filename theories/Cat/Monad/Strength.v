@@ -3,7 +3,7 @@ From Cats Require Export
   Cat.Monoidal.Strength.
 
 Local Open Scope monoidal_scope.
-Local Open Scope monad_scope.
+Local Open Scope monad_fct_scope.
 Local Open Scope ob_scope.
 
 (** * Strong Monads
@@ -15,45 +15,47 @@ Local Open Scope ob_scope.
 
     底层普通 Monad 保持不变。选定张量强度必须保持其单位和乘法，不要求交换性。 *)
 
-Class StrongMonad (C : Cat) (MC : HasMonoidal C)
+Minks.Mixin IsStrongMonad {C : Cat}
+    `{MC : !HasMonoidal C} (T : Fct C C)
+  extends @HasMonad C T, @HasStrength C MC T
   :=
-  (** The unique coercion exposes the existing ordinary monad. *)
-
-  (** 唯一强制转换暴露已有普通 Monad。 *)
-
-  { StrongMonadM :> Monad C
-
-  (** Strength is additional chosen structure on that monad's functor. *)
-
-  (** 强度是该 Monad 函子上额外选定的结构。 *)
-
-  ; hasStrength :: HasStrength StrongMonadM
-
   (** A pure effectful input gives the pure tensor pair. *)
 
   (** 纯的带效应输入给出纯张量配对。 *)
 
-  ; strongmonad_unit (X Y : @Ob C)
-    : st[X; Y] ∘
-        (tensor_map (IM := HasMonoidal_interchange MC) id (η[StrongMonadM] Y)) ≈
-        η[StrongMonadM] (X ⊗ Y)
+  { strongmonad_unit (X Y : C)
+    : st[X; Y] ∘ (id ⊗ η[T] Y)
+      ≈ η[T] (X ⊗ Y)
 
   (** Passing through multiplication agrees with passing through both layers. *)
 
   (** 穿过乘法，等于依次穿过两层。 *)
 
-  ; strongmonad_mul (X Y : @Ob C)
-    : st[X; Y] ∘
-        (tensor_map (IM := HasMonoidal_interchange MC) id (μ[StrongMonadM] Y)) ≈
-        μ[StrongMonadM] (X ⊗ Y) ∘
-          fmap StrongMonadM st[X; Y] ∘
-          st[X; StrongMonadM Y]
+  ; strongmonad_mul (X Y : C)
+    : st[X; Y] ∘ (id ⊗ μ[T] Y)
+      ≈ μ[T] (X ⊗ Y) ∘ fmap T st[X; Y] ∘ st[X; T Y]
   }.
 
-Arguments StrongMonadM {_ _} _.
+Local Close Scope monad_fct_scope.
+Local Open Scope monad_scope.
+
+(** Extend the same monad with a strength compatible with its operations. *)
+
+(** 在同一个 Monad 上选取与其运算相容的强度。 *)
+
+Minks.Struct StrongMonad (C : Cat) (MC : HasMonoidal C)
+  extends Monad C
+  with  hasStrength as hasStrength
+        : HasStrength [C, MC, carrier],
+        isStrongMonad
+        : IsStrongMonad
+          [C, MC, carrier, hasMonad, hasStrength].
+
+Arguments StrongMonadOfMonad {_ _} _ _ _.
+Arguments StrongMonadToMonad {_ _} _.
 Arguments hasStrength {_ _} _.
-Arguments strongmonad_unit {_ _} _ _ _.
-Arguments strongmonad_mul {_ _} _ _ _.
+Arguments strongmonad_unit {_ _} _ {_ _ _} _ _.
+Arguments strongmonad_mul {_ _} _ {_ _ _} _ _.
 
 (** ** Extending with Tensorial Strength
 

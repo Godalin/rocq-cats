@@ -41,19 +41,19 @@ Definition IdentityOfAdj
   := AdjMonad (IdAdj SetCat).
 
 Example adjunction_monad_unit_computes
-  : monad_unit IdentityOfAdj BoolS true = true.
+  : η[IdentityOfAdj]%monad BoolS true = true.
 Proof. reflexivity. Qed.
 
 Example adjunction_monad_mul_computes
-  : monad_mul IdentityOfAdj BoolS false = false.
+  : μ[IdentityOfAdj]%monad BoolS false = false.
 Proof. reflexivity. Qed.
 
 (** Converting through the categorical characterization preserves both
     computations, independently of the reconstructed law witnesses. *)
 
 Example monad_monoid_roundtrip_computes
-  : (monad_unit (MonoidMonad (MonadMonoid IdentityOfAdj)) BoolS true,
-      monad_mul (MonoidMonad (MonadMonoid IdentityOfAdj)) BoolS false)
+  : (η[MonoidMonad (MonadMonoid IdentityOfAdj)]%monad BoolS true,
+      μ[MonoidMonad (MonadMonoid IdentityOfAdj)]%monad BoolS false)
       = (true, false).
 Proof. reflexivity. Qed.
 
@@ -469,7 +469,7 @@ Example free_extension_computes
 Proof. reflexivity. Qed.
 
 Example free_monad_multiplication_computes
-  : monad_mul (@FreeMonad SetCat SetCat IdF FreeIdentity) BoolS true = true.
+  : μ[@FreeMonad SetCat SetCat IdF FreeIdentity]%monad BoolS true = true.
 Proof. reflexivity. Qed.
 
 End FreeObjectComputations.

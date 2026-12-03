@@ -200,6 +200,19 @@ this is not a blanket substitution of every lowercase subject. `fmap`, `F0`,
 their meanings. `FreeFct` avoids the existing, different `FreeF`; `OpFctCatF`
 explicitly identifies its source and target as functor categories.
 
+### Packed monads
+
+| Previous interface | Current interface |
+| --- | --- |
+| `MonadF` | [`MonadToFct`](../../theories/Cat/Monad/Core.v); `T[M]` is unchanged |
+| `is_monad`, `monad_axioms` | [`IsMonad`](../../theories/Cat/Monad/Core.v) on supplied operations; read the witness from the selected `HasMonad` |
+| `Build_Monad`, `MonadFromComponents` | [`MakeMonad`](../../theories/Cat/Monad/Core.v) with a native endofunctor and a named `HasMonad` component |
+| `StrongMonadM`, `Build_StrongMonad` | [`StrongMonadToMonad` and `StrongMonadOfMonad`](../../theories/Cat/Monad/Strength.v) |
+
+Use `η[M]` and `μ[M]` in `monad_scope` to read the stored choice
+from a bundle. On a fixed endofunctor `T`, `monad_fct_scope` reads the
+`HasMonad T` selected in the current context.
+
 ## Batch 2: Diag, Gen and Obj
 
 On 2026-11-15 the user added `Diagonal → Diag`, `Generator`/`Generators → Gen`

@@ -280,7 +280,7 @@ Proof.
   - apply comp_proper; [| reflexivity].
     apply comp_proper; [| reflexivity].
     apply fmap_proper. rewrite cross_η, comp_id_l. reflexivity.
-  - pose proof (strength_natural σ (id[X])) as H.
+  - pose proof (strength_natural (S := hasStrength M) σ (id[X])) as H.
     rewrite !cartesian_tensor_map in H.
     rewrite <- H, fmap_id, comp_assoc.
     change (st[V; X] ∘
