@@ -256,3 +256,25 @@ A whole-object round trip gives matching left/base eta-expanded syntax and
 specified equality, while native identity is correctly rejected. Importing the
 module alone selects no product structure. Arrow-type comparison and closure
 remain separate work; the finite-product model is not asserted to be a CCC.
+
+
+### Application on the original relation objects
+
+[RealizationApplication](../../theories/STLC/RealizationApplication.v) constructs
+application on the actual witness-preserving relation objects. The semantic
+component uses existing Kripke evaluation; the arrow clause of `Realizes`
+supplies membership, with transparent transport along syntactic identity
+renaming. Existing Kripke evaluation/reindexing proves naturality. This does
+not reprove the evaluation fundamental lemma.
+
+The syntax and relation applications form a complete Gluing square. Composing
+with the accepted product comparison gives application whose domain is the
+original product-type object. Both strict universe profiles exercise syntax
+and semantic values, unit membership computation and actual setoid rewriting.
+
+Given an explicit ambient exponential choice, transposing this square gives
+`RealizationArrowComparisonM`. General exponential laws prove its evaluation
+equation, uniqueness and context-precomposition law. This is a map **to** an
+ambient exponential, not a map back: no invertibility, exponential closure of
+the specified family, chosen CCC on `RealizationCat`, or new categorical
+fundamental lemma is asserted. These remain separate mathematical obligations.
