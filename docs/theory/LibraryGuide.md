@@ -400,6 +400,15 @@ and both source inverse laws retain the reverse map as specified inverse;
 a forward square alone does not assert invertibility. The optional
 [Topos action](../../theories/Topos/RegularImageMap.v) keeps the old image
 factors and inclusions, with no new choice or global functor.
+The optional [regular factorization choice layer](../../theories/Cat/RegularFactorization.v)
+is a Minks mixin keyed only by the native category. One transparent Type-valued
+field stores each middle object, source factor, mono, equation and regularity
+of that same factor. Public views merely project these pieces; candidate
+images, comparisons and square maps reuse the general theory, without new
+respectfulness or coherence fields. The explicit
+[Topos conversion](../../theories/Topos/RegularFactorization.v) retains the old
+image and all its stored data and witnesses. It is not a default instance.
+This layer does not package regularity, exactness or pullback stability.
 Full doctrine packaging, a packaged
 regularity theory and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
