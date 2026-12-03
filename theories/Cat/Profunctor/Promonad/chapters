@@ -9,3 +9,4 @@ Unit.v
 Monoid.v
 OfMonoid.v
 Morphism.v
+Map.v

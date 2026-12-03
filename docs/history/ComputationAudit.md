@@ -2996,3 +2996,20 @@ equivalence or equality of law records is introduced. A nonidentity effect
 erasure endomorphism of the actual noncommuting Boolean effect model supplies
 both preservation conditions and both diagrams, including actual coend-map
 computation. Connections and free constructions remain subsequent work.
+
+### Computational functors of operational maps
+
+[The computational map](../../theories/Cat/Profunctor/Promonad/Map.v)
+uses the original natural component as its arrow map and keeps value objects
+fixed. Pure and sequencing preservation give identity and composition laws;
+respectfulness is inherited from the supplied natural map. An identity-arrow
+natural isomorphism compares the mapped pure functor with the target pure
+functor, retaining identity inverse components. A given strength square is
+exactly compatibility with the reconstructed Arrow context actions.
+
+This connection uses no coends, new structures or global category equivalence.
+The consumer extracts preservation from the accepted monoid-diagram iff for
+the nonidentity effect erasure map. The resulting computational functor keeps
+that exact arrow map, changes reset natively, and computes on sequences and
+both pure-comparison components. Carrier and equality bounds remain independent;
+no base Hom-to-value bound is needed for this coend-free construction.
