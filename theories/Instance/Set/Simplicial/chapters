@@ -99,6 +99,7 @@ Cocycle/MapComposition.v
 Cocycle/CoefficientHomotopy.v
 Cocycle/MapRecovery.v
 Cocycle/Equivalence.v
+Cocycle/Automorphisms.v
 Cocycle/CoefficientInverses.v
 Cocycle/InverseCriterion.v
 Cocycle/Nerve.v

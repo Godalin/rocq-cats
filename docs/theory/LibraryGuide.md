@@ -210,6 +210,15 @@ and dependent type theory.
   accepted product cones; inclusion preserves both ambient universal properties.
   Importing the module selects neither structure globally.
 
+  [The actual equivalence core and automorphism groups](../../theories/Instance/Set/Simplicial/Cocycle/Automorphisms.v)
+  reuse the core groupoid and endomorphism-group constructions. They retain
+  each selected inverse; group equality is exactly generated homotopy of
+  the underlying maps, not equality of inverse records.
+  [The three-Boolean automorphism group](../../theories/Instance/Bool/CocycleAutomorphisms.v)
+  contains the original adjacent swaps and is noncommutative by the existing
+  triangle counterexample, with braid and cube relations. No classification
+  of its full automorphism group is asserted.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and
