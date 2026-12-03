@@ -336,6 +336,12 @@ and dependent type theory.
   and first-coordinate maps demonstrate the same image with different maps,
   without identifying their records or installing chosen images.
 
+  [Testing image containment on actual maps](../../theories/Instance/Bool/CocyclePairImageContainment.v)
+  uses the original section to recover the inclusion from a rank-one map.
+  Another image projector fixes that map exactly when it fixes its inclusion;
+  mutual map tests feed the existing inverse-preserving comparison. Equal
+  rank alone does not imply image containment, as the two coordinate images show.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
