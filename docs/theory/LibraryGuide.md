@@ -369,6 +369,13 @@ The optional [Topos consumers](../../theories/Topos/RegularEpi.v) turn an epi
 with a supplied kernel pair into such a witness. The existing image factors
 are regular, and a supplied pullback remains regular using the supplied
 kernel of its actual leg. No kernel or image choice is replaced.
+The general [regular-image comparison](../../theories/Cat/RegularImage.v)
+uses those diagonals to show that a supplied regular-epi/mono factorization
+is an image, retaining its original factor. Two such factorizations compare
+by the forward diagonal, with the reverse diagonal as specified inverse;
+both source factors and target inclusions are preserved in Hom equality.
+The optional [Topos comparison](../../theories/Topos/RegularImage.v) uses the
+unchanged old image factor and inclusion, without choosing another image.
 Full doctrine packaging, a packaged
 regularity theory and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
