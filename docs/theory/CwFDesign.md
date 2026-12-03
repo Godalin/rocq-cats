@@ -250,3 +250,36 @@ q(γ, a)      = a
 The empty context is the selected terminal object. Over an arbitrary base
 category the same projection, generic term and pairing equations express
 extension without reference to elements of a set.
+
+## Fixed dependent-sum candidates
+
+For supplied types `A,S` over Γ and `B` over Γ.A, `is_sigma_type T A S B`
+stores an isomorphism Γ.S → (Γ.A).B together with the equation over Γ.
+It does not select Σ codes globally or assert that isomorphic contexts are
+natively equal. The universal pairing at any source Δ reuses the original
+extension pairing followed by the specified inverse; its base equation and
+substitution law include the existing type-composition conversion.
+
+Splitting a term gives a section of the composite display projection.
+Joining uses the specified inverse and the existing term–section comparison;
+their βη laws identify these data by designated equality. The first projection
+is an ordinary term. The native second projection lies over the recovered
+**first section**, and β₂ records the exact first-coordinate boundary used for
+transport. Ordinary pair η transports to the section induced by the recovered
+first term. No equality of these boundary witnesses is assumed. Respectfulness
+of the first projection is derived from the respectful splitting map.
+
+The explicit term/section isomorphism raises both setoids to common carrier
+and equality bounds using the existing `LiftS`; native term and Hom equality
+levels are not identified. This is an explicit size wrapper, not resizing.
+The concrete consumer supplies three codes and an actual decoded dependent
+sum: its second fiber has Boolean equality in one branch and Boolean-valued
+Type equality tokens in the other. Native pairing/projection computations
+and distinct valid inverse choices exercise the selected data. No Σ-code
+closure, global choice, new comprehension/fibration interface or new Set
+transport computation is introduced. Stable substitution of a *family of*
+Σ candidates and dependent Σ elimination remain subsequent units.
+
+[Candidate construction and laws](../../theories/DTT/Sigma.v) ·
+[Strict clients](../../tests/dtt/Sigma.v) ·
+[Given-code dependent model](../../tests/dtt/SigmaModel.v)
