@@ -3355,3 +3355,15 @@ composite boundaries have different native outputs, while both fusion routes
 compute identically. The handlers themselves do not commute on reset.
 Type-valued tests keep native non-unit images under designated unit laws.
 No functor/action structure or global equivalence is introduced.
+
+### Stability of handler-image boundaries
+
+[Handler-boundary respectfulness](../../theories/Cat/Profunctor/Promonad/ConjugationHandlerRespect.v)
+compares images under two separately witnessed operational handlers and two
+specified-equal pure boundaries. General inverse uniqueness compares the original
+selected inverse images; it does not equate their native values or proof records.
+Existing conjugation respectfulness then compares the actual conjugated maps
+and supplies the computation-lifting isomorphism. The two-bit state consumer
+uses factored boundary presentations and nonidentity conjugation handlers.
+Type-valued audits allow native-distinct forward and inverse images and retain
+the original Proper tokens. No full/faithful or coend assumption is added.
