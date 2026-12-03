@@ -15,3 +15,4 @@ Group/Category.v
 Monoid/Conjugation.v
 Monoid/ConjugationComposition.v
 Group/Conjugation.v
+Group/ConjugationFamily.v

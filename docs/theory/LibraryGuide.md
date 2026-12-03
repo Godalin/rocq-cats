@@ -65,6 +65,11 @@ and dependent type theory.
   endpoint inverses from the general groupoid-functor law. The ambient
   category itself need not be a groupoid. Its computational regressions
   include conjugation in the actual noncommutative cocycle automorphism group.
+  [The groupoid endomorphism family](../../theories/Algebra/Group/ConjugationFamily.v)
+  assembles these operations as a functor to CatCat, with transparent
+  natural-isomorphism equality and identity/composition witnesses. Its target
+  categories have the original single unit object; it does not rebind
+  arbitrary categories to common object universes or package a pseudofunctor.
   The [boolean xor group and its action](../../theories/Instance/Bool/Action.v)
   provide a non-thin example whose nonidentity loop swaps boolean elements;
   its regular action reuses the covariant Hom functor.
@@ -261,6 +266,12 @@ and dependent type theory.
   original coefficient action to the transported action. Its forward and
   inverse components are exactly the recovered maps of the supplied actual
   equivalence; inverse naturality is inherited, not additional input.
+
+  [The actual automorphism family](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismFamily.v)
+  specializes this construction to the model core. Original maps, stored
+  reverses and automorphism categories are retained. Coefficient actions
+  remain individually available at their native sizes; no global natural
+  comparison into a constant SetCat-valued family is asserted here.
 
   [The complete coefficient invertibility criterion](../../theories/Instance/Set/Simplicial/Cocycle/Invertibility.v)
   identifies actual two-sided homotopy invertibility with full faithfulness
