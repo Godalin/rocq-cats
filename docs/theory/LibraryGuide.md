@@ -228,7 +228,14 @@ factor through that inverse-image subobject satisfies both projection
 boundaries, including the original selected image factor, and is epimorphic
 by the existing general image theorem. Image truth characterizes epimorphisms and proves
 their stability under arbitrary supplied pullbacks. This requires neither
-choice nor a new image-stability axiom. Full doctrine packaging, a packaged
+choice nor a new image-stability axiom.
+The optional [epimorphic descent](../../theories/Topos/EpiDescent.v) uses only
+a terminal object and a classifier to fill every epi/mono square uniquely.
+Its transparent classifier factor retains both triangle laws. Identity
+squares give specified inverses for epimorphic monomorphisms; two epi-mono
+factorizations compare by an isomorphism storing the reverse descent.
+Actual chosen-image and supplied-pullback consumers use these constructions
+without selecting any new image or pullback. Full doctrine packaging, a packaged
 regularity theory and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
 of two images in a double power object. They construct binary injections,
