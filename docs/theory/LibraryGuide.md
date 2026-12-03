@@ -293,6 +293,15 @@ and dependent type theory.
   a constructive normal-form comparison for this finite model, not a general
   field theorem, rank-nullity theorem or complete two-sided orbit criterion.
 
+  [The finite two-sided orbit criterion](../../theories/Instance/Bool/CocyclePairOrbits.v)
+  completes that model-specific comparison: two supplied actual maps have
+  equal native rank exactly when left and right actual equivalences relate
+  them. The backward construction retains both computed maps, their selected
+  adjugate inverses and the original NatEq comparison as Type-valued data.
+  Arbitrarily given equivalences preserve rank by the accepted six-code
+  classification. Specified-equality transport keeps the given left/right
+  maps and their same inverse witnesses. This adds no code bundle or global action.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
