@@ -157,6 +157,13 @@ and dependent type theory.
   two-sided actual homotopy inverse. This is a theorem for these cocycle
   models, not a claim about arbitrary weak equivalences.
 
+  [Selected coefficient inverses](../../theories/Instance/Set/Simplicial/Cocycle/CoefficientInverses.v)
+  recover mutually inverse coefficient actions from any specified actual
+  two-sided homotopy inverse. Conversely, specified coefficient functors with
+  inverse action laws induce an actual model inverse and both inverse cylinders.
+  The same selected maps are retained; equations compare setoid actions, not
+  natural-isomorphism classes of the single-object coefficient functors.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and
@@ -380,6 +387,7 @@ The single parent chain is `ETCS → Topos → CCC → CartCat → Cat`;
 terminal-dependent fields all use that same inherited choice. The optional
 [initial-object theorem](../../theories/Topos/Initial.v) now derives an initial
 object from the Topos structure; this batch preserves the existing ETCS field.
+
 
 ## Repository layout
 

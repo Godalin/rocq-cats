@@ -94,4 +94,5 @@ Cocycle/MapComposition.v
 Cocycle/CoefficientHomotopy.v
 Cocycle/MapRecovery.v
 Cocycle/Equivalence.v
+Cocycle/CoefficientInverses.v
 Cocycle/Nerve.v
