@@ -526,6 +526,11 @@ and dependent type theory.
   inverse witness and stored reverse, compared with polynomial evaluation
   and independently supplied inverses only by NatEq.
 
+  [Polynomial intertwining and coordinate transport](../../theories/Instance/Bool/CocyclePairPolynomialIntertwining.v)
+  keep the same Boolean parameters along any given intertwiner. A supplied
+  isomorphism and comparison square preserve computed non-scalar coordinates,
+  using the original stored inverse for cancellation, not a global action.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
