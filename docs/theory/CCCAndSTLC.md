@@ -723,3 +723,25 @@ natural-equality rewriting and both strict renaming/equality orders. No
 exponential property for arbitrary presheaf parameters or new global CCC
 structure is asserted. This is syntax-only coherence, not a Gluing/Hom,
 semantic-value or `Realizes` transport; the model pause boundary is unchanged.
+
+### Original exponential action and recovered function substitutions
+
+[TermDimapEmbedding](../../theories/STLC/TermDimapEmbedding.v) identifies the
+image of the original syntax `exp_dimap` with the accepted two-sided function
+map. Product-comparison naturality identifies the uncurried bodies; the
+accepted selected-curry comparison and derived respectfulness compare their
+transposes. Faithfulness then compares the recovered actual singleton
+substitution with the original exponential action, without a new inverse or
+universal-property proof.
+
+For given syntax isomorphisms, both the recovered forward action and its
+supplied inverse are compared separately with the corresponding original
+actions. This is not equality of isomorphism records. A concrete projection
+argument and duplication result retain different native lambda trees on the
+two routes, while their specified source comparison holds. Strict-level
+consumers also exercise actual renaming, rewriting and selected inverse data.
+
+This is coherence within the original syntax choices, not exponential
+preservation for arbitrary presheaf parameters or semantic/`Realizes` action.
+Formal Gluing/Hom and the model pause boundary are unchanged; no full C claim
+is made.
