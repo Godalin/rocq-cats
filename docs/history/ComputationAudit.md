@@ -3140,3 +3140,15 @@ NatEq and the accepted identity-component comparison relates the two backwards
 computation functors, without equating native inverse functions or witnesses.
 The effect consumer checks retained preimages and conjugation; separate
 Type-valued tests compare native-distinct backwards choices.
+
+### Faithful reflection of strength compatibility
+
+[Strength reflection](../../theories/Cat/Profunctor/Promonad/StrengthReflection.v)
+reflects the target's pure and sequencing strength laws through a faithful,
+strength-preserving operational map. Neither fullness, a selected inverse,
+coends nor source compatibility is assumed. Both original strengths and
+operations stay selected; the existing compatibility mixin is assembled only
+after reflecting the two equations. The concrete xor-to-Boolean-endomorphism
+embedding is faithful but not full (reset has no preimage), and the reflected
+compatibility supplies an actual reconstructed Arrow whose context computes.
+No shared structure or global equivalence is introduced.
