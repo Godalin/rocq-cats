@@ -202,6 +202,14 @@ and dependent type theory.
   beta/eta, projection extensionality, precomposition and derived Proper.
   Actual diagonal and independent-coordinate mediators remain computational.
 
+  [The singleton coefficient model](../../theories/Instance/Set/Simplicial/Cocycle/Terminal.v)
+  is terminal among all simplicial sets, with a native unit-labelled map.
+  [The actual model category](../../theories/Instance/Set/Simplicial/Cocycle/Category.v)
+  retains every simplicial map between fixed-size coefficient models. Its
+  explicitly enabled cartesian structure uses that terminal model and the
+  accepted product cones; inclusion preserves both ambient universal properties.
+  Importing the module selects neither structure globally.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and

@@ -78,6 +78,7 @@ Vertex/Homotopy.v
 Vertex/HomotopyInv.v
 Vertex/Sphere.v
 Cocycle/Core.v
+Cocycle/Terminal.v
 Cocycle/Low.v
 Cocycle/Finite.v
 Cocycle/Sieve.v
@@ -85,6 +86,7 @@ Cocycle/Coskeletal.v
 Cocycle/Coefficients.v
 Cocycle/Product.v
 Cocycle/ProductUniversal.v
+Cocycle/Category.v
 Cocycle/ProductNaturality.v
 Cocycle/Four.v
 Cocycle/Kan.v
