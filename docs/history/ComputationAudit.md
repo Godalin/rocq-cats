@@ -3075,3 +3075,15 @@ of its arrow action or equality of preservation records. All given maps and
 law witnesses remain in place. The effect consumer pastes double conjugation
 and identity comparisons and combines them with erasure. No global category
 of structures or new shared mathematical interface is introduced.
+
+### Recovering operational maps from computation laws
+
+[Computational recovery](../../theories/Cat/Profunctor/Promonad/MapRecovery.v)
+starts with respectful hom maps and functor laws on the identity object map.
+Preservation of selected pure liftings and composition derives both profunctor
+action laws, hence naturality; no independent naturality evidence is required.
+The recovered natural transformation retains the original respectful components.
+Its computational lifting compares by identity components with the functor
+carrying the original fixed-data law witness. The noncommuting Boolean effect
+consumer recovers flip conjugation and computes both sequencing orders and the
+selected comparison inverse. No new structure or global equivalence is chosen.
