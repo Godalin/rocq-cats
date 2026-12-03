@@ -48,6 +48,16 @@ and dependent type theory.
   retain specified equality and independent carrier/witness universes.
   [Setoid groups](../../theories/Algebra/Group/Core.v) give
   [single-object groupoids](../../theories/Algebra/Group/Category.v).
+  [Conjugation of endomorphism monoids](../../theories/Algebra/Monoid/Conjugation.v)
+  reuses functor transport along a specified object isomorphism, retaining
+  its supplied inverse. Reverse conjugation gives natural inverse
+  comparisons with unit components; equality of forward maps suffices
+  without comparing the selected inverse records.
+  [The group specialization](../../theories/Algebra/Group/Conjugation.v)
+  keeps the same operation and derives preservation of independently chosen
+  endpoint inverses from the general groupoid-functor law. The ambient
+  category itself need not be a groupoid. Its computational regressions
+  include conjugation in the actual noncommutative cocycle automorphism group.
   The [boolean xor group and its action](../../theories/Instance/Bool/Action.v)
   provide a non-thin example whose nonidentity loop swaps boolean elements;
   its regular action reuses the covariant Hom functor.
