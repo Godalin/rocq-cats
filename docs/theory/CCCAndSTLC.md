@@ -612,3 +612,34 @@ No global inverse/default, new CCC bundle or arbitrary-presheaf exponential
 is introduced. These are function images of given syntax isomorphisms,
 not semantic/`Realizes` transports, changes of the formal Gluing/Hom, or a
 resolution of the model's paused route or full C.
+
+### Fully faithful representation by actual terms
+
+[TermEmbedding](../../theories/STLC/TermEmbedding.v) represents the existing
+`TyCat` by the already accepted full-substitution term presheaves. It reuses
+the existing Yoneda embedding restricted along singleton contexts, then
+`TransportF` changes its object representatives through the existing
+singleton term comparison. `TransportIso` supplies the natural comparison;
+no functor laws, Yoneda universal property or object equality are reproved.
+
+Every natural map between two selected term presheaves has a transparent
+chosen preimage: evaluate it at the singleton variable using native Yoneda
+evaluation, and extend the empty assignment by that actual term. Native
+Yoneda reconstruction proves fullness; the two reconstruction paths give
+faithfulness. The source substitution Hom and the larger target natural-map
+Hom need not share carrier or equality sizes: this uses Type-valued fullness
+data, not a native Hom isomorphism requiring a common setoid ambient bound.
+
+The full-faithfulness package remains transparent. The existing generic
+`FullyFaithfulInverseF` on object-indexed image objects therefore computes
+through the complete fullness witness, not merely through a standalone
+helper. Consumers recover an actual projection and the original lambda
+for mapped function-result duplication. The nested Yoneda comparison and
+its actual inverse components also retain their original computations.
+Source/target reconstruction, real rewrites, actual renaming and two strict
+renaming/equality orders are checked; native product beta is not assumed.
+
+This is an ordinary syntax representation functor, not a new CCC or model
+bundle. It selects no representative outside the indexed image and asserts
+no essential surjectivity onto all presheaves. Formal Gluing/Hom, semantic
+values, `Realizes` and the model pause boundary remain unchanged.
