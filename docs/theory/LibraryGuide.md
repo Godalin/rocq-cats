@@ -531,6 +531,12 @@ and dependent type theory.
   isomorphism and comparison square preserve computed non-scalar coordinates,
   using the original stored inverse for cancellation, not a global action.
 
+  [One cyclic triangle sample](../../theories/Instance/Bool/CocyclePairCyclicSampling.v)
+  uses an explicit vector and its original image as a basis for a non-scalar
+  map. Its original adjugate recovers polynomial coordinates from one actual
+  triangle observation. Two commuting actual maps agree exactly when these
+  samples agree; both non-scalarity and commutation are essential.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
