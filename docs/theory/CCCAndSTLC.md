@@ -558,3 +558,33 @@ does not add an arbitrary-presheaf exponential, an argument-contravariant
 bundle, a new formal Gluing/Hom or a semantic/`Realizes` substitution action.
 The original model and its pause boundary, and the status of full C, remain
 unchanged.
+
+### Two-sided mapping of syntax functions
+
+[TermFunctionMap](../../theories/STLC/TermFunctionMap.v) adds argument
+contravariance using the already selected representable-parameter curry.
+Given a term-natural map `d : TmS D ⇒ TmS A`, its function map precomposes
+application with `d`. Beta retains this actual argument map; identity and
+composition hold by specified natural equality. Argument composition
+reverses the order of the selected function maps.
+
+Argument and result mappings commute by comparing both evaluations with
+the same existing curry. `TermFunctionMapN` retains the result-after-argument
+route, so its actual two-stage lambda data are not replaced by the single
+transpose. Their comparison, and the two-sided identity/composition laws,
+use the original curry uniqueness. Congruence is derived from the two
+factor congruences, without adding structure fields or equating law records.
+No new function-space universal-property proof or CCC bundle is introduced.
+
+Consumers use actual syntax projection and duplication. Stored two-stage
+and direct one-stage lambda trees remain distinct by kernel computation,
+while beta and interchange compare them by the specified equality. When
+both argument and result changes are duplication followed by projection,
+the selected map returns to identity by beta and derived congruence, not
+by native conversion. Both strict renaming/equality orders and the actual
+renaming inclusion are checked.
+
+These operations act only on the existing full-substitution term
+presheaves. They do not enlarge the parameter class, change formal
+Gluing/Hom or `Realizes`, add semantic substitution transports, or resolve
+full C or the original model's paused route.
