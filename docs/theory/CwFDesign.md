@@ -527,3 +527,32 @@ reduction claim is added.
 [Identity coherence](../../theories/DTT/SigmaIdentity.v) ·
 [Strict clients](../../tests/dtt/SigmaIdentity.v) ·
 [Decoded consumers](../../tests/dtt/SigmaIdentityModel.v)
+
+## Comparing iterated and composite reindexing
+
+For a fixed candidate and two substitutions, compare the iterated and composite
+double contexts through their single presentations and the specified result-type
+composition conversion. The explicit comparison retains both selected inverses.
+Its two projection equations follow from the existing reindex squares and lift
+composition, without another pasting operation or universal-property proof.
+
+More generally, any double-context boundary satisfying the same base and upper
+projection equations gives the composition square. Two successive display
+pullbacks detect its maps, so that boundary equals the selected comparison in
+Hom equality. The reverse square and universal-pair equation retain the original
+inverses and type boundary. In particular, changing the supplied sum presentation
+does not change this double comparison up to Hom equality, although its stored
+maps and equality witnesses are not identified natively.
+
+This unit gives the explicit comparison and a criterion for supplied boundaries;
+it does not normalize all three type-composition boundaries independently of a
+candidate or assert stable/global Sigma selection, triple associativity or a
+stronger deep-coordinate native computation. Actual nonconstant Code/El consumers
+use negation followed by a noninjective constant substitution. Their retained new
+base differs natively from the old upper base; selected first coordinates and
+inverse base compute. Two candidate choices instantiate the criterion and its
+presentation-independence law, including a real setoid rewrite.
+
+[Composition comparison and boundary criterion](../../theories/DTT/SigmaComposition.v) ·
+[Strict clients](../../tests/dtt/SigmaComposition.v) ·
+[Decoded consumers](../../tests/dtt/SigmaCompositionModel.v)
