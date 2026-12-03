@@ -537,6 +537,12 @@ and dependent type theory.
   triangle observation. Two commuting actual maps agree exactly when these
   samples agree; both non-scalarity and commutation are essential.
 
+  [Explicit cyclic frames for conjugacy](../../theories/Instance/Bool/CocyclePairCyclicConjugacy.v)
+  compare a non-scalar original map with its trace/determinant companion.
+  Equal invariants give a concrete comparison of two original maps by
+  composing their selected frames, with the same adjugate reverses retained.
+  This constructs witnesses rather than replacing the existing conjugacy classification.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
