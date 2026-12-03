@@ -271,6 +271,17 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   Before parallel work starts, record the owning session/task, branch and
   prerequisite issue links in the relevant issue so ownership and waiting tasks
   are explicit.
+- For a shared migration, give the foundation and its directly propagated client
+  adaptations one owner. Review explicit universe arguments by semantic role,
+  including shared ambient levels and derived arities, rather than truncating slots by
+  count. Other workers continue independent work; dependent edits resume only
+  against the accepted interface, with affected consumers validated.
+- Submit coherent, independently reviewable mathematical milestones: core
+  construction, principal laws/coherence and meaningful consumers or models
+  where available. Do not split solely for auxiliary lemmas or thin wrappers,
+  or impose file/commit quotas. Shared prerequisites still integrate promptly.
+  A staged Minks migration accepts only its submitted unit and actual clients;
+  an older frozen batch is not an accepted baseline or implicitly released work.
 - Keep `_build/` and generated outputs separate per worktree. Reuse the initialized
   toolchain without modifying shared opam environments during parallel work.
   Branches, remotes and stash are shared Git state, not private to each worktree.
@@ -305,6 +316,11 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   source SHA, or a pause reason and next action. Continue subsequent bounded
   work on a new short branch from the reported integrated baseline, preserving
   any unintegrated work without replaying already integrated patches.
+- When replacing a frozen submission, explicitly withdraw the old candidate
+  from acceptance and identify the replacement branch/SHA and validation.
+  Coordinate the replacement with the integrator; preserve the old source ref
+  and experiments. Compare only unaccepted patches with their source/result
+  mapping, and report adaptation changes separately from equivalent patches.
 - Periodically let each owner clean up obsolete local and remote task branches
   after the integrator confirms all changes are accepted, source/result SHAs
   are recorded, and no pending handoff, dependent work or retention need remains.
@@ -318,6 +334,9 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   send the result once per recipient according to the reviewed impact. L0 covers
   the submitting worker, L1 also covers affected consumers, and L2 covers all
   active workers. Include the integrated SHA, affected interface and action.
+  Major integration results may also be broadcast to all participating workspaces
+  when authorized by the user; wider delivery does not change semantic impact,
+  resume paused work, or require unrelated synchronization/builds.
 - Integration notices are one-way. Affected workers preserve local work at a
   safe checkpoint, synchronize and validate before continuing dependent edits.
   Reply only for a blocker or a decision requiring coordination. A failed

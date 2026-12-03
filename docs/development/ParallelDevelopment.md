@@ -18,6 +18,23 @@ and validated, it sends an integration request. No startup handshake is needed.
 Shared foundations and global renames still need one agreed owner and must
 integrate before dependent branches start, following the existing rules.
 
+Choose a coherent, independently reviewable milestone: the core construction,
+principal laws or coherence, and meaningful consumers or models where available.
+Finish adjacent steps in the same mathematical unit rather than handing off each
+helper lemma or thin wrapper. There is no file/commit quota or requirement to
+finish an entire theory. Shared prerequisites and genuine interface decisions,
+ownership conflicts or blockers still require timely coordination. Do not enlarge
+an already frozen submission to meet this guidance.
+
+For a cross-library migration, one owner handles the shared prerequisite and
+its directly propagated client adaptations. With explicit universe arguments,
+count all levels (including shared ambient ones) and compare old/new semantic roles,
+constraints and derived arities. A slot-count change is not a license for blind
+truncation or textual replacement. Select strict-level and computational checks
+for actual consumers under the existing mathematical interface requirements.
+Other workers preserve checkpoints and continue independent mathematics; they
+do not duplicate the prerequisite or adapt to an unaccepted candidate interface.
+
 During editing, build concrete affected targets and representative consumers.
 For broad foundational/API refactors, settle design and naming before running
 the necessary full validation for the stable submission; do not rerun
@@ -51,6 +68,22 @@ SHA** (and source SHA if rebased), or **“pause” with the reason and next act
 A failed delivery leaves the worker paused with its work preserved; it must not
 integrate itself. A pause ends when the integrator confirms the blocker is
 resolved.
+
+If synchronization or repair requires a replacement frozen candidate, explicitly
+withdraw the old candidate from acceptance and agree the replacement with the
+integrator. Report the replacement branch/SHA, its accepted baseline and actual
+validation. Preserve the original source ref and experiments. Compare the
+unaccepted patches with their source/result mapping; distinguish equivalent
+rebased patches from additional client adaptations. The integrator processes
+only the agreed replacement, not both copies. Use ordinary messages, without a
+new confirmation protocol or registry.
+
+Staged Minks migrations are accepted per submitted mathematical unit, including
+its actual clients. Neither publication nor validation of an older whole batch
+makes its remaining engine, interface or naming changes part of the baseline.
+Use accepted source/result mappings when extracting the next unit; do not replay
+already accepted prerequisites. State any remaining dependency or user approval
+boundary explicitly rather than treating partial acceptance as a blanket release.
 
 After integration, start the next bounded task on a new short branch from the
 reported integrated baseline. Keep any remaining unintegrated work and adapt
@@ -118,6 +151,13 @@ After the fast-forward, the integrator sends the integrated SHA, the affected
 interface and any required action once to each recipient. The result sent to
 the submitting worker also serves as its notice. Include the source SHA when
 the submission was rebased.
+
+When the user authorizes broader delivery, major integration results may be
+broadcast to all participating workspaces, including paused ones. State semantic
+impact and required action separately from recipient scope: an additive result
+does not become L2 merely because it is widely broadcast. A notice alone does
+not resume paused work, require unrelated synchronization/builds, or approve an
+unaccepted candidate. An explicit user instruction to resume work takes precedence.
 
 Recipients do not acknowledge receipt. For a breaking API change, each
 affected worker preserves local work at a safe checkpoint, synchronizes with
