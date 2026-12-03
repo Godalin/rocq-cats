@@ -51,3 +51,20 @@ Minks.Struct Rejoined
 Check @MakeRejoined : ∀ (A : Type) (E : HasEquiv A), @HasMagma A E → Rejoined.
 End Client.
 Fail Check Magma.
+
+(** Rocq module matching permits different implicit-argument declarations.
+    Substitution must still check the actual key against its first header. *)
+
+Module Type PointFamily.
+  Minks.Struct Indexed {A : Type} with familyPoint : Algebra.HasPoint [A].
+End PointFamily.
+
+Module ReuseFamily (X : PointFamily).
+  Minks.Struct Child {A : Type} with X.familyPoint : Algebra.HasPoint [A].
+End ReuseFamily.
+
+Module ExplicitFamily <: PointFamily.
+  Minks.Struct Indexed (A : Type) with familyPoint : Algebra.HasPoint [A].
+End ExplicitFamily.
+
+Fail Module WrongHeader := ReuseFamily ExplicitFamily.

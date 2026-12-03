@@ -476,6 +476,13 @@ Elpi Accumulate lp:{{
 
   main [str "#discharged", str Name] :- !,
     coq.locate Name (indt I), coq.env.current-path Here,
+    % Generated native bases have no standalone vernacular command to
+    % replay at End. Refresh their generalized headers before the child.
+    struct-spec I Parents _,
+    std.forall Parents (p\ sigma base n\ p = named-parent base _,
+      if (registered-layout base _, coq.env.indt base tt n _ _ _ _,
+          not (registered-header base n _)) (refresh-key-header base) true),
+    refresh-key-header I,
     flat-layout Here I Cs Fields,
     find-views I Cs Fields [] Views, std.forall Views save-view.
   main [upoly-const-decl ID none Arity UD | Args] :- !,
@@ -499,12 +506,12 @@ Elpi Accumulate lp:{{
          generate-base Head I Cs,
          std.map Cs (c\n\ n = named-field {component-key c} [] []) Names,
          std.map Cs component-key Keys, minks.stored-projections I Fields,
-         minks.register-keys I Keys Fields [],
          Registration = native-base Head I,
          Signature = declared (indt I) (packed [] Cs Names [] []),
          coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Registration),
          coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Signature),
-         Registration => Signature => Continue I)
+         std.map2 Keys Fields (k\p\r\ r = pr (pr k p) []) Rows,
+         Registration => Signature => register-layout I Fields Rows (Continue I))
        (coq.error "Several visible bases for native parent; name the intended structure:" Head)).
 
   pred export-keys i:list (list component), i:list component, i:option (list id), o:list id.
@@ -537,17 +544,76 @@ Elpi Accumulate lp:{{
     written-origins Ks Origins.
   default-origins _ [].
 
-  pred register-keys i:inductive, i:list pending-slot, i:list field-name-info.
-  register-keys I Slots Names :-
+  % Make origins available both to subsequent commands and to view
+  % generation in this command, before accumulated clauses become visible.
+  pred with-origins i:list gref, i:list (pair (pair id gref) (list id)), i:prop.
+  with-origins [] [] K :- K.
+  with-origins [P | Ps] [pr (pr Key Source) Local | Rows] K :-
+    if (P = Source)
+      (if (Local = [Key])
+         (Decl = some Key, coq.gref->path P Path,
+          if (recorded-origin Q (some Key) Prior, coq.gref->path Q Path)
+             (Id = Prior) (Id = pr P (pr tt Key)))
+         (Decl = none, Id = pr P (pr ff Key)))
+      (Decl = none,
+       std.assert! (projection-identity Source Id) "Missing source component identity"),
+    Row = recorded-origin P Decl Id,
+    coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Row),
+    recorded-origin P Decl Id => with-origins Ps Rows K.
+
+  % Freeze binder modes at declaration, independently of later Arguments.
+  % At End, snapshot only Rocq's newly generalized prefix.
+  pred refresh-key-header i:inductive.
+  refresh-key-header I :-
+    coq.env.indt I tt N _ _ _ _,
+    if (registered-header I N Existing) (Kinds = Existing) (
+      std.findall (registered-header I _ _) Headers,
+      std.fold Headers (pr 0 []) (row\best\out\ sigma n ks m prior\
+        row = registered-header _ n ks, best = pr m prior,
+        if (n > m) (out = pr n ks) (out = best)) (pr Old Suffix),
+      minks.header-kinds I Current, Added is N - Old,
+      std.take Added Current Prefix, std.append Prefix Suffix Kinds,
+      coq.elpi.accumulate execution-site "minks.flat.db"
+        (clause _ _ (registered-header I N Kinds))),
+    registered-layout I Fields, recheck-layout I Kinds Fields.
+
+  pred check-slots i:inductive, i:list implicit_kind, i:list key-identity,
+      i:list gref, i:list (pair (pair id gref) (list id)), i:int, i:prop.
+  check-slots _ _ _ [] [] _ K :- K.
+  check-slots I Kinds Fields [P | Ps] [pr (pr Name _) Local | Rows] Index K :-
+    std.nth Index Fields (pr Origin _), Next is Index + 1,
+    Continue = check-slots I Kinds Fields Ps Rows Next K,
+    if (P = Origin)
+      (First = first-slot P I Index,
+       coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ First),
+       first-slot P I Index => Continue)
+      (if (Local = []) true
+         (first-entry Origin Entry, minks.check-key Name Entry (pr I (pr Index (pr Kinds Fields))),
+          coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (reused-slot I Index Name Origin))),
+       Continue).
+
+  pred register-layout i:inductive, i:list gref, i:list (pair (pair id gref) (list id)), i:prop.
+  register-layout I Ps Rows Continue :-
+    with-origins Ps Rows (
+      std.map Ps projection-identity Fields,
+      distinct-origins Fields,
+      minks.header-kinds I Kinds, std.length Kinds N,
+      Layout = registered-layout I Fields, Header = registered-header I N Kinds,
+      coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Layout),
+      coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Header),
+      registered-layout I Fields => registered-header I N Kinds =>
+        check-slots I Kinds Fields Ps Rows 0 Continue).
+
+  pred register-keys i:inductive, i:list pending-slot, i:list field-name-info, i:prop.
+  register-keys I Slots Names Continue :-
     std.map Slots default-origins Groups, std.flatten Groups Defaults,
     minks.stored-projections I Ps,
     std.map2 Names Ps (n\p\row\ sigma k src declared\ key-row Defaults n p k src declared,
       row = pr (pr k src) declared) Rows,
-    std.unzip Rows Pairs Locals, std.unzip Pairs Keys Sources,
-    minks.register-keys I Keys Sources {std.flatten Locals},
     std.forall2 Ps Rows (p\r\ if (r = pr (pr K p) [K])
       (coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (visible-key K p)))
-      true).
+      true),
+    register-layout I Ps Rows Continue.
 
   % Index each written rename at its declaration, including intermediate
   % spellings when the same field is renamed twice in this structure.
@@ -578,10 +644,10 @@ Elpi Accumulate lp:{{
           add-distinct FlatParents [] ParentsRev,
           declare-packed Name {std.rev ParentsRev} Components {std.flatten Aliases} I Args,
           align-field-names I Components Final Ordered,
-          std.assert! (register-keys I Slots Ordered) "Missing component identity metadata",
-          register-aliases I Slots Ordered,
-          active-family I Args =>
-            finish Name Applications Branches Inherited Exports FlatParents Components Ordered I)).
+          register-keys I Slots Ordered (
+            register-aliases I Slots Ordered,
+            active-family I Args =>
+              finish Name Applications Branches Inherited Exports FlatParents Components Ordered I))).
 
   pred finish i:id, i:list struct-parent, i:list (list component), i:list component,
       i:list (pair id (option (list id))), i:list inductive, i:list component, i:list field-name-info, i:inductive.
@@ -622,15 +688,43 @@ Elpi Accumulate lp:{{
     current-layout I 0 Cs Params Layout,
     inspection-names Names => print-struct Declared Name Params Parents Layout Views Packers Exports.
 
+  % A spelling, an alias and a projection may all find the same key.
+  % Keep each kind of path, but emit only one descriptor per origin.
+  kind inspect-path type.
+  type key-match inspect-path.
+  type alias-match, projection-match gref -> inspect-path.
+  pred inspect-groups i:list (pair gref inspect-path),
+      o:list (pair gref (pair (list gref) (list gref))).
+  inspect-groups [] [].
+  inspect-groups [pr Origin Path | Rest] [pr Origin (pr Aliases Refs) | Groups] :-
+    std.partition Rest (hit\ hit = pr Origin _) Same Other,
+    Hits = [pr Origin Path | Same],
+    std.map-filter Hits (hit\p\ hit = pr _ (alias-match p)) Aliases,
+    std.map-filter Hits (hit\p\ hit = pr _ (projection-match p)) Refs,
+    inspect-groups Other Groups.
+
+  pred key-reports i:id, i:list located, o:bool,
+      o:list (pair gref (pair (list gref) (list gref))).
+  key-reports Name Found Qualify Groups :-
+    std.findall (field-alias Name _) Matches,
+    std.map Matches (m\hit\ sigma p origin\ m = field-alias _ p,
+      projection-origin (const p) origin, hit = pr origin (alias-match (const p))) Aliases,
+    std.map-filter Found (l\hit\ sigma p origin\ l = loc-gref (const p),
+      coq.env.projection? p _, projection-origin (const p) origin,
+      hit = pr origin (projection-match (const p))) Refs,
+    lookup-key Name _ Prefix Keys,
+    std.map Keys (p\hit\ hit = pr {projection-origin p} key-match) Resolved,
+    inspect-groups {std.flatten [Resolved, Aliases, Refs]} Groups,
+    if (Prefix = [], Groups = [_]) (Qualify = ff) (Qualify = tt).
+
   main [str Name] :- !,
     coq.locate-all Name Found,
     if (std.mem Found (loc-gref Ref), inspect Name Ref) (Declaration = tt) (Declaration = ff),
-    std.findall (field-alias Name _) Matches,
-    std.map Matches (m\r\ sigma p\ m = field-alias _ p, r = const p) Aliases,
-    std.map-filter Found (l\r\ l = loc-gref r) Refs,
-    lookup-key Name _ _ Keys,
-    if (minks.inspect-key Name Keys Aliases Refs) true
-      (std.assert! (Declaration = tt) ("No registered Minks declaration or key named " ^ Name)).
+    key-reports Name Found Qualify Groups,
+    if (Groups = []) (std.assert! (Declaration = tt) ("No registered Minks declaration or key named " ^ Name))
+      (std.map Groups (g\r\ sigma origin paths first\ g = pr origin paths,
+         first-entry origin first, r = pr first paths) Reports,
+       minks.print-key-reports Name Qualify Reports).
   main _ :- coq.error "Usage: Minks.Inspect Name.".
 }}.
 Elpi Accumulate Db minks.flat.db.

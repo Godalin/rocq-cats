@@ -109,6 +109,8 @@ let declare_struct ~atts ((name, universes), binders, parents, slots, tail) =
       udecl = universes; typ = (binders, Some inputs); body = None; red = None } in
     run_minks "struct" ~atts (declaration :: tokens) in
   Packed_record.with_header header assemble ();
+  let family = Globnames.destIndRef (Nametab.locate (Libnames.qualid_of_string name)) in
+  Lib.add_leaf (Mixin_parameters.replay_keys (family, false));
   if Lib.sections_are_opened () then Lib.add_leaf (rediscover_views name)
 
 let declare_mixin ~atts decl parents =

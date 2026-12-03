@@ -62,6 +62,18 @@ Elpi Db minks.flat.db lp:{{
   pred declared i:gref, o:declaration.
   pred recorded-view i:inductive, o:inductive, o:constant, o:view-registration.
   pred visible-key i:id, o:gref.
+  % Projection to canonical origin. The optional declaration name also
+  % allows local registrations of the same module key to find its first field.
+  % A field identity carries its canonical origin, whether it is named,
+  % and the original spelling (also available for native slots).
+  typeabbrev key-identity (pair gref (pair bool id)).
+  :index (1 2)
+  pred recorded-origin o:gref, o:option id, o:key-identity.
+  typeabbrev key-entry (pair inductive (pair int (pair (list implicit_kind) (list key-identity)))).
+  pred first-slot i:gref, o:inductive, o:int.
+  pred registered-layout i:inductive, o:list key-identity.
+  pred reused-slot i:inductive, o:int, o:id, o:gref.
+  pred registered-header i:inductive, o:int, o:list implicit_kind.
   typeabbrev module-info (pair declaration (list struct-conversion)).
   pred field-alias i:id, o:constant.
   pred flat-layout i:list string, o:inductive, o:list component,
@@ -123,6 +135,56 @@ Elpi File minks.spec lp:{{
 
   minks.local-info (indt I) (pr Data Views) :-
     declared (indt I) Data, recorded-views I Views.
+
+  minks.local-origin P Origin :- recorded-origin P _ Origin.
+
+  pred stored-identity i:gref, o:key-identity.
+  stored-identity P Id :- recorded-origin P _ Local, !, Id = Local.
+  stored-identity (const P) Id :- minks.scoped-origin (const P) Id.
+
+  % A functor argument can implement a formal origin with a reused field.
+  pred projection-identity i:gref, o:key-identity.
+  projection-identity P Id :-
+    stored-identity P Local, Local = pr Source _,
+    if (P = Source) (Id = Local) (projection-identity Source Id).
+
+  pred projection-origin i:gref, o:gref.
+  projection-origin P Origin :- projection-identity P (pr Origin _).
+
+  pred minks.same-key i:gref, i:gref.
+  minks.same-key P Q :- projection-origin P A, projection-origin Q B, A = B.
+
+  minks.local-entry Origin (pr I (pr Index (pr Kinds Fields))) :-
+    first-slot Origin I Index, registered-layout I Stored, actual-fields Stored Fields,
+    coq.env.indt I tt N _ _ _ _, registered-header I N Kinds.
+
+  pred first-entry i:gref, o:key-entry.
+  first-entry Origin Entry :- minks.local-entry Origin Local, !, Entry = Local.
+  first-entry Origin Entry :- minks.scoped-entry Origin Entry.
+
+  % Validate the substituted declaration against the actual arguments'
+  % first descriptors, rather than the descriptors of its formal modules.
+  pred actual-fields i:list key-identity, o:list key-identity.
+  actual-fields Stored Fields :-
+    std.map Stored (s\id\ sigma origin\ s = pr origin _, projection-identity origin id) Fields.
+
+  pred recheck-layout i:inductive, i:list implicit_kind, i:list key-identity.
+  recheck-layout I Kinds Stored :-
+    actual-fields Stored Fields, distinct-origins Fields,
+    std.findall (reused-slot I _ _ _) Reuses,
+    std.forall Reuses (r\ sigma index name origin first\
+      r = reused-slot _ index name _, std.nth index Fields (pr origin _),
+      first-entry origin first, minks.check-key name first (pr I (pr index (pr Kinds Fields)))).
+
+  pred distinct-origins i:list key-identity.
+  distinct-origins Fields :-
+    std.fold Fields [] (field\seen\out\ sigma origin\ field = pr origin _,
+      std.assert! (not (std.mem seen origin)) "A structure cannot store the same component identity twice.",
+      out = [origin | seen]) _.
+
+  minks.recheck-layout (indt I) tt :-
+    registered-layout I Fields, coq.env.indt I tt N _ _ _ _,
+    registered-header I N Kinds, recheck-layout I Kinds Fields.
 
   minks.owned-key (pr MP Key) P :-
     visible-key Key P, coq.gref->path P {coq.modpath->path MP}.
