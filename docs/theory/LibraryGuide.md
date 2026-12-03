@@ -342,6 +342,13 @@ and dependent type theory.
   mutual map tests feed the existing inverse-preserving comparison. Equal
   rank alone does not imply image containment, as the two coordinate images show.
 
+  [The three rank-one image directions](../../theories/Instance/Bool/CocyclePairImageDirections.v)
+  read the first nonzero column of the original code. Under both rank-one
+  premises, actual image containment is equivalent to equality of these
+  directions: first coordinate, second coordinate or diagonal. The original
+  inclusion sends the single Boolean generator to this native direction;
+  equal directions retain the previously computed image comparison inverse.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
