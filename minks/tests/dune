@@ -7,3 +7,10 @@
  (name runtest)
  (package rocq-minks)
  (deps (alias all)))
+
+(test
+ (name declaration_anchors_test)
+ (modules declaration_anchors_test)
+ (package rocq-minks)
+ (action
+  (run %{test} %{dep:DeclarationAnchors.v} %{dep:DeclarationAnchors.glob})))

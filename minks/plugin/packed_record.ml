@@ -19,19 +19,30 @@ let telescope = ContextualConversion.{
   embed = (fun ~depth:_ _ _ _ _ -> invalid_arg "input-only field telescope");
 }
 
-(* The native declaration entry point leaves source locations to its caller. *)
+(* Native packed fields are produced from a telescope, not parsed
+   identifiers. Use the written record name as their declaration anchor,
+   or the enclosing command for a record without a written name. This is
+   metadata only: native elaboration still receives the original AST. *)
+let dump_record kind {Record.Ast.name; idbuild; cfs} =
+  let anchor = match name.CAst.loc with
+    | Some _ -> name.CAst.loc
+    | None -> Loc.get_current_command_loc () in
+  let for_glob node = match node.CAst.loc with
+    | Some _ -> node
+    | None -> CAst.make ?loc:anchor node.CAst.v in
+  Dumpglob.dump_definition (for_glob name) false kind;
+  Dumpglob.dump_definition (for_glob idbuild) false "constr";
+  List.iter (fun (field, _, _) -> match field with
+    | Vernacexpr.AssumExpr (n, _, _) | Vernacexpr.DefExpr (n, _, _, _) ->
+      Dumpglob.dump_constraint (for_glob n) false "proj") cfs
+
 let declare_native ~atts kind decl =
   let tag = match kind with Vernacexpr.Class _ -> "class" | _ -> "rec" in
   let open Vernacexpr in
   let open Vernacentries.Preprocessed_Mind_decl in
   match Vernacentries.preprocess_inductive_decl ~atts kind [decl] with
   | Record { flags; udecl; kind; primitive_proj; records } ->
-    if Dumpglob.dump () then List.iter (fun {Record.Ast.name; idbuild; cfs} ->
-      Dumpglob.dump_definition name false tag;
-      Dumpglob.dump_definition idbuild false "constr";
-      List.iter (fun (field, _, _) -> match field with
-        | AssumExpr (n, _, _) | DefExpr (n, _, _, _) ->
-          Dumpglob.dump_constraint n false "proj") cfs) records;
+    if Dumpglob.dump () then List.iter (dump_record tag) records;
     (match Record.definition_structure ~flags udecl kind ~primitive_proj records with
      | [GlobRef.IndRef i] -> i
      | _ -> CErrors.anomaly Pp.(str "Expected one record declaration."))
