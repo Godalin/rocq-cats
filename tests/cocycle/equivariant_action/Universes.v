@@ -29,4 +29,3 @@ Example LargeEqualities_native_reverse (x : N)
   : (LargeEqualitiesComparison.2 tt).1 x = @fmap _ _ (CocycleRecoveredF H.1) tt tt x.
 Proof. reflexivity. Qed.
 End LargeEqualities.
-
