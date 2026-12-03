@@ -3314,3 +3314,17 @@ Boolean endomorphisms gives the necessary-premise counterexample: flip fixes
 the handler image but reset prevents target-wide fixedness. Type-valued checks
 retain distinct preimages and original inverse tokens. No new shared structure
 or global equivalence is introduced.
+
+### Sending conjugation through operational handlers
+
+[Handler compatibility](../../theories/Cat/Profunctor/Promonad/ConjugationHandler.v)
+transports a pure boundary through the existing pure comparison, using the
+general naturality-boundary theorem. Its inverse is exactly the original
+computation functor's image of the supplied inverse. Sequencing preservation
+intertwines postcomposition and conjugation, yielding a comparison of actual
+computation liftings. A faithful outer handler detects fixedness; no fullness,
+handler inverse or coends are needed. The faithful but nonfull xor embedding
+maps its nonidentity boundary to flip and preserves fixedness of its image.
+Erasure maps flip to identity and hides original non-fixedness, showing why
+faithfulness is essential for reflection. Type-valued fixtures retain original
+boundary/inverse image computations. No shared structure is introduced.
