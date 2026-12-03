@@ -421,3 +421,32 @@ behavior is expressed by the specified inverse equations.
 [Invertible display lifts](../../theories/DTT/Context/LiftIsomorphism.v) ·
 [Strict clients](../../tests/dtt/ContextLiftIsomorphism.v) ·
 [Selected-inverse consumers](../../tests/dtt/ContextLiftIsomorphismModel.v)
+
+## Converting the three presentations of a fixed sum
+
+First transport a candidate across any supplied isomorphism of first extensions
+over the same base. The accepted invertible display lift transports its second
+extension; the original result extension stays fixed. This construction does
+not require a type-code equality for that first-presentation isomorphism.
+
+For designated type conversion, the first and result comparisons point from
+new types to old ones. The second comparison goes from the old second type
+reindexed along that first conversion to the new second type. Composing the
+three supplied context isomorphisms gives the converted candidate, its base
+projection equation, forward/inverse comparison squares and universal-pair
+compatibility. Pairing retains both the fiber conversion witness and the original
+substitution-composition boundary; no witness or code identity is assumed.
+
+The actual Code/El consumers include code aliases with different native flags
+and Boolean-valued Type equality tokens, decoded by reindexing the original
+family along a respectful forgetful map. They reuse the original decoded
+comparison and its laws. A further first-presentation consumer uses an explicit
+unit code and a supplied context inverse, rather than a code-equality premise.
+These are supplied-code constructions, not a global/stable Sigma selection.
+Native checks cover the stated flags/tokens, base/first coordinates and selected
+inverse data; the previously documented deep-forward-coordinate boundary remains
+unchanged, with general diagrams compared by the specified equality.
+
+[First-presentation and type conversion](../../theories/DTT/SigmaConversion.v) ·
+[Strict clients](../../tests/dtt/SigmaConversion.v) ·
+[Alias-code and specified-inverse consumers](../../tests/dtt/SigmaConversionModel.v)
