@@ -206,10 +206,10 @@ let binder_name reference reserved key =
       Id.of_string (String.uncapitalize_ascii (Id.to_string name)) in
   Namegen.next_ident_away base reserved
 
-let add_dependency env sigma reserved dependencies reference instance arguments key =
+let add_dependency env sigma reserved dependencies reference instance arguments written_key key =
   let same d =
     (match d.selection with Witness r -> Environ.QGlobRef.equal env r reference | Ordinary -> false) &&
-    (match d.key, key with Some x, Some y -> same_selected_key x y | _ -> true) in
+    (match d.key, key with Some x, Some y -> same_selected_key x y | None, None -> true | _ -> false) in
   match List.filter same dependencies with
   | [d] ->
     if List.length d.arguments <> List.length arguments then
@@ -217,13 +217,12 @@ let add_dependency env sigma reserved dependencies reference instance arguments 
     let instance = merge_instance env sigma reference d.instance instance in
     let name = d.parameter.name in
     let parameter = dependency_parameter reference name instance d.arguments in
-    let key = match d.key with Some _ -> d.key | None -> key in
     let updated = List.map (fun item ->
-      if same item then { d with key; instance; parameter; shared = true } else item
+      if same item then { d with instance; parameter; shared = true } else item
     ) dependencies in
     updated, name
   | [] ->
-    let name = binder_name reference reserved key in
+    let name = binder_name reference reserved written_key in
     let parameter = dependency_parameter reference name instance arguments in
     { key; selection = Witness reference; arguments; instance; parameter; shared = false } :: dependencies, name
   | _ -> error "More than one selected component matches an inherited mixin."
@@ -337,7 +336,7 @@ let expand_combination env sigma reference syntax_instance instance (constructor
         else
           let component, levels, arguments = dependency_type instance ty ctx inputs in
           let levels = Option.bind instance (fun i -> instance_syntax i levels) in
-          add_dependency env sigma reserved dependencies component levels arguments (Some key) in
+          add_dependency env sigma reserved dependencies component levels arguments (Some key) (Some key) in
       expand dependencies (Id.Set.add name reserved)
         (Context.Rel.Declaration.LocalAssum (ann, ty) :: ctx) (variable name :: inputs) keys rest
     | [], (Ind _ | App _) -> dependencies, reserved, List.rev inputs
@@ -436,10 +435,43 @@ let rec reserve_actual_names () names expr =
   Constrexpr_ops.fold_constr_expr_with_binders (fun _ () -> ())
     reserve_actual_names () names expr
 
+(* Read the identity and class head of every selected component before
+   matching bare requirements. A projection's result retains the head even
+   when its indices depend on earlier fields. *)
+let candidate_keys env shapes =
+  let add table key =
+    let ty, _ = Typeops.type_of_global_in_context env key.projection in
+    let rec result_type ty = match Constr.kind ty with
+      | Prod (_, _, body) -> result_type body
+      | LetIn (_, value, _, body) -> result_type (Vars.subst1 value body)
+      | _ -> ty in
+    let result = result_type ty in
+    let head, _ = Constr.decompose_app_list result in
+    match Constr.kind head with
+    | Ind (ind, _) ->
+      let reference = GlobRef.IndRef ind in
+      let previous = Option.default [] (GlobRef.Map_env.find_opt reference table) in
+      if List.exists (same_selected_key key) previous then table
+      else GlobRef.Map_env.add reference (key :: previous) table
+    | _ -> table in
+  List.fold_left (fun table (roles, shape) ->
+    let table = List.fold_left (fun table -> function
+      | Mixin (Some key) -> add table key | _ -> table) table roles in
+    match shape with
+    | None -> table
+    | Some (_, fields) -> List.fold_left (fun table -> function
+      | name, (false, projection) -> add table { spelling = Id.of_string name; projection }
+      | _ -> table) table fields
+  ) GlobRef.Map_env.empty shapes
+
+exception Choose_key of GlobRef.t * selected_key list
+
 let inheritance universes header own field_names parents =
   let env = Global.env () in
   let sigma, _, _ = Constrintern.interp_cumul_univ_decl_opt env universes in
-  let inherit_parent (dependencies, reserved, views, uses) (reference, syntax_instance, args) (roles, combination) =
+  let shapes = if parents = [] then [] else parent_combinations (List.map (fun (r, _, _) -> r) parents) in
+  let keys = candidate_keys env shapes in
+  let inherit_parent choices (dependencies, reserved, views, uses) (reference, syntax_instance, args) (roles, combination) =
     let positional, named, implicits = read_arguments reference args in
     let ty, context = Typeops.type_of_global_in_context env reference in
     let scope = header @ List.rev_map (fun d -> d.parameter.binder) dependencies @
@@ -455,8 +487,13 @@ let inheritance universes header own field_names parents =
       Array.of_list qs, Array.of_list us) syntax_instance
     in
     let add dependencies reserved reference instance arguments key =
+      let selected = match key, GlobRef.Map_env.find_opt reference keys with
+        | None, Some candidates ->
+          (match GlobRef.Map_env.find_opt reference choices with
+           | Some key -> key | None -> raise (Choose_key (reference, candidates)))
+        | _ -> key in
       let dependencies, name =
-        add_dependency env sigma reserved dependencies reference instance arguments key in
+        add_dependency env sigma reserved dependencies reference instance arguments key selected in
       dependencies, Id.Set.add name reserved, name
     in
     let rec add_parameters dependencies reserved ctx inputs roles rest values =
@@ -489,14 +526,43 @@ let inheritance universes header own field_names parents =
     in
     add_parameters dependencies reserved [] [] roles ty values
   in
-  let dependencies, reserved, views, uses =
-    match parents with
-    | [] -> [], own, [], []
-    | _ ->
-      let shapes = parent_combinations (List.map (fun (r, _, _) -> r) parents) in
-      List.fold_left2 inherit_parent ([], own, [], []) parents shapes in
-  let checks = check_parent_uses reserved field_names dependencies (List.rev uses) in
-  List.rev dependencies, List.rev views @ checks
+  let elaborate choices =
+    let dependencies, reserved, views, uses =
+      List.fold_left2 (inherit_parent choices) ([], own, [], []) parents shapes in
+    let checks = check_parent_uses reserved field_names dependencies (List.rev uses) in
+    let inherited = List.rev dependencies and views = List.rev views @ checks in
+    if not (GlobRef.Map_env.is_empty choices) then begin
+      let binders = header @ List.map (fun d -> d.parameter.binder) inherited @ views in
+      ignore (Constrintern.interp_named_context_evars env sigma binders)
+    end;
+    inherited, views in
+  (* Keep inclusion-maximal sets of shared requirements, not the first
+     typable choice. A fresh witness is a fallback, never an additional
+     ambiguity when the same requirements can all be shared. *)
+  let ambiguous () =
+    error "Ambiguous inherited mixin: multiple compatible component selections." in
+  let strictly_included a b =
+    GlobRef.Set_env.subset a b && not (GlobRef.Set_env.equal a b) in
+  let solutions = ref [] and failure = ref None in
+  let rec search choices fresh =
+    if not (List.exists (fun (omitted, _) -> strictly_included omitted fresh) !solutions) then
+      match elaborate choices with
+      | result ->
+        if GlobRef.Set_env.is_empty fresh &&
+           List.exists (fun (old, _) -> GlobRef.Set_env.is_empty old) !solutions then ambiguous ();
+        solutions := (fresh, result) :: List.filter (fun (old, _) ->
+          not (strictly_included fresh old)) !solutions
+      | exception Choose_key (reference, candidates) ->
+        List.iter (fun key ->
+          search (GlobRef.Map_env.add reference (Some key) choices) fresh) candidates;
+        search (GlobRef.Map_env.add reference None choices) (GlobRef.Set_env.add reference fresh)
+      | exception exn when CErrors.noncritical exn ->
+        failure := Some (Exninfo.capture exn) in
+  search GlobRef.Map_env.empty GlobRef.Set_env.empty;
+  match !solutions with
+  | [_, result] -> result
+  | [] -> Exninfo.iraise (Option.get !failure)
+  | _ -> ambiguous ()
 
 (* Rocq assigns names to anonymous class binders and can generalize several
    ordinary parameters from a single binder. Read that telescope for metadata

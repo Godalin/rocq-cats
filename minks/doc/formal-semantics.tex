@@ -408,10 +408,15 @@ for the next one. Later binder ordering preserves these selections.
 \rdefn{Witness-Share}. A witness descriptor carries a head $M$, an
 optional key $k$, ordered references $\bar r$ and universe instance
 $\iota$. An ordinary descriptor from an export carries a key and type.
-For an incoming descriptor $d$, form $C(d)$ from the entries of $T$:
+Collect the distinct selected keys for each witness head from all parent
+signatures. For each bare head choose one of those keys, or leave it
+unkeyed. This choice applies to every bare occurrence of that head;
+it does not change the scope of written arguments. For each assignment,
+visit the parents as above. For an incoming descriptor $d$ with its
+assigned key, form $C(d)$ from the entries of $T$:
 \[
 \begin{aligned}
-  k\sim k' &\iff k=k'\ \lor\ k=\bot\ \lor\ k'=\bot,\\
+  k\sim k' &\iff k=k',\\
  C(M,k,\bar r,\iota)
    &=\{t\in T_{\rm witness}\mid M_t=M,\ k_t\sim k\},\\
  C(k:\tau)&=\{t\in T_{\rm ordinary}\mid k_t=k\}.
@@ -435,11 +440,14 @@ With $h$ a fresh identity, the update is
  \text{otherwise} & \text{reject} &
 \end{array}
 \]
-Merge retains the position and identity of $t$, adopts any supplied
-key and levels, and increments its occurrence count. Thus an unkeyed
-occurrence seeing two keyed choices is ambiguous even if filtering by
-arguments would leave only one. All later references use the returned
-identity.
+Merge retains the position and identity of the first entry and increments
+its occurrence count. Check the complete inherited telescope, including
+the reconstructed parent views and all expected witness types. Discard
+assignments that do not typecheck. Of the remaining assignments, discard
+any whose set of shared bare heads is strictly contained in that of
+another. Require exactly one remaining assignment. In particular, two
+distinct compatible keys are ambiguous unless other dependencies rule
+one out; an incompatible key need not consume the bare witness.
 
 \paragraph{Emit binders in scope.}
 \rdefn{Binder-Order}. Emit the child's header $\Delta$ in declaration

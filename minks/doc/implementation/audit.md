@@ -9,15 +9,12 @@ The audit began with [the formal specification](../formal-semantics.pdf) at
 An ordinary parent supplies an unkeyed `HasFlag`. A virtual parent supplies
 `leftFlag` and `rightFlag` of that class. All three have empty argument lists.
 
-| Visit order | Witness-Share result |
-| --- | --- |
-| unkeyed, left, right | Left shares the first entry; right starts another. The flags compute to (true, false). |
-| left, right, unkeyed | The last occurrence has two candidates. The declaration fails before binder ordering. |
-
-Determinacy assumes a fixed parent order. Collecting named keys before
-resolving unkeyed occurrences would reject both orders under the current
-ambiguity check. Such a change would affect accepted declarations and
-dependencies whose argument identities are still being resolved.
+Both parent orders are ambiguous: the bare requirement could select either
+flag. A dependent requirement can distinguish them: if the bare flag must
+also support a diagonal pair and the export has that pair only for its
+right flag, the unique fully shared assignment selects the right flag.
+A keyed point at an incompatible index does not supply a bare point.
+Parent order still determines the scope of explicit references.
 [Sharing.v](../../tests/Sharing.v)
 
 ## Relative interfaces
