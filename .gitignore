@@ -4,3 +4,4 @@ _opam
 *.install
 experiments
 *.synctex.gz
+minks-seminar
