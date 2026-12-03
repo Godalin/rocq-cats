@@ -8,3 +8,4 @@ Coend.v
 Unit.v
 Monoid.v
 OfMonoid.v
+Morphism.v

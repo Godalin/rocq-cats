@@ -2978,3 +2978,21 @@ rebuilds the generated-coend Boolean effect model, retaining noncommuting
 execution and the original context action. All choices remain explicit;
 there is no new coend model, default structure or global instance. Connections
 and justified free constructions remain subsequent work.
+
+### Operational morphisms and monoid diagrams
+
+[The morphism comparison](../../theories/Cat/Profunctor/Promonad/Morphism.v)
+keeps a supplied natural map. Pure preservation is equivalent to its unit
+square by evaluation on represented arrows. With just the two given
+self-composition families, sequencing preservation is equivalent to the
+multiplication square on complete coends: input-map beta and mediator beta
+give one direction, and generator extensionality gives the other.
+
+For a supplied strength-preserving arrow, the existing tensor/input-map
+comparison identifies these same two conditions with `is_monoid_hom` between
+the assembled conditional strong monoids. The original natural map and its
+strength witness remain unchanged. No new structure, coend choice, category
+equivalence or equality of law records is introduced. A nonidentity effect
+erasure endomorphism of the actual noncommuting Boolean effect model supplies
+both preservation conditions and both diagrams, including actual coend-map
+computation. Connections and free constructions remain subsequent work.
