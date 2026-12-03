@@ -235,7 +235,16 @@ Its transparent classifier factor retains both triangle laws. Identity
 squares give specified inverses for epimorphic monomorphisms; two epi-mono
 factorizations compare by an isomorphism storing the reverse descent.
 Actual chosen-image and supplied-pullback consumers use these constructions
-without selecting any new image or pullback. Full doctrine packaging, a packaged
+without selecting any new image or pullback.
+The optional [predicate descent](../../theories/Topos/PredicateDescent.v)
+recovers a kernel-pair-invariant predicate by substituting its existential
+image. The transparent comparison retains the BC and adjunction factors;
+this beta law needs no epimorphism. For an epimorphism the descended predicate
+is unique, substitution followed by existential quantification recovers the
+original target predicate, and descent preserves invariant conjunctions.
+The kernel square may be supplied independently of the ambient pullback
+selection. This is predicate descent, not effectiveness for arbitrary arrows.
+Full doctrine packaging, a packaged
 regularity theory and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
 of two images in a double power object. They construct binary injections,
