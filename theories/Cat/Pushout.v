@@ -11,16 +11,16 @@ From Cats Require Import
 
 (** 候选推出就是反范畴中的原拉回性质；两条腿在 [C] 中具有共同源。 *)
 
-Definition is_pushout {C : Cat} {X Y Z : @Ob C}
-    (f : Hom Z X) (g : Hom Z Y) (P : @Ob C)
+Definition is_pushout {C : Cat} {X Y Z : C}
+    (f : Hom Z X) (g : Hom Z Y) (P : C)
     (i : Hom X P) (j : Hom Y P)
-  := @is_pullback (C^op) X Y Z f g P i j.
+  := is_pullback (C := C^op) f g P i j.
 
 (** Store only the selected pullbacks of the opposite category. *)
 
 (** 只存储反范畴的选定拉回。 *)
 
-Class HasPushout (C : Cat)
+Minks.Mixin HasPushout (C : Cat)
   :=
   { hasOpPullback :: HasPullback (C^op)
   }.
@@ -90,7 +90,7 @@ Notation "'po⟨' i ',' j ',' H '⟩'" := (po i j H) : hom_scope.
 
     假定 [C] 具有选定推出，并固定跨度 [f]、[g]，由反范畴上的拉回定律导出交换性、中介方程和唯一性。 *)
 
-Section Pushout.
+Section PushoutLaws.
 Context {C : Cat} `{HP : !HasPushout C}.
 Context {X Y Z : C} {f : Hom Z X} {g : Hom Z Y}.
 
@@ -100,7 +100,7 @@ Context {X Y Z : C} {f : Hom Z X} {g : Hom Z Y}.
 
 Theorem pushout_comm
   : ιpo1[f,g] ∘ f ≈ ιpo2[f,g] ∘ g.
-Proof. exact (@pullback_comm (C^op) (@hasOpPullback C HP) X Y Z f g). Qed.
+Proof. exact (pullback_comm (C := C^op) (f := f) (g := g)). Qed.
 
 (** The mediator is unique with its two specified injection composites. *)
 
@@ -110,34 +110,36 @@ Theorem pushout_mediator_unique {P : C} {i : Hom X P} {j : Hom Y P}
     (H : i ∘ f ≈ j ∘ g)
   : is_unique (λ h, h ∘ ιpo1[f,g] ≈ i ∧ h ∘ ιpo2[f,g] ≈ j) po⟨i,j,H⟩.
 Proof.
-  exact (@pullback_mediator_unique (C^op) (@hasOpPullback C HP)
-    X Y Z f g P i j H).
+  exact (pullback_mediator_unique (C := C^op) H).
 Qed.
 
 (** The first injection followed by the mediator gives the first map. *)
 
 (** 第一注入后接中介得到第一条映射。 *)
 
-Theorem po_β1 {P : C} (i : Hom X P) (j : Hom Y P) (H : i ∘ f ≈ j ∘ g)
+Theorem po_β1 {P : C} (i : Hom X P) (j : Hom Y P)
+    (H : i ∘ f ≈ j ∘ g)
   : po⟨i,j,H⟩ ∘ ιpo1[f,g] ≈ i.
-Proof. exact (@pb_β1 (C^op) (@hasOpPullback C HP) X Y Z f g P i j H). Qed.
+Proof. exact (pb_β1 (C := C^op) H). Qed.
 
 (** The second injection followed by the mediator gives the second map. *)
 
 (** 第二注入后接中介得到第二条映射。 *)
 
-Theorem po_β2 {P : C} (i : Hom X P) (j : Hom Y P) (H : i ∘ f ≈ j ∘ g)
+Theorem po_β2 {P : C} (i : Hom X P) (j : Hom Y P)
+    (H : i ∘ f ≈ j ∘ g)
   : po⟨i,j,H⟩ ∘ ιpo2[f,g] ≈ j.
-Proof. exact (@pb_β2 (C^op) (@hasOpPullback C HP) X Y Z f g P i j H). Qed.
+Proof. exact (pb_β2 (C := C^op) H). Qed.
 
 (** The two injection equations characterize the chosen mediator. *)
 
 (** 两个注入方程刻画选定中介。 *)
 
-Theorem po_η {P : C} (i : Hom X P) (j : Hom Y P) (H : i ∘ f ≈ j ∘ g)
+Theorem po_η {P : C} (i : Hom X P) (j : Hom Y P)
+    (H : i ∘ f ≈ j ∘ g)
     (h : Hom (X ⊔[f,g] Y) P)
   : h ∘ ιpo1[f,g] ≈ i ∧ h ∘ ιpo2[f,g] ≈ j → h ≈ po⟨i,j,H⟩.
-Proof. exact (@pb_η (C^op) (@hasOpPullback C HP) X Y Z f g P i j H h). Qed.
+Proof. exact (pb_η (C := C^op) H h). Qed.
 
 (** Equal input maps produce equal mediators without comparing their
     commutativity witnesses. *)
@@ -149,8 +151,7 @@ Theorem po_proper {P : C} {i i' : Hom X P} {j j' : Hom Y P}
     (Hi : i ≈ i') (Hj : j ≈ j')
   : po⟨i,j,H⟩ ≈ po⟨i',j',H'⟩.
 Proof.
-  exact (@pb_proper (C^op) (@hasOpPullback C HP)
-    X Y Z f g P i j H i' j' H' Hi Hj).
+  exact (pb_proper (C := C^op) H H' Hi Hj).
 Qed.
 
 (** The mediator is independent of the chosen commutativity witness. *)
@@ -161,35 +162,34 @@ Theorem po_witness_independent {P : C} (i : Hom X P) (j : Hom Y P)
     (H H' : i ∘ f ≈ j ∘ g)
   : po⟨i,j,H⟩ ≈ po⟨i,j,H'⟩.
 Proof.
-  exact (@pb_witness_independent (C^op) (@hasOpPullback C HP)
-    X Y Z f g P i j H H').
+  exact (pb_witness_independent (C := C^op) H H').
 Qed.
 
-End Pushout.
+End PushoutLaws.
 
 (** Maps out of any candidate pushout are detected by both injections. *)
 
 (** 从任意候选推出出发的映射由两个注入检测。 *)
 
-Theorem pushout_hom_ext {C : Cat} {X Y Z P Q : @Ob C}
+Theorem pushout_hom_ext {C : Cat} {X Y Z P Q : C}
     {f : Hom Z X} {g : Hom Z Y} {i : Hom X P} {j : Hom Y P}
     (HP : is_pushout f g P i j) (u v : Hom P Q)
     (H1 : u ∘ i ≈ v ∘ i) (H2 : u ∘ j ≈ v ∘ j)
   : u ≈ v.
-Proof. exact (@pullback_hom_ext (C^op) X Y Z P Q f g i j HP u v H1 H2). Qed.
+Proof. exact (pullback_hom_ext (C := C^op) HP u v H1 H2). Qed.
 
 (** Pushout uniqueness uses the inverse arrows of opposite pullback
     uniqueness, with the inverse laws read in [C]. *)
 
 (** 推出唯一性使用反范畴拉回唯一性的逆向箭头，并将互逆定律读回 [C]。 *)
 
-Definition pushout_unique {C : Cat} {X Y Z P Q : @Ob C}
+Definition pushout_unique {C : Cat} {X Y Z P Q : C}
     {f : Hom Z X} {g : Hom Z Y}
     {i : Hom X P} {j : Hom Y P} {i' : Hom X Q} {j' : Hom Y Q}
     (HP : is_pushout f g P i j) (HQ : is_pushout f g Q i' j')
   : P ≅[C] Q.
 Proof.
-  pose (e := @pullback_unique (C^op) X Y Z f g Q i' j' P i j HQ HP).
+  pose (e := pullback_unique (C := C^op) HQ HP).
   exists e.1, e.2.1. split;
     [exact (snd e.2.2) | exact (fst e.2.2)].
 Defined.
@@ -198,17 +198,17 @@ Defined.
 
 (** 恒等方形就是反范畴中的恒等拉回方形。 *)
 
-Definition pushout_id {C : Cat} {Y Z : @Ob C} (g : Hom Z Y)
+Definition pushout_id {C : Cat} {Y Z : C} (g : Hom Z Y)
   : is_pushout id g Y g id
-  := @pullback_id (C^op) Y Z g.
+  := pullback_id (C := C^op) (g := g).
 
 (** Pasting pushout squares is the original pullback pasting theorem. *)
 
 (** 推出方形的粘合就是原来的拉回粘合定理。 *)
 
-Definition pushout_comp {C : Cat} {X Y Z W P Q : @Ob C}
+Definition pushout_comp {C : Cat} {X Y Z W P Q : C}
     {f : Hom Z X} {g : Hom Z Y} {h : Hom X W}
     {i : Hom X P} {j : Hom Y P} {k : Hom W Q} {l : Hom P Q}
     (HP : is_pushout f g P i j) (HQ : is_pushout h i Q k l)
   : is_pushout (h ∘ f) g Q k (l ∘ j)
-  := @pullback_comp (C^op) X Y Z W f g h P Q i j k l HP HQ.
+  := pullback_comp (C := C^op) HP HQ.

@@ -38,31 +38,38 @@ Notation "X '×' Y" := (Prod X Y)
   (at level 41, right associativity)
   : ob_scope.
 
+(** Fix chosen binary products in [C]. Pair arrows from [Z] into [X] and [Y]
+    using their universal property. *)
+
+(** 固定 [C] 中的选定二元积，利用泛性质配对从 [Z] 到 [X] 和 [Y] 的两条态射。 *)
+
+Section ChosenProduct.
+Context {C : Cat} `{HP : !HasProduct C} {X Y Z : C}.
+
 (** The Type-valued universal property supplies the chosen mediator. *)
 
 (** Type 值泛性质给出选定中介。 *)
 
-Definition pair {C : Cat} `{HP : !HasProduct C} {X Y Z : C}
-    (f : Hom Z X) (g : Hom Z Y)
+Definition pair (f : Hom Z X) (g : Hom Z Y)
   : Hom Z (X × Y)
   := (product_universal Z f g).1.
-
-Arguments pair {_ _ _ _ _} _ _.
-
-Notation "'⟨' f ',' g '⟩'" := (pair f g)
-  (at level 0, format "⟨ f , g ⟩")
-  : hom_scope.
 
 (** Pairing is the unique arrow with the given two projections. *)
 
 (** 配对是具有给定两个投影的唯一箭头。 *)
 
-Theorem product_pair_unique {C : Cat} `{HP : !HasProduct C} {X Y Z : C}
-    {f : Hom Z X} {g : Hom Z Y}
-  : is_unique (λ h, π1 ∘ h ≈ f ∧ π2 ∘ h ≈ g) ⟨f,g⟩.
+Theorem product_pair_unique (f : Hom Z X) (g : Hom Z Y)
+  : is_unique (λ h, π1 ∘ h ≈ f ∧ π2 ∘ h ≈ g) (pair f g).
 Proof. exact (product_universal Z f g).2. Qed.
 
+End ChosenProduct.
+
+Arguments pair {_ _ _ _ _} _ _.
 Arguments product_pair_unique {_ _ _ _} _ _ _.
+
+Notation "'⟨' f ',' g '⟩'" := (pair f g)
+  (at level 0, format "⟨ f , g ⟩")
+  : hom_scope.
 
 (** The operation respects the specified equivalences of its arguments. *)
 

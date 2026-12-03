@@ -10,11 +10,12 @@ From Cats Require Import
 
 (** 候选余积就是反范畴中的积。 *)
 
-Definition is_coproduct {C : Cat} (X Y S : @Ob C)
+Definition is_coproduct {C : Cat} (X Y S : C)
     (i : Hom X S) (j : Hom Y S)
-  := @is_product (C^op) X Y S i j.
+  := is_product (C := C^op) X Y S i j.
 
-Notation "S '⦂' '≅' X '⊔' Y 'with' i ',' j" := (is_coproduct X Y S i j)
+Notation "S '⦂' '≅' X '⊔' Y 'with' i ',' j"
+  := (is_coproduct X Y S i j)
   (at level 50)
   : cat_scope.
 
@@ -22,7 +23,7 @@ Notation "S '⦂' '≅' X '⊔' Y 'with' i ',' j" := (is_coproduct X Y S i j)
 
 (** 只存储反范畴的选定积。 *)
 
-Class HasCoproduct (C : Cat)
+Minks.Mixin HasCoproduct (C : Cat)
   :=
   { hasOpProduct :: HasProduct (C^op)
   }.
@@ -85,16 +86,17 @@ Notation "'⦗' f ',' g '⦘'" := (copair f g)
 
     假定 [C] 具有选定二元余积，将反范畴上的积定律用于余配对，导出计算、唯一性和复合方程。 *)
 
-Section Coproduct.
+Section CoproductLaws.
 Context {C : Cat} `{HC : !HasCoproduct C}.
 
 (** Copairing is the unique map with the specified injection composites. *)
 
 (** 余配对是具有指定注入复合的唯一映射。 *)
 
-Theorem coproduct_copair_unique {X Y Z} (f : Hom X Z) (g : Hom Y Z)
+Theorem coproduct_copair_unique {X Y Z}
+    (f : Hom X Z) (g : Hom Y Z)
   : is_unique (λ h, h ∘ ι1 ≈ f ∧ h ∘ ι2 ≈ g) ⦗f,g⦘.
-Proof. exact (@product_pair_unique (C^op) (@hasOpProduct C HC) X Y Z f g). Qed.
+Proof. exact (product_pair_unique (C := C^op) Z f g). Qed.
 
 (** Copairing respects both designated hom equalities. *)
 
@@ -111,7 +113,7 @@ Proof. exact (@product_pair_proper (C^op) (@hasOpProduct C HC) X Y Z). Qed.
 
 Theorem coproduct_β1 {X Y Z} (f : Hom X Z) (g : Hom Y Z)
   : ⦗f,g⦘ ∘ ι1 ≈ f.
-Proof. exact (@product_β1 (C^op) (@hasOpProduct C HC) X Y Z f g). Qed.
+Proof. exact (product_β1 (C := C^op) f g). Qed.
 
 (** Copairing after the second injection recovers its second component. *)
 
@@ -119,7 +121,7 @@ Proof. exact (@product_β1 (C^op) (@hasOpProduct C HC) X Y Z f g). Qed.
 
 Theorem coproduct_β2 {X Y Z} (f : Hom X Z) (g : Hom Y Z)
   : ⦗f,g⦘ ∘ ι2 ≈ g.
-Proof. exact (@product_β2 (C^op) (@hasOpProduct C HC) X Y Z f g). Qed.
+Proof. exact (product_β2 (C := C^op) f g). Qed.
 
 (** Postcomposition distributes over copairing. *)
 
@@ -128,7 +130,7 @@ Proof. exact (@product_β2 (C^op) (@hasOpProduct C HC) X Y Z f g). Qed.
 Theorem coproduct_comp_l {X Y Z W}
     (f : Hom X Z) (g : Hom Y Z) (h : Hom Z W)
   : h ∘ ⦗f,g⦘ ≈ ⦗h ∘ f,h ∘ g⦘.
-Proof. exact (@product_comp_r (C^op) (@hasOpProduct C HC) X Y Z W f g h). Qed.
+Proof. exact (product_comp_r (C := C^op) f g h). Qed.
 
 (** A map out of a coproduct is determined by its injection composites. *)
 
@@ -136,20 +138,22 @@ Proof. exact (@product_comp_r (C^op) (@hasOpProduct C HC) X Y Z W f g h). Qed.
 
 Theorem coproduct_η {X Y Z} (h : Hom (X ⊔ Y) Z)
   : h ≈ ⦗h ∘ ι1,h ∘ ι2⦘.
-Proof. exact (@product_η (C^op) (@hasOpProduct C HC) X Y Z h). Qed.
+Proof. exact (product_η (C := C^op) h). Qed.
 
-End Coproduct.
+End CoproductLaws.
 
 (** Coproduct uniqueness is product uniqueness in the opposite category. *)
 
 (** 余积唯一性就是反范畴中的积唯一性。 *)
 
-Definition coproduct_unique {C : Cat} {X Y S T : @Ob C}
-    {i : Hom X S} {j : Hom Y S} {i' : Hom X T} {j' : Hom Y T}
-    (HS : is_coproduct X Y S i j) (HT : is_coproduct X Y T i' j')
+Definition coproduct_unique {C : Cat} {X Y S T : C}
+    {i : Hom X S} {j : Hom Y S}
+    {i' : Hom X T} {j' : Hom Y T}
+    (HS : is_coproduct X Y S i j)
+    (HT : is_coproduct X Y T i' j')
   : S ≅[C] T.
 Proof.
-  pose (e := @product_unique (C^op) X Y T S i' j' i j HT HS).
+  pose (e := product_unique (C := C^op) HT HS).
   exists e.1, e.2.1. split;
     [exact (snd e.2.2) | exact (fst e.2.2)].
 Defined.

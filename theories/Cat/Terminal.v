@@ -46,11 +46,19 @@ Minks.Mixin HasTerminal (C : Cat)
 Arguments Term {_ _}.
 Arguments terminal_universal {_ _} _.
 
+(** Fix a terminal object in [C] and an object [X]. Its unique arrow from [X]
+    is the first projection of the universal property. *)
+
+(** 固定 [C] 的选定终对象和对象 [X]，从泛性质的第一投影取出自 [X] 出发的唯一箭头。 *)
+
+Section ChosenTerminal.
+Context {C : Cat} `{HT : !HasTerminal C} {X : C}.
+
 (** The universal arrow to the selected terminal object. *)
 
 (** 指向选定终对象的泛箭头。 *)
 
-Definition term {C : Cat} `{HT : !HasTerminal C} {X : C}
+Definition term
   : Hom X Term
   := (terminal_universal X).1.
 
@@ -58,9 +66,11 @@ Definition term {C : Cat} `{HT : !HasTerminal C} {X : C}
 
 (** 选定终箭头满足完整唯一性性质。 *)
 
-Theorem terminal_arrow_unique {C : Cat} `{HT : !HasTerminal C} {X : C}
-  : is_unique_element (@term C _ X).
+Theorem terminal_arrow_unique
+  : is_unique_element term.
 Proof. exact (terminal_universal X).2. Qed.
+
+End ChosenTerminal.
 
 Arguments term {_ _ _}.
 Arguments terminal_arrow_unique {_ _ _}.
