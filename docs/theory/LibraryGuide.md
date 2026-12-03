@@ -413,6 +413,12 @@ and dependent type theory.
   Nilpotent consumers distinguish this from an inverse on the whole model;
   no shared inverse structure or image object is chosen.
 
+  [Intertwining the original dynamics](../../theories/Instance/Bool/CocyclePairIntertwining.v)
+  applies general endomorphism iteration by conversion to unchanged actual
+  Boolean-pair maps. Any given intertwiner preserves every original iterate,
+  sixth-iterate projector and fifth-iterate stable inverse. It need not be
+  invertible, and the two self-maps may differ; no global action is formed.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
