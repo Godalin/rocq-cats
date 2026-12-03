@@ -132,6 +132,27 @@ Proof.
       split; [rewrite H1 | rewrite H2]; assumption.
 Defined.
 
+(** Exchange the legs of a candidate square, retaining its vertex and the
+    original mediator for the exchanged input cone. Projection witnesses are
+    exchanged, not regenerated. This definition is transparent because clients
+    may compute the mediator from its Type-valued commutativity witness. *)
+
+(** 交换候选方形的两条边，保留顶点及交换输入锥后的原中介。投影见证只交换，
+    不重新生成。此定义透明，因为客户端可通过 Type 值交换律见证计算中介。 *)
+
+Definition pullback_swap {C : Cat} {X Y Z P : C}
+    {f : Hom X Z} {g : Hom Y Z} {p1 : Hom P X} {p2 : Hom P Y}
+    (HP : is_pullback f g P p1 p2)
+  : is_pullback g f P p2 p1.
+Proof.
+  split; [exact (symmetry (fst HP)) |].
+  intros Q q2 q1 H.
+  pose (u := snd HP Q q1 q2 (symmetry H)).
+  exists u.1. refine {|this := (snd (this u.2), fst (this u.2))
+                    ; that := _|}.
+  intros k [Hk2 Hk1]. exact (that u.2 k (Hk1, Hk2)).
+Defined.
+
 (** Two arrows into a pullback agree when both projections agree. *)
 
 (** 指向拉回的两条态射在两个投影下都相等时，它们相等。 *)
