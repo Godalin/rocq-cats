@@ -302,3 +302,26 @@ on both sides, check the stored inverse and relation-witness computations,
 and distinguish specified roundtrip equality from native equality. This is
 only the unit-codomain case: arbitrary function-space closure, a chosen CCC
 on the relation family and the categorical fundamental lemma remain open.
+
+
+### A closed special case: unit-input functions
+
+[RealizationUnitInput](../../theories/STLC/RealizationUnitInput.v) compares the
+original `unit ⇒ A` relation object with the original object for `A`.
+Evaluation supplies the forward map; abstraction of weakened syntax and
+existing Kripke currying of the first projection supply the inverse.
+Membership uses the original realization transport. Function beta/eta, unit
+eta and Kripke naturality prove the two specified inverse equations without
+comparing law or membership records.
+
+The general terminal-input candidate theorem in
+[Exponential.Terminal](../../theories/Cat/Exponential/Terminal.v) first proves
+that projection represents exponentiation by any supplied terminal object,
+without chosen exponentials. Apex transport then gives an actual exponential
+property for the original unit-input application square. With an ambient
+exponential choice, general exponential uniqueness proves that the accepted
+arrow comparison is invertible; its saved inverse is exactly the new
+candidate's transpose, checked by conversion in both strict-level consumers.
+This complements the unit-codomain case but does not establish general arrow
+closure, a chosen CCC for the relation family or the categorical fundamental
+lemma.
