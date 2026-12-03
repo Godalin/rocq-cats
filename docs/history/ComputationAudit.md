@@ -3152,3 +3152,15 @@ after reflecting the two equations. The concrete xor-to-Boolean-endomorphism
 embedding is faithful but not full (reset has no preimage), and the reflected
 compatibility supplies an actual reconstructed Arrow whose context computes.
 No shared structure or global equivalence is introduced.
+
+### Full descent of strength compatibility
+
+[Strength descent](../../theories/Cat/Profunctor/Promonad/StrengthDescent.v)
+transports pure and sequencing compatibility to the target of a full,
+strength-preserving operational map. Pure compatibility needs no fullness;
+sequencing uses two selected Type-valued preimages and their image equations.
+No faithfulness, inverse or target compatibility is assumed. All operations and
+strengths remain unchanged. The actual quotient from noncommuting Boolean
+effects to singleton effects is full but not faithful; distinct flip/reset
+preimages both supply a reconstructed target Arrow with computing context.
+No shared structure or global equivalence is introduced.
