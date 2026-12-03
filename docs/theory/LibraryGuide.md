@@ -527,6 +527,16 @@ old QuotientMap, its congruence/identity/composition laws and selected
 reverse construction when an inverse base map and reverse span map are
 given. They select no new quotient and build no relation category or
 global functor; witness records are not equated.
+The [raw reflection layer](../../theories/Cat/RelationSpanReflection.v)
+compares factors through joint monicity and reflects relations along a
+given left inverse with a reverse span map, retaining the actual reverse
+factor; no products or right inverse are needed. Its pair-display bridge
+preserves the caller's reflection result. The
+[span quotient criteria](../../theories/Topos/RelationSpanMorphism.v) reuse
+the old coverage/reflection epi/mono criteria. Coverage plus raw relation
+reflection gives the old specified quotient inverse without requiring a
+base inverse. When explicit inverse-span data is also available, general
+inverse uniqueness compares the two operations by Hom equality only.
 Full doctrine packaging, exactness and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
 of two images in a double power object. They construct binary injections,
