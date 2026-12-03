@@ -31,17 +31,26 @@ Local Open Scope stlc_tm_scope.
 Local Open Scope stlc_sub_scope.
 Let C := CtxCat@{b e l} B.
 
-(** Actual simultaneous substitution acts on the raw term setoid. *)
+(** Actual simultaneous substitution acts on the raw term setoid.
+    The auxiliary respectful-map bound [k] is independent of [e] and [l].
+    Reuse the original function, but package its preservation pointwise
+    at this bound; reusing the native map package would identify bounds. *)
 
-(** 实际同时代换作用于原始项广集。 *)
+(** 实际同时代换作用于原始项广集。辅助保相等映射界 [k] 独立于 [e] 与 [l]。
+    复用原函数，但在此界逐点打包保持律；直接复用原生映射包将合并界限。 *)
 
-Program Definition TmSubstitutionPsh (A : Ty B) : Fct (C^op) SetCat
+Program Definition TmSubstitutionPsh@{k +} (A : Ty B)
+  : Fct (C^op) SetCat@{b e _ k}
   := {|fobj Γ := TmS@{b e} Γ A
-      ; fmap _ _ σ := tm_subst_resp σ
-      ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
-Next Obligation. intros σ τ H t. apply subst_tm_ext. exact H. Qed.
-Next Obligation. intros t. apply tm_eq_of_eq. apply subst_id. Qed.
-Next Obligation. intros t. apply tm_eq_of_eq. symmetry. apply subst_comp. Qed.
+      ; fmap _ _ σ :=
+          {|func := tm_subst_resp@{b e l} σ
+          ; func_proper t u H := tm_eq_subst@{b e l} H _ σ
+          |}
+      ; isFct :=
+          {|fmap_proper _ _ σ τ H t := subst_tm_ext@{b e l} t _ σ τ H
+          ; fmap_id _ t := tm_eq_of_eq@{b e b} (subst_id t)
+          ; fmap_comp _ _ _ σ τ t := tm_eq_of_eq@{b e b} (eq_sym (subst_comp t _ _ τ σ))
+          |}|}.
 
 (** Read the newest component of a singleton assignment. *)
 
@@ -90,9 +99,9 @@ Program Definition TermRenamingRestrictionN@{r +} (A : Ty B)
   : (TmSubstitutionPsh A ∘F
       (RenamingToContextF@{b r e l _ _ _ _ _ _} B)^opF) ⇒
     (TmRenamingPsh A : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{b e _ _})
+      SetCat@{b e _ e})
   := {|nt Γ := id_resp|}.
-Next Obligation. intros t. apply tm_eq_of_eq. apply subst_ren. Qed.
+Next Obligation. intros t. apply tm_eq_of_eq@{b e b}. apply subst_ren. Qed.
 
 (** The comparison keeps each actual term unchanged in both directions. *)
 
@@ -102,7 +111,7 @@ Definition term_renaming_restriction_iso@{r +} (A : Ty B)
   : (TmSubstitutionPsh A ∘F
       (RenamingToContextF@{b r e l _ _ _ _ _ _} B)^opF) ≅N
     (TmRenamingPsh A : Fct ((RenamingCat B : Cat@{b b r l l})^op)
-      SetCat@{b e _ _}).
+      SetCat@{b e _ e}).
 Proof.
   exists (TermRenamingRestrictionN A). intros Γ. exists id_resp.
   split; intros t; reflexivity.

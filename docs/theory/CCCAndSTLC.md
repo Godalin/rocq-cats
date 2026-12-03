@@ -444,3 +444,30 @@ witness transports and coherence still need a separate model step. The
 formal Gluing base, its Hom sets and the explicit-ambient-exponential
 one-way comparison remain unchanged. Accepted unit/product results and
 #40 are unaffected; neither general original-family CCC nor full C follows.
+
+### Actual terms and the substitution representable
+
+[TermPresheaf](../../theories/STLC/TermPresheaf.v) makes raw `TmS` a
+presheaf on the existing `CtxCat`, using actual simultaneous substitution.
+The singleton Hom presheaf is naturally isomorphic to it: read the newest
+component, and reconstruct the singleton assignment by extension of the
+empty assignment. Both maps and the saved inverse compute on actual syntax.
+No quotient selection or new universal-property proof is involved.
+
+The respectful-map packaging bound is independent of the syntax equality
+and context-law bounds. The functor reuses the original substitution
+function while repackaging its pointwise preservation evidence at the
+required bound. Singleton Hom comparison uses the corresponding ambient
+bound; restriction to the existing `TmRenamingPsh` uses that presheaf's
+native bound. Neither forces the equality bound to equal the context-law
+bound. Restriction along the actual `RenamingToContextF` has identity term
+components and a saved identity inverse; its naturality is `subst_ren`,
+not equality of functor-law records.
+
+The raw-term Yoneda consumer recovers the actual term at the universal
+context. Composing a raw-term natural map with the singleton-assignment
+view lets the accepted substitution transpose operate on it directly,
+retaining its original lambda term, beta, all-assignment reconstruction and
+uniqueness. Ordinary syntactic application is a concrete consumer of this
+round trip. These results are still syntax-only: no action on semantic
+values or `Realizes`, no changed Gluing base/Hom, and no full C assertion.
