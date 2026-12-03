@@ -110,3 +110,33 @@ Lemma cocycle_pointwise_mul_precompose (a b : X ⇒ Z²(M)) (h : Y ⇒ X)
 Proof. intros n v. refine {|lower := _|}. intros x y z f g. reflexivity. Qed.
 
 End Precomposition.
+
+(** ** Changing the Coefficients
+
+    A supplied coefficient functor preserves the original multiplication;
+    no comparison of commutativity witnesses or inverse is required. *)
+
+(** ** 改变系数
+
+    给定系数函子保持原乘法，无需比较交换性见证或要求逆。 *)
+
+Section Postcomposition.
+Universes u p.
+Context (M N : Monoid) (HC : IsCommMagma M) (HD : IsCommMagma N)
+  (F : Fct B(M) B(N)) {X : Fct (Δ^op) SetCat@{u p _ _}}.
+
+(** Coefficient postcomposition distributes over pointwise multiplication. *)
+
+(** 系数后复合分配于点态乘法。 *)
+
+Lemma cocycle_pointwise_mul_postcompose (a b : X ⇒ Z²(M))
+  : (CocycleCoefficientN F ∘Nv CocyclePointwiseMulN M HC a b) ≈N
+    CocyclePointwiseMulN N HD (CocycleCoefficientN F ∘Nv a) (CocycleCoefficientN F ∘Nv b).
+Proof.
+  intros n v. refine {|lower := _|}. intros x y z f g.
+  change (@fmap _ _ F tt tt ((lower (a n v))⟦f,g⟧₂ ⋅ (lower (b n v))⟦f,g⟧₂) ≈S
+    @fmap _ _ F tt tt (lower (a n v))⟦f,g⟧₂ ⋅ @fmap _ _ F tt tt (lower (b n v))⟦f,g⟧₂).
+  exact (@fmap_comp _ _ _ _ (isFct F) tt tt tt _ _).
+Qed.
+
+End Postcomposition.

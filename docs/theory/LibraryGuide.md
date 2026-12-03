@@ -319,6 +319,10 @@ and dependent type theory.
   specified-equality respectfulness, commutativity, associativity and source
   precomposition, without a new product or algebra choice.
 
+  Supplied coefficient functors also preserve this pointwise operation;
+  the postcomposition law uses their original multiplication-preservation
+  witness, not equality of the commutativity evidence.
+
   [Square-coordinate splittings](../../theories/Algebra/Monoid/SquareSplit.v)
   require only the original monoid and its unit, without commutativity or
   inverses. [Coefficient retractions](../../theories/Instance/Set/Simplicial/Cocycle/Split.v)
@@ -458,6 +462,13 @@ and dependent type theory.
   part, and both composition orders of the parts vanish. Commutativity is
   explicit evidence for the existing coefficient multiplication, not a
   default structure or a code/ring bundle.
+
+  [Canonical decomposition](../../theories/Instance/Bool/CocyclePairCanonicalDecomposition.v)
+  compares any given reconstruction with a stable part, square-zero part
+  and both annihilation boundaries to the original core and transient.
+  The comparison retains all specified witnesses. Any actual intertwiner
+  preserves the transient part too, using general pointwise coefficient
+  postcomposition and recovery of arbitrary actual coefficient actions.
 
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
