@@ -492,3 +492,36 @@ setoid rewrites. Native beta/eta equality is deliberately rejected.
 These are finite-product comparisons of syntax presheaves, not an
 exponential-closure or CCC claim about the original relation family. No
 formal Gluing base, Hom, semantic action or `Realizes` transport changes.
+
+### Application and transposition for a representable term parameter
+
+[TermRepresentableCurry](../../theories/STLC/TermRepresentableCurry.v)
+uses full-substitution natural maps from `TmS Z × TmS A` to `TmS U`.
+Its universal context contains one variable of each input type. Evaluating
+such a map at the two variables gives an actual open term; the accepted
+singleton-assignment transpose supplies its original lambda. Applying the
+stored assignment through the existing singleton Hom comparison yields a
+natural map from `TmS Z` to `TmS (A ⇒ U)`.
+
+Beta holds at every actual pair of terms by the original transpose beta
+law followed by naturality at their simultaneous assignment. For uniqueness,
+an arbitrary parameter-natural candidate is reconstructed from its actual
+term at the singleton variable. Its required evaluation equation is then
+the input to the already accepted original transpose uniqueness. This gives
+both natural beta and eta paths, without comparing naturality records or
+reproving the syntactic exponential universal property. Respectfulness of
+assignment formation, transposition and currying is derived from the same
+specified natural equality and original syntax congruence.
+
+Consumers retain the actual lambda for ordinary application (eta-expanded,
+not natively the input function) and for pairing with a captured parameter.
+The latter uses the accepted full-substitution product comparison. They
+also check restriction along actual renaming substitutions with the
+renaming equality bound strictly below and strictly above the term equality
+bound. A common Hom ambient law bound is selected for this construction;
+the syntax carrier and equality bounds remain distinct.
+
+The parameter is a singleton-representable **term** presheaf. This unit
+does not assert an exponential property for arbitrary presheaf parameters,
+change the formal Gluing base or Hom, equip semantic values or `Realizes`
+with substitution, or construct full C. Original model boundaries remain.
