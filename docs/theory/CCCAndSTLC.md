@@ -667,3 +667,20 @@ These comparisons only concern the existing syntax image. They assert no
 essential surjectivity onto arbitrary presheaves and change neither formal
 Gluing/Hom nor semantic values or `Realizes`. The original renaming-model
 obstruction and the model pause boundary are unchanged; this is not full C.
+
+### Actual syntax action of function maps
+
+[TermFunctionSyntax](../../theories/STLC/TermFunctionSyntax.v) recovers actual
+singleton substitutions for the accepted two-sided function maps through the
+same indexed-image inverse. Its image/evaluation law retains the supplied
+argument and result transformations. Identity and composition transfer through
+the existing inverse functor laws; respectfulness is derived, not an additional
+caller assumption. A given function natural isomorphism reflects with its
+original selected inverse, without another proof of inverse laws.
+
+Strict-universe consumers exercise actual renaming, natural-equality rewriting,
+selected forward/inverse computation, and the noninvertible projection/duplication
+application. This is an action on the existing syntax types and substitution
+Hom, not a new exponential structure or an arbitrary-presheaf classification.
+No Gluing/Hom, semantic value or `Realizes` interface changes, and no model
+transport or full C claim follows; the model pause boundary is unchanged.
