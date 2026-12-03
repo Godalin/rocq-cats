@@ -2907,3 +2907,24 @@ symmetric hypothesis. This complements the Arrow-side return without equating
 functor, strength or operation-law records. Comparisons with monoid objects
 for chosen profunctor composition, connection characterizations and free
 constructions remain subsequent work.
+
+### Multiplication on selected composition coends
+
+[Coend multiplication](../../theories/Cat/Profunctor/Promonad/Coend.v)
+descends the original respectful sequencing using its derived balance law.
+At fixed boundaries only one selected kernel coend is needed. Its original
+mediator supplies generator evaluation and full-source uniqueness. A supplied
+self-composition family gives a natural multiplication transformation;
+endpoint compatibility follows from the already derived sequencing laws.
+
+Associativity uses the self-composition family and the two outer triple
+families. Double-generator extensionality and the original reassociation beta
+equation compare the complete multiplication paths, retaining all three
+values in execution order. Compatible supplied strength yields preservation
+on the full source coend by generator extensionality; no tensor preservation
+of coends or symmetry is assumed. The concrete regression uses actual
+generated coends over a small base with noncommuting Boolean endomorphism
+effects, checking both association paths and context action computationally.
+This is the multiplication and coherence layer. Complete monoid-object
+packaging, its operational comparison and free constructions remain later
+work; no global composition choice or large-base coend existence is asserted.
