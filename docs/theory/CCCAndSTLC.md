@@ -202,3 +202,30 @@ This is a categorical lifting/projection prerequisite for logical relations;
 it does not identify the freely generated relation objects at all compound
 types with the existing `Realizes` family, or prove that family exponentially
 closed. Those compatibility comparisons remain separate work.
+
+## Finite products of the specified realization family
+
+[RealizationProducts](../../theories/STLC/RealizationProducts.v) compares the
+existing `NormalizationGluingF` diagrams at unit and product types with the
+pointwise terminal and binary product. Decomposition keeps the two original
+realization witnesses by projection. Reassembly pairs syntax and values and
+transports the input evidence using the old product beta laws. The inverse
+laws compare only stored values: syntax uses beta/eta equality and semantics
+uses its specified setoid equality, without comparing membership witnesses.
+
+The terminal and product universal properties are transported from the existing
+pointwise properties through these natural isomorphisms. No second universal
+property proof or default chosen model is introduced. The old open-evaluation
+lift commutes with decomposition and pairing; unit evaluations agree with the
+selected terminal point. These laws use the original evaluation clauses and
+unit eta, without normalization or a new realization induction.
+
+[Regressions](../../tests/stlc/RealizationProducts.v) separate original semantic
+and equation bounds in both strict orders, and also reverse the ambient
+carrier/equality ordering. Abstract Type witnesses are projected directly, the
+transported product mediator computes on syntax, and an actual product variable
+round trip has the expected eta-expanded syntax: specified equality holds while
+native identity is correctly rejected. This establishes finite-product
+comparisons for the specified relation diagrams. Comparison with the complete
+Gluing objects and the arrow-type/function-space clause remains later work;
+no exponential closure of the original relation family is claimed.
