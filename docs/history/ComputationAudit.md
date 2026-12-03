@@ -2887,3 +2887,23 @@ original effect values. This unit uses no End/Coend interface or existence
 premise. Monoid-object comparisons, the other operational round trip,
 connection characterizations and justified free constructions remain later
 work.
+
+### Returning a supplied operational profunctor
+
+[The operational return](../../theories/Cat/Profunctor/Promonad/RoundTrip.v)
+starts with any supplied profunctor and its selected operations. The Hom
+profunctor of its derived pure functor contains explicit lifts of the same
+values. The two general unit equations identify its action with original
+dimap; no associativity is needed in that action comparison. Raising and
+lowering then give natural transformations and a natural isomorphism whose
+specified inverse is the named lowering map. Both directions preserve pure
+lifting and sequencing in the designated equality.
+
+For a supplied compatible strength, the return through the reconstructed
+Arrow has the lifted original context action. Both named comparison maps
+preserve these same stored strengths. Values and equality witnesses keep
+independent universes, with no base Hom bound by values, coend, cartesian or
+symmetric hypothesis. This complements the Arrow-side return without equating
+functor, strength or operation-law records. Comparisons with monoid objects
+for chosen profunctor composition, connection characterizations and free
+constructions remain subsequent work.
