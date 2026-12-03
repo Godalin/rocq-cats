@@ -8,6 +8,21 @@ From MinksTests Require Import Commands.
     The ordinary parent contributes an unkeyed [HasFlag]. The virtual
     parent contributes two occurrences of the same class with distinct keys. *)
 
+(** A shared binder still waits for its dependencies. Ties keep input
+    order, and references to the declaration header are already available. *)
+
+Elpi Query minks.mixin lp:{{
+  minks.order-witnesses
+    [pr "late" (pr tt ["base"]), pr "base" (pr ff ["header"]),
+     pr "other" (pr ff []), pr "shared" (pr tt [])] Order,
+  Order = ["shared", "base", "late", "other"].
+}}.
+
+Elpi Query minks.mixin lp:{{
+  not (minks.order-witnesses
+    [pr "a" (pr ff ["b"]), pr "b" (pr tt ["a"])] _).
+}}.
+
 Minks.Struct KeyedFlags
   extends TwoFlags
   exports BothFlags [carrier].
