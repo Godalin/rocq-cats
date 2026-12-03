@@ -812,3 +812,25 @@ actual renaming, rewriting and native/non-native distinctions.
 This remains coherence for syntax term presheaves, not arbitrary-presheaf
 exponential preservation, a semantic/`Realizes` action or full C. Formal
 Gluing/Hom and the model pause boundary remain unchanged.
+
+### Two-way transposition of natural syntax maps
+
+[TermTransposition](../../theories/STLC/TermTransposition.v) gives the original
+selected curry an explicit application-based inverse. Accepted beta and
+uniqueness give both paths, and respectful wrappers package these operations
+as `TermCurryHomIso`. The comparison is between two natural Hom setoids in the
+same existing functor category, not a native Hom isomorphism between those
+large sets and the independently sized source substitution Hom. Consumers
+must fix the intended term-presheaf/equality bounds when storing the comparison.
+
+The inverse direction respects all three syntax changes by the existing
+function-map evaluation law. Recovering uncurrying agrees with the original
+source uncurrying by accepted binary recovery/curry compatibility and source
+beta. No universal property or alternative choice of lambda/application is introduced.
+Complete-package consumers retain actual application and its product-variable
+source term, exercise real rewriting and both naturality directions, and
+separate specified beta/eta paths from native equality at strict levels.
+
+Parameters still range only over syntax term presheaves. This does not assert
+arbitrary-presheaf exponentials, a new global structure, semantic/`Realizes`
+action or full C. Formal Gluing/Hom and the model pause boundary are unchanged.
