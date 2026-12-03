@@ -504,6 +504,11 @@ and dependent type theory.
   classifies commuting maps as zero, identity, the original map or its sum
   with identity, and proves pairwise commutation without selecting an algebra.
 
+  [The finite double commutant](../../theories/Instance/Bool/CocyclePairBicommutant.v)
+  is the same four-map polynomial family, including at the scalar boundary.
+  Projection and nilpotent tests force scalar coefficients; actual maps are
+  compared by NatEq, with no selected algebra structure.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
