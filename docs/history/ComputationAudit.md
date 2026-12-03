@@ -3030,3 +3030,20 @@ The concrete consumer conjugates Boolean effects by flip. It is nonidentity
 on reset, is its own selected inverse, and preserves the noncommuting
 sequencing model. Both computational directions and comparison components
 compute. No coends or additional chosen structure are needed.
+
+### Composition compatibility of computational liftings
+
+[Composition compatibility](../../theories/Cat/Profunctor/Promonad/MapComposition.v)
+keeps the original vertical composite of two operational maps. Pure and
+sequencing preservation compose through the supplied respectful components.
+Lifting this same composite is naturally isomorphic to composing the two
+liftings, with identity components and identity selected inverses. The direct
+pure comparison agrees pointwise with pasting the two pure comparisons;
+identity operational maps likewise have specified natural comparisons with
+the identity computational functor. No functor-law record equality is used.
+
+The concrete consumer composes flip conjugation with effect erasure in the
+noncommuting Boolean effect model, verifies the identical composite arrow
+map, and computes sequence and comparison components. Existing strength
+composition supplies the original composite square. No coends, new structure
+or global category equivalence is introduced.
