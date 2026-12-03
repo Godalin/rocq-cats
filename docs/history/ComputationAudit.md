@@ -2928,3 +2928,30 @@ effects, checking both association paths and context action computationally.
 This is the multiplication and coherence layer. Complete monoid-object
 packaging, its operational comparison and free constructions remain later
 work; no global composition choice or large-base coend existence is asserted.
+
+### Pure units and conditional strong monoid objects
+
+[The pure unit](../../theories/Cat/Profunctor/Promonad/Unit.v) factors the
+existing Hom map of the derived pure functor through the accepted lowering
+comparison. Naturality is inherited, and its component is precisely the
+stored pure lift. At the declared independent value bounds the actual base
+Hom carrier and equality must fit the Hom unit. Strength preservation is the
+original pure-strength compatibility equation and needs no coend choice.
+
+Both full-source unit diagrams use the original left and opposite-derived
+right coend evaluations. Only self-composition and the indicated Hom
+composition family are required for each diagram. Generator extensionality,
+original evaluation beta and the two operational unit equations prove them.
+
+[Conditional assembly](../../theories/Cat/Profunctor/Promonad/Monoid.v)
+uses the existing StrongProfMonoidal and Minks monoid-object interface. The
+carrier keeps its supplied strength; unit and multiplication keep the same
+pure map and coend mediator with their preservation witnesses. Tensor maps
+are compared with the original strong input maps by designated equality.
+Moving the specified reassociation isomorphism across the accepted associative
+path gives the tensor-oriented monoid law. This compares arrows without
+identifying preservation records. Only supplied strong-pair composition
+choices and the actual Hom-unit bounds are used; no symmetry, cartesian
+structure or tensor preservation of coends is required. The monoid-object
+converse, connections and justified free constructions remain subsequent
+work.

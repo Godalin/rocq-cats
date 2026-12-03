@@ -5,3 +5,5 @@ Functor.v
 OfArrow.v
 RoundTrip.v
 Coend.v
+Unit.v
+Monoid.v
