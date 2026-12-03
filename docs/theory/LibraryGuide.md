@@ -146,6 +146,17 @@ and dependent type theory.
   and explicitly recovering its inducing functor. Its two-class isomorphism
   and conjunction composition law reuse the earlier image classification.
 
+  [Cocycle equivalences](../../theories/Instance/Set/Simplicial/Cocycle/Equivalence.v)
+  compare actual two-sided simplicial homotopy inverses with natural
+  inverses. Rigidity turns the two given cylinders into inverse equations;
+  endpoint replacement constructs actual cylinders from those equations.
+  Both conversions retain the chosen inverse data. The
+  [Boolean invertibility criterion](../../theories/Instance/Bool/CocycleEquivalences.v)
+  is exactly classifier value true, with an explicit identity inverse and
+  actual constant cylinders. Collapse has neither a natural inverse nor a
+  two-sided actual homotopy inverse. This is a theorem for these cocycle
+  models, not a claim about arbitrary weak equivalences.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and
