@@ -27,8 +27,8 @@ type dependency = {
 
 let error message = CErrors.user_err (Pp.str message)
 
-let parent_combinations_pred =
-  Elpi.API.RawData.Constants.declare_global_symbol "minks.parent-combinations"
+let plan_parents_pred =
+  Elpi.API.RawData.Constants.declare_global_symbol "minks.plan-parents"
 
 let local_info_pred =
   Elpi.API.RawData.Constants.declare_global_symbol "minks.local-info"
@@ -52,21 +52,28 @@ let query_metadata predicate conversion input =
   match Vernac.Interp.run ~loc program (Vernac.Fun query) with
   | Execute.Success solution -> Some solution
   | Execute.Failure -> None
-  | Execute.NoMoreSteps -> error "Elpi step limit reached while reading Minks metadata."
+  | Execute.NoMoreSteps -> error "Elpi step limit reached in the Minks declaration query."
 
-let parent_combinations parents =
+let key_conversion =
+  Elpi.Builtin.pair Elpi.API.BuiltInData.string Elpi_plugin.Rocq_elpi_HOAS.gref
+
+let parent_shapes =
   let open Elpi.API in
   let open Elpi.Builtin in
   let reference = Elpi_plugin.Rocq_elpi_HOAS.gref in
-  let solution = match query_metadata parent_combinations_pred (BuiltInData.list reference) parents with
-    | Some solution -> solution
-    | None -> error "Expected a registered Minks mixin." in
   let fields = BuiltInData.list (pair BuiltInData.string (pair bool reference)) in
-  let shapes = option (pair reference fields) in
-  let roles = BuiltInData.list (option (option (pair BuiltInData.string reference))) in
-  let results = BuiltInData.list (pair roles shapes) in
-  let _, result, _ = results.readback ~depth:0 solution.state
-      (Data.StrMap.find "Result" solution.assignments) in
+  let roles = BuiltInData.list (option (option key_conversion)) in
+  BuiltInData.list (pair roles (option (pair reference fields)))
+
+let sharing_choices =
+  Elpi.API.BuiltInData.list (Elpi.Builtin.pair Elpi_plugin.Rocq_elpi_HOAS.gref
+    (Elpi.Builtin.option key_conversion))
+
+let witness_rows =
+  let open Elpi.API.BuiltInData in
+  list (Elpi.Builtin.pair string (Elpi.Builtin.pair Elpi.Builtin.bool (list string)))
+
+let decode_shapes result =
   let role = function
     | None -> Value
     | Some None -> Mixin None
@@ -436,42 +443,43 @@ let rec reserve_actual_names () names expr =
   Constrexpr_ops.fold_constr_expr_with_binders (fun _ () -> ())
     reserve_actual_names () names expr
 
-(* Read the identity and class head of every selected component before
-   matching bare requirements. A projection's result retains the head even
-   when its indices depend on earlier fields. *)
-let candidate_keys env shapes =
-  let add table key =
-    let ty, _ = Typeops.type_of_global_in_context env key.projection in
-    let rec result_type ty = match Constr.kind ty with
-      | Prod (_, _, body) -> result_type body
-      | LetIn (_, value, _, body) -> result_type (Vars.subst1 value body)
-      | _ -> ty in
-    let result = result_type ty in
-    let head, _ = Constr.decompose_app_list result in
-    match Constr.kind head with
-    | Ind (ind, _) ->
-      let reference = GlobRef.IndRef ind in
-      let previous = Option.default [] (GlobRef.Map_env.find_opt reference table) in
-      if List.exists (same_selected_key key) previous then table
-      else GlobRef.Map_env.add reference (key :: previous) table
-    | _ -> table in
-  List.fold_left (fun table (roles, shape) ->
-    let table = List.fold_left (fun table -> function
-      | Mixin (Some key) -> add table key | _ -> table) table roles in
-    match shape with
-    | None -> table
-    | Some (_, fields) -> List.fold_left (fun table -> function
-      | name, (false, projection) -> add table { spelling = Id.of_string name; projection }
-      | _ -> table) table fields
-  ) GlobRef.Map_env.empty shapes
+(* Elaborate the telescope with all ordinary inputs in scope. Rocq resolves
+   the dependencies inside notations, implicit applications and projections.
+   Only then choose the public order of its binders. *)
+let parameter_references universes ordinary inherited =
+  let env = Global.env () in
+  let sigma, _, _ = Constrintern.interp_cumul_univ_decl_opt env universes in
+  let binders = ordinary @
+    List.map (fun d -> d.parameter.binder) inherited in
+  let sigma, (_, ((env, ctx), _, _)) =
+    Constrintern.interp_named_context_evars env sigma binders in
+  List.fold_left (fun refs d ->
+    let id = Context.Named.Declaration.get_id d in
+    Id.Map.add id (Termops.global_vars_set_of_decl env sigma d) refs
+  ) Id.Map.empty ctx
 
-exception Choose_key of GlobRef.t * selected_key list
+(* Elpi compares assignments by their selected keys, not by inspecting Rocq
+   syntax. Keep each successful native telescope opaque and return the winner
+   without elaborating the user's terms a second time. *)
+type checked_plan = <
+  inherited : dependency list;
+  views : local_binder_expr list;
+  rows : (string * (bool * string list)) list;
+>
+
+let checked_plan : checked_plan Elpi.API.Conversion.t =
+  Elpi.API.OpaqueData.declare {
+    name = "minks-checked-plan"; doc = "A checked native inheritance telescope.";
+    pp = (fun fmt _ -> Format.pp_print_string fmt "<checked inheritance>");
+    compare = (fun a b -> Int.compare (Oo.id a) (Oo.id b)); hash = Oo.id;
+    hconsed = false; constants = [];
+  }
+
+let native_check = ref None
 
 let inheritance universes header own field_names parents =
   let env = Global.env () in
   let sigma, _, _ = Constrintern.interp_cumul_univ_decl_opt env universes in
-  let shapes = if parents = [] then [] else parent_combinations (List.map (fun (r, _, _) -> r) parents) in
-  let keys = candidate_keys env shapes in
   let inherit_parent choices (dependencies, reserved, views, uses) (reference, syntax_instance, args) (roles, combination) =
     let positional, named, implicits = read_arguments reference args in
     let ty, context = Typeops.type_of_global_in_context env reference in
@@ -488,11 +496,9 @@ let inheritance universes header own field_names parents =
       Array.of_list qs, Array.of_list us) syntax_instance
     in
     let add dependencies reserved reference instance arguments key =
-      let selected = match key, GlobRef.Map_env.find_opt reference keys with
-        | None, Some candidates ->
-          (match GlobRef.Map_env.find_opt reference choices with
-           | Some key -> key | None -> raise (Choose_key (reference, candidates)))
-        | _ -> key in
+      let selected = match key with
+        | Some _ -> key
+        | None -> Option.default None (GlobRef.Map_env.find_opt reference choices) in
       let dependencies, name =
         add_dependency env sigma reserved dependencies reference instance arguments key selected in
       dependencies, Id.Set.add name reserved, name
@@ -527,9 +533,14 @@ let inheritance universes header own field_names parents =
     in
     add_parameters dependencies reserved [] [] roles ty values
   in
-  let elaborate choices =
+  let failure = ref None in
+  let check shapes assignments =
+    let choices = List.fold_left (fun map (head, choice) ->
+      let key = Option.map (fun (name, projection) ->
+        { spelling = Id.of_string name; projection }) choice in
+      GlobRef.Map_env.add head key map) GlobRef.Map_env.empty assignments in
     let dependencies, reserved, views, uses =
-      List.fold_left2 (inherit_parent choices) ([], own, [], []) parents shapes in
+      List.fold_left2 (inherit_parent choices) ([], own, [], []) parents (decode_shapes shapes) in
     let checks = check_parent_uses reserved field_names dependencies (List.rev uses) in
     let inherited = List.rev dependencies and views = List.rev views @ checks in
     if not (GlobRef.Map_env.is_empty choices) then begin
@@ -537,31 +548,7 @@ let inheritance universes header own field_names parents =
       ignore (Constrintern.interp_named_context_evars env sigma binders)
     end;
     inherited, views in
-  (* Keep inclusion-maximal sets of shared requirements, not the first
-     typable choice. A fresh witness is a fallback, never an additional
-     ambiguity when the same requirements can all be shared. *)
-  let ambiguous () =
-    error "Ambiguous inherited mixin: multiple compatible component selections." in
-  let strictly_included a b =
-    GlobRef.Set_env.subset a b && not (GlobRef.Set_env.equal a b) in
-  let solutions = ref [] and failure = ref None in
-  let rec search choices fresh =
-    if not (List.exists (fun (omitted, _) -> strictly_included omitted fresh) !solutions) then
-      match elaborate choices with
-      | result ->
-        if GlobRef.Set_env.is_empty fresh &&
-           List.exists (fun (old, _) -> GlobRef.Set_env.is_empty old) !solutions then ambiguous ();
-        solutions := (fresh, result) :: List.filter (fun (old, _) ->
-          not (strictly_included fresh old)) !solutions
-      | exception Choose_key (reference, candidates) ->
-        List.iter (fun key ->
-          search (GlobRef.Map_env.add reference (Some key) choices) fresh) candidates;
-        search (GlobRef.Map_env.add reference None choices) (GlobRef.Set_env.add reference fresh)
-      | exception exn when CErrors.noncritical exn ->
-        failure := Some (Exninfo.capture exn) in
-  search GlobRef.Map_env.empty GlobRef.Set_env.empty;
-  match !solutions with
-  | [_, (inherited, views)] ->
+  let rows inherited =
     (* Check the public names after resolving sharing. A name collision
        must not make a different component assignment win. *)
     List.iter (fun d -> match d.binder_key with
@@ -569,9 +556,35 @@ let inheritance universes header own field_names parents =
         error ("Inherited component key " ^ Id.to_string key.spelling ^
                " is already in scope; its parameter cannot be renamed.")
       | _ -> ()) inherited;
-    inherited, views
-  | [] -> Exninfo.iraise (Option.get !failure)
-  | _ -> ambiguous ()
+    let references = parameter_references universes header inherited in
+    List.map (fun d ->
+      let name = d.parameter.name in
+      Id.to_string name, (d.shared, List.map Id.to_string
+        (Id.Set.elements (Id.Map.find name references)))) inherited in
+  let try_plan shapes assignments =
+    match check shapes assignments with
+    | inherited, views -> Some (object
+        method inherited = inherited
+        method views = views
+        method rows = rows inherited
+      end)
+    | exception exn when CErrors.noncritical exn ->
+      failure := Some (Exninfo.capture exn); None in
+  let run () =
+    let open Elpi.API in
+    let refs = BuiltInData.list Elpi_plugin.Rocq_elpi_HOAS.gref in
+    match query_metadata plan_parents_pred refs (List.map (fun (r, _, _) -> r) parents) with
+    | None ->
+      (match !failure with Some e -> Exninfo.iraise e | None -> error "Expected a registered Minks mixin.")
+    | Some solution ->
+      let result = Elpi.Builtin.pair checked_plan (BuiltInData.list BuiltInData.string) in
+      let _, (plan, order), _ = result.readback ~depth:0 solution.state
+          (Data.StrMap.find "Result" solution.assignments) in
+      let by_name = List.fold_left (fun map d -> Id.Map.add d.parameter.name d map)
+          Id.Map.empty plan#inherited in
+      List.map (fun name -> Id.Map.find (Id.of_string name) by_name) order, plan#views in
+  if parents = [] then [], []
+  else Flags.with_modified_ref native_check (fun _ -> Some try_plan) run ()
 
 (* Rocq assigns names to anonymous class binders and can generalize several
    ordinary parameters from a single binder. Read that telescope for metadata
@@ -584,39 +597,6 @@ let parameter_names universes binders =
   let _, context = Constrintern.intern_context env ~bound_univs:(Evd.universe_binders sigma)
       Constrintern.empty_internalization_env binders in
   List.rev_map (fun (name, _, _, _, _) -> name) context
-
-(* Elaborate the telescope with all ordinary inputs in scope. Rocq resolves
-   the dependencies inside notations, implicit applications and projections.
-   Only then choose the public order of its binders. *)
-let parameter_references universes ordinary inherited =
-  let env = Global.env () in
-  let sigma, _, _ = Constrintern.interp_cumul_univ_decl_opt env universes in
-  let binders = ordinary @
-    List.map (fun d -> d.parameter.binder) inherited in
-  let sigma, (_, ((env, ctx), _, _)) =
-    Constrintern.interp_named_context_evars env sigma binders in
-  List.fold_left (fun refs d ->
-    let id = Context.Named.Declaration.get_id d in
-    Id.Map.add id (Termops.global_vars_set_of_decl env sigma d) refs
-  ) Id.Map.empty ctx
-
-let order_witnesses references inherited =
-  let rec order pending =
-    match pending with
-    | [] -> []
-    | _ ->
-      let ready d = Id.Set.for_all (fun arg ->
-        not (List.exists (fun prior -> Id.equal prior.parameter.name arg) pending)
-      ) (Id.Map.find d.parameter.name references) in
-      let next = match List.find_opt (fun d -> d.shared && ready d) pending with
-        | Some d -> d
-        | None -> (match List.find_opt ready pending with
-          | Some d -> d
-          | None -> error "Cyclic inherited mixin dependencies.") in
-      next :: order (List.filter (fun d ->
-        not (Id.equal d.parameter.name next.parameter.name)) pending)
-  in
-  order inherited
 
 let add_to_declaration parents decl =
   let ((name, (binders, extra), sort, fields), notations) = decl in
@@ -636,9 +616,6 @@ let add_to_declaration parents decl =
         | Name id -> Id.Set.add id names | Anonymous -> names) Id.Set.empty entries
     | _ -> assert false in
   let inherited, views = inheritance universes binders visible field_names parents in
-  let references = if inherited = [] then Id.Map.empty
-    else parameter_references universes binders inherited in
-  let inherited = order_witnesses references inherited in
   let inherited_binders, inherited_roles = List.split (List.map (fun d ->
     let role = match d.selection with Witness _ -> Mixin d.key | Ordinary -> Value in
     d.parameter.binder, role) inherited) in
@@ -656,14 +633,24 @@ let () =
       Rocq.get_global_env_current_sigma ~depth hyps constraints state in
     state, context, constraints, goals in
   ignore (BuiltIn.declare ~file_name:"minks.combinations" [
-    BuiltIn.MLConstants [parent_combinations_pred; local_info_pred; owned_key_pred];
+    BuiltIn.MLData checked_plan;
+    BuiltIn.MLConstants [plan_parents_pred; local_info_pred; owned_key_pred];
     BuiltIn.LPCode {|
-      typeabbrev export-field (pair id (pair bool gref)).
-      pred minks.parent-combinations i:list gref,
-          o:list (pair (list role) (option (pair gref (list export-field)))).
+      pred minks.plan-parents i:list gref, o:pair minks-checked-plan (list id).
       pred minks.local-info i:gref, o:module-info.
       pred minks.owned-key i:(pair modpath id), o:gref.
     |};
+    BuiltIn.MLCode (Pred ("minks.check-parents",
+      In (parent_shapes, "Parent telescopes", In (sharing_choices, "Selected components",
+      Out (checked_plan, "Checked plan", Easy "Check this assignment in the native declaration context."))),
+      (fun shapes choices _ ~depth:_ -> match !native_check with
+        | Some check -> (match check shapes choices with
+          | Some plan -> (), Some plan | None -> raise No_clause)
+        | None -> raise No_clause)), BuiltIn.DocAbove);
+    BuiltIn.MLCode (Pred ("minks.witness-rows",
+      In (checked_plan, "Checked plan", Out (witness_rows, "Dependency rows",
+      Easy "Read dependencies from the selected native telescope.")),
+      (fun plan _ ~depth:_ -> (), Some plan#rows)), BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.add-record",
       In (BuiltInData.string, "Record name",
       CIn (Packed_record.telescope, "Field telescope",
