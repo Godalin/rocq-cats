@@ -262,6 +262,13 @@ and dependent type theory.
   has cube equal to the unit. No full automorphism-group classification is
   asserted.
 
+  [The full Boolean-pair classification](../../theories/Instance/Bool/CocyclePairClassification.v)
+  determines coefficient actions by the two basis values, even at an arbitrary
+  target monoid. Every actual pair automorphism is specified-equal to one of
+  six computable swap/shear representatives, with unique code. Code inversion
+  represents the original selected inverse map, without identifying inverse
+  witness records. This classification is only for two Boolean coefficients.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
