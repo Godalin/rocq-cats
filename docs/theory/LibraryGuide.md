@@ -60,6 +60,15 @@ and dependent type theory.
   include the corresponding functor unitors. No equality of functor or
   inverse-witness records is needed. Actual cocycle permutations test the
   reverse order of the selected composite inverse.
+  [Changing the specified conjugating isomorphism](../../theories/Algebra/Monoid/ConjugationChange.v)
+  gives a natural isomorphism between any two parallel conjugations, with
+  component the new forward map after the old selected reverse. Its explicit
+  inverse, identity/composition coherence and agreement with the earlier
+  identity-component comparison use only specified equality.
+  [The actual Boolean comparison](../../theories/Instance/Bool/CocycleConjugationChange.v)
+  exhibits inner transport naturally isomorphic to the identity while its
+  comparison is not a unit and its native action is not identity transport.
+  Thus natural isomorphism does not assert equality of conjugation actions.
   [The group specialization](../../theories/Algebra/Group/Conjugation.v)
   keeps the same operation and derives preservation of independently chosen
   endpoint inverses from the general groupoid-functor law. The ambient
