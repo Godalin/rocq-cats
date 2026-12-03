@@ -493,15 +493,16 @@ and dependent type theory.
   maps without selecting a subgroup or global action.
 
   [Closure with explicit coordinates](../../theories/Instance/Bool/CocyclePairCentralizerClosure.v)
-  [Non-scalar polynomial commutants](../../theories/Instance/Bool/CocyclePairCentralizerPolynomial.v)
-  classifies commuting maps as zero, identity, the original map or its sum
-  with identity, and proves pairwise commutation without selecting an algebra.
   retains the original zero and identity members and computes coordinates
   for composition, pointwise sum and stable inverse in the same commuting
   family. Closure uses category, pointwise and intertwining laws rather
   than another matrix search. The full family is sum-closed, but its
   invertible members need not be: a member plus itself can be zero.
   No algebra structure or default is selected.
+
+  [Non-scalar polynomial commutants](../../theories/Instance/Bool/CocyclePairCentralizerPolynomial.v)
+  classifies commuting maps as zero, identity, the original map or its sum
+  with identity, and proves pairwise commutation without selecting an algebra.
 
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
