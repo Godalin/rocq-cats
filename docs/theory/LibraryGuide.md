@@ -164,6 +164,13 @@ and dependent type theory.
   The same selected maps are retained; equations compare setoid actions, not
   natural-isomorphism classes of the single-object coefficient functors.
 
+  [The fixed-pair triangle criterion](../../theories/Instance/Set/Simplicial/Cocycle/InverseCriterion.v)
+  detects a specified inverse equation by recovered coefficient actions and
+  constructs both actual inverse cylinders without replacing the reverse map.
+  [Two-Boolean coefficient swap](../../theories/Instance/Bool/CocycleSwap.v)
+  is a concrete involutive self-equivalence with a nonidentity generated
+  homotopy class, detected by an asymmetric triangle.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and
