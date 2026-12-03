@@ -479,3 +479,26 @@ change to the earlier deep-forward-coordinate native-reduction boundary.
 [Universal-pair criterion](../../theories/DTT/SigmaRepresentation.v) ·
 [Strict clients](../../tests/dtt/SigmaRepresentation.v) ·
 [Decoded universal elements](../../tests/dtt/SigmaRepresentationModel.v)
+
+## Candidate comparisons commute with substitution
+
+For two supplied candidates for the same dependent pair, the original context
+comparison and the comparison of their reindexed candidates commute with the
+actual display lifts. The reverse square uses the stored inverse maps. These
+squares follow from the existing forward/inverse reindex equations, with no
+new pullback choice or universal-property proof.
+
+The induced term comparison is natural under substitution. Its proof uses the
+original term-section equations and pairing injectivity, not native equality of
+sections, inverse witnesses or type boundaries. Actual Code/El consumers use
+negation and a noninjective constant base substitution, with two selected sum
+inverses and nonconstant decoding. A real setoid rewrite uses the resulting
+term equation. Native checks cover the first coordinate and the directly
+substituted comparison; the deep reindexed second coordinate remains governed
+by specified equality, retaining the previously documented reduction boundary.
+This is fixed-candidate coherence, not stable/global Sigma selection or the
+identity/composition coherence of a globally selected family.
+
+[Comparison/substitution coherence](../../theories/DTT/SigmaComparisonSubstitution.v) ·
+[Strict clients](../../tests/dtt/SigmaComparisonSubstitution.v) ·
+[Nonconstant decoded consumers](../../tests/dtt/SigmaComparisonSubstitutionModel.v)
