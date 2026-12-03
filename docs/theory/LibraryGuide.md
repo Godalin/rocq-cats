@@ -335,6 +335,15 @@ sufficient. It is mono exactly when target relation membership reflects to
 an actual source relation factor. Coverage and reflection produce a stored
 quotient inverse by the existing classifier balancedness theorem, without
 a chosen inverse or a section of the base map.
+The general [regular epimorphism theory](../../theories/Cat/RegularEpi.v)
+retains a Type-valued parallel pair and its coequalizer property, without
+chosen coequalizers. Its diagonal against any mono reads that original
+mediator; cancellation derives the second triangle and compares independent
+presentations. A regular epimorphic mono uses the same diagonal as its inverse.
+The optional [Topos consumers](../../theories/Topos/RegularEpi.v) turn an epi
+with a supplied kernel pair into such a witness. The existing image factors
+are regular, and a supplied pullback remains regular using the supplied
+kernel of its actual leg. No kernel or image choice is replaced.
 Full doctrine packaging, a packaged
 regularity theory and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
