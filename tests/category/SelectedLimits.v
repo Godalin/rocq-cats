@@ -1,11 +1,16 @@
 From Cats Require Import
   Cat.Core
   Cat.Terminal
-  Cat.Pullback.
+  Cat.Pullback
+  Cat.Equalizer
+  Cat.Coequalizer
+  Instance.Set.Core
+  Instance.Set.Equalizer
+  Instance.Set.Coequalizer.
 
 (** * Registered fixed-category choices
 
-    These test-only bundles exercise both mixins as Minks components.
+    These test-only bundles exercise the chosen structures as Minks components.
     Their inherited views must keep the supplied witnesses by conversion. *)
 
 Minks.Struct PullbackChoice
@@ -61,3 +66,36 @@ Proof.
 Qed.
 
 End Choices.
+
+(** Pack two independent choices on the same category. Coequalizing uses
+    precisely the opposite equalizer carried by the second component. *)
+
+Minks.Struct EqualizerChoices
+  extends Cat
+  with  selectedEqualizer : HasEqualizer,
+        selectedCoequalizer : HasCoequalizer.
+
+Example packed_op_equalizer (C : Cat) (E : HasEqualizer C) (Q : HasCoequalizer C)
+  : @hasOpEqualizer _ (EqualizerChoices_selectedCoequalizer (MakeEqualizerChoices C E Q))
+    = @hasOpEqualizer C Q
+  := eq_refl.
+
+(** On setoids, both mediators recover the supplied map on representatives. *)
+
+Section SetoidMediators.
+#[local] Existing Instance SetCat_HasEqualizer.
+#[local] Existing Instance SetCat_HasCoequalizer.
+
+Context {X Y Q : SetC} (f g : X →r Y).
+
+Example equalizer_mediator_value (q : Q →r X)
+    (H : (f ∘r q) ≈f (g ∘r q)) (x : Q)
+  : eqι (C := SetCat) f g (equalize (C := SetCat) q H x) = q x
+  := eq_refl.
+
+Example coequalizer_mediator_value (q : Y →r Q)
+    (H : (q ∘r f) ≈f (q ∘r g)) (y : Y)
+  : coequalize (C := SetCat) q H (coeqπ (C := SetCat) f g y) = q y
+  := eq_refl.
+
+End SetoidMediators.
