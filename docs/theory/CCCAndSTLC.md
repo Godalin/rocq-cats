@@ -684,3 +684,24 @@ application. This is an action on the existing syntax types and substitution
 Hom, not a new exponential structure or an arbitrary-presheaf classification.
 No Gluing/Hom, semantic value or `Realizes` interface changes, and no model
 transport or full C claim follows; the model pause boundary is unchanged.
+
+### Explicit finite-product preservation of the term representation
+
+[TermCartesianEmbedding](../../theories/STLC/TermCartesianEmbedding.v) equips
+the existing term representation with an explicit `IsCartF` value for the
+original `TyCat` choices. It transports the existing pointwise terminal and
+product cones through the accepted unit and product comparisons, using general
+terminal/apex isomorphism transport. It does not repeat universal-property
+proofs or register preservation as a global default.
+
+The resulting canonical product comparison agrees with the original splitter
+and pairing inverse in specified natural equality. Its full preservation
+package retains actual unit arrows and pair mediators; the generic cartesian
+functor pairing law is exercised on actual syntax substitutions. Consumers
+check both strict renaming/equality orders, original inverse computations,
+renaming naturality, real rewriting and the distinction between product eta
+and native equality.
+
+This is finite-product preservation of the existing syntax representation,
+not exponential preservation, a semantic or `Realizes` action, or full C.
+Formal Gluing/Hom and the model pause boundary remain unchanged.
