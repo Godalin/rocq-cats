@@ -3013,3 +3013,20 @@ the nonidentity effect erasure map. The resulting computational functor keeps
 that exact arrow map, changes reset natively, and computes on sequences and
 both pure-comparison components. Carrier and equality bounds remain independent;
 no base Hom-to-value bound is needed for this coend-free construction.
+
+### Selected inverses of operational maps
+
+[The selected inverse construction](../../theories/Cat/Profunctor/Promonad/Inverse.v)
+starts with a supplied natural isomorphism preserving pure and sequencing.
+Its original component inverse also preserves those operations, by transporting
+through both designated inverse equations. The induced computational functors
+have identity-component natural isomorphisms from both composites to the
+respective identity functors, with specified identity inverse components.
+This concerns the given invertible map; it assumes no global equivalence of
+categories of structures. Existing strength-inverse theory supplies context
+preservation without another compatibility field or proof reconstruction.
+
+The concrete consumer conjugates Boolean effects by flip. It is nonidentity
+on reset, is its own selected inverse, and preserves the noncommuting
+sequencing model. Both computational directions and comparison components
+compute. No coends or additional chosen structure are needed.

@@ -10,3 +10,4 @@ Monoid.v
 OfMonoid.v
 Morphism.v
 Map.v
+Inverse.v
