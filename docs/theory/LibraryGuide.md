@@ -470,6 +470,13 @@ and dependent type theory.
   preserves the transient part too, using general pointwise coefficient
   postcomposition and recovery of arbitrary actual coefficient actions.
 
+  [Multiplying decompositions](../../theories/Instance/Bool/CocyclePairDecompositionProduct.v)
+  proves that stable cores preserve commuting composition and that the
+  transient of a composite is the sum of its two mixed terms. In this
+  finite two-dimensional model the product of two commuting transients
+  vanishes. Even for commuting maps the core need not preserve pointwise
+  sums, as a shear and identity demonstrate.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
