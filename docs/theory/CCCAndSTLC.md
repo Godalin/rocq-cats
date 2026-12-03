@@ -745,3 +745,25 @@ This is coherence within the original syntax choices, not exponential
 preservation for arbitrary presheaf parameters or semantic/`Realizes` action.
 Formal Gluing/Hom and the model pause boundary are unchanged; no full C claim
 is made.
+
+### Recovering arbitrary binary natural term operations
+
+[TermBinaryRecovery](../../theories/STLC/TermBinaryRecovery.v) combines the
+existing split/pair comparison with the transparent fullness preimage. Every
+natural operation from two selected term presheaves is recovered as an actual
+singleton substitution out of the original product type. Both reconstruction
+paths use the accepted image/preimage and product inverse paths, with specified
+source or natural equality rather than equality of witness records.
+
+The image of the original syntax curry of the recovered binary substitution
+agrees with the existing representable-parameter curry of the original
+operation. Conversely, recovering that curry agrees with currying the recovered
+substitution by faithfulness. This does not rebuild a transposition universal
+property. Concrete pairing and application recover their actual product-variable
+terms; pairing retains its product eta expansion rather than becoming the raw
+identity. Consumers check strict levels, actual renaming and a real rewrite
+through the derived recovery `Proper` instance.
+
+Both inputs still range over syntax term presheaves. No arbitrary-presheaf
+parameter exponential, semantic or `Realizes` action is asserted. Formal
+Gluing/Hom and the model pause boundary remain unchanged; this is not full C.
