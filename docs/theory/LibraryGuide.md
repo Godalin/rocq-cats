@@ -363,6 +363,13 @@ and dependent type theory.
   representative according to self-interaction, without a global action
   or a chosen image structure.
 
+  [The exact rank-one conjugacy criterion](../../theories/Instance/Bool/CocyclePairRankOneConjugacyCriterion.v)
+  compares self-interaction flags. Equal flags give an explicit between-map
+  coordinate isomorphism retaining its decoded adjugate. Conversely, any
+  supplied actual coordinate isomorphism preserves the flag, by comparing
+  its given inverse with the adjugate only in NatEq. Thus the idempotent and
+  nilpotent rank-one types are precisely the two actual conjugacy classes.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
