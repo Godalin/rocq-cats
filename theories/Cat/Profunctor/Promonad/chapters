@@ -25,3 +25,4 @@ MapCancellation.v
 StrongCancellation.v
 StrongFullInverse.v
 StrongIsoRecognition.v
+Conjugation.v

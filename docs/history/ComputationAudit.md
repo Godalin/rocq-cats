@@ -3218,3 +3218,17 @@ with the original strong inverse without equating strength/monoid witnesses.
 The effect consumer checks exact inverse/preimage/recovered value conversion;
 Type-valued fixtures retain native-distinct supplied inverse choices. This is
 a local criterion in existing categories, not a new structure or global equivalence.
+
+### Conjugating maps by nonidentity pure boundaries
+
+[Operational conjugation](../../theories/Cat/Profunctor/Promonad/Conjugation.v)
+uses a supplied natural automorphism of the target pure functor. General
+TransportF conjugates the original computation functor by the same selected
+objectwise inverses. A composite pure comparison normalizes only in specified
+equality, so accepted recovery supplies a natural operational map preserving
+pure and sequencing without reproving transport laws. Its computation lifting
+compares with the original through generally nonidentity boundary components.
+The effect consumer recovers flip conjugation of the identity handler: reset
+changes, and both comparison directions compute as flip. Type-valued fixtures
+retain independent native boundary/inverse choices. No new shared structures
+or global equivalence are introduced.
