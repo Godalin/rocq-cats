@@ -767,3 +767,26 @@ through the derived recovery `Proper` instance.
 Both inputs still range over syntax term presheaves. No arbitrary-presheaf
 parameter exponential, semantic or `Realizes` action is asserted. Formal
 Gluing/Hom and the model pause boundary remain unchanged; this is not full C.
+
+### Simultaneous substitution in binary operations
+
+[TermBinarySubstitution](../../theories/STLC/TermBinarySubstitution.v) changes
+both syntax inputs contravariantly and the result covariantly, using the
+ordinary product/composition action in the existing functor category. Derived
+respectfulness, identity and successive-substitution laws retain the actual
+maps. For given natural isomorphisms, both change/undo paths use the three
+original selected inverses and their specified equations, not record equality.
+
+Product-comparison naturality shows that imaging source substitution composition
+commutes with this action. Existing binary reconstruction and unary fullness
+then show that recovery commutes with arbitrary natural input/result changes:
+the resulting source map composes the actual recovered result map, original
+binary substitution and product of the two recovered input maps. No new
+universal property or choice of inverse is needed.
+
+Consumers include actual projection-input/duplication-output computation, full
+selected inverse data, real rewriting through the new operation's derived
+`Proper`, actual renaming and both strict renaming/equality orders. Inverse
+round trips are specified equalities, not native computations. Inputs remain
+syntax term presheaves; Gluing/Hom, semantics, `Realizes` and the model pause
+boundary are unchanged. No arbitrary-presheaf exponential or full C is claimed.
