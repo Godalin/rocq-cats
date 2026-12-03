@@ -92,4 +92,5 @@ Cocycle/SphereCylinder.v
 Cocycle/Homotopy.v
 Cocycle/MapComposition.v
 Cocycle/CoefficientHomotopy.v
+Cocycle/MapRecovery.v
 Cocycle/Nerve.v

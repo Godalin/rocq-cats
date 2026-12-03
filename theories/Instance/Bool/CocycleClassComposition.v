@@ -136,9 +136,10 @@ Lemma bool_coefficient_class_unit_value
   : bool_coefficient_class_value_resp (1 : BoolCoefficientMapClassS_Monoid) = true.
 Proof. reflexivity. Qed.
 
-(** Composition is commutative on these two classes, not on arbitrary maps. *)
+(** Composition is commutative on these classes; general model self-map
+    monoids need not be commutative. *)
 
-(** 复合在这两个类上交换，并非在任意映射上交换。 *)
+(** 复合在这些类上交换；一般模型的自映射幺半群未必交换。 *)
 
 Lemma bool_coefficient_class_mul_comm (x y : BoolCoefficientMapClassS_Monoid)
   : x ⋅ y ≈S y ⋅ x.

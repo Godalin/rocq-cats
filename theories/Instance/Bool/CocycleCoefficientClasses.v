@@ -9,12 +9,13 @@ From Cats.Set Require Import
     Classify only the homotopy-saturated image of coefficient-induced
     endomorphisms. Representatives remain actual simplicial maps, and
     membership retains a coefficient functor and a generated homotopy
-    witness. This is not a classification of all simplicial self-maps. *)
+    witness. Exhaustivity among all simplicial self-maps is established
+    separately by coefficient recovery. *)
 
 (** * Boolean 系数映射的两个类
 
     这里只分类系数诱导自映射的同伦饱和像。代表仍是实际单纯映射，隶属保留
-    一个系数函子及生成同伦见证。这不是全部单纯自映射的分类。 *)
+    一个系数函子及生成同伦见证。像在全部单纯自映射中的穷尽性由独立的系数恢复定理证明。 *)
 
 (** The saturated image inherits generated map equality and keeps its
     Type-valued membership data without comparing those witnesses. *)

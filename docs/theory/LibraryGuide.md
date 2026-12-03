@@ -120,8 +120,8 @@ and dependent type theory.
   an explicit setoid isomorphism with Boolean coefficients. Membership
   retains an inducing functor and an actual generated homotopy witness;
   equality ignores those witnesses. Identity and collapse are selected
-  representatives, and sphere evaluation gives the inverse. This concerns
-  that saturated image, not all simplicial self-maps.
+  representatives, and sphere evaluation gives the inverse. On its own this
+  classifies the saturated image; recovery below proves it exhaustive.
 
   [Generated map composition](../../theories/Instance/Set/Simplicial/Cocycle/MapComposition.v)
   descends pre/postcomposition along actual homotopy generators and gives
@@ -133,6 +133,18 @@ and dependent type theory.
   and idempotent. The general self-map monoid need not be commutative:
   projection and exchange on the two-Boolean coefficient model distinguish
   the two composition orders even under generated homotopy.
+
+  [Map recovery](../../theories/Instance/Set/Simplicial/Cocycle/MapRecovery.v)
+  recovers a coefficient functor from every actual natural transformation
+  between cocycle models. Degeneracy forces its unit law, and a tetrahedron
+  with labels `x,y,xy,1` forces multiplication. The model round trip is a
+  natural equality; the coefficient round trip has unit-component natural
+  isomorphism. Generated homotopy and natural equality consequently agree
+  for all such maps, over arbitrary coefficient monoids. The
+  [full Boolean classification](../../theories/Instance/Bool/CocycleAllMaps.v)
+  now applies to every self-map, preserving its original representative
+  and explicitly recovering its inducing functor. Its two-class isomorphism
+  and conjunction composition law reuse the earlier image classification.
 
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
