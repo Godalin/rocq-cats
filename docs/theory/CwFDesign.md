@@ -297,3 +297,19 @@ This does not select stable Sigma codes or new shared foundations.
 [Elimination](../../theories/DTT/SigmaElimination.v) ·
 [Strict clients](../../tests/dtt/SigmaElimination.v) ·
 [Actual decoded-sum consumer](../../tests/dtt/SigmaEliminationModel.v)
+
+## Comparing fixed sum candidates
+
+Two candidates for the same dependent pair have transparent term comparisons:
+first split with the source, then join with the target. These preserve the
+complete dependent coordinates, commute with pairing, and preserve the first
+term. Identity, composition and inverse laws use designated term equality;
+no equality of codes or inverse witnesses is assumed. An explicitly lifted
+isomorphism packages the same two comparisons at independent common size bounds.
+The actual decoded-sum consumer exhibits different native results for different
+valid inverse choices while verifying the comparison laws. This is comparison
+at one fixed context, not substitution stability or a global Sigma selection.
+
+[Comparison and coherence](../../theories/DTT/SigmaComparison.v) ·
+[Strict clients](../../tests/dtt/SigmaComparison.v) ·
+[Selected-inverse consumer](../../tests/dtt/SigmaComparisonModel.v)
