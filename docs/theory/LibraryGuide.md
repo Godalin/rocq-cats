@@ -313,6 +313,12 @@ and dependent type theory.
   monoid's commutativity witness, its native multiplication is a functor
   from that square, with no new structure, default or product choice.
 
+  [Cocycle pointwise multiplication](../../theories/Instance/Set/Simplicial/Cocycle/Pointwise.v)
+  combines the original pair/join with that coefficient functor for maps
+  from any simplicial source. It retains raw triangle products and gives
+  specified-equality respectfulness, commutativity, associativity and source
+  precomposition, without a new product or algebra choice.
+
   [Square-coordinate splittings](../../theories/Algebra/Monoid/SquareSplit.v)
   require only the original monoid and its unit, without commutativity or
   inverses. [Coefficient retractions](../../theories/Instance/Set/Simplicial/Cocycle/Split.v)
@@ -445,6 +451,13 @@ and dependent type theory.
   core is characterized by the other reflexive inverse equation. Cycles
   remain cycles: idempotence of normalization does not mean its output map
   is idempotent. No image object or general inverse structure is chosen.
+
+  [Stable/transient decomposition](../../theories/Instance/Bool/CocyclePairDecomposition.v)
+  uses the same operation as pointwise xor on the original Boolean-pair
+  model. The original map is its stable core plus a square-zero transient
+  part, and both composition orders of the parts vanish. Commutativity is
+  explicit evidence for the existing coefficient multiplication, not a
+  default structure or a code/ring bundle.
 
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
