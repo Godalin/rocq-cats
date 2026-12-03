@@ -448,6 +448,10 @@ any whose set of shared bare heads is strictly contained in that of
 another. Require exactly one remaining assignment. In particular, two
 distinct compatible keys are ambiguous unless other dependencies rule
 one out; an incompatible key need not consume the bare witness.
+For the selected assignment, a parameter first introduced by a keyed
+component must bind the key's spelling without capture; reject a name
+collision rather than freshening this spelling. Reusing an existing
+parameter does not introduce a binder.
 
 \paragraph{Emit binders in scope.}
 \rdefn{Binder-Order}. Emit the child's header $\Delta$ in declaration

@@ -17,6 +17,7 @@ type selection = Witness of GlobRef.t | Ordinary
 
 type dependency = {
   key : selected_key option;
+  binder_key : selected_key option;
   selection : selection;
   arguments : constr_expr list;
   instance : instance_expr option;
@@ -224,7 +225,7 @@ let add_dependency env sigma reserved dependencies reference instance arguments 
   | [] ->
     let name = binder_name reference reserved written_key in
     let parameter = dependency_parameter reference name instance arguments in
-    { key; selection = Witness reference; arguments; instance; parameter; shared = false } :: dependencies, name
+    { key; binder_key = written_key; selection = Witness reference; arguments; instance; parameter; shared = false } :: dependencies, name
   | _ -> error "More than one selected component matches an inherited mixin."
 
 let read_arguments reference = function
@@ -303,7 +304,7 @@ let add_ordinary_field instance key ty ctx inputs reserved dependencies =
   | None ->
     let name = Namegen.next_ident_away key.spelling reserved in
     let parameter = parameter name (Default Glob_term.Explicit) ty in
-    { key = Some key; selection = Ordinary; arguments; instance = None;
+    { key = Some key; binder_key = Some key; selection = Ordinary; arguments; instance = None;
       parameter; shared = false } :: dependencies, name
 
 (* Rocq's concrete-syntax equality deliberately ignores the payload of
@@ -560,7 +561,15 @@ let inheritance universes header own field_names parents =
         failure := Some (Exninfo.capture exn) in
   search GlobRef.Map_env.empty GlobRef.Set_env.empty;
   match !solutions with
-  | [_, result] -> result
+  | [_, (inherited, views)] ->
+    (* Check the public names after resolving sharing. A name collision
+       must not make a different component assignment win. *)
+    List.iter (fun d -> match d.binder_key with
+      | Some key when not (Id.equal key.spelling d.parameter.name) ->
+        error ("Inherited component key " ^ Id.to_string key.spelling ^
+               " is already in scope; its parameter cannot be renamed.")
+      | _ -> ()) inherited;
+    inherited, views
   | [] -> Exninfo.iraise (Option.get !failure)
   | _ -> ambiguous ()
 

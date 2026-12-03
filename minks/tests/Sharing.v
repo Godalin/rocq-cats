@@ -12,6 +12,17 @@ Minks.Struct KeyedFlags
   extends TwoFlags
   exports BothFlags [carrier].
 
+(** Expanding the export introduces parameters named by its component
+    keys. Do not silently rename a key to avoid a header binder. *)
+
+Fail Minks.Mixin FlagNameClash (leftFlag : Type)
+  extends BothFlags leftFlag
+  := { clashing_law : True }.
+
+Minks.Mixin FlagNames (A : Type)
+  extends BothFlags A
+  := { ordered_flags : bool * bool := (@flag leftFlag, @flag rightFlag) }.
+
 Fail Minks.Mixin PlainFirst (A : Type)
   extends HasFlag, BothFlags A
   := { plain_first_law : True }.
