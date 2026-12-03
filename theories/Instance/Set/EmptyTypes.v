@@ -41,4 +41,19 @@ Proof.
   intros f _ x. destruct (Hu x.2).
 Defined.
 
+(** Select the supplied empty code at every context. Stability uses
+    primitive reflexivity; initiality is the preceding candidate construction.
+    This model is explicit and never registered as a default. *)
+
+(** 在每个上下文选择给定空代码。稳定性使用原始自反见证，始性复用前述候选构造；
+    此模型显式启用，不注册为默认实例。 *)
+
+Program Definition CodeEmptyTypes
+  : HasEmptyType (CodeTyTmF El) (HC := CodeExtensions El)
+  :=
+  {|EmptyTy Γ := const[Γ] u
+  ; empty_ty_sub Γ Δ σ := λ δ, reflexivity u
+  ; empty_context_initial Γ := code_empty_type Γ
+  |}.
+
 End CodeEmptyTypes.

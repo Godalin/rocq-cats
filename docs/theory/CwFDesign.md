@@ -196,6 +196,36 @@ value computation. The model and its chosen context extensions stay explicit.
 [Independent levels](../../tests/dtt/EmptyTypes.v) ·
 [Concrete model](../../tests/dtt/EmptyTypeModel.v)
 
+## Selected stable empty types
+
+Specified type conversion preserves an empty-type candidate: the existing
+context-extension isomorphism transports initiality by terminality in the
+opposite category. The transported universal arrow uses the original inverse
+conversion; no new initiality proof or equality of law records is required.
+
+`HasEmptyType T` is an optional Minks mixin tied to the same selected context
+extensions. It stores only `EmptyTy`, a designated `empty_ty_sub` comparison
+and initiality of each selected extension. Reindexed selected codes are empty
+by conversion from the selected source code. Code comparison is explicit;
+it is not inferred merely from isomorphism of two initial contexts.
+
+`empty_context_map` converts the source code then uses the original
+substitution lift. Its projection square, respectfulness and identity/
+composition equations are derived. The same maps form `EmptyContextF` and
+its original projections form `EmptyProjectionN` to identity. These structures
+are explicit and the projections are not asserted invertible.
+`chosen_empty_elim_sub` supplies elimination coherence without a new field.
+
+`CodeEmptyTypes` selects the given empty code in the existing Code/El model,
+retaining primitive code reflexivity and the preceding initiality witness.
+The regression also uses a proof-relevant code setoid with distinct Boolean
+stability witnesses: both choices remain observable as data. Kernel
+conversion checks retain the actual initiality, elimination, context-map and
+projection operations; no equality of arbitrary proof records is imposed.
+
+[Chosen strict clients](../../tests/dtt/ChosenEmpty.v) ·
+[Selected-code and Type-witness model](../../tests/dtt/ChosenEmptyModel.v)
+
 ## Models and size
 
 The setoid model starts with a setoid of type codes and a coherent family
