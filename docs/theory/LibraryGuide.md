@@ -79,6 +79,10 @@ and dependent type theory.
   natural-isomorphism equality and identity/composition witnesses. Its target
   categories have the original single unit object; it does not rebind
   arbitrary categories to common object universes or package a pseudofunctor.
+  [Commutative coefficient shears](../../theories/Algebra/Group/Shear.v)
+  use the existing product endomorphism monoid: forward shear requires only
+  a commutative monoid, while its explicit reverse uses the selected group
+  inverse. Interchange and the original group inverse laws supply all laws.
   The [boolean xor group and its action](../../theories/Instance/Bool/Action.v)
   provide a non-thin example whose nonidentity loop swaps boolean elements;
   its regular action reuses the covariant Hom functor.
@@ -249,6 +253,14 @@ and dependent type theory.
   contains the original adjacent swaps and is noncommutative by the existing
   triangle counterexample, with braid and cube relations. No classification
   of its full automorphism group is asserted.
+
+  [A Boolean cocycle shear](../../theories/Instance/Bool/CocycleShear.v)
+  provides an actual automorphism beyond coordinate permutations of two
+  coefficients. Its actual inverse cylinders reuse the general selected
+  reverse; the diagonal triangle separates it from identity and swap, even
+  under generated homotopy. Shear and swap do not commute, and their product
+  has cube equal to the unit. No full automorphism-group classification is
+  asserted.
 
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps

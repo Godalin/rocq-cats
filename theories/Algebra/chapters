@@ -17,3 +17,4 @@ Monoid/ConjugationComposition.v
 Monoid/ConjugationChange.v
 Group/Conjugation.v
 Group/ConjugationFamily.v
+Group/Shear.v
