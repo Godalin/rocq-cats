@@ -3,7 +3,7 @@ From Minks Require Import all.
 From MinksExamples Require Import Algebra.
 From MinksTests Require Import Commands.
 
-(** * Witness sharing in parent order
+(** * Witness sharing across all parents
 
     The ordinary parent contributes an unkeyed [HasFlag]. The virtual
     parent contributes two occurrences of the same class with distinct keys. *)
@@ -12,28 +12,66 @@ Minks.Struct KeyedFlags
   extends TwoFlags
   exports BothFlags [carrier].
 
-Minks.Mixin PlainFirst (A : Type)
+Fail Minks.Mixin PlainFirst (A : Type)
   extends HasFlag, BothFlags A
-  :=
-  { plain_and_left : @flag hasFlag = @flag (@BothFlags_leftFlag A bothFlags)
-  ; plain_and_right : bool * bool :=
-      (@flag hasFlag, @flag (@BothFlags_rightFlag A bothFlags))
-  }.
-
-Check @PlainFirst : ∀ (A : Type) (left right : HasFlag), Type.
-
-(** The constructor accepts reflexivity for the left flag even when the
-    right flag computes to a different boolean. *)
-
-Example plain_shares_only_left (A : Type)
-  : @plain_and_right A {| flag := true |} {| flag := false |}
-      (@Build_PlainFirst A {| flag := true |} {| flag := false |} eq_refl)
-    = (true, false)
-  := eq_refl.
+  := { plain_first_law : True }.
 
 Fail Minks.Mixin KeyedFirst (A : Type)
   extends BothFlags A, HasFlag
   := { keyed_first_law : True }.
+
+(** Only the right flag supports the exported diagonal pair. Choosing the
+    left flag would satisfy the bare flag alone, but not the pair. *)
+
+Minks.Struct RightDiagonal
+  extends TwoFlags
+  with rightPair : FlagPair [rightFlag, rightFlag]
+  exports HasRightDiagonal [carrier].
+
+Minks.Mixin SelectedRight (A : Type)
+  extends HasFlag, FlagPair hasFlag hasFlag, HasRightDiagonal A
+  := { selected_flag : bool := @flag hasFlag }.
+
+Example selected_right_computes (A : Type) (r l : HasFlag) (d : FlagPair r r)
+    (w : @SelectedRight A r d l)
+  : @selected_flag A r d l w = @flag r
+  := eq_refl.
+
+Minks.Mixin NeedsDiagonal
+  extends HasFlag, FlagPair hasFlag hasFlag
+  := { diagonal_law : True }.
+
+Minks.Mixin SelectedRightReversed (A : Type)
+  extends HasRightDiagonal A, NeedsDiagonal
+  := { reversed_law : True }.
+
+Check @SelectedRightReversed : ∀ (A : Type) (r : HasFlag) (d : FlagPair r r)
+  (l : HasFlag), @NeedsDiagonal r d → Prop.
+
+(** Naming the right flag explicitly in the pair leaves the separate
+    bare flag unconstrained, so both assignments are still possible. *)
+
+Fail Minks.Mixin UnrelatedFlag (A : Type)
+  extends HasRightDiagonal A, HasFlag, FlagPair rightFlag rightFlag
+  := { selected_diagonal : True }.
+
+(** A keyed point at a different index cannot supply a bare point. *)
+
+Minks.Struct IndexedChoice (A : Type)
+  with namedPoint : HasPoint [A]
+  exports HasIndexedChoice [].
+
+Minks.Mixin SeparateBool
+  extends HasPoint bool, HasIndexedChoice nat
+  := { unused_bool : True }.
+
+Check @SeparateBool : HasPoint bool → HasPoint nat → Prop.
+
+Minks.Mixin UniqueNat
+  extends HasIndexedChoice nat, HasPoint nat
+  := { unique_nat : True }.
+
+Check @UniqueNat : HasPoint nat → Prop.
 
 (** Repeating the same parent contributes one witness. *)
 

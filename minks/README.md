@@ -90,9 +90,11 @@ Minks.Mixin Name binders
   parent and reaching it through several paths both share one compatible
   witness. Match by mixin and key, then let Rocq check the selected witness
   at every required application, including indices with transparent aliases.
-  Distinct explicit keys keep distinct witnesses. An unkeyed occurrence
-  with multiple candidates is ambiguous. A unique candidate with an
-  incompatible type rejects the declaration.
+  Distinct explicit keys keep distinct witnesses. Consider all parents when
+  assigning bare requirements to keys. Keep an independent witness when no
+  compatible key can supply it. If more than one maximal sharing assignment
+  typechecks, reject the declaration rather than choosing by visit order.
+  Repeated uses of one key must agree even when the body ignores them.
 - **Relative parents.** Supply the fixed parameters of an exported class as
   ordinary arguments. Minks visits its remaining fields in constructor
   order and inserts their component witnesses. The selected dependency
