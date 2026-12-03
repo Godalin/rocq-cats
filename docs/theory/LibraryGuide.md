@@ -469,6 +469,16 @@ of the terminal/pullback basis, not new default instances. The explicit
 terminal and pullbacks and binds both derived components to those same
 pullbacks. Its derived products need not be natively equal to the Topos's
 original product choice. The Topos/ETCS parent chain is unchanged.
+The general [regular-epi kernel-pair theory](../../theories/Cat/RegularEpiKernelPair.v)
+shows that any regular epi coequalizes any supplied kernel pair. It transports
+the Type-valued coequalizing equation along the given kernel mediator, then
+reads the same original coequalizer mediator stored by regularity. The arrow,
+its codomain, original pair and chosen operations are not replaced. Beta,
+uniqueness, comparison of independent kernels/regularity witnesses and
+postcomposition naturality use specified Hom equality, with no chosen
+pullbacks or classifier. The optional
+[Topos comparison](../../theories/Topos/RegularEpiKernelPair.v) compares this
+descent with the old classifier-selected descent by Hom equality only.
 Full doctrine packaging, exactness and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
 of two images in a double power object. They construct binary injections,
