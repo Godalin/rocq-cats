@@ -3273,3 +3273,16 @@ The noncommuting two-bit state consumer checks ordered reset outputs, restored
 reset and the inverse of the computation comparison; the restored map still
 satisfies the full conditional monoid diagrams. No action structure or global
 equivalence is introduced.
+
+### Specified equality of conjugation data
+
+[Conjugation respectfulness](../../theories/Cat/Profunctor/Promonad/ConjugationRespect.v)
+compares two operational maps and two pure boundaries using only the supplied
+NatEq of their forward data. General inverse uniqueness derives equality of
+the independently selected inverse boundaries. Composition respectfulness then
+compares the conjugated maps and their actual computation liftings; a NatEq
+square relates this change of data to the nonidentity boundary comparisons.
+No function, naturality or inverse-witness records are identified. The two-bit
+state consumer compares flip with flip-after-swap-after-swap; Type-valued
+fixtures allow both original maps and selected inverse values to differ natively
+while retaining specified equality. No new shared structure is introduced.
