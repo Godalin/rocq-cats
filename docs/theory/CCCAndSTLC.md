@@ -885,3 +885,29 @@ preserve the inverse of a nonidentity product associator. This is a reusable
 prerequisite; no dependent production syntax category or new CCC/model has
 been enabled. Formal Gluing/Hom, semantics, `Realizes` and the model pause
 boundary remain unchanged; no full C claim follows.
+
+### Explicit syntax function categories and their representation
+
+[TermFunctionCategory](../../theories/STLC/TermFunctionCategory.v) uses the
+accepted natural Hom setoids and selected internal operations to assemble an
+explicit category for each syntax parameter. It does not change TyCat or the
+formal Gluing Hom, nor choose products/exponentials for this new category.
+The accepted generic fixed-context category on TyCat is represented by
+`TermContextSyntaxF`; its full-faithfulness package retains the original
+transparent singleton-term preimage, without a native Hom isomorphism forcing
+source and natural-map sizes to coincide.
+
+`TermFunctionReindexF` precomposes with any natural syntax parameter map. Its
+identity and composition laws are the accepted parameter laws. A natural
+isomorphism compares this reindexing/representation square with source
+reindexing along the actual recovered parameter. Forward and stored inverse
+components remain the original represented identity. This is neither equality
+of functor records nor a complete pseudofunctor/equivalence package.
+
+Strict-level consumers retain full-category operations, complete chosen
+preimages and comparison inverses. Actual projection parameter substitution,
+source square, derived rewrites and renaming are checked. Because the equality
+bound is not visible in the bare category sort, the consumer explicitly pins
+the semantic carrier/equality/law universes rather than accepting a smaller
+inferred category instance. Gluing/Hom, semantics, `Realizes` and the model
+pause boundary remain unchanged; no global model, CCC or full C is claimed.
