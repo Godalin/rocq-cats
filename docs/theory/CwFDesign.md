@@ -556,3 +556,35 @@ presentation-independence law, including a real setoid rewrite.
 [Composition comparison and boundary criterion](../../theories/DTT/SigmaComposition.v) ·
 [Strict clients](../../tests/dtt/SigmaComposition.v) ·
 [Decoded consumers](../../tests/dtt/SigmaCompositionModel.v)
+
+## Canonical three-substitution paths
+
+General double-presentation transport first compares supplied sum candidates
+through their single extensions and a designated equality of result types.
+It preserves the base, retains the selected inverses, is independent of the
+chosen equality witness in Hom equality, and satisfies composition and identity
+laws without identifying proof records or requiring the same first/second types.
+
+For three substitutions, the left canonical path substitutes the first
+composition witness along the third substitution, then uses the accepted
+comparison for the composite and third substitution. The right path uses the
+last two substitutions, then the first with their composite, and finally the
+explicit base-associativity conversion. Both paths normalize to transport along
+the same endpoints. Their forward maps and stored reverse maps agree by specified
+Hom equality; base and universal-pair equations retain the whole result witness.
+
+This is coherence of canonical paths through single presentations. It does not
+normalize the three double-type boundaries independently of a candidate, assert
+a global/stable Sigma selection, or strengthen the deep-second-coordinate
+native-reduction boundary. No shared category or comprehension interface changes.
+
+Actual nonconstant Code/El consumers use negation, a noninjective constant
+substitution and negation again, for both supplied candidates. Base/first and
+inverse-base values compute; real setoid rewriting uses the path equation.
+Alias-code consumers additionally use different native code flags and distinct
+Type-valued equality tokens to exercise witness independence and composition.
+
+[General presentation transport](../../theories/DTT/SigmaPresentation.v) ·
+[Canonical path coherence](../../theories/DTT/SigmaAssociativity.v) ·
+[Strict clients](../../tests/dtt/SigmaAssociativity.v) ·
+[Decoded and alias-code consumers](../../tests/dtt/SigmaAssociativityModel.v)
