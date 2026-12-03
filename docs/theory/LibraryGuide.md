@@ -171,6 +171,13 @@ and dependent type theory.
   is a concrete involutive self-equivalence with a nonidentity generated
   homotopy class, detected by an asymmetric triangle.
 
+  [Three-Boolean coefficient permutations](../../theories/Instance/Bool/CocyclePermutations.v)
+  supply two adjacent involutive self-equivalences and the reverse-order
+  chosen inverse of their composite. Actual maps satisfy the braid and
+  composite-cube relations; an asymmetric triangle separates the two
+  composite orders even under generated homotopy. This does not classify
+  the full self-equivalence family.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and
