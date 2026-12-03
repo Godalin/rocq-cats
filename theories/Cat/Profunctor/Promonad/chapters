@@ -23,3 +23,4 @@ StrengthReflection.v
 StrengthDescent.v
 MapCancellation.v
 StrongCancellation.v
+StrongFullInverse.v

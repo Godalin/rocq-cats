@@ -3190,3 +3190,17 @@ that final step needs compatible operations and selected strong-pair coends.
 Actual consumers use conjugation/erasure and the full nonfaithful singleton
 quotient; the recovered inner multiplication square computes on a generated
 coend element. No shared structure or global equivalence is introduced.
+
+### Local strong monoid isomorphisms from computation preimages
+
+[Strong full inverse recovery](../../theories/Cat/Profunctor/Promonad/StrongFullInverse.v)
+combines the existing full-preimage natural inverse with StrongProfIso.
+The original strong forward map and supplied strengths remain selected;
+the backwards map reads exactly the original fullness preimages. Accepted
+inverse operational laws and the monoid-homomorphism criterion give both full
+backwards diagrams. The result is one local isomorphism in the existing
+MonoidCat, not a global equivalence or a new category structure. Only this
+monoid layer needs compatible operations and the selected strong-pair coends.
+The effect consumer retains forward/backwards maps and computes the inverse
+multiplication diagram on a generated coend element. Type-valued fixtures
+retain native-distinct full-preimage choices without equating law records.
