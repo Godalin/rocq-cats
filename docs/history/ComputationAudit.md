@@ -3245,3 +3245,17 @@ components agree with the direct combined component in target hom equality.
 The concrete two-bit state model uses first-bit flip and swap: the two orders
 produce different reset outputs. No action structure or global equivalence is
 introduced; native-distinct inverse choices remain visible in Type-valued checks.
+
+### Context-compatible conjugation
+
+[Strong conjugation](../../theories/Cat/Profunctor/Promonad/StrongConjugation.v)
+requires only the forward context equation for the supplied pure boundary.
+The target ContextF preserves its selected inverse; general inverse uniqueness
+then derives the backwards context equation, so no redundant inverse condition
+is imposed. Conjugation keeps the original source/target strengths and yields
+their specified preservation square without source compatibility. Only the
+final monoid-homomorphism theorem requires source compatibility and selected
+strong-pair coends. The two-bit noncommuting-effect consumer preserves the
+original transported operation and computes the full multiplication diagram.
+Type-valued fixtures permit native-incompatible inverse boundaries, comparing
+them only by their specified equality. No new shared structure is introduced.

@@ -27,3 +27,4 @@ StrongFullInverse.v
 StrongIsoRecognition.v
 Conjugation.v
 ConjugationCoherence.v
+StrongConjugation.v
