@@ -278,6 +278,13 @@ and dependent type theory.
   classes. No code group structure or global coefficient-action family is
   added.
 
+  [Computed Boolean-pair invertibility](../../theories/Instance/Bool/CocyclePairInvertibility.v)
+  tests the characteristic-two determinant of the recovered code. A true
+  flag supplies an explicit adjugate inverse and actual cylinders for the
+  original supplied map; any given actual inverse forces that flag. The
+  adjugate map is compared with independently stored inverses only by NatEq.
+  Neither code group structures nor global coefficient actions are chosen.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
