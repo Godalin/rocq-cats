@@ -178,6 +178,15 @@ and dependent type theory.
   composite orders even under generated homotopy. This does not classify
   the full self-equivalence family.
 
+  [General coordinate cocycles](../../theories/Cat/Diagram/CocycleProduct.v)
+  pair labels over any shape, with projection beta/eta and pullback laws.
+  [The product comparison](../../theories/Instance/Set/Simplicial/Cocycle/Product.v)
+  is a natural isomorphism from product coefficients to the pointwise product
+  of the two actual models, retaining the selected split and join.
+  [The Boolean consumer](../../theories/Instance/Bool/CocycleProduct.v)
+  identifies the existing pair model with two actual Boolean cocycles and
+  intertwines its original swap with exchange of the factors.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and
