@@ -285,6 +285,14 @@ and dependent type theory.
   adjugate map is compared with independently stored inverses only by NatEq.
   Neither code group structures nor global coefficient actions are chosen.
 
+  [Three computed Boolean-pair normal forms](../../theories/Instance/Bool/CocyclePairNormalForm.v)
+  give explicit invertible left and right changes taking every supplied
+  actual map to zero, first-coordinate projection or identity by NatEq.
+  The chosen changes retain their adjugate inverse maps and actual cylinders;
+  native rank tags are preserved and normal selection is idempotent. This is
+  a constructive normal-form comparison for this finite model, not a general
+  field theorem, rank-nullity theorem or complete two-sided orbit criterion.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
