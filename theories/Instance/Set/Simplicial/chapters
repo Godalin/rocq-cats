@@ -10,6 +10,7 @@ Vertex/Functor.v
 Monoid.v
 Vertex/Monoid.v
 Boundary.v
+BoundaryCoverage.v
 Horn.v
 HornAttachment.v
 Vertex/Horn2.v
@@ -80,6 +81,7 @@ Cocycle/Core.v
 Cocycle/Low.v
 Cocycle/Finite.v
 Cocycle/Sieve.v
+Cocycle/Coskeletal.v
 Cocycle/Four.v
 Cocycle/Kan.v
 Cocycle/Sphere.v

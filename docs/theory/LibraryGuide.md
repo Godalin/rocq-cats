@@ -89,6 +89,17 @@ and dependent type theory.
   the nontrivial nerve loop, so the filling transport uses only a one-sided
   retraction.
 
+  [Cocycle coskeletality](../../theories/Instance/Set/Simplicial/Cocycle/Coskeletal.v)
+  reconstructs every complete boundary above dimension three from its
+  triangle labels and tetrahedron equations, over any coefficient monoid.
+  The [boundary coverage lemma](../../theories/Instance/Set/Simplicial/BoundaryCoverage.v)
+  retains an explicit omitted-position factorization. The
+  [Boolean model](../../theories/Instance/Bool/CocycleCoskeletal.v) has this
+  selected 3-coskeletal structure, but is not 2-coskeletal: four triangles
+  with compatible edges can violate the tetrahedron equation. Its actual
+  obstructed boundary has no filler. This boundary obstruction is distinct
+  from horn filling and does not contradict the model's Kan structure.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and
