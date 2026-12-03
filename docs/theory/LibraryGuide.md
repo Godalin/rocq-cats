@@ -424,6 +424,16 @@ respectfulness or coherence fields. The explicit
 [Topos conversion](../../theories/Topos/RegularFactorization.v) retains the old
 image and all its stored data and witnesses. It is not a default instance.
 This layer does not package regularity, exactness or pullback stability.
+The optional [regular-epi pullback stability layer](../../theories/Cat/RegularEpiPullback.v)
+is a Minks mixin keyed only by the native category. A single Type-valued
+field takes a given pullback and regularity of its original arrow and
+returns regularity of the actual leg. It requires no chosen pullbacks,
+terminal object or factorization choices. Candidate images and comparison
+inverses of that leg reuse the general theory. The explicit non-default
+[Topos conversion](../../theories/Topos/RegularEpiPullback.v) uses its named
+pullbacks only to select the actual leg's kernel, retaining the supplied
+vertex and both legs and the existing transparent coequalizer data.
+This weak layer does not assemble regularity or exactness.
 Full doctrine packaging, a packaged
 regularity theory and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
