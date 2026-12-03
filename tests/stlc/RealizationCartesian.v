@@ -124,6 +124,16 @@ Example larger_semantics_model_terminal (A : Ty B) (Γ : Ctx B)
     (z : comma_left_ob (O A) Γ)
   : (comma_left (@term larger_semantics_model (hasTerminal larger_semantics_model) A) Γ z).2 = tt
   := eq_refl.
+(** Actual setoid rewriting through the selected syntax inverse. *)
+
+Example larger_semantics_inverse_rewrite (A U : Ty B) (Γ : Ctx B)
+    (x y : comma_right_ob (O A) Γ) (v : comma_right_ob (O U) Γ) (h : x ≈S y)
+  : comma_right (larger_semantics_product_iso A U).1 Γ (x, v) ≈S
+      comma_right (larger_semantics_product_iso A U).1 Γ (y, v).
+Proof.
+  assert (H : (x, v) ≈S (y, v)) by (split; [exact h | reflexivity]).
+  rewrite H. reflexivity.
+Qed.
 End larger_semantics.
 
 (** ** larger_equations
@@ -233,6 +243,16 @@ Example larger_equations_model_terminal (A : Ty B) (Γ : Ctx B)
     (z : comma_left_ob (O A) Γ)
   : (comma_left (@term larger_equations_model (hasTerminal larger_equations_model) A) Γ z).2 = tt
   := eq_refl.
+(** Actual setoid rewriting through the selected syntax inverse. *)
+
+Example larger_equations_inverse_rewrite (A U : Ty B) (Γ : Ctx B)
+    (x y : comma_right_ob (O A) Γ) (v : comma_right_ob (O U) Γ) (h : x ≈S y)
+  : comma_right (larger_equations_product_iso A U).1 Γ (x, v) ≈S
+      comma_right (larger_equations_product_iso A U).1 Γ (y, v).
+Proof.
+  assert (H : (x, v) ≈S (y, v)) by (split; [exact h | reflexivity]).
+  rewrite H. reflexivity.
+Qed.
 End larger_equations.
 
 (** Merely importing the model enables no product choice. *)
