@@ -3113,3 +3113,16 @@ recovered pure and sequencing laws. No coend universal property is reproved.
 The noncommuting effect consumer recovers conjugation and computes both sides
 of the multiplication diagram on an actual generated coend element. No shared
 structure or global category equivalence is introduced.
+
+### Selected inverses from full computation witnesses
+
+[Full inverse recovery](../../theories/Cat/Profunctor/Promonad/FullInverse.v)
+starts with Type-valued full-faithfulness of the given operational map's
+computation lifting. General fully faithful preimages supply the exact selected
+backwards values and their derived respectfulness. General preimage equations
+make these into a natural inverse to the original map; the accepted inverse
+preservation and computation-comparison theory then supplies the backwards
+computation functor and both composite comparisons. No choice axiom or global
+equivalence of structure categories is introduced. The effect consumer recovers
+conjugation from explicit full preimages, while erasure is neither full nor
+faithful. Separate Type-valued checks retain native-distinct preimage choices.
