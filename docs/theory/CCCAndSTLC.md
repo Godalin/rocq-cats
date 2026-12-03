@@ -278,3 +278,27 @@ equation, uniqueness and context-precomposition law. This is a map **to** an
 ambient exponential, not a map back: no invertibility, exponential closure of
 the specified family, chosen CCC on `RealizationCat`, or new categorical
 fundamental lemma is asserted. These remain separate mathematical obligations.
+
+
+### A closed special case: unit-codomain functions
+
+[Terminal-codomain exponentials](../../theories/Cat/Exponential/Terminal.v)
+separate a candidate criterion from any global exponential choice: when the
+codomain is terminal, a terminal candidate source makes every evaluation
+exponential; conversely an exponential source must be terminal. The selected
+mediator is retained in both directions.
+
+[RealizationTerminalArrow](../../theories/STLC/RealizationTerminalArrow.v)
+proves that the original object for `A ⇒ unit` is terminal. Syntax uses
+function eta and unit eta; semantics observes only unit-valued future
+applications. Its canonical related pair keeps a transparent arrow witness.
+The actual application square is therefore an exponential for this particular
+codomain, without any ambient exponential or pullback assumption.
+
+If ambient exponentials are explicitly supplied, the **existing** arrow
+comparison for this codomain is invertible, with the original terminal
+mediator as its inverse. Strict-level regressions pin the same actual objects
+on both sides, check the stored inverse and relation-witness computations,
+and distinguish specified roundtrip equality from native equality. This is
+only the unit-codomain case: arbitrary function-space closure, a chosen CCC
+on the relation family and the categorical fundamental lemma remain open.
