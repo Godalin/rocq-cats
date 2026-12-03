@@ -302,6 +302,18 @@ and dependent type theory.
   classification. Specified-equality transport keeps the given left/right
   maps and their same inverse witnesses. This adds no code bundle or global action.
 
+  [Square-coordinate splittings](../../theories/Algebra/Monoid/SquareSplit.v)
+  require only the original monoid and its unit, without commutativity or
+  inverses. [Coefficient retractions](../../theories/Instance/Set/Simplicial/Cocycle/Split.v)
+  induce actual retractions under a single pointwise equation, with independent
+  source/target coefficient sizes.
+  [Rank-one factorization](../../theories/Instance/Bool/CocyclePairRankOne.v)
+  factors the original actual pair map through the existing single Boolean
+  model. Inclusion and projection split separately, with their selected
+  partners retained. A nilpotent rank-one example shows these two factors
+  need not be mutual inverses; no categorical image universal property or
+  new chosen image structure is asserted.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all

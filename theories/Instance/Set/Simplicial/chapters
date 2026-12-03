@@ -84,6 +84,7 @@ Cocycle/Finite.v
 Cocycle/Sieve.v
 Cocycle/Coskeletal.v
 Cocycle/Coefficients.v
+Cocycle/Split.v
 Cocycle/Product.v
 Cocycle/ProductUniversal.v
 Cocycle/Category.v

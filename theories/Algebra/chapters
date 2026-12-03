@@ -18,3 +18,4 @@ Monoid/ConjugationChange.v
 Group/Conjugation.v
 Group/ConjugationFamily.v
 Group/Shear.v
+Monoid/SquareSplit.v
