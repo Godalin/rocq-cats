@@ -99,7 +99,10 @@ Minks.Mixin Name binders
   ordinary arguments. Minks visits its remaining fields in constructor
   order and inserts their component witnesses. The selected dependency
   arguments and keys determine which other inherited witnesses are shared.
-  Distinct component keys within the export remain distinct. The class
+  Distinct component keys within the export remain distinct. A new parameter
+  introduced by a key takes its spelling; a name collision is an error, not
+  a request to add a numeric suffix. Sharing an existing parameter does
+  not introduce another name. The class
   body can refer to the assembled value by the usual lower-initial parent
   name, such as `hasMonoid` for `HasMonoid`. This local definition uses the
   exported constructor and adds no argument at call sites.

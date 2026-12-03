@@ -235,12 +235,12 @@ Check copiedFlag : FlagCopy → HasFlag.
 Fail Minks.Struct WrongFlagCopy (A : Type) with FlagA.sharedFlag : HasPoint [A].
 Fail Minks.Struct UnknownFlag with FlagA.unknownFlag : HasFlag.
 
-Minks.Mixin BothModuleFlags
+(** These distinct qualified keys would both introduce a parameter named
+    [sharedFlag]. Qualification selects the keys; it does not rename them. *)
+
+Fail Minks.Mixin BothModuleFlags
   extends FlagA.SelectedFlag, FlagB.SelectedFlag
-  := { module_flags : bool * bool :=
-         (@flag (FlagA.SelectedFlag_sharedFlag selectedFlag),
-          @flag (FlagB.SelectedFlag_sharedFlag selectedFlag0)) }.
-Check @BothModuleFlags : HasFlag → HasFlag → Type.
+  := { module_law : True }.
 
 (** A functor application substitutes the class, the component key and
     the export layout together. Qualified access keeps its names scoped. *)
