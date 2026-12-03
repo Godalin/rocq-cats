@@ -442,8 +442,17 @@ inverses of that leg reuse the general theory. The explicit non-default
 pullbacks only to select the actual leg's kernel, retaining the supplied
 vertex and both legs and the existing transparent coequalizer data.
 This weak layer does not assemble regularity or exactness.
-Full doctrine packaging, a packaged
-regularity theory and meaningful models remain separate.
+The [regular category assembly](../../theories/Cat/Regular.v) stores one native
+category and its four same-category components: terminal object, pullbacks,
+regular factorizations and given-pullback regular-epi stability. Its relative
+interface [IsRegular](../../theories/Cat/Regular.v) exposes exactly those
+components, with no extra laws or choices. Products, equalizers and finite-shape limits are explicit views
+of the terminal/pullback basis, not new default instances. The explicit
+[Topos view](../../theories/Topos/Regular.v) keeps the original category,
+terminal and pullbacks and binds both derived components to those same
+pullbacks. Its derived products need not be natively equal to the Topos's
+original product choice. The Topos/ETCS parent chain is unchanged.
+Full doctrine packaging, exactness and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
 of two images in a double power object. They construct binary injections,
 copairs and their full universal property, then reuse the existing finite
