@@ -520,6 +520,12 @@ and dependent type theory.
   unique-coordinate recovery is restricted to non-scalars. Nilpotent,
   projection and order-three models exhibit distinct square relations.
 
+  [Polynomial-coordinate inverses](../../theories/Instance/Bool/CocyclePairPolynomialInverse.v)
+  express the original determinant as a Boolean norm and its adjugate as
+  an explicit parameter pair. Positive norm reuses the original actual
+  inverse witness and stored reverse, compared with polynomial evaluation
+  and independently supplied inverses only by NatEq.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
