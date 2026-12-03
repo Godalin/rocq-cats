@@ -3341,3 +3341,17 @@ without identifying their law records. No extra inverse-context, fullness or
 faithfulness hypothesis is added. The nonfull xor embedding consumer checks
 both routes' original image computations and the full multiplication diagram
 on a generated coend element. No shared structure is introduced.
+
+### Coherent boundary mapping through handlers
+
+[Boundary-handler coherence](../../theories/Cat/Profunctor/Promonad/ConjugationHandlerCoherence.v)
+uses general functor laws to compare mapped unit and ordered-composite
+boundaries. Mapping a selected inverse keeps the same inverse image; inverse
+composition is checked in its reversed order. Identity-handler mapping and
+two-handler fusion retain the original forward and inverse nested images,
+without equating naturality records or selecting new inverses. The two-bit
+state consumer uses nonidentity conjugation handlers: forward and inverse
+composite boundaries have different native outputs, while both fusion routes
+compute identically. The handlers themselves do not commute on reset.
+Type-valued tests keep native non-unit images under designated unit laws.
+No functor/action structure or global equivalence is introduced.

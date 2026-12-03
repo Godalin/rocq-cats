@@ -34,3 +34,4 @@ ConjugationFixed.v
 ConjugationFull.v
 ConjugationHandler.v
 StrongConjugationHandler.v
+ConjugationHandlerCoherence.v
