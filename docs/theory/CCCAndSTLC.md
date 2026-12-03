@@ -859,3 +859,29 @@ renaming/equality orders, actual renaming and derived `Proper` rewrites pass;
 unit equations are not native equality of lambda trees. All parameters remain
 syntax term presheaves. Gluing/Hom, semantic values, `Realizes` and the model
 pause boundary remain unchanged; this is not full C.
+
+### A reusable fixed-context category prerequisite
+
+[ContextCategory](../../theories/Cat/Exponential/ContextCategory.v) packages the
+original internal Hom operations in any category with chosen products and
+exponentials. `ExpContextCat C W` keeps the original objects and the exact
+setoid `Hom(W,Y^X)` as its Hom from `X` to `Y`. Its identity, composition and
+all category laws are the original internal identities/compositions; no
+terminal object, resizing, new relation or structural hierarchy is required.
+This is an explicit value, not a new global model/default.
+
+`ExpContextF` precomposes with a given context arrow. Identity, composition
+and specified-equal context changes are compared by natural isomorphisms
+whose components and stored inverses retain the original contextual identity.
+A given invertible context change is fully faithful; its transparent fullness
+preimage precomposes with the supplied inverse. Functor records or law fields
+are never required to be equal. Full pseudofunctor coherence is not asserted
+by these individual comparisons.
+
+Generic consumers check strict `h<p` and `p<h` bounds and complete chosen-data
+computations. Actual TyCat consumers retain the selected lambda and original
+substitution action, agree with the accepted natural composition image, and
+preserve the inverse of a nonidentity product associator. This is a reusable
+prerequisite; no dependent production syntax category or new CCC/model has
+been enabled. Formal Gluing/Hom, semantics, `Realizes` and the model pause
+boundary remain unchanged; no full C claim follows.
