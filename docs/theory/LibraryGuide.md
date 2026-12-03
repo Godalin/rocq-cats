@@ -314,6 +314,14 @@ and dependent type theory.
   need not be mutual inverses; no categorical image universal property or
   new chosen image structure is asserted.
 
+  [The actual rank-one image candidate](../../theories/Instance/Bool/CocyclePairRankOneImage.v)
+  now instantiates the accepted split-factor image in the original functor
+  category. Its image domain is the original single Boolean model, source
+  factor is the original projection, and minimality retains each supplied
+  factor followed by the original section. Target/source boundaries and
+  mediator uniqueness use existing monic cancellation. No image UP is
+  reproved and no chosen image instance is installed.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
