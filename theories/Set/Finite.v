@@ -72,16 +72,16 @@ Defined.
 
 (** 选定的保相等枚举，以及每个元素的代表及相等见证。 *)
 
-Class HasFiniteCover (X : SetC)
+Minks.Mixin HasFiniteCover (X : SetC)
   :=
   { finite_count : nat
   ; finite_enum : FinS finite_count →r X
   ; finite_cover (x : X) : ∃ i, finite_enum i ≈S x
   }.
 
-Arguments finite_count {_} {_}.
-Arguments finite_enum {_} {_}.
-Arguments finite_cover {_} {_} _.
+Arguments finite_count {_ _}.
+Arguments finite_enum {_ _}.
+Arguments finite_cover {_ _} _.
 
 (** Finite positions are covered by their identity enumeration. Enable this
     chosen structure explicitly. *)
