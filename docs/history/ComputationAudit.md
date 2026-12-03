@@ -3300,3 +3300,17 @@ In the two-bit effect model, nonidentity flip extends over the erasure handler,
 but not the identity handler: reset detects the failure. Type-valued fixtures
 permit native non-fixedness while the specified fixedness criterion holds.
 No centrality structure or global equivalence is introduced.
+
+### Full handlers detect target-wide fixedness
+
+[Full conjugation detection](../../theories/Cat/Profunctor/Promonad/ConjugationFull.v)
+uses the given Type-valued fullness preimages to descend image naturality to
+all target computations. Fixedness on a full handler is equivalent to fixedness
+on the target identity handler, or to a specified extension on the actual target
+IdF. The transparent extension retains the original boundary and selected
+inverse laws; no faithfulness or handler inverse is assumed. Boolean xor gives
+a nonidentity target automorphism. The faithful but nonfull xor embedding into
+Boolean endomorphisms gives the necessary-premise counterexample: flip fixes
+the handler image but reset prevents target-wide fixedness. Type-valued checks
+retain distinct preimages and original inverse tokens. No new shared structure
+or global equivalence is introduced.
