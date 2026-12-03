@@ -139,4 +139,3 @@ Proof. exact (term_product_split_pair A U Γ t). Qed.
 Fail Definition packaging_above_no_native_beta : splitN Γ (pairN Γ (a,u)) = (a,u) := eq_refl.
 Fail Definition packaging_above_no_native_eta : pairN Γ (splitN Γ t) = t := eq_refl.
 End packaging_above.
-
