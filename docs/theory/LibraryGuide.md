@@ -507,6 +507,16 @@ postcomposition naturality use specified Hom equality, with no chosen
 pullbacks or classifier. The optional
 [Topos comparison](../../theories/Topos/RegularEpiKernelPair.v) compares this
 descent with the old classifier-selected descent by Hom equality only.
+The [relation-span input](../../theories/Cat/RelationSpan.v) uses actual legs,
+Type-valued joint monicity and generalized common factors, without a product
+choice. Precomposition and endpoint respectfulness are derived. Only the
+explicit Sub display needs products; it retains the same relation object
+and both directions preserve the original factor by conversion. Its
+[Topos bridge](../../theories/Topos/RelationSpan.v) reuses the old equivalence
+quotient, image factor and universal property. Existing pullback boundary
+transport keeps the actual legs as its kernel; received regular-kernel
+descent reads that same old UP. This does not choose another quotient or
+presuppose an exactness interface.
 Full doctrine packaging, exactness and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
 of two images in a double power object. They construct binary injections,
