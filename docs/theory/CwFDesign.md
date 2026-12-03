@@ -393,3 +393,31 @@ change the earlier deep-forward-coordinate native-reduction boundary.
 [Dependent elimination comparison](../../theories/DTT/SigmaEliminationComparison.v) ·
 [Strict clients](../../tests/dtt/SigmaEliminationComparison.v) ·
 [Specified-choice consumers](../../tests/dtt/SigmaEliminationComparisonModel.v)
+
+## Invertible base substitutions have invertible display lifts
+
+Given a supplied inverse for σ, the existing display square can be transported
+to a pullback of an identity map. Comparison with the original identity pullback
+shows that the original `σ⁺` is invertible. `context_lift_is_iso` keeps that
+forward map and the inverse chosen by the existing pullback comparison;
+`context_lift_inv` reads it directly. No global pullback choice, terminal context
+or new generic pullback interface is needed.
+
+Both inverse laws, projection to the supplied base inverse, recovery of universal
+pairs through their original type-composition boundary, and uniqueness among
+right inverses use the category's specified Hom equality. The construction does
+not equate inverse records or require native equality of dependent transports.
+It is a general CwF prerequisite for subsequent conversion/substitution coherence,
+not a global Sigma structure or a change to the previous reduction boundary.
+
+The actual given-code consumers distinguish two supplied inverses under a
+Boolean-valued base relation: their native base values differ, their fiber data
+are retained, and their maps remain equivalent in the specified equality. A
+second consumer uses negation with a nonconstant decoded family. Native checks
+cover the explicit stored field, selected base/fiber data in the first model,
+and the forward values and inverse base in the second; general dependent inverse
+behavior is expressed by the specified inverse equations.
+
+[Invertible display lifts](../../theories/DTT/Context/LiftIsomorphism.v) ·
+[Strict clients](../../tests/dtt/ContextLiftIsomorphism.v) ·
+[Selected-inverse consumers](../../tests/dtt/ContextLiftIsomorphismModel.v)
