@@ -12,3 +12,6 @@ Magma/Category.v
 Semigroup/Category.v
 Monoid/Category.v
 Group/Category.v
+Monoid/Conjugation.v
+Monoid/ConjugationComposition.v
+Group/Conjugation.v

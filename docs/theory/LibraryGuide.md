@@ -53,6 +53,13 @@ and dependent type theory.
   its supplied inverse. Reverse conjugation gives natural inverse
   comparisons with unit components; equality of forward maps suffices
   without comparing the selected inverse records.
+  [Identity and composition comparisons](../../theories/Algebra/Monoid/ConjugationComposition.v)
+  retain unit comparison components and their selected unit inverses.
+  The three-stage paths agree by specified natural-transformation equality,
+  including base associativity and the functor associator; both unit paths
+  include the corresponding functor unitors. No equality of functor or
+  inverse-witness records is needed. Actual cocycle permutations test the
+  reverse order of the selected composite inverse.
   [The group specialization](../../theories/Algebra/Group/Conjugation.v)
   keeps the same operation and derives preservation of independently chosen
   endpoint inverses from the general groupoid-functor law. The ambient
