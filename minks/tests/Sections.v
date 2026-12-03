@@ -96,6 +96,16 @@ Minks.Struct ExtendedLabel
   exports AnotherLabel [LabelledPoint].
 End InheritedFamily.
 
+(** Discharging both records keeps the inherited label's identity, not
+    that of the other field with the same discharged type. *)
+
+Elpi Query minks.struct lp:{{
+  coq.locate "ExtendedLabel" (indt Child), coq.locate "LabelledPoint" (indt Parent),
+  origin-projection Child "hasLabel" P, origin-projection Parent "hasLabel" Q,
+  origin-projection Child "alternateLabel" Other,
+  not (P = Q), minks.same-key P Q, not (minks.same-key P Other).
+}}.
+
 Check @ExtendedLabelOfAnotherLabel
   : ∀ D (P : LabelledPoint D), AnotherLabel D P → ExtendedLabel D.
 
@@ -193,3 +203,44 @@ Example labelled_op_computes (T : Type) (S : LabelledPoint T)
     (op : @HasMagma S (LabelledPoint_hasEquiv T S))
   : AtLabel_opAtLabel T S (MakeAtLabel T S op) = op
   := eq_refl.
+
+(** The descriptor keeps the first field and the original binding modes.
+    Each discharge prepends only the newly generalized ordinary inputs. *)
+
+Module FirstDeclaration.
+Minks.Mixin Triple (A B C : Type) := { triple_value : A * B * C }.
+
+Section Outer.
+Variable A : Type.
+Section Inner.
+Variable B : Type.
+Minks.Struct First {C : Type} with chosenTriple : Triple [A, B, C].
+End Inner.
+End Outer.
+
+Arguments First A B C : clear implicits.
+Minks.Struct Again (A B : Type) {C : Type}
+  with chosenTriple : Triple [A, B, C].
+Fail Minks.Struct ChangedHeader (A B C : Type)
+  with chosenTriple : Triple [A, B, C].
+
+Elpi Query minks.inspect lp:{{
+  coq.locate "Again_chosenTriple" P, projection-origin P Origin,
+  coq.locate "First" (indt I),
+  first-entry Origin (pr I (pr 0 (pr [explicit, explicit, maximal] _))).
+}}.
+End FirstDeclaration.
+
+Module NativeFirstDeclaration.
+Section NativeSection.
+Variable B : Type.
+Record Base := { element : B }.
+Minks.Struct Pack extends Base.
+End NativeSection.
+
+Elpi Query minks.inspect lp:{{
+  coq.locate "PackToBase" P, projection-origin P Origin,
+  coq.locate "BaseCarrier" (indt I),
+  first-entry Origin (pr I (pr 0 (pr [explicit] _))).
+}}.
+End NativeFirstDeclaration.

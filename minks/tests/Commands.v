@@ -198,6 +198,12 @@ Module FlagB.
 Minks.Struct Single with sharedFlag : HasFlag exports SelectedFlag [].
 End FlagB.
 
+Module FlagAlias := FlagA.
+Minks.Mixin AliasedFlag
+  extends FlagA.SelectedFlag, FlagAlias.SelectedFlag
+  := { alias_law : True }.
+Check @AliasedFlag : HasFlag → Prop.
+
 (** Equal field names and class types in separate modules do not make
     one module's structure a packed base for the other's export. *)
 
@@ -218,6 +224,12 @@ Check @MakeJoined : HasFlag → Joined.
 Fail Minks.Struct Wrong (A : Type) with sharedFlag : HasPoint [A].
 Import FlagB.
 Minks.Inspect sharedFlag.
+Elpi Query minks.inspect lp:{{
+  coq.locate-all "sharedFlag" Found, key-reports "sharedFlag" Found Qualify Groups,
+  Qualify = tt, Groups = [_, _],
+  lookup-key "FlagA.sharedFlag" _ _ [A], lookup-key "FlagB.sharedFlag" _ _ [B],
+  std.mem Groups (pr A _), std.mem Groups (pr B _).
+}}.
 Fail Minks.Struct Ambiguous with sharedFlag : HasFlag.
 Minks.Struct Selected with FlagB.sharedFlag : HasFlag.
 End ImportedFlags.
@@ -265,6 +277,18 @@ Minks.Inspect BoolItems.Items.
 Minks.Struct ExtendedItems
   extends BoolItems.Items.
 Check @MakeExtendedItems : BoolItems.HasItem → ExtendedItems.
+(** An alias and a child projection keep their originating key. Qualified
+    reads must not conflate identically named keys or open either module. *)
+
+Elpi Query minks.struct lp:{{
+  coq.locate "copiedFlag" Copy,
+  lookup-key "FlagA.sharedFlag" _ _ [A], lookup-key "FlagB.sharedFlag" _ _ [B],
+  not (Copy = A), minks.same-key Copy A, not (minks.same-key Copy B),
+  coq.locate "ExtendedItems" (indt Child), origin-projection Child "selectedItem" P,
+  lookup-key "BoolItems.selectedItem" _ _ [Original],
+  not (P = Original), projection-origin P Original.
+}}.
+
 Minks.Mixin ReadsOrdinaryItem
   extends BoolItems.HasItem
   := { ordinary_item : bool := BoolItems.item_value }.

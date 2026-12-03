@@ -1,5 +1,5 @@
-(* A registry entry points at a checked constructor. Reading its telescope
-   again also sees parameters generalized since the entry was registered. *)
+(* Elpi supplies the registered layout. Read the current Rocq constructor
+   for conversion and printing, including its discharged parameters. *)
 open Names
 
 type identity = Named of KerName.t | Native of GlobRef.t * string
@@ -18,12 +18,6 @@ type layout = {
   header_kinds : Glob_term.binding_kind list;
 }
 
-let projections = Summary.ref ~name:"minks-key-origins" GlobRef.Map_env.empty
-module Keys = Map.Make(Identity)
-module KeySet = Set.Make(Identity)
-let registry = Summary.ref ~name:"minks-component-keys" Keys.empty
-
-let error s = CErrors.user_err (Pp.str s)
 let header_kinds ind =
   let count = (Global.lookup_mind (fst ind)).mind_nparams in
   let statuses = Impargs.select_stronger_impargs
@@ -34,12 +28,20 @@ let header_kinds ind =
     | [] -> List.init n (fun _ -> Glob_term.Explicit) in
   take count statuses
 
-let identity_of projection =
-  match GlobRef.Map_env.find_opt projection !projections with
-  | Some k -> k
-  | None -> error "Missing registered component origin."
-
-let same_key p q = Identity.compare (identity_of p) (identity_of q) = 0
+(* Decode the first declaration supplied by Elpi without consulting a
+   second registry. Module aliases keep the canonical origin's identity. *)
+let entry (owner, (index, (header_kinds, fields))) =
+  let env = Global.env () in
+  if index < 0 || index >= List.length fields ||
+     List.length header_kinds <> (Environ.lookup_mind (fst owner) env).mind_nparams then
+    CErrors.user_err (Pp.str "Invalid component descriptor position or header arity.");
+  let key (projection, (named, name)) =
+    match Environ.QGlobRef.canonize env projection with
+    | GlobRef.ConstRef c as origin ->
+      if named then Named (KerName.make (Constant.modpath c) (Id.of_string name))
+      else Native (origin, name)
+    | _ -> CErrors.user_err (Pp.str "Expected a component origin projection.") in
+  { owner; keys = Array.of_list (List.map key fields); header_kinds }, index
 
 (* Close the selected field over the complete ordinary telescope and its
    transitive field dependencies. Visit siblings by key so an unrelated
@@ -138,39 +140,32 @@ let describe title (layout, index) =
          Id.print direct_ids ++ str "]" ++ fnl ()
     ++ str "Field type: " ++ print env result)
 
-(* Group paths by identity: unrelated structures may use the same alias.
-   Keep every origin visible but print the checked telescope only once. *)
-let inspect name resolved aliases references =
+(* Elpi has resolved and grouped the paths. Render the same native
+   telescope used for compatibility checks, in the existing display order. *)
+let print_reports name qualify groups =
   let open Pp in
   let path r = Libnames.pr_path (Nametab.path_of_global r) in
-  let add key line matches =
-    Keys.update key (fun lines -> Some (line :: Stdlib.Option.value ~default:[] lines)) matches in
-  let matches = List.fold_left (fun acc p -> Keys.add (identity_of p) [] acc)
-      Keys.empty resolved in
-  let matches = List.fold_left (fun acc p ->
-    let key = identity_of p in
-    let env = Global.env () in
-    let owner = Structures.Structure.find_from_projection env (Globnames.destConstRef p) in
-    add key (str name ++ str " is an alias for " ++ str (key_name key)
-      ++ str " at Struct " ++ Printer.pr_inductive env owner.name) acc
-  ) matches (List.sort_uniq GlobRef.UserOrd.compare aliases) in
-  let matches = List.fold_left (fun acc p ->
-    match GlobRef.Map_env.find_opt p !projections with
-    | None -> acc
-    | Some key -> add key (str "Projection " ++ path p ++ str " selects "
-        ++ str (key_name key)) acc
-  ) matches (List.sort_uniq GlobRef.UserOrd.compare references) in
-  let qualify = not (Libnames.qualid_is_ident (Libnames.qualid_of_string name)) || Keys.cardinal matches > 1 in
-  Keys.bindings matches |> List.map (fun (key, lines) ->
-    let ((layout, _) as entry) = Keys.find key !registry in
+  let report (stored, (aliases, references)) =
+    let ((layout, index) as entry) = entry stored in
+    let key = layout.keys.(index) in
+    let alias_line p =
+      let owner = Structures.Structure.find_from_projection (Global.env ()) (Globnames.destConstRef p) in
+      str name ++ str " is an alias for " ++ str (key_name key)
+        ++ str " at Struct " ++ Printer.pr_inductive (Global.env ()) owner.name in
+    let projection_line p =
+      str "Projection " ++ path p ++ str " selects " ++ str (key_name key) in
+    let lines f ps = List.map f (List.sort_uniq GlobRef.UserOrd.compare ps) in
     let title = match key with
       | Named kn when qualify ->
         let owner = Nametab.path_of_global (GlobRef.IndRef layout.owner) in
         let dir, _ = Libnames.repr_path owner in
         Libnames.string_of_path (Libnames.make_path dir (KerName.label kn))
       | _ -> key_name key in
-    v 0 (prlist_with_sep fnl Fun.id
-      (List.rev_append lines [describe title entry])))
+    key, v 0 (prlist_with_sep fnl Fun.id
+      (lines alias_line aliases @ lines projection_line references @ [describe title entry])) in
+  List.map report groups
+  |> List.sort (fun (a, _) (b, _) -> Identity.compare a b)
+  |> List.iter (fun (_, msg) -> Feedback.msg_notice msg)
 
 let check key (old, i) (current, j) =
   let env = Global.env () in
@@ -186,47 +181,3 @@ let check key (old, i) (current, j) =
     reject "different component dependencies";
   if not (Option.has_some (Reductionops.infer_conv ~pb:Conversion.CONV env sigma t u)) then
     reject "the parameter or field types do not convert"
-
-type declaration = {
-  family : inductive;
-  kinds : Glob_term.binding_kind list;
-  fields : (string * GlobRef.t * bool) list;
-}
-
-let cache d =
-  let own = Packed_record.stored_projections d.family in
-  let rows = List.map2 (fun projection (name, source, local) ->
-    let fresh = GlobRef.UserOrd.equal projection source in
-    let identity = if not fresh then identity_of source
-      else if local then
-        Named (KerName.make (MutInd.modpath (fst d.family)) (Id.of_string name))
-      else Native (projection, name) in
-    name, projection, identity, local || fresh) own d.fields in
-  let keys = Array.of_list (List.map (fun (_, _, k, _) -> k) rows) in
-  if KeySet.cardinal (KeySet.of_list (Array.to_list keys)) <> Array.length keys then
-    error "A structure cannot store the same component identity twice.";
-  let layout = { owner = d.family; keys; header_kinds = d.kinds } in
-  List.iteri (fun i (name, projection, key, declared) ->
-    projections := GlobRef.Map_env.add projection key !projections;
-    if declared then
-      let entry = layout, i in
-      match Keys.find_opt key !registry with
-      | None -> registry := Keys.add key entry !registry
-      | Some old -> check name old entry
-  ) rows
-
-let object_decl = Libobject.superglobal_object "MINKS-KEYS" ~cache
-  ~discharge:(fun d -> Some d)
-  ~subst:(Some (fun (s,d) ->
-    {d with family = Mod_subst.subst_ind s d.family;
-            fields = List.map (fun (n,p,l) ->
-              n, Globnames.subst_global_reference s p, l) d.fields}))
-
-let save = Libobject.declare_object { object_decl with
-  rebuild_function = (fun d ->
-    let added = (Global.lookup_mind (fst d.family)).mind_nparams - List.length d.kinds in
-    {d with kinds = CList.firstn added (header_kinds d.family) @ d.kinds}) }
-
-let register family names sources locals =
-  let fields = List.map2 (fun n p -> n, p, List.mem n locals) names sources in
-  Lib.add_leaf (save {family; kinds = header_kinds family; fields})

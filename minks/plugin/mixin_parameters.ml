@@ -7,7 +7,10 @@ type parameter = {
 }
 
 type selected_key = { spelling : Id.t; projection : GlobRef.t }
-let same_selected_key x y = Component_keys.same_key x.projection y.projection
+(* Elpi supplies canonical origin projections. A module alias can still give
+   the same Rocq reference two user paths. *)
+let same_selected_key x y =
+  Environ.QGlobRef.equal (Global.env ()) x.projection y.projection
 
 type role =
   | Mixin of selected_key option
@@ -32,6 +35,15 @@ let plan_parents_pred =
 
 let local_info_pred =
   Elpi.API.RawData.Constants.declare_global_symbol "minks.local-info"
+
+let local_origin_pred =
+  Elpi.API.RawData.Constants.declare_global_symbol "minks.local-origin"
+
+let recheck_pred =
+  Elpi.API.RawData.Constants.declare_global_symbol "minks.recheck-layout"
+
+let local_entry_pred =
+  Elpi.API.RawData.Constants.declare_global_symbol "minks.local-entry"
 
 let owned_key_pred =
   Elpi.API.RawData.Constants.declare_global_symbol "minks.owned-key"
@@ -96,6 +108,25 @@ let in_module path predicate conversion input ~depth target =
       match solution.relocate_assignment_to_runtime ~target ~depth "Result" with
       | Ok term -> term
       | Error msg -> error ("Could not read qualified Minks metadata: " ^ msg)) ()
+
+(* Rocq substitutes references when a module functor is applied. A replay
+   token names the declaration only: the descriptor lives in the Elpi DB. *)
+let validate_substitution ind =
+  let path = MutInd.modpath (fst ind) in
+  Vernacstate.System.protect (fun () ->
+    Declaremods.Interp.import_module Libobject.unfiltered ~export:Lib.Import path;
+    match query_metadata recheck_pred Elpi_plugin.Rocq_elpi_HOAS.gref (GlobRef.IndRef ind) with
+    | Some _ -> ()
+    | None -> error "Missing substituted Minks component layout.") ()
+
+let replay_keys =
+  let obj = Libobject.superglobal_object "MINKS-CHECK-LAYOUT" ~cache:(fun (ind, changed) ->
+      if changed then validate_substitution ind)
+    ~discharge:(fun token -> Some token)
+    ~subst:(Some (fun (subst, (ind, changed)) ->
+      let next = Mod_subst.subst_ind subst ind in
+      next, changed || not (Ind.UserOrd.equal next ind))) in
+  Libobject.declare_object obj
 
 type parent_arguments =
   | Regular of (constr_expr * explicitation CAst.t option) list
@@ -628,15 +659,26 @@ let () =
   let open Elpi.API in
   let open BuiltInPredicate in
   let module Rocq = Elpi_plugin.Rocq_elpi_HOAS in
+  let pair = Elpi.Builtin.pair and list = BuiltInData.list in
+  let key_id = pair Rocq.gref (pair Elpi.Builtin.bool BuiltInData.string) in
+  let entry = pair Rocq.inductive (pair BuiltInData.int (pair (list Rocq.implicit_kind) (list key_id))) in
   let global ~depth hyps constraints state =
     let state, context, _, goals =
       Rocq.get_global_env_current_sigma ~depth hyps constraints state in
     state, context, constraints, goals in
+  let scoped_projection predicate p _ ~depth _ _ state =
+    let target = Option.get (State.get Elpi_plugin.Rocq_elpi_builtins.base state) in
+    let path = match p with GlobRef.ConstRef c -> Constant.modpath c | _ -> raise No_clause in
+    let data = in_module path predicate Rocq.gref p ~depth target in
+    state, ((), Some data), [] in
   ignore (BuiltIn.declare ~file_name:"minks.combinations" [
     BuiltIn.MLData checked_plan;
-    BuiltIn.MLConstants [plan_parents_pred; local_info_pred; owned_key_pred];
+    BuiltIn.MLConstants [plan_parents_pred; local_info_pred; recheck_pred; local_origin_pred; local_entry_pred; owned_key_pred];
     BuiltIn.LPCode {|
       pred minks.plan-parents i:list gref, o:pair minks-checked-plan (list id).
+      pred minks.recheck-layout i:gref, o:bool.
+      pred minks.local-entry i:gref, o:key-entry.
+      pred minks.local-origin i:gref, o:key-identity.
       pred minks.local-info i:gref, o:module-info.
       pred minks.owned-key i:(pair modpath id), o:gref.
     |};
@@ -662,30 +704,34 @@ let () =
         let ind = Packed_record.declare ~scoped_term name (Rocq.get_sigma state) telescope in
         Rocq.grab_global_env ~uctx:Univ.ContextSet.empty state, ((), Some ind), [])),
       BuiltIn.DocAbove);
-    BuiltIn.MLCode (Pred ("minks.register-keys",
-      In (Rocq.inductive, "Structure",
-      In (BuiltInData.list BuiltInData.string, "Original field names",
-      In (BuiltInData.list Rocq.gref, "Origin projections",
-      In (BuiltInData.list BuiltInData.string, "Locally declared names",
-      Easy "Check and register component identities in constructor order.")))),
-      (fun ind names sources locals ~depth:_ -> Component_keys.register ind names sources locals)),
+    BuiltIn.MLCode (Pred ("minks.header-kinds",
+      In (Rocq.inductive, "Record", Out (list Rocq.implicit_kind, "Ordinary binder kinds",
+      Easy "Read the binding kinds in the current Rocq header.")),
+      (fun ind _ ~depth:_ -> (), Some (Component_keys.header_kinds ind))), BuiltIn.DocAbove);
+    BuiltIn.MLCode (Pred ("minks.check-key",
+      In (BuiltInData.string, "Key", In (entry, "First declaration", In (entry, "Current declaration",
+      Easy "Compare checked native telescopes under their registered component identities."))),
+      (fun name old current ~depth:_ ->
+        Component_keys.check name (Component_keys.entry old) (Component_keys.entry current))),
       BuiltIn.DocAbove);
-    BuiltIn.MLCode (Pred ("minks.inspect-key",
-      In (BuiltInData.string, "Registered key name",
-      In (BuiltInData.list Rocq.gref, "Keys visible at the query site",
-      In (BuiltInData.list Rocq.gref, "Projections for matching key aliases",
-      In (BuiltInData.list Rocq.gref, "References resolved by Rocq",
-      Easy "Describe each matching component and how the name selects it.")))),
-      (fun name keys aliases refs ~depth:_ -> match Component_keys.inspect name keys aliases refs with
-        | [] -> raise No_clause
-        | results -> List.iter Feedback.msg_notice results)),
+    BuiltIn.MLCode (Pred ("minks.print-key-reports",
+      In (BuiltInData.string, "Inspected name",
+      In (Elpi.Builtin.bool, "Qualify named keys",
+      In (list (pair entry (pair (list Rocq.gref) (list Rocq.gref))),
+          "Origins with their alias and projection paths",
+      Easy "Print each selected key's paths and checked Rocq telescope."))),
+      (fun name qualify groups ~depth:_ -> Component_keys.print_reports name qualify groups)),
       BuiltIn.DocAbove);
-    BuiltIn.MLCode (Pred ("minks.same-key",
-      In (Rocq.gref, "Source projection",
-      In (Rocq.gref, "Target projection",
-      Easy "Compare the registered identities of two stored fields.")),
-      (fun p q ~depth:_ -> if not (Component_keys.same_key p q) then raise No_clause)),
-      BuiltIn.DocAbove);
+    BuiltIn.MLCode (Pred ("minks.scoped-entry",
+      In (Rocq.gref, "Stored projection",
+      Out (BuiltInData.poly "key-entry", "First declaration",
+      Full (global, "Read a component descriptor in its defining module."))),
+      scoped_projection local_entry_pred), BuiltIn.DocAbove);
+    BuiltIn.MLCode (Pred ("minks.scoped-origin",
+      In (Rocq.gref, "Stored projection",
+      Out (BuiltInData.poly "key-identity", "Origin projection and original key",
+      Full (global, "Read a projection origin in its defining module."))),
+      scoped_projection local_origin_pred), BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.stored-projections",
       In (Rocq.inductive, "Structure",
       Out (BuiltInData.list Rocq.gref, "Component projections",

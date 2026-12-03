@@ -23,24 +23,29 @@ Elpi Accumulate lp:{{
   parent-info P (pr Roles (some (pr (indc Ctor) Fields))) Requirements :-
     mixin-combination P _ _ Parts Ctor Origins, !,
     std.map2 Parts Origins export-field-info Fields,
-    std.zip Parts Origins Indexed,
+    std.zip Parts Fields Indexed,
     std.map-filter Indexed (row\out\ sigma k head proj\
-      row = pr (slot k (mixin-kind head) _) proj,
-      out = pr head (some (pr k (const proj)))) Requirements,
+      row = pr (slot k (mixin-kind head) _) (pr _ (pr _ proj)),
+      out = pr head (some (pr k proj))) Requirements,
     P = indt I, coq.env.indt I tt N _ _ _ _,
     std.map {std.iota N} (_\r\ r = none) Roles.
   parent-info P (pr Roles none) Requirements :-
-    P = indt I, mixin-roles I _ Roles, mixin-spec P _ Params,
+    P = indt I, mixin-roles I _ StoredRoles, std.map StoredRoles canonical-role Roles, mixin-spec P _ Params,
     std.zip Roles Params Indexed,
     std.map-filter Indexed (row\out\ sigma key param head\
       row = pr (some key) param, mixin-head param head, out = pr head key) Inherited,
     std.append Inherited [pr P none] Requirements.
 
+  pred canonical-role i:role, o:role.
+  canonical-role (some (some (pr K P))) (some (some (pr K Origin))) :- !,
+    projection-origin P Origin.
+  canonical-role R R.
+
   % Different projections of the same component are one choice, not two.
   pred add-role i:selection, i:list selection, o:list selection.
   add-role (pr H none) Seen Seen :- std.mem Seen (pr H none), !.
   add-role (pr H (some (pr _ P))) Seen Seen :-
-    std.mem Seen (pr H (some (pr _ Q))), minks.same-key P Q, !.
+    std.mem Seen (pr H (some (pr _ P))), !.
   add-role R Seen [R | Seen].
 
   pred choices-for i:list selection, i:selection, o:pair gref (list (option (pair id gref))).
@@ -84,7 +89,8 @@ Elpi Accumulate lp:{{
     std.assert! (minks.order-witnesses Rows Order) "Cyclic inherited mixin dependencies.".
 
   pred export-field-info i:component, i:constant, o:export-field.
-  export-field-info (slot K Kind _) P (pr K (pr Ordinary (const P))) :-
+  export-field-info (slot K Kind _) P (pr K (pr Ordinary Origin)) :-
+    projection-origin (const P) Origin,
     if (Kind = native-kind _) (Ordinary = tt) (Ordinary = ff).
 
   % Only references to still-pending binders block a candidate.
