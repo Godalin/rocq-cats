@@ -13,3 +13,4 @@ Map.v
 Inverse.v
 MapComposition.v
 MapEquality.v
+MapCoherence.v

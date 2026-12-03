@@ -3063,3 +3063,15 @@ The effect consumer compares double flip conjugation with identity and checks
 both noncommuting sequencing orders. Separate Type-valued equality checks
 retain native-distinct backwards maps and their original respectfulness
 tokens. No coends, global structure category or equivalence are introduced.
+
+### Coherent computational map comparisons
+
+[Comparison coherence](../../theories/Cat/Profunctor/Promonad/MapCoherence.v)
+proves that reflexive equality comparisons are identities and that vertical
+pasting agrees with transitivity. Precomposition and postcomposition squares
+commute with the existing composite-lifting comparisons in NatEq. The latter
+uses preservation of identity by the actual computation functor, not conversion
+of its arrow action or equality of preservation records. All given maps and
+law witnesses remain in place. The effect consumer pastes double conjugation
+and identity comparisons and combines them with erasure. No global category
+of structures or new shared mathematical interface is introduced.
