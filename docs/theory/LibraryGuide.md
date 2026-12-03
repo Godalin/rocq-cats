@@ -384,6 +384,14 @@ and dependent type theory.
   lemma compares its reverse only in NatEq and needs no invertibility of
   the conjugated map. Identity, order-two and order-three types are distinct.
 
+  [Complete finite conjugacy](../../theories/Instance/Bool/CocyclePairCompleteConjugacy.v)
+  combines zero, both rank-one types and all three invertible types into
+  six native representatives for every actual Boolean-pair self-map.
+  The total normal selector is stable and conjugacy-invariant. Equality of
+  representatives is exactly actual conjugacy, with an explicit between-map
+  isomorphism and its stored adjugate, without rank or invertibility premises
+  on the two maps. No global action or code bundle is introduced.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
