@@ -3259,3 +3259,17 @@ strong-pair coends. The two-bit noncommuting-effect consumer preserves the
 original transported operation and computes the full multiplication diagram.
 Type-valued fixtures permit native-incompatible inverse boundaries, comparing
 them only by their specified equality. No new shared structure is introduced.
+
+### Strong inverse and ordered conjugation coherence
+
+[Strong conjugation coherence](../../theories/Cat/Profunctor/Promonad/StrongConjugationCoherence.v)
+derives context compatibility for the selected inverse and ordered composite
+boundaries, without new chosen compatibility fields. General conjugation
+coherence now also includes undoing a boundary by its original selected inverse,
+with a specified comparison of actual computation liftings. Strong successive
+and direct conjugation maps agree in inherited hom equality; undoing agrees
+with the original strong map without identifying preservation witnesses.
+The noncommuting two-bit state consumer checks ordered reset outputs, restored
+reset and the inverse of the computation comparison; the restored map still
+satisfies the full conditional monoid diagrams. No action structure or global
+equivalence is introduced.

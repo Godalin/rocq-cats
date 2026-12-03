@@ -114,4 +114,48 @@ Proof.
   - symmetry. exact (promonad_conjugate_comparison P Q HP HQ a Hu Hm PromonadBoundaryComp X).
 Qed.
 
+(** ** Undoing a Supplied Boundary
+
+    Use the original backwards maps, and their given inverse equations.
+    No equality of the composed boundary with the identity record is needed. *)
+
+(** ** 撤销给定边界
+
+    使用原反向映射及其给定互逆方程。不要求复合边界与恒等记录相等。 *)
+
+Definition PromonadBoundaryInv : Pure ≅N Pure
+  := (E.1 ^-1N E.2; nat_inv_iso E.1 E.2).
+
+(** Conjugating again along the selected inverse returns the original map. *)
+
+(** 再沿选定逆共轭，返回原映射。 *)
+
+Lemma promonad_conjugate_undo
+  : PromonadConjugateN P Q HP HQ aE HuE HmE PromonadBoundaryInv ≈N a.
+Proof.
+  intros [X Y] x.
+  change (@HomEq CQ X Y
+    (@comp CQ X X Y
+      (@comp CQ X Y Y (E.1 Y)
+        (@comp CQ X X Y (@comp CQ X Y Y (E.2 Y).1 (a (X,Y) x)) (E.1 X))) (E.2 X).1)
+    (a (X,Y) x)).
+  repeat rewrite (@comp_assoc CQ).
+  pose proof (snd (E.2 X).2) as EX.
+  pose proof (snd (E.2 Y).2) as EY.
+  change (@HomEq CQ X X (@comp CQ X X X (E.1 X) (E.2 X).1) (@id CQ X)) in EX.
+  change (@HomEq CQ Y Y (@comp CQ Y Y Y (E.1 Y) (E.2 Y).1) (@id CQ Y)) in EY.
+  rewrite EX, (@comp_id_r CQ).
+  rewrite <- (@comp_assoc CQ X Y Y Y (E.1 Y) (E.2 Y).1 (a (X,Y) x)).
+  rewrite EY, (@comp_id_l CQ). reflexivity.
+Qed.
+
+(** Compare the actual restored computation lifting with the original. *)
+
+(** 将实际恢复的计算提升与原提升比较。 *)
+
+Definition PromonadConjugateUndoIso
+  : PromonadConjugateF P Q HP HQ aE HuE HmE PromonadBoundaryInv ≅N
+    PromonadMapF P Q HP HQ a Hu Hm.
+Proof. apply PromonadMapEqIso. exact promonad_conjugate_undo. Defined.
+
 End Coherence.
