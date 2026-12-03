@@ -16,3 +16,4 @@ MapEquality.v
 MapCoherence.v
 MapRecovery.v
 PureRecovery.v
+StrongRecovery.v

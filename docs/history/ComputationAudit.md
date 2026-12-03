@@ -3100,3 +3100,16 @@ in NatEq, and pasting it with the recovery comparison agrees with the recovered
 map's pure comparison. The actual effect consumer recovers conjugation;
 a separate Type-valued fixture uses a native nonidentity comparison component.
 No shared structure or global equivalence is introduced.
+
+### From computation contexts to strong monoid morphisms
+
+[Strong recovery](../../theories/Cat/Profunctor/Promonad/StrongRecovery.v)
+uses the given reconstructed Arrow context square as the very strength
+preservation witness of the recovered operational map. It retains the original
+respectful components and context token by conversion. Only the final monoid
+homomorphism theorem requires the supplied strong-pair coends: the existing
+unit/multiplication recognition theorem provides both full diagrams from the
+recovered pure and sequencing laws. No coend universal property is reproved.
+The noncommuting effect consumer recovers conjugation and computes both sides
+of the multiplication diagram on an actual generated coend element. No shared
+structure or global category equivalence is introduced.
