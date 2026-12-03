@@ -196,6 +196,12 @@ and dependent type theory.
   are commuting idempotents with distinct generated homotopy classes;
   exchange transports the first-coordinate collapse to the second.
 
+  [The full model product property](../../theories/Instance/Set/Simplicial/Cocycle/ProductUniversal.v)
+  transports the existing pointwise universal property through the selected
+  comparison. Its mediator pairs maps from any simplicial source, with
+  beta/eta, projection extensionality, precomposition and derived Proper.
+  Actual diagonal and independent-coordinate mediators remain computational.
+
 The [CCC theory](CCCStructure.md#ccc-modules-and-the-category-of-cccs)
 separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [structured functors](../../theories/Cat/CCC/Functor.v) and
