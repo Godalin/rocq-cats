@@ -651,6 +651,15 @@ the old coverage/reflection epi/mono criteria. Coverage plus raw relation
 reflection gives the old specified quotient inverse without requiring a
 base inverse. When explicit inverse-span data is also available, general
 inverse uniqueness compares the two operations by Hom equality only.
+[Cat.RelationSpanPreservation](../../theories/Cat/RelationSpanPreservation.v)
+extracts a relation-object arrow by evaluating generalized-element preservation
+at the original span legs. Target joint monicity derives representation,
+precomposition compatibility and identity/composition comparisons; the weak
+extraction itself needs neither products nor joint monicity.
+[Topos.RelationSpanPreservation](../../theories/Topos/RelationSpanPreservation.v)
+uses that same extracted factor in the original quotient map and compares it
+with any explicit span map over the same base arrow.
+
 Full doctrine packaging, exactness and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
 of two images in a double power object. They construct binary injections,
