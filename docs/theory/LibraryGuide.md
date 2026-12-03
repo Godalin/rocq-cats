@@ -392,6 +392,13 @@ and dependent type theory.
   isomorphism and its stored adjugate, without rank or invertibility premises
   on the two maps. No global action or code bundle is introduced.
 
+  [Finite dynamics](../../theories/Instance/Bool/CocyclePairDynamics.v)
+  iterate each original actual map with Stdlib iteration. Every iterate
+  repeats with period six after step two. The original sixth iterate is an
+  explicit idempotent commuting with the map and absorbing its second
+  iterate. Nilpotent, projected and invertible consumers have respectively
+  zero, projected and full stable parts; no image object is chosen.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
