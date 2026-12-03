@@ -287,6 +287,15 @@ postcomposition, and compares independent supplied kernel choices.
 The original epi, with its original codomain, is a coequalizer of every
 supplied kernel pair; no fresh quotient or global choice is introduced.
 Existing selected image factors and pullbacks of epis are actual consumers.
+The optional [effective equivalence subobjects](../../theories/Topos/EffectiveEquivalence.v)
+takes a supplied subobject of `A × A` whose Type-valued generalized-point
+factor relations are equivalences. Its class map is the curried characteristic
+predicate; the existing selected image supplies a quotient. The original
+relation object and its original legs are a kernel pair of that projection,
+with actual relation factors retained. Effective-epi descent then gives the
+quotient universal property. General coequalizer uniqueness compares it to
+the existing ambient coequalizer by isomorphism, not native object equality.
+Only the new class-map operation gains a derived `Proper` instance.
 Full doctrine packaging, a packaged
 regularity theory and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
