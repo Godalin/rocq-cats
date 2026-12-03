@@ -22,3 +22,4 @@ FullRecognition.v
 StrengthReflection.v
 StrengthDescent.v
 MapCancellation.v
+StrongCancellation.v

@@ -3177,3 +3177,16 @@ maps. Concrete consumers cancel conjugation around erasure and descend through
 the full, nonfaithful singleton quotient with distinct preimage choices.
 A constant-reset map whose invalid pure law is hidden by erasure shows why
 faithfulness cannot simply be omitted. No coends or shared structures are added.
+
+### Cancellation of strong operational maps
+
+[Strong cancellation](../../theories/Cat/Profunctor/Promonad/StrongCancellation.v)
+reflects the composite strength square through a faithful outer operational
+map, or descends it through a full inner operational map. Strength cancellation
+itself does not assume composite pure/sequencing preservation. Combining it
+with operational cancellation gives the same inner or outer map as a strong
+monoid homomorphism, reusing the existing unit/multiplication criterion. Only
+that final step needs compatible operations and selected strong-pair coends.
+Actual consumers use conjugation/erasure and the full nonfaithful singleton
+quotient; the recovered inner multiplication square computes on a generated
+coend element. No shared structure or global equivalence is introduced.
