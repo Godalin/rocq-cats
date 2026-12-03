@@ -153,3 +153,25 @@ data. The complete CCC functor also feeds the existing STLC interpretation
 comparison. [Universe checks](../../tests/gluing/GluingChangeCCCUniverses.v)
 separate all four endpoint categories in both strict orders. Model equivalence
 and the categorical logical-relations fundamental lemma remain later units.
+
+## Equivalent interpretation boundaries
+
+[Comma boundary equivalence](../../theories/Cat/Comma/Boundary.v) changes the
+right interpretation through a supplied natural isomorphism at fixed endpoint
+categories. It reuses comma diagram change, its identity left boundary and the
+componentwise isomorphism criterion. The inverse changes by the supplied inverse
+natural transformation. Identity side maps give the unit, counit and both
+triangle equations in specified Hom equality; no object representative is chosen.
+
+[Gluing boundary equivalence](../../theories/Cat/Gluing/BoundaryEquivalence.v)
+specializes this result and compares its presentation with `GluingChangeF` by
+natural isomorphism. This is ordinary categorical equivalence with no terminal,
+product, exponential or pullback assumptions. The accepted CCC-preservation
+criteria remain separate when chosen structures are needed. Arbitrary changes
+of endpoint categories and the logical-relations fundamental lemma are outside
+this unit.
+
+The [boundary regression](../../tests/gluing/BoundaryEquivalence.v) uses the
+nonidentity Boolean Reader reversal, native round-trip computation, the saved
+unit inverse's Type token and actual setoid rewriting. Three endpoint categories
+remain independent in both strict universe orders.
