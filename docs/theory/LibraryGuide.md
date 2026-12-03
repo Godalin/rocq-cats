@@ -370,6 +370,13 @@ and dependent type theory.
   its given inverse with the adjugate only in NatEq. Thus the idempotent and
   nilpotent rank-one types are precisely the two actual conjugacy classes.
 
+  [Invertible conjugacy normal forms](../../theories/Instance/Bool/CocyclePairInvertibleConjugacy.v)
+  reduce the six invertible coefficient matrices to identity, swap or a
+  three-cycle. The explicit coordinate change keeps its decoded adjugate;
+  general endomorphism conjugation transports the original actual map.
+  The native representative is invariant under invertible coordinate changes;
+  actual shear and reverse-cycle consumers verify order two and order three.
+
   [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
