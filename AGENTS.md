@@ -249,9 +249,8 @@ See the [documentation index](docs/README.md) for the theory guides and developm
 - A user-designated worker starts its assigned task directly in its own branch
   and worktree. At a committed, validated checkpoint, it sends an integration
   request to the designated integrator; no startup handshake or preliminary
-  availability check is required. If the integrator cannot process the request,
-  it tells the worker to pause and explains the blocker. If delivery fails, the
-  worker preserves its checkpoint and pauses rather than integrating itself.
+  availability check is required. If delivery fails, the worker preserves its
+  checkpoint and pauses rather than integrating itself.
 - This section states mandatory rules; the Rocq-Cats-specific experimental
   [parallel development protocol](docs/development/ParallelDevelopment.md) specifies their
   execution and recovery, subordinate to these rules. Defer reusable skill
@@ -285,16 +284,23 @@ See the [documentation index](docs/README.md) for the theory guides and developm
 - Keep `_build/` and generated outputs separate per worktree. Reuse the initialized
   toolchain without modifying shared opam environments during parallel work.
   Branches, remotes and stash are shared Git state, not private to each worktree.
-- Integrate frozen submissions one at a time. The integrator checks out the submitted
-  SHA in detached HEAD in its own reusable validation worktree and rebases
-  there onto the latest `typeprop` when needed. Do not create a branch for
-  integration validation. Validate the resulting
-  SHA and affected dependents, then fast-forward `typeprop`. If the baseline
-  advances, the integrator rebases and revalidates before advancing. Keep the
-  worker's source branch/worktree unchanged; return conflicts requiring proof,
-  API or design changes to the worker. Do not create merge commits or rewrite
-  `typeprop`. Any worker-owned published history rewrite still requires
-  coordination and `--force-with-lease`; avoid repeated cherry-picks.
+- Accept worker integration requests in full, one frozen submission at a time.
+  The integrator is responsible for bringing all submitted progress into
+  `typeprop`. On detached HEAD in its own reusable validation worktree, rebase
+  as needed, verify and omit only changes already integrated, resolve overlaps,
+  and adapt interfaces, proofs and actual consumers to the current baseline
+  without losing the submitted behavior. Do not create a validation branch or
+  change the worker's source branch/worktree. Compare the submitted scope with
+  the result, including equivalent work already on `typeprop` and adaptations.
+  Do not reject, narrow, or close a request after accepting only part of it.
+  If a substantive choice cannot preserve both sides as specified, report the
+  exact conflict to the user, continue independent integration work, and keep
+  the full request pending until it is resolved. Only the user may withdraw or
+  narrow the scope. Validate the exact result and affected dependents, then
+  fast-forward and push `typeprop`. If the baseline advances, rebase and
+  revalidate first. Do not create merge commits or rewrite `typeprop`. Any
+  worker-owned published history rewrite still requires coordination and
+  `--force-with-lease`; avoid repeated cherry-picks.
 - Update source coqdoc with the code. Integration acceptance requires
   a successful `@check-library` build and relevant regressions with the project
   toolchain at the exact candidate SHA. Full tests remain in CI. HTML/PDF
@@ -332,8 +338,10 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   Check worktree attachments and preserve reusable worktrees/build caches;
   retain branches whenever their status is uncertain.
 - While the integrator validates a frozen submission, other workers continue in
-  their own worktrees, including during breaking API changes. After integration,
-  send the result once per recipient according to the reviewed impact. L0 covers
+  their own worktrees, including during breaking API changes. After verifying
+  the pushed result, send it once per recipient according to the reviewed
+  impact. The submitting worker synchronizes with the accepted result and
+  continues its assigned work unless the user has directed a pause. L0 covers
   the submitting worker, L1 also covers affected consumers, and L2 covers all
   active workers. Include the integrated SHA, affected interface and action.
   Major integration results may also be broadcast to all participating workspaces

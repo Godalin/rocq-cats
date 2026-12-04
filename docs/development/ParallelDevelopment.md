@@ -54,8 +54,10 @@ Use an ordinary message containing three things:
 3. **Impact:** affected interfaces/consumers, whether the change is breaking,
    and who may need to synchronize. State uncertainty when impact is unclear.
 
-A stable part of a larger task may integrate independently. Its submitted SHA
-need not contain the latest `typeprop`; the integrator handles that rebase.
+A worker may submit a specified stable part of a larger task. The integrator
+must accept the full submitted scope; accepting another smaller request does not
+close it. The submitted SHA need not contain the latest `typeprop`; the
+integrator handles that rebase.
 Keep the source branch at the reported SHA while it is being processed.
 Other workers continue working in their own worktrees, including during
 breaking API migrations. If it
@@ -64,10 +66,11 @@ then send the new SHA and validation. No separate proposal, event number or
 fixed schema is required.
 
 After checking Git, the integrator replies **“integrated” with the resulting
-SHA** (and source SHA if rebased), or **“pause” with the reason and next action**.
-A failed delivery leaves the worker paused with its work preserved; it must not
-integrate itself. A pause ends when the integrator confirms the blocker is
-resolved.
+SHA** (and source SHA if rebased), or reports the exact unresolved conflict
+and next action while keeping the full request pending. A failed delivery leaves
+the worker paused with its work preserved; it must not integrate itself. A pause
+for a blocker ends when the integrator confirms it is resolved, unless the user
+has explicitly directed that work stay paused.
 
 If synchronization or repair requires a replacement frozen candidate, explicitly
 withdraw the old candidate from acceptance and agree the replacement with the
@@ -108,10 +111,15 @@ does not require removing worktrees or clearing their reusable build caches.
    include implicit parameters, instances, coercions, notation and universes.
 2. In the integrator-owned reusable validation worktree, run
    `git switch --detach <submitted-sha>`. Do not create a branch for validation.
-   Rebase onto the latest `typeprop` when needed,
-   leaving the worker's branch/worktree unchanged. Resolve unambiguous mechanical
-   conflicts; return conflicts requiring proof, API or design changes to the
-   worker. Compare the original and rebased changes before accepting the result.
+   Rebase onto the latest `typeprop` when needed, leaving the worker's source
+   branch and worktree unchanged. The integrator verifies equivalent changes
+   already on the mainline, omits duplicate patches, resolves overlaps, and
+   makes the interface, proof and consumer adaptations needed to preserve the
+   submitted behavior. Compare the full request against the result and explain
+   both deduplication and adaptations. Never treat partial acceptance as closure
+   or narrow the request without the user. If both sides cannot be preserved
+   without a substantive choice, report the exact conflict to the user while
+   continuing independent work on the request.
 3. Validate the exact resulting candidate and affected dependents with the project
    `rocq-cats` switch. Apply the existing mathematical and source coqdoc
    requirements, checking `Print Assumptions` when appropriate. Keep build
@@ -149,10 +157,11 @@ notification scope. A changed file count or directory alone cannot determine it.
 | L1 Targeted | Origin and affected consumers | Shared API or dependency used by particular tasks |
 | L2 Global | All active workers | Foundational contracts, global notation/instances, toolchain or workflow |
 
-After the fast-forward, the integrator sends the integrated SHA, the affected
-interface and any required action once to each recipient. The result sent to
-the submitting worker also serves as its notice. Include the source SHA when
-the submission was rebased.
+After verifying the pushed fast-forward, the integrator sends the integrated
+SHA, the affected interface and any required action once to each recipient.
+The result sent to the submitting worker also serves as its notice: synchronize
+with that result and continue the assigned work unless the user has directed a
+pause. Include the source SHA when the submission was rebased.
 
 When the user authorizes broader delivery, major integration results may be
 broadcast to all participating workspaces, including paused ones. State semantic
@@ -177,7 +186,7 @@ shared switch” is sufficient.
 | Situation | Action |
 | --- | --- |
 | Dirty worktree or running build | Reach a safe checkpoint and preserve work before Git operations; never discard user edits |
-| Conflict or failed validation | Integrator handles mechanical rebases; report substantive conflicts or failures to the worker, then validate the repaired result |
+| Conflict or failed validation | The integrator repairs overlaps, interfaces, proofs and consumers in the validation worktree and revalidates the exact result. Escalate a substantive choice to the user only if both sides cannot be preserved as specified; keep the full request pending. |
 | Missing, repeated or late message | Check Git history and source/result SHAs in replies; rebased source SHAs may not be ancestors, so confirm equivalent patches before replaying |
 | Unreachable session | Preserve work and pause the affected task/handoff until contact resumes |
 | Restart or uncertain push result | Inspect actual local/remote refs, then confirm unfinished actions through normal messages |
