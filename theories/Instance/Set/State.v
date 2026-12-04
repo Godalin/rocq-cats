@@ -233,7 +233,7 @@ Defined.
 (** 返回及压平保持此选定状态强度。 *)
 
 Program Definition StateStrongM@{r e u p +} (R : SetC@{r e})
-  : StrongMonad (SetCat@{u p _ _}) SetCartMonoidal
+  : @StrongMonad (SetCat@{u p _ _}) SetCartMonoidal
   := StrongMonadOfMonad (StateM R) (StateStrength R)
       {|strongmonad_unit := _
       ; strongmonad_mul := _

@@ -43,7 +43,7 @@ Local Open Scope monad_scope.
 
 (** 在同一个 Monad 上选取与其运算相容的强度。 *)
 
-Minks.Struct StrongMonad (C : Cat) (MC : HasMonoidal C)
+Minks.Struct StrongMonad (C : Cat) `{MC : !HasMonoidal C}
   extends Monad C
   with  hasStrength as hasStrength
         : HasStrength [C, MC, carrier],
@@ -67,7 +67,7 @@ Arguments strongmonad_mul {_ _} _ {_ _ _} _ _.
     固定选定幺半结构上的 StrongMonad，从其强度与乘法导出上下文扩张及顺序组合定律。 *)
 
 Section Extension.
-Context {C : Cat} `{MC : !HasMonoidal C} (M : StrongMonad C MC).
+Context {C : Cat} `{MC : !HasMonoidal C} (M : @StrongMonad C MC).
 
 (** Extend an effectful arrow while retaining an ordinary tensor context. *)
 

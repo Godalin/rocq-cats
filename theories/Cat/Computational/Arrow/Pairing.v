@@ -16,8 +16,8 @@ Local Open Scope computation_scope.
     重排和终输入单位律。效应保持执行次序，不要求 Monad 或指数结构。 *)
 
 Section Pairing.
-Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : @Arrow C K (@CartHasMonoidal C HT HP)).
+Context {C K : Cat} `{HC : !HasCartesian C}
+    (A : @Arrow C K (@CartHasMonoidal C _ _)).
 
 (** Pure maps of both results distribute over ordered splitting. Only
     pure context maps commute with effects. *)
@@ -71,16 +71,16 @@ Qed.
 Lemma arrow_split_assoc {X X' Y Y' Z Z' : @Ob C}
     (f : Hom (A X) (A X')) (g : Hom (A Y) (A Y'))
     (h : Hom (A Z) (A Z'))
-  : arr[A; (@product_assoc C HP X' Y' Z').1] ∘
+  : arr[A; (@product_assoc C _ X' Y' Z').1] ∘
       ((f ***[A] g) ***[A] h) ≈
       (f ***[A] (g ***[A] h)) ∘
-        arr[A; (@product_assoc C HP X Y Z).1].
+        arr[A; (@product_assoc C _ X Y Z).1].
 Proof.
   unfold arrow_split. rewrite arrow_first_comp, arrow_second_comp.
-  assert (Hh : arr[A; (@product_assoc C HP X' Y' Z').1] ∘
+  assert (Hh : arr[A; (@product_assoc C _ X' Y' Z').1] ∘
     second[A; h; (X' × Y')%ob] ≈
     second[A; second[A; h; Y']; X'] ∘
-      arr[A; (@product_assoc C HP X' Y' Z).1]).
+      arr[A; (@product_assoc C _ X' Y' Z).1]).
   { exact (arrow_context_assoc A (HasArrow := hasArrow A) h). }
   pose proof (comp_square _ _ _ _ _ _ _ (arrow_first_assoc A (Z := Y) (W := Z) f)
     (arrow_middle_assoc A (X := X') (Z := Z) g)) as Hfg.
@@ -143,7 +143,7 @@ Qed.
 
 Lemma arrow_fanout_assoc {W X Y Z : @Ob C}
     (f : Hom (A W) (A X)) (g : Hom (A W) (A Y)) (h : Hom (A W) (A Z))
-  : arr[A; (@product_assoc C HP X Y Z).1] ∘ ((f &&&[A] g) &&&[A] h) ≈
+  : arr[A; (@product_assoc C _ X Y Z).1] ∘ ((f &&&[A] g) &&&[A] h) ≈
       f &&&[A] (g &&&[A] h).
 Proof.
   pose proof (arrow_split_pre (f ***[A] g) h

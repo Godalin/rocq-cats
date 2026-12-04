@@ -21,8 +21,8 @@ Local Open Scope applicative_scope.
     这里只比较这些构造，不是将任意 Arrow 转为 Applicative。 *)
 
 Section Comparison.
-Context {C : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (M : StrongMonad C (@CartHasMonoidal C HT HP)).
+Context {C : Cat} `{HC : !HasCartesian C}
+    (M : @StrongMonad C (@CartHasMonoidal C _ _)).
 
 (** Proofs use the contextual equations; computation is restored below. *)
 
@@ -48,7 +48,7 @@ Lemma kleisli_arrow_second {X Y : @Ob C} (f : Hom X (M Y)) (Z : @Ob C)
       bind[M; f ∘ π2; return[M; ⟨π1 ∘ π1, π2⟩]].
 Proof.
   change (st[Z; Y] ∘
-    (tensor_map (IM := HasMonoidal_interchange (@CartHasMonoidal C HT HP)) (id[Z]) f) ≈
+    (tensor_map (IM := HasMonoidal_interchange (@CartHasMonoidal C _ _)) (id[Z]) f) ≈
     bind[M; f ∘ π2; return[M; ⟨π1 ∘ π1, π2⟩]]).
   rewrite cartesian_tensor_map, context_bind_pair, cross_η, comp_id_l.
   reflexivity.
@@ -102,7 +102,7 @@ Proof.
     monad_pair M ∘ ⟨f, g⟩).
   rewrite kleisli_comp_pure_r, kleisli_arrow_split, comp_assoc.
   apply comp_proper; [reflexivity |].
-  pose proof (@product_comp_l C HP W W (M X) (M Y) W id id f g) as H.
+  pose proof (@product_comp_l C _ W W (M X) (M Y) W id id f g) as H.
   rewrite !comp_id_r in H. exact H.
 Qed.
 

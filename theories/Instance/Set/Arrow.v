@@ -85,8 +85,10 @@ Defined.
 Next Obligation.
   intros [x y]. change (arr[A; const_resp UnitS (x,y)] ≈
     arr[A; const_resp UnitS x] &&&[A] arr[A; const_resp UnitS y]).
-  rewrite arrow_fanout_pure. apply fmap_proper. intros z.
-  split; reflexivity.
+  transitivity (arr[A; ⟨const_resp UnitS x, const_resp UnitS y⟩]).
+  - apply fmap_proper. intros z. split; reflexivity.
+  - symmetry. exact (arrow_fanout_pure (HC := SetCat_HasCartesian)
+      A (const_resp UnitS x) (const_resp UnitS y)).
 Defined.
 
 (** Binary lifting is precisely actual ordered fanout followed by the

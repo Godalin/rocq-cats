@@ -690,8 +690,18 @@ Local Open Scope computation_scope.
     上下文保持性；此处不假设 Applicative 自函子表示。 *)
 
 Section StaticEvaluation.
-Context {C K : Cat} `{CC : !HasCC C}
-    (A : @Arrow C K (@CartHasMonoidal C _ _)).
+Context {C K : Cat} `{CC : !HasCC C}.
+
+(** Use the same terminal and product choices for evaluation and the
+    cartesian Arrow laws. *)
+
+(** 求值与笛卡尔 Arrow 定律沿用同一组选定终对象和积。 *)
+
+Let HC
+  : HasCartesian C
+  := MakeHasCartesian C (HasCC_hasTerminal CC) (HasCC_hasProduct CC).
+Local Existing Instances HC HasCartesian_hasTerminal HasCartesian_hasProduct.
+Context (A : @Arrow C K CartHasMonoidal).
 
 (** Interpret a global internal function by carrying its argument and
     applying ordinary evaluation. *)

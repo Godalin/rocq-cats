@@ -21,7 +21,7 @@ Local Open Scope applicative_scope.
 
 Section Applicative.
 Context {C : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (M : StrongMonad C (@CartHasMonoidal C HT HP)).
+    (M : @StrongMonad C (@CartHasMonoidal C HT HP)).
 
 (** Bind the left input, then the right, and return their ordinary pair. *)
 

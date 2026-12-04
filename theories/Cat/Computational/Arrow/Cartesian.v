@@ -1,6 +1,6 @@
 From Cats Require Export
   Cat.Computational.Arrow.Core
-  Cat.Terminal
+  Cat.Cartesian.Core
   Cat.Monoidal.Cartesian
   Cat.Product.Transport.
 
@@ -45,6 +45,28 @@ Definition arrow_first {C K : Cat}
 Notation "'first[' A ';' f ';' Z ']'" := (arrow_first A Z f)
   : computation_scope.
 
+(** The derived operations respect computation equality. *)
+
+(** 导出运算保持计算相等。 *)
+
+Global Instance arrow_second_proper {C K : Cat}
+    `{HT : !HasTerminal C} `{HP : !HasProduct C}
+    (A : @Arrow C K (@CartHasMonoidal C HT HP))
+    {X Y : @Ob C} (Z : @Ob C)
+  : Proper (HomEq ==> HomEq) (@arrow_second C K HT HP A X Y Z).
+Proof. exact (arrow_context_proper A (HasArrow := hasArrow A) Z). Qed.
+
+(** Right-context action also respects computation equality. *)
+
+(** 右上下文作用也保持计算相等。 *)
+
+Global Instance arrow_first_proper {C K : Cat}
+    `{HT : !HasTerminal C} `{HP : !HasProduct C}
+    (A : @Arrow C K (@CartHasMonoidal C HT HP))
+    {X Y : @Ob C} (Z : @Ob C)
+  : Proper (HomEq ==> HomEq) (@arrow_first C K HT HP A X Y Z).
+Proof. intros f g H. unfold arrow_first. rewrite H. reflexivity. Qed.
+
 (** ** Cartesian Arrow Laws
 
     Fix a computational Arrow over the selected finite products. Derive the
@@ -55,24 +77,8 @@ Notation "'first[' A ';' f ';' Z ']'" := (arrow_first A Z f)
     固定选定有限积上的计算 Arrow，利用通常交换与复制导出 first、second、并行及扇出定律。 *)
 
 Section Cartesian.
-Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : @Arrow C K (@CartHasMonoidal C HT HP)).
-
-(** The derived operations respect computation equality. *)
-
-(** 导出运算保持计算相等。 *)
-
-Global Instance arrow_second_proper {X Y : @Ob C} (Z : @Ob C)
-  : Proper (HomEq ==> HomEq) (@arrow_second C K HT HP A X Y Z).
-Proof. exact (arrow_context_proper A (HasArrow := hasArrow A) Z). Qed.
-
-(** Right-context action also respects computation equality. *)
-
-(** 右上下文作用也保持计算相等。 *)
-
-Global Instance arrow_first_proper {X Y : @Ob C} (Z : @Ob C)
-  : Proper (HomEq ==> HomEq) (@arrow_first C K HT HP A X Y Z).
-Proof. intros f g H. unfold arrow_first. rewrite H. reflexivity. Qed.
+Context {C K : Cat} `{HC : !HasCartesian C}
+    (A : @Arrow C K (@CartHasMonoidal C _ _)).
 
 (** Pure exchange is involutive by the product equations. *)
 
@@ -222,19 +228,19 @@ Qed.
 Lemma arrow_second_nested {X Y : @Ob C}
     (f : Hom (A X) (A Y)) (Z W : @Ob C)
   : second[A; second[A; f; W]; Z] ≈
-      arr[A; (@product_assoc C HP Z W Y).1] ∘
+      arr[A; (@product_assoc C _ Z W Y).1] ∘
       second[A; f; (Z × W)%ob] ∘
-      arr[A; (@product_assoc C HP Z W X).2.1].
+      arr[A; (@product_assoc C _ Z W X).2.1].
 Proof.
   pose proof (arrow_context_assoc A (HasArrow := hasArrow A) (Z := Z) (W := W) f) as H.
-  change (arr[A; (@product_assoc C HP Z W Y).1] ∘
+  change (arr[A; (@product_assoc C _ Z W Y).1] ∘
     second[A; f; (Z × W)%ob] ≈ second[A; second[A; f; W]; Z] ∘
-      arr[A; (@product_assoc C HP Z W X).1]) in H.
+      arr[A; (@product_assoc C _ Z W X).1]) in H.
   transitivity ((second[A; second[A; f; W]; Z] ∘
-    arr[A; (@product_assoc C HP Z W X).1]) ∘
-    arr[A; (@product_assoc C HP Z W X).2.1]).
+    arr[A; (@product_assoc C _ Z W X).1]) ∘
+    arr[A; (@product_assoc C _ Z W X).2.1]).
   - rewrite comp_assoc, <- fmap_comp,
-      (snd (@product_assoc C HP Z W X).2.2), fmap_id, comp_id_r.
+      (snd (@product_assoc C _ Z W X).2.2), fmap_id, comp_id_r.
     reflexivity.
   - rewrite <- H. reflexivity.
 Qed.
@@ -263,18 +269,18 @@ Local Ltac normalize_arr :=
 
 Lemma arrow_first_assoc {X Y Z W : @Ob C}
     (f : Hom (A X) (A Y))
-  : arr[A; (@product_assoc C HP Y Z W).1] ∘
+  : arr[A; (@product_assoc C _ Y Z W).1] ∘
       first[A; first[A; f; Z]; W] ≈
       first[A; f; (Z × W)%ob] ∘
-        arr[A; (@product_assoc C HP X Z W).1].
+        arr[A; (@product_assoc C _ X Z W).1].
 Proof.
   unfold arrow_first.
   rewrite !arrow_second_comp, !arrow_second_arr, arrow_second_nested.
   normalize_arr.
-  assert (Ho : (@product_assoc C HP Y Z W).1 ∘
+  assert (Ho : (@product_assoc C _ Y Z W).1 ∘
     ((⟨π2, π1⟩ : Hom (W × (Y × Z)) ((Y × Z) × W)) ∘
       ((id[W] × (⟨π2, π1⟩ : Hom (Z × Y) (Y × Z))) ∘
-        (@product_assoc C HP W Z Y).1)) ≈
+        (@product_assoc C _ W Z Y).1)) ≈
     (⟨π2, π1⟩ : Hom ((Z × W) × Y) (Y × (Z × W))) ∘
       ((⟨π2, π1⟩ : Hom (W × Z) (Z × W)) × id[Y])).
   { unfold product_assoc. cbn.
@@ -282,11 +288,11 @@ Proof.
       rewrite comp_assoc | rewrite product_β1 | rewrite product_β2 |
       rewrite comp_id_l | rewrite comp_id_r]. reflexivity. }
   assert (Hi : ((⟨π2, π1⟩ : Hom (W × Z) (Z × W)) × id[X]) ∘
-    ((@product_assoc C HP W Z X).2.1 ∘
+    ((@product_assoc C _ W Z X).2.1 ∘
       ((id[W] × (⟨π2, π1⟩ : Hom (X × Z) (Z × X))) ∘
         (⟨π2, π1⟩ : Hom ((X × Z) × W) (W × (X × Z))))) ≈
     (⟨π2, π1⟩ : Hom (X × (Z × W)) ((Z × W) × X)) ∘
-      (@product_assoc C HP X Z W).1).
+      (@product_assoc C _ X Z W).1).
   { unfold product_assoc. cbn.
     repeat first [rewrite cross_η | rewrite product_comp_r |
       rewrite comp_assoc | rewrite product_β1 | rewrite product_β2 |
@@ -295,7 +301,7 @@ Proof.
   rewrite <- (comp_assoc
     arr[A; ((⟨π2, π1⟩ : Hom (W × Z) (Z × W)) × id[Y])]
     (second[A; f; (W × Z)%ob])
-    arr[A; (@product_assoc C HP W Z X).2.1 ∘
+    arr[A; (@product_assoc C _ W Z X).2.1 ∘
       ((id[W] × (⟨π2, π1⟩ : Hom (X × Z) (Z × X))) ∘
         (⟨π2, π1⟩ : Hom ((X × Z) × W) (W × (X × Z))))]),
     arrow_second_natural.
@@ -310,30 +316,30 @@ Qed.
 
 Lemma arrow_middle_assoc {X Y Y' Z : @Ob C}
     (f : Hom (A Y) (A Y'))
-  : arr[A; (@product_assoc C HP X Y' Z).1] ∘
+  : arr[A; (@product_assoc C _ X Y' Z).1] ∘
       first[A; second[A; f; X]; Z] ≈
       second[A; first[A; f; Z]; X] ∘
-        arr[A; (@product_assoc C HP X Y Z).1].
+        arr[A; (@product_assoc C _ X Y Z).1].
 Proof.
   unfold arrow_first.
   rewrite !arrow_second_comp, !arrow_second_arr, !arrow_second_nested.
   normalize_arr.
-  assert (Ho : (@product_assoc C HP X Y' Z).1 ∘
+  assert (Ho : (@product_assoc C _ X Y' Z).1 ∘
     ((⟨π2, π1⟩ : Hom (Z × (X × Y')) ((X × Y') × Z)) ∘
-      (@product_assoc C HP Z X Y').1) ≈
+      (@product_assoc C _ Z X Y').1) ≈
     ((id[X] × (⟨π2, π1⟩ : Hom (Z × Y') (Y' × Z))) ∘
-      (@product_assoc C HP X Z Y').1) ∘
+      (@product_assoc C _ X Z Y').1) ∘
         ((⟨π2, π1⟩ : Hom (Z × X) (X × Z)) × id[Y'])).
   { unfold product_assoc. cbn.
     repeat first [rewrite cross_η | rewrite product_comp_r |
       rewrite comp_assoc | rewrite product_β1 | rewrite product_β2 |
       rewrite comp_id_l | rewrite comp_id_r]. reflexivity. }
   assert (Hi : ((⟨π2, π1⟩ : Hom (Z × X) (X × Z)) × id[Y]) ∘
-    ((@product_assoc C HP Z X Y).2.1 ∘
+    ((@product_assoc C _ Z X Y).2.1 ∘
       (⟨π2, π1⟩ : Hom ((X × Y) × Z) (Z × (X × Y)))) ≈
-    (@product_assoc C HP X Z Y).2.1 ∘
+    (@product_assoc C _ X Z Y).2.1 ∘
       ((id[X] × (⟨π2, π1⟩ : Hom (Y × Z) (Z × Y))) ∘
-        (@product_assoc C HP X Y Z).1)).
+        (@product_assoc C _ X Y Z).1)).
   { unfold product_assoc. cbn.
     repeat first [rewrite cross_η | rewrite product_comp_r |
       rewrite comp_assoc | rewrite product_β1 | rewrite product_β2 |
@@ -342,7 +348,7 @@ Proof.
   rewrite <- (comp_assoc
     arr[A; ((⟨π2, π1⟩ : Hom (Z × X) (X × Z)) × id[Y'])]
     (second[A; f; (Z × X)%ob])
-    arr[A; (@product_assoc C HP Z X Y).2.1 ∘
+    arr[A; (@product_assoc C _ Z X Y).2.1 ∘
       (⟨π2, π1⟩ : Hom ((X × Y) × Z) (Z × (X × Y)))]),
     arrow_second_natural.
   normalize_arr. rewrite Hi. reflexivity.
