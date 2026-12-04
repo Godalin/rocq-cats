@@ -2,6 +2,7 @@ From Cats Require Export
   Cat.Computational.Arrow.Pairing
   Cat.Monoidal.Functor.
 From Cats Require Import
+  Cat.Cartesian.Core
   Instance.Set.Core
   Instance.Set.Hom
   Instance.Set.Terminal
@@ -23,27 +24,36 @@ Local Open Scope monoidal_scope.
     后合成及有序配对使其成为 lax 幺半函子。结果为广集值函子，一般并非值
     范畴上的自函子。 *)
 
-Section Global.
-Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : @Arrow C K (@CartHasMonoidal C HT HP)).
+(** Apply the existing covariant Hom functor at the image of the selected
+    terminal object, then precompose with the given functor. Its Hom carrier
+    and equality levels are those of the target category. *)
 
-(** Apply the existing covariant Hom functor at the pure terminal object,
-    then precompose with the pure-arrow functor. Computation hom and equality
-    sizes remain those of [K], independent of the value category. *)
+(** 在选定终对象的像处使用已有协变 Hom 函子，再与给定函子预复合。
+    Hom 载体及相等层级由目标范畴决定。 *)
 
-(** 在纯终对象处使用已有协变 Hom 函子，再与纯箭头函子复合。计算 Hom 及相等
-    大小保留 [K] 的层级，独立于值范畴。 *)
-
-Definition ArrowGlobalF
+Definition ArrowGlobalF {C K : Cat}
+    `{HT : !HasTerminal C} (F : Fct C K)
   : Fct C SetCat
-  := Hom(A 1,-) ∘F A.
+  := Hom(F 1,-) ∘F F.
+
+(** ** Lax Monoidal Structure on Global Computations
+
+    Use the Arrow and its selected finite products to pair global computations. *)
+
+(** ** 全局计算的 lax 幺半结构
+
+    使用 Arrow 及其选定有限积为全局计算配对。 *)
+
+Section Global.
+Context {C K : Cat} `{HC : !HasCartesian C}
+    (A : @Arrow C K (@CartHasMonoidal C _ _)).
 
 (** Ordered fanout is a respectful pairing of terminal-input computations. *)
 
 (** 有序 fanout 给出终输入计算的保相等配对。 *)
 
 Program Definition arrow_global_pair (X Y : @Ob C)
-  : (ArrowGlobalF X ×S ArrowGlobalF Y) →r ArrowGlobalF (X × Y)%ob
+  : (ArrowGlobalF A X ×S ArrowGlobalF A Y) →r ArrowGlobalF A (X × Y)%ob
   := {|func fg := fst fg &&&[A] snd fg|}.
 Next Obligation.
   intros [f g] [f' g'] [Hf Hg].
@@ -58,18 +68,18 @@ Defined.
 
 Program Definition ArrowGlobalTensorN
   : (tensorF (IM := HasMonoidal_interchange (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct))
-      ∘F (ArrowGlobalF ×F ArrowGlobalF)) ⇒
-      (ArrowGlobalF ∘F tensorF (IM := HasMonoidal_interchange (@CartHasMonoidal C HT HP)))
+      ∘F (ArrowGlobalF A ×F ArrowGlobalF A)) ⇒
+      (ArrowGlobalF A ∘F tensorF (IM := HasMonoidal_interchange (@CartHasMonoidal C _ _)))
   := {|nt XY := arrow_global_pair (fst XY) (snd XY)|}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g]. intros [u v].
   pose proof (@cartesian_tensor_map SetCat SetCat_HasTerminal
-    SetCat_HasProduct _ _ _ _ (fmap ArrowGlobalF f)
-    (fmap ArrowGlobalF g) (u,v)) as Ht.
+    SetCat_HasProduct _ _ _ _ (fmap (ArrowGlobalF A) f)
+    (fmap (ArrowGlobalF A) g) (u,v)) as Ht.
   etransitivity.
   - exact (@func_proper _ _ (arrow_global_pair Y1 Y2) _ _ Ht).
   - change ((arr[A; f] ∘ u) &&&[A] (arr[A; g] ∘ v) ≈
-      arr[A; tensor_map (IM := HasMonoidal_interchange (@CartHasMonoidal C HT HP)) f g] ∘
+      arr[A; tensor_map (IM := HasMonoidal_interchange (@CartHasMonoidal C _ _)) f g] ∘
         (u &&&[A] v)).
     etransitivity; [symmetry; apply arrow_fanout_post |].
     apply comp_proper; [| reflexivity]. apply fmap_proper.
@@ -82,7 +92,7 @@ Defined.
 (** 纯恒等为全局单位计算。 *)
 
 Program Definition arrow_global_unit
-  : UnitS →r ArrowGlobalF 1
+  : UnitS →r ArrowGlobalF A 1
   := {|func _ := id[A 1]|}.
 Next Obligation. intros x y H. reflexivity. Defined.
 
@@ -94,9 +104,9 @@ Next Obligation. intros x y H. reflexivity. Defined.
     不假设这些 Hom 广集可在值范畴内部表示。 *)
 
 Program Definition ArrowGlobalLax
-  : @LaxMonoidalFct _ _ (@CartHasMonoidal C HT HP)
+  : @LaxMonoidalFct C SetCat (@CartHasMonoidal C _ _)
       (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct)
-  := MakeLaxMonoidalFct ArrowGlobalF
+  := MakeLaxMonoidalFct (ArrowGlobalF A)
     {|lax_unit := arrow_global_unit
     ; lax_tensorN := ArrowGlobalTensorN
     |}.
@@ -112,7 +122,7 @@ Next Obligation.
 Defined.
 Next Obligation.
   intros [[f g] h].
-  change (arr[A; (@product_assoc C HP X Y Z).1] ∘
+  change (arr[A; (@product_assoc C _ X Y Z).1] ∘
     ((f &&&[A] g) &&&[A] h) ≈ f &&&[A] (g &&&[A] h)).
   apply arrow_fanout_assoc.
 Defined.

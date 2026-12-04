@@ -4,6 +4,7 @@ From Cats Require Export
 From Cats Require Import
   Cat.Natural
   Instance.Set.Core
+  Instance.Set.CCC
   Instance.Set.Terminal
   Instance.Set.Product
   Instance.Set.Exponential.
@@ -31,7 +32,7 @@ Universe u.
 Let C
   : Cat
   := SetCat@{u u _ _}.
-Local Existing Instance SetCat_HasExponential.
+Local Existing Instance SetCat_HasCC.
 Context (K : Cat)
     (A : @Arrow C K
       (@CartHasMonoidal C SetCat_HasTerminal SetCat_HasProduct)).
@@ -53,7 +54,9 @@ Definition static_interpret {X Y : @Ob C}
 Global Instance static_interpret_proper {X Y : @Ob C}
   : Proper (HomEq ==> HomEq) (@static_interpret X Y).
 Proof.
-  intros f g H. apply arrow_static_eval_proper. exact (H tt).
+  intros f g H.
+  exact (@arrow_static_eval_proper C K SetCat_HasCC A X Y
+    (f tt) (g tt) (H tt)).
 Qed.
 
 (** Interpreting a static pure arrow gives the original pure inclusion. *)
@@ -85,7 +88,7 @@ Proof.
   change (arrow_static_eval A
     (arr[A; internal_then X Y Z] ∘ (f tt &&&[A] g tt)) ≈
       arrow_static_eval A (g tt) ∘ arrow_static_eval A (f tt)).
-  apply arrow_static_eval_comp.
+  exact (arrow_static_eval_comp A (f tt) (g tt)).
 Qed.
 
 (** Interpretation preserves the same selected left-context action. *)
@@ -100,47 +103,68 @@ Proof.
   change (arrow_static_eval A
     (arr[A; internal_context W X Y] ∘ f tt) ≈
       context[A; W; arrow_static_eval A (f tt)]).
-  apply arrow_static_eval_context.
+  exact (arrow_static_eval_context A W (f tt)).
 Qed.
 
-(** The comparison functor uses the original pure object map. Its laws come
-    from the preceding generic preservation results. *)
+(** Check the functor laws for the pinned object and arrow maps first.
+    This avoids [Program] inserting transports between the same selected
+    terminal and product data while elaborating the record. *)
 
-(** 比较函子使用原纯对象映射，定律来自前述一般保持性结果。 *)
+(** 先对固定的对象与箭头映射检查函子律，避免 [Program] 在细化记录时
+    在同一组选定终对象和积数据之间插入运输。 *)
 
-Program Definition StaticInterpretF
+Local Lemma static_interpret_is_fct
+  : @IsFct (StaticCat (ArrowA K A)) K (λ X, A X) (@static_interpret).
+Proof.
+  constructor.
+  - exact (@static_interpret_proper).
+  - intro X.
+    change (static_interpret
+      (static_arr (ArrowA K A) (id_resp (X := X))) ≈ id[A X]).
+    rewrite static_interpret_arr. exact (@fmap_id _ _ _ _ (@isFct C K A) X).
+  - intros X Y Z f g. exact (static_interpret_comp f g).
+Qed.
+
+(** The comparison functor uses the original pure object map and the
+    transparent interpretation of arrows. *)
+
+(** 比较函子使用原纯对象映射及透明的箭头解释。 *)
+
+Definition StaticInterpretF
   : Fct (StaticCat (ArrowA K A)) K
   :=
-  {|fobj := A
-  ; fmap X Y f := static_interpret f
-  ; isFct :=
-      {|fmap_proper X Y := static_interpret_proper
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+  {|fobj := λ X : @Ob (StaticCat (ArrowA K A)), A X
+  ; fmap := @static_interpret
+  ; isFct := static_interpret_is_fct
   |}.
-Next Obligation.
-  change (static_interpret
-    (static_arr (ArrowA K A) (id_resp (X := X))) ≈ id[A X]).
-  rewrite static_interpret_arr. exact (@fmap_id _ _ _ _ (@isFct C K A) X).
-Qed.
-Next Obligation. exact (static_interpret_comp f g). Qed.
 
-(** Interpreting the static pure inclusion compares naturally with the
-    original pure functor, using identity components. *)
+(** The identity components are natural by preservation of pure arrows. *)
+
+(** 恒等分量的自然性来自纯箭头的保持性。 *)
+
+Local Lemma static_interpret_pure_naturality
+    (X Y : @Ob C) (f : @Hom C X Y)
+  : id[A Y] ∘ static_interpret (static_arr (ArrowA K A) f)
+    ≈ arr[A; f] ∘ id[A X].
+Proof.
+  rewrite comp_id_l, comp_id_r. apply static_interpret_arr.
+Qed.
+
+(** Interpreting the static pure inclusion compares naturally with
+    the original pure functor through identity components. *)
 
 (** 解释静态纯嵌入，以恒等分量自然比较原来的纯函子。 *)
 
-Program Definition StaticInterpretPureN
-  : (StaticInterpretF ∘F StaticPureF (ArrowA K A)) ⇒ A
-  :=
-  {|nt X := id
-  |}.
-Next Obligation.
-  change (id ∘ static_interpret (static_arr (ArrowA K A) f) ≈
-    arr[A; f] ∘ id).
-  rewrite comp_id_l, comp_id_r. apply static_interpret_arr.
-Qed.
+Definition StaticInterpretPureN
+  : (StaticInterpretF ∘F StaticPureF (ArrowA K A)) ⇒ A.
+Proof.
+  unshelve refine
+    {|nt := _
+    ; nat_naturality := _
+    |}.
+  - intro X. exact (id[A X]).
+  - exact static_interpret_pure_naturality.
+Defined.
 
 (** Identity inverse components give the pure-inclusion natural isomorphism. *)
 

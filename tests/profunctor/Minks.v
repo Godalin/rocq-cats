@@ -19,20 +19,20 @@ Local Open Scope ob_scope.
     selected instance to the component of a supplied bundle. *)
 
 Definition inherited_strength {C : Cat} {MC : HasMonoidal C}
-    (P : StrongProf MC)
-  : HasProfStrength MC P.
+    (P : @StrongProf _ MC)
+  : HasProfStrength (MC := MC) P.
 Proof. typeclasses eauto. Defined.
 
 Section Choices.
-Context {C : Cat} (MC : HasMonoidal C)
+Context {C : Cat} `{MC : !HasMonoidal C}
   (P : Fct ((C^op) ×C C) SetCat)
-  (first second : HasProfStrength MC P).
+  (first second : HasProfStrength P).
 
 Definition first_prof
-  : StrongProf MC
+  : StrongProf C
   := MakeStrongProf P first.
 Definition second_prof
-  : StrongProf MC
+  : @StrongProf _ MC
   := MakeStrongProf P second.
 
 Example first_functor
@@ -51,7 +51,7 @@ Example inherited_component
   := eq_refl.
 
 Fail Definition unchosen_bundle
-  : StrongProf MC
+  : @StrongProf _ MC
   := ltac:(typeclasses eauto).
 End Choices.
 
@@ -62,7 +62,7 @@ End Choices.
 
 Section Rewriting.
 Context {C : Cat} (MC : HasMonoidal C)
-  (Q Q' P P' : StrongProf MC)
+  (Q Q' P P' : @StrongProf _ MC)
   `{HC : !HasProfComp C C C Q P}
   `{HC' : !HasProfComp C C C Q' P'}.
 Context (β β' : StrongProfHomS MC Q Q')
@@ -93,10 +93,10 @@ Definition H
   : Fct ((C^op) ×C C) (SetCat@{Set Set _ _})
   := HomProf C.
 Definition S
-  : HasProfStrength MC H
+  : HasProfStrength (MC := MC) H
   := HomProfStrength MC.
 Definition A
-  : StrongProf MC
+  : @StrongProf _ MC
   := MakeStrongProf H S.
 Definition HC
   : HasProfComp C C C H H

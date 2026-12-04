@@ -5,6 +5,7 @@ From Cats Require Import
   Cat.Functor.FullyFaithful
   Cat.Induced
   Instance.Set.Core
+  Instance.Set.CCC
   Instance.Set.Terminal
   Instance.Set.Product
   Instance.Set.Exponential
@@ -35,7 +36,7 @@ Universe u.
 Let C
   : Cat
   := SetCat@{u u _ _}.
-Local Existing Instance SetCat_HasExponential.
+Local Existing Instance SetCat_HasCC.
 Context (K : Cat)
     (A : @Arrow C K
       (@CartHasMonoidal C SetCat_HasTerminal SetCat_HasProduct)).

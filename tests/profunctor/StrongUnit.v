@@ -12,7 +12,7 @@ Local Open Scope ob_scope.
     These conversion checks also pin the strength stored in the bundle. *)
 
 Section StoredMaps.
-Context {C : Cat} (MC : HasMonoidal C) (P : StrongProf MC).
+Context {C : Cat} (MC : HasMonoidal C) (P : @StrongProf _ MC).
 Context `{HL : !HasProfComp C C C (StrongHomProf MC) P}.
 Context `{HR : !HasProfComp C C C P (StrongHomProf MC)}.
 
@@ -40,7 +40,7 @@ Definition MC : HasMonoidal C := SetCartMonoidal.
 Definition H
   : Fct ((C^op) ×C C) (SetCat@{Set Set _ _})
   := HomProf C.
-Definition A : StrongProf MC := MakeStrongProf H (HomProfStrength MC).
+Definition A : @StrongProf _ MC := MakeStrongProf H (HomProfStrength MC).
 Definition HL : HasProfComp C C C H H := ProfRightUnitComp H.
 Definition HR : HasProfComp C C C H H := ProfLeftUnitComp H.
 Definition L := @StrongProfLeftUnitor C MC A HL.
@@ -69,9 +69,9 @@ Proof. destruct z,b; vm_compute; reflexivity. Qed.
 (** The inverse laws apply to the full supplied coend, not just generators. *)
 
 Example left_full_inverse
-  : @HomEq (StrongProfCat MC) _ _ (L.2.1 ∘ L.1) id
+  : @HomEq (@StrongProfCat _ MC) _ _ (L.2.1 ∘ L.1) id
   := fst L.2.2.
 Example right_full_inverse
-  : @HomEq (StrongProfCat MC) _ _ (R.2.1 ∘ R.1) id
+  : @HomEq (@StrongProfCat _ MC) _ _ (R.2.1 ∘ R.1) id
   := fst R.2.2.
 End HomModel.

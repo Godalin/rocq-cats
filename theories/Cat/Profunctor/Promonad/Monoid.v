@@ -25,12 +25,12 @@ Local Open Scope ob_scope.
 Section Assembly.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC,
+Context (HC : ∀ Q P : @StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} _ MC,
     HasProfComp C C C Q P).
-Context (P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC).
+Context (P : @StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} _ MC).
 Context (H : HasPromonadOps P).
 Context (HS : IsPromonadStrength MC H (hasProfStrength P)).
-Let K := StrongProfCat MC.
+Let K := @StrongProfCat _ MC.
 Let SM := StrongProfMonoidal MC HC.
 #[local] Existing Instance SM.
 Let t Q P := @StrongProfComp C MC Q P (HC Q P).

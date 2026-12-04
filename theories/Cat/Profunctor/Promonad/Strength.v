@@ -24,7 +24,7 @@ Local Open Scope ob_scope.
 
 Minks.Mixin IsPromonadStrength@{u p +} {C : Cat} (MC : HasMonoidal C)
     {P : Fct ((C^op) ×C C) (SetCat@{u p _ _})}
-    (H : HasPromonadOps P) (SP : HasProfStrength MC P)
+    (H : HasPromonadOps P) (SP : HasProfStrength (MC := MC) P)
   :=
   (** Context extension of a pure arrow is pure left tensoring. *)
 

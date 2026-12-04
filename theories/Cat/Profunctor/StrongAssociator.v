@@ -35,8 +35,8 @@ Section LeftGenerators.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
 Context (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
-Context (SR : HasProfStrength MC R) (SQ : HasProfStrength MC Q)
-  (SP : HasProfStrength MC P).
+Context (SR : HasProfStrength (MC := MC) R) (SQ : HasProfStrength (MC := MC) Q)
+  (SP : HasProfStrength (MC := MC) P).
 Context `{HI : !HasProfComp C C C Q P}.
 Context (K X W : C).
 Context `{HS : !HasCoend SetCat (ProfCompKernel R (Q ∘Pr P) X W)}.
@@ -84,8 +84,8 @@ Section RightGenerators.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
 Context (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
-Context (SR : HasProfStrength MC R) (SQ : HasProfStrength MC Q)
-  (SP : HasProfStrength MC P).
+Context (SR : HasProfStrength (MC := MC) R) (SQ : HasProfStrength (MC := MC) Q)
+  (SP : HasProfStrength (MC := MC) P).
 Context `{HI : !HasProfComp C C C R Q}.
 Context (K X W : C).
 Context `{HS : !HasCoend SetCat (ProfCompKernel (R ∘Pr Q) P X W)}.
@@ -134,8 +134,8 @@ Section FixedSquare.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
 Context (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
-Context (SR : HasProfStrength MC R) (SQ : HasProfStrength MC Q)
-  (SP : HasProfStrength MC P).
+Context (SR : HasProfStrength (MC := MC) R) (SQ : HasProfStrength (MC := MC) Q)
+  (SP : HasProfStrength (MC := MC) P).
 Context `{HPQ : !HasProfComp C C C Q P}.
 Context `{HQR : !HasProfComp C C C R Q}.
 Context (K X W : C).
@@ -206,8 +206,8 @@ Section Preservation.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
 Context (R Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
-Context (SR : HasProfStrength MC R) (SQ : HasProfStrength MC Q)
-  (SP : HasProfStrength MC P).
+Context (SR : HasProfStrength (MC := MC) R) (SQ : HasProfStrength (MC := MC) Q)
+  (SP : HasProfStrength (MC := MC) P).
 Context `{HPQ : !HasProfComp C C C Q P}.
 Context `{HQR : !HasProfComp C C C R Q}.
 Context `{HL : !HasProfComp C C C R (Q ∘Pr P)}.
@@ -248,12 +248,12 @@ End Preservation.
 (** 强结合子使用原有序三元中介及指定互逆律，不要求保持性记录相等。 *)
 
 Definition StrongProfAssociator {C : Cat} (MC : HasMonoidal C)
-    (R Q P : StrongProf MC)
+    (R Q P : @StrongProf _ MC)
     `{HPQ : !HasProfComp C C C Q P}
     `{HQR : !HasProfComp C C C R Q}
     `{HL : !HasProfComp C C C R (Q ∘Pr P)}
     `{HR : !HasProfComp C C C (R ∘Pr Q) P}
-  : StrongProfComp MC R (StrongProfComp MC Q P) ≅[StrongProfCat MC]
+  : StrongProfComp MC R (StrongProfComp MC Q P) ≅[@StrongProfCat _ MC]
       StrongProfComp MC (StrongProfComp MC R Q) P
   := StrongProfIso MC
       (StrongProfComp MC R (StrongProfComp MC Q P))

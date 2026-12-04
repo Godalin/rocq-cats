@@ -38,8 +38,8 @@ Section FixedSquare.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
 Context {Q Q' P P' : Fct ((C^op) ×C C) (SetCat@{u p _ _})}.
-Context (SQ : HasProfStrength MC Q) (SQ' : HasProfStrength MC Q').
-Context (SP : HasProfStrength MC P) (SP' : HasProfStrength MC P').
+Context (SQ : HasProfStrength (MC := MC) Q) (SQ' : HasProfStrength (MC := MC) Q').
+Context (SP : HasProfStrength (MC := MC) P) (SP' : HasProfStrength (MC := MC) P').
 Context (β : Q ⇒ Q') (α : P ⇒ P').
 Context (Hβ : is_prof_strength_hom SQ SQ' β).
 Context (Hα : is_prof_strength_hom SP SP' α).
@@ -103,8 +103,8 @@ Section Preservation.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
 Context {Q Q' P P' : Fct ((C^op) ×C C) (SetCat@{u p _ _})}.
-Context (SQ : HasProfStrength MC Q) (SQ' : HasProfStrength MC Q').
-Context (SP : HasProfStrength MC P) (SP' : HasProfStrength MC P').
+Context (SQ : HasProfStrength (MC := MC) Q) (SQ' : HasProfStrength (MC := MC) Q').
+Context (SP : HasProfStrength (MC := MC) P) (SP' : HasProfStrength (MC := MC) P').
 Context `{HC : !HasProfComp C C C Q P}.
 Context `{HC' : !HasProfComp C C C Q' P'}.
 
@@ -144,9 +144,9 @@ Context {C : Cat} (MC : HasMonoidal C).
 
 (** 打包原复合函子及其已验收强度。 *)
 
-Definition StrongProfComp (Q P : StrongProf MC)
+Definition StrongProfComp (Q P : @StrongProf _ MC)
     `{HC : !HasProfComp C C C Q P}
-  : StrongProf MC
+  : @StrongProf _ MC
   := MakeStrongProf (@ProfComp C C C Q P HC)
       (@ProfCompStrength C MC Q P
         (hasProfStrength Q) (hasProfStrength P) HC).
@@ -156,7 +156,7 @@ Definition StrongProfComp (Q P : StrongProf MC)
 
 (** 保留原自然输入映射，只增加其保持性见证；来源及目标复合选择独立。 *)
 
-Definition StrongProfCompMap {Q Q' P P' : StrongProf MC}
+Definition StrongProfCompMap {Q Q' P P' : @StrongProf _ MC}
     `{HC : !HasProfComp C C C Q P}
     `{HC' : !HasProfComp C C C Q' P'}
     (β : StrongProfHomS MC Q Q') (α : StrongProfHomS MC P P')
@@ -171,7 +171,7 @@ Definition StrongProfCompMap {Q Q' P P' : StrongProf MC}
 
 (** 输入变换相等即足以使提升映射相等；保持性见证被保留，但从不比较。 *)
 
-Global Instance strong_prof_comp_map_proper {Q Q' P P' : StrongProf MC}
+Global Instance strong_prof_comp_map_proper {Q Q' P P' : @StrongProf _ MC}
     `{HC : !HasProfComp C C C Q P}
     `{HC' : !HasProfComp C C C Q' P'}
   : Proper (@carrier_equiv (StrongProfHomS MC Q Q') ==>
@@ -190,12 +190,12 @@ Defined.
 
 (** 给定输入自然逆在反向给出同一原 coend 映射；通过一般强结构理论提升该选定同构。 *)
 
-Definition StrongProfCompIso {Q Q' P P' : StrongProf MC}
+Definition StrongProfCompIso {Q Q' P P' : @StrongProf _ MC}
     `{HC : !HasProfComp C C C Q P}
     `{HC' : !HasProfComp C C C Q' P'}
     (β : StrongProfHomS MC Q Q') (α : StrongProfHomS MC P P')
     (Iβ : β.1 ⦂ Q ≅N Q') (Iα : α.1 ⦂ P ≅N P')
-  : StrongProfComp Q P ≅[StrongProfCat MC] StrongProfComp Q' P'
+  : StrongProfComp Q P ≅[@StrongProfCat _ MC] StrongProfComp Q' P'
   := StrongProfIso MC _ _ (StrongProfCompMap β α)
       (@prof_comp_map_iso C C C Q Q' P P' HC HC' β.1 α.1 Iβ Iα).
 
@@ -216,7 +216,7 @@ End StrongOperations.
 
 Section Bifunctor.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (HC : ∀ Q P : StrongProf MC, HasProfComp C C C Q P).
+Context (HC : ∀ Q P : @StrongProf _ MC, HasProfComp C C C Q P).
 
 (** The two arguments retain ordinary composition order, left after right;
     generating pairs retain execution order, right then left. *)
@@ -224,7 +224,7 @@ Context (HC : ∀ Q P : StrongProf MC, HasProfComp C C C Q P).
 (** 两个变元保留通常复合次序，即左在右之后；生成对保留执行次序，即先右后左。 *)
 
 Program Definition StrongProfCompF
-  : Fct (StrongProfCat MC ×C StrongProfCat MC) (StrongProfCat MC)
+  : Fct (@StrongProfCat _ MC ×C @StrongProfCat _ MC) (@StrongProfCat _ MC)
   :=
   {|fobj QP := @StrongProfComp C MC (fst QP) (snd QP)
       (HC (fst QP) (snd QP))
@@ -258,7 +258,7 @@ Qed.
 
 (** 忘却提升后的态射，在指定自然相等下保留原复合映射，不依赖保持性见证。 *)
 
-Lemma strong_prof_comp_fmap {Q Q' P P' : StrongProf MC}
+Lemma strong_prof_comp_fmap {Q Q' P P' : @StrongProf _ MC}
     (β : StrongProfHomS MC Q Q') (α : StrongProfHomS MC P P')
   : fmap (StrongProfForgetF MC)
       (fmap StrongProfCompF (X := (Q,P)) (Y := (Q',P')) (β,α)) ≈N

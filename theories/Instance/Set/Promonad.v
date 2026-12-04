@@ -76,7 +76,7 @@ Context {C : Cat} (MC : HasMonoidal C) (M : Monoid).
 (** 上下文改变值对象，但保留计算值。 *)
 
 Program Definition ConstPromonadStrength
-  : HasProfStrength MC (ConstPromonadOps C M)
+  : HasProfStrength (MC := MC) (ConstPromonadOps C M)
   :=
   {|prof_strengthN Z := {|nt XY := id_resp|}
   |}.

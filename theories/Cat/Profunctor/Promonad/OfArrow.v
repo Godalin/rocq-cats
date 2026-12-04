@@ -48,7 +48,7 @@ Qed.
 
 (** 全部相干方程保留指定纯边界箭头。 *)
 
-Program Definition ArrowProfStrength : HasProfStrength MC P
+Program Definition ArrowProfStrength : HasProfStrength (MC := MC) P
   := {|prof_strengthN Z := ArrowProfStrengthN Z|}.
 Next Obligation.
   intros f. refine {|lower := _|}. cbn.

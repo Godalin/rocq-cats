@@ -28,10 +28,10 @@ Local Open Scope ob_scope.
 Section Converse.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC,
+Context (HC : ∀ Q P : @StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} _ MC,
     HasProfComp C C C Q P).
-Context (P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC).
-Let K := StrongProfCat MC.
+Context (P : @StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} _ MC).
+Let K := @StrongProfCat _ MC.
 Let SM := StrongProfMonoidal MC HC.
 #[local] Existing Instance SM.
 Let t Q P := @StrongProfComp C MC Q P (HC Q P).
@@ -318,9 +318,9 @@ End Converse.
 Section OperationalReturn.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC,
+Context (HC : ∀ Q P : @StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} _ MC,
     HasProfComp C C C Q P).
-Context (P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC).
+Context (P : @StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} _ MC).
 Context (H : HasPromonadOps P) (HS : IsPromonadStrength MC H (hasProfStrength P)).
 Let M := StrongPromonadHasMonoidObj MC HC P H HS.
 Let R := MonoidHasPromonadOps MC HC P M.

@@ -690,3 +690,77 @@ Next Obligation.
     f as [β' α'], g as [β α].
   apply prof_comp_map_comp.
 Qed.
+
+(** ** Balanced Legs and Cowedges
+
+    Fix the two profunctors and outer objects. An intermediate arrow may
+    act on either factor. This ordinary balance equation is equivalent to
+    the original kernel cowedge equation, without a chosen coend. *)
+
+(** ** 平衡腿与余楔
+
+    固定两个 profunctor 及外部对象，中间箭头可作用于任一因子。通常的平衡方程
+    与原核的余楔方程等价，不需要选定 coend。 *)
+
+Section BalancedLegs.
+Universes u p.
+Context {C D E : Cat}.
+Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
+Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
+Context {X : @Ob C} {Z : @Ob E} {W : SetC@{u p}}.
+
+(** Every kernel cowedge balances the two one-sided intermediate actions. *)
+
+(** 每个核余楔平衡中间指标的两个单侧作用。 *)
+
+Lemma prof_comp_cowedge_gluing
+    (κ : Cowedge (ProfCompKernel Q P X Z) W)
+    {Y Y' : @Ob D} (h : Hom Y Y')
+    (x : P (X,Y)) (y : Q (Y',Z))
+  : κ Y (x,lmap[Q; h] y) ≈S κ Y' (rmap[P; h] x,y).
+Proof.
+  transitivity (κ Y (dimap[P; id[X]; id[Y]] x,lmap[Q; h] y)).
+  - apply func_proper. split; [| reflexivity].
+    symmetry. exact (prof_dimap_id P X Y x).
+  - transitivity (κ Y' (rmap[P; h] x,dimap[Q; id[Y']; id[Z]] y)).
+    + exact (cowedge_comm κ h (x,y)).
+    + apply func_proper. split; [reflexivity |].
+      exact (prof_dimap_id Q Y' Z y).
+Defined.
+
+(** Balanced respectful legs form a cowedge with those same legs. The
+    identity actions are removed using the original profunctor laws. *)
+
+(** 平衡的尊重腿组成具有原腿的余楔，恒等作用由原 profunctor 定律消去。 *)
+
+Program Definition ProfCompCowedge
+    (κ : ∀ Y : @Ob D, (P (X,Y) ×S Q (Y,Z)) →r W)
+    (Hκ : ∀ (Y Y' : @Ob D) (h : Hom Y Y')
+      (x : P (X,Y)) (y : Q (Y',Z)),
+      κ Y (x,lmap[Q; h] y) ≈S κ Y' (rmap[P; h] x,y))
+  : Cowedge (ProfCompKernel Q P X Z) W
+  := CowedgeOf (D := SetCat) (F := ProfCompKernel Q P X Z)
+      (W := W) κ _.
+Next Obligation.
+  intros [x y].
+  transitivity (κ X0 (x,lmap[Q; f] y)).
+  - apply func_proper. split; [| reflexivity].
+    exact (prof_dimap_id P X X0 x).
+  - transitivity (κ Y (rmap[P; f] x,y)).
+    + exact (Hκ X0 Y f x y).
+    + apply func_proper. split; [reflexivity |].
+      symmetry. exact (prof_dimap_id Q Y Z y).
+Defined.
+
+(** Reconstructing a cowedge keeps its original components; no equality
+    of the law witnesses is required. *)
+
+(** 重构余楔保留原分量，不要求定律见证相等。 *)
+
+Lemma prof_comp_cowedge_η
+    (κ : Cowedge (ProfCompKernel Q P X Z) W)
+  : ProfCompCowedge κ
+      (λ Y Y' h x y, prof_comp_cowedge_gluing κ h x y) ≈CW κ.
+Proof. intros Y xy. reflexivity. Defined.
+
+End BalancedLegs.

@@ -1,5 +1,6 @@
 From Cats Require Export
   Cat.Computational.Arrow.Core
+  Cat.CCC.Core
   Cat.Applicative.Lifting
   Cat.Exponential.Context
   Cat.Computational.Arrow.Cartesian
@@ -32,7 +33,7 @@ Local Open Scope computation_scope.
 (** 纯提升先命名通常态射，再作用纯值映射。 *)
 
 Definition static_arr {C : Cat}
-    {HT : HasTerminal C} {HP : HasProduct C} {HE : HasExponential HP}
+    `{CC : !HasCC C}
     (A : Applicative C) {X Y : @Ob C} (f : Hom X Y)
   : Hom 1 (A (Y ^ X)%ob)
   := pure[A; exp_name f].
@@ -42,7 +43,7 @@ Definition static_arr {C : Cat}
 (** 顺序提升让右侧计算的效应先执行。 *)
 
 Definition static_comp {C : Cat}
-    {HT : HasTerminal C} {HP : HasProduct C} {HE : HasExponential HP}
+    `{CC : !HasCC C}
     (A : Applicative C) {X Y Z : @Ob C}
     (g : Hom 1 (A (Z ^ Y)%ob)) (f : Hom 1 (A (Y ^ X)%ob))
   : Hom 1 (A (Z ^ X)%ob)
@@ -61,15 +62,14 @@ Notation "g '∘ˢ[' A ']' f" := (static_comp A g f)
     固定 Applicative 及其基底的选定有限积与指数，证明顺序复合定律，再构造静态 Arrow。 *)
 
 Section Static.
-Context {C : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    `{HE : !HasExponential HP} (A : Applicative C).
+Context {C : Cat} `{CC : !HasCC C} (A : Applicative C).
 
 (** Pure lifting respects the specified base equality. *)
 
 (** 纯提升保持指定基底相等。 *)
 
 Global Instance static_arr_proper {X Y : @Ob C}
-  : Proper (HomEq ==> HomEq) (@static_arr C HT HP HE A X Y).
+  : Proper (HomEq ==> HomEq) (@static_arr C CC A X Y).
 Proof. intros f g H. unfold static_arr. rewrite H. reflexivity. Qed.
 
 (** Composition respects both computation equalities. *)
@@ -77,7 +77,7 @@ Proof. intros f g H. unfold static_arr. rewrite H. reflexivity. Qed.
 (** 复合保持两个计算相等。 *)
 
 Global Instance static_comp_proper {X Y Z : @Ob C}
-  : Proper (HomEq ==> HomEq ==> HomEq) (@static_comp C HT HP HE A X Y Z).
+  : Proper (HomEq ==> HomEq ==> HomEq) (@static_comp C CC A X Y Z).
 Proof. intros g g' H f f' K. unfold static_comp. rewrite H, K. reflexivity. Qed.
 
 (** A pure first computation substitutes its ordinary input map. *)
@@ -241,7 +241,7 @@ Qed.
     函子定律。 *)
 
 Program Definition StaticArrow
-  : @Arrow C StaticCat (@CartHasMonoidal C HT HP)
+  : @Arrow C StaticCat (@CartHasMonoidal C _ _)
   := MakeArrow StaticPureF
       {|arrow_context X Y Z f := static_context Z f
       ; arrow_context_proper X Y Z := static_context_proper Z
@@ -250,11 +250,11 @@ Program Definition StaticArrow
 Next Obligation.
   change (static_context Z (static_arr A f) ≈
     static_arr A (tensor_map (IM := HasMonoidal_interchange
-      (@CartHasMonoidal C HT HP)) (id[Z]) f)).
+      (@CartHasMonoidal C _ _)) (id[Z]) f)).
   rewrite cartesian_tensor_map. exact (static_context_arr Z f).
 Qed.
 Next Obligation.
-  pose (MC := @CartHasMonoidal C HT HP).
+  pose (MC := @CartHasMonoidal C _ _).
   change (static_arr A (tensor_map (IM := HasMonoidal_interchange MC) h (id[Y]))
     ∘ˢ[A] static_context Z f ≈ static_context W f ∘ˢ[A]
       static_arr A (tensor_map (IM := HasMonoidal_interchange MC) h (id[X]))).
@@ -273,10 +273,10 @@ Next Obligation.
   exact (internal_context_unit X Y).
 Qed.
 Next Obligation.
-  change (static_arr A (@product_assoc C HP Z W Y).1 ∘ˢ[A]
+  change (static_arr A (@product_assoc C _ Z W Y).1 ∘ˢ[A]
     static_context (Z × W) f ≈
     static_context Z (static_context W f) ∘ˢ[A]
-      static_arr A (@product_assoc C HP Z W X).1).
+      static_arr A (@product_assoc C _ Z W X).1).
   rewrite static_comp_pure_l, static_comp_pure_r.
   unfold static_context. rewrite <- !comp_assoc, <- !fmap_comp.
   apply comp_proper; [| reflexivity]. apply fmap_proper.
@@ -305,8 +305,7 @@ Local Open Scope computation_scope.
     外部上下文。所有比较使用指定 Hom 相等，不假设良点性。 *)
 
 Section Values.
-Context {C : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    `{HE : !HasExponential HP} (A : Applicative C).
+Context {C : Cat} `{CC : !HasCC C} (A : Applicative C).
 
 (** Evaluate the effectful internal function at the terminal argument. *)
 
@@ -535,8 +534,7 @@ Local Open Scope computation_scope.
     Applicative 运算。 *)
 
 Section StaticCartesian.
-Context {C : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    `{HE : !HasExponential HP} (A : Applicative C).
+Context {C : Cat} `{CC : !HasCC C} (A : Applicative C).
 
 (** The derived static first operation maps the ordinary right-context
     extension. Its conjugating exchanges are pure, so no effects are reordered. *)
@@ -692,9 +690,8 @@ Local Open Scope computation_scope.
     上下文保持性；此处不假设 Applicative 自函子表示。 *)
 
 Section StaticEvaluation.
-Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    `{HE : !HasExponential HP}
-    (A : @Arrow C K (@CartHasMonoidal C HT HP)).
+Context {C K : Cat} `{CC : !HasCC C}
+    (A : @Arrow C K (@CartHasMonoidal C _ _)).
 
 (** Interpret a global internal function by carrying its argument and
     applying ordinary evaluation. *)
@@ -820,9 +817,8 @@ Local Open Scope applicative_scope.
     固定具有选定指数的笛卡尔 Arrow。当其指定全局函数求值的每个 Hom 映射具有显式逆时，称该表示为静态。两个范畴大小保持独立；以下恢复与唯一表示定律使用此性质。 *)
 
 Section General.
-Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    `{HE : !HasExponential HP}
-    (A : @Arrow C K (@CartHasMonoidal C HT HP)).
+Context {C K : Cat} `{CC : !HasCC C}
+    (A : @Arrow C K (@CartHasMonoidal C _ _)).
 
 (** The actual evaluation operation is a map of the native computation Hom
     setoids. *)
@@ -900,9 +896,8 @@ End General.
     固定同样的有限积与指数数据，以 Type 值唯一纤维刻画静态性，再证明其逆保持纯命名、执行次序复合及通常上下文。 *)
 
 Section UniversalCriterion.
-Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    `{HE : !HasExponential HP}
-    (A : @Arrow C K (@CartHasMonoidal C HT HP)).
+Context {C K : Cat} `{CC : !HasCC C}
+    (A : @Arrow C K (@CartHasMonoidal C _ _)).
 
 (** Supplied Type-valued unique representations construct the actual
     inverse, without an additional choice axiom. *)
@@ -989,7 +984,7 @@ Proof.
   apply arrow_static_eval_reflects.
   etransitivity; [apply arrow_eval_reify |]. symmetry.
   etransitivity.
-  - exact (@arrow_static_eval_context C K HT HP HE A X Y Z
+  - exact (@arrow_static_eval_context C K CC A X Y Z
       (arrow_reify A H f)).
   - rewrite (arrow_eval_reify A H f). reflexivity.
 Qed.
@@ -1008,8 +1003,7 @@ End UniversalCriterion.
     固定选定有限积与指数上的任意 Applicative，比较实际全局函数解释与已有终输入值映射，并复用其透明逆。此处不要求广集基底或良点性。 *)
 
 Section StaticModel.
-Context {C : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    `{HE : !HasExponential HP} (B : Applicative C).
+Context {C : Cat} `{CC : !HasCC C} (B : Applicative C).
 
 (** For the actual static Arrow, interpretation is exactly the existing
     terminal-input value map. Only ordinary exponential diagrams are
@@ -1049,7 +1043,7 @@ Definition static_arrow_is_static
 Proof.
   intros X Y.
   unshelve notypeclasses refine (({|func := static_function B|}); _).
-  - exact (@static_function_proper C HT HP HE B 1 (Y ^ X)%ob).
+  - exact (@static_function_proper C CC B 1 (Y ^ X)%ob).
   - split.
     + intros f. change (static_function B
         (arrow_static_eval (StaticArrow B) f) ≈ f).

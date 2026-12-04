@@ -64,13 +64,11 @@ Lemma monad_pair_pre {W X Y : @Ob C} (p : Hom W (M X × M Y))
       bind[M; π2 ∘ p ∘ π1; return[M; ⟨π2 ∘ π1, π2⟩]]].
 Proof. unfold monad_pair. monad_context_simpl M. reflexivity. Qed.
 
-Local Ltac normalize_pairing :=
-  repeat first
-    [ progress monad_context_simpl M
-    | match goal with
-      | |- context [context_bind M ((@monad_pair ?A ?B) ∘ ?p) ?k] =>
-          rewrite (monad_pair_pre (X := A) (Y := B) p)
-      end ].
+Local Ltac monad_pair_law M t :=
+  lazymatch t with
+  | (@monad_pair ?X ?Y) ∘ ?p => constr:(monad_pair_pre (X := X) (Y := Y) p)
+  | _ => monad_context_law M t
+  end.
 
 (** The tensorator packages natural ordered pairing. *)
 
@@ -137,7 +135,7 @@ Next Obligation.
     (monad_pair_pre (X := X) (Y := (Y × Z)%ob)
       ((id[M X] × @monad_pair Y Z) ∘
         (@product_assoc C HP (M X) (M Y) (M Z)).1)).
-  unfold product_assoc. cbn. normalize_pairing.
+  unfold product_assoc. cbn. monad_context_simpl_with monad_pair_law M.
   unfold product_assoc. cbn. monad_context_simpl M. reflexivity.
 Qed.
 

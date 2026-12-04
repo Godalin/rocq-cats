@@ -1,4 +1,5 @@
 From Cats Require Import
+  Cat.CCC.Core
   Cat.Computational.Arrow.Freyd
   Instance.Set.Cartesian
   Instance.Set.Core.
@@ -52,3 +53,11 @@ Example large_terminal_witness
   := eq_refl.
 
 End TerminalLevels.
+
+(** The closed export keeps exponentials on the original selected product. *)
+
+Definition packed_closed (C : CCC) : HasCC C := _.
+
+Example packed_exponentials (C : CCC)
+  : HasCC_hasExponential (packed_closed C) = hasExponential C
+  := eq_refl.
