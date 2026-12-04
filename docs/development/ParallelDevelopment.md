@@ -68,9 +68,12 @@ fixed schema is required.
 After checking Git, the integrator replies **“integrated” with the resulting
 SHA** (and source SHA if rebased), or reports the exact unresolved conflict
 and next action while keeping the full request pending. A failed delivery leaves
-the worker paused with its work preserved; it must not integrate itself. A pause
-for a blocker ends when the integrator confirms it is resolved, unless the user
-has explicitly directed that work stay paused.
+the worker paused with its work preserved; it must not integrate itself. When a
+substantive decision is needed, tell the submitting worker and workers who
+depend on the handoff to pause and preserve their checkpoints. A partial result
+does not release that pause. Resume only after the decision is resolved and the
+full result is validated, pushed and communicated, unless the user explicitly
+directs otherwise.
 
 If synchronization or repair requires a replacement frozen candidate, explicitly
 withdraw the old candidate from acceptance and agree the replacement with the
@@ -118,8 +121,11 @@ does not require removing worktrees or clearing their reusable build caches.
    submitted behavior. Compare the full request against the result and explain
    both deduplication and adaptations. Never treat partial acceptance as closure
    or narrow the request without the user. If both sides cannot be preserved
-   without a substantive choice, report the exact conflict to the user while
-   continuing independent work on the request.
+   without a substantive choice, report the exact conflict to the user, pause
+   the submitting worker and affected dependent work, and keep the full request
+   pending. The integrator may continue independent repairs in the validation
+   worktree; do not push a partial result or direct the submitter to start its
+   next task.
 3. Validate the exact resulting candidate and affected dependents with the project
    `rocq-cats` switch. Apply the existing mathematical and source coqdoc
    requirements, checking `Print Assumptions` when appropriate. Keep build
@@ -186,7 +192,7 @@ shared switch” is sufficient.
 | Situation | Action |
 | --- | --- |
 | Dirty worktree or running build | Reach a safe checkpoint and preserve work before Git operations; never discard user edits |
-| Conflict or failed validation | The integrator repairs overlaps, interfaces, proofs and consumers in the validation worktree and revalidates the exact result. Escalate a substantive choice to the user only if both sides cannot be preserved as specified; keep the full request pending. |
+| Conflict or failed validation | The integrator repairs overlaps, interfaces, proofs and consumers in the validation worktree and revalidates the exact result. If both sides cannot be preserved as specified, ask the user to decide, pause the submitter and affected dependent work, and keep the full request pending without pushing a partial result. |
 | Missing, repeated or late message | Check Git history and source/result SHAs in replies; rebased source SHAs may not be ancestors, so confirm equivalent patches before replaying |
 | Unreachable session | Preserve work and pause the affected task/handoff until contact resumes |
 | Restart or uncertain push result | Inspect actual local/remote refs, then confirm unfinished actions through normal messages |

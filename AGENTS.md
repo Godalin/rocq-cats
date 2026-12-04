@@ -293,10 +293,16 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   change the worker's source branch/worktree. Compare the submitted scope with
   the result, including equivalent work already on `typeprop` and adaptations.
   Do not reject, narrow, or close a request after accepting only part of it.
-  If a substantive choice cannot preserve both sides as specified, report the
-  exact conflict to the user, continue independent integration work, and keep
-  the full request pending until it is resolved. Only the user may withdraw or
-  narrow the scope. Validate the exact result and affected dependents, then
+  If preserving both sides requires a substantive user decision, report the
+  exact conflict to the user and tell the submitting worker and workers whose
+  work depends on this handoff to pause and preserve their checkpoints. Keep
+  the full request pending. Do not push a partial result or direct the
+  submitting worker to start its next task. The integrator may investigate and
+  repair independent parts in the validation worktree while waiting. Resume
+  the affected work only after the decision is resolved and the full result
+  is validated, pushed and communicated, unless the user explicitly directs
+  otherwise. Only the user may withdraw or narrow the scope. Validate the
+  exact result and affected dependents, then
   fast-forward and push `typeprop`. If the baseline advances, rebase and
   revalidate first. Do not create merge commits or rewrite `typeprop`. Any
   worker-owned published history rewrite still requires coordination and
