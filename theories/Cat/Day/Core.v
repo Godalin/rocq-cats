@@ -119,11 +119,11 @@ End KernelMaps.
 
 (** 只为这一特定核族选择 coend，没有全局余完备假设或固定大小自索引的断言。 *)
 
-Class HasDay@{u p +} (C : Cat) (T : Fct (C ×C C) C)
+Minks.Mixin HasDay@{u p +} (C : Cat) (T : Fct (C ×C C) C)
     (F G : Fct C (SetCat@{u p _ _}))
   :=
-  { hasDayCoend (Z : @Ob C) :: HasCoend (SetCat@{u p _ _})
-      (DayKernel T F G Z)
+  { hasDayCoend (Z : C)
+      :: HasCoend (SetCat@{u p _ _}) (DayKernel T F G Z)
   }.
 
 (** ** Convolution with Chosen Pointwise Coends
