@@ -39,7 +39,7 @@ Section Reconstruction.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
 Context (P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
-Context (H : HasPromonadOps P) (SP : HasProfStrength MC P).
+Context (H : HasPromonadOps P) (SP : HasProfStrength (MC := MC) P).
 Context (HS : IsPromonadStrength MC H SP).
 
 (** Every data projection is the original pure lift or context action.

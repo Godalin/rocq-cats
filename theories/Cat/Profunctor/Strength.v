@@ -47,7 +47,7 @@ Definition ProfContext@{u p +} {C : Cat} (MC : HasMonoidal C)
 
 Section Interface.
 Universes u p.
-Context {C : Cat} (MC : HasMonoidal C).
+Context {C : Cat} `{MC : !HasMonoidal C}.
 Context (P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
 
 Minks.Mixin HasProfStrength
@@ -93,7 +93,7 @@ Minks.Mixin HasProfStrength
 
 End Interface.
 
-Arguments HasProfStrength {_} _ _.
+Arguments HasProfStrength {_ _} _.
 Arguments prof_strengthN {_ _ _} _ _.
 Arguments prof_strength_context {_ _ _} _ {_ _} _ _ _.
 Arguments prof_strength_unit {_ _ _} _ _ _.
@@ -104,7 +104,7 @@ Arguments prof_strength_assoc {_ _ _} _ _ _ _ _.
 (** 逐点作用保留分量已有的尊重映射。 *)
 
 Definition prof_strength {C : Cat} {MC : HasMonoidal C}
-    {P : Fct ((C^op) ×C C) SetCat} (S : HasProfStrength MC P)
+    {P : Fct ((C^op) ×C C) SetCat} (S : HasProfStrength (MC := MC) P)
     (Z : @Ob C) {X Y : @Ob C}
   : P (X,Y) →r P (Z ⊗ X,Z ⊗ Y)
   := prof_strengthN S Z (X,Y).
@@ -118,7 +118,7 @@ Notation "'pstrength[' S ';' Z ']'" := (prof_strength S Z)
 (** 两个 profunctor 变元的自然性均继承自唯一存储的变换，两端使用同一固定上下文函子。 *)
 
 Lemma prof_strength_natural {C : Cat} {MC : HasMonoidal C}
-    {P : Fct ((C^op) ×C C) SetCat} (S : HasProfStrength MC P)
+    {P : Fct ((C^op) ×C C) SetCat} (S : HasProfStrength (MC := MC) P)
     (Z : @Ob C) {X X' Y Y' : @Ob C} (f : Hom X' X) (g : Hom Y Y')
   : (pstrength[S; Z] ∘r dimap[P; f; g]) ≈f
       (dimap[P; Z ⊲ f; Z ⊲ g] ∘r pstrength[S; Z]).
@@ -133,7 +133,7 @@ Defined.
 (** 输入自然性是输出取恒等的已有双侧方块；用指定相等消去上下文函子的恒等。 *)
 
 Lemma prof_strength_lmap {C : Cat} {MC : HasMonoidal C}
-    {P : Fct ((C^op) ×C C) SetCat} (S : HasProfStrength MC P)
+    {P : Fct ((C^op) ×C C) SetCat} (S : HasProfStrength (MC := MC) P)
     (Z : @Ob C) {X X' Y : @Ob C} (f : Hom X' X)
   : (pstrength[S; Z] ∘r (@prof_lmap C C P Y X X' f)) ≈f
       (lmap[P; Z ⊲ f] ∘r pstrength[S; Z]).
@@ -150,7 +150,7 @@ Defined.
 (** 输出自然性是另一单侧特化；强度中不另存自然性见证。 *)
 
 Lemma prof_strength_rmap {C : Cat} {MC : HasMonoidal C}
-    {P : Fct ((C^op) ×C C) SetCat} (S : HasProfStrength MC P)
+    {P : Fct ((C^op) ×C C) SetCat} (S : HasProfStrength (MC := MC) P)
     (Z : @Ob C) {X Y Y' : @Ob C} (g : Hom Y Y')
   : (pstrength[S; Z] ∘r (@prof_rmap C C P X Y Y' g)) ≈f
       (rmap[P; Z ⊲ g] ∘r pstrength[S; Z]).
@@ -196,7 +196,7 @@ Context {C : Cat} {MC : HasMonoidal C}.
 
 Definition is_prof_strength_hom
     {P Q : Fct ((C^op) ×C C) (SetCat@{u p _ _})}
-    (SP : HasProfStrength MC P) (SQ : HasProfStrength MC Q) (α : P ⇒ Q)
+    (SP : HasProfStrength (MC := MC) P) (SQ : HasProfStrength (MC := MC) Q) (α : P ⇒ Q)
   : Type
   := ∀ Z X Y : @Ob C,
       (α (Z ⊗ X,Z ⊗ Y) ∘r pstrength[SP; Z]) ≈f
@@ -209,7 +209,7 @@ Definition is_prof_strength_hom
 
 Lemma prof_strength_hom_equiv
     {P Q : Fct ((C^op) ×C C) (SetCat@{u p _ _})}
-    (SP : HasProfStrength MC P) (SQ : HasProfStrength MC Q)
+    (SP : HasProfStrength (MC := MC) P) (SQ : HasProfStrength (MC := MC) Q)
     (α β : P ⇒ Q) (E : α ≈N β)
   : is_prof_strength_hom SP SQ α ↔ is_prof_strength_hom SP SQ β.
 Proof.
@@ -236,7 +236,7 @@ Defined.
 
 Lemma prof_strength_hom_id
     {P : Fct ((C^op) ×C C) (SetCat@{u p _ _})}
-    (SP : HasProfStrength MC P)
+    (SP : HasProfStrength (MC := MC) P)
   : is_prof_strength_hom SP SP IdN.
 Proof. intros Z X Y v. reflexivity. Defined.
 
@@ -247,8 +247,8 @@ Proof. intros Z X Y v. reflexivity. Defined.
 
 Lemma prof_strength_hom_comp
     {P Q R : Fct ((C^op) ×C C) (SetCat@{u p _ _})}
-    (SP : HasProfStrength MC P) (SQ : HasProfStrength MC Q)
-    (SR : HasProfStrength MC R) (β : Q ⇒ R) (α : P ⇒ Q)
+    (SP : HasProfStrength (MC := MC) P) (SQ : HasProfStrength (MC := MC) Q)
+    (SR : HasProfStrength (MC := MC) R) (β : Q ⇒ R) (α : P ⇒ Q)
     (Hβ : is_prof_strength_hom SQ SR β)
     (Hα : is_prof_strength_hom SP SQ α)
   : is_prof_strength_hom SP SR (β ∘Nv α).
@@ -268,7 +268,7 @@ Defined.
 
 Lemma prof_strength_hom_inverse
     {P Q : Fct ((C^op) ×C C) (SetCat@{u p _ _})}
-    (SP : HasProfStrength MC P) (SQ : HasProfStrength MC Q)
+    (SP : HasProfStrength (MC := MC) P) (SQ : HasProfStrength (MC := MC) Q)
     (α : P ⇒ Q) (Hα : is_prof_strength_hom SP SQ α) (I : α ⦂ P ≅N Q)
   : is_prof_strength_hom SQ SP (α ^-1N I).
 Proof.
@@ -281,17 +281,19 @@ Defined.
 End Preservation.
 
 (** A strong profunctor owns its one underlying mixed-variance functor
-    and its strength relative to the named monoidal structure. Minks supplies
+    and its strength relative to the selected monoidal structure. [StrongProf C]
+    takes that choice implicitly. Minks supplies
     [MakeStrongProf] and the unique native view [StrongProfToFct]. The
     [hasProfStrength] projection exposes that same stored choice to instance
     search; importing the module selects no strength for an arbitrary functor. *)
 
-(** 强 profunctor 保存唯一底层混合变元函子，以及相对于具名幺半结构的强度。
+(** 强 profunctor 保存唯一底层混合变元函子，以及相对于选定幺半结构的强度。
+    [StrongProf C] 隐式接收该结构。
     Minks 提供 [MakeStrongProf] 及唯一原生视图 [StrongProfToFct]。
     [hasProfStrength] 投影向实例搜索暴露同一存储选择；导入模块不为任意函子
     选取强度。 *)
 
-Minks.Struct StrongProf@{u p +} {C : Cat} (MC : HasMonoidal C)
+Minks.Struct StrongProf@{u p +} (C : Cat) `{MC : !HasMonoidal C}
   extends Fct ((C^op) ×C C) (SetCat@{u p _ _})
   with hasProfStrength as hasProfStrength
     : HasProfStrength [C, MC, carrier].
@@ -319,7 +321,7 @@ Context {C : Cat} (MC : HasMonoidal C).
 
 (** 从原 Hom 广集中截取保持强度的变换。 *)
 
-Definition StrongProfHomS (P Q : StrongProf MC)
+Definition StrongProfHomS (P Q : @StrongProf _ MC)
   : SetC
   := SubsetS (@HomSet (FctCat ((C^op) ×C C) SetCat) P Q)
       (is_prof_strength_hom (hasProfStrength P) (hasProfStrength Q)).
@@ -328,7 +330,7 @@ Definition StrongProfHomS (P Q : StrongProf MC)
 
 (** 恒等不改变值，并保留原选定强度。 *)
 
-Definition strong_prof_id (P : StrongProf MC)
+Definition strong_prof_id (P : @StrongProf _ MC)
   : StrongProfHomS P P
   := (IdN; prof_strength_hom_id (hasProfStrength P)).
 
@@ -336,7 +338,7 @@ Definition strong_prof_id (P : StrongProf MC)
 
 (** 提升原竖直复合，并保留两项保持性证明。 *)
 
-Definition strong_prof_comp {P Q R : StrongProf MC}
+Definition strong_prof_comp {P Q R : @StrongProf _ MC}
     (β : StrongProfHomS Q R) (α : StrongProfHomS P Q)
   : StrongProfHomS P R
   := (β.1 ∘Nv α.1; prof_strength_hom_comp
@@ -351,7 +353,7 @@ Definition strong_prof_comp {P Q R : StrongProf MC}
 Program Definition StrongProfCat
   : Cat
   :=
-  {|Ob := StrongProf MC
+  {|Ob := @StrongProf _ MC
   ; HomSet := StrongProfHomS
   ; id := strong_prof_id
   ; comp _ _ _ := strong_prof_comp
@@ -399,7 +401,7 @@ Proof. intros P Q α β E. exact E. Defined.
 
 (** 用同一正向和逆向映射提升给定自然同构，逆的保持性来自一般方块引理。 *)
 
-Program Definition StrongProfIso (P Q : StrongProf MC)
+Program Definition StrongProfIso (P Q : @StrongProf _ MC)
     (α : StrongProfHomS P Q) (I : α.1 ⦂ P ≅N Q)
   : P ≅[StrongProfCat] Q
   := (α; ((α.1 ^-1N I;
@@ -412,3 +414,5 @@ Next Obligation.
 Defined.
 
 End Categories.
+
+Arguments StrongProfCat C {MC}.

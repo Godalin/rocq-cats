@@ -16,7 +16,7 @@ Local Open Scope ob_scope.
 Module Model.
 Module M := PromonadCoend.Model.
 Module S := SmallModel.
-Definition Q : StrongProf S.MC := MakeStrongProf M.P M.SP.
+Definition Q : @StrongProf _ S.MC := MakeStrongProf M.P M.SP.
 Definition O := StrongPromonadMonoidObj S.MC S.HC Q M.H M.HS.
 Example selected_carrier : MonoidObjToOb O = Q := eq_refl.
 Example selected_strength : hasProfStrength (MonoidObjToOb O) = M.SP := eq_refl.

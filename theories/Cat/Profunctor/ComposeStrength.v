@@ -38,7 +38,7 @@ Section CompositionStrength.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
 Context (Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
-Context (SQ : HasProfStrength MC Q) (SP : HasProfStrength MC P).
+Context (SQ : HasProfStrength (MC := MC) Q) (SP : HasProfStrength (MC := MC) P).
 
 (** ** Two Fixed Boundary Coends
 
@@ -295,7 +295,7 @@ Defined.
 (** 在给定复合上显式启用复合强度；导入模块不注册选定强度或 coend 模型。 *)
 
 Program Definition ProfCompStrength
-  : HasProfStrength MC (Q ∘Pr P)
+  : HasProfStrength (MC := MC) (Q ∘Pr P)
   :=
   {|prof_strengthN Z := ProfCompStrengthN Z
   ; prof_strength_context Z W h X Y := prof_comp_strength_context h X Y

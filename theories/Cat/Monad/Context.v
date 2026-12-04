@@ -295,43 +295,90 @@ Arguments context_bind {_ _ _} _ {_ _ _} _ _.
 Notation "'bind[' M ';' u ';' k ']'" := (context_bind M u k)
   : monad_scope.
 
-(** Normalize only by proved binding, return and product equations.
-    No rule exchanges two effectful computations. *)
+(** Match one equation at the root of a morphism. The bind laws preserve
+    the order of effectful computations. *)
 
-(** 仅用已证的绑定、返回及积方程规范化；没有规则交换两个带效应计算。 *)
+(** 为态射的最外层运算匹配一个方程。绑定定律保持带效应计算的次序。 *)
+
+Ltac monad_context_law M t :=
+  lazymatch t with
+  | id ∘ ?f => constr:(comp_id_l f)
+  | ?f ∘ id => constr:(comp_id_r f)
+  | (?f ∘ ?g) ∘ ?h => constr:(comp_assoc f g h)
+  | π1 ∘ ⟨?f, ?g⟩ => constr:(product_β1 f g)
+  | π2 ∘ ⟨?f, ?g⟩ => constr:(product_β2 f g)
+  | ⟨?f, ?g⟩ ∘ ?h => constr:(product_comp_r f g h)
+  | @cross _ _ _ _ _ _ ?f ?g => constr:(cross_η f g)
+  | ⟨π1, π2⟩ => constr:(product_pair_η : t ≈ _)
+  | context_bind M ?u ?k ∘ ?s => constr:(context_bind_comp M u k s)
+  | fmap ?F ?f ∘ context_bind M ?u ?k => constr:(context_bind_post M u k f)
+  | context_bind M (context_bind M ?u ?k) ?h =>
+      constr:(context_bind_assoc M u k h)
+  | context_bind M (monad_return ?N ?x) ?k =>
+      constr:(context_bind_return M x k)
+  | context_bind M (fmap ?F ?f ∘ ?u) ?k =>
+      constr:(context_bind_fmap M u f k)
+  | context_bind M ?u (monad_return ?N π2) =>
+      constr:(context_bind_return_unit M u)
+  | monad_return ?N ?x ∘ ?s => constr:(monad_return_comp N x s)
+  | fmap ?F ?f ∘ monad_return ?N ?x => constr:(monad_return_map N f x)
+  end.
+
+(** Simplify the operands using their congruence laws, then simplify the
+    result. Each step constructs its equality at the subterm it changes. *)
+
+(** 先用相容性定律化简各操作数，再化简结果。每一步都在所改动的子项处构造等式。 *)
+
+Ltac monad_context_normalize law M :=
+  lazymatch goal with
+  | |- ?term ≈ _ =>
+    etransitivity;
+    [ lazymatch term with
+      | ?f ∘ ?g =>
+          refine (comp_proper f _ _ g _ _); monad_context_normalize law M
+      | ⟨?f, ?g⟩ =>
+          refine (product_pair_proper f _ _ g _ _); monad_context_normalize law M
+      | context_bind M ?u ?k =>
+          refine (context_bind_proper M u _ _ k _ _); monad_context_normalize law M
+      | monad_return ?N ?x =>
+          refine (monad_return_proper N x _ _); monad_context_normalize law M
+      | _ => reflexivity
+      end
+    | lazymatch goal with
+      | |- ?t ≈ _ =>
+        first [ let H := law M t in
+                etransitivity; [exact H | monad_context_normalize law M]
+              | reflexivity ]
+      end ]
+  end.
+
+(** Normalize both sides and leave their comparison as the goal.
+    A caller can extend [monad_context_law] with equations for its operations. *)
+
+(** 分别规范化两边，将两者的比较保留为目标。调用方可为自己的运算补充
+    [monad_context_law] 使用的方程。 *)
+
+Ltac monad_context_simpl_with law M :=
+  etransitivity; [monad_context_normalize law M |];
+  symmetry; etransitivity; [monad_context_normalize law M |]; symmetry.
+
+(** If the two sides still differ, use setoid rewriting under other
+    respectful maps and reduce matching binds or returns by congruence. *)
+
+(** 若两边仍有差异，则在其他尊重等价的映射下重写，并用相容性消去两边共有的
+    绑定或返回。 *)
 
 Ltac monad_context_simpl M :=
-  repeat match goal with
-  | |- context_bind M ?u ?k ≈ context_bind M ?u ?h =>
-      apply (context_bind_proper M); [reflexivity |]
-  | |- monad_return ?N ?x ≈ monad_return ?N ?y =>
-      apply (monad_return_proper N)
-  | |- context [id ∘ ?f] => rewrite (comp_id_l f)
-  | |- context [?f ∘ id] => rewrite (comp_id_r f)
-  | |- context [(?f ∘ ?g) ∘ ?h] => rewrite (comp_assoc f g h)
-  | |- context [π1 ∘ ⟨?f, ?g⟩] => rewrite (product_β1 f g)
-  | |- context [π2 ∘ ⟨?f, ?g⟩] => rewrite (product_β2 f g)
-  | |- context [π1 ∘ (⟨?f, ?g⟩ ∘ ?h)] =>
-      rewrite <- (comp_assoc π1 ⟨f, g⟩ h), (product_β1 f g)
-  | |- context [π2 ∘ (⟨?f, ?g⟩ ∘ ?h)] =>
-      rewrite <- (comp_assoc π2 ⟨f, g⟩ h), (product_β2 f g)
-  | |- context [@cross _ _ _ _ _ _ ?f ?g] => rewrite (cross_η f g)
-  | |- context [⟨?f, ?g⟩ ∘ ?h] => rewrite (product_comp_r f g h)
-  | |- context [⟨π1, π2⟩] => rewrite product_pair_η
-  | |- context [context_bind M ?u ?k ∘ ?σ] =>
-      rewrite (context_bind_comp M u k σ)
-  | |- context [fmap ?F ?f ∘ context_bind M ?u ?k] =>
-      rewrite (context_bind_post M u k f)
-  | |- context [context_bind M (context_bind M ?u ?k) ?h] =>
-      rewrite (context_bind_assoc M u k h)
-  | |- context [context_bind M (monad_return ?N ?x) ?k] =>
-      rewrite (context_bind_return M x k)
-  | |- context [context_bind M (fmap ?F ?f ∘ ?u) ?k] =>
-      rewrite (context_bind_fmap M u f k)
-  | |- context [context_bind M ?u (monad_return ?N π2)] =>
-      rewrite (context_bind_return_unit M u)
-  | |- context [monad_return ?N ?x ∘ ?σ] =>
-      rewrite (monad_return_comp N x σ)
-  | |- context [fmap ?F ?f ∘ monad_return ?N ?x] =>
-      rewrite (monad_return_map N f x)
-  end.
+  try lazymatch goal with
+      | |- _ ≈ _ => monad_context_simpl_with monad_context_law M
+      end;
+  first
+    [ lazymatch goal with |- ?x ≈ ?y => constr_eq x y end
+    | repeat match goal with
+      | |- context_bind M ?u _ ≈ context_bind M ?u _ =>
+          apply (context_bind_proper M); [reflexivity |]
+      | |- monad_return ?N _ ≈ monad_return ?N _ =>
+          apply (monad_return_proper N)
+      | |- context [?t] =>
+          let H := monad_context_law M t in progress rewrite H
+      end ].

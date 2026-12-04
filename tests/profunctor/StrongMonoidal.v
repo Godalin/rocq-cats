@@ -14,7 +14,7 @@ Local Open Scope ob_scope.
 
 Module Model.
 Module M := SmallModel.
-Definition K := StrongProfCat M.MC.
+Definition K := @StrongProfCat _ M.MC.
 Definition SM : HasMonoidal K := StrongProfMonoidal M.MC M.HC.
 #[local] Existing Instance SM.
 Definition A := M.A.

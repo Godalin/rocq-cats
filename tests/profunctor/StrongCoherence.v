@@ -34,7 +34,7 @@ Definition MC : HasMonoidal C
       (λ _ _ _ _, tt) (λ _ _, tt).
 
 Program Definition HC
-    (Q P : StrongProf@{Set Set _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC)
+    (Q P : @StrongProf@{Set Set _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} _ MC)
   : HasProfComp C C C Q P
   := {|hasProfCompCoend X Y := SetCat_Coend C (ProfCompKernel Q P X Y)|}.
 #[local] Existing Instance HC.
@@ -44,11 +44,11 @@ Definition P : Fct ((C^op) ×C C) (SetCat@{Set Set _ _})
 Program Definition contextN (K : C) : P ⇒ ProfContext MC P K
   := {|nt _ := id_resp|}.
 Next Obligation. intros x. reflexivity. Qed.
-Program Definition S : HasProfStrength MC P := {|prof_strengthN := contextN|}.
+Program Definition S : HasProfStrength (MC := MC) P := {|prof_strengthN := contextN|}.
 Next Obligation. intros x. reflexivity. Qed.
 Next Obligation. intros x. reflexivity. Qed.
 Next Obligation. intros x. reflexivity. Qed.
-Definition A : StrongProf MC := MakeStrongProf P S.
+Definition A : @StrongProf _ MC := MakeStrongProf P S.
 
 (** These applications supply all actual generated coends, with no abstract
     existence premise. They cover both complete coherence paths. *)

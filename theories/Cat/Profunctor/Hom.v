@@ -176,7 +176,7 @@ Defined.
 (** 显式选取 Hom 强度；导入本模块不注册选定模型实例。相干性继承自基范畴。 *)
 
 Program Definition HomProfStrength
-  : HasProfStrength MC H
+  : HasProfStrength (MC := MC) H
   :=
   {|prof_strengthN Z := HomProfStrengthN Z
   |}.

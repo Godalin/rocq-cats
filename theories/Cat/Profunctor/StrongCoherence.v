@@ -37,7 +37,7 @@ Local Open Scope ob_scope.
 
 Section NaturalFamily.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (HC : ∀ Q P : StrongProf MC, HasProfComp C C C Q P).
+Context (HC : ∀ Q P : @StrongProf _ MC, HasProfComp C C C Q P).
 
 Let T := StrongProfCompF MC HC.
 Let t Q P := @StrongProfComp C MC Q P (HC Q P).
@@ -89,8 +89,8 @@ End NaturalFamily.
 Section Triangle.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC).
-Let I : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC
+Context (Q P : @StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} _ MC).
+Let I : @StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} _ MC
   := StrongHomProf MC.
 Context `{HP : !HasProfComp C C C I P}.
 Context `{HQ : !HasProfComp C C C Q I}.
@@ -111,8 +111,8 @@ Let right_route := @StrongProfCompMap C MC Q Q IP P HL HPQ
 (** 两路在指定相等下消去同一个中间 Hom 箭头。 *)
 
 Lemma strong_prof_triangle
-  : @HomEq (StrongProfCat MC) _ _
-      (@comp (StrongProfCat MC) _ _ _ left_route a.1) right_route.
+  : @HomEq (@StrongProfCat _ MC) _ _
+      (@comp (@StrongProfCat _ MC) _ _ _ left_route a.1) right_route.
 Proof. exact (@prof_triangle C C C Q P HP HQ HL HR HPQ). Qed.
 
 End Triangle.
@@ -130,7 +130,7 @@ End Triangle.
     或基范畴大小界。已有四重方程比较同一底层箭头，保留全部 Type 值强度见证。 *)
 
 Section Pentagon.
-Context {C : Cat} (MC : HasMonoidal C) (S R Q P : StrongProf MC).
+Context {C : Cat} (MC : HasMonoidal C) (S R Q P : @StrongProf _ MC).
 Context `{HPQ : !HasProfComp C C C Q P}.
 Context `{HQR : !HasProfComp C C C R Q}.
 Context `{HRS : !HasProfComp C C C S R}.
@@ -166,9 +166,9 @@ Let long_last := @StrongProfCompMap C MC SRQ SRQ' P P H3 H4
 (** 短路与长路在整个四重复合上相同。 *)
 
 Lemma strong_prof_pentagon
-  : @HomEq (StrongProfCat MC) _ _
+  : @HomEq (@StrongProfCat _ MC) _ _
       (short_last.1 ∘ short_first.1)
-      (@comp (StrongProfCat MC) _ _ _ long_last (long_middle.1 ∘ long_first)).
+      (@comp (@StrongProfCat _ MC) _ _ _ long_last (long_middle.1 ∘ long_first)).
 Proof.
   exact (@prof_pentagon C C C C C S R Q P HPQ HQR HRS
     HPQR HRQP HSRQ HRSQ H0 H1 H2 H3 H4).

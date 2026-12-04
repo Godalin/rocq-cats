@@ -7,6 +7,7 @@ From Cats Require Import
   Cat.Isomorphism
   Cat.Natural
   Instance.Set.Core
+  Instance.Set.CCC
   Instance.Set.Terminal
   Instance.Set.Product
   Instance.Set.Exponential.
@@ -36,7 +37,7 @@ Universe u.
 Let C
   : Cat
   := SetCat@{u u _ _}.
-Local Existing Instance SetCat_HasExponential.
+Local Existing Instance SetCat_HasCC.
 Context (B : Applicative C).
 
 (** Recover Applicative values from the static Arrow of the original

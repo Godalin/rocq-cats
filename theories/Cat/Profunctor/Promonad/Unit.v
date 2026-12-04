@@ -134,7 +134,7 @@ Section Strength.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
 Context (P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
-Context (H : HasPromonadOps P) (SP : HasProfStrength MC P).
+Context (H : HasPromonadOps P) (SP : HasProfStrength (MC := MC) P).
 Context (HS : IsPromonadStrength MC H SP).
 
 (** The original pure-strength equation supplies the whole preservation law. *)

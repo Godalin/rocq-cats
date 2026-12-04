@@ -3,6 +3,7 @@ From Cats Require Export
   Cat.Computational.Arrow.Global.
 From Cats Require Import
   Instance.Set.Core
+  Instance.Set.Cartesian
   Instance.Set.Terminal
   Instance.Set.Product.
 From Cats.Set Require Import
@@ -71,7 +72,8 @@ Qed.
 
 Program Definition ArrowA
   : @Applicative SetCat SetCat_HasTerminal SetCat_HasProduct
-  := ApplicativeOfLaxMonoidalFct (ArrowGlobalLax A)
+  := ApplicativeOfLaxMonoidalFct
+    (ArrowGlobalLax (HC := SetCat_HasCartesian) A)
     {|applicative_pure := ArrowValuePureN
     |}.
 Next Obligation.

@@ -143,7 +143,7 @@ Section Strength.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
 Context (P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
-Context (H : HasPromonadOps P) (SP : HasProfStrength MC P).
+Context (H : HasPromonadOps P) (SP : HasProfStrength (MC := MC) P).
 Context (HS : IsPromonadStrength MC H SP).
 Let A := ArrowOfPromonadOps MC P H SP HS.
 
@@ -151,7 +151,7 @@ Let A := ArrowOfPromonadOps MC P H SP HS.
 
 (** 返回强度恰为提升后的选定上下文作用。 *)
 
-Definition PromonadReturnStrength : HasProfStrength MC (PromonadReturn P H)
+Definition PromonadReturnStrength : HasProfStrength (MC := MC) (PromonadReturn P H)
   := ArrowProfStrength MC A.
 
 (** Raising commutes with that same context action. *)

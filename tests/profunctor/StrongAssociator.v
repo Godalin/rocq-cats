@@ -12,7 +12,7 @@ Local Open Scope ob_scope.
 (** The lifted comparison keeps both original mediators by conversion. *)
 
 Section OriginalMaps.
-Context {C : Cat} (MC : HasMonoidal C) (R Q P : StrongProf MC).
+Context {C : Cat} (MC : HasMonoidal C) (R Q P : @StrongProf _ MC).
 Context `{HPQ : !HasProfComp C C C Q P}.
 Context `{HQR : !HasProfComp C C C R Q}.
 Context `{HL : !HasProfComp C C C R (Q ∘Pr P)}.
@@ -35,7 +35,7 @@ Definition MC : HasMonoidal C := SetCartMonoidal.
 Definition H
   : Fct ((C^op) ×C C) (SetCat@{Set Set _ _})
   := HomProf C.
-Definition A : StrongProf MC := StrongHomProf MC.
+Definition A : @StrongProf _ MC := StrongHomProf MC.
 Definition HPQ : HasProfComp C C C H H := ProfLeftUnitComp H.
 Definition HQR : HasProfComp C C C H H := ProfRightUnitComp H.
 Definition QP := @ProfComp C C C H H HPQ.
@@ -72,9 +72,9 @@ Example swapped_order_differs (b : bool)
 Proof. destruct b; vm_compute; discriminate. Qed.
 
 Example full_left_inverse
-  : @HomEq (StrongProfCat MC) _ _ (I.2.1 ∘ I.1) id
+  : @HomEq (@StrongProfCat _ MC) _ _ (I.2.1 ∘ I.1) id
   := fst I.2.2.
 Example full_right_inverse
-  : @HomEq (StrongProfCat MC) _ _ (I.1 ∘ I.2.1) id
+  : @HomEq (@StrongProfCat _ MC) _ _ (I.1 ∘ I.2.1) id
   := snd I.2.2.
 End HomModel.
