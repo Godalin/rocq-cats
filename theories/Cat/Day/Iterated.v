@@ -27,7 +27,7 @@ From Cats Require Export
 Definition DayTripleValuesF@{u p +} {C : Cat}
     (F G H : Fct C (SetCat@{u p _ _}))
   : Fct ((C ×C C) ×C C) SetCat
-  := @PointwiseProductF _ SetCat SetCat_HasProduct
+  := PointwiseProductF
       (DayValuesF F G ∘F π1F (C ×C C) C)
       (H ∘F π2F (C ×C C) C).
 

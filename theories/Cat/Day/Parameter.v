@@ -44,7 +44,7 @@ Context {F G K : Fct C (SetCat@{u p _ _})} (W : SetC@{u p}).
 
 Definition DayParameterF {J : Cat} (D : Fct J (SetCat@{u p _ _}))
   : Fct J SetCat
-  := @PointwiseProductF J SetCat SetCat_HasProduct D
+  := PointwiseProductF D
       (@ConstF J SetCat W).
 
 Context (β : DayParameterF (DayValuesF F G) ⇒ (K ∘F T)).

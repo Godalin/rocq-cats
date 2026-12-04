@@ -22,7 +22,7 @@ From Cats Require Import
     不需要单位、结合子或强度。Hom 值显式提升到共同的目标广集宇宙。 *)
 
 Definition DayHomF@{u p +} {C : Cat} (T : Fct (C ×C C) C)
-    (Z : @Ob C)
+    (Z : C)
   : Fct ((C ×C C)^op) (SetCat@{u p _ _})
   := (LiftF ∘F Hom(-, Z)) ∘F (T^opF).
 
@@ -33,7 +33,7 @@ Definition DayHomF@{u p +} {C : Cat} (T : Fct (C ×C C) C)
 Definition DayValuesF@{u p +} {C : Cat}
     (F G : Fct C (SetCat@{u p _ _}))
   : Fct (C ×C C) SetCat
-  := @PointwiseProductF _ SetCat SetCat_HasProduct
+  := PointwiseProductF
       (F ∘F π1F C C) (G ∘F π2F C C).
 
 (** The contravariant coordinate contributes [Hom (T (X,Y)) Z]; the
@@ -44,9 +44,9 @@ Definition DayValuesF@{u p +} {C : Cat}
     函子性由 Hom、复合及逐点积继承。 *)
 
 Definition DayKernel@{u p +} {C : Cat} (T : Fct (C ×C C) C)
-    (F G : Fct C (SetCat@{u p _ _})) (Z : @Ob C)
+    (F G : Fct C (SetCat@{u p _ _})) (Z : C)
   : Fct (((C ×C C)^op) ×C (C ×C C)) SetCat
-  := @PointwiseProductF _ SetCat SetCat_HasProduct
+  := PointwiseProductF
       (DayHomF T Z ∘F π1F ((C ×C C)^op) (C ×C C))
       (DayValuesF F G ∘F π2F ((C ×C C)^op) (C ×C C)).
 
@@ -70,9 +70,9 @@ Context {F G : Fct C (SetCat@{u p _ _})}.
 
 (** Hom 权重中的后合成改变输出参数。 *)
 
-Definition DayPostN {Z Z' : @Ob C} (f : Hom Z Z')
+Definition DayPostN {Z Z' : C} (f : Hom Z Z')
   : DayKernel T F G Z ⇒ DayKernel T F G Z'
-  := @PointwiseProductN _ SetCat SetCat_HasProduct _ _ _ _
+  := PointwiseProductN
       (((LiftF ∘Nl (f _*N)) ∘Nr (T^opF))
         ∘Nr π1F ((C ×C C)^op) (C ×C C)) IdN.
 
@@ -80,7 +80,7 @@ Definition DayPostN {Z Z' : @Ob C} (f : Hom Z Z')
 
 (** 相等目标箭头诱导相等的核自然变换。 *)
 
-Global Instance day_post_proper {Z Z' : @Ob C}
+Global Instance day_post_proper {Z Z' : C}
   : Proper (@HomEq C Z Z' ==> NatEq) (@DayPostN Z Z').
 Proof.
   intros f g H [[X Y] [X' Y']] [h [x y]].
@@ -92,7 +92,7 @@ Qed.
 
 (** 恒等后合成保持核不变。 *)
 
-Lemma day_post_id (Z : @Ob C)
+Lemma day_post_id (Z : C)
   : DayPostN (id[Z]) ≈N IdN.
 Proof.
   intros [[X Y] [X' Y']] [h [x y]].
@@ -103,7 +103,7 @@ Qed.
 
 (** 连续目标变换按通常的垂直复合合成。 *)
 
-Lemma day_post_comp {Z Z' Z'' : @Ob C}
+Lemma day_post_comp {Z Z' Z'' : C}
     (g : Hom Z' Z'') (f : Hom Z Z')
   : DayPostN (g ∘ f) ≈N (DayPostN g ∘Nv DayPostN f).
 Proof.

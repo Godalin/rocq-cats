@@ -22,9 +22,8 @@ Definition DayInputN@{u p +} {C : Cat} (T : Fct (C ×C C) C)
     {F F' G G' : Fct C (SetCat@{u p _ _})} (α : F ⇒ F') (β : G ⇒ G')
     (Z : @Ob C)
   : DayKernel T F G Z ⇒ DayKernel T F' G' Z
-  := @PointwiseProductN _ SetCat SetCat_HasProduct _ _ _ _ IdN
-      ((@PointwiseProductN _ SetCat SetCat_HasProduct _ _ _ _
-        (α ∘Nr π1F C C) (β ∘Nr π2F C C))
+  := PointwiseProductN IdN
+      (PointwiseProductN (α ∘Nr π1F C C) (β ∘Nr π2F C C)
         ∘Nr π2F ((C ×C C)^op) (C ×C C)).
 
 (** ** Kernel Map Laws
