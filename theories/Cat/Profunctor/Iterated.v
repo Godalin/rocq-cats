@@ -57,54 +57,6 @@ Arguments triple_cowedge_leg {_ _ _ _ _ _ _ _ _ _} _ _ _.
 Arguments triple_cowedge_gluing_l {_ _ _ _ _ _ _ _ _ _} _ _ _ _ _ _ _ _.
 Arguments triple_cowedge_gluing_r {_ _ _ _ _ _ _ _ _ _} _ _ _ _ _ _ _ _.
 
-(** ** Single-Sided Actions on Composite Generators
-
-    Given a composition family, specialize its original dimap equation to
-    one boundary at a time. Only the untouched factor's identity is removed. *)
-
-(** ** 复合生成元上的单侧作用
-
-    给定复合族，将原 dimap 方程分别用于一侧边界，只消去未改变因子的恒等作用。 *)
-
-Section SingleActions.
-Universes u p.
-Context {C D E : Cat}.
-Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
-Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
-Context `{HC : !HasProfComp C D E Q P}.
-
-(** Input preprocessing acts only on the first generating value. *)
-
-(** 输入预处理只作用于第一个生成值。 *)
-
-Lemma prof_comp_lmap_inject {X X' : C} {Z : E}
-    (f : Hom X' X) (Y : D) (x : P (X,Y)) (y : Q (Y,Z))
-  : lmap[Q ∘Pr P; f] (ιPr[Q; P; Y] (x,y)) ≈S
-      ιPr[Q; P; Y] (lmap[P; f] x,y).
-Proof.
-  transitivity (ιPr[Q; P; Y] (lmap[P; f] x,rmap[Q; id[Z]] y)).
-  - exact (prof_comp_dimap_inject Q P f id[Z] Y x y).
-  - apply func_proper. split; [reflexivity |].
-    exact (prof_rmap_id Q Y Z y).
-Defined.
-
-(** Output postprocessing acts only on the last generating value. *)
-
-(** 输出后处理只作用于最后一个生成值。 *)
-
-Lemma prof_comp_rmap_inject {X : C} {Z Z' : E}
-    (g : Hom Z Z') (Y : D) (x : P (X,Y)) (y : Q (Y,Z))
-  : rmap[Q ∘Pr P; g] (ιPr[Q; P; Y] (x,y)) ≈S
-      ιPr[Q; P; Y] (x,rmap[Q; g] y).
-Proof.
-  transitivity (ιPr[Q; P; Y] (lmap[P; id[X]] x,rmap[Q; g] y)).
-  - exact (prof_comp_dimap_inject Q P id[X] g Y x y).
-  - apply func_proper. split; [| reflexivity].
-    exact (prof_lmap_id P X Y x).
-Defined.
-
-End SingleActions.
-
 (** ** Descending the First Two Stages
 
     Fix the outer objects and a balanced three-stage operation. A chosen

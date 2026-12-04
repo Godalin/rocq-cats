@@ -33,10 +33,10 @@ Context (HS : IsPromonadStrength MC HQ SQ).
 Let CQ := PromonadCompCat Q HQ.
 Context (E : PromonadPureF Q HQ ≅N PromonadPureF Q HQ).
 Context (HE : ∀ (Z X : C), @HomEq CQ (Z ⊗ X) (Z ⊗ X)
-  (E.1 (Z ⊗ X)) (pstrength[SQ; Z] (E.1 X))).
+  (E.1 (Z ⊗ X)) ((prof_strength (S := SQ) Z) (E.1 X))).
 Context (D : PromonadPureF Q HQ ≅N PromonadPureF Q HQ).
 Context (HD : ∀ (Z X : C), @HomEq CQ (Z ⊗ X) (Z ⊗ X)
-  (D.1 (Z ⊗ X)) (pstrength[SQ; Z] (D.1 X))).
+  (D.1 (Z ⊗ X)) ((prof_strength (S := SQ) Z) (D.1 X))).
 Let relative := PromonadBoundaryComp Q HQ E (PromonadBoundaryInv Q HQ D).
 Let K := StrongProfCat C (MC := MC).
 Let PP := MakeStrongProf P SP.
@@ -50,10 +50,10 @@ Let right := StrongPromonadConjugateMap MC P Q HP HQ a Hu Hm SP SQ Ha HS D HD.
 
 Lemma promonad_relative_boundary_context (Z X : C)
   : @HomEq CQ (Z ⊗ X) (Z ⊗ X)
-      (relative.1 (Z ⊗ X)) (pstrength[SQ; Z] (relative.1 X)).
+      (relative.1 (Z ⊗ X)) ((prof_strength (S := SQ) Z) (relative.1 X)).
 Proof.
   change ((D.2 (Z ⊗ X)).1 ⋙ᵖ[HQ] E.1 (Z ⊗ X) ≈S
-    pstrength[SQ; Z] ((D.2 X).1 ⋙ᵖ[HQ] E.1 X)).
+    (prof_strength (S := SQ) Z) ((D.2 X).1 ⋙ᵖ[HQ] E.1 X)).
   rewrite (promonad_strength_seq HS Z).
   apply promonad_seq_proper.
   - exact (promonad_conjugate_inverse_context MC Q HQ SQ HS D HD Z X).
@@ -98,7 +98,7 @@ Definition StrongPromonadRelativeAuto
 Lemma strong_promonad_relative_auto_context (Z X : C)
   : @HomEq CQ (Z ⊗ X) (Z ⊗ X)
       (StrongPromonadRelativeAuto.1 (Z ⊗ X))
-      (pstrength[SQ; Z] (StrongPromonadRelativeAuto.1 X)).
+      ((prof_strength (S := SQ) Z) (StrongPromonadRelativeAuto.1 X)).
 Proof. exact (promonad_relative_boundary_context Z X). Qed.
 
 (** Inverse compatibility is derived, retaining the same selected inverse. *)
@@ -108,7 +108,7 @@ Proof. exact (promonad_relative_boundary_context Z X). Qed.
 Lemma strong_promonad_relative_auto_inverse_context (Z X : C)
   : @HomEq CQ (Z ⊗ X) (Z ⊗ X)
       (StrongPromonadRelativeAuto.2 (Z ⊗ X)).1
-      (pstrength[SQ; Z] (StrongPromonadRelativeAuto.2 X).1).
+      ((prof_strength (S := SQ) Z) (StrongPromonadRelativeAuto.2 X).1).
 Proof.
   exact (promonad_conjugate_inverse_context MC Q HQ SQ HS relative
     promonad_relative_boundary_context Z X).

@@ -135,14 +135,14 @@ Defined.
 
 End Kernels.
 
-(** Explicitly choose this particular composite on the original [P] values.
-    Importing the module does not select a composition model globally. *)
+(** The default left-unit composite takes its values from [P]. When both
+    factors are Hom, instance search selects this left-unit presentation. *)
 
-(** 在原 [P] 值上显式选择这一特殊复合；导入模块不全局选择复合模型。 *)
+(** 左单位复合默认取 [P] 的值。两个因子都是 Hom 时，实例搜索优先选择这一左单位表示。 *)
 
-Program Definition ProfLeftUnitComp@{u p +} {C D : Cat}
+Global Program Instance ProfLeftUnitComp@{u p +} {C D : Cat}
     (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
-  : HasProfComp C D D (HomProf D) P
+  : HasProfComp C D D (HomProf D) P | 10
   :=
   {|hasProfCompCoend X Z :=
       {|hasOpEnd :=

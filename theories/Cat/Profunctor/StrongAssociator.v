@@ -54,13 +54,13 @@ Lemma prof_triple_left_strength_inject (Y B : C)
       (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] B
         (ιPr[Q; P; Y] (x,y),z)) ≈S
       ιcoend[ProfCompKernel R (Q ∘Pr P) (K ⊗ X) (K ⊗ W)] (K ⊗ B)
-        (ιPr[Q; P; K ⊗ Y] (pstrength[SP; K] x,pstrength[SQ; K] y),
-          pstrength[SR; K] z).
+        (ιPr[Q; P; K ⊗ Y] ((prof_strength (S := SP) K) x,(prof_strength (S := SQ) K) y),
+          (prof_strength (S := SR) K) z).
 Proof.
   transitivity
     (ιcoend[ProfCompKernel R (Q ∘Pr P) (K ⊗ X) (K ⊗ W)] (K ⊗ B)
-      (pstrength[ProfCompStrength MC Q P (SQ := SQ) (SP := SP); K]
-        (ιPr[Q; P; Y] (x,y)),pstrength[SR; K] z)).
+      ((prof_strength (S := ProfCompStrength MC Q P (SQ := SQ) (SP := SP)) K)
+        (ιPr[Q; P; Y] (x,y)),(prof_strength (S := SR) K) z)).
   - exact (prof_comp_strength_inject MC R (Q ∘Pr P)
       (SQ := SR) (SP := ProfCompStrength MC Q P (SQ := SQ) (SP := SP))
       K X W B (ιPr[Q; P; Y] (x,y)) z).
@@ -104,13 +104,13 @@ Lemma prof_triple_right_strength_inject (Y B : C)
       (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
         (x,ιPr[R; Q; B] (y,z))) ≈S
       ιcoend[ProfCompKernel (R ∘Pr Q) P (K ⊗ X) (K ⊗ W)] (K ⊗ Y)
-        (pstrength[SP; K] x,
-          ιPr[R; Q; K ⊗ B] (pstrength[SQ; K] y,pstrength[SR; K] z)).
+        ((prof_strength (S := SP) K) x,
+          ιPr[R; Q; K ⊗ B] ((prof_strength (S := SQ) K) y,(prof_strength (S := SR) K) z)).
 Proof.
   transitivity
     (ιcoend[ProfCompKernel (R ∘Pr Q) P (K ⊗ X) (K ⊗ W)] (K ⊗ Y)
-      (pstrength[SP; K] x,
-        pstrength[ProfCompStrength MC R Q (SQ := SR) (SP := SQ); K]
+      ((prof_strength (S := SP) K) x,
+        (prof_strength (S := ProfCompStrength MC R Q (SQ := SR) (SP := SQ)) K)
           (ιPr[R; Q; B] (y,z)))).
   - exact (prof_comp_strength_inject MC (R ∘Pr Q) P
       (SQ := ProfCompStrength MC R Q (SQ := SR) (SP := SQ)) (SP := SP)
@@ -173,16 +173,16 @@ Proof.
       (ιPr[Q; P; Y] (x,y),z)))).
   transitivity (aT
     (ιcoend[ProfCompKernel R (Q ∘Pr P) (K ⊗ X) (K ⊗ W)] (K ⊗ B)
-      (ιPr[Q; P; K ⊗ Y] (pstrength[SP; K] x,pstrength[SQ; K] y),
-        pstrength[SR; K] z))).
+      (ιPr[Q; P; K ⊗ Y] ((prof_strength (S := SP) K) x,(prof_strength (S := SQ) K) y),
+        (prof_strength (S := SR) K) z))).
   - apply func_proper.
     exact (prof_triple_left_strength_inject MC R Q P SR SQ SP K X W Y B x y z).
   - transitivity
       (ιcoend[ProfCompKernel (R ∘Pr Q) P (K ⊗ X) (K ⊗ W)] (K ⊗ Y)
-        (pstrength[SP; K] x,
-          ιPr[R; Q; K ⊗ B] (pstrength[SQ; K] y,pstrength[SR; K] z))).
+        ((prof_strength (S := SP) K) x,
+          ιPr[R; Q; K ⊗ B] ((prof_strength (S := SQ) K) y,(prof_strength (S := SR) K) z))).
     + exact (prof_associator_β R Q P (K ⊗ Y) (K ⊗ B)
-        (pstrength[SP; K] x) (pstrength[SQ; K] y) (pstrength[SR; K] z)).
+        ((prof_strength (S := SP) K) x) ((prof_strength (S := SQ) K) y) ((prof_strength (S := SR) K) z)).
     + symmetry. transitivity (sR
         (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
           (x,ιPr[R; Q; B] (y,z)))).

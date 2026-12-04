@@ -33,11 +33,11 @@ Context (HS : IsPromonadStrength MC HP SP).
 (** 纯相容性下降不要求任何满性假设。 *)
 
 Lemma promonad_strength_descend_pure (X Y Z : C) (f : Hom X Y)
-  : pstrength[SQ; Z] pureᵖ[HQ; f] ≈S pureᵖ[HQ; Z ⊲ f].
+  : (prof_strength (S := SQ) Z) pureᵖ[HQ; f] ≈S pureᵖ[HQ; Z ⊲ f].
 Proof.
-  transitivity (pstrength[SQ; Z] (a (X,Y) pureᵖ[HP; f])).
+  transitivity ((prof_strength (S := SQ) Z) (a (X,Y) pureᵖ[HP; f])).
   - apply func_proper. symmetry. exact (Hu X Y f).
-  - transitivity (a (Z ⊗ X,Z ⊗ Y) (pstrength[SP; Z] pureᵖ[HP; f])).
+  - transitivity (a (Z ⊗ X,Z ⊗ Y) ((prof_strength (S := SP) Z) pureᵖ[HP; f])).
     + symmetry. exact (Ha Z X Y pureᵖ[HP; f]).
     + transitivity (a (Z ⊗ X,Z ⊗ Y) pureᵖ[HP; Z ⊲ f]).
       * apply func_proper. exact (promonad_strength_pure HS Z f).
@@ -52,19 +52,19 @@ Context (HF : is_full (PromonadMapF P Q HP HQ a Hu Hm)).
 (** 顺序相容性通过两个选定原像下降。不等同不同选择，仅使用给定像方程。 *)
 
 Lemma promonad_strength_descend_seq (X Y W Z : C) (x : Q (X,Y)) (y : Q (Y,W))
-  : pstrength[SQ; Z] (x ⋙ᵖ[HQ] y) ≈S pstrength[SQ; Z] x ⋙ᵖ[HQ] pstrength[SQ; Z] y.
+  : (prof_strength (S := SQ) Z) (x ⋙ᵖ[HQ] y) ≈S (prof_strength (S := SQ) Z) x ⋙ᵖ[HQ] (prof_strength (S := SQ) Z) y.
 Proof.
   destruct (HF X Y x) as [x0 Ex], (HF Y W y) as [y0 Ey].
   change (a (X,Y) x0 ≈S x) in Ex. change (a (Y,W) y0 ≈S y) in Ey.
   rewrite <- Ex, <- Ey.
-  transitivity (pstrength[SQ; Z] (a (X,W) (x0 ⋙ᵖ[HP] y0))).
+  transitivity ((prof_strength (S := SQ) Z) (a (X,W) (x0 ⋙ᵖ[HP] y0))).
   - apply func_proper. symmetry. exact (Hm X Y W x0 y0).
-  - transitivity (a (Z ⊗ X,Z ⊗ W) (pstrength[SP; Z] (x0 ⋙ᵖ[HP] y0))).
+  - transitivity (a (Z ⊗ X,Z ⊗ W) ((prof_strength (S := SP) Z) (x0 ⋙ᵖ[HP] y0))).
     + symmetry. exact (Ha Z X W (x0 ⋙ᵖ[HP] y0)).
-    + transitivity (a (Z ⊗ X,Z ⊗ W) (pstrength[SP; Z] x0 ⋙ᵖ[HP] pstrength[SP; Z] y0)).
+    + transitivity (a (Z ⊗ X,Z ⊗ W) ((prof_strength (S := SP) Z) x0 ⋙ᵖ[HP] (prof_strength (S := SP) Z) y0)).
       * apply func_proper. exact (promonad_strength_seq HS Z x0 y0).
-      * transitivity (a (Z ⊗ X,Z ⊗ Y) (pstrength[SP; Z] x0) ⋙ᵖ[HQ]
-          a (Z ⊗ Y,Z ⊗ W) (pstrength[SP; Z] y0)).
+      * transitivity (a (Z ⊗ X,Z ⊗ Y) ((prof_strength (S := SP) Z) x0) ⋙ᵖ[HQ]
+          a (Z ⊗ Y,Z ⊗ W) ((prof_strength (S := SP) Z) y0)).
         -- apply Hm.
         -- apply promonad_seq_proper; apply Ha.
 Qed.

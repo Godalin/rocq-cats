@@ -103,14 +103,14 @@ Arguments prof_strength_assoc {_ _ _ _} _ _ _ _.
 
 (** 逐点作用保留分量已有的尊重映射。 *)
 
-Definition prof_strength {C : Cat} {MC : HasMonoidal C}
+Definition prof_strength {C : Cat} `{MC : !HasMonoidal C}
     {P : Fct ((C^op) ×C C) SetCat} `{S : !HasProfStrength (MC := MC) P}
     (Z : C) {X Y : C}
   : P (X,Y) →r P (Z ⊗ X,Z ⊗ Y)
   := prof_strengthN (HasProfStrength := S) Z (X,Y).
 
-Notation "'pstrength[' S ';' Z ']'" := (prof_strength (S := S) Z)
-  (at level 0, format "pstrength[ S ;  Z ]")
+Notation "'pstrength[' P ';' Z ']'" := (prof_strength (P := P) Z)
+  (at level 0, format "pstrength[ P ;  Z ]")
   : prof_scope.
 
 (** Naturality in both profunctor arguments is inherited from the single
@@ -121,8 +121,8 @@ Notation "'pstrength[' S ';' Z ']'" := (prof_strength (S := S) Z)
 Lemma prof_strength_natural {C : Cat} {MC : HasMonoidal C}
     {P : Fct ((C^op) ×C C) SetCat} `{S : !HasProfStrength (MC := MC) P}
     (Z : C) {X X' Y Y' : C} (f : Hom X' X) (g : Hom Y Y')
-  : (pstrength[S; Z] ∘r dimap[P; f; g]) ≈f
-      (dimap[P; Z ⊲ f; Z ⊲ g] ∘r pstrength[S; Z]).
+  : ((prof_strength (S := S) Z) ∘r dimap[P; f; g]) ≈f
+      (dimap[P; Z ⊲ f; Z ⊲ g] ∘r (prof_strength (S := S) Z)).
 Proof.
   exact (nat_naturality (prof_strengthN (HasProfStrength := S) Z)
     (X := (X,Y)) (Y := (X',Y')) (f,g)).
@@ -136,10 +136,10 @@ Defined.
 Lemma prof_strength_lmap {C : Cat} {MC : HasMonoidal C}
     {P : Fct ((C^op) ×C C) SetCat} `{S : !HasProfStrength (MC := MC) P}
     (Z : C) {X X' Y : C} (f : Hom X' X)
-  : (pstrength[S; Z] ∘r (@prof_lmap C C P Y X X' f)) ≈f
-      (lmap[P; Z ⊲ f] ∘r pstrength[S; Z]).
+  : ((prof_strength (S := S) Z) ∘r (@prof_lmap C C P Y X X' f)) ≈f
+      (lmap[P; Z ⊲ f] ∘r (prof_strength (S := S) Z)).
 Proof.
-  transitivity (dimap[P; Z ⊲ f; Z ⊲ id[Y]] ∘r pstrength[S; Z]).
+  transitivity (dimap[P; Z ⊲ f; Z ⊲ id[Y]] ∘r (prof_strength (S := S) Z)).
   - exact (prof_strength_natural (S := S) Z f id[Y]).
   - intros v. apply prof_dimap_proper; [reflexivity |].
     exact (tensor_l_id Z Y).
@@ -153,10 +153,10 @@ Defined.
 Lemma prof_strength_rmap {C : Cat} {MC : HasMonoidal C}
     {P : Fct ((C^op) ×C C) SetCat} `{S : !HasProfStrength (MC := MC) P}
     (Z : C) {X Y Y' : C} (g : Hom Y Y')
-  : (pstrength[S; Z] ∘r (@prof_rmap C C P X Y Y' g)) ≈f
-      (rmap[P; Z ⊲ g] ∘r pstrength[S; Z]).
+  : ((prof_strength (S := S) Z) ∘r (@prof_rmap C C P X Y Y' g)) ≈f
+      (rmap[P; Z ⊲ g] ∘r (prof_strength (S := S) Z)).
 Proof.
-  transitivity (dimap[P; Z ⊲ id[X]; Z ⊲ g] ∘r pstrength[S; Z]).
+  transitivity (dimap[P; Z ⊲ id[X]; Z ⊲ g] ∘r (prof_strength (S := S) Z)).
   - exact (prof_strength_natural (S := S) Z id[X] g).
   - intros v. apply prof_dimap_proper; [| reflexivity].
     exact (tensor_l_id Z X).
@@ -200,8 +200,8 @@ Definition is_prof_strength_hom
     `{SP : !HasProfStrength (MC := MC) P} `{SQ : !HasProfStrength (MC := MC) Q} (α : P ⇒ Q)
   : Type
   := ∀ Z X Y : C,
-      (α (Z ⊗ X,Z ⊗ Y) ∘r pstrength[SP; Z]) ≈f
-        (pstrength[SQ; Z] ∘r α (X,Y)).
+      (α (Z ⊗ X,Z ⊗ Y) ∘r (prof_strength (S := SP) Z)) ≈f
+        ((prof_strength (S := SQ) Z) ∘r α (X,Y)).
 
 (** Changing a transformation by designated natural equality transports
     its preservation witnesses without identifying their records. *)
@@ -214,18 +214,18 @@ Global Instance prof_strength_hom_equiv
   : Proper (NatEq ==> iffT) (is_prof_strength_hom (SP := SP) (SQ := SQ)).
 Proof.
   intros α β E. split; intros H Z X Y v.
-  - change (β (Z ⊗ X,Z ⊗ Y) (pstrength[SP; Z] v) ≈S
-      pstrength[SQ; Z] (β (X,Y) v)).
-    transitivity (α (Z ⊗ X,Z ⊗ Y) (pstrength[SP; Z] v)).
+  - change (β (Z ⊗ X,Z ⊗ Y) ((prof_strength (S := SP) Z) v) ≈S
+      (prof_strength (S := SQ) Z) (β (X,Y) v)).
+    transitivity (α (Z ⊗ X,Z ⊗ Y) ((prof_strength (S := SP) Z) v)).
     + symmetry. apply E.
-    + transitivity (pstrength[SQ; Z] (α (X,Y) v)).
+    + transitivity ((prof_strength (S := SQ) Z) (α (X,Y) v)).
       * exact (H Z X Y v).
       * apply func_proper. apply E.
-  - change (α (Z ⊗ X,Z ⊗ Y) (pstrength[SP; Z] v) ≈S
-      pstrength[SQ; Z] (α (X,Y) v)).
-    transitivity (β (Z ⊗ X,Z ⊗ Y) (pstrength[SP; Z] v)).
+  - change (α (Z ⊗ X,Z ⊗ Y) ((prof_strength (S := SP) Z) v) ≈S
+      (prof_strength (S := SQ) Z) (α (X,Y) v)).
+    transitivity (β (Z ⊗ X,Z ⊗ Y) ((prof_strength (S := SP) Z) v)).
     + apply E.
-    + transitivity (pstrength[SQ; Z] (β (X,Y) v)).
+    + transitivity ((prof_strength (S := SQ) Z) (β (X,Y) v)).
       * exact (H Z X Y v).
       * apply func_proper. symmetry. apply E.
 Defined.
@@ -254,9 +254,9 @@ Lemma prof_strength_hom_comp
   : is_prof_strength_hom (SP := SP) (SQ := SR) (β ∘Nv α).
 Proof.
   intros Z X Y v.
-  change (β (Z ⊗ X,Z ⊗ Y) (α (Z ⊗ X,Z ⊗ Y) (pstrength[SP; Z] v))
-    ≈S pstrength[SR; Z] (β (X,Y) (α (X,Y) v))).
-  transitivity (β (Z ⊗ X,Z ⊗ Y) (pstrength[SQ; Z] (α (X,Y) v))).
+  change (β (Z ⊗ X,Z ⊗ Y) (α (Z ⊗ X,Z ⊗ Y) ((prof_strength (S := SP) Z) v))
+    ≈S (prof_strength (S := SR) Z) (β (X,Y) (α (X,Y) v))).
+  transitivity (β (Z ⊗ X,Z ⊗ Y) ((prof_strength (S := SQ) Z) (α (X,Y) v))).
   - apply func_proper. exact (Hα Z X Y v).
   - exact (Hβ Z X Y (α (X,Y) v)).
 Defined.
@@ -275,7 +275,7 @@ Proof.
   intros Z X Y.
   exact (@iso_square_inv SetCat _ _ _ _
     (α (X,Y); I (X,Y)) (α (Z ⊗ X,Z ⊗ Y); I (Z ⊗ X,Z ⊗ Y))
-    (pstrength[SP; Z]) (pstrength[SQ; Z]) (Hα Z X Y)).
+    ((prof_strength (S := SP) Z)) ((prof_strength (S := SQ) Z)) (Hα Z X Y)).
 Defined.
 
 End Preservation.

@@ -34,7 +34,7 @@ Definition BicatMonad (B : Bicat) (X : ObB B)
 
 (** 复合是自函子的张量，恒等函子是其单位。 *)
 
-Global Instance EndofunctorMonoidal (C : Cat)
+Global Instance EndofctMonoidal (C : Cat)
   : HasMonoidal (FctCat C C)
   := EndoMonoidal CatBicat C.
 

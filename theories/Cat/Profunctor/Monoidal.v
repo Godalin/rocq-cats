@@ -48,17 +48,9 @@ Let K
 
 (** 张量保留选定复合及其原输入映射；三条函子律均继承自 [ProfCompF]。 *)
 
-Program Definition ProfTensorF
+Definition ProfTensorF
   : Fct (K ×C K) K
-  :=
-  {|fobj (QP : K ×C K) := fst QP ∘Pr snd QP
-  ; fmap QP QP' βα := ProfCompMapN (fst βα) (snd βα)
-  ; isFct :=
-      {|fmap_proper := @fmap_proper _ _ _ _ (isFct (ProfCompF C C C HC))
-      ; fmap_id := @fmap_id _ _ _ _ (isFct (ProfCompF C C C HC))
-      ; fmap_comp := @fmap_comp _ _ _ _ (isFct (ProfCompF C C C HC))
-      |}
-  |}.
+  := ProfCompF C C C HC.
 
 (** The inverse reassociation is natural on triples of endoprofunctors. *)
 
@@ -195,17 +187,9 @@ Let K
 (** 在本次装配的环境层级保留同一选定复合及输入映射。一般复合双函子仍提供
     全部函子律，不再选择额外的 coend。 *)
 
-Local Program Definition AssemblyTensorF
+Let AssemblyTensorF
   : Fct (K ×C K) K
-  :=
-  {|fobj (QP : K ×C K) := fst QP ∘Pr snd QP
-  ; fmap QP QP' βα := ProfCompMapN (fst βα) (snd βα)
-  ; isFct :=
-      {|fmap_proper := @fmap_proper _ _ _ _ (isFct (ProfCompF C C C HC))
-      ; fmap_id := @fmap_id _ _ _ _ (isFct (ProfCompF C C C HC))
-      ; fmap_comp := @fmap_comp _ _ _ _ (isFct (ProfCompF C C C HC))
-      |}
-  |}.
+  := ProfTensorF (C := C) HC.
 
 Let I
   : K

@@ -54,9 +54,9 @@ Lemma promonad_cancel_outer_strength
   : is_prof_strength_hom (SP := hasProfStrength P) (SQ := hasProfStrength Q) a.
 Proof.
   intros Z X Y x. apply (HF (Z ⊗ X) (Z ⊗ Y)).
-  change (b (Z ⊗ X,Z ⊗ Y) (a (Z ⊗ X,Z ⊗ Y) (pstrength[hasProfStrength P; Z] x)) ≈S
-    b (Z ⊗ X,Z ⊗ Y) (pstrength[hasProfStrength Q; Z] (a (X,Y) x))).
-  transitivity (pstrength[hasProfStrength R; Z] (b (X,Y) (a (X,Y) x))).
+  change (b (Z ⊗ X,Z ⊗ Y) (a (Z ⊗ X,Z ⊗ Y) ((prof_strength (S := hasProfStrength P) Z) x)) ≈S
+    b (Z ⊗ X,Z ⊗ Y) ((prof_strength (S := hasProfStrength Q) Z) (a (X,Y) x))).
+  transitivity ((prof_strength (S := hasProfStrength R) Z) (b (X,Y) (a (X,Y) x))).
   - exact (Hc Z X Y x).
   - symmetry. exact (Hb Z X Y (a (X,Y) x)).
 Qed.
@@ -114,10 +114,10 @@ Lemma promonad_cancel_inner_strength
 Proof.
   intros Z X Y x. destruct (HF X Y x) as [x0 E].
   change (a (X,Y) x0 ≈S x) in E.
-  change (b (Z ⊗ X,Z ⊗ Y) (pstrength[hasProfStrength Q; Z] x) ≈S
-    pstrength[hasProfStrength R; Z] (b (X,Y) x)).
+  change (b (Z ⊗ X,Z ⊗ Y) ((prof_strength (S := hasProfStrength Q) Z) x) ≈S
+    (prof_strength (S := hasProfStrength R) Z) (b (X,Y) x)).
   rewrite <- E.
-  transitivity (b (Z ⊗ X,Z ⊗ Y) (a (Z ⊗ X,Z ⊗ Y) (pstrength[hasProfStrength P; Z] x0))).
+  transitivity (b (Z ⊗ X,Z ⊗ Y) (a (Z ⊗ X,Z ⊗ Y) ((prof_strength (S := hasProfStrength P) Z) x0))).
   - apply func_proper. symmetry. exact (Ha Z X Y x0).
   - exact (Hc Z X Y x0).
 Qed.

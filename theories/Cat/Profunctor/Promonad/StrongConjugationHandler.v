@@ -39,7 +39,7 @@ Let CQ := PromonadCompCat Q HQ.
 Let CR := PromonadCompCat R HR.
 Context (E : PromonadPureF Q HQ ≅N PromonadPureF Q HQ).
 Context (HE : ∀ (Z X : C), @HomEq CQ (Z ⊗ X) (Z ⊗ X)
-  (E.1 (Z ⊗ X)) (pstrength[SQ; Z] (E.1 X))).
+  (E.1 (Z ⊗ X)) ((prof_strength (S := SQ) Z) (E.1 X))).
 Let EB := PromonadHandlerBoundaryIso Q R HQ HR b Hbu Hbm E.
 
 (** The original handler square transports forward context compatibility. *)
@@ -47,10 +47,10 @@ Let EB := PromonadHandlerBoundaryIso Q R HQ HR b Hbu Hbm E.
 (** 原 handler 方块运输正向上下文相容性。 *)
 
 Lemma promonad_handler_boundary_context (Z X : C)
-  : @HomEq CR (Z ⊗ X) (Z ⊗ X) (EB.1 (Z ⊗ X)) (pstrength[SR; Z] (EB.1 X)).
+  : @HomEq CR (Z ⊗ X) (Z ⊗ X) (EB.1 (Z ⊗ X)) ((prof_strength (S := SR) Z) (EB.1 X)).
 Proof.
-  change (b (Z ⊗ X,Z ⊗ X) (E.1 (Z ⊗ X)) ≈S pstrength[SR; Z] (b (X,X) (E.1 X))).
-  transitivity (b (Z ⊗ X,Z ⊗ X) (pstrength[SQ; Z] (E.1 X))).
+  change (b (Z ⊗ X,Z ⊗ X) (E.1 (Z ⊗ X)) ≈S (prof_strength (S := SR) Z) (b (X,X) (E.1 X))).
+  transitivity (b (Z ⊗ X,Z ⊗ X) ((prof_strength (S := SQ) Z) (E.1 X))).
   - apply func_proper. exact (HE Z X).
   - exact (Hb Z X X (E.1 X)).
 Qed.

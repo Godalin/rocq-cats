@@ -145,7 +145,7 @@ Lemma promonad_unit_strength
   : is_prof_strength_hom (SP := HomProfStrength MC) (SQ := SP) (PromonadUnitN P H).
 Proof.
   intros Z X Y f.
-  change (pureᵖ[H; Z ⊲ lower f] ≈S pstrength[SP; Z] pureᵖ[H; lower f]).
+  change (pureᵖ[H; Z ⊲ lower f] ≈S (prof_strength (S := SP) Z) pureᵖ[H; lower f]).
   symmetry. exact (promonad_strength_pure HS Z (lower f)).
 Qed.
 

@@ -1797,9 +1797,10 @@ work follows the separate user-authorized bundled-interface migration.
   groupoid and its naming follow-up have separate review records above.
   Repository-wide `Reserved Notation` work remains separate.
 - Keep the natural-number setoid `NatS`; a natural-transformation setoid
-  cannot be renamed to it. Keep `EndofunctorMonoidal` distinct from
-  `EndoMonoidal`. The two existing `MonoidCat` declarations remain in their
-  respective namespaces.
+  cannot be renamed to it.
+- `EndofunctorMonoidal` was renamed to `EndofctMonoidal` for endofunctor
+  composition. The general bicategory instance remains `EndoMonoidal`. The
+  two existing `MonoidCat` declarations remain in their respective namespaces.
 - Preserve Type-valued equality/witnesses, universes, transparent computations,
   mathematical statements, canonical/typeclass registrations and explicit
   enabling of model choices.

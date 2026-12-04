@@ -14,3 +14,10 @@
  (package rocq-minks)
  (action
   (run %{test} %{dep:DeclarationAnchors.v} %{dep:DeclarationAnchors.glob})))
+
+(test
+ (name glob_test)
+ (modules glob_test)
+ (package rocq-minks)
+ (action
+  (run %{test} %{dep:Glob.v} %{dep:Glob.glob} %{dep:ViewMatch.glob})))

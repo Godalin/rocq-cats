@@ -726,6 +726,33 @@ let () =
       (fun name old current ~depth:_ ->
         Component_keys.check name old current)),
       BuiltIn.DocAbove);
+    (* Rocq-Elpi 3.7 emits a record and its projections in add-indt, but
+       omits its constructor. Use the registered name and invocation site. *)
+    BuiltIn.MLCode (Pred ("minks.glob-record-constructor",
+      In (Rocq.inductive, "Record",
+      Full (global, "Emit the constructor declaration of an Elpi-created record.")),
+      (fun ind ~depth:_ _ _ state ->
+        if Dumpglob.dump () then begin
+          let _, body = Inductive.lookup_mind_specif (Global.env ()) ind in
+          let loc = State.get Elpi_plugin.Rocq_elpi_builtins_synterp.invocation_site_loc state
+            |> Elpi_plugin.Rocq_elpi_utils.to_coq_loc in
+          Array.iter (fun id -> Dumpglob.dump_definition (CAst.make ~loc id) false "constr")
+            body.Declarations.mind_consnames
+        end;
+        state, (), [])),
+      BuiltIn.DocAbove);
+    BuiltIn.MLCode (Pred ("minks.cut-assembly",
+      In (BuiltInData.list Rocq.gref, "Component projections",
+      In (Rocq.gref, "Interface constructor",
+      Easy "Cut a projection followed immediately by its own constructor.")),
+      (fun projections ctor ~depth:_ ->
+        let open Hints in
+        let atom reference = PathAtom (PathHints [reference]) in
+        let alternatives = List.fold_left (fun path p -> PathOr (path, atom p))
+          PathEmpty projections in
+        let path = PathSeq (PathStar (PathAtom PathAny), PathSeq (alternatives, atom ctor)) in
+        add_hints ~locality:Export [Class_tactics.typeclasses_db] (HintsCutEntry path))),
+      BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.print-key-reports",
       In (BuiltInData.string, "Inspected name",
       In (Elpi.Builtin.bool, "Qualify named keys",

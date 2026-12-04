@@ -1,7 +1,8 @@
 From Cats Require Export
   Cat.Profunctor.Promonad.Strength
   Cat.Profunctor.Parameter
-  Cat.Profunctor.ComposeStrength.
+  Cat.Profunctor.Compose
+  Cat.Profunctor.Parameter.
 From Cats Require Import
   Cat.Core
   Cat.Profunctor.Compose
@@ -221,7 +222,7 @@ Proof.
   intros B [x y].
   change (promonad_coend_mul P H
     (prof_comp_strength MC P P (SQ := SP) (SP := SP) Z X Y (ιPr[P; P; B] (x,y))) ≈S
-    pstrength[SP; Z] (promonad_coend_mul P H (ιPr[P; P; B] (x,y)))).
+    (prof_strength (S := SP) Z) (promonad_coend_mul P H (ιPr[P; P; B] (x,y)))).
   rewrite prof_comp_strength_inject, !promonad_coend_mul_β.
   symmetry. exact (promonad_strength_seq HS Z x y).
 Qed.

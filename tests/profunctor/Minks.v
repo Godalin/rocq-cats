@@ -2,6 +2,7 @@ From Cats Require Import
   Cat.Profunctor.StrongCompose
   Cat.Profunctor.Hom
   Cat.Profunctor.LeftUnit
+  Cat.Profunctor.RightUnit
   Instance.Set.Core
   Instance.Set.Monoid
   Instance.Bool.Group.
@@ -81,6 +82,10 @@ Section PreservationRewriting.
 Context {C : Cat} `{MC : !HasMonoidal C}
   (P Q : Fct ((C^op) ×C C) SetCat).
 Context `{SP : !HasProfStrength P} `{SQ : !HasProfStrength Q}.
+Example inferred_strength_action (Z X Y : C)
+  : pstrength[P; Z] = @prof_strength C MC P SP Z X Y
+  := eq_refl.
+
 Context (α β : P ⇒ Q) (E : α ≈N β).
 
 Example forgetful_context_is_inferred
@@ -142,7 +147,25 @@ Definition A
   := MakeStrongProf H S.
 Definition HC
   : HasProfComp C C C H H
-  := ProfLeftUnitComp H.
+  := ltac:(typeclasses eauto).
+
+Example hom_hom_prefers_left : HC = ProfLeftUnitComp H := eq_refl.
+
+Section UnitChoices.
+Context (P : Fct ((C^op) ×C C) (SetCat@{Set Set _ _})).
+
+Example inferred_left_unit
+  : (ltac:(typeclasses eauto) : HasProfComp C C C H P) = ProfLeftUnitComp P
+  := eq_refl.
+Example inferred_right_unit
+  : (ltac:(typeclasses eauto) : HasProfComp C C C P H) = ProfRightUnitComp P
+  := eq_refl.
+
+Context `{chosen : !HasProfComp C C C H H}.
+Example local_unit_choice
+  : (ltac:(typeclasses eauto) : HasProfComp C C C H H) = chosen
+  := eq_refl.
+End UnitChoices.
 Definition CP
   := @StrongProfComp C MC A A HC.
 Definition a

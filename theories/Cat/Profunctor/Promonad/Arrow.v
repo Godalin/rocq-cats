@@ -50,10 +50,10 @@ Context (HS : IsPromonadStrength MC H SP).
 Program Definition ArrowOfPromonadOps
   : @Arrow C (PromonadCompCat P H) MC
   := MakeArrow (PromonadPureF P H)
-      {|arrow_context X Y Z f := pstrength[SP; Z] f
+      {|arrow_context X Y Z f := (prof_strength (S := SP) Z) f
       |}.
 Next Obligation.
-  intros f g E. exact (@func_proper _ _ (pstrength[SP; Z]) f g E).
+  intros f g E. exact (@func_proper _ _ ((prof_strength (S := SP) Z)) f g E).
 Qed.
 Next Obligation.
   transitivity pureᵖ[H; Z ⊲ f].
@@ -62,18 +62,18 @@ Next Obligation.
 Qed.
 Next Obligation. exact (promonad_strength_seq HS Z f g). Qed.
 Next Obligation.
-  change (pstrength[SP; Z] f ⋙ᵖ[H] pureᵖ[H; h ⊗ id[Y]] ≈S
-    pureᵖ[H; h ⊗ id[X]] ⋙ᵖ[H] pstrength[SP; W] f).
-  transitivity (rmap[P; h ⊗ id[Y]] (pstrength[SP; Z] f)).
+  change ((prof_strength (S := SP) Z) f ⋙ᵖ[H] pureᵖ[H; h ⊗ id[Y]] ≈S
+    pureᵖ[H; h ⊗ id[X]] ⋙ᵖ[H] (prof_strength (S := SP) W) f).
+  transitivity (rmap[P; h ⊗ id[Y]] ((prof_strength (S := SP) Z) f)).
   - apply (promonad_unit_r (isPromonadOps H)).
-  - transitivity (lmap[P; h ⊗ id[X]] (pstrength[SP; W] f)).
+  - transitivity (lmap[P; h ⊗ id[X]] ((prof_strength (S := SP) W) f)).
     + symmetry. exact (prof_strength_context (HasProfStrength := SP) h X Y f).
     + symmetry. apply (promonad_unit_l (isPromonadOps H)).
 Qed.
 Next Obligation.
-  change (pstrength[SP; 𝐈] f ⋙ᵖ[H] pureᵖ[H; λ[Y]] ≈S
+  change ((prof_strength (S := SP) 𝐈) f ⋙ᵖ[H] pureᵖ[H; λ[Y]] ≈S
     pureᵖ[H; λ[X]] ⋙ᵖ[H] f).
-  transitivity (rmap[P; λ[Y]] (pstrength[SP; 𝐈] f)).
+  transitivity (rmap[P; λ[Y]] ((prof_strength (S := SP) 𝐈) f)).
   - apply (promonad_unit_r (isPromonadOps H)).
   - transitivity (lmap[P; λ[X]] f).
     + exact (prof_strength_unit (HasProfStrength := SP) X Y f).
@@ -82,17 +82,17 @@ Next Obligation.
         (𝐈 ⊗ X) X Y (λ[X]) f).
 Qed.
 Next Obligation.
-  change (pstrength[SP; Z ⊗ W] f ⋙ᵖ[H] pureᵖ[H; α[Z; W; Y]] ≈S
-    pureᵖ[H; α[Z; W; X]] ⋙ᵖ[H] pstrength[SP; Z] (pstrength[SP; W] f)).
-  transitivity (rmap[P; α[Z; W; Y]] (pstrength[SP; Z ⊗ W] f)).
+  change ((prof_strength (S := SP) (Z ⊗ W)) f ⋙ᵖ[H] pureᵖ[H; α[Z; W; Y]] ≈S
+    pureᵖ[H; α[Z; W; X]] ⋙ᵖ[H] (prof_strength (S := SP) Z) ((prof_strength (S := SP) W) f)).
+  transitivity (rmap[P; α[Z; W; Y]] ((prof_strength (S := SP) (Z ⊗ W)) f)).
   - apply (promonad_unit_r (isPromonadOps H)).
   - transitivity (lmap[P; α[Z; W; X]]
-      (pstrength[SP; Z] (pstrength[SP; W] f))).
+      ((prof_strength (S := SP) Z) ((prof_strength (S := SP) W) f))).
     + symmetry. exact (prof_strength_assoc (HasProfStrength := SP) Z W X Y f).
     + symmetry.
       exact (@promonad_unit_l C P _ _ (isPromonadOps H)
         ((Z ⊗ W) ⊗ X) (Z ⊗ (W ⊗ X)) (Z ⊗ (W ⊗ Y))
-        (α[Z; W; X]) (pstrength[SP; Z] (pstrength[SP; W] f))).
+        (α[Z; W; X]) ((prof_strength (S := SP) Z) ((prof_strength (S := SP) W) f))).
 Qed.
 
 End Reconstruction.

@@ -58,12 +58,12 @@ Definition input : L (BoolS,BoolS)
 
 Example context_order (z b : bool)
   : lower (I.1.1 (BoolS ⊗ BoolS,BoolS ⊗ BoolS)
-      (pstrength[hasProfStrength L; BoolS] input)) (z,b) = (z,false).
+      ((prof_strength (S := hasProfStrength L) BoolS) input)) (z,b) = (z,false).
 Proof. destruct z,b; vm_compute; reflexivity. Qed.
 
 Example inverse_context_order (z b : bool)
   : lower (I.2.1.1 (BoolS ⊗ BoolS,BoolS ⊗ BoolS)
-      (pstrength[hasProfStrength R; BoolS]
+      ((prof_strength (S := hasProfStrength R) BoolS)
         (I.1.1 (BoolS,BoolS) input))) (z,b) = (z,false).
 Proof. destruct z,b; vm_compute; reflexivity. Qed.
 

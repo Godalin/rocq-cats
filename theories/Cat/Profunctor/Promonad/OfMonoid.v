@@ -249,10 +249,10 @@ Next Obligation.
   symmetry. exact (eK.2 Z X Y (Lift f)).
 Qed.
 Next Obligation.
-  change (pstrength[hasProfStrength P; Z]
+  change ((prof_strength (S := hasProfStrength P) Z)
     (m (X,W) (ιPr[P; P; Y] (x,y))) ≈S
     m (Z ⊗ X,Z ⊗ W) (ιPr[P; P; Z ⊗ Y]
-      (pstrength[hasProfStrength P; Z] x,pstrength[hasProfStrength P; Z] y))).
+      ((prof_strength (S := hasProfStrength P) Z) x,(prof_strength (S := hasProfStrength P) Z) y))).
   transitivity (m (Z ⊗ X,Z ⊗ W)
     (prof_comp_strength MC P P (SQ := hasProfStrength P) (SP := hasProfStrength P)
       Z X W (ιPr[P; P; Y] (x,y)))).

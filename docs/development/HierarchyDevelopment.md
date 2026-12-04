@@ -33,9 +33,9 @@ until their own migration.
   need the combined structure on a fixed base. It provides a class for
   clients and represents the component combination for later declarations. [MonoidalCat](../../theories/Cat/Monoidal/Monoidal.v) · [Minks command rules](../../minks/README.md)
 - `CartCat` similarly exports `HasCartesian`. Consumers with separately
-  chosen terminal and product structures can combine them explicitly with
-  `MakeHasCartesian C HT HP`; the export reads both choices back from the
-  same bundle. [CartCat](../../theories/Cat/Cartesian/Core.v)
+  chosen terminal and product structures can infer the relative interface.
+  Use `MakeHasCartesian C HT HP` to pin competing choices explicitly. The
+  projections of either construction retain the chosen witnesses. [CartCat](../../theories/Cat/Cartesian/Core.v)
 - Use the generated constructor, direct-parent packers and ancestor views.
   Use `Minks.Inspect` to check component keys, sharing and available views.
   Derive multiple views from shared components. Add a manual conversion only for a
@@ -138,10 +138,11 @@ the bundles determine the category and its monoidal structure.
 
 `HasProfComp` selects only the indicated family of kernel coends. The fixed-data
 `ProfTripleCowedge` mixin stores the original three-stage legs and balance
-laws. Use `ProfLeftUnitComp` or `ProfRightUnitComp` to select the corresponding
-co-Yoneda composite; importing the modules does not choose a default.
-The strength projections can infer their witnesses, while `pstrength[S; Z]`
-selects the particular witness `S`. Strong subset morphisms retain Type-valued
+laws. The respective unit modules register `ProfLeftUnitComp` and
+`ProfRightUnitComp` for composites with a Hom factor, preferring the left
+unit when both match. A given local choice still takes priority.
+Use `pstrength[P; Z]` to infer the strength for `P`, or
+`prof_strength (S := S) Z` to pin a particular witness. Strong subset morphisms retain Type-valued
 preservation witnesses. The preservation predicate respects natural equality
 for fixed source and target strengths, without equating those witnesses. The focused
 [Prof regression](../../tests/profunctor/Minks.v) checks selected components,

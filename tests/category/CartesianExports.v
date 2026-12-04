@@ -2,9 +2,11 @@ From Cats Require Import
   Cat.CCC.Core
   Cat.Computational.Arrow.Applicative
   Cat.Computational.Arrow.Freyd
+  Cat.Computational.Arrow.Static
   Cat.Exponential.Core
   Instance.Set.Cartesian
-  Instance.Set.Core.
+  Instance.Set.Core
+  Instance.Set.Product.
 
 (** Packing and extraction keep both choices, including when competing
     components on the very same category are available. *)
@@ -40,9 +42,16 @@ Example packed_product (C : CartCat)
   : HasCartesian_hasProduct (packed_cartesian C) = hasProduct C
   := eq_refl.
 
-(** Importing the setoid model does not implicitly choose the whole pack. *)
+(** SetCat assembles from the existing terminal and product instances.
+    Assembly alone cannot choose components on an arbitrary category. *)
 
-Fail Definition unchosen_set_cartesian : HasCartesian SetCat
+Definition set_cartesian : HasCartesian SetCat := _.
+
+Example set_cartesian_product
+  : HasCartesian_hasProduct set_cartesian = SetCat_HasProduct
+  := eq_refl.
+
+Timeout 3 Fail Definition unchosen_cartesian (C : Cat) : HasCartesian C
   := ltac:(typeclasses eauto).
 
 Section TerminalLevels.
@@ -83,3 +92,36 @@ Context {C : Cat} `{HC : !HasCartesian C} (M : @StrongMonad C CartHasMonoidal).
 Check (@kleisli_arrow_fanout C HC M).
 
 End KleisliComparison.
+
+(** Assemble with separate components, including the product on which the
+    exponentials depend. *)
+
+Section ClosedAssembly.
+Context {C : Cat} `{T : !HasTerminal C} `{P : !HasProduct C}
+  `{E : !HasExponential P}.
+
+Example assemble_closed : HasCC C := _.
+Example assembled_closed_choices
+  : assemble_closed = MakeHasCC C T P E
+  := eq_refl.
+
+Context (A : Applicative C).
+Example static_from_components : Arrow C (StaticCat (C := C) A)
+  := StaticArrow (C := C) A.
+End ClosedAssembly.
+
+Section ExtendCartesian.
+Context {C : Cat} `{HC : !HasCartesian C}.
+
+Timeout 3 Fail Definition missing_exponentials : HasCC C := _.
+
+Context `{E : !HasExponential (HasCartesian_hasProduct HC)}.
+
+Example extend_cartesian : HasCC C := _.
+Example extended_product
+  : HasCC_hasProduct extend_cartesian = HasCartesian_hasProduct HC
+  := eq_refl.
+Example extended_exponential
+  : HasCC_hasExponential extend_cartesian = E
+  := eq_refl.
+End ExtendCartesian.

@@ -28,10 +28,10 @@ Definition HS := ConstPromonadIsStrength S.MC BoolS_Monoid.
 Definition Ha := prof_strength_hom_id (SP := SP).
 Definition I := PromonadRelativeConjugation.Central.I.
 Lemma HE (Z X : S.C) : @HomEq B.K (Z ⊗ X) (Z ⊗ X)
-  (B.E.1 (Z ⊗ X)) (pstrength[SP; Z] (B.E.1 X)).
+  (B.E.1 (Z ⊗ X)) ((prof_strength (S := SP) Z) (B.E.1 X)).
 Proof. reflexivity. Qed.
 Lemma HD (Z X : S.C) : @HomEq B.K (Z ⊗ X) (Z ⊗ X)
-  (I.1 (Z ⊗ X)) (pstrength[SP; Z] (I.1 X)).
+  (I.1 (Z ⊗ X)) ((prof_strength (S := SP) Z) (I.1 X)).
 Proof. reflexivity. Qed.
 Definition left := StrongPromonadRelativeLeftHom S.MC B.P B.P B.H B.H IdN B.pure B.sequencing
   SP SP Ha HS B.E HE S.HC HS.

@@ -32,7 +32,7 @@ Context (HS : IsPromonadStrength MC HQ SQ).
 Let CQ := PromonadCompCat Q HQ.
 Context (E : PromonadPureF Q HQ ≅N PromonadPureF Q HQ).
 Context (HE : ∀ (Z X : C), @HomEq CQ (Z ⊗ X) (Z ⊗ X)
-  (E.1 (Z ⊗ X)) (pstrength[SQ; Z] (E.1 X))).
+  (E.1 (Z ⊗ X)) ((prof_strength (S := SQ) Z) (E.1 X))).
 Let aE := PromonadConjugateN P Q HP HQ a Hu Hm E.
 Let HuE := promonad_conjugate_pure P Q HP HQ a Hu Hm E.
 Let HmE := promonad_conjugate_seq P Q HP HQ a Hu Hm E.
@@ -48,7 +48,7 @@ Let QQ := MakeStrongProf Q SQ.
 Lemma promonad_boundary_inv_context (Z X : C)
   : @HomEq CQ (Z ⊗ X) (Z ⊗ X)
       ((PromonadBoundaryInv Q HQ E).1 (Z ⊗ X))
-      (pstrength[SQ; Z] ((PromonadBoundaryInv Q HQ E).1 X)).
+      ((prof_strength (S := SQ) Z) ((PromonadBoundaryInv Q HQ E).1 X)).
 Proof. exact (promonad_conjugate_inverse_context MC Q HQ SQ HS E HE Z X). Qed.
 
 (** Undo the same boundary while retaining the original strengths. *)
@@ -78,7 +78,7 @@ Proof. exact (promonad_conjugate_undo P Q HP HQ a Hu Hm E). Qed.
 
 Context (D : PromonadPureF Q HQ ≅N PromonadPureF Q HQ).
 Context (HD : ∀ (Z X : C), @HomEq CQ (Z ⊗ X) (Z ⊗ X)
-  (D.1 (Z ⊗ X)) (pstrength[SQ; Z] (D.1 X))).
+  (D.1 (Z ⊗ X)) ((prof_strength (S := SQ) Z) (D.1 X))).
 
 (** The target sequencing law derives compatibility in the given order. *)
 
@@ -87,10 +87,10 @@ Context (HD : ∀ (Z X : C), @HomEq CQ (Z ⊗ X) (Z ⊗ X)
 Lemma promonad_boundary_comp_context (Z X : C)
   : @HomEq CQ (Z ⊗ X) (Z ⊗ X)
       ((PromonadBoundaryComp Q HQ E D).1 (Z ⊗ X))
-      (pstrength[SQ; Z] ((PromonadBoundaryComp Q HQ E D).1 X)).
+      ((prof_strength (S := SQ) Z) ((PromonadBoundaryComp Q HQ E D).1 X)).
 Proof.
   change (D.1 (Z ⊗ X) ⋙ᵖ[HQ] E.1 (Z ⊗ X) ≈S
-    pstrength[SQ; Z] (D.1 X ⋙ᵖ[HQ] E.1 X)).
+    (prof_strength (S := SQ) Z) (D.1 X ⋙ᵖ[HQ] E.1 X)).
   rewrite (promonad_strength_seq HS Z).
   apply promonad_seq_proper; [exact (HD Z X)|exact (HE Z X)].
 Qed.

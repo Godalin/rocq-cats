@@ -10,7 +10,7 @@ Definition SP := ConstPromonadStrength B.S.MC B.M.
 Definition HS := ConstPromonadIsStrength B.S.MC B.M.
 Definition Ha := prof_strength_hom_id (SP := SP).
 Lemma boundary (Z X : B.S.C)
-  : @HomEq B.K (Z ⊗ X) (Z ⊗ X) (B.E.1 (Z ⊗ X)) (pstrength[SP; Z] (B.E.1 X)).
+  : @HomEq B.K (Z ⊗ X) (Z ⊗ X) (B.E.1 (Z ⊗ X)) ((prof_strength (S := SP) Z) (B.E.1 X)).
 Proof. intros [x y]. split; reflexivity. Qed.
 Definition a := StrongPromonadConjugateMap B.S.MC B.P B.P B.H B.H IdN B.pure B.sequencing
   SP SP Ha HS B.E boundary.

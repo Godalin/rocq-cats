@@ -711,9 +711,7 @@ Context {C K : Cat} `{CC : !HasCC C}.
 
 (** 求值与笛卡尔 Arrow 定律沿用同一组选定终对象和积。 *)
 
-Let HC
-  : HasCartesian C
-  := MakeHasCartesian C (HasCC_hasTerminal CC) (HasCC_hasProduct CC).
+Let HC : HasCartesian C := _.
 Local Existing Instances HC HasCartesian_hasTerminal HasCartesian_hasProduct.
 Context (A : @Arrow C K CartHasMonoidal).
 

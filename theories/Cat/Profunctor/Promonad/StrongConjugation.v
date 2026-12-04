@@ -33,7 +33,7 @@ Let CQ := PromonadCompCat Q HQ.
 Let AQ := ArrowOfPromonadOps MC Q HQ SQ HS.
 Context (E : PromonadPureF Q HQ ≅N PromonadPureF Q HQ).
 Context (HE : ∀ (Z X : C), @HomEq CQ (Z ⊗ X) (Z ⊗ X)
-  (E.1 (Z ⊗ X)) (pstrength[SQ; Z] (E.1 X))).
+  (E.1 (Z ⊗ X)) ((prof_strength (S := SQ) Z) (E.1 X))).
 
 (** Derive inverse compatibility without another field or inverse choice. *)
 
@@ -41,13 +41,13 @@ Context (HE : ∀ (Z X : C), @HomEq CQ (Z ⊗ X) (Z ⊗ X)
 
 Lemma promonad_conjugate_inverse_context (Z X : C)
   : @HomEq CQ (Z ⊗ X) (Z ⊗ X)
-      (E.2 (Z ⊗ X)).1 (pstrength[SQ; Z] (E.2 X).1).
+      (E.2 (Z ⊗ X)).1 ((prof_strength (S := SQ) Z) (E.2 X).1).
 Proof.
   pose (T := @ContextF C CQ MC AQ Z).
   pose (mapped := fct_is_iso T (E.1 X) (E.2 X)).
   pose (boundary := is_iso_equiv (HE Z X) (E.2 (Z ⊗ X))).
-  exact (@inverse_unique CQ (Z ⊗ X) (Z ⊗ X) (pstrength[SQ; Z] (E.1 X))
-    (E.2 (Z ⊗ X)).1 (pstrength[SQ; Z] (E.2 X).1)
+  exact (@inverse_unique CQ (Z ⊗ X) (Z ⊗ X) ((prof_strength (S := SQ) Z) (E.1 X))
+    (E.2 (Z ⊗ X)).1 ((prof_strength (S := SQ) Z) (E.2 X).1)
     (fst boundary.2) (snd mapped.2)).
 Qed.
 
@@ -61,8 +61,8 @@ Lemma promonad_conjugate_strength
 Proof.
   intros Z X Y x.
   change ((E.1 (Z ⊗ X) ⋙ᵖ[HQ]
-    (a (Z ⊗ X,Z ⊗ Y) (pstrength[SP; Z] x) ⋙ᵖ[HQ] (E.2 (Z ⊗ Y)).1)) ≈S
-    pstrength[SQ; Z] (E.1 X ⋙ᵖ[HQ] (a (X,Y) x ⋙ᵖ[HQ] (E.2 Y).1))).
+    (a (Z ⊗ X,Z ⊗ Y) ((prof_strength (S := SP) Z) x) ⋙ᵖ[HQ] (E.2 (Z ⊗ Y)).1)) ≈S
+    (prof_strength (S := SQ) Z) (E.1 X ⋙ᵖ[HQ] (a (X,Y) x ⋙ᵖ[HQ] (E.2 Y).1))).
   rewrite ! (promonad_strength_seq HS Z).
   apply promonad_seq_proper.
   - exact (HE Z X).

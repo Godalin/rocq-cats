@@ -212,7 +212,7 @@ Defined.
 (** 透明作用恰为原左上下文箭头映射。 *)
 
 Lemma hom_prof_strength (Z : C) {X Y : C} (h : H (X,Y))
-  : lower (pstrength[HomProfStrength; Z] h) ≈
+  : lower ((prof_strength (S := HomProfStrength) Z) h) ≈
       fmap (@TensorAtLF C _ Z) (lower h).
 Proof. reflexivity. Defined.
 

@@ -31,7 +31,7 @@ Minks.Mixin IsPromonadStrength@{u p +} {C : Cat} (MC : HasMonoidal C)
   (** 纯箭头的上下文扩展是左张量作用的纯提升。 *)
 
   { promonad_strength_pure {X Y : C} (Z : C) (f : Hom X Y)
-      : pstrength[SP; Z] pureᵖ[H; f] ≈S pureᵖ[H; Z ⊲ f]
+      : (prof_strength (S := SP) Z) pureᵖ[H; f] ≈S pureᵖ[H; Z ⊲ f]
 
   (** Extend context through each computation without exchanging effects. *)
 
@@ -39,8 +39,8 @@ Minks.Mixin IsPromonadStrength@{u p +} {C : Cat} (MC : HasMonoidal C)
 
   ; promonad_strength_seq {X Y W : C}
       (Z : C) (x : P (X,Y)) (y : P (Y,W))
-      : pstrength[SP; Z] (x ⋙ᵖ[H] y) ≈S
-          pstrength[SP; Z] x ⋙ᵖ[H] pstrength[SP; Z] y
+      : (prof_strength (S := SP) Z) (x ⋙ᵖ[H] y) ≈S
+          (prof_strength (S := SP) Z) x ⋙ᵖ[H] (prof_strength (S := SP) Z) y
   }.
 
 Arguments promonad_strength_pure {_ _ _ _ _} _ {_ _} _ _.

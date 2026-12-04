@@ -145,14 +145,14 @@ Defined.
 
 End Kernels.
 
-(** Select this special composition explicitly on the original [P] values.
-    Importing this module selects no global composition model. *)
+(** The default right-unit composite takes its values from [P]. The left
+    unit has higher priority when both Hom presentations apply. *)
 
-(** 在原 [P] 值上显式选择此特殊复合；导入模块不选择全局复合模型。 *)
+(** 右单位复合默认取 [P] 的值。两个 Hom 单位表示均适用时，左单位优先。 *)
 
-Program Definition ProfRightUnitComp@{u p +} {C D : Cat}
+Global Program Instance ProfRightUnitComp@{u p +} {C D : Cat}
     (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
-  : HasProfComp C C D P (HomProf C)
+  : HasProfComp C C D P (HomProf C) | 20
   :=
   {|hasProfCompCoend X Z :=
       {|hasOpEnd :=

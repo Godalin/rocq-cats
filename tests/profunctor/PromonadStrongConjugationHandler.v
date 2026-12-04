@@ -9,7 +9,7 @@ Module S := X.S.
 Definition SR := hasProfStrength X.R.
 Definition Ha := prof_strength_hom_id (SP := S.SP).
 Lemma boundary (Z Y : S.B.S.C)
-  : @HomEq S.K (Z ⊗ Y) (Z ⊗ Y) (X.X.E.1 (Z ⊗ Y)) (pstrength[S.SP; Z] (X.X.E.1 Y)).
+  : @HomEq S.K (Z ⊗ Y) (Z ⊗ Y) (X.X.E.1 (Z ⊗ Y)) ((prof_strength (S := S.SP) Z) (X.X.E.1 Y)).
 Proof. reflexivity. Qed.
 Definition post := StrongPromonadConjugatePostHom S.B.S.MC X.P X.P X.R X.H X.H X.HR IdN S.a
   X.X.pure X.X.sequencing S.pure S.sequencing S.SP S.SP SR Ha S.strength S.reflected S.B.M.HS

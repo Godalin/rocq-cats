@@ -1,6 +1,7 @@
 From Cats Require Export
   Cat.Profunctor.Strength
-  Cat.Profunctor.ComposeStrength.
+  Cat.Profunctor.Compose
+  Cat.Profunctor.Parameter.
 From Cats Require Import
   Cat.Profunctor.Compose
   Instance.Set.Core.
@@ -66,16 +67,16 @@ Proof.
     ≈S prof_comp_strength MC Q' P' Z X Y
       (coend_map (ProfCompInputN β α X Y) (ιPr[Q; P; B] (x,y)))).
   transitivity (coend_map (ProfCompInputN β α (Z ⊗ X) (Z ⊗ Y))
-    (ιPr[Q; P; Z ⊗ B] (pstrength[SP; Z] x,pstrength[SQ; Z] y))).
+    (ιPr[Q; P; Z ⊗ B] ((prof_strength (S := SP) Z) x,(prof_strength (S := SQ) Z) y))).
   - apply func_proper.
     exact (prof_comp_strength_inject MC Q P Z X Y B x y).
   - transitivity (ιPr[Q'; P'; Z ⊗ B]
-      (α (Z ⊗ X,Z ⊗ B) (pstrength[SP; Z] x),
-        β (Z ⊗ B,Z ⊗ Y) (pstrength[SQ; Z] y))).
+      (α (Z ⊗ X,Z ⊗ B) ((prof_strength (S := SP) Z) x),
+        β (Z ⊗ B,Z ⊗ Y) ((prof_strength (S := SQ) Z) y))).
     + exact (prof_comp_input_inject β α (Z ⊗ B)
-        (pstrength[SP; Z] x) (pstrength[SQ; Z] y)).
+        ((prof_strength (S := SP) Z) x) ((prof_strength (S := SQ) Z) y)).
     + transitivity (ιPr[Q'; P'; Z ⊗ B]
-        (pstrength[SP'; Z] (α (X,B) x),pstrength[SQ'; Z] (β (B,Y) y))).
+        ((prof_strength (S := SP') Z) (α (X,B) x),(prof_strength (S := SQ') Z) (β (B,Y) y))).
       * apply func_proper. split.
         -- exact (Hα Z X B x).
         -- exact (Hβ Z B Y y).

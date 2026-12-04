@@ -53,22 +53,22 @@ Lemma prof_left_unit_strength
   : (prof_left_unit_out P (Z ⊗ X) (Z ⊗ Y) ∘r
       @prof_comp_strength C MC (HomProf C) P
         (HomProfStrength MC) SP Z X Y HT HS) ≈f
-      (pstrength[SP; Z] ∘r prof_left_unit_out P X Y).
+      ((prof_strength (S := SP) Z) ∘r prof_left_unit_out P X Y).
 Proof.
   apply (@prof_comp_hom_ext C C C (HomProf C) P X Y HS).
   intros B [x [f]].
   change (prof_left_unit_out P (Z ⊗ X) (Z ⊗ Y)
     (prof_comp_strength MC (HomProf C) P (SQ := HomProfStrength MC) (SP := SP) Z X Y
       (ιPr[HomProf C; P; B] (x,{|lower := f|}))) ≈S
-    pstrength[SP; Z] (prof_left_unit_out P X Y
+    (prof_strength (S := SP) Z) (prof_left_unit_out P X Y
       (ιPr[HomProf C; P; B] (x,{|lower := f|})))).
   transitivity (prof_left_unit_out P (Z ⊗ X) (Z ⊗ Y)
     (ιPr[HomProf C; P; Z ⊗ B]
-      (pstrength[SP; Z] x,pstrength[HomProfStrength MC; Z] {|lower := f|}))).
+      ((prof_strength (S := SP) Z) x,(prof_strength (S := HomProfStrength MC) Z) {|lower := f|}))).
   - apply func_proper. apply prof_comp_strength_inject.
-  - transitivity (rmap[P; Z ⊲ f] (pstrength[SP; Z] x)).
+  - transitivity (rmap[P; Z ⊲ f] ((prof_strength (S := SP) Z) x)).
     + apply prof_left_unit_β.
-    + transitivity (pstrength[SP; Z] (rmap[P; f] x)).
+    + transitivity ((prof_strength (S := SP) Z) (rmap[P; f] x)).
       * symmetry. exact (prof_strength_rmap (S := SP) Z f x).
       * apply func_proper. symmetry. apply prof_left_unit_β.
 Qed.
@@ -85,23 +85,23 @@ Lemma prof_right_unit_strength
   : (prof_right_unit_out P (Z ⊗ X) (Z ⊗ Y) ∘r
       @prof_comp_strength C MC P (HomProf C)
         SP (HomProfStrength MC) Z X Y HT HS) ≈f
-      (pstrength[SP; Z] ∘r prof_right_unit_out P X Y).
+      ((prof_strength (S := SP) Z) ∘r prof_right_unit_out P X Y).
 Proof.
   apply (@prof_comp_hom_ext C C C P (HomProf C) X Y HS).
   intros B [[f] x].
   change (prof_right_unit_out P (Z ⊗ X) (Z ⊗ Y)
     (prof_comp_strength MC P (HomProf C) (SQ := SP) (SP := HomProfStrength MC) Z X Y
       (ιPr[P; HomProf C; B] ({|lower := f|},x))) ≈S
-    pstrength[SP; Z] (prof_right_unit_out P X Y
+    (prof_strength (S := SP) Z) (prof_right_unit_out P X Y
       (ιPr[P; HomProf C; B] ({|lower := f|},x)))).
   transitivity (prof_right_unit_out P (Z ⊗ X) (Z ⊗ Y)
     (ιPr[P; HomProf C; Z ⊗ B]
-      (pstrength[HomProfStrength MC; Z] {|lower := f|},pstrength[SP; Z] x))).
+      ((prof_strength (S := HomProfStrength MC) Z) {|lower := f|},(prof_strength (S := SP) Z) x))).
   - apply func_proper. apply prof_comp_strength_inject.
-  - transitivity (lmap[P; Z ⊲ f] (pstrength[SP; Z] x)).
+  - transitivity (lmap[P; Z ⊲ f] ((prof_strength (S := SP) Z) x)).
     + exact (prof_right_unit_β P (Z ⊗ X) (Z ⊗ Y)
-        (Z ⊗ B) (Z ⊲ f) (pstrength[SP; Z] x)).
-    + transitivity (pstrength[SP; Z] (lmap[P; f] x)).
+        (Z ⊗ B) (Z ⊲ f) ((prof_strength (S := SP) Z) x)).
+    + transitivity ((prof_strength (S := SP) Z) (lmap[P; f] x)).
       * symmetry. exact (prof_strength_lmap (S := SP) Z f x).
       * apply func_proper. symmetry.
         exact (prof_right_unit_β P X Y B f x).

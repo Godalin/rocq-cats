@@ -7,7 +7,7 @@ Module Model.
 Module B := PromonadStrongConjugation.Model.
 Module M := B.B.
 Lemma boundaryD (Z X : M.S.C)
-  : @HomEq M.K (Z ⊗ X) (Z ⊗ X) (M.D.1 (Z ⊗ X)) (pstrength[B.SP; Z] (M.D.1 X)).
+  : @HomEq M.K (Z ⊗ X) (Z ⊗ X) (M.D.1 (Z ⊗ X)) ((prof_strength (S := B.SP) Z) (M.D.1 X)).
 Proof. intros [x y]. split; reflexivity. Qed.
 Definition twice := StrongPromonadConjugateTwiceMap M.S.MC M.P M.P M.H M.H IdN M.pure M.sequencing
   B.SP B.SP B.Ha B.HS M.E B.boundary M.D boundaryD.
