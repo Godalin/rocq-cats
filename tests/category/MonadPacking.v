@@ -18,6 +18,8 @@ Let strong : StrongMonad C := StrongMonadOfMonad M S K.
 
 Example inferred_unit : η[T]%monad_fct = @monad_unit _ T otherMonad
   := eq_refl.
+Example inferred_mul : μ[T]%monad_fct = @monad_mul _ T otherMonad
+  := eq_refl.
 Example selected_parent : StrongMonadToMonad strong = M
   := eq_refl.
 Example selected_unit : η[strong] = @monad_unit _ T H

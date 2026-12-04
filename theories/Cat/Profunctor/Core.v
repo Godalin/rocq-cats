@@ -46,6 +46,7 @@ Definition prof_dimap {C D : Cat} (P : Fct ((C^op) ×C D) SetCat)
   := fmap P (X := (X,Y)) (Y := (X',Y')) (f,g).
 
 Notation "'dimap[' P ';' f ';' g ']'" := (prof_dimap P f g)
+  (at level 0, format "dimap[ P ;  f ;  g ]")
   : prof_scope.
 Local Open Scope prof_scope.
 
@@ -59,6 +60,7 @@ Definition prof_lmap {C D : Cat} (P : Fct ((C^op) ×C D) SetCat)
   := dimap[P; f; @Cat.Core.id D Y].
 
 Notation "'lmap[' P ';' f ']'" := (prof_lmap P f)
+  (at level 0, format "lmap[ P ;  f ]")
   : prof_scope.
 
 (** Output-only action keeps the input object fixed. *)
@@ -71,6 +73,7 @@ Definition prof_rmap {C D : Cat} (P : Fct ((C^op) ×C D) SetCat)
   := dimap[P; @Cat.Core.id C X; g].
 
 Notation "'rmap[' P ';' g ']'" := (prof_rmap P g)
+  (at level 0, format "rmap[ P ;  g ]")
   : prof_scope.
 
 (** ** Acting on Input and Output Arrows

@@ -28,6 +28,14 @@ Context {C : Cat} `{MC : !HasMonoidal C}
   (P : Fct ((C^op) ×C C) SetCat)
   (first second : HasProfStrength P).
 
+Example inferred_context (Z : C)
+  : ProfContext P Z = ProfContext (MC := MC) P Z
+  := eq_refl.
+
+Example selected_category_objects (other : HasMonoidal C)
+  : Ob (StrongProfCat C (MC := other)) = StrongProf C (MC := other)
+  := eq_refl.
+
 Definition first_prof
   : StrongProf C
   := MakeStrongProf P first.
@@ -53,6 +61,14 @@ Example selected_action (Z : C)
 Example inherited_component
   : inherited_strength first_prof = first
   := eq_refl.
+
+Example inverse_with_two_strengths (η : P ⇒ P)
+    (Hη : is_prof_strength_hom (SP := first) (SQ := second) η)
+    (I : η ⦂ P ≅N P)
+  : is_prof_strength_hom (SP := second) (SQ := first) (η ^-1N I).
+Proof.
+  exact (prof_strength_hom_inverse (SP := first) (SQ := second) η Hη I).
+Qed.
 
 Fail Definition unchosen_bundle
   : @StrongProf _ MC
