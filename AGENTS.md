@@ -322,9 +322,10 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   Coordinate the replacement with the integrator; preserve the old source ref
   and experiments. Compare only unaccepted patches with their source/result
   mapping, and report adaptation changes separately from equivalent patches.
-- Periodically let each owner clean up obsolete local and remote task branches
-  after the integrator confirms all changes are accepted, source/result SHAs
-  are recorded, and no pending handoff, dependent work or retention need remains.
+- As part of closing a completed worker task, its owner must promptly delete
+  the local and remote task branches once the integrator confirms all changes
+  are accepted, source/result SHAs are recorded, and no pending handoff,
+  dependent work or retention need remains. Do not wait for a periodic cleanup.
   For rebased submissions, check the source/result mapping and equivalent
   patches, not only `git branch --merged`. Keep a durable ref when original
   commits must remain available; recorded SHAs alone do not preserve them.

@@ -89,10 +89,11 @@ After integration, start the next bounded task on a new short branch from the
 reported integrated baseline. Keep any remaining unintegrated work and adapt
 only that remainder; do not replay patches already accepted under new SHAs.
 
-Periodically, each owner may remove obsolete local and remote task branches
-once the integrator has confirmed all their changes are accepted, source/result
-SHAs are recorded, and no pending request, dependent task or unintegrated work
-remains. Retain branches still needed for audit or recovery, or whose status is
+As part of closing a completed task, the worker who owns it must promptly
+delete its local and remote branches once the integrator confirms that all
+changes are accepted, the source/result SHAs are recorded, and no pending
+handoff, dependent work or retention need remains. Do not wait for a periodic
+cleanup. Retain branches still needed for audit or recovery, or whose status is
 uncertain. For rebased integration, verify the source/result mapping and patch
 equivalence; `git branch --merged` alone is insufficient. If the exact original
 commits must remain available, retain a durable Git ref: recording their SHAs
