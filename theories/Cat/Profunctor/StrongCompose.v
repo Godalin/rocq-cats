@@ -38,8 +38,8 @@ Section FixedSquare.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
 Context {Q Q' P P' : Fct ((C^op) ×C C) (SetCat@{u p _ _})}.
-Context (SQ : HasProfStrength (MC := MC) Q) (SQ' : HasProfStrength (MC := MC) Q').
-Context (SP : HasProfStrength (MC := MC) P) (SP' : HasProfStrength (MC := MC) P').
+Context `{SQ : !HasProfStrength (MC := MC) Q} `{SQ' : !HasProfStrength (MC := MC) Q'}.
+Context `{SP : !HasProfStrength (MC := MC) P} `{SP' : !HasProfStrength (MC := MC) P'}.
 Context (β : Q ⇒ Q') (α : P ⇒ P').
 Context (Hβ : is_prof_strength_hom (SP := SQ) (SQ := SQ') β).
 Context (Hα : is_prof_strength_hom (SP := SP) (SQ := SP') α).
@@ -62,13 +62,13 @@ Lemma prof_comp_strength_input
 Proof.
   apply (@prof_comp_hom_ext C C C Q P X Y HS). intros B [x y].
   change (coend_map (ProfCompInputN β α (Z ⊗ X) (Z ⊗ Y))
-    (prof_comp_strength MC Q P SQ SP Z X Y (ιPr[Q; P; B] (x,y))) ≈S
-    prof_comp_strength MC Q' P' SQ' SP' Z X Y
+    (prof_comp_strength MC Q P Z X Y (ιPr[Q; P; B] (x,y))) ≈S
+    prof_comp_strength MC Q' P' Z X Y
       (coend_map (ProfCompInputN β α X Y) (ιPr[Q; P; B] (x,y)))).
   transitivity (coend_map (ProfCompInputN β α (Z ⊗ X) (Z ⊗ Y))
     (ιPr[Q; P; Z ⊗ B] (pstrength[SP; Z] x,pstrength[SQ; Z] y))).
   - apply func_proper.
-    exact (prof_comp_strength_inject MC Q P SQ SP Z X Y B x y).
+    exact (prof_comp_strength_inject MC Q P Z X Y B x y).
   - transitivity (ιPr[Q'; P'; Z ⊗ B]
       (α (Z ⊗ X,Z ⊗ B) (pstrength[SP; Z] x),
         β (Z ⊗ B,Z ⊗ Y) (pstrength[SQ; Z] y))).
@@ -79,10 +79,10 @@ Proof.
       * apply func_proper. split.
         -- exact (Hα Z X B x).
         -- exact (Hβ Z B Y y).
-      * symmetry. transitivity (prof_comp_strength MC Q' P' SQ' SP' Z X Y
+      * symmetry. transitivity (prof_comp_strength MC Q' P' Z X Y
           (ιPr[Q'; P'; B] (α (X,B) x,β (B,Y) y))).
         -- apply func_proper. exact (prof_comp_input_inject β α B x y).
-        -- exact (prof_comp_strength_inject MC Q' P' SQ' SP'
+        -- exact (prof_comp_strength_inject MC Q' P'
             Z X Y B (α (X,B) x) (β (B,Y) y)).
 Defined.
 
@@ -103,8 +103,8 @@ Section Preservation.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
 Context {Q Q' P P' : Fct ((C^op) ×C C) (SetCat@{u p _ _})}.
-Context (SQ : HasProfStrength (MC := MC) Q) (SQ' : HasProfStrength (MC := MC) Q').
-Context (SP : HasProfStrength (MC := MC) P) (SP' : HasProfStrength (MC := MC) P').
+Context `{SQ : !HasProfStrength (MC := MC) Q} `{SQ' : !HasProfStrength (MC := MC) Q'}.
+Context `{SP : !HasProfStrength (MC := MC) P} `{SP' : !HasProfStrength (MC := MC) P'}.
 Context `{HC : !HasProfComp C C C Q P}.
 Context `{HC' : !HasProfComp C C C Q' P'}.
 
@@ -121,7 +121,7 @@ Lemma prof_comp_map_strength_hom (β : Q ⇒ Q') (α : P ⇒ P')
       (@ProfCompMapN C C C Q Q' P P' HC HC' β α).
 Proof.
   intros Z X Y.
-  exact (prof_comp_strength_input MC SQ SQ' SP SP' β α Hβ Hα Z X Y).
+  exact (prof_comp_strength_input MC β α Hβ Hα Z X Y).
 Defined.
 
 End Preservation.
@@ -163,8 +163,8 @@ Definition StrongProfCompMap {Q Q' P P' : @StrongProf _ MC}
   : StrongProfHomS (MC := MC) (StrongProfComp Q P) (StrongProfComp Q' P')
   := (@ProfCompMapN C C C Q Q' P P' HC HC' β.1 α.1;
       prof_comp_map_strength_hom MC
-        (hasProfStrength Q) (hasProfStrength Q')
-        (hasProfStrength P) (hasProfStrength P') β.1 α.1 β.2 α.2).
+        (SQ := hasProfStrength Q) (SQ' := hasProfStrength Q')
+        (SP := hasProfStrength P) (SP' := hasProfStrength P') β.1 α.1 β.2 α.2).
 
 (** Equality of input transformations suffices for equality of lifted
     maps; preservation witnesses are retained but never compared. *)

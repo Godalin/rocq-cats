@@ -50,7 +50,7 @@ Context `{HT : !HasCoend SetCat
 Lemma prof_triple_left_strength_inject (Y B : C)
     (x : P (X,Y)) (y : Q (Y,B)) (z : R (B,W))
   : @prof_comp_strength C MC R (Q ∘Pr P) SR
-      (ProfCompStrength MC Q P SQ SP) K X W HT HS
+      (ProfCompStrength MC Q P (SQ := SQ) (SP := SP)) K X W HT HS
       (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] B
         (ιPr[Q; P; Y] (x,y),z)) ≈S
       ιcoend[ProfCompKernel R (Q ∘Pr P) (K ⊗ X) (K ⊗ W)] (K ⊗ B)
@@ -59,12 +59,13 @@ Lemma prof_triple_left_strength_inject (Y B : C)
 Proof.
   transitivity
     (ιcoend[ProfCompKernel R (Q ∘Pr P) (K ⊗ X) (K ⊗ W)] (K ⊗ B)
-      (pstrength[ProfCompStrength MC Q P SQ SP; K]
+      (pstrength[ProfCompStrength MC Q P (SQ := SQ) (SP := SP); K]
         (ιPr[Q; P; Y] (x,y)),pstrength[SR; K] z)).
-  - exact (prof_comp_strength_inject MC R (Q ∘Pr P) SR
-      (ProfCompStrength MC Q P SQ SP) K X W B (ιPr[Q; P; Y] (x,y)) z).
+  - exact (prof_comp_strength_inject MC R (Q ∘Pr P)
+      (SQ := SR) (SP := ProfCompStrength MC Q P (SQ := SQ) (SP := SP))
+      K X W B (ιPr[Q; P; Y] (x,y)) z).
   - apply func_proper. split; [| reflexivity].
-    exact (prof_comp_strength_inject MC Q P SQ SP K X B Y x y).
+    exact (prof_comp_strength_inject MC Q P (SQ := SQ) (SP := SP) K X B Y x y).
 Qed.
 
 End LeftGenerators.
@@ -99,7 +100,7 @@ Context `{HT : !HasCoend SetCat
 Lemma prof_triple_right_strength_inject (Y B : C)
     (x : P (X,Y)) (y : Q (Y,B)) (z : R (B,W))
   : @prof_comp_strength C MC (R ∘Pr Q) P
-      (ProfCompStrength MC R Q SR SQ) SP K X W HT HS
+      (ProfCompStrength MC R Q (SQ := SR) (SP := SQ)) SP K X W HT HS
       (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
         (x,ιPr[R; Q; B] (y,z))) ≈S
       ιcoend[ProfCompKernel (R ∘Pr Q) P (K ⊗ X) (K ⊗ W)] (K ⊗ Y)
@@ -108,12 +109,14 @@ Lemma prof_triple_right_strength_inject (Y B : C)
 Proof.
   transitivity
     (ιcoend[ProfCompKernel (R ∘Pr Q) P (K ⊗ X) (K ⊗ W)] (K ⊗ Y)
-      (pstrength[SP; K] x,pstrength[ProfCompStrength MC R Q SR SQ; K]
-        (ιPr[R; Q; B] (y,z)))).
+      (pstrength[SP; K] x,
+        pstrength[ProfCompStrength MC R Q (SQ := SR) (SP := SQ); K]
+          (ιPr[R; Q; B] (y,z)))).
   - exact (prof_comp_strength_inject MC (R ∘Pr Q) P
-      (ProfCompStrength MC R Q SR SQ) SP K X W Y x (ιPr[R; Q; B] (y,z))).
+      (SQ := ProfCompStrength MC R Q (SQ := SR) (SP := SQ)) (SP := SP)
+      K X W Y x (ιPr[R; Q; B] (y,z))).
   - apply func_proper. split; [reflexivity |].
-    exact (prof_comp_strength_inject MC R Q SR SQ K Y W B y z).
+    exact (prof_comp_strength_inject MC R Q (SQ := SR) (SP := SQ) K Y W B y z).
 Qed.
 
 End RightGenerators.
@@ -150,9 +153,9 @@ Let aS := @prof_associator C C C C R Q P HPQ HQR X W HLS HRS.
 Let aT := @prof_associator C C C C R Q P HPQ HQR
   (K ⊗ X) (K ⊗ W) HLT HRT.
 Let sL := @prof_comp_strength C MC R (Q ∘Pr P) SR
-  (ProfCompStrength MC Q P SQ SP) K X W HLT HLS.
+  (ProfCompStrength MC Q P (SQ := SQ) (SP := SP)) K X W HLT HLS.
 Let sR := @prof_comp_strength C MC (R ∘Pr Q) P
-  (ProfCompStrength MC R Q SR SQ) SP K X W HRT HRS.
+  (ProfCompStrength MC R Q (SQ := SR) (SP := SQ)) SP K X W HRT HRS.
 
 (** Context extension and reassociation give the same strengthened triple. *)
 
@@ -219,8 +222,10 @@ Context `{HR : !HasProfComp C C C (R ∘Pr Q) P}.
 
 Lemma prof_associator_strength_hom
   : is_prof_strength_hom
-      (SP := ProfCompStrength MC R (Q ∘Pr P) SR (ProfCompStrength MC Q P SQ SP))
-      (SQ := ProfCompStrength MC (R ∘Pr Q) P (ProfCompStrength MC R Q SR SQ) SP)
+      (SP := ProfCompStrength MC R (Q ∘Pr P)
+        (SQ := SR) (SP := ProfCompStrength MC Q P (SQ := SQ) (SP := SP)))
+      (SQ := ProfCompStrength MC (R ∘Pr Q) P
+        (SQ := ProfCompStrength MC R Q (SQ := SR) (SP := SQ)) (SP := SP))
       (ProfAssociatorN R Q P).
 Proof.
   intros K X W. exact (prof_associator_strength MC R Q P SR SQ SP K X W).
@@ -232,8 +237,10 @@ Qed.
 
 Lemma prof_associator_inv_strength_hom
   : is_prof_strength_hom
-      (SP := ProfCompStrength MC (R ∘Pr Q) P (ProfCompStrength MC R Q SR SQ) SP)
-      (SQ := ProfCompStrength MC R (Q ∘Pr P) SR (ProfCompStrength MC Q P SQ SP))
+      (SP := ProfCompStrength MC (R ∘Pr Q) P
+        (SQ := ProfCompStrength MC R Q (SQ := SR) (SP := SQ)) (SP := SP))
+      (SQ := ProfCompStrength MC R (Q ∘Pr P)
+        (SQ := SR) (SP := ProfCompStrength MC Q P (SQ := SQ) (SP := SP)))
       (ProfAssociatorInvN R Q P).
 Proof.
   exact (prof_strength_hom_inverse (ProfAssociatorN R Q P)

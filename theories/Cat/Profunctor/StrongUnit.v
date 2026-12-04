@@ -58,7 +58,7 @@ Proof.
   apply (@prof_comp_hom_ext C C C (HomProf C) P X Y HS).
   intros B [x [f]].
   change (prof_left_unit_out P (Z ⊗ X) (Z ⊗ Y)
-    (prof_comp_strength MC (HomProf C) P (HomProfStrength MC) SP Z X Y
+    (prof_comp_strength MC (HomProf C) P (SQ := HomProfStrength MC) (SP := SP) Z X Y
       (ιPr[HomProf C; P; B] (x,{|lower := f|}))) ≈S
     pstrength[SP; Z] (prof_left_unit_out P X Y
       (ιPr[HomProf C; P; B] (x,{|lower := f|})))).
@@ -90,7 +90,7 @@ Proof.
   apply (@prof_comp_hom_ext C C C P (HomProf C) X Y HS).
   intros B [[f] x].
   change (prof_right_unit_out P (Z ⊗ X) (Z ⊗ Y)
-    (prof_comp_strength MC P (HomProf C) SP (HomProfStrength MC) Z X Y
+    (prof_comp_strength MC P (HomProf C) (SQ := SP) (SP := HomProfStrength MC) Z X Y
       (ιPr[P; HomProf C; B] ({|lower := f|},x))) ≈S
     pstrength[SP; Z] (prof_right_unit_out P X Y
       (ιPr[P; HomProf C; B] ({|lower := f|},x)))).
@@ -134,7 +134,7 @@ Context (SP : HasProfStrength (MC := MC) P).
 Lemma prof_left_unitor_strength_hom
     `{HC : !HasProfComp C C C (HomProf C) P}
   : is_prof_strength_hom
-      (SP := ProfCompStrength MC (HomProf C) P (HomProfStrength MC) SP)
+      (SP := ProfCompStrength MC (HomProf C) P (SQ := HomProfStrength MC) (SP := SP))
       (SQ := SP)
       (ProfLeftUnitorN P).
 Proof. intros Z X Y. exact (prof_left_unit_strength MC P SP Z X Y). Qed.
@@ -147,7 +147,7 @@ Lemma prof_left_unitor_inv_strength_hom
     `{HC : !HasProfComp C C C (HomProf C) P}
   : is_prof_strength_hom
       (SP := SP)
-      (SQ := ProfCompStrength MC (HomProf C) P (HomProfStrength MC) SP)
+      (SQ := ProfCompStrength MC (HomProf C) P (SQ := HomProfStrength MC) (SP := SP))
       (ProfLeftUnitorInvN P).
 Proof.
   exact (prof_strength_hom_inverse (ProfLeftUnitorN P)
@@ -161,7 +161,7 @@ Qed.
 Lemma prof_right_unitor_strength_hom
     `{HC : !HasProfComp C C C P (HomProf C)}
   : is_prof_strength_hom
-      (SP := ProfCompStrength MC P (HomProf C) SP (HomProfStrength MC))
+      (SP := ProfCompStrength MC P (HomProf C) (SQ := SP) (SP := HomProfStrength MC))
       (SQ := SP)
       (ProfRightUnitorN P).
 Proof. intros Z X Y. exact (prof_right_unit_strength MC P SP Z X Y). Qed.
@@ -174,7 +174,7 @@ Lemma prof_right_unitor_inv_strength_hom
     `{HC : !HasProfComp C C C P (HomProf C)}
   : is_prof_strength_hom
       (SP := SP)
-      (SQ := ProfCompStrength MC P (HomProf C) SP (HomProfStrength MC))
+      (SQ := ProfCompStrength MC P (HomProf C) (SQ := SP) (SP := HomProfStrength MC))
       (ProfRightUnitorInvN P).
 Proof.
   exact (prof_strength_hom_inverse (ProfRightUnitorN P)

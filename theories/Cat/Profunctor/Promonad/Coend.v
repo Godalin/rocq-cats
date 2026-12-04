@@ -212,7 +212,7 @@ Context `{HC : !HasProfComp C C C P P}.
 (** 乘法恰好保持给定的复合强度。 *)
 
 Lemma promonad_coend_mul_strength
-  : is_prof_strength_hom (SP := ProfCompStrength MC P P SP SP) (SQ := SP)
+  : is_prof_strength_hom (SP := ProfCompStrength MC P P (SQ := SP) (SP := SP)) (SQ := SP)
       (PromonadCompN P H).
 Proof.
   intros Z X Y.
@@ -220,7 +220,7 @@ Proof.
     (@hasProfCompCoend C C C P P HC X Y) (P (Z ⊗ X,Z ⊗ Y))).
   intros B [x y].
   change (promonad_coend_mul P H
-    (prof_comp_strength MC P P SP SP Z X Y (ιPr[P; P; B] (x,y))) ≈S
+    (prof_comp_strength MC P P (SQ := SP) (SP := SP) Z X Y (ιPr[P; P; B] (x,y))) ≈S
     pstrength[SP; Z] (promonad_coend_mul P H (ιPr[P; P; B] (x,y)))).
   rewrite prof_comp_strength_inject, !promonad_coend_mul_β.
   symmetry. exact (promonad_strength_seq HS Z x y).
