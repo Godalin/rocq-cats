@@ -25,6 +25,10 @@ clients. Construct values and prove laws with ordinary Rocq commands.
   Use a relative export such as `exports HasMonoidal [carrier]` when clients
   need the combined structure on a fixed base. It provides a class for
   clients and represents the component combination for later declarations. [MonoidalCat](../../theories/Cat/Monoidal/Monoidal.v) · [Minks command rules](../../minks/README.md)
+- `CartCat` similarly exports `HasCartesian`. Consumers with separately
+  chosen terminal and product structures can combine them explicitly with
+  `MakeHasCartesian C HT HP`; the export reads both choices back from the
+  same bundle. [CartCat](../../theories/Cat/Cartesian/Core.v)
 - Use the generated constructor, direct-parent packers and ancestor views.
   Use `Minks.Inspect` to check component keys, sharing and available views.
   Derive multiple views from shared components. Add a manual conversion only for a

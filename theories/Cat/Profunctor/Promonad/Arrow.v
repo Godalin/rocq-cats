@@ -48,7 +48,7 @@ Context (HS : IsPromonadStrength MC H SP).
 (** 每个数据投影都是原纯提升或上下文作用，其余字段为指定相等中的导出定律。 *)
 
 Program Definition ArrowOfPromonadOps
-  : Arrow C (PromonadCompCat P H) MC
+  : @Arrow C (PromonadCompCat P H) MC
   := MakeArrow (PromonadPureF P H)
       {|arrow_context X Y Z f := pstrength[SP; Z] f
       |}.

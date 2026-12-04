@@ -241,7 +241,7 @@ Qed.
     函子定律。 *)
 
 Program Definition StaticArrow
-  : Arrow C StaticCat (@CartHasMonoidal C HT HP)
+  : @Arrow C StaticCat (@CartHasMonoidal C HT HP)
   := MakeArrow StaticPureF
       {|arrow_context X Y Z f := static_context Z f
       ; arrow_context_proper X Y Z := static_context_proper Z
@@ -694,7 +694,7 @@ Local Open Scope computation_scope.
 Section StaticEvaluation.
 Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
     `{HE : !HasExponential HP}
-    (A : Arrow C K (@CartHasMonoidal C HT HP)).
+    (A : @Arrow C K (@CartHasMonoidal C HT HP)).
 
 (** Interpret a global internal function by carrying its argument and
     applying ordinary evaluation. *)
@@ -822,7 +822,7 @@ Local Open Scope applicative_scope.
 Section General.
 Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
     `{HE : !HasExponential HP}
-    (A : Arrow C K (@CartHasMonoidal C HT HP)).
+    (A : @Arrow C K (@CartHasMonoidal C HT HP)).
 
 (** The actual evaluation operation is a map of the native computation Hom
     setoids. *)
@@ -902,7 +902,7 @@ End General.
 Section UniversalCriterion.
 Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
     `{HE : !HasExponential HP}
-    (A : Arrow C K (@CartHasMonoidal C HT HP)).
+    (A : @Arrow C K (@CartHasMonoidal C HT HP)).
 
 (** Supplied Type-valued unique representations construct the actual
     inverse, without an additional choice axiom. *)

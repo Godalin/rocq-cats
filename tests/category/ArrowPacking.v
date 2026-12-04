@@ -16,15 +16,19 @@ Context {C K : Cat} `{MC : !HasMonoidal C} (F : Fct C K)
     (chosen : HasArrow F) `{other : !HasArrow F}.
 Context {X Y : C} (Z : C) (f : Hom (F X) (F Y)).
 
-Let A := MakeArrow F chosen.
+Let A : Arrow C K := MakeArrow F chosen.
 
 Example selected_functor : ArrowToFct A = F := eq_refl.
 
 Example selected_action
   : context[A; Z; f] = @arrow_context C K MC F chosen X Y Z f := eq_refl.
 
+Example inferred_action_on_functor
+  : arrow_context F Z f = @arrow_context C K MC F other X Y Z f
+  := eq_refl.
+
 Fail Definition confused_actions
-  : context[A; Z; f] = arrow_context other Z f := eq_refl.
+  : context[A; Z; f] = @arrow_context C K MC F other X Y Z f := eq_refl.
 
 Example context_rewrite (g : Hom (F X) (F Y)) (H : f ≈ g)
   : context[A; Z; f] ≈ context[A; Z; g].
@@ -38,7 +42,7 @@ End SelectedAction.
 Section SelectedApplication.
 Universes o u p.
 Constraint p < u, u < o.
-Context {K : Cat@{o u p _ _}} (A : Arrow (SetCat@{u p _ _}) K
+Context {K : Cat@{o u p _ _}} (A : @Arrow (SetCat@{u p _ _}) K
       (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct))
   (chosen other : @HasArrowApply K A (hasArrow A)).
 

@@ -261,7 +261,7 @@ Definition StateA@{r e u p +} (R : SetC@{r e})
 (** 从同一个选定强 Monad 导出状态 Arrow，上下文作用继承自一般幺半构造。 *)
 
 Definition StateArrow@{r e u p +} (R : SetC@{r e})
-  : Arrow (SetCat@{u p _ _}) (KleisliCat (StateM R))
+  : @Arrow (SetCat@{u p _ _}) (KleisliCat (StateM R))
       SetCartMonoidal
   := KleisliArrow (StateStrongM R).
 

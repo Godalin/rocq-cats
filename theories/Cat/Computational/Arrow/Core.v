@@ -89,19 +89,22 @@ Minks.Mixin HasArrow {C K : Cat}
       ≈ arrow_context Z (arrow_context W f) ∘ fmap F α[Z; W; X]
   }.
 
-Arguments arrow_context {_ _ _ _} _ {_ _} _ _.
-Arguments arrow_context_proper {_ _ _ _} _ {_ _} _.
-Arguments arrow_context_arr {_ _ _ _} _ {_ _} _ _.
-Arguments arrow_context_comp {_ _ _ _} _ {_ _ _} _ _ _.
-Arguments arrow_context_natural {_ _ _ _} _ {_ _ _ _} _ _.
-Arguments arrow_context_unit {_ _ _ _} _ {_ _} _.
-Arguments arrow_context_assoc {_ _ _ _} _ {_ _ _ _} _.
+Arguments arrow_context {_ _ _} _ {_ _ _} _ _.
+Arguments arrow_context_proper {_ _ _} _ {_ _ _} _.
+Arguments arrow_context_arr {_ _ _} _ {_ _ _} _ _.
+Arguments arrow_context_comp {_ _ _} _ {_ _ _ _} _ _ _.
+Arguments arrow_context_natural {_ _ _} _ {_ _ _ _ _} _ _.
+Arguments arrow_context_unit {_ _ _} _ {_ _ _} _.
+Arguments arrow_context_assoc {_ _ _} _ {_ _ _ _ _} _.
 
-(** Bundle the pure functor with its context action. *)
+(** Bundle the pure functor with its context action. [Arrow C K] uses the
+    implicit monoidal choice on [C]. The bundled context notation uses
+    the stored action, even when other actions on the same functor exist. *)
 
-(** 将纯函子及其上下文作用打包为计算 Arrow。 *)
+(** 将纯函子及其上下文作用打包为计算 Arrow。[Arrow C K] 使用 [C] 上的
+    隐式幺半选择。即便同一函子上还有其他作用，打包结构的上下文记号也使用所存作用。 *)
 
-Minks.Struct Arrow (C K : Cat) (MC : HasMonoidal C)
+Minks.Struct Arrow (C K : Cat) `{MC : !HasMonoidal C}
   extends Fct C K
   with  hasArrow as hasArrow
         : HasArrow [C, K, MC, carrier].
@@ -131,7 +134,7 @@ Local Open Scope computation_scope.
     固定具名幺半范畴上的计算 Arrow，按值对象重索引计算，并导出纯态射及固定上下文函子。 *)
 
 Section Derived.
-Context {C K : Cat} `{MC : !HasMonoidal C} (A : Arrow C K MC).
+Context {C K : Cat} `{MC : !HasMonoidal C} (A : @Arrow C K MC).
 
 (** Reindex the existing computation category by the pure object map. *)
 
@@ -167,7 +170,7 @@ Program Definition ContextF (Z : @Ob C)
   {|fobj X := Z ⊗ X
   ; fmap X Y f := context[A; Z; f]
   ; isFct :=
-      {|fmap_proper X Y := arrow_context_proper (hasArrow A) Z
+      {|fmap_proper X Y := arrow_context_proper A (HasArrow := hasArrow A) Z
       ; fmap_id := _
       ; fmap_comp := _
       |}
@@ -177,6 +180,8 @@ Next Obligation.
   rewrite <- (arrow_arr_id X), arrow_context_arr,
     tensor_map_id, fmap_id. reflexivity.
 Qed.
-Next Obligation. exact (arrow_context_comp (hasArrow A) Z f g). Qed.
+Next Obligation.
+  exact (arrow_context_comp A (HasArrow := hasArrow A) Z f g).
+Qed.
 
 End Derived.

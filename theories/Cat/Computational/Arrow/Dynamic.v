@@ -43,7 +43,7 @@ Local Open Scope computation_scope.
 Section Naming.
 Universes o u p.
 Context {K : Cat@{o u p _ _}}
-    (A : Arrow (SetCat@{u p _ _}) K
+    (A : @Arrow (SetCat@{u p _ _}) K
       (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct)).
 
 (** Substitute each ordinary input purely into the computation. *)
@@ -145,7 +145,7 @@ Proof.
       fct_is_iso A _ (CartUnitorLIso.2 X))
     (arr[A; (π2 : UnitS ×S Y →r Y)];
       fct_is_iso A _ (CartUnitorLIso.2 Y))
-    (second[A; f; UnitS]) f (arrow_context_unit (hasArrow A) f)) as Hu.
+    (second[A; f; UnitS]) f (arrow_context_unit A (HasArrow := hasArrow A) f)) as Hu.
   change (arr[A; (⟨!,id⟩ : Y →r UnitS ×S Y)] ∘ f ≈
     second[A; f; UnitS] ∘ arr[A; (⟨!,id⟩ : X →r UnitS ×S X)]) in Hu.
   transitivity (arr[A; const_resp UnitS z × (id_resp (X := Y))] ∘
@@ -433,7 +433,7 @@ Definition ArrowStrongM
 (** 使用已有强 Monad 构造重建 Arrow。 *)
 
 Definition ArrowKleisli
-  : Arrow (SetCat@{u p _ _}) (KleisliCat (ArrowMonad AA))
+  : @Arrow (SetCat@{u p _ _}) (KleisliCat (ArrowMonad AA))
       SetCartMonoidal
   := KleisliArrow ArrowStrongM.
 

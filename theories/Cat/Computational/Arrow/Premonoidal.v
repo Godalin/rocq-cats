@@ -20,8 +20,8 @@ Local Open Scope monoidal_scope.
     终对象与积选择，不要求指数对象或效应交换律。 *)
 
 Section Cartesian.
-Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : Arrow C K (@CartHasMonoidal C HT HP)).
+Context {C K : Cat} `{HC : !HasCartesian C}
+    (A : @Arrow C K CartHasMonoidal).
 
 Let V
   : HasMonoidal C
@@ -47,7 +47,7 @@ Program Definition ArrowHasAssociator
   :=
   {|TensorAssocRIso X Y :=
       ({|nt Z := fmap J (@tensor_assoc C _ _ X Y Z).1
-        ; nat_naturality Z Z' h := arrow_context_assoc (hasArrow A) h
+        ; nat_naturality Z Z' h := arrow_context_assoc A (HasArrow := hasArrow A) h
         |}; λ Z,
           let i := @tensor_assoc C _ _ X Y Z in
           fct_is_iso J i.1 i.2)
@@ -60,11 +60,11 @@ Program Definition ArrowHasAssociator
       |}
   |}.
 Next Obligation.
-  change (arr[A; (@product_assoc C HP W X (Y × Z)).1] ∘
-    arr[A; (@product_assoc C HP (W × X) Y Z).1] ≈
-    second[A; arr[A; (@product_assoc C HP X Y Z).1]; W] ∘
-      (arr[A; (@product_assoc C HP W (X × Y) Z).1] ∘
-        first[A; arr[A; (@product_assoc C HP W X Y).1]; Z])).
+  change (arr[A; (@product_assoc C _ W X (Y × Z)).1] ∘
+    arr[A; (@product_assoc C _ (W × X) Y Z).1] ≈
+    second[A; arr[A; (@product_assoc C _ X Y Z).1]; W] ∘
+      (arr[A; (@product_assoc C _ W (X × Y) Z).1] ∘
+        first[A; arr[A; (@product_assoc C _ W X Y).1]; Z])).
   rewrite arrow_second_arr, arrow_first_arr, <- !fmap_comp.
   apply fmap_proper.
   exact (@tensor_assoc_pentagon C _ _ W X Y Z).
@@ -108,7 +108,7 @@ Program Definition ArrowIsPremonoidal
   {|tensor_triangle := _|}.
 Next Obligation.
   change (second[A; arr[A; (π2 : Hom (1 × Y) Y)]; X] ∘
-    arr[A; (@product_assoc C HP X 1 Y).1] ≈
+    arr[A; (@product_assoc C _ X 1 Y).1] ≈
     first[A; arr[A; (π1 : Hom (X × 1) X)]; Y]).
   rewrite arrow_second_arr, arrow_first_arr, <- fmap_comp.
   apply fmap_proper.

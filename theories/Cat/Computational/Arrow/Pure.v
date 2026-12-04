@@ -23,7 +23,7 @@ Context {C : Cat} `{MC : !HasMonoidal C}.
 (** 恒等函子及左张量给出显式纯模型，不要求二元积或对称性。 *)
 
 Program Definition PureArrow
-  : Arrow C C MC
+  : @Arrow C C MC
   := MakeArrow IdF
       {|arrow_context X Y Z f := (id ⊗ f)%hom
       |}.

@@ -33,7 +33,7 @@ Let C
   := SetCat@{u u _ _}.
 Local Existing Instance SetCat_HasExponential.
 Context (K : Cat)
-    (A : Arrow C K
+    (A : @Arrow C K
       (@CartHasMonoidal C SetCat_HasTerminal SetCat_HasProduct)).
 
 (** Evaluate the outer singleton argument, then reuse generic global-

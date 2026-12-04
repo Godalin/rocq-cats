@@ -25,7 +25,7 @@ Local Open Scope monoidal_scope.
 
 Section Global.
 Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : Arrow C K (@CartHasMonoidal C HT HP)).
+    (A : @Arrow C K (@CartHasMonoidal C HT HP)).
 
 (** Apply the existing covariant Hom functor at the pure terminal object,
     then precompose with the pure-arrow functor. Computation hom and equality
@@ -135,7 +135,7 @@ Local Open Scope computation_scope.
 
 Section GlobalContext.
 Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : Arrow C K (@CartHasMonoidal C HT HP)).
+    (A : @Arrow C K (@CartHasMonoidal C HT HP)).
 
 (** Run a global computation while carrying an ordinary input unchanged. *)
 

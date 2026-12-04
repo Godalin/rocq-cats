@@ -43,7 +43,7 @@ Proof. intros f g H. unfold kleisli_context. rewrite H. reflexivity. Qed.
     箭头函子。 *)
 
 Program Definition KleisliArrow
-  : Arrow C (KleisliCat M) MC
+  : @Arrow C (KleisliCat M) MC
   := MakeArrow (KleisliPureF M)
       {|arrow_context X Y Z f := kleisli_context Z f
       ; arrow_context_proper X Y Z := kleisli_context_proper Z
