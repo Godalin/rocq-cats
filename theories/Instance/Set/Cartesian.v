@@ -16,3 +16,11 @@ From Cats Require Import
 Program Definition SetCat_Cart
   : CartCat
   := MakeCartCat SetCat SetCat_HasTerminal SetCat_HasProduct.
+
+(** The fixed-category view uses the same terminal setoid and binary products. *)
+
+(** 固定范畴接口使用同一终广集与二元积。 *)
+
+Definition SetCat_HasCartesian
+  : HasCartesian SetCat
+  := CartCatToHasCartesian SetCat_Cart.

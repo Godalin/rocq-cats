@@ -17,7 +17,7 @@ Local Open Scope computation_scope.
 
 Section Pairing.
 Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : Arrow C K (@CartHasMonoidal C HT HP)).
+    (A : @Arrow C K (@CartHasMonoidal C HT HP)).
 
 (** Pure maps of both results distribute over ordered splitting. Only
     pure context maps commute with effects. *)
@@ -81,7 +81,7 @@ Proof.
     second[A; h; (X' × Y')%ob] ≈
     second[A; second[A; h; Y']; X'] ∘
       arr[A; (@product_assoc C HP X' Y' Z).1]).
-  { exact (arrow_context_assoc (hasArrow A) h). }
+  { exact (arrow_context_assoc A (HasArrow := hasArrow A) h). }
   pose proof (comp_square _ _ _ _ _ _ _ (arrow_first_assoc A (Z := Y) (W := Z) f)
     (arrow_middle_assoc A (X := X') (Z := Z) g)) as Hfg.
   pose proof (comp_square _ _ _ _ _ _ _ Hfg Hh) as H.

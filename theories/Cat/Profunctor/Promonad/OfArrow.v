@@ -24,7 +24,7 @@ Local Open Scope ob_scope.
 
 Section ArrowOperations.
 Universes u p.
-Context {C K : Cat} (MC : HasMonoidal C) (A : Arrow C K MC).
+Context {C K : Cat} (MC : HasMonoidal C) (A : @Arrow C K MC).
 Let P : Fct ((C^op) ×C C) (SetCat@{u p _ _}) := FctHomProf A A.
 
 (** The original context action on the original arrow, with explicit lifting. *)
@@ -36,7 +36,7 @@ Program Definition ArrowProfStrengthN (Z : C)
   := {|nt XY := {|func f := {|lower := context[A; Z; lower f]|}|}|}.
 Next Obligation.
   intros f g E. refine {|lower := _|}.
-  exact (arrow_context_proper (hasArrow A) Z _ _ (lower E)).
+  exact (arrow_context_proper A (HasArrow := hasArrow A) Z _ _ (lower E)).
 Qed.
 Next Obligation.
   intros k. refine {|lower := _|}. cbn.
@@ -53,12 +53,12 @@ Program Definition ArrowProfStrength : HasProfStrength MC P
 Next Obligation.
   intros f. refine {|lower := _|}. cbn.
   rewrite !fmap_id, comp_id_l, comp_id_r.
-  symmetry. exact (arrow_context_natural (hasArrow A) (lower f) h).
+  symmetry. exact (arrow_context_natural A (HasArrow := hasArrow A) (lower f) h).
 Qed.
 Next Obligation.
   intros f. refine {|lower := _|}. cbn.
   rewrite !fmap_id, comp_id_l, comp_id_r.
-  exact (arrow_context_unit (hasArrow A) (lower f)).
+  exact (arrow_context_unit A (HasArrow := hasArrow A) (lower f)).
 Qed.
 Next Obligation.
   intros f. refine {|lower := _|}. cbn.
@@ -79,11 +79,12 @@ Program Definition ArrowPromonadIsStrength
 Next Obligation.
   refine {|lower := _|}.
   transitivity (fmap A (id[Z] ⊗ f)).
-  - exact (arrow_context_arr (hasArrow A) Z f).
+  - exact (arrow_context_arr A (HasArrow := hasArrow A) Z f).
   - unfold tensor_map. rewrite tensor_sequence_left. reflexivity.
 Qed.
 Next Obligation.
-  refine {|lower := _|}. exact (arrow_context_comp (hasArrow A) Z (lower y) (lower x)).
+  refine {|lower := _|}.
+  exact (arrow_context_comp A (HasArrow := hasArrow A) Z (lower y) (lower x)).
 Qed.
 
 (** Returning to an Arrow retains the lifted original pure and context
@@ -94,7 +95,7 @@ Qed.
     同构与已有对象索引范畴比较。 *)
 
 Definition ArrowPromonadRoundTrip
-  : Arrow C (PromonadCompCat P (FctHasPromonadOps A)) MC
+  : @Arrow C (PromonadCompCat P (FctHasPromonadOps A)) MC
   := ArrowOfPromonadOps MC P (FctHasPromonadOps A)
       ArrowProfStrength ArrowPromonadIsStrength.
 

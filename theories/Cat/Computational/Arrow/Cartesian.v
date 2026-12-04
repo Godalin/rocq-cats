@@ -23,7 +23,7 @@ Local Open Scope computation_scope.
 
 Definition arrow_second {C K : Cat}
     `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : Arrow C K (@CartHasMonoidal C HT HP))
+    (A : @Arrow C K (@CartHasMonoidal C HT HP))
     {X Y : @Ob C} (Z : @Ob C) (f : Hom (A X) (A Y))
   : Hom (A (Z × X)%ob) (A (Z × Y)%ob)
   := context[A; Z; f].
@@ -37,7 +37,7 @@ Notation "'second[' A ';' f ';' Z ']'" := (arrow_second A Z f)
 
 Definition arrow_first {C K : Cat}
     `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : Arrow C K (@CartHasMonoidal C HT HP))
+    (A : @Arrow C K (@CartHasMonoidal C HT HP))
     {X Y : @Ob C} (Z : @Ob C) (f : Hom (A X) (A Y))
   : Hom (A (X × Z)%ob) (A (Y × Z)%ob)
   := arr[A; ⟨π2, π1⟩] ∘ second[A; f; Z] ∘ arr[A; ⟨π2, π1⟩].
@@ -56,7 +56,7 @@ Notation "'first[' A ';' f ';' Z ']'" := (arrow_first A Z f)
 
 Section Cartesian.
 Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : Arrow C K (@CartHasMonoidal C HT HP)).
+    (A : @Arrow C K (@CartHasMonoidal C HT HP)).
 
 (** The derived operations respect computation equality. *)
 
@@ -64,7 +64,7 @@ Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
 
 Global Instance arrow_second_proper {X Y : @Ob C} (Z : @Ob C)
   : Proper (HomEq ==> HomEq) (@arrow_second C K HT HP A X Y Z).
-Proof. exact (arrow_context_proper (hasArrow A) Z). Qed.
+Proof. exact (arrow_context_proper A (HasArrow := hasArrow A) Z). Qed.
 
 (** Right-context action also respects computation equality. *)
 
@@ -93,7 +93,7 @@ Qed.
 Lemma arrow_second_arr {X Y : @Ob C} (f : Hom X Y) (Z : @Ob C)
   : second[A; arr[A; f]; Z] ≈ arr[A; id[Z] × f].
 Proof.
-  pose proof (arrow_context_arr (hasArrow A) Z f) as H.
+  pose proof (arrow_context_arr A (HasArrow := hasArrow A) Z f) as H.
   rewrite cartesian_tensor_map in H. exact H.
 Qed.
 
@@ -104,7 +104,7 @@ Qed.
 Lemma arrow_second_comp {X Y W : @Ob C}
     (g : Hom (A Y) (A W)) (f : Hom (A X) (A Y)) (Z : @Ob C)
   : second[A; g ∘ f; Z] ≈ second[A; g; Z] ∘ second[A; f; Z].
-Proof. exact (arrow_context_comp (hasArrow A) Z g f). Qed.
+Proof. exact (arrow_context_comp A (HasArrow := hasArrow A) Z g f). Qed.
 
 (** Ordinary context maps commute with left-context action. *)
 
@@ -115,7 +115,7 @@ Lemma arrow_second_natural {X Y Z W : @Ob C}
   : arr[A; h × id[Y]] ∘ second[A; f; Z] ≈
       second[A; f; W] ∘ arr[A; h × id[X]].
 Proof.
-  pose proof (arrow_context_natural (hasArrow A) f h) as H.
+  pose proof (arrow_context_natural A (HasArrow := hasArrow A) f h) as H.
   rewrite !cartesian_tensor_map in H. exact H.
 Qed.
 
@@ -158,7 +158,7 @@ Lemma arrow_second_projection {X Y : @Ob C}
   : arr[A; (π2 : Hom (Z × Y) Y)] ∘ second[A; f; Z] ≈
       f ∘ arr[A; (π2 : Hom (Z × X) X)].
 Proof.
-  pose proof (arrow_context_unit (hasArrow A) f) as Hu.
+  pose proof (arrow_context_unit A (HasArrow := hasArrow A) f) as Hu.
   change (arr[A; (π2 : Hom (1 × Y) Y)] ∘ second[A; f; 1] ≈
     f ∘ arr[A; (π2 : Hom (1 × X) X)]) in Hu.
   pose proof (arrow_second_natural f (! : Hom Z 1)) as Hn.
@@ -226,7 +226,7 @@ Lemma arrow_second_nested {X Y : @Ob C}
       second[A; f; (Z × W)%ob] ∘
       arr[A; (@product_assoc C HP Z W X).2.1].
 Proof.
-  pose proof (arrow_context_assoc (hasArrow A) (Z := Z) (W := W) f) as H.
+  pose proof (arrow_context_assoc A (HasArrow := hasArrow A) (Z := Z) (W := W) f) as H.
   change (arr[A; (@product_assoc C HP Z W Y).1] ∘
     second[A; f; (Z × W)%ob] ≈ second[A; second[A; f; W]; Z] ∘
       arr[A; (@product_assoc C HP Z W X).1]) in H.
@@ -357,7 +357,7 @@ End Cartesian.
 
 Definition arrow_split {C K : Cat}
     `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : Arrow C K (@CartHasMonoidal C HT HP))
+    (A : @Arrow C K (@CartHasMonoidal C HT HP))
     {X Y X' Y' : @Ob C}
     (f : Hom (A X) (A Y)) (g : Hom (A X') (A Y'))
   : Hom (A (X × X')%ob) (A (Y × Y')%ob)
@@ -372,7 +372,7 @@ Notation "f '***[' A ']' g" := (arrow_split A f g)
 
 Definition arrow_fanout {C K : Cat}
     `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : Arrow C K (@CartHasMonoidal C HT HP)) {X Y Z : @Ob C}
+    (A : @Arrow C K (@CartHasMonoidal C HT HP)) {X Y Z : @Ob C}
     (f : Hom (A X) (A Y)) (g : Hom (A X) (A Z))
   : Hom (A X) (A (Y × Z)%ob)
   := (f ***[A] g) ∘ arr[A; ⟨id, id⟩].
@@ -386,7 +386,7 @@ Notation "f '&&&[' A ']' g" := (arrow_fanout A f g)
 
 Global Instance arrow_split_proper {C K : Cat}
     `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : Arrow C K (@CartHasMonoidal C HT HP))
+    (A : @Arrow C K (@CartHasMonoidal C HT HP))
     {X Y X' Y' : @Ob C}
   : Proper (HomEq ==> HomEq ==> HomEq) (@arrow_split C K HT HP A X Y X' Y').
 Proof.
@@ -399,7 +399,7 @@ Qed.
 
 Global Instance arrow_fanout_proper {C K : Cat}
     `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : Arrow C K (@CartHasMonoidal C HT HP)) {X Y Z : @Ob C}
+    (A : @Arrow C K (@CartHasMonoidal C HT HP)) {X Y Z : @Ob C}
   : Proper (HomEq ==> HomEq ==> HomEq) (@arrow_fanout C K HT HP A X Y Z).
 Proof.
   intros f f' Hf g g' Hg. unfold arrow_fanout. rewrite Hf, Hg. reflexivity.

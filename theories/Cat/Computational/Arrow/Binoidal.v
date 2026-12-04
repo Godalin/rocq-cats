@@ -1,4 +1,5 @@
 From Cats Require Export
+  Cat.Cartesian.Core
   Cat.Computational.Arrow.Cartesian
   Cat.Monoidal.Center.
 
@@ -18,8 +19,8 @@ Local Open Scope computation_scope.
     之间可交换。 *)
 
 Section Cartesian.
-Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : Arrow C K (@CartHasMonoidal C HT HP)).
+Context {C K : Cat} `{HC : !HasCartesian C}
+    (A : @Arrow C K CartHasMonoidal).
 
 (** The computation objects are the value objects themselves, so the
     underlying tensor needs no equality or transport of object maps. *)
@@ -29,7 +30,7 @@ Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
 Program Definition ArrowHasBinoidal
   : HasBinoidal (ComputationCat A)
   :=
-  {|tensor X Y := @Prod C HP X Y
+  {|tensor X Y := @Prod C _ X Y
   ; tensor_l X Y Z f := second[A; f; Z]
   ; tensor_r X Y Z f := first[A; f; Z]
   ; isBinoidalL Z :=

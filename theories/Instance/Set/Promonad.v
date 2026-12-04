@@ -104,7 +104,7 @@ Next Obligation. reflexivity. Qed.
 (** 在实际幺半群值计算范畴上重建 Arrow。 *)
 
 Definition ConstPromonadArrow
-  : Arrow C (PromonadCompCat (ConstPromonadOps C M)
+  : @Arrow C (PromonadCompCat (ConstPromonadOps C M)
       (hasPromonadOps (ConstPromonadOps C M))) MC
   := ArrowOfPromonadOps MC (ConstPromonadOps C M)
       (hasPromonadOps (ConstPromonadOps C M))

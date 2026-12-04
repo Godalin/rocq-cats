@@ -37,7 +37,7 @@ Let C
   := SetCat@{u u _ _}.
 Local Existing Instance SetCat_HasExponential.
 Context (K : Cat)
-    (A : Arrow C K
+    (A : @Arrow C K
       (@CartHasMonoidal C SetCat_HasTerminal SetCat_HasProduct)).
 
 (** Compose singleton evaluation with the supplied static evaluation

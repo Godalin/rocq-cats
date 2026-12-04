@@ -1,6 +1,7 @@
 From Cats Require Import
   Cat.Computational.Freyd.RoundTrip
   Instance.Bool.Group
+  Instance.Set.Cartesian
   Instance.Set.State.
 
 Local Open Scope computation_scope.
@@ -40,7 +41,7 @@ End Choices.
 
 Example state_round_trip_context (f : BoolS →r StateF BoolS BoolS)
     (context_value input state : bool)
-  : context[ArrowFreydRoundTrip (StateArrow BoolS); BoolS; f]
+  : context[ArrowFreydRoundTrip (HC := SetCat_HasCartesian) (StateArrow BoolS); BoolS; f]
       (context_value,input) state
     = ((context_value, fst (f input state)), snd (f input state))
   := eq_refl.
