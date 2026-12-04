@@ -28,7 +28,8 @@ Definition kleisli_comp {C : Cat} (M : Monad C) {X Y Z : @Ob C}
   := kleisli_extend M g ∘ f.
 
 Notation "g '∘K[' M ']' f" := (kleisli_comp M g f)
-  (at level 40, left associativity) : monad_scope.
+  (at level 40, left associativity, format "g  ∘K[ M ]  f")
+  : monad_scope.
 
 (** ** The Kleisli Category and Its Functors
 

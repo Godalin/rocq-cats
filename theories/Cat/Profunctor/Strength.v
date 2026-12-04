@@ -110,6 +110,7 @@ Definition prof_strength {C : Cat} {MC : HasMonoidal C}
   := prof_strengthN (HasProfStrength := S) Z (X,Y).
 
 Notation "'pstrength[' S ';' Z ']'" := (prof_strength (S := S) Z)
+  (at level 0, format "pstrength[ S ;  Z ]")
   : prof_scope.
 
 (** Naturality in both profunctor arguments is inherited from the single

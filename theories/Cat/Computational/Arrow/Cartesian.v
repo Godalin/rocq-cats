@@ -29,6 +29,7 @@ Definition arrow_second {C K : Cat}
   := context[A; Z; f].
 
 Notation "'second[' A ';' f ';' Z ']'" := (arrow_second A Z f)
+  (at level 0, format "second[ A ;  f ;  Z ]")
   : computation_scope.
 
 (** Exchange the ordinary factors before and after the left-context action. *)
@@ -43,6 +44,7 @@ Definition arrow_first {C K : Cat}
   := arr[A; ⟨π2, π1⟩] ∘ second[A; f; Z] ∘ arr[A; ⟨π2, π1⟩].
 
 Notation "'first[' A ';' f ';' Z ']'" := (arrow_first A Z f)
+  (at level 0, format "first[ A ;  f ;  Z ]")
   : computation_scope.
 
 (** The derived operations respect computation equality. *)
@@ -370,7 +372,8 @@ Definition arrow_split {C K : Cat}
   := second[A; g; Y] ∘ first[A; f; X'].
 
 Notation "f '***[' A ']' g" := (arrow_split A f g)
-  (at level 41, right associativity) : computation_scope.
+  (at level 41, right associativity, format "f  ***[ A ]  g")
+  : computation_scope.
 
 (** Copy an ordinary input, then perform ordered splitting. *)
 
@@ -384,7 +387,8 @@ Definition arrow_fanout {C K : Cat}
   := (f ***[A] g) ∘ arr[A; ⟨id, id⟩].
 
 Notation "f '&&&[' A ']' g" := (arrow_fanout A f g)
-  (at level 41, right associativity) : computation_scope.
+  (at level 41, right associativity, format "f  &&&[ A ]  g")
+  : computation_scope.
 
 (** Ordered splitting preserves both specified computation equalities. *)
 

@@ -201,6 +201,7 @@ Definition prof_comp_inject@{u p +} {C D E : Cat}
   := ιcoend[ProfCompKernel Q P X Z] Y.
 
 Notation "'ιPr[' Q ';' P ';' Y ']'" := (prof_comp_inject Q P Y)
+  (at level 0, format "ιPr[ Q ;  P ;  Y ]")
   : prof_scope.
 
 (** *** Fixed-Boundary Generators

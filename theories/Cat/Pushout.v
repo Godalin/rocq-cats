@@ -35,7 +35,8 @@ Definition Po {C : Cat} `{HP : !HasPushout C} {X Y Z : C}
   := @Pb (C^op) (@hasOpPullback C HP) X Y Z f g.
 
 Notation "X '⊔[' f ',' g ']' Y" := (@Po _ _ X Y _ f g)
-  (at level 52, no associativity) : ob_scope.
+  (at level 52, no associativity, format "X '⊔[' f , g ] Y")
+  : ob_scope.
 
 (** The first injection is the original opposite first projection. *)
 
@@ -46,7 +47,9 @@ Definition po1 {C : Cat} `{HP : !HasPushout C} {X Y Z : C}
   : Hom X (X ⊔[f,g] Y)
   := @Cat.Pullback.pb1 (C^op) (@hasOpPullback C HP) X Y Z f g.
 
-Notation "'ιpo1[' f ',' g ']'" := (po1 f g) : hom_scope.
+Notation "'ιpo1[' f ',' g ']'" := (po1 f g)
+  (at level 0, format "ιpo1[ f , g ]")
+  : hom_scope.
 
 (** The second injection is the original opposite second projection. *)
 
@@ -57,7 +60,9 @@ Definition po2 {C : Cat} `{HP : !HasPushout C} {X Y Z : C}
   : Hom Y (X ⊔[f,g] Y)
   := @Cat.Pullback.pb2 (C^op) (@hasOpPullback C HP) X Y Z f g.
 
-Notation "'ιpo2[' f ',' g ']'" := (po2 f g) : hom_scope.
+Notation "'ιpo2[' f ',' g ']'" := (po2 f g)
+  (at level 0, format "ιpo2[ f , g ]")
+  : hom_scope.
 
 (** The full pushout property is inherited from the stored pullback. *)
 
@@ -79,7 +84,9 @@ Definition po {C : Cat} `{HP : !HasPushout C} {X Y Z : C}
   : Hom (X ⊔[f,g] Y) P
   := @pb (C^op) (@hasOpPullback C HP) X Y Z f g P i j H.
 
-Notation "'po⟨' i ',' j ',' H '⟩'" := (po i j H) : hom_scope.
+Notation "'po⟨' i ',' j ',' H '⟩'" := (po i j H)
+  (at level 0, format "po⟨ i , j , H ⟩")
+  : hom_scope.
 
 (** ** Laws of Chosen Pushouts
 

@@ -293,6 +293,7 @@ End Context.
 
 Arguments context_bind {_ _ _} _ {_ _ _} _ _.
 Notation "'bind[' M ';' u ';' k ']'" := (context_bind M u k)
+  (at level 0, format "bind[ M ;  u ;  k ]")
   : monad_scope.
 
 (** Match one equation at the root of a morphism. The bind laws preserve

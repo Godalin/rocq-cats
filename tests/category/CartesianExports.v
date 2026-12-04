@@ -2,6 +2,7 @@ From Cats Require Import
   Cat.CCC.Core
   Cat.Computational.Arrow.Applicative
   Cat.Computational.Arrow.Freyd
+  Cat.Exponential.Core
   Instance.Set.Cartesian
   Instance.Set.Core.
 
@@ -62,6 +63,17 @@ Definition packed_closed (C : CCC) : HasCC C := _.
 Example packed_exponentials (C : CCC)
   : HasCC_hasExponential (packed_closed C) = hasExponential C
   := eq_refl.
+
+(** A relative closed interface cannot use exponentials chosen for other products. *)
+
+Section ClosedSelection.
+Context {C : Cat} `{CC : !HasCC C}.
+Context (other : HasProduct C) (E : HasExponential other).
+
+Fail Definition mismatched_product :=
+  MakeHasCC C (HasCC_hasTerminal CC) (HasCC_hasProduct CC) E.
+
+End ClosedSelection.
 
 (** The Kleisli comparison takes the same packed choices as the Arrow laws. *)
 

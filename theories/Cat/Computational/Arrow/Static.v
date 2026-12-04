@@ -50,7 +50,8 @@ Definition static_comp {C : Cat}
   := lift₂[A; internal_then X Y Z; f; g].
 
 Notation "g '∘ˢ[' A ']' f" := (static_comp A g f)
-  (at level 40, left associativity) : computation_scope.
+  (at level 40, left associativity, format "g  ∘ˢ[ A ]  f")
+  : computation_scope.
 
 (** ** The Static Computation Category and Arrow
 
