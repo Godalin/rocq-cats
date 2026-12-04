@@ -24,8 +24,8 @@ Context (HP : HasPromonadOps P) (HQ : HasPromonadOps Q) (a : P ⇒ Q).
 Context (Hu : ∀ (X Y : C) (f : Hom X Y), a (X,Y) pureᵖ[HP; f] ≈S pureᵖ[HQ; f]).
 Context (Hm : ∀ (X Y Z : C) (x : P (X,Y)) (y : P (Y,Z)),
   a (X,Z) (x ⋙ᵖ[HP] y) ≈S a (X,Y) x ⋙ᵖ[HQ] a (Y,Z) y).
-Context (SP : HasProfStrength MC P) (SQ : HasProfStrength MC Q).
-Context (Ha : is_prof_strength_hom SP SQ a).
+Context (SP : HasProfStrength (MC := MC) P) (SQ : HasProfStrength (MC := MC) Q).
+Context (Ha : is_prof_strength_hom (SP := SP) (SQ := SQ) a).
 Context (HS : IsPromonadStrength MC HP SP).
 
 (** Pure compatibility descends without any fullness assumption. *)

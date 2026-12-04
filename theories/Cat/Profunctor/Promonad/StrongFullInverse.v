@@ -19,8 +19,8 @@ Local Open Scope ob_scope.
 Section StrongFullInverse.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (P Q : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC).
-Context (HP : HasPromonadOps P) (HQ : HasPromonadOps Q) (a : StrongProfHomS MC P Q).
+Context (P Q : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC)).
+Context (HP : HasPromonadOps P) (HQ : HasPromonadOps Q) (a : StrongProfHomS (MC := MC) P Q).
 Context (Hu : ∀ (X Y : C) (f : Hom X Y), a.1 (X,Y) pureᵖ[HP; f] ≈S pureᵖ[HQ; f]).
 Context (Hm : ∀ (X Y Z : C) (x : P (X,Y)) (y : P (Y,Z)),
   a.1 (X,Z) (x ⋙ᵖ[HP] y) ≈S a.1 (X,Y) x ⋙ᵖ[HQ] a.1 (Y,Z) y).
@@ -31,14 +31,14 @@ Let I := PromonadFullIso P Q HP HQ a.1 Hu Hm H.
 
 (** 用已有逆强度律提升恢复的自然逆。 *)
 
-Definition StrongPromonadFullIso : P ≅[StrongProfCat MC] Q
-  := StrongProfIso MC P Q a I.2.
+Definition StrongPromonadFullIso : P ≅[StrongProfCat C (MC := MC)] Q
+  := StrongProfIso (MC := MC) P Q a I.2.
 
 (** The selected backwards strong map reads the original full preimages. *)
 
 (** 选定反向强映射读取原满性原像。 *)
 
-Definition StrongPromonadFullInverseMap : StrongProfHomS MC Q P
+Definition StrongPromonadFullInverseMap : StrongProfHomS (MC := MC) Q P
   := (StrongPromonadFullIso.2).1.
 
 (** ** Local Isomorphism of the Existing Monoid Objects
@@ -50,11 +50,11 @@ Definition StrongPromonadFullInverseMap : StrongProfHomS MC Q P
 
     仅此层要求选定强对 coend 及相容运算。两个方向均复用运算单体态射判据。 *)
 
-Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC,
+Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC),
   HasProfComp C C C Q P).
 Context (SP : IsPromonadStrength MC HP (hasProfStrength P)).
 Context (SQ : IsPromonadStrength MC HQ (hasProfStrength Q)).
-Let K := StrongProfCat MC.
+Let K := StrongProfCat C (MC := MC).
 Let SM := StrongProfMonoidal MC HC.
 Let OP := StrongPromonadMonoidObj MC HC P HP SP.
 Let OQ := StrongPromonadMonoidObj MC HC Q HQ SQ.

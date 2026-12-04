@@ -8,7 +8,7 @@ Module Model.
 Module B := PromonadConjugationCoherence.Model.
 Definition SP := ConstPromonadStrength B.S.MC B.M.
 Definition HS := ConstPromonadIsStrength B.S.MC B.M.
-Definition Ha := prof_strength_hom_id SP.
+Definition Ha := prof_strength_hom_id (SP := SP).
 Lemma boundary (Z X : B.S.C)
   : @HomEq B.K (Z ⊗ X) (Z ⊗ X) (B.E.1 (Z ⊗ X)) (pstrength[SP; Z] (B.E.1 X)).
 Proof. intros [x y]. split; reflexivity. Qed.

@@ -26,8 +26,8 @@ Context (HP : HasPromonadOps P) (HQ : HasPromonadOps Q) (a : P ⇒ Q).
 Context (Hu : ∀ (X Y : C) (f : Hom X Y), a (X,Y) pureᵖ[HP; f] ≈S pureᵖ[HQ; f]).
 Context (Hm : ∀ (X Y Z : C) (x : P (X,Y)) (y : P (Y,Z)),
   a (X,Z) (x ⋙ᵖ[HP] y) ≈S a (X,Y) x ⋙ᵖ[HQ] a (Y,Z) y).
-Context (SP : HasProfStrength MC P) (SQ : HasProfStrength MC Q).
-Context (Ha : is_prof_strength_hom SP SQ a).
+Context (SP : HasProfStrength (MC := MC) P) (SQ : HasProfStrength (MC := MC) Q).
+Context (Ha : is_prof_strength_hom (SP := SP) (SQ := SQ) a).
 Context (HS : IsPromonadStrength MC HQ SQ).
 Let CQ := PromonadCompCat Q HQ.
 Context (E : PromonadPureF Q HQ ≅N PromonadPureF Q HQ).
@@ -37,7 +37,7 @@ Let aE := PromonadConjugateN P Q HP HQ a Hu Hm E.
 Let HuE := promonad_conjugate_pure P Q HP HQ a Hu Hm E.
 Let HmE := promonad_conjugate_seq P Q HP HQ a Hu Hm E.
 Let HaE := promonad_conjugate_strength MC P Q HP HQ a Hu Hm SP SQ Ha HS E HE.
-Let K := StrongProfCat MC.
+Let K := StrongProfCat C (MC := MC).
 Let PP := MakeStrongProf P SP.
 Let QQ := MakeStrongProf Q SQ.
 
@@ -55,7 +55,7 @@ Proof. exact (promonad_conjugate_inverse_context MC Q HQ SQ HS E HE Z X). Qed.
 
 (** 保留原强度，撤销同一边界。 *)
 
-Definition StrongPromonadConjugateUndoMap : StrongProfHomS MC PP QQ
+Definition StrongPromonadConjugateUndoMap : StrongProfHomS (MC := MC) PP QQ
   := StrongPromonadConjugateMap MC P Q HP HQ aE HuE HmE SP SQ HaE HS
     (PromonadBoundaryInv Q HQ E) promonad_boundary_inv_context.
 
@@ -99,14 +99,14 @@ Qed.
 
 (** 保留连续强映射及直接有序强映射。 *)
 
-Definition StrongPromonadConjugateTwiceMap : StrongProfHomS MC PP QQ
+Definition StrongPromonadConjugateTwiceMap : StrongProfHomS (MC := MC) PP QQ
   := StrongPromonadConjugateMap MC P Q HP HQ aE HuE HmE SP SQ HaE HS D HD.
 
 (** Direct conjugation uses the derived, rather than an extra chosen, square. *)
 
 (** 直接共轭使用导出的方块，而非另选方块。 *)
 
-Definition StrongPromonadConjugateCombinedMap : StrongProfHomS MC PP QQ
+Definition StrongPromonadConjugateCombinedMap : StrongProfHomS (MC := MC) PP QQ
   := StrongPromonadConjugateMap MC P Q HP HQ a Hu Hm SP SQ Ha HS
     (PromonadBoundaryComp Q HQ E D) promonad_boundary_comp_context.
 

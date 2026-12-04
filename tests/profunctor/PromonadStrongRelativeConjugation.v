@@ -25,7 +25,7 @@ Module B := PromonadRelativeConjugation.Central.B.
 Module S := State.M.S.
 Definition SP := ConstPromonadStrength S.MC BoolS_Monoid.
 Definition HS := ConstPromonadIsStrength S.MC BoolS_Monoid.
-Definition Ha := prof_strength_hom_id SP.
+Definition Ha := prof_strength_hom_id (SP := SP).
 Definition I := PromonadRelativeConjugation.Central.I.
 Lemma HE (Z X : S.C) : @HomEq B.K (Z ⊗ X) (Z ⊗ X)
   (B.E.1 (Z ⊗ X)) (pstrength[SP; Z] (B.E.1 X)).

@@ -46,7 +46,7 @@ Example left_component (b : bool) : L.1 tt b = b.
 Proof. destruct b; vm_compute; reflexivity. Qed.
 Example right_inverse_component (b : bool) : ((R.2 tt).1) b = b.
 Proof. destruct b; vm_compute; reflexivity. Qed.
-Lemma strength : is_prof_strength_hom (hasProfStrength B.Q) (hasProfStrength B.Q) I.1.
+Lemma strength : is_prof_strength_hom (SP := hasProfStrength B.Q) (SQ := hasProfStrength B.Q) I.1.
 Proof. intros Z X Y f b. reflexivity. Qed.
 Definition inverse_strength := @prof_strength_hom_inverse B.S.C B.S.MC B.Q B.Q
   (hasProfStrength B.Q) (hasProfStrength B.Q) I.1 strength I.2.

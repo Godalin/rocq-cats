@@ -27,8 +27,8 @@ Context (HP : HasPromonadOps P) (HQ : HasPromonadOps Q) (a : P ⇒ Q).
 Context (Hu : ∀ (X Y : C) (f : Hom X Y), a (X,Y) pureᵖ[HP; f] ≈S pureᵖ[HQ; f]).
 Context (Hm : ∀ (X Y Z : C) (x : P (X,Y)) (y : P (Y,Z)),
   a (X,Z) (x ⋙ᵖ[HP] y) ≈S a (X,Y) x ⋙ᵖ[HQ] a (Y,Z) y).
-Context (SP : HasProfStrength MC P) (SQ : HasProfStrength MC Q).
-Context (Ha : is_prof_strength_hom SP SQ a).
+Context (SP : HasProfStrength (MC := MC) P) (SQ : HasProfStrength (MC := MC) Q).
+Context (Ha : is_prof_strength_hom (SP := SP) (SQ := SQ) a).
 Context (HS : IsPromonadStrength MC HQ SQ).
 Let CQ := PromonadCompCat Q HQ.
 Context (E : PromonadPureF Q HQ ≅N PromonadPureF Q HQ).
@@ -38,7 +38,7 @@ Context (D : PromonadPureF Q HQ ≅N PromonadPureF Q HQ).
 Context (HD : ∀ (Z X : C), @HomEq CQ (Z ⊗ X) (Z ⊗ X)
   (D.1 (Z ⊗ X)) (pstrength[SQ; Z] (D.1 X))).
 Let relative := PromonadBoundaryComp Q HQ E (PromonadBoundaryInv Q HQ D).
-Let K := StrongProfCat MC.
+Let K := StrongProfCat C (MC := MC).
 Let PP := MakeStrongProf P SP.
 Let QQ := MakeStrongProf Q SQ.
 Let left := StrongPromonadConjugateMap MC P Q HP HQ a Hu Hm SP SQ Ha HS E HE.
@@ -124,7 +124,7 @@ End Automorphism.
 
     仅最终层需要 coend 及源强度相容性。两个态射保留原映射及各自导出的保持律。 *)
 
-Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC,
+Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC),
   HasProfComp C C C Q P).
 Context (HPs : IsPromonadStrength MC HP SP).
 Let SM := StrongProfMonoidal MC HC.

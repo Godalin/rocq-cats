@@ -5,7 +5,7 @@ Module Model.
 Module M := PromonadFullInverse.Model.
 Module A := M.A.
 Module E := PromonadMorphism.Model.
-Definition a : StrongProfHomS A.B.S.MC A.B.Q A.B.Q := (A.I.1; A.strength).
+Definition a : StrongProfHomS (MC := A.B.S.MC) A.B.Q A.B.Q := (A.I.1; A.strength).
 Definition inverse := StrongPromonadFullInverseMap A.B.S.MC A.B.Q A.B.Q
   A.B.M.H A.B.M.H a A.pure A.sequencing M.H.
 Definition iso := StrongPromonadFullMonoidIso A.B.S.MC A.B.Q A.B.Q

@@ -33,6 +33,7 @@ Example comparison_inverse (b : bool) : ((compare.2 tt).1) b = b.
 Proof. destruct b; vm_compute; reflexivity. Qed.
 Example identity_component (b : bool) : identity.1 tt b = b.
 Proof. destruct b; vm_compute; reflexivity. Qed.
-Definition square := prof_strength_hom_comp (hasProfStrength B.B.Q) (hasProfStrength B.B.Q)
-  (hasProfStrength B.B.Q) B.M.a.1 A.I.1 B.M.erase_strength A.strength.
+Definition square := prof_strength_hom_comp
+  (SP := hasProfStrength B.B.Q) (SQ := hasProfStrength B.B.Q)
+  (SR := hasProfStrength B.B.Q) B.M.a.1 A.I.1 B.M.erase_strength A.strength.
 End Model.

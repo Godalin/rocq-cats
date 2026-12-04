@@ -19,14 +19,14 @@ Program Definition eraseN : B.Q ⇒ B.Q
 Next Obligation. intros f g E b. reflexivity. Qed.
 Next Obligation. intros x b. reflexivity. Qed.
 Lemma erase_strength
-  : is_prof_strength_hom (hasProfStrength B.Q) (hasProfStrength B.Q) eraseN.
+  : is_prof_strength_hom (SP := hasProfStrength B.Q) (SQ := hasProfStrength B.Q) eraseN.
 Proof. intros Z X Y f b. reflexivity. Qed.
-Definition a : StrongProfHomS B.S.MC B.Q B.Q := (eraseN; erase_strength).
+Definition a : StrongProfHomS (MC := B.S.MC) B.Q B.Q := (eraseN; erase_strength).
 Example same_map : a.1 = eraseN := eq_refl.
 Example same_witness : a.2 = erase_strength := eq_refl.
 
 Lemma erase_diagrams
-  : @is_monoid_hom (StrongProfCat B.S.MC) (StrongProfMonoidal B.S.MC B.S.HC)
+  : @is_monoid_hom (StrongProfCat B.S.C (MC := B.S.MC)) (StrongProfMonoidal B.S.MC B.S.HC)
       B.O B.O a.
 Proof.
   apply (snd (strong_promonad_hom_iff B.S.MC B.S.HC B.Q B.Q

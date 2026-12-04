@@ -30,8 +30,10 @@ Context (Ham : ∀ (X Y Z : C) (x : P (X,Y)) (y : P (Y,Z)),
 Context (Hbu : ∀ (X Y : C) (f : Hom X Y), b (X,Y) pureᵖ[HQ; f] ≈S pureᵖ[HR; f]).
 Context (Hbm : ∀ (X Y Z : C) (x : Q (X,Y)) (y : Q (Y,Z)),
   b (X,Z) (x ⋙ᵖ[HQ] y) ≈S b (X,Y) x ⋙ᵖ[HR] b (Y,Z) y).
-Context (SP : HasProfStrength MC P) (SQ : HasProfStrength MC Q) (SR : HasProfStrength MC R).
-Context (Ha : is_prof_strength_hom SP SQ a) (Hb : is_prof_strength_hom SQ SR b).
+Context (SP : HasProfStrength (MC := MC) P) (SQ : HasProfStrength (MC := MC) Q)
+  (SR : HasProfStrength (MC := MC) R).
+Context (Ha : is_prof_strength_hom (SP := SP) (SQ := SQ) a)
+  (Hb : is_prof_strength_hom (SP := SQ) (SQ := SR) b).
 Context (HSQ : IsPromonadStrength MC HQ SQ) (HSR : IsPromonadStrength MC HR SR).
 Let CQ := PromonadCompCat Q HQ.
 Let CR := PromonadCompCat R HR.
@@ -53,27 +55,27 @@ Proof.
   - exact (Hb Z X X (E.1 X)).
 Qed.
 
-Let K := StrongProfCat MC.
+Let K := StrongProfCat C (MC := MC).
 Let PP := MakeStrongProf P SP.
 Let QQ := MakeStrongProf Q SQ.
 Let RR := MakeStrongProf R SR.
 Let aE := StrongPromonadConjugateMap MC P Q HP HQ a Hau Ham SP SQ Ha HSQ E HE.
 Let Hcu := promonad_map_comp_pure P Q R HP HQ HR a b Hau Hbu.
 Let Hcm := promonad_map_comp_seq P Q R HP HQ HR a b Ham Hbm.
-Let Hcb := prof_strength_hom_comp SP SQ SR b a Hb Ha.
+Let Hcb := prof_strength_hom_comp (SP := SP) (SQ := SQ) (SR := SR) b a Hb Ha.
 
 (** Keep the actual composite of the original handler with the conjugate map. *)
 
 (** 保留原 handler 与共轭映射的实际复合。 *)
 
-Definition StrongPromonadConjugatePostMap : StrongProfHomS MC PP RR
+Definition StrongPromonadConjugatePostMap : StrongProfHomS (MC := MC) PP RR
   := @comp K PP QQ RR (b; Hb) aE.
 
 (** The direct route uses the derived image boundary, on the same strengths. *)
 
 (** 直接路径在相同强度上使用导出的像边界。 *)
 
-Definition StrongPromonadConjugateImageMap : StrongProfHomS MC PP RR
+Definition StrongPromonadConjugateImageMap : StrongProfHomS (MC := MC) PP RR
   := StrongPromonadConjugateMap MC P R HP HR (b ∘Nv a) Hcu Hcm SP SR Hcb HSR
     EB promonad_handler_boundary_context.
 
@@ -94,7 +96,7 @@ Proof. exact (promonad_conjugate_post P Q R HP HQ HR a b Hau Ham Hbu Hbm E). Qed
 
     仅最终层需要选定 coend 及源相容性。比较两个实际同态，不等同其定律记录。 *)
 
-Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC,
+Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC),
   HasProfComp C C C Q P).
 Context (HSP : IsPromonadStrength MC HP SP).
 Let SM := StrongProfMonoidal MC HC.

@@ -19,23 +19,23 @@ Local Open Scope ob_scope.
 Section Recognition.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC,
+Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC),
   HasProfComp C C C Q P).
-Context (P Q : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC).
-Context (HP : HasPromonadOps P) (HQ : HasPromonadOps Q) (a : StrongProfHomS MC P Q).
+Context (P Q : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC)).
+Context (HP : HasPromonadOps P) (HQ : HasPromonadOps Q) (a : StrongProfHomS (MC := MC) P Q).
 Context (Hu : ∀ (X Y : C) (f : Hom X Y), a.1 (X,Y) pureᵖ[HP; f] ≈S pureᵖ[HQ; f]).
 Context (Hm : ∀ (X Y Z : C) (x : P (X,Y)) (y : P (Y,Z)),
   a.1 (X,Z) (x ⋙ᵖ[HP] y) ≈S a.1 (X,Y) x ⋙ᵖ[HQ] a.1 (Y,Z) y).
 Context (SP : IsPromonadStrength MC HP (hasProfStrength P)).
 Context (SQ : IsPromonadStrength MC HQ (hasProfStrength Q)).
-Let K := StrongProfCat MC.
+Let K := StrongProfCat C (MC := MC).
 Let SM := StrongProfMonoidal MC HC.
 Let OP := StrongPromonadMonoidObj MC HC P HP SP.
 Let OQ := StrongPromonadMonoidObj MC HC Q HQ SQ.
 Context (Ha : @is_monoid_hom K SM OP OQ a).
 Let f : @MonoidHomS K SM OP OQ := (a; Ha).
 Let F := PromonadMapF P Q HP HQ a.1 Hu Hm.
-Let forget := StrongProfForgetF MC ∘F (@MonoidForgetF K SM).
+Let forget := StrongProfForgetF C (MC := MC) ∘F (@MonoidForgetF K SM).
 
 (** The selected inverse is read through the existing forgetful functors. *)
 

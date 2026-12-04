@@ -21,7 +21,7 @@ Local Open Scope ob_scope.
 Section StrongCancellation.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (P Q R : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC).
+Context (P Q R : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC)).
 Context (HP : HasPromonadOps P) (HQ : HasPromonadOps Q) (HR : HasPromonadOps R).
 Context (a : P ⇒ Q) (b : Q ⇒ R).
 Context (Hcu : ∀ (X Y : C) (f : Hom X Y),
@@ -29,7 +29,7 @@ Context (Hcu : ∀ (X Y : C) (f : Hom X Y),
 Context (Hcm : ∀ (X Y Z : C) (x : P (X,Y)) (y : P (Y,Z)),
   b (X,Z) (a (X,Z) (x ⋙ᵖ[HP] y)) ≈S
     b (X,Y) (a (X,Y) x) ⋙ᵖ[HR] b (Y,Z) (a (Y,Z) y)).
-Context (Hc : is_prof_strength_hom (hasProfStrength P) (hasProfStrength R) (b ∘Nv a)).
+Context (Hc : is_prof_strength_hom (SP := hasProfStrength P) (SQ := hasProfStrength R) (b ∘Nv a)).
 
 (** ** Faithful Outer Map
 
@@ -44,13 +44,14 @@ Context (Hbu : ∀ (X Y : C) (f : Hom X Y), b (X,Y) pureᵖ[HQ; f] ≈S pureᵖ[
 Context (Hbm : ∀ (X Y Z : C) (x : Q (X,Y)) (y : Q (Y,Z)),
   b (X,Z) (x ⋙ᵖ[HQ] y) ≈S b (X,Y) x ⋙ᵖ[HR] b (Y,Z) y).
 Context (HF : is_faithful (PromonadMapF Q R HQ HR b Hbu Hbm)).
-Context (Hb : is_prof_strength_hom (hasProfStrength Q) (hasProfStrength R) b).
+Context (Hb : is_prof_strength_hom (SP := hasProfStrength Q) (SQ := hasProfStrength R) b).
 
 (** The faithful component reflects the inner strength square. *)
 
 (** 忠实分量反射内层强度方块。 *)
 
-Lemma promonad_cancel_outer_strength : is_prof_strength_hom (hasProfStrength P) (hasProfStrength Q) a.
+Lemma promonad_cancel_outer_strength
+  : is_prof_strength_hom (SP := hasProfStrength P) (SQ := hasProfStrength Q) a.
 Proof.
   intros Z X Y x. apply (HF (Z ⊗ X) (Z ⊗ Y)).
   change (b (Z ⊗ X,Z ⊗ Y) (a (Z ⊗ X,Z ⊗ Y) (pstrength[hasProfStrength P; Z] x)) ≈S
@@ -64,7 +65,7 @@ Qed.
 
 (** 将同一内映射与导出的强度见证打包。 *)
 
-Definition StrongPromonadCancelledInner : StrongProfHomS MC P Q
+Definition StrongPromonadCancelledInner : StrongProfHomS (MC := MC) P Q
   := (a; promonad_cancel_outer_strength).
 
 (** Only the final monoid diagrams require the supplied coends and compatible
@@ -73,10 +74,11 @@ Definition StrongPromonadCancelledInner : StrongProfHomS MC P Q
 (** 仅最终单体交换图要求给定 coend 及相容的源目标运算；仍选用原子集态射。 *)
 
 Lemma strong_promonad_cancelled_inner_hom
-    (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC, HasProfComp C C C Q P)
+    (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC),
+      HasProfComp C C C Q P)
     (SP : IsPromonadStrength MC HP (hasProfStrength P))
     (SQ : IsPromonadStrength MC HQ (hasProfStrength Q))
-  : @is_monoid_hom (StrongProfCat MC) (StrongProfMonoidal MC HC)
+  : @is_monoid_hom (StrongProfCat C (MC := MC)) (StrongProfMonoidal MC HC)
       (StrongPromonadMonoidObj MC HC P HP SP) (StrongPromonadMonoidObj MC HC Q HQ SQ)
       StrongPromonadCancelledInner.
 Proof.
@@ -101,13 +103,14 @@ Context (Hau : ∀ (X Y : C) (f : Hom X Y), a (X,Y) pureᵖ[HP; f] ≈S pureᵖ[
 Context (Ham : ∀ (X Y Z : C) (x : P (X,Y)) (y : P (Y,Z)),
   a (X,Z) (x ⋙ᵖ[HP] y) ≈S a (X,Y) x ⋙ᵖ[HQ] a (Y,Z) y).
 Context (HF : is_full (PromonadMapF P Q HP HQ a Hau Ham)).
-Context (Ha : is_prof_strength_hom (hasProfStrength P) (hasProfStrength Q) a).
+Context (Ha : is_prof_strength_hom (SP := hasProfStrength P) (SQ := hasProfStrength Q) a).
 
 (** Use the image equation of the given preimage, not a choice equality. *)
 
 (** 使用给定原像的像方程，而非选择相等。 *)
 
-Lemma promonad_cancel_inner_strength : is_prof_strength_hom (hasProfStrength Q) (hasProfStrength R) b.
+Lemma promonad_cancel_inner_strength
+  : is_prof_strength_hom (SP := hasProfStrength Q) (SQ := hasProfStrength R) b.
 Proof.
   intros Z X Y x. destruct (HF X Y x) as [x0 E].
   change (a (X,Y) x0 ≈S x) in E.
@@ -123,7 +126,7 @@ Qed.
 
 (** 将原外映射与下降的强度方块打包。 *)
 
-Definition StrongPromonadCancelledOuter : StrongProfHomS MC Q R
+Definition StrongPromonadCancelledOuter : StrongProfHomS (MC := MC) Q R
   := (b; promonad_cancel_inner_strength).
 
 (** Reuse operational cancellation for both full monoid diagrams. *)
@@ -131,10 +134,11 @@ Definition StrongPromonadCancelledOuter : StrongProfHomS MC Q R
 (** 对两个完整单体交换图复用运算消去律。 *)
 
 Lemma strong_promonad_cancelled_outer_hom
-    (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC, HasProfComp C C C Q P)
+    (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC),
+      HasProfComp C C C Q P)
     (SQ : IsPromonadStrength MC HQ (hasProfStrength Q))
     (SR : IsPromonadStrength MC HR (hasProfStrength R))
-  : @is_monoid_hom (StrongProfCat MC) (StrongProfMonoidal MC HC)
+  : @is_monoid_hom (StrongProfCat C (MC := MC)) (StrongProfMonoidal MC HC)
       (StrongPromonadMonoidObj MC HC Q HQ SQ) (StrongPromonadMonoidObj MC HC R HR SR)
       StrongPromonadCancelledOuter.
 Proof.

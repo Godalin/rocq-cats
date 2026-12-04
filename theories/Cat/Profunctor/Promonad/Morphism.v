@@ -122,14 +122,14 @@ End Multiplication.
 Section Strong.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC,
+Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC),
     HasProfComp C C C Q P).
-Context (P Q : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC).
+Context (P Q : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC)).
 Context (HP : HasPromonadOps P) (HQ : HasPromonadOps Q).
 Context (SP : IsPromonadStrength MC HP (hasProfStrength P)).
 Context (SQ : IsPromonadStrength MC HQ (hasProfStrength Q)).
-Context (a : StrongProfHomS MC P Q).
-Let K := StrongProfCat MC.
+Context (a : StrongProfHomS (MC := MC) P Q).
+Let K := StrongProfCat C (MC := MC).
 Let SM := StrongProfMonoidal MC HC.
 Let OP := StrongPromonadMonoidObj MC HC P HP SP.
 Let OQ := StrongPromonadMonoidObj MC HC Q HQ SQ.

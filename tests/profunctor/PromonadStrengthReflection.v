@@ -29,7 +29,7 @@ Proof.
   - specialize (E false). discriminate E.
   - specialize (E true). discriminate E.
 Qed.
-Lemma strength : is_prof_strength_hom SP (hasProfStrength B.Q) a.
+Lemma strength : is_prof_strength_hom (SP := SP) (SQ := hasProfStrength B.Q) a.
 Proof. intros Z X Y x z. reflexivity. Qed.
 Definition reflected := FaithfulPromonadStrength B.S.MC P B.Q HP B.M.H a pure sequencing
   faithful SP (hasProfStrength B.Q) strength B.M.HS.

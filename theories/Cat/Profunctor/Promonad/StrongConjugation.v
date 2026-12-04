@@ -26,8 +26,8 @@ Context (HP : HasPromonadOps P) (HQ : HasPromonadOps Q) (a : P ⇒ Q).
 Context (Hu : ∀ (X Y : C) (f : Hom X Y), a (X,Y) pureᵖ[HP; f] ≈S pureᵖ[HQ; f]).
 Context (Hm : ∀ (X Y Z : C) (x : P (X,Y)) (y : P (Y,Z)),
   a (X,Z) (x ⋙ᵖ[HP] y) ≈S a (X,Y) x ⋙ᵖ[HQ] a (Y,Z) y).
-Context (SP : HasProfStrength MC P) (SQ : HasProfStrength MC Q).
-Context (Ha : is_prof_strength_hom SP SQ a).
+Context (SP : HasProfStrength (MC := MC) P) (SQ : HasProfStrength (MC := MC) Q).
+Context (Ha : is_prof_strength_hom (SP := SP) (SQ := SQ) a).
 Context (HS : IsPromonadStrength MC HQ SQ).
 Let CQ := PromonadCompCat Q HQ.
 Let AQ := ArrowOfPromonadOps MC Q HQ SQ HS.
@@ -57,7 +57,7 @@ Qed.
 (** 共轭保留相同给定强度，仅改变其指定保持方块；此处不预设源相容性。 *)
 
 Lemma promonad_conjugate_strength
-  : is_prof_strength_hom SP SQ (PromonadConjugateN P Q HP HQ a Hu Hm E).
+  : is_prof_strength_hom (SP := SP) (SQ := SQ) (PromonadConjugateN P Q HP HQ a Hu Hm E).
 Proof.
   intros Z X Y x.
   change ((E.1 (Z ⊗ X) ⋙ᵖ[HQ]
@@ -76,7 +76,7 @@ Qed.
 (** 将恢复映射打包于完全相同的原强度选择上。 *)
 
 Definition StrongPromonadConjugateMap
-  : StrongProfHomS MC (MakeStrongProf P SP) (MakeStrongProf Q SQ)
+  : StrongProfHomS (MC := MC) (MakeStrongProf P SP) (MakeStrongProf Q SQ)
   := (PromonadConjugateN P Q HP HQ a Hu Hm E; promonad_conjugate_strength).
 
 (** ** Conditional Monoid Diagrams
@@ -89,9 +89,10 @@ Definition StrongPromonadConjugateMap
     仅此最终层需要源相容性及选定 coend。通常映射与强映射共享相同运输态射运算。 *)
 
 Lemma strong_promonad_conjugate_hom
-    (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC, HasProfComp C C C Q P)
+    (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC),
+      HasProfComp C C C Q P)
     (HPs : IsPromonadStrength MC HP SP)
-  : @is_monoid_hom (StrongProfCat MC) (StrongProfMonoidal MC HC)
+  : @is_monoid_hom (StrongProfCat C (MC := MC)) (StrongProfMonoidal MC HC)
       (StrongPromonadMonoidObj MC HC (MakeStrongProf P SP) HP HPs)
       (StrongPromonadMonoidObj MC HC (MakeStrongProf Q SQ) HQ HS) StrongPromonadConjugateMap.
 Proof.

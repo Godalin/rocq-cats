@@ -21,7 +21,7 @@ Local Open Scope ob_scope.
 Section StrongRecovery.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
-Context (P Q : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC).
+Context (P Q : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC)).
 Context (HP : HasPromonadOps P) (HQ : HasPromonadOps Q).
 Context (SP : IsPromonadStrength MC HP (hasProfStrength P)).
 Context (SQ : IsPromonadStrength MC HQ (hasProfStrength Q)).
@@ -44,13 +44,13 @@ Let a := PromonadComparisonRecoveredN P Q HP HQ m HF N HN.
 (** 按转换保留原上下文见证，而非重建。 *)
 
 Definition promonad_recovered_strength
-  : is_prof_strength_hom (hasProfStrength P) (hasProfStrength Q) a := Hctx.
+  : is_prof_strength_hom (SP := hasProfStrength P) (SQ := hasProfStrength Q) a := Hctx.
 
 (** The subset arrow retains the recovered components and given context token. *)
 
 (** 子集态射保留恢复分量及给定上下文见证。 *)
 
-Definition StrongPromonadRecoveredMap : StrongProfHomS MC P Q
+Definition StrongPromonadRecoveredMap : StrongProfHomS (MC := MC) P Q
   := (a; promonad_recovered_strength).
 
 (** ** The Existing Conditional Monoid Diagrams
@@ -62,7 +62,7 @@ Definition StrongPromonadRecoveredMap : StrongProfHomS MC P Q
 
     仅此最后一步使用给定强对 coend。在完全相同态射上复用已接收的单位及乘法识别定理。 *)
 
-Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC,
+Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC),
   HasProfComp C C C Q P).
 
 (** Both full diagrams follow from recovered pure and composition laws. *)
@@ -70,7 +70,7 @@ Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} MC,
 (** 两个完整交换图由恢复的纯律及复合律导出。 *)
 
 Lemma strong_promonad_recovered_hom
-  : @is_monoid_hom (StrongProfCat MC) (StrongProfMonoidal MC HC)
+  : @is_monoid_hom (StrongProfCat C (MC := MC)) (StrongProfMonoidal MC HC)
       (StrongPromonadMonoidObj MC HC P HP SP)
       (StrongPromonadMonoidObj MC HC Q HQ SQ) StrongPromonadRecoveredMap.
 Proof.

@@ -29,7 +29,7 @@ Proof.
   pose proof (H tt tt B.M.E.flip B.M.E.reset E) as Ebad.
   specialize (Ebad false). discriminate Ebad.
 Qed.
-Lemma strength : is_prof_strength_hom (hasProfStrength B.Q) SQ a.
+Lemma strength : is_prof_strength_hom (SP := hasProfStrength B.Q) (SQ := SQ) a.
 Proof. intros Z X Y x u. exact tt. Qed.
 Definition descended seed := FullPromonadStrength B.S.MC B.Q Q B.M.H HQ a pure sequencing
   (hasProfStrength B.Q) SQ strength B.M.HS (full seed).
