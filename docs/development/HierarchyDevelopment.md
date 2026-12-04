@@ -5,6 +5,13 @@ structures. Declare increments with `Minks.Mixin` and complete bundles with
 `Minks.Struct`. Rocq classes and records are the generated interfaces seen by
 clients. Construct values and prove laws with ordinary Rocq commands.
 
+For existing interfaces, follow the [Minks migration workflow](MinksMigration.md).
+It covers the hand-written changes to layout, binders, Sections, construction,
+proof transparency, notation and actual consumers. Schedule complete
+application modules before general constructions and foundations. Within a
+module, follow its local dependency order and use existing lower interfaces
+until their own migration.
+
 ## Components and shared choices
 
 - State the theorem for the components used by its statement and proof. In
