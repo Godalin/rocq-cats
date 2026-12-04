@@ -85,7 +85,8 @@ let titled title kind block =
 
 (* coqdoc's LaTeX backend uses the first declaration at a source position.
    Redirect references to that destination in the combined --glob-from input.
-   coqdoc still renders the source spelling and the reference's original kind. *)
+   The same start byte can have both a name span and a synthetic one-byte
+   span. Coqdoc still renders the source spelling and the original kind. *)
 let link_glob files =
   let aliases = Hashtbl.create 64 in
   let index glob =
@@ -95,8 +96,9 @@ let link_glob files =
         let first = Hashtbl.create 64 in
         List.iter (fun line -> match String.split_on_char ' ' line with
           | [_; range; scope; name] when range <> "" && range.[0] <> '-' ->
-              (match Hashtbl.find_opt first range with
-               | None -> Hashtbl.add first range (scope, name)
+              let start = String.sub range 0 (String.index range ':') in
+              (match Hashtbl.find_opt first start with
+               | None -> Hashtbl.add first start (scope, name)
                | Some target when name <> "<>" && target <> (scope, name) ->
                    Hashtbl.replace aliases (library, scope, name) target
                | Some _ -> ())

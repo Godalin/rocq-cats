@@ -220,6 +220,22 @@ let () =
         failwith ("PDF reference did not link to Minks.Struct ExportPointed: " ^ name))
       ["constructor", "MakeExportPointed"; "definition", "ExportPointedToExportPointOn";
        "class", "ExportPointOn"];
+    (* Native coqdoc indexes declaration destinations by their start byte,
+       including a synthetic one-byte span beside the original name span. *)
+    let short_glob = String.split_on_char '\n' glob |> List.map (fun line ->
+      match String.split_on_char ' ' line with
+      | ["constr"; range; "<>"; "MakeExportPointed"] ->
+          let start = String.sub range 0 (String.index range ':') in
+          String.concat " " ["constr"; start ^ ":" ^ start; "<>"; "MakeExportPointed"]
+      | _ -> line) |> String.concat "\n" in
+    write combined (Docs_pdf.Pdf.link_glob [client_glob; short_glob]);
+    run "rocq" ["doc"; "--latex"; "--glob-from"; combined; "--utf8"; "--gallina";
+      "--body-only"; "--no-index"; "-R"; output; "CatsTests.documentation";
+      "-o"; output ^ "/short-span.tex"; input; use];
+    let short_latex = read (output ^ "/short-span.tex") in
+    if not (contains short_latex
+      ("\\coqref{" ^ target ^ "}{\\coqdocconstructor{MakeExportPointed}}")) then
+      failwith "PDF reference missed a same-start synthetic declaration span";
     List.iter (fun token -> if not (contains latex token) then
       failwith ("missing Minks LaTeX declaration: " ^ token))
       ["HasExportPoint"; "ExportPointed"; "exports"; "ExportPointOn"])
