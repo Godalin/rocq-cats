@@ -254,7 +254,7 @@ Next Obligation.
     m (Z ⊗ X,Z ⊗ W) (ιPr[P; P; Z ⊗ Y]
       (pstrength[hasProfStrength P; Z] x,pstrength[hasProfStrength P; Z] y))).
   transitivity (m (Z ⊗ X,Z ⊗ W)
-    (prof_comp_strength MC P P (hasProfStrength P) (hasProfStrength P)
+    (prof_comp_strength MC P P (SQ := hasProfStrength P) (SP := hasProfStrength P)
       Z X W (ιPr[P; P; Y] (x,y)))).
   - symmetry. exact (mK.2 Z X W (ιPr[P; P; Y] (x,y))).
   - apply func_proper.

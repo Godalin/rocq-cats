@@ -23,7 +23,8 @@ Module S := SmallModel.
 Module E := Effects.
 Definition P := ConstPromonadOps S.C E.M.
 Definition H := hasPromonadOps P.
-Definition SP := ConstPromonadStrength S.MC E.M.
+Definition SP : HasProfStrength (MC := S.MC) P := ConstPromonadStrength S.MC E.M.
+#[local] Existing Instance SP.
 Definition HS := ConstPromonadIsStrength S.MC E.M.
 Program Definition choice
     (Q P : Fct ((S.C^op) ×C S.C) (SetCat@{Set Set _ _}))
@@ -52,7 +53,7 @@ Example right_computes (b : bool) : m (tt,tt) (right E.flip E.reset E.flip) b = 
 Proof. destruct b; vm_compute; reflexivity. Qed.
 Example strength_computes (b : bool)
   : m (tt,tt)
-      (@prof_strength S.C S.MC (P ∘Pr P) (ProfCompStrength S.MC P P SP SP)
+      (@prof_strength S.C S.MC (P ∘Pr P) (ProfCompStrength S.MC P P)
         tt tt tt (pair E.flip E.reset)) b = false.
 Proof. destruct b; vm_compute; reflexivity. Qed.
 End Model.

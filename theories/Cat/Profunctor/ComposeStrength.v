@@ -38,7 +38,7 @@ Section CompositionStrength.
 Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
 Context (Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _})).
-Context (SQ : HasProfStrength (MC := MC) Q) (SP : HasProfStrength (MC := MC) P).
+Context `{SQ : !HasProfStrength (MC := MC) Q} `{SP : !HasProfStrength (MC := MC) P}.
 
 (** ** Two Fixed Boundary Coends
 
@@ -290,9 +290,12 @@ Proof.
 Defined.
 
 (** Explicitly enable the composite strength on the supplied composition.
-    Importing the module registers no chosen strength or coend model. *)
+    Infer the two input strengths from the local instances, or pass them
+    by name to select particular witnesses. Importing the module registers
+    no chosen strength or coend model. *)
 
-(** 在给定复合上显式启用复合强度；导入模块不注册选定强度或 coend 模型。 *)
+(** 在给定复合上显式启用复合强度。两个输入强度可由局部实例推断，也可按名称
+    指定所需见证。导入模块不注册选定强度或 coend 模型。 *)
 
 Program Definition ProfCompStrength
   : HasProfStrength (MC := MC) (Q ∘Pr P)
