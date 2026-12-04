@@ -142,7 +142,7 @@ Context (HS : IsPromonadStrength MC H SP).
 (** 原纯强度方程提供完整保持律。 *)
 
 Lemma promonad_unit_strength
-  : is_prof_strength_hom (HomProfStrength MC) SP (PromonadUnitN P H).
+  : is_prof_strength_hom (SP := HomProfStrength MC) (SQ := SP) (PromonadUnitN P H).
 Proof.
   intros Z X Y f.
   change (pureᵖ[H; Z ⊲ lower f] ≈S pstrength[SP; Z] pureᵖ[H; lower f]).

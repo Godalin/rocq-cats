@@ -46,6 +46,10 @@ Example second_strength
   := eq_refl.
 Fail Check (eq_refl : hasProfStrength first_prof = second).
 
+Example selected_action (Z : C)
+  : prof_strengthN (HasProfStrength := first) Z = @prof_strengthN C MC P first Z
+  := eq_refl.
+
 Example inherited_component
   : inherited_strength first_prof = first
   := eq_refl.
@@ -54,6 +58,28 @@ Fail Definition unchosen_bundle
   : @StrongProf _ MC
   := ltac:(typeclasses eauto).
 End Choices.
+
+(** * Rewriting preservation for two fixed strengths *)
+
+Section PreservationRewriting.
+Context {C : Cat} `{MC : !HasMonoidal C}
+  (P Q : Fct ((C^op) ×C C) SetCat).
+Context `{SP : !HasProfStrength P} `{SQ : !HasProfStrength Q}.
+Context (α β : P ⇒ Q) (E : α ≈N β).
+
+Example forgetful_context_is_inferred
+  : StrongProfForgetF C = StrongProfForgetF C (MC := MC)
+  := eq_refl.
+
+Example preservation_rewrites (H : is_prof_strength_hom α)
+  : is_prof_strength_hom β.
+Proof. rewrite <- E. exact H. Qed.
+
+Example inferred_strength_projection (Z : C)
+  : prof_strengthN (P := P) Z = @prof_strengthN C MC P SP Z
+  := eq_refl.
+
+End PreservationRewriting.
 
 (** * Rewriting through the lifted composition operation
 
@@ -65,13 +91,13 @@ Context {C : Cat} (MC : HasMonoidal C)
   (Q Q' P P' : @StrongProf _ MC)
   `{HC : !HasProfComp C C C Q P}
   `{HC' : !HasProfComp C C C Q' P'}.
-Context (β β' : StrongProfHomS MC Q Q')
-  (α α' : StrongProfHomS MC P P')
+Context (β β' : StrongProfHomS (MC := MC) Q Q')
+  (α α' : StrongProfHomS (MC := MC) P P')
   (Eβ : β ≈S β') (Eα : α ≈S α').
 
 Example rewrite_composite
   : @carrier_equiv
-      (StrongProfHomS MC
+      (StrongProfHomS (MC := MC)
         (@StrongProfComp C MC Q P HC) (@StrongProfComp C MC Q' P' HC'))
       (@StrongProfCompMap C MC Q Q' P P' HC HC' β α)
       (@StrongProfCompMap C MC Q Q' P P' HC HC' β' α').
@@ -104,7 +130,7 @@ Definition HC
 Definition CP
   := @StrongProfComp C MC A A HC.
 Definition a
-  := strong_prof_id MC A.
+  := strong_prof_id A.
 Definition mapped
   := @StrongProfCompMap C MC A A A A HC HC a a.
 Definition input

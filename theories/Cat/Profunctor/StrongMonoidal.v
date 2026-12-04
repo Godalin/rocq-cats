@@ -177,7 +177,7 @@ Definition StrongProfMonoidal
 (** 导出的张量映射在指定子集相等下等于原强复合映射，不识别见证。 *)
 
 Lemma strong_prof_monoidal_map {Q Q' P P' : K}
-    (β : StrongProfHomS MC Q Q') (α : StrongProfHomS MC P P')
+    (β : StrongProfHomS (MC := MC) Q Q') (α : StrongProfHomS (MC := MC) P P')
   : @HomEq K _ _
       (tensor_map (IM := HasMonoidal_interchange StrongProfMonoidal) β α)
       (@StrongProfCompMap C MC Q Q' P P' (HC Q P) (HC Q' P') β α).

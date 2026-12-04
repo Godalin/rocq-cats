@@ -212,7 +212,7 @@ Context `{HC : !HasProfComp C C C P P}.
 (** 乘法恰好保持给定的复合强度。 *)
 
 Lemma promonad_coend_mul_strength
-  : is_prof_strength_hom (ProfCompStrength MC P P SP SP) SP
+  : is_prof_strength_hom (SP := ProfCompStrength MC P P SP SP) (SQ := SP)
       (PromonadCompN P H).
 Proof.
   intros Z X Y.

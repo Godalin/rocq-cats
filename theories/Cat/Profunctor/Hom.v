@@ -151,7 +151,7 @@ Let H
     显式提升分量让值界与上下文函子的辅助尊重性层级保持分离。 *)
 
 Program Definition HomProfStrengthN (Z : @Ob C)
-  : H ⇒ ProfContext MC H Z
+  : H ⇒ ProfContext (MC := MC) H Z
   :=
   {|nt XY :=
       {|func h :=

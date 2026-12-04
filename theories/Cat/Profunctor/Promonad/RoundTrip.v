@@ -159,7 +159,7 @@ Definition PromonadReturnStrength : HasProfStrength (MC := MC) (PromonadReturn P
 (** 提升与该相同上下文作用交换。 *)
 
 Lemma promonad_return_raise_strength
-  : is_prof_strength_hom SP PromonadReturnStrength (PromonadReturnRaiseN P H).
+  : is_prof_strength_hom (SP := SP) (SQ := PromonadReturnStrength) (PromonadReturnRaiseN P H).
 Proof. intros Z X Y x. reflexivity. Qed.
 
 (** Lowering also commutes with that same selected context action. *)
@@ -167,7 +167,7 @@ Proof. intros Z X Y x. reflexivity. Qed.
 (** 降低也与该相同选定上下文作用交换。 *)
 
 Lemma promonad_return_lower_strength
-  : is_prof_strength_hom PromonadReturnStrength SP (PromonadReturnLowerN P H).
+  : is_prof_strength_hom (SP := PromonadReturnStrength) (SQ := SP) (PromonadReturnLowerN P H).
 Proof. intros Z X Y x. reflexivity. Qed.
 
 End Strength.

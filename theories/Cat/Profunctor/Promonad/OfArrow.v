@@ -32,7 +32,7 @@ Let P : Fct ((C^op) ×C C) (SetCat@{u p _ _}) := FctHomProf A A.
 (** 原箭头上的原上下文作用，保持显式提升。 *)
 
 Program Definition ArrowProfStrengthN (Z : C)
-  : P ⇒ ProfContext MC P Z
+  : P ⇒ ProfContext (MC := MC) P Z
   := {|nt XY := {|func f := {|lower := context[A; Z; lower f]|}|}|}.
 Next Obligation.
   intros f g E. refine {|lower := _|}.

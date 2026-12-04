@@ -49,7 +49,7 @@ Example selected_associator_inverse
 Program Definition flip : BoolS →r BoolS := {|func := negb|}.
 Program Definition flipN : A ⇒ A := {|nt _ := flip|}.
 Next Obligation. intros x. reflexivity. Qed.
-Definition flipA : StrongProfHomS M.MC A A
+Definition flipA : StrongProfHomS (MC := M.MC) A A
   := (flipN; λ _ _ _ _, eq_refl).
 
 Definition input (x y : bool) : AA (tt,tt)
@@ -70,7 +70,7 @@ Definition observe : AA (tt,tt) →r (BoolS ×S BoolS)
 (** The left tensor factor acts on the second execution value. *)
 
 Example tensor_computes (x y : bool)
-  : observe ((@tensor_map K _ _ A A A A flipA (strong_prof_id M.MC A)).1
+  : observe ((@tensor_map K _ _ A A A A flipA (strong_prof_id A)).1
       (tt,tt) (input x y)) = (x,negb y).
 Proof. destruct x,y; vm_compute; reflexivity. Qed.
 
@@ -94,11 +94,11 @@ Proof. destruct x; vm_compute; reflexivity. Qed.
 
 (** Compare maps in the specified equality and exercise actual rewriting. *)
 
-Example tensor_matches_composition (f g : StrongProfHomS M.MC A A)
+Example tensor_matches_composition (f g : StrongProfHomS (MC := M.MC) A A)
   : @HomEq K _ _ (@tensor_map K _ _ A A A A f g)
       (@StrongProfCompMap M.C M.MC A A A A (M.HC A A) (M.HC A A) f g).
 Proof. exact (strong_prof_monoidal_map M.MC M.HC f g). Qed.
-Example tensor_rewrite (f g : StrongProfHomS M.MC A A) (E : f ≈S g)
+Example tensor_rewrite (f g : StrongProfHomS (MC := M.MC) A A) (E : f ≈S g)
   : @HomEq K _ _ (@tensor_map K _ _ A A A A f f)
       (@tensor_map K _ _ A A A A g g).
 Proof.
