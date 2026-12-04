@@ -237,7 +237,7 @@ Proof.
     transitivity (fmap M (KleisliRecoveryN X ∘ KleisliRecoveryInvN X) m).
     + symmetry. exact (@fmap_comp _ _ _ _ (@isFct SetCat SetCat M) _ _ _
         (KleisliRecoveryN X) (KleisliRecoveryInvN X) m).
-    + transitivity (fmap M (id[M X]) m).
+    + transitivity (fmap M id[M X] m).
       * assert (E : KleisliRecoveryN X ∘ KleisliRecoveryInvN X ≈
           id[M X]) by (intros v; reflexivity).
         exact (@fmap_proper _ _ _ _ (@isFct SetCat SetCat M) _ _ _ _ E m).

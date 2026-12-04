@@ -50,7 +50,7 @@ Local Opaque CartHasMonoidal.
 Section Naming.
 Universes o u p.
 Context {K : Cat@{o u p _ _}}
-    (A : @Arrow (SetCat@{u p _ _}) K
+  (A : @Arrow (SetCat@{u p _ _}) K
       (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct)).
 
 (** Substitute each ordinary input purely into the computation. *)
@@ -83,8 +83,8 @@ Proof. intros f g H x. cbn. rewrite H. reflexivity. Qed.
 
 Lemma arrow_dynamic_name_pre {X X' Y : SetC@{u p}}
     (f : Hom (A X) (A Y)) (h : X' →r X)
-  : arrow_dynamic_name (f ∘ arr[A; h]) ≈f
-      (arrow_dynamic_name f ∘r h).
+  : arrow_dynamic_name (f ∘ arr[A; h])
+    ≈f (arrow_dynamic_name f ∘r h).
 Proof.
   intros x. change ((f ∘ arr[A; h]) ∘ arr[A; const_resp UnitS x] ≈
     f ∘ arr[A; const_resp UnitS (h x)]).
@@ -98,8 +98,8 @@ Qed.
 
 Lemma arrow_dynamic_name_post {X Y Z : SetC@{u p}}
     (f : Hom (A X) (A Y)) (k : Hom (A Y) (A Z))
-  : arrow_dynamic_name (k ∘ f) ≈f
-      (k _* ∘r arrow_dynamic_name f).
+  : arrow_dynamic_name (k ∘ f)
+    ≈f (k _* ∘r arrow_dynamic_name f).
 Proof. intros x. apply comp_assoc. Qed.
 
 (** Package naming as a native Hom-setoid map. Its two setoids may have
@@ -196,9 +196,9 @@ Lemma arrow_apply_pair_post {X Y Z : SetC@{u p}}
   : apply[AA; Y; Z] ∘ arr[AA;
       (k _* ∘r arrow_apply_pair AA X Y) × id_resp] ≈ k.
 Proof.
-  transitivity ((apply[AA; Y; Z] ∘
-    arr[AA; k _* × id_resp]) ∘
-      arr[AA; arrow_apply_pair AA X Y × id_resp]).
+  transitivity ((apply[AA; Y; Z]
+    ∘ arr[AA; k _* × id_resp])
+      ∘ arr[AA; arrow_apply_pair AA X Y × id_resp]).
   - rewrite comp_assoc, <- fmap_comp. apply comp_proper;
       [reflexivity |]. apply fmap_proper. intros [x y].
     split; reflexivity.
@@ -219,13 +219,16 @@ Definition arrow_dynamic_eval {X Y : SetC@{u p}}
 
 (** 求值保持保相等命名的逐点相等。 *)
 
-Global Instance arrow_dynamic_eval_proper {X Y : SetC@{u p}}
-  : Proper (@HomEq SetCat X (ArrowGlobalF AA Y) ==> HomEq)
+Global Instance arrow_dynamic_eval_proper
+    {X Y : SetC@{u p}}
+  : Proper (@HomEq SetCat X (ArrowGlobalF AA Y)
+        ==> HomEq)
       (@arrow_dynamic_eval X Y).
 Proof.
-  intros f g H. unfold arrow_dynamic_eval. apply comp_proper;
-    [reflexivity |]. apply fmap_proper. intros x.
-  split; [exact (H x)|exact tt].
+  intros f g H. unfold arrow_dynamic_eval.
+  apply comp_proper;
+    [reflexivity |]. apply fmap_proper.
+  intros x. split; [exact (H x)|exact tt].
 Qed.
 
 (** Evaluating the name reconstructs the original computation. *)
@@ -240,8 +243,8 @@ Proof.
   pose (q := (π1 : (X ×S UnitS) →r X)).
   pose (k := f ∘ arr[AA; q]).
   transitivity ((apply[AA; UnitS; Y] ∘ arr[AA;
-    (k _* ∘r arrow_apply_pair AA X UnitS) × id_resp]) ∘
-      arr[AA; j]).
+    (k _* ∘r arrow_apply_pair AA X UnitS) × id_resp])
+      ∘ arr[AA; j]).
   - unfold arrow_dynamic_eval.
     rewrite comp_assoc, <- fmap_comp. apply comp_proper;
       [reflexivity |]. apply fmap_proper. intros x. split.
@@ -552,8 +555,8 @@ Qed.
 
 Lemma dynamic_naming_context {X Y : SetC@{u p}} (Z : SetC@{u p})
     (f : Hom (AA X) (AA Y))
-  : arrow_dynamic_name AA (context[AA; Z; f]) ≈f
-    context[ArrowKleisli; Z; arrow_dynamic_name AA f].
+  : arrow_dynamic_name AA (context[AA; Z; f])
+    ≈f context[ArrowKleisli; Z; arrow_dynamic_name AA f].
 Proof.
   intros [z x]. exact (arrow_dynamic_name_context AA Z f z x).
 Qed.
@@ -662,8 +665,8 @@ Definition ArrowKleisliApply
 (** 命名在命名所给计算值后保持应用，保留通常输入。 *)
 
 Lemma dynamic_naming_apply (X Y : SetC@{u u})
-  : arrow_dynamic_name AA apply[AA; X; Y] ≈f
-    (apply[ArrowKleisliApply; X; Y] ∘r
+  : arrow_dynamic_name AA apply[AA; X; Y]
+    ≈f (apply[ArrowKleisliApply; X; Y] ∘r
       (arrow_dynamic_name_resp AA X Y × id_resp)).
 Proof.
   intros [f x].
@@ -682,8 +685,8 @@ Qed.
 (** 求值在求值所给计算值后保持重建应用，使用原生 Hom 相等。 *)
 
 Lemma dynamic_evaluation_apply (X Y : SetC@{u u})
-  : arrow_dynamic_eval AA apply[ArrowKleisliApply; X; Y] ≈
-    apply[AA; X; Y] ∘ arr[AA;
+  : arrow_dynamic_eval AA apply[ArrowKleisliApply; X; Y]
+    ≈ apply[AA; X; Y] ∘ arr[AA;
       arrow_dynamic_eval_resp AA X Y × id_resp].
 Proof.
   transitivity (arrow_dynamic_eval AA
@@ -696,8 +699,8 @@ Proof.
     + exact (dynamic_naming_apply X Y (arrow_dynamic_eval AA f,x)).
     + exact (arrow_dynamic_name_eval AA f x).
   - transitivity (arrow_dynamic_eval AA
-      (arrow_dynamic_name AA apply[AA; X; Y]) ∘
-        arr[AA; arrow_dynamic_eval_resp AA X Y × id_resp]).
+      (arrow_dynamic_name AA apply[AA; X; Y])
+        ∘ arr[AA; arrow_dynamic_eval_resp AA X Y × id_resp]).
     + exact (dynamic_evaluation_pre AA _ _).
     + apply comp_proper; [exact (arrow_dynamic_eval_name AA _)|reflexivity].
 Qed.
@@ -738,8 +741,8 @@ Context {K : Cat@{o u p _ _}} (AA : ArrowApply K).
 
 Lemma dynamic_naming_first {X Y : SetC@{u p}} (Z : SetC@{u p})
     (f : Hom (AA X) (AA Y))
-  : arrow_dynamic_name AA first[AA; f; Z] ≈f
-      first[ArrowKleisli AA; arrow_dynamic_name AA f; Z].
+  : arrow_dynamic_name AA first[AA; f; Z]
+    ≈f first[ArrowKleisli AA; arrow_dynamic_name AA f; Z].
 Proof.
   change (@HomEq (KleisliCat (ArrowMonad AA)) (X ×S Z) (Y ×S Z)
     (fmap (DynamicNamingF AA) first[AA; f; Z])
@@ -766,8 +769,8 @@ Qed.
 
 Lemma dynamic_naming_split {X Y X' Y' : SetC@{u p}}
     (f : Hom (AA X) (AA Y)) (g : Hom (AA X') (AA Y'))
-  : arrow_dynamic_name AA (f ***[AA] g) ≈f
-      (arrow_dynamic_name AA f ***[ArrowKleisli AA] arrow_dynamic_name AA g).
+  : arrow_dynamic_name AA (f ***[AA] g)
+    ≈f (arrow_dynamic_name AA f ***[ArrowKleisli AA] arrow_dynamic_name AA g).
 Proof.
   change (@HomEq (KleisliCat (ArrowMonad AA)) (X ×S X') (Y ×S Y')
     (fmap (DynamicNamingF AA) (f ***[AA] g))
@@ -789,8 +792,8 @@ Qed.
 
 Lemma dynamic_naming_fanout {W X Y : SetC@{u p}}
     (f : Hom (AA W) (AA X)) (g : Hom (AA W) (AA Y))
-  : arrow_dynamic_name AA (f &&&[AA] g) ≈f
-      (arrow_dynamic_name AA f &&&[ArrowKleisli AA] arrow_dynamic_name AA g).
+  : arrow_dynamic_name AA (f &&&[AA] g)
+    ≈f (arrow_dynamic_name AA f &&&[ArrowKleisli AA] arrow_dynamic_name AA g).
 Proof.
   change (@HomEq (KleisliCat (ArrowMonad AA)) W (X ×S Y)
     (fmap (DynamicNamingF AA) (f &&&[AA] g))
@@ -829,8 +832,8 @@ Local Opaque monad_pair arrow_fanout.
 
 Lemma dynamic_applicative_pair (X Y : SetC@{u p})
     (f : ArrowGlobalF AA X) (g : ArrowGlobalF AA Y)
-  : φ₂[MonadA (ArrowStrongM AA); X; Y] (f,g) ≈S
-      φ₂[ArrowA K AA; X; Y] (f,g).
+  : φ₂[MonadA (ArrowStrongM AA); X; Y] (f,g)
+    ≈S φ₂[ArrowA K AA; X; Y] (f,g).
 Proof.
   symmetry.
   pose (nf := @arrow_dynamic_name K AA UnitS X f).

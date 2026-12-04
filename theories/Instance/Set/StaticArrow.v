@@ -56,7 +56,7 @@ Definition StaticRecoveredA
 (** 先求值外层全局元素，再通过原 Applicative 映射终参数求值。两步均复用
     选定指数单位同构，并保留显式逆。 *)
 
-Definition StaticRecoveryIso (X : @Ob C)
+Definition StaticRecoveryIso (X : C)
   : StaticRecoveredA X ≅[C] B X
   := iso_trans (exp_unit_iso (B (X ^ 1)%ob))
     (fmap B (exp_unit_iso X).1;
@@ -91,7 +91,7 @@ Definition StaticRecoveryNatIso
 
 (** 回收在原有广集相等下逐点保持纯值。 *)
 
-Lemma static_recovery_pure (X : @Ob C)
+Lemma static_recovery_pure (X : C)
   : (StaticRecoveryN X) ∘ pure[StaticRecoveredA] X ≈ pure[B] X.
 Proof.
   intros x.
@@ -106,7 +106,7 @@ Qed.
 (** 回收保持原有有序 Applicative tensorator；将函子恒等律直接应用于所得值，
     避免重写展开带效应计算。 *)
 
-Lemma static_recovery_pair (X Y : @Ob C)
+Lemma static_recovery_pair (X Y : C)
   : StaticRecoveryN (X × Y)%ob ∘ φ₂[StaticRecoveredA; X; Y] ≈
       φ₂[B; X; Y] ∘ (StaticRecoveryN X × StaticRecoveryN Y).
 Proof.
@@ -121,7 +121,7 @@ Qed.
 
 (** 回收保持每个提升后的通常二元运算。 *)
 
-Lemma static_recovery_lift2 {X Y Z : @Ob C} (h : X ×S Y →r Z)
+Lemma static_recovery_lift2 {X Y Z : C} (h : X ×S Y →r Z)
   : StaticRecoveryN Z ∘ lift₂[StaticRecoveredA; h] ≈
       lift₂[B; h] ∘ (StaticRecoveryN X × StaticRecoveryN Y).
 Proof.
@@ -146,7 +146,7 @@ Definition StaticRecoveryInvN
 
 (** 抽象的左往返定律，使客户端无需在大计算上归约选定逆见证。 *)
 
-Lemma static_recovery_inv_l (X : @Ob C) (v : StaticRecoveredA X)
+Lemma static_recovery_inv_l (X : C) (v : StaticRecoveredA X)
   : StaticRecoveryInvN X (StaticRecoveryN X v) ≈S v.
 Proof. exact (fst (StaticRecoveryIso X).2.2 v). Qed.
 
@@ -154,7 +154,7 @@ Proof. exact (fst (StaticRecoveryIso X).2.2 v). Qed.
 
 (** 对每个原有值，正向映射也消去逆映射。 *)
 
-Lemma static_recovery_inv_r (X : @Ob C) (v : B X)
+Lemma static_recovery_inv_r (X : C) (v : B X)
   : StaticRecoveryN X (StaticRecoveryInvN X v) ≈S v.
 Proof. exact (snd (StaticRecoveryIso X).2.2 v). Qed.
 
@@ -162,7 +162,7 @@ Proof. exact (snd (StaticRecoveryIso X).2.2 v). Qed.
 
 (** 逆变换也保持纯值。 *)
 
-Lemma static_recovery_inverse_pure (X : @Ob C)
+Lemma static_recovery_inverse_pure (X : C)
   : StaticRecoveryInvN X ∘ pure[B] X ≈ pure[StaticRecoveredA] X.
 Proof.
   intros x.
@@ -178,7 +178,7 @@ Qed.
 
 (** 逆变换保持有序配对，只使用正向比较、尊重性及两条互逆方程。 *)
 
-Lemma static_recovery_inverse_pair (X Y : @Ob C)
+Lemma static_recovery_inverse_pair (X Y : C)
   : StaticRecoveryInvN (X × Y)%ob ∘ φ₂[B; X; Y] ≈
       φ₂[StaticRecoveredA; X; Y] ∘
         (StaticRecoveryInvN X × StaticRecoveryInvN Y).
@@ -204,7 +204,7 @@ Qed.
 
 (** 逆变换也保持每个提升后的通常二元运算。 *)
 
-Lemma static_recovery_inverse_lift2 {X Y Z : @Ob C} (h : X ×S Y →r Z)
+Lemma static_recovery_inverse_lift2 {X Y Z : C} (h : X ×S Y →r Z)
   : StaticRecoveryInvN Z ∘ lift₂[B; h] ≈
       lift₂[StaticRecoveredA; h] ∘
         (StaticRecoveryInvN X × StaticRecoveryInvN Y).

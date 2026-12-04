@@ -21,7 +21,7 @@ Local Open Scope monoidal_scope.
 
 Section Cartesian.
 Context {C K : Cat} `{HC : !HasCartesian C}
-    (A : @Arrow C K CartHasMonoidal).
+  (A : @Arrow C K CartHasMonoidal).
 
 Let V
   : HasMonoidal C
@@ -60,11 +60,11 @@ Program Definition ArrowHasAssociator
       |}
   |}.
 Next Obligation.
-  change (arr[A; (@product_assoc C _ W X (Y × Z)).1] ∘
-    arr[A; (@product_assoc C _ (W × X) Y Z).1] ≈
-    second[A; arr[A; (@product_assoc C _ X Y Z).1]; W] ∘
-      (arr[A; (@product_assoc C _ W (X × Y) Z).1] ∘
-        first[A; arr[A; (@product_assoc C _ W X Y).1]; Z])).
+  change (arr[A; (@product_assoc C _ W X (Y × Z)).1]
+    ∘ arr[A; (@product_assoc C _ (W × X) Y Z).1]
+    ≈ second[A; arr[A; (@product_assoc C _ X Y Z).1]; W]
+      ∘ (arr[A; (@product_assoc C _ W (X × Y) Z).1]
+        ∘ first[A; arr[A; (@product_assoc C _ W X Y).1]; Z])).
   rewrite arrow_second_arr, arrow_first_arr, <- !fmap_comp.
   apply fmap_proper.
   exact (@tensor_assoc_pentagon C _ _ W X Y Z).
@@ -107,9 +107,9 @@ Program Definition ArrowIsPremonoidal
   :=
   {|tensor_triangle := _|}.
 Next Obligation.
-  change (second[A; arr[A; (π2 : Hom (1 × Y) Y)]; X] ∘
-    arr[A; (@product_assoc C _ X 1 Y).1] ≈
-    first[A; arr[A; (π1 : Hom (X × 1) X)]; Y]).
+  change (second[A; arr[A; (π2 : Hom (1 × Y) Y)]; X]
+    ∘ arr[A; (@product_assoc C _ X 1 Y).1]
+    ≈ first[A; arr[A; (π1 : Hom (X × 1) X)]; Y]).
   rewrite arrow_second_arr, arrow_first_arr, <- fmap_comp.
   apply fmap_proper.
   exact (tensor_triangle (IsPremonoidal := HasMonoidal_isPremonoidal V) X Y).

@@ -41,7 +41,7 @@ Context `{HI : !HasProfComp C C C Q P}.
 Context (K X W : C).
 Context `{HS : !HasCoend SetCat (ProfCompKernel R (Q ∘Pr P) X W)}.
 Context `{HT : !HasCoend SetCat
-    (ProfCompKernel R (Q ∘Pr P) (K ⊗ X) (K ⊗ W))}.
+  (ProfCompKernel R (Q ∘Pr P) (K ⊗ X) (K ⊗ W))}.
 
 (** Both context-extended middle indices retain the original value order. *)
 
@@ -91,7 +91,7 @@ Context `{HI : !HasProfComp C C C R Q}.
 Context (K X W : C).
 Context `{HS : !HasCoend SetCat (ProfCompKernel (R ∘Pr Q) P X W)}.
 Context `{HT : !HasCoend SetCat
-    (ProfCompKernel (R ∘Pr Q) P (K ⊗ X) (K ⊗ W))}.
+  (ProfCompKernel (R ∘Pr Q) P (K ⊗ X) (K ⊗ W))}.
 
 (** Strength acts separately on all three values in the original order. *)
 
@@ -145,9 +145,9 @@ Context (K X W : C).
 Context `{HLS : !HasCoend SetCat (ProfCompKernel R (Q ∘Pr P) X W)}.
 Context `{HRS : !HasCoend SetCat (ProfCompKernel (R ∘Pr Q) P X W)}.
 Context `{HLT : !HasCoend SetCat
-    (ProfCompKernel R (Q ∘Pr P) (K ⊗ X) (K ⊗ W))}.
+  (ProfCompKernel R (Q ∘Pr P) (K ⊗ X) (K ⊗ W))}.
 Context `{HRT : !HasCoend SetCat
-    (ProfCompKernel (R ∘Pr Q) P (K ⊗ X) (K ⊗ W))}.
+  (ProfCompKernel (R ∘Pr Q) P (K ⊗ X) (K ⊗ W))}.
 
 Let aS := @prof_associator C C C C R Q P HPQ HQR X W HLS HRS.
 Let aT := @prof_associator C C C C R Q P HPQ HQR

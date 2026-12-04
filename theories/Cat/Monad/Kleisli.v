@@ -22,8 +22,8 @@ Local Open Scope monad_scope.
 
 (** 先运行第二个参数，再将第一个参数扩张到所得结果。 *)
 
-Definition kleisli_comp {C : Cat} (M : Monad C) {X Y Z : @Ob C}
-    (g : Hom Y (M Z)) (f : Hom X (M Y))
+Definition kleisli_comp {C : Cat} (M : Monad C)
+    {X Y Z : C} (g : Hom Y (M Z)) (f : Hom X (M Y))
   : Hom X (M Z)
   := kleisli_extend M g ∘ f.
 
@@ -47,17 +47,20 @@ Context {C : Cat} (M : Monad C).
 
 (** Kleisli 复合保持两个参数的指定箭头相等。 *)
 
-Global Instance kleisli_comp_proper {X Y Z : @Ob C}
-  : Proper (HomEq ==> HomEq ==> HomEq) (@kleisli_comp C M X Y Z).
+Global Instance kleisli_comp_proper {X Y Z : C}
+  : Proper (HomEq ==> HomEq ==> HomEq)
+      (@kleisli_comp C M X Y Z).
 Proof.
-  intros g g' Hg f f' Hf. unfold kleisli_comp. rewrite Hg, Hf. reflexivity.
+  intros g g' Hg f f' Hf. unfold kleisli_comp.
+  rewrite Hg, Hf. reflexivity.
 Qed.
 
 (** The monad unit is a right identity for Kleisli composition. *)
 
 (** Monad 单位是 Kleisli 复合的右恒等。 *)
 
-Lemma kleisli_comp_id_r {X Y : @Ob C} (f : Hom X (M Y))
+Lemma kleisli_comp_id_r {X Y : C}
+    (f : Hom X (M Y))
   : f ∘K[M] η[M] X ≈ f.
 Proof. apply kleisli_extend_pure. Qed.
 
@@ -65,18 +68,22 @@ Proof. apply kleisli_extend_pure. Qed.
 
 (** Monad 单位也是左恒等。 *)
 
-Lemma kleisli_comp_id_l {X Y : @Ob C} (f : Hom X (M Y))
+Lemma kleisli_comp_id_l {X Y : C}
+    (f : Hom X (M Y))
   : η[M] Y ∘K[M] f ≈ f.
 Proof.
-  unfold kleisli_comp. rewrite kleisli_extend_unit, comp_id_l. reflexivity.
+  unfold kleisli_comp.
+  rewrite kleisli_extend_unit, comp_id_l.
+  reflexivity.
 Qed.
 
 (** Associativity reuses the extension law and preserves execution order. *)
 
 (** 结合律复用扩张定律，并保持执行顺序。 *)
 
-Lemma kleisli_comp_assoc {W X Y Z : @Ob C}
-    (h : Hom Y (M Z)) (g : Hom X (M Y)) (f : Hom W (M X))
+Lemma kleisli_comp_assoc {W X Y Z : C}
+    (h : Hom Y (M Z)) (g : Hom X (M Y))
+    (f : Hom W (M X))
   : (h ∘K[M] g) ∘K[M] f ≈ h ∘K[M] (g ∘K[M] f).
 Proof.
   unfold kleisli_comp. rewrite kleisli_extend_assoc. apply comp_assoc.
@@ -90,7 +97,7 @@ Qed.
 Program Definition KleisliCat
   : Cat
   :=
-  {|Ob := @Ob C
+  {|Ob := C
   ; HomSet X Y := @HomSet C X (M Y)
   ; id X := η[M] X
   ; comp _ _ _ g f := g ∘K[M] f
@@ -104,19 +111,20 @@ Next Obligation. apply kleisli_comp_assoc. Defined.
 
 (** 在计算之前运行纯箭头，就是通常输入代入。 *)
 
-Lemma kleisli_comp_pure_r {X Y Z : @Ob C}
+Lemma kleisli_comp_pure_r {X Y Z : C}
     (g : Hom Y (M Z)) (f : Hom X Y)
   : g ∘K[M] return[M; f] ≈ g ∘ f.
 Proof.
   unfold kleisli_comp, monad_return.
-  rewrite <- comp_assoc, kleisli_extend_pure. reflexivity.
+  rewrite <- comp_assoc, kleisli_extend_pure.
+  reflexivity.
 Qed.
 
 (** A pure arrow after a computation is ordinary result mapping. *)
 
 (** 在计算之后运行纯箭头，就是通常结果映射。 *)
 
-Lemma kleisli_comp_pure_l {X Y Z : @Ob C}
+Lemma kleisli_comp_pure_l {X Y Z : C}
     (g : Hom Y Z) (f : Hom X (M Y))
   : return[M; g] ∘K[M] f ≈ fmap M g ∘ f.
 Proof.
@@ -173,15 +181,20 @@ Next Obligation. exact (kleisli_extend_assoc M g f). Qed.
     此命题比较自函子，不比较完整 Monad 结构。 *)
 
 Program Definition KleisliCompositeIso
-  : KleisliExtendF ∘F KleisliPureF ≅N (M : Fct C C)
+  : KleisliExtendF ∘F KleisliPureF
+    ≅N (M : Fct C C)
   := ({|nt X := id|}; _).
 Next Obligation.
-  change (id ∘ kleisli_extend M (return[M; f]) ≈ fmap M f ∘ id).
+  change (id ∘ kleisli_extend M (return[M; f])
+    ≈ fmap M f ∘ id).
   unfold monad_return.
   rewrite kleisli_extend_pre, kleisli_extend_unit,
     !comp_id_l, comp_id_r. reflexivity.
 Defined.
-Next Obligation. intros X. exists id. split; apply comp_id_l. Defined.
+Next Obligation.
+  intros X. exists id.
+  split; apply comp_id_l.
+Defined.
 
 End Kleisli.
 
@@ -213,14 +226,17 @@ Program Definition KleisliAdj
       (λ X Y, id_resp) (λ X Y, id_resp) _ _ _ _.
 Next Obligation. reflexivity. Defined.
 Next Obligation. reflexivity. Defined.
-Next Obligation. exact (kleisli_comp_pure_r M f h). Defined.
+Next Obligation.
+  exact (kleisli_comp_pure_r M f h).
+Defined.
 Next Obligation. reflexivity. Defined.
 
 (** Transposition retains the underlying computation unchanged. *)
 
 (** 转置保持底层计算不变。 *)
 
-Lemma kleisli_adjunct {X Y : @Ob C} (f : Hom X (M Y))
+Lemma kleisli_adjunct {X Y : C}
+    (f : Hom X (M Y))
   : f^♯[KleisliAdj] ≈ f.
 Proof. reflexivity. Qed.
 
@@ -228,7 +244,7 @@ Proof. reflexivity. Qed.
 
 (** 逆转置也保持计算不变。 *)
 
-Lemma kleisli_unadjunct {X Y : @Ob C} (f : Hom X (M Y))
+Lemma kleisli_unadjunct {X Y : C} (f : Hom X (M Y))
   : (f^♭[KleisliAdj] : Hom X (M Y)) ≈ f.
 Proof. reflexivity. Qed.
 
@@ -236,7 +252,7 @@ Proof. reflexivity. Qed.
 
 (** 单位是原 Monad 单位，由转置 Kleisli 恒等得到。 *)
 
-Lemma kleisli_adj_unit (X : @Ob C)
+Lemma kleisli_adj_unit (X : C)
   : adj_unit KleisliAdj X ≈ η[M] X.
 Proof. reflexivity. Qed.
 
@@ -245,7 +261,7 @@ Proof. reflexivity. Qed.
 
 (** [X] 处的余单位是 [M X] 上的基底恒等，视为从 [M X] 到 [X] 的 Kleisli 箭头。 *)
 
-Lemma kleisli_adj_counit (X : @Ob C)
+Lemma kleisli_adj_counit (X : C)
   : (adj_counit KleisliAdj X : Hom (M X) (M X)) ≈ id.
 Proof. reflexivity. Qed.
 
@@ -254,18 +270,20 @@ Proof. reflexivity. Qed.
 
 (** 左三角使用 Kleisli 复合及其恒等，证明继承自一般 Hom 对应理论。 *)
 
-Lemma kleisli_adj_triangle_l (X : @Ob C)
-  : adj_counit KleisliAdj X ∘K[M]
-      return[M; adj_unit KleisliAdj X] ≈ η[M] X.
+Lemma kleisli_adj_triangle_l (X : C)
+  : adj_counit KleisliAdj X
+      ∘K[M] return[M; adj_unit KleisliAdj X]
+    ≈ η[M] X.
 Proof. exact (adj_triangle_l KleisliAdj X). Qed.
 
 (** The right triangle takes place in the base category. *)
 
 (** 右三角在基底范畴中成立。 *)
 
-Lemma kleisli_adj_triangle_r (X : @Ob C)
-  : kleisli_extend M (adj_counit KleisliAdj X) ∘
-      adj_unit KleisliAdj (M X) ≈ id.
+Lemma kleisli_adj_triangle_r (X : C)
+  : kleisli_extend M (adj_counit KleisliAdj X)
+      ∘ adj_unit KleisliAdj (M X)
+    ≈ id.
 Proof. exact (adj_triangle_r KleisliAdj X). Qed.
 
 (** Use the general adjunction-to-Monad construction without reproving its
@@ -281,7 +299,7 @@ Definition KleisliMonad
 
 (** 恢复后的单位就是原单位。 *)
 
-Lemma kleisli_monad_unit (X : @Ob C)
+Lemma kleisli_monad_unit (X : C)
   : η[KleisliMonad] X ≈ η[M] X.
 Proof. exact (kleisli_adj_unit X). Qed.
 
@@ -289,10 +307,10 @@ Proof. exact (kleisli_adj_unit X). Qed.
 
 (** 扩张恒等计算，恢复原乘法。 *)
 
-Lemma kleisli_monad_mul (X : @Ob C)
+Lemma kleisli_monad_mul (X : C)
   : μ[KleisliMonad] X ≈ μ[M] X.
 Proof.
-  change (kleisli_extend M (id[M X]) ≈ μ[M] X).
+  change (kleisli_extend M id[M X] ≈ μ[M] X).
   unfold kleisli_extend. rewrite fmap_id, comp_id_r. reflexivity.
 Qed.
 
@@ -309,7 +327,7 @@ Next Obligation.
   - change (id ∘ η[KleisliMonad] X ≈ η[M] X).
     rewrite comp_id_l. apply kleisli_monad_unit.
   - change (id ∘ μ[KleisliMonad] X ≈
-      μ[M] X ∘ (id ∘ fmap KleisliMonad (id[M X]))).
+      μ[M] X ∘ (id ∘ fmap KleisliMonad id[M X])).
     rewrite fmap_id, !comp_id_l, comp_id_r. apply kleisli_monad_mul.
 Defined.
 
@@ -319,13 +337,14 @@ Defined.
 
 Program Definition KleisliMonadFrom
   : MonadHomS M KleisliMonad
-  := (InvN (KleisliCompositeIso M).1 (KleisliCompositeIso M).2; _).
+  := (InvN (KleisliCompositeIso M).1
+      (KleisliCompositeIso M).2; _).
 Next Obligation.
   split; intros X.
   - change (id ∘ η[M] X ≈ η[KleisliMonad] X).
     rewrite comp_id_l. symmetry. apply kleisli_monad_unit.
   - change (id ∘ μ[M] X ≈
-      μ[KleisliMonad] X ∘ (id ∘ fmap M (id[M X]))).
+      μ[KleisliMonad] X ∘ (id ∘ fmap M id[M X])).
     rewrite fmap_id, !comp_id_l, comp_id_r.
     symmetry. apply kleisli_monad_mul.
 Defined.
@@ -339,7 +358,7 @@ Program Definition KleisliMonadIso
   : KleisliMonad ≅[MonadCat C] M
   := (KleisliMonadTo; (KleisliMonadFrom; _)).
 Next Obligation.
-  split; intros X; change ((id[M X]) ∘ id ≈ id); apply comp_id_l.
+  split; intros X; change (id[M X] ∘ id ≈ id); apply comp_id_l.
 Defined.
 
 End KleisliAdj.
@@ -366,12 +385,13 @@ Context {C D : Cat} {F : Fct C D} {U : Fct D C} (A : F ⊣ U).
 
 (** 逆转置将 Kleisli 复合变为目标复合。乘法为余单位的像，证明复用逆转置自然性。 *)
 
-Lemma adj_kleisli_unadjunct_comp {X Y Z : @Ob C}
+Lemma adj_kleisli_unadjunct_comp {X Y Z : C}
     (f : Hom Y (U (F Z))) (g : Hom X (U (F Y)))
   : (f ∘K[AdjMonad A] g)^♭[A] ≈ f^♭[A] ∘ g^♭[A].
 Proof.
-  change ((fmap U (adj_counit A (F Z)) ∘
-    fmap U (fmap F f) ∘ g)^♭[A] ≈ f^♭[A] ∘ g^♭[A]).
+  change ((fmap U (adj_counit A (F Z))
+    ∘ fmap U (fmap F f) ∘ g)^♭[A]
+    ≈ f^♭[A] ∘ g^♭[A]).
   rewrite <- fmap_comp, <- (unadjunct_counit A f).
   apply unadjunct_comp_l.
 Qed.
@@ -392,7 +412,7 @@ Program Definition AdjKleisliF
       ; fmap_comp := _
       |}
   |}.
-Next Obligation. exact (adj_β A (id[F X])). Qed.
+Next Obligation. exact (adj_β A id[F X]). Qed.
 
 Next Obligation. exact (adj_kleisli_unadjunct_comp f g). Qed.
 
@@ -407,9 +427,11 @@ Definition adj_kleisli_fully_faithful
   : is_fully_faithful AdjKleisliF.
 Proof.
   split.
-  - intros X Y f. exists (f^♯[A]). exact (adj_β A f).
+  - intros X Y f. exists (f^♯[A]).
+    exact (adj_β A f).
   - intros X Y f g E.
-    transitivity ((f^♭[A])^♯[A]); [symmetry; exact (adj_η A f)|].
+    transitivity ((f^♭[A])^♯[A]);
+      [symmetry; exact (adj_η A f)|].
     transitivity ((g^♭[A])^♯[A]).
     + exact (@adjunct_proper C D F U A X (F Y) _ _ E).
     + exact (adj_η A g).

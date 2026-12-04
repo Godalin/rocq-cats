@@ -25,8 +25,8 @@ Context {C : Cat} `{MC : !HasMonoidal C}.
 Program Definition PureArrow
   : @Arrow C C MC
   := MakeArrow IdF
-      {|arrow_context X Y Z f := (id ⊗ f)%hom
-      |}.
+    {|arrow_context X Y Z f := (id ⊗ f)%hom
+    |}.
 Next Obligation. intros f g H. rewrite H. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation.
@@ -36,10 +36,11 @@ Next Obligation.
   rewrite <- !tensor_map_comp, !comp_id_l, !comp_id_r. reflexivity.
 Qed.
 Next Obligation.
-  unfold tensor_map. rewrite tensor_sequence_left. apply tensor_unitor_l_natural.
+  unfold tensor_map. rewrite tensor_sequence_left.
+  apply tensor_unitor_l_natural.
 Qed.
 Next Obligation.
-  pose proof (tensor_assoc_sequence_natural (id[Z]) (id[W]) f) as H.
+  pose proof (tensor_assoc_sequence_natural id[Z] id[W] f) as H.
   rewrite tensor_sequence_id in H. exact H.
 Qed.
 

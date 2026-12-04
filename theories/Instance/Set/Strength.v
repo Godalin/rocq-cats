@@ -39,7 +39,7 @@ Lemma set_strength_value `{S : !HasStrength F}
   : st[X; Y] (x,v) ≈S fmap F ⟨const[Y] x, id⟩ v.
 Proof.
   pose proof (strength_natural (F := F)
-    (const[UnitS] x) (id[Y])) as H.
+    (const[UnitS] x) id[Y]) as H.
   rewrite !cartesian_tensor_map, fmap_id in H.
   pose proof (H (tt,v)) as Hv.
   change (st[X; Y] (x,v)
@@ -84,7 +84,7 @@ End Pointwise.
 Section Construction.
 Universes u p.
 Context (F : Fct (SetCat@{u p _ _})
-    (SetCat@{u p _ _})).
+  (SetCat@{u p _ _})).
 
 (** Pair a fixed ordinary context with every functor result. Respectfulness
     uses the functor on both equal pairing maps and equal effectful values. *)
@@ -187,9 +187,9 @@ Context (M : Monad (SetCat@{u p _ _})).
 Program Definition SetStrongM
   : @StrongMonad SetCat SetCartMonoidal
   := StrongMonadOfMonad M (SetStrength M)
-      {|strongmonad_unit := _
-      ; strongmonad_mul := _
-      |}.
+    {|strongmonad_unit := _
+    ; strongmonad_mul := _
+    |}.
 Next Obligation.
   intros [x y].
   change (fmap M ⟨const[Y] x, id⟩ (η[M] Y y) ≈S

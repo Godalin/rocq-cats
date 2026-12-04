@@ -61,8 +61,8 @@ Next Obligation.
 Defined.
 Next Obligation.
   intros h. refine {|lower := _|}.
-  change (fmap F (snd f ∘ lower h ∘ fst f) ≈
-    fmap F (snd f) ∘ fmap F (lower h) ∘ fmap F (fst f)).
+  change (fmap F (snd f ∘ lower h ∘ fst f)
+    ≈ fmap F (snd f) ∘ fmap F (lower h) ∘ fmap F (fst f)).
   transitivity (fmap F (snd f ∘ lower h) ∘ fmap F (fst f)).
   - exact (@fmap_comp _ _ _ _ (@isFct C D F) _ _ _ (snd f ∘ lower h) (fst f)).
   - apply comp_proper; [|reflexivity].
@@ -91,7 +91,7 @@ Let H
 
 (** 双侧作用在所表示箭头之后及之前复合。 *)
 
-Lemma hom_prof_dimap {X X' Y Y' : @Ob C}
+Lemma hom_prof_dimap {X X' Y Y' : C}
     (f : Hom X' X) (g : Hom Y Y') (h : H (X,Y))
   : lower (dimap[H; f; g] h) ≈ g ∘ lower h ∘ f.
 Proof. reflexivity. Defined.
@@ -100,7 +100,7 @@ Proof. reflexivity. Defined.
 
 (** 输入作用是预合成。 *)
 
-Lemma hom_prof_lmap {X X' Y : @Ob C}
+Lemma hom_prof_lmap {X X' Y : C}
     (f : Hom X' X) (h : H (X,Y))
   : lower (lmap[H; f] h) ≈ lower h ∘ f.
 Proof.
@@ -112,7 +112,7 @@ Defined.
 
 (** 输出作用是后合成。 *)
 
-Lemma hom_prof_rmap {X Y Y' : @Ob C}
+Lemma hom_prof_rmap {X Y Y' : C}
     (g : Hom Y Y') (h : H (X,Y))
   : lower (rmap[H; g] h) ≈ g ∘ lower h.
 Proof.
@@ -150,7 +150,7 @@ Let H
 (** 原左上下文函子的原 Hom 映射提供输入／输出自然性，不重新证明这些方块。
     显式提升分量让值界与上下文函子的辅助尊重性层级保持分离。 *)
 
-Program Definition HomProfStrengthN (Z : @Ob C)
+Program Definition HomProfStrengthN (Z : C)
   : H ⇒ ProfContext (MC := MC) H Z
   :=
   {|nt XY :=
@@ -182,27 +182,27 @@ Program Definition HomProfStrength
   |}.
 Next Obligation.
   intros k. refine {|lower := _|}.
-  change ((id[W ⊗ Y]) ∘ fmap (@TensorAtLF C _ W) (lower k) ∘
+  change (id[W ⊗ Y] ∘ fmap (@TensorAtLF C _ W) (lower k) ∘
       (h ⊗ id[X]) ≈
     (h ⊗ id[Y]) ∘ fmap (@TensorAtLF C _ Z) (lower k) ∘
-      (id[Z ⊗ X])).
+      id[Z ⊗ X]).
   unfold tensor_map. rewrite comp_id_l, comp_id_r, !tensor_sequence_right.
   symmetry. apply tensor_interchange.
 Defined.
 Next Obligation.
   intros k. refine {|lower := _|}.
   change (λ[Y] ∘ fmap (@TensorAtLF C _ 𝐈) (lower k) ∘
-      (id[𝐈 ⊗ X]) ≈ (id[Y]) ∘ lower k ∘ λ[X]).
+      id[𝐈 ⊗ X] ≈ id[Y] ∘ lower k ∘ λ[X]).
   rewrite comp_id_l, comp_id_r.
   exact (tensor_unitor_l_natural (lower k)).
 Defined.
 Next Obligation.
   intros k. refine {|lower := _|}.
-  change ((id[Z ⊗ (W ⊗ Y)]) ∘
+  change (id[Z ⊗ (W ⊗ Y)] ∘
       fmap (@TensorAtLF C _ Z)
         (fmap (@TensorAtLF C _ W) (lower k)) ∘ α[Z; W; X] ≈
     α[Z; W; Y] ∘ fmap (@TensorAtLF C _ (Z ⊗ W)) (lower k) ∘
-      (id[(Z ⊗ W) ⊗ X])).
+      id[(Z ⊗ W) ⊗ X]).
   rewrite comp_id_l, comp_id_r.
   symmetry. exact (tensor_assoc_natural_r Z W (lower k)).
 Defined.
@@ -211,7 +211,7 @@ Defined.
 
 (** 透明作用恰为原左上下文箭头映射。 *)
 
-Lemma hom_prof_strength (Z : @Ob C) {X Y : @Ob C} (h : H (X,Y))
+Lemma hom_prof_strength (Z : C) {X Y : C} (h : H (X,Y))
   : lower (pstrength[HomProfStrength; Z] h) ≈
       fmap (@TensorAtLF C _ Z) (lower h).
 Proof. reflexivity. Defined.
@@ -241,7 +241,7 @@ Let H
 
 (** 计算 Hom 值上的 dimap 恰好使用输入／输出映射的函子像，再使用原目标复合。 *)
 
-Lemma fct_hom_prof_dimap {X X' : @Ob C} {Y Y' : @Ob D}
+Lemma fct_hom_prof_dimap {X X' : C} {Y Y' : D}
     (f : Hom X' X) (g : Hom Y Y') (h : H (X,Y))
   : lower (dimap[H; f; g] h) ≈ fmap G g ∘ lower h ∘ fmap F f.
 Proof. reflexivity. Defined.

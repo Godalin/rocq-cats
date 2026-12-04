@@ -142,13 +142,13 @@ Context {C K : Cat} `{MC : !HasMonoidal C} (A : @Arrow C K MC).
 
 Definition ComputationCat
   : Cat
-  := InducedCat (@Ob C) A.
+  := InducedCat C A.
 
 (** Pure identity is computation identity. *)
 
 (** 纯恒等就是计算恒等。 *)
 
-Lemma arrow_arr_id (X : @Ob C)
+Lemma arrow_arr_id (X : C)
   : arr[A; id[X]] ≈ id.
 Proof. apply fmap_id. Qed.
 
@@ -156,7 +156,8 @@ Proof. apply fmap_id. Qed.
 
 (** 纯提升保持通常复合。 *)
 
-Lemma arrow_arr_comp {X Y Z : @Ob C} (g : Hom Y Z) (f : Hom X Y)
+Lemma arrow_arr_comp {X Y Z : C}
+    (g : Hom Y Z) (f : Hom X Y)
   : arr[A; g ∘ f] ≈ arr[A; g] ∘ arr[A; f].
 Proof. apply fmap_comp. Qed.
 
@@ -164,7 +165,7 @@ Proof. apply fmap_comp. Qed.
 
 (** 固定上下文扩展是计算上的函子。 *)
 
-Program Definition ContextF (Z : @Ob C)
+Program Definition ContextF (Z : C)
   : Fct ComputationCat ComputationCat
   :=
   {|fobj X := Z ⊗ X

@@ -55,8 +55,7 @@ Defined.
 Program Definition KleisliArrowApply
   : ArrowApply (KleisliCat M)
   := ArrowApplyOfArrow (KleisliArrow M)
-      {|arrow_apply X Y := kleisli_apply X Y
-      |}.
+    {|arrow_apply X Y := kleisli_apply X Y|}.
 Next Obligation.
   change (kleisli_apply Y (X ×S Y) ∘K[M]
     return[M; arrow_apply_pair (KleisliArrow M) X Y × id_resp] ≈

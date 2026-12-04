@@ -17,7 +17,7 @@ Local Open Scope computation_scope.
 
 Section Cartesian.
 Context {C K : Cat} `{HC : !HasCartesian C}
-    (A : @Arrow C K CartHasMonoidal).
+  (A : @Arrow C K CartHasMonoidal).
 
 (** Use pure exchange with the same premonoidal choices.
     Coherence is inherited under the pure functor from cartesian values. *)
@@ -32,9 +32,9 @@ Program Definition ArrowHasTensorSym
   ; tensor_sym_involutive X Y := arrow_exchange_inv A X Y
   |}.
 Next Obligation.
-  change (arr[A; (⟨π2, π1⟩ : Hom (X' × Y) (Y × X'))] ∘
-    first[A; f; Y] ≈ second[A; f; Y] ∘
-      arr[A; (⟨π2, π1⟩ : Hom (X × Y) (Y × X))]).
+  change (arr[A; (⟨π2, π1⟩ : Hom (X' × Y) (Y × X'))]
+    ∘ first[A; f; Y] ≈ second[A; f; Y]
+      ∘ arr[A; (⟨π2, π1⟩ : Hom (X × Y) (Y × X))]).
   unfold arrow_first.
   rewrite <- !comp_assoc, arrow_exchange_inv, comp_id_l. reflexivity.
 Defined.
@@ -48,11 +48,11 @@ Program Definition ArrowIsSymHexagon
   :=
   {|tensor_sym_hexagon := _|}.
 Next Obligation.
-  change (arr[A; (@product_assoc C _ Y Z X).1] ∘
-    (arr[A; ⟨π2, π1⟩] ∘ arr[A; (@product_assoc C _ X Y Z).1]) ≈
-    second[A; arr[A; (⟨π2, π1⟩ : Hom (X × Z) (Z × X))]; Y] ∘
-      (arr[A; (@product_assoc C _ Y X Z).1] ∘
-        first[A; arr[A; (⟨π2, π1⟩ : Hom (X × Y) (Y × X))]; Z])).
+  change (arr[A; (@product_assoc C _ Y Z X).1]
+    ∘ (arr[A; ⟨π2, π1⟩] ∘ arr[A; (@product_assoc C _ X Y Z).1])
+    ≈ second[A; arr[A; (⟨π2, π1⟩ : Hom (X × Z) (Z × X))]; Y]
+      ∘ (arr[A; (@product_assoc C _ Y X Z).1]
+        ∘ first[A; arr[A; (⟨π2, π1⟩ : Hom (X × Y) (Y × X))]; Z])).
   rewrite arrow_second_arr, arrow_first_arr, <- !fmap_comp.
   apply fmap_proper.
   exact (tensor_sym_hexagon
@@ -68,8 +68,8 @@ Program Definition ArrowIsSymUnit
   :=
   {|tensor_sym_unit := _|}.
 Next Obligation.
-  change (arr[A; (π2 : Hom (1 × X) X)] ∘ arr[A; ⟨π2, π1⟩] ≈
-    arr[A; (π1 : Hom (X × 1) X)]).
+  change (arr[A; (π2 : Hom (1 × X) X)] ∘ arr[A; ⟨π2, π1⟩]
+    ≈ arr[A; (π1 : Hom (X × 1) X)]).
   rewrite <- fmap_comp. apply fmap_proper.
   exact (tensor_sym_unit
     (IsSymUnit := CartIsSymUnit) X).

@@ -30,7 +30,7 @@ Local Open Scope prof_scope.
 Definition ProfCompKernel@{u p +} {C D E : Cat}
     (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _}))
     (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
-    (X : @Ob C) (Z : @Ob E)
+    (X : C) (Z : E)
   : Fct ((D^op) ×C D) (SetCat@{u p _ _})
   := @PointwiseProductF _ SetCat SetCat_HasProduct
       (AtLF P X ∘F π2F (D^op) D) (AtRF Q Z ∘F π1F (D^op) D).
@@ -56,7 +56,7 @@ Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 
 (** 重索引外部两端，保持中间指标不变。 *)
 
-Definition ProfCompBoundaryN {X X' : @Ob C} {Z Z' : @Ob E}
+Definition ProfCompBoundaryN {X X' : C} {Z Z' : E}
     (f : Hom X' X) (g : Hom Z Z')
   : ProfCompKernel Q P X Z ⇒ ProfCompKernel Q P X' Z'
   := @PointwiseProductN _ SetCat SetCat_HasProduct _ _ _ _
@@ -68,7 +68,7 @@ Definition ProfCompBoundaryN {X X' : @Ob C} {Z Z' : @Ob E}
 (** 边界改变保持两个范畴指定的箭头相等。 *)
 
 Global Instance prof_comp_boundary_proper
-    {X X' : @Ob C} {Z Z' : @Ob E}
+    {X X' : C} {Z Z' : E}
   : Proper (@HomEq C X' X ==> @HomEq E Z Z' ==> NatEq)
       (@ProfCompBoundaryN X X' Z Z').
 Proof.
@@ -81,8 +81,8 @@ Defined.
 
 (** 恒等改变就是原单侧恒等映射。 *)
 
-Lemma prof_comp_boundary_id (X : @Ob C) (Z : @Ob E)
-  : ProfCompBoundaryN (id[X]) (id[Z]) ≈N IdN.
+Lemma prof_comp_boundary_id (X : C) (Z : E)
+  : ProfCompBoundaryN id[X] id[Z] ≈N IdN.
 Proof.
   intros [A B] [x y]. split.
   - exact (prof_lmap_id P X B x).
@@ -94,11 +94,11 @@ Defined.
 (** 外部复合反转输入作用顺序，保持输出顺序。 *)
 
 Lemma prof_comp_boundary_comp
-    {X X' X'' : @Ob C} {Z Z' Z'' : @Ob E}
+    {X X' X'' : C} {Z Z' Z'' : E}
     (f : Hom X' X) (f' : Hom X'' X')
     (g : Hom Z Z') (g' : Hom Z' Z'')
-  : ProfCompBoundaryN (f ∘ f') (g' ∘ g) ≈N
-      (ProfCompBoundaryN f' g' ∘Nv ProfCompBoundaryN f g).
+  : ProfCompBoundaryN (f ∘ f') (g' ∘ g)
+      ≈N (ProfCompBoundaryN f' g' ∘Nv ProfCompBoundaryN f g).
 Proof.
   intros [A B] [x y]. split.
   - exact (prof_lmap_comp P B f f' x).
@@ -116,7 +116,7 @@ Minks.Mixin HasProfComp@{u p +} (C D E : Cat)
     (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _}))
     (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
   :=
-  { hasProfCompCoend (X : @Ob C) (Z : @Ob E)
+  { hasProfCompCoend (X : C) (Z : E)
       :: HasCoend (SetCat@{u p _ _}) (ProfCompKernel Q P X Z)
   }.
 
@@ -195,8 +195,8 @@ Infix "∘Pr" := ProfComp (at level 40, left associativity)
 Definition prof_comp_inject@{u p +} {C D E : Cat}
     (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _}))
     (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
-    {X : @Ob C} {Z : @Ob E}
-    `{HC : !HasCoend SetCat (ProfCompKernel Q P X Z)} (Y : @Ob D)
+    {X : C} {Z : E}
+    `{HC : !HasCoend SetCat (ProfCompKernel Q P X Z)} (Y : D)
   : (P (X,Y) ×S Q (Y,Z)) →r coend[ProfCompKernel Q P X Z]
   := ιcoend[ProfCompKernel Q P X Z] Y.
 
@@ -220,7 +220,7 @@ Universes u p.
 Context {C D E : Cat}.
 Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
 Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
-Context {X : @Ob C} {Z : @Ob E}.
+Context {X : C} {Z : E}.
 Context `{HC : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 
 (** Moving an intermediate arrow between the two factors is the original
@@ -228,10 +228,9 @@ Context `{HC : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 
 (** 将中间箭头在两因子间移动，就是原余楔方程；恒等作用由函子律消去。 *)
 
-Lemma prof_comp_gluing {Y Y' : @Ob D} (h : Hom Y Y')
+Lemma prof_comp_gluing {Y Y' : D} (h : Hom Y Y')
     (x : P (X,Y)) (y : Q (Y',Z))
-  : ιPr[Q; P; Y] (x,lmap[Q; h] y) ≈S
-      ιPr[Q; P; Y'] (rmap[P; h] x,y).
+  : ιPr[Q; P; Y] (x,lmap[Q; h] y) ≈S ιPr[Q; P; Y'] (rmap[P; h] x,y).
 Proof.
   transitivity (ιPr[Q; P; Y]
     (dimap[P; id[X]; id[Y]] x,lmap[Q; h] y)).
@@ -270,7 +269,7 @@ Definition prof_comp_desc {W : SetC}
 (** 下降在每个生成对上计算为给定操作。 *)
 
 Lemma prof_comp_desc_β {W : SetC}
-    (κ : Cowedge (ProfCompKernel Q P X Z) W) (Y : @Ob D)
+    (κ : Cowedge (ProfCompKernel Q P X Z) W) (Y : D)
   : (prof_comp_desc κ ∘r ιPr[Q; P; Y]) ≈f κ Y.
 Proof. exact (coend_β κ Y). Defined.
 
@@ -311,7 +310,7 @@ Universes u p.
 Context {C D E : Cat}.
 Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
 Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
-Context {X X' : @Ob C} {Z Z' : @Ob E}.
+Context {X X' : C} {Z Z' : E}.
 Context `{HF : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 Context `{HG : !HasCoend SetCat (ProfCompKernel Q P X' Z')}.
 
@@ -320,7 +319,7 @@ Context `{HG : !HasCoend SetCat (ProfCompKernel Q P X' Z')}.
 (** 每个因子接受其自身的外部边界映射，保持原顺序。 *)
 
 Lemma prof_comp_boundary_inject (f : Hom X' X) (g : Hom Z Z')
-    (Y : @Ob D) (x : P (X,Y)) (y : Q (Y,Z))
+    (Y : D) (x : P (X,Y)) (y : Q (Y,Z))
   : coend_map (ProfCompBoundaryN Q P f g) (ιPr[Q; P; Y] (x,y)) ≈S
       ιPr[Q; P; Y] (lmap[P; f] x,rmap[Q; g] y).
 Proof. exact (coend_map_β (ProfCompBoundaryN Q P f g) Y (x,y)). Defined.
@@ -335,8 +334,8 @@ Lemma prof_comp_dimap_inject@{u p +} {C D E : Cat}
     (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _}))
     (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
     `{HC : !HasProfComp C D E Q P}
-    {X X' : @Ob C} {Z Z' : @Ob E} (f : Hom X' X) (g : Hom Z Z')
-    (Y : @Ob D) (x : P (X,Y)) (y : Q (Y,Z))
+    {X X' : C} {Z Z' : E} (f : Hom X' X) (g : Hom Z Z')
+    (Y : D) (x : P (X,Y)) (y : Q (Y,Z))
   : dimap[Q ∘Pr P; f; g] (ιPr[Q; P; Y] (x,y)) ≈S
       ιPr[Q; P; Y] (lmap[P; f] x,rmap[Q; g] y).
 Proof. exact (prof_comp_boundary_inject Q P f g Y x y). Defined.
@@ -360,7 +359,7 @@ Proof. exact (prof_comp_boundary_inject Q P f g Y x y). Defined.
 Program Definition ProfCompInputN@{u p +} {C D E : Cat}
     {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}
     {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
-    (β : Q ⇒ Q') (α : P ⇒ P') (X : @Ob C) (Z : @Ob E)
+    (β : Q ⇒ Q') (α : P ⇒ P') (X : C) (Z : E)
   : ProfCompKernel Q P X Z ⇒ ProfCompKernel Q' P' X Z
   :=
   {|nt AB := α (X,snd AB) × β (fst AB,Z)
@@ -395,7 +394,7 @@ Context {C D E : Cat}.
 Global Instance prof_comp_input_proper
     {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}
     {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
-    (X : @Ob C) (Z : @Ob E)
+    (X : C) (Z : E)
   : Proper (NatEq ==> NatEq ==> NatEq)
       (λ (β : Q ⇒ Q') (α : P ⇒ P'), ProfCompInputN β α X Z).
 Proof.
@@ -411,7 +410,7 @@ Defined.
 Lemma prof_comp_input_id
     (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _}))
     (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
-    (X : @Ob C) (Z : @Ob E)
+    (X : C) (Z : E)
   : ProfCompInputN (IdN (F := Q)) (IdN (F := P)) X Z ≈N IdN.
 Proof. intros [A B] [x y]. split; reflexivity. Defined.
 
@@ -423,7 +422,7 @@ Lemma prof_comp_input_comp
     {Q Q' Q'' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}
     {P P' P'' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
     (β' : Q' ⇒ Q'') (β : Q ⇒ Q')
-    (α' : P' ⇒ P'') (α : P ⇒ P') (X : @Ob C) (Z : @Ob E)
+    (α' : P' ⇒ P'') (α : P ⇒ P') (X : C) (Z : E)
   : ProfCompInputN (β' ∘Nv β) (α' ∘Nv α) X Z ≈N
       (ProfCompInputN β' α' X Z ∘Nv ProfCompInputN β α X Z).
 Proof. intros [A B] [x y]. split; reflexivity. Defined.
@@ -436,14 +435,14 @@ Lemma prof_comp_input_boundary
     {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}
     {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
     (β : Q ⇒ Q') (α : P ⇒ P')
-    {X X' : @Ob C} {Z Z' : @Ob E} (f : Hom X' X) (g : Hom Z Z')
+    {X X' : C} {Z Z' : E} (f : Hom X' X) (g : Hom Z Z')
   : (ProfCompInputN β α X' Z' ∘Nv ProfCompBoundaryN Q P f g)
       ≈N (ProfCompBoundaryN Q' P' f g ∘Nv
         ProfCompInputN β α X Z).
 Proof.
   intros [A B] [x y]. split.
-  - exact (prof_natural α f (id[B]) x).
-  - exact (prof_natural β (id[A]) g y).
+  - exact (prof_natural α f id[B] x).
+  - exact (prof_natural β id[A] g y).
 Defined.
 
 End InputLaws.
@@ -542,8 +541,8 @@ Lemma prof_comp_map_comp
     `{HC' : !HasProfComp C D E Q' P'}
     `{HC'' : !HasProfComp C D E Q'' P''}
     (β' : Q' ⇒ Q'') (β : Q ⇒ Q') (α' : P' ⇒ P'') (α : P ⇒ P')
-  : ProfCompMapN (β' ∘Nv β) (α' ∘Nv α) ≈N
-      (ProfCompMapN β' α' ∘Nv ProfCompMapN β α).
+  : ProfCompMapN (β' ∘Nv β) (α' ∘Nv α)
+      ≈N (ProfCompMapN β' α' ∘Nv ProfCompMapN β α).
 Proof.
   intros [X Z].
   transitivity (@coend_map D SetCat
@@ -609,7 +608,7 @@ Context {C D E : Cat}.
 Context {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}.
 Context {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}.
 Context (β : Q ⇒ Q') (α : P ⇒ P').
-Context {X : @Ob C} {Z : @Ob E}.
+Context {X : C} {Z : E}.
 Context `{HC : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 Context `{HC' : !HasCoend SetCat (ProfCompKernel Q' P' X Z)}.
 
@@ -617,7 +616,7 @@ Context `{HC' : !HasCoend SetCat (ProfCompKernel Q' P' X Z)}.
 
 (** 各因子按原顺序接受各自的变换分量。 *)
 
-Lemma prof_comp_input_inject (Y : @Ob D)
+Lemma prof_comp_input_inject (Y : D)
     (x : P (X,Y)) (y : Q (Y,Z))
   : coend_map (ProfCompInputN β α X Z) (ιPr[Q; P; Y] (x,y)) ≈S
       ιPr[Q'; P'; Y] (α (X,Y) x,β (Y,Z) y).
@@ -631,8 +630,8 @@ Proof. exact (coend_map_β (ProfCompInputN β α X Z) Y (x,y)). Defined.
 Lemma prof_comp_desc_input {W : SetC}
     (κ : Cowedge (ProfCompKernel Q' P' X Z) W)
   : prof_comp_desc Q P
-      (cowedge_precompose κ (ProfCompInputN β α X Z)) ≈f
-      (prof_comp_desc Q' P' κ ∘r
+      (cowedge_precompose κ (ProfCompInputN β α X Z))
+      ≈f (prof_comp_desc Q' P' κ ∘r
         coend_map (ProfCompInputN β α X Z)).
 Proof. exact (coend_desc_map (ProfCompInputN β α X Z) κ). Defined.
 
@@ -647,7 +646,7 @@ Lemma prof_comp_map_inject@{u p +} {C D E : Cat}
     {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
     `{HC : !HasProfComp C D E Q P}
     `{HC' : !HasProfComp C D E Q' P'}
-    (β : Q ⇒ Q') (α : P ⇒ P') (X : @Ob C) (Y : @Ob D) (Z : @Ob E)
+    (β : Q ⇒ Q') (α : P ⇒ P') (X : C) (Y : D) (Z : E)
     (x : P (X,Y)) (y : Q (Y,Z))
   : ProfCompMapN β α (X,Z) (ιPr[Q; P; Y] (x,y)) ≈S
       ιPr[Q'; P'; Y] (α (X,Y) x,β (Y,Z) y).
@@ -708,7 +707,7 @@ Universes u p.
 Context {C D E : Cat}.
 Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
 Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
-Context {X : @Ob C} {Z : @Ob E} {W : SetC@{u p}}.
+Context {X : C} {Z : E} {W : SetC@{u p}}.
 
 (** Every kernel cowedge balances the two one-sided intermediate actions. *)
 
@@ -716,7 +715,7 @@ Context {X : @Ob C} {Z : @Ob E} {W : SetC@{u p}}.
 
 Lemma prof_comp_cowedge_gluing
     (κ : Cowedge (ProfCompKernel Q P X Z) W)
-    {Y Y' : @Ob D} (h : Hom Y Y')
+    {Y Y' : D} (h : Hom Y Y')
     (x : P (X,Y)) (y : Q (Y',Z))
   : κ Y (x,lmap[Q; h] y) ≈S κ Y' (rmap[P; h] x,y).
 Proof.
@@ -735,8 +734,8 @@ Defined.
 (** 平衡的尊重腿组成具有原腿的余楔，恒等作用由原 profunctor 定律消去。 *)
 
 Program Definition ProfCompCowedge
-    (κ : ∀ Y : @Ob D, (P (X,Y) ×S Q (Y,Z)) →r W)
-    (Hκ : ∀ (Y Y' : @Ob D) (h : Hom Y Y')
+    (κ : ∀ Y : D, (P (X,Y) ×S Q (Y,Z)) →r W)
+    (Hκ : ∀ (Y Y' : D) (h : Hom Y Y')
       (x : P (X,Y)) (y : Q (Y',Z)),
       κ Y (x,lmap[Q; h] y) ≈S κ Y' (rmap[P; h] x,y))
   : Cowedge (ProfCompKernel Q P X Z) W

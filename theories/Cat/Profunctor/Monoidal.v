@@ -51,7 +51,7 @@ Let K
 Program Definition ProfTensorF
   : Fct (K ×C K) K
   :=
-  {|fobj (QP : @Ob (K ×C K)) := fst QP ∘Pr snd QP
+  {|fobj (QP : K ×C K) := fst QP ∘Pr snd QP
   ; fmap QP QP' βα := ProfCompMapN (fst βα) (snd βα)
   ; isFct :=
       {|fmap_proper := @fmap_proper _ _ _ _ (isFct (ProfCompF C C C HC))
@@ -132,16 +132,16 @@ Proof.
       (k0.1 ^-1N k0.2) ≈N ProfCompMapN (IdN (F := S)) (ai R Q P)).
   { apply prof_comp_map_proper; intros [X V] v; reflexivity. }
   assert (Em : ProfCompMapN (m0.1 ^-1N m0.2)
-      ((IdN (F := P)) ^-1N hp) ≈N
-      ProfCompMapN (ai S R Q) (IdN (F := P))).
+      ((IdN (F := P)) ^-1N hp)
+      ≈N ProfCompMapN (ai S R Q) (IdN (F := P))).
   { apply prof_comp_map_proper; intros [X V] v; reflexivity. }
   intros [X V] v.
   pose proof (@iso_pentagon_inv SetCat _ _ _ _ _
     (i.1 (X,V); i.2 (X,V)) (j.1 (X,V); j.2 (X,V))
     (kN (X,V); hk (X,V)) (l.1 (X,V); l.2 (X,V))
     (mN (X,V); hm (X,V))) as invert.
-  assert (H : j.1 (X,V) ∘ i.1 (X,V) ≈
-      mN (X,V) ∘ (l.1 (X,V) ∘ kN (X,V))).
+  assert (H : j.1 (X,V) ∘ i.1 (X,V)
+      ≈ mN (X,V) ∘ (l.1 (X,V) ∘ kN (X,V))).
   { intros w.
     exact (@prof_pentagon C C C C C S R Q P
       (HC Q P) (HC R Q) (HC S R)
@@ -198,7 +198,7 @@ Let K
 Local Program Definition AssemblyTensorF
   : Fct (K ×C K) K
   :=
-  {|fobj (QP : @Ob (K ×C K)) := fst QP ∘Pr snd QP
+  {|fobj (QP : K ×C K) := fst QP ∘Pr snd QP
   ; fmap QP QP' βα := ProfCompMapN (fst βα) (snd βα)
   ; isFct :=
       {|fmap_proper := @fmap_proper _ _ _ _ (isFct (ProfCompF C C C HC))
@@ -208,7 +208,7 @@ Local Program Definition AssemblyTensorF
   |}.
 
 Let I
-  : @Ob K
+  : K
   := HomProf C.
 
 (** The original left unitors form a natural transformation on the
@@ -268,8 +268,8 @@ Defined.
 Lemma prof_monoidal_triangle
     (Q P : Fct ((C^op) ×C C) (SetCat@{u p _ _}))
   : (ProfCompMapN (IdN (F := Q)) (ProfLeftUnitorN P) ∘Nv
-      ProfAssociatorFctN (C := C) HC ((Q,I),P)) ≈N
-    ProfCompMapN (ProfRightUnitorN Q) (IdN (F := P)).
+      ProfAssociatorFctN (C := C) HC ((Q,I),P))
+    ≈N ProfCompMapN (ProfRightUnitorN Q) (IdN (F := P)).
 Proof.
   pose (i := @ProfAssociator C C C C Q I P
     (HC I P) (HC Q I) (HC Q (I ∘Pr P)) (HC (Q ∘Pr I) P)).

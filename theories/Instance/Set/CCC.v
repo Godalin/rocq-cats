@@ -25,6 +25,4 @@ Program Definition SetCat_CCC
 
 (** 固定范畴接口沿用广集模型选定的终对象、积和指数。 *)
 
-Definition SetCat_HasCC
-  : HasCC SetCat
-  := CCCToHasCC SetCat_CCC.
+Definition SetCat_HasCC : HasCC SetCat := CCCToHasCC SetCat_CCC.

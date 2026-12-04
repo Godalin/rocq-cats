@@ -39,7 +39,7 @@ Record Nat {C D : Cat} (F G : Fct C D)
       两条路径在 [D] 的 Hom 相等下相等。 *)
 
   ; nat_naturality
-    : ∀ X Y : @Ob C, ∀ f : Hom X Y,
+    : ∀ X Y : C, ∀ f : Hom X Y,
       nt Y ∘ fmap F f ≈ fmap G f ∘ nt X
   }.
 
@@ -484,7 +484,7 @@ Theorem nat_hcomp_id {C D E : Cat}
   : (IdN (F := G) ∘Nh IdN (F := F)) ≈N IdN.
 Proof.
   intros X.
-  change (id ∘ fmap G (id[F X]) ≈ id[G (F X)]).
+  change (id ∘ fmap G id[F X] ≈ id[G (F X)]).
   rewrite fmap_id. apply comp_id_l.
 Qed.
 
@@ -557,7 +557,7 @@ Defined.
 
 (** 该运算保持各参数指定的等价关系。 *)
 
-Global Instance AtRF_proper {C D E : Cat} (d : @Ob D)
+Global Instance AtRF_proper {C D E : Cat} (d : D)
   : Proper (NatIso ==> NatIso) (λ F : Fct (C ×C D) E, AtRF F d).
 Proof.
   intros F G [α Hα].
@@ -572,7 +572,7 @@ Defined.
 
 (** 该运算保持各参数指定的等价关系。 *)
 
-Global Instance AtLF_proper {C D E : Cat} (c : @Ob C)
+Global Instance AtLF_proper {C D E : Cat} (c : C)
   : Proper (NatIso ==> NatIso)
     (λ F : Fct (C ×C D) E, AtLF F c).
 Proof.

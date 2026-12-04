@@ -65,8 +65,8 @@ Lemma prof_triangle
 Proof.
   intros [X W].
   change ((left_route
-    (X,W) ∘r a (X,W)) ≈f
-    right_route (X,W)).
+    (X,W) ∘r a (X,W))
+    ≈f right_route (X,W)).
   apply (@prof_triple_left_hom_ext C D D E Q (HomProf D) P
     HP X W (@hasProfCompCoend C D E Q
       (HomProf D ∘Pr P) HL X W) ((Q ∘Pr P) (X,W))).
@@ -125,9 +125,9 @@ Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
 Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context `{HPQ : !HasProfComp C D E Q P}.
 Context `{HPQR : !HasProfComp C E B R (Q ∘Pr P)}.
-Context {X : @Ob C} {V : @Ob A}.
+Context {X : C} {V : A}.
 Context `{HO : !HasCoend SetCat
-    (ProfCompKernel S (R ∘Pr (Q ∘Pr P)) X V)}.
+  (ProfCompKernel S (R ∘Pr (Q ∘Pr P)) X V)}.
 
 (** Three successive original injections jointly distinguish maps on the
     whole four-stage composite, with the last two values held as parameters. *)
@@ -136,12 +136,12 @@ Context `{HO : !HasCoend SetCat
 
 Lemma prof_quad_left_hom_ext {T : SetC@{u p}}
     (f g : coend[ProfCompKernel S (R ∘Pr (Q ∘Pr P)) X V] →r T)
-    (H : ∀ (Y : @Ob D) (Z : @Ob E) (W : @Ob B)
+    (H : ∀ (Y : D) (Z : E) (W : B)
       (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W)) (w : S (W,V)),
       f (ιcoend[ProfCompKernel S (R ∘Pr (Q ∘Pr P)) X V] W
         (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
-          (ιPr[Q; P; Y] (x,y),z),w)) ≈S
-      g (ιcoend[ProfCompKernel S (R ∘Pr (Q ∘Pr P)) X V] W
+          (ιPr[Q; P; Y] (x,y),z),w))
+      ≈S g (ιcoend[ProfCompKernel S (R ∘Pr (Q ∘Pr P)) X V] W
         (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
           (ιPr[Q; P; Y] (x,y),z),w)))
   : f ≈f g.
@@ -236,14 +236,14 @@ Let long_last
 
 (** 两次重结合保留四个值及其原有顺序。 *)
 
-Lemma prof_pentagon_short_β (X : @Ob C) (V : @Ob A)
-    (Y : @Ob D) (Z : @Ob E) (W : @Ob B)
+Lemma prof_pentagon_short_β (X : C) (V : A)
+    (Y : D) (Z : E) (W : B)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W)) (w : S (W,V))
   : short_last (X,V) (short_first (X,V)
       (ιcoend[ProfCompKernel S (R ∘Pr (Q ∘Pr P)) X V] W
         (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
-          (ιPr[Q; P; Y] (x,y),z),w))) ≈S
-    ιcoend[ProfCompKernel ((S ∘Pr R) ∘Pr Q) P X V] Y
+          (ιPr[Q; P; Y] (x,y),z),w)))
+    ≈S ιcoend[ProfCompKernel ((S ∘Pr R) ∘Pr Q) P X V] Y
       (x,ιcoend[ProfCompKernel (S ∘Pr R) Q Y V] Z
         (y,ιPr[S; R; W] (z,w))).
 Proof.
@@ -269,22 +269,22 @@ Defined.
 
 (** 包含两个输入映射的三边路径具有相同的值。 *)
 
-Lemma prof_pentagon_long_β (X : @Ob C) (V : @Ob A)
-    (Y : @Ob D) (Z : @Ob E) (W : @Ob B)
+Lemma prof_pentagon_long_β (X : C) (V : A)
+    (Y : D) (Z : E) (W : B)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W)) (w : S (W,V))
   : long_last (X,V) (long_middle (X,V) (long_first (X,V)
       (ιcoend[ProfCompKernel S (R ∘Pr (Q ∘Pr P)) X V] W
         (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
-          (ιPr[Q; P; Y] (x,y),z),w)))) ≈S
-    ιcoend[ProfCompKernel ((S ∘Pr R) ∘Pr Q) P X V] Y
+          (ιPr[Q; P; Y] (x,y),z),w))))
+    ≈S ιcoend[ProfCompKernel ((S ∘Pr R) ∘Pr Q) P X V] Y
       (x,ιcoend[ProfCompKernel (S ∘Pr R) Q Y V] Z
         (y,ιPr[S; R; W] (z,w))).
 Proof.
   assert (Hfirst : long_first (X,V)
     (ιcoend[ProfCompKernel S (R ∘Pr (Q ∘Pr P)) X V] W
       (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
-        (ιPr[Q; P; Y] (x,y),z),w)) ≈S
-    ιcoend[ProfCompKernel S ((R ∘Pr Q) ∘Pr P) X V] W
+        (ιPr[Q; P; Y] (x,y),z),w))
+    ≈S ιcoend[ProfCompKernel S ((R ∘Pr Q) ∘Pr P) X V] W
       (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
         (x,ιPr[R; Q; Z] (y,z)),w)).
   { transitivity
@@ -340,12 +340,12 @@ Defined.
 (** 四重区分将共同的生成元计算提升为五边形两路完整自然变换的相等。 *)
 
 Lemma prof_pentagon
-  : (short_last ∘Nv short_first) ≈N
-    (long_last ∘Nv (long_middle ∘Nv long_first)).
+  : (short_last ∘Nv short_first)
+    ≈N (long_last ∘Nv (long_middle ∘Nv long_first)).
 Proof.
   intros [X V].
-  change ((short_last (X,V) ∘r short_first (X,V)) ≈f
-    (long_last (X,V) ∘r (long_middle (X,V) ∘r long_first (X,V)))).
+  change ((short_last (X,V) ∘r short_first (X,V))
+    ≈f (long_last (X,V) ∘r (long_middle (X,V) ∘r long_first (X,V)))).
   apply (@prof_quad_left_hom_ext C D E B A S R Q P
     HPQ HPQR X V
     (@hasProfCompCoend C B A S (R ∘Pr (Q ∘Pr P)) H0 X V)

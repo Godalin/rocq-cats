@@ -43,7 +43,7 @@ Context `{SP : !HasProfStrength (MC := MC) P} `{SP' : !HasProfStrength (MC := MC
 Context (β : Q ⇒ Q') (α : P ⇒ P').
 Context (Hβ : is_prof_strength_hom (SP := SQ) (SQ := SQ') β).
 Context (Hα : is_prof_strength_hom (SP := SP) (SQ := SP') α).
-Context (Z X Y : @Ob C).
+Context (Z X Y : C).
 Context `{HS : !HasCoend SetCat (ProfCompKernel Q P X Y)}.
 Context `{HS' : !HasCoend SetCat (ProfCompKernel Q' P' X Y)}.
 Context `{HT : !HasCoend SetCat (ProfCompKernel Q P (Z ⊗ X) (Z ⊗ Y))}.
@@ -56,14 +56,14 @@ Context `{HT' : !HasCoend SetCat (ProfCompKernel Q' P' (Z ⊗ X) (Z ⊗ Y))}.
 
 Lemma prof_comp_strength_input
   : (coend_map (ProfCompInputN β α (Z ⊗ X) (Z ⊗ Y)) ∘r
-      @prof_comp_strength C MC Q P SQ SP Z X Y HT HS) ≈f
-      (@prof_comp_strength C MC Q' P' SQ' SP' Z X Y HT' HS' ∘r
+      @prof_comp_strength C MC Q P SQ SP Z X Y HT HS)
+      ≈f (@prof_comp_strength C MC Q' P' SQ' SP' Z X Y HT' HS' ∘r
         coend_map (ProfCompInputN β α X Y)).
 Proof.
   apply (@prof_comp_hom_ext C C C Q P X Y HS). intros B [x y].
   change (coend_map (ProfCompInputN β α (Z ⊗ X) (Z ⊗ Y))
-    (prof_comp_strength MC Q P Z X Y (ιPr[Q; P; B] (x,y))) ≈S
-    prof_comp_strength MC Q' P' Z X Y
+    (prof_comp_strength MC Q P Z X Y (ιPr[Q; P; B] (x,y)))
+    ≈S prof_comp_strength MC Q' P' Z X Y
       (coend_map (ProfCompInputN β α X Y) (ιPr[Q; P; B] (x,y)))).
   transitivity (coend_map (ProfCompInputN β α (Z ⊗ X) (Z ⊗ Y))
     (ιPr[Q; P; Z ⊗ B] (pstrength[SP; Z] x,pstrength[SQ; Z] y))).

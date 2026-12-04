@@ -38,7 +38,7 @@ Let C
   := SetCat@{u u _ _}.
 Local Existing Instance SetCat_HasCC.
 Context (K : Cat)
-    (A : @Arrow C K
+  (A : @Arrow C K
       (@CartHasMonoidal C SetCat_HasTerminal SetCat_HasProduct)).
 
 (** Compose singleton evaluation with the supplied static evaluation
@@ -46,7 +46,7 @@ Context (K : Cat)
 
 (** 将单元素参数求值与给定静态求值同构复合。 *)
 
-Definition static_interpret_hom_iso (H : is_static_arrow A) (X Y : @Ob C)
+Definition static_interpret_hom_iso (H : is_static_arrow A) (X Y : C)
   : @HomSet (StaticCat (ArrowA K A)) X Y ≅[SetCat] HomSet (A X) (A Y)
   := @iso_trans SetCat _ _ _ (exp_unit_iso (HomSet (A 1) (A (Y ^ X)%ob)))
       (arrow_static_eval_resp A X Y; H X Y).
@@ -141,7 +141,7 @@ Definition StaticRepresentationEq
 
 (** 解释恢复后的箭头返回原计算。 *)
 
-Lemma static_representation_β {X Y : @Ob C} (f : Hom (A X) (A Y))
+Lemma static_representation_β {X Y : C} (f : Hom (A X) (A Y))
   : static_interpret K A (fmap StaticReifyF f) ≈ f.
 Proof.
   exact (fully_faithful_image_preimage (StaticInterpretF K A)
@@ -152,7 +152,7 @@ Qed.
 
 (** 恢复解释后的箭头返回其静态表示。 *)
 
-Lemma static_representation_η {X Y : @Ob C}
+Lemma static_representation_η {X Y : C}
     (f : (@Hom (StaticCat (ArrowA K A))) X Y)
   : fmap StaticReifyF (static_interpret K A f) ≈ f.
 Proof.
@@ -164,7 +164,7 @@ Qed.
 
 (** 逆函子也保持所给纯嵌入。 *)
 
-Lemma static_reify_arr {X Y : @Ob C} (f : Hom X Y)
+Lemma static_reify_arr {X Y : C} (f : Hom X Y)
   : fmap StaticReifyF arr[A; f] ≈ static_arr (ArrowA K A) f.
 Proof.
   transitivity (fmap StaticReifyF
@@ -178,7 +178,7 @@ Qed.
 
 (** 恢复的全局分量恰为一般恢复映射；将其用于结构化计算之前保持此抽象边界。 *)
 
-Lemma static_reify_value {X Y : @Ob C} (f : Hom (A X) (A Y))
+Lemma static_reify_value {X Y : C} (f : Hom (A X) (A Y))
   : (fmap StaticReifyF (X := X) (Y := Y) f) tt ≈ arrow_reify A H f.
 Proof. reflexivity. Qed.
 
@@ -187,7 +187,7 @@ Proof. reflexivity. Qed.
 
 (** 恢复在同一组选定积端点处使用一般逆定律，保持通常上下文。 *)
 
-Lemma static_reify_context {X Y : @Ob C} (Z : @Ob C)
+Lemma static_reify_context {X Y : C} (Z : C)
     (f : Hom (A X) (A Y))
   : fmap StaticReifyF (X := (Z × X)%ob) (Y := (Z × Y)%ob)
       (context[A; Z; f]) ≈

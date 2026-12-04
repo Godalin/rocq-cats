@@ -18,14 +18,15 @@ Local Open Scope monad_scope.
 
 Section Context.
 Context {C : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (M : @StrongMonad C (@CartHasMonoidal C HT HP)).
+  (M : @StrongMonad C (@CartHasMonoidal C HT HP)).
 
 (** The cartesian specialization exposes product endpoints directly.
     This keeps product rewriting independent of the chosen monoidal packaging. *)
 
 (** 笛卡尔特化直接暴露积端点，使积重写不依赖选定幺半结构的包装。 *)
 
-Definition context_extend {W X Y : @Ob C} (k : Hom (W × X) (M Y))
+Definition context_extend {W X Y : C}
+    (k : Hom (W × X) (M Y))
   : Hom (W × M X) (M Y)
   := strong_extend M k.
 
@@ -33,7 +34,7 @@ Definition context_extend {W X Y : @Ob C} (k : Hom (W × X) (M Y))
 
 (** 上下文扩张保持后续计算的相等。 *)
 
-Global Instance context_extend_proper {W X Y : @Ob C}
+Global Instance context_extend_proper {W X Y : C}
   : Proper (HomEq ==> HomEq) (@context_extend W X Y).
 Proof. exact (strong_extend_proper M). Qed.
 
@@ -41,7 +42,8 @@ Proof. exact (strong_extend_proper M). Qed.
 
 (** 纯输入消去笛卡尔扩张。 *)
 
-Lemma context_extend_pure {W X Y : @Ob C} (k : Hom (W × X) (M Y))
+Lemma context_extend_pure {W X Y : C}
+    (k : Hom (W × X) (M Y))
   : context_extend k ∘ (id × η[M] X) ≈ k.
 Proof.
   pose proof (strong_extend_pure M k) as H.
@@ -52,28 +54,31 @@ Qed.
 
 (** 纯后续计算为强度之后的通常映射。 *)
 
-Lemma context_extend_return {W X Y : @Ob C} (k : Hom (W × X) Y)
-  : context_extend (η[M] Y ∘ k) ≈
-      fmap M k ∘ st[W; X].
+Lemma context_extend_return {W X Y : C}
+    (k : Hom (W × X) Y)
+  : context_extend (η[M] Y ∘ k)
+    ≈ fmap M k ∘ st[W; X].
 Proof. exact (strong_extend_return M k). Qed.
 
 (** Result mapping commutes with cartesian extension. *)
 
 (** 结果映射与笛卡尔扩张交换。 *)
 
-Lemma context_extend_post {W X Y Z : @Ob C}
+Lemma context_extend_post {W X Y Z : C}
     (k : Hom (W × X) (M Y)) (f : Hom Y Z)
-  : fmap M f ∘ context_extend k ≈ context_extend (fmap M f ∘ k).
+  : fmap M f ∘ context_extend k
+    ≈ context_extend (fmap M f ∘ k).
 Proof. exact (strong_extend_post M k f). Qed.
 
 (** Ordinary substitution commutes with cartesian extension. *)
 
 (** 通常代入与笛卡尔扩张交换。 *)
 
-Lemma context_extend_pre {W W' X X' Y : @Ob C}
-    (k : Hom (W' × X') (M Y)) (f : Hom W W') (g : Hom X X')
-  : context_extend k ∘ (f × fmap M g) ≈
-      context_extend (k ∘ (f × g)).
+Lemma context_extend_pre {W W' X X' Y : C}
+    (k : Hom (W' × X') (M Y))
+    (f : Hom W W') (g : Hom X X')
+  : context_extend k ∘ (f × fmap M g)
+    ≈ context_extend (k ∘ (f × g)).
 Proof.
   pose proof (strong_extend_pre M k f g) as H.
   rewrite !cartesian_tensor_map in H. exact H.
@@ -83,7 +88,7 @@ Qed.
 
 (** 嵌套扩张重排其通常积上下文的括号。 *)
 
-Lemma context_extend_assoc {W V X Y Z : @Ob C}
+Lemma context_extend_assoc {W V X Y Z : C}
     (k : Hom (V × X) (M Y)) (h : Hom (W × Y) (M Z))
   : context_extend h ∘ (id × context_extend k) ∘
       (@product_assoc C HP W V (M X)).1 ≈
@@ -99,7 +104,7 @@ Qed.
 
 (** 先运行第一个计算，再将其结果与原上下文一同传入后续计算。 *)
 
-Definition context_bind {W X Y : @Ob C}
+Definition context_bind {W X Y : C}
     (u : Hom W (M X)) (k : Hom (W × X) (M Y))
   : Hom W (M Y)
   := context_extend k ∘ ⟨id, u⟩.
@@ -108,21 +113,26 @@ Definition context_bind {W X Y : @Ob C}
 
 (** 绑定保持计算及后续计算的相等。 *)
 
-Global Instance context_bind_proper {W X Y : @Ob C}
-  : Proper (HomEq ==> HomEq ==> HomEq) (@context_bind W X Y).
-Proof. intros u u' H k k' K. unfold context_bind. rewrite H, K. reflexivity. Qed.
+Global Instance context_bind_proper {W X Y : C}
+  : Proper (HomEq ==> HomEq ==> HomEq)
+      (@context_bind W X Y).
+Proof.
+  intros u u' H k k' K. unfold context_bind.
+  rewrite H, K. reflexivity.
+Qed.
 
 (** Ordinary changes of context can be performed before either computation. *)
 
 (** 通常上下文变换可以在两个计算之前进行。 *)
 
-Lemma context_bind_comp {W V X Y : @Ob C}
-    (u : Hom W (M X)) (k : Hom (W × X) (M Y)) (σ : Hom V W)
-  : context_bind u k ∘ σ ≈
-      context_bind (u ∘ σ) (k ∘ (σ × id)).
+Lemma context_bind_comp {W V X Y : C}
+    (u : Hom W (M X)) (k : Hom (W × X) (M Y))
+    (σ : Hom V W)
+  : context_bind u k ∘ σ
+    ≈ context_bind (u ∘ σ) (k ∘ (σ × id)).
 Proof.
   unfold context_bind.
-  transitivity ((context_extend k ∘ (σ × fmap M (id[X]))) ∘
+  transitivity ((context_extend k ∘ (σ × fmap M id[X])) ∘
     ⟨id, u ∘ σ⟩).
   - rewrite fmap_id, !comp_assoc.
     apply comp_proper; [reflexivity |].
@@ -136,7 +146,7 @@ Qed.
 
 (** 绑定纯结果，即将其代入后续计算。 *)
 
-Lemma context_bind_pure {W X Y : @Ob C}
+Lemma context_bind_pure {W X Y : C}
     (x : Hom W X) (k : Hom (W × X) (M Y))
   : context_bind (η[M] X ∘ x) k ≈ k ∘ ⟨id, x⟩.
 Proof.
@@ -150,7 +160,8 @@ Qed.
 
 (** 返回绑定结果，保持原计算不变。 *)
 
-Lemma context_bind_unit {W X : @Ob C} (u : Hom W (M X))
+Lemma context_bind_unit {W X : C}
+    (u : Hom W (M X))
   : context_bind u (η[M] X ∘ π2) ≈ u.
 Proof.
   unfold context_bind. rewrite context_extend_return,
@@ -162,34 +173,41 @@ Qed.
 
 (** 结果映射与绑定交换。 *)
 
-Lemma context_bind_post {W X Y Z : @Ob C}
-    (u : Hom W (M X)) (k : Hom (W × X) (M Y)) (f : Hom Y Z)
-  : fmap M f ∘ context_bind u k ≈ context_bind u (fmap M f ∘ k).
+Lemma context_bind_post {W X Y Z : C}
+    (u : Hom W (M X)) (k : Hom (W × X) (M Y))
+    (f : Hom Y Z)
+  : fmap M f ∘ context_bind u k
+    ≈ context_bind u (fmap M f ∘ k).
 Proof.
-  unfold context_bind. rewrite <- comp_assoc, context_extend_post. reflexivity.
+  unfold context_bind.
+  rewrite <- comp_assoc, context_extend_post.
+  reflexivity.
 Qed.
 
 (** A continuation that only maps the bound value gives ordinary [fmap]. *)
 
 (** 仅映射绑定值的后续计算给出通常 [fmap]。 *)
 
-Lemma context_bind_map {W X Y : @Ob C}
+Lemma context_bind_map {W X Y : C}
     (u : Hom W (M X)) (f : Hom X Y)
-  : context_bind u (η[M] Y ∘ (f ∘ π2)) ≈ fmap M f ∘ u.
+  : context_bind u (η[M] Y ∘ (f ∘ π2))
+    ≈ fmap M f ∘ u.
 Proof.
   pose proof (context_bind_post u (η[M] X ∘ π2) f) as H.
   rewrite context_bind_unit, <- comp_assoc,
-    <- (nat_naturality (η[M]) f), comp_assoc in H. symmetry. exact H.
+    <- (nat_naturality (η[M]) f), comp_assoc in H.
+  symmetry. exact H.
 Qed.
 
 (** Mapping the bound input can be absorbed into the continuation. *)
 
 (** 绑定输入上的映射可以吸收到后续计算中。 *)
 
-Lemma context_bind_fmap {W X Y Z : @Ob C}
-    (u : Hom W (M X)) (f : Hom X Y) (k : Hom (W × Y) (M Z))
-  : context_bind (fmap M f ∘ u) k ≈
-      context_bind u (k ∘ (id × f)).
+Lemma context_bind_fmap {W X Y Z : C}
+    (u : Hom W (M X)) (f : Hom X Y)
+    (k : Hom (W × Y) (M Z))
+  : context_bind (fmap M f ∘ u) k
+    ≈ context_bind u (k ∘ (id × f)).
 Proof.
   unfold context_bind.
   transitivity ((context_extend k ∘ (id × fmap M f)) ∘ ⟨id, u⟩).
@@ -201,16 +219,18 @@ Qed.
 
 (** 返回输入，即将它代入后续计算。 *)
 
-Lemma context_bind_return {W X Y : @Ob C}
+Lemma context_bind_return {W X Y : C}
     (x : Hom W X) (k : Hom (W × X) (M Y))
-  : context_bind (monad_return M x) k ≈ k ∘ ⟨id, x⟩.
+  : context_bind (monad_return M x) k
+    ≈ k ∘ ⟨id, x⟩.
 Proof. exact (context_bind_pure x k). Qed.
 
 (** Returning the bound value is neutral. *)
 
 (** 返回绑定值为中性运算。 *)
 
-Lemma context_bind_return_unit {W X : @Ob C} (u : Hom W (M X))
+Lemma context_bind_return_unit {W X : C}
+    (u : Hom W (M X))
   : context_bind u (monad_return M π2) ≈ u.
 Proof. exact (context_bind_unit u). Qed.
 
@@ -219,11 +239,11 @@ Proof. exact (context_bind_unit u). Qed.
 
 (** 绑定的括号重排保持全部计算的次序；第二个后续计算保留原外层上下文。 *)
 
-Lemma context_bind_assoc {W X Y Z : @Ob C}
+Lemma context_bind_assoc {W X Y Z : C}
     (u : Hom W (M X)) (k : Hom (W × X) (M Y))
     (h : Hom (W × Y) (M Z))
-  : context_bind (context_bind u k) h ≈
-      context_bind u (context_bind k (h ∘ (π1 × id))).
+  : context_bind (context_bind u k) h
+    ≈ context_bind u (context_bind k (h ∘ (π1 × id))).
 Proof.
   unfold context_bind.
   transitivity ((context_extend h ∘ (id × context_extend k) ∘
@@ -233,7 +253,7 @@ Proof.
   - rewrite (context_extend_assoc k h).
     transitivity ((context_extend
       (context_extend h ∘ (id × k) ∘ (@product_assoc C HP W W X).1) ∘
-        (⟨id, id⟩ × fmap M (id[X]))) ∘ ⟨id, u⟩).
+        (⟨id, id⟩ × fmap M id[X])) ∘ ⟨id, u⟩).
     + rewrite fmap_id, !comp_assoc, product_comp_l,
         !comp_id_l, comp_id_r. reflexivity.
     + rewrite (context_extend_pre _ ⟨id, id⟩ id).
@@ -253,7 +273,7 @@ Qed.
 
 (** 丢弃通常上下文的后续计算就是普通 Kleisli 扩张，关联上下文与无上下文组合。 *)
 
-Lemma context_bind_discard {W X Y : @Ob C}
+Lemma context_bind_discard {W X Y : C}
     (u : Hom W (M X)) (k : Hom X (M Y))
   : context_bind u (k ∘ π2) ≈ kleisli_extend M k ∘ u.
 Proof.
@@ -269,23 +289,21 @@ Qed.
 
 (** 将通常上下文映射与绑定值一同返回，就是将强度作用于两者的通常配对。 *)
 
-Lemma context_bind_pair {W V X : @Ob C}
+Lemma context_bind_pair {W V X : C}
     (u : Hom W (M X)) (σ : Hom W V)
-  : context_bind u (return[M; ⟨σ ∘ π1, π2⟩]) ≈
-      st[V; X] ∘ ⟨σ, u⟩.
+  : context_bind u (return[M; ⟨σ ∘ π1, π2⟩])
+    ≈ st[V; X] ∘ ⟨σ, u⟩.
 Proof.
   unfold context_bind, monad_return. rewrite context_extend_return.
-  transitivity ((fmap M (σ × id[X]) ∘
-    st[W; X]) ∘ ⟨id, u⟩).
+  transitivity ((fmap M (σ × id[X]) ∘ st[W; X]) ∘ ⟨id, u⟩).
   - apply comp_proper; [| reflexivity].
     apply comp_proper; [| reflexivity].
     apply fmap_proper. rewrite cross_η, comp_id_l. reflexivity.
-  - pose proof (strength_natural (S := hasStrength M) σ (id[X])) as H.
+  - pose proof (strength_natural (S := hasStrength M) σ id[X]) as H.
     rewrite !cartesian_tensor_map in H.
     rewrite <- H, fmap_id, comp_assoc.
-    change (st[V; X] ∘
-      ((σ × id[M X]) ∘ ⟨id, u⟩) ≈
-      st[V; X] ∘ ⟨σ, u⟩).
+    change (st[V; X] ∘ ((σ × id[M X]) ∘ ⟨id, u⟩)
+      ≈ st[V; X] ∘ ⟨σ, u⟩).
     rewrite product_comp_l, comp_id_r, comp_id_l. reflexivity.
 Qed.
 

@@ -193,7 +193,7 @@ Arguments comp_assoc {_ _ _ _ _} _ _ _.
 (** 自反、对称与传递律直接来自 Hom 广集，范畴无须为 [HomEq] 再提供一套等价
     结构。这个实例使广集推理和重写直接使用 [HomSet] 已有的相等。 *)
 
-Global Instance HomEq_Equivalence {C : Cat} {X Y : @Ob C}
+Global Instance HomEq_Equivalence {C : Cat} {X Y : C}
   : Equivalence (@HomEq C X Y)
   := carrier_setoid (HomSet X Y).
 
@@ -204,7 +204,7 @@ Global Instance HomEq_Equivalence {C : Cat} {X Y : @Ob C}
 (** 读取两个固定对象之间的指定集合。这个透明别名保留其载体及相等，将 Hom
     视为集合不需要额外的集合范畴，也无须重新选择相等。 *)
 
-Definition Hom_SetC {C : Cat} {X Y : @Ob C}
+Definition Hom_SetC {C : Cat} {X Y : C}
   : SetC
   := HomSet X Y.
 
@@ -386,7 +386,7 @@ Hint Resolve symm_id_r : cat.
     这些引理只处理对象的原生相等，不将任意对象同构转为原生相等；结论中的
     态射方程仍使用对应 Hom 广集的指定相等。 *)
 
-Definition eq_to_hom {C : Cat} {X Y : @Ob C}
+Definition eq_to_hom {C : Cat} {X Y : C}
     (p : X = Y)
   : Hom X Y
   := match p with eq_refl => id end.
@@ -395,7 +395,7 @@ Definition eq_to_hom {C : Cat} {X Y : @Ob C}
 
 (** [eq_to_hom] 与复合的相容性。 *)
 
-Lemma eq_to_hom_comp {C : Cat} {X Y Z : @Ob C}
+Lemma eq_to_hom_comp {C : Cat} {X Y Z : C}
     (p : X = Y) (q : Y = Z)
   : eq_to_hom (eq_trans p q)
     ≈ eq_to_hom q ∘ eq_to_hom p.
@@ -408,7 +408,7 @@ Qed.
 
 (** 沿反向原生相等运输的恒等态射在左侧抵消。 *)
 
-Lemma eq_to_hom_inv_l {C : Cat} {X Y : @Ob C}
+Lemma eq_to_hom_inv_l {C : Cat} {X Y : C}
     (p : X = Y)
   : eq_to_hom (eq_sym p) ∘ eq_to_hom p ≈ id.
 Proof. destruct p. simpl.
@@ -420,7 +420,7 @@ Qed.
 
 (** 沿反向原生相等运输的恒等态射在右侧抵消。 *)
 
-Lemma eq_to_hom_inv_r {C : Cat} {X Y : @Ob C}
+Lemma eq_to_hom_inv_r {C : Cat} {X Y : C}
     (p : X = Y)
   : eq_to_hom p ∘ eq_to_hom (eq_sym p) ≈ id.
 Proof. destruct p. simpl.

@@ -26,7 +26,7 @@ Local Open Scope computation_scope.
 
 Section ArrowRoundTrip.
 Context {C K : Cat} `{HC : !HasCartesian C}
-    (A : @Arrow C K CartHasMonoidal).
+  (A : @Arrow C K CartHasMonoidal).
 
 (** Returning through Freyd reindexes the same computation hom-sets. *)
 
@@ -40,7 +40,7 @@ Definition ArrowFreydRoundTrip
 
 (** 每个 Hom 广集上的纯映射保持不变。 *)
 
-Lemma arrow_freyd_round_trip_arr {X Y : @Ob C} (f : Hom X Y)
+Lemma arrow_freyd_round_trip_arr {X Y : C} (f : Hom X Y)
   : arr[ArrowFreydRoundTrip; f] ≈ arr[A; f].
 Proof. reflexivity. Qed.
 
@@ -48,7 +48,7 @@ Proof. reflexivity. Qed.
 
 (** 上下文运算在指定计算相等下恢复。 *)
 
-Lemma arrow_freyd_round_trip_context {X Y : @Ob C} (Z : @Ob C)
+Lemma arrow_freyd_round_trip_context {X Y : C} (Z : C)
     (f : Hom (A X) (A Y))
   : context[ArrowFreydRoundTrip; Z; f] ≈ context[A; Z; f].
 Proof.
@@ -67,7 +67,7 @@ Qed.
 (** 嵌入索引计算范畴后，以具有恒等分量的实际自然同构恢复原纯函子。 *)
 
 Definition ArrowFreydRoundTripIso
-  : (InducedInclusionF (@Ob C) A ∘F ArrowFreydRoundTrip) ≅N A
+  : (InducedInclusionF C A ∘F ArrowFreydRoundTrip) ≅N A
   := InducedFactorIso A.
 
 End ArrowRoundTrip.
@@ -121,7 +121,7 @@ Let RB := HasSymPremonoidal_hasBinoidal SR.
 
 Definition FreydRoundTripToF
   : Fct (FreydComputations FreydRoundTrip) D
-  := InducedInclusionF (@Ob C) (FreydArrow F).
+  := InducedInclusionF C (FreydArrow F).
 
 (** The inverse also retains every computation. *)
 
@@ -201,7 +201,7 @@ Definition FreydRoundTripPureIso
 
 (** 跨原张量边界保持左作用。 *)
 
-Lemma freyd_round_trip_left {X Y : @Ob C} (Z : @Ob C)
+Lemma freyd_round_trip_left {X Y : C} (Z : C)
     (f : (@Hom D) X Y)
   : (FreydTensorIso F Z Y).1 ∘
       fmap FreydRoundTripToF
@@ -214,7 +214,7 @@ Proof. exact (freyd_context_boundary F Z f). Qed.
 
 (** 纯交换跨越与其他保持结构映射相同的张量边界。 *)
 
-Lemma freyd_exchange_boundary (X Y : @Ob C)
+Lemma freyd_exchange_boundary (X Y : C)
   : (FreydTensorIso F Y X).1 ∘
       fmap (FreydPureF F) (⟨π2, π1⟩ : Hom (X × Y) (Y × X)) ≈
       (tensor_sym (C := D) X Y) ∘ (FreydTensorIso F X Y).1.
@@ -225,7 +225,7 @@ Proof. exact (@freyd_symmetry C K F HF X Y). Qed.
 
 (** 利用交换及已有左边界方块，也保持右作用；无需效应交换律。 *)
 
-Lemma freyd_round_trip_right {X Y : @Ob C} (Z : @Ob C)
+Lemma freyd_round_trip_right {X Y : C} (Z : C)
     (f : (@Hom D) X Y)
   : (FreydTensorIso F Y Z).1 ∘
       fmap FreydRoundTripToF
@@ -265,7 +265,7 @@ Qed.
 
 (** 左单位保持性使用原选定单位边界。 *)
 
-Lemma freyd_round_trip_unit_l (X : @Ob C)
+Lemma freyd_round_trip_unit_l (X : C)
   : fmap FreydRoundTripToF
       (@tensor_unitor_l R RB (HasSymPremonoidal_unitors SR) X).1 ≈
       (tensor_unitor_l (C := D) X).1 ∘
@@ -276,7 +276,7 @@ Proof. exact (@freyd_unit_l C K F HF X). Qed.
 
 (** 右单位保持性保留指定张量及单位路径。 *)
 
-Lemma freyd_round_trip_unit_r (X : @Ob C)
+Lemma freyd_round_trip_unit_r (X : C)
   : fmap FreydRoundTripToF
       (@tensor_unitor_r R RB (HasSymPremonoidal_unitors SR) X).1 ≈
       (tensor_unitor_r (C := D) X).1 ∘
@@ -290,7 +290,7 @@ Proof. exact (@freyd_unit_r C K F HF X). Qed.
 
 (** 跨两个嵌套张量边界保持结合子。 *)
 
-Lemma freyd_round_trip_assoc (X Y Z : @Ob C)
+Lemma freyd_round_trip_assoc (X Y Z : C)
   : (FreydNestedBoundary F X Y Z).1 ∘
       fmap FreydRoundTripToF
         (@tensor_assoc R RB (HasSymPremonoidal_associator SR) X Y Z).1 ≈
@@ -302,7 +302,7 @@ Proof. exact (@freyd_assoc C K F HF X Y Z). Qed.
 
 (** 跨原选定张量边界保持对称性。 *)
 
-Lemma freyd_round_trip_symmetry (X Y : @Ob C)
+Lemma freyd_round_trip_symmetry (X Y : C)
   : (FreydTensorIso F Y X).1 ∘
       fmap FreydRoundTripToF
         (@tensor_sym R RB (HasSymPremonoidal_hasTensorSym SR) X Y) ≈

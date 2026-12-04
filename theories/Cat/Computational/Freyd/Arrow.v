@@ -37,16 +37,16 @@ Let D
 Program Definition FreydArrow
   : @Arrow C D (@CartHasMonoidal C HT HP)
   := MakeArrow (FreydPureF F)
-      {|arrow_context X Y Z f := freyd_context F Z f
-      ; arrow_context_proper X Y Z :=
-          @fmap_proper _ _ _ _ (@isFct D D (FreydContextF F Z)) X Y
-      ; arrow_context_comp X Y W Z g f :=
-          @fmap_comp _ _ _ _ (@isFct D D (FreydContextF F Z)) X Y W g f
-      |}.
+    {|arrow_context X Y Z f := freyd_context F Z f
+    ; arrow_context_proper X Y Z :=
+        @fmap_proper _ _ _ _ (@isFct D D (FreydContextF F Z)) X Y
+    ; arrow_context_comp X Y W Z g f :=
+        @fmap_comp _ _ _ _ (@isFct D D (FreydContextF F Z)) X Y W g f
+    |}.
 Next Obligation.
   etransitivity; [exact (freyd_context_pure F Z f) |].
   pose proof (@cartesian_tensor_map C HT HP
-    Z Z X Y (id[Z]) f) as H. symmetry in H.
+    Z Z X Y id[Z] f) as H. symmetry in H.
   exact (@fmap_proper _ _ _ _ (@isFct C K F) _ _ _ _ H).
 Qed.
 Next Obligation.

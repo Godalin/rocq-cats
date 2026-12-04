@@ -69,9 +69,9 @@ Class IsStrictTwoCat (K : Bicat)
 
 Section StrictTwoCat.
 Context {K : Bicat}
-    {R : ∀ X Y : ObB K, crelation (Cell1 X Y)}
-    {cmp : ∀ X Y (f g : Cell1 X Y), f ≈₁[R X Y] g → f ⇒₂ g}
-    {S : IsStrictTwoCat K R cmp}.
+  {R : ∀ X Y : ObB K, crelation (Cell1 X Y)}
+  {cmp : ∀ X Y (f g : Cell1 X Y), f ≈₁[R X Y] g → f ⇒₂ g}
+  {S : IsStrictTwoCat K R cmp}.
 Local Existing Instance S.
 
 (** Equality witnesses need not be equal. Only their action is equivalent. *)
