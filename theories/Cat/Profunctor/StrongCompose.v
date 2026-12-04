@@ -41,8 +41,8 @@ Context {Q Q' P P' : Fct ((C^op) ×C C) (SetCat@{u p _ _})}.
 Context (SQ : HasProfStrength (MC := MC) Q) (SQ' : HasProfStrength (MC := MC) Q').
 Context (SP : HasProfStrength (MC := MC) P) (SP' : HasProfStrength (MC := MC) P').
 Context (β : Q ⇒ Q') (α : P ⇒ P').
-Context (Hβ : is_prof_strength_hom SQ SQ' β).
-Context (Hα : is_prof_strength_hom SP SP' α).
+Context (Hβ : is_prof_strength_hom (SP := SQ) (SQ := SQ') β).
+Context (Hα : is_prof_strength_hom (SP := SP) (SQ := SP') α).
 Context (Z X Y : @Ob C).
 Context `{HS : !HasCoend SetCat (ProfCompKernel Q P X Y)}.
 Context `{HS' : !HasCoend SetCat (ProfCompKernel Q' P' X Y)}.
@@ -113,11 +113,11 @@ Context `{HC' : !HasProfComp C C C Q' P'}.
 (** 底层变换恰为原输入映射。 *)
 
 Lemma prof_comp_map_strength_hom (β : Q ⇒ Q') (α : P ⇒ P')
-    (Hβ : is_prof_strength_hom SQ SQ' β)
-    (Hα : is_prof_strength_hom SP SP' α)
+    (Hβ : is_prof_strength_hom (SP := SQ) (SQ := SQ') β)
+    (Hα : is_prof_strength_hom (SP := SP) (SQ := SP') α)
   : is_prof_strength_hom
-      (@ProfCompStrength C MC Q P SQ SP HC)
-      (@ProfCompStrength C MC Q' P' SQ' SP' HC')
+      (SP := @ProfCompStrength C MC Q P SQ SP HC)
+      (SQ := @ProfCompStrength C MC Q' P' SQ' SP' HC')
       (@ProfCompMapN C C C Q Q' P P' HC HC' β α).
 Proof.
   intros Z X Y.
@@ -159,8 +159,8 @@ Definition StrongProfComp (Q P : @StrongProf _ MC)
 Definition StrongProfCompMap {Q Q' P P' : @StrongProf _ MC}
     `{HC : !HasProfComp C C C Q P}
     `{HC' : !HasProfComp C C C Q' P'}
-    (β : StrongProfHomS MC Q Q') (α : StrongProfHomS MC P P')
-  : StrongProfHomS MC (StrongProfComp Q P) (StrongProfComp Q' P')
+    (β : StrongProfHomS (MC := MC) Q Q') (α : StrongProfHomS (MC := MC) P P')
+  : StrongProfHomS (MC := MC) (StrongProfComp Q P) (StrongProfComp Q' P')
   := (@ProfCompMapN C C C Q Q' P P' HC HC' β.1 α.1;
       prof_comp_map_strength_hom MC
         (hasProfStrength Q) (hasProfStrength Q')
@@ -174,9 +174,9 @@ Definition StrongProfCompMap {Q Q' P P' : @StrongProf _ MC}
 Global Instance strong_prof_comp_map_proper {Q Q' P P' : @StrongProf _ MC}
     `{HC : !HasProfComp C C C Q P}
     `{HC' : !HasProfComp C C C Q' P'}
-  : Proper (@carrier_equiv (StrongProfHomS MC Q Q') ==>
-      @carrier_equiv (StrongProfHomS MC P P') ==>
-      @carrier_equiv (StrongProfHomS MC
+  : Proper (@carrier_equiv (StrongProfHomS (MC := MC) Q Q') ==>
+      @carrier_equiv (StrongProfHomS (MC := MC) P P') ==>
+      @carrier_equiv (StrongProfHomS (MC := MC)
         (@StrongProfComp Q P HC) (@StrongProfComp Q' P' HC')))
       (@StrongProfCompMap Q Q' P P' HC HC').
 Proof.
@@ -193,10 +193,10 @@ Defined.
 Definition StrongProfCompIso {Q Q' P P' : @StrongProf _ MC}
     `{HC : !HasProfComp C C C Q P}
     `{HC' : !HasProfComp C C C Q' P'}
-    (β : StrongProfHomS MC Q Q') (α : StrongProfHomS MC P P')
+    (β : StrongProfHomS (MC := MC) Q Q') (α : StrongProfHomS (MC := MC) P P')
     (Iβ : β.1 ⦂ Q ≅N Q') (Iα : α.1 ⦂ P ≅N P')
   : StrongProfComp Q P ≅[@StrongProfCat _ MC] StrongProfComp Q' P'
-  := StrongProfIso MC _ _ (StrongProfCompMap β α)
+  := StrongProfIso (MC := MC) _ _ (StrongProfCompMap β α)
       (@prof_comp_map_iso C C C Q Q' P P' HC HC' β.1 α.1 Iβ Iα).
 
 End StrongOperations.
@@ -259,8 +259,8 @@ Qed.
 (** 忘却提升后的态射，在指定自然相等下保留原复合映射，不依赖保持性见证。 *)
 
 Lemma strong_prof_comp_fmap {Q Q' P P' : @StrongProf _ MC}
-    (β : StrongProfHomS MC Q Q') (α : StrongProfHomS MC P P')
-  : fmap (StrongProfForgetF MC)
+    (β : StrongProfHomS (MC := MC) Q Q') (α : StrongProfHomS (MC := MC) P P')
+  : fmap (StrongProfForgetF C (MC := MC))
       (fmap StrongProfCompF (X := (Q,P)) (Y := (Q',P')) (β,α)) ≈N
       @ProfCompMapN C C C Q Q' P P' (HC Q P) (HC Q' P') β.1 α.1.
 Proof. intros XY v. reflexivity. Defined.

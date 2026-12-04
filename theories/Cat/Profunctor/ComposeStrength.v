@@ -87,12 +87,12 @@ Proof.
   transitivity (ιPr[Q; P; Z ⊗ B]
     (pstrength[SP; Z] x,lmap[Q; Z ⊲ h] (pstrength[SQ; Z] y))).
   - apply func_proper. split; [reflexivity |].
-    exact (prof_strength_lmap SQ Z h y).
+    exact (prof_strength_lmap (S := SQ) Z h y).
   - transitivity (ιPr[Q; P; Z ⊗ B']
       (rmap[P; Z ⊲ h] (pstrength[SP; Z] x),pstrength[SQ; Z] y)).
     + apply prof_comp_gluing.
     + apply func_proper. split; [| reflexivity].
-      symmetry. exact (prof_strength_rmap SP Z h x).
+      symmetry. exact (prof_strength_rmap (S := SP) Z h x).
 Defined.
 
 (** Use the existing balanced-legs constructor, retaining the same legs. *)
@@ -177,8 +177,8 @@ Proof.
       (lmap[P; Z ⊲ f] (pstrength[SP; Z] x),
         rmap[Q; Z ⊲ g] (pstrength[SQ; Z] y))).
     + apply func_proper. split.
-      * exact (prof_strength_lmap SP Z f x).
-      * exact (prof_strength_rmap SQ Z g y).
+      * exact (prof_strength_lmap (S := SP) Z f x).
+      * exact (prof_strength_rmap (S := SQ) Z g y).
     + symmetry. transitivity (dimap[Q ∘Pr P; Z ⊲ f; Z ⊲ g]
         (ιPr[Q; P; Z ⊗ B] (pstrength[SP; Z] x,pstrength[SQ; Z] y))).
       * apply func_proper. exact (prof_comp_strength_inject Z X Y B x y).
@@ -190,7 +190,7 @@ Defined.
 (** 将同一组分量打包到已有上下文重索引。 *)
 
 Program Definition ProfCompStrengthN (Z : @Ob C)
-  : Q ∘Pr P ⇒ ProfContext MC (Q ∘Pr P) Z
+  : Q ∘Pr P ⇒ ProfContext (MC := MC) (Q ∘Pr P) Z
   :=
   {|nt XY := prof_comp_strength Z (fst XY) (snd XY)
   |}.
@@ -219,13 +219,13 @@ Proof.
   transitivity (ιPr[Q; P; W ⊗ B]
     (rmap[P; h ⊗ id[B]] (pstrength[SP; Z] x),pstrength[SQ; W] y)).
   - apply func_proper. split; [| reflexivity].
-    exact (prof_strength_context SP h X B x).
+    exact (prof_strength_context (HasProfStrength := SP) h X B x).
   - transitivity (ιPr[Q; P; Z ⊗ B]
       (pstrength[SP; Z] x,lmap[Q; h ⊗ id[B]] (pstrength[SQ; W] y))).
     + symmetry. exact (prof_comp_gluing Q P (h ⊗ id[B])
         (pstrength[SP; Z] x) (pstrength[SQ; W] y)).
     + apply func_proper. split; [reflexivity |].
-      exact (prof_strength_context SQ h B Y y).
+      exact (prof_strength_context (HasProfStrength := SQ) h B Y y).
 Defined.
 
 (** Remove the unit context in each factor; the middle unitor is glued
@@ -247,12 +247,12 @@ Proof.
   transitivity (ιPr[Q; P; 𝐈 ⊗ B]
     (pstrength[SP; 𝐈] x,lmap[Q; λ[B]] y)).
   - apply func_proper. split; [reflexivity |].
-    exact (prof_strength_unit SQ B Y y).
+    exact (prof_strength_unit (HasProfStrength := SQ) B Y y).
   - transitivity (ιPr[Q; P; B]
       (rmap[P; λ[B]] (pstrength[SP; 𝐈] x),y)).
     + exact (prof_comp_gluing Q P (λ[B]) (pstrength[SP; 𝐈] x) y).
     + apply func_proper. split; [| reflexivity].
-      exact (prof_strength_unit SP X B x).
+      exact (prof_strength_unit (HasProfStrength := SP) X B x).
 Defined.
 
 (** Nested context extension uses the two original associativity laws.
@@ -279,14 +279,14 @@ Proof.
     (rmap[P; α[Z; W; B]] (pstrength[SP; Z ⊗ W] x),
       pstrength[SQ; Z] (pstrength[SQ; W] y))).
   - apply func_proper. split; [| reflexivity].
-    exact (prof_strength_assoc SP Z W X B x).
+    exact (prof_strength_assoc (HasProfStrength := SP) Z W X B x).
   - transitivity (ιPr[Q; P; (Z ⊗ W) ⊗ B]
       (pstrength[SP; Z ⊗ W] x,
         lmap[Q; α[Z; W; B]] (pstrength[SQ; Z] (pstrength[SQ; W] y)))).
     + symmetry. exact (prof_comp_gluing Q P (α[Z; W; B])
         (pstrength[SP; Z ⊗ W] x) (pstrength[SQ; Z] (pstrength[SQ; W] y))).
     + apply func_proper. split; [reflexivity |].
-      exact (prof_strength_assoc SQ Z W B Y y).
+      exact (prof_strength_assoc (HasProfStrength := SQ) Z W B Y y).
 Defined.
 
 (** Explicitly enable the composite strength on the supplied composition.

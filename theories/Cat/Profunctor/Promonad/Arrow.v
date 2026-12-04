@@ -67,7 +67,7 @@ Next Obligation.
   transitivity (rmap[P; h ⊗ id[Y]] (pstrength[SP; Z] f)).
   - apply (promonad_unit_r (isPromonadOps H)).
   - transitivity (lmap[P; h ⊗ id[X]] (pstrength[SP; W] f)).
-    + symmetry. exact (prof_strength_context SP h X Y f).
+    + symmetry. exact (prof_strength_context (HasProfStrength := SP) h X Y f).
     + symmetry. apply (promonad_unit_l (isPromonadOps H)).
 Qed.
 Next Obligation.
@@ -76,7 +76,7 @@ Next Obligation.
   transitivity (rmap[P; λ[Y]] (pstrength[SP; 𝐈] f)).
   - apply (promonad_unit_r (isPromonadOps H)).
   - transitivity (lmap[P; λ[X]] f).
-    + exact (prof_strength_unit SP X Y f).
+    + exact (prof_strength_unit (HasProfStrength := SP) X Y f).
     + symmetry.
       exact (@promonad_unit_l C P _ _ (isPromonadOps H)
         (𝐈 ⊗ X) X Y (λ[X]) f).
@@ -88,7 +88,7 @@ Next Obligation.
   - apply (promonad_unit_r (isPromonadOps H)).
   - transitivity (lmap[P; α[Z; W; X]]
       (pstrength[SP; Z] (pstrength[SP; W] f))).
-    + symmetry. exact (prof_strength_assoc SP Z W X Y f).
+    + symmetry. exact (prof_strength_assoc (HasProfStrength := SP) Z W X Y f).
     + symmetry.
       exact (@promonad_unit_l C P _ _ (isPromonadOps H)
         ((Z ⊗ W) ⊗ X) (Z ⊗ (W ⊗ X)) (Z ⊗ (W ⊗ Y))

@@ -219,8 +219,8 @@ Context `{HR : !HasProfComp C C C (R ∘Pr Q) P}.
 
 Lemma prof_associator_strength_hom
   : is_prof_strength_hom
-      (ProfCompStrength MC R (Q ∘Pr P) SR (ProfCompStrength MC Q P SQ SP))
-      (ProfCompStrength MC (R ∘Pr Q) P (ProfCompStrength MC R Q SR SQ) SP)
+      (SP := ProfCompStrength MC R (Q ∘Pr P) SR (ProfCompStrength MC Q P SQ SP))
+      (SQ := ProfCompStrength MC (R ∘Pr Q) P (ProfCompStrength MC R Q SR SQ) SP)
       (ProfAssociatorN R Q P).
 Proof.
   intros K X W. exact (prof_associator_strength MC R Q P SR SQ SP K X W).
@@ -232,11 +232,11 @@ Qed.
 
 Lemma prof_associator_inv_strength_hom
   : is_prof_strength_hom
-      (ProfCompStrength MC (R ∘Pr Q) P (ProfCompStrength MC R Q SR SQ) SP)
-      (ProfCompStrength MC R (Q ∘Pr P) SR (ProfCompStrength MC Q P SQ SP))
+      (SP := ProfCompStrength MC (R ∘Pr Q) P (ProfCompStrength MC R Q SR SQ) SP)
+      (SQ := ProfCompStrength MC R (Q ∘Pr P) SR (ProfCompStrength MC Q P SQ SP))
       (ProfAssociatorInvN R Q P).
 Proof.
-  exact (prof_strength_hom_inverse _ _ (ProfAssociatorN R Q P)
+  exact (prof_strength_hom_inverse (ProfAssociatorN R Q P)
     prof_associator_strength_hom (ProfAssociator R Q P).2).
 Qed.
 
@@ -255,7 +255,7 @@ Definition StrongProfAssociator {C : Cat} (MC : HasMonoidal C)
     `{HR : !HasProfComp C C C (R ∘Pr Q) P}
   : StrongProfComp MC R (StrongProfComp MC Q P) ≅[@StrongProfCat _ MC]
       StrongProfComp MC (StrongProfComp MC R Q) P
-  := StrongProfIso MC
+  := StrongProfIso (MC := MC)
       (StrongProfComp MC R (StrongProfComp MC Q P))
       (StrongProfComp MC (StrongProfComp MC R Q) P)
       (ProfAssociatorN R Q P;

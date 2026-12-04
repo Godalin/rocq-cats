@@ -102,9 +102,9 @@ Context `{HPQ : !HasProfComp C C C Q P}.
 
 Let a := @StrongProfAssociator C MC Q I P HP HQ HL HR.
 Let left_route := @StrongProfCompMap C MC QI Q P P HR HPQ
-  (@StrongProfRightUnitor C MC Q HQ).1 (strong_prof_id MC P).
+  (@StrongProfRightUnitor C MC Q HQ).1 (strong_prof_id P).
 Let right_route := @StrongProfCompMap C MC Q Q IP P HL HPQ
-  (strong_prof_id MC Q) (@StrongProfLeftUnitor C MC P HP).1.
+  (strong_prof_id Q) (@StrongProfLeftUnitor C MC P HP).1.
 
 (** Both routes remove the same middle Hom arrow in designated equality. *)
 
@@ -156,10 +156,10 @@ Let short_last := @StrongProfAssociator C MC SR Q P HPQ HRSQ H1 H4.
 Let inner_first := @StrongProfAssociator C MC R Q P HPQ HQR HPQR HRQP.
 Let inner_last := @StrongProfAssociator C MC S R Q HQR HRS HSRQ HRSQ.
 Let long_first := @StrongProfCompMap C MC S S RQP RQP' H0 H2
-  (strong_prof_id MC S) inner_first.1.
+  (strong_prof_id S) inner_first.1.
 Let long_middle := @StrongProfAssociator C MC S RQ P HRQP HSRQ H2 H3.
 Let long_last := @StrongProfCompMap C MC SRQ SRQ' P P H3 H4
-  inner_last.1 (strong_prof_id MC P).
+  inner_last.1 (strong_prof_id P).
 
 (** The short and long paths agree on the entire fourfold composite. *)
 

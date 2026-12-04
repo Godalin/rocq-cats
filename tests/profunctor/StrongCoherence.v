@@ -41,7 +41,7 @@ Program Definition HC
 
 Definition P : Fct ((C^op) ×C C) (SetCat@{Set Set _ _})
   := ConstF ((C^op) ×C C) (C := SetCat) BoolS.
-Program Definition contextN (K : C) : P ⇒ ProfContext MC P K
+Program Definition contextN (K : C) : P ⇒ ProfContext (MC := MC) P K
   := {|nt _ := id_resp|}.
 Next Obligation. intros x. reflexivity. Qed.
 Program Definition S : HasProfStrength (MC := MC) P := {|prof_strengthN := contextN|}.
@@ -68,12 +68,12 @@ Example family_inverse_component
 
 (** The tensor is respectful on strong maps through the actual instance. *)
 
-Example tensor_rewrite (f g : StrongProfHomS MC A A) (E : f ≈S g)
+Example tensor_rewrite (f g : StrongProfHomS (MC := MC) A A) (E : f ≈S g)
   : fmap tensor (X := (A,A)) (Y := (A,A)) (f,f) ≈S
       fmap tensor (X := (A,A)) (Y := (A,A)) (g,g).
 Proof.
   change (@carrier_equiv
-    (StrongProfHomS MC (@StrongProfComp C MC A A (HC A A))
+    (StrongProfHomS (MC := MC) (@StrongProfComp C MC A A (HC A A))
       (@StrongProfComp C MC A A (HC A A)))
     (@StrongProfCompMap C MC A A A A (HC A A) (HC A A) f f)
     (@StrongProfCompMap C MC A A A A (HC A A) (HC A A) g g)).

@@ -69,7 +69,7 @@ Proof.
   - transitivity (rmap[P; Z ⊲ f] (pstrength[SP; Z] x)).
     + apply prof_left_unit_β.
     + transitivity (pstrength[SP; Z] (rmap[P; f] x)).
-      * symmetry. exact (prof_strength_rmap SP Z f x).
+      * symmetry. exact (prof_strength_rmap (S := SP) Z f x).
       * apply func_proper. symmetry. apply prof_left_unit_β.
 Qed.
 
@@ -102,7 +102,7 @@ Proof.
     + exact (prof_right_unit_β P (Z ⊗ X) (Z ⊗ Y)
         (Z ⊗ B) (Z ⊲ f) (pstrength[SP; Z] x)).
     + transitivity (pstrength[SP; Z] (lmap[P; f] x)).
-      * symmetry. exact (prof_strength_lmap SP Z f x).
+      * symmetry. exact (prof_strength_lmap (S := SP) Z f x).
       * apply func_proper. symmetry.
         exact (prof_right_unit_β P X Y B f x).
 Qed.
@@ -134,7 +134,8 @@ Context (SP : HasProfStrength (MC := MC) P).
 Lemma prof_left_unitor_strength_hom
     `{HC : !HasProfComp C C C (HomProf C) P}
   : is_prof_strength_hom
-      (ProfCompStrength MC (HomProf C) P (HomProfStrength MC) SP) SP
+      (SP := ProfCompStrength MC (HomProf C) P (HomProfStrength MC) SP)
+      (SQ := SP)
       (ProfLeftUnitorN P).
 Proof. intros Z X Y. exact (prof_left_unit_strength MC P SP Z X Y). Qed.
 
@@ -144,11 +145,12 @@ Proof. intros Z X Y. exact (prof_left_unit_strength MC P SP Z X Y). Qed.
 
 Lemma prof_left_unitor_inv_strength_hom
     `{HC : !HasProfComp C C C (HomProf C) P}
-  : is_prof_strength_hom SP
-      (ProfCompStrength MC (HomProf C) P (HomProfStrength MC) SP)
+  : is_prof_strength_hom
+      (SP := SP)
+      (SQ := ProfCompStrength MC (HomProf C) P (HomProfStrength MC) SP)
       (ProfLeftUnitorInvN P).
 Proof.
-  exact (prof_strength_hom_inverse _ _ (ProfLeftUnitorN P)
+  exact (prof_strength_hom_inverse (ProfLeftUnitorN P)
     prof_left_unitor_strength_hom (ProfLeftUnitor P).2).
 Qed.
 
@@ -159,7 +161,8 @@ Qed.
 Lemma prof_right_unitor_strength_hom
     `{HC : !HasProfComp C C C P (HomProf C)}
   : is_prof_strength_hom
-      (ProfCompStrength MC P (HomProf C) SP (HomProfStrength MC)) SP
+      (SP := ProfCompStrength MC P (HomProf C) SP (HomProfStrength MC))
+      (SQ := SP)
       (ProfRightUnitorN P).
 Proof. intros Z X Y. exact (prof_right_unit_strength MC P SP Z X Y). Qed.
 
@@ -169,11 +172,12 @@ Proof. intros Z X Y. exact (prof_right_unit_strength MC P SP Z X Y). Qed.
 
 Lemma prof_right_unitor_inv_strength_hom
     `{HC : !HasProfComp C C C P (HomProf C)}
-  : is_prof_strength_hom SP
-      (ProfCompStrength MC P (HomProf C) SP (HomProfStrength MC))
+  : is_prof_strength_hom
+      (SP := SP)
+      (SQ := ProfCompStrength MC P (HomProf C) SP (HomProfStrength MC))
       (ProfRightUnitorInvN P).
 Proof.
-  exact (prof_strength_hom_inverse _ _ (ProfRightUnitorN P)
+  exact (prof_strength_hom_inverse (ProfRightUnitorN P)
     prof_right_unitor_strength_hom (ProfRightUnitor P).2).
 Qed.
 
@@ -210,7 +214,7 @@ Definition StrongProfLeftUnitor
     (P : @StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} _ MC)
     `{HC : !HasProfComp C C C StrongHomProf P}
   : StrongProfComp MC StrongHomProf P ≅[@StrongProfCat _ MC] P
-  := StrongProfIso MC (StrongProfComp MC StrongHomProf P) P
+  := StrongProfIso (MC := MC) (StrongProfComp MC StrongHomProf P) P
       (ProfLeftUnitorN P;
         prof_left_unitor_strength_hom MC P (hasProfStrength P))
       (ProfLeftUnitor P).2.
@@ -223,7 +227,7 @@ Definition StrongProfRightUnitor
     (P : @StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} _ MC)
     `{HC : !HasProfComp C C C P StrongHomProf}
   : StrongProfComp MC P StrongHomProf ≅[@StrongProfCat _ MC] P
-  := StrongProfIso MC (StrongProfComp MC P StrongHomProf) P
+  := StrongProfIso (MC := MC) (StrongProfComp MC P StrongHomProf) P
       (ProfRightUnitorN P;
         prof_right_unitor_strength_hom MC P (hasProfStrength P))
       (ProfRightUnitor P).2.

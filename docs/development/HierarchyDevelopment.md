@@ -131,10 +131,11 @@ the bundles determine the category and its monoidal structure.
 
 `HasProfComp` selects only the indicated family of kernel coends. The fixed-data
 `ProfTripleCowedge` mixin stores the original three-stage legs and balance
-laws. Importing either profunctor unit module registers its co-Yoneda composite.
-When both factors are Hom and both unit modules are loaded, the left unit takes priority.
-Hom and composition strengths still use their supplied choices. Strong subset
-morphisms retain Type-valued preservation witnesses, while equality and rewriting
-compare the underlying natural transformations. The focused
+laws. Use `ProfLeftUnitComp` or `ProfRightUnitComp` to select the corresponding
+co-Yoneda composite; importing the modules does not choose a default.
+The strength projections can infer their witnesses, while `pstrength[S; Z]`
+selects the particular witness `S`. Strong subset morphisms retain Type-valued
+preservation witnesses. The preservation predicate respects natural equality
+for fixed source and target strengths, without equating those witnesses. The focused
 [Prof regression](../../tests/profunctor/Minks.v) checks selected components,
 actual Proper rewriting and transparent special-coend computations.

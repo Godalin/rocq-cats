@@ -39,7 +39,7 @@ Let t Q P := @StrongProfComp C MC Q P (HC Q P).
 
 (** 单位为原纯提升，带有其导出的强度方块。 *)
 
-Definition StrongPromonadUnit : StrongProfHomS MC (StrongHomProf MC) P
+Definition StrongPromonadUnit : StrongProfHomS (MC := MC) (StrongHomProf MC) P
   := (PromonadUnitN P H;
       promonad_unit_strength MC P H (hasProfStrength P) HS).
 
@@ -47,7 +47,7 @@ Definition StrongPromonadUnit : StrongProfHomS MC (StrongHomProf MC) P
 
 (** 乘法为同一选定 coend 中介及所存强度。 *)
 
-Definition StrongPromonadMul : StrongProfHomS MC (t P P) P
+Definition StrongPromonadMul : StrongProfHomS (MC := MC) (t P P) P
   := (@PromonadCompN C P H (HC P P);
       @promonad_coend_mul_strength C MC P H (hasProfStrength P) HS (HC P P)).
 
