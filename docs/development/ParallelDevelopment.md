@@ -10,8 +10,8 @@ without a separate coordination issue or runtime status table.
 All sessions already exist, and the user designates their roles. No session
 creates other sessions or assigns/changes session roles. Only the designated
 integrator advances `typeprop`; workers own their source branches and independent
-worktrees. The integrator rebases submitted commits in its own temporary branch
-and reusable validation worktree. No session edits another's worktree.
+worktrees. The integrator rebases submitted commits with a detached HEAD in its own
+reusable validation worktree; it does not create a validation branch. No session edits another's worktree.
 
 A designated worker starts its task directly. When a stable part is committed
 and validated, it sends an integration request. No startup handshake is needed.
@@ -105,8 +105,9 @@ does not require removing worktrees or clearing their reusable build caches.
 1. Check the requested commit, task scope and prerequisites. Confirm affected
    consumers from the actual declarations/imports and session discussion;
    include implicit parameters, instances, coercions, notation and universes.
-2. Create an integrator-owned temporary branch from the submitted SHA in a
-   reusable validation worktree. Rebase onto the latest `typeprop` when needed,
+2. In the integrator-owned reusable validation worktree, run
+   `git switch --detach <submitted-sha>`. Do not create a branch for validation.
+   Rebase onto the latest `typeprop` when needed,
    leaving the worker's branch/worktree unchanged. Resolve unambiguous mechanical
    conflicts; return conflicts requiring proof, API or design changes to the
    worker. Compare the original and rebased changes before accepting the result.

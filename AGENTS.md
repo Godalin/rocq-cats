@@ -285,9 +285,10 @@ See the [documentation index](docs/README.md) for the theory guides and developm
 - Keep `_build/` and generated outputs separate per worktree. Reuse the initialized
   toolchain without modifying shared opam environments during parallel work.
   Branches, remotes and stash are shared Git state, not private to each worktree.
-- Integrate frozen submissions one at a time. The integrator creates a temporary
-  branch from the submitted SHA in its own reusable validation worktree and
-  rebases there onto the latest `typeprop` when needed. Validate the resulting
+- Integrate frozen submissions one at a time. The integrator checks out the submitted
+  SHA in detached HEAD in its own reusable validation worktree and rebases
+  there onto the latest `typeprop` when needed. Do not create a branch for
+  integration validation. Validate the resulting
   SHA and affected dependents, then fast-forward `typeprop`. If the baseline
   advances, the integrator rebases and revalidates before advancing. Keep the
   worker's source branch/worktree unchanged; return conflicts requiring proof,
@@ -302,7 +303,7 @@ See the [documentation index](docs/README.md) for the theory guides and developm
 - Git commits and branch refs record integration state. Coordinate ongoing work
   through direct session messages; keep no separate coordination issue or runtime
   registry. Workers alone write their assigned source branches/worktrees;
-  integrator rebases use its own temporary branch/worktree. Resolve overlapping
+  integrator rebases use detached HEAD in its own validation worktree. Resolve overlapping
   ownership before edits. Coordinator takeover requires user designation of an
   existing session, explicit release or stopping the old coordinator, and
   checking Git refs and pending work;
