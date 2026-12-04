@@ -185,7 +185,7 @@ Context (M : Monad (SetCat@{u p _ _})).
 (** 赋予所给 Monad 规范广集强度；两张相容图由自然性推出，不要求交换性或指数。 *)
 
 Program Definition SetStrongM
-  : StrongMonad SetCat SetCartMonoidal
+  : @StrongMonad SetCat SetCartMonoidal
   := StrongMonadOfMonad M (SetStrength M)
       {|strongmonad_unit := _
       ; strongmonad_mul := _

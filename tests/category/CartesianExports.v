@@ -1,5 +1,6 @@
 From Cats Require Import
   Cat.CCC.Core
+  Cat.Computational.Arrow.Applicative
   Cat.Computational.Arrow.Freyd
   Instance.Set.Cartesian
   Instance.Set.Core.
@@ -61,3 +62,12 @@ Definition packed_closed (C : CCC) : HasCC C := _.
 Example packed_exponentials (C : CCC)
   : HasCC_hasExponential (packed_closed C) = hasExponential C
   := eq_refl.
+
+(** The Kleisli comparison takes the same packed choices as the Arrow laws. *)
+
+Section KleisliComparison.
+Context {C : Cat} `{HC : !HasCartesian C} (M : @StrongMonad C CartHasMonoidal).
+
+Check (@kleisli_arrow_fanout C HC M).
+
+End KleisliComparison.

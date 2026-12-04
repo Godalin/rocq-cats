@@ -144,8 +144,8 @@ Local Open Scope computation_scope.
     不要求指数、Monad 结构或效应交换，证明纯替换、有序配对及嵌套上下文律。 *)
 
 Section GlobalContext.
-Context {C K : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : @Arrow C K (@CartHasMonoidal C HT HP)).
+Context {C K : Cat} `{HC : !HasCartesian C}
+    (A : @Arrow C K (@CartHasMonoidal C _ _)).
 
 (** Run a global computation while carrying an ordinary input unchanged. *)
 
@@ -233,7 +233,7 @@ Qed.
 Lemma arrow_global_context_pair {P Q : @Ob C} (X : @Ob C)
     (f : Hom (A 1) (A P)) (g : Hom (A 1) (A Q))
   : arrow_global_context X (f &&&[A] g) ≈
-      arr[A; (@product_assoc C HP X P Q).1] ∘
+      arr[A; (@product_assoc C _ X P Q).1] ∘
         arrow_global_context (X × P)%ob g ∘ arrow_global_context X f.
 Proof.
   rewrite comp_assoc, arrow_global_context_post, !arrow_global_context_fanout,
@@ -295,7 +295,7 @@ Qed.
 Lemma arrow_global_context_nested {P : @Ob C} (Z X : @Ob C)
     (f : Hom (A 1) (A P))
   : second[A; arrow_global_context X f; Z] ≈
-      arr[A; (@product_assoc C HP Z X P).1] ∘
+      arr[A; (@product_assoc C _ Z X P).1] ∘
         arrow_global_context (Z × X)%ob f.
 Proof.
   unfold arrow_global_context. rewrite arrow_second_comp,

@@ -14,7 +14,7 @@ Context {C : Cat} `{MC : !HasMonoidal C} (T : Fct C C)
 Context `{otherMonad : !HasMonad T} `{otherStrength : !HasStrength T}.
 
 Let M := MakeMonad T H.
-Let strong := StrongMonadOfMonad M S K.
+Let strong : StrongMonad C := StrongMonadOfMonad M S K.
 
 Example inferred_unit : η[T]%monad_fct = @monad_unit _ T otherMonad
   := eq_refl.
