@@ -31,7 +31,7 @@ Minks.Mixin HasPushout (C : Cat)
 
 Definition Po {C : Cat} `{HP : !HasPushout C} {X Y Z : C}
     (f : Hom Z X) (g : Hom Z Y)
-  : @Ob C
+  : C
   := @Pb (C^op) (@hasOpPullback C HP) X Y Z f g.
 
 Notation "X '⊔[' f ',' g ']' Y" := (@Po _ _ X Y _ f g)

@@ -34,7 +34,7 @@ Let C
   := SetCat@{u u _ _}.
 Local Existing Instance SetCat_HasCC.
 Context (K : Cat)
-    (A : @Arrow C K
+  (A : @Arrow C K
       (@CartHasMonoidal C SetCat_HasTerminal SetCat_HasProduct)).
 
 (** Evaluate the outer singleton argument, then reuse generic global-
@@ -42,7 +42,7 @@ Context (K : Cat)
 
 (** 求值外层单元素参数，再复用一般全局函数解释。 *)
 
-Definition static_interpret {X Y : @Ob C}
+Definition static_interpret {X Y : C}
     (f : (@Hom (StaticCat (ArrowA K A))) X Y)
   : Hom (A X) (A Y)
   := arrow_static_eval A (f tt).
@@ -51,7 +51,7 @@ Definition static_interpret {X Y : @Ob C}
 
 (** 解释保持原静态 Hom 广集相等。 *)
 
-Global Instance static_interpret_proper {X Y : @Ob C}
+Global Instance static_interpret_proper {X Y : C}
   : Proper (HomEq ==> HomEq) (@static_interpret X Y).
 Proof.
   intros f g H.
@@ -63,7 +63,7 @@ Qed.
 
 (** 解释静态纯箭头，得到原有纯嵌入。 *)
 
-Lemma static_interpret_arr {X Y : @Ob C} (f : Hom X Y)
+Lemma static_interpret_arr {X Y : C} (f : Hom X Y)
   : static_interpret (static_arr (ArrowA K A) f) ≈ arr[A; f].
 Proof.
   unfold static_interpret. etransitivity; [| exact (arrow_static_eval_pure A f)].
@@ -79,7 +79,7 @@ Qed.
 
 (** 解释在指定 Hom 相等下保持按执行次序的复合。 *)
 
-Lemma static_interpret_comp {X Y Z : @Ob C}
+Lemma static_interpret_comp {X Y Z : C}
     (g : (@Hom (StaticCat (ArrowA K A))) Y Z)
     (f : (@Hom (StaticCat (ArrowA K A))) X Y)
   : static_interpret (g ∘ˢ[ArrowA K A] f) ≈
@@ -95,7 +95,7 @@ Qed.
 
 (** 解释保持同一组选定左上下文作用。 *)
 
-Lemma static_interpret_context {X Y : @Ob C} (W : @Ob C)
+Lemma static_interpret_context {X Y : C} (W : C)
     (f : (@Hom (StaticCat (ArrowA K A))) X Y)
   : static_interpret (static_context (ArrowA K A) W f) ≈
       context[A; W; static_interpret f].
@@ -118,8 +118,7 @@ Local Lemma static_interpret_is_fct
 Proof.
   constructor.
   - exact (@static_interpret_proper).
-  - intro X.
-    change (static_interpret
+  - intro X. change (static_interpret
       (static_arr (ArrowA K A) (id_resp (X := X))) ≈ id[A X]).
     rewrite static_interpret_arr. exact (@fmap_id _ _ _ _ (@isFct C K A) X).
   - intros X Y Z f g. exact (static_interpret_comp f g).
@@ -133,7 +132,7 @@ Qed.
 Definition StaticInterpretF
   : Fct (StaticCat (ArrowA K A)) K
   :=
-  {|fobj := λ X : @Ob (StaticCat (ArrowA K A)), A X
+  {|fobj := λ X : StaticCat (ArrowA K A), A X
   ; fmap := @static_interpret
   ; isFct := static_interpret_is_fct
   |}.
@@ -143,7 +142,7 @@ Definition StaticInterpretF
 (** 恒等分量的自然性来自纯箭头的保持性。 *)
 
 Local Lemma static_interpret_pure_naturality
-    (X Y : @Ob C) (f : @Hom C X Y)
+    (X Y : C) (f : @Hom C X Y)
   : id[A Y] ∘ static_interpret (static_arr (ArrowA K A) f)
     ≈ arr[A; f] ∘ id[A X].
 Proof.
@@ -162,7 +161,7 @@ Proof.
     {|nt := _
     ; nat_naturality := _
     |}.
-  - intro X. exact (id[A X]).
+  - intro X. exact id[A X].
   - exact static_interpret_pure_naturality.
 Defined.
 

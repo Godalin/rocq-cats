@@ -41,7 +41,7 @@ Delimit Scope prof_scope with profunctor.
 (** 预处理输入并后处理输出；输入箭头从新输入指向旧输入，尊重性由函子继承。 *)
 
 Definition prof_dimap {C D : Cat} (P : Fct ((C^op) ×C D) SetCat)
-    {X X' : @Ob C} {Y Y' : @Ob D} (f : Hom X' X) (g : Hom Y Y')
+    {X X' : C} {Y Y' : D} (f : Hom X' X) (g : Hom Y Y')
   : P (X,Y) →r P (X',Y')
   := fmap P (X := (X,Y)) (Y := (X',Y')) (f,g).
 
@@ -55,7 +55,7 @@ Local Open Scope prof_scope.
 (** 仅输入作用保持输出对象不变。 *)
 
 Definition prof_lmap {C D : Cat} (P : Fct ((C^op) ×C D) SetCat)
-    {Y : @Ob D} {X X' : @Ob C} (f : Hom X' X)
+    {Y : D} {X X' : C} (f : Hom X' X)
   : P (X,Y) →r P (X',Y)
   := dimap[P; f; @Cat.Core.id D Y].
 
@@ -68,7 +68,7 @@ Notation "'lmap[' P ';' f ']'" := (prof_lmap P f)
 (** 仅输出作用保持输入对象不变。 *)
 
 Definition prof_rmap {C D : Cat} (P : Fct ((C^op) ×C D) SetCat)
-    {X : @Ob C} {Y Y' : @Ob D} (g : Hom Y Y')
+    {X : C} {Y Y' : D} (g : Hom Y Y')
   : P (X,Y) →r P (X,Y')
   := dimap[P; @Cat.Core.id C X; g].
 
@@ -95,7 +95,7 @@ Context {C D : Cat} (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 
 (** 将任一箭头换为指定相等的箭头，不改变结果。 *)
 
-Global Instance prof_dimap_proper {X X' : @Ob C} {Y Y' : @Ob D}
+Global Instance prof_dimap_proper {X X' : C} {Y Y' : D}
   : Proper (@HomEq C X' X ==> @HomEq D Y Y' ==> FunEq)
       (@prof_dimap C D P X X' Y Y').
 Proof.
@@ -107,7 +107,7 @@ Defined.
 
 (** 恒等预处理及后处理保持值不变。 *)
 
-Lemma prof_dimap_id (X : @Ob C) (Y : @Ob D)
+Lemma prof_dimap_id (X : C) (Y : D)
   : dimap[P; @Cat.Core.id C X; @Cat.Core.id D Y] ≈f id_resp.
 Proof. exact (@fmap_id _ _ _ _ (isFct P) (X,Y)). Defined.
 
@@ -116,7 +116,7 @@ Proof. exact (@fmap_id _ _ _ _ (isFct P) (X,Y)). Defined.
 
 (** 输入复合反转作用顺序，输出复合保持通常顺序；二者均为原积函子定律。 *)
 
-Lemma prof_dimap_comp {X X' X'' : @Ob C} {Y Y' Y'' : @Ob D}
+Lemma prof_dimap_comp {X X' X'' : C} {Y Y' Y'' : D}
     (f : Hom X' X) (f' : Hom X'' X') (g : Hom Y Y') (g' : Hom Y' Y'')
   : dimap[P; f ∘ f'; g' ∘ g] ≈f (dimap[P; f'; g'] ∘r dimap[P; f; g]).
 Proof.
@@ -128,7 +128,7 @@ Defined.
 
 (** 输入箭头给出输出图式的自然比较。 *)
 
-Definition ProfLmapN {X X' : @Ob C} (f : Hom X' X)
+Definition ProfLmapN {X X' : C} (f : Hom X' X)
   : AtLF P X ⇒ AtLF P X'
   := ProductFirstAtN P f.
 
@@ -136,7 +136,7 @@ Definition ProfLmapN {X X' : @Ob C} (f : Hom X' X)
 
 (** 输出箭头给出输入图式的自然比较。 *)
 
-Definition ProfRmapN {Y Y' : @Ob D} (g : Hom Y Y')
+Definition ProfRmapN {Y Y' : D} (g : Hom Y Y')
   : AtRF P Y ⇒ AtRF P Y'
   := ProductAtN P g.
 
@@ -144,7 +144,7 @@ Definition ProfRmapN {Y Y' : @Ob D} (g : Hom Y Y')
 
 (** 输入限制保持指定箭头相等。 *)
 
-Global Instance prof_lmap_proper {Y : @Ob D} {X X' : @Ob C}
+Global Instance prof_lmap_proper {Y : D} {X X' : C}
   : Proper (@HomEq C X' X ==> FunEq) (@prof_lmap C D P Y X X').
 Proof.
   intros f f' E. apply prof_dimap_proper; [exact E|reflexivity].
@@ -154,7 +154,7 @@ Defined.
 
 (** 输出限制保持指定箭头相等。 *)
 
-Global Instance prof_rmap_proper {X : @Ob C} {Y Y' : @Ob D}
+Global Instance prof_rmap_proper {X : C} {Y Y' : D}
   : Proper (@HomEq D Y Y' ==> FunEq) (@prof_rmap C D P X Y Y').
 Proof.
   intros g g' E. apply prof_dimap_proper; [reflexivity|exact E].
@@ -164,7 +164,7 @@ Defined.
 
 (** 恒等输入作用为恒等映射。 *)
 
-Lemma prof_lmap_id (X : @Ob C) (Y : @Ob D)
+Lemma prof_lmap_id (X : C) (Y : D)
   : lmap[P; @Cat.Core.id C X] ≈f (@Cats.Set.Morphism.id_resp (P (X,Y))).
 Proof. exact (prof_dimap_id X Y). Defined.
 
@@ -172,7 +172,7 @@ Proof. exact (prof_dimap_id X Y). Defined.
 
 (** 恒等输出作用为恒等映射。 *)
 
-Lemma prof_rmap_id (X : @Ob C) (Y : @Ob D)
+Lemma prof_rmap_id (X : C) (Y : D)
   : rmap[P; @Cat.Core.id D Y] ≈f (@Cats.Set.Morphism.id_resp (P (X,Y))).
 Proof. exact (prof_dimap_id X Y). Defined.
 
@@ -180,7 +180,7 @@ Proof. exact (prof_dimap_id X Y). Defined.
 
 (** 预处理具有反变函子性。 *)
 
-Lemma prof_lmap_comp {X X' X'' : @Ob C} (Y : @Ob D)
+Lemma prof_lmap_comp {X X' X'' : C} (Y : D)
     (f : Hom X' X) (f' : Hom X'' X')
   : lmap[P; f ∘ f'] ≈f (lmap[P; f'] ∘r (@prof_lmap C D P Y _ _ f)).
 Proof.
@@ -191,7 +191,7 @@ Defined.
 
 (** 后处理具有协变函子性。 *)
 
-Lemma prof_rmap_comp (X : @Ob C) {Y Y' Y'' : @Ob D}
+Lemma prof_rmap_comp (X : C) {Y Y' Y'' : D}
     (g : Hom Y Y') (g' : Hom Y' Y'')
   : rmap[P; g' ∘ g] ≈f (rmap[P; g'] ∘r (@prof_rmap C D P X _ _ g)).
 Proof.
@@ -202,7 +202,7 @@ Defined.
 
 (** 两个作用由输入比较的自然性交换。 *)
 
-Lemma prof_interchange {X X' : @Ob C} {Y Y' : @Ob D}
+Lemma prof_interchange {X X' : C} {Y Y' : D}
     (f : Hom X' X) (g : Hom Y Y')
   : (lmap[P; f] ∘r rmap[P; g]) ≈f (rmap[P; g] ∘r lmap[P; f]).
 Proof. exact (nat_naturality (ProfLmapN f) g). Defined.
@@ -211,7 +211,7 @@ Proof. exact (nat_naturality (ProfLmapN f) g). Defined.
 
 (** 双侧作用可先后处理，再预处理。 *)
 
-Lemma prof_dimap_l_r {X X' : @Ob C} {Y Y' : @Ob D}
+Lemma prof_dimap_l_r {X X' : C} {Y Y' : D}
     (f : Hom X' X) (g : Hom Y Y')
   : dimap[P; f; g] ≈f (lmap[P; f] ∘r rmap[P; g]).
 Proof. exact (product_at_map P f g). Defined.
@@ -220,7 +220,7 @@ Proof. exact (product_at_map P f g). Defined.
 
 (** 交换的两个作用也允许相反求值顺序。 *)
 
-Lemma prof_dimap_r_l {X X' : @Ob C} {Y Y' : @Ob D}
+Lemma prof_dimap_r_l {X X' : C} {Y Y' : D}
     (f : Hom X' X) (g : Hom Y Y')
   : dimap[P; f; g] ≈f (rmap[P; g] ∘r lmap[P; f]).
 Proof.
@@ -260,7 +260,7 @@ Definition ProfReindex (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
 
 Lemma prof_reindex_dimap
     (P : Fct ((C^op) ×C D) (SetCat@{u p _ _}))
-    {X X' : @Ob C'} {Y Y' : @Ob D'} (f : Hom X' X) (g : Hom Y Y')
+    {X X' : C'} {Y Y' : D'} (f : Hom X' X) (g : Hom Y Y')
   : dimap[ProfReindex P; f; g] ≈f dimap[P; fmap F f; fmap G g].
 Proof. reflexivity. Defined.
 
@@ -280,7 +280,8 @@ Definition ProfReindexN
 Definition prof_reindex_iso
     {P Q : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
     (α : P ⇒ Q) (Hα : α ⦂ P ≅N Q)
-  : ProfReindexN α ⦂ ProfReindex P ≅N ProfReindex Q
+  : ProfReindexN α ⦂ ProfReindex P
+    ≅N ProfReindex Q
   := nat_whisker_r_iso α (F^opF ×F G) Hα.
 
 (** Restrict the existing horizontal-composition functor at this precomposition.
@@ -304,7 +305,8 @@ Lemma prof_reindex_map
 Proof.
   intros [X Y] h.
   change (α (F X,G Y) (fmap P
-    (@Cat.Core.id ((C^op) ×C D) (F X,G Y)) h) ≈S α (F X,G Y) h).
+    (@Cat.Core.id ((C^op) ×C D) (F X,G Y)) h)
+      ≈S α (F X,G Y) h).
   apply (@func_proper _ _ (α (F X,G Y))).
   exact (@fmap_id _ _ _ _ (isFct P) (F X,G Y) h).
 Defined.
@@ -317,8 +319,9 @@ End Reindexing.
 
 (** 自然变换与双侧作用交换，沿用同一底层分量族；不另存 profunctor 同态。 *)
 
-Lemma prof_natural {C D : Cat} {P Q : Fct ((C^op) ×C D) SetCat}
-    (α : P ⇒ Q) {X X' : @Ob C} {Y Y' : @Ob D}
+Lemma prof_natural {C D : Cat}
+    {P Q : Fct ((C^op) ×C D) SetCat}
+    (α : P ⇒ Q) {X X' : C} {Y Y' : D}
     (f : Hom X' X) (g : Hom Y Y')
   : (α (X',Y') ∘r dimap[P; f; g]) ≈f (dimap[Q; f; g] ∘r α (X,Y)).
 Proof. exact (nat_naturality α (X := (X,Y)) (Y := (X',Y')) (f,g)). Defined.

@@ -34,7 +34,7 @@ Local Open Scope computation_scope.
 
 Definition static_arr {C : Cat}
     `{CC : !HasCC C}
-    (A : Applicative C) {X Y : @Ob C} (f : Hom X Y)
+    (A : Applicative C) {X Y : C} (f : Hom X Y)
   : Hom 1 (A (Y ^ X)%ob)
   := pure[A; exp_name f].
 
@@ -44,7 +44,7 @@ Definition static_arr {C : Cat}
 
 Definition static_comp {C : Cat}
     `{CC : !HasCC C}
-    (A : Applicative C) {X Y Z : @Ob C}
+    (A : Applicative C) {X Y Z : C}
     (g : Hom 1 (A (Z ^ Y)%ob)) (f : Hom 1 (A (Y ^ X)%ob))
   : Hom 1 (A (Z ^ X)%ob)
   := lift₂[A; internal_then X Y Z; f; g].
@@ -69,7 +69,7 @@ Context {C : Cat} `{CC : !HasCC C} (A : Applicative C).
 
 (** 纯提升保持指定基底相等。 *)
 
-Global Instance static_arr_proper {X Y : @Ob C}
+Global Instance static_arr_proper {X Y : C}
   : Proper (HomEq ==> HomEq) (@static_arr C CC A X Y).
 Proof. intros f g H. unfold static_arr. rewrite H. reflexivity. Qed.
 
@@ -77,7 +77,7 @@ Proof. intros f g H. unfold static_arr. rewrite H. reflexivity. Qed.
 
 (** 复合保持两个计算相等。 *)
 
-Global Instance static_comp_proper {X Y Z : @Ob C}
+Global Instance static_comp_proper {X Y Z : C}
   : Proper (HomEq ==> HomEq ==> HomEq) (@static_comp C CC A X Y Z).
 Proof. intros g g' H f f' K. unfold static_comp. rewrite H, K. reflexivity. Qed.
 
@@ -85,11 +85,12 @@ Proof. intros g g' H f f' K. unfold static_comp. rewrite H, K. reflexivity. Qed.
 
 (** 纯第一计算代入其通常输入映射。 *)
 
-Lemma static_comp_pure_r {X Y Z : @Ob C}
+Lemma static_comp_pure_r {X Y Z : C}
     (g : Hom 1 (A (Z ^ Y)%ob)) (f : Hom X Y)
   : g ∘ˢ[A] static_arr A f ≈ fmap A (exp_dimap f id) ∘ g.
 Proof.
-  exact (applicative_combine_pure_l A (internal_then X Y Z)
+  exact (applicative_combine_pure_l A
+    (internal_then X Y Z)
     (exp_name f) (exp_dimap f id)
     (internal_then_name_l f Z) g).
 Qed.
@@ -98,22 +99,25 @@ Qed.
 
 (** 纯第二计算映射通常结果。 *)
 
-Lemma static_comp_pure_l {X Y Z : @Ob C}
+Lemma static_comp_pure_l {X Y Z : C}
     (g : Hom Y Z) (f : Hom 1 (A (Y ^ X)%ob))
   : static_arr A g ∘ˢ[A] f ≈ fmap A (exp_map g) ∘ f.
 Proof.
-  exact (applicative_combine_pure_r A (internal_then X Y Z)
-    (exp_name g) (exp_map g) (internal_then_name_r g X) f).
+  exact (applicative_combine_pure_r A
+    (internal_then X Y Z)
+    (exp_name g) (exp_map g)
+    (internal_then_name_r g X) f).
 Qed.
 
 (** Pure identity is neutral on the input side. *)
 
 (** 纯恒等在输入侧为中性。 *)
 
-Lemma static_comp_id_r {X Y : @Ob C} (f : Hom 1 (A (Y ^ X)%ob))
-  : f ∘ˢ[A] static_arr A (id[X]) ≈ f.
+Lemma static_comp_id_r {X Y : C} (f : Hom 1 (A (Y ^ X)%ob))
+  : f ∘ˢ[A] static_arr A id[X] ≈ f.
 Proof.
-  rewrite static_comp_pure_r, exp_dimap_id, fmap_id, comp_id_l.
+  rewrite static_comp_pure_r,
+    exp_dimap_id, fmap_id, comp_id_l.
   reflexivity.
 Qed.
 
@@ -121,10 +125,11 @@ Qed.
 
 (** 纯恒等在输出侧为中性。 *)
 
-Lemma static_comp_id_l {X Y : @Ob C} (f : Hom 1 (A (Y ^ X)%ob))
-  : static_arr A (id[Y]) ∘ˢ[A] f ≈ f.
+Lemma static_comp_id_l {X Y : C} (f : Hom 1 (A (Y ^ X)%ob))
+  : static_arr A id[Y] ∘ˢ[A] f ≈ f.
 Proof.
-  rewrite static_comp_pure_l, exp_map_id, fmap_id, comp_id_l.
+  rewrite static_comp_pure_l,
+    exp_map_id, fmap_id, comp_id_l.
   reflexivity.
 Qed.
 
@@ -132,7 +137,7 @@ Qed.
 
 (** 结合律就是已有 lax 提升对内部结合图的保持性。 *)
 
-Lemma static_comp_assoc {W X Y Z : @Ob C}
+Lemma static_comp_assoc {W X Y Z : C}
     (h : Hom 1 (A (Z ^ Y)%ob)) (g : Hom 1 (A (Y ^ X)%ob))
     (f : Hom 1 (A (X ^ W)%ob))
   : (h ∘ˢ[A] g) ∘ˢ[A] f ≈ h ∘ˢ[A] (g ∘ˢ[A] f).
@@ -148,7 +153,7 @@ Qed.
 
 (** 纯提升保持复合。 *)
 
-Lemma static_arr_comp {X Y Z : @Ob C} (g : Hom Y Z) (f : Hom X Y)
+Lemma static_arr_comp {X Y Z : C} (g : Hom Y Z) (f : Hom X Y)
   : static_arr A (g ∘ f) ≈ static_arr A g ∘ˢ[A] static_arr A f.
 Proof.
   unfold static_comp, static_arr. rewrite applicative_combine_pure,
@@ -163,9 +168,9 @@ Qed.
 Program Definition StaticCat
   : Cat
   :=
-  {|Ob := @Ob C
+  {|Ob := C
   ; HomSet X Y := @HomSet C 1 (A (Y ^ X)%ob)
-  ; id X := static_arr A (id[X])
+  ; id X := static_arr A id[X]
   ; comp X Y Z g f := g ∘ˢ[A] f
   ; comp_proper X Y Z := @static_comp_proper X Y Z
   |}.
@@ -196,7 +201,7 @@ Next Obligation. exact (static_arr_comp f g). Qed.
 
 (** 上下文扩展映射通常内部上下文函数，不运行另一个效应，也不提供函子强度。 *)
 
-Definition static_context {X Y : @Ob C} (Z : @Ob C)
+Definition static_context {X Y : C} (Z : C)
     (f : Hom 1 (A (Y ^ X)%ob))
   : Hom 1 (A ((Z × Y) ^ (Z × X))%ob)
   := fmap A (internal_context Z X Y) ∘ f.
@@ -205,15 +210,18 @@ Definition static_context {X Y : @Ob C} (Z : @Ob C)
 
 (** 上下文扩展保持计算相等。 *)
 
-Global Instance static_context_proper {X Y : @Ob C} (Z : @Ob C)
+Global Instance static_context_proper {X Y : C} (Z : C)
   : Proper (HomEq ==> HomEq) (@static_context X Y Z).
-Proof. intros f g H. unfold static_context. rewrite H. reflexivity. Qed.
+Proof.
+  intros f g H. unfold static_context.
+  rewrite H. reflexivity.
+Qed.
 
 (** Pure context extension is the pure ordinary product map. *)
 
 (** 纯上下文扩展就是纯通常积映射。 *)
 
-Lemma static_context_arr {X Y : @Ob C} (Z : @Ob C) (f : Hom X Y)
+Lemma static_context_arr {X Y : C} (Z : C) (f : Hom X Y)
   : static_context Z (static_arr A f) ≈ static_arr A (id[Z] × f).
 Proof.
   unfold static_context, static_arr, applicative_pure_value.
@@ -225,7 +233,7 @@ Qed.
 
 (** 上下文扩展保持同一效应执行次序。 *)
 
-Lemma static_context_comp {X Y W : @Ob C} (Z : @Ob C)
+Lemma static_context_comp {X Y W : C} (Z : C)
     (g : (@Hom StaticCat) Y W) (f : (@Hom StaticCat) X Y)
   : static_context Z (g ∘ˢ[A] f) ≈
       static_context Z g ∘ˢ[A] static_context Z f.
@@ -242,23 +250,23 @@ Qed.
     函子定律。 *)
 
 Program Definition StaticArrow
-  : @Arrow C StaticCat (@CartHasMonoidal C _ _)
+  : @Arrow C StaticCat CartHasMonoidal
   := MakeArrow StaticPureF
-      {|arrow_context X Y Z f := static_context Z f
-      ; arrow_context_proper X Y Z := static_context_proper Z
-      ; arrow_context_comp X Y W Z g f := static_context_comp Z g f
-      |}.
+    {|arrow_context X Y Z f := static_context Z f
+    ; arrow_context_proper X Y Z := static_context_proper Z
+    ; arrow_context_comp X Y W Z g f := static_context_comp Z g f
+    |}.
 Next Obligation.
   change (static_context Z (static_arr A f) ≈
     static_arr A (tensor_map (IM := HasMonoidal_interchange
-      (@CartHasMonoidal C _ _)) (id[Z]) f)).
+      CartHasMonoidal) id[Z] f)).
   rewrite cartesian_tensor_map. exact (static_context_arr Z f).
 Qed.
 Next Obligation.
   pose (MC := @CartHasMonoidal C _ _).
-  change (static_arr A (tensor_map (IM := HasMonoidal_interchange MC) h (id[Y]))
+  change (static_arr A (tensor_map (IM := HasMonoidal_interchange MC) h id[Y])
     ∘ˢ[A] static_context Z f ≈ static_context W f ∘ˢ[A]
-      static_arr A (tensor_map (IM := HasMonoidal_interchange MC) h (id[X]))).
+      static_arr A (tensor_map (IM := HasMonoidal_interchange MC) h id[X])).
   unfold MC. rewrite !cartesian_tensor_map.
   rewrite static_comp_pure_l, static_comp_pure_r.
   unfold static_context. rewrite <- !comp_assoc, <- !fmap_comp.
@@ -266,8 +274,8 @@ Next Obligation.
   exact (internal_context_natural h X Y).
 Qed.
 Next Obligation.
-  change (static_arr A (π2 : Hom (1 × Y) Y) ∘ˢ[A] static_context 1 f ≈
-    f ∘ˢ[A] static_arr A (π2 : Hom (1 × X) X)).
+  change (static_arr A (π2 : Hom (1 × Y) Y) ∘ˢ[A] static_context 1 f
+    ≈ f ∘ˢ[A] static_arr A (π2 : Hom (1 × X) X)).
   rewrite static_comp_pure_l, static_comp_pure_r.
   unfold static_context. rewrite <- comp_assoc, <- fmap_comp.
   apply comp_proper; [| reflexivity]. apply fmap_proper.
@@ -312,7 +320,7 @@ Context {C : Cat} `{CC : !HasCC C} (A : Applicative C).
 
 (** 在终参数处求值带效应内部函数。 *)
 
-Definition static_value {W Y : @Ob C} (f : Hom W (A (Y ^ 1)%ob))
+Definition static_value {W Y : C} (f : Hom W (A (Y ^ 1)%ob))
   : Hom W (A Y)
   := fmap A (exp_unit_iso Y).1 ∘ f.
 
@@ -320,7 +328,7 @@ Definition static_value {W Y : @Ob C} (f : Hom W (A (Y ^ 1)%ob))
 
 (** 将上下文中的带效应值抽象为终输入函数。 *)
 
-Definition static_function {W Y : @Ob C} (v : Hom W (A Y))
+Definition static_function {W Y : C} (v : Hom W (A Y))
   : Hom W (A (Y ^ 1)%ob)
   := fmap A (exp_unit_iso Y).2.1 ∘ v.
 
@@ -328,23 +336,29 @@ Definition static_function {W Y : @Ob C} (v : Hom W (A Y))
 
 (** 求值保持指定相等，也适用于外部上下文。 *)
 
-Global Instance static_value_proper {W Y : @Ob C}
+Global Instance static_value_proper {W Y : C}
   : Proper (HomEq ==> HomEq) (@static_value W Y).
-Proof. intros f g H. unfold static_value. rewrite H. reflexivity. Qed.
+Proof.
+  intros f g H. unfold static_value.
+  rewrite H. reflexivity.
+Qed.
 
 (** Abstraction respects the same equality without comparing function records. *)
 
 (** 抽象保持同一相等，不比较函数记录。 *)
 
-Global Instance static_function_proper {W Y : @Ob C}
+Global Instance static_function_proper {W Y : C}
   : Proper (HomEq ==> HomEq) (@static_function W Y).
-Proof. intros f g H. unfold static_function. rewrite H. reflexivity. Qed.
+Proof.
+  intros f g H. unfold static_function.
+  rewrite H. reflexivity.
+Qed.
 
 (** Evaluating the abstraction recovers the value. *)
 
 (** 抽象后求值恢复原值。 *)
 
-Lemma static_value_function {W Y : @Ob C} (v : Hom W (A Y))
+Lemma static_value_function {W Y : C} (v : Hom W (A Y))
   : static_value (static_function v) ≈ v.
 Proof.
   unfold static_value, static_function. rewrite <- comp_assoc,
@@ -356,7 +370,7 @@ Qed.
 
 (** 求值后抽象恢复原内部函数。 *)
 
-Lemma static_function_value {W Y : @Ob C} (f : Hom W (A (Y ^ 1)%ob))
+Lemma static_function_value {W Y : C} (f : Hom W (A (Y ^ 1)%ob))
   : static_function (static_value f) ≈ f.
 Proof.
   unfold static_value, static_function. rewrite <- comp_assoc,
@@ -368,7 +382,7 @@ Qed.
 
 (** 求值与外部上下文替换交换。 *)
 
-Lemma static_value_sub {W V Y : @Ob C}
+Lemma static_value_sub {W V Y : C}
     (f : Hom W (A (Y ^ 1)%ob)) (σ : Hom V W)
   : static_value (f ∘ σ) ≈ static_value f ∘ σ.
 Proof. unfold static_value. symmetry. apply comp_assoc. Qed.
@@ -377,7 +391,7 @@ Proof. unfold static_value. symmetry. apply comp_assoc. Qed.
 
 (** 抽象也与外部上下文替换交换。 *)
 
-Lemma static_function_sub {W V Y : @Ob C}
+Lemma static_function_sub {W V Y : C}
     (v : Hom W (A Y)) (σ : Hom V W)
   : static_function (v ∘ σ) ≈ static_function v ∘ σ.
 Proof. unfold static_function. symmetry. apply comp_assoc. Qed.
@@ -386,7 +400,7 @@ Proof. unfold static_function. symmetry. apply comp_assoc. Qed.
 
 (** 纯终输入计算求值得到通常纯值。 *)
 
-Lemma static_value_pure {Y : @Ob C} (y : Hom 1 Y)
+Lemma static_value_pure {Y : C} (y : Hom 1 Y)
   : static_value (static_arr A y) ≈ pure[A; y].
 Proof.
   unfold static_value, static_arr, applicative_pure_value.
@@ -399,7 +413,7 @@ Qed.
 
 (** 纯后合成恢复 Applicative 的结果映射。 *)
 
-Lemma static_value_map {Y Z : @Ob C} (g : Hom Y Z)
+Lemma static_value_map {Y Z : C} (g : Hom Y Z)
     (f : Hom 1 (A (Y ^ 1)%ob))
   : static_value (static_arr A g ∘ˢ[A] f) ≈ fmap A g ∘ static_value f.
 Proof.
@@ -416,7 +430,7 @@ Qed.
 (** 顺序复合恢复 Applicative 的二元应用，先执行值计算，再执行内部函数计算。
     不使用效应交换或 Monad 依赖。 *)
 
-Lemma static_value_comp {Y Z : @Ob C}
+Lemma static_value_comp {Y Z : C}
     (g : Hom 1 (A (Z ^ Y)%ob)) (f : Hom 1 (A (Y ^ 1)%ob))
   : static_value (g ∘ˢ[A] f) ≈
       lift₂[A; app π2 π1; static_value f; g].
@@ -434,7 +448,7 @@ Qed.
 
 (** 求值后值相等，反映原静态函数相等。 *)
 
-Lemma static_value_reflects {W Y : @Ob C}
+Lemma static_value_reflects {W Y : C}
     (f g : Hom W (A (Y ^ 1)%ob))
     (H : static_value f ≈ static_value g)
   : f ≈ g.
@@ -447,7 +461,7 @@ Qed.
 
 (** 逆比较将纯值送回纯静态箭头。 *)
 
-Lemma static_function_pure {Y : @Ob C} (y : Hom 1 Y)
+Lemma static_function_pure {Y : C} (y : Hom 1 Y)
   : static_function (pure[A; y]) ≈ static_arr A y.
 Proof.
   apply static_value_reflects.
@@ -459,10 +473,9 @@ Qed.
 
 (** 通过逆映射反映结果映射的比较，不要求函子记录或其定律相等。 *)
 
-Lemma static_function_map {Y Z : @Ob C} (g : Hom Y Z)
+Lemma static_function_map {Y Z : C} (g : Hom Y Z)
     (v : Hom 1 (A Y))
-  : static_function (fmap A g ∘ v) ≈
-      static_arr A g ∘ˢ[A] static_function v.
+  : static_function (fmap A g ∘ v) ≈ static_arr A g ∘ˢ[A] static_function v.
 Proof.
   apply static_value_reflects.
   rewrite static_value_function, static_value_map, static_value_function.
@@ -474,7 +487,7 @@ Qed.
 
 (** 将有序应用反映为静态复合，两边保持同一效应次序。 *)
 
-Lemma static_function_comp {Y Z : @Ob C}
+Lemma static_function_comp {Y Z : C}
     (g : Hom 1 (A (Z ^ Y)%ob)) (v : Hom 1 (A Y))
   : static_function (lift₂[A; app π2 π1; v; g]) ≈
       g ∘ˢ[A] static_function v.
@@ -491,10 +504,10 @@ Qed.
 (** 每个二元 Applicative 提升均可由静态复合表示：先抽象左值，再产生由右值
     部分应用得到的通常函数。左计算的效应仍先执行。 *)
 
-Lemma static_value_binary {X Y Z : @Ob C} (h : Hom (X × Y) Z)
+Lemma static_value_binary {X Y Z : C} (h : Hom (X × Y) Z)
     (u : Hom 1 (A X)) (v : Hom 1 (A Y))
-  : static_value ((fmap A (ƛ (h ∘ ⟨π2, π1⟩)) ∘ v) ∘ˢ[A]
-      static_function u) ≈ lift₂[A; h; u; v].
+  : static_value ((fmap A (ƛ (h ∘ ⟨π2, π1⟩)) ∘ v) ∘ˢ[A] static_function u)
+    ≈ lift₂[A; h; u; v].
 Proof.
   rewrite static_value_comp, static_value_function.
   transitivity (lift₂[A; app π2 π1; fmap A id ∘ u;
@@ -507,10 +520,10 @@ Qed.
 
 (** 逆比较恢复同一个顺序表示。 *)
 
-Lemma static_function_binary {X Y Z : @Ob C} (h : Hom (X × Y) Z)
+Lemma static_function_binary {X Y Z : C} (h : Hom (X × Y) Z)
     (u : Hom 1 (A X)) (v : Hom 1 (A Y))
-  : static_function (lift₂[A; h; u; v]) ≈
-      (fmap A (ƛ (h ∘ ⟨π2, π1⟩)) ∘ v) ∘ˢ[A] static_function u.
+  : static_function (lift₂[A; h; u; v])
+    ≈ (fmap A (ƛ (h ∘ ⟨π2, π1⟩)) ∘ v) ∘ˢ[A] static_function u.
 Proof.
   apply static_value_reflects.
   rewrite static_value_function, static_value_binary. reflexivity.
@@ -542,7 +555,7 @@ Context {C : Cat} `{CC : !HasCC C} (A : Applicative C).
 
 (** 导出的静态 first 映射通常右上下文扩展。共轭的交换为纯态射，不重排效应。 *)
 
-Lemma static_first {X Y : @Ob C} (Z : @Ob C)
+Lemma static_first {X Y : C} (Z : C)
     (f : Hom 1 (A (Y ^ X)%ob))
   : first[StaticArrow A; f; Z] ≈
       fmap A (internal_context_right Z X Y) ∘ f.
@@ -564,7 +577,7 @@ Qed.
 
 (** 有序 split 提升内部函数的规范独立输入配对，第一计算仍先于第二计算。 *)
 
-Lemma static_split {X Y X' Y' : @Ob C}
+Lemma static_split {X Y X' Y' : C}
     (f : Hom 1 (A (Y ^ X)%ob)) (g : Hom 1 (A (Y' ^ X')%ob))
   : f ***[StaticArrow A] g ≈
       lift₂[A; (exp_product_iso (X × X') Y Y').2.1 ∘
@@ -586,7 +599,7 @@ Qed.
 (** 实际 Arrow fanout 就是已有积指数比较之逆的 Applicative 提升，适用于每个
     通常输入对象。 *)
 
-Lemma static_fanout {X Y Z : @Ob C}
+Lemma static_fanout {X Y Z : C}
     (f : Hom 1 (A (Y ^ X)%ob)) (g : Hom 1 (A (Z ^ X)%ob))
   : f &&&[StaticArrow A] g ≈
       lift₂[A; (exp_product_iso X Y Z).2.1; f; g].
@@ -610,7 +623,7 @@ Qed.
 
 (** 在终输入处求值 fanout，得到有序 Applicative 配对。 *)
 
-Lemma static_value_fanout {Y Z : @Ob C}
+Lemma static_value_fanout {Y Z : C}
     (f : Hom 1 (A (Y ^ 1)%ob)) (g : Hom 1 (A (Z ^ 1)%ob))
   : static_value A (f &&&[StaticArrow A] g) ≈
       lift₂[A; id; static_value A f; static_value A g].
@@ -626,7 +639,7 @@ Qed.
 
 (** 值比较的逆将 Applicative 配对转回同一个导出 fanout，只使用指定 Hom 相等。 *)
 
-Lemma static_function_fanout {Y Z : @Ob C}
+Lemma static_function_fanout {Y Z : C}
     (u : Hom 1 (A Y)) (v : Hom 1 (A Z))
   : static_function A (lift₂[A; id; u; v]) ≈
       static_function A u &&&[StaticArrow A] static_function A v.
@@ -643,7 +656,7 @@ Qed.
 
 (** fanout 的纯后合成恢复 Applicative 对任意通常二元运算的提升，保持执行次序。 *)
 
-Lemma static_value_fanout_map {X Y Z : @Ob C} (h : Hom (X × Y) Z)
+Lemma static_value_fanout_map {X Y Z : C} (h : Hom (X × Y) Z)
     (f : Hom 1 (A (X ^ 1)%ob)) (g : Hom 1 (A (Y ^ 1)%ob))
   : static_value A (static_arr A h ∘ˢ[A] (f &&&[StaticArrow A] g)) ≈
       lift₂[A; h; static_value A f; static_value A g].
@@ -658,7 +671,7 @@ Qed.
 
 (** 反过来，每个二元提升均由实际 fanout 及其后的通常二元运算纯应用表示。 *)
 
-Lemma static_function_fanout_map {X Y Z : @Ob C} (h : Hom (X × Y) Z)
+Lemma static_function_fanout_map {X Y Z : C} (h : Hom (X × Y) Z)
     (u : Hom 1 (A X)) (v : Hom 1 (A Y))
   : static_function A (lift₂[A; h; u; v]) ≈
       static_arr A h ∘ˢ[A]
@@ -709,7 +722,7 @@ Context (A : @Arrow C K CartHasMonoidal).
 
 (** 携带参数并作通常求值，从而解释全局内部函数。 *)
 
-Definition arrow_static_eval {X Y : @Ob C}
+Definition arrow_static_eval {X Y : C}
     (f : Hom (A 1) (A (Y ^ X)%ob))
   : Hom (A X) (A Y)
   := arr[A; (app π2 π1 : Hom (X × (Y ^ X)) Y)] ∘
@@ -719,7 +732,7 @@ Definition arrow_static_eval {X Y : @Ob C}
 
 (** 解释保持指定的计算相等。 *)
 
-Global Instance arrow_static_eval_proper {X Y : @Ob C}
+Global Instance arrow_static_eval_proper {X Y : C}
   : Proper (HomEq ==> HomEq) (@arrow_static_eval X Y).
 Proof.
   intros f g H. unfold arrow_static_eval. rewrite H. reflexivity.
@@ -729,7 +742,7 @@ Qed.
 
 (** 解释纯命名函数，恢复原来的纯箭头。 *)
 
-Lemma arrow_static_eval_pure {X Y : @Ob C} (f : Hom X Y)
+Lemma arrow_static_eval_pure {X Y : C} (f : Hom X Y)
   : arrow_static_eval arr[A; exp_name f] ≈ arr[A; f].
 Proof.
   unfold arrow_static_eval. rewrite arrow_global_context_pure, <- fmap_comp.
@@ -743,10 +756,10 @@ Qed.
 
 (** 选取内部函数的纯映射可合并到通常求值中。 *)
 
-Lemma arrow_static_eval_map {P X Y : @Ob C} (h : Hom P (Y ^ X))
+Lemma arrow_static_eval_map {P X Y : C} (h : Hom P (Y ^ X))
     (f : Hom (A 1) (A P))
-  : arrow_static_eval (arr[A; h] ∘ f) ≈
-      arr[A; (app (h ∘ π2) π1 : Hom (X × P) Y)] ∘
+  : arrow_static_eval (arr[A; h] ∘ f)
+    ≈ arr[A; (app (h ∘ π2) π1 : Hom (X × P) Y)] ∘
         arrow_global_context A X f.
 Proof.
   unfold arrow_static_eval. rewrite arrow_global_context_map, <- comp_assoc,
@@ -763,7 +776,7 @@ Qed.
 
 (** 有序全局内部复合解释为顺序计算复合。 *)
 
-Lemma arrow_static_eval_comp {X Y Z : @Ob C}
+Lemma arrow_static_eval_comp {X Y Z : C}
     (f : Hom (A 1) (A (Y ^ X)%ob))
     (g : Hom (A 1) (A (Z ^ Y)%ob))
   : arrow_static_eval (arr[A; internal_then X Y Z] ∘ (f &&&[A] g)) ≈
@@ -779,8 +792,9 @@ Proof.
   rewrite <- !fmap_comp. apply fmap_proper.
   unfold product_assoc. cbn [projT1].
   repeat first [rewrite internal_then_app | rewrite exp_app_comp |
-    rewrite cross_η | rewrite product_comp_r | rewrite comp_assoc | rewrite product_β1 |
-    rewrite product_β2 | rewrite comp_id_l | rewrite comp_id_r]. reflexivity.
+    rewrite cross_η | rewrite product_comp_r | rewrite comp_assoc |
+    rewrite product_β1 | rewrite product_β2 | rewrite comp_id_l |
+    rewrite comp_id_r]. reflexivity.
 Qed.
 
 (** Interpreting internal context extension agrees with the original Arrow
@@ -788,7 +802,7 @@ Qed.
 
 (** 解释内部上下文扩展，与原 Arrow 的上下文作用一致。 *)
 
-Lemma arrow_static_eval_context {X Y : @Ob C} (W : @Ob C)
+Lemma arrow_static_eval_context {X Y : C} (W : C)
     (f : Hom (A 1) (A (Y ^ X)%ob))
   : arrow_static_eval (arr[A; internal_context W X Y] ∘ f) ≈
       context[A; W; arrow_static_eval f].
@@ -806,8 +820,9 @@ Proof.
   rewrite internal_context_app.
   unfold product_assoc. cbn [projT1].
   repeat first [rewrite internal_then_app | rewrite exp_app_comp |
-    rewrite cross_η | rewrite product_comp_r | rewrite comp_assoc | rewrite product_β1 |
-    rewrite product_β2 | rewrite comp_id_l | rewrite comp_id_r]. reflexivity.
+    rewrite cross_η | rewrite product_comp_r | rewrite comp_assoc |
+    rewrite product_β1 | rewrite product_β2 | rewrite comp_id_l |
+    rewrite comp_id_r]. reflexivity.
 Qed.
 
 End StaticEvaluation.
@@ -829,14 +844,14 @@ Local Open Scope applicative_scope.
 
 Section General.
 Context {C K : Cat} `{CC : !HasCC C}
-    (A : @Arrow C K (@CartHasMonoidal C _ _)).
+  (A : @Arrow C K CartHasMonoidal).
 
 (** The actual evaluation operation is a map of the native computation Hom
     setoids. *)
 
 (** 实际求值运算是原生计算 Hom 广集之间的映射。 *)
 
-Program Definition arrow_static_eval_resp (X Y : @Ob C)
+Program Definition arrow_static_eval_resp (X Y : C)
   : HomSet (A 1) (A (Y ^ X)%ob) →r HomSet (A X) (A Y)
   := {|func := arrow_static_eval A|}.
 
@@ -848,7 +863,7 @@ Program Definition arrow_static_eval_resp (X Y : @Ob C)
 
 Definition is_static_arrow
   : Type
-  := ∀ X Y : @Ob C, @is_iso SetCat _ _ (arrow_static_eval_resp X Y).
+  := ∀ X Y : C, @is_iso SetCat _ _ (arrow_static_eval_resp X Y).
 Context (H : is_static_arrow).
 
 (** Recover the global internal-function computation with the specified
@@ -856,7 +871,7 @@ Context (H : is_static_arrow).
 
 (** 用指定逆恢复全局内部函数计算。 *)
 
-Definition arrow_reify {X Y : @Ob C} (f : Hom (A X) (A Y))
+Definition arrow_reify {X Y : C} (f : Hom (A X) (A Y))
   : Hom (A 1) (A (Y ^ X)%ob)
   := (H X Y).1 f.
 
@@ -864,7 +879,7 @@ Definition arrow_reify {X Y : @Ob C} (f : Hom (A X) (A Y))
 
 (** 恢复保持原计算相等。 *)
 
-Global Instance arrow_reify_proper {X Y : @Ob C}
+Global Instance arrow_reify_proper {X Y : C}
   : Proper (HomEq ==> HomEq) (@arrow_reify X Y).
 Proof. apply func_proper. Qed.
 
@@ -872,7 +887,7 @@ Proof. apply func_proper. Qed.
 
 (** 求值后恢复返回原全局表示。 *)
 
-Lemma arrow_reify_eval {X Y : @Ob C} (f : Hom (A 1) (A (Y ^ X)%ob))
+Lemma arrow_reify_eval {X Y : C} (f : Hom (A 1) (A (Y ^ X)%ob))
   : arrow_reify (arrow_static_eval A f) ≈ f.
 Proof. exact (fst (H X Y).2 f). Qed.
 
@@ -880,7 +895,7 @@ Proof. exact (fst (H X Y).2 f). Qed.
 
 (** 恢复后求值返回原计算。 *)
 
-Lemma arrow_eval_reify {X Y : @Ob C} (f : Hom (A X) (A Y))
+Lemma arrow_eval_reify {X Y : C} (f : Hom (A X) (A Y))
   : arrow_static_eval A (arrow_reify f) ≈ f.
 Proof. exact (snd (H X Y).2 f). Qed.
 
@@ -889,7 +904,7 @@ Proof. exact (snd (H X Y).2 f). Qed.
 
 (** 逆映射在原生 Hom 相等下具有完整的唯一表示性质。 *)
 
-Definition arrow_static_universal {X Y : @Ob C} (f : Hom (A X) (A Y))
+Definition arrow_static_universal {X Y : C} (f : Hom (A X) (A Y))
   : is_unique (R := HomEq)
       (λ g, arrow_static_eval A g ≈ f) (arrow_reify f)
   := iso_fiber_universal (arrow_static_eval_resp X Y; H X Y) f.
@@ -908,7 +923,7 @@ End General.
 
 Section UniversalCriterion.
 Context {C K : Cat} `{CC : !HasCC C}
-    (A : @Arrow C K (@CartHasMonoidal C _ _)).
+  (A : @Arrow C K CartHasMonoidal).
 
 (** Supplied Type-valued unique representations construct the actual
     inverse, without an additional choice axiom. *)
@@ -916,7 +931,7 @@ Context {C K : Cat} `{CC : !HasCC C}
 (** 给定 Type 值唯一表示即可构造实际逆，不附加选择公理。 *)
 
 Definition static_arrow_of_universal
-    (H : ∀ (X Y : @Ob C) (f : Hom (A X) (A Y)),
+    (H : ∀ (X Y : C) (f : Hom (A X) (A Y)),
       ∃ g : Hom (A 1) (A (Y ^ X)%ob),
         is_unique (R := HomEq) (λ g, arrow_static_eval A g ≈ f) g)
   : is_static_arrow A.
@@ -931,7 +946,7 @@ Defined.
 
 Definition static_arrow_universal_iff
   : is_static_arrow A ↔
-      (∀ (X Y : @Ob C) (f : Hom (A X) (A Y)),
+      (∀ (X Y : C) (f : Hom (A X) (A Y)),
         ∃ g : Hom (A 1) (A (Y ^ X)%ob),
           is_unique (R := HomEq) (λ g, arrow_static_eval A g ≈ f) g).
 Proof.
@@ -946,7 +961,7 @@ Context (H : is_static_arrow A).
 
 (** 在该条件下，求值也反映指定相等。 *)
 
-Lemma arrow_static_eval_reflects {X Y : @Ob C}
+Lemma arrow_static_eval_reflects {X Y : C}
     (f g : Hom (A 1) (A (Y ^ X)%ob))
     (Hfg : arrow_static_eval A f ≈ arrow_static_eval A g)
   : f ≈ g.
@@ -961,7 +976,7 @@ Qed.
 
 (** 纯箭头的恢复是该通常箭头的纯命名。 *)
 
-Lemma arrow_reify_arr {X Y : @Ob C} (f : Hom X Y)
+Lemma arrow_reify_arr {X Y : C} (f : Hom X Y)
   : arrow_reify A H arr[A; f] ≈ arr[A; exp_name f].
 Proof.
   apply arrow_static_eval_reflects.
@@ -972,7 +987,7 @@ Qed.
 
 (** 恢复通过有序全局配对保持顺序执行。 *)
 
-Lemma arrow_reify_comp {X Y Z : @Ob C}
+Lemma arrow_reify_comp {X Y Z : C}
     (f : Hom (A X) (A Y)) (g : Hom (A Y) (A Z))
   : arrow_reify A H (g ∘ f) ≈ arr[A; internal_then X Y Z] ∘
       (arrow_reify A H f &&&[A] arrow_reify A H g).
@@ -987,7 +1002,7 @@ Qed.
 
 (** 恢复通过内部上下文映射保持同一原上下文作用。 *)
 
-Lemma arrow_reify_context {X Y : @Ob C} (Z : @Ob C)
+Lemma arrow_reify_context {X Y : C} (Z : C)
     (f : Hom (A X) (A Y))
   : arrow_reify A H (context[A; Z; f]) ≈
       arr[A; internal_context Z X Y] ∘ arrow_reify A H f.
@@ -1014,7 +1029,8 @@ End UniversalCriterion.
     固定选定有限积与指数上的任意 Applicative，比较实际全局函数解释与已有终输入值映射，并复用其透明逆。此处不要求广集基底或良点性。 *)
 
 Section StaticModel.
-Context {C : Cat} `{CC : !HasCC C} (B : Applicative C).
+Context {C : Cat}
+  `{CC : !HasCC C} (B : Applicative C).
 
 (** For the actual static Arrow, interpretation is exactly the existing
     terminal-input value map. Only ordinary exponential diagrams are
@@ -1022,13 +1038,14 @@ Context {C : Cat} `{CC : !HasCC C} (B : Applicative C).
 
 (** 对于实际静态 Arrow，解释恰为已有终输入值映射；只比较通常指数图。 *)
 
-Lemma static_eval_value {X Y : @Ob C}
+Lemma static_eval_value {X Y : C}
     (f : Hom 1 (B ((Y ^ X) ^ 1)%ob))
   : arrow_static_eval (StaticArrow B) f ≈ static_value B f.
 Proof.
   unfold arrow_static_eval, arrow_global_context.
-  change (static_arr B (app π2 π1 : Hom (X × (Y ^ X)) Y) ∘ˢ[B]
-    (static_context B X f ∘ˢ[B] static_arr B ⟨id, !⟩) ≈ static_value B f).
+  change (static_arr B (app π2 π1 : Hom (X × (Y ^ X)) Y)
+      ∘ˢ[B] (static_context B X f ∘ˢ[B] static_arr B ⟨id, !⟩)
+    ≈ static_value B f).
   rewrite static_comp_pure_r, static_comp_pure_l.
   unfold static_context, static_value.
   rewrite <- !comp_assoc, <- !fmap_comp.
@@ -1056,11 +1073,11 @@ Proof.
   unshelve notypeclasses refine (({|func := static_function B|}); _).
   - exact (@static_function_proper C CC B 1 (Y ^ X)%ob).
   - split.
-    + intros f. change (static_function B
-        (arrow_static_eval (StaticArrow B) f) ≈ f).
+    + intros f.
+      change (static_function B (arrow_static_eval (StaticArrow B) f) ≈ f).
       rewrite static_eval_value, static_function_value. reflexivity.
-    + intros f. change (arrow_static_eval (StaticArrow B)
-        (static_function B f) ≈ f).
+    + intros f.
+      change (arrow_static_eval (StaticArrow B) (static_function B f) ≈ f).
       rewrite static_eval_value, static_value_function. reflexivity.
 Defined.
 

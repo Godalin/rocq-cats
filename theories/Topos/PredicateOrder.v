@@ -30,7 +30,7 @@ From Cats Require Import
 
 Definition predicate_le {C : Cat} `{HT : !HasTerminal C}
     `{HC : !HasSubObjClassifier HT} `{PB : !HasPullback C}
-    {X : @Ob C} (f g : Hom X Ω)
+    {X : C} (f g : Hom X Ω)
   : Type
   := ClassifiedSub f ≲Sub ClassifiedSub g.
 
@@ -51,14 +51,14 @@ Infix "⊢Ω" := predicate_le
 
 Section Entailment.
 Context {C : Cat} `{HT : !HasTerminal C}
-    `{HC : !HasSubObjClassifier HT} `{PB : !HasPullback C}.
+  `{HC : !HasSubObjClassifier HT} `{PB : !HasPullback C}.
 
 (** Reuse the general inverse-image preorder construction with the
     transparent subobject preorder. Clients enable this value explicitly. *)
 
 (** 以透明子对象预序复用一般的预序逆像构造，由使用者显式启用此值。 *)
 
-Definition PredicatePreorder (X : @Ob C)
+Definition PredicatePreorder (X : C)
   : PreOrder (@predicate_le C HT HC PB X)
   := @pullback_preorder ((@Hom C) X Ω) (Sub X) (Sub_le X)
       (SubFactorPreorder X) (@ClassifiedSub C HT HC PB X).
@@ -67,7 +67,7 @@ Definition PredicatePreorder (X : @Ob C)
 
 (** 蕴含的恒等保留恒等因子。 *)
 
-Definition predicate_le_refl {X : @Ob C} (f : Hom X Ω)
+Definition predicate_le_refl {X : C} (f : Hom X Ω)
   : f ⊢Ω f
   := sub_factor_id (ClassifiedSub f).
 
@@ -75,7 +75,7 @@ Definition predicate_le_refl {X : @Ob C} (f : Hom X Ω)
 
 (** 蕴含的复合将给定分解因子复合。 *)
 
-Definition predicate_le_trans {X : @Ob C} {f g h : Hom X Ω}
+Definition predicate_le_trans {X : C} {f g h : Hom X Ω}
     (Hfg : f ⊢Ω g) (Hgh : g ⊢Ω h)
   : f ⊢Ω h
   := sub_factor_comp Hfg Hgh.
@@ -85,7 +85,7 @@ Definition predicate_le_trans {X : @Ob C} {f g h : Hom X Ω}
 
 (** 相等谓词的透明比较因子使用分类反射，不改变已有的 Proper 注册。 *)
 
-Definition classified_sub_congr {X : @Ob C} {f g : Hom X Ω} (H : f ≈ g)
+Definition classified_sub_congr {X : C} {f g : Hom X Ω} (H : f ≈ g)
   : ClassifiedSub f ~Sub ClassifiedSub g.
 Proof.
   apply (snd (classifier_char_subobject_eq _ _)).
@@ -96,7 +96,7 @@ Defined.
 
 (** 相互蕴含恰好检测指定的谓词相等。 *)
 
-Definition predicate_le_eq {X : @Ob C} (f g : Hom X Ω)
+Definition predicate_le_eq {X : C} (f g : Hom X Ω)
   : (f ⊢Ω g ∧ g ⊢Ω f) ↔ f ≈ g.
 Proof.
   split.
@@ -111,7 +111,7 @@ Defined.
 
 (** 将任一谓词换为相等谓词，运输其实际蕴含因子，不比较证明记录。 *)
 
-Global Instance predicate_le_proper {X : @Ob C}
+Global Instance predicate_le_proper {X : C}
   : Proper (≈[X, Ω] ==> ≈[X, Ω] ==> iffT) predicate_le.
 Proof.
   intros f f' Hf g g' Hg.
@@ -126,7 +126,7 @@ Defined.
 
 (** 蕴含表示后件在前件的选定子对象上为真；判据的反向保留分解因子。 *)
 
-Definition predicate_le_truth {X : @Ob C} (f g : Hom X Ω)
+Definition predicate_le_truth {X : C} (f g : Hom X Ω)
   : f ⊢Ω g ↔ g ∘ ClassifiedSub f ≈ truth ∘ !.
 Proof.
   pose (H := classifier_char_factor (sub_mono _ (ClassifiedSub g))
@@ -141,7 +141,7 @@ Defined.
 
 (** 代入后分类与既有逆像操作相容，反射给出透明比较因子。 *)
 
-Definition classified_sub_precomp {X Y : @Ob C}
+Definition classified_sub_precomp {X Y : C}
     (k : Hom X Y) (f : Hom Y Ω)
   : ClassifiedSub (f ∘ k) ~Sub Sub_fmap k (ClassifiedSub f).
 Proof.
@@ -159,7 +159,7 @@ Defined.
 
 (** 由逆像单调性，代入保持蕴含，全程使用同一组选定拉回。 *)
 
-Definition predicate_le_subst {X Y : @Ob C} (k : Hom X Y)
+Definition predicate_le_subst {X Y : C} (k : Hom X Y)
     {f g : Hom Y Ω} (H : f ⊢Ω g)
   : f ∘ k ⊢Ω g ∘ k
   := sub_factor_comp (fst (classified_sub_precomp k f))
@@ -170,7 +170,7 @@ Definition predicate_le_subst {X Y : @Ob C} (k : Hom X Y)
 
 (** 恒真谓词是蕴含序的最大元。 *)
 
-Definition predicate_le_top {X : @Ob C} (f : Hom X Ω)
+Definition predicate_le_top {X : C} (f : Hom X Ω)
   : f ⊢Ω truth ∘ !.
 Proof.
   apply (snd (predicate_le_truth f (truth ∘ !))).
@@ -192,15 +192,15 @@ End Entailment.
 
 Section ConjunctionOrder.
 Context {C : Cat} `{HT : !HasTerminal C}
-    `{HC : !HasSubObjClassifier HT} `{PB : !HasPullback C}
-    `{HP : !HasProduct C}.
+  `{HC : !HasSubObjClassifier HT} `{PB : !HasPullback C}
+  `{HP : !HasProduct C}.
 
 (** A predicate entails a conjunction exactly when it entails both
     conjuncts, with Type-valued witness maps in both directions. *)
 
 (** 谓词蕴含合取，当且仅当它蕴含两个合取项，两个方向均为 Type 值见证映射。 *)
 
-Definition predicate_conjunction_universal {X : @Ob C} (r f g : Hom X Ω)
+Definition predicate_conjunction_universal {X : C} (r f g : Hom X Ω)
   : r ⊢Ω f ∧Ω g ↔ r ⊢Ω f ∧ r ⊢Ω g.
 Proof.
   pose (E := classified_conjunction_sub f g).
@@ -214,7 +214,7 @@ Defined.
 
 (** 合取蕴含第一项。 *)
 
-Definition predicate_conjunction_left {X : @Ob C} (f g : Hom X Ω)
+Definition predicate_conjunction_left {X : C} (f g : Hom X Ω)
   : f ∧Ω g ⊢Ω f
   := fst (fst (predicate_conjunction_universal (f ∧Ω g) f g)
       (predicate_le_refl (f ∧Ω g))).
@@ -223,7 +223,7 @@ Definition predicate_conjunction_left {X : @Ob C} (f g : Hom X Ω)
 
 (** 合取蕴含第二项。 *)
 
-Definition predicate_conjunction_right {X : @Ob C} (f g : Hom X Ω)
+Definition predicate_conjunction_right {X : C} (f g : Hom X Ω)
   : f ∧Ω g ⊢Ω g
   := snd (fst (predicate_conjunction_universal (f ∧Ω g) f g)
       (predicate_le_refl (f ∧Ω g))).
@@ -233,7 +233,7 @@ Definition predicate_conjunction_right {X : @Ob C} (f g : Hom X Ω)
 
 (** 通过同一最大下界中介组合两个给定蕴含见证。 *)
 
-Definition predicate_conjunction_pair {X : @Ob C} {r f g : Hom X Ω}
+Definition predicate_conjunction_pair {X : C} {r f g : Hom X Ω}
     (Hf : r ⊢Ω f) (Hg : r ⊢Ω g)
   : r ⊢Ω f ∧Ω g
   := snd (predicate_conjunction_universal r f g) (Hf, Hg).
@@ -243,7 +243,7 @@ Definition predicate_conjunction_pair {X : @Ob C} {r f g : Hom X Ω}
 
 (** 蕴含等价于交方程，反向保留由分类反射及合取消去计算出的分解因子。 *)
 
-Definition predicate_le_conjunction {X : @Ob C} (f g : Hom X Ω)
+Definition predicate_le_conjunction {X : C} (f g : Hom X Ω)
   : f ⊢Ω g ↔ f ∧Ω g ≈ f.
 Proof.
   split.

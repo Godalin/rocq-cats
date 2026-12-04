@@ -20,7 +20,7 @@ Local Open Scope computation_scope.
 
 Section Cartesian.
 Context {C K : Cat} `{HC : !HasCartesian C}
-    (A : @Arrow C K CartHasMonoidal).
+  (A : @Arrow C K CartHasMonoidal).
 
 (** The computation objects are the value objects themselves, so the
     underlying tensor needs no equality or transport of object maps. *)
@@ -72,15 +72,15 @@ Definition ArrowPureF
 
 (** 纯映射在两个张量位置都与任意计算交换，证明复用已有两种上下文自然性律。 *)
 
-Definition arrow_pure_central {X Y : @Ob C} (f : Hom X Y)
+Definition arrow_pure_central {X Y : C} (f : Hom X Y)
   : @is_central (ComputationCat A) ArrowHasBinoidal X Y (arr[A; f]).
 Proof.
   intros Z W g. split.
-  - change (first[A; arr[A; f]; W] ∘ second[A; g; X] ≈
-      second[A; g; Y] ∘ first[A; arr[A; f]; Z]).
+  - change (first[A; arr[A; f]; W] ∘ second[A; g; X]
+      ≈ second[A; g; Y] ∘ first[A; arr[A; f]; Z]).
     rewrite !arrow_first_arr. exact (arrow_second_natural A g f).
-  - change (second[A; arr[A; f]; W] ∘ first[A; g; X] ≈
-      first[A; g; Y] ∘ second[A; arr[A; f]; Z]).
+  - change (second[A; arr[A; f]; W] ∘ first[A; g; X]
+      ≈ first[A; g; Y] ∘ second[A; arr[A; f]; Z]).
     rewrite !arrow_second_arr. exact (arrow_first_natural A g f).
 Defined.
 
@@ -89,10 +89,10 @@ Defined.
 
 (** 一般先左后右组合在指定计算相等下恰好是已有 Arrow split。 *)
 
-Lemma arrow_binoidal_sequence {X Y Z W : @Ob C}
+Lemma arrow_binoidal_sequence {X Y Z W : C}
     (f : Hom (A X) (A Y)) (g : Hom (A Z) (A W))
   : @tensor_sequence (ComputationCat A) ArrowHasBinoidal X Y Z W f g
-      ≈ f ***[A] g.
+    ≈ f ***[A] g.
 Proof. reflexivity. Qed.
 
 End Cartesian.

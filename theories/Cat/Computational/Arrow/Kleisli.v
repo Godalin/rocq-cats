@@ -24,7 +24,8 @@ Context {C : Cat} `{MC : !HasMonoidal C} (M : @StrongMonad C MC).
 
 (** 将通常左上下文穿过计算结果。 *)
 
-Definition kleisli_context {X Y : @Ob C} (Z : @Ob C) (f : Hom X (M Y))
+Definition kleisli_context {X Y : C} (Z : C)
+    (f : Hom X (M Y))
   : Hom (Z ⊗ X) (M (Z ⊗ Y))
   := st[Z; Y] ∘ (id ⊗ f).
 
@@ -32,9 +33,13 @@ Definition kleisli_context {X Y : @Ob C} (Z : @Ob C) (f : Hom X (M Y))
 
 (** 保持计算的指定相等。 *)
 
-Global Instance kleisli_context_proper {X Y : @Ob C} (Z : @Ob C)
+Global Instance kleisli_context_proper
+    {X Y : C} (Z : C)
   : Proper (HomEq ==> HomEq) (@kleisli_context X Y Z).
-Proof. intros f g H. unfold kleisli_context. rewrite H. reflexivity. Qed.
+Proof.
+  intros f g H. unfold kleisli_context.
+  rewrite H. reflexivity.
+Qed.
 
 (** Strength compatibility gives a lawful Arrow over the monoidal base,
     keeping the existing ordinary Kleisli category and pure-arrow functor. *)
@@ -45,11 +50,12 @@ Proof. intros f g H. unfold kleisli_context. rewrite H. reflexivity. Qed.
 Program Definition KleisliArrow
   : @Arrow C (KleisliCat M) MC
   := MakeArrow (KleisliPureF M)
-      {|arrow_context X Y Z f := kleisli_context Z f
-      ; arrow_context_proper X Y Z := kleisli_context_proper Z
-      |}.
+    {|arrow_context X Y Z f := kleisli_context Z f
+    ; arrow_context_proper X Y Z := kleisli_context_proper Z
+    |}.
 Next Obligation.
-  change (kleisli_context Z (return[M; f]) ≈ return[M; id ⊗ f]).
+  change (kleisli_context Z (return[M; f])
+    ≈ return[M; id ⊗ f]).
   unfold kleisli_context, monad_return.
   transitivity ((st[Z; Y] ∘ (id ⊗ η[M] Y)) ∘
     (id ⊗ f)).
@@ -79,7 +85,7 @@ Next Obligation.
     kleisli_context W f ∘K[M] return[M; h ⊗ id]).
   rewrite kleisli_comp_pure_l, kleisli_comp_pure_r.
   unfold kleisli_context.
-  rewrite <- comp_assoc, <- (strength_natural h (id[Y])),
+  rewrite <- comp_assoc, <- (strength_natural h id[Y]),
     fmap_id, !comp_assoc.
   apply comp_proper; [reflexivity |].
   transitivity ((h ⊗ f)%hom).
@@ -112,7 +118,9 @@ Next Obligation.
     (W ⊗ X) (W ⊗ M Y) (M (W ⊗ Y)) id id
     st[W; Y] (id ⊗ f)) as Ht.
   rewrite comp_id_l in Ht.
-  pose proof (tensor_assoc_sequence_natural (X := Z) (X' := Z) (Y := W) (Y' := W) (Z := X) (Z' := (M Y))
+  pose proof (tensor_assoc_sequence_natural
+    (X := Z) (X' := Z) (Y := W) (Y' := W)
+    (Z := X) (Z' := (M Y))
     id id f) as Ha.
   rewrite tensor_sequence_id in Ha.
   rewrite Ht, !comp_assoc.

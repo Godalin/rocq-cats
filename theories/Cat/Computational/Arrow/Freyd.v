@@ -20,7 +20,7 @@ Local Open Scope computation_scope.
 
 Section Cartesian.
 Context {C K : Cat} `{HC : !HasCartesian C}
-    (A : @Arrow C K CartHasMonoidal).
+  (A : @Arrow C K CartHasMonoidal).
 
 (** Retain the original pure functor and all existing structure choices.
     Pure, Reader-like and stateful models share this one construction. *)

@@ -37,7 +37,7 @@ Universes u p.
 Context {C D E : Cat}.
 Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
 Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
-Context {X : @Ob C} {Z : @Ob E}.
+Context {X : C} {Z : E}.
 Context `{HC : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 Context {V W : SetC@{u p}}.
 
@@ -58,7 +58,7 @@ Definition prof_comp_parameter_desc
 Lemma prof_comp_parameter_β
     (κ : V → Cowedge (ProfCompKernel Q P X Z) W)
     (Hκ : Proper ([≈S] ==> CowedgeEq) κ)
-    (Y : @Ob D) (xy : P (X,Y) ×S Q (Y,Z)) (v : V)
+    (Y : D) (xy : P (X,Y) ×S Q (Y,Z)) (v : V)
   : prof_comp_parameter_desc κ Hκ (ιPr[Q; P; Y] xy,v)
     ≈S κ v Y xy.
 Proof. exact (coend_parameter_β κ Hκ Y xy v). Defined.
@@ -125,7 +125,7 @@ Defined.
 Lemma prof_comp_left_parameter_β
     (κ : V → Cowedge (ProfCompKernel Q P X Z) W)
     (Hκ : Proper ([≈S] ==> CowedgeEq) κ)
-    (Y : @Ob D) (xy : P (X,Y) ×S Q (Y,Z)) (v : V)
+    (Y : D) (xy : P (X,Y) ×S Q (Y,Z)) (v : V)
   : prof_comp_left_parameter_desc κ Hκ (v,ιPr[Q; P; Y] xy)
     ≈S κ v Y xy.
 Proof. exact (prof_comp_parameter_β κ Hκ Y xy v). Defined.
@@ -184,7 +184,7 @@ Universes u p.
 Context {C D E : Cat}.
 Context {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}.
 Context {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}.
-Context {X X' : @Ob C} {Z Z' : @Ob E}.
+Context {X X' : C} {Z Z' : E}.
 Context `{HF : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 Context `{HG : !HasCoend SetCat (ProfCompKernel Q' P' X' Z')}.
 Context {V V' W W' : SetC@{u p}}.
@@ -205,8 +205,8 @@ Lemma prof_comp_parameter_map
       μ (k v) Y (δ (Y,Y) xy) ≈S ψ (κ v Y xy))
     (z : coend[ProfCompKernel Q P X Z]) (v : V)
   : prof_comp_parameter_desc Q' P' μ Hμ
-      (coend_map δ z,k v) ≈S
-      ψ (prof_comp_parameter_desc Q P κ Hκ (z,v)).
+      (coend_map δ z,k v)
+      ≈S ψ (prof_comp_parameter_desc Q P κ Hκ (z,v)).
 Proof.
   pose (m := @coend_map D SetCat _ _ HF HG δ).
   unshelve epose (f := ({|func zv :=
@@ -266,7 +266,7 @@ Universes u p.
 Context {C D E : Cat}.
 Context {Q Q' : Fct ((D^op) ×C E) (SetCat@{u p _ _})}.
 Context {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}.
-Context {X : @Ob C} {Z : @Ob E}.
+Context {X : C} {Z : E}.
 Context `{HF : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 Context `{HG : !HasCoend SetCat (ProfCompKernel Q' P' X Z)}.
 Context {V V' W W' : SetC@{u p}}.
@@ -285,8 +285,8 @@ Lemma prof_comp_parameter_change
       μ (k v) Y (α (X,Y) x,β (Y,Z) y) ≈S ψ (κ v Y (x,y)))
     (z : coend[ProfCompKernel Q P X Z]) (v : V)
   : prof_comp_parameter_desc Q' P' μ Hμ
-      (coend_map (ProfCompInputN β α X Z) z,k v) ≈S
-      ψ (prof_comp_parameter_desc Q P κ Hκ (z,v)).
+      (coend_map (ProfCompInputN β α X Z) z,k v)
+      ≈S ψ (prof_comp_parameter_desc Q P κ Hκ (z,v)).
 Proof.
   refine (prof_comp_parameter_map κ μ Hκ Hμ
     (ProfCompInputN β α X Z) k ψ _ z v).
@@ -311,7 +311,7 @@ Universes u p.
 Context {C D E : Cat}.
 Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
 Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
-Context {X X' : @Ob C} {Z Z' : @Ob E}.
+Context {X X' : C} {Z Z' : E}.
 Context `{HF : !HasCoend SetCat (ProfCompKernel Q P X Z)}.
 Context `{HG : !HasCoend SetCat (ProfCompKernel Q P X' Z')}.
 Context {V V' W W' : SetC@{u p}}.
@@ -331,8 +331,8 @@ Lemma prof_comp_parameter_boundary
       μ (k v) Y (lmap[P; f] x,rmap[Q; g] y) ≈S ψ (κ v Y (x,y)))
     (z : coend[ProfCompKernel Q P X Z]) (v : V)
   : prof_comp_parameter_desc Q P μ Hμ
-      (coend_map (ProfCompBoundaryN Q P f g) z,k v) ≈S
-      ψ (prof_comp_parameter_desc Q P κ Hκ (z,v)).
+      (coend_map (ProfCompBoundaryN Q P f g) z,k v)
+      ≈S ψ (prof_comp_parameter_desc Q P κ Hκ (z,v)).
 Proof.
   refine (prof_comp_parameter_map κ μ Hκ Hμ
     (ProfCompBoundaryN Q P f g) k ψ _ z v).

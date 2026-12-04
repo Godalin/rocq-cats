@@ -235,9 +235,9 @@ Defined.
 Program Definition StateStrongM@{r e u p +} (R : SetC@{r e})
   : @StrongMonad (SetCat@{u p _ _}) SetCartMonoidal
   := StrongMonadOfMonad (StateM R) (StateStrength R)
-      {|strongmonad_unit := _
-      ; strongmonad_mul := _
-      |}.
+    {|strongmonad_unit := _
+    ; strongmonad_mul := _
+    |}.
 Next Obligation.
   intros [x y] r. cbn. split; [split; reflexivity | reflexivity].
 Qed.

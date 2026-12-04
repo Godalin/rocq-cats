@@ -14,8 +14,8 @@ From Cats Require Import
 
 Record ArrowOb (C : Cat)
   :=
-  { arrow_dom : @Ob C
-  ; arrow_cod : @Ob C
+  { arrow_dom : C
+  ; arrow_cod : C
   ; arrow_map : Hom arrow_dom arrow_cod
   }.
 
@@ -42,7 +42,7 @@ Arguments arrow_comm {_ _ _} _.
 
 (** 将恒等箭头视为箭头范畴的对象。 *)
 
-Program Definition IdentityArrow {C : Cat} (X : @Ob C)
+Program Definition IdentityArrow {C : Cat} (X : C)
   : ArrowOb C
   :=
   {|arrow_dom := X
@@ -54,7 +54,7 @@ Program Definition IdentityArrow {C : Cat} (X : @Ob C)
 
 (** 用给定交换三角形构造从恒等箭头出发的方形。 *)
 
-Program Definition arrow_from_identity {C : Cat} (B : ArrowOb C) {X : @Ob C}
+Program Definition arrow_from_identity {C : Cat} (B : ArrowOb C) {X : C}
     (u : Hom X (arrow_cod B)) (v : Hom X (arrow_dom B))
     (H : arrow_map B ∘ v ≈ u)
   : ArrowHom (IdentityArrow X) B

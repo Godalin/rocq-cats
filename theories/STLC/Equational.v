@@ -134,7 +134,7 @@ End CanonicalModel.
 Definition TmModelEq@{b e l +} {B : Type@{b}}
     {Γ : Ctx B} {A : Ty B} (t u : Tm Γ A)
   : Type
-  := ∀ (C : CCC@{b b e l l}) (I : B → @Ob C),
+  := ∀ (C : CCC@{b b e l l}) (I : B → C),
       @HomEq C _ _ (@tm_interp B C I Γ A t)
         (@tm_interp B C I Γ A u).
 

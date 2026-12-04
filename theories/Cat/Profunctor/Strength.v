@@ -30,7 +30,7 @@ Local Open Scope ob_scope.
 (** 用同一选定左上下文扩展 profunctor 两端；这只是值界显式的已有重索引。 *)
 
 Definition ProfContext@{u p +} {C : Cat} `{MC : !HasMonoidal C}
-    (P : Fct ((C^op) ×C C) (SetCat@{u p _ _})) (Z : @Ob C)
+    (P : Fct ((C^op) ×C C) (SetCat@{u p _ _})) (Z : C)
   : Fct ((C^op) ×C C) (SetCat@{u p _ _})
   := ProfReindex (@TensorAtLF C _ Z) (@TensorAtLF C _ Z) P.
 
@@ -57,7 +57,7 @@ Minks.Mixin HasProfStrength
 
   (** 输入及输出自然性只保存一次，作为通常自然变换；底层 profunctor 为给定参数。 *)
 
-  { prof_strengthN (Z : @Ob C)
+  { prof_strengthN (Z : C)
       : P ⇒ ProfContext (MC := MC) P Z
 
   (** Substitution in the ordinary context may be performed on either end.
@@ -65,8 +65,8 @@ Minks.Mixin HasProfStrength
 
   (** 通常上下文代入可在任一端进行；这是双自然性，不要求该映射可逆。 *)
 
-  ; prof_strength_context {Z W : @Ob C} (h : Hom Z W)
-      (X Y : @Ob C)
+  ; prof_strength_context {Z W : C} (h : Hom Z W)
+      (X Y : C)
       : (lmap[P; h ⊗ id[X]] ∘r prof_strengthN W (X,Y)) ≈f
           (rmap[P; h ⊗ id[Y]] ∘r prof_strengthN Z (X,Y))
 
@@ -74,7 +74,7 @@ Minks.Mixin HasProfStrength
 
   (** 通过两端指定左单位子移去单位上下文。 *)
 
-  ; prof_strength_unit (X Y : @Ob C)
+  ; prof_strength_unit (X Y : C)
       : (rmap[P; λ[Y]] ∘r prof_strengthN 𝐈 (X,Y)) ≈f
           lmap[P; λ[X]]
 
@@ -83,7 +83,7 @@ Minks.Mixin HasProfStrength
 
   (** 嵌套上下文经给定结合子边界后相等，不用原生对象相等识别两端。 *)
 
-  ; prof_strength_assoc (Z W X Y : @Ob C)
+  ; prof_strength_assoc (Z W X Y : C)
       : (lmap[P; α[Z; W; X]] ∘r
           prof_strengthN Z (W ⊗ X,W ⊗ Y) ∘r
           prof_strengthN W (X,Y)) ≈f
@@ -105,7 +105,7 @@ Arguments prof_strength_assoc {_ _ _ _} _ _ _ _.
 
 Definition prof_strength {C : Cat} {MC : HasMonoidal C}
     {P : Fct ((C^op) ×C C) SetCat} `{S : !HasProfStrength (MC := MC) P}
-    (Z : @Ob C) {X Y : @Ob C}
+    (Z : C) {X Y : C}
   : P (X,Y) →r P (Z ⊗ X,Z ⊗ Y)
   := prof_strengthN (HasProfStrength := S) Z (X,Y).
 
@@ -120,7 +120,7 @@ Notation "'pstrength[' S ';' Z ']'" := (prof_strength (S := S) Z)
 
 Lemma prof_strength_natural {C : Cat} {MC : HasMonoidal C}
     {P : Fct ((C^op) ×C C) SetCat} `{S : !HasProfStrength (MC := MC) P}
-    (Z : @Ob C) {X X' Y Y' : @Ob C} (f : Hom X' X) (g : Hom Y Y')
+    (Z : C) {X X' Y Y' : C} (f : Hom X' X) (g : Hom Y Y')
   : (pstrength[S; Z] ∘r dimap[P; f; g]) ≈f
       (dimap[P; Z ⊲ f; Z ⊲ g] ∘r pstrength[S; Z]).
 Proof.
@@ -135,12 +135,12 @@ Defined.
 
 Lemma prof_strength_lmap {C : Cat} {MC : HasMonoidal C}
     {P : Fct ((C^op) ×C C) SetCat} `{S : !HasProfStrength (MC := MC) P}
-    (Z : @Ob C) {X X' Y : @Ob C} (f : Hom X' X)
+    (Z : C) {X X' Y : C} (f : Hom X' X)
   : (pstrength[S; Z] ∘r (@prof_lmap C C P Y X X' f)) ≈f
       (lmap[P; Z ⊲ f] ∘r pstrength[S; Z]).
 Proof.
   transitivity (dimap[P; Z ⊲ f; Z ⊲ id[Y]] ∘r pstrength[S; Z]).
-  - exact (prof_strength_natural (S := S) Z f (id[Y])).
+  - exact (prof_strength_natural (S := S) Z f id[Y]).
   - intros v. apply prof_dimap_proper; [reflexivity |].
     exact (tensor_l_id Z Y).
 Defined.
@@ -152,12 +152,12 @@ Defined.
 
 Lemma prof_strength_rmap {C : Cat} {MC : HasMonoidal C}
     {P : Fct ((C^op) ×C C) SetCat} `{S : !HasProfStrength (MC := MC) P}
-    (Z : @Ob C) {X Y Y' : @Ob C} (g : Hom Y Y')
+    (Z : C) {X Y Y' : C} (g : Hom Y Y')
   : (pstrength[S; Z] ∘r (@prof_rmap C C P X Y Y' g)) ≈f
       (rmap[P; Z ⊲ g] ∘r pstrength[S; Z]).
 Proof.
   transitivity (dimap[P; Z ⊲ id[X]; Z ⊲ g] ∘r pstrength[S; Z]).
-  - exact (prof_strength_natural (S := S) Z (id[X]) g).
+  - exact (prof_strength_natural (S := S) Z id[X] g).
   - intros v. apply prof_dimap_proper; [| reflexivity].
     exact (tensor_l_id Z X).
 Defined.
@@ -199,7 +199,7 @@ Definition is_prof_strength_hom
     {P Q : Fct ((C^op) ×C C) (SetCat@{u p _ _})}
     `{SP : !HasProfStrength (MC := MC) P} `{SQ : !HasProfStrength (MC := MC) Q} (α : P ⇒ Q)
   : Type
-  := ∀ Z X Y : @Ob C,
+  := ∀ Z X Y : C,
       (α (Z ⊗ X,Z ⊗ Y) ∘r pstrength[SP; Z]) ≈f
         (pstrength[SQ; Z] ∘r α (X,Y)).
 

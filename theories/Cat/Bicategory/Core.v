@@ -24,10 +24,10 @@ Class Bicat@{o h t p +}
   :=
   { ObB :> Type@{o}
   ; HomCat : ObB → ObB → Cat@{h t p _ _}
-  ; id1 (X : ObB) : @Ob (HomCat X X)
+  ; id1 (X : ObB) : HomCat X X
   ; comp1F (X Y Z : ObB) : Fct (HomCat Y Z ×C HomCat X Y) (HomCat X Z)
 
-  ; Cell1 (X Y : ObB) := @Ob (HomCat X Y)
+  ; Cell1 (X Y : ObB) := HomCat X Y
   ; Cell2 {X Y : ObB} (f g : Cell1 X Y) := (@Hom (HomCat X Y)) f g
   ; Cell2Eq {X Y} {f g : Cell1 X Y} (α β : Cell2 f g)
   := @Cats.Cat.Core.HomEq (HomCat X Y) f g α β

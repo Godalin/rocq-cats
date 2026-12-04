@@ -37,9 +37,9 @@ Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _})).
 Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
 Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context `{HI : !HasProfComp C D E Q P}.
-Context {X : @Ob C} {W : @Ob B}.
+Context {X : C} {W : B}.
 Context `{HO : !HasCoend SetCat
-    (ProfCompKernel R (Q ∘Pr P) X W)}.
+  (ProfCompKernel R (Q ∘Pr P) X W)}.
 
 (** Insert the first pair, then pair its class with the last value. *)
 
@@ -92,9 +92,9 @@ Context (R : Fct ((E^op) ×C B) (SetCat@{u p _ _})).
 Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
 Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context `{HI : !HasProfComp D E B R Q}.
-Context {X : @Ob C} {W : @Ob B}.
+Context {X : C} {W : B}.
 Context `{HO : !HasCoend SetCat
-    (ProfCompKernel (R ∘Pr Q) P X W)}.
+  (ProfCompKernel (R ∘Pr Q) P X W)}.
 
 (** Pair the first value with the class of the last pair. *)
 
@@ -149,11 +149,11 @@ Context (Q : Fct ((D^op) ×C E) (SetCat@{u p _ _})).
 Context (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})).
 Context `{HPQ : !HasProfComp C D E Q P}.
 Context `{HQR : !HasProfComp D E B R Q}.
-Context {X : @Ob C} {W : @Ob B}.
+Context {X : C} {W : B}.
 Context `{HL : !HasCoend SetCat
-    (ProfCompKernel R (Q ∘Pr P) X W)}.
+  (ProfCompKernel R (Q ∘Pr P) X W)}.
 Context `{HR : !HasCoend SetCat
-    (ProfCompKernel (R ∘Pr Q) P X W)}.
+  (ProfCompKernel (R ∘Pr Q) P X W)}.
 
 (** Reassociate by descending the right-associated triple insertion. *)
 
@@ -177,12 +177,12 @@ Definition prof_associator_inv
 
 (** 重结合保留全部三个原值及其顺序。 *)
 
-Lemma prof_associator_β (Y : @Ob D) (Z : @Ob E)
+Lemma prof_associator_β (Y : D) (Z : E)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W))
   : prof_associator
       (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
-        (ιPr[Q; P; Y] (x,y),z)) ≈S
-      ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
+        (ιPr[Q; P; Y] (x,y),z))
+      ≈S ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
         (x,ιPr[R; Q; Z] (y,z)).
 Proof.
   exact (prof_triple_left_β R Q P
@@ -193,12 +193,12 @@ Defined.
 
 (** 反向重结合满足方向相反的原生成元方程。 *)
 
-Lemma prof_associator_inv_β (Y : @Ob D) (Z : @Ob E)
+Lemma prof_associator_inv_β (Y : D) (Z : E)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W))
   : prof_associator_inv
       (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
-        (x,ιPr[R; Q; Z] (y,z))) ≈S
-      ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
+        (x,ιPr[R; Q; Z] (y,z)))
+      ≈S ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
         (ιPr[Q; P; Y] (x,y),z).
 Proof.
   exact (prof_triple_right_β R Q P
@@ -278,13 +278,13 @@ Context `{HR : !HasProfComp C D B (R ∘Pr Q) P}.
 (** 左结合边界作用于第一个与第三个因子。 *)
 
 Lemma prof_triple_left_boundary
-    {X X' : @Ob C} {W W' : @Ob B} (f : Hom X' X) (g : Hom W W')
-    (Y : @Ob D) (Z : @Ob E)
+    {X X' : C} {W W' : B} (f : Hom X' X) (g : Hom W W')
+    (Y : D) (Z : E)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W))
   : dimap[R ∘Pr (Q ∘Pr P); f; g]
       (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
-        (ιPr[Q; P; Y] (x,y),z)) ≈S
-      ιcoend[ProfCompKernel R (Q ∘Pr P) X' W'] Z
+        (ιPr[Q; P; Y] (x,y),z))
+      ≈S ιcoend[ProfCompKernel R (Q ∘Pr P) X' W'] Z
         (ιPr[Q; P; Y] (lmap[P; f] x,y),rmap[R; g] z).
 Proof.
   transitivity (ιcoend[ProfCompKernel R (Q ∘Pr P) X' W'] Z
@@ -300,13 +300,13 @@ Defined.
 (** 另一种括号方式具有相同的两个外端作用。 *)
 
 Lemma prof_triple_right_boundary
-    {X X' : @Ob C} {W W' : @Ob B} (f : Hom X' X) (g : Hom W W')
-    (Y : @Ob D) (Z : @Ob E)
+    {X X' : C} {W W' : B} (f : Hom X' X) (g : Hom W W')
+    (Y : D) (Z : E)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W))
   : dimap[(R ∘Pr Q) ∘Pr P; f; g]
       (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
-        (x,ιPr[R; Q; Z] (y,z))) ≈S
-      ιcoend[ProfCompKernel (R ∘Pr Q) P X' W'] Y
+        (x,ιPr[R; Q; Z] (y,z)))
+      ≈S ιcoend[ProfCompKernel (R ∘Pr Q) P X' W'] Y
         (lmap[P; f] x,ιPr[R; Q; Z] (y,rmap[R; g] z)).
 Proof.
   transitivity (ιcoend[ProfCompKernel (R ∘Pr Q) P X' W'] Y
@@ -434,13 +434,13 @@ Let a' := j.1.
 
 (** 嵌套左映射将一个变换分别作用于每个生成值。 *)
 
-Lemma prof_triple_left_input (X : @Ob C) (W : @Ob B)
-    (Y : @Ob D) (Z : @Ob E)
+Lemma prof_triple_left_input (X : C) (W : B)
+    (Y : D) (Z : E)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W))
   : αL (X,W)
       (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
-        (ιPr[Q; P; Y] (x,y),z)) ≈S
-      ιcoend[ProfCompKernel R' (Q' ∘Pr P') X W] Z
+        (ιPr[Q; P; Y] (x,y),z))
+      ≈S ιcoend[ProfCompKernel R' (Q' ∘Pr P') X W] Z
         (ιPr[Q'; P'; Y] (α (X,Y) x,β (Y,Z) y),γ (Z,W) z).
 Proof.
   transitivity (ιcoend[ProfCompKernel R' (Q' ∘Pr P') X W] Z
@@ -455,13 +455,13 @@ Defined.
 
 (** 右结合映射具有相同的三个值变换。 *)
 
-Lemma prof_triple_right_input (X : @Ob C) (W : @Ob B)
-    (Y : @Ob D) (Z : @Ob E)
+Lemma prof_triple_right_input (X : C) (W : B)
+    (Y : D) (Z : E)
     (x : P (X,Y)) (y : Q (Y,Z)) (z : R (Z,W))
   : αR (X,W)
       (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
-        (x,ιPr[R; Q; Z] (y,z))) ≈S
-      ιcoend[ProfCompKernel (R' ∘Pr Q') P' X W] Y
+        (x,ιPr[R; Q; Z] (y,z)))
+      ≈S ιcoend[ProfCompKernel (R' ∘Pr Q') P' X W] Y
         (α (X,Y) x,ιPr[R'; Q'; Z] (β (Y,Z) y,γ (Z,W) z)).
 Proof.
   transitivity (ιcoend[ProfCompKernel (R' ∘Pr Q') P' X W] Y
