@@ -41,7 +41,7 @@ Local Open Scope ordinal_scope.
   \arrow[d,"\iota_\Lambda"'] & A_s \arrow[d,"i_s"] \\
 \Delta[d_s] \arrow[r,"j_s"'] & A_{s+1}
 \end{tikzcd}
-\qquad d_s=1+\dim(s).
+\qquad $d_s=1+\dim(s).$
 \end{center}%
 *)
 

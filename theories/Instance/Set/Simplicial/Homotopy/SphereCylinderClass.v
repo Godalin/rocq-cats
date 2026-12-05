@@ -68,9 +68,9 @@ Local Open Scope ordinal_scope.
 (** @lang both
 %\begin{center}
 \begin{tikzcd}[column sep=large]
-[y] \arrow[r,"{w_0}"] & [D_{011}]
-  \arrow[r,"{w_1,\ s_1D_{011}}"] & [D_{001}]
-  \arrow[r,"{w_2}"] & [x]
+{[y]} \arrow[r,"{w_0}"] & {[D_{011}]}
+  \arrow[r,"{w_1,\ s_1D_{011}}"] & {[D_{001}]}
+  \arrow[r,"{w_2}"] & {[x]}
 \end{tikzcd}
 \end{center}%
 *)
