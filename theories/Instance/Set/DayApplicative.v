@@ -5,7 +5,6 @@ From Cats Require Import
   Instance.Set.Core
   Instance.Set.Terminal
   Instance.Set.Product
-  Instance.Set.Monoid
   Instance.Set.Exponential.
 From Cats.Set Require Import
   Constant.
@@ -43,10 +42,6 @@ Universe u.
 Let SC
   : Cat
   := SetCat@{u u _ _}.
-Let SM
-  : HasMonoidal SC
-  := SetCartMonoidal.
-Local Existing Instance SM.
 
 (** Extend the exact inherited lax unit, keeping the same functor. *)
 
@@ -55,7 +50,7 @@ Local Existing Instance SM.
 Definition ApplicativeDayUnitN
     (A : Applicative SC)
   : DayUnitF UnitS@{u u} ⇒ A
-  := DayUnitExtendN UnitS A (φ₀[A] tt).
+  := DayUnitExtN (φ₀[A] tt).
 
 (** A constant representable arrow recovers the original pure value. *)
 
@@ -75,9 +70,9 @@ Defined.
 
 Definition ApplicativeDayMulN
     (A : Applicative SC)
-    `{HA : !HasDay SC tensorF A A}
+    `{HA : !HasDay tensorF A A}
   : DayF tensorF A A ⇒ A
-  := DayExtendN tensorF (LaxDayTensorN SM A).
+  := DayExtN tensorF (LaxDayTensorN A).
 
 (** A weighted generator computes to the existing binary lifting. *)
 
@@ -85,13 +80,13 @@ Definition ApplicativeDayMulN
 
 Lemma applicative_day_mul_inject
     (A : Applicative SC)
-    `{HA : !HasDay SC tensorF A A}
+    `{HA : !HasDay tensorF A A}
     {X Y Z : SetC@{u u}} (h : X ×S Y →r Z)
   : ApplicativeDayMulN A Z ∘ day_inject tensorF A A (X,Y) h ≈
       lift₂[A; h].
 Proof.
-  exact (day_extend_β tensorF
-    (LaxDayTensorN SM A) (X,Y) h).
+  exact (day_ext_β tensorF
+    (LaxDayTensorN A) (X,Y) h).
 Defined.
 
 (** Day unit preservation is exactly preservation of all pure values.
@@ -105,7 +100,7 @@ Lemma applicative_day_unit_hom
   : ((α ∘Nv ApplicativeDayUnitN A) ≈N ApplicativeDayUnitN B) ↔
       (∀ X, α X ∘ pure[A] X ≈ pure[B] X).
 Proof.
-  pose proof (day_unit_hom_law UnitS A B
+  pose proof (day_unit_hom_law
     (ApplicativeDayUnitN A) (ApplicativeDayUnitN B) α) as H.
   split.
   - intros E X x.
@@ -116,7 +111,7 @@ Proof.
   - intros E. apply (snd H).
     transitivity (α UnitS (φ₀[A] tt)).
     + apply (@func_proper _ _ (α UnitS)).
-      exact (day_unit_value_extend UnitS A (φ₀[A] tt)).
+      exact (day_unit_value_ext (φ₀[A] tt)).
     + transitivity (φ₀[B] tt).
       * transitivity (α UnitS (pure[A] UnitS tt)).
         -- apply (@func_proper _ _ (α UnitS)). symmetry.
@@ -124,7 +119,7 @@ Proof.
         -- transitivity (pure[B] UnitS tt).
            ++ exact (E UnitS tt).
            ++ exact (applicative_pure_unit (hasApplicative B) tt).
-      * symmetry. exact (day_unit_value_extend UnitS B (φ₀[B] tt)).
+      * symmetry. exact (day_unit_value_ext (φ₀[B] tt)).
 Defined.
 
 (** Day multiplication preservation is exactly preservation of the original
@@ -134,15 +129,15 @@ Defined.
 
 Lemma applicative_day_mul_hom
     (A B : Applicative SC)
-    `{HA : !HasDay SC tensorF A A}
-    `{HB : !HasDay SC tensorF B B} (α : A ⇒ B)
+    `{HA : !HasDay tensorF A A}
+    `{HB : !HasDay tensorF B B} (α : A ⇒ B)
   : ((α ∘Nv ApplicativeDayMulN A) ≈N
       (ApplicativeDayMulN B ∘Nv
         @DayMapN SC tensorF A B A B HA HB α α)) ↔
       (∀ X Y, α (X ×S Y) ∘ φ₂[A; X; Y] ≈
         φ₂[B; X; Y] ∘ (α X × α Y)).
 Proof.
-  pose proof (day_mul_hom_law tensorF A B
+  pose proof (day_mul_hom_law
     (ApplicativeDayMulN A) (ApplicativeDayMulN B) α) as H.
   split.
   - intros E X Y [x y].
@@ -150,22 +145,22 @@ Proof.
     transitivity (α (X ×S Y)
       (DayRestrictN tensorF (ApplicativeDayMulN A) (X,Y) (x,y))).
     + apply (@func_proper _ _ (α (X ×S Y))). symmetry.
-      exact (day_restrict_extend tensorF
-        (LaxDayTensorN SM A) (X,Y) (x,y)).
+      exact (day_restrict_ext tensorF
+        (LaxDayTensorN A) (X,Y) (x,y)).
     + transitivity (DayRestrictN tensorF (ApplicativeDayMulN B)
         (X,Y) (α X x,α Y y)).
       * exact K.
-      * exact (day_restrict_extend tensorF (LaxDayTensorN SM B)
+      * exact (day_restrict_ext tensorF (LaxDayTensorN B)
           (X,Y) (α X x,α Y y)).
   - intros E. apply (snd H). intros X Y x y.
     transitivity (α (X ×S Y) (φ₂[A; X; Y] (x,y))).
     + apply (@func_proper _ _ (α (X ×S Y))).
-      exact (day_restrict_extend tensorF
-        (LaxDayTensorN SM A) (X,Y) (x,y)).
+      exact (day_restrict_ext tensorF
+        (LaxDayTensorN A) (X,Y) (x,y)).
     + transitivity (φ₂[B; X; Y] (α X x,α Y y)).
       * exact (E X Y (x,y)).
       * symmetry.
-        exact (day_restrict_extend tensorF (LaxDayTensorN SM B)
+        exact (day_restrict_ext tensorF (LaxDayTensorN B)
           (X,Y) (α X x,α Y y)).
 Defined.
 
@@ -189,14 +184,7 @@ Universe u.
 Let SC
   : Cat
   := SetCat@{u u _ _}.
-Let SM
-  : HasMonoidal SC
-  := SetCartMonoidal.
-Local Existing Instance SM.
-Context `(HD : ∀ F G : Fct SC SC, HasDay SC tensorF F G).
-Let DM
-  : HasMonoidal (FctCat SC SC)
-  := MonoidalDay SM HD.
+Context `{HD : !HasDayFamily (tensorF (C := SC))}.
 
 (** Use the exact inherited lax structure as a Day monoid. *)
 
@@ -204,16 +192,16 @@ Let DM
 
 Definition ApplicativeDayMonoid
     (A : Applicative SC)
-  : @MonoidObj _ DM
-  := LaxDayMonoid SM HD A.
+  : MonoidObj (FctCat SC SC)
+  := LaxDayMonoid A.
 
 (** Restrict a Day monoid and recover its canonical native pure values. *)
 
 (** 限制 Day 幺半群，并恢复其规范原生纯值。 *)
 
-Definition DayMonoidA (M : @MonoidObj _ DM)
+Definition DayMonoidA (M : MonoidObj (FctCat SC SC))
   : Applicative SC
-  := SetLaxA (DayMonoidLax SM HD M).
+  := SetLaxA (DayMonoidLax M).
 
 (** The supplied natural transformation preserves direct operations exactly
     when it preserves both Day monoid operations. *)
@@ -227,10 +215,10 @@ Theorem applicative_day_monoid_hom
       is_monoid_hom (ApplicativeDayMonoid A) (ApplicativeDayMonoid B) α.
 Proof.
   split; intros H.
-  - apply (fst (lax_day_monoid_hom SM HD A B α)).
+  - apply (fst (lax_day_monoid_hom A B α)).
     exact (fst (set_applicative_hom_lax A B α) H).
   - apply (snd (set_applicative_hom_lax A B α)).
-    exact (snd (lax_day_monoid_hom SM HD A B α) H).
+    exact (snd (lax_day_monoid_hom A B α) H).
 Defined.
 
 (** Conversely, a Day homomorphism is exactly an Applicative comparison
@@ -238,17 +226,17 @@ Defined.
 
 (** 反之，Day 同态恰为同一底层自然变换上的 Applicative 比较。 *)
 
-Theorem day_monoid_applicative_hom (M N : @MonoidObj _ DM)
+Theorem day_monoid_applicative_hom (M N : MonoidObj (FctCat SC SC))
     (α : Hom M N)
   : is_monoid_hom M N α ↔ is_applicative_hom (DayMonoidA M) (DayMonoidA N) α.
 Proof.
   split; intros H.
   - apply (snd (set_lax_applicative_hom
-      (DayMonoidLax SM HD M) (DayMonoidLax SM HD N) α)).
-    exact (fst (day_monoid_hom_laws SM HD M N α) H).
-  - apply (snd (day_monoid_hom_laws SM HD M N α)).
+      (DayMonoidLax M) (DayMonoidLax N) α)).
+    exact (fst (day_monoid_hom_laws M N α) H).
+  - apply (snd (day_monoid_hom_laws M N α)).
     exact (fst (set_lax_applicative_hom
-      (DayMonoidLax SM HD M) (DayMonoidLax SM HD N) α) H).
+      (DayMonoidLax M) (DayMonoidLax N) α) H).
 Defined.
 
 (** Pure survives extension and restriction by singleton uniqueness and
@@ -261,10 +249,10 @@ Lemma day_applicative_pure_roundtrip
   : pure[DayMonoidA (ApplicativeDayMonoid A)] ≈N pure[A].
 Proof.
   symmetry. apply (set_pure_unique A
-    (φ₀[DayMonoidLax SM HD (ApplicativeDayMonoid A)] tt) (pure[A])).
+    (φ₀[DayMonoidLax (ApplicativeDayMonoid A)] tt) (pure[A])).
   transitivity (φ₀[A] tt).
   - exact (applicative_pure_unit (hasApplicative A) tt).
-  - symmetry. exact (day_lax_unit_roundtrip SM HD A tt).
+  - symmetry. exact (day_lax_unit_roundtrip A tt).
 Defined.
 
 (** Pairing reuses the already proved tensorator round trip. *)
@@ -274,7 +262,7 @@ Defined.
 Lemma day_applicative_tensor_roundtrip
     (A : Applicative SC)
   : lax_tensorN (hasLaxMonoidalF (DayMonoidA (ApplicativeDayMonoid A))) ≈N lax_tensorN (hasLaxMonoidalF A).
-Proof. exact (day_lax_tensor_roundtrip SM HD A). Defined.
+Proof. exact (day_lax_tensor_roundtrip A). Defined.
 
 (** Every binary lifting is preserved, without expanding selected coends. *)
 
@@ -332,34 +320,34 @@ Defined.
 
 (** 原 Day 单位由已验收的幺半群往返恢复。 *)
 
-Lemma applicative_day_unit_roundtrip (M : @MonoidObj _ DM)
+Lemma applicative_day_unit_roundtrip (M : MonoidObj (FctCat SC SC))
   : e[ApplicativeDayMonoid (DayMonoidA M)] ≈N
       e[M].
-Proof. exact (day_monoid_unit_roundtrip SM HD M). Defined.
+Proof. exact (day_monoid_unit_roundtrip M). Defined.
 
 (** The original Day multiplication is recovered by the same round trip. *)
 
 (** 原 Day 乘法由同一往返恢复。 *)
 
-Lemma applicative_day_mul_roundtrip (M : @MonoidObj _ DM)
+Lemma applicative_day_mul_roundtrip (M : MonoidObj (FctCat SC SC))
   : m[ApplicativeDayMonoid (DayMonoidA M)] ≈N
       m[M].
-Proof. exact (day_monoid_mul_roundtrip SM HD M). Defined.
+Proof. exact (day_monoid_mul_roundtrip M). Defined.
 
 (** Reuse the existing operation-preserving Day identity comparison. *)
 
 (** 复用已有保持运算的 Day 恒等比较。 *)
 
-Lemma applicative_day_roundtrip_hom (M : @MonoidObj _ DM)
+Lemma applicative_day_roundtrip_hom (M : MonoidObj (FctCat SC SC))
   : is_monoid_hom (ApplicativeDayMonoid (DayMonoidA M)) M IdN.
-Proof. exact (day_monoid_roundtrip_hom SM HD M). Defined.
+Proof. exact (day_monoid_roundtrip_hom M). Defined.
 
 (** The reverse identity also reuses its existing preservation witness. *)
 
 (** 反向恒等也复用已有保持性见证。 *)
 
-Lemma applicative_day_roundtrip_inv_hom (M : @MonoidObj _ DM)
+Lemma applicative_day_roundtrip_inv_hom (M : MonoidObj (FctCat SC SC))
   : is_monoid_hom M (ApplicativeDayMonoid (DayMonoidA M)) IdN.
-Proof. exact (day_monoid_roundtrip_inv_hom SM HD M). Defined.
+Proof. exact (day_monoid_roundtrip_inv_hom M). Defined.
 
 End Structures.

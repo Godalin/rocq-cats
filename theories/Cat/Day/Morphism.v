@@ -30,8 +30,8 @@ Local Open Scope monoidal_scope.
 
 Section UnitPreservation.
 Universes u p.
-Context {C : Cat} (I : @Ob C)
-    (F G : Fct C (SetCat@{u p _ _}))
+Context {C : Cat} {I : C}
+    {F G : Fct C (SetCat@{u p _ _})}
     (η : DayUnitF I ⇒ F) (θ : DayUnitF I ⇒ G) (α : F ⇒ G).
 
 (** A unit square commutes exactly when the selected values are preserved. *)
@@ -39,20 +39,20 @@ Context {C : Cat} (I : @Ob C)
 (** 单位方块交换，当且仅当选定值被保持。 *)
 
 Theorem day_unit_hom_law
-  : ((α ∘Nv η) ≈N θ) ↔
-      (α I (day_unit_value I F η) ≈S day_unit_value I G θ).
+  : α ∘Nv η ≈N θ
+    ↔ α I (day_unit_value η) ≈S day_unit_value θ.
 Proof.
   split; intros H.
   - exact (H I {|lower := id|}).
   - intros X [j].
-    transitivity (α X (fmap F j (day_unit_value I F η))).
+    transitivity (α X (fmap F j (day_unit_value η))).
     + apply (@func_proper _ _ (α X)). symmetry.
-      exact (day_unit_extend_value I F η X {|lower := j|}).
-    + transitivity (fmap G j (α I (day_unit_value I F η))).
-      * exact (nat_naturality α j (day_unit_value I F η)).
-      * transitivity (fmap G j (day_unit_value I G θ)).
+      exact (day_unit_ext_value η X {|lower := j|}).
+    + transitivity (fmap G j (α I (day_unit_value η))).
+      * exact (nat_naturality α j (day_unit_value η)).
+      * transitivity (fmap G j (day_unit_value θ)).
         -- exact (@func_proper _ _ (fmap G j) _ _ H).
-        -- exact (day_unit_extend_value I G θ X {|lower := j|}).
+        -- exact (day_unit_ext_value θ X {|lower := j|}).
 Defined.
 
 End UnitPreservation.
@@ -71,16 +71,16 @@ End UnitPreservation.
 
 Section BinaryPreservation.
 Universes u p.
-Context {C : Cat} (T : Fct (C ×C C) C)
-    (F G : Fct C (SetCat@{u p _ _}))
-    `{HF : !HasDay C T F F} `{HG : !HasDay C T G G}
-    (μ : DayF T F F ⇒ F) (ν : DayF T G G ⇒ G) (α : F ⇒ G).
+Context {C : Cat} {T : Fct (C ×C C) C}
+  {F G : Fct C (SetCat@{u p _ _})}
+  `{HF : !HasDay T F F} `{HG : !HasDay T G G}
+  (μ : DayF T F F ⇒ F) (ν : DayF T G G ⇒ G) (α : F ⇒ G).
 
 (** Restrict the transformed multiplication by the original map computation. *)
 
 (** 通过原映射计算律限制变换后的乘法。 *)
 
-Lemma day_mul_hom_restrict (a b : @Ob C) (x : F a) (y : F b)
+Lemma day_mul_hom_restrict (a b : C) (x : F a) (y : F b)
   : DayRestrictN T (ν ∘Nv DayMapN T α α) (a,b) (x,y) ≈S
       DayRestrictN T ν (a,b) (α a x,α b y).
 Proof.
@@ -94,25 +94,25 @@ Defined.
 (** 二元保持性可在生成对上检验；反向蕴涵复用两个互逆泛对应。 *)
 
 Theorem day_mul_hom_law
-  : ((α ∘Nv μ) ≈N (ν ∘Nv DayMapN T α α)) ↔
-      (∀ a b (x : F a) (y : F b),
-        α (T (a,b)) (DayRestrictN T μ (a,b) (x,y)) ≈S
-        DayRestrictN T ν (a,b) (α a x,α b y)).
+  : (α ∘Nv μ) ≈N (ν ∘Nv DayMapN T α α)
+    ↔ ∀ a b (x : F a) (y : F b),
+        α (T (a,b)) (DayRestrictN T μ (a,b) (x,y))
+        ≈S DayRestrictN T ν (a,b) (α a x,α b y).
 Proof.
   split; intros H.
   - intros a b x y.
     transitivity (DayRestrictN T (ν ∘Nv DayMapN T α α) (a,b) (x,y)).
     + exact (H (T (a,b)) (DayGenN T F F (a,b) (x,y))).
     + exact (day_mul_hom_restrict a b x y).
-  - transitivity (DayExtendN T (DayRestrictN T (α ∘Nv μ))).
-    + symmetry. exact (day_extend_restrict T (α ∘Nv μ)).
-    + transitivity (DayExtendN T
+  - transitivity (DayExtN T (DayRestrictN T (α ∘Nv μ))).
+    + symmetry. exact (day_ext_restrict T (α ∘Nv μ)).
+    + transitivity (DayExtN T
         (DayRestrictN T (ν ∘Nv DayMapN T α α))).
-      * apply day_extend_proper. intros [a b] [x y].
+      * apply day_ext_proper. intros [a b] [x y].
         transitivity (DayRestrictN T ν (a,b) (α a x,α b y)).
         -- exact (H a b x y).
         -- symmetry. exact (day_mul_hom_restrict a b x y).
-      * exact (day_extend_restrict T (ν ∘Nv DayMapN T α α)).
+      * exact (day_ext_restrict T (ν ∘Nv DayMapN T α α)).
 Defined.
 
 End BinaryPreservation.
@@ -130,84 +130,58 @@ End BinaryPreservation.
 
 Section MonoidPreservation.
 Universes u p.
-Context {C : Cat} (MC : HasMonoidal C)
-    `(HD : ∀ F G : Fct C (SetCat@{u p _ _}),
-      HasDay C (tensorF (C := C)) F G).
-Let DM
-  : HasMonoidal (FctCat C (SetCat@{u p _ _}))
-  := MonoidalDay MC HD.
-Let SM
-  : HasMonoidal (SetCat@{u p _ _})
-  := @CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct.
-
-(** The selected tensor action agrees with the universal Day action. *)
-
-(** 选定张量作用与泛 Day 作用一致。 *)
-
-Local Lemma day_hom_tensor_map {F G : Fct C (SetCat@{u p _ _})}
-    (α : F ⇒ G)
-  : tensor_map (IM := HasMonoidal_interchange DM)
-      (X := F) (X' := G) (Y := F) (Y' := G) α α ≈N
-      @DayMapN C (tensorF (C := C)) F G F G (HD F F) (HD G G) α α.
-Proof.
-  exact (day_monoidal_map (tensorF (C := C)) 𝐈
-    (TensorAssocIsoN (IM := HasMonoidal_interchange MC))
-    (TensorUnitorLIsoN (IM := HasMonoidal_interchange MC))
-    (TensorUnitorRIsoN (IM := HasMonoidal_interchange MC))
-    (tensor_pentagon (IM := HasMonoidal_interchange MC))
-    (tensor_map_triangle (IM := HasMonoidal_interchange MC)
-      (IP := HasMonoidal_isPremonoidal MC)) HD α α).
-Defined.
+Context {C : Cat} `{MC : !HasMonoidal C}
+  `{HD : !HasDayFamily (tensorF (C := C))}.
 
 (** A Day monoid homomorphism is exactly a monoidal transformation of the
     restricted lax functors. Witnesses are transferred, not identified. *)
 
 (** Day 幺半群同态恰好是限制所得 lax 函子之间的幺半变换；运输而不识别见证。 *)
 
-Theorem day_monoid_hom_laws (M N : @MonoidObj _ DM)
+Theorem day_monoid_hom_laws
+    (M N : MonoidObj (FctCat C (SetCat@{u p _ _})))
     (α : Hom M N)
-  : is_monoid_hom M N α ↔
-      is_lax_monoidal_hom (DayMonoidLax MC HD M) (DayMonoidLax MC HD N) α.
+  : is_monoid_hom M N α
+    ↔ is_lax_monoidal_hom (DayMonoidLax M) (DayMonoidLax N) α.
 Proof.
   split; intros [Hu Hm]; split.
-  - intros []. exact (fst (day_unit_hom_law 𝐈 _ _ e[M] e[N] α) Hu).
+  - intros []. exact (fst (day_unit_hom_law e[M] e[N] α) Hu).
   - assert (H : (α ∘Nv m[M]) ≈N
-      (m[N] ∘Nv DayMapN (tensorF (C := C)) α α)).
-    { rewrite <- (day_hom_tensor_map α). exact Hm. }
+      (m[N] ∘Nv DayMapN tensorF α α)).
+    { rewrite <- (day_monoidal_map α α). exact Hm. }
     intros a b [x y].
-    exact (fst (day_mul_hom_law (tensorF (C := C))
-      _ _ m[M] m[N] α) H a b x y).
-  - apply (snd (day_unit_hom_law 𝐈 _ _ e[M] e[N] α)).
+    exact (fst (day_mul_hom_law m[M] m[N] α) H a b x y).
+  - apply (snd (day_unit_hom_law e[M] e[N] α)).
     exact (Hu tt).
-  - pose proof (snd (day_mul_hom_law (tensorF (C := C))
-      _ _ m[M] m[N] α)
+  - pose proof (snd (day_mul_hom_law m[M] m[N] α)
       (λ a b x y, Hm a b (x,y))) as H.
-    rewrite <- (day_hom_tensor_map α) in H. exact H.
+    rewrite <- (day_monoidal_map α α) in H. exact H.
 Defined.
 
 (** The lax operation round trips transfer the same preservation diagrams. *)
 
 (** Lax 运算往返运输相同的保持性交换图。 *)
 
-Lemma day_lax_hom_roundtrip (L K : @LaxMonoidalFct _ _ MC SM) (α : L ⇒ K)
+Lemma day_lax_hom_roundtrip
+    (L K : LaxMonoidalFct C (SetCat@{u p _ _})) (α : L ⇒ K)
   : is_lax_monoidal_hom
-      (DayMonoidLax MC HD (LaxDayMonoid MC HD L))
-      (DayMonoidLax MC HD (LaxDayMonoid MC HD K)) α ↔
-    is_lax_monoidal_hom L K α.
+      (DayMonoidLax (LaxDayMonoid L))
+      (DayMonoidLax (LaxDayMonoid K)) α
+    ↔ is_lax_monoidal_hom L K α.
 Proof.
   unfold is_lax_monoidal_hom.
   split; intros [Hu Ht]; split.
-  - rewrite (day_lax_unit_roundtrip MC HD L),
-      (day_lax_unit_roundtrip MC HD K) in Hu. exact Hu.
+  - rewrite (day_lax_unit_roundtrip L),
+      (day_lax_unit_roundtrip K) in Hu. exact Hu.
   - intros X Y.
     specialize (Ht X Y).
-    rewrite (day_lax_tensor_roundtrip MC HD L (X,Y)),
-      (day_lax_tensor_roundtrip MC HD K (X,Y)) in Ht. exact Ht.
-  - rewrite (day_lax_unit_roundtrip MC HD L),
-      (day_lax_unit_roundtrip MC HD K). exact Hu.
+    rewrite (day_lax_tensor_roundtrip L (X,Y)),
+      (day_lax_tensor_roundtrip K (X,Y)) in Ht. exact Ht.
+  - rewrite (day_lax_unit_roundtrip L),
+      (day_lax_unit_roundtrip K). exact Hu.
   - intros X Y.
-    rewrite (day_lax_tensor_roundtrip MC HD L (X,Y)),
-      (day_lax_tensor_roundtrip MC HD K (X,Y)). exact (Ht X Y).
+    rewrite (day_lax_tensor_roundtrip L (X,Y)),
+      (day_lax_tensor_roundtrip K (X,Y)). exact (Ht X Y).
 Defined.
 
 (** Conversely, a monoidal transformation extends to a Day monoid
@@ -215,17 +189,18 @@ Defined.
 
 (** 反之，幺半变换在原底层自然变换上延拓为 Day 幺半群同态。 *)
 
-Theorem lax_day_monoid_hom (L K : @LaxMonoidalFct _ _ MC SM) (α : L ⇒ K)
-  : is_lax_monoidal_hom L K α ↔
-      is_monoid_hom (LaxDayMonoid MC HD L) (LaxDayMonoid MC HD K) α.
+Theorem lax_day_monoid_hom
+    (L K : LaxMonoidalFct C (SetCat@{u p _ _})) (α : L ⇒ K)
+  : is_lax_monoidal_hom L K α
+    ↔ is_monoid_hom (LaxDayMonoid L) (LaxDayMonoid K) α.
 Proof.
   split; intros H.
   - apply (snd (day_monoid_hom_laws
-      (LaxDayMonoid MC HD L) (LaxDayMonoid MC HD K) α)).
+      (LaxDayMonoid L) (LaxDayMonoid K) α)).
     exact (snd (day_lax_hom_roundtrip L K α) H).
   - apply (fst (day_lax_hom_roundtrip L K α)).
     exact (fst (day_monoid_hom_laws
-      (LaxDayMonoid MC HD L) (LaxDayMonoid MC HD K) α) H).
+      (LaxDayMonoid L) (LaxDayMonoid K) α) H).
 Defined.
 
 End MonoidPreservation.

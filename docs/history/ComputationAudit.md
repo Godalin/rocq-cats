@@ -567,7 +567,7 @@ representative regression targets. Twenty temporary assumption reports are
 closed, including strict size, conversion, same-category choice isolation
 and computational-map checks. No additional global assumptions are used.
 The `day_monoid_mul_roundtrip` proof pins the tensor, participating functors
-and existing Day choice when applying `day_extend_proper`; inference through
+and existing Day choice when applying `day_ext_proper`; inference through
 reconstructed bundles otherwise unfolds large structures. In a temporary
 statement-timing audit, that explicit application takes about 0.002 seconds.
 The theorem's assumptions, conclusion and computational constructions stay
@@ -1964,7 +1964,9 @@ with the two input values. Only a binary functor is needed here; a monoidal
 category supplies its tensor bifunctor when constructing coherence later.
 Neither tensorial strength nor invertible comparison maps are assumed.
 `HasDay` selects only this family's particular pointwise coends, keeping
-the existence condition explicit.
+the existence condition explicit. `HasDayFamily T` chooses these coends
+for every pair at fixed target universes; its `hasDay` projection supplies
+the stored choice for an individual pair.
 
 [Input maps](../../theories/Cat/Day/Map.v) act independently on the value
 coordinates and commute with postcomposition in the output coordinate.
@@ -2137,16 +2139,15 @@ map, these weights satisfy the inverse base pentagon. Inverse uniqueness
 derives that equation from the forward base pentagon without equating law
 witnesses. This theorem needs no unit, symmetry or strength.
 
-[Day monoidal assembly](../../theories/Cat/Day/Monoidal.v) takes a coherent
-binary functor with unit and uniform explicit convolution choices. It reuses
-`BifctMonoidal`, the original `DayTensorF`, representable `DayUnitF`,
-unitors and associator with their transparent inverses. Tensor interchange
-comes from the bifunctor; its reconstructed tensor action agrees with the
-supplied Day action in natural equality. Identity components compare the
-derived tensor functor with the original one, without equality of functor
-records. `MonoidalDay` also starts directly from a supplied monoidal category,
-reusing its existing bimap pentagon and triangle. Importing these modules
-registers no global convolution choices.
+[Day monoidal assembly](../../theories/Cat/Day/Monoidal.v) provides
+separate components on a uniform family of selected convolutions.
+`DayTensorF` supplies the tensor actions and their interchange; the lifted
+associator and representable unitors keep their transparent inverses.
+The Day triangle connects those same components, and Minks assembles
+`HasMonoidal`. The reconstructed tensor action agrees with the supplied
+Day action in natural equality. Identity components compare the tensor
+functors without equating their records. Importing these modules supplies
+no convolution family.
 
 All ambient carrier/equality and base Hom-weight bounds remain those of the
 original Day construction. Conditional coend choices add no extra ordering

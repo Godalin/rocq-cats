@@ -36,9 +36,9 @@ Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
 Context (A : Tensor3LF T ≅N Tensor3RF T).
 Context (F G H : Fct C (SetCat@{u p _ _}))
-    `{HFG : !HasDay C T F G} `{HGH : !HasDay C T G H}
-    `{HL : !HasDay C T (DayF T F G) H}
-    `{HR : !HasDay C T F (DayF T G H)}.
+    `{HFG : !HasDay T F G} `{HGH : !HasDay T G H}
+    `{HL : !HasDay T (DayF T F G) H}
+    `{HR : !HasDay T F (DayF T G H)}.
 
 (** The inverse base associator turns a right generator into a left weight. *)
 
@@ -56,7 +56,7 @@ Definition DayAssociatorOperationN
 
 Definition DayAssociatorN
   : DayF T (DayF T F G) H ⇒ DayF T F (DayF T G H)
-  := DayTripleLeftExtendN T DayAssociatorOperationN.
+  := DayTripleLeftExtN T DayAssociatorOperationN.
 
 (** Transport left generators in the other direction using the base map. *)
 
@@ -73,32 +73,32 @@ Definition DayAssociatorInvOperationN
 
 Definition DayAssociatorInvN
   : DayF T F (DayF T G H) ⇒ DayF T (DayF T F G) H
-  := DayTripleRightExtendN T DayAssociatorInvOperationN.
+  := DayTripleRightExtN T DayAssociatorInvOperationN.
 
 (** Associating an identity triple changes just its weight by the base inverse. *)
 
 (** 对恒等三重值结合，只会用基逆改变其权重。 *)
 
-Lemma day_associator_gen (q : @Ob ((C ×C C) ×C C))
+Lemma day_associator_gen (q : (C ×C C) ×C C)
     (xyz : DayTripleValuesF F G H q)
   : DayAssociatorN (Tensor3LF T q) (DayTripleLeftGenN T F G H q xyz)
     ≈S fmap (DayF T F (DayF T G H)) ((A.2 q).1)
       (DayTripleRightGenN T F G H q xyz).
 Proof.
-  exact (day_triple_left_extend_gen T DayAssociatorOperationN q xyz).
+  exact (day_triple_left_ext_gen T DayAssociatorOperationN q xyz).
 Defined.
 
 (** The reverse computation uses the forward base associator. *)
 
 (** 反向计算使用正向基结合子。 *)
 
-Lemma day_associator_inv_gen (q : @Ob ((C ×C C) ×C C))
+Lemma day_associator_inv_gen (q : (C ×C C) ×C C)
     (xyz : DayTripleValuesF F G H q)
   : DayAssociatorInvN (Tensor3RF T q) (DayTripleRightGenN T F G H q xyz)
     ≈S fmap (DayF T (DayF T F G) H) (A.1 q)
       (DayTripleLeftGenN T F G H q xyz).
 Proof.
-  exact (day_triple_right_extend_gen T DayAssociatorInvOperationN q xyz).
+  exact (day_triple_right_ext_gen T DayAssociatorInvOperationN q xyz).
 Defined.
 
 (** Both nested universal properties reduce the left inverse law to the base law. *)
@@ -172,7 +172,7 @@ Defined.
 
 (** 逐点左逆先保持值抽象，再由具体客户端代入较大的代表。 *)
 
-Lemma day_associator_inv_l_at (Z : @Ob C)
+Lemma day_associator_inv_l_at (Z : C)
     (v : DayF T (DayF T F G) H Z)
   : DayAssociatorInvN Z (DayAssociatorN Z v) ≈S v.
 Proof. exact (day_associator_inv_l Z v). Defined.
@@ -181,7 +181,7 @@ Proof. exact (day_associator_inv_l Z v). Defined.
 
 (** 逐点右逆暴露相同的计算边界。 *)
 
-Lemma day_associator_inv_r_at (Z : @Ob C)
+Lemma day_associator_inv_r_at (Z : C)
     (v : DayF T F (DayF T G H) Z)
   : DayAssociatorN Z (DayAssociatorInvN Z v) ≈S v.
 Proof. exact (day_associator_inv_r Z v). Defined.
@@ -216,12 +216,12 @@ Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
 Context (A : Tensor3LF T ≅N Tensor3RF T).
 Context {F G H F' G' H' : Fct C (SetCat@{u p _ _})}
-    `{HFG : !HasDay C T F G} `{HGH : !HasDay C T G H}
-    `{HL : !HasDay C T (DayF T F G) H}
-    `{HR : !HasDay C T F (DayF T G H)}
-    `{HFG' : !HasDay C T F' G'} `{HGH' : !HasDay C T G' H'}
-    `{HL' : !HasDay C T (DayF T F' G') H'}
-    `{HR' : !HasDay C T F' (DayF T G' H')}.
+    `{HFG : !HasDay T F G} `{HGH : !HasDay T G H}
+    `{HL : !HasDay T (DayF T F G) H}
+    `{HR : !HasDay T F (DayF T G H)}
+    `{HFG' : !HasDay T F' G'} `{HGH' : !HasDay T G' H'}
+    `{HL' : !HasDay T (DayF T F' G') H'}
+    `{HR' : !HasDay T F' (DayF T G' H')}.
 Context (α : F ⇒ F') (β : G ⇒ G') (γ : H ⇒ H').
 
 (** Associating commutes with changing each input naturally. *)
@@ -301,9 +301,8 @@ End AssociatorInputs.
     同构；这种打包本身不增加相干性结论。 *)
 
 Section FunctorCategoryAssociator.
-Universes u p.
-Context {C : Cat} (T : Fct (C ×C C) C).
-Context (HD : ∀ F G : Fct C (SetCat@{u p _ _}), HasDay C T F G).
+Context {C : Cat} {T : Fct (C ×C C) C}.
+Context `{HD : !HasDayFamily T}.
 Context (A : Tensor3LF T ≅N Tensor3RF T).
 
 (** The family of associators is natural on the triple functor category. *)
@@ -311,23 +310,23 @@ Context (A : Tensor3LF T ≅N Tensor3RF T).
 (** 结合子族在三重函子范畴上自然。 *)
 
 Program Definition DayAssociatorFctN
-  : Tensor3LF (DayTensorF T HD) ⇒ Tensor3RF (DayTensorF T HD)
+  : Tensor3LF (DayTensorF T) ⇒ Tensor3RF (DayTensorF T)
   :=
   {|nt q := _
   |}.
 Next Obligation.
   destruct q as [[F G] H].
-  exact (@DayAssociatorN C T A F G H (HD F G) (HD G H)
-    (HD (@DayF C T F G (HD F G)) H)
-    (HD F (@DayF C T G H (HD G H)))).
+  exact (@DayAssociatorN C T A F G H (hasDay F G) (hasDay G H)
+    (hasDay (@DayF C T F G (hasDay F G)) H)
+    (hasDay F (@DayF C T G H (hasDay G H)))).
 Defined.
 Next Obligation.
   destruct X as [[F G] H], Y as [[F' G'] H'], f as [[α β] γ].
   exact (@day_associator_natural C T A F G H F' G' H'
-    (HD F G) (HD G H) (HD (@DayF C T F G (HD F G)) H)
-    (HD F (@DayF C T G H (HD G H)))
-    (HD F' G') (HD G' H') (HD (@DayF C T F' G' (HD F' G')) H')
-    (HD F' (@DayF C T G' H' (HD G' H'))) α β γ).
+    (hasDay F G) (hasDay G H) (hasDay (@DayF C T F G (hasDay F G)) H)
+    (hasDay F (@DayF C T G H (hasDay G H)))
+    (hasDay F' G') (hasDay G' H') (hasDay (@DayF C T F' G' (hasDay F' G')) H')
+    (hasDay F' (@DayF C T G' H' (hasDay G' H'))) α β γ).
 Qed.
 
 (** Componentwise inverses retain the computed universal extensions. *)
@@ -335,12 +334,12 @@ Qed.
 (** 分量逆保留计算得到的泛延拓。 *)
 
 Definition DayAssociatorFct
-  : Tensor3LF (DayTensorF T HD) ≅N Tensor3RF (DayTensorF T HD).
+  : Tensor3LF (DayTensorF T) ≅N Tensor3RF (DayTensorF T).
 Proof.
   exists DayAssociatorFctN. intros [[F G] H].
-  exact (nat_iso_is_iso _ (@DayAssociator C T A F G H (HD F G) (HD G H)
-    (HD (@DayF C T F G (HD F G)) H)
-    (HD F (@DayF C T G H (HD G H)))).2).
+  exact (nat_iso_is_iso _ (@DayAssociator C T A F G H (hasDay F G) (hasDay G H)
+    (hasDay (@DayF C T F G (hasDay F G)) H)
+    (hasDay F (@DayF C T G H (hasDay G H)))).2).
 Defined.
 
 End FunctorCategoryAssociator.

@@ -19,8 +19,8 @@ From Cats Require Export
 (** 在保留 Hom 权重的同时变换两个值坐标；此处使用已有的自然变换逐点积。 *)
 
 Definition DayInputN@{u p +} {C : Cat} (T : Fct (C ×C C) C)
-    {F F' G G' : Fct C (SetCat@{u p _ _})} (α : F ⇒ F') (β : G ⇒ G')
-    (Z : @Ob C)
+    {F F' G G' : Fct C (SetCat@{u p _ _})}
+    (α : F ⇒ F') (β : G ⇒ G') (Z : C)
   : DayKernel T F G Z ⇒ DayKernel T F' G' Z
   := PointwiseProductN IdN
       (PointwiseProductN (α ∘Nr π1F C C) (β ∘Nr π2F C C)
@@ -43,8 +43,8 @@ Context {C : Cat} (T : Fct (C ×C C) C).
 
 (** 相等的输入自然变换给出相等的核映射。 *)
 
-Global Instance day_input_proper {F F' G G' : Fct C (SetCat@{u p _ _})}
-    (Z : @Ob C)
+Global Instance day_input_proper
+    {F F' G G' : Fct C (SetCat@{u p _ _})} (Z : C)
   : Proper (NatEq ==> NatEq ==> NatEq)
       (λ (α : F ⇒ F') (β : G ⇒ G'), DayInputN T α β Z).
 Proof.
@@ -56,9 +56,11 @@ Defined.
 
 (** 输入恒等映射在每个坐标上恒等作用。 *)
 
-Lemma day_input_id (F G : Fct C (SetCat@{u p _ _})) (Z : @Ob C)
+Lemma day_input_id (F G : Fct C (SetCat@{u p _ _})) (Z : C)
   : DayInputN T (IdN (F := F)) (IdN (F := G)) Z ≈N IdN.
-Proof. intros [[X Y] [X' Y']] [h [x y]]. repeat split; reflexivity. Defined.
+Proof.
+  intros [[X Y] [X' Y']] [h [x y]]. repeat split; reflexivity.
+Defined.
 
 (** Input composition agrees with vertical composition of kernel maps. *)
 
@@ -66,20 +68,24 @@ Proof. intros [[X Y] [X' Y']] [h [x y]]. repeat split; reflexivity. Defined.
 
 Lemma day_input_comp {F F' F'' G G' G'' : Fct C (SetCat@{u p _ _})}
     (α' : F' ⇒ F'') (α : F ⇒ F')
-    (β' : G' ⇒ G'') (β : G ⇒ G') (Z : @Ob C)
+    (β' : G' ⇒ G'') (β : G ⇒ G') (Z : C)
   : DayInputN T (α' ∘Nv α) (β' ∘Nv β) Z ≈N
       (DayInputN T α' β' Z ∘Nv DayInputN T α β Z).
-Proof. intros [[X Y] [X' Y']] [h [x y]]. repeat split; reflexivity. Defined.
+Proof.
+  intros [[X Y] [X' Y']] [h [x y]]. repeat split; reflexivity.
+Defined.
 
 (** Independent changes of values and Hom targets commute. *)
 
 (** 值与 Hom 目标的独立改变彼此交换。 *)
 
 Lemma day_input_post {F F' G G' : Fct C (SetCat@{u p _ _})}
-    (α : F ⇒ F') (β : G ⇒ G') {Z Z' : @Ob C} (f : Hom Z Z')
+    (α : F ⇒ F') (β : G ⇒ G') {Z Z' : C} (f : Hom Z Z')
   : (DayInputN T α β Z' ∘Nv DayPostN T f) ≈N
       (DayPostN T f ∘Nv DayInputN T α β Z).
-Proof. intros [[X Y] [X' Y']] [h [x y]]. repeat split; reflexivity. Defined.
+Proof.
+  intros [[X Y] [X' Y']] [h [x y]]. repeat split; reflexivity.
+Defined.
 
 End InputLaws.
 
@@ -88,9 +94,10 @@ End InputLaws.
 
 (** 只需两个端点的卷积选择；自然性由核交换方块及 coend 函子性得到。 *)
 
-Program Definition DayMapN@{u p +} {C : Cat} (T : Fct (C ×C C) C)
+Program Definition DayMapN@{u p +} {C : Cat}
+    (T : Fct (C ×C C) C)
     {F F' G G' : Fct C (SetCat@{u p _ _})}
-    `{HD : !HasDay C T F G} `{HD' : !HasDay C T F' G'}
+    `{HD : !HasDay T F G} `{HD' : !HasDay T F' G'}
     (α : F ⇒ F') (β : G ⇒ G')
   : DayF T F G ⇒ DayF T F' G'
   :=
@@ -100,7 +107,8 @@ Next Obligation.
   transitivity (coend_map (DayInputN T α β Y ∘Nv DayPostN T f)).
   - symmetry. apply (@coend_map_comp (C ×C C) SetCat).
   - transitivity (coend_map (DayPostN T f ∘Nv DayInputN T α β X)).
-    + apply (@coend_map_proper (C ×C C) SetCat). apply day_input_post.
+    + apply (@coend_map_proper (C ×C C) SetCat).
+      apply day_input_post.
     + apply (@coend_map_comp (C ×C C) SetCat).
 Qed.
 
@@ -121,8 +129,9 @@ Context {C : Cat} (T : Fct (C ×C C) C).
 
 (** 卷积映射保持两路输入自然变换的相等。 *)
 
-Global Instance day_map_proper {F F' G G' : Fct C (SetCat@{u p _ _})}
-    `{HD : !HasDay C T F G} `{HD' : !HasDay C T F' G'}
+Global Instance day_map_proper
+    {F F' G G' : Fct C (SetCat@{u p _ _})}
+    `{HD : !HasDay T F G} `{HD' : !HasDay T F' G'}
   : Proper (NatEq ==> NatEq ==> NatEq)
       (λ (α : F ⇒ F') (β : G ⇒ G'), DayMapN T α β).
 Proof.
@@ -135,12 +144,14 @@ Qed.
 
 (** 输入恒等自然变换给出恒等卷积映射。 *)
 
-Lemma day_map_id (F G : Fct C (SetCat@{u p _ _})) `{HD : !HasDay C T F G}
+Lemma day_map_id (F G : Fct C (SetCat@{u p _ _}))
+    `{HD : !HasDay T F G}
   : DayMapN T (IdN (F := F)) (IdN (F := G)) ≈N IdN.
 Proof.
   intros Z. change (coend_map (DayInputN T IdN IdN Z) ≈ id).
   transitivity (coend_map (IdN (F := DayKernel T F G Z))).
-  - apply (@coend_map_proper (C ×C C) SetCat). apply day_input_id.
+  - apply (@coend_map_proper (C ×C C) SetCat).
+    apply day_input_id.
   - apply (@coend_map_id (C ×C C) SetCat).
 Qed.
 
@@ -149,19 +160,21 @@ Qed.
 (** 只需三个端点选择就可保持复合。 *)
 
 Lemma day_map_comp {F F' F'' G G' G'' : Fct C (SetCat@{u p _ _})}
-    `{HD : !HasDay C T F G} `{HD' : !HasDay C T F' G'}
-    `{HD'' : !HasDay C T F'' G''}
+    `{HD : !HasDay T F G} `{HD' : !HasDay T F' G'}
+    `{HD'' : !HasDay T F'' G''}
     (α' : F' ⇒ F'') (α : F ⇒ F')
     (β' : G' ⇒ G'') (β : G ⇒ G')
   : DayMapN T (α' ∘Nv α) (β' ∘Nv β) ≈N
       (DayMapN T α' β' ∘Nv DayMapN T α β).
 Proof.
   intros Z.
-  change (coend_map (DayInputN T (α' ∘Nv α) (β' ∘Nv β) Z) ≈
-    coend_map (DayInputN T α' β' Z) ∘ coend_map (DayInputN T α β Z)).
+  change (coend_map (DayInputN T (α' ∘Nv α) (β' ∘Nv β) Z)
+    ≈ coend_map (DayInputN T α' β' Z)
+      ∘ coend_map (DayInputN T α β Z)).
   transitivity (coend_map
     (DayInputN T α' β' Z ∘Nv DayInputN T α β Z)).
-  - apply (@coend_map_proper (C ×C C) SetCat). apply day_input_comp.
+  - apply (@coend_map_proper (C ×C C) SetCat).
+    apply day_input_comp.
   - apply (@coend_map_comp (C ×C C) SetCat).
 Qed.
 
@@ -169,25 +182,26 @@ End MapLaws.
 
 (** Uniformly selected convolution pairs give the tensor bifunctor on the
     functor category. This is only a bifunctor: monoidal units, associators
-    and coherence still require separate proofs. The choice family is an
-    explicit argument and installs no global instances. *)
+    and coherence still require separate proofs. Rocq can infer the choice
+    family from the context; this definition installs no global instances. *)
 
 (** 统一选取卷积对得到函子范畴上的张量双函子。这只给出双函子：幺半单位、
-    结合子及相干性仍须单独证明。选择族是显式参数，不安装全局实例。 *)
+    结合子及相干性仍须单独证明。Rocq 可由上下文推断选择族；此定义不安装全局实例。 *)
 
 Program Definition DayTensorF@{u p +} {C : Cat}
     (T : Fct (C ×C C) C)
-    (HD : ∀ F G : Fct C (SetCat@{u p _ _}), HasDay C T F G)
-  : Fct (FctCat C SetCat ×C FctCat C SetCat) (FctCat C SetCat)
+    `{HD : !HasDayFamily T}
+  : Fct (FctCat C (SetCat@{u p _ _}) ×C FctCat C (SetCat@{u p _ _}))
+      (FctCat C (SetCat@{u p _ _}))
   :=
-  {|fobj q := @DayF C T (fst q) (snd q) (HD (fst q) (snd q))
+  {|fobj q := @DayF C T (fst q) (snd q) (hasDay (fst q) (snd q))
   ; fmap q q' α := @DayMapN C T (fst q) (fst q') (snd q) (snd q')
-      (HD (fst q) (snd q)) (HD (fst q') (snd q')) (fst α) (snd α)
+      (hasDay (fst q) (snd q)) (hasDay (fst q') (snd q')) (fst α) (snd α)
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation.
   intros [α β] [α' β'] [H K].

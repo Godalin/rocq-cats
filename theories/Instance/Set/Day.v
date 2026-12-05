@@ -24,10 +24,25 @@ From Cats Require Import
     coend 核。载体与相等层级独立提升，不重设大小。这里不需要强度；幺半
     相干性是后续结构。导入此模块不全局选择模型。 *)
 
-Program Definition SetCat_Day@{o h e u p +} (C : Cat@{o h e _ _})
-    (T : Fct (C ×C C) C)
+Program Definition SetCat_Day@{o h e u p +}
+    (C : Cat@{o h e _ _}) (T : Fct (C ×C C) C)
     (F G : Fct C (SetCat@{u p _ _}))
-  : HasDay C T F G
+  : HasDay T F G
   :=
-  {|hasDayCoend Z := SetCat_Coend (C ×C C) (DayKernel T F G Z)
+  {|hasDayCoend Z
+    := SetCat_Coend (C ×C C) (DayKernel T F G Z)
+  |}.
+
+(** The explicit coend model supplies all pairs at the same bounds.
+    This family is opt-in, just like the individual choice. *)
+
+(** 显式 coend 模型在相同大小界下为每对函子提供卷积。
+    与单对选择一样，使用者须主动选用此族。 *)
+
+Definition SetCat_DayFamily@{o h e u p +}
+    (C : Cat@{o h e _ _}) (T : Fct (C ×C C) C)
+  : HasDayFamily T
+  :=
+  {|hasDay (F G : Fct C (SetCat@{u p _ _}))
+    := SetCat_Day C T F G
   |}.

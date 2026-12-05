@@ -119,11 +119,25 @@ End KernelMaps.
 
 (** 只为这一特定核族选择 coend，没有全局余完备假设或固定大小自索引的断言。 *)
 
-Minks.Mixin HasDay@{u p +} (C : Cat) (T : Fct (C ×C C) C)
+Minks.Mixin HasDay@{u p +} {C : Cat} (T : Fct (C ×C C) C)
     (F G : Fct C (SetCat@{u p _ _}))
   :=
   { hasDayCoend (Z : C)
       :: HasCoend (SetCat@{u p _ _}) (DayKernel T F G Z)
+  }.
+
+(** For a fixed tensor, choose a Day convolution for every pair of
+    setoid-valued functors at the given levels. The projection supplies the
+    stored choice for each pair; it is not a global existence assertion. *)
+
+(** 固定张量，在给定宇宙层级为每对广集值函子选定 Day 卷积。投影提供
+    每对函子所存的选择，并不宣称卷积总是存在。 *)
+
+Minks.Mixin HasDayFamily@{u p +} {C : Cat}
+  (T : Fct (C ×C C) C)
+  :=
+  { hasDay (F G : Fct C (SetCat@{u p _ _}))
+    :: HasDay T F G
   }.
 
 (** ** Convolution with Chosen Pointwise Coends
@@ -138,7 +152,7 @@ Minks.Mixin HasDay@{u p +} (C : Cat) (T : Fct (C ×C C) C)
 Section ChosenDay.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context (F G : Fct C (SetCat@{u p _ _})) `{HD : !HasDay C T F G}.
+Context (F G : Fct C (SetCat@{u p _ _})) `{HD : !HasDay T F G}.
 
 (** Day convolution is the coend of its Hom-weighted kernel. *)
 
@@ -156,9 +170,7 @@ Program Definition DayF
       |}
   |}.
 Next Obligation.
-  intros f g H.
-  exact (@coend_map_proper (C ×C C) SetCat _ _ _ _
-    (DayPostN T f) (DayPostN T g) (@day_post_proper C T F G X Y f g H)).
+  intros f g H x. rewrite H. reflexivity.
 Qed.
 Next Obligation.
   transitivity (coend_map (IdN (F := DayKernel T F G X))).

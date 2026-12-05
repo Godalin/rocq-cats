@@ -52,8 +52,8 @@ Context (β : DayTripleValuesF F G H ⇒ (K ∘F Tensor3LF T)).
 
 (** 固定第三个对象，而将其值保留为参数。 *)
 
-Program Definition DayTripleLeftSliceN (Z : @Ob C)
-  : DayParameterF (H Z) (DayValuesF F G) ⇒ ((K ∘F AtRF T Z) ∘F T)
+Program Definition DayTripleLeftSliceN (Z : C)
+  : DayParamF (H Z) (DayValuesF F G) ⇒ ((K ∘F AtRF T Z) ∘F T)
   :=
   {|nt q := β (q,Z)
   |}.
@@ -72,8 +72,8 @@ Qed.
 
 (** 改变第三个对象时，参数与输出相干地改变。 *)
 
-Lemma day_triple_left_slice_change {Z Z' : @Ob C} (g : Hom Z Z')
-    (q : @Ob (C ×C C)) (xy : DayValuesF F G q) (w : H Z)
+Lemma day_triple_left_slice_change {Z Z' : C} (g : Hom Z Z')
+    (q : C ×C C) (xy : DayValuesF F G q) (w : H Z)
   : DayTripleLeftSliceN Z' q (xy, fmap H g w) ≈S
       fmap K (fmap T (X := (T q,Z)) (Y := (T q,Z')) (id,g))
         (DayTripleLeftSliceN Z q (xy,w)).
@@ -94,7 +94,7 @@ Proof.
       split; [exact (fmap_id (IsFct := isFct T) (X := q)) | reflexivity].
 Defined.
 
-Context `{HFG : !HasDay C T F G}.
+Context `{HFG : !HasDay T F G}.
 
 (** Extend the first two inputs while the third remains an external value. *)
 
@@ -107,27 +107,27 @@ Program Definition DayTripleLeftOperationN
   |}.
 Next Obligation.
   destruct q as [a b].
-  exact (DayParameterExtendN T (H b) (DayTripleLeftSliceN b) a).
+  exact (DayParamExtN T (DayTripleLeftSliceN b) a).
 Defined.
 Next Obligation.
   destruct X as [a b], Y as [a' b'], f as [f g]. intros [z w].
   transitivity (fmap K (fmap T (X := (a,b')) (Y := (a',b')) (f,id))
-    (DayParameterExtendN T (H b') (DayTripleLeftSliceN b') a
+    (DayParamExtN T (DayTripleLeftSliceN b') a
       (z, fmap H g w))).
-  - exact (nat_naturality (DayParameterExtendN T (H b')
-      (DayTripleLeftSliceN b')) f (z, fmap H g w)).
+  - exact (nat_naturality (DayParamExtN T (DayTripleLeftSliceN b'))
+      f (z, fmap H g w)).
   - transitivity (fmap K (fmap T (X := (a,b')) (Y := (a',b')) (f,id))
       (fmap K (fmap T (X := (a,b)) (Y := (a,b')) (id,g))
-        (DayParameterExtendN T (H b) (DayTripleLeftSliceN b) a (z,w)))).
+        (DayParamExtN T (DayTripleLeftSliceN b) a (z,w)))).
     + apply (@func_proper _ _
         (fmap K (fmap T (X := (a,b')) (Y := (a',b')) (f,id)))).
-      exact (day_parameter_extend_change T (DayTripleLeftSliceN b)
+      exact (day_param_ext_change T (DayTripleLeftSliceN b)
         (DayTripleLeftSliceN b') (fmap H g) (K ∘Nl ProductAtN T g)
         (day_triple_left_slice_change g) a z w).
     + transitivity (fmap K
         (fmap T (X := (a,b')) (Y := (a',b')) (f,id) ∘
           fmap T (X := (a,b)) (Y := (a,b')) (id,g))
-          (DayParameterExtendN T (H b) (DayTripleLeftSliceN b) a (z,w))).
+          (DayParamExtN T (DayTripleLeftSliceN b) a (z,w))).
       * symmetry. apply (@fmap_comp _ _ _ _ (@isFct C SetCat K)).
       * apply (@fmap_proper _ _ _ _ (@isFct C SetCat K)).
         symmetry. exact (product_at_map T f g).
@@ -144,24 +144,24 @@ Qed.
     只另提供第一层卷积与第三个输入的外层卷积。通常二元 Day 延拓完成三元
     操作，并在双重加权生成元上给出显式计算。 *)
 
-Context `{HL : !HasDay C T (DayF T F G) H}.
+Context `{HL : !HasDay T (DayF T F G) H}.
 
 (** Extend a natural ternary operation through both selected coends. *)
 
 (** 将自然三元操作延拓过两个选定 coend。 *)
 
-Definition DayTripleLeftExtendN
+Definition DayTripleLeftExtN
   : DayF T (DayF T F G) H ⇒ K
-  := DayExtendN T DayTripleLeftOperationN.
+  := DayExtN T DayTripleLeftOperationN.
 
 (** The nested extension composes the two tensor weights in their order. *)
 
 (** 嵌套延拓按原次序复合两个张量权重。 *)
 
-Lemma day_triple_left_extend_β {A B D U Z : @Ob C}
+Lemma day_triple_left_ext_β {A B D U Z : C}
     (h : Hom (T (U,D)) Z) (k : Hom (T (A,B)) U)
     (x : F A) (y : G B) (z : H D)
-  : DayTripleLeftExtendN Z
+  : DayTripleLeftExtN Z
       (day_inject T (DayF T F G) H (U,D) h
         (day_inject T F G (A,B) k (x,y),z)) ≈S
       fmap K (h ∘ fmap T (X := (T (A,B),D)) (Y := (U,D)) (k,id))
@@ -169,13 +169,13 @@ Lemma day_triple_left_extend_β {A B D U Z : @Ob C}
 Proof.
   transitivity (fmap K h (DayTripleLeftOperationN (U,D)
     (day_inject T F G (A,B) k (x,y),z))).
-  - exact (day_extend_β T DayTripleLeftOperationN (U,D) h
+  - exact (day_ext_β T DayTripleLeftOperationN (U,D) h
       (day_inject T F G (A,B) k (x,y),z)).
   - transitivity (fmap K h
       (fmap K (fmap T (X := (T (A,B),D)) (Y := (U,D)) (k,id))
         (β ((A,B),D) ((x,y),z)))).
     + apply (@func_proper _ _ (fmap K h)).
-      exact (day_parameter_extend_β T (H D) (DayTripleLeftSliceN D)
+      exact (day_param_ext_β T (DayTripleLeftSliceN D)
         (A,B) k (x,y) z).
     + symmetry. apply (@fmap_comp _ _ _ _ (@isFct C SetCat K)).
 Defined.
@@ -203,8 +203,8 @@ Context (β : DayTripleValuesF F G H ⇒ (K ∘F Tensor3RF T)).
 
 (** 将第一个值保留为其余值对的外部参数。 *)
 
-Program Definition DayTripleRightSliceN (X : @Ob C)
-  : DayParameterF (F X) (DayValuesF G H) ⇒ ((K ∘F AtLF T X) ∘F T)
+Program Definition DayTripleRightSliceN (X : C)
+  : DayParamF (F X) (DayValuesF G H) ⇒ ((K ∘F AtLF T X) ∘F T)
   :=
   {|nt q := _
   |}.
@@ -233,8 +233,8 @@ Qed.
 
 (** 三元操作的自然性运输其第一个参数。 *)
 
-Lemma day_triple_right_slice_change {X X' : @Ob C} (f : Hom X X')
-    (q : @Ob (C ×C C)) (yz : DayValuesF G H q) (x : F X)
+Lemma day_triple_right_slice_change {X X' : C} (f : Hom X X')
+    (q : C ×C C) (yz : DayValuesF G H q) (x : F X)
   : DayTripleRightSliceN X' q (yz,fmap F f x) ≈S
       fmap K (fmap T (X := (X,T q)) (Y := (X',T q)) (f,id))
         (DayTripleRightSliceN X q (yz,x)).
@@ -257,7 +257,7 @@ Proof.
       split; [reflexivity | exact (fmap_id (IsFct := isFct T) (X := (Y, Z)))].
 Defined.
 
-Context `{HGH : !HasDay C T G H}.
+Context `{HGH : !HasDay T G H}.
 
 (** The same inner descent extends the last pair, retaining the first value. *)
 
@@ -271,57 +271,56 @@ Program Definition DayTripleRightOperationN
 Next Obligation.
   destruct q as [a b].
   unshelve notypeclasses refine
-    {|func xz := DayParameterExtendN T (F a)
-        (DayTripleRightSliceN a) b (snd xz,fst xz)
+    {|func xz := DayParamExtN T (DayTripleRightSliceN a) b (snd xz,fst xz)
     |}.
   intros [x z] [x' z'] [Hx Hz].
   exact (@func_proper _ _
-    (DayParameterExtendN T (F a) (DayTripleRightSliceN a) b)
+    (DayParamExtN T (DayTripleRightSliceN a) b)
     (z,x) (z',x') (Hz,Hx)).
 Defined.
 Next Obligation.
   destruct X as [a b], Y as [a' b'], f as [f g]. intros [x z].
   transitivity (fmap K (fmap T (X := (a',b)) (Y := (a',b')) (id,g))
-    (DayParameterExtendN T (F a') (DayTripleRightSliceN a') b
+    (DayParamExtN T (DayTripleRightSliceN a') b
       (z,fmap F f x))).
-  - exact (nat_naturality (DayParameterExtendN T (F a')
-      (DayTripleRightSliceN a')) g (z,fmap F f x)).
+  - exact (nat_naturality (DayParamExtN T (DayTripleRightSliceN a'))
+      g (z,fmap F f x)).
   - transitivity (fmap K (fmap T (X := (a',b)) (Y := (a',b')) (id,g))
       (fmap K (fmap T (X := (a,b)) (Y := (a',b)) (f,id))
-        (DayParameterExtendN T (F a) (DayTripleRightSliceN a) b (z,x)))).
+        (DayParamExtN T (DayTripleRightSliceN a) b (z,x)))).
     + apply (@func_proper _ _
         (fmap K (fmap T (X := (a',b)) (Y := (a',b')) (id,g)))).
-      exact (day_parameter_extend_change T (DayTripleRightSliceN a)
+      exact (day_param_ext_change T (DayTripleRightSliceN a)
         (DayTripleRightSliceN a') (fmap F f) (K ∘Nl ProductFirstAtN T f)
         (day_triple_right_slice_change f) b z x).
     + transitivity (fmap K
         (fmap T (X := (a',b)) (Y := (a',b')) (id,g) ∘
           fmap T (X := (a,b)) (Y := (a',b)) (f,id))
-          (DayParameterExtendN T (F a) (DayTripleRightSliceN a) b (z,x))).
+          (DayParamExtN T (DayTripleRightSliceN a) b (z,x))).
       * symmetry. apply (@fmap_comp _ _ _ _ (@isFct C SetCat K)).
       * apply (@fmap_proper _ _ _ _ (@isFct C SetCat K)).
         rewrite <- fmap_comp. apply fmap_proper.
         split; cbn; carw.
 Qed.
 
-Context `{HR : !HasDay C T F (DayF T G H)}.
+Context `{HR : !HasDay T F (DayF T G H)}.
 
 (** Extend through the right inner coend and then the outer coend. *)
 
 (** 先延拓过右内层 coend，再延拓过外层 coend。 *)
 
-Definition DayTripleRightExtendN
+Definition DayTripleRightExtN
   : DayF T F (DayF T G H) ⇒ K
-  := DayExtendN T DayTripleRightOperationN.
+  := DayExtN T DayTripleRightOperationN.
 
 (** The right extension has the corresponding ordered weight computation. *)
 
 (** 右侧延拓具有相应的有序权重计算。 *)
 
-Lemma day_triple_right_extend_β {A B D U Z : @Ob C}
+Lemma day_triple_right_ext_β {A B D U Z : C}
     (h : Hom (T (A,U)) Z) (k : Hom (T (B,D)) U)
     (x : F A) (y : G B) (z : H D)
-  : DayTripleRightExtendN Z
+  : DayTripleRightExtN Z
       (day_inject T F (DayF T G H) (A,U) h
         (x,day_inject T G H (B,D) k (y,z))) ≈S
       fmap K (h ∘ fmap T (X := (A,T (B,D))) (Y := (A,U)) (id,k))
@@ -329,13 +328,13 @@ Lemma day_triple_right_extend_β {A B D U Z : @Ob C}
 Proof.
   transitivity (fmap K h (DayTripleRightOperationN (A,U)
     (x,day_inject T G H (B,D) k (y,z)))).
-  - exact (day_extend_β T DayTripleRightOperationN (A,U) h
+  - exact (day_ext_β T DayTripleRightOperationN (A,U) h
       (x,day_inject T G H (B,D) k (y,z))).
   - transitivity (fmap K h
       (fmap K (fmap T (X := (A,T (B,D))) (Y := (A,U)) (id,k))
         (β ((A,B),D) ((x,y),z)))).
     + apply (@func_proper _ _ (fmap K h)).
-      exact (day_parameter_extend_β T (F A) (DayTripleRightSliceN A)
+      exact (day_param_ext_β T (DayTripleRightSliceN A)
         (B,D) k (y,z) x).
     + symmetry. apply (@fmap_comp _ _ _ _ (@isFct C SetCat K)).
 Defined.
@@ -357,7 +356,7 @@ Section LeftGenerators.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
 Context (F G H : Fct C (SetCat@{u p _ _}))
-    `{HFG : !HasDay C T F G} `{HL : !HasDay C T (DayF T F G) H}.
+    `{HFG : !HasDay T F G} `{HL : !HasDay T (DayF T F G) H}.
 
 (** Insert both pairs with identity weights. *)
 
@@ -401,7 +400,7 @@ Qed.
 
 (** 由后合成和粘合，将两个权重移入输出作用。 *)
 
-Lemma day_triple_left_inject {A B D U Z : @Ob C}
+Lemma day_triple_left_inject {A B D U Z : C}
     (h : Hom (T (U,D)) Z) (k : Hom (T (A,B)) U)
     (x : F A) (y : G B) (z : H D)
   : fmap (DayF T (DayF T F G) H)
@@ -438,7 +437,7 @@ Defined.
 
 (** 双重加权生成元区分全部出射映射。 *)
 
-Lemma day_triple_left_hom_ext {Z : @Ob C} {E : SetC@{u p}}
+Lemma day_triple_left_hom_ext {Z : C} {E : SetC@{u p}}
     (f g : DayF T (DayF T F G) H Z →r E)
     (P : ∀ A B D U (h : Hom (T (U,D)) Z) (k : Hom (T (A,B)) U)
       (x : F A) (y : G B) (z : H D),
@@ -449,7 +448,7 @@ Lemma day_triple_left_hom_ext {Z : @Ob C} {E : SetC@{u p}}
   : f ≈f g.
 Proof.
   apply (day_hom_ext T (DayF T F G) H). intros [U D] h.
-  apply (@day_parameter_hom_ext C T F G HFG (H D) U E).
+  apply (@day_param_hom_ext C T F G HFG (H D) U E).
   intros [A B] k [x y] z. exact (P A B D U h k x y z).
 Defined.
 
@@ -502,7 +501,7 @@ Section RightGenerators.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
 Context (F G H : Fct C (SetCat@{u p _ _}))
-    `{HGH : !HasDay C T G H} `{HR : !HasDay C T F (DayF T G H)}.
+    `{HGH : !HasDay T G H} `{HR : !HasDay T F (DayF T G H)}.
 
 (** Nest the second pair inside the first, retaining the same input order. *)
 
@@ -548,7 +547,7 @@ Qed.
 
 (** 用同样的粘合定律将右嵌套权重移入输出作用。 *)
 
-Lemma day_triple_right_inject {A B D U Z : @Ob C}
+Lemma day_triple_right_inject {A B D U Z : C}
     (h : Hom (T (A,U)) Z) (k : Hom (T (B,D)) U)
     (x : F A) (y : G B) (z : H D)
   : fmap (DayF T F (DayF T G H))
@@ -585,7 +584,7 @@ Defined.
 
 (** 右侧双重加权生成元区分出射映射。 *)
 
-Lemma day_triple_right_hom_ext {Z : @Ob C} {E : SetC@{u p}}
+Lemma day_triple_right_hom_ext {Z : C} {E : SetC@{u p}}
     (f g : DayF T F (DayF T G H) Z →r E)
     (P : ∀ A B D U (h : Hom (T (A,U)) Z) (k : Hom (T (B,D)) U)
       (x : F A) (y : G B) (z : H D),
@@ -605,7 +604,7 @@ Proof.
   { intros [z x] [z' x'] [Hz Hx]. apply func_proper.
     apply func_proper. split; assumption. }
   assert (Q : f' ≈f g').
-  { apply (@day_parameter_hom_ext C T G H HGH (F A) U E).
+  { apply (@day_param_hom_ext C T G H HGH (F A) U E).
     intros [B D] k [y z] x. exact (P A B D U h k x y z). }
   intros [x z]. exact (Q (z,x)).
 Defined.
@@ -664,18 +663,18 @@ Context {F G H K : Fct C (SetCat@{u p _ _})}.
 
 (** 将左延拓限制到其三元生成元，恢复输入。 *)
 
-Lemma day_triple_left_extend_gen
-    `{HFG : !HasDay C T F G} `{HL : !HasDay C T (DayF T F G) H}
+Lemma day_triple_left_ext_gen
+    `{HFG : !HasDay T F G} `{HL : !HasDay T (DayF T F G) H}
     (β : DayTripleValuesF F G H ⇒ (K ∘F Tensor3LF T))
-    (q : @Ob ((C ×C C) ×C C)) (xyz : DayTripleValuesF F G H q)
-  : DayTripleLeftExtendN T β (Tensor3LF T q)
+    (q : (C ×C C) ×C C) (xyz : DayTripleValuesF F G H q)
+  : DayTripleLeftExtN T β (Tensor3LF T q)
       (DayTripleLeftGenN T F G H q xyz) ≈S β q xyz.
 Proof.
   destruct q as [[a b] d], xyz as [[x y] z].
   transitivity (fmap K
     (id ∘ fmap T (X := (T (a,b),d)) (Y := (T (a,b),d)) (id,id))
       (β ((a,b),d) ((x,y),z))).
-  - exact (day_triple_left_extend_β T β id id x y z).
+  - exact (day_triple_left_ext_β T β id id x y z).
   - transitivity (fmap K (id[T (T (a,b),d)])
       (β ((a,b),d) ((x,y),z))).
     + apply (@fmap_proper _ _ _ _ (@isFct C SetCat K)).
@@ -688,35 +687,35 @@ Defined.
 
 (** 左三元操作唯一决定其自然延拓。 *)
 
-Lemma day_triple_left_extend_unique
-    `{HFG : !HasDay C T F G} `{HL : !HasDay C T (DayF T F G) H}
+Lemma day_triple_left_ext_unique
+    `{HFG : !HasDay T F G} `{HL : !HasDay T (DayF T F G) H}
     (β : DayTripleValuesF F G H ⇒ (K ∘F Tensor3LF T))
     (α : DayF T (DayF T F G) H ⇒ K)
     (P : ∀ q (xyz : DayTripleValuesF F G H q),
       α (Tensor3LF T q) (DayTripleLeftGenN T F G H q xyz) ≈S β q xyz)
-  : α ≈N DayTripleLeftExtendN T β.
+  : α ≈N DayTripleLeftExtN T β.
 Proof.
   apply (day_triple_left_nat_ext T F G H). intros q xyz.
   transitivity (β q xyz); [exact (P q xyz) |].
-  symmetry. exact (day_triple_left_extend_gen β q xyz).
+  symmetry. exact (day_triple_left_ext_gen β q xyz).
 Defined.
 
 (** The right restriction uses the same ordered-weight computation. *)
 
 (** 右限制使用相同的有序权重计算。 *)
 
-Lemma day_triple_right_extend_gen
-    `{HGH : !HasDay C T G H} `{HR : !HasDay C T F (DayF T G H)}
+Lemma day_triple_right_ext_gen
+    `{HGH : !HasDay T G H} `{HR : !HasDay T F (DayF T G H)}
     (β : DayTripleValuesF F G H ⇒ (K ∘F Tensor3RF T))
-    (q : @Ob ((C ×C C) ×C C)) (xyz : DayTripleValuesF F G H q)
-  : DayTripleRightExtendN T β (Tensor3RF T q)
+    (q : (C ×C C) ×C C) (xyz : DayTripleValuesF F G H q)
+  : DayTripleRightExtN T β (Tensor3RF T q)
       (DayTripleRightGenN T F G H q xyz) ≈S β q xyz.
 Proof.
   destruct q as [[a b] d], xyz as [[x y] z].
   transitivity (fmap K
     (id ∘ fmap T (X := (a,T (b,d))) (Y := (a,T (b,d))) (id,id))
       (β ((a,b),d) ((x,y),z))).
-  - exact (day_triple_right_extend_β T β id id x y z).
+  - exact (day_triple_right_ext_β T β id id x y z).
   - transitivity (fmap K (id[T (a,T (b,d))])
       (β ((a,b),d) ((x,y),z))).
     + apply (@fmap_proper _ _ _ _ (@isFct C SetCat K)).
@@ -729,17 +728,17 @@ Defined.
 
 (** 右三元操作也唯一决定其自然延拓。 *)
 
-Lemma day_triple_right_extend_unique
-    `{HGH : !HasDay C T G H} `{HR : !HasDay C T F (DayF T G H)}
+Lemma day_triple_right_ext_unique
+    `{HGH : !HasDay T G H} `{HR : !HasDay T F (DayF T G H)}
     (β : DayTripleValuesF F G H ⇒ (K ∘F Tensor3RF T))
     (α : DayF T F (DayF T G H) ⇒ K)
     (P : ∀ q (xyz : DayTripleValuesF F G H q),
       α (Tensor3RF T q) (DayTripleRightGenN T F G H q xyz) ≈S β q xyz)
-  : α ≈N DayTripleRightExtendN T β.
+  : α ≈N DayTripleRightExtN T β.
 Proof.
   apply (day_triple_right_nat_ext T F G H). intros q xyz.
   transitivity (β q xyz); [exact (P q xyz) |].
-  symmetry. exact (day_triple_right_extend_gen β q xyz).
+  symmetry. exact (day_triple_right_ext_gen β q xyz).
 Defined.
 
 End TernaryUniversal.
@@ -766,9 +765,9 @@ Context (α : F ⇒ F') (β : G ⇒ G') (γ : H ⇒ H').
 (** 左映射先改变内层值对，再改变外层值对。 *)
 
 Definition DayTripleLeftMapN
-    `{HFG : !HasDay C T F G} `{HFG' : !HasDay C T F' G'}
-    `{HL : !HasDay C T (DayF T F G) H}
-    `{HL' : !HasDay C T (DayF T F' G') H'}
+    `{HFG : !HasDay T F G} `{HFG' : !HasDay T F' G'}
+    `{HL : !HasDay T (DayF T F G) H}
+    `{HL' : !HasDay T (DayF T F' G') H'}
   : DayF T (DayF T F G) H ⇒ DayF T (DayF T F' G') H'
   := DayMapN T (DayMapN T α β) γ.
 
@@ -777,9 +776,9 @@ Definition DayTripleLeftMapN
 (** 右映射按另一嵌套次序作用于相同输入。 *)
 
 Definition DayTripleRightMapN
-    `{HGH : !HasDay C T G H} `{HGH' : !HasDay C T G' H'}
-    `{HR : !HasDay C T F (DayF T G H)}
-    `{HR' : !HasDay C T F' (DayF T G' H')}
+    `{HGH : !HasDay T G H} `{HGH' : !HasDay T G' H'}
+    `{HR : !HasDay T F (DayF T G H)}
+    `{HR' : !HasDay T F' (DayF T G' H')}
   : DayF T F (DayF T G H) ⇒ DayF T F' (DayF T G' H')
   := DayMapN T α (DayMapN T β γ).
 
@@ -788,10 +787,10 @@ Definition DayTripleRightMapN
 (** 左映射逐分量作用于恒等三重值。 *)
 
 Lemma day_triple_left_map_gen
-    `{HFG : !HasDay C T F G} `{HFG' : !HasDay C T F' G'}
-    `{HL : !HasDay C T (DayF T F G) H}
-    `{HL' : !HasDay C T (DayF T F' G') H'}
-    (A B D : @Ob C) (x : F A) (y : G B) (z : H D)
+    `{HFG : !HasDay T F G} `{HFG' : !HasDay T F' G'}
+    `{HL : !HasDay T (DayF T F G) H}
+    `{HL' : !HasDay T (DayF T F' G') H'}
+    (A B D : C) (x : F A) (y : G B) (z : H D)
   : DayTripleLeftMapN (T (T (A,B),D))
       (DayTripleLeftGenN T F G H ((A,B),D) ((x,y),z)) ≈S
       DayTripleLeftGenN T F' G' H' ((A,B),D)
@@ -813,10 +812,10 @@ Defined.
 (** 右映射具有同样的逐分量生成元计算。 *)
 
 Lemma day_triple_right_map_gen
-    `{HGH : !HasDay C T G H} `{HGH' : !HasDay C T G' H'}
-    `{HR : !HasDay C T F (DayF T G H)}
-    `{HR' : !HasDay C T F' (DayF T G' H')}
-    (A B D : @Ob C) (x : F A) (y : G B) (z : H D)
+    `{HGH : !HasDay T G H} `{HGH' : !HasDay T G' H'}
+    `{HR : !HasDay T F (DayF T G H)}
+    `{HR' : !HasDay T F' (DayF T G' H')}
+    (A B D : C) (x : F A) (y : G B) (z : H D)
   : DayTripleRightMapN (T (A,T (B,D)))
       (DayTripleRightGenN T F G H ((A,B),D) ((x,y),z)) ≈S
       DayTripleRightGenN T F' G' H' ((A,B),D)

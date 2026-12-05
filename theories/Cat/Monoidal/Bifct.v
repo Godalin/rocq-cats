@@ -195,15 +195,15 @@ Program Definition BifctHasAssoc
   : HasTensorAssoc C
   :=
   {|TensorAssocRIso X Y :=
-      ({|nt Z := A.1 ((X, Y), Z)|}; λ Z, A.2 ((X, Y), Z))
+    ({|nt Z := A.1 ((X, Y), Z)|}; λ Z, A.2 ((X, Y), Z))
   ; isTensorAssoc :=
-      {|assoc_natural_l Y Z :=
-        {|nat_iso_naturality X X' f := _|}
-      ; assoc_natural_m X Z :=
-        {|nat_iso_naturality Y Y' g := _|}
-      ; assoc_central X Y Z := bifct_arrow_central _
-      ; assoc_pentagon := Hp
-      |}
+    {|assoc_natural_l Y Z :=
+      {|nat_iso_naturality X X' f := _|}
+    ; assoc_natural_m X Z :=
+      {|nat_iso_naturality Y Y' g := _|}
+    ; assoc_central X Y Z := bifct_arrow_central _
+    ; assoc_pentagon := Hp
+    |}
   |}.
 Next Obligation.
   pose proof (nat_naturality A.1 (@id (C ×C C) (X, Y), f)) as H.

@@ -21,7 +21,7 @@ From Cats Require Export
 
 Local Lemma day_nat_comp_at@{u p +} {C : Cat}
     {F G H : Fct C (SetCat@{u p _ _})}
-    (α : G ⇒ H) (β : F ⇒ G) (Z : @Ob C) (v : F Z)
+    (α : G ⇒ H) (β : F ⇒ G) (Z : C) (v : F Z)
   : (α ∘Nv β) Z v ≈S α Z (β Z v).
 Proof. reflexivity. Defined.
 
@@ -37,10 +37,10 @@ Proof. reflexivity. Defined.
     这一方程不需要五边形律或 coend 选择。 *)
 
 Section UnitInsertion.
-Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}
+Context {C : Cat} (T : Fct (C ×C C) C) {I : C}
     (A : Tensor3LF T ≅N Tensor3RF T)
     (L : AtLF T I ≅N IdF) (R : AtRF T I ≅N IdF).
-Context (Ht : ∀ X Y : @Ob C,
+Context (Ht : ∀ X Y : C,
     fmap T (X := (X,T (I,Y))) (Y := (X,Y)) (id,L.1 Y) ∘
       A.1 ((X,I),Y) ≈
     fmap T (X := (T (X,I),Y)) (Y := (X,Y)) (R.1 X,id)).
@@ -49,7 +49,7 @@ Context (Ht : ∀ X Y : @Ob C,
 
 (** 在单位本身处，三角形律识别两个逆插入。 *)
 
-Lemma day_triangle_unit_insertion (X Z : @Ob C)
+Lemma day_triangle_unit_insertion (X Z : C)
   : (A.2 ((X,I),Z)).1 ∘
       fmap T (X := (X,Z)) (Y := (X,T (I,Z)))
         (id,(L.2 Z).1) ≈
@@ -87,7 +87,7 @@ Defined.
 
 (** 用逆结合子运输左插入，得到另一个张量坐标中的右插入。 *)
 
-Lemma day_triangle_insertion (X Y Z : @Ob C) (j : Hom I Y)
+Lemma day_triangle_insertion (X Y Z : C) (j : Hom I Y)
   : (A.2 ((X,Y),Z)).1 ∘
       fmap T (X := (X,Z)) (Y := (X,T (Y,Z)))
         (id,day_left_arrow T L Z j) ≈
@@ -137,13 +137,13 @@ Section InputWeights.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C)
     (F G : Fct C (SetCat@{u p _ _}))
-    `{HD : !HasDay C T F G}.
+    `{HD : !HasDay T F G}.
 
 (** Move the first input action into its tensor coordinate. *)
 
 (** 将第一个输入的作用移入其张量坐标。 *)
 
-Lemma day_inject_first {X X' Y Z : @Ob C} (f : Hom X X')
+Lemma day_inject_first {X X' Y Z : C} (f : Hom X X')
     (h : Hom (T (X',Y)) Z) (x : F X) (y : G Y)
   : day_inject T F G (X',Y) h (fmap F f x,y) ≈S
       day_inject T F G (X,Y)
@@ -162,7 +162,7 @@ Defined.
 
 (** 不假定对称性，移动第二个输入的作用。 *)
 
-Lemma day_inject_second {X Y Y' Z : @Ob C} (g : Hom Y Y')
+Lemma day_inject_second {X Y Y' Z : C} (g : Hom Y Y')
     (h : Hom (T (X,Y')) Z) (x : F X) (y : G Y)
   : day_inject T F G (X,Y') h (x,fmap G g y) ≈S
       day_inject T F G (X,Y)
@@ -192,41 +192,41 @@ End InputWeights.
 
 Section Triangle.
 Universes u p.
-Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}
+Context {C : Cat} (T : Fct (C ×C C) C) {I : C}
     (A : Tensor3LF T ≅N Tensor3RF T)
     (L : AtLF T I ≅N IdF) (R : AtRF T I ≅N IdF).
-Context (Ht : ∀ X Y : @Ob C,
+Context (Ht : ∀ X Y : C,
     fmap T (X := (X,T (I,Y))) (Y := (X,Y)) (id,L.1 Y) ∘
       A.1 ((X,I),Y) ≈
     fmap T (X := (T (X,I),Y)) (Y := (X,Y)) (R.1 X,id)).
 Context (F G : Fct C (SetCat@{u p _ _}))
-    `{HFU : !HasDay C T F (DayUnitF I)}
-    `{HUG : !HasDay C T (DayUnitF I) G}
-    `{HL : !HasDay C T (DayF T F (DayUnitF I)) G}
-    `{HR : !HasDay C T F (DayF T (DayUnitF I) G)}
-    `{HFG : !HasDay C T F G}.
+    `{HFU : !HasDay T F (DayUnitF I)}
+    `{HUG : !HasDay T (DayUnitF I) G}
+    `{HL : !HasDay T (DayF T F (DayUnitF I)) G}
+    `{HR : !HasDay T F (DayF T (DayUnitF I) G)}
+    `{HFG : !HasDay T F G}.
 
 (** The two routes around the triangle agree in designated natural equality. *)
 
 (** 三角形两路在指定的自然相等下相同。 *)
 
 Lemma day_triangle
-  : (DayMapN T (IdN (F := F)) (DayLeftUnitorN T L G) ∘Nv
+  : (DayMapN T (IdN (F := F)) (DayUnitorLN T L G) ∘Nv
       DayAssociatorN T A F (DayUnitF I) G) ≈N
-    DayMapN T (DayRightUnitorN T R F) (IdN (F := G)).
+    DayMapN T (DayUnitorRN T R F) (IdN (F := G)).
 Proof.
   apply (day_triple_left_nat_ext T F (DayUnitF I) G).
   intros [[X Y] Z] [[x [j]] y].
   rewrite !day_nat_comp_at.
   pose (l := day_left_arrow T L Z j).
   pose (r := day_right_arrow T R X j).
-  assert (Hleft : DayLeftUnitorN T L G (T (Y,Z))
+  assert (Hleft : DayUnitorLN T L G (T (Y,Z))
     (day_inject T (DayUnitF I) G (Y,Z) id ({|lower := j|},y)) ≈S
     fmap G l y).
   { transitivity (fmap G (id ∘ l) y).
     - exact (day_left_unitor_β T L G id j y).
     - exact (@fmap_proper _ _ _ _ (@isFct C SetCat G) _ _ _ _ (comp_id_l l) y). }
-  assert (Hright : DayRightUnitorN T R F (T (X,Y))
+  assert (Hright : DayUnitorRN T R F (T (X,Y))
     (day_inject T F (DayUnitF I) (X,Y) id (x,{|lower := j|})) ≈S
     fmap F r x).
   { transitivity (fmap F (id ∘ r) x).
@@ -234,12 +234,12 @@ Proof.
     - exact (@fmap_proper _ _ _ _ (@isFct C SetCat F) _ _ _ _ (comp_id_l r) x). }
   transitivity (day_inject T F G (X,Z)
     (fmap T (X := (X,Z)) (Y := (T (X,Y),Z)) (r,id)) (x,y)).
-  - transitivity (DayMapN T (IdN (F := F)) (DayLeftUnitorN T L G) (T (T (X,Y),Z))
+  - transitivity (DayMapN T (IdN (F := F)) (DayUnitorLN T L G) (T (T (X,Y),Z))
       (fmap (DayF T F (DayF T (DayUnitF I) G)) ((A.2 ((X,Y),Z)).1)
         (DayTripleRightGenN T F (DayUnitF I) G ((X,Y),Z)
           ((x,{|lower := j|}),y)))).
     + exact (@func_proper _ _
-        (DayMapN T (IdN (F := F)) (DayLeftUnitorN T L G) (T (T (X,Y),Z)))
+        (DayMapN T (IdN (F := F)) (DayUnitorLN T L G) (T (T (X,Y),Z)))
         (DayAssociatorN T A F (DayUnitF I) G (T (T (X,Y),Z))
           (DayTripleLeftGenN T F (DayUnitF I) G ((X,Y),Z)
             ((x,{|lower := j|}),y)))
@@ -249,10 +249,10 @@ Proof.
         (day_associator_gen T A F (DayUnitF I) G ((X,Y),Z)
           ((x,{|lower := j|}),y))).
     + transitivity (fmap (DayF T F G) ((A.2 ((X,Y),Z)).1)
-        (DayMapN T (IdN (F := F)) (DayLeftUnitorN T L G) (T (X,T (Y,Z)))
+        (DayMapN T (IdN (F := F)) (DayUnitorLN T L G) (T (X,T (Y,Z)))
           (DayTripleRightGenN T F (DayUnitF I) G ((X,Y),Z)
             ((x,{|lower := j|}),y)))).
-      * exact (nat_naturality (DayMapN T (IdN (F := F)) (DayLeftUnitorN T L G))
+      * exact (nat_naturality (DayMapN T (IdN (F := F)) (DayUnitorLN T L G))
           ((A.2 ((X,Y),Z)).1)
           (DayTripleRightGenN T F (DayUnitF I) G ((X,Y),Z)
             ((x,{|lower := j|}),y))).
@@ -261,10 +261,10 @@ Proof.
         -- apply (@func_proper _ _
              (fmap (DayF T F G) ((A.2 ((X,Y),Z)).1))).
            transitivity (day_inject T F G (X,T (Y,Z)) id
-             (x,DayLeftUnitorN T L G (T (Y,Z))
+             (x,DayUnitorLN T L G (T (Y,Z))
                (day_inject T (DayUnitF I) G (Y,Z) id
                  ({|lower := j|},y)))).
-           ++ exact (day_map_inject T (IdN (F := F)) (DayLeftUnitorN T L G)
+           ++ exact (day_map_inject T (IdN (F := F)) (DayUnitorLN T L G)
                 (X,T (Y,Z)) id x
                 (day_inject T (DayUnitF I) G (Y,Z) id ({|lower := j|},y))).
            ++ exact (@func_proper _ _ (day_inject T F G (X,T (Y,Z)) id)
@@ -286,9 +286,9 @@ Proof.
               ** apply (@day_inject_proper C T F G HFG (X,Z)).
                  rewrite comp_id_l. exact (day_triangle_insertion T A L R Ht X Y Z j).
   - symmetry. transitivity (day_inject T F G (T (X,Y),Z) id
-      (DayRightUnitorN T R F (T (X,Y))
+      (DayUnitorRN T R F (T (X,Y))
         (day_inject T F (DayUnitF I) (X,Y) id (x,{|lower := j|})),y)).
-    + exact (day_map_inject T (DayRightUnitorN T R F) (IdN (F := G))
+    + exact (day_map_inject T (DayUnitorRN T R F) (IdN (F := G))
         (T (X,Y),Z) id
         (day_inject T F (DayUnitF I) (X,Y) id (x,{|lower := j|})) y).
     + transitivity (day_inject T F G (T (X,Y),Z) id (fmap F r x,y)).
@@ -306,11 +306,11 @@ Qed.
 
 (** 逐点边界先保持代表抽象，再由具体客户端代入计算。 *)
 
-Lemma day_triangle_at (Z : @Ob C)
+Lemma day_triangle_at (Z : C)
     (v : DayF T (DayF T F (DayUnitF I)) G Z)
-  : DayMapN T (IdN (F := F)) (DayLeftUnitorN T L G) Z
+  : DayMapN T (IdN (F := F)) (DayUnitorLN T L G) Z
       (DayAssociatorN T A F (DayUnitF I) G Z v) ≈S
-    DayMapN T (DayRightUnitorN T R F) (IdN (F := G)) Z v.
+    DayMapN T (DayUnitorRN T R F) (IdN (F := G)) Z v.
 Proof.
   pose proof (day_triangle Z v) as H.
   rewrite day_nat_comp_at in H. exact H.
@@ -332,13 +332,13 @@ Section WeightedGenerators.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C)
     (F G : Fct C (SetCat@{u p _ _}))
-    `{HD : !HasDay C T F G}.
+    `{HD : !HasDay T F G}.
 
 (** An output action turns the identity generator into its weighted version. *)
 
 (** 输出作用将恒等生成元转为其加权版本。 *)
 
-Lemma day_gen_post (q : @Ob (C ×C C)) {Z : @Ob C}
+Lemma day_gen_post (q : C ×C C) {Z : C}
     (h : Hom (T q) Z) (xy : DayValuesF F G q)
   : fmap (DayF T F G) h (DayGenN T F G q xy) ≈S
       day_inject T F G q h xy.
@@ -365,9 +365,9 @@ Section FourInputs.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C)
     (F G H K : Fct C (SetCat@{u p _ _}))
-    `{HFG : !HasDay C T F G}
-    `{HFGH : !HasDay C T (DayF T F G) H}
-    `{HFGHK : !HasDay C T (DayF T (DayF T F G) H) K}.
+    `{HFG : !HasDay T F G}
+    `{HFGH : !HasDay T (DayF T F G) H}
+    `{HFGHK : !HasDay T (DayF T (DayF T F G) H) K}.
 Context {E : Fct C (SetCat@{u p _ _})}.
 
 (** Testing identity quadruples suffices for natural equality. *)
@@ -402,7 +402,7 @@ Proof.
   { intros [v0 [z0 w0]] [v1 [z1 w1]] [Hv [Hz Hw]].
     apply func_proper. apply func_proper. exact ((Hv,Hz),Hw). }
   assert (Q : f ≈f g).
-  { apply (@day_parameter_hom_ext C T F G HFG (H c ×S K d)
+  { apply (@day_param_hom_ext C T F G HFG (H c ×S K d)
       U (E (T (T (U,c),d)))).
     intros [a b] h [x y] [z0 w0].
     pose (v0 := DayGenN T F G (a,b) (x,y)).
@@ -461,7 +461,7 @@ End FourInputs.
 Section BasePentagon.
 Context {C : Cat} (T : Fct (C ×C C) C)
     (A : Tensor3LF T ≅N Tensor3RF T).
-Context (Hp : ∀ a b c d : @Ob C,
+Context (Hp : ∀ a b c d : C,
     A.1 ((a,b),T (c,d)) ∘ A.1 ((T (a,b),c),d) ≈
       fmap T (X := (a,T (T (b,c),d))) (Y := (a,T (b,T (c,d))))
         (id,A.1 ((b,c),d)) ∘
@@ -473,7 +473,7 @@ Context (Hp : ∀ a b c d : @Ob C,
 
 (** 两条反向路径具有相等权重。 *)
 
-Lemma day_pentagon_weight (a b c d : @Ob C)
+Lemma day_pentagon_weight (a b c d : C)
   : (A.2 ((T (a,b),c),d)).1 ∘ (A.2 ((a,b),T (c,d))).1 ≈
       fmap T (X := (T (a,T (b,c)),d)) (Y := (T (T (a,b),c),d))
         ((A.2 ((a,b),c)).1,id) ∘
@@ -512,15 +512,15 @@ Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C)
     (A : Tensor3LF T ≅N Tensor3RF T)
     (F G H : Fct C (SetCat@{u p _ _}))
-    `{HFG : !HasDay C T F G} `{HGH : !HasDay C T G H}
-    `{HL : !HasDay C T (DayF T F G) H}
-    `{HR : !HasDay C T F (DayF T G H)}.
+    `{HFG : !HasDay T F G} `{HGH : !HasDay T G H}
+    `{HL : !HasDay T (DayF T F G) H}
+    `{HR : !HasDay T F (DayF T G H)}.
 
 (** The inverse base associator follows the two original result weights. *)
 
 (** 基逆结合子跟在两个原结果权重之后。 *)
 
-Lemma day_associator_inject {a b c U Z : @Ob C}
+Lemma day_associator_inject {a b c U Z : C}
     (h : Hom (T (U,c)) Z) (k : Hom (T (a,b)) U)
     (x : F a) (y : G b) (z : H c)
   : DayAssociatorN T A F G H Z
@@ -535,7 +535,7 @@ Proof.
   transitivity (fmap (DayF T F (DayF T G H)) w
     (fmap (DayF T F (DayF T G H)) ((A.2 ((a,b),c)).1)
       (DayTripleRightGenN T F G H ((a,b),c) ((x,y),z)))).
-  - exact (day_triple_left_extend_β T (DayAssociatorOperationN T A F G H)
+  - exact (day_triple_left_ext_β T (DayAssociatorOperationN T A F G H)
       h k x y z).
   - transitivity (fmap (DayF T F (DayF T G H))
       (w ∘ (A.2 ((a,b),c)).1)
@@ -564,15 +564,15 @@ Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C)
     (A : Tensor3LF T ≅N Tensor3RF T)
     (F G H : Fct C (SetCat@{u p _ _}))
-    `{HFG : !HasDay C T F G} `{HGH : !HasDay C T G H}
-    `{HL : !HasDay C T (DayF T F G) H}
-    `{HR : !HasDay C T F (DayF T G H)}.
+    `{HFG : !HasDay T F G} `{HGH : !HasDay T G H}
+    `{HL : !HasDay T (DayF T F G) H}
+    `{HR : !HasDay T F (DayF T G H)}.
 
 (** Retain the outer weight and append the inverse base associator. *)
 
 (** 保留外权重，并接上基逆结合子。 *)
 
-Lemma day_associator_outer {a b c Z : @Ob C}
+Lemma day_associator_outer {a b c Z : C}
     (h : Hom (T (T (a,b),c)) Z) (x : F a) (y : G b) (z : H c)
   : DayAssociatorN T A F G H Z
       (day_inject T (DayF T F G) H (T (a,b),c) h
@@ -606,7 +606,7 @@ Section Pentagon.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C)
     (A : Tensor3LF T ≅N Tensor3RF T).
-Context (Hp : ∀ a b c d : @Ob C,
+Context (Hp : ∀ a b c d : C,
     A.1 ((a,b),T (c,d)) ∘ A.1 ((T (a,b),c),d) ≈
       fmap T (X := (a,T (T (b,c),d))) (Y := (a,T (b,T (c,d))))
         (id,A.1 ((b,c),d)) ∘
@@ -614,17 +614,17 @@ Context (Hp : ∀ a b c d : @Ob C,
         fmap T (X := (T (T (a,b),c),d)) (Y := (T (a,T (b,c)),d))
           (A.1 ((a,b),c),id))).
 Context (F G H K : Fct C (SetCat@{u p _ _}))
-    `{HFG : !HasDay C T F G} `{HGH : !HasDay C T G H}
-    `{HHK : !HasDay C T H K}
-    `{HFGH : !HasDay C T (DayF T F G) H}
-    `{HFGH' : !HasDay C T F (DayF T G H)}
-    `{HGHK : !HasDay C T (DayF T G H) K}
-    `{HGHK' : !HasDay C T G (DayF T H K)}
-    `{H0 : !HasDay C T (DayF T (DayF T F G) H) K}
-    `{H1 : !HasDay C T (DayF T F G) (DayF T H K)}
-    `{H2 : !HasDay C T F (DayF T G (DayF T H K))}
-    `{H3 : !HasDay C T (DayF T F (DayF T G H)) K}
-    `{H4 : !HasDay C T F (DayF T (DayF T G H) K)}.
+    `{HFG : !HasDay T F G} `{HGH : !HasDay T G H}
+    `{HHK : !HasDay T H K}
+    `{HFGH : !HasDay T (DayF T F G) H}
+    `{HFGH' : !HasDay T F (DayF T G H)}
+    `{HGHK : !HasDay T (DayF T G H) K}
+    `{HGHK' : !HasDay T G (DayF T H K)}
+    `{H0 : !HasDay T (DayF T (DayF T F G) H) K}
+    `{H1 : !HasDay T (DayF T F G) (DayF T H K)}
+    `{H2 : !HasDay T F (DayF T G (DayF T H K))}
+    `{H3 : !HasDay T (DayF T F (DayF T G H)) K}
+    `{H4 : !HasDay T F (DayF T (DayF T G H) K)}.
 
 (** The short and long associativity routes agree on all convolution values. *)
 
@@ -765,7 +765,7 @@ Qed.
 
 (** 逐点五边形在客户端代入较大的 coend 代表之前暴露三个中间映射。 *)
 
-Lemma day_pentagon_at (Z : @Ob C)
+Lemma day_pentagon_at (Z : C)
     (v : DayF T (DayF T (DayF T F G) H) K Z)
   : DayAssociatorN T A F G (DayF T H K) Z
       (DayAssociatorN T A (DayF T F G) H K Z v) ≈S

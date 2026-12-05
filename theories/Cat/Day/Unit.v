@@ -23,7 +23,7 @@ From Cats Require Export
 (** 候选单位对象给出协变可表函子，提升到与输入函子相同的环境载体及相等
     层级。以下构造只需二元函子及指定的自然单位同构，不需要结合性或强度。 *)
 
-Definition DayUnitF@{u p +} {C : Cat} (I : @Ob C)
+Definition DayUnitF@{u p +} {C : Cat} (I : C)
   : Fct C (SetCat@{u p _ _})
   := LiftF ∘F Hom(I,-).
 
@@ -38,14 +38,14 @@ Definition DayUnitF@{u p +} {C : Cat} (I : @Ob C)
     第一个张量坐标。 *)
 
 Section LeftArrows.
-Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}.
+Context {C : Cat} (T : Fct (C ×C C) C) {I : C}.
 Context (L : AtLF T I ≅N IdF).
 
 (** Introduce the left unit, then apply the representable arrow. *)
 
 (** 先引入左单位，再作用可表箭头。 *)
 
-Definition day_left_arrow {X : @Ob C} (Y : @Ob C) (j : Hom I X)
+Definition day_left_arrow {X : C} (Y : C) (j : Hom I X)
   : Hom Y (T (X,Y))
   := fmap T (X := (I,Y)) (Y := (X,Y)) (j,id) ∘ (L.2 Y).1.
 
@@ -53,7 +53,7 @@ Definition day_left_arrow {X : @Ob C} (Y : @Ob C) (j : Hom I X)
 
 (** 插入保持箭头的指定相等。 *)
 
-Global Instance day_left_arrow_proper {X : @Ob C} (Y : @Ob C)
+Global Instance day_left_arrow_proper {X : C} (Y : C)
   : Proper (@HomEq C I X ==> @HomEq C Y (T (X,Y)))
       (day_left_arrow Y).
 Proof.
@@ -66,7 +66,7 @@ Defined.
 
 (** 改变任一坐标都与插入交换。 *)
 
-Lemma day_left_arrow_natural {X X' Y Y' : @Ob C}
+Lemma day_left_arrow_natural {X X' Y Y' : C}
     (f : Hom X X') (g : Hom Y Y') (j : Hom I X)
   : day_left_arrow Y' (f ∘ j) ∘ g ≈
       fmap T (X := (X,Y)) (Y := (X',Y')) (f,g) ∘ day_left_arrow Y j.
@@ -85,7 +85,7 @@ Defined.
 
 (** 可表恒等箭头只留下单位子的逆。 *)
 
-Lemma day_left_arrow_id (Y : @Ob C)
+Lemma day_left_arrow_id (Y : C)
   : day_left_arrow Y (id[I]) ≈ (L.2 Y).1.
 Proof.
   unfold day_left_arrow.
@@ -97,7 +97,7 @@ Defined.
 
 (** 消去插入的恒等单位恢复值箭头。 *)
 
-Lemma day_left_arrow_unit (Y : @Ob C)
+Lemma day_left_arrow_unit (Y : C)
   : L.1 Y ∘ day_left_arrow Y (id[I]) ≈ id.
 Proof. rewrite day_left_arrow_id. exact (snd (L.2 Y).2). Defined.
 
@@ -105,7 +105,7 @@ Proof. rewrite day_left_arrow_id. exact (snd (L.2 Y).2). Defined.
 
 (** 消去后重新插入单位恢复张量作用。 *)
 
-Lemma day_left_arrow_cancel {X : @Ob C} (Y : @Ob C) (j : Hom I X)
+Lemma day_left_arrow_cancel {X : C} (Y : C) (j : Hom I X)
   : day_left_arrow Y j ∘ L.1 Y ≈
       fmap T (X := (I,Y)) (Y := (X,Y)) (j,id).
 Proof.
@@ -125,14 +125,14 @@ End LeftArrows.
     右侧构造使用同一二元函子的指定自然右单位同构，不假定对称性。 *)
 
 Section RightArrows.
-Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}.
+Context {C : Cat} (T : Fct (C ×C C) C) {I : C}.
 Context (R : AtRF T I ≅N IdF).
 
 (** Introduce the right unit before applying its representable arrow. *)
 
 (** 先引入右单位，再作用其可表箭头。 *)
 
-Definition day_right_arrow (X : @Ob C) {Y : @Ob C} (j : Hom I Y)
+Definition day_right_arrow (X : C) {Y : C} (j : Hom I Y)
   : Hom X (T (X,Y))
   := fmap T (X := (X,I)) (Y := (X,Y)) (id,j) ∘ (R.2 X).1.
 
@@ -140,7 +140,7 @@ Definition day_right_arrow (X : @Ob C) {Y : @Ob C} (j : Hom I Y)
 
 (** 右侧插入也保持箭头相等。 *)
 
-Global Instance day_right_arrow_proper (X : @Ob C) {Y : @Ob C}
+Global Instance day_right_arrow_proper (X : C) {Y : C}
   : Proper (@HomEq C I Y ==> @HomEq C X (T (X,Y)))
       (day_right_arrow X).
 Proof.
@@ -153,7 +153,7 @@ Defined.
 
 (** 自然性使用右单位子的逆及双函子定律。 *)
 
-Lemma day_right_arrow_natural {X X' Y Y' : @Ob C}
+Lemma day_right_arrow_natural {X X' Y Y' : C}
     (f : Hom X X') (g : Hom Y Y') (j : Hom I Y)
   : day_right_arrow X' (g ∘ j) ∘ f ≈
       fmap T (X := (X,Y)) (Y := (X',Y')) (f,g) ∘ day_right_arrow X j.
@@ -172,7 +172,7 @@ Defined.
 
 (** 右侧恒等插入就是单位子的逆。 *)
 
-Lemma day_right_arrow_id (X : @Ob C)
+Lemma day_right_arrow_id (X : C)
   : day_right_arrow X (id[I]) ≈ (R.2 X).1.
 Proof.
   unfold day_right_arrow.
@@ -184,7 +184,7 @@ Defined.
 
 (** 消去右侧恒等单位得到恒等映射。 *)
 
-Lemma day_right_arrow_unit (X : @Ob C)
+Lemma day_right_arrow_unit (X : C)
   : R.1 X ∘ day_right_arrow X (id[I]) ≈ id.
 Proof. rewrite day_right_arrow_id. exact (snd (R.2 X).2). Defined.
 
@@ -192,7 +192,7 @@ Proof. rewrite day_right_arrow_id. exact (snd (R.2 X).2). Defined.
 
 (** 右侧插入消去其起始单位子。 *)
 
-Lemma day_right_arrow_cancel (X : @Ob C) {Y : @Ob C} (j : Hom I Y)
+Lemma day_right_arrow_cancel (X : C) {Y : C} (j : Hom I Y)
   : day_right_arrow X j ∘ R.1 X ≈
       fmap T (X := (X,I)) (Y := (X,Y)) (id,j).
 Proof.
@@ -213,7 +213,7 @@ End RightArrows.
 
 Section LeftOperation.
 Universes u p.
-Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}.
+Context {C : Cat} (T : Fct (C ×C C) C) {I : C}.
 Context (L : AtLF T I ≅N IdF).
 Context (F : Fct C (SetCat@{u p _ _})).
 
@@ -269,7 +269,7 @@ End LeftOperation.
 
 Section RightOperation.
 Universes u p.
-Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}.
+Context {C : Cat} (T : Fct (C ×C C) C) {I : C}.
 Context (R : AtRF T I ≅N IdF).
 Context (F : Fct C (SetCat@{u p _ _})).
 
@@ -327,24 +327,24 @@ End RightOperation.
 
 Section LeftUnitor.
 Universes u p.
-Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}.
+Context {C : Cat} (T : Fct (C ×C C) C) {I : C}.
 Context (L : AtLF T I ≅N IdF).
 Context (F : Fct C (SetCat@{u p _ _})).
-Context `{HD : !HasDay C T (DayUnitF I) F}.
+Context `{HD : !HasDay T (DayUnitF I) F}.
 
 (** Evaluate a left-unit convolution by the natural Day extension. *)
 
 (** 通过自然 Day 延拓求值左单位卷积。 *)
 
-Definition DayLeftUnitorN
+Definition DayUnitorLN
   : DayF T (DayUnitF I) F ⇒ F
-  := DayExtendN T (DayLeftOperationN T L F).
+  := DayExtN T (DayLeftOperationN T L F).
 
 (** Pair a value with the identity representative at the unit. *)
 
 (** 将值与单位处的恒等代表配对。 *)
 
-Program Definition day_left_seed (Z : @Ob C)
+Program Definition day_left_seed (Z : C)
   : F Z →r DayValuesF (DayUnitF I) F (I,Z)
   :=
   {|func x := ({|lower := id[I]|}, x)
@@ -358,7 +358,7 @@ Qed.
 
 (** 以原左单位子为权重重新插入恒等代表，不通过泛唯一性另作逆的选择。 *)
 
-Definition day_left_unitor_inv (Z : @Ob C)
+Definition day_left_unitor_inv (Z : C)
   : F Z →r DayF T (DayUnitF I) F Z
   := day_inject T (DayUnitF I) F (I,Z) (L.1 Z) ∘r day_left_seed Z.
 
@@ -366,14 +366,14 @@ Definition day_left_unitor_inv (Z : @Ob C)
 
 (** 单位子作用结果权重与插入的复合。 *)
 
-Lemma day_left_unitor_β {X Y Z : @Ob C} (h : Hom (T (X,Y)) Z)
+Lemma day_left_unitor_β {X Y Z : C} (h : Hom (T (X,Y)) Z)
     (j : Hom I X) (y : F Y)
-  : DayLeftUnitorN Z
+  : DayUnitorLN Z
       (day_inject T (DayUnitF I) F (X,Y) h ({|lower := j|}, y)) ≈S
       fmap F (h ∘ day_left_arrow T L Y j) y.
 Proof.
   transitivity (fmap F h (fmap F (day_left_arrow T L Y j) y)).
-  - exact (day_extend_β T (DayLeftOperationN T L F)
+  - exact (day_ext_β T (DayLeftOperationN T L F)
       (X,Y) h ({|lower := j|}, y)).
   - symmetry. exact (@fmap_comp _ _ _ _ (@isFct C SetCat F) _ _ _
       h (day_left_arrow T L Y j) y).
@@ -384,7 +384,7 @@ Defined.
 
 (** 将值箭头移入权重使用原单位子的自然性及 coend 粘合方程。 *)
 
-Lemma day_left_unitor_inv_map {Y Z : @Ob C} (f : Hom Y Z) (y : F Y)
+Lemma day_left_unitor_inv_map {Y Z : C} (f : Hom Y Z) (y : F Y)
   : day_left_unitor_inv Z (fmap F f y) ≈S
       day_inject T (DayUnitF I) F (I,Y) (f ∘ L.1 Y)
         ({|lower := id[I]|}, y).
@@ -410,8 +410,8 @@ Defined.
 
 (** 插入后求值保持值不变。 *)
 
-Lemma day_left_unitor_inv_r (Z : @Ob C)
-  : (DayLeftUnitorN Z ∘r day_left_unitor_inv Z) ≈f id_resp.
+Lemma day_left_unitor_inv_r (Z : C)
+  : (DayUnitorLN Z ∘r day_left_unitor_inv Z) ≈f id_resp.
 Proof.
   intros x.
   transitivity (fmap F (L.1 Z ∘ day_left_arrow T L Z (id[I])) x).
@@ -427,8 +427,8 @@ Defined.
 
 (** 求值并重新插入生成元后，由两次粘合方程恢复它，不等同代表或相等见证。 *)
 
-Lemma day_left_unitor_inv_l (Z : @Ob C)
-  : (day_left_unitor_inv Z ∘r DayLeftUnitorN Z) ≈f id_resp.
+Lemma day_left_unitor_inv_l (Z : C)
+  : (day_left_unitor_inv Z ∘r DayUnitorLN Z) ≈f id_resp.
 Proof.
   apply (day_hom_ext T (DayUnitF I) F).
   intros [X Y] h [[j] y].
@@ -465,10 +465,10 @@ Defined.
 
 (** 计算得到的逆证明自然左单位子可逆。 *)
 
-Definition DayLeftUnitor
+Definition DayUnitorLIsoN
   : DayF T (DayUnitF I) F ≅N F.
 Proof.
-  exists DayLeftUnitorN. intros Z. exists (day_left_unitor_inv Z).
+  exists DayUnitorLN. intros Z. exists (day_left_unitor_inv Z).
   split; [exact (day_left_unitor_inv_l Z) | exact (day_left_unitor_inv_r Z)].
 Defined.
 
@@ -485,24 +485,24 @@ End LeftUnitor.
 
 Section RightUnitor.
 Universes u p.
-Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}.
+Context {C : Cat} (T : Fct (C ×C C) C) {I : C}.
 Context (R : AtRF T I ≅N IdF).
 Context (F : Fct C (SetCat@{u p _ _})).
-Context `{HD : !HasDay C T F (DayUnitF I)}.
+Context `{HD : !HasDay T F (DayUnitF I)}.
 
 (** Evaluate the right-unit convolution by the existing natural extension. *)
 
 (** 通过已有自然延拓求值右单位卷积。 *)
 
-Definition DayRightUnitorN
+Definition DayUnitorRN
   : DayF T F (DayUnitF I) ⇒ F
-  := DayExtendN T (DayRightOperationN T R F).
+  := DayExtN T (DayRightOperationN T R F).
 
 (** Pair a value with the identity representative on the right. *)
 
 (** 将值与右侧恒等代表配对。 *)
 
-Program Definition day_right_seed (Z : @Ob C)
+Program Definition day_right_seed (Z : C)
   : F Z →r DayValuesF F (DayUnitF I) (Z,I)
   :=
   {|func x := (x, {|lower := id[I]|})
@@ -515,7 +515,7 @@ Qed.
 
 (** 在右侧插入恒等代表，以原右单位子为权重。 *)
 
-Definition day_right_unitor_inv (Z : @Ob C)
+Definition day_right_unitor_inv (Z : C)
   : F Z →r DayF T F (DayUnitF I) Z
   := day_inject T F (DayUnitF I) (Z,I) (R.1 Z) ∘r day_right_seed Z.
 
@@ -523,14 +523,14 @@ Definition day_right_unitor_inv (Z : @Ob C)
 
 (** 经过右侧插入求值每个生成元。 *)
 
-Lemma day_right_unitor_β {X Y Z : @Ob C} (h : Hom (T (X,Y)) Z)
+Lemma day_right_unitor_β {X Y Z : C} (h : Hom (T (X,Y)) Z)
     (x : F X) (j : Hom I Y)
-  : DayRightUnitorN Z
+  : DayUnitorRN Z
       (day_inject T F (DayUnitF I) (X,Y) h (x, {|lower := j|})) ≈S
       fmap F (h ∘ day_right_arrow T R X j) x.
 Proof.
   transitivity (fmap F h (fmap F (day_right_arrow T R X j) x)).
-  - exact (day_extend_β T (DayRightOperationN T R F)
+  - exact (day_ext_β T (DayRightOperationN T R F)
       (X,Y) h (x, {|lower := j|})).
   - symmetry. exact (@fmap_comp _ _ _ _ (@isFct C SetCat F) _ _ _
       h (day_right_arrow T R X j) x).
@@ -540,7 +540,7 @@ Defined.
 
 (** 通过粘合将值箭头移入右单位权重。 *)
 
-Lemma day_right_unitor_inv_map {X Z : @Ob C} (f : Hom X Z) (x : F X)
+Lemma day_right_unitor_inv_map {X Z : C} (f : Hom X Z) (x : F X)
   : day_right_unitor_inv Z (fmap F f x) ≈S
       day_inject T F (DayUnitF I) (X,I) (f ∘ R.1 X)
         (x, {|lower := id[I]|}).
@@ -566,8 +566,8 @@ Defined.
 
 (** 在右侧插入并求值恢复值。 *)
 
-Lemma day_right_unitor_inv_r (Z : @Ob C)
-  : (DayRightUnitorN Z ∘r day_right_unitor_inv Z) ≈f id_resp.
+Lemma day_right_unitor_inv_r (Z : C)
+  : (DayUnitorRN Z ∘r day_right_unitor_inv Z) ≈f id_resp.
 Proof.
   intros x.
   transitivity (fmap F (R.1 Z ∘ day_right_arrow T R Z (id[I])) x).
@@ -582,8 +582,8 @@ Defined.
 
 (** 另一条右逆律由加权生成元及粘合得到。 *)
 
-Lemma day_right_unitor_inv_l (Z : @Ob C)
-  : (day_right_unitor_inv Z ∘r DayRightUnitorN Z) ≈f id_resp.
+Lemma day_right_unitor_inv_l (Z : C)
+  : (day_right_unitor_inv Z ∘r DayUnitorRN Z) ≈f id_resp.
 Proof.
   apply (day_hom_ext T F (DayUnitF I)).
   intros [X Y] h [x [j]].
@@ -620,10 +620,10 @@ Defined.
 
 (** 将计算得到的右逆打包为自然同构。 *)
 
-Definition DayRightUnitor
+Definition DayUnitorRIsoN
   : DayF T F (DayUnitF I) ≅N F.
 Proof.
-  exists DayRightUnitorN. intros Z. exists (day_right_unitor_inv Z).
+  exists DayUnitorRN. intros Z. exists (day_right_unitor_inv Z).
   split; [exact (day_right_unitor_inv_l Z) | exact (day_right_unitor_inv_r Z)].
 Defined.
 
@@ -640,7 +640,7 @@ End RightUnitor.
 
 Section InputNaturality.
 Universes u p.
-Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}.
+Context {C : Cat} (T : Fct (C ×C C) C) {I : C}.
 Context {F G : Fct C (SetCat@{u p _ _})}.
 
 (** The left unitor commutes with a natural transformation of its input. *)
@@ -648,22 +648,22 @@ Context {F G : Fct C (SetCat@{u p _ _})}.
 (** 左单位子与输入的自然变换交换。 *)
 
 Lemma day_left_unitor_natural (L : AtLF T I ≅N IdF)
-    `{HF : !HasDay C T (DayUnitF I) F}
-    `{HG : !HasDay C T (DayUnitF I) G} (α : F ⇒ G)
-  : (DayLeftUnitorN T L G ∘Nv DayMapN T IdN α) ≈N
-      (α ∘Nv DayLeftUnitorN T L F).
+    `{HF : !HasDay T (DayUnitF I) F}
+    `{HG : !HasDay T (DayUnitF I) G} (α : F ⇒ G)
+  : (DayUnitorLN T L G ∘Nv DayMapN T IdN α) ≈N
+      (α ∘Nv DayUnitorLN T L F).
 Proof.
   intros Z. apply (day_hom_ext T (DayUnitF I) F).
   intros [X Y] h [[j] y].
-  change (DayLeftUnitorN T L G Z
+  change (DayUnitorLN T L G Z
       (DayMapN T IdN α Z
         (day_inject T (DayUnitF I) F (X,Y) h ({|lower := j|}, y))) ≈S
-    α Z (DayLeftUnitorN T L F Z
+    α Z (DayUnitorLN T L F Z
       (day_inject T (DayUnitF I) F (X,Y) h ({|lower := j|}, y)))).
   rewrite day_map_inject.
-  change (DayLeftUnitorN T L G Z
+  change (DayUnitorLN T L G Z
       (day_inject T (DayUnitF I) G (X,Y) h ({|lower := j|}, α Y y)) ≈S
-    α Z (DayLeftUnitorN T L F Z
+    α Z (DayUnitorLN T L F Z
       (day_inject T (DayUnitF I) F (X,Y) h ({|lower := j|}, y)))).
   rewrite !day_left_unitor_β.
   symmetry. exact (nat_naturality α (h ∘ day_left_arrow T L Y j) y).
@@ -674,14 +674,14 @@ Qed.
 (** 左单位逆的自然性就是一般的逆方块定理。 *)
 
 Lemma day_left_unitor_inv_natural (L : AtLF T I ≅N IdF)
-    `{HF : !HasDay C T (DayUnitF I) F}
-    `{HG : !HasDay C T (DayUnitF I) G} (α : F ⇒ G) (Z : @Ob C)
+    `{HF : !HasDay T (DayUnitF I) F}
+    `{HG : !HasDay T (DayUnitF I) G} (α : F ⇒ G) (Z : C)
   : (day_left_unitor_inv T L G Z ∘r α Z) ≈f
       (DayMapN T IdN α Z ∘r day_left_unitor_inv T L F Z).
 Proof.
   exact (@iso_square_inv SetCat _ _ _ _
-    (DayLeftUnitorN T L F Z; (DayLeftUnitor T L F).2 Z)
-    (DayLeftUnitorN T L G Z; (DayLeftUnitor T L G).2 Z)
+    (DayUnitorLN T L F Z; (DayUnitorLIsoN T L F).2 Z)
+    (DayUnitorLN T L G Z; (DayUnitorLIsoN T L G).2 Z)
     (DayMapN T IdN α Z) (α Z) (day_left_unitor_natural L α Z)).
 Defined.
 
@@ -690,22 +690,22 @@ Defined.
 (** 右单位子具有对应的输入自然性方块。 *)
 
 Lemma day_right_unitor_natural (R : AtRF T I ≅N IdF)
-    `{HF : !HasDay C T F (DayUnitF I)}
-    `{HG : !HasDay C T G (DayUnitF I)} (α : F ⇒ G)
-  : (DayRightUnitorN T R G ∘Nv DayMapN T α IdN) ≈N
-      (α ∘Nv DayRightUnitorN T R F).
+    `{HF : !HasDay T F (DayUnitF I)}
+    `{HG : !HasDay T G (DayUnitF I)} (α : F ⇒ G)
+  : (DayUnitorRN T R G ∘Nv DayMapN T α IdN) ≈N
+      (α ∘Nv DayUnitorRN T R F).
 Proof.
   intros Z. apply (day_hom_ext T F (DayUnitF I)).
   intros [X Y] h [x [j]].
-  change (DayRightUnitorN T R G Z
+  change (DayUnitorRN T R G Z
       (DayMapN T α IdN Z
         (day_inject T F (DayUnitF I) (X,Y) h (x, {|lower := j|}))) ≈S
-    α Z (DayRightUnitorN T R F Z
+    α Z (DayUnitorRN T R F Z
       (day_inject T F (DayUnitF I) (X,Y) h (x, {|lower := j|})))).
   rewrite day_map_inject.
-  change (DayRightUnitorN T R G Z
+  change (DayUnitorRN T R G Z
       (day_inject T G (DayUnitF I) (X,Y) h (α X x, {|lower := j|})) ≈S
-    α Z (DayRightUnitorN T R F Z
+    α Z (DayUnitorRN T R F Z
       (day_inject T F (DayUnitF I) (X,Y) h (x, {|lower := j|})))).
   rewrite !day_right_unitor_β.
   symmetry. exact (nat_naturality α (h ∘ day_right_arrow T R X j) x).
@@ -716,14 +716,14 @@ Qed.
 (** 右单位逆的自然性复用同一个一般方块定理。 *)
 
 Lemma day_right_unitor_inv_natural (R : AtRF T I ≅N IdF)
-    `{HF : !HasDay C T F (DayUnitF I)}
-    `{HG : !HasDay C T G (DayUnitF I)} (α : F ⇒ G) (Z : @Ob C)
+    `{HF : !HasDay T F (DayUnitF I)}
+    `{HG : !HasDay T G (DayUnitF I)} (α : F ⇒ G) (Z : C)
   : (day_right_unitor_inv T R G Z ∘r α Z) ≈f
       (DayMapN T α IdN Z ∘r day_right_unitor_inv T R F Z).
 Proof.
   exact (@iso_square_inv SetCat _ _ _ _
-    (DayRightUnitorN T R F Z; (DayRightUnitor T R F).2 Z)
-    (DayRightUnitorN T R G Z; (DayRightUnitor T R G).2 Z)
+    (DayUnitorRN T R F Z; (DayUnitorRIsoN T R F).2 Z)
+    (DayUnitorRN T R G Z; (DayUnitorRIsoN T R G).2 Z)
     (DayMapN T α IdN Z) (α Z) (day_right_unitor_natural R α Z)).
 Defined.
 
@@ -741,60 +741,59 @@ End InputNaturality.
     为它的左右单位同构，以供后续幺半装配使用。 *)
 
 Section FunctorCategoryUnits.
-Universes u p.
-Context {C : Cat} (T : Fct (C ×C C) C) {I : @Ob C}.
-Context (HD : ∀ F G : Fct C (SetCat@{u p _ _}), HasDay C T F G).
+Context {C : Cat} {T : Fct (C ×C C) C} {I : C}
+  `{HD : !HasDayFamily T}.
 
 (** The family of left unitors is itself a natural transformation. *)
 
 (** 左单位子族本身组成自然变换。 *)
 
-Program Definition DayLeftUnitorFctN (L : AtLF T I ≅N IdF)
-  : AtLF (DayTensorF T HD) (DayUnitF I) ⇒ IdF
+Program Definition DayUnitorLFctN (L : AtLF T I ≅N IdF)
+  : AtLF (DayTensorF T) (DayUnitF I) ⇒ IdF
   :=
-  {|nt F := @DayLeftUnitorN C T I L F (HD (DayUnitF I) F)
+  {|nt F := @DayUnitorLN C T I L F (hasDay (DayUnitF I) F)
   |}.
 Next Obligation.
   exact (@day_left_unitor_natural C T I X Y L
-    (HD (DayUnitF I) X) (HD (DayUnitF I) Y) f).
+    (hasDay (DayUnitF I) X) (hasDay (DayUnitF I) Y) f).
 Qed.
 
 (** Component inverses turn that family into a functor-category isomorphism. *)
 
 (** 分量逆将该族提升为函子范畴上的自然同构。 *)
 
-Definition DayLeftUnitorFct (L : AtLF T I ≅N IdF)
-  : AtLF (DayTensorF T HD) (DayUnitF I) ≅N IdF.
+Definition DayUnitorLFctIsoN (L : AtLF T I ≅N IdF)
+  : AtLF (DayTensorF T) (DayUnitF I) ≅N IdF.
 Proof.
-  exists (DayLeftUnitorFctN L). intros F.
-  exact (nat_iso_is_iso _ (@DayLeftUnitor C T I L F
-    (HD (DayUnitF I) F)).2).
+  exists (DayUnitorLFctN L). intros F.
+  exact (nat_iso_is_iso _ (@DayUnitorLIsoN C T I L F
+    (hasDay (DayUnitF I) F)).2).
 Defined.
 
 (** The right unitors also form a natural transformation on the functors. *)
 
 (** 右单位子也组成函子上的自然变换。 *)
 
-Program Definition DayRightUnitorFctN (R : AtRF T I ≅N IdF)
-  : AtRF (DayTensorF T HD) (DayUnitF I) ⇒ IdF
+Program Definition DayUnitorRFctN (R : AtRF T I ≅N IdF)
+  : AtRF (DayTensorF T) (DayUnitF I) ⇒ IdF
   :=
-  {|nt F := @DayRightUnitorN C T I R F (HD F (DayUnitF I))
+  {|nt F := @DayUnitorRN C T I R F (hasDay F (DayUnitF I))
   |}.
 Next Obligation.
   exact (@day_right_unitor_natural C T I X Y R
-    (HD X (DayUnitF I)) (HD Y (DayUnitF I)) f).
+    (hasDay X (DayUnitF I)) (hasDay Y (DayUnitF I)) f).
 Qed.
 
 (** Retain the computed inverse at every functor. *)
 
 (** 在每个函子处保留计算得到的逆。 *)
 
-Definition DayRightUnitorFct (R : AtRF T I ≅N IdF)
-  : AtRF (DayTensorF T HD) (DayUnitF I) ≅N IdF.
+Definition DayUnitorRFctIsoN (R : AtRF T I ≅N IdF)
+  : AtRF (DayTensorF T) (DayUnitF I) ≅N IdF.
 Proof.
-  exists (DayRightUnitorFctN R). intros F.
-  exact (nat_iso_is_iso _ (@DayRightUnitor C T I R F
-    (HD F (DayUnitF I))).2).
+  exists (DayUnitorRFctN R). intros F.
+  exact (nat_iso_is_iso _ (@DayUnitorRIsoN C T I R F
+    (hasDay F (DayUnitF I))).2).
 Defined.
 
 End FunctorCategoryUnits.

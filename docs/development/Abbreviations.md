@@ -1892,6 +1892,10 @@ and ancestor views. The bundled interchange field is `Magmoidal.isMagmoidal`.
 | `premonoidal_unitor_l/r`, `premonoidal_unit_l/r_*` | `tensor_unitor_l/r`, `tensor_unitor_l/r_*` |
 | `PremonoidalUnitorLIso`, `PremonoidalUnitorRIso` | `TensorUnitorLIso`, `TensorUnitorRIso` |
 | `EndoLeftUnitorN`, `EndoRightUnitorN` | `EndoUnitorLN`, `EndoUnitorRN` |
+| `DayLeftUnitor`, `DayRightUnitor` | `DayUnitorLIsoN`, `DayUnitorRIsoN` |
+| `DayLeftUnitorN`, `DayRightUnitorN` | `DayUnitorLN`, `DayUnitorRN` |
+| `DayLeftUnitorFct`, `DayRightUnitorFct` | `DayUnitorLFctIsoN`, `DayUnitorRFctIsoN` |
+| `DayLeftUnitorFctN`, `DayRightUnitorFctN` | `DayUnitorLFctN`, `DayUnitorRFctN` |
 | `premonoidal_compatible_triangle`, `premonoidal_triangle`, `tensor_triangle_coherence` | `tensor_triangle` |
 | `IsMonoidal`, `monoidal_interchange`, `monoidal_arrow_central` | `IsMagmoidal`, `tensor_interchange`, `tensor_arrow_central` |
 | `monoidal_isMonoidal`, `isMonoidal` | `isMagmoidal` |
@@ -2140,3 +2144,43 @@ homotopy is selected.
 | `profunctor_triple_right_outer_β` | `prof_triple_right_outer_β` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
 | `profunctor_triple_right_β` | `prof_triple_right_β` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
 | `profunctor_triple_right_hom_ext` | `prof_triple_right_hom_ext` | [Iterated.v](../../theories/Cat/Profunctor/Iterated.v) |
+
+## Day parameters and extensions
+
+In the Day theory, use `Param` / `param` for a fixed parameter and
+`Ext` / `ext` for the shared root of *extend* and *extension*. Keep
+descriptive prose and the `Cat.Day.Parameter` module path unchanged.
+This mapping is limited to the Day family and its callers.
+
+| Old | New | Source |
+| --- | --- | --- |
+| `day_extend_leg` | `day_ext_leg` | [Cat/Day/Universal.v](../../theories/Cat/Day/Universal.v) |
+| `DayExtendCowedge` | `DayExtCowedge` | [Cat/Day/Universal.v](../../theories/Cat/Day/Universal.v) |
+| `DayExtendN` | `DayExtN` | [Cat/Day/Universal.v](../../theories/Cat/Day/Universal.v) |
+| `day_extend_β` | `day_ext_β` | [Cat/Day/Universal.v](../../theories/Cat/Day/Universal.v) |
+| `day_extend_proper` | `day_ext_proper` | [Cat/Day/Universal.v](../../theories/Cat/Day/Universal.v) |
+| `day_restrict_extend` | `day_restrict_ext` | [Cat/Day/Universal.v](../../theories/Cat/Day/Universal.v) |
+| `day_extend_restrict` | `day_ext_restrict` | [Cat/Day/Universal.v](../../theories/Cat/Day/Universal.v) |
+| `day_extend_unique` | `day_ext_unique` | [Cat/Day/Universal.v](../../theories/Cat/Day/Universal.v) |
+| `DayParameterF` | `DayParamF` | [Cat/Day/Parameter.v](../../theories/Cat/Day/Parameter.v) |
+| `DayParameterSliceN` | `DayParamSliceN` | [Cat/Day/Parameter.v](../../theories/Cat/Day/Parameter.v) |
+| `day_parameter_cowedge_proper` | `day_param_cowedge_proper` | [Cat/Day/Parameter.v](../../theories/Cat/Day/Parameter.v) |
+| `day_parameter_extend` | `day_param_ext` | [Cat/Day/Parameter.v](../../theories/Cat/Day/Parameter.v) |
+| `DayParameterExtendN` | `DayParamExtN` | [Cat/Day/Parameter.v](../../theories/Cat/Day/Parameter.v) |
+| `day_parameter_extend_β` | `day_param_ext_β` | [Cat/Day/Parameter.v](../../theories/Cat/Day/Parameter.v) |
+| `day_parameter_hom_ext` | `day_param_hom_ext` | [Cat/Day/Parameter.v](../../theories/Cat/Day/Parameter.v) |
+| `day_parameter_extend_unique` | `day_param_ext_unique` | [Cat/Day/Parameter.v](../../theories/Cat/Day/Parameter.v) |
+| `day_parameter_extend_proper` | `day_param_ext_proper` | [Cat/Day/Parameter.v](../../theories/Cat/Day/Parameter.v) |
+| `day_parameter_extend_change` | `day_param_ext_change` | [Cat/Day/Parameter.v](../../theories/Cat/Day/Parameter.v) |
+| `DayTripleLeftExtendN` | `DayTripleLeftExtN` | [Cat/Day/Iterated.v](../../theories/Cat/Day/Iterated.v) |
+| `day_triple_left_extend_β` | `day_triple_left_ext_β` | [Cat/Day/Iterated.v](../../theories/Cat/Day/Iterated.v) |
+| `DayTripleRightExtendN` | `DayTripleRightExtN` | [Cat/Day/Iterated.v](../../theories/Cat/Day/Iterated.v) |
+| `day_triple_right_extend_β` | `day_triple_right_ext_β` | [Cat/Day/Iterated.v](../../theories/Cat/Day/Iterated.v) |
+| `day_triple_left_extend_gen` | `day_triple_left_ext_gen` | [Cat/Day/Iterated.v](../../theories/Cat/Day/Iterated.v) |
+| `day_triple_left_extend_unique` | `day_triple_left_ext_unique` | [Cat/Day/Iterated.v](../../theories/Cat/Day/Iterated.v) |
+| `day_triple_right_extend_gen` | `day_triple_right_ext_gen` | [Cat/Day/Iterated.v](../../theories/Cat/Day/Iterated.v) |
+| `day_triple_right_extend_unique` | `day_triple_right_ext_unique` | [Cat/Day/Iterated.v](../../theories/Cat/Day/Iterated.v) |
+| `DayUnitExtendN` | `DayUnitExtN` | [Cat/Day/Monoid.v](../../theories/Cat/Day/Monoid.v) |
+| `day_unit_value_extend` | `day_unit_value_ext` | [Cat/Day/Monoid.v](../../theories/Cat/Day/Monoid.v) |
+| `day_unit_extend_value` | `day_unit_ext_value` | [Cat/Day/Monoid.v](../../theories/Cat/Day/Monoid.v) |
+| `day_unit_extend_proper` | `day_unit_ext_proper` | [Cat/Day/Monoid.v](../../theories/Cat/Day/Monoid.v) |

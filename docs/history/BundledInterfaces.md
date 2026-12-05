@@ -1564,7 +1564,7 @@ The action and coherence notation stays in `monoidal_scope`.
 [MagmoidalCat](../../theories/Cat/Monoidal/Magmoidal.v) bundles the
 binoidal parent and interchange. [SemigroupalCat](../../theories/Cat/Monoidal/Semigroupal.v)
 adds `HasTensorAssoc` on that tensor. The associator supplies the pentagon, which
-[Day convolution](../../theories/Cat/Day/Semigroupal.v) lifts to its derived tensor.
+[Day convolution](../../theories/Cat/Day/Monoidal.v) lifts to its derived tensor.
 
 [PremonoidalCat](../../theories/Cat/Monoidal/Premonoidal.v) extends
 `BinoidalCat` with an associator, unitors and their `IsPremonoidal` triangle.

@@ -5,108 +5,129 @@ From Cats Require Import
   Cat.Monoidal.Bifct
   Instance.Set.Core.
 From Cats Require Export
-  Cat.Day.Semigroupal.
-From Cats Require Export Cat.Monoidal.Monoidal (HasMonoidal_interchange).
+  Cat.Day.Coherence.
 
 Local Open Scope monoidal_scope.
+
 (** * The Day Monoidal Category *)
 
 (** * Day 幺半范畴 *)
 
-(** ** Assembly under Explicit Coherence and Existence
+(** ** Tensor and associativity components
 
-    A coherent base bifunctor and uniform selected convolutions suffice.
-    Existence remains an input: importing this module makes no global
-    choice and does not assert that all sizes admit self-indexed coends. *)
+    A uniform convolution family supplies the tensor and its interchange.
+    A base associator is needed only for the lifted associativity. *)
 
-(** ** 在显式相干与存在条件下装配
+(** ** 张量与结合性组件
 
-    相干的基双函子和统一选定卷积已足够。存在性仍是输入：导入本模块不进行
-    全局选择，也不声称所有大小都允许自索引 coend。 *)
+    统一的卷积族给出张量及其交换律。仅在提升结合性时才需要基结合子。 *)
 
-Section DayMonoidal.
+Section DayTensorComponents.
 Universes u p.
-Context {C : Cat} (T : Fct (C ×C C) C) (I : @Ob C)
-    (A : Tensor3LF T ≅N Tensor3RF T)
-    (L : AtLF T I ≅N IdF) (R : AtRF T I ≅N IdF).
-Context (Hp : is_tensor_pentagon T A).
-Context (Ht : ∀ X Y : @Ob C,
-    fmap T (X := (X,T (I,Y))) (Y := (X,Y)) (id,L.1 Y) ∘
-      A.1 ((X,I),Y) ≈
-    fmap T (X := (T (X,I),Y)) (Y := (X,Y)) (R.1 X,id)).
-Context `(HD : ∀ F G : Fct C (SetCat@{u p _ _}), HasDay C T F G).
+Context {C : Cat}
+  `{BC : !HasBinoidal C} `{IM : !@IsMagmoidal C BC}
+  `{HD : !HasDayFamily (tensorF (C := C))}.
 
-(** Reuse the tensor, representable unit, natural isomorphisms and their
-    computed inverses. Interchange is inherited from the tensor bifunctor. *)
+(** The chosen Day bifunctor determines the two tensor actions. *)
 
-(** 复用张量、可表单位、自然同构及其计算逆；交换律继承自张量双函子。 *)
+(** 选定的 Day 双函子决定两侧张量作用。 *)
 
-Definition DayMonoidal
-  : HasMonoidal (FctCat C (SetCat@{u p _ _}))
-  := BifctHasMonoidal (DayTensorF T HD) (DayUnitF I)
-      (DayAssociatorFct T HD A)
-      (DayLeftUnitorFct T HD L) (DayRightUnitorFct T HD R)
-      (λ F G H K, day_pentagon T A Hp F G H K)
-      (λ F G, day_triangle T A L R Ht F G).
+Global Instance Day_HasBinoidal
+  : HasBinoidal (FctCat C (SetCat@{u p _ _}))
+  := BifctHasBinoidal (DayTensorF tensorF).
 
-(** The reconstructed tensor map agrees with the supplied Day bifunctor
-    action in natural equality, without equality of functor records. *)
+Context `{AC : !@HasTensorAssoc C BC}.
 
-(** 重建张量映射在自然相等下等于给定 Day 双函子作用，无需函子记录相等。 *)
+(** The lifted associator uses exactly this tensor and the Day pentagon. *)
 
-Lemma day_monoidal_map {F F' G G' : Fct C (SetCat@{u p _ _})}
-    (α : F ⇒ F') (β : G ⇒ G')
-  : tensor_map (IM := HasMonoidal_interchange DayMonoidal)
-      (X := F) (X' := F') (Y := G) (Y' := G') α β ≈N
-      @DayMapN C T F F' G G' (HD F G) (HD F' G') α β.
-Proof.
-  exact (@bifct_sequence (FctCat C SetCat) (DayTensorF T HD)
-    F F' G G' α β).
-Defined.
+(** 提升的结合子沿用此张量及 Day 五边形。 *)
 
-(** Identity components compare the derived tensor functor with the
-    original Day tensor. The chosen coends and structural inverses stay fixed. *)
+Global Instance Day_HasTensorAssoc
+  : HasTensorAssoc (FctCat C (SetCat@{u p _ _}))
+  := BifctHasAssoc (DayTensorF tensorF)
+      (DayAssociatorFct TensorAssocIsoN)
+      (λ F G H K, day_pentagon tensorF TensorAssocIsoN tensor_pentagon F G H K).
 
-(** 恒等分量比较导出的张量函子与原 Day 张量，保持选定 coend 与结构逆不变。 *)
+End DayTensorComponents.
+
+(** ** Unit and triangle components
+
+    The Day unitors require only the selected base unitors and a uniform
+    convolution family. The triangle then relates these unitors to the
+    separately constructed Day associator. *)
+
+(** ** 单位与三角形组件
+
+    Day 单位子仅需选定的基单位子和统一卷积族。三角形再将这些单位子与独立构造的
+    Day 结合子联系起来。 *)
+
+Section DayUnitComponents.
+Universes u p.
+Context {C : Cat}
+  `{BC : !HasBinoidal C} `{IM : !@IsMagmoidal C BC}
+  `{HD : !HasDayFamily (tensorF (C := C))}
+  `{UC : !@HasTensorUnitors C BC}.
+
+(** The representable unit and both lifted unitors use the chosen Day tensor. *)
+
+(** 可表单位及提升后的左右单位子沿用选定的 Day 张量。 *)
+
+Global Instance Day_HasTensorUnitors
+  : HasTensorUnitors (FctCat C (SetCat@{u p _ _}))
+  := BifctHasUnitors (DayTensorF tensorF) (DayUnitF 𝐈)
+      (DayUnitorLFctIsoN TensorUnitorLIsoN)
+      (DayUnitorRFctIsoN TensorUnitorRIsoN).
+
+Context `{AC : !@HasTensorAssoc C BC}
+  `{IP : !@IsPremonoidal C BC AC UC}.
+
+(** The triangle connects precisely the given Day associator and unitors.
+    Minks assembles the complete monoidal interface from the components. *)
+
+(** 三角形恰好连接给定的 Day 结合子和单位子。Minks 从各组件装配完整幺半接口。 *)
+
+Global Program Instance Day_IsPremonoidal
+  : IsPremonoidal (FctCat C (SetCat@{u p _ _}))
+  := {|tensor_triangle := _|}.
+Next Obligation.
+  exact (day_triangle tensorF TensorAssocIsoN TensorUnitorLIsoN
+    TensorUnitorRIsoN tensor_map_triangle X Y).
+Qed.
+
+End DayUnitComponents.
+
+(** ** Comparison with the convolution bifunctor
+
+    The comparison needs no associator or unitors. Its identity components
+    retain the chosen coends. *)
+
+(** ** 与卷积双函子的比较
+
+    此比较不需结合子或单位子。恒等分量保留选定的 coend。 *)
+
+Section DayTensorComparison.
+Universes u p.
+Context {C : Cat}
+  `{BC : !HasBinoidal C} `{IM : !@IsMagmoidal C BC}
+  `{HD : !HasDayFamily (tensorF (C := C))}.
+
+(** The reconstructed tensor action agrees with the convolution maps. *)
+
+(** 重建的张量作用与卷积映射相等。 *)
+
+Lemma day_monoidal_map
+    {F F' G G' : FctCat C (SetCat@{u p _ _})}
+    (α : Hom F F') (β : Hom G G')
+  : tensor_map α β
+    ≈N DayMapN tensorF α β.
+Proof. exact (bifct_sequence (DayTensorF tensorF) α β). Qed.
+
+(** Identity components compare the reconstructed and supplied tensors. *)
+
+(** 恒等分量比较重建的张量与给定的卷积张量。 *)
 
 Definition DayTensorIso
-  : tensorF (IM := HasMonoidal_interchange DayMonoidal) ≅N DayTensorF T HD.
-Proof.
-  unfold DayMonoidal.
-  apply (@bifct_tensor_iso (FctCat C SetCat) (DayTensorF T HD)).
-Defined.
+  : tensorF ≅N DayTensorF tensorF
+  := bifct_tensor_iso (DayTensorF tensorF).
 
-End DayMonoidal.
-
-(** ** Starting from an Existing Monoidal Category
-
-    Retain the supplied category's tensor, unit and structural inverses.
-    Its derived bimap coherence already has exactly the hypotheses required
-    above. Only convolution existence must still be supplied explicitly. *)
-
-(** ** 从已有幺半范畴出发
-
-    保留给定范畴的张量、单位和结构逆。其导出二元映射的相干律恰好提供上述
-    假设；只需再显式提供卷积存在性。 *)
-
-Section MonoidalBase.
-Universes u p.
-Context {C : Cat} (MC : HasMonoidal C)
-    (HD : ∀ F G : Fct C (SetCat@{u p _ _}),
-      HasDay C (tensorF (C := C)) F G).
-
-(** The inherited pentagon and triangle enable the full Day structure. *)
-
-(** 继承的五边形与三角形启用完整 Day 结构。 *)
-
-Definition MonoidalDay
-  : HasMonoidal (FctCat C (SetCat@{u p _ _}))
-  := DayMonoidal (tensorF (C := C)) 𝐈
-      (TensorAssocIsoN (IM := HasMonoidal_interchange MC))
-      (TensorUnitorLIsoN (IM := HasMonoidal_interchange MC))
-      (TensorUnitorRIsoN (IM := HasMonoidal_interchange MC))
-      (tensor_pentagon (IM := HasMonoidal_interchange MC))
-      (tensor_map_triangle (IM := HasMonoidal_interchange MC)
-        (IP := HasMonoidal_isPremonoidal MC)) HD.
-
-End MonoidalBase.
+End DayTensorComparison.

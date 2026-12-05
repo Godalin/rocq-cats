@@ -19,6 +19,7 @@ From Cats Require Export
   Cat.Monoidal.Monoid.
 
 Local Open Scope monoidal_scope.
+
 (** * Day Monoids and Lax Monoidal Functors *)
 
 (** * Day 幺半群与 Lax Monoidal 函子 *)
@@ -36,8 +37,7 @@ Local Open Scope monoidal_scope.
 
 Section UnitCorrespondence.
 Universes u p.
-Context {C : Cat} (I : @Ob C)
-    (F : Fct C (SetCat@{u p _ _})).
+Context {C : Cat} {I : C} {F : Fct C (SetCat@{u p _ _})}.
 
 (** Extract the value classifying a map from the representable unit. *)
 
@@ -51,7 +51,7 @@ Definition day_unit_value (η : DayUnitF I ⇒ F)
 
 (** 复用提升 Yoneda，将选定单位值自然地延拓。 *)
 
-Definition DayUnitExtendN (e : F I)
+Definition DayUnitExtN (e : F I)
   : DayUnitF I ⇒ F
   := LiftedYonedaN F e.
 
@@ -59,9 +59,11 @@ Definition DayUnitExtendN (e : F I)
 
 (** 延拓后求值恢复选定值。 *)
 
-Lemma day_unit_value_extend (e : F I)
-  : day_unit_value (DayUnitExtendN e) ≈S e.
-Proof. exact (@fmap_id _ _ _ _ (@isFct C SetCat F) I e). Defined.
+Lemma day_unit_value_ext (e : F I)
+  : day_unit_value (DayUnitExtN e) ≈S e.
+Proof.
+  cbn. rewrite fmap_id. simpl. reflexivity.
+Qed.
 
 (** Reindex the same components along the double opposite for Yoneda. *)
 
@@ -69,11 +71,10 @@ Proof. exact (@fmap_id _ _ _ _ (@isFct C SetCat F) I e). Defined.
 
 Local Program Definition DayUnitOpN (η : DayUnitF I ⇒ F)
   : (LiftF ∘F (ℎ2F (C := C^op) I)) ⇒
-      (F ∘F (FromDoubleOpF (C := C)))
+      (F ∘F FromDoubleOpF)
   :=
-  {|nt X := _
+  {|nt X := η X
   |}.
-Next Obligation. exact (η X). Defined.
 Next Obligation. exact (nat_naturality η f). Qed.
 
 (** Extension after evaluation reuses presheaf Yoneda on the opposite,
@@ -81,21 +82,22 @@ Next Obligation. exact (nat_naturality η f). Qed.
 
 (** 求值后延拓在反范畴上复用预层 Yoneda，与已有提升协变构造一致。 *)
 
-Lemma day_unit_extend_value (η : DayUnitF I ⇒ F)
-  : DayUnitExtendN (day_unit_value η) ≈N η.
+Lemma day_unit_ext_value (η : DayUnitF I ⇒ F)
+  : DayUnitExtN (day_unit_value η) ≈N η.
 Proof.
   intros X [j].
-  exact (presheaf_yoneda_η (C := C^op)
-    (P := F ∘F (FromDoubleOpF (C := C))) (DayUnitOpN η) X {|lower := j|}).
+  exact (presheaf_yoneda_η (DayUnitOpN η) X {|lower := j|}).
 Defined.
 
 (** Unit extension preserves the specified equality of values. *)
 
 (** 单位延拓保持值的指定相等。 *)
 
-Lemma day_unit_extend_proper (e e' : F I) (H : e ≈S e')
-  : DayUnitExtendN e ≈N DayUnitExtendN e'.
-Proof. intros X [j]. exact (@func_proper _ _ (fmap F j) e e' H). Defined.
+Lemma day_unit_ext_proper (e e' : F I) (H : e ≈S e')
+  : DayUnitExtN e ≈N DayUnitExtN e'.
+Proof.
+  intros X [j]. cbn. rewrite H. reflexivity.
+Defined.
 
 End UnitCorrespondence.
 
@@ -112,31 +114,22 @@ End UnitCorrespondence.
 
 Section NativeTensorator.
 Universes u p.
-Context {C : Cat} (MC : HasMonoidal C).
-Let SM
-  : HasMonoidal (SetCat@{u p _ _})
-  := @CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct.
-Local Existing Instance SM.
+Context {C : Cat} `{MC : !HasMonoidal C}.
 
 (** Regard a lax tensorator as the natural binary operation required by
     Day extension. Only the tensor-map comparison is necessary. *)
 
 (** 将 lax tensorator 看作 Day 延拓所需的自然二元操作，只需张量映射比较。 *)
 
-Program Definition LaxDayTensorN (L : @LaxMonoidalFct _ _ MC SM)
-  : DayValuesF L L ⇒ (L ∘F tensorF (C := C))
+Program Definition LaxDayTensorN
+    (L : LaxMonoidalFct C (SetCat@{u p _ _}))
+  : DayValuesF L L ⇒ (L ∘F tensorF)
   :=
   {|nt q := lax_tensorN (hasLaxMonoidalF L) q
   |}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
-  pose proof (nat_naturality (lax_tensorN (hasLaxMonoidalF L))
-    (X := (X1,X2)) (Y := (Y1,Y2)) (f,g)) as H.
-  change (φ₂[L; Y1; Y2] ∘
-    tensor_map (IM := HasMonoidal_interchange SM) (fmap L f) (fmap L g) ≈
-    fmap L (fmap (tensorF (C := C)) (X := (X1,X2)) (Y := (Y1,Y2)) (f,g)) ∘
-      φ₂[L; X1; X2]) in H.
-  intros [x y]. exact (H (x,y)).
+  intros [x y]. exact (lax_tensor_natural L f g (x,y)).
 Qed.
 
 (** Restore the native cartesian tensorator from a binary operation. *)
@@ -145,17 +138,15 @@ Qed.
 
 Program Definition DayLaxTensorN
     {F : Fct C (SetCat@{u p _ _})}
-    (β : DayValuesF F F ⇒ (F ∘F tensorF (C := C)))
-  : (tensorF ∘F (F ×F F)) ⇒ (F ∘F tensorF (C := C))
+    (β : DayValuesF F F ⇒ (F ∘F tensorF))
+  : (tensorF ∘F (F ×F F)) ⇒ (F ∘F tensorF)
   :=
   {|nt q := β q
   |}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
-  change (β (Y1,Y2) ∘
-    tensor_map (IM := HasMonoidal_interchange SM) (fmap F f) (fmap F g) ≈
-    fmap F (fmap (tensorF (C := C)) (X := (X1,X2)) (Y := (Y1,Y2)) (f,g)) ∘
-      β (X1,X2)).
+  change (β (Y1,Y2) ∘ tensor_map (fmap F f) (fmap F g)
+    ≈ fmap F (fmap tensorF (f,g)) ∘ β (X1,X2)).
   intros [x y]. exact (nat_naturality β (f,g) (x,y)).
 Qed.
 
@@ -165,7 +156,7 @@ Qed.
 
 Program Definition DayLaxUnit
     {F : Fct C (SetCat@{u p _ _})} (e : F 𝐈)
-  : (@Hom SetCat) 𝐈 (F 𝐈)
+  : Hom[SetCat] 𝐈 (F 𝐈)
   :=
   {|func _ := e
   |}.
@@ -188,118 +179,114 @@ End NativeTensorator.
 
 Section UnitDiagrams.
 Universes u p.
-Context {C : Cat} (MC : HasMonoidal C).
+Context {C : Cat} `{MC : !HasMonoidal C}.
 Let T
   : Fct (C ×C C) C
-  := tensorF (C := C).
+  := tensorF.
 Let I
-  : @Ob C
+  : C
   := 𝐈.
 Let L
   : AtLF T I ≅N IdF
-  := TensorUnitorLIsoN (IM := HasMonoidal_interchange MC).
+  := TensorUnitorLIsoN.
 Let R
   : AtRF T I ≅N IdF
-  := TensorUnitorRIsoN (IM := HasMonoidal_interchange MC).
-Context `(HD : ∀ F G : Fct C (SetCat@{u p _ _}), HasDay C T F G).
-Context (F : Fct C (SetCat@{u p _ _}))
+  := TensorUnitorRIsoN.
+Context `{HD : !HasDayFamily T}.
+Context {F : Fct C (SetCat@{u p _ _})}
     (η : DayUnitF I ⇒ F) (μ : DayF T F F ⇒ F).
 
 (** The left inverse unitor inserts just the identity representable value. *)
 
 (** 左逆单位子仅插入可表恒等值。 *)
 
-Lemma day_unit_l_compute (X : @Ob C) (x : F X)
-  : μ X (DayMapN T (HD := HD (DayUnitF I) F) (HD' := HD F F)
-      η (IdN (F := F)) X (day_left_unitor_inv T L F X x)) ≈S
-    fmap F (L.1 X)
-      (DayRestrictN T μ (I,X) (day_unit_value I F η,x)).
+Lemma day_unit_l_compute (X : C) (x : F X)
+  : μ X (DayMapN T η IdN X (day_left_unitor_inv T L F X x))
+    ≈S fmap F (L.1 X)
+      (DayRestrictN T μ (I,X) (day_unit_value η,x)).
 Proof.
   transitivity (μ X (day_inject T F F (I,X) (L.1 X)
     (η I {|lower := id|},x))).
-  - apply (@func_proper _ _ (μ X)).
-    exact (day_map_inject T η (IdN (F := F))
+  - apply func_proper.
+    exact (day_map_inject T η IdN
       (I,X) (L.1 X) {|lower := id|} x).
   - exact (day_transform_inject T μ (I,X) (L.1 X)
-      (day_unit_value I F η,x)).
-Defined.
+      (day_unit_value η,x)).
+Qed.
 
 (** The right computation uses the other original inverse unitor. *)
 
 (** 右侧计算使用另一个原逆单位子。 *)
 
-Lemma day_unit_r_compute (X : @Ob C) (x : F X)
-  : μ X (DayMapN T (HD := HD F (DayUnitF I)) (HD' := HD F F)
-      (IdN (F := F)) η X (day_right_unitor_inv T R F X x)) ≈S
-    fmap F (R.1 X)
-      (DayRestrictN T μ (X,I) (x,day_unit_value I F η)).
+Lemma day_unit_r_compute (X : C) (x : F X)
+  : μ X (DayMapN T IdN η X (day_right_unitor_inv T R F X x))
+    ≈S fmap F (R.1 X)
+      (DayRestrictN T μ (X,I) (x,day_unit_value η)).
 Proof.
   transitivity (μ X (day_inject T F F (X,I) (R.1 X)
     (x,η I {|lower := id|}))).
-  - apply (@func_proper _ _ (μ X)).
-    exact (day_map_inject T (IdN (F := F)) η
+  - apply func_proper.
+    exact (day_map_inject T IdN η
       (X,I) (R.1 X) x {|lower := id|}).
   - exact (day_transform_inject T μ (X,I) (R.1 X)
-      (x,day_unit_value I F η)).
-Defined.
+      (x,day_unit_value η)).
+Qed.
 
 (** The full left Day unit diagram is equivalent to its value equation. *)
 
 (** 完整左 Day 单位图等价于其值方程。 *)
 
 Theorem day_unit_l_law
-  : ((μ ∘Nv DayMapN T (HD := HD (DayUnitF I) F) (HD' := HD F F)
-        η (IdN (F := F))) ≈N DayLeftUnitorN T L F) ↔
-    (∀ X (x : F X), fmap F (L.1 X)
-      (DayRestrictN T μ (I,X) (day_unit_value I F η,x)) ≈S x).
+  : μ ∘Nv DayMapN T η IdN ≈N DayUnitorLN T L F
+    ↔ ∀ X (x : F X), fmap F (L.1 X)
+      (DayRestrictN T μ (I,X) (day_unit_value η,x)) ≈S x.
 Proof.
   split; intros H.
   - intros X x.
-    transitivity (μ X (DayMapN T η (IdN (F := F)) X
+    transitivity (μ X (DayMapN T η IdN X
       (day_left_unitor_inv T L F X x))).
     + symmetry. exact (day_unit_l_compute X x).
-    + transitivity (DayLeftUnitorN T L F X
+    + transitivity (DayUnitorLN T L F X
         (day_left_unitor_inv T L F X x)).
       * exact (H X (day_left_unitor_inv T L F X x)).
       * exact (day_left_unitor_inv_r T L F X x).
   - intros X. apply (iso_cancel_r
-      (iso_symm (DayLeftUnitorN T L F X; (DayLeftUnitor T L F).2 X))).
+      (iso_symm (DayUnitorLN T L F X; (DayUnitorLIsoN T L F).2 X))).
     intros x.
     transitivity (fmap F (L.1 X)
-      (DayRestrictN T μ (I,X) (day_unit_value I F η,x))).
+      (DayRestrictN T μ (I,X) (day_unit_value η,x))).
     + exact (day_unit_l_compute X x).
     + transitivity x; [exact (H X x) |].
       symmetry. exact (day_left_unitor_inv_r T L F X x).
-Defined.
+Qed.
 
 (** The full right unit diagram is equivalent to its other value equation. *)
 
 (** 完整右单位图等价于另一值方程。 *)
 
 Theorem day_unit_r_law
-  : ((μ ∘Nv DayMapN T (HD := HD F (DayUnitF I)) (HD' := HD F F)
-        (IdN (F := F)) η) ≈N DayRightUnitorN T R F) ↔
-    (∀ X (x : F X), fmap F (R.1 X)
-      (DayRestrictN T μ (X,I) (x,day_unit_value I F η)) ≈S x).
+  : μ ∘Nv DayMapN T IdN η ≈N DayUnitorRN T R F
+    ↔ ∀ X (x : F X), fmap F (R.1 X)
+      (DayRestrictN T μ (X,I) (x,day_unit_value η)) ≈S x.
 Proof.
   split; intros H.
   - intros X x.
-    transitivity (μ X (DayMapN T (IdN (F := F)) η X
+    transitivity (μ X (DayMapN T IdN η X
       (day_right_unitor_inv T R F X x))).
     + symmetry. exact (day_unit_r_compute X x).
-    + transitivity (DayRightUnitorN T R F X
+    + transitivity (DayUnitorRN T R F X
         (day_right_unitor_inv T R F X x)).
       * exact (H X (day_right_unitor_inv T R F X x)).
       * exact (day_right_unitor_inv_r T R F X x).
   - intros X. apply (iso_cancel_r
-      (iso_symm (DayRightUnitorN T R F X; (DayRightUnitor T R F).2 X))).
+      (iso_symm (DayUnitorRN T R F X; (DayUnitorRIsoN T R F).2 X))).
     intros x.
     transitivity (fmap F (R.1 X)
-      (DayRestrictN T μ (X,I) (x,day_unit_value I F η))).
+      (DayRestrictN T μ (X,I) (x,day_unit_value η))).
     + exact (day_unit_r_compute X x).
     + transitivity x; [exact (H X x) |].
       symmetry. exact (day_right_unitor_inv_r T R F X x).
-Defined.
+Qed.
 
 End UnitDiagrams.
 
@@ -317,105 +304,102 @@ End UnitDiagrams.
 
 Section MultiplicationDiagrams.
 Universes u p.
-Context {C : Cat} (MC : HasMonoidal C).
+Context {C : Cat} `{MC : !HasMonoidal C}.
 Let T
   : Fct (C ×C C) C
-  := tensorF (C := C).
+  := tensorF.
 Let A
   : Tensor3LF T ≅N Tensor3RF T
-  := TensorAssocIsoN (IM := HasMonoidal_interchange MC).
-Context `(HD : ∀ F G : Fct C (SetCat@{u p _ _}), HasDay C T F G).
-Context (F : Fct C (SetCat@{u p _ _})) (μ : DayF T F F ⇒ F).
+  := TensorAssocIsoN.
+Context `{HD : !HasDayFamily T}.
+Context {F : Fct C (SetCat@{u p _ _})} (μ : DayF T F F ⇒ F).
 Let β
   : DayValuesF F F ⇒ (F ∘F T)
   := DayRestrictN T μ.
 Let ML
   : DayF T (DayF T F F) F ⇒ F
-  := μ ∘Nv DayMapN T (HD := HD (DayF T F F) F) (HD' := HD F F)
-      μ (IdN (F := F)).
+  := μ ∘Nv DayMapN T μ IdN.
 Let MR
   : DayF T F (DayF T F F) ⇒ F
-  := μ ∘Nv DayMapN T (HD := HD F (DayF T F F)) (HD' := HD F F)
-      (IdN (F := F)) μ.
+  := μ ∘Nv DayMapN T IdN μ.
 
 (** Restriction exposes multiplication on an identity generator. *)
 
 (** 限制暴露恒等生成元上的乘法。 *)
 
-Lemma day_mul_gen (q : @Ob (C ×C C)) (xy : DayValuesF F F q)
+Lemma day_mul_gen (q : C ×C C) (xy : DayValuesF F F q)
   : μ (T q) (DayGenN T F F q xy) ≈S β q xy.
-Proof. reflexivity. Defined.
+Proof. reflexivity. Qed.
 
 (** Multiplying the left nested generator first combines its first two values. *)
 
 (** 对左嵌套生成元相乘，先组合前两个值。 *)
 
-Lemma day_mul_l_compute (a b c : @Ob C) (x : F a) (y : F b) (z : F c)
+Lemma day_mul_l_compute (a b c : C) (x : F a) (y : F b) (z : F c)
   : ML (T (T (a,b),c))
-      (DayTripleLeftGenN T F F F ((a,b),c) ((x,y),z)) ≈S
-    β (T (a,b),c) (β (a,b) (x,y),z).
+      (DayTripleLeftGenN T F F F ((a,b),c) ((x,y),z))
+    ≈S β (T (a,b),c) (β (a,b) (x,y),z).
 Proof.
   transitivity (μ (T (T (a,b),c))
     (day_inject T F F (T (a,b),c) id
       (μ (T (a,b)) (DayGenN T F F (a,b) (x,y)),z))).
   - apply (@func_proper _ _ (μ (T (T (a,b),c)))).
-    exact (day_map_inject T μ (IdN (F := F)) (T (a,b),c) id
+    exact (day_map_inject T μ IdN (T (a,b),c) id
       (DayGenN T F F (a,b) (x,y)) z).
   - transitivity (β (T (a,b),c)
       (μ (T (a,b)) (DayGenN T F F (a,b) (x,y)),z)).
     + exact (day_mul_gen (T (a,b),c)
         (μ (T (a,b)) (DayGenN T F F (a,b) (x,y)),z)).
-    + apply (@func_proper _ _ (β (T (a,b),c))).
+    + apply func_proper.
       split; [exact (day_mul_gen (a,b) (x,y)) | reflexivity].
-Defined.
+Qed.
 
 (** The right nested computation first combines the last two values. *)
 
 (** 右嵌套计算先组合后两个值。 *)
 
-Lemma day_mul_r_compute (a b c : @Ob C) (x : F a) (y : F b) (z : F c)
+Lemma day_mul_r_compute (a b c : C) (x : F a) (y : F b) (z : F c)
   : MR (T (a,T (b,c)))
-      (DayTripleRightGenN T F F F ((a,b),c) ((x,y),z)) ≈S
-    β (a,T (b,c)) (x,β (b,c) (y,z)).
+      (DayTripleRightGenN T F F F ((a,b),c) ((x,y),z))
+    ≈S β (a,T (b,c)) (x,β (b,c) (y,z)).
 Proof.
   transitivity (μ (T (a,T (b,c)))
     (day_inject T F F (a,T (b,c)) id
       (x,μ (T (b,c)) (DayGenN T F F (b,c) (y,z))))).
   - apply (@func_proper _ _ (μ (T (a,T (b,c))))).
-    exact (day_map_inject T (IdN (F := F)) μ (a,T (b,c)) id
+    exact (day_map_inject T IdN μ (a,T (b,c)) id
       x (DayGenN T F F (b,c) (y,z))).
   - transitivity (β (a,T (b,c))
       (x,μ (T (b,c)) (DayGenN T F F (b,c) (y,z)))).
     + exact (day_mul_gen (a,T (b,c))
         (x,μ (T (b,c)) (DayGenN T F F (b,c) (y,z)))).
-    + apply (@func_proper _ _ (β (a,T (b,c)))).
+    + apply func_proper.
       split; [reflexivity | exact (day_mul_gen (b,c) (y,z))].
-Defined.
+Qed.
 
 (** Inverse Day associativity exposes the forward base associator. *)
 
 (** Day 逆结合性暴露基正向结合子。 *)
 
-Lemma day_mul_assoc_inv_compute (a b c : @Ob C)
+Lemma day_mul_assoc_inv_compute (a b c : C)
     (x : F a) (y : F b) (z : F c)
   : ML (T (a,T (b,c)))
       (DayAssociatorInvN T A F F F (T (a,T (b,c)))
-        (DayTripleRightGenN T F F F ((a,b),c) ((x,y),z))) ≈S
-    fmap F (A.1 ((a,b),c)) (β (T (a,b),c) (β (a,b) (x,y),z)).
+        (DayTripleRightGenN T F F F ((a,b),c) ((x,y),z)))
+    ≈S fmap F (A.1 ((a,b),c)) (β (T (a,b),c) (β (a,b) (x,y),z)).
 Proof.
   transitivity (ML (T (a,T (b,c)))
     (fmap (DayF T (DayF T F F) F) (A.1 ((a,b),c))
       (DayTripleLeftGenN T F F F ((a,b),c) ((x,y),z)))).
-  - exact (@func_proper _ _ (ML (T (a,T (b,c)))) _ _
-      (day_associator_inv_gen T A F F F ((a,b),c) ((x,y),z))).
+  - apply func_proper.
+    exact (day_associator_inv_gen T A F F F ((a,b),c) ((x,y),z)).
   - transitivity (fmap F (A.1 ((a,b),c))
       (ML (T (T (a,b),c))
         (DayTripleLeftGenN T F F F ((a,b),c) ((x,y),z)))).
     + exact (nat_naturality ML (A.1 ((a,b),c))
         (DayTripleLeftGenN T F F F ((a,b),c) ((x,y),z))).
-    + exact (@func_proper _ _ (fmap F (A.1 ((a,b),c))) _ _
-        (day_mul_l_compute a b c x y z)).
-Defined.
+    + apply func_proper. exact (day_mul_l_compute a b c x y z).
+Qed.
 
 (** Associativity of the full Day multiplication is equivalent to the
     ordinary lax associativity equation on the restricted binary operation. *)
@@ -423,10 +407,10 @@ Defined.
 (** 完整 Day 乘法的结合律等价于受限二元操作上的通常 lax 结合方程。 *)
 
 Theorem day_mul_assoc_law
-  : (ML ≈N (MR ∘Nv DayAssociatorN T A F F F)) ↔
-    (∀ a b c (x : F a) (y : F b) (z : F c),
-      fmap F (A.1 ((a,b),c)) (β (T (a,b),c) (β (a,b) (x,y),z)) ≈S
-      β (a,T (b,c)) (x,β (b,c) (y,z))).
+  : ML ≈N MR ∘Nv DayAssociatorN T A F F F
+    ↔ ∀ a b c (x : F a) (y : F b) (z : F c),
+      fmap F (A.1 ((a,b),c)) (β (T (a,b),c) (β (a,b) (x,y),z))
+      ≈S β (a,T (b,c)) (x,β (b,c) (y,z)).
 Proof.
   split; intros H.
   - intros a b c x y z.
@@ -440,8 +424,8 @@ Proof.
       * exact (H (T (a,T (b,c)))
           (DayAssociatorInvN T A F F F (T (a,T (b,c))) v)).
       * transitivity (MR (T (a,T (b,c))) v).
-        -- exact (@func_proper _ _ (MR (T (a,T (b,c)))) _ _
-             (day_associator_inv_r_at T A F F F (T (a,T (b,c))) v)).
+        -- apply func_proper.
+           exact (day_associator_inv_r_at T A F F F (T (a,T (b,c))) v).
         -- exact (day_mul_r_compute a b c x y z).
   - assert (Hinv : (ML ∘Nv DayAssociatorInvN T A F F F) ≈N MR).
     { apply (day_triple_right_nat_ext T F F F).
@@ -455,10 +439,10 @@ Proof.
     intros X v.
     transitivity (ML X (DayAssociatorInvN T A F F F X
       (DayAssociatorN T A F F F X v))).
-    + exact (@func_proper _ _ (ML X) _ _
-        (symmetry (day_associator_inv_l_at T A F F F X v))).
+    + apply func_proper. symmetry.
+      exact (day_associator_inv_l_at T A F F F X v).
     + exact (Hinv X (DayAssociatorN T A F F F X v)).
-Defined.
+Qed.
 
 End MultiplicationDiagrams.
 
@@ -476,22 +460,19 @@ End MultiplicationDiagrams.
 
 Section PointwiseLax.
 Universes u p.
-Context {C : Cat} (MC : HasMonoidal C).
+Context {C : Cat} `{MC : !HasMonoidal C}.
 Let T
   : Fct (C ×C C) C
-  := tensorF (C := C).
+  := tensorF.
 Let I
-  : @Ob C
+  : C
   := 𝐈.
-Let SM
-  : HasMonoidal (SetCat@{u p _ _})
-  := @CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct.
 
 (** Fixed-data coherence keeps the chosen base unitors and associator. *)
 
 (** 固定数据的相干性保留选定基单位子和结合子。 *)
 
-Definition is_day_lax (F : Fct C (SetCat@{u p _ _}))
+Definition is_day_lax {F : Fct C (SetCat@{u p _ _})}
     (e : F I) (β : DayValuesF F F ⇒ (F ∘F T))
   : Type
   := (∀ X (x : F X),
@@ -507,27 +488,27 @@ Definition is_day_lax (F : Fct C (SetCat@{u p _ _}))
 
 (** 对原生 lax 函子求值即得逐点方程。 *)
 
-Lemma lax_day_coherence (L : @LaxMonoidalFct _ _ MC SM)
-  : is_day_lax L (φ₀[L] tt) (LaxDayTensorN MC L).
+Lemma lax_day_coherence (L : LaxMonoidalFct C (SetCat@{u p _ _}))
+  : is_day_lax (φ₀[L] tt) (LaxDayTensorN L).
 Proof.
   split; [| split].
   - intros X x. exact (lax_unit_l (hasLaxMonoidalF L) X (tt,x)).
   - intros X x. exact (lax_unit_r (hasLaxMonoidalF L) X (x,tt)).
   - intros a b c x y z. exact (lax_assoc (hasLaxMonoidalF L) a b c ((x,y),z)).
-Defined.
+Qed.
 
 (** Recover the existing complete lax interface from those same operations. *)
 
 (** 从相同运算恢复已有的完整 lax 接口。 *)
 
 Program Definition DayOperationLax
-    (F : Fct C (SetCat@{u p _ _}))
+    {F : Fct C (SetCat@{u p _ _})}
     (e : F I) (β : DayValuesF F F ⇒ (F ∘F T))
-    (H : is_day_lax F e β)
-  : @LaxMonoidalFct _ _ MC SM
+    (H : is_day_lax e β)
+  : LaxMonoidalFct C (SetCat@{u p _ _})
   := MakeLaxMonoidalFct F
-    {|lax_unit := DayLaxUnit MC e
-    ; lax_tensorN := DayLaxTensorN MC β
+    {|lax_unit := DayLaxUnit e
+    ; lax_tensorN := DayLaxTensorN β
     |}.
 Next Obligation.
   intros [t x]. destruct t. exact (fst H X x).
@@ -546,41 +527,41 @@ Qed.
 
 Lemma day_lax_transport {F : Fct C (SetCat@{u p _ _})}
     (e e' : F I) (β β' : DayValuesF F F ⇒ (F ∘F T))
-    (He : e ≈S e') (Hβ : β ≈N β') (H : is_day_lax F e β)
-  : is_day_lax F e' β'.
+    (He : e ≈S e') (Hβ : β ≈N β') (H : is_day_lax e β)
+  : is_day_lax e' β'.
 Proof.
   destruct H as [Hl [Hr Ha]]. split; [| split].
   - intros X x. transitivity (fmap F λ[X]
       (β (I,X) (e,x))); [| exact (Hl X x)].
-    apply (@func_proper _ _ (fmap F λ[X])).
+    apply func_proper.
     transitivity (β' (I,X) (e,x)).
-    + apply (@func_proper _ _ (β' (I,X))).
+    + apply func_proper.
       split; [symmetry; exact He | reflexivity].
     + symmetry. exact (Hβ (I,X) (e,x)).
   - intros X x. transitivity (fmap F ρ[X]
       (β (X,I) (x,e))); [| exact (Hr X x)].
-    apply (@func_proper _ _ (fmap F ρ[X])).
+    apply func_proper.
     transitivity (β' (X,I) (x,e)).
-    + apply (@func_proper _ _ (β' (X,I))).
+    + apply func_proper.
       split; [reflexivity | symmetry; exact He].
     + symmetry. exact (Hβ (X,I) (x,e)).
   - intros a b c x y z.
     assert (K : β' (T (a,b),c) (β' (a,b) (x,y),z) ≈S
       β (T (a,b),c) (β (a,b) (x,y),z)).
     { transitivity (β' (T (a,b),c) (β (a,b) (x,y),z)).
-      - apply (@func_proper _ _ (β' (T (a,b),c))).
+      - apply func_proper.
         split; [symmetry; exact (Hβ (a,b) (x,y)) | reflexivity].
       - symmetry. exact (Hβ (T (a,b),c) (β (a,b) (x,y),z)). }
     transitivity (fmap F α[a; b; c]
       (β (T (a,b),c) (β (a,b) (x,y),z))).
-    + exact (@func_proper _ _ (fmap F α[a; b; c]) _ _ K).
+    + apply func_proper. exact K.
     + transitivity (β (a,T (b,c)) (x,β (b,c) (y,z)));
         [exact (Ha a b c x y z) |].
       transitivity (β' (a,T (b,c)) (x,β (b,c) (y,z))).
       * exact (Hβ (a,T (b,c)) (x,β (b,c) (y,z))).
-      * apply (@func_proper _ _ (β' (a,T (b,c)))).
+      * apply func_proper.
         split; [reflexivity | exact (Hβ (b,c) (y,z))].
-Defined.
+Qed.
 
 End PointwiseLax.
 
@@ -597,62 +578,39 @@ End PointwiseLax.
 
 Section MonoidCharacterization.
 Universes u p.
-Context {C : Cat} (MC : HasMonoidal C)
-    `(HD : ∀ F G : Fct C (SetCat@{u p _ _}),
-      HasDay C (tensorF (C := C)) F G).
-Let DM
-  : HasMonoidal (FctCat C (SetCat@{u p _ _}))
-  := MonoidalDay MC HD.
-
-(** Compare the inherited Day tensor action with the universal action. *)
-
-(** 比较继承的 Day 张量作用与泛作用。 *)
-
-Local Lemma day_object_tensor_map
-    {F F' G G' : Fct C (SetCat@{u p _ _})}
-    (α : F ⇒ F') (β : G ⇒ G')
-  : tensor_map (IM := HasMonoidal_interchange DM)
-      (X := F) (X' := F') (Y := G) (Y' := G') α β ≈N
-      @DayMapN C (tensorF (C := C)) F F' G G' (HD F G) (HD F' G') α β.
-Proof.
-  exact (day_monoidal_map (tensorF (C := C)) 𝐈
-    (TensorAssocIsoN (IM := HasMonoidal_interchange MC))
-    (TensorUnitorLIsoN (IM := HasMonoidal_interchange MC))
-    (TensorUnitorRIsoN (IM := HasMonoidal_interchange MC))
-    (tensor_pentagon (IM := HasMonoidal_interchange MC))
-    (tensor_map_triangle (IM := HasMonoidal_interchange MC)
-      (IP := HasMonoidal_isPremonoidal MC)) HD α β).
-Defined.
+Context {C : Cat} `{MC : !HasMonoidal C}
+  `{HD : !HasDayFamily (tensorF (C := C))}.
 
 (** The three monoid diagrams are precisely the lax value equations.
     All coend existence and size conditions remain in [HD]. *)
 
 (** 三个幺半群图恰好对应 lax 值方程；全部 coend 存在及大小条件仍在 [HD] 中。 *)
 
-Theorem day_monoid_laws (F : Fct C (SetCat@{u p _ _}))
+Theorem day_monoid_laws {F : FctCat C (SetCat@{u p _ _})}
     (η : DayUnitF 𝐈 ⇒ F)
-    (μ : DayF (tensorF (C := C)) F F ⇒ F)
-  : IsMonoidObj (MC := DM) F η μ ↔
-      is_day_lax MC F (day_unit_value 𝐈 F η)
-        (DayRestrictN (tensorF (C := C)) μ).
+    (μ : DayF tensorF F F ⇒ F)
+  : IsMonoidObj F η μ
+    ↔ is_day_lax (day_unit_value η)
+        (DayRestrictN tensorF μ).
 Proof.
   unfold is_day_lax.
-  split; [intros [Hl Hr Ha]; split; [| split] | intros [Hl [Hr Ha]]; constructor].
-  - apply (fst (day_unit_l_law MC HD F η μ)).
-    rewrite <- (day_object_tensor_map η (IdN (F := F))). exact Hl.
-  - apply (fst (day_unit_r_law MC HD F η μ)).
-    rewrite <- (day_object_tensor_map (IdN (F := F)) η). exact Hr.
-  - apply (fst (day_mul_assoc_law MC HD F μ)).
-    rewrite <- (day_object_tensor_map μ (IdN (F := F))),
-      <- (day_object_tensor_map (IdN (F := F)) μ). exact Ha.
-  - pose proof (snd (day_unit_l_law MC HD F η μ) Hl) as K.
-    rewrite <- (day_object_tensor_map η (IdN (F := F))) in K. exact K.
-  - pose proof (snd (day_unit_r_law MC HD F η μ) Hr) as K.
-    rewrite <- (day_object_tensor_map (IdN (F := F)) η) in K. exact K.
-  - pose proof (snd (day_mul_assoc_law MC HD F μ) Ha) as K.
-    rewrite <- (day_object_tensor_map μ (IdN (F := F))),
-      <- (day_object_tensor_map (IdN (F := F)) μ) in K. exact K.
-Defined.
+  split; [intros [Hl Hr Ha]; split;
+    [| split] | intros [Hl [Hr Ha]]; constructor].
+  - apply (fst (day_unit_l_law η μ)).
+    rewrite <- (day_monoidal_map η IdN). exact Hl.
+  - apply (fst (day_unit_r_law η μ)).
+    rewrite <- (day_monoidal_map IdN η). exact Hr.
+  - apply (fst (day_mul_assoc_law μ)).
+    rewrite <- (day_monoidal_map μ IdN),
+      <- (day_monoidal_map IdN μ). exact Ha.
+  - pose proof (snd (day_unit_l_law η μ) Hl) as K.
+    rewrite <- (day_monoidal_map η IdN) in K. exact K.
+  - pose proof (snd (day_unit_r_law η μ) Hr) as K.
+    rewrite <- (day_monoidal_map IdN η) in K. exact K.
+  - pose proof (snd (day_mul_assoc_law μ) Ha) as K.
+    rewrite <- (day_monoidal_map μ IdN),
+      <- (day_monoidal_map IdN μ) in K. exact K.
+Qed.
 
 End MonoidCharacterization.
 
@@ -669,41 +627,37 @@ End MonoidCharacterization.
 
 Section StructureConversions.
 Universes u p.
-Context {C : Cat} (MC : HasMonoidal C)
-    `(HD : ∀ F G : Fct C (SetCat@{u p _ _}),
-      HasDay C (tensorF (C := C)) F G).
-Let DM
-  : HasMonoidal (FctCat C (SetCat@{u p _ _}))
-  := MonoidalDay MC HD.
-Let SM
-  : HasMonoidal (SetCat@{u p _ _})
-  := @CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct.
+Context {C : Cat} `{MC : !HasMonoidal C}
+  `{HD : !HasDayFamily (tensorF (C := C))}.
 
 (** Extending a lax unit and tensorator satisfies the Day monoid diagrams. *)
 
 (** 延拓 lax 单位和张量子即满足 Day 幺半群图。 *)
 
-Lemma lax_day_monoid_laws (L : @LaxMonoidalFct _ _ MC SM)
-  : IsMonoidObj (MC := DM) L
-      (DayUnitExtendN 𝐈 L (φ₀[L] tt))
-      (DayExtendN (tensorF (C := C)) (LaxDayTensorN MC L)).
+Lemma lax_day_monoid_laws
+    (L : LaxMonoidalFct C (SetCat@{u p _ _}))
+  : IsMonoidObj (L : FctCat C (SetCat@{u p _ _}))
+      (DayUnitExtN (φ₀[L] tt))
+      (DayExtN tensorF (LaxDayTensorN L)).
 Proof.
-  apply (snd (day_monoid_laws MC HD L _ _)).
-  refine (day_lax_transport MC (φ₀[L] tt) _
-    (LaxDayTensorN MC L) _ _ _ (lax_day_coherence MC L)).
-  - symmetry. exact (day_unit_value_extend 𝐈 L (φ₀[L] tt)).
-  - symmetry. exact (day_restrict_extend (tensorF (C := C)) (LaxDayTensorN MC L)).
-Defined.
+  apply (snd (day_monoid_laws _ _)).
+  refine (day_lax_transport (φ₀[L] tt) _
+    (LaxDayTensorN L) _ _ _ (lax_day_coherence L)).
+  - symmetry. exact (day_unit_value_ext (φ₀[L] tt)).
+  - symmetry.
+    exact (day_restrict_ext tensorF (LaxDayTensorN L)).
+Qed.
 
 (** A lax monoidal functor is a monoid for the selected Day structure. *)
 
 (** Lax monoidal 函子构成选定 Day 结构下的幺半群。 *)
 
-Program Definition LaxDayMonoid (L : @LaxMonoidalFct _ _ MC SM)
-  : @MonoidObj _ DM
+Program Definition LaxDayMonoid
+    (L : LaxMonoidalFct C (SetCat@{u p _ _}))
+  : MonoidObj (FctCat C (SetCat@{u p _ _}))
   := MakeMonoidObj L
-    {|monoid_obj_unit := DayUnitExtendN 𝐈 L (φ₀[L] tt)
-    ; monoid_obj_mul := DayExtendN (tensorF (C := C)) (LaxDayTensorN MC L)
+    {|monoid_obj_unit := DayUnitExtN (φ₀[L] tt)
+    ; monoid_obj_mul := DayExtN tensorF (LaxDayTensorN L)
     ; isMonoidObj := lax_day_monoid_laws L
     |}.
 
@@ -711,59 +665,64 @@ Program Definition LaxDayMonoid (L : @LaxMonoidalFct _ _ MC SM)
 
 (** 通过 Yoneda 求值与二元生成，限制 Day 幺半群。 *)
 
-Definition DayMonoidLax (M : @MonoidObj _ DM)
-  : @LaxMonoidalFct _ _ MC SM
-  := DayOperationLax MC _
-      (day_unit_value 𝐈 _ e[M])
-      (DayRestrictN (tensorF (C := C)) m[M])
-      (fst (day_monoid_laws MC HD _ e[M] m[M]) (isMonoidObj M)).
+Definition DayMonoidLax
+    (M : MonoidObj (FctCat C (SetCat@{u p _ _})))
+  : LaxMonoidalFct C (SetCat@{u p _ _})
+  := DayOperationLax
+      (day_unit_value e[M])
+      (DayRestrictN tensorF m[M])
+      (fst (day_monoid_laws e[M] m[M]) (isMonoidObj M)).
 
 (** The Day unit survives restriction followed by extension. *)
 
 (** Day 单位在先限制后延拓的往返中保持不变。 *)
 
-Lemma day_monoid_unit_roundtrip (M : @MonoidObj _ DM)
-  : e[LaxDayMonoid (DayMonoidLax M)] ≈N
-      e[M].
+Lemma day_monoid_unit_roundtrip
+    (M : MonoidObj (FctCat C (SetCat@{u p _ _})))
+  : e[LaxDayMonoid (DayMonoidLax M)] ≈N e[M].
 Proof.
-  exact (day_unit_extend_value 𝐈 _ e[M]).
-Defined.
+  exact (day_unit_ext_value e[M]).
+Qed.
 
 (** The Day multiplication survives the same round trip. *)
 
 (** Day 乘法在相同往返中保持不变。 *)
 
-Lemma day_monoid_mul_roundtrip (M : @MonoidObj _ DM)
-  : m[LaxDayMonoid (DayMonoidLax M)] ≈N
-      m[M].
+Lemma day_monoid_mul_roundtrip
+    (M : MonoidObj (FctCat C (SetCat@{u p _ _})))
+  : m[LaxDayMonoid (DayMonoidLax M)] ≈N m[M].
 Proof.
-  transitivity (DayExtendN (tensorF (C := C))
-    (DayRestrictN (tensorF (C := C)) m[M])).
-  - apply (day_extend_proper (tensorF (C := C))
-      (F := (M : Ob _)) (G := (M : Ob _)) (H := (M : Ob _)) (HD := HD _ _)).
+  transitivity (DayExtN tensorF
+    (DayRestrictN tensorF m[M])).
+  - apply (day_ext_proper tensorF
+      (F := (M : Ob _)) (G := (M : Ob _)) (H := (M : Ob _))
+      (HD := hasDay (HasDayFamily := HD) (M : Ob _) (M : Ob _))).
     intros [X Y] [x y]. reflexivity.
-  - exact (day_extend_restrict (tensorF (C := C)) m[M]).
-Defined.
+  - exact (day_ext_restrict tensorF m[M]).
+Qed.
 
 (** The native lax unit survives extension followed by restriction. *)
 
 (** 原生 lax 单位在先延拓后限制的往返中保持不变。 *)
 
-Lemma day_lax_unit_roundtrip (L : @LaxMonoidalFct _ _ MC SM)
+Lemma day_lax_unit_roundtrip
+    (L : LaxMonoidalFct C (SetCat@{u p _ _}))
   : φ₀[DayMonoidLax (LaxDayMonoid L)] ≈ φ₀[L].
 Proof.
-  intros []. exact (day_unit_value_extend 𝐈 L (φ₀[L] tt)).
-Defined.
+  intros []. exact (day_unit_value_ext (φ₀[L] tt)).
+Qed.
 
 (** The native tensorator survives that round trip in natural equality. *)
 
 (** 原生张量子在该往返中按自然相等保持不变。 *)
 
-Lemma day_lax_tensor_roundtrip (L : @LaxMonoidalFct _ _ MC SM)
-  : lax_tensorN (hasLaxMonoidalF (DayMonoidLax (LaxDayMonoid L))) ≈N lax_tensorN (hasLaxMonoidalF L).
+Lemma day_lax_tensor_roundtrip
+    (L : LaxMonoidalFct C (SetCat@{u p _ _}))
+  : lax_tensorN (hasLaxMonoidalF (DayMonoidLax (LaxDayMonoid L)))
+    ≈N lax_tensorN (hasLaxMonoidalF L).
 Proof.
   intros q xy.
-  exact (day_restrict_extend (tensorF (C := C)) (LaxDayTensorN MC L) q xy).
-Defined.
+  exact (day_restrict_ext tensorF (LaxDayTensorN L) q xy).
+Qed.
 
 End StructureConversions.

@@ -36,24 +36,26 @@ From Cats Require Export
 Section ParameterExtension.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
-Context {F G K : Fct C (SetCat@{u p _ _})} (W : SetC@{u p}).
+Context {F G K : Fct C (SetCat@{u p _ _})}.
 
 (** Pair every value of a diagram with the fixed parameter. *)
 
 (** 将图式的每个值与固定参数配对。 *)
 
-Definition DayParameterF {J : Cat} (D : Fct J (SetCat@{u p _ _}))
+Definition DayParamF {J : Cat}
+    (W : SetC@{u p}) (D : Fct J (SetCat@{u p _ _}))
   : Fct J SetCat
   := PointwiseProductF D
       (@ConstF J SetCat W).
 
-Context (β : DayParameterF (DayValuesF F G) ⇒ (K ∘F T)).
+Context {W : SetC@{u p}}
+    (β : DayParamF W (DayValuesF F G) ⇒ (K ∘F T)).
 
 (** Fixing a parameter recovers an ordinary natural binary operation. *)
 
 (** 固定参数恢复通常的自然二元操作。 *)
 
-Program Definition DayParameterSliceN (w : W)
+Program Definition DayParamSliceN (w : W)
   : DayValuesF F G ⇒ (K ∘F T)
   :=
   {|nt q := {|func xy := β q (xy,w)|}
@@ -70,51 +72,51 @@ Defined.
 
 (** 加权余楔组成保持参数相等的族。 *)
 
-Global Instance day_parameter_cowedge_proper (Z : @Ob C)
+Global Instance day_param_cowedge_proper (Z : C)
   : Proper ([≈S] ==> CowedgeEq)
-      (λ w, DayExtendCowedge T (DayParameterSliceN w) Z).
+      (λ w, DayExtCowedge T (DayParamSliceN w) Z).
 Proof.
   intros w w' H q [[h] xy].
   apply (@func_proper _ _ (fmap K h)).
   exact (@func_proper _ _ (β q) (xy,w) (xy,w') (reflexivity xy, H)).
 Defined.
 
-Context `{HD : !HasDay C T F G}.
+Context `{HD : !HasDay T F G}.
 
 (** Keep the parameter beside the convolution while descending the slices. *)
 
 (** 在切片下降时，将参数保留在卷积旁边。 *)
 
-Definition day_parameter_extend (Z : @Ob C)
+Definition day_param_ext (Z : C)
   : (DayF T F G Z ×S W) →r K Z
   := coend_parameter_desc
-      (λ w, DayExtendCowedge T (DayParameterSliceN w) Z)
-      (day_parameter_cowedge_proper Z).
+      (λ w, DayExtCowedge T (DayParamSliceN w) Z)
+      (day_param_cowedge_proper Z).
 
 (** The existing natural extensions give naturality in the output object. *)
 
 (** 已有自然延拓给出关于输出对象的自然性。 *)
 
-Program Definition DayParameterExtendN
-  : DayParameterF (DayF T F G) ⇒ K
+Program Definition DayParamExtN
+  : DayParamF W (DayF T F G) ⇒ K
   :=
-  {|nt Z := day_parameter_extend Z
+  {|nt Z := day_param_ext Z
   |}.
 Next Obligation.
   intros [z w].
-  exact (nat_naturality (DayExtendN T (DayParameterSliceN w)) f z).
+  exact (nat_naturality (DayExtN T (DayParamSliceN w)) f z).
 Defined.
 
 (** Extension evaluates each weighted pair and leaves its parameter fixed. *)
 
 (** 延拓求值每个加权对并保持其参数固定。 *)
 
-Lemma day_parameter_extend_β {Z : @Ob C} (q : @Ob (C ×C C))
+Lemma day_param_ext_β {Z : C} (q : C ×C C)
     (h : Hom (T q) Z) (xy : DayValuesF F G q) (w : W)
-  : DayParameterExtendN Z (day_inject T F G q h xy,w) ≈S
+  : DayParamExtN Z (day_inject T F G q h xy,w) ≈S
       fmap K h (β q (xy,w)).
 Proof.
-  exact (day_extend_β T (DayParameterSliceN w) q h xy).
+  exact (day_ext_β T (DayParamSliceN w) q h xy).
 Defined.
 
 End ParameterExtension.
@@ -134,14 +136,14 @@ Section ParameterDistinction.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
 Context (F G : Fct C (SetCat@{u p _ _}))
-    `{HD : !HasDay C T F G}.
-Context (W : SetC@{u p}) {Z : @Ob C} {E : SetC@{u p}}.
+    `{HD : !HasDay T F G}.
+Context (W : SetC@{u p}) {Z : C} {E : SetC@{u p}}.
 
 (** A map out of the parameterized convolution is determined on generators. *)
 
 (** 从带参数卷积出发的映射由其在生成元上的值决定。 *)
 
-Lemma day_parameter_hom_ext (f g : (DayF T F G Z ×S W) →r E)
+Lemma day_param_hom_ext (f g : (DayF T F G Z ×S W) →r E)
     (H : ∀ q (h : Hom (T q) Z) (xy : DayValuesF F G q) (w : W),
       f (day_inject T F G q h xy,w) ≈S
       g (day_inject T F G q h xy,w))
@@ -169,21 +171,21 @@ Section ParameterUniqueness.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
 Context {F G K : Fct C (SetCat@{u p _ _})}
-    `{HD : !HasDay C T F G} (W : SetC@{u p}).
+    `{HD : !HasDay T F G} {W : SetC@{u p}}.
 
 (** Identity-generator values uniquely determine a natural transformation. *)
 
 (** 恒等生成元上的值唯一决定自然变换。 *)
 
-Lemma day_parameter_extend_unique
-    (β : DayParameterF W (DayValuesF F G) ⇒ (K ∘F T))
-    (α : DayParameterF W (DayF T F G) ⇒ K)
+Lemma day_param_ext_unique
+    (β : DayParamF W (DayValuesF F G) ⇒ (K ∘F T))
+    (α : DayParamF W (DayF T F G) ⇒ K)
     (H : ∀ q (xy : DayValuesF F G q) (w : W),
       α (T q) (day_inject T F G q id xy,w) ≈S β q (xy,w))
-  : α ≈N DayParameterExtendN T W β.
+  : α ≈N DayParamExtN T β.
 Proof.
   intros Z.
-  apply (@day_parameter_hom_ext C T F G HD W Z (K Z)).
+  apply (@day_param_hom_ext C T F G HD W Z (K Z)).
   intros q h xy w.
   transitivity (fmap K h (α (T q) (day_inject T F G q id xy,w))).
   - transitivity (α Z
@@ -196,25 +198,25 @@ Proof.
     + exact (nat_naturality α h (day_inject T F G q id xy,w)).
   - transitivity (fmap K h (β q (xy,w))).
     + exact (@func_proper _ _ (fmap K h) _ _ (H q xy w)).
-    + symmetry. exact (day_parameter_extend_β T W β q h xy w).
+    + symmetry. exact (day_param_ext_β T β q h xy w).
 Defined.
 
 (** Pointwise equality of operations is sufficient; law witnesses are ignored. *)
 
 (** 操作逐点相等已充分，不比较定律见证。 *)
 
-Lemma day_parameter_extend_proper
-    (β γ : DayParameterF W (DayValuesF F G) ⇒ (K ∘F T))
+Lemma day_param_ext_proper
+    (β γ : DayParamF W (DayValuesF F G) ⇒ (K ∘F T))
     (H : β ≈N γ)
-  : DayParameterExtendN T W β ≈N DayParameterExtendN T W γ.
+  : DayParamExtN T β ≈N DayParamExtN T γ.
 Proof.
-  intros Z. apply (@day_parameter_hom_ext C T F G HD W Z (K Z)).
+  intros Z. apply (@day_param_hom_ext C T F G HD W Z (K Z)).
   intros q h xy w.
   transitivity (fmap K h (β q (xy,w))).
-  - exact (day_parameter_extend_β T W β q h xy w).
+  - exact (day_param_ext_β T β q h xy w).
   - transitivity (fmap K h (γ q (xy,w))).
     + exact (@func_proper _ _ (fmap K h) _ _ (H q (xy,w))).
-    + symmetry. exact (day_parameter_extend_β T W γ q h xy w).
+    + symmetry. exact (day_param_ext_β T γ q h xy w).
 Defined.
 
 End ParameterUniqueness.
@@ -234,30 +236,30 @@ Section ParameterChange.
 Universes u p.
 Context {C : Cat} (T : Fct (C ×C C) C).
 Context {F G K L : Fct C (SetCat@{u p _ _})}
-    `{HD : !HasDay C T F G}.
+  `{HD : !HasDay T F G}.
 Context {W V : SetC@{u p}}
-    (β : DayParameterF W (DayValuesF F G) ⇒ (K ∘F T))
-    (γ : DayParameterF V (DayValuesF F G) ⇒ (L ∘F T))
-    (k : W →r V) (ψ : K ⇒ L).
+  (β : DayParamF W (DayValuesF F G) ⇒ (K ∘F T))
+  (γ : DayParamF V (DayValuesF F G) ⇒ (L ∘F T))
+  (k : W →r V) (ψ : K ⇒ L).
 
 (** Commuting on binary generators is sufficient for all convolution values. *)
 
 (** 在二元生成元上交换已足以推出全部卷积值上的交换。 *)
 
-Lemma day_parameter_extend_change
+Lemma day_param_ext_change
     (H : ∀ q (xy : DayValuesF F G q) (w : W),
       γ q (xy,k w) ≈S ψ (T q) (β q (xy,w)))
-    (Z : @Ob C) (z : DayF T F G Z) (w : W)
-  : DayParameterExtendN T V γ Z (z,k w) ≈S
-      ψ Z (DayParameterExtendN T W β Z (z,w)).
+    (Z : C) (z : DayF T F G Z) (w : W)
+  : DayParamExtN T γ Z (z,k w) ≈S
+      ψ Z (DayParamExtN T β Z (z,w)).
 Proof.
-  pose (α := ψ ∘Nv DayExtendN T (DayParameterSliceN T W β w)).
-  assert (HE : α ≈N DayExtendN T (DayParameterSliceN T V γ (k w))).
-  { apply (day_extend_unique T (DayParameterSliceN T V γ (k w)) α).
+  pose (α := ψ ∘Nv DayExtN T (DayParamSliceN T β w)).
+  assert (HE : α ≈N DayExtN T (DayParamSliceN T γ (k w))).
+  { apply (day_ext_unique T (DayParamSliceN T γ (k w)) α).
     intros q xy.
     transitivity (ψ (T q) (β q (xy,w))).
     - exact (@func_proper _ _ (ψ (T q)) _ _
-        (day_restrict_extend T (DayParameterSliceN T W β w) q xy)).
+        (day_restrict_ext T (DayParamSliceN T β w) q xy)).
     - symmetry. exact (H q xy w). }
   symmetry. exact (HE Z z).
 Defined.

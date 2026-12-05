@@ -29,25 +29,19 @@ Local Open Scope monoidal_scope.
 
 Section Comparison.
 Universes u p.
-Context {C : Cat} (MC : HasMonoidal C)
-    `(HD : ∀ F G : Fct C (SetCat@{u p _ _}),
-      HasDay C (tensorF (C := C)) F G).
-Let DM
-  : HasMonoidal (FctCat C (SetCat@{u p _ _}))
-  := MonoidalDay MC HD.
-Let SM
-  : HasMonoidal (SetCat@{u p _ _})
-  := @CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct.
+Context {C : Cat} `{MC : !HasMonoidal C}
+  `{HD : !HasDayFamily (tensorF (C := C))}.
 
 (** Extend lax functors and their monoidal transformations to Day monoids. *)
 
 (** 将 lax 函子及其幺半变换延拓为 Day 幺半群。 *)
 
 Program Definition LaxDayMonoidF
-  : Fct (LaxMonoidalFctCat C SetCat) (@MonoidCat _ DM)
+  : Fct (LaxMonoidalFctCat C (SetCat@{u p _ _}))
+      (MonoidCat (FctCat C (SetCat@{u p _ _})))
   :=
-  {|fobj := LaxDayMonoid MC HD
-  ; fmap L K α := (α.1; fst (lax_day_monoid_hom MC HD L K α.1) α.2)
+  {|fobj := LaxDayMonoid
+  ; fmap L K α := (α.1; fst (lax_day_monoid_hom L K α.1) α.2)
   ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
@@ -63,10 +57,11 @@ Next Obligation. intros Q x. reflexivity. Qed.
 (** 将 Day 幺半群及同态限制为原生 lax 呈现。 *)
 
 Program Definition DayMonoidLaxF
-  : Fct (@MonoidCat _ DM) (LaxMonoidalFctCat C SetCat)
+  : Fct (MonoidCat (FctCat C (SetCat@{u p _ _})))
+      (LaxMonoidalFctCat C (SetCat@{u p _ _}))
   :=
-  {|fobj := DayMonoidLax MC HD
-  ; fmap M N α := (α.1; fst (day_monoid_hom_laws MC HD M N α.1) α.2)
+  {|fobj := DayMonoidLax
+  ; fmap M N α := (α.1; fst (day_monoid_hom_laws M N α.1) α.2)
   ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
@@ -92,23 +87,23 @@ Next Obligation. intros Q x. reflexivity. Qed.
 
 (** Lax 往返比较保持单位与张量子。 *)
 
-Lemma day_lax_roundtrip_hom (L : @LaxMonoidalFct _ _ MC SM)
-  : is_lax_monoidal_hom (DayMonoidLax MC HD (LaxDayMonoid MC HD L)) L IdN.
+Lemma day_lax_roundtrip_hom (L : LaxMonoidalFct C (SetCat@{u p _ _}))
+  : is_lax_monoidal_hom (DayMonoidLax (LaxDayMonoid L)) L IdN.
 Proof.
   split.
-  - intros []. exact (day_lax_unit_roundtrip MC HD L tt).
-  - intros X Y [x y]. exact (day_lax_tensor_roundtrip MC HD L (X,Y) (x,y)).
+  - intros []. exact (day_lax_unit_roundtrip L tt).
+  - intros X Y [x y]. exact (day_lax_tensor_roundtrip L (X,Y) (x,y)).
 Defined.
 
 (** Use the general chosen-inverse preservation theorem for its inverse. *)
 
 (** 对其逆复用一般的指定逆保持性定理。 *)
 
-Lemma day_lax_roundtrip_inv_hom (L : @LaxMonoidalFct _ _ MC SM)
-  : is_lax_monoidal_hom L (DayMonoidLax MC HD (LaxDayMonoid MC HD L)) IdN.
+Lemma day_lax_roundtrip_inv_hom (L : LaxMonoidalFct C (SetCat@{u p _ _}))
+  : is_lax_monoidal_hom L (DayMonoidLax (LaxDayMonoid L)) IdN.
 Proof.
   exact (lax_monoidal_hom_inverse
-    (DayMonoidLax MC HD (LaxDayMonoid MC HD L)) L IdN
+    (DayMonoidLax (LaxDayMonoid L)) L IdN
     (day_lax_roundtrip_hom L)
     (nat_id_iso L)).
 Defined.
@@ -117,33 +112,26 @@ Defined.
 
 (** Day 往返按指定相等保持两项运算。 *)
 
-Lemma day_monoid_roundtrip_hom (M : @MonoidObj _ DM)
-  : is_monoid_hom (LaxDayMonoid MC HD (DayMonoidLax MC HD M)) M IdN.
+Lemma day_monoid_roundtrip_hom (M : MonoidObj (FctCat C (SetCat@{u p _ _})))
+  : is_monoid_hom (LaxDayMonoid (DayMonoidLax M)) M IdN.
 Proof.
   split.
-  - intros X x. exact (day_monoid_unit_roundtrip MC HD M X x).
-  - change (m[LaxDayMonoid MC HD (DayMonoidLax MC HD M)] ≈N
-      (m[M] ∘Nv tensor_map (IM := HasMonoidal_interchange DM) IdN IdN)).
-    rewrite (tensor_map_id (IM := HasMonoidal_interchange DM) M M).
-    intros X x. exact (day_monoid_mul_roundtrip MC HD M X x).
+  - intros X x. exact (day_monoid_unit_roundtrip M X x).
+  - rewrite tensor_map_id.
+    intros X x. exact (day_monoid_mul_roundtrip M X x).
 Defined.
 
 (** The reverse identity component uses the same round-trip equations. *)
 
 (** 反向恒等分量使用相同的往返方程。 *)
 
-Lemma day_monoid_roundtrip_inv_hom (M : @MonoidObj _ DM)
-  : is_monoid_hom M (LaxDayMonoid MC HD (DayMonoidLax MC HD M)) IdN.
+Lemma day_monoid_roundtrip_inv_hom (M : MonoidObj (FctCat C (SetCat@{u p _ _})))
+  : is_monoid_hom M (LaxDayMonoid (DayMonoidLax M)) IdN.
 Proof.
   split.
-  - intros X x. symmetry. exact (day_monoid_unit_roundtrip MC HD M X x).
-  - change (m[M] ≈N
-      (m[LaxDayMonoid MC HD (DayMonoidLax MC HD M)] ∘Nv
-        tensor_map (IM := HasMonoidal_interchange DM) IdN IdN)).
-    rewrite (tensor_map_id (IM := HasMonoidal_interchange DM)
-      (LaxDayMonoid MC HD (DayMonoidLax MC HD M))
-      (LaxDayMonoid MC HD (DayMonoidLax MC HD M))).
-    intros X x. symmetry. exact (day_monoid_mul_roundtrip MC HD M X x).
+  - intros X x. symmetry. exact (day_monoid_unit_roundtrip M X x).
+  - rewrite tensor_map_id.
+    intros X x. symmetry. exact (day_monoid_mul_roundtrip M X x).
 Defined.
 
 (** ** Natural Round Trips and Category Equivalence
@@ -230,7 +218,8 @@ Defined.
     范畴等价。 *)
 
 Definition day_lax_monoid_equiv
-  : LaxMonoidalFctCat C SetCat ≃C (@MonoidCat _ DM)
+  : LaxMonoidalFctCat C (SetCat@{u p _ _})
+    ≃C MonoidCat (FctCat C (SetCat@{u p _ _}))
   := (LaxDayMonoidF; (DayMonoidLaxF;
       (day_lax_roundtrip_iso,day_monoid_roundtrip_iso))).
 
@@ -238,7 +227,7 @@ Definition day_lax_monoid_equiv
 
 (** 选定单位与余单位满足正向比较三角形。 *)
 
-Lemma day_comparison_triangle_lax (L : @LaxMonoidalFct _ _ MC SM)
+Lemma day_comparison_triangle_lax (L : LaxMonoidalFct C (SetCat@{u p _ _}))
   : DayMonoidRoundtripN (LaxDayMonoidF L) ∘
       fmap LaxDayMonoidF (DayLaxRoundtripInvN L) ≈ id.
 Proof. intros X x. change (x ≈S x). reflexivity. Defined.
@@ -247,7 +236,7 @@ Proof. intros X x. change (x ≈S x). reflexivity. Defined.
 
 (** 反向三角形同样只比较底层变换。 *)
 
-Lemma day_comparison_triangle_monoid (M : @MonoidObj _ DM)
+Lemma day_comparison_triangle_monoid (M : MonoidObj (FctCat C (SetCat@{u p _ _})))
   : fmap DayMonoidLaxF (DayMonoidRoundtripN M) ∘
       DayLaxRoundtripInvN (DayMonoidLaxF M) ≈ id.
 Proof. intros X x. change (x ≈S x). reflexivity. Defined.
