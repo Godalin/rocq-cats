@@ -1,47 +1,96 @@
 From Cats Require Import
-  Cat.Computational.Freyd.RoundTrip
+  Cat.Computational.Arrow.Pure
+  Cat.Computational.Arrow.Static
+  Cat.Computational.Freyd
   Instance.Bool.Group
-  Instance.Set.Cartesian
+  Instance.Set.CCC
+  Instance.Set.Product
+  Instance.Set.Reader
   Instance.Set.State.
 
 Local Open Scope computation_scope.
+Local Open Scope monoidal_scope.
 
-(** Packing does not select another structure on the same native functor. *)
+Section ClassicalView.
+Context {C K : Cat} `{HC : !HasCartesian C} (A : FreydCat C K).
+Let D := FreydPremonoidal A.
+Let J : Fct C D := ArrowPureF A.
 
-Section Choices.
-Context {C K : Cat} (F : Fct C K) (chosen other : HasFreyd F).
+Example left_pure {X Y : C} (Z : C) (f : Hom X Y)
+  : tensor_l (C := D) Z (fmap J f) ≈ fmap J (id[Z] × f).
+Proof. exact (arrow_second_arr A f Z). Qed.
 
-Let packed := MakeFreydCat F chosen.
+Example right_pure {X Y : C} (Z : C) (f : Hom X Y)
+  : tensor_r (C := D) Z (fmap J f) ≈ fmap J (f × id[Z]).
+Proof. exact (arrow_first_arr A f Z). Qed.
 
-Example selected_functor : FreydCatToFct packed = F
+Example central_pure {X Y : C} (f : Hom X Y)
+  : is_central (C := D) (fmap J f).
+Proof. exact (arrow_pure_central A f). Qed.
+
+Example pure_left_unitor (X : C)
+  : @HomEq D _ _ (tensor_unitor_l (C := D) X).1
+      (fmap J (tensor_unitor_l (C := C) X).1).
+Proof. reflexivity. Qed.
+
+Example pure_right_unitor (X : C)
+  : @HomEq D _ _ (tensor_unitor_r (C := D) X).1
+      (fmap J (tensor_unitor_r (C := C) X).1).
+Proof. reflexivity. Qed.
+
+Example pure_associator (X Y Z : C)
+  : @HomEq D _ _ (tensor_assoc (C := D) X Y Z).1
+      (fmap J (tensor_assoc (C := C) X Y Z).1).
+Proof. reflexivity. Qed.
+
+Example pure_symmetry (X Y : C)
+  : @HomEq D _ _ (tensor_sym (C := D) X Y)
+      (fmap J (⟨π2, π1⟩ : Hom (X × Y) (Y × X))).
+Proof. reflexivity. Qed.
+End ClassicalView.
+
+Definition PureFreyd : FreydCat SetCat SetCat := PureArrow.
+Definition ReaderFreyd : FreydCat SetCat (StaticCat (CC := SetCat_HasCC) (ReaderA BoolS))
+  := StaticArrow (CC := SetCat_HasCC) (ReaderA BoolS).
+Definition StateFreyd : FreydCat SetCat _ := StateArrow BoolS.
+
+Local Definition PureView := FreydPremonoidal PureFreyd.
+Local Definition ReaderView := FreydPremonoidal ReaderFreyd.
+Local Definition StateView := FreydPremonoidal StateFreyd.
+
+Example pure_exchange
+  : tensor_sym (C := PureView) BoolS BoolS (true,false) = (false,true)
   := eq_refl.
 
-Example selected_product
-  : @hasValueProduct C K packed (hasFreyd packed)
-    = @hasValueProduct C K F chosen
+Example reader_exchange (environment : bool)
+  : tensor_sym (C := ReaderView) BoolS BoolS tt environment (true,false) = (false,true)
   := eq_refl.
 
-Example selected_boundary (X Y : C)
-  : @freyd_tensor_objects C K packed (hasFreyd packed) X Y
-    = @freyd_tensor_objects C K F chosen X Y
+Example state_left_context (f : BoolS →r StateF BoolS BoolS)
+    (z x s : bool)
+  : tensor_l (C := StateView) (X := BoolS) (Y := BoolS) BoolS f (z,x) s
+    = ((z, fst (f x s)), snd (f x s))
   := eq_refl.
 
-Example transported_boundary (X Y : C)
-  : (FreydTensorIso packed X Y).1
-    = @eq_to_hom (FreydComputations F) _ _
-        (@freyd_tensor_objects C K F chosen X Y)
+Example state_right_context (f : BoolS →r StateF BoolS BoolS)
+    (z x s : bool)
+  : tensor_r (C := StateView) (X := BoolS) (Y := BoolS) BoolS f (x,z) s
+    = ((fst (f x s),z), snd (f x s))
   := eq_refl.
 
-Fail Check (eq_refl : hasFreyd packed = other).
+Definition put_state (s : BoolS) : BoolS →r StateF BoolS BoolS.
+Proof.
+  refine {|func := λ x : BoolS, (_ : BoolS →r (BoolS ×S BoolS))|}.
+  exact {|func _ := (x,s)|}.
+Defined.
 
-End Choices.
+Example state_left_then_right
+  : @tensor_sequence StateView _ BoolS BoolS BoolS BoolS (put_state true) (put_state false)
+      (false,true) false = ((false,true),false)
+  := eq_refl.
 
-(** Reindexing the actual state computation and returning to an Arrow
-    still runs the supplied state transition. *)
-
-Example state_round_trip_context (f : BoolS →r StateF BoolS BoolS)
-    (context_value input state : bool)
-  : context[ArrowFreydRoundTrip (HC := SetCat_HasCartesian) (StateArrow BoolS); BoolS; f]
-      (context_value,input) state
-    = ((context_value, fst (f input state)), snd (f input state))
+Example state_right_then_left
+  : (tensor_r (C := StateView) (X := BoolS) (Y := BoolS) BoolS (put_state true)
+      ∘ tensor_l (C := StateView) (X := BoolS) (Y := BoolS) BoolS (put_state false))
+      (false,true) false = ((false,true),true)
   := eq_refl.

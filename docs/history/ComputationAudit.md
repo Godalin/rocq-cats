@@ -838,7 +838,25 @@ configuration were added or changed. This task-branch foundation is ready
 for independent integration; `typeprop` and batch PDF export remain with
 the integration session.
 
+## Freyd as a cartesian Arrow
+
+[FreydCat](../../theories/Cat/Computational/Freyd.v) is the named
+cartesian specialization of computational `Arrow`, not a separate package.
+`ArrowPureF` gives the identity-on-objects pure inclusion into the induced
+computation category. `FreydPremonoidal` uses the existing
+[ArrowSymPremonoidal](../../theories/Cat/Computational/Arrow/Symmetric.v)
+construction on the same Arrow and finite products. Its tensor objects and
+unit are the chosen value products and terminal object by construction.
+Left action comes from the Arrow context, right action from pure exchange,
+and both unitors, the associator and the symmetry are pure lifts. The pure
+image is central, but computations need not have products or satisfy
+unrestricted effect interchange. No object-equality transports or duplicate
+Arrow/Freyd round trips are part of this presentation.
+
 ## Symmetric contexts and Freyd foundation
+
+The Freyd package described in this historical checkpoint was later replaced
+by the [cartesian Arrow presentation](#freyd-as-a-cartesian-arrow).
 
 This user-authorized serial batch starts from `4098284` on
 `monoidal-cat-view`. The classical conditions were rechecked against
@@ -871,7 +889,7 @@ context positions without exchanging the execution of two effects.
 
 [ArrowSymPremonoidal](../../theories/Cat/Computational/Arrow/Symmetric.v)
 
-[FreydCat](../../theories/Cat/Computational/Freyd/Core.v) bundles the pure
+The former `FreydCat` bundled the pure
 ambient functor with chosen cartesian values and symmetric premonoidal
 computations. Its actual computation category is the existing induced
 category indexed by value objects. `FreydPureF` therefore has identity
@@ -888,7 +906,7 @@ transport. Context preservation, both unitors, both nested associator
 boundaries and symmetry use those same witnesses coherently, and every
 arrow equation uses specified Hom equality. There is no UIP, function
 extensionality, proof irrelevance or identification of law records.
-[ArrowFreyd](../../theories/Cat/Computational/Arrow/Freyd.v) reuses the
+The former `ArrowFreyd` reused the
 same pure functor, finite-product choices and symmetric computation
 parent. All its object equalities are reflexive, so boundary transports
 compute to identities; preservation reuses the existing Arrow laws.
@@ -925,6 +943,10 @@ remain with integration.
 
 ## Freyd reconstruction and round trips
 
+This checkpoint describes the former independent Freyd package. The current
+[cartesian Arrow presentation](#freyd-as-a-cartesian-arrow) derives the
+classical structure directly and no longer needs these translations.
+
 This slice continues the symmetric/Freyd foundation on `monoidal-cat-view`
 from `af3d0fe`. It delivers the reverse translation and explicit round-trip
 comparisons deferred by that slice. Ordinary arrow categories, self
@@ -942,18 +964,17 @@ argument. Equality isomorphisms, commuting-square composition and the
 natural-isomorphism comparison for induced factorization live with their
 general category theories.
 
-[Freyd contexts](../../theories/Cat/Computational/Freyd/Context.v) conjugate
-the original left action by exactly the tensor boundaries supplied by the
+The former `Freyd.Context` module conjugated the original left action by exactly the tensor boundaries supplied by the
 Freyd structure. Fixed and nested boundaries form natural transformations
 and natural isomorphisms. Naturality across these boundaries derives the
 value-unit and value-associativity equations without identifying equality
-witnesses. [FreydArrow](../../theories/Cat/Computational/Freyd/Arrow.v)
-therefore reconstructs the computational Arrow from the same selected
+witnesses. The former `FreydArrow`
+therefore reconstructed the computational Arrow from the same selected
 cartesian values and pure inclusion. Computational witnesses, conjugating
 inverse maps and model reductions remain transparent.
 
-The [round-trip module](../../theories/Cat/Computational/Freyd/RoundTrip.v)
-compares Arrow pure maps and contexts in specified Hom equality and the
+The former `Freyd.RoundTrip` module
+compared Arrow pure maps and contexts in specified Hom equality and the
 pure functors by natural isomorphism. On the Freyd side it supplies an
 actual categorical equivalence in the existing `CatCat` interface between
 the original and returned value-indexed computation categories. Its pure
