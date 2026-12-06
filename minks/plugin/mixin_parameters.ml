@@ -676,6 +676,13 @@ let () =
     let path = match p with GlobRef.ConstRef c -> Constant.modpath c | _ -> raise No_clause in
     let data = in_module path predicate Rocq.gref p ~depth target in
     state, ((), Some data), [] in
+  ignore (BuiltIn.declare ~file_name:"minks.projection-search" [
+    BuiltIn.MLCode (Pred ("minks.projection-enabled",
+      In (Rocq.gref, "Projection", In (Rocq.gref, "Class",
+      Easy "Check that the named projection hint has not been removed.")),
+      (fun projection target ~depth:_ ->
+        if not (Projection_hint.enabled projection target) then raise No_clause)),
+      BuiltIn.DocAbove)]);
   ignore (BuiltIn.declare ~file_name:"minks.combinations" [
     BuiltIn.MLData checked_plan;
     BuiltIn.MLConstants [plan_parents_pred; local_info_pred; recheck_pred; local_origin_pred; local_entry_pred; owned_key_pred];
@@ -740,6 +747,12 @@ let () =
             body.Declarations.mind_consnames
         end;
         state, (), [])),
+      BuiltIn.DocAbove);
+    BuiltIn.MLCode (Pred ("minks.projection-hint",
+      In (Rocq.gref, "Packed projection",
+      In (Rocq.gref, "Target class",
+      Easy "Register the shared selected-source tactic for this projection.")),
+      (fun projection target ~depth:_ -> Projection_hint.register (Globnames.destConstRef projection) target)),
       BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.cut-assembly",
       In (BuiltInData.list Rocq.gref, "Component projections",

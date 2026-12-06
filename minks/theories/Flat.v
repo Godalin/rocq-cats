@@ -1,5 +1,6 @@
 From elpi Require Import elpi.
 From Minks Require Import Spec.
+From Minks Require Search.
 
 (** * Flat structure generator
 
@@ -294,10 +295,16 @@ Elpi File minks.flat lp:{{
       Outgoing,
     std.append Outgoing Incoming Views.
 
-  pred register-field i:int, i:list component, i:list (pair id constant), i:component.
-  register-field Priority Cs Fs (slot Key (mixin-kind Ref) Ds) :-
+  pred register-packed-projection i:constant, i:gref.
+  register-packed-projection C Target :-
+    minks.projection-hint (const C) Target,
+    coq.TC.declare-instance (const C) 4.
+
+  pred register-field i:(pred i:constant, i:gref), i:list component,
+      i:list (pair id constant), i:component.
+  register-field Register Cs Fs (slot Key (mixin-kind Ref) Ds) :-
     if (auto-instance Cs (slot Key (mixin-kind Ref) Ds))
-      (std.mem Fs (pr Key C), coq.TC.declare-instance (const C) Priority)
+      (std.mem Fs (pr Key C), Register C Ref)
       true.
   register-field _ _ Fs (slot Key (native-kind _) _) :-
     std.mem Fs (pr Key C),
@@ -370,7 +377,7 @@ Elpi File minks.flat lp:{{
     if (Head = ref-head Ref, coq.arguments.implicit Ref Imps, Imps = [_ | _])
       (@global! => coq.arguments.set-implicit (indt I) Imps) true,
     C = slot "carrier" (native-kind Head) {key-inputs Keys}, Cs = [C],
-    coq.env.projections I [some P], register-field 1 Cs [pr "carrier" P] C.
+    coq.env.projections I [some P], register-field register-packed-projection Cs [pr "carrier" P] C.
 
   pred struct-universes o:upoly-decl.
   pred bind-header i:list header-binder, i:indt-decl, o:indt-decl.
@@ -447,7 +454,7 @@ Elpi File minks.flat lp:{{
   generate-views N Parents Cs I Views Packers :-
     family-global (indt I) ChildTy,
     std.map Cs component-key Keys, stored-fields I Keys Fields,
-    std.forall Cs (register-field 1 Cs Fields),
+    std.forall Cs (register-field register-packed-projection Cs Fields),
     std.assert! (ancestors Parents [] Reversed) "Could not read the ancestors",
     std.rev Reversed Ancestors,
     std.map Ancestors

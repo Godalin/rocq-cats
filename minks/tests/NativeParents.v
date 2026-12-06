@@ -240,6 +240,25 @@ Example same_reassembled_map
   := eq_refl.
 End CompareMaps.
 
+(** Infer the unknown map from a pack, both for a checked header and after
+    Section discharge. The selected law depends on that very map. *)
+
+Section SelectedMaps.
+Context {A : Type} (B : Type) (a : A).
+
+Definition selected_header (p : HeaderMap B a) : {g : MapBetween A B & MapsPoint A B a g}
+  := existT (MapsPoint A B a) _ _.
+Example selected_header_law (p : HeaderMap B a)
+  : selected_header p = existT _ (HeaderMapToMapBetween B a p) (HeaderMap_law B a p)
+  := eq_refl.
+
+Definition selected_section (p : SectionMap B a) : {g : MapBetween A B & MapsPoint A B a g}
+  := existT (MapsPoint A B a) _ _.
+Example selected_section_law (p : SectionMap B a)
+  : selected_section p = existT _ (SectionMapToMapBetween B a p) (SectionMap_law B a p)
+  := eq_refl.
+End SelectedMaps.
+
 (** A parent takes its implicit source by name. Failed declarations leave
     the ambient section usable; its endpoint is discharged before the
     child's own source and point. *)

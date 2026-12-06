@@ -114,6 +114,9 @@ Elpi File minks.relative lp:{{
     if (occurs X Decl ; std.exists Rest (b\ sigma ty\ b = binder _ _ ty _, occurs X ty))
       (Out = [B | Rest]) (Out = Rest).
 
+  pred register-relative-projection i:constant, i:gref.
+  register-relative-projection C _ :- coq.TC.declare-instance (const C) 2.
+
   pred declare-relative i:id, i:option inductive, i:list component,
       i:list component, i:list component, i:list component,
       o:inductive, o:list (pair id constant), o:list term.
@@ -134,7 +137,7 @@ Elpi File minks.relative lp:{{
     std.append {header-kinds Needed} All Kinds,
     std.forall Refs (r\ sigma key p\
       r = pr key p, relative-projection Kinds p),
-    std.forall Remaining (register-field 2 Cs Refs).
+    std.forall Remaining (register-field register-relative-projection Cs Refs).
 
   pred from-relative-body i:term, i:term, i:list id, i:list id,
       i:list (pair id constant), i:list term, i:list (pair id term), o:term.
@@ -213,7 +216,7 @@ Elpi File minks.relative lp:{{
       declare-view Child ChildTy Export Read Extraction,
       if (Fixed = [_ | _] ; Base = some Ancestor,
           ancestors Parents [] Ancestors, std.mem Ancestors Ancestor)
-        (coq.TC.declare-instance (const Extraction) 1)
+        (register-packed-projection Extraction (indt Export))
         true,
       PackName is Child ^ "Of" ^ Name,
       declare-relative-packer PackName Base Covered I Export Fixed FixedKeys Keys Refs).
