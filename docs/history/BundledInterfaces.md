@@ -1305,7 +1305,7 @@ assumption results above belong to their stated stages.
 | [PremonoidalCat](../../theories/Cat/Monoidal/Premonoidal.v) | `Class` | Structured categories and functors |
 | [SymPremonoidalCat](../../theories/Cat/Monoidal/Symmetric.v) | `Record` | Premonoidal category with chosen exchange |
 | [HasSymPremonoidal](../../theories/Cat/Monoidal/Symmetric.v) | `Class` | Chosen symmetric premonoidal structure on a fixed category |
-| [FreydCat](../../theories/Cat/Computational/Freyd/Core.v) | `Class` | Structured categories and functors |
+| `FreydCat` (former class) | `Class` | Structured categories and functors |
 | [HasStrength](../../theories/Cat/Monoidal/Strength.v) | `Class` | Chosen construction |
 | [Mono](../../theories/Cat/Morphism.v) | `Record` | Diagram and morphism data |
 | [Sub](../../theories/Cat/Morphism.v) | `Record` | Diagram and morphism data |
@@ -1633,7 +1633,11 @@ computations. [Cartesian values](../../theories/Cat/Monoidal/Cartesian.v)
 and [computational Arrows](../../theories/Cat/Computational/Arrow/Symmetric.v)
 supply all three mixins on their existing premonoidal choices.
 
-[FreydCat C K](../../theories/Cat/Computational/Freyd/Core.v) has the pure
+[FreydCat](../../theories/Cat/Computational/Freyd.v) now specializes
+`Arrow` to the selected cartesian monoidal structure; there is no second
+bundle. The following two checkpoint descriptions are historical.
+
+The former `FreydCat C K` had the pure
 ambient functor through `FreydCatToFct` as its unique primary view.
 Its computed `FreydComputations` reindexes ambient hom-sets by value
 objects, rather than choosing a second category. Supplementary named
@@ -1645,7 +1649,7 @@ Tensor/unit object equalities determine every boundary transport in its
 context, associator, unitor and symmetry preservation laws. All arrow
 laws use specified hom equality, with no equality of functions or records.
 
-[ArrowFreyd](../../theories/Cat/Computational/Arrow/Freyd.v) retains the
+The former `ArrowFreyd` retained the
 same pure functor, value choices and symmetric computation parent.
 All its object boundaries are reflexive and compute to identities.
 At the symmetric/Freyd delivery, the inventory contained 297 modules and
@@ -1663,14 +1667,14 @@ requires only a natural incoming boundary and an invertible outgoing one.
 [Tensor-boundary laws](../../theories/Cat/Monoidal/Center.v) reuse the
 existing context functors and centrality of transported identities.
 
-[FreydArrow](../../theories/Cat/Computational/Freyd/Arrow.v) reconstructs a
+The former `FreydArrow` reconstructed a
 computational Arrow from the existing Freyd pure inclusion and transported
 context action. It retains the selected value products and all supplied
 tensor/unit equality witnesses. Naturality across boundary transformations
 derives unit and associativity laws from the general premonoidal theory.
 
-[Round-trip comparisons](../../theories/Cat/Computational/Freyd/RoundTrip.v)
-recover Arrow pure maps and context in specified hom equality, and compare
+The former `Freyd.RoundTrip` comparisons
+recovered Arrow pure maps and context in specified hom equality, and compared
 the pure functors by natural isomorphism. The Freyd side supplies an actual
 categorical equivalence of value-indexed computation categories, a natural
 isomorphism of pure inclusions, and boundary comparisons for both actions,

@@ -1,12 +1,14 @@
 From Cats Require Import
   Cat.CCC.Core
   Cat.Computational.Arrow.Applicative
-  Cat.Computational.Arrow.Freyd
+  Cat.Computational.Freyd
   Cat.Computational.Arrow.Static
   Cat.Exponential.Core
   Instance.Set.Cartesian
   Instance.Set.Core
   Instance.Set.Product.
+
+Local Open Scope monoidal_scope.
 
 (** Packing and extraction keep both choices, including when competing
     components on the very same category are available. *)
@@ -27,9 +29,12 @@ Example selected_product
 Fail Check (eq_refl : HasCart_hasProduct HC = otherP).
 
 Context {K : Cat} (A : @Arrow C K (@CartCat_HasMonoidal C HC)).
-Let F := ArrowFreyd (HC := HC) A.
-Example freyd_selected_product
-  : @hasValueProduct C K F (hasFreyd F) = P
+Let F : FreydCat C K (HC := HC) := A.
+Example freyd_selected_product (X Y : C)
+  : tensor (C := FreydPremonoidal F) X Y = @Prod C P X Y
+  := eq_refl.
+Example freyd_selected_terminal
+  : (𝐈 : FreydPremonoidal F) = @Term C T
   := eq_refl.
 
 End Components.
