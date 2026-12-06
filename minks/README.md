@@ -228,7 +228,10 @@ square brackets.
   An invalid explicit list is displayed alongside the expected binders.
   The same diagnostics apply to fixed inputs of exported mixins.
 - **Instances.** In packed field order, the first projection of each
-  class head is an instance at priority 1. All keys remain accessible by
+  class head is tried at priority 1 when unification (including canonical
+  structures) or a local pack determines its source. The ordinary projection
+  instance remains available at priority 4, after relative extraction and
+  assembly. Removing the named hint disables both routes. All keys remain accessible by
   name. For example, if zero precedes one, search for a point selects zero.
   Field selection during declaration still checks for ambiguity.
 - **Universes.** Rocq declares a polymorphic record with the assembled
@@ -347,7 +350,8 @@ square brackets.
   and reads its exact fields. `NameOfInterface` takes the fixed parameters
   in class parameter order and then the interface value. It uses both to
   reconstruct `Name`. Both functions are transparent. Extraction is also
-  an instance at priority 1 when a fixed index reads a field of the source
+  registered with the same selected-source hint and ordinary fallback as a packed
+  field when a fixed index reads a field of the source
   or uses a declared ancestor view. An empty selection and a lone
   structurally matched, undeclared base leave extraction explicit.
   Reassembly is an explicit function.

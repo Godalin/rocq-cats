@@ -75,7 +75,7 @@ a timeout of the outer command fails the test.
 | BC grandparent | Both explicitly typed intermediate routes agree. A separate flat canonical value enables the direct cast in isolation | Registering just the adjacent steps does not enable the direct cast. A nested ancestor packer collides with existing projection keys |
 | Two independent point keys | A supplied relative class preserves both points | A single point cannot fill both keys |
 | Recursive product indices | Uses the same constructor twice with a selected leaf | Missing leaf fails |
-| A registered concrete model | Ordinary extraction can find it from its bare carrier | The selected-source guard loses that use, but retains projections from a supplied pack and its parent view |
+| A registered concrete model | Ordinary extraction can find it from its bare carrier | The experimental pre-unification guard in this fixture loses that use; the generated [projection search](../../theories/Search.v) allows unification to determine the pack first |
 | A real monoidal or symmetric premonoidal category | Symmetry and its two laws complete the first parent; interchange completes the second. Starting from one symmetric interface, the two packed results agree by conversion and can be used with `MonoidCat` | Missing unit coherence, missing interchange, or symmetry chosen for an unrelated tensor |
 
 The selected-parent experiment needs only the existing class cuts in these

@@ -889,13 +889,17 @@ registration in the visible environment.
 
 \item \rdefn{Inst-Field}. For each mixin class head, select the first
   key in the complete packed layout. Register its structure projection
-  as an instance at priority 1. In an export, register the projection
+  at priority 1 when unification (including canonical structures) or a
+  local source closes the projection application without residual goals.
+  Keep the ordinary instance at priority 4 as a fallback; removing its
+  named hint disables the selected-source route as well.
+  In an export, register the projection
   of that same key at priority 2 if it is a remaining field. When the
   selected key is fixed, all other keys of that head remain explicit.
   Mixin projections supply class arguments without adding coercions.
   Component matching during declaration still checks binding tuples.
 \item \rdefn{Inst-Export}. For each export $E$ of $S$, register the
-existing extraction $s\mapsto S\ttt{To}E(s)$ as a priority-1 instance
+existing extraction $s\mapsto S\ttt{To}E(s)$ with the same priority-1 check and priority-4 fallback
 when its fixed indices identify the source binder $s:S$. In the
 generated index tuple $\theta(s)$, a stored projection applied to $s$
 or a declared parent view of $s$ identifies that binder, including a
@@ -1345,7 +1349,7 @@ substructure of the other under \ruse{View-Match}.
 
 \ruse{Coerce-Parent} requests the direct edges and the marked carrier
 projections. For each structure row, \ruse{Inst-Field} selects every
-first witness key of each class head at priority 1. Thus \ttt{TwoPoints}
+first witness key of each class head for selected-source extraction. Thus \ttt{TwoPoints}
 registers $e,p$ and leaves $q$ explicit. The default point agrees with
 that of \ttt{PointedSetC}, so their ancestor view is canonical.
 For the five exports each remaining mixin key is first in its source
