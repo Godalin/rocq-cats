@@ -56,6 +56,9 @@ See the [documentation index](docs/README.md) for the theory guides and developm
 - Follow the [mathematical interface guide](docs/development/HierarchyDevelopment.md)
   for Minks components and relative exports, shared parents, implicit class
   binders, coercions, selected instances and migration checks.
+- For models and derived structures, implement components first. Name useful
+  assembled views without registering a duplicate instance when Minks already
+  assembles the interface. See [component-first construction](docs/development/HierarchyDevelopment.md#build-models-and-derived-structures-component-first).
 - Complete bundles share one underlying carrier or category. Reuse generated
   parent views and tie dependent choices to the same components. For example,
   CCC exponentials use the products selected by the cartesian parent.

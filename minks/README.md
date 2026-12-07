@@ -12,6 +12,21 @@ declarations preserve the component selected for each dependency.
 See the [implementation guide](doc/implementation/README.md) for development
 principles and the [rule audit](doc/implementation/audit.md) for evidence.
 
+## Design principle: choose components once
+
+Components are where a model chooses operations and proves their laws.
+A relative interface presents those same choices on a fixed base; a complete
+bundle carries the base as well. Develop the theory against the interfaces
+it uses, then assemble useful views from the selected components. Giving
+such a view a name need not give typeclass search a new instance: if the
+generated assembly already works, a transparent Rocq `Definition` names its
+result without changing search. Explicit selections remain available when
+the same base admits different structures.
+
+[Design TODO: Minks Derive](https://github.com/Godalin/rocq-cats/issues/59)
+tracks possible command support for this manual convention; no such command
+is implemented.
+
 ## Quick start
 
 ```coq

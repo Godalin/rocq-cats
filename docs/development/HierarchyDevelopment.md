@@ -42,6 +42,39 @@ until their own migration.
   meaningful path missing from the constructor and projection chains. Use
   `SourceToTarget` for a parent view and `TargetOfParent` for packing.
 
+## Build models and derived structures component first
+
+Use the same construction order for a concrete model (such as `SetCat`) and
+for a structure derived on an existing category (such as the product tensor
+on a cartesian category).
+
+1. **Take interfaces, not a new bundle, as premises.** Work over the given
+   `C : Cat`. Use `HasProduct C` for product reassociation alone and
+   `HasCart C` when both the products and the terminal object are needed.
+   Require a packed category only when the construction uses it as a value.
+2. **Implement the missing components first.** Reuse existing operations and
+   laws. Build each new component on the choices it describes: for example,
+   prove the hexagon for the chosen swap and associator, not for a second
+   copy of the tensor. Register components globally when they are intended
+   defaults, as with the standard terminal object and products of `SetCat`;
+   keep alternative choices explicit or local.
+3. **Name useful assemblies without adding a second search route.** When
+   Minks already assembles a relative export from its components, use an
+   ordinary transparent `Definition` for a useful named view, not another
+   global instance. A complete category can likewise be named using its
+   generated constructor, e.g. `MakeSymMonoidalCat C _ _ _ _ _ _ _ _`.
+   Supply the base; let inference fill the components. Specify a witness
+   when it distinguishes competing choices or is needed for computation.
+   There is no need to name every possible combination.
+4. **Test assembly independently of the name.** For example, with only
+   `HC : HasCart C` in scope, ask Rocq for `_ : HasMonoidal C` without
+   registering the named assembly. Check a projected operation or witness
+   against the intended one, by `eq_refl` when definitional agreement is
+   part of the interface. This tests that the components suffice, not just
+   that search can return a previously registered bundle.
+
+Potential automation of this manual convention is tracked in [Minks Derive (#59)](https://github.com/Godalin/rocq-cats/issues/59).
+
 ## Parameters and instance search
 
 Choose the public call first. With `C D : MonoidalCat`, this is a complete
