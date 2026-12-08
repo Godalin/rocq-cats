@@ -35,7 +35,7 @@ Let D
 (** 重建作用为沿选定张量边界的共轭，其见证及反向边界映射保持透明。 *)
 
 Program Definition FreydArrow
-  : @Arrow C D (@CartHasMonoidal C HT HP)
+  : @Arrow C D (CartCat_HasMonoidal (C := C))
   := MakeArrow (FreydPureF F)
     {|arrow_context X Y Z f := freyd_context F Z f
     ; arrow_context_proper X Y Z :=
@@ -45,13 +45,26 @@ Program Definition FreydArrow
     |}.
 Next Obligation.
   etransitivity; [exact (freyd_context_pure F Z f) |].
-  pose proof (@cartesian_tensor_map C HT HP
+  pose proof (@cartesian_tensor_map C (MakeHasCart C HT HP)
     Z Z X Y id[Z] f) as H. symmetry in H.
   exact (@fmap_proper _ _ _ _ (@isFct C K F) _ _ _ _ H).
 Qed.
 Next Obligation.
   pose proof (freyd_context_natural F f h) as H.
-  rewrite <- !cartesian_tensor_map in H. exact H.
+  change (fmap (FreydPureF F)
+      (tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal) h id[Y])
+        ∘ freyd_context F Z f
+    ≈ freyd_context F W f ∘ fmap (FreydPureF F)
+      (tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal) h id[X])).
+  etransitivity.
+  - apply (@comp_proper D); [| reflexivity].
+    exact (@fmap_proper C D _ _ (@isFct C D (FreydPureF F)) _ _ _ _
+      (@cartesian_tensor_map C (MakeHasCart C HT HP) Z W Y Y h id[Y])).
+  - etransitivity; [exact H |].
+    apply (@comp_proper D); [reflexivity |].
+    symmetry.
+    exact (@fmap_proper C D _ _ (@isFct C D (FreydPureF F)) _ _ _ _
+      (@cartesian_tensor_map C (MakeHasCart C HT HP) Z W X X h id[X])).
 Qed.
 Next Obligation. exact (freyd_context_unit F f). Qed.
 Next Obligation. exact (freyd_context_assoc F Z W f). Qed.

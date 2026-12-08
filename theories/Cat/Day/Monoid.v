@@ -156,7 +156,7 @@ Qed.
 
 Program Definition DayLaxUnit
     {F : Fct C (SetCat@{u p _ _})} (e : F 𝐈)
-  : Hom[SetCat] 𝐈 (F 𝐈)
+  : Hom[SetCat] 1 (F 𝐈)
   :=
   {|func _ := e
   |}.

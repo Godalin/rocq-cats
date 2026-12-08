@@ -16,8 +16,8 @@ Local Open Scope computation_scope.
     效应；它不提供任意计算的交换律。 *)
 
 Section Cartesian.
-Context {C K : Cat} `{HC : !HasCartesian C}
-  (A : @Arrow C K CartHasMonoidal).
+Context {C K : Cat} `{HC : !HasCart C}
+  (A : @Arrow C K CartCat_HasMonoidal).
 
 (** Use pure exchange with the same premonoidal choices.
     Coherence is inherited under the pure functor from cartesian values. *)
@@ -56,7 +56,7 @@ Next Obligation.
   rewrite arrow_second_arr, arrow_first_arr, <- !fmap_comp.
   apply fmap_proper.
   exact (tensor_sym_hexagon
-    (IsSymHexagon := CartIsSymHexagon) X Y Z).
+    (IsSymHexagon := HasProduct_IsSymHexagon) X Y Z).
 Defined.
 (** The pure functor also preserves the exchange equation for unitors. *)
 
@@ -72,7 +72,7 @@ Next Obligation.
     ≈ arr[A; (π1 : Hom (X × 1) X)]).
   rewrite <- fmap_comp. apply fmap_proper.
   exact (tensor_sym_unit
-    (IsSymUnit := CartIsSymUnit) X).
+    (IsSymUnit := HasCart_IsSymUnit) X).
 Defined.
 
 (** Add pure exchange to the existing premonoidal computation category. *)

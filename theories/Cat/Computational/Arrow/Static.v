@@ -64,6 +64,7 @@ Notation "g '∘ˢ[' A ']' f" := (static_comp A g f)
 
 Section Static.
 Context {C : Cat} `{CC : !HasCC C} (A : Applicative C).
+Let HC : HasCart C := _.
 
 (** Pure lifting respects the specified base equality. *)
 
@@ -250,24 +251,29 @@ Qed.
     函子定律。 *)
 
 Program Definition StaticArrow
-  : @Arrow C StaticCat CartHasMonoidal
+  : @Arrow C StaticCat CartCat_HasMonoidal
   := MakeArrow StaticPureF
     {|arrow_context X Y Z f := static_context Z f
     ; arrow_context_proper X Y Z := static_context_proper Z
     ; arrow_context_comp X Y W Z g f := static_context_comp Z g f
     |}.
 Next Obligation.
-  change (static_context Z (static_arr A f) ≈
-    static_arr A (tensor_map (IM := HasMonoidal_interchange
-      CartHasMonoidal) id[Z] f)).
-  rewrite cartesian_tensor_map. exact (static_context_arr Z f).
+  change (static_context Z (static_arr A f) ≈ static_arr A
+    (tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal) id[Z] f)).
+  transitivity (static_arr A (id[Z] × f)).
+  - exact (static_context_arr Z f).
+  - apply (static_arr_proper _ _). symmetry. exact (cartesian_tensor_map (HC := HC) id[Z] f).
 Qed.
 Next Obligation.
-  pose (MC := @CartHasMonoidal C _ _).
+  pose (MC := CartCat_HasMonoidal (C := C)).
   change (static_arr A (tensor_map (IM := HasMonoidal_interchange MC) h id[Y])
     ∘ˢ[A] static_context Z f ≈ static_context W f ∘ˢ[A]
       static_arr A (tensor_map (IM := HasMonoidal_interchange MC) h id[X])).
-  unfold MC. rewrite !cartesian_tensor_map.
+  assert (E : ∀ B : C, tensor_map (IM := HasMonoidal_interchange MC) h id[B]
+    ≈ h × id[B]) by (intro B; exact (cartesian_tensor_map (HC := HC) h id[B])).
+  rewrite (E Y), (E X).
+  change (static_arr A (h × id[Y]) ∘ˢ[A] static_context Z f ≈
+    static_context W f ∘ˢ[A] static_arr A (h × id[X])).
   rewrite static_comp_pure_l, static_comp_pure_r.
   unfold static_context. rewrite <- !comp_assoc, <- !fmap_comp.
   apply comp_proper; [| reflexivity]. apply fmap_proper.
@@ -711,9 +717,9 @@ Context {C K : Cat} `{CC : !HasCC C}.
 
 (** 求值与笛卡尔 Arrow 定律沿用同一组选定终对象和积。 *)
 
-Let HC : HasCartesian C := _.
-Local Existing Instances HC HasCartesian_hasTerminal HasCartesian_hasProduct.
-Context (A : @Arrow C K CartHasMonoidal).
+Let HC : HasCart C := _.
+Local Existing Instances HC HasCart_hasTerminal HasCart_hasProduct.
+Context (A : @Arrow C K CartCat_HasMonoidal).
 
 (** Interpret a global internal function by carrying its argument and
     applying ordinary evaluation. *)
@@ -792,7 +798,10 @@ Proof.
   repeat first [rewrite internal_then_app | rewrite exp_app_comp |
     rewrite cross_η | rewrite product_comp_r | rewrite comp_assoc |
     rewrite product_β1 | rewrite product_β2 | rewrite comp_id_l |
-    rewrite comp_id_r]. reflexivity.
+    rewrite comp_id_r].
+  etransitivity; [apply internal_then_app |].
+  apply exp_app_proper; [apply product_β2 |].
+  apply exp_app_proper; [apply product_β1 | reflexivity].
 Qed.
 
 (** Interpreting internal context extension agrees with the original Arrow
@@ -842,7 +851,7 @@ Local Open Scope applicative_scope.
 
 Section General.
 Context {C K : Cat} `{CC : !HasCC C}
-  (A : @Arrow C K CartHasMonoidal).
+  (A : @Arrow C K CartCat_HasMonoidal).
 
 (** The actual evaluation operation is a map of the native computation Hom
     setoids. *)
@@ -921,7 +930,7 @@ End General.
 
 Section UniversalCriterion.
 Context {C K : Cat} `{CC : !HasCC C}
-  (A : @Arrow C K CartHasMonoidal).
+  (A : @Arrow C K CartCat_HasMonoidal).
 
 (** Supplied Type-valued unique representations construct the actual
     inverse, without an additional choice axiom. *)

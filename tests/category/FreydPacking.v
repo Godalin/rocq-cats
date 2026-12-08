@@ -41,7 +41,7 @@ End Choices.
 
 Example state_round_trip_context (f : BoolS →r StateF BoolS BoolS)
     (context_value input state : bool)
-  : context[ArrowFreydRoundTrip (HC := SetCat_HasCartesian) (StateArrow BoolS); BoolS; f]
+  : context[ArrowFreydRoundTrip (HC := SetCat_HasCart) (StateArrow BoolS); BoolS; f]
       (context_value,input) state
     = ((context_value, fst (f input state)), snd (f input state))
   := eq_refl.

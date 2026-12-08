@@ -31,7 +31,7 @@ Section SetBase.
 Universes o u p.
 Context (K : Cat@{o u p _ _})
   (A : @Arrow (SetCat@{u p _ _}) K
-      (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct)).
+      (CartCat_HasMonoidal (C := SetCat))).
 
 (** Embed a setoid value as the pure constant computation from the
     singleton. Respectfulness compares constants pointwise. *)
@@ -73,7 +73,7 @@ Qed.
 Program Definition ArrowA
   : @Applicative SetCat SetCat_HasTerminal SetCat_HasProduct
   := ApplicativeOfLaxMonoidalFct
-    (ArrowGlobalLax (HC := SetCat_HasCartesian) A)
+    (ArrowGlobalLax (HC := SetCat_HasCart) A)
     {|applicative_pure := ArrowValuePureN
     |}.
 Next Obligation.
@@ -87,7 +87,7 @@ Next Obligation.
     arr[A; const_resp UnitS x] &&&[A] arr[A; const_resp UnitS y]).
   transitivity (arr[A; ⟨const_resp UnitS x, const_resp UnitS y⟩]).
   - apply fmap_proper. intros z. split; reflexivity.
-  - symmetry. exact (arrow_fanout_pure (HC := SetCat_HasCartesian)
+  - symmetry. exact (arrow_fanout_pure (HC := SetCat_HasCart)
       A (const_resp UnitS x) (const_resp UnitS y)).
 Defined.
 

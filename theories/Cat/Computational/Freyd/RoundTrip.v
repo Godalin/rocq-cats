@@ -25,15 +25,15 @@ Local Open Scope computation_scope.
 (** 首先固定具有选定笛卡尔值的计算 Arrow，比较经 Freyd 往返后的纯函子与上下文作用。 *)
 
 Section ArrowRoundTrip.
-Context {C K : Cat} `{HC : !HasCartesian C}
-  (A : @Arrow C K CartHasMonoidal).
+Context {C K : Cat} `{HC : !HasCart C}
+  (A : @Arrow C K CartCat_HasMonoidal).
 
 (** Returning through Freyd reindexes the same computation hom-sets. *)
 
 (** 经 Freyd 返回时重索引同一计算 Hom 广集。 *)
 
 Definition ArrowFreydRoundTrip
-  : @Arrow C (ComputationCat A) CartHasMonoidal
+  : @Arrow C (ComputationCat A) CartCat_HasMonoidal
   := FreydArrow (ArrowFreyd A).
 
 (** Pure maps are unchanged on every hom-set. *)
@@ -101,7 +101,7 @@ Local Existing Instance SP.
 
 Definition FreydRoundTrip
   : FreydCat C D
-  := ArrowFreyd (HC := MakeHasCartesian C HT HP) (FreydArrow F).
+  := ArrowFreyd (HC := MakeHasCart C HT HP) (FreydArrow F).
 
 (** Select the returned tensor explicitly. Both computation categories
     have the same value objects, but their selected tensors need not agree. *)

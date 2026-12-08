@@ -18,9 +18,9 @@ Local Open Scope algebra_scope.
 
     从已有广集幺半群构造一般幺半接口的实例，张量取标准广集积。 *)
 
-Definition SetCartMonoidal
+Definition SetCart_HasMonoidal
   : HasMonoidal SetCat
-  := @CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct.
+  := CartCat_HasMonoidal.
 
 (** ** Setoid Monoids as Monoid Objects
 
@@ -51,7 +51,7 @@ Next Obligation. intros x y H. reflexivity. Defined.
 (** 已有代数定律验证内部交换图表；这里不重复与单对象范畴的独立比较。 *)
 
 Program Definition SetMonoidObj
-  : @MonoidObj _ SetCartMonoidal
+  : MonoidObj SetCat
   := MakeMonoidObj M
     {|monoid_obj_unit := set_monoid_unit_resp
     ; monoid_obj_mul := set_magma_mul_resp M

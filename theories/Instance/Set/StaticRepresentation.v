@@ -39,7 +39,7 @@ Let C
 Local Existing Instance SetCat_HasCC.
 Context (K : Cat)
   (A : @Arrow C K
-      (@CartHasMonoidal C SetCat_HasTerminal SetCat_HasProduct)).
+      (CartCat_HasMonoidal (C := C))).
 
 (** Compose singleton evaluation with the supplied static evaluation
     isomorphism. *)

@@ -135,7 +135,7 @@ Definition C
   := SetCat@{Set Set _ _}.
 Definition MC
   : HasMonoidal C
-  := SetCartMonoidal.
+  := SetCart_HasMonoidal.
 Definition H
   : Fct ((C^op) ×C C) (SetCat@{Set Set _ _})
   := HomProf C.

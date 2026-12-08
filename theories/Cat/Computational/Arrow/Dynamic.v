@@ -32,7 +32,7 @@ Local Open Scope computation_scope.
 
 (** 证明搜索时保持标准幺半结构不展开；本模块的客户端仍可归约这些运算。 *)
 
-Local Opaque CartHasMonoidal.
+Local Opaque CartCat_HasMonoidal.
 
 (** * Naming Input-Indexed Computations
 
@@ -51,7 +51,7 @@ Section Naming.
 Universes o u p.
 Context {K : Cat@{o u p _ _}}
   (A : @Arrow (SetCat@{u p _ _}) K
-      (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct)).
+      (CartCat_HasMonoidal (C := SetCat))).
 
 (** Substitute each ordinary input purely into the computation. *)
 
@@ -159,7 +159,7 @@ Proof.
     (second[A; f; UnitS] ∘ arr[A; (⟨!,id⟩ : X →r UnitS ×S X)]) ∘
       arr[A; const_resp UnitS x]).
   - symmetry. rewrite <- !comp_assoc,
-      (arrow_second_natural (HC := SetCat_HasCartesian) A f (const_resp UnitS z)),
+      (arrow_second_natural (HC := SetCat_HasCart) A f (const_resp UnitS z)),
       !comp_assoc, <- !fmap_comp. apply comp_proper; [reflexivity|].
     apply fmap_proper. intros []. split; reflexivity.
   - rewrite <- Hu, <- !comp_assoc, <- fmap_comp, !comp_assoc.
@@ -436,7 +436,7 @@ Context {K : Cat@{o u p _ _}} (AA : ArrowApply K).
 (** 为回收 Monad 赋予规范强度，底层恰好保留 [ArrowMonad]。 *)
 
 Definition ArrowStrongM
-  : @StrongMonad (SetCat@{u p _ _}) SetCartMonoidal
+  : StrongMonad (SetCat@{u p _ _})
   := SetStrongM (ArrowMonad AA).
 
 (** Rebuild the Arrow using the existing strong-Monad construction. *)
@@ -444,8 +444,7 @@ Definition ArrowStrongM
 (** 使用已有强 Monad 构造重建 Arrow。 *)
 
 Definition ArrowKleisli
-  : @Arrow (SetCat@{u p _ _}) (KleisliCat (ArrowMonad AA))
-      SetCartMonoidal
+  : Arrow (SetCat@{u p _ _}) (KleisliCat (ArrowMonad AA))
   := KleisliArrow ArrowStrongM.
 
 (** The general adjunction comparison evaluates dynamic names. Its object
@@ -625,7 +624,7 @@ Proof.
       arrow_dynamic_name AA (arrow_dynamic_eval AA f)]).
     + exact (dynamic_naming_context Z (arrow_dynamic_eval AA f)).
     + exact (@arrow_context_proper SetCat (KleisliCat (ArrowMonad AA))
-        SetCartMonoidal ArrowKleisli (hasArrow ArrowKleisli) X Y Z _ _
+        SetCart_HasMonoidal ArrowKleisli (hasArrow ArrowKleisli) X Y Z _ _
         (arrow_dynamic_name_eval AA f)).
   - exact (arrow_dynamic_eval_name AA _).
 Qed.
@@ -839,16 +838,15 @@ Proof.
   pose (nf := @arrow_dynamic_name K AA UnitS X f).
   pose (ng := @arrow_dynamic_name K AA UnitS Y g).
   transitivity (@arrow_dynamic_name K AA UnitS (X ×S Y)
-    (@arrow_fanout SetCat K SetCat_HasTerminal SetCat_HasProduct
+    (@arrow_fanout SetCat K SetCat_HasCart
       AA UnitS X Y f g) tt).
   + symmetry. exact (@arrow_dynamic_name_global K AA (X ×S Y) _).
   + transitivity (@arrow_fanout SetCat (KleisliCat (ArrowMonad AA))
-      SetCat_HasTerminal SetCat_HasProduct (ArrowKleisli AA)
+      SetCat_HasCart (ArrowKleisli AA)
       UnitS X Y nf ng tt).
     * exact (@dynamic_naming_fanout UnitS X Y f g tt).
-    * transitivity (@monad_pair SetCat SetCat_HasTerminal
-        SetCat_HasProduct (ArrowStrongM AA) X Y (nf tt,ng tt)).
-      -- exact (@kleisli_arrow_fanout SetCat SetCat_HasCartesian
+    * transitivity (@monad_pair SetCat SetCat_HasCart (ArrowStrongM AA) X Y (nf tt,ng tt)).
+      -- exact (@kleisli_arrow_fanout SetCat SetCat_HasCart
            (ArrowStrongM AA) UnitS X Y nf ng tt).
       -- apply func_proper. split;
            [exact (@arrow_dynamic_name_global K AA X f)|
@@ -896,4 +894,4 @@ Local Transparent monad_pair arrow_fanout.
 
 End Comparison.
 
-Local Transparent CartHasMonoidal.
+Local Transparent CartCat_HasMonoidal.

@@ -17,8 +17,8 @@ Local Open Scope monad_scope.
     强度扩张计算而不丢失其通常上下文。所得定律支持有序组合及上下文代入。 *)
 
 Section Context.
-Context {C : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-  (M : @StrongMonad C (@CartHasMonoidal C HT HP)).
+Context {C : Cat} `{HC : !HasCart C}
+  (M : @StrongMonad C (CartCat_HasMonoidal (C := C))).
 
 (** The cartesian specialization exposes product endpoints directly.
     This keeps product rewriting independent of the chosen monoidal packaging. *)
@@ -47,7 +47,7 @@ Lemma context_extend_pure {W X Y : C}
   : context_extend k ∘ (id × η[M] X) ≈ k.
 Proof.
   pose proof (strong_extend_pure M k) as H.
-  rewrite cartesian_tensor_map in H. exact H.
+  rewrite (cartesian_tensor_map (HC := HC)) in H. exact H.
 Qed.
 
 (** Pure continuations are ordinary maps after strength. *)
@@ -81,7 +81,7 @@ Lemma context_extend_pre {W W' X X' Y : C}
     ≈ context_extend (k ∘ (f × g)).
 Proof.
   pose proof (strong_extend_pre M k f g) as H.
-  rewrite !cartesian_tensor_map in H. exact H.
+  rewrite !(cartesian_tensor_map (HC := HC)) in H. exact H.
 Qed.
 
 (** Nested extensions reassociate their ordinary product contexts. *)
@@ -91,12 +91,12 @@ Qed.
 Lemma context_extend_assoc {W V X Y Z : C}
     (k : Hom (V × X) (M Y)) (h : Hom (W × Y) (M Z))
   : context_extend h ∘ (id × context_extend k) ∘
-      (@product_assoc C HP W V (M X)).1 ≈
+      (@product_assoc C _ W V (M X)).1 ≈
       context_extend (context_extend h ∘ (id × k) ∘
-        (@product_assoc C HP W V X).1).
+        (@product_assoc C _ W V X).1).
 Proof.
   pose proof (strong_extend_assoc M k h) as H.
-  rewrite !cartesian_tensor_map in H. exact H.
+  rewrite !(cartesian_tensor_map (HC := HC)) in H. exact H.
 Qed.
 
 (** Run the first computation, then pass its result together with the
@@ -165,7 +165,7 @@ Lemma context_bind_unit {W X : C}
   : context_bind u (η[M] X ∘ π2) ≈ u.
 Proof.
   unfold context_bind. rewrite context_extend_return,
-    (cartesian_strength_projection (hasStrength M) W X), product_β2.
+    (cartesian_strength_projection (HC := HC) (S := hasStrength M) (F := M) W X), product_β2.
   reflexivity.
 Qed.
 
@@ -247,12 +247,12 @@ Lemma context_bind_assoc {W X Y Z : C}
 Proof.
   unfold context_bind.
   transitivity ((context_extend h ∘ (id × context_extend k) ∘
-    (@product_assoc C HP W W (M X)).1) ∘ ⟨⟨id, id⟩, u⟩).
+    (@product_assoc C _ W W (M X)).1) ∘ ⟨⟨id, id⟩, u⟩).
   - rewrite !comp_assoc, product_assoc_pair, product_comp_l,
       !comp_id_l. reflexivity.
   - rewrite (context_extend_assoc k h).
     transitivity ((context_extend
-      (context_extend h ∘ (id × k) ∘ (@product_assoc C HP W W X).1) ∘
+      (context_extend h ∘ (id × k) ∘ (@product_assoc C _ W W X).1) ∘
         (⟨id, id⟩ × fmap M id[X])) ∘ ⟨id, u⟩).
     + rewrite fmap_id, !comp_assoc, product_comp_l,
         !comp_id_l, comp_id_r. reflexivity.
@@ -280,7 +280,7 @@ Proof.
   unfold context_bind, context_extend, strong_extend.
   rewrite kleisli_extend_pre,
     (comp_assoc (kleisli_extend M k) _ _),
-    (cartesian_strength_projection (hasStrength M) W X),
+    (cartesian_strength_projection (HC := HC) (S := hasStrength M) (F := M) W X),
     comp_assoc, product_β2. reflexivity.
 Qed.
 
@@ -300,7 +300,7 @@ Proof.
     apply comp_proper; [| reflexivity].
     apply fmap_proper. rewrite cross_η, comp_id_l. reflexivity.
   - pose proof (strength_natural (S := hasStrength M) σ id[X]) as H.
-    rewrite !cartesian_tensor_map in H.
+    rewrite !(cartesian_tensor_map (HC := HC)) in H.
     rewrite <- H, fmap_id, comp_assoc.
     change (st[V; X] ∘ ((σ × id[M X]) ∘ ⟨id, u⟩)
       ≈ st[V; X] ∘ ⟨σ, u⟩).
@@ -309,7 +309,7 @@ Qed.
 
 End Context.
 
-Arguments context_bind {_ _ _} _ {_ _ _} _ _.
+Arguments context_bind {_ _} _ {_ _ _} _ _.
 Notation "'bind[' M ';' u ';' k ']'" := (context_bind M u k)
   (at level 0, format "bind[ M ;  u ;  k ]")
   : monad_scope.

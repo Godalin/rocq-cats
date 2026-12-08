@@ -15,18 +15,18 @@ Section Components.
 Context {C : Cat} (T : HasTerminal C) (P : HasProduct C)
   `{otherT : !HasTerminal C} `{otherP : !HasProduct C}.
 
-Let HC := MakeHasCartesian C T P.
+Let HC := MakeHasCart C T P.
 
 Example selected_terminal
-  : HasCartesian_hasTerminal HC = T
+  : HasCart_hasTerminal HC = T
   := eq_refl.
 Example selected_product
-  : HasCartesian_hasProduct HC = P
+  : HasCart_hasProduct HC = P
   := eq_refl.
 
-Fail Check (eq_refl : HasCartesian_hasProduct HC = otherP).
+Fail Check (eq_refl : HasCart_hasProduct HC = otherP).
 
-Context {K : Cat} (A : @Arrow C K (@CartHasMonoidal C T P)).
+Context {K : Cat} (A : @Arrow C K (@CartCat_HasMonoidal C HC)).
 Let F := ArrowFreyd (HC := HC) A.
 Example freyd_selected_product
   : @hasValueProduct C K F (hasFreyd F) = P
@@ -34,24 +34,41 @@ Example freyd_selected_product
 
 End Components.
 
+(** With just the relative cartesian interface, the inferred monoidal
+    structure must use its selected terminal object and product. *)
+
+Section RelativeMonoidal.
+Context {C : Cat} `{HC : !HasCart C}.
+
+Example cart_eta
+  : MakeHasCart C (HasCart_hasTerminal HC) (HasCart_hasProduct HC) = HC
+  := eq_refl.
+
+Definition inferred_monoidal : HasMonoidal C := _.
+Example relative_tensor_selection
+  : inferred_monoidal =
+    @CartCat_HasMonoidal C (MakeHasCart C (HasCart_hasTerminal HC) (HasCart_hasProduct HC))
+  := eq_refl.
+End RelativeMonoidal.
+
 Definition packed_cartesian (C : CartCat)
-  : HasCartesian C
+  : HasCart C
   := _.
 
 Example packed_product (C : CartCat)
-  : HasCartesian_hasProduct (packed_cartesian C) = hasProduct C
+  : HasCart_hasProduct (packed_cartesian C) = hasProduct C
   := eq_refl.
 
 (** SetCat assembles from the existing terminal and product instances.
     Assembly alone cannot choose components on an arbitrary category. *)
 
-Definition set_cartesian : HasCartesian SetCat := _.
+Definition set_cartesian : HasCart SetCat := _.
 
 Example set_cartesian_product
-  : HasCartesian_hasProduct set_cartesian = SetCat_HasProduct
+  : HasCart_hasProduct set_cartesian = SetCat_HasProduct
   := eq_refl.
 
-Timeout 3 Fail Definition unchosen_cartesian (C : Cat) : HasCartesian C
+Timeout 3 Fail Definition unchosen_cartesian (C : Cat) : HasCart C
   := ltac:(typeclasses eauto).
 
 Section TerminalLevels.
@@ -60,7 +77,7 @@ Constraint l < t.
 Context (C : Cat@{o h e l l}) (T : HasTerminal@{o h e l t} C) (P : HasProduct C).
 
 Example large_terminal_witness
-  : HasCartesian_hasTerminal (packed_cartesian (MakeCartCat C T P)) = T
+  : HasCart_hasTerminal (packed_cartesian (MakeCartCat C T P)) = T
   := eq_refl.
 
 End TerminalLevels.
@@ -87,7 +104,7 @@ End ClosedSelection.
 (** The Kleisli comparison takes the same packed choices as the Arrow laws. *)
 
 Section KleisliComparison.
-Context {C : Cat} `{HC : !HasCartesian C} (M : @StrongMonad C CartHasMonoidal).
+Context {C : Cat} `{HC : !HasCart C} (M : @StrongMonad C CartCat_HasMonoidal).
 
 Check (@kleisli_arrow_fanout C HC M).
 
@@ -111,15 +128,15 @@ Example static_from_components : Arrow C (StaticCat (C := C) A)
 End ClosedAssembly.
 
 Section ExtendCartesian.
-Context {C : Cat} `{HC : !HasCartesian C}.
+Context {C : Cat} `{HC : !HasCart C}.
 
 Timeout 3 Fail Definition missing_exponentials : HasCC C := _.
 
-Context `{E : !HasExponential (HasCartesian_hasProduct HC)}.
+Context `{E : !HasExponential (HasCart_hasProduct HC)}.
 
 Example extend_cartesian : HasCC C := _.
 Example extended_product
-  : HasCC_hasProduct extend_cartesian = HasCartesian_hasProduct HC
+  : HasCC_hasProduct extend_cartesian = HasCart_hasProduct HC
   := eq_refl.
 Example extended_exponential
   : HasCC_hasExponential extend_cartesian = E

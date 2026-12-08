@@ -21,8 +21,8 @@ Local Open Scope applicative_scope.
     这里只比较这些构造，不是将任意 Arrow 转为 Applicative。 *)
 
 Section Comparison.
-Context {C : Cat} `{HC : !HasCartesian C}
-  (M : @StrongMonad C CartHasMonoidal).
+Context {C : Cat} `{HC : !HasCart C}
+  (M : @StrongMonad C CartCat_HasMonoidal).
 
 (** Proofs use the contextual equations; computation is restored below. *)
 
@@ -50,7 +50,7 @@ Lemma kleisli_arrow_second {X Y : C}
 Proof.
   change (st[Z; Y] ∘ tensor_map id[Z] f
     ≈ bind[M; f ∘ π2; return[M; ⟨π1 ∘ π1, π2⟩]]).
-  rewrite cartesian_tensor_map, context_bind_pair, cross_η, comp_id_l.
+  rewrite (cartesian_tensor_map (HC := HC)), context_bind_pair, cross_η, comp_id_l.
   reflexivity.
 Qed.
 

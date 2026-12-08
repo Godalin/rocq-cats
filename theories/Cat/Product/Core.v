@@ -194,6 +194,21 @@ Proof.
   auto.
 Qed.
 
+(** Project a precomposed pairing without distributing the composition
+    into both branches. *)
+
+(** 对预合成的配对取投影，无需把合成分配到两个分支。 *)
+
+Lemma product_comp_β1 {X Y Z W : C}
+    (f : Hom Z X) (g : Hom Z Y) (h : Hom W Z)
+  : π1 ∘ (⟨f,g⟩ ∘ h) ≈ f ∘ h.
+Proof. rewrite <- comp_assoc, product_β1. reflexivity. Qed.
+
+Lemma product_comp_β2 {X Y Z W : C}
+    (f : Hom Z X) (g : Hom Z Y) (h : Hom W Z)
+  : π2 ∘ (⟨f,g⟩ ∘ h) ≈ g ∘ h.
+Proof. rewrite <- comp_assoc, product_β2. reflexivity. Qed.
+
 (** Precomposition distributes over pairing. *)
 
 (** 预合成分配到配对的两个分量。 *)
@@ -204,8 +219,8 @@ Lemma product_comp_r {X Y Z W : C}
 Proof.
   apply product_pair_unique.
   split.
-  - rewrite <- comp_assoc, product_β1. cato.
-  - rewrite <- comp_assoc, product_β2. cato.
+  - apply product_comp_β1.
+  - apply product_comp_β2.
 Qed.
 
 (** Every map into a product is the pairing of its projections. *)

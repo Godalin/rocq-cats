@@ -21,6 +21,6 @@ Program Definition SetCat_Cart
 
 (** 固定范畴接口使用同一终广集与二元积。 *)
 
-Definition SetCat_HasCartesian
-  : HasCartesian SetCat
-  := CartCatToHasCartesian SetCat_Cart.
+Definition SetCat_HasCart
+  : HasCart SetCat
+  := CartCatToHasCart SetCat_Cart.

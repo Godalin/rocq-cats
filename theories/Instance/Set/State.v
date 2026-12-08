@@ -199,9 +199,9 @@ Defined.
 (** 状态强度在上下文及结果上均自然。 *)
 
 Program Definition StateStrengthN@{r e u p +} (R : SetC@{r e})
-  : (tensorF (IM := HasMonoidal_interchange SetCartMonoidal) ∘F
+  : (tensorF (C := SetCat@{u p _ _}) ∘F
       (IdF ×F StateF@{r e u p _} R)) ⇒
-      (StateF R ∘F tensorF (IM := HasMonoidal_interchange SetCartMonoidal))
+      (StateF R ∘F tensorF (C := SetCat@{u p _ _}))
   :=
   {|nt p := state_strength R (fst p) (snd p)
   |}.
@@ -216,7 +216,7 @@ Qed.
 (** 显式选择状态函子的相干强度。 *)
 
 Program Definition StateStrength@{r e u p +} (R : SetC@{r e})
-  : @HasStrength (SetCat@{u p _ _}) SetCartMonoidal (StateF R)
+  : HasStrength (C := SetCat@{u p _ _}) (StateF R)
   :=
   {|strengthN := StateStrengthN R
   |}.
@@ -233,7 +233,7 @@ Defined.
 (** 返回及压平保持此选定状态强度。 *)
 
 Program Definition StateStrongM@{r e u p +} (R : SetC@{r e})
-  : @StrongMonad (SetCat@{u p _ _}) SetCartMonoidal
+  : StrongMonad (SetCat@{u p _ _})
   := StrongMonadOfMonad (StateM R) (StateStrength R)
     {|strongmonad_unit := _
     ; strongmonad_mul := _
@@ -261,8 +261,7 @@ Definition StateA@{r e u p +} (R : SetC@{r e})
 (** 从同一个选定强 Monad 导出状态 Arrow，上下文作用继承自一般幺半构造。 *)
 
 Definition StateArrow@{r e u p +} (R : SetC@{r e})
-  : @Arrow (SetCat@{u p _ _}) (KleisliCat (StateM R))
-      SetCartMonoidal
+  : Arrow (SetCat@{u p _ _}) (KleisliCat (StateM R))
   := KleisliArrow (StateStrongM R).
 
 

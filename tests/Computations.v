@@ -60,6 +60,7 @@ Proof. reflexivity. Qed.
 End MonoidalComputations.
 
 From Cats Require Import
+  Cat.Monoidal.Cartesian
   Cat.Monoidal.Constant
   Cat.Monoidal.Transport
   Instance.Set.Product.
@@ -125,7 +126,7 @@ End LaxMonoidalComputations.
 Module MonoidalFctComputations.
 
 Definition SetIdentity
-  := IdMonoidalF (MC := SetCartMonoidal).
+  := IdMonoidalF (C := SetCat).
 
 Example monoidal_identity_fmap_computes
   : fmap SetIdentity (@Cats.Cat.Core.id SetCat BoolS) true = true.
@@ -150,8 +151,7 @@ End MonoidalFctComputations.
 From Cats Require Import
   Algebra.Magma.Core
   Cat.Product.Core
-  Cat.Monoidal.Bifct
-  Cat.Monoidal.Cartesian.
+  Cat.Monoidal.Bifct.
 
 (** Grouping the context laws must preserve which tensor factor is mapped. *)
 
@@ -183,7 +183,7 @@ Module PremonoidalComputations.
 Definition ProductPremonoidal
   : PremonoidalCat
   := MonoidalCatToPremonoidalCat
-      (@CartMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct).
+      (CartMonoidalCat (C := SetCat)).
 
 Example middle_associator_inverse_computes
   : ((@TensorAssocMIso SetCat _

@@ -20,8 +20,8 @@ Local Open Scope applicative_scope.
     不要求交换性或指数对象。 *)
 
 Section Applicative.
-Context {C : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
-  (M : @StrongMonad C (@CartHasMonoidal C HT HP)).
+Context {C : Cat} `{HC : !HasCart C}
+  (M : @StrongMonad C (CartCat_HasMonoidal (C := C))).
 
 (** Bind the left input, then the right, and return their ordinary pair. *)
 
@@ -79,15 +79,15 @@ Local Ltac monad_pair_law M t :=
 (** tensorator 打包自然的有序配对。 *)
 
 Program Definition MonadTensorN
-  : (tensorF (IM := HasMonoidal_interchange (@CartHasMonoidal C HT HP)) ∘F (M ×F M)) ⇒
-      (M ∘F tensorF (IM := HasMonoidal_interchange (@CartHasMonoidal C HT HP)))
+  : (tensorF (IM := HasMonoidal_interchange (CartCat_HasMonoidal (C := C))) ∘F (M ×F M)) ⇒
+      (M ∘F tensorF (IM := HasMonoidal_interchange (CartCat_HasMonoidal (C := C))))
   :=
   {|nt p := @monad_pair (fst p) (snd p)
   |}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
-  rewrite (@cartesian_tensor_map C HT HP _ _ _ _ (fmap M f) (fmap M g)),
-    (@cartesian_tensor_map C HT HP _ _ _ _ f g).
+  rewrite (@cartesian_tensor_map C HC _ _ _ _ (fmap M f) (fmap M g)),
+    (@cartesian_tensor_map C HC _ _ _ _ f g).
   exact (monad_pair_natural f g).
 Qed.
 
@@ -97,48 +97,48 @@ Qed.
 (** 终对象处的 Monad 返回及有序配对组成 lax 幺半自函子，证明保留求值次序。 *)
 
 Program Definition MonadLax
-  : @LaxMonoidalFct _ _ (@CartHasMonoidal C HT HP)
-      (@CartHasMonoidal C HT HP)
+  : @LaxMonoidalFct _ _ (CartCat_HasMonoidal (C := C))
+      (CartCat_HasMonoidal (C := C))
   := MakeLaxMonoidalFct M
     {|lax_unit := monad_return M id[1]
     ; lax_tensorN := MonadTensorN
     |}.
 Next Obligation.
   change (fmap M (π2 : Hom (1 × X) X) ∘ monad_pair ∘
-    (tensor_map (IM := HasMonoidal_interchange (@CartHasMonoidal C HT HP))
+    (tensor_map (IM := HasMonoidal_interchange (CartCat_HasMonoidal (C := C)))
       (monad_return M id[1]) id[M X]) ≈ π2).
-  rewrite cartesian_tensor_map.
+  rewrite (cartesian_tensor_map (HC := HC)).
   change (fmap M (π2 : Hom (1 × X) X) ∘ monad_pair ∘
     (monad_return M id[1] × id) ≈ π2).
   unfold monad_pair. monad_context_simpl M. reflexivity.
 Qed.
 Next Obligation.
   change (fmap M (π1 : Hom (X × 1) X) ∘ monad_pair ∘
-    (tensor_map (IM := HasMonoidal_interchange (@CartHasMonoidal C HT HP))
+    (tensor_map (IM := HasMonoidal_interchange (CartCat_HasMonoidal (C := C)))
       id[M X] (monad_return M id[1])) ≈ π1).
-  rewrite cartesian_tensor_map.
+  rewrite (cartesian_tensor_map (HC := HC)).
   change (fmap M (π1 : Hom (X × 1) X) ∘ monad_pair ∘
     (id × monad_return M id[1]) ≈ π1).
   unfold monad_pair. monad_context_simpl M. reflexivity.
 Qed.
 Local Opaque monad_pair.
 Next Obligation.
-  change (fmap M (@product_assoc C HP X Y Z).1 ∘ monad_pair ∘
-    (tensor_map (IM := HasMonoidal_interchange (@CartHasMonoidal C HT HP))
+  change (fmap M (@product_assoc C _ X Y Z).1 ∘ monad_pair ∘
+    (tensor_map (IM := HasMonoidal_interchange (CartCat_HasMonoidal (C := C)))
       (@monad_pair X Y) id[M Z]) ≈ monad_pair ∘
-    (tensor_map (IM := HasMonoidal_interchange (@CartHasMonoidal C HT HP))
+    (tensor_map (IM := HasMonoidal_interchange (CartCat_HasMonoidal (C := C)))
       id[M X] (@monad_pair Y Z)) ∘
-    (@product_assoc C HP (M X) (M Y) (M Z)).1).
-  rewrite !cartesian_tensor_map.
-  change (fmap M (@product_assoc C HP X Y Z).1 ∘ monad_pair ∘
+    (@product_assoc C _ (M X) (M Y) (M Z)).1).
+  rewrite !(cartesian_tensor_map (HC := HC)).
+  change (fmap M (@product_assoc C _ X Y Z).1 ∘ monad_pair ∘
     (monad_pair × id) ≈ monad_pair ∘ (id × monad_pair) ∘
-      (@product_assoc C HP (M X) (M Y) (M Z)).1).
+      (@product_assoc C _ (M X) (M Y) (M Z)).1).
   rewrite !comp_assoc,
     (monad_pair_pre (X := (X × Y)%ob) (Y := Z)
       ((@monad_pair X Y) × id[M Z])),
     (monad_pair_pre (X := X) (Y := (Y × Z)%ob)
       ((id[M X] × @monad_pair Y Z) ∘
-        (@product_assoc C HP (M X) (M Y) (M Z)).1)).
+        (@product_assoc C _ (M X) (M Y) (M Z)).1)).
   unfold product_assoc. cbn. monad_context_simpl_with monad_pair_law M.
   unfold product_assoc. cbn. monad_context_simpl M. reflexivity.
 Qed.

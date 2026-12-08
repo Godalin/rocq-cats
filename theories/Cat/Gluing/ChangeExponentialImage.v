@@ -192,7 +192,9 @@ Proof.
   split.
   - cbn [comma_left fmap Gluing Comma comp comma_comp gluing_eval
       GluingChangeF CommaChangeF comma_change_map].
-    rewrite gluing_cross_left, gluing_change_product_inv_left.
+    rewrite gluing_cross_left.
+    etransitivity; [| apply comp_proper; [reflexivity | symmetry;
+      exact (gluing_change_product_inv_left (GluingExp F X Y E q) X)]].
     change ((eval[K (comma_left_ob X), K (comma_left_ob Y)] ∘
       ((gluing_change_exp_left K target X Y ∘ fmap K p) × id[K (comma_left_ob X)])) ∘
       (id[K E] × id[K (comma_left_ob X)]) ≈
@@ -210,7 +212,9 @@ Proof.
       <- cross_comp, comp_id_l. reflexivity.
   - cbn [comma_right fmap Gluing Comma comp comma_comp gluing_eval
       GluingChangeF CommaChangeF comma_change_map].
-    rewrite gluing_cross_right, gluing_change_product_inv_right.
+    rewrite gluing_cross_right.
+    etransitivity; [| apply comp_proper; [reflexivity | symmetry;
+      exact (gluing_change_product_inv_right (GluingExp F X Y E q) X)]].
     apply exp_cmp_eval.
 Qed.
 

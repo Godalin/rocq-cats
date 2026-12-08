@@ -283,7 +283,9 @@ Elpi File minks.spec lp:{{
 
   pred read-mixin i:gref, i:list int, o:list mixin-param.
   read-mixin Ref Values Params :-
-    coq.env.typeof Ref Ty,
+    coq.env.typeof Ref Raw,
+    % Eliminate applied lambdas before recording dependencies; keep named heads.
+    (@redflags! coq.redflags.beta => coq.reduction.lazy.norm Raw Ty),
     read-dependencies Ty [] 0 Values Params.
 
   mixin-spec (indt I) Parents Params :-

@@ -45,8 +45,8 @@ Definition ArrowGlobalF {C K : Cat}
     使用 Arrow 及其选定有限积为全局计算配对。 *)
 
 Section Global.
-Context {C K : Cat} `{HC : !HasCartesian C}
-  (A : @Arrow C K CartHasMonoidal).
+Context {C K : Cat} `{HC : !HasCart C}
+  (A : @Arrow C K CartCat_HasMonoidal).
 
 (** Ordered fanout is a respectful pairing of terminal-input computations. *)
 
@@ -67,19 +67,18 @@ Defined.
     配对定律。 *)
 
 Program Definition ArrowGlobalTensorN
-  : (tensorF (IM := HasMonoidal_interchange (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct))
+  : (tensorF (IM := HasMonoidal_interchange (CartCat_HasMonoidal (C := SetCat)))
       ∘F (ArrowGlobalF A ×F ArrowGlobalF A)) ⇒
-      (ArrowGlobalF A ∘F tensorF (IM := HasMonoidal_interchange CartHasMonoidal))
+      (ArrowGlobalF A ∘F tensorF (IM := HasMonoidal_interchange CartCat_HasMonoidal))
   := {|nt XY := arrow_global_pair (fst XY) (snd XY)|}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g]. intros [u v].
-  pose proof (@cartesian_tensor_map SetCat SetCat_HasTerminal
-    SetCat_HasProduct _ _ _ _ (fmap (ArrowGlobalF A) f)
+  pose proof (@cartesian_tensor_map SetCat _ _ _ _ _ (fmap (ArrowGlobalF A) f)
     (fmap (ArrowGlobalF A) g) (u,v)) as Ht.
   etransitivity.
   - exact (@func_proper _ _ (arrow_global_pair Y1 Y2) _ _ Ht).
   - change ((arr[A; f] ∘ u) &&&[A] (arr[A; g] ∘ v) ≈
-      arr[A; tensor_map (IM := HasMonoidal_interchange CartHasMonoidal) f g] ∘
+      arr[A; tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal) f g] ∘
         (u &&&[A] v)).
     etransitivity; [symmetry; apply arrow_fanout_post |].
     apply comp_proper; [| reflexivity]. apply fmap_proper.
@@ -104,8 +103,8 @@ Next Obligation. intros x y H. reflexivity. Defined.
     不假设这些 Hom 广集可在值范畴内部表示。 *)
 
 Program Definition ArrowGlobalLax
-  : @LaxMonoidalFct C SetCat CartHasMonoidal
-      (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct)
+  : @LaxMonoidalFct C SetCat CartCat_HasMonoidal
+      (CartCat_HasMonoidal (C := SetCat))
   := MakeLaxMonoidalFct (ArrowGlobalF A)
     {|lax_unit := arrow_global_unit
     ; lax_tensorN := ArrowGlobalTensorN
@@ -145,8 +144,8 @@ Local Open Scope computation_scope.
     不要求指数、Monad 结构或效应交换，证明纯替换、有序配对及嵌套上下文律。 *)
 
 Section GlobalContext.
-Context {C K : Cat} `{HC : !HasCartesian C}
-  (A : @Arrow C K CartHasMonoidal).
+Context {C K : Cat} `{HC : !HasCart C}
+  (A : @Arrow C K CartCat_HasMonoidal).
 
 (** Run a global computation while carrying an ordinary input unchanged. *)
 

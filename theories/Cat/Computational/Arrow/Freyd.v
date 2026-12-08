@@ -19,8 +19,8 @@ Local Open Scope computation_scope.
     正向构造，不主张往返定律或范畴等价。 *)
 
 Section Cartesian.
-Context {C K : Cat} `{HC : !HasCartesian C}
-  (A : @Arrow C K CartHasMonoidal).
+Context {C K : Cat} `{HC : !HasCart C}
+  (A : @Arrow C K CartCat_HasMonoidal).
 
 (** Retain the original pure functor and all existing structure choices.
     Pure, Reader-like and stateful models share this one construction. *)
@@ -30,8 +30,8 @@ Context {C K : Cat} `{HC : !HasCartesian C}
 Program Definition ArrowFreyd
   : FreydCat C K
   := MakeFreydCat A
-      {|hasValueTerminal := HasCartesian_hasTerminal HC
-      ; hasValueProduct := HasCartesian_hasProduct HC
+      {|hasValueTerminal := HasCart_hasTerminal HC
+      ; hasValueProduct := HasCart_hasProduct HC
       ; hasSymPremonoidal :=
           SymPremonoidalCatToHasSymPremonoidal (ArrowSymPremonoidal A)
       ; freyd_tensor_objects X Y := eq_refl

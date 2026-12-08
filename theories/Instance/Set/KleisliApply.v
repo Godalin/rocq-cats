@@ -30,7 +30,7 @@ Local Open Scope monad_scope.
 
 Section Kleisli.
 Universe u.
-Context (M : @StrongMonad (SetCat@{u u _ _}) SetCartMonoidal).
+Context (M : StrongMonad (SetCat@{u u _ _})).
 
 (** Run a supplied Kleisli arrow without adding another effect. Its result
     already lies in the original Monad. *)

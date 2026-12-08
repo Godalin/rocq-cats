@@ -41,8 +41,17 @@ let declare_native ~atts kind decl =
   let open Vernacexpr in
   let open Vernacentries.Preprocessed_Mind_decl in
   match Vernacentries.preprocess_inductive_decl ~atts kind [decl] with
-  | Record { flags; udecl; kind; primitive_proj; records } ->
+  | Record { flags; udecl; kind; records; _ } ->
     if Dumpglob.dump () then List.iter (dump_record tag) records;
+    (* rocq-prover/rocq#22761: on Rocq 9.3, Section discharge can
+       misindex a primitive projection when the parameter telescope has a let.
+       Keep the local parent views, but use ordinary projections in this case. *)
+    let has_defined_parameter record =
+      List.exists (function
+        | Constrexpr.CLocalDef _ -> true
+        | _ -> false) record.Record.Ast.binders in
+    let primitive_proj =
+      not (Lib.sections_are_opened () && List.exists has_defined_parameter records) in
     (match Record.definition_structure ~flags udecl kind ~primitive_proj records with
      | [GlobRef.IndRef i] -> i
      | _ -> CErrors.anomaly Pp.(str "Expected one record declaration."))

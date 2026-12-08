@@ -5,6 +5,7 @@ From Cats.Set Require Import
 From Cats Require Import
   Cat.Monoidal.Cartesian
   Cat.Product.Transport
+  Instance.Set.Cartesian
   Instance.Set.Core
   Instance.Set.Terminal
   Instance.Set.Product
@@ -40,7 +41,7 @@ Lemma set_strength_value `{S : !HasStrength F}
 Proof.
   pose proof (strength_natural (F := F)
     (const[UnitS] x) id[Y]) as H.
-  rewrite !cartesian_tensor_map, fmap_id in H.
+  rewrite !(cartesian_tensor_map (HC := SetCat_HasCart)), fmap_id in H.
   pose proof (H (tt,v)) as Hv.
   change (st[X; Y] (x,v)
     ≈S fmap F (const[UnitS] x × id[Y])
@@ -119,8 +120,9 @@ Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
   intros [x v].
   change (fmap F ⟨const[Y2] (f x), id⟩ (fmap F g v) ≈S
-    fmap F (tensor_map (C := SetCat) f g) (fmap F ⟨const[X2] x, id⟩ v)).
-  rewrite cartesian_tensor_map.
+    fmap F (tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal) f g)
+      (fmap F ⟨const[X2] x, id⟩ v)).
+  rewrite (cartesian_tensor_map (HC := SetCat_HasCart)).
   assert (H : ⟨const[Y2] (f x), id⟩ ∘ g
     ≈ (f × g) ∘ ⟨const[X2] x, id⟩).
   { intros y. split; reflexivity. }
@@ -185,7 +187,7 @@ Context (M : Monad (SetCat@{u p _ _})).
 (** 赋予所给 Monad 规范广集强度；两张相容图由自然性推出，不要求交换性或指数。 *)
 
 Program Definition SetStrongM
-  : @StrongMonad SetCat SetCartMonoidal
+  : StrongMonad SetCat
   := StrongMonadOfMonad M (SetStrength M)
     {|strongmonad_unit := _
     ; strongmonad_mul := _

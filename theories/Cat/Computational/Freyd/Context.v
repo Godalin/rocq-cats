@@ -34,6 +34,8 @@ Let SP
   : HasSymPremonoidal D
   := @hasSymPremonoidal C K F HF.
 Local Existing Instance SP.
+Let BC : HasBinoidal D := HasSymPremonoidal_hasBinoidal SP.
+Local Existing Instance BC.
 
 (** The tensor boundary uses precisely the Freyd structure's chosen path. *)
 

@@ -45,7 +45,7 @@ End Rewriting.
 
 Module Effects.
 Definition C := SetCat@{Set Set _ _}.
-Definition MC : HasMonoidal C := SetCartMonoidal.
+Definition MC : HasMonoidal C := SetCart_HasMonoidal.
 Definition M := EndMonoid (C^op) BoolS.
 Definition O := ConstPromonadOps C M.
 Definition H := hasPromonadOps O.

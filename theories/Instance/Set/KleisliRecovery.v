@@ -31,7 +31,7 @@ Local Open Scope monad_scope.
 
 Section Recovery.
 Universe u.
-Context (M : @StrongMonad (SetCat@{u u _ _}) SetCartMonoidal).
+Context (M : StrongMonad (SetCat@{u u _ _})).
 
 (** Recover a Monad from the existing Kleisli ArrowApply, using the general
     dynamic adjunction construction. *)

@@ -78,9 +78,9 @@ Defined.
 (** 逐点配对就是 Reader 的自然 tensorator。 *)
 
 Program Definition ReaderTensorN@{r e u p +} (R : SetC@{r e})
-  : (tensorF (IM := HasMonoidal_interchange SetCartMonoidal) ∘F
+  : (tensorF (C := SetCat@{u p _ _}) ∘F
       (ReaderF@{r e u p _ _ _ _} R ×F ReaderF R)) ⇒
-      (ReaderF R ∘F tensorF (IM := HasMonoidal_interchange SetCartMonoidal))
+      (ReaderF R ∘F tensorF (C := SetCat@{u p _ _}))
   :=
   {|nt p := reader_pair R (fst p) (snd p)
   |}.
@@ -94,8 +94,7 @@ Qed.
 (** Reader 的 lax 结构使用已有笛卡尔幺半模型。 *)
 
 Program Definition ReaderLax@{r e u p +} (R : SetC@{r e})
-  : @LaxMonoidalFct SetCat@{u p _ _} SetCat@{u p _ _}
-      SetCartMonoidal SetCartMonoidal
+  : LaxMonoidalFct (SetCat@{u p _ _}) (SetCat@{u p _ _})
   := MakeLaxMonoidalFct (ReaderF R)
     {|lax_unit := reader_pure R UnitS
     ; lax_tensorN := ReaderTensorN R

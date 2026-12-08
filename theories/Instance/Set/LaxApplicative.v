@@ -2,6 +2,7 @@ From Cats Require Export
   Cat.Applicative.Morphism
   Cat.Monoidal.Natural.
 From Cats Require Import
+  Instance.Set.Cartesian
   Instance.Set.Core
   Instance.Set.Terminal
   Instance.Set.Product
@@ -111,7 +112,7 @@ Section Lax.
 Universes u p.
 Let SM
   : HasMonoidal (SetCat@{u p _ _})
-  := SetCartMonoidal.
+  := SetCart_HasMonoidal.
 Context (L : @LaxMonoidalFct _ _ SM SM).
 
 (** The lax unit determines pure values without selecting a strength. *)
@@ -163,8 +164,8 @@ Proof.
     + symmetry.
       pose proof (lax_tensor_natural L (const_resp UnitS x)
         (const_resp UnitS y)) as H.
-      unfold SM, SetCartMonoidal in H.
-      rewrite !cartesian_tensor_map in H.
+      unfold SM, SetCart_HasMonoidal in H.
+      rewrite !(cartesian_tensor_map (HC := SetCat_HasCart)) in H.
       exact (H (φ₀[L] tt,φ₀[L] tt)).
 Defined.
 
@@ -201,7 +202,7 @@ Let SC
   := SetCat@{u p _ _}.
 Let SM
   : HasMonoidal SC
-  := SetCartMonoidal.
+  := SetCart_HasMonoidal.
 
 (** Unit preservation already determines pure preservation pointwise. *)
 
@@ -236,8 +237,7 @@ Proof.
         (@cross SC SetCat_HasProduct _ _ _ _ (α X) (α Y))).
       * exact (snd H X Y).
       * apply comp_proper; [reflexivity|]. symmetry.
-        exact (@cartesian_tensor_map SC SetCat_HasTerminal
-          SetCat_HasProduct _ _ _ _ (α X) (α Y)).
+        exact (@cartesian_tensor_map SC _ _ _ _ _ (α X) (α Y)).
   - intros [Hu Ht]. split.
     + exact (set_lax_hom_pure L K α Hu).
     + intros X Y.
@@ -245,8 +245,7 @@ Proof.
         (tensor_map (IM := HasMonoidal_interchange SM) (α X) (α Y))).
       * exact (Ht X Y).
       * apply comp_proper; [reflexivity|].
-        exact (@cartesian_tensor_map SC SetCat_HasTerminal
-          SetCat_HasProduct _ _ _ _ (α X) (α Y)).
+        exact (@cartesian_tensor_map SC _ _ _ _ _ (α X) (α Y)).
 Defined.
 
 (** A supplied Applicative's pure agrees naturally with the canonical pure

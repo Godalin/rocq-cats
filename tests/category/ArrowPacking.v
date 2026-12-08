@@ -43,7 +43,7 @@ Section SelectedApplication.
 Universes o u p.
 Constraint p < u, u < o.
 Context {K : Cat@{o u p _ _}} (A : @Arrow (SetCat@{u p _ _}) K
-      (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct))
+      (CartCat_HasMonoidal (C := SetCat)))
   (chosen other : @HasArrowApply K A (hasArrow A)).
 
 Let AA := ArrowApplyOfArrow A chosen.

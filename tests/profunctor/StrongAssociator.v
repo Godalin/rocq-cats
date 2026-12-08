@@ -31,7 +31,7 @@ End OriginalMaps.
 
 Module HomModel.
 Definition C := SetCat@{Set Set _ _}.
-Definition MC : HasMonoidal C := SetCartMonoidal.
+Definition MC : HasMonoidal C := SetCart_HasMonoidal.
 Definition H
   : Fct ((C^op) ×C C) (SetCat@{Set Set _ _})
   := HomProf C.

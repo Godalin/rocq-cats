@@ -22,8 +22,8 @@ Local Open Scope computation_scope.
 (** 在通常积端点上暴露选定左上下文作用。 *)
 
 Definition arrow_second {C K : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : @Arrow C K (@CartHasMonoidal C HT HP))
+    `{HC : !HasCart C}
+    (A : @Arrow C K (CartCat_HasMonoidal (C := C)))
     {X Y : C} (Z : C) (f : Hom (A X) (A Y))
   : Hom (A (Z × X)%ob) (A (Z × Y)%ob)
   := context[A; Z; f].
@@ -37,8 +37,8 @@ Notation "'second[' A ';' f ';' Z ']'" := (arrow_second A Z f)
 (** 在左上下文作用前后交换通常因子。 *)
 
 Definition arrow_first {C K : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : @Arrow C K (@CartHasMonoidal C HT HP))
+    `{HC : !HasCart C}
+    (A : @Arrow C K (CartCat_HasMonoidal (C := C)))
     {X Y : C} (Z : C) (f : Hom (A X) (A Y))
   : Hom (A (X × Z)%ob) (A (Y × Z)%ob)
   := arr[A; ⟨π2, π1⟩] ∘ second[A; f; Z] ∘ arr[A; ⟨π2, π1⟩].
@@ -52,10 +52,10 @@ Notation "'first[' A ';' f ';' Z ']'" := (arrow_first A Z f)
 (** 导出运算保持计算相等。 *)
 
 Global Instance arrow_second_proper {C K : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : @Arrow C K (@CartHasMonoidal C HT HP))
+    `{HC : !HasCart C}
+    (A : @Arrow C K (CartCat_HasMonoidal (C := C)))
     {X Y : C} (Z : C)
-  : Proper (HomEq ==> HomEq) (@arrow_second C K HT HP A X Y Z).
+  : Proper (HomEq ==> HomEq) (@arrow_second C K HC A X Y Z).
 Proof. exact (arrow_context_proper A (HasArrow := hasArrow A) Z). Qed.
 
 (** Right-context action also respects computation equality. *)
@@ -63,10 +63,10 @@ Proof. exact (arrow_context_proper A (HasArrow := hasArrow A) Z). Qed.
 (** 右上下文作用也保持计算相等。 *)
 
 Global Instance arrow_first_proper {C K : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : @Arrow C K (@CartHasMonoidal C HT HP))
+    `{HC : !HasCart C}
+    (A : @Arrow C K (CartCat_HasMonoidal (C := C)))
     {X Y : C} (Z : C)
-  : Proper (HomEq ==> HomEq) (@arrow_first C K HT HP A X Y Z).
+  : Proper (HomEq ==> HomEq) (@arrow_first C K HC A X Y Z).
 Proof. intros f g H. unfold arrow_first. rewrite H. reflexivity. Qed.
 
 (** ** Cartesian Arrow Laws
@@ -79,8 +79,8 @@ Proof. intros f g H. unfold arrow_first. rewrite H. reflexivity. Qed.
     固定选定有限积上的计算 Arrow，利用通常交换与复制导出 first、second、并行及扇出定律。 *)
 
 Section Cartesian.
-Context {C K : Cat} `{HC : !HasCartesian C}
-  (A : @Arrow C K CartHasMonoidal).
+Context {C K : Cat} `{HC : !HasCart C}
+  (A : @Arrow C K CartCat_HasMonoidal).
 
 (** Pure exchange is involutive by the product equations. *)
 
@@ -102,7 +102,7 @@ Lemma arrow_second_arr {X Y : C} (f : Hom X Y) (Z : C)
   : second[A; arr[A; f]; Z] ≈ arr[A; id[Z] × f].
 Proof.
   pose proof (arrow_context_arr A (HasArrow := hasArrow A) Z f) as H.
-  rewrite cartesian_tensor_map in H. exact H.
+  rewrite (cartesian_tensor_map (HC := HC)) in H. exact H.
 Qed.
 
 (** Left-context action preserves sequencing. *)
@@ -124,7 +124,7 @@ Lemma arrow_second_natural {X Y Z W : C}
     ≈ second[A; f; W] ∘ arr[A; h × id[X]].
 Proof.
   pose proof (arrow_context_natural A (HasArrow := hasArrow A) f h) as H.
-  rewrite !cartesian_tensor_map in H. exact H.
+  rewrite !(cartesian_tensor_map (HC := HC)) in H. exact H.
 Qed.
 
 (** Pure right-context extension is an ordinary product map. *)
@@ -364,8 +364,8 @@ End Cartesian.
 (** 在分开的输入上先运行左计算，再运行右计算；不假定此运算联合具有函子性。 *)
 
 Definition arrow_split {C K : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : @Arrow C K (@CartHasMonoidal C HT HP))
+    `{HC : !HasCart C}
+    (A : @Arrow C K (CartCat_HasMonoidal (C := C)))
     {X Y X' Y' : C}
     (f : Hom (A X) (A Y)) (g : Hom (A X') (A Y'))
   : Hom (A (X × X')%ob) (A (Y × Y')%ob)
@@ -380,8 +380,8 @@ Notation "f '***[' A ']' g" := (arrow_split A f g)
 (** 复制通常输入，再执行有序分开组合。 *)
 
 Definition arrow_fanout {C K : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : @Arrow C K (@CartHasMonoidal C HT HP)) {X Y Z : C}
+    `{HC : !HasCart C}
+    (A : @Arrow C K (CartCat_HasMonoidal (C := C))) {X Y Z : C}
     (f : Hom (A X) (A Y)) (g : Hom (A X) (A Z))
   : Hom (A X) (A (Y × Z)%ob)
   := (f ***[A] g) ∘ arr[A; ⟨id, id⟩].
@@ -395,10 +395,10 @@ Notation "f '&&&[' A ']' g" := (arrow_fanout A f g)
 (** 有序分开组合保持两个指定计算相等。 *)
 
 Global Instance arrow_split_proper {C K : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : @Arrow C K (@CartHasMonoidal C HT HP))
+    `{HC : !HasCart C}
+    (A : @Arrow C K (CartCat_HasMonoidal (C := C)))
     {X Y X' Y' : C}
-  : Proper (HomEq ==> HomEq ==> HomEq) (@arrow_split C K HT HP A X Y X' Y').
+  : Proper (HomEq ==> HomEq ==> HomEq) (@arrow_split C K HC A X Y X' Y').
 Proof.
   intros f f' Hf g g' Hg. unfold arrow_split. rewrite Hf, Hg. reflexivity.
 Qed.
@@ -408,9 +408,9 @@ Qed.
 (** 有序扇出组合保持两个指定计算相等。 *)
 
 Global Instance arrow_fanout_proper {C K : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    (A : @Arrow C K (@CartHasMonoidal C HT HP)) {X Y Z : C}
-  : Proper (HomEq ==> HomEq ==> HomEq) (@arrow_fanout C K HT HP A X Y Z).
+    `{HC : !HasCart C}
+    (A : @Arrow C K (CartCat_HasMonoidal (C := C))) {X Y Z : C}
+  : Proper (HomEq ==> HomEq ==> HomEq) (@arrow_fanout C K HC A X Y Z).
 Proof.
   intros f f' Hf g g' Hg. unfold arrow_fanout. rewrite Hf, Hg. reflexivity.
 Qed.

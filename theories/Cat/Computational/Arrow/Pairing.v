@@ -16,8 +16,8 @@ Local Open Scope computation_scope.
     重排和终输入单位律。效应保持执行次序，不要求 Monad 或指数结构。 *)
 
 Section Pairing.
-Context {C K : Cat} `{HC : !HasCartesian C}
-  (A : @Arrow C K CartHasMonoidal).
+Context {C K : Cat} `{HC : !HasCart C}
+  (A : @Arrow C K CartCat_HasMonoidal).
 
 (** Pure maps of both results distribute over ordered splitting. Only
     pure context maps commute with effects. *)

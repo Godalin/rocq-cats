@@ -116,13 +116,13 @@ From Cats Require Import
     for the concrete model. Clients choose identity or constant explicitly. *)
 
 Fail Definition unchosen_set_lax_monoidal
-  : @LaxMonoidalFct _ _ SetCartMonoidal SetCartMonoidal
+  : LaxMonoidalFct SetCat SetCat
   := ltac:(typeclasses eauto).
 
 (** Adding invertible comparisons must not choose a monoidal functor. *)
 
 Fail Definition unchosen_set_monoidal_fct
-  : @MonoidalFct _ _ SetCartMonoidal SetCartMonoidal
+  : MonoidalFct SetCat SetCat
   := ltac:(typeclasses eauto).
 
 From Cats Require Import

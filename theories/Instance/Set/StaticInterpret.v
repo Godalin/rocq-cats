@@ -35,7 +35,7 @@ Let C
 Local Existing Instance SetCat_HasCC.
 Context (K : Cat)
   (A : @Arrow C K
-      (@CartHasMonoidal C SetCat_HasTerminal SetCat_HasProduct)).
+      (CartCat_HasMonoidal (C := C))).
 
 (** Evaluate the outer singleton argument, then reuse generic global-
     function interpretation. *)

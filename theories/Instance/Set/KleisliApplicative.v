@@ -37,7 +37,7 @@ Local Open Scope applicative_scope.
 
 Section Comparison.
 Universe u.
-Context (M : @StrongMonad (SetCat@{u u _ _}) SetCartMonoidal).
+Context (M : StrongMonad (SetCat@{u u _ _})).
 
 (** Reuse the Monad recovery components and their naturality. Repackage
     them on the actual global-computation functor; functor law records
@@ -82,11 +82,10 @@ Proof.
   split.
   - intros X x. reflexivity.
   - intros X Y [f g].
-    change (@arrow_fanout SetCat (KleisliCat M) SetCat_HasTerminal
-      SetCat_HasProduct (KleisliArrow M) UnitS X Y f g tt ≈S
-      @monad_pair SetCat SetCat_HasTerminal SetCat_HasProduct M X Y
+    change (@arrow_fanout SetCat (KleisliCat M) SetCat_HasCart (KleisliArrow M) UnitS X Y f g tt ≈S
+      @monad_pair SetCat SetCat_HasCart M X Y
         (f tt,g tt)).
-    exact (@kleisli_arrow_fanout SetCat SetCat_HasCartesian M UnitS X Y f g tt).
+    exact (@kleisli_arrow_fanout SetCat SetCat_HasCart M UnitS X Y f g tt).
 Qed.
 
 (** The existing constant-computation inverse preserves the operations
@@ -134,7 +133,8 @@ Lemma kleisli_recovered_applicative_hom
       (KleisliRecoveryN M).
 Proof.
   apply (fst (applicative_hom_equiv _ _ _ _ kleisli_applicative_triangle)).
-  exact (applicative_hom_comp _ _ kleisli_applicative_hom
+  exact (applicative_hom_comp KleisliApplicativeIso.1
+    (DynamicApplicativeIso (KleisliArrowApply M)).1 kleisli_applicative_hom
     (dynamic_applicative_hom (KleisliArrowApply M))).
 Qed.
 

@@ -20,12 +20,12 @@ Local Open Scope monoidal_scope.
     终对象与积选择，不要求指数对象或效应交换律。 *)
 
 Section Cartesian.
-Context {C K : Cat} `{HC : !HasCartesian C}
-  (A : @Arrow C K CartHasMonoidal).
+Context {C K : Cat} `{HC : !HasCart C}
+  (A : @Arrow C K CartCat_HasMonoidal).
 
 Let V
   : HasMonoidal C
-  := CartHasMonoidal.
+  := CartCat_HasMonoidal.
 Local Existing Instance V.
 
 Let J

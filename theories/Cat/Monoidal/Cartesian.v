@@ -1,4 +1,5 @@
 From Cats Require Export
+  Cat.Cartesian.Core
   Cat.Terminal
   Cat.Product.Core
   Cat.Monoidal.Monoid
@@ -22,9 +23,25 @@ Local Open Scope monoidal_scope.
     选定二元积及终对象提供张量和单位。全部比较由其泛性质构造，五边形与三角形
     通过比较投影证明。 *)
 
+(** ** Product tensor and associativity
+
+    Binary products supply both tensor actions and the associator satisfying
+    the pentagon. No terminal object is needed. *)
+
+(** ** 积张量与结合性
+
+    二元积给出两侧张量作用及满足五边形律的结合子，不需要终对象。 *)
+
 Section ProductTensor.
-Context {C : Cat}
-  `{HT : !HasTerminal C} `{HP : !HasProduct C}.
+Context {C : Cat} `{HP : !HasProduct C}.
+
+(** The chosen product bifunctor supplies both tensor actions. *)
+
+(** 选定的积双函子提供两侧张量作用。 *)
+
+Global Instance HasProduct_HasBinoidal
+  : HasBinoidal C
+  := BifctHasBinoidal ProductF.
 
 (** Product reassociation is natural in the three factors. *)
 
@@ -34,16 +51,64 @@ Program Definition CartAssociatorN
   : Tensor3LF ProductF ⇒ Tensor3RF ProductF
   :=
   {|nt '((X, Y), Z)
-    := (@product_assoc C HP X Y Z).1
+    := product_assoc.1
   |}.
 Next Obligation.
   destruct X as [[A B] D], Y as [[A' B'] D'],
     f as [[a b] d]. cbn.
-  repeat first [rewrite cross_η
-    | rewrite product_comp_r | rewrite comp_assoc
-    | rewrite product_β1 | rewrite product_β2].
-  reflexivity.
+  rewrite !cross_η.
+  repeat (apply (snd (product_eq_iff _ _)); split).
+  all: repeat (progress (rewrite
+    ?comp_assoc, ?product_comp_β1, ?product_comp_β2,
+    ?product_β1, ?product_β2)); reflexivity.
 Qed.
+
+(** The product associator retains its chosen inverse. *)
+
+(** 积的结合子保留选定的逆。 *)
+
+Local Program Definition CartAssocIsoN
+  : Tensor3LF ProductF ≅N Tensor3RF ProductF
+  := (CartAssociatorN;
+      λ '((X, Y), Z), product_assoc.2).
+
+(** The product pentagon follows by comparing the four projection paths. *)
+
+(** 积的五边形由比较四条投影路径得到。 *)
+
+Local Lemma cart_tensor_pentagon
+  : is_tensor_pentagon ProductF CartAssocIsoN.
+Proof.
+  intros W X Y Z. cbn.
+  rewrite !cross_η.
+  repeat (apply (snd (product_eq_iff _ _)); split).
+  all: repeat (progress (rewrite
+    ?comp_assoc, ?product_comp_β1, ?product_comp_β2,
+    ?product_β1, ?product_β2, ?comp_id_l, ?comp_id_r));
+    reflexivity.
+Qed.
+
+(** Equip the product tensor with its coherent associator. *)
+
+(** 为积张量装配满足相干律的结合子。 *)
+
+Global Instance HasProduct_HasTensorAssoc
+  : HasTensorAssoc C
+  := BifctHasAssoc ProductF CartAssocIsoN
+      cart_tensor_pentagon.
+
+End ProductTensor.
+
+(** ** Cartesian unitors
+
+    Use the terminal object and the products selected by one cartesian interface. *)
+
+(** ** 笛卡尔单位子
+
+    使用同一份笛卡尔接口选定的终对象和积。 *)
+
+Section CartUnitors.
+Context {C : Cat} `{HC : !HasCart C}.
 
 (** Projection from a product with the terminal object on the left. *)
 
@@ -108,25 +173,17 @@ Proof.
   - apply product_β1.
 Defined.
 
-(** Pack the chosen finite products and terminal object as a monoidal
-    category. *)
+Global Instance HasCart_HasTensorUnitors
+  : HasTensorUnitors C
+  := BifctHasUnitors ProductF 1 CartUnitorLIso CartUnitorRIso.
 
-(** 将选定的有限积及终对象打包为幺半范畴。 *)
+(** The triangle relates precisely these product comparisons. *)
 
-Program Definition CartMonoidal
-  : MonoidalCat
-  := BifctMonoidal ProductF 1
-    (CartAssociatorN;
-      λ '((X, Y), Z), (@product_assoc C HP X Y Z).2)
-    CartUnitorLIso CartUnitorRIso _ _.
-Next Obligation.
-  unfold is_tensor_pentagon. intros W X Y Z. cbn.
-  repeat first [rewrite cross_η | rewrite product_comp_r
-    | rewrite comp_assoc | rewrite product_β1
-    | rewrite product_β2 | rewrite comp_id_l
-    | rewrite comp_id_r].
-  reflexivity.
-Qed.
+(** 三角形连接这些选定的积比较。 *)
+
+Global Program Instance HasCart_IsPremonoidal
+  : IsPremonoidal C
+  := {|tensor_triangle := _|}.
 Next Obligation.
   cbn. repeat first [rewrite cross_η
     | rewrite product_comp_r | rewrite comp_assoc
@@ -135,13 +192,34 @@ Next Obligation.
   reflexivity.
 Qed.
 
-(** Chosen finite products supply the cartesian monoidal structure on [C]. *)
+End CartUnitors.
 
-(** 由 [C] 上选定的终对象和二元积推断笛卡尔幺半结构。 *)
+(** ** Cartesian monoidal views
 
-Global Instance CartHasMonoidal
+    Assemble the structure from the selected terminal object and products. *)
+
+(** ** 笛卡尔幺半视图
+
+    从选定的终对象和积装配结构。 *)
+
+Section ProductViews.
+Context {C : Cat} `{HC : !HasCart C}.
+
+(** Name the monoidal interface inferred from the cartesian components. *)
+
+(** 为从笛卡尔组件推断出的幺半接口命名。 *)
+
+Definition CartCat_HasMonoidal
   : HasMonoidal C
-  := MonoidalCatToHasMonoidal CartMonoidal.
+  := _.
+
+(** Pack the category with the same cartesian components. *)
+
+(** 用同一组笛卡尔组件打包范畴。 *)
+
+Definition CartMonoidalCat
+  : MonoidalCat
+  := MakeMonoidalCat C _ _ _ _ _.
 
 (** The derived tensor action agrees with the selected product bimap. *)
 
@@ -210,12 +288,14 @@ Qed.
 (** 结合律使用选定积的规范括号重排。 *)
 
 Lemma cartesian_monoid_assoc (A : CartMonoid)
-  : m[A] ∘ (m[A] × id) ≈ m[A] ∘ (id × m[A]) ∘
-      (@product_assoc C HP A A A).1.
+  : m[A] ∘ (m[A] × id)
+    ≈ m[A] ∘ (id × m[A]) ∘ product_assoc.1.
 Proof.
   pose proof (monoid_obj_assoc (isMonoidObj A)) as H.
   rewrite !cartesian_tensor_map in H. exact H.
 Qed.
+
+End ProductViews.
 
 (** ** Cartesian Exchange
 
@@ -228,12 +308,14 @@ Qed.
     有限积通过规范交换扩展其已有幺半结构。此处仅证明新增对称定律，全部
     预幺半数据与相干性都继承自同一笛卡尔父结构。 *)
 
-(** Canonical product exchange supplies an explicit symmetric structure.
-    Importing this module selects no default structure on [C]. *)
+Section ProductExchange.
+Context {C : Cat} `{HP : !HasProduct C}.
 
-(** 规范积交换给出显式对称结构；导入本模块不会为 [C] 选定默认结构。 *)
+(** Swapping the two projections gives the symmetry of the selected product tensor. *)
 
-Program Definition CartHasTensorSym
+(** 交换两个投影给出所选积张量的对称子。 *)
+
+Global Program Instance HasProduct_HasTensorSym
   : HasTensorSym C
   :=
   {|tensor_sym X Y := ⟨π2, π1⟩
@@ -246,58 +328,68 @@ Qed.
 Next Obligation.
   change (⟨π2, π1⟩ ∘ (f × id[Y])
     ≈ (id[Y] × f) ∘ ⟨π2, π1⟩).
-  repeat first [rewrite cross_η | rewrite product_comp_r |
-    rewrite comp_assoc | rewrite product_β1 | rewrite product_β2 |
-    rewrite comp_id_l | rewrite comp_id_r]. reflexivity.
+  rewrite !cross_η.
+  repeat (apply (snd (product_eq_iff _ _)); split).
+  all: repeat (progress (rewrite
+    ?comp_assoc, ?product_comp_β1, ?product_comp_β2,
+    ?product_β1, ?product_β2, ?comp_id_l, ?comp_id_r));
+    reflexivity.
 Qed.
 
 (** The cartesian exchange and product associator satisfy the hexagon. *)
 
 (** 笛卡尔交换与积结合子满足六边形。 *)
 
-Program Definition CartIsSymHexagon
-  : @IsSymHexagon C _ CartHasTensorSym _
+Global Program Instance HasProduct_IsSymHexagon
+  : IsSymHexagon C
   :=
   {|tensor_sym_hexagon := _|}.
 Next Obligation.
-  change ((@product_assoc C HP Y Z X).1 ∘
-    (⟨π2, π1⟩ ∘ (@product_assoc C HP X Y Z).1) ≈
-    (id[Y] × ⟨π2, π1⟩) ∘
-      ((@product_assoc C HP Y X Z).1 ∘ (⟨π2, π1⟩ × id[Z]))).
   unfold product_assoc. cbn.
-  repeat first [rewrite cross_η | rewrite product_comp_r |
-    rewrite comp_assoc | rewrite product_β1 | rewrite product_β2 |
-    rewrite comp_id_l | rewrite comp_id_r]. reflexivity.
+  rewrite !cross_η.
+  repeat (apply (snd (product_eq_iff _ _)); split).
+  all: repeat (progress (rewrite
+    ?comp_assoc, ?product_comp_β1, ?product_comp_β2,
+    ?product_β1, ?product_β2, ?comp_id_l, ?comp_id_r));
+    reflexivity.
 Qed.
+
+End ProductExchange.
+
+(** Complete symmetric assembly with the chosen unit. *)
+
+(** 用选定的单位对象完成对称结构的装配。 *)
+
+Section Exchange.
+Context {C : Cat} `{HC : !HasCart C}.
 
 (** The cartesian exchange interchanges the two unitors. *)
 
 (** 笛卡尔交换互换两个单位子。 *)
 
-Program Definition CartIsSymUnit
-  : @IsSymUnit C _ CartHasTensorSym _
+Global Program Instance HasCart_IsSymUnit
+  : IsSymUnit C
   :=
   {|tensor_sym_unit := _|}.
 Next Obligation. apply product_β2. Qed.
 
-(** Finite products give a symmetric monoidal tensor with product swap. *)
+(** Pack the product swap and its coherence with the associator and unitors. *)
 
-(** 有限积给出对称幺半张量，其对称子交换两个积投影。 *)
+(** 将积的对称子及其与结合子、单位子的相干律打包为对称预幺半范畴。 *)
 
-Definition CartSymMonoidal
-  : SymMonoidalCat
-  := SymMonoidalCatOfMonoidalCat CartMonoidal
-       CartHasTensorSym CartIsSymHexagon CartIsSymUnit.
-
-(** Pack the exchange with the premonoidal view of the same finite products. *)
-
-(** 将交换与同一份有限积的预幺半视图打包。 *)
-
-Definition CartSymPremonoidal
+Definition CartSymPremonoidalCat
   : SymPremonoidalCat
-  := SymMonoidalCatToSymPremonoidalCat CartSymMonoidal.
+  := MakeSymPremonoidalCat C _ _ _ _ _ _ _.
 
-End ProductTensor.
+(** Product interchange upgrades the same symmetric premonoidal category. *)
+
+(** 积张量的交换律将同一对称预幺半范畴提升为对称幺半范畴。 *)
+
+Definition CartSymMonoidalCat
+  : SymMonoidalCat
+  := MakeSymMonoidalCat C _ _ _ _ _ _ _ _.
+
+End Exchange.
 
 (** ** Cartesian Strength and Context Projection *)
 
@@ -311,13 +403,12 @@ End ProductTensor.
     单位律，不假定函子保持积。 *)
 
 Lemma cartesian_strength_projection {C : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
-    {F : Fct C C} (S : HasStrength F)
-    (X Y : C)
+    `{HC : !HasCart C} {F : Fct C C}
+    `{S : !HasStrength F} (X Y : C)
   : fmap F (π2 : Hom (X × Y) Y) ∘ st[X; Y] ≈ π2.
 Proof.
   pose proof (strength_natural (! : Hom X 1) (id[Y])) as H.
-  rewrite !cartesian_tensor_map in H.
+  rewrite !(cartesian_tensor_map (HC := HC)) in H.
   change (st[1; Y] ∘ (! × fmap F (id[Y]))
     ≈ fmap F (! × id[Y]) ∘ st[X; Y]) in H.
   rewrite fmap_id in H.
@@ -343,9 +434,8 @@ Qed.
 
 Section Lifting.
 Context {C D : Cat}
-    `{TC : !HasTerminal C} `{PC : !HasProduct C}
-    `{TD : !HasTerminal D} `{PD : !HasProduct D}
-    (L : LaxMonoidalFct C D).
+  `{HC : !HasCart C} `{HD : !HasCart D}
+  (L : LaxMonoidalFct C D).
 
 (** Naturality at the ordinary product maps of both categories. *)
 
@@ -358,7 +448,7 @@ Lemma cartesian_lift2_pre {X Y X' Y' Z : C}
     ≈ lift₂[L; f ∘ (g × h)].
 Proof.
   pose proof (lax_lift2_pre L f g h) as H.
-  rewrite !cartesian_tensor_map in H. exact H.
+  rewrite !(cartesian_tensor_map (HC := HD)), !(cartesian_tensor_map (HC := HC)) in H. exact H.
 Qed.
 
 (** A product associativity diagram lifts through the same lax structure. *)
@@ -368,17 +458,13 @@ Qed.
 Lemma cartesian_lift2_assoc {X Y Z U V T : C}
     (f : Hom (X × Y) U) (g : Hom (U × Z) T)
     (h : Hom (Y × Z) V) (k : Hom (X × V) T)
-    (H : g ∘ (f × id)
-      ≈ k ∘ (id × h) ∘ product_assoc.1)
+    (H : g ∘ (f × id) ≈ k ∘ (id × h) ∘ product_assoc.1)
   : lift₂[L; g] ∘ (lift₂[L; f] × id)
     ≈ lift₂[L; k] ∘ (id × lift₂[L; h]) ∘ product_assoc.1.
 Proof.
-  assert (K : g ∘ tensor_map f id
-    ≈ k ∘ tensor_map id h ∘ α[X; Y; Z]).
-  { rewrite !cartesian_tensor_map.
-    exact H. }
-  pose proof (lax_lift2_assoc L f g h k K) as E.
-  rewrite !cartesian_tensor_map in E. exact E.
+  rewrite <- !(cartesian_tensor_map (HC := HC)) in H.
+  pose proof (lax_lift2_assoc L f g h k H) as E.
+  rewrite ?(cartesian_tensor_map (HC := HD)), ?(cartesian_tensor_map (HC := HC)) in E. exact E.
 Qed.
 
 End Lifting.

@@ -100,7 +100,13 @@ Elpi File minks.flat lp:{{
 
   pred apply-fields i:list term, i:term, o:list term.
   apply-fields [] _ [].
-  apply-fields [F | Fs] X [app [F, X] | Ts] :-
+  apply-fields [F | Fs] X [T | Ts] :-
+    % Canonical lookup distinguishes a primitive projection from its
+    % compatibility constant. The projected record already carries its header.
+    if (coq.safe-dest-app F Head _, coq.env.global (const C) Head,
+        coq.env.primitive-projection? P C Index)
+      (T = app [primitive (proj P Index), X])
+      (T = app [F, X]),
     apply-fields Fs X Ts.
 
   pred view-body i:term, i:list term, o:(term -> term).
@@ -364,7 +370,7 @@ Elpi File minks.flat lp:{{
 
   pred add-generated-record i:indt-decl, o:inductive.
   add-generated-record Decl I :-
-    coq.env.add-indt Decl I, minks.glob-record-constructor I.
+    (@primitive! => coq.env.add-indt Decl I), minks.glob-record-constructor I.
 
   pred generate-base i:native-head, o:inductive, o:list component.
   generate-base Head I Cs :- @keep-alg-univs! ==>

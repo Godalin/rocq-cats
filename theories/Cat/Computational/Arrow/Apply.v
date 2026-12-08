@@ -67,7 +67,7 @@ Universes o u p.
 
 Minks.Mixin HasArrowApply {K : Cat@{o u p _ _}}
     (F : Fct (SetCat@{u p _ _}) K)
-  extends @HasArrow _ _ (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct) F
+  extends @HasArrow _ _ (CartCat_HasMonoidal (C := SetCat)) F
   :=
   (** Run the computation supplied in the first input on the second input.
       Computations are values in their native Hom setoid. *)
@@ -114,7 +114,7 @@ Minks.Mixin HasArrowApply {K : Cat@{o u p _ _}}
 
 Minks.Struct ArrowApply (K : Cat@{o u p _ _})
   extends @Arrow (SetCat@{u p _ _}) K
-    (@CartHasMonoidal SetCat SetCat_HasTerminal SetCat_HasProduct)
+    (CartCat_HasMonoidal (C := SetCat))
   with  hasArrowApply as hasArrowApply
         : HasArrowApply [K, carrier, hasArrow].
 
