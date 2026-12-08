@@ -223,7 +223,17 @@ lists to the left of the colon give their new keys and projection names in
 export order. Omitting the key list keeps the exported keys. The input list
 on the right selects the fixed part (\ruse{With-Assembly}).
 
+Minks requests primitive projections for mixins, packed records and generated
+native bases as well. On Rocq 9.3, a native declaration inside a Section
+whose parameter telescope contains a local definition uses ordinary projections
+instead, to preserve the projection type after discharge
+(\href{https://github.com/rocq-prover/rocq/issues/22761}{Rocq issue 22761}).
+
 \paragraph{Relative interfaces (\texttt{exports}).}
+The generated relative record uses primitive projections. At fixed parameters,
+applying its constructor to the stored fields of an interface satisfies
+record $\eta$ by conversion; this does not equate different field choices.
+
 
 \[
 \begin{array}{@{}rcl@{}}
@@ -1448,7 +1458,7 @@ Minks.Struct SymMonoidalCat
 \end{verbatim}
 Fixing the underlying category exports all the tensor choices and laws
 as one relative interface. For a category with chosen finite products,
-\ttt{CartSymMonoidal} uses the product tensor and the exchange
+\ttt{CartSymMonoidalCat} uses the product tensor and the exchange
 $\langle\pi_2,\pi_1\rangle$. Forgetting interchange recovers its
 symmetric premonoidal view.
 \clearpage

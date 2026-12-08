@@ -815,7 +815,7 @@ hom/equality universe orders, and transparent identities in setoid and
 endofunctor models. They also checked existing family/CwF chains: with the
 relevant interface modules imported, `U x : Type`, `f x : famC_base V` and
 `(T X) a : Type` elaborate directly. For
-`A : MonoidObj SetCartMonoidal`, `A : @Ob SetCat` works, but
+`A : MonoidObj SetCat`, `A : @Ob SetCat` works, but
 `A : SetC` and `A : Type` do not; `MonoidCarrier A : Type` does.
 The coercion graph matches declared targets, so reduction of a dependent
 target to a concrete record does not automatically add another graph edge.
@@ -1576,9 +1576,11 @@ tensor, and associator. Minks generates both parent views and one
 [BifctMonoidal](../../theories/Cat/Monoidal/Bifct.v) assembles the
 complete category from a bifunctor and structural natural isomorphisms.
 `BifctHasMonoidal` exposes the same choices on the supplied category.
-`CartMonoidal` uses the first construction to own the parent and
-`CartHasMonoidal` supplies `HasMonoidal C` by instance search when the
-terminal object and binary products are already selected on `C`. The
+The `HasCart_*` instances derive the product actions, associator, unitors
+and coherence from the selected terminal object and binary products on
+`C`. Minks assembles these components
+into `HasMonoidal C` by instance search. `CartCat_HasMonoidal` names the result
+for selected finite products, and `CartMonoidalCat` packs the same components. The
 reconstructed tensor is compared to the supplied functor by a natural
 isomorphism with identity components.
 

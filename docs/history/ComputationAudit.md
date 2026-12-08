@@ -857,7 +857,7 @@ hexagon and unit equations.
 The symmetry isomorphism uses the opposite exchange as its transparent
 inverse; right-variable naturality follows by inverting the first square.
 A derived conjugation law recovers right action from left action.
-[CartSymPremonoidal](../../theories/Cat/Monoidal/Cartesian.v)
+[CartSymPremonoidalCat](../../theories/Cat/Monoidal/Cartesian.v)
 inherits the existing cartesian monoidal parent's premonoidal structure,
 proving only the new exchange equations from products.
 

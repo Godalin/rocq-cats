@@ -597,15 +597,18 @@ experiments remain separate.
 | `CartesianLeftUnitorN`, `CartLeftUnitorN` | `CartUnitorLN` | [Cat/Monoidal/Cartesian.v](../../theories/Cat/Monoidal/Cartesian.v) |
 | `CartesianLift` | `CartLift` | [Cat/Fibration.v](../../theories/Cat/Fibration.v) |
 | `CartesianMonoid` | `CartMonoid` | [Cat/Monoidal/Cartesian.v](../../theories/Cat/Monoidal/Cartesian.v) |
-| `CartesianMonoidal` | `CartMonoidal` | [Cat/Monoidal/Cartesian.v](../../theories/Cat/Monoidal/Cartesian.v) |
+| `CartesianMonoidal`, `CartMonoidal` | `CartMonoidalCat` | [Cat/Monoidal/Cartesian.v](../../theories/Cat/Monoidal/Cartesian.v) |
 | `CartesianRightUnitorIso`, `CartRightUnitorIso` | `CartUnitorRIso` | [Cat/Monoidal/Cartesian.v](../../theories/Cat/Monoidal/Cartesian.v) |
 | `CartesianRightUnitorN`, `CartRightUnitorN` | `CartUnitorRN` | [Cat/Monoidal/Cartesian.v](../../theories/Cat/Monoidal/Cartesian.v) |
-| `CartesianSymmetricPremonoidal`, `CartSymmetricPremonoidal` | `CartSymPremonoidal` | [Cat/Monoidal/Cartesian.v](../../theories/Cat/Monoidal/Cartesian.v) |
+| `CartSymMonoidal` | `CartSymMonoidalCat` | [Cat/Monoidal/Cartesian.v](../../theories/Cat/Monoidal/Cartesian.v) |
+| `CartesianSymmetricPremonoidal`, `CartSymmetricPremonoidal`, `CartSymPremonoidal` | `CartSymPremonoidalCat` | [Cat/Monoidal/Cartesian.v](../../theories/Cat/Monoidal/Cartesian.v) |
 | `CtxCat_Cartesian` | `CtxCat_Cart` | [STLC/CCC.v](../../theories/STLC/CCC.v) |
 | `CwFBaseF_HasCartesianLift` | `CwFBaseF_HasCartLift` | [DTT/Comprehension.v](../../theories/DTT/Comprehension.v) |
 | `FamBaseF_HasCartesianLift` | `FamBaseF_HasCartLift` | [Instance/Set/Fam/Fibration.v](../../theories/Instance/Set/Fam/Fibration.v) |
+| `CartHasTensorSym`, `CartIsSymHexagon`, `CartIsSymUnit` | `HasProduct_HasTensorSym`, `HasProduct_IsSymHexagon`, `HasCart_IsSymUnit` | [Cat/Monoidal/Cartesian.v](../../theories/Cat/Monoidal/Cartesian.v) |
+| `HasCartesian`, `MakeHasCartesian`, `HasCartesian_hasTerminal`, `HasCartesian_hasProduct` | `HasCart`, `MakeHasCart`, `HasCart_hasTerminal`, `HasCart_hasProduct` | [Cat/Cartesian/Core.v](../../theories/Cat/Cartesian/Core.v) |
 | `HasCartesianLift` | `HasCartLift` | [Cat/Fibration.v](../../theories/Cat/Fibration.v) |
-| `SetCartesianMonoidal` | `SetCartMonoidal` | [Instance/Set/Monoid.v](../../theories/Instance/Set/Monoid.v) |
+| `SetCartesianMonoidal`, `SetCartMonoidal` | `SetCart_HasMonoidal` | [Instance/Set/Monoid.v](../../theories/Instance/Set/Monoid.v) |
 | `SetCat_Cartesian` | `SetCat_Cart` | [Instance/Set/Cartesian.v](../../theories/Instance/Set/Cartesian.v) |
 | `TyCat_Cartesian` | `TyCat_Cart` | [STLC/TypeCategory.v](../../theories/STLC/TypeCategory.v) |
 
@@ -1874,7 +1877,7 @@ and ancestor views. The bundled interchange field is `Magmoidal.isMagmoidal`.
 | `MonoidalCat C` | `HasMonoidal C` |
 | `MonoidalToHasPremonoidal`, `monoidal_hasPremonoidal`, `HasMonoidalToHasPremonoidal` | `HasMonoidal_associator`, `HasMonoidal_unitors`, `HasMonoidal_isPremonoidal` |
 | `BifunctorMonoidal` on a fixed category | `BifctHasMonoidal` |
-| `CartMonoidal` on a fixed category | `CartHasMonoidal` |
+| `CartMonoidal` on a fixed category, `CartHasMonoidal` | `CartCat_HasMonoidal` |
 | `binoidal_scope`, `premonoidal_scope` | `monoidal_scope` (`%monoidal`) |
 | `⊗m` | `⊗` in `hom_scope` |
 | `IsAssociator`, `IsAssoc`, `isAssociator`, `isAssoc` | `IsTensorAssoc`, `isTensorAssoc` |
@@ -1938,7 +1941,7 @@ as `tensor_sequence f g`. The component notation `α`, `λ`, and
 `ρ` reads the forward arrows of the selected isomorphisms. Their inverse
 witnesses are the second projections of the same isomorphisms.
 
-`BifctMonoidal` and `CartMonoidal` now return complete `MonoidalCat`
+`BifctMonoidal` and `CartMonoidalCat` now return complete `MonoidalCat`
 values. Fixed-category clients such as strength and monoid objects take
 `HasMonoidal` on their supplied categories.
 

@@ -256,6 +256,14 @@ square brackets.
 
 #### Ordinary parameters in headers and sections
 
+Minks requests primitive projections for mixins, packed structures, generated
+native bases and relative interfaces. On Rocq 9.3, native record and class
+declarations inside a Section use
+ordinary projections if their parameter list contains a local definition
+(including a generated parent view). This avoids incorrect projection types
+after section discharge ([Rocq #22761](https://github.com/rocq-prover/rocq/issues/22761))
+without adding a constructor argument or dropping the view.
+
 - The header gives the record's full parameter telescope in declaration
   order. For example, `Minks.Struct Tagged (A : Type)` retains `A`
   even when every field is independent of it. Parentheses declare explicit
@@ -350,7 +358,10 @@ square brackets.
      and the two unit laws for that point.
   2. Keep each remaining component as an individual field, in its original
      relative order. The constructor is `MakeInterface` and its arguments
-     are the fixed parameters followed by these fields.
+     are the fixed parameters followed by these fields. The relative record
+     uses primitive projections: rebuilding an interface from its own fields
+     at the same parameters is definitionally the original interface. This
+     does not identify independently chosen components.
   3. Register the record as a Rocq typeclass. Field projections have names
      `Interface_key` and infer the fixed parameters from the instance.
      A remaining mixin projection is an instance at priority 2 if its key

@@ -32,9 +32,9 @@ until their own migration.
   Use a relative export such as `exports HasMonoidal [carrier]` when clients
   need the combined structure on a fixed base. It provides a class for
   clients and represents the component combination for later declarations. [MonoidalCat](../../theories/Cat/Monoidal/Monoidal.v) · [Minks command rules](../../minks/README.md)
-- `CartCat` similarly exports `HasCartesian`. Consumers with separately
+- `CartCat` similarly exports `HasCart`. Consumers with separately
   chosen terminal and product structures can infer the relative interface.
-  Use `MakeHasCartesian C HT HP` to pin competing choices explicitly. The
+  Use `MakeHasCart C HT HP` to pin competing choices explicitly. The
   projections of either construction retain the chosen witnesses. [CartCat](../../theories/Cat/Cartesian/Core.v)
 - Use the generated constructor, direct-parent packers and ancestor views.
   Use `Minks.Inspect` to check component keys, sharing and available views.
