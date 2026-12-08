@@ -273,8 +273,8 @@ Program Definition OperationsTensorN
   |}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
-  rewrite (@cartesian_tensor_map C (MakeHasCart C HT HP) _ _ _ _ (fmap O f) (fmap O g)),
-    (@cartesian_tensor_map C (MakeHasCart C HT HP) _ _ _ _ f g).
+  rewrite (@cartesian_tensor_map C HP _ _ _ _ (fmap O f) (fmap O g)),
+    (@cartesian_tensor_map C HP _ _ _ _ f g).
   pose proof (ops_pre (IsApplicativeOps := operations_laws (hasApplicativeOps O))
     (id[Y1 × Y2]) f g) as H.
   cbn in H. rewrite comp_id_l in H.
@@ -295,7 +295,7 @@ Next Obligation.
   change (fmap O (π2 : Hom (1 × X) X) ∘ lift₂ᵒ[O; (id[1 × X])] ∘
     (tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal)
       (pureᵒ[O] 1) (id[O X])) ≈ π2).
-  rewrite (cartesian_tensor_map (HC := (MakeHasCart C HT HP))).
+  rewrite (cartesian_tensor_map (HP := HP)).
   rewrite <- operations_lift_pair.
   exact (ops_unit_l (IsApplicativeOps := operations_laws (hasApplicativeOps O)) X).
 Defined.
@@ -303,7 +303,7 @@ Next Obligation.
   change (fmap O (π1 : Hom (X × 1) X) ∘ lift₂ᵒ[O; (id[X × 1])] ∘
     (tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal)
       (id[O X]) (pureᵒ[O] 1)) ≈ π1).
-  rewrite (cartesian_tensor_map (HC := (MakeHasCart C HT HP))).
+  rewrite (cartesian_tensor_map (HP := HP)).
   rewrite <- operations_lift_pair.
   exact (ops_unit_r (IsApplicativeOps := operations_laws (hasApplicativeOps O)) X).
 Defined.
@@ -316,7 +316,7 @@ Next Obligation.
       (tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal)
         (id[O X]) lift₂ᵒ[O; (id[Y × Z])]) ∘
       (@product_assoc C HP (O X) (O Y) (O Z)).1).
-  rewrite !(cartesian_tensor_map (HC := (MakeHasCart C HT HP))).
+  rewrite !(cartesian_tensor_map (HP := HP)).
   rewrite <- operations_lift_pair.
   apply (ops_assoc (IsApplicativeOps := operations_laws (hasApplicativeOps O)) id
     (product_assoc (X := X) (Y := Y) (Z := Z)).1 id id).

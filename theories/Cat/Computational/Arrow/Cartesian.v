@@ -102,7 +102,7 @@ Lemma arrow_second_arr {X Y : C} (f : Hom X Y) (Z : C)
   : second[A; arr[A; f]; Z] ≈ arr[A; id[Z] × f].
 Proof.
   pose proof (arrow_context_arr A (HasArrow := hasArrow A) Z f) as H.
-  rewrite (cartesian_tensor_map (HC := HC)) in H. exact H.
+  rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
 Qed.
 
 (** Left-context action preserves sequencing. *)
@@ -124,7 +124,7 @@ Lemma arrow_second_natural {X Y Z W : C}
     ≈ second[A; f; W] ∘ arr[A; h × id[X]].
 Proof.
   pose proof (arrow_context_natural A (HasArrow := hasArrow A) f h) as H.
-  rewrite !(cartesian_tensor_map (HC := HC)) in H. exact H.
+  rewrite !(cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
 Qed.
 
 (** Pure right-context extension is an ordinary product map. *)

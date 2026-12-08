@@ -86,8 +86,8 @@ Program Definition MonadTensorN
   |}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
-  rewrite (@cartesian_tensor_map C HC _ _ _ _ (fmap M f) (fmap M g)),
-    (@cartesian_tensor_map C HC _ _ _ _ f g).
+  rewrite (@cartesian_tensor_map C (HasCart_hasProduct HC) _ _ _ _ (fmap M f) (fmap M g)),
+    (@cartesian_tensor_map C (HasCart_hasProduct HC) _ _ _ _ f g).
   exact (monad_pair_natural f g).
 Qed.
 
@@ -107,7 +107,7 @@ Next Obligation.
   change (fmap M (π2 : Hom (1 × X) X) ∘ monad_pair ∘
     (tensor_map (IM := HasMonoidal_interchange (CartCat_HasMonoidal (C := C)))
       (monad_return M id[1]) id[M X]) ≈ π2).
-  rewrite (cartesian_tensor_map (HC := HC)).
+  rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)).
   change (fmap M (π2 : Hom (1 × X) X) ∘ monad_pair ∘
     (monad_return M id[1] × id) ≈ π2).
   unfold monad_pair. monad_context_simpl M. reflexivity.
@@ -116,7 +116,7 @@ Next Obligation.
   change (fmap M (π1 : Hom (X × 1) X) ∘ monad_pair ∘
     (tensor_map (IM := HasMonoidal_interchange (CartCat_HasMonoidal (C := C)))
       id[M X] (monad_return M id[1])) ≈ π1).
-  rewrite (cartesian_tensor_map (HC := HC)).
+  rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)).
   change (fmap M (π1 : Hom (X × 1) X) ∘ monad_pair ∘
     (id × monad_return M id[1]) ≈ π1).
   unfold monad_pair. monad_context_simpl M. reflexivity.
@@ -129,7 +129,7 @@ Next Obligation.
     (tensor_map (IM := HasMonoidal_interchange (CartCat_HasMonoidal (C := C)))
       id[M X] (@monad_pair Y Z)) ∘
     (@product_assoc C _ (M X) (M Y) (M Z)).1).
-  rewrite !(cartesian_tensor_map (HC := HC)).
+  rewrite !(cartesian_tensor_map (HP := HasCart_hasProduct HC)).
   change (fmap M (@product_assoc C _ X Y Z).1 ∘ monad_pair ∘
     (monad_pair × id) ≈ monad_pair ∘ (id × monad_pair) ∘
       (@product_assoc C _ (M X) (M Y) (M Z)).1).

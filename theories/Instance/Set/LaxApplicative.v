@@ -165,7 +165,7 @@ Proof.
       pose proof (lax_tensor_natural L (const_resp UnitS x)
         (const_resp UnitS y)) as H.
       unfold SM, SetCart_HasMonoidal in H.
-      rewrite !(cartesian_tensor_map (HC := SetCat_HasCart)) in H.
+      rewrite !(cartesian_tensor_map (HP := SetCat_HasProduct)) in H.
       exact (H (φ₀[L] tt,φ₀[L] tt)).
 Defined.
 

@@ -41,7 +41,7 @@ Lemma set_strength_value `{S : !HasStrength F}
 Proof.
   pose proof (strength_natural (F := F)
     (const[UnitS] x) id[Y]) as H.
-  rewrite !(cartesian_tensor_map (HC := SetCat_HasCart)), fmap_id in H.
+  rewrite !(cartesian_tensor_map (HP := SetCat_HasProduct)), fmap_id in H.
   pose proof (H (tt,v)) as Hv.
   change (st[X; Y] (x,v)
     ≈S fmap F (const[UnitS] x × id[Y])
@@ -122,7 +122,7 @@ Next Obligation.
   change (fmap F ⟨const[Y2] (f x), id⟩ (fmap F g v) ≈S
     fmap F (tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal) f g)
       (fmap F ⟨const[X2] x, id⟩ v)).
-  rewrite (cartesian_tensor_map (HC := SetCat_HasCart)).
+  rewrite (cartesian_tensor_map (HP := SetCat_HasProduct)).
   assert (H : ⟨const[Y2] (f x), id⟩ ∘ g
     ≈ (f × g) ∘ ⟨const[X2] x, id⟩).
   { intros y. split; reflexivity. }

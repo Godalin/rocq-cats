@@ -45,7 +45,7 @@ Program Definition FreydArrow
     |}.
 Next Obligation.
   etransitivity; [exact (freyd_context_pure F Z f) |].
-  pose proof (@cartesian_tensor_map C (MakeHasCart C HT HP)
+  pose proof (@cartesian_tensor_map C HP
     Z Z X Y id[Z] f) as H. symmetry in H.
   exact (@fmap_proper _ _ _ _ (@isFct C K F) _ _ _ _ H).
 Qed.
@@ -59,12 +59,12 @@ Next Obligation.
   etransitivity.
   - apply (@comp_proper D); [| reflexivity].
     exact (@fmap_proper C D _ _ (@isFct C D (FreydPureF F)) _ _ _ _
-      (@cartesian_tensor_map C (MakeHasCart C HT HP) Z W Y Y h id[Y])).
+      (@cartesian_tensor_map C HP Z W Y Y h id[Y])).
   - etransitivity; [exact H |].
     apply (@comp_proper D); [reflexivity |].
     symmetry.
     exact (@fmap_proper C D _ _ (@isFct C D (FreydPureF F)) _ _ _ _
-      (@cartesian_tensor_map C (MakeHasCart C HT HP) Z W X X h id[X])).
+      (@cartesian_tensor_map C HP Z W X X h id[X])).
 Qed.
 Next Obligation. exact (freyd_context_unit F f). Qed.
 Next Obligation. exact (freyd_context_assoc F Z W f). Qed.

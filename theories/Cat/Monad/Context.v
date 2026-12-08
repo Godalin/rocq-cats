@@ -47,7 +47,7 @@ Lemma context_extend_pure {W X Y : C}
   : context_extend k ∘ (id × η[M] X) ≈ k.
 Proof.
   pose proof (strong_extend_pure M k) as H.
-  rewrite (cartesian_tensor_map (HC := HC)) in H. exact H.
+  rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
 Qed.
 
 (** Pure continuations are ordinary maps after strength. *)
@@ -81,7 +81,7 @@ Lemma context_extend_pre {W W' X X' Y : C}
     ≈ context_extend (k ∘ (f × g)).
 Proof.
   pose proof (strong_extend_pre M k f g) as H.
-  rewrite !(cartesian_tensor_map (HC := HC)) in H. exact H.
+  rewrite !(cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
 Qed.
 
 (** Nested extensions reassociate their ordinary product contexts. *)
@@ -96,7 +96,7 @@ Lemma context_extend_assoc {W V X Y Z : C}
         (@product_assoc C _ W V X).1).
 Proof.
   pose proof (strong_extend_assoc M k h) as H.
-  rewrite !(cartesian_tensor_map (HC := HC)) in H. exact H.
+  rewrite !(cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
 Qed.
 
 (** Run the first computation, then pass its result together with the
@@ -300,7 +300,7 @@ Proof.
     apply comp_proper; [| reflexivity].
     apply fmap_proper. rewrite cross_η, comp_id_l. reflexivity.
   - pose proof (strength_natural (S := hasStrength M) σ id[X]) as H.
-    rewrite !(cartesian_tensor_map (HC := HC)) in H.
+    rewrite !(cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H.
     rewrite <- H, fmap_id, comp_assoc.
     change (st[V; X] ∘ ((σ × id[M X]) ∘ ⟨id, u⟩)
       ≈ st[V; X] ∘ ⟨σ, u⟩).

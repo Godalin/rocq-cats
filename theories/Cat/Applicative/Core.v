@@ -157,7 +157,7 @@ Lemma applicative_unit_l (X : C)
 Proof.
   unfold lax_lift2. rewrite (applicative_pure_unit (hasApplicative A)).
   pose proof (lax_unit_l (hasLaxMonoidalF A) X) as H.
-  rewrite (cartesian_tensor_map (HC := (MakeHasCart C HT HP))) in H. exact H.
+  rewrite (cartesian_tensor_map (HP := HP)) in H. exact H.
 Qed.
 
 (** The terminal pure input on the right can be removed. *)
@@ -170,7 +170,7 @@ Lemma applicative_unit_r (X : C)
 Proof.
   unfold lax_lift2. rewrite (applicative_pure_unit (hasApplicative A)).
   pose proof (lax_unit_r (hasLaxMonoidalF A) X) as H.
-  rewrite (cartesian_tensor_map (HC := (MakeHasCart C HT HP))) in H. exact H.
+  rewrite (cartesian_tensor_map (HP := HP)) in H. exact H.
 Qed.
 
 (** A fixed pure left input reduces lifting to an ordinary unary map.

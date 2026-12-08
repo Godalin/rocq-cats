@@ -43,6 +43,15 @@ Global Instance HasProduct_HasBinoidal
   : HasBinoidal C
   := BifctHasBinoidal ProductF.
 
+(** The derived tensor action agrees with the selected product bimap. *)
+
+(** 导出的张量作用与选定积的二元映射相等。 *)
+
+Lemma cartesian_tensor_map {X X' Y Y' : C}
+    (f : Hom X X') (g : Hom Y Y')
+  : tensor_map f g ≈ f × g.
+Proof. apply bifct_sequence. Qed.
+
 (** Product reassociation is natural in the three factors. *)
 
 (** 积的括号重排在三个因子上自然。 *)
@@ -221,16 +230,6 @@ Definition CartMonoidalCat
   : MonoidalCat
   := MakeMonoidalCat C _ _ _ _ _.
 
-(** The derived tensor action agrees with the selected product bimap. *)
-
-(** 导出的张量作用与选定积的二元映射相等。 *)
-
-Lemma cartesian_tensor_map {X X' Y Y' : C}
-    (f : Hom X X') (g : Hom Y Y')
-  : tensor_map f g
-    ≈ f × g.
-Proof. apply bifct_sequence. Qed.
-
 (** Internal monoids for finite products are a specialization of the same
     monoid-object definition. Their multiplication has type [M × M → M]
     and their unit has type [1 → M]. *)
@@ -251,14 +250,14 @@ Lemma cartesian_monoid_unit_l (A : CartMonoid)
   : m[A] ∘ ⟨e[A] ∘ !, id⟩ ≈ id.
 Proof.
   pose proof (monoid_obj_unit_l (isMonoidObj A)) as H.
-  rewrite cartesian_tensor_map in H.
+  setoid_rewrite cartesian_tensor_map in H.
   change (m[A] ∘ (e[A] × id) ≈ π2) in H.
   transitivity ((m[A] ∘ (e[A] × id)) ∘
     (⟨!, id⟩ : Hom A (1 × A))).
   - symmetry. rewrite comp_assoc.
     apply comp_proper; [reflexivity |].
     etransitivity.
-    + exact (product_comp_l (! : Hom A 1) id[A] e[A] id[A]).
+    + exact (product_comp_l ! id[A] e[A] id[A]).
     + rewrite comp_id_l. reflexivity.
   - rewrite H. apply product_β2.
 Qed.
@@ -271,7 +270,7 @@ Lemma cartesian_monoid_unit_r (A : CartMonoid)
   : m[A] ∘ ⟨id, e[A] ∘ !⟩ ≈ id.
 Proof.
   pose proof (monoid_obj_unit_r (isMonoidObj A)) as H.
-  rewrite cartesian_tensor_map in H.
+  setoid_rewrite cartesian_tensor_map in H.
   change (m[A] ∘ (id × e[A]) ≈ π1) in H.
   transitivity ((m[A] ∘ (id × e[A])) ∘
     (⟨id, !⟩ : Hom A (A × 1))).
@@ -292,7 +291,7 @@ Lemma cartesian_monoid_assoc (A : CartMonoid)
     ≈ m[A] ∘ (id × m[A]) ∘ product_assoc.1.
 Proof.
   pose proof (monoid_obj_assoc (isMonoidObj A)) as H.
-  rewrite !cartesian_tensor_map in H. exact H.
+  setoid_rewrite cartesian_tensor_map in H. exact H.
 Qed.
 
 End ProductViews.
@@ -408,7 +407,7 @@ Lemma cartesian_strength_projection {C : Cat}
   : fmap F (π2 : Hom (X × Y) Y) ∘ st[X; Y] ≈ π2.
 Proof.
   pose proof (strength_natural (! : Hom X 1) (id[Y])) as H.
-  rewrite !(cartesian_tensor_map (HC := HC)) in H.
+  setoid_rewrite cartesian_tensor_map in H.
   change (st[1; Y] ∘ (! × fmap F (id[Y]))
     ≈ fmap F (! × id[Y]) ∘ st[X; Y]) in H.
   rewrite fmap_id in H.
@@ -448,7 +447,7 @@ Lemma cartesian_lift2_pre {X Y X' Y' Z : C}
     ≈ lift₂[L; f ∘ (g × h)].
 Proof.
   pose proof (lax_lift2_pre L f g h) as H.
-  rewrite !(cartesian_tensor_map (HC := HD)), !(cartesian_tensor_map (HC := HC)) in H. exact H.
+  setoid_rewrite cartesian_tensor_map in H. exact H.
 Qed.
 
 (** A product associativity diagram lifts through the same lax structure. *)
@@ -462,9 +461,9 @@ Lemma cartesian_lift2_assoc {X Y Z U V T : C}
   : lift₂[L; g] ∘ (lift₂[L; f] × id)
     ≈ lift₂[L; k] ∘ (id × lift₂[L; h]) ∘ product_assoc.1.
 Proof.
-  rewrite <- !(cartesian_tensor_map (HC := HC)) in H.
+  setoid_rewrite <- cartesian_tensor_map in H.
   pose proof (lax_lift2_assoc L f g h k H) as E.
-  rewrite ?(cartesian_tensor_map (HC := HD)), ?(cartesian_tensor_map (HC := HC)) in E. exact E.
+  setoid_rewrite cartesian_tensor_map in E. exact E.
 Qed.
 
 End Lifting.
