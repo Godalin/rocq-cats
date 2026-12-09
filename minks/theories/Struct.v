@@ -39,28 +39,24 @@ Elpi Accumulate lp:{{
     parse-deps [str "[" | Rest] Keys Tail.
   slot-deps Args none Args.
 
-  pred parse-slot i:list argument, o:pending-slot, o:list argument.
+  pred parse-slot i:list argument, o:pending-slot.
   parse-slot [A, str "as", F, str ":", trm M | Rest]
-      (pending (single Key (some Field)) M Deps) Tail :- !,
-    atom A Key, atom F Field, slot-deps Rest Deps Tail.
-  parse-slot [A, str "as", F | Rest] (rename Key Name) Rest :-
+      (pending (single Key (some Field)) M Deps) :- !,
+    atom A Key, atom F Field, slot-deps Rest Deps [].
+  parse-slot [A, str "as", F] (rename Key Name) :-
     atom A Key, atom F Name, !.
-  parse-slot [A, str ":", trm M | Rest] (pending (single Key none) M Deps) Tail :-
-    atom A Key, !, slot-deps Rest Deps Tail.
-  parse-slot Args (pending (batch Keys Aliases) M Deps) Tail :-
+  parse-slot [A, str ":", trm M | Rest] (pending (single Key none) M Deps) :-
+    atom A Key, !, slot-deps Rest Deps [].
+  parse-slot Args (pending (batch Keys Aliases) M Deps) :-
     slot-deps Args Keys After,
     if (After = [str "as" | More])
       (parse-deps More Names Rhs, Aliases = some Names) (Aliases = none, Rhs = After),
-    Rhs = [str ":", trm M | Rest], slot-deps Rest Deps Tail.
-
-  pred parse-slots i:list argument, o:list pending-slot, o:list argument.
-  parse-slots Args [Slot | Slots] Rest :-
-    parse-slot Args Slot Tail,
-    if (Tail = [str "," | More]) (parse-slots More Slots Rest)
-      (Slots = [], Rest = Tail).
+    Rhs = [str ":", trm M | Rest], slot-deps Rest Deps [].
 
   pred parse-components i:list argument, o:list pending-slot, o:list argument.
-  parse-components [str "with" | Rest] Slots Tail :- !, parse-slots Rest Slots Tail.
+  parse-components [int Size | Args] [Slot | Slots] Tail :- !,
+    std.split-at Size Args Entry Rest, parse-slot Entry Slot,
+    parse-components Rest Slots Tail.
   parse-components Rest [] Rest.
 
   pred parse-export-list i:list argument, o:list (pair id (option (list id))).

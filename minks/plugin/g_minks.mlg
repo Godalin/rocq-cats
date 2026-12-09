@@ -79,8 +79,8 @@ let declare_struct ~atts ((name, universes), binders, parents, slots, tail) =
     | Some [] -> CErrors.user_err (Pp.str "Expected a parent after extends.")
     | Some ps -> List.map parent_argument ps
   in
-  let components = Option.cata (fun entries ->
-    Cmd.String "with" :: separated (Cmd.String ",") entries) [] slots in
+  let components = List.concat_map (fun slot -> Cmd.Int (List.length slot) :: slot)
+    (Option.default [] slots) in
   let args = Cmd.Int (List.length parents) :: (parents @ components @ tail) in
   let assemble () = match binders, universes with
   | [], None -> run_minks ?loc "struct" ~atts (Cmd.String name :: args)
