@@ -100,9 +100,8 @@ End InheritedFamily.
     that of the other field with the same discharged type. *)
 
 Elpi Query minks.struct lp:{{
-  coq.locate "ExtendedLabel" (indt Child), coq.locate "LabelledPoint" (indt Parent),
-  origin-projection Child "hasLabel" P, origin-projection Parent "hasLabel" Q,
-  origin-projection Child "alternateLabel" Other,
+  coq.locate "ExtendedLabel_hasLabel" P, coq.locate "LabelledPoint_hasLabel" Q,
+  coq.locate "ExtendedLabel_alternateLabel" Other,
   not (P = Q), minks.same-key P Q, not (minks.same-key P Other).
 }}.
 

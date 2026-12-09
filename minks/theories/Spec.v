@@ -50,8 +50,10 @@ Elpi Db minks.flat.db lp:{{
   type conversion inductive -> inductive -> constant -> view-registration
     -> struct-conversion.
 
+  kind parent-field type.
+  type inherited-field inductive -> id -> gref -> parent-field.
   kind field-name-info type.
-  type named-field id -> list id -> list (pair inductive id) -> field-name-info.
+  type named-field id -> list id -> list parent-field -> field-name-info.
   kind declaration type.
   type relative minks-export -> declaration.
   type packed list struct-parent -> list component -> list field-name-info ->
@@ -599,7 +601,7 @@ Elpi File minks.spec lp:{{
   parent-sources [P | Ps] Key Sources :-
     parent-sources Ps Key Rest,
     if (inspection-names Names, std.mem Names (named-field Key _ Origins),
-        std.mem Origins (pr P _))
+        std.mem Origins (inherited-field P _ _))
       (coq.gref->id (indt P) Name, Sources = [Name | Rest])
       (Sources = Rest).
 

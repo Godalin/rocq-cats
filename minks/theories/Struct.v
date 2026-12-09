@@ -291,19 +291,14 @@ Elpi Accumulate lp:{{
   pred parent-names i:struct-parent, o:list field-name-info.
   parent-names (named-parent I _) Names :-
     close I Cs, checked-field-names I Cs Stored,
-    std.map Stored (r\n\ sigma k history origins\
+    minks.stored-projections I Ps,
+    std.map2 Stored Ps (r\p\n\ sigma k history origins\
       r = named-field k history origins,
-      n = named-field k history [pr I k | origins]) Names.
-
-  pred origin-projection i:inductive, i:id, o:gref.
-  origin-projection I K (const P) :-
-    struct-spec I _ Cs, std.map Cs component-key Keys,
-    stored-fields I Keys Fields, std.mem Fields (pr K P).
+      n = named-field k history [inherited-field I k {projection-origin p} | origins]) Names.
 
   pred shares i:field-name-info, i:field-name-info.
-  shares (named-field K H [pr I A | _]) (named-field J G [pr P B | _]) :-
-    origin-projection I A Left, origin-projection P B Right,
-    if (minks.same-key Left Right) true
+  shares (named-field K H [inherited-field I A Left | _]) (named-field J G [inherited-field P B Right | _]) :-
+    if (Left = Right) true
       (K = J, H = [], G = [], struct-spec I _ Cs, struct-spec P _ Ds,
        std.mem Cs (slot A (native-kind _) _), std.mem Ds (slot B (native-kind _) _)).
 
@@ -408,7 +403,7 @@ Elpi Accumulate lp:{{
   scope-parent-keys [I | Is] Names Goal :-
     close I Cs,
     std.map Cs (c\p\ sigma k j os\ component-key c k,
-      std.mem Names (named-field j _ os), std.mem os (pr I k), p = pr k j) Map,
+      std.mem Names (named-field j _ os), std.mem os (inherited-field I k _), p = pr k j) Map,
     std.map Map (p\j\ p = pr _ j) Targets,
     distinct-selection Targets,
     std.map Cs (remap-component Map) Layout,
@@ -522,8 +517,7 @@ Elpi Accumulate lp:{{
   % locally written entries introduce or reuse a contextual key declaration.
   pred key-row i:list (pair id gref), i:field-name-info, i:gref,
       o:id, o:gref, o:list id.
-  key-row _ (named-field K _ [pr Parent Original | _]) _ K Source [] :- !,
-    origin-projection Parent Original Source.
+  key-row _ (named-field K _ [inherited-field _ _ Source | _]) _ K Source [] :- !.
   key-row Defaults (named-field K History []) Projection Original Source [Original] :-
     if (std.rev History [First | _]) (Original = First) (Original = K),
     if (std.mem Defaults (pr Original Prior)) (Source = Prior) (Source = Projection).

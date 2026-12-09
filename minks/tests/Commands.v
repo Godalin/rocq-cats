@@ -284,7 +284,7 @@ Elpi Query minks.struct lp:{{
   coq.locate "copiedFlag" Copy,
   lookup-key "FlagA.sharedFlag" _ _ [A], lookup-key "FlagB.sharedFlag" _ _ [B],
   not (Copy = A), minks.same-key Copy A, not (minks.same-key Copy B),
-  coq.locate "ExtendedItems" (indt Child), origin-projection Child "selectedItem" P,
+  coq.locate "ExtendedItems_selectedItem" P,
   lookup-key "BoolItems.selectedItem" _ _ [Original],
   not (P = Original), projection-origin P Original.
 }}.
