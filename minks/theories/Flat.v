@@ -21,12 +21,18 @@ Elpi File minks.flat lp:{{
   apply-inputs Head Inputs Env T :-
     std.map Inputs (input-term Env) Args, coq.mk-app Head Args T.
 
-  input-term Env (leaf Key) T :- lookup Key Env T.
-  input-term Env (projection-input C Args) T :-
-    apply-inputs {coq.env.global (const C)} Args Env T.
+  pred interpret-dependency i:(pred i:A, o:term), i:(pred i:constant, o:term),
+      i:(pred i:scoped-term, o:scoped-term), i:dependency A, o:term.
+  interpret-dependency Resolve _ _ (leaf Key) T :- Resolve Key T.
+  interpret-dependency Resolve Project Body (projection-input P Inputs) T :-
+    Project P Head, std.map Inputs (interpret-dependency Resolve Project Body) Args,
+    coq.mk-app Head Args T.
+  interpret-dependency Resolve _ Body (host-input Expr Keys) T :-
+    std.map Keys Resolve Args, Body Expr Shape, open-scoped Shape Args T.
 
-  input-term Env (host-input Expr Keys) T :-
-    std.map Keys (k\t\ lookup k Env t) Args, open-scoped Expr Args T.
+  input-term Env Input T :-
+    interpret-dependency (k\v\ lookup k Env v) (p\h\ coq.env.global (const p) h)
+      (expr\shape\ shape = expr) Input T.
 
   pred selected-head i:id, i:field-kind, o:term.
   field-type (slot Key Kind Args) Env Ty :-
@@ -186,12 +192,8 @@ Elpi File minks.flat lp:{{
     if (std.mem Env (pr Key T)) true (ambient-value Key T).
 
   pred pattern-term i:list (pair id term), i:input, o:term.
-  pattern-term Env (leaf Key) T :- pattern-key Env Key T.
-  pattern-term Env (projection-input P Inputs) T :-
-    std.map Inputs (pattern-term Env) Args, coq.mk-app (global (const P)) Args T.
-  pattern-term Env (host-input Expr Keys) T :-
-    std.map Keys (pattern-key Env) Args, pattern-body Expr Shape,
-    open-scoped Shape Args T.
+  pattern-term Env Input T :-
+    interpret-dependency (pattern-key Env) (p\h\ h = global (const p)) pattern-body Input T.
 
   % Compare binding positions independently of the fresh universe instances.
   pred pattern-body i:scoped-term, o:scoped-term.
