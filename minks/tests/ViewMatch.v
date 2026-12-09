@@ -146,7 +146,7 @@ Check RetryToExtra : ∀ a b (s : Retry a b), Extra a b (RetryToPairAt a b s).
 
 Module DischargedViews.
 Minks.Mixin Select (A : Type) := { pick : A }.
-Minks.Struct Big (Y : Type) with point : Select [Y], tag : HasFlag.
+Minks.Struct Big (Y : Type) with point : Select [Y], viewTag : HasFlag.
 
 (** [X] is fixed inside the section. Once abstracted, the target can take
     the source index, and the new explicit view selects the original field. *)
@@ -177,7 +177,7 @@ Elpi Query minks.struct lp:{{
 
 Module ReservedViewName.
 Minks.Mixin Select (A : Type) := { pick : A }.
-Minks.Struct Big (Y : Type) with point : Select [Y], tag : HasFlag.
+Minks.Struct Big (Y : Type) with point : Select [Y], viewTag : HasFlag.
 Section S.
 Variable X : Type.
 Minks.Struct Tiny with point : Select [X].

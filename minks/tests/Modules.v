@@ -68,3 +68,28 @@ Module ExplicitFamily <: PointFamily.
 End ExplicitFamily.
 
 Fail Module WrongHeader := ReuseFamily ExplicitFamily.
+
+(** Every independent key in one declaration is visible, in either order.
+    Reusing both keys must not collapse two roles of the same mixin. *)
+
+Module TwoKeys.
+Section Header.
+Variable A : Type.
+Minks.Struct Points with leftPoint : Algebra.HasPoint [A], rightPoint : Algebra.HasPoint [A].
+End Header.
+Minks.Struct Reversed (A : Type)
+  with rightPoint : Algebra.HasPoint [A], leftPoint : Algebra.HasPoint [A].
+Minks.Struct Joined (A : Type) extends Points A, Reversed A.
+Check @MakeJoined : ∀ A, Algebra.HasPoint A → Algebra.HasPoint A → Joined A.
+End TwoKeys.
+
+Module KeyClient.
+Fail Minks.Inspect rightPoint.
+Import TwoKeys.
+Elpi Query minks.struct lp:{{
+  coq.locate "Points_leftPoint" Left, coq.locate "Points_rightPoint" Right,
+  lookup-key "leftPoint" _ _ [Left], lookup-key "rightPoint" _ _ [Right],
+  coq.locate "Reversed_leftPoint" L, coq.locate "Reversed_rightPoint" R,
+  minks.same-key L Left, minks.same-key R Right, not (minks.same-key L R).
+}}.
+End KeyClient.
