@@ -250,15 +250,16 @@ Elpi File minks.flat lp:{{
       coq.env.global (const c) proj, coq.mk-app proj Params p) Projections,
     pi x\ project-into Ctor Projections x (Body x).
 
-  pred inferred-view i:inductive, i:list component, i:list (pair id constant),
+  pred inferred-view i:inductive, i:list component,
       i:inductive, i:list component, o:constant.
-  inferred-view Source Cs Fields Target TargetCs View :-
+  inferred-view Source Cs Target TargetCs View :-
     std.length TargetCs N, std.length Cs M, N < M,
     not (struct-view Source Target _ _),
     coq.gref->id (indt Source) From, view-name From Target Name,
     coq.env.fresh-global-id Name Name,
     coq.env.current-path Here, std.append Here [Name] Path,
     std.string.concat "." Path Qualified, coq.locate-all Qualified [],
+    stored-fields Source {std.map Cs component-key} Fields,
     match-layout Source Cs Fields Target TargetCs Keys Indices,
     coq.env.indt Target tt _ _ _ [K] _,
     coq.env.global (indt Source) Head, coq.typecheck Head Arity ok,
@@ -267,22 +268,21 @@ Elpi File minks.flat lp:{{
     @univpoly! => coq.env.add-const Name Term Ty @transparent! View.
 
   pred find-views i:inductive, i:list component,
-      i:list (pair id constant), i:list struct-conversion,
-      o:list struct-conversion.
-  find-views I Cs Fields Declared Views :-
+      i:list struct-conversion, o:list struct-conversion.
+  find-views I Cs Declared Views :-
     coq.env.current-path Here,
-    std.findall (flat-layout Here _ _ _) Previous,
+    std.findall (flat-structure Here _) Previous,
     std.map-filter Previous
-      (layout\v\ sigma old old-cs old-fields view\
-        layout = flat-layout Here old old-cs old-fields,
-        inferred-view old old-cs old-fields I Cs view,
+      (layout\v\ sigma old old-cs view\
+        layout = flat-structure Here old, struct-spec old _ old-cs,
+        inferred-view old old-cs I Cs view,
         v = conversion old I view explicit-view)
       Incoming,
     std.map-filter Previous
       (layout\v\ sigma old old-cs view\
-        layout = flat-layout Here old old-cs _,
+        layout = flat-structure Here old, struct-spec old _ old-cs,
         not (std.mem Declared (conversion I old _ _)),
-        inferred-view I Cs Fields old old-cs view,
+        inferred-view I Cs old old-cs view,
         v = conversion I old view explicit-view)
       Outgoing,
     std.append Outgoing Incoming Views.
@@ -450,10 +450,10 @@ Elpi File minks.flat lp:{{
       c = slot key (native-kind (ref-head (indt base))) _, std.mem Fields (pr key proj),
       v = conversion I base proj coercion-view) BaseViews,
     std.append ParentViews BaseViews Declared,
-    find-views I Cs Fields Declared OtherViews,
+    find-views I Cs Declared OtherViews,
     coq.env.current-path Here,
     coq.elpi.accumulate execution-site "minks.flat.db"
-      (clause _ _ (flat-layout Here I Cs Fields)),
+      (clause _ _ (flat-structure Here I)),
     std.append Declared OtherViews Views,
     std.forall ParentViews register-parent-view,
     std.filter Ancestors (p\ std.mem Parents p) DirectParents,

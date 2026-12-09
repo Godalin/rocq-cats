@@ -82,8 +82,7 @@ Elpi Db minks.flat.db lp:{{
   pred registered-header i:inductive, o:int, o:list implicit_kind.
   typeabbrev module-info (pair declaration (list struct-conversion)).
   pred field-alias i:id, o:constant.
-  pred flat-layout i:list string, o:inductive, o:list component,
-      o:list (pair id constant).
+  pred flat-structure i:list string, o:inductive.
 }}.
 
 Elpi File minks.spec lp:{{

@@ -414,8 +414,8 @@ Elpi Accumulate lp:{{
       if (registered-layout base _, coq.env.indt base tt n _ _ _ _,
           not (registered-header base n _)) (refresh-key-header base) true),
     refresh-key-header I,
-    flat-layout Here I Cs Fields,
-    find-views I Cs Fields [] Views, std.forall Views save-view.
+    flat-structure Here I, struct-spec I _ Cs,
+    find-views I Cs [] Views, std.forall Views save-view.
   main [upoly-const-decl ID none Arity UD, int Count] :- !,
     struct-universes UD => open-header Arity [] ID Count.
   main [str Name, int Count | Args] :-
