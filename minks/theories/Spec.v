@@ -95,15 +95,6 @@ Elpi File minks.spec lp:{{
   atom (str Name) Name :-
     not (std.mem ["extends", "with", "as", "exports", ",", ":", "[", "]"] Name).
 
-  pred ids i:list argument, o:list id, o:list argument.
-  ids [A | Rest] [Name | Names] Tail :-
-    atom A Name,
-    ids-rest Rest Names Tail.
-
-  pred ids-rest i:list argument, o:list id, o:list argument.
-  ids-rest [str "," | Rest] Names Tail :- !, ids Rest Names Tail.
-  ids-rest Rest [] Rest.
-
   pred parameter-index i:list term, i:term, o:int.
   parameter-index [X | _] X 0 :- !.
   parameter-index [_ | Vars] X N :-

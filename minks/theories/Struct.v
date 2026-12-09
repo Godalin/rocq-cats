@@ -23,10 +23,6 @@ Elpi Accumulate lp:{{
       "[with key : Mixin | old as new | [keys] : Export, ...]"
       "[exports Interface [key, ...], ...].".
 
-  pred parse-deps i:list argument, o:list id, o:list argument.
-  parse-deps [str "[", str "]" | Rest] [] Rest :- !.
-  parse-deps [str "[" | Rest] Deps Tail :- ids Rest Deps [str "]" | Tail].
-
   kind pending-slot type.
   type rename id -> id -> pending-slot.
   kind slot-binder type.
@@ -54,17 +50,10 @@ Elpi Accumulate lp:{{
     parse-components Rest Slots Tail.
   parse-components Rest [] Rest.
 
-  pred parse-export-list i:list argument, o:list (pair id (option (list id))).
-  parse-export-list [A | Args] [pr Name Keys | Rest] :-
-    atom A Name,
-    if (Args = [str "[" | _]) (parse-deps Args Selected Tail, Keys = some Selected)
-      (Tail = Args, Keys = none),
-    (Tail = [], Rest = []
-    ; Tail = [str "," | More], parse-export-list More Rest).
-
   pred parse-exports i:list argument, o:list (pair id (option (list id))).
   parse-exports [] [].
-  parse-exports [str "exports" | Args] Exports :- parse-export-list Args Exports.
+  parse-exports [A | Args] [pr Name Keys | Exports] :-
+    atom A Name, slot-names Args Keys Rest, parse-exports Rest Exports.
 
   pred argument-label i:term, o:string.
   argument-label T Label :-

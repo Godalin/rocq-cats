@@ -17,7 +17,12 @@ let parent_input = Procq.Entry.of_parser "minks_parent_input"
     | Some (Tok.IDENT "exports" | Tok.KEYWORD ("exports" | "with" | "," | ".")) -> Error ()
     | _ -> Ok () }
 
-let elpi_cmd_arg = Elpi_plugin.Rocq_elpi_arg_syntax.elpi_cmd_arg
+let exports_word = Procq.Entry.of_parser "minks_exports_word"
+  { parser_fun = fun kw stream ->
+    match Gramlib.LStream.peek_nth kw 0 stream with
+    | Some (Tok.IDENT "exports" | Tok.KEYWORD "exports") -> Gramlib.LStream.junk kw stream; Ok ()
+    | _ -> Error () }
+
 module Cmd = Elpi_plugin.Rocq_elpi_arg_HOAS.Cmd
 
 let run_minks ?loc command ~atts args =
@@ -47,9 +52,9 @@ let ident_arg id = Cmd.String (Names.Id.to_string id)
 
 let key_arg qid = Cmd.String (Libnames.string_of_qualid qid)
 
-let name_list arg names = Cmd.Int (List.length names) :: List.map arg names
-
-let optional_names arg = function None -> [Cmd.Int (-1)] | Some names -> name_list arg names
+let optional_names arg = function
+  | None -> [Cmd.Int (-1)]
+  | Some names -> Cmd.Int (List.length names) :: List.map arg names
 
 let slot_type (head, deps) =
   let mixin = match head.CAst.v with
@@ -132,7 +137,13 @@ GRAMMAR EXTEND Gram
     [ [ name = ident_decl; bs = LIST0 closed_binder;
         ps = OPT [ "extends"; ps = LIST0 struct_parent SEP "," -> { ps } ];
         slots = OPT [ "with"; cs = LIST1 struct_slot SEP "," -> { cs } ];
-        rest = LIST0 elpi_cmd_arg -> { name, List.concat bs, ps, slots, rest } ] ];
+        exports = OPT [ exports_word; es = LIST1 struct_export SEP "," -> { List.concat es } ] ->
+          { name, List.concat bs, ps, slots, Option.default [] exports } ] ];
+  struct_export:
+    [ [ name = export_atom; keys = OPT [ "["; ks = LIST0 export_atom SEP ","; "]" -> { ks } ] ->
+          { name :: optional_names Fun.id keys } ] ];
+  export_atom:
+    [ [ q = qualid -> { key_arg q } | s = string -> { Cmd.String s } ] ];
   struct_parent:
     [ [ "@"; head = term LEVEL "0";
         args = LIST0 [ parent_input; a = term LEVEL "9" -> { a } ] ->
@@ -141,7 +152,7 @@ GRAMMAR EXTEND Gram
           { head, Mixin_parameters.Regular args } ] ];
   struct_slot:
     [ [ key = qualid; "as"; f = ident; rhs = OPT slot_rhs ->
-          { [key_arg key; ident_arg f] @ Option.cata slot_type [] rhs }
+          { key_arg key :: ident_arg f :: Option.cata slot_type [] rhs }
       | key = qualid; rhs = slot_rhs -> { key_arg key :: slot_type rhs }
       | ks = slot_keys; ns = OPT [ "as"; ns = slot_names -> { ns } ]; rhs = slot_rhs ->
           { batch_slot (Some ks) ns rhs }
