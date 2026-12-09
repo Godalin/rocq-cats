@@ -798,6 +798,17 @@ let () =
       Out (BuiltInData.poly "key-identity", "Origin projection and original key",
       Full (global, "Read a projection origin in its defining module."))),
       scoped_projection local_origin_pred), BuiltIn.DocAbove);
+    BuiltIn.MLCode (Pred ("minks.stored-slot",
+      In (Rocq.gref, "Projection", Out (pair Rocq.inductive BuiltInData.int, "Record and stored-field index",
+      Easy "Locate a constructor field, excluding computed projections.")),
+      (fun p _ ~depth:_ ->
+        let env = Global.env () in
+        let projection = match p with GlobRef.ConstRef c -> c | _ -> raise No_clause in
+        let record = try Structures.Structure.find_from_projection env projection with Not_found -> raise No_clause in
+        let index = List.find_index (Environ.QGlobRef.equal env p)
+          (Packed_record.stored_projections record.name) in
+        match index with Some i -> (), Some (record.name, i) | None -> raise No_clause)),
+      BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.stored-projections",
       In (Rocq.inductive, "Structure",
       Out (BuiltInData.list Rocq.gref, "Component projections",

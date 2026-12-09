@@ -495,20 +495,15 @@ Elpi Accumulate lp:{{
         (clause _ _ (registered-header I N Kinds))),
     registered-layout I Fields, recheck-layout I Kinds Fields.
 
-  pred check-slots i:inductive, i:list implicit_kind, i:list key-identity,
-      i:list gref, i:list (pair (pair id gref) (list id)), i:int, i:prop.
-  check-slots _ _ _ [] [] _ K :- K.
-  check-slots I Kinds Fields [P | Ps] [pr (pr Name _) Local | Rows] Index K :-
-    std.nth Index Fields (pr Origin _), Next is Index + 1,
-    Continue = check-slots I Kinds Fields Ps Rows Next K,
-    if (P = Origin)
-      (First = first-slot P I Index,
-       coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ First),
-       first-slot P I Index => Continue)
-      (if (Local = []) true
-         (first-entry Origin Entry, minks.check-key Name Entry (pr I (pr Index (pr Kinds Fields))),
-          coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (reused-slot I Index Name))),
-       Continue).
+  pred check-reuses i:inductive, i:list implicit_kind, i:list key-identity,
+      i:list gref, i:list (pair (pair id gref) (list id)), i:int.
+  check-reuses _ _ _ [] [] _.
+  check-reuses I Kinds Fields [P | Ps] [pr (pr Name _) Local | Rows] Index :-
+    std.nth Index Fields (pr Origin _),
+    if (P = Origin ; Local = []) true
+      (first-entry Origin Entry, minks.check-key Name Entry (pr I (pr Index (pr Kinds Fields))),
+       coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (reused-slot I Index Name))),
+    Next is Index + 1, check-reuses I Kinds Fields Ps Rows Next.
 
   pred register-layout i:inductive, i:list gref, i:list (pair (pair id gref) (list id)), i:prop.
   register-layout I Ps Rows Continue :-
@@ -519,7 +514,7 @@ Elpi Accumulate lp:{{
       coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Layout),
       coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Header),
       registered-layout I Fields => registered-header I N Kinds =>
-        check-slots I Kinds Fields Ps Rows 0 Continue).
+        (check-reuses I Kinds Fields Ps Rows 0, Continue)).
 
   pred register-keys i:inductive, i:list (pair id (option gref)), i:list field-name-info, i:prop.
   register-keys I Defaults Names Continue :-

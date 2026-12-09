@@ -75,7 +75,6 @@ Elpi Db minks.flat.db lp:{{
   % dependencies, and the current field type closed over that context.
   typeabbrev key-description (triple inductive
     (quadruple key-identity (list (option implicit_kind)) (list key-identity) (list key-identity)) term).
-  pred first-slot i:gref, o:inductive, o:int.
   pred registered-layout i:inductive, o:list key-identity.
   pred reused-slot i:inductive, o:int, o:id.
   pred registered-header i:inductive, o:int, o:list implicit_kind.
@@ -151,7 +150,8 @@ Elpi File minks.spec lp:{{
   minks.same-key P Q :- projection-origin P A, projection-origin Q B, A = B.
 
   minks.local-entry Origin (pr I (pr Index (pr Kinds Fields))) :-
-    first-slot Origin I Index, registered-layout I Stored, actual-fields Stored Fields,
+    minks.stored-slot Origin (pr I Index), registered-layout I Stored,
+    std.nth Index Stored (pr Origin _), actual-fields Stored Fields,
     coq.env.indt I tt N _ _ _ _, registered-header I N Kinds.
 
   pred first-entry i:gref, o:key-entry.

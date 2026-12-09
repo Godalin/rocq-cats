@@ -456,3 +456,13 @@ Check ViaParent : Type → Type.
 Check ViaAncestor : Type → Type.
 Check ViaParentToPhantom : ∀ A, ViaParent A → Phantom A.
 End MetadataOnly.
+
+(** Computed projections have an owner but do not occupy a constructor slot. *)
+Module StoredSlotIndex.
+Record Mixed := { first : nat; calculated := S first; last : nat }.
+Elpi Query minks.struct lp:{{
+  coq.locate "Mixed" (indt I), coq.locate "last" Last, coq.locate "calculated" Computed,
+  minks.stored-slot Last (pr I 1), not (minks.stored-slot Computed _),
+  not (minks.local-entry Last _).
+}}.
+End StoredSlotIndex.
