@@ -63,14 +63,13 @@ Elpi Db minks.flat.db lp:{{
   type primitive list gref -> list (option selection) -> declaration.
   pred declared i:gref, o:declaration.
   pred recorded-view i:inductive, o:inductive, o:constant, o:view-registration.
-  pred visible-key i:id, o:gref.
   % Projection to canonical origin. The optional declaration name also
   % allows local registrations of the same module key to find its first field.
   % A field identity carries its canonical origin, whether it is named,
   % and the original spelling (also available for native slots).
   typeabbrev key-identity (pair gref (pair bool id)).
   :index (1 2)
-  pred recorded-origin o:gref, o:option id, o:key-identity.
+  pred registered-origin o:gref, o:option id, o:key-identity.
   typeabbrev key-entry (pair inductive (pair int (pair (list implicit_kind) (list key-identity)))).
   % Owner, component identity, ordinary binding kinds, direct and transitive
   % dependencies, and the current field type closed over that context.
@@ -124,6 +123,13 @@ Elpi File minks.spec lp:{{
 
   minks.local-info (indt I) (pr Data Views) :-
     declared (indt I) Data, recorded-views I Views.
+
+  % Construction can assume extra origins before the command publishes their names.
+  pred recorded-origin o:gref, o:option id, o:key-identity.
+  recorded-origin P Name Id :- registered-origin P Name Id.
+
+  pred visible-key i:id, o:gref.
+  visible-key Key P :- registered-origin P (some Key) _.
 
   minks.local-origin P Origin :- recorded-origin P _ Origin.
 

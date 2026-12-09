@@ -475,7 +475,7 @@ Elpi Accumulate lp:{{
          (Decl = none, Id = pr P (pr ff Key)))
       (Decl = none,
        std.assert! (projection-identity Source Id) "Missing source component identity"),
-    Row = recorded-origin P Decl Id,
+    Row = registered-origin P Decl Id,
     coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Row),
     recorded-origin P Decl Id => with-origins Ps Rows Fields K.
 
@@ -525,9 +525,6 @@ Elpi Accumulate lp:{{
   register-keys I Defaults Names Continue :-
     minks.stored-projections I Ps,
     std.map2 Names Ps (key-row Defaults) Rows,
-    std.forall2 Ps Rows (p\r\ sigma k\ if (r = pr (pr k p) [k])
-      (coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (visible-key k p)))
-      true),
     register-layout I Ps Rows Continue.
 
   % Index each written rename at its declaration, including intermediate
