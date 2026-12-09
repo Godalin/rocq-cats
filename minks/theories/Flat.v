@@ -17,26 +17,25 @@ Elpi File minks.flat lp:{{
   pred field-name i:id, i:id, o:id.
   field-name N Key F :- F is N ^ "_" ^ Key.
 
+  pred apply-inputs i:term, i:list input, i:list (pair id term), o:term.
+  apply-inputs Head Inputs Env T :-
+    std.map Inputs (input-term Env) Args, coq.mk-app Head Args T.
+
   input-term Env (key-input Key) T :- lookup Key Env T.
   input-term Env (projection-input C Args) T :-
-    std.map Args (input-term Env) Terms, coq.env.global (const C) Head,
-    coq.mk-app Head Terms T.
+    apply-inputs {coq.env.global (const C)} Args Env T.
 
   input-term Env (host-input Expr Inputs) T :-
     std.map Inputs (input-term Env) Args, open-scoped Expr Args T.
 
-  pred component-type i:gref, i:list input, i:list (pair id term), o:term.
-  component-type Ref Deps Env Ty :-
-    coq.env.global Ref Head,
-    std.map Deps (input-term Env) Args,
-    coq.mk-app Head Args Ty.
-
   pred selected-head i:id, i:field-kind, o:term.
   field-type (slot Key Kind Args) Env Ty :-
     selected-head Key Kind Head, !,
-    std.map Args (input-term Env) Terms, coq.mk-app Head Terms Ty.
-  field-type (slot _ (mixin-kind Ref) Args) Env Ty :- component-type Ref Args Env Ty.
-  field-type (slot _ (native-kind (ref-head Ref)) Args) Env Ty :- component-type Ref Args Env Ty.
+    apply-inputs Head Args Env Ty.
+  field-type (slot _ (mixin-kind Ref) Args) Env Ty :-
+    apply-inputs {coq.env.global Ref} Args Env Ty.
+  field-type (slot _ (native-kind (ref-head Ref)) Args) Env Ty :-
+    apply-inputs {coq.env.global Ref} Args Env Ty.
   field-type (slot _ (native-kind sort-head) []) _ (sort (typ U)) :- coq.univ.new U.
 
   pred projection-id i:id, i:component, o:id.
