@@ -360,7 +360,6 @@ Elpi Accumulate lp:{{
   resolve-entries [] Cs _ Cs [].
   resolve-entries [entry Keys _ Head Selection Scope | Entries] Available Env Out Heads :-
     coq.env.global Ref Head, coq.gref->id Ref M,
-    if (mixin-spec Ref _ Params) true (coq.error "Unregistered Minks mixin:" M),
     if (mixin-combination Ref _ RawFixed RawParts Ctor _)
       (Ref = indt Interface, std.length RawFixed F,
        current-layout Interface F {std.append RawFixed RawParts} Ordinary Layout,
@@ -378,7 +377,8 @@ Elpi Accumulate lp:{{
          std.map Keys (k\t\ lookup k bs t) fields,
          coq.mk-app Make {std.append Values fields} term,
          std.assert-ok! (coq.typecheck term _) "Ill-typed exported field batch"))
-      (Keys = [Key], resolve-arguments Scope Head Selection Params Available Env Deps,
+      (if (mixin-spec Ref _ Params) true (coq.error "Unregistered Minks mixin:" M),
+       Keys = [Key], resolve-arguments Scope Head Selection Params Available Env Deps,
        New = [slot Key (mixin-kind Ref) {key-inputs Deps}],
        Here = [selected-head Key (mixin-kind Ref) Head], Check = (_\ true)),
     with-heads Here (with-components New Env (bindings\

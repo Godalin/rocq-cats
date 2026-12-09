@@ -15,7 +15,6 @@ Elpi Accumulate lp:{{
   pred minks.order-witnesses i:list witness-row, o:list id.
   typeabbrev export-field (pair id (pair bool gref)).
   typeabbrev parent-shape (pair (list role) (option (pair gref (list export-field)))).
-  typeabbrev selection (pair gref (option (pair id gref))).
 
   % Read both the native input shape and the requirements from the same
   % registered parent. Ordinary binder positions do not request witnesses.
@@ -30,16 +29,16 @@ Elpi Accumulate lp:{{
     P = indt I, coq.env.indt I tt N _ _ _ _,
     std.map {std.iota N} (_\r\ r = none) Roles.
   parent-info P (pr Roles none) Requirements :-
-    P = indt I, mixin-roles I _ StoredRoles, std.map StoredRoles canonical-role Roles, mixin-spec P _ Params,
-    std.zip Roles Params Indexed,
-    std.map-filter Indexed (row\out\ sigma key param head\
-      row = pr (some key) param, mixin-head param head, out = pr head key) Inherited,
+    P = indt I, mixin-bindings I _ Bindings,
+    std.map Bindings canonical-binding Canonical,
+    std.map Canonical (b\r\ sigma key\ if (b = some (pr _ key)) (r = some key) (r = none)) Roles,
+    std.map-filter Canonical (b\s\ b = some s) Inherited,
     std.append Inherited [pr P none] Requirements.
 
-  pred canonical-role i:role, o:role.
-  canonical-role (some (some (pr K P))) (some (some (pr K Origin))) :- !,
+  pred canonical-binding i:option selection, o:option selection.
+  canonical-binding (some (pr H (some (pr K P)))) (some (pr H (some (pr K Origin)))) :- !,
     projection-origin P Origin.
-  canonical-role R R.
+  canonical-binding B B.
 
   % Different projections of the same component are one choice, not two.
   pred add-role i:selection, i:list selection, o:list selection.
@@ -105,11 +104,11 @@ Elpi Accumulate lp:{{
     !, std.filter Pending (row\ not (row = pr Key _)) Rest,
     minks.order-witnesses Rest Order.
 
-  pred register-mixin i:gref, i:list int, i:list gref.
-  register-mixin Ref Values Expected :-
+  pred register-mixin i:gref, i:list (option selection), i:list gref.
+  register-mixin Ref Bindings Expected :-
     coq.gref->id Ref Name,
     if (coq.TC.class? Ref) true (coq.error "Expected a class:" Name),
-    std.assert! (read-mixin Ref Values Params)
+    std.assert! (read-mixin Ref Bindings Params)
       "Expected ordinary parameters and registered mixin dependencies",
     std.map-filter Params mixin-head Actual,
     if (Actual = Expected) true
@@ -118,10 +117,9 @@ Elpi Accumulate lp:{{
   main [] :-
     if (minks.registration (pr I (pr Parents Bindings))) true
       (coq.error "Use Minks.Mixin to declare and register a mixin."),
-    std.map Bindings (b\r\ sigma key\ if (b = some (pr _ key)) (r = some key) (r = none)) Roles,
     std.map-filter Bindings (b\head\ b = some (pr head _)) Expected,
-    Data = primitive Parents Roles,
-    (declared (indt I) Data => (mixin-header I _ Values, register-mixin (indt I) Values Expected)),
+    Data = primitive Parents Bindings,
+    (declared (indt I) Data => (mixin-bindings I _ Full, register-mixin (indt I) Full Expected)),
     coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (declared (indt I) Data)).
 }}.
 Elpi Accumulate Db minks.flat.db.

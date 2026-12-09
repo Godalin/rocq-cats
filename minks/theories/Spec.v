@@ -59,7 +59,8 @@ Elpi Db minks.flat.db lp:{{
   type packed list struct-parent -> list component -> list field-name-info ->
       list constant -> list (pair inductive (list id)) -> declaration.
   typeabbrev role (option (option (pair id gref))).
-  type primitive list gref -> list role -> declaration.
+  typeabbrev selection (pair gref (option (pair id gref))).
+  type primitive list gref -> list (option selection) -> declaration.
   pred declared i:gref, o:declaration.
   pred recorded-view i:inductive, o:inductive, o:constant, o:view-registration.
   pred visible-key i:id, o:gref.
@@ -229,13 +230,13 @@ Elpi File minks.spec lp:{{
   pred struct-view i:inductive, i:inductive, o:constant, o:view-registration.
   struct-view I T C M :- struct-views I Views, std.mem Views (conversion I T C M).
 
-  pred mixin-roles i:inductive, o:list gref, o:list role.
-  mixin-roles I Parents Roles :-
+  pred mixin-bindings i:inductive, o:list gref, o:list (option selection).
+  mixin-bindings I Parents Bindings :-
     metadata I (primitive Parents Stored),
     coq.env.indt I tt N _ _ _ _,
     Extra is N - {std.length Stored},
     std.assert! (Extra >= 0) "A registered mixin has fewer parameters than its declared roles",
-    std.map {std.iota Extra} (_\r\ r = none) Prefix, std.append Prefix Stored Roles.
+    std.map {std.iota Extra} (_\r\ r = none) Prefix, std.append Prefix Stored Bindings.
 
   pred mixin-combination i:gref, o:option inductive, o:list component, o:list component,
       o:constructor, o:list constant.
@@ -243,41 +244,29 @@ Elpi File minks.spec lp:{{
     metadata I (relative Layout),
     Layout = relative-interface Base Fixed Remaining Ctor Origins.
 
-  pred mixin-header i:inductive, o:list gref, o:list int.
-  mixin-header I [] Values :-
-    mixin-combination (indt I) _ _ _ _ _, !,
-    coq.env.indt I tt N _ _ _ _, std.iota N Values.
-  mixin-header I Parents Values :-
-    mixin-roles I Parents Roles,
-    std.length Roles N, std.zip {std.iota N} Roles Indexed,
-    std.map-filter Indexed (p\i\ p = pr i none) Values.
+  pred read-dependencies i:term, i:list term, i:list (option selection), o:list mixin-param.
+  read-dependencies (let _ _ Value Body) Vars Bindings Params :- !,
+    read-dependencies (Body Value) Vars Bindings Params.
+  read-dependencies (sort _) _ [] [].
+  read-dependencies (prod _ Ty Body) Vars [Binding | Bindings] [Param | Params] :-
+    if (Binding = none) (Param = mixin-val) (
+      coq.safe-dest-app Ty Head Args, coq.env.global (indt I) Head,
+      metadata I Data, (Data = primitive _ _ ; Data = relative _),
+      std.map Args (argument-ref-of Vars) Refs, Param = mixin-dep (indt I) Refs),
+    pi x\ read-dependencies (Body x) {std.append Vars [x]} Bindings Params.
 
-  pred read-dependencies i:term, i:list term, i:int, i:list int, o:list mixin-param.
-  read-dependencies (prod _ _ Body) Vars Pos [Pos | Values] [mixin-val | Params] :- !,
-    Next is Pos + 1,
-    pi x\ read-dependencies (Body x) {std.append Vars [x]} Next Values Params.
-  read-dependencies (let _ _ Value Body) Vars Pos Values Params :- !,
-    read-dependencies (Body Value) Vars Pos Values Params.
-  read-dependencies (sort _) _ _ [] [].
-  read-dependencies (prod _ Ty Body) Vars Pos Values
-      [mixin-dep Ref Refs | Params] :-
-    coq.safe-dest-app Ty Head Args,
-    coq.env.global Ref Head,
-    Ref = indt I, mixin-header I _ _,
-    std.map Args (argument-ref-of Vars) Refs,
-    Next is Pos + 1,
-    pi x\ read-dependencies (Body x) {std.append Vars [x]} Next Values Params.
-
-  pred read-mixin i:gref, i:list int, o:list mixin-param.
-  read-mixin Ref Values Params :-
+  pred read-mixin i:gref, i:list (option selection), o:list mixin-param.
+  read-mixin Ref Bindings Params :-
     coq.env.typeof Ref Raw,
     % Eliminate applied lambdas before recording dependencies; keep named heads.
     (@redflags! coq.redflags.beta => coq.reduction.lazy.norm Raw Ty),
-    read-dependencies Ty [] 0 Values Params.
+    read-dependencies Ty [] Bindings Params.
 
+  mixin-spec (indt I) [] Params :-
+    mixin-combination (indt I) _ _ _ _ _, !,
+    coq.env.indt I tt N _ _ _ _, std.map {std.iota N} (_\p\ p = mixin-val) Params.
   mixin-spec (indt I) Parents Params :-
-    mixin-header I Parents Values,
-    read-mixin (indt I) Values Params.
+    mixin-bindings I Parents Bindings, read-mixin (indt I) Bindings Params.
 
   pred mixin-head i:mixin-param, o:gref.
   mixin-head (mixin-dep Ref _) Ref.
