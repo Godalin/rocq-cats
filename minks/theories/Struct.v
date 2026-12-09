@@ -221,6 +221,19 @@ Elpi Accumulate lp:{{
           (Details = ["Omitted arguments are inferred from fields. Supply in-scope parameters explicitly in brackets."]))),
     std.string.concat "\n" [Title, Order, Keys, Context | Details] Message.
 
+  pred candidate-keys i:(pred o:list id), o:list id.
+  candidate-keys Generate Keys :- Generate Keys.
+  pred infer-arguments i:entry-scope, i:term, i:list component, i:list (pair id term),
+      i:(pred o:list id), i:string, i:string, o:list id.
+  infer-arguments Scope Head Available Env Generate Missing Ambiguous Keys :-
+    std.findall (candidate-keys Generate _) Candidates,
+    % Check each candidate in the local universe context without retaining its constraints.
+    std.map-filter Candidates (c\ks\ c = candidate-keys _ ks,
+      not (not (typecheck-arguments Head Env ks))) Matches,
+    if (Matches = [Keys]) true (
+      if (Matches = []) (Message = Missing) (Message = Ambiguous),
+      coq.error {selection-message Scope Message Head Available none Matches}).
+
   pred resolve-arguments i:entry-scope, i:term, i:option (list id),
       i:list mixin-param, i:list component, i:list (pair id term), o:list id.
   resolve-arguments Scope Head (some Keys) Params Available Env Keys :- !,
@@ -229,19 +242,10 @@ Elpi Accumulate lp:{{
         typecheck-arguments Head Env Keys) true
       (coq.error {selection-message Scope
           "Component keys do not match the mixin parameters: " Head Available (some Keys) []}).
-  resolve-arguments Scope Head none Params Available Env Deps :-
-    std.findall (mixin-arguments Params Available Env [] _) Candidates,
-    % Keep candidate typing inside the local universe context and discard
-    % its constraints before checking the next candidate.
-    std.map-filter Candidates
-      (candidate\keys\ candidate = mixin-arguments _ _ _ _ keys,
-        not (not (typecheck-arguments Head Env keys))) Matches,
-    if (Matches = [Deps]) true (
-      if (Matches = [])
-        (coq.error {selection-message Scope
-          "Missing compatible arguments for mixin: " Head Available none Matches})
-        (coq.error {selection-message Scope
-          "Ambiguous arguments for mixin: " Head Available none Matches})).
+  resolve-arguments Scope Head none Params Available Env Keys :-
+    infer-arguments Scope Head Available Env (mixin-arguments Params Available Env [])
+      "Missing compatible arguments for mixin: "
+        "Ambiguous arguments for mixin: " Keys.
 
   pred explicit-fixed i:list component, i:list id, i:list component,
       i:list (pair id id), i:list id.
@@ -275,16 +279,9 @@ Elpi Accumulate lp:{{
       (coq.error {selection-message Scope
           "Component keys do not match the fixed export parameters: " Head Available (some Keys) []}).
   resolve-fixed Scope Head none Prefix Fixed Available Env Keys :-
-    std.findall (infer-fixed Prefix Fixed Available Env _) Candidates,
-    std.map-filter Candidates
-      (c\a\ c = infer-fixed _ _ _ _ a,
-        not (not (typecheck-arguments Head Env a))) Matches,
-    if (Matches = [Keys]) true (
-      if (Matches = [])
-        (coq.error {selection-message Scope
-          "Missing compatible arguments for exported mixin: " Head Available none Matches})
-        (coq.error {selection-message Scope
-          "Ambiguous fixed parameters for exported mixin: " Head Available none Matches})).
+    infer-arguments Scope Head Available Env (infer-fixed Prefix Fixed Available Env)
+      "Missing compatible arguments for exported mixin: "
+        "Ambiguous fixed parameters for exported mixin: " Keys.
 
   % A parent keeps the identity of every field that it supplies. Only
   % matching native heads also admit their existing conversion check.
