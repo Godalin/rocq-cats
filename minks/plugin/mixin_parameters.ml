@@ -807,7 +807,11 @@ let () =
         let record = try Structures.Structure.find_from_projection env projection with Not_found -> raise No_clause in
         let index = List.find_index (Environ.QGlobRef.equal env p)
           (Packed_record.stored_projections record.name) in
-        match index with Some i -> (), Some (record.name, i) | None -> raise No_clause)),
+        let mind, packet = record.name in
+        (* Match the access path of the projection, not the last opened alias. *)
+        let path = KerName.make (Constant.modpath projection) (MutInd.label mind) in
+        let owner = MutInd.make path (MutInd.canonical mind), packet in
+        match index with Some i -> (), Some (owner, i) | None -> raise No_clause)),
       BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.stored-projections",
       In (Rocq.inductive, "Structure",

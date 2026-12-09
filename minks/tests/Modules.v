@@ -83,6 +83,18 @@ Minks.Struct Joined (A : Type) extends Points A, Reversed A.
 Check @MakeJoined : ∀ A, Algebra.HasPoint A → Algebra.HasPoint A → Joined A.
 End TwoKeys.
 
+(** Looking up a descriptor through a module alias must not rewrite the
+    original module's layout with projection names from the alias. *)
+Module PointAlias := TwoKeys.
+Elpi Query minks.struct lp:{{
+  std.forall ["TwoKeys", "PointAlias"] (module-name\ sigma i p first path fields\
+    coq.locate {std.string.concat "." [module-name, "Points"]} (indt i),
+    coq.locate {std.string.concat "." [module-name, "Points_rightPoint"]} p,
+    coq.gref->path p path,
+    first-entry p (pr i (pr 1 (pr _ fields))),
+    fields = [pr first _, pr p _], coq.gref->path first path).
+}}.
+
 Module KeyClient.
 Fail Minks.Inspect rightPoint.
 Import TwoKeys.

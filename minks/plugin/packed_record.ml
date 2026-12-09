@@ -90,7 +90,12 @@ let stored_projections ind =
   List.filter_map (fun p ->
     if p.Structures.Structure.proj_true then
       match p.proj_body with
-      | Some c -> Some (GlobRef.ConstRef c)
+      | Some c ->
+        (* The structure table is keyed up to module aliasing. Keep the
+           requested record path when returning its sibling projections. *)
+        let path = MutInd.modpath (fst ind) in
+        let c = Constant.make (KerName.make path (Constant.label c)) (Constant.canonical c) in
+        Some (GlobRef.ConstRef c)
       | None -> CErrors.user_err Pp.(str "Missing component projection " ++ Name.print p.proj_name)
     else None
   ) record.projections

@@ -411,7 +411,7 @@ Elpi Accumulate lp:{{
     % replay at End. Refresh their generalized headers before the child.
     struct-spec I Parents _,
     std.forall Parents (p\ sigma base n\ p = named-parent base _,
-      if (registered-layout base _, coq.env.indt base tt n _ _ _ _,
+      if (registered-header base _ _, coq.env.indt base tt n _ _ _ _,
           not (registered-header base n _)) (refresh-key-header base) true),
     refresh-key-header I,
     flat-structure Here I, struct-spec I _ Cs,
@@ -463,9 +463,9 @@ Elpi Accumulate lp:{{
 
   % Make origins available both to subsequent commands and to view
   % generation in this command, before accumulated clauses become visible.
-  pred with-origins i:list gref, i:list (pair (pair id gref) (list id)), o:list key-identity, i:prop.
-  with-origins [] [] [] K :- K.
-  with-origins [P | Ps] [pr (pr Key Source) Local | Rows] [Id | Fields] K :-
+  pred with-origins i:list gref, i:list (pair (pair id gref) (list id)), i:prop.
+  with-origins [] [] K :- K.
+  with-origins [P | Ps] [pr (pr Key Source) Local | Rows] K :-
     if (P = Source)
       (if (Local = [Key])
          (Decl = some Key, coq.gref->path P Path,
@@ -477,7 +477,7 @@ Elpi Accumulate lp:{{
        std.assert! (projection-identity Source Id) "Missing source component identity"),
     Row = registered-origin P Decl Id,
     coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Row),
-    recorded-origin P Decl Id => with-origins Ps Rows Fields K.
+    recorded-origin P Decl Id => with-origins Ps Rows K.
 
   % Freeze binder modes at declaration, independently of later Arguments.
   % At End, snapshot only Rocq's newly generalized prefix.
@@ -493,28 +493,24 @@ Elpi Accumulate lp:{{
       std.take Added Current Prefix, std.append Prefix Suffix Kinds,
       coq.elpi.accumulate execution-site "minks.flat.db"
         (clause _ _ (registered-header I N Kinds))),
-    registered-layout I Fields, recheck-layout I Kinds Fields.
+    recheck-layout I Kinds.
 
-  pred check-reuses i:inductive, i:list implicit_kind, i:list key-identity,
-      i:list gref, i:list (pair (pair id gref) (list id)), i:int.
-  check-reuses _ _ _ [] [] _.
-  check-reuses I Kinds Fields [P | Ps] [pr (pr Name _) Local | Rows] Index :-
-    std.nth Index Fields (pr Origin _),
+  pred check-reuses i:inductive, i:pair (list implicit_kind) (list key-identity),
+      i:list gref, i:list key-identity, i:list (pair (pair id gref) (list id)), i:int.
+  check-reuses _ _ [] [] [] _.
+  check-reuses I Context [P | Ps] [pr Origin _ | Fields] [pr (pr Name _) Local | Rows] Index :-
     if (P = Origin ; Local = []) true
-      (first-entry Origin Entry, minks.check-key Name Entry (pr I (pr Index (pr Kinds Fields))),
+      (first-entry Origin Entry, minks.check-key Name Entry (pr I (pr Index Context)),
        coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (reused-slot I Index Name))),
-    Next is Index + 1, check-reuses I Kinds Fields Ps Rows Next.
+    Next is Index + 1, check-reuses I Context Ps Fields Rows Next.
 
   pred register-layout i:inductive, i:list gref, i:list (pair (pair id gref) (list id)), i:prop.
   register-layout I Ps Rows Continue :-
-    with-origins Ps Rows Fields (
-      distinct-origins Fields,
-      minks.header-kinds I Kinds, std.length Kinds N,
-      Layout = registered-layout I Fields, Header = registered-header I N Kinds,
-      coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Layout),
+    with-origins Ps Rows (
+      std.map Ps projection-identity Fields, distinct-origins Fields,
+      minks.header-kinds I Kinds, std.length Kinds N, Header = registered-header I N Kinds,
       coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Header),
-      registered-layout I Fields => registered-header I N Kinds =>
-        (check-reuses I Kinds Fields Ps Rows 0, Continue)).
+      registered-header I N Kinds => (check-reuses I (pr Kinds Fields) Ps Fields Rows 0, Continue)).
 
   pred register-keys i:inductive, i:list (pair id (option gref)), i:list field-name-info, i:prop.
   register-keys I Defaults Names Continue :-

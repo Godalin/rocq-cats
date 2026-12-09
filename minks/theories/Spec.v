@@ -75,7 +75,6 @@ Elpi Db minks.flat.db lp:{{
   % dependencies, and the current field type closed over that context.
   typeabbrev key-description (triple inductive
     (quadruple key-identity (list (option implicit_kind)) (list key-identity) (list key-identity)) term).
-  pred registered-layout i:inductive, o:list key-identity.
   pred reused-slot i:inductive, o:int, o:id.
   pred registered-header i:inductive, o:int, o:list implicit_kind.
   typeabbrev module-info (pair declaration (list struct-conversion)).
@@ -150,9 +149,9 @@ Elpi File minks.spec lp:{{
   minks.same-key P Q :- projection-origin P A, projection-origin Q B, A = B.
 
   minks.local-entry Origin (pr I (pr Index (pr Kinds Fields))) :-
-    minks.stored-slot Origin (pr I Index), registered-layout I Stored,
-    std.nth Index Stored (pr Origin _), actual-fields Stored Fields,
-    coq.env.indt I tt N _ _ _ _, registered-header I N Kinds.
+    minks.stored-slot Origin (pr I Index),
+    coq.env.indt I tt N _ _ _ _, registered-header I N Kinds,
+    stored-identity Origin (pr Origin _), layout-identities I Fields.
 
   pred first-entry i:gref, o:key-entry.
   first-entry Origin Entry :- minks.local-entry Origin Local, !, Entry = Local.
@@ -165,13 +164,12 @@ Elpi File minks.spec lp:{{
 
   % Validate the substituted declaration against the actual arguments'
   % first descriptors, rather than the descriptors of its formal modules.
-  pred actual-fields i:list key-identity, o:list key-identity.
-  actual-fields Stored Fields :-
-    std.map Stored (s\id\ sigma origin\ s = pr origin _, projection-identity origin id) Fields.
+  pred layout-identities i:inductive, o:list key-identity.
+  layout-identities I Fields :- minks.stored-projections I Ps, std.map Ps projection-identity Fields.
 
-  pred recheck-layout i:inductive, i:list implicit_kind, i:list key-identity.
-  recheck-layout I Kinds Stored :-
-    actual-fields Stored Fields, distinct-origins Fields,
+  pred recheck-layout i:inductive, i:list implicit_kind.
+  recheck-layout I Kinds :-
+    layout-identities I Fields, distinct-origins Fields,
     std.findall (reused-slot I _ _) Reuses,
     std.forall Reuses (r\ sigma index name origin first\
       r = reused-slot _ index name, std.nth index Fields (pr origin _),
@@ -184,8 +182,8 @@ Elpi File minks.spec lp:{{
       out = [origin | seen]) _.
 
   minks.recheck-layout (indt I) tt :-
-    registered-layout I Fields, coq.env.indt I tt N _ _ _ _,
-    registered-header I N Kinds, recheck-layout I Kinds Fields.
+    coq.env.indt I tt N _ _ _ _,
+    registered-header I N Kinds, recheck-layout I Kinds.
 
   minks.owned-key (pr MP Key) P :-
     visible-key Key P, coq.gref->path P {coq.modpath->path MP}.
