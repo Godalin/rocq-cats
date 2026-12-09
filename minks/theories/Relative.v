@@ -197,10 +197,8 @@ Elpi File minks.relative lp:{{
         (clause _ _ (declared (indt Export) (relative Layout))),
       family-global (indc Ctor) MakeExport,
       family-global (indt I) ChildTy,
-      (pi x\ sigma bases args\
-        relative-source Base Covered Views ChildRefs x bases,
-        apply-fields FromChild x args,
-        coq.mk-app MakeExport {std.append bases args} (Read x)),
+      (pi x\ sigma bases\ relative-source Base Covered Views ChildRefs x bases,
+        project-into {coq.mk-app MakeExport bases} FromChild x (Read x)),
       declare-view Child ChildTy Export Read Extraction,
       if (Fixed = [_ | _] ; Base = some Ancestor,
           ancestors Parents [] Ancestors, std.mem Ancestors Ancestor)

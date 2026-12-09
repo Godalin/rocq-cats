@@ -106,9 +106,8 @@ Elpi File minks.flat lp:{{
     minks.stored-projections Base Ps, std.map Ps (parent-global Base) Fields,
     apply-fields Fields X Args, std.map2 Cs Args (c\t\b\ b = pr {component-key c} t) Env.
 
-  pred view-body i:term, i:list term, o:(term -> term).
-  view-body Ctor Fs Body :-
-    pi x\ sigma args\ apply-fields Fs x args, coq.mk-app Ctor args (Body x).
+  pred project-into i:term, i:list term, i:term, o:term.
+  project-into Ctor Fields X T :- coq.mk-app Ctor {apply-fields Fields X} T.
 
   pred view-name i:id, i:inductive, o:id.
   view-name Child Ancestor Name :-
@@ -126,9 +125,8 @@ Elpi File minks.flat lp:{{
   flat-view-body Fields Target Cs Body :-
     coq.env.indt Target tt _ _ _ [K] _,
     parent-global Target (indc K) Ctor,
-    std.map Cs component-key Keys,
-    std.map Keys (k\t\ read-field Fields k t) Fs,
-    view-body Ctor Fs Body.
+    std.map Cs (c\t\ read-field Fields {component-key c} t) Fs,
+    pi x\ project-into Ctor Fs x (Body x).
 
   pred assemble-components i:term, i:list component, i:list (pair id term), o:term.
   assemble-components Ctor Cs Env T :-
@@ -254,7 +252,7 @@ Elpi File minks.flat lp:{{
     coq.env.global (indc K) Make, coq.mk-app Make Actuals Ctor,
     std.map Keys (key\p\ sigma c proj\ std.mem Fields (pr key c),
       coq.env.global (const c) proj, coq.mk-app proj Params p) Projections,
-    view-body Ctor Projections Body.
+    pi x\ project-into Ctor Projections x (Body x).
 
   pred inferred-view i:inductive, i:list component, i:list (pair id constant),
       i:inductive, i:list component, o:constant.
