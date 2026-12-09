@@ -1802,7 +1802,8 @@ work follows the separate user-authorized bundled-interface migration.
 - Keep the natural-number setoid `NatS`; a natural-transformation setoid
   cannot be renamed to it.
 - `EndofunctorMonoidal` was renamed to `EndofctMonoidal` for endofunctor
-  composition. The general bicategory instance remains `EndoMonoidal`. The
+  composition. The general `EndoMonoidal` was subsequently renamed to
+  `Endo_HasMonoidal`: it names the assembled interface on the endohom category. The
   two existing `MonoidCat` declarations remain in their respective namespaces.
 - Preserve Type-valued equality/witnesses, universes, transparent computations,
   mathematical statements, canonical/typeclass registrations and explicit

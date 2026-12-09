@@ -36,7 +36,7 @@ Definition BicatMonad (B : Bicat) (X : ObB B)
 
 Global Instance EndofctMonoidal (C : Cat)
   : HasMonoidal (FctCat C C)
-  := EndoMonoidal CatBicat C.
+  := Endo_HasMonoidal CatBicat C.
 
 (** Constructive equivalence of laws for the same [T], [η] and [μ]. The
     only extra factors in the monoid diagrams are canonical identities. *)
