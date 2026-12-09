@@ -93,11 +93,6 @@ Elpi File minks.flat lp:{{
     minks.stored-projections I Ps,
     std.map2 Keys Ps (k\p\r\ sigma c\ p = const c, r = pr k c) Refs.
 
-  pred record-fields i:inductive, i:list id, o:list term.
-  record-fields I Keys Fields :-
-    stored-fields I Keys Refs,
-    std.map Keys (k\t\ sigma c\ std.mem Refs (pr k c), parent-global I (const c) t) Fields.
-
   pred apply-fields i:list term, i:term, o:list term.
   apply-fields [] _ [].
   apply-fields [F | Fs] X [T | Ts] :-
@@ -108,6 +103,12 @@ Elpi File minks.flat lp:{{
       (T = app [primitive (proj P Index), X])
       (T = app [F, X]),
     apply-fields Fs X Ts.
+
+  % Read the checked layout and the stored projections in the same field order.
+  pred base-bindings i:inductive, i:list component, i:term, o:list (pair id term).
+  base-bindings Base Cs X Env :-
+    minks.stored-projections Base Ps, std.map Ps (parent-global Base) Fields,
+    apply-fields Fields X Args, std.map2 Cs Args (c\t\b\ b = pr {component-key c} t) Env.
 
   pred view-body i:term, i:list term, o:(term -> term).
   view-body Ctor Fs Body :-
@@ -151,13 +152,9 @@ Elpi File minks.flat lp:{{
     family-global (indc K) Ctor,
     close Parent ParentCs,
     std.map Cs component-key Keys,
-    std.map ParentCs component-key ParentKeys,
-    record-fields Parent ParentKeys ParentFields,
     std.filter Cs (c\ not (contains-key {component-key c} ParentCs)) Missing,
     Term = fun `parent` ParentTy Body,
-    (pi p\ sigma inherited env\
-      apply-fields ParentFields p inherited,
-      std.map2 ParentKeys inherited (k\t\b\ b = pr k t) env,
+    (pi p\ sigma env\ base-bindings Parent ParentCs p env,
       pack-components Missing env
         (bindings\result\ sigma args\
           std.map Keys (k\t\ lookup k bindings t) args,

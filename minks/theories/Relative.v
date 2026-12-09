@@ -60,12 +60,6 @@ Elpi File minks.relative lp:{{
     std.partition Cs (c\ std.mem Closure {component-key c}) AllFixed Remaining,
     std.filter AllFixed (c\ not (contains-key {component-key c} Covered)) Fixed.
 
-  % A named packed base supplies one binder and its constituent projections.
-  pred base-bindings i:inductive, i:list component, i:term, o:list (pair id term).
-  base-bindings Base Covered X Env :-
-    std.map Covered component-key Keys, record-fields Base Keys Fields,
-    apply-fields Fields X Args, std.map2 Keys Args (k\t\b\ b = pr k t) Env.
-
   pred relative-source i:option inductive, i:list component, i:list struct-conversion,
       i:list (pair id constant), i:term, o:list term.
   relative-source none _ _ _ _ [].
