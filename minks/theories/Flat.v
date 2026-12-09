@@ -396,6 +396,9 @@ Elpi File minks.flat lp:{{
   name-products [binder N _ _ _ | H] (prod _ Ty Bo) (prod Name Ty Out) :-
     coq.id->name N Name, pi x\ name-products H (Bo x) (Out x).
 
+  pred header-args i:list header-binder, o:list term.
+  header-args H Args :- std.map H (b\x\ b = binder _ _ _ x) Args.
+
   pred header-kinds i:list header-binder, o:list implicit_kind.
   header-kinds H Ks :- std.map H (b\k\ b = binder _ k _ _) Ks.
 
@@ -433,7 +436,7 @@ Elpi File minks.flat lp:{{
       o:inductive, o:list term.
   declare-packed N Parents Cs Names I Args :- @keep-alg-univs! ==>
     fields N Cs Names [] Body,
-    local-header H, std.map H (b\x\ b = binder _ _ _ x) Args,
+    local-header H, header-args H Args,
     field-telescope Parents Cs Body [] {{ Prop }} Telescope,
     abstract-term H Telescope Bound,
     minks.add-record N Bound I,

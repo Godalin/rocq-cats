@@ -48,9 +48,8 @@ Elpi File minks.relative lp:{{
   pred relative-layout i:list component, i:list component, i:list id,
       o:list component, o:list component.
   relative-layout Cs Covered Keys Fixed Remaining :-
-    std.map Covered component-key CoveredKeys,
     std.rev Cs Reverse,
-    std.fold Reverse {std.append Keys CoveredKeys} (c\seen\out\
+    std.fold Reverse {std.append Keys {std.map Covered component-key} } (c\seen\out\
       sigma key deps roots\
         c = slot key _ deps,
         if (std.mem seen key)
@@ -66,7 +65,7 @@ Elpi File minks.relative lp:{{
   relative-source (some Base) Covered Views Refs X [T] :-
     if (std.mem Views (conversion _ Base View _))
       (local-header H, header-global (const View) Head,
-       std.map H (b\x\ b = binder _ _ _ x) Args, coq.mk-app Head {std.append Args [X]} T)
+       coq.mk-app Head {std.append {header-args H} [X]} T)
       (flat-view-body Refs Base Covered Body, T = Body X).
 
   pred relative-record i:id, i:list component, i:list component,
@@ -104,16 +103,13 @@ Elpi File minks.relative lp:{{
     if (occurs X Decl ; std.exists Rest (b\ sigma ty\ b = binder _ _ ty _, occurs X ty))
       (Out = [B | Rest]) (Out = Rest).
 
-  pred register-relative-projection i:constant, i:gref.
-  register-relative-projection C _ :- coq.TC.declare-instance (const C) 2.
-
   pred declare-relative i:id, i:option inductive, i:list component,
       i:list component, i:list component, i:list component,
       o:inductive, o:list (pair id constant), o:list term.
   declare-relative Name Base Covered Cs Fixed Remaining Export Refs Args :-
     relative-declaration Name Base Covered Fixed Remaining Open,
     local-header H, used-header H Open Needed, bind-header Needed Open Decl,
-    std.map Needed (b\x\ b = binder _ _ _ x) Args,
+    header-args Needed Args,
     std.assert-ok! (coq.typecheck-indt-decl Decl)
       ("Ill-typed relative interface " ^ Name),
     header-universes Prefix, merge-levels Prefix {binder-levels Open} Levels,
@@ -125,7 +121,7 @@ Elpi File minks.relative lp:{{
     std.append {header-kinds Needed} All Kinds,
     std.forall Refs (r\ sigma key p\
       r = pr key p, set-binder-kinds Kinds (const p)),
-    std.forall Remaining (register-field register-relative-projection Cs Refs).
+    std.forall Remaining (register-field (p\_\ coq.TC.declare-instance (const p) 2) Cs Refs).
 
   pred from-relative-body i:term, i:term, i:list id, i:list id,
       i:list (pair id constant), i:list term, i:list (pair id term), o:term.
@@ -181,7 +177,7 @@ Elpi File minks.relative lp:{{
       std.append FixedKeys RemainingKeys ConstructorKeys,
       std.map Cs component-key Keys,
       stored-fields I Keys ChildRefs,
-      std.map ConstructorKeys (k\t\ read-field ChildRefs k t) FromChild,
+      std.map ConstructorKeys (read-field ChildRefs) FromChild,
       coq.env.indt Export tt _ _ _ [Ctor] _,
       if (std.forall Remaining (auto-instance Cs))
         (std.map Refs (r\p\ sigma c\ r = pr _ c, p = const c) Projections,
