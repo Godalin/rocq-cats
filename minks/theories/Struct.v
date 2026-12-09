@@ -547,7 +547,7 @@ Elpi Accumulate lp:{{
       (if (Local = [Key])
          (Decl = some Key, coq.gref->path P Path,
           if (recorded-origin Q (some Key) Prior, coq.gref->path Q Path)
-             (Prior = pr Root _, if (Root = P) (Id = Prior) (projection-identity Root Id))
+             (resolve-identity P Prior Id)
              (Id = pr P (pr tt Key)))
          (Decl = none, Id = pr P (pr ff Key)))
       (Decl = none,

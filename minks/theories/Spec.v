@@ -149,9 +149,10 @@ Elpi File minks.spec lp:{{
 
   % A functor argument can implement a formal origin with a reused field.
   pred projection-identity i:gref, o:key-identity.
-  projection-identity P Id :-
-    stored-identity P Local, Local = pr Source _,
-    if (P = Source) (Id = Local) (projection-identity Source Id).
+  pred resolve-identity i:gref, i:key-identity, o:key-identity.
+  projection-identity P Id :- stored-identity P Local, resolve-identity P Local Id.
+  resolve-identity P (pr P Key) Id :- !, Id = pr P Key.
+  resolve-identity _ (pr Source _) Id :- projection-identity Source Id.
 
   pred projection-origin i:gref, o:gref.
   projection-origin P Origin :- projection-identity P (pr Origin _).
