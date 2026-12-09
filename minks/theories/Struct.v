@@ -332,11 +332,13 @@ Elpi Accumulate lp:{{
     merge-names Others Names,
     std.forall Spellings (k\ require-fresh Names k).
 
+  pred final-name i:list field-name-info, i:id, o:id.
+  final-name Names K Key :-
+    std.mem Names (named-field Key H _), std.mem [Key | H] K, !.
+
   pred require-fresh i:list field-name-info, i:id.
   require-fresh Names K :-
-    if (std.mem Names (named-field K _ _) ; std.exists Names
-        (n\ sigma h\ n = named-field _ h _, std.mem h K))
-      (coq.error "Component key is already in use or retired:" K) true.
+    if (final-name Names K _) (coq.error "Component key is already in use or retired:" K) true.
 
   pred rename-field i:list field-name-info, i:id, i:id, o:list field-name-info.
   rename-field [] K _ _ :- coq.error "No current field named" K.
@@ -367,10 +369,6 @@ Elpi Accumulate lp:{{
   kind field-entry type.
   type entry list id -> list (pair id id) -> term -> option (list id)
     -> entry-scope -> field-entry.
-
-  pred final-name i:list field-name-info, i:id, o:id.
-  final-name Names K Key :-
-    std.mem Names (named-field Key H _), (K = Key ; std.mem H K), !.
 
   pred resolve-spelling i:list field-name-info, i:list field-name-info, i:id, o:id.
   resolve-spelling Before Final K Actual :-
