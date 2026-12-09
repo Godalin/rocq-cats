@@ -540,20 +540,21 @@ Elpi Accumulate lp:{{
 
   % Make origins available both to subsequent commands and to view
   % generation in this command, before accumulated clauses become visible.
-  pred with-origins i:list gref, i:list (pair (pair id gref) (list id)), i:prop.
-  with-origins [] [] K :- K.
-  with-origins [P | Ps] [pr (pr Key Source) Local | Rows] K :-
+  pred with-origins i:list gref, i:list (pair (pair id gref) (list id)), o:list key-identity, i:prop.
+  with-origins [] [] [] K :- K.
+  with-origins [P | Ps] [pr (pr Key Source) Local | Rows] [Id | Fields] K :-
     if (P = Source)
       (if (Local = [Key])
          (Decl = some Key, coq.gref->path P Path,
           if (recorded-origin Q (some Key) Prior, coq.gref->path Q Path)
-             (Id = Prior) (Id = pr P (pr tt Key)))
+             (Prior = pr Root _, if (Root = P) (Id = Prior) (projection-identity Root Id))
+             (Id = pr P (pr tt Key)))
          (Decl = none, Id = pr P (pr ff Key)))
       (Decl = none,
        std.assert! (projection-identity Source Id) "Missing source component identity"),
     Row = recorded-origin P Decl Id,
     coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Row),
-    recorded-origin P Decl Id => with-origins Ps Rows K.
+    recorded-origin P Decl Id => with-origins Ps Rows Fields K.
 
   % Freeze binder modes at declaration, independently of later Arguments.
   % At End, snapshot only Rocq's newly generalized prefix.
@@ -588,8 +589,7 @@ Elpi Accumulate lp:{{
 
   pred register-layout i:inductive, i:list gref, i:list (pair (pair id gref) (list id)), i:prop.
   register-layout I Ps Rows Continue :-
-    with-origins Ps Rows (
-      std.map Ps projection-identity Fields,
+    with-origins Ps Rows Fields (
       distinct-origins Fields,
       minks.header-kinds I Kinds, std.length Kinds N,
       Layout = registered-layout I Fields, Header = registered-header I N Kinds,
