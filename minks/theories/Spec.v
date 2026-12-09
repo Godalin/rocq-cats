@@ -77,7 +77,7 @@ Elpi Db minks.flat.db lp:{{
     (quadruple key-identity (list (option implicit_kind)) (list key-identity) (list key-identity)) term).
   pred first-slot i:gref, o:inductive, o:int.
   pred registered-layout i:inductive, o:list key-identity.
-  pred reused-slot i:inductive, o:int, o:id, o:gref.
+  pred reused-slot i:inductive, o:int, o:id.
   pred registered-header i:inductive, o:int, o:list implicit_kind.
   typeabbrev module-info (pair declaration (list struct-conversion)).
   pred field-alias i:id, o:constant.
@@ -182,9 +182,9 @@ Elpi File minks.spec lp:{{
   pred recheck-layout i:inductive, i:list implicit_kind, i:list key-identity.
   recheck-layout I Kinds Stored :-
     actual-fields Stored Fields, distinct-origins Fields,
-    std.findall (reused-slot I _ _ _) Reuses,
+    std.findall (reused-slot I _ _) Reuses,
     std.forall Reuses (r\ sigma index name origin first\
-      r = reused-slot _ index name _, std.nth index Fields (pr origin _),
+      r = reused-slot _ index name, std.nth index Fields (pr origin _),
       first-entry origin first, minks.check-key name first (pr I (pr index (pr Kinds Fields)))).
 
   pred distinct-origins i:list key-identity.

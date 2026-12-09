@@ -584,7 +584,7 @@ Elpi Accumulate lp:{{
        first-slot P I Index => Continue)
       (if (Local = []) true
          (first-entry Origin Entry, minks.check-key Name Entry (pr I (pr Index (pr Kinds Fields))),
-          coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (reused-slot I Index Name Origin))),
+          coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (reused-slot I Index Name))),
        Continue).
 
   pred register-layout i:inductive, i:list gref, i:list (pair (pair id gref) (list id)), i:prop.
