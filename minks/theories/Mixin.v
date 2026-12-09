@@ -115,24 +115,11 @@ Elpi Accumulate lp:{{
     if (Actual = Expected) true
       (coq.error "The generated class has different witness parameters:" Actual Expected).
 
-  pred role-args i:list argument, o:list role, o:list argument.
-  role-args [str ":" | Rest] [] Rest.
-  role-args [str "ordinary" | Args] [none | Rs] Rest :- role-args Args Rs Rest.
-  role-args [str "witness" | Args] [some none | Rs] Rest :- role-args Args Rs Rest.
-  role-args [str "selected", str K, str Projection | Args] [some (some (pr K P)) | Rs] Rest :-
-    coq.locate Projection P, role-args Args Rs Rest.
-
-  pred parent-args i:list argument, o:list gref, o:list argument.
-  parent-args [str ":" | Rest] [] Rest :- !.
-  parent-args [str Name | Args] [P | Ps] Rest :- coq.locate Name P, parent-args Args Ps Rest.
-
-  main [str Name | Args] :-
-    attributes Attrs,
-    if (std.mem Attrs (attribute "minks.declaration" _)) true
+  main [] :-
+    if (minks.registration (pr I (pr Parents Bindings))) true
       (coq.error "Use Minks.Mixin to declare and register a mixin."),
-    coq.locate Name (indt I),
-    role-args Args Roles Tail, parent-args Tail Parents Witnesses,
-    std.map Witnesses (w\r\ sigma n\ w = str n, coq.locate n r) Expected,
+    std.map Bindings (b\r\ sigma key\ if (b = some (pr _ key)) (r = some key) (r = none)) Roles,
+    std.map-filter Bindings (b\head\ b = some (pr head _)) Expected,
     Data = primitive Parents Roles,
     (declared (indt I) Data => (mixin-header I _ Values, register-mixin (indt I) Values Expected)),
     coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (declared (indt I) Data)).

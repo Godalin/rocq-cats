@@ -68,6 +68,7 @@ Class OrdinaryChoice (A : Type)
   { ordinary_choice : A }.
 
 Fail Elpi minks.mixin OrdinaryChoice.
+Fail Elpi minks.mixin.
 Fail Minks.Struct UnregisteredChoice
   with  hasChoice : OrdinaryChoice.
 Fail Minks.Struct ExplicitUnregisteredChoice

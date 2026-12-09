@@ -506,6 +506,7 @@ let checked_plan : checked_plan Elpi.API.Conversion.t =
     hconsed = false; constants = [];
   }
 
+let registration = ref None
 let native_check = ref None
 
 let inheritance universes header own field_names parents =
@@ -648,12 +649,12 @@ let add_to_declaration parents decl =
     | _ -> assert false in
   let inherited, views = inheritance universes binders visible field_names parents in
   let inherited_binders, inherited_roles = List.split (List.map (fun d ->
-    let role = match d.selection with Witness _ -> Mixin d.key | Ordinary -> Value in
+    let role = match d.selection with
+      | Witness head -> Some (head, Option.map (fun k -> Id.to_string k.spelling, k.projection) d.key)
+      | Ordinary -> None in
     d.parameter.binder, role) inherited) in
-  let roles = List.map (fun _ -> Value) ordinary @ inherited_roles in
-  let witnesses = List.filter_map (fun d -> match d.selection with
-    | Witness ref -> Some ref | Ordinary -> None) inherited in
-  ((name, (binders @ inherited_binders @ views, extra), sort, fields), notations), roles, witnesses
+  let roles = List.map (fun _ -> None) ordinary @ inherited_roles in
+  ((name, (binders @ inherited_binders @ views, extra), sort, fields), notations), roles
 
 let () =
   let open Elpi.API in
@@ -694,6 +695,13 @@ let () =
       pred minks.local-info i:gref, o:module-info.
       pred minks.owned-key i:(pair modpath id), o:gref.
     |};
+    BuiltIn.MLCode (Pred ("minks.registration",
+      Out (pair Rocq.inductive (pair (list Rocq.gref)
+        (list (Elpi.Builtin.option (pair Rocq.gref (Elpi.Builtin.option key_conversion))))),
+        "Native declaration, direct parents and ordered bindings",
+        Easy "Read the metadata of the mixin currently being declared."),
+      (fun _ ~depth:_ -> match !registration with
+        | Some data -> (), Some data | None -> raise No_clause)), BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.check-parents",
       In (parent_shapes, "Parent telescopes", In (sharing_choices, "Selected components",
       Out (checked_plan, "Checked plan", Easy "Check this assignment in the native declaration context."))),

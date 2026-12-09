@@ -120,23 +120,12 @@ let declare_mixin ~atts decl parents =
   let parents = List.map (fun p ->
     let name, levels, args = Mixin_parameters.read_parent p in
     Nametab.locate name, levels, args) parents in
-  let decl, roles, witnesses =
+  let decl, roles =
     Mixin_parameters.add_to_declaration parents decl in
-  let reference = Names.GlobRef.IndRef
-      (Packed_record.declare_native ~atts (Vernacexpr.Class true) decl) in
-  let name = Libnames.string_of_path (Nametab.path_of_global reference) in
-  let ref_arg r = Cmd.String (Libnames.string_of_path (Nametab.path_of_global r)) in
-  let role_args = function
-    | Mixin_parameters.Value -> [Cmd.String "ordinary"]
-    | Mixin_parameters.Mixin None -> [Cmd.String "witness"]
-    | Mixin_parameters.Mixin (Some key) ->
-      [Cmd.String "selected"; ident_arg key.spelling; ref_arg key.projection] in
-  let args = [Cmd.String name] @ List.concat_map role_args roles @
-    [Cmd.String ":"] @ List.map (fun (p, _, _) -> ref_arg p) parents @
-    [Cmd.String ":"] @ List.map ref_arg witnesses in
-  (* The class and the metadata belong to the same vernacular transaction. *)
-  let origin = CAst.make ("minks.declaration", Attributes.VernacFlagEmpty) in
-  run_minks "mixin" ~atts:[origin] args
+  let ind = Packed_record.declare_native ~atts (Vernacexpr.Class true) decl in
+  let data = ind, (List.map (fun (p, _, _) -> p) parents, roles) in
+  Flags.with_modified_ref Mixin_parameters.registration (fun _ -> Some data)
+    (fun () -> run_minks "mixin" ~atts:[] []) ()
 }
 
 GRAMMAR EXTEND Gram
