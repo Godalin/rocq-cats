@@ -401,9 +401,8 @@ Elpi File minks.flat lp:{{
   pred header-kinds i:list header-binder, o:list implicit_kind.
   header-kinds H Ks :- std.map H (b\k\ b = binder _ k _ _) Ks.
 
-  pred set-header-kinds i:gref, i:list implicit_kind.
-  set-header-kinds _ [] :- !.
-  set-header-kinds Ref Ks :- @global! => coq.arguments.set-implicit Ref [Ks].
+  pred set-binder-kinds i:list implicit_kind, i:gref.
+  set-binder-kinds Ks Ref :- @global! => coq.arguments.set-implicit Ref [Ks].
 
   pred declare-map i:id, i:term, o:constant.
   declare-map Name Term Ref :-
@@ -411,7 +410,7 @@ Elpi File minks.flat lp:{{
     std.assert-ok! (coq.typecheck Closed Ty) ("Ill-typed map " ^ Name),
     name-products H Ty NamedTy, header-universes Levels,
     (@udecl! Levels tt [] tt => coq.env.add-const Name Closed NamedTy @transparent! Ref),
-    set-header-kinds (const Ref) {header-kinds H}.
+    if (H = []) true (set-binder-kinds {header-kinds H} (const Ref)).
 
   % Anonymous definitions retain the declared parent applications at discharge.
   pred parent-type-in-scope i:inductive, o:term.
@@ -442,9 +441,9 @@ Elpi File minks.flat lp:{{
     minks.add-record N Bound I,
     if (H = []) true (
       header-kinds H Kinds, coq.env.indt I tt _ _ _ [Ctor] _,
-      set-header-kinds (indc Ctor) Kinds,
+      set-binder-kinds Kinds (indc Ctor),
       minks.stored-projections I Projections,
-      std.forall Projections (p\ @global! => coq.arguments.set-implicit p [Kinds])).
+      std.forall Projections (set-binder-kinds Kinds)).
 
   pred generate-views i:id, i:list inductive, i:list component, i:inductive,
       o:list struct-conversion, o:list constant.

@@ -81,10 +81,6 @@ Elpi File minks.relative lp:{{
     pi x\ @pi-parameter Key Ty x\
       relative-record Name Fixed Remaining [pr Key x | Env] (Tail x).
 
-  pred relative-projection i:list implicit_kind, i:constant.
-  relative-projection Implicits Projection :-
-    @global! => coq.arguments.set-implicit (const Projection) [Implicits].
-
   pred relative-declaration i:id, i:option inductive, i:list component,
       i:list component, i:list component, o:indt-decl.
   relative-declaration Name none _ Fixed Remaining Decl :-
@@ -128,7 +124,7 @@ Elpi File minks.relative lp:{{
     if (Base = none) (All = Implicits) (All = [maximal | Implicits]),
     std.append {header-kinds Needed} All Kinds,
     std.forall Refs (r\ sigma key p\
-      r = pr key p, relative-projection Kinds p),
+      r = pr key p, set-binder-kinds Kinds (const p)),
     std.forall Remaining (register-field register-relative-projection Cs Refs).
 
   pred from-relative-body i:term, i:term, i:list id, i:list id,
