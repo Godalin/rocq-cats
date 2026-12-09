@@ -31,8 +31,7 @@ Elpi Db minks.flat.db lp:{{
   type section-ref constant -> argument-ref.
   type host-ref scoped-term -> list argument-ref -> argument-ref.
   type projection-ref constant -> list argument-ref -> argument-ref.
-  type mixin-scoped-dep gref -> list argument-ref -> mixin-param.
-  type mixin-dep gref -> list int -> mixin-param.
+  type mixin-dep gref -> list argument-ref -> mixin-param.
 
   pred mixin-spec i:gref, o:list gref, o:list mixin-param.
   kind minks-export type.
@@ -271,13 +270,11 @@ Elpi File minks.spec lp:{{
     read-dependencies (Body Value) Vars Pos Values Params.
   read-dependencies (sort _) _ _ [] [].
   read-dependencies (prod _ Ty Body) Vars Pos Values
-      [Dep | Params] :-
+      [mixin-dep Ref Refs | Params] :-
     coq.safe-dest-app Ty Head Args,
     coq.env.global Ref Head,
     Ref = indt I, mixin-header I _ _,
     std.map Args (argument-ref-of Vars) Refs,
-    if (std.map Refs (r\i\ r = position i) Positions)
-      (Dep = mixin-dep Ref Positions) (Dep = mixin-scoped-dep Ref Refs),
     Next is Pos + 1,
     pi x\ read-dependencies (Body x) {std.append Vars [x]} Next Values Params.
 
@@ -294,7 +291,6 @@ Elpi File minks.spec lp:{{
 
   pred mixin-head i:mixin-param, o:gref.
   mixin-head (mixin-dep Ref _) Ref.
-  mixin-head (mixin-scoped-dep Ref _) Ref.
 
   % Ordinary parameter references and field keys occupy disjoint namespaces.
   pred parameter-key i:id, o:id.
@@ -354,12 +350,7 @@ Elpi File minks.spec lp:{{
   mixin-arguments [mixin-val | Params] Cs Fields Keys Args :-
     std.mem Fields (pr Key _),
     mixin-arguments Params Cs Fields {std.append Keys [Key]} Args.
-  mixin-arguments [mixin-dep Ref Positions | Params] Cs Fields Keys Args :-
-    std.map Positions (i\k\ std.nth i Keys k) Names, key-inputs Names Deps,
-    selected-witness Cs Fields Ref Deps Key,
-    mixin-arguments Params Cs Fields {std.append Keys [Key]} Args.
-
-  mixin-arguments [mixin-scoped-dep Ref Refs | Params] Cs Fields Keys Args :-
+  mixin-arguments [mixin-dep Ref Refs | Params] Cs Fields Keys Args :-
     std.map Refs (argument-input Keys) Deps,
     selected-witness Cs Fields Ref Deps Key,
     mixin-arguments Params Cs Fields {std.append Keys [Key]} Args.
