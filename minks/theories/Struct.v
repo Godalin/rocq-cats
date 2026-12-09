@@ -337,7 +337,7 @@ Elpi Accumulate lp:{{
 
   pred remap-component i:list (pair id id), i:component, o:component.
   remap-component Map (slot K Kind Ds) (slot J Kind Args) :-
-    std.mem Map (pr K J), std.map Ds (translate-input Map) Args.
+    std.mem Map (pr K J), std.map Ds (map-input (translate-key Map)) Args.
 
   pred scope-parent-keys i:list inductive, i:list field-name-info, i:prop.
   scope-parent-keys [] _ Goal :- Goal.
@@ -354,7 +354,7 @@ Elpi Accumulate lp:{{
   pred expand-parts i:list component, i:list id, i:list (pair id id), o:list component.
   expand-parts [] [] _ [].
   expand-parts [slot K Kind Ds | Cs] [J | Js] Map [slot J Kind Args | Out] :-
-    std.map Ds (translate-input Map) Args,
+    std.map Ds (map-input (translate-key Map)) Args,
     expand-parts Cs Js [pr K J | Map] Out.
 
   pred resolve-entries i:list field-entry, i:list component, i:list (pair id term),

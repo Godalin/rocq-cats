@@ -68,12 +68,19 @@ Elpi File minks.relative lp:{{
        coq.mk-app Head {std.append {header-args H} [X]} T)
       (flat-view-body Refs Base Covered Body, T = Body X).
 
+  pred relative-fields i:id, i:list component, i:list (pair id term), i:sort, o:sort, o:record-decl.
+  relative-fields _ [] _ Sort Sort end-record.
+  relative-fields N [C | Cs] Env Current Sort (field [] F Ty Tail) :-
+    component-key C Key, projection-id N C F, field-type C Env Ty,
+    std.assert-ok! (coq.typecheck-ty Ty FieldSort) ("Ill-typed field " ^ F),
+    packed-sort Current FieldSort Next, coq.id->name F Name,
+    pi x\ @pi-decl Name Ty x\ relative-fields N Cs [pr Key x | Env] Next Sort (Tail x).
+
   pred relative-record i:id, i:list component, i:list component,
       i:list (pair id term), o:indt-decl.
   relative-record Name [] Remaining Env (record Name (sort Sort) Ctor Body) :-
     Ctor is "Make" ^ Name,
-    fields Name Remaining [] Env Body,
-    field-sorts Body prop Sort.
+    relative-fields Name Remaining Env prop Sort Body.
   relative-record Name [C | Fixed] Remaining Env
       (parameter Key explicit Ty Tail) :-
     component-key C Key, field-type C Env Ty,

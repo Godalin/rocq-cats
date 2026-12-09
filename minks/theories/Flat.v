@@ -21,12 +21,12 @@ Elpi File minks.flat lp:{{
   apply-inputs Head Inputs Env T :-
     std.map Inputs (input-term Env) Args, coq.mk-app Head Args T.
 
-  input-term Env (key-input Key) T :- lookup Key Env T.
+  input-term Env (leaf Key) T :- lookup Key Env T.
   input-term Env (projection-input C Args) T :-
     apply-inputs {coq.env.global (const C)} Args Env T.
 
-  input-term Env (host-input Expr Inputs) T :-
-    std.map Inputs (input-term Env) Args, open-scoped Expr Args T.
+  input-term Env (host-input Expr Keys) T :-
+    std.map Keys (k\t\ lookup k Env t) Args, open-scoped Expr Args T.
 
   pred selected-head i:id, i:field-kind, o:term.
   field-type (slot Key Kind Args) Env Ty :-
@@ -42,15 +42,6 @@ Elpi File minks.flat lp:{{
   projection-id N (slot _ (native-kind (ref-head Ref)) _) F :- !,
     coq.gref->id Ref Head, F is N ^ "To" ^ Head.
   projection-id N C F :- component-key C K, field-name N K F.
-
-  pred fields i:id, i:list component, i:list (pair id id),
-      i:list (pair id term), o:record-decl.
-  fields _ [] _ _ end-record.
-  fields N [C | Cs] Names Env (field [] F Ty Tail) :-
-    component-key C Key,
-    if (std.mem Names (pr Key F)) true (projection-id N C F),
-    field-type C Env Ty,
-    pi x\ fields N Cs Names [pr Key x | Env] (Tail x).
 
   % Declarations generated together share the universe prefix of their header.
   pred header-universes o:list univ.variable.
@@ -190,13 +181,16 @@ Elpi File minks.flat lp:{{
   with-symbols [Key | Keys] Env K :-
     pi symbol\ with-symbols Keys [pr Key symbol | Env] K.
 
-  pred pattern-term i:list (pair id term), i:input, o:term.
-  pattern-term Env (key-input Key) T :-
+  pred pattern-key i:list (pair id term), i:id, o:term.
+  pattern-key Env Key T :-
     if (std.mem Env (pr Key T)) true (ambient-value Key T).
+
+  pred pattern-term i:list (pair id term), i:input, o:term.
+  pattern-term Env (leaf Key) T :- pattern-key Env Key T.
   pattern-term Env (projection-input P Inputs) T :-
     std.map Inputs (pattern-term Env) Args, coq.mk-app (global (const P)) Args T.
-  pattern-term Env (host-input Expr Inputs) T :-
-    std.map Inputs (pattern-term Env) Args, pattern-body Expr Shape,
+  pattern-term Env (host-input Expr Keys) T :-
+    std.map Keys (pattern-key Env) Args, pattern-body Expr Shape,
     open-scoped Shape Args T.
 
   % Compare binding positions independently of the fresh universe instances.
@@ -312,14 +306,6 @@ Elpi File minks.flat lp:{{
   packed-sort (typ U) _ (typ U) :- !.
   packed-sort _ _ prop.
 
-  pred field-sorts i:record-decl, i:sort, o:sort.
-  field-sorts end-record Sort Sort.
-  field-sorts (field _ F Ty Tail) Current Sort :-
-    std.assert-ok! (coq.typecheck-ty Ty FieldSort) ("Ill-typed field " ^ F),
-    packed-sort Current FieldSort Next,
-    coq.id->name F Name,
-    pi x\ @pi-decl Name Ty x\ field-sorts (Tail x) Next Sort.
-
   % Read the unified instance without unfolding a transparent native head.
   pred head-levels i:term, o:list univ.variable.
   head-levels Ty Levels :-
@@ -425,19 +411,20 @@ Elpi File minks.flat lp:{{
     close P Cs, assemble-components {coq.mk-app Ctor Args} Cs Env Value,
     pi x\ parent-fields Ps Env Self (Tail x).
 
-  pred field-telescope i:list inductive, i:list component, i:record-decl,
-      i:list (pair id term), i:term, o:term.
-  field-telescope Ps [] end-record Env Self T :- parent-fields Ps Env Self T.
-  field-telescope Ps [C | Cs] (field _ F Ty Rest) Env Self (prod Name Ty Tail) :-
-    coq.id->name F Name, component-key C Key,
-    pi x\ field-telescope Ps Cs (Rest x) [pr Key x | Env] Self (Tail x).
+  pred field-telescope i:id, i:list inductive, i:list component, i:list (pair id id),
+      i:list (pair id term), o:term.
+  field-telescope _ Ps [] _ Env T :- parent-fields Ps Env {{ Prop }} T.
+  field-telescope N Ps [C | Cs] Names Env (prod Name Ty Tail) :-
+    component-key C Key, field-type C Env Ty,
+    if (std.mem Names (pr Key F)) true (projection-id N C F),
+    coq.id->name F Name,
+    pi x\ field-telescope N Ps Cs Names [pr Key x | Env] (Tail x).
 
   pred declare-packed i:id, i:list inductive, i:list component, i:list (pair id id),
       o:inductive, o:list term.
   declare-packed N Parents Cs Names I Args :- @keep-alg-univs! ==>
-    fields N Cs Names [] Body,
     local-header H, header-args H Args,
-    field-telescope Parents Cs Body [] {{ Prop }} Telescope,
+    field-telescope N Parents Cs Names [] Telescope,
     abstract-term H Telescope Bound,
     minks.add-record N Bound I,
     if (H = []) true (

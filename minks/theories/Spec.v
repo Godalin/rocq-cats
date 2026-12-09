@@ -15,13 +15,15 @@ Elpi Db minks.flat.db lp:{{
   kind field-kind type.
   type mixin-kind gref -> field-kind.
   type native-kind native-head -> field-kind.
-  kind input type.
-  type key-input id -> input.
+  kind dependency type -> type.
+  type leaf A -> dependency A.
+  typeabbrev input (dependency id).
   kind scoped-term type.
   type scope-arg (term -> scoped-term) -> scoped-term.
   type scope-body term -> scoped-term.
-  type host-input scoped-term -> list input -> input.
-  type projection-input constant -> list input -> input.
+  % The scoped Rocq body already contains its expression; only its captured leaves are external.
+  type host-input scoped-term -> list A -> dependency A.
+  type projection-input constant -> list (dependency A) -> dependency A.
   type slot id -> field-kind -> list input -> component.
 
   kind mixin-param type.
@@ -29,9 +31,7 @@ Elpi Db minks.flat.db lp:{{
   kind argument-ref type.
   type position int -> argument-ref.
   type section-ref constant -> argument-ref.
-  type host-ref scoped-term -> list argument-ref -> argument-ref.
-  type projection-ref constant -> list argument-ref -> argument-ref.
-  type mixin-dep gref -> list argument-ref -> mixin-param.
+  type mixin-dep gref -> list (dependency argument-ref) -> mixin-param.
 
   pred mixin-spec i:gref, o:list gref, o:list mixin-param.
   kind minks-export type.
@@ -108,15 +108,12 @@ Elpi File minks.spec lp:{{
   parameter-term Vars (position I) T :- std.nth I Vars T.
   parameter-term _ (section-ref C) (global (const C)).
 
-  pred argument-ref-of i:list term, i:term, o:argument-ref.
-  argument-ref-of Vars A Ref :- parameter-ref Vars A Ref, !.
-  argument-ref-of Vars T (projection-ref C Refs) :-
-    projection-app T C Args, !, std.map Args (argument-ref-of Vars) Refs.
-  argument-ref-of Vars T (host-ref Expr Refs) :-
+  pred parameter-environment i:list term, o:list (pair term argument-ref).
+  parameter-environment Vars Env :-
     std.map Vars (x\p\ sigma i\ parameter-index Vars x i, p = pr x (position i)) Local,
     coq.env.section-variables Cs,
     std.map Cs (c\p\ p = pr (global (const c)) (section-ref c)) Ambient,
-    scope-term {std.append {std.rev Local} Ambient} T Expr Refs.
+    std.append {std.rev Local} Ambient Env.
 
   % Only regular Elpi clauses hold declaration data. A qualified lookup
   % reads the same rows in the defining module's scope.
@@ -252,7 +249,7 @@ Elpi File minks.spec lp:{{
     if (Binding = none) (Param = mixin-val) (
       coq.safe-dest-app Ty Head Args, coq.env.global (indt I) Head,
       metadata I Data, (Data = primitive _ _ ; Data = relative _),
-      std.map Args (argument-ref-of Vars) Refs, Param = mixin-dep (indt I) Refs),
+      std.map Args (read-input (parameter-ref Vars) (parameter-environment Vars)) Refs, Param = mixin-dep (indt I) Refs),
     pi x\ read-dependencies (Body x) {std.append Vars [x]} Bindings Params.
 
   pred read-mixin i:gref, i:list (option selection), o:list mixin-param.
@@ -292,16 +289,17 @@ Elpi File minks.spec lp:{{
   ambient-value Key Var :- ordinary-binding Name Var, parameter-key Name Key.
 
   pred key-inputs i:list id, o:list input.
-  key-inputs Keys Inputs :- std.map Keys (k\r\ r = key-input k) Inputs.
+  key-inputs Keys Inputs :- std.map Keys (k\r\ r = leaf k) Inputs.
 
-  pred argument-input i:list id, i:argument-ref, o:input.
-  argument-input Keys (position I) (key-input K) :- std.nth I Keys K.
-  argument-input _ (section-ref C) (key-input K) :-
-    coq.gref->id (const C) Name, ordinary-input Name K _.
-  argument-input Keys (projection-ref C Args) (projection-input C Inputs) :-
-    std.map Args (argument-input Keys) Inputs.
-  argument-input Keys (host-ref Expr Refs) (host-input Expr Inputs) :-
-    std.map Refs (argument-input Keys) Inputs.
+  pred argument-key i:list id, i:argument-ref, o:id.
+  argument-key Keys (position I) K :- std.nth I Keys K.
+  argument-key _ (section-ref C) K :- coq.gref->id (const C) Name, ordinary-input Name K _.
+
+  pred map-input i:(pred i:A, o:B), i:dependency A, o:dependency B.
+  map-input Map (leaf A) (leaf B) :- Map A B.
+  map-input Map (projection-input C Args) (projection-input C Inputs) :-
+    std.map Args (map-input Map) Inputs.
+  map-input Map (host-input Expr Keys) (host-input Expr Mapped) :- std.map Keys Map Mapped.
 
   pred input-term i:list (pair id term), i:input, o:term.
   pred component-env o:list (pair id term).
@@ -330,7 +328,7 @@ Elpi File minks.spec lp:{{
     std.mem Fields (pr Key _),
     mixin-arguments Params Cs Fields {std.append Keys [Key]} Args.
   mixin-arguments [mixin-dep Ref Refs | Params] Cs Fields Keys Args :-
-    std.map Refs (argument-input Keys) Deps,
+    std.map Refs (map-input (argument-key Keys)) Deps,
     selected-witness Cs Fields Ref Deps Key,
     mixin-arguments Params Cs Fields {std.append Keys [Key]} Args.
 
@@ -357,28 +355,20 @@ Elpi File minks.spec lp:{{
   translate-key Mapping Key Actual :- std.mem Mapping (pr Key Actual), !.
   translate-key _ Key Key :- ambient-value Key _.
 
-  pred translate-input i:list (pair id id), i:input, o:input.
-  translate-input Mapping (key-input K) (key-input Actual) :- translate-key Mapping K Actual.
-  translate-input Mapping (projection-input C Args) (projection-input C Inputs) :-
-    std.map Args (translate-input Mapping) Inputs.
-
-  translate-input Mapping (host-input Expr Args) (host-input Expr Inputs) :-
-    std.map Args (translate-input Mapping) Inputs.
-
   pred input-keys i:input, o:list id.
-  input-keys (key-input K) [K].
+  input-keys (leaf K) [K].
   input-keys (projection-input _ Args) Keys :- std.map Args input-keys Lists, std.flatten Lists Keys.
 
-  input-keys (host-input _ Args) Keys :- std.map Args input-keys Lists, std.flatten Lists Keys.
+  input-keys (host-input _ Keys) Keys.
 
   pred input-text i:input, o:id.
-  input-text (key-input K) K.
+  input-text (leaf K) K.
   input-text (projection-input C Args) Text :-
     coq.gref->id (const C) Name, std.map Args input-text Labels,
     Text is "(" ^ Name ^ " " ^ {std.string.concat " " Labels} ^ ")".
 
-  input-text (host-input Expr Args) Text :-
-    std.map Args input-text Labels, print-scoped Expr Labels Body,
+  input-text (host-input Expr Labels) Text :-
+    print-scoped Expr Labels Body,
     Text is "(" ^ Body ^ ")".
 
   pred print-scoped i:scoped-term, i:list id, o:id.
@@ -401,7 +391,7 @@ Elpi File minks.spec lp:{{
       i:list (pair id id), i:list id, o:list id.
   mapped-components [] Selection _ _ _ [] :- (Selection = none ; Selection = some []).
   mapped-components [slot Key Kind Deps | Cs] Selection Available Mapping Used [Actual | Args] :-
-    std.map Deps (translate-input Mapping) ActualDeps,
+    std.map Deps (map-input (translate-key Mapping)) ActualDeps,
     match-component Selection Key Kind ActualDeps Available Used Actual Tail,
     not (std.mem Used Actual),
     mapped-components Cs Tail Available [pr Key Actual | Mapping] [Actual | Used] Args.
@@ -435,14 +425,18 @@ Elpi File minks.spec lp:{{
   open-scoped (scope-body T) [] T.
   open-scoped (scope-arg Body) [Arg | Args] T :- open-scoped (Body Arg) Args T.
 
-  pred layout-input i:list (pair term id), i:term, o:input.
-  layout-input Inputs T (key-input Key) :- input-label Inputs T Key, !.
-  layout-input Inputs T (projection-input C Args) :-
-    projection-app T C Terms, !, std.map Terms (layout-input Inputs) Args.
-  layout-input Inputs T (host-input Expr Args) :-
+  pred read-input i:(pred i:term, o:A), i:(pred o:list (pair term A)), i:term, o:dependency A.
+  read-input Lookup _ T (leaf K) :- Lookup T K, !.
+  read-input Lookup Env T (projection-input C Args) :-
+    projection-app T C Terms, !, std.map Terms (read-input Lookup Env) Args.
+  read-input _ Environment T (host-input Expr Args) :-
+    Environment Env, scope-term Env T Expr Args.
+
+  pred layout-environment i:list (pair term id), o:list (pair term id).
+  layout-environment Inputs Env :-
     std.findall (ordinary-binding _ _) Bindings,
     std.map Bindings (b\p\ sigma n x\ b = ordinary-binding n x, p = pr x {parameter-key n}) Ambient,
-    scope-term {std.append Inputs Ambient} T Expr Keys, key-inputs Keys Args.
+    std.append Inputs Ambient Env.
 
   pred read-layout i:term, i:int, i:list (pair term id), i:list component,
       o:list id, o:list component.
@@ -455,7 +449,7 @@ Elpi File minks.spec lp:{{
   pred read-slots i:term, i:list (pair term id), i:list component, o:list component.
   read-slots _ _ [] [].
   read-slots (prod _ Ty Body) Inputs [slot Key Kind _ | Cs] [slot Key Kind Args | Rest] :-
-    coq.safe-dest-app Ty _ Terms, std.map Terms (layout-input Inputs) Args,
+    coq.safe-dest-app Ty _ Terms, std.map Terms (read-input (input-label Inputs) (layout-environment Inputs)) Args,
     pi x\ read-slots (Body x) [pr x Key | Inputs] Cs Rest.
 
   pred current-layout i:inductive, i:int, i:list component, o:list id, o:list component.
