@@ -82,24 +82,13 @@ Elpi Accumulate lp:{{
 
   % The command passes the whole application so Rocq elaborates dependent
   % arguments, implicit conversions and holes at their expected types.
-  pred resolve-parent i:argument, o:struct-parent, o:term.
-  resolve-parent (trm (sort (typ U))) (native-parent sort-head []) (sort (typ U)) :- !.
-  resolve-parent (trm T) Parent T :-
+  pred resolve-parent i:argument, o:(pair struct-parent term).
+  resolve-parent (trm (sort (typ U))) (pr (native-parent sort-head []) (sort (typ U))) :- !.
+  resolve-parent (trm T) (pr Parent T) :-
     coq.safe-dest-app T Head Args, coq.env.global Ref Head,
     std.map Args argument-label Labels,
     if (Ref = indt I, struct-spec I _ _) (Parent = named-parent I Labels)
       (Parent = native-parent (ref-head Ref) Labels).
-
-  pred applications i:list argument, o:list struct-parent, o:list term, o:list argument.
-  applications [A | Rest] [Parent | Parents] [T | Terms] Tail :-
-    resolve-parent A Parent T,
-    if (Rest = [str "," | More]) (applications More Parents Terms Tail)
-      (Parents = [], Terms = [], Rest = Tail).
-
-  pred struct-parents i:list argument, o:list struct-parent, o:list term, o:list argument.
-  struct-parents [str "extends" | As] Parents Args Rest :- !,
-    applications As Parents Args Rest.
-  struct-parents As [] [] As.
 
   % The wrapper's single field must have exactly the written native type.
   pred parent-type i:struct-parent, i:term, o:(pair inductive term).
@@ -479,8 +468,9 @@ Elpi Accumulate lp:{{
     find-views I Cs Fields [] Views, std.forall Views save-view.
   main [upoly-const-decl ID none Arity UD | Args] :- !,
     struct-universes UD => open-header Arity [] ID Args.
-  main [A | Args] :-
-    if (atom A Name, struct-parents Args Applications Actuals Rest,
+  main [A, int Count | Args] :-
+    if (atom A Name, std.split-at Count Args ParentArgs Rest,
+        std.map ParentArgs resolve-parent Resolved, std.unzip Resolved Applications Actuals,
         parse-components Rest Slots Tail, parse-exports Tail Exports) true usage,
     resolve-bases Applications (parents\
       std.assert! (std.map2 parents Actuals parent-type Named) "could not align parent types",
