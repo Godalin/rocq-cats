@@ -196,15 +196,6 @@ Elpi Accumulate lp:{{
       "Missing compatible arguments for mixin: "
         "Ambiguous arguments for mixin: " Keys.
 
-  pred explicit-fixed i:list component, i:list id, i:list component,
-      i:list (pair id id), i:list id.
-  explicit-fixed [] [] _ _ _.
-  explicit-fixed [C | Cs] [Actual | Args] Available Mapping Used :-
-    C = slot Key Kind Deps, std.map Deps (translate-input Mapping) ActualDeps,
-    (available-component Available Actual Kind ActualDeps ; ambient-value Actual _),
-    not (std.mem Used Actual),
-    explicit-fixed Cs Args Available [pr Key Actual | Mapping] [Actual | Used].
-
   pred fixed-mapping i:list id, i:list id, o:list (pair id id).
   fixed-mapping Prefix Values Mapping :-
     std.map2 Prefix Values (k\v\p\ p = pr k v) Mapping.
@@ -214,7 +205,7 @@ Elpi Accumulate lp:{{
   infer-fixed Prefix Fixed Available Env Keys :-
     std.map Prefix (_\v\ std.mem Env (pr v _)) Values,
     fixed-mapping Prefix Values Mapping,
-    mapped-components Fixed Available Mapping [] Args,
+    mapped-components Fixed none Available Mapping [] Args,
     std.append Values Args Keys.
 
   pred resolve-fixed i:entry-scope, i:term, i:option (list id), i:list id, i:list component,
@@ -223,7 +214,7 @@ Elpi Accumulate lp:{{
     std.length Prefix N,
     if (std.split-at N Keys Values Args,
         fixed-mapping Prefix Values Mapping,
-        explicit-fixed Fixed Args Available Mapping [],
+        mapped-components Fixed (some Args) Available Mapping [] _,
         typecheck-arguments Head Env Keys) true
       (coq.error {selection-message Scope
           "Component keys do not match the fixed export parameters: " Head Available (some Keys) []}).

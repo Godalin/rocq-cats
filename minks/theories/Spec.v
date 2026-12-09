@@ -363,13 +363,6 @@ Elpi File minks.spec lp:{{
     compatible-field Env Kind Deps Other Actual.
 
   pred source-keys o:list (pair id id).
-  pred match-component i:id, i:field-kind, i:list input, i:list component,
-      i:list id, o:id.
-  match-component Key Kind Deps Available Used Actual :-
-    if (source-keys Names, std.mem Names (pr Key Original),
-        available-component Available Original Kind Deps, not (std.mem Used Original))
-      (Actual = Original)
-      (available-component Available Actual Kind Deps, not (std.mem Used Actual)).
 
   pred translate-key i:list (pair id id), i:id, o:id.
   translate-key Mapping Key Actual :- std.mem Mapping (pr Key Actual), !.
@@ -405,15 +398,24 @@ Elpi File minks.spec lp:{{
     rex.replace "^param:" "" Key Label, coq.id->name Label Name,
     @pi-decl Name (sort prop) x\ print-scoped (Body x) Keys Text.
 
-  pred mapped-components i:list component, i:list component,
+  % An explicit choice may name an ambient value; inference searches available components only.
+  pred match-component i:option (list id), i:id, i:field-kind, i:list input,
+      i:list component, i:list id, o:id, o:option (list id).
+  match-component (some [K | Ks]) _ Kind Deps Available _ K (some Ks) :-
+    (available-component Available K Kind Deps ; ambient-value K _).
+  match-component none Key Kind Deps Available Used Actual none :-
+    if (source-keys Names, std.mem Names (pr Key Original),
+        available-component Available Original Kind Deps, not (std.mem Used Original))
+      (Actual = Original) (available-component Available Actual Kind Deps).
+
+  pred mapped-components i:list component, i:option (list id), i:list component,
       i:list (pair id id), i:list id, o:list id.
-  mapped-components [] _ _ _ [].
-  mapped-components [C | Cs] Available Mapping Used
-      [Actual | Args] :-
-    C = slot Key Kind Deps,
+  mapped-components [] Selection _ _ _ [] :- (Selection = none ; Selection = some []).
+  mapped-components [slot Key Kind Deps | Cs] Selection Available Mapping Used [Actual | Args] :-
     std.map Deps (translate-input Mapping) ActualDeps,
-    match-component Key Kind ActualDeps Available Used Actual,
-    mapped-components Cs Available [pr Key Actual | Mapping] [Actual | Used] Args.
+    match-component Selection Key Kind ActualDeps Available Used Actual Tail,
+    not (std.mem Used Actual),
+    mapped-components Cs Tail Available [pr Key Actual | Mapping] [Actual | Used] Args.
 
   pred print-mixin i:id, i:gref, i:list gref, i:list mixin-param.
   print-mixin Name Ref Direct Params :-
