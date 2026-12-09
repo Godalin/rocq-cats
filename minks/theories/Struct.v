@@ -25,35 +25,14 @@ Elpi Accumulate lp:{{
 
   kind pending-slot type.
   type rename id -> id -> pending-slot.
-  kind slot-binder type.
-  type single id -> option id -> slot-binder.
-  type batch option (list id) -> option (list id) -> slot-binder.
   type pending slot-binder -> term -> option (list id) -> pending-slot.
 
-  pred slot-names i:list argument, o:option (list id), o:list argument.
-  slot-names [int -1 | Rest] none Rest :- !.
-  slot-names [int Count | Rest] (some Keys) Tail :-
-    std.split-at Count Rest Names Tail, std.map Names atom Keys.
-
-  pred parse-slot i:list argument, o:pending-slot.
-  parse-slot [A, F] (rename Key Name) :- atom A Key, atom F Name.
-  parse-slot [A, F, trm M | Rest] (pending (single Key (some Field)) M Deps) :-
-    atom A Key, atom F Field, slot-names Rest Deps [].
-  parse-slot [A, trm M | Rest] (pending (single Key none) M Deps) :-
-    atom A Key, slot-names Rest Deps [].
-  parse-slot Args (pending (batch Keys Aliases) M Deps) :-
-    slot-names Args Keys After, slot-names After Aliases [trm M | Rest], slot-names Rest Deps [].
-
-  pred parse-components i:list argument, o:list pending-slot, o:list argument.
-  parse-components [int Size | Args] [Slot | Slots] Tail :- !,
-    std.split-at Size Args Entry Rest, parse-slot Entry Slot,
-    parse-components Rest Slots Tail.
-  parse-components Rest [] Rest.
-
-  pred parse-exports i:list argument, o:list (pair id (option (list id))).
-  parse-exports [] [].
-  parse-exports [A | Args] [pr Name Keys | Exports] :-
-    atom A Name, slot-names Args Keys Rest, parse-exports Rest Exports.
+  pred field-terms i:list (pair slot-binder (option (list id))), i:list argument, o:list pending-slot.
+  field-terms [] [] [].
+  field-terms [pr (renamed-keys K N) none | Fs] Args [rename K N | Slots] :- !,
+    field-terms Fs Args Slots.
+  field-terms [pr Binder Deps | Fs] [trm M | Args] [pending Binder M Deps | Slots] :-
+    field-terms Fs Args Slots.
 
   pred argument-label i:term, o:string.
   argument-label T Label :-
@@ -420,21 +399,18 @@ Elpi Accumulate lp:{{
     coq.elpi.accumulate execution-site "minks.flat.db"
       (clause _ _ (recorded-view Source Target Ref Mode)).
 
-  pred scoped-args i:list argument, i:term, o:list argument.
-  scoped-args [] (sort prop) [].
-  scoped-args [str "#term" | Ts] Body [trm T | Out] :- !,
-    Body = let _ _ T Rest,
-    scoped-args Ts (Rest T) Out.
-  scoped-args [A | Ts] T [A | Out] :- scoped-args Ts T Out.
+  pred scoped-args i:term, o:list argument.
+  scoped-args (sort prop) [].
+  scoped-args (let _ _ T Rest) [trm T | Args] :- scoped-args (Rest T) Args.
 
-  pred open-header i:arity, i:list header-binder, i:id, i:list argument.
-  open-header (parameter N Kind Ty Rest) Rev ID Args :- !,
+  pred open-header i:arity, i:list header-binder, i:id, i:int.
+  open-header (parameter N Kind Ty Rest) Rev ID Count :- !,
     coq.id->name N Name,
-    @pi-decl Name Ty x\ open-header (Rest x) [binder N Kind Ty x | Rev] ID Args.
-  open-header (arity Body) Rev ID Args :-
-    std.rev Rev H, scoped-args Args Body Full,
+    @pi-decl Name Ty x\ open-header (Rest x) [binder N Kind Ty x | Rev] ID Count.
+  open-header (arity Body) Rev ID Count :-
+    std.rev Rev H, scoped-args Body Full,
     struct-universes (upoly-decl Named _ _ _),
-    (header-universes Named :- !) => (local-header H :- !) => main [str ID | Full].
+    (header-universes Named :- !) => (local-header H :- !) => main [str ID, int Count | Full].
 
   main [str "#discharged", str Name] :- !,
     coq.locate Name (indt I), coq.env.current-path Here,
@@ -447,12 +423,12 @@ Elpi Accumulate lp:{{
     refresh-key-header I,
     flat-layout Here I Cs Fields,
     find-views I Cs Fields [] Views, std.forall Views save-view.
-  main [upoly-const-decl ID none Arity UD | Args] :- !,
-    struct-universes UD => open-header Arity [] ID Args.
-  main [A, int Count | Args] :-
-    if (atom A Name, std.split-at Count Args ParentArgs Rest,
+  main [upoly-const-decl ID none Arity UD, int Count] :- !,
+    struct-universes UD => open-header Arity [] ID Count.
+  main [str Name, int Count | Args] :-
+    if (std.split-at Count Args ParentArgs Rest,
         std.map ParentArgs resolve-parent Applications,
-        parse-components Rest Slots Tail, parse-exports Tail Exports) true usage,
+        minks.struct-syntax (pr Fields Exports), field-terms Fields Rest Slots) true usage,
     resolve-bases Applications (parents\
       std.assert! (std.map2 parents ParentArgs parent-type Named) "could not align parent types",
       scope-parents Named (build Name parents Slots Exports)).

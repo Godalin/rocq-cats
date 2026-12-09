@@ -685,6 +685,13 @@ let () =
       BuiltIn.DocAbove)]);
   ignore (BuiltIn.declare ~file_name:"minks.combinations" [
     BuiltIn.MLData checked_plan;
+    BuiltIn.MLData Struct_syntax.binder;
+    BuiltIn.MLCode (Pred ("minks.struct-syntax",
+      Out (pair (list (pair Struct_syntax.binder (Elpi.Builtin.option (list BuiltInData.string))))
+        (list (pair BuiltInData.string (Elpi.Builtin.option (list BuiltInData.string)))),
+        "Field binders and exports", Easy "Read the parsed structure declaration."),
+      (fun _ ~depth:_ -> match !Struct_syntax.current with
+        | Some data -> (), Some data | None -> raise No_clause)), BuiltIn.DocAbove);
     BuiltIn.MLConstants [plan_parents_pred; local_info_pred; recheck_pred; local_origin_pred; local_entry_pred; owned_key_pred];
     BuiltIn.LPCode {|
       pred minks.plan-parents i:list gref, o:pair minks-checked-plan (list id).

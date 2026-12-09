@@ -42,29 +42,24 @@ let rediscover_views =
     origin }
 
 let parent_argument (head, args) = match head.CAst.v with
-  | Constrexpr.CSort _ when args = Mixin_parameters.Regular [] -> Cmd.Term head
+  | Constrexpr.CSort _ when args = Mixin_parameters.Regular [] -> head
   | Constrexpr.CRef (name, instance) ->
     let inputs = Mixin_parameters.struct_arguments name args in
-    Cmd.Term (CAst.make (Constrexpr.CAppExpl ((name, instance), inputs)))
+    CAst.make (Constrexpr.CAppExpl ((name, instance), inputs))
   | _ -> CErrors.user_err (Pp.str "Expected a structure or native type head.")
 
-let ident_arg id = Cmd.String (Names.Id.to_string id)
+let field_name name =
+  if List.mem name ["extends"; "with"; "as"; "exports"; ","; ":"; "["; "]"] then
+    CErrors.user_err (Pp.str ("Invalid Minks field or export name: " ^ name));
+  name
 
-let key_arg qid = Cmd.String (Libnames.string_of_qualid qid)
+let key_name q = field_name (Libnames.string_of_qualid q)
+let ident_name id = field_name (Names.Id.to_string id)
 
-let optional_names arg = function
-  | None -> [Cmd.Int (-1)]
-  | Some names -> Cmd.Int (List.length names) :: List.map arg names
-
-let slot_type (head, deps) =
-  let mixin = match head.CAst.v with
-    | Constrexpr.CRef (name, instance) ->
-      Cmd.Term (CAst.make (Constrexpr.CAppExpl ((name, instance), [])))
-    | _ -> CErrors.user_err (Pp.str "Expected a mixin reference.") in
-  mixin :: optional_names ident_arg deps
-
-let batch_slot keys aliases rhs =
-  optional_names key_arg keys @ optional_names ident_arg aliases @ slot_type rhs
+let slot binder (head, deps) = match head.CAst.v with
+  | Constrexpr.CRef (name, instance) ->
+    (binder, deps), Some (CAst.make (Constrexpr.CAppExpl ((name, instance), [])))
+  | _ -> CErrors.user_err (Pp.str "Expected a mixin reference.")
 
 let record_name (name, universes) =
   let universes = Option.map (fun decl ->
@@ -73,21 +68,21 @@ let record_name (name, universes) =
   ) universes in
   name, universes
 
-let declare_struct ~atts ((name, universes), binders, parents, slots, tail) =
+let declare_struct ~atts ((name, universes), binders, parents, slots, exports) =
   let record_id = record_name (name, universes) in
   let header = record_id, binders in
   let loc = name.CAst.loc in
-  let name = Names.Id.to_string name.CAst.v in
+  let name = ident_name name.CAst.v in
   let parents = match parents with
     | None -> []
     | Some [] -> CErrors.user_err (Pp.str "Expected a parent after extends.")
     | Some ps -> List.map parent_argument ps
   in
-  let components = List.concat_map (fun slot -> Cmd.Int (List.length slot) :: slot)
-    (Option.default [] slots) in
-  let args = Cmd.Int (List.length parents) :: (parents @ components @ tail) in
+  let fields, heads = List.split (Option.default [] slots) in
+  let count = Cmd.Int (List.length parents) in
+  let terms = parents @ List.filter_map Fun.id heads in
   let assemble () = match binders, universes with
-  | [], None -> run_minks ?loc "struct" ~atts (Cmd.String name :: args)
+  | [], None -> run_minks ?loc "struct" ~atts (Cmd.String name :: count :: List.map (fun t -> Cmd.Term t) terms)
   | _ ->
     (* Elaborate the parent applications and mixin heads together, under
        the actual header and universe declaration. Anonymous lets retain
@@ -104,17 +99,15 @@ let declare_struct ~atts ((name, universes), binders, parents, slots, tail) =
       ) section_names in
     let open Constrexpr in
     let stop = CAst.make (CSort (None, Glob_term.UNamed [CProp, 0])) in
-    let inputs, tokens = List.fold_right (fun arg (body, tokens) -> match arg with
-      | Cmd.Term t ->
-        Constrexpr_ops.mkLetInC (CAst.make Names.Name.Anonymous, t, None, body),
-        Cmd.String "#term" :: tokens
-      | _ -> body, arg :: tokens) args (stop, []) in
+    let inputs = List.fold_right (fun term body ->
+      Constrexpr_ops.mkLetInC (CAst.make Names.Name.Anonymous, term, None, body)) terms stop in
     let poly = CAst.make ("universes", Attributes.VernacFlagList
         [CAst.make ("polymorphic", Attributes.VernacFlagEmpty)]) in
     let declaration : Cmd.raw = Cmd.ConstantDecl { name = [name]; atts = [poly];
       udecl = universes; typ = (binders, Some inputs); body = None; red = None } in
-    run_minks ?loc "struct" ~atts (declaration :: tokens) in
-  Packed_record.with_header header assemble ();
+    run_minks ?loc "struct" ~atts [declaration; count] in
+  Flags.with_modified_ref Struct_syntax.current (fun _ -> Some (fields, exports))
+    (Packed_record.with_header header assemble) ();
   let family = Globnames.destIndRef (Nametab.locate (Libnames.qualid_of_string name)) in
   Lib.add_leaf (Mixin_parameters.replay_keys (family, false));
   if Lib.sections_are_opened () then Lib.add_leaf (rediscover_views (name, loc))
@@ -137,13 +130,13 @@ GRAMMAR EXTEND Gram
     [ [ name = ident_decl; bs = LIST0 closed_binder;
         ps = OPT [ "extends"; ps = LIST0 struct_parent SEP "," -> { ps } ];
         slots = OPT [ "with"; cs = LIST1 struct_slot SEP "," -> { cs } ];
-        exports = OPT [ exports_word; es = LIST1 struct_export SEP "," -> { List.concat es } ] ->
+        exports = OPT [ exports_word; es = LIST1 struct_export SEP "," -> { es } ] ->
           { name, List.concat bs, ps, slots, Option.default [] exports } ] ];
   struct_export:
     [ [ name = export_atom; keys = OPT [ "["; ks = LIST0 export_atom SEP ","; "]" -> { ks } ] ->
-          { name :: optional_names Fun.id keys } ] ];
+          { name, keys } ] ];
   export_atom:
-    [ [ q = qualid -> { key_arg q } | s = string -> { Cmd.String s } ] ];
+    [ [ q = qualid -> { key_name q } | s = string -> { field_name s } ] ];
   struct_parent:
     [ [ "@"; head = term LEVEL "0";
         args = LIST0 [ parent_input; a = term LEVEL "9" -> { a } ] ->
@@ -152,17 +145,20 @@ GRAMMAR EXTEND Gram
           { head, Mixin_parameters.Regular args } ] ];
   struct_slot:
     [ [ key = qualid; "as"; f = ident; rhs = OPT slot_rhs ->
-          { key_arg key :: ident_arg f :: Option.cata slot_type [] rhs }
-      | key = qualid; rhs = slot_rhs -> { key_arg key :: slot_type rhs }
+          { let k, n = key_name key, ident_name f in
+            match rhs with
+            | None -> (Struct_syntax.Rename (k, n), None), None
+            | Some rhs -> slot (Struct_syntax.Single (k, Some n)) rhs }
+      | key = qualid; rhs = slot_rhs -> { slot (Struct_syntax.Single (key_name key, None)) rhs }
       | ks = slot_keys; ns = OPT [ "as"; ns = slot_names -> { ns } ]; rhs = slot_rhs ->
-          { batch_slot (Some ks) ns rhs }
+          { slot (Struct_syntax.Batch (Some ks, ns)) rhs }
       | "as"; ns = slot_names; rhs = slot_rhs ->
-          { batch_slot None (Some ns) rhs }
-      | rhs = slot_rhs -> { batch_slot None None rhs } ] ];
+          { slot (Struct_syntax.Batch (None, Some ns)) rhs }
+      | rhs = slot_rhs -> { slot (Struct_syntax.Batch (None, None)) rhs } ] ];
   slot_keys:
-    [ [ "["; ks = LIST0 qualid SEP ","; "]" -> { ks } ] ];
+    [ [ "["; ks = LIST0 qualid SEP ","; "]" -> { List.map key_name ks } ] ];
   slot_names:
-    [ [ "["; ns = LIST0 ident SEP ","; "]" -> { ns } ] ];
+    [ [ "["; ns = LIST0 ident SEP ","; "]" -> { List.map ident_name ns } ] ];
   slot_rhs:
     [ [ ":"; head = term LEVEL "0"; deps = OPT slot_names -> { head, deps } ] ];
   struct_argument:

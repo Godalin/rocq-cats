@@ -91,10 +91,6 @@ Elpi File minks.spec lp:{{
     coq.safe-dest-app T Head Args, Args = [_ | _],
     coq.env.global (const C) Head, coq.env.projection? C _.
 
-  pred atom i:argument, o:id.
-  atom (str Name) Name :-
-    not (std.mem ["extends", "with", "as", "exports", ",", ":", "[", "]"] Name).
-
   pred parameter-index i:list term, i:term, o:int.
   parameter-index [X | _] X 0 :- !.
   parameter-index [_ | Vars] X N :-
