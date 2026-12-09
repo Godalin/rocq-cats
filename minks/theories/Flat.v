@@ -130,6 +130,10 @@ Elpi File minks.flat lp:{{
     std.map Keys (k\t\ read-field Fields k t) Fs,
     view-body Ctor Fs Body.
 
+  pred assemble-components i:term, i:list component, i:list (pair id term), o:term.
+  assemble-components Ctor Cs Env T :-
+    std.map Cs (c\v\ lookup {component-key c} Env v) Values, coq.mk-app Ctor Values T.
+
   pred pack-components i:list component, i:list (pair id term),
       i:(list (pair id term) -> term -> prop), o:term.
   pack-components [] Env Build Term :- Build Env Term.
@@ -147,15 +151,10 @@ Elpi File minks.flat lp:{{
     coq.env.indt I tt _ _ _ [K] _,
     family-global (indc K) Ctor,
     close Parent ParentCs,
-    std.map Cs component-key Keys,
     std.filter Cs (c\ not (contains-key {component-key c} ParentCs)) Missing,
     Term = fun `parent` ParentTy Body,
     (pi p\ sigma env\ base-bindings Parent ParentCs p env,
-      pack-components Missing env
-        (bindings\result\ sigma args\
-          std.map Keys (k\t\ lookup k bindings t) args,
-          coq.mk-app Ctor args result)
-        (Body p)),
+      pack-components Missing env (bindings\t\ assemble-components Ctor Cs bindings t) (Body p)),
     declare-map Name Term Pack.
 
   % Canonical inference must preserve the child's explicit mixin choices.
@@ -423,8 +422,7 @@ Elpi File minks.flat lp:{{
     coq.env.indt P tt _ _ _ [K] _,
     if (Head = pglobal _ U) (@uinstance! U => coq.env.global (indc K) Ctor)
       (coq.env.global (indc K) Ctor),
-    close P Cs, std.map Cs (c\t\ lookup {component-key c} Env t) Values,
-    coq.mk-app Ctor {std.append Args Values} Value,
+    close P Cs, assemble-components {coq.mk-app Ctor Args} Cs Env Value,
     pi x\ parent-fields Ps Env Self (Tail x).
 
   pred field-telescope i:list inductive, i:list component, i:record-decl,
