@@ -77,9 +77,8 @@ let parent_shapes =
   let roles = BuiltInData.list (option (option key_conversion)) in
   BuiltInData.list (pair roles (option (pair reference fields)))
 
-let sharing_choices =
-  Elpi.API.BuiltInData.list (Elpi.Builtin.pair Elpi_plugin.Rocq_elpi_HOAS.gref
-    (Elpi.Builtin.option key_conversion))
+let selected_component =
+  Elpi.Builtin.pair Elpi_plugin.Rocq_elpi_HOAS.gref (Elpi.Builtin.option key_conversion)
 
 let witness_rows =
   let open Elpi.API.BuiltInData in
@@ -697,13 +696,13 @@ let () =
     |};
     BuiltIn.MLCode (Pred ("minks.registration",
       Out (pair Rocq.inductive (pair (list Rocq.gref)
-        (list (Elpi.Builtin.option (pair Rocq.gref (Elpi.Builtin.option key_conversion))))),
+        (list (Elpi.Builtin.option selected_component))),
         "Native declaration, direct parents and ordered bindings",
         Easy "Read the metadata of the mixin currently being declared."),
       (fun _ ~depth:_ -> match !registration with
         | Some data -> (), Some data | None -> raise No_clause)), BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.check-parents",
-      In (parent_shapes, "Parent telescopes", In (sharing_choices, "Selected components",
+      In (parent_shapes, "Parent telescopes", In (list selected_component, "Selected components",
       Out (checked_plan, "Checked plan", Easy "Check this assignment in the native declaration context."))),
       (fun shapes choices _ ~depth:_ -> match !native_check with
         | Some check -> (match check shapes choices with
