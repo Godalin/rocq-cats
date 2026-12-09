@@ -82,19 +82,19 @@ Elpi Accumulate lp:{{
 
   % The command passes the whole application so Rocq elaborates dependent
   % arguments, implicit conversions and holes at their expected types.
-  pred resolve-parent i:argument, o:(pair struct-parent term).
-  resolve-parent (trm (sort (typ U))) (pr (native-parent sort-head []) (sort (typ U))) :- !.
-  resolve-parent (trm T) (pr Parent T) :-
+  pred resolve-parent i:argument, o:struct-parent.
+  resolve-parent (trm (sort (typ _))) (native-parent sort-head []) :- !.
+  resolve-parent (trm T) Parent :-
     coq.safe-dest-app T Head Args, coq.env.global Ref Head,
     std.map Args argument-label Labels,
     if (Ref = indt I, struct-spec I _ _) (Parent = named-parent I Labels)
       (Parent = native-parent (ref-head Ref) Labels).
 
   % The wrapper's single field must have exactly the written native type.
-  pred parent-type i:struct-parent, i:term, o:(pair inductive term).
-  parent-type (named-parent I _) T (pr I T) :-
+  pred parent-type i:struct-parent, i:argument, o:(pair inductive term).
+  parent-type (named-parent I _) (trm T) (pr I T) :-
     coq.safe-dest-app T Head _, (Head = pglobal (indt I) _ ; Head = global (indt I)), !.
-  parent-type (named-parent I _) T (pr I Ty) :-
+  parent-type (named-parent I _) (trm T) (pr I Ty) :-
     coq.safe-dest-app T _ Args, coq.env.indt I tt _ _ _ [K] _,
     coq.env.global (indc K) Make, coq.mk-app Make Args Applied,
     coq.typecheck Applied (prod _ Native Result) ok, coq.unify-eq Native T ok,
@@ -470,10 +470,10 @@ Elpi Accumulate lp:{{
     struct-universes UD => open-header Arity [] ID Args.
   main [A, int Count | Args] :-
     if (atom A Name, std.split-at Count Args ParentArgs Rest,
-        std.map ParentArgs resolve-parent Resolved, std.unzip Resolved Applications Actuals,
+        std.map ParentArgs resolve-parent Applications,
         parse-components Rest Slots Tail, parse-exports Tail Exports) true usage,
     resolve-bases Applications (parents\
-      std.assert! (std.map2 parents Actuals parent-type Named) "could not align parent types",
+      std.assert! (std.map2 parents ParentArgs parent-type Named) "could not align parent types",
       scope-parents Named (build Name parents Slots Exports)).
 
   pred resolve-bases i:list struct-parent, i:(list struct-parent -> prop).
