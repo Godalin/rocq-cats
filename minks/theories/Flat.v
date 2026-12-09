@@ -53,9 +53,6 @@ Elpi File minks.flat lp:{{
     field-type C Env Ty,
     pi x\ fields N Cs Names [pr Key x | Env] (Tail x).
 
-  pred field-ref i:id, i:option constant, o:(pair id constant).
-  field-ref Key (some C) (pr Key C).
-
   % Declarations generated together share the universe prefix of their header.
   pred header-universes o:list univ.variable.
   header-universes [].
