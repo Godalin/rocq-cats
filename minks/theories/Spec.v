@@ -36,7 +36,7 @@ Elpi Db minks.flat.db lp:{{
   pred mixin-spec i:gref, o:list gref, o:list mixin-param.
   kind minks-export type.
   type relative-interface option inductive -> list component -> list component ->
-      constructor -> list constant -> minks-export.
+      list constant -> minks-export.
   kind struct-parent type.
   type native-parent native-head -> list id -> struct-parent.
   type named-parent inductive -> list id -> struct-parent.
@@ -241,8 +241,8 @@ Elpi File minks.spec lp:{{
   pred mixin-combination i:gref, o:option inductive, o:list component, o:list component,
       o:constructor, o:list constant.
   mixin-combination (indt I) Base Fixed Remaining Ctor Origins :-
-    metadata I (relative Layout),
-    Layout = relative-interface Base Fixed Remaining Ctor Origins.
+    metadata I (relative (relative-interface Base Fixed Remaining Origins)),
+    coq.env.indt I tt _ _ _ [Ctor] _.
 
   pred read-dependencies i:term, i:list term, i:list (option selection), o:list mixin-param.
   read-dependencies (let _ _ Value Body) Vars Bindings Params :- !,

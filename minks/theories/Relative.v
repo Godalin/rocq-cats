@@ -195,7 +195,7 @@ Elpi File minks.relative lp:{{
         (coq.gref->id (indt B) BaseName, Parameters = [BaseName | FixedKeys])
         (Parameters = FixedKeys),
       std.map RemainingKeys (k\p\ std.mem ChildRefs (pr k p)) Origins,
-      Layout = relative-interface Base Fixed Remaining Ctor Origins,
+      Layout = relative-interface Base Fixed Remaining Origins,
       coq.elpi.accumulate execution-site "minks.flat.db"
         (clause _ _ (declared (indt Export) (relative Layout))),
       family-global (indc Ctor) MakeExport,
