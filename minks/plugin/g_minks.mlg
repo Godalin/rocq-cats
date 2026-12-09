@@ -43,17 +43,16 @@ let parent_argument (head, args) = match head.CAst.v with
     Cmd.Term (CAst.make (Constrexpr.CAppExpl ((name, instance), inputs)))
   | _ -> CErrors.user_err (Pp.str "Expected a structure or native type head.")
 
-let separated separator = function
-  | [] -> []
-  | first :: rest -> first @ List.concat_map (fun item -> separator :: item) rest
-
 let ident_arg id = Cmd.String (Names.Id.to_string id)
 
 let key_arg qid = Cmd.String (Libnames.string_of_qualid qid)
 
 let bracketed arg keys =
-  [Cmd.String "["] @ separated (Cmd.String ",") (List.map (fun k -> [arg k]) keys)
-  @ [Cmd.String "]"]
+  let rec items = function
+    | [] -> [Cmd.String "]"]
+    | [key] -> [arg key; Cmd.String "]"]
+    | key :: rest -> arg key :: Cmd.String "," :: items rest in
+  Cmd.String "[" :: items keys
 
 let slot_type (head, deps) =
   let mixin = match head.CAst.v with
