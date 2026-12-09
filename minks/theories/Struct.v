@@ -34,24 +34,19 @@ Elpi Accumulate lp:{{
   type batch option (list id) -> option (list id) -> slot-binder.
   type pending slot-binder -> term -> option (list id) -> pending-slot.
 
-  pred slot-deps i:list argument, o:option (list id), o:list argument.
-  slot-deps [str "[" | Rest] (some Keys) Tail :- !,
-    parse-deps [str "[" | Rest] Keys Tail.
-  slot-deps Args none Args.
+  pred slot-names i:list argument, o:option (list id), o:list argument.
+  slot-names [int -1 | Rest] none Rest :- !.
+  slot-names [int Count | Rest] (some Keys) Tail :-
+    std.split-at Count Rest Names Tail, std.map Names atom Keys.
 
   pred parse-slot i:list argument, o:pending-slot.
-  parse-slot [A, str "as", F, str ":", trm M | Rest]
-      (pending (single Key (some Field)) M Deps) :- !,
-    atom A Key, atom F Field, slot-deps Rest Deps [].
-  parse-slot [A, str "as", F] (rename Key Name) :-
-    atom A Key, atom F Name, !.
-  parse-slot [A, str ":", trm M | Rest] (pending (single Key none) M Deps) :-
-    atom A Key, !, slot-deps Rest Deps [].
+  parse-slot [A, F] (rename Key Name) :- atom A Key, atom F Name.
+  parse-slot [A, F, trm M | Rest] (pending (single Key (some Field)) M Deps) :-
+    atom A Key, atom F Field, slot-names Rest Deps [].
+  parse-slot [A, trm M | Rest] (pending (single Key none) M Deps) :-
+    atom A Key, slot-names Rest Deps [].
   parse-slot Args (pending (batch Keys Aliases) M Deps) :-
-    slot-deps Args Keys After,
-    if (After = [str "as" | More])
-      (parse-deps More Names Rhs, Aliases = some Names) (Aliases = none, Rhs = After),
-    Rhs = [str ":", trm M | Rest], slot-deps Rest Deps [].
+    slot-names Args Keys After, slot-names After Aliases [trm M | Rest], slot-names Rest Deps [].
 
   pred parse-components i:list argument, o:list pending-slot, o:list argument.
   parse-components [int Size | Args] [Slot | Slots] Tail :- !,
@@ -62,7 +57,8 @@ Elpi Accumulate lp:{{
   pred parse-export-list i:list argument, o:list (pair id (option (list id))).
   parse-export-list [A | Args] [pr Name Keys | Rest] :-
     atom A Name,
-    slot-deps Args Keys Tail,
+    if (Args = [str "[" | _]) (parse-deps Args Selected Tail, Keys = some Selected)
+      (Tail = Args, Keys = none),
     (Tail = [], Rest = []
     ; Tail = [str "," | More], parse-export-list More Rest).
 

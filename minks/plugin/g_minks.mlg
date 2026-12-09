@@ -47,19 +47,19 @@ let ident_arg id = Cmd.String (Names.Id.to_string id)
 
 let key_arg qid = Cmd.String (Libnames.string_of_qualid qid)
 
-let bracketed arg keys =
-  let rec items = function
-    | [] -> [Cmd.String "]"]
-    | [key] -> [arg key; Cmd.String "]"]
-    | key :: rest -> arg key :: Cmd.String "," :: items rest in
-  Cmd.String "[" :: items keys
+let name_list arg names = Cmd.Int (List.length names) :: List.map arg names
+
+let optional_names arg = function None -> [Cmd.Int (-1)] | Some names -> name_list arg names
 
 let slot_type (head, deps) =
   let mixin = match head.CAst.v with
     | Constrexpr.CRef (name, instance) ->
       Cmd.Term (CAst.make (Constrexpr.CAppExpl ((name, instance), [])))
     | _ -> CErrors.user_err (Pp.str "Expected a mixin reference.") in
-  [Cmd.String ":"; mixin] @ Option.cata (bracketed ident_arg) [] deps
+  mixin :: optional_names ident_arg deps
+
+let batch_slot keys aliases rhs =
+  optional_names key_arg keys @ optional_names ident_arg aliases @ slot_type rhs
 
 let record_name (name, universes) =
   let universes = Option.map (fun decl ->
@@ -141,14 +141,13 @@ GRAMMAR EXTEND Gram
           { head, Mixin_parameters.Regular args } ] ];
   struct_slot:
     [ [ key = qualid; "as"; f = ident; rhs = OPT slot_rhs ->
-          { [key_arg key; Cmd.String "as"; ident_arg f] @ Option.cata slot_type [] rhs }
+          { [key_arg key; ident_arg f] @ Option.cata slot_type [] rhs }
       | key = qualid; rhs = slot_rhs -> { key_arg key :: slot_type rhs }
       | ks = slot_keys; ns = OPT [ "as"; ns = slot_names -> { ns } ]; rhs = slot_rhs ->
-          { bracketed key_arg ks @ Option.cata (fun ns -> Cmd.String "as" :: bracketed ident_arg ns) [] ns
-            @ slot_type rhs }
+          { batch_slot (Some ks) ns rhs }
       | "as"; ns = slot_names; rhs = slot_rhs ->
-          { Cmd.String "as" :: bracketed ident_arg ns @ slot_type rhs }
-      | rhs = slot_rhs -> { slot_type rhs } ] ];
+          { batch_slot None (Some ns) rhs }
+      | rhs = slot_rhs -> { batch_slot None None rhs } ] ];
   slot_keys:
     [ [ "["; ks = LIST0 qualid SEP ","; "]" -> { ks } ] ];
   slot_names:
