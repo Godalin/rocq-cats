@@ -297,10 +297,12 @@ Elpi Accumulate lp:{{
       n = named-field k history [inherited-field I k {projection-origin p} | origins]) Names.
 
   pred shares i:field-name-info, i:field-name-info.
-  shares (named-field K H [inherited-field I A Left | _]) (named-field J G [inherited-field P B Right | _]) :-
-    if (Left = Right) true
-      (K = J, H = [], G = [], struct-spec I _ Cs, struct-spec P _ Ds,
-       std.mem Cs (slot A (native-kind _) _), std.mem Ds (slot B (native-kind _) _)).
+  shares (named-field _ _ [inherited-field _ _ Origin | _])
+      (named-field _ _ [inherited-field _ _ Origin | _]) :- !.
+  shares (named-field K [] [inherited-field I A _ | _])
+      (named-field K [] [inherited-field P B _ | _]) :-
+    struct-spec I _ Cs, std.mem Cs (slot A (native-kind _) _),
+    struct-spec P _ Ds, std.mem Ds (slot B (native-kind _) _).
 
   pred connected i:list field-name-info, i:list field-name-info, o:list field-name-info.
   connected Group Others Out :-
@@ -516,11 +518,11 @@ Elpi Accumulate lp:{{
   % Parameters of an inherited structure specialize existing fields. Only
   % locally written entries introduce or reuse a contextual key declaration.
   pred key-row i:list (pair id gref), i:field-name-info, i:gref,
-      o:id, o:gref, o:list id.
-  key-row _ (named-field K _ [inherited-field _ _ Source | _]) _ K Source [] :- !.
-  key-row Defaults (named-field K History []) Projection Original Source [Original] :-
-    if (std.rev History [First | _]) (Original = First) (Original = K),
-    if (std.mem Defaults (pr Original Prior)) (Source = Prior) (Source = Projection).
+      o:pair (pair id gref) (list id).
+  key-row _ (named-field K _ [inherited-field _ _ Source | _]) _ (pr (pr K Source) []).
+  key-row Defaults (named-field K History []) Projection (pr (pr Original Source) [Original]) :-
+    std.rev [K | History] [Original | _],
+    if (std.mem Defaults (pr Original Source)) true (Source = Projection).
 
   pred written-origins i:list id, o:list (pair id gref).
   written-origins Ks Origins :-
@@ -600,8 +602,7 @@ Elpi Accumulate lp:{{
   register-keys I Slots Names Continue :-
     std.map Slots default-origins Groups, std.flatten Groups Defaults,
     minks.stored-projections I Ps,
-    std.map2 Names Ps (n\p\row\ sigma k src declared\ key-row Defaults n p k src declared,
-      row = pr (pr k src) declared) Rows,
+    std.map2 Names Ps (key-row Defaults) Rows,
     std.forall2 Ps Rows (p\r\ if (r = pr (pr K p) [K])
       (coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (visible-key K p)))
       true),
