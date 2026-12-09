@@ -279,20 +279,22 @@ Elpi Accumulate lp:{{
   rename-field [named-field K H Os | Rest] K J [named-field J [K | H] Os | Rest] :- !.
   rename-field [F | Fs] K J [F | Rest] :- rename-field Fs K J Rest.
 
-  pred entry-names i:slot-binder, i:term, o:list id, o:list (pair id id).
-  entry-names Binder Head Keys Projections :-
+  pred entry-names i:slot-binder, i:term, o:list (pair id (option gref)), o:list (pair id id).
+  entry-names Binder Head Bindings Projections :-
     coq.env.global Ref Head,
-    if (mixin-combination Ref _ _ Parts _ _)
+    if (mixin-combination Ref _ _ Parts _ Origins)
       (if (Binder = batch Written Aliases) true
          (coq.error "Use an ordered list of keys to bind an exported mixin:" Ref),
-       std.map Parts component-key Defaults,
-       if (Written = some Ks) (std.map Ks (k\n\ binding-key k n _) Keys) (Keys = Defaults),
-       std.assert! (std.length Keys {std.length Defaults}) "Wrong number of export keys",
+       if (Written = some Ks)
+         (std.assert! (std.length Ks {std.length Parts}) "Wrong number of export keys",
+          std.map Ks (k\b\ sigma n p\ binding-key k n p, b = pr n p) Bindings)
+         (std.map2 Parts Origins (c\p\b\ b = pr {component-key c} (some (const p))) Bindings),
        if (Aliases = some Ns)
-         (std.assert! (fixed-mapping Keys Ns Projections) "Wrong number of projection names")
+         (std.assert! (std.map2 Bindings Ns (b\n\p\ sigma k\ b = pr k _, p = pr k n) Projections)
+            "Wrong number of projection names")
          (Projections = []))
       (if (Binder = single K Alias) true (coq.error "A primitive mixin needs one key:" Ref),
-       binding-key K Short _, Keys = [Short],
+       binding-key K Short Origin, Bindings = [pr Short Origin],
        if (Alias = some P) (Projections = [pr Short P]) (Projections = [])).
 
   pred introduce-name i:id, i:list field-name-info, o:list field-name-info.
@@ -318,16 +320,16 @@ Elpi Accumulate lp:{{
           coq.error {std.string.concat "\n" [Title, FieldList, ParamList]})).
 
   pred plan-entries i:list pending-slot, i:list field-name-info,
-      o:list field-name-info, o:list field-entry.
-  plan-entries [] Names Names [].
-  plan-entries [rename K J | Slots] Before Final Entries :-
+      o:list field-name-info, o:list field-entry, o:list (pair id (option gref)).
+  plan-entries [] Names Names [] [].
+  plan-entries [rename K J | Slots] Before Final Entries Origins :-
     require-fresh Before J, rename-field Before K J After,
-    plan-entries Slots After Final Entries.
+    plan-entries Slots After Final Entries Origins.
   plan-entries [pending Binder Head Selection | Slots] Before Final
-      [entry Out Aliases Head Deps (visible-names Before Final) | Entries] :-
-    entry-names Binder Head Keys Ps,
+      [entry Out Aliases Head Deps (visible-names Before Final) | Entries] Origins :-
+    entry-names Binder Head Bindings Ps, std.map Bindings (b\k\ b = pr k _) Keys,
     std.fold Keys Before introduce-name After,
-    plan-entries Slots After Final Entries,
+    plan-entries Slots After Final Entries Rest, std.append Bindings Rest Origins,
     std.map Keys (final-name Final) Out,
     std.map Ps (p\q\ sigma k j\ p = pr k j, q = pr {final-name Final k} j) Aliases,
     if (Selection = some Ks)
@@ -452,26 +454,12 @@ Elpi Accumulate lp:{{
 
   % Parameters of an inherited structure specialize existing fields. Only
   % locally written entries introduce or reuse a contextual key declaration.
-  pred key-row i:list (pair id gref), i:field-name-info, i:gref,
+  pred key-row i:list (pair id (option gref)), i:field-name-info, i:gref,
       o:pair (pair id gref) (list id).
   key-row _ (named-field K _ [inherited-field _ _ Source | _]) _ (pr (pr K Source) []).
   key-row Defaults (named-field K History []) Projection (pr (pr Original Source) [Original]) :-
     std.rev [K | History] [Original | _],
-    if (std.mem Defaults (pr Original Source)) true (Source = Projection).
-
-  pred written-origins i:list id, o:list (pair id gref).
-  written-origins Ks Origins :-
-    std.map-filter Ks (k\pair\ sigma n p\ binding-key k n (some p), pair = pr n p) Origins.
-
-  pred default-origins i:pending-slot, o:list (pair id gref).
-  default-origins (pending (batch none _) Head _) Origins :- !,
-    coq.env.global Ref Head, mixin-combination Ref _ _ Parts _ Ps,
-    std.map2 Parts Ps (c\p\pair\ pair = pr {component-key c} (const p)) Origins.
-  default-origins (pending (single K _) _ _) Origins :- !,
-    written-origins [K] Origins.
-  default-origins (pending (batch (some Ks) _) _ _) Origins :- !,
-    written-origins Ks Origins.
-  default-origins _ [].
+    if (std.mem Defaults (pr Original (some Source))) true (Source = Projection).
 
   % Make origins available both to subsequent commands and to view
   % generation in this command, before accumulated clauses become visible.
@@ -533,9 +521,8 @@ Elpi Accumulate lp:{{
       registered-layout I Fields => registered-header I N Kinds =>
         check-slots I Kinds Fields Ps Rows 0 Continue).
 
-  pred register-keys i:inductive, i:list pending-slot, i:list field-name-info, i:prop.
-  register-keys I Slots Names Continue :-
-    std.map Slots default-origins Groups, std.flatten Groups Defaults,
+  pred register-keys i:inductive, i:list (pair id (option gref)), i:list field-name-info, i:prop.
+  register-keys I Defaults Names Continue :-
     minks.stored-projections I Ps,
     std.map2 Names Ps (key-row Defaults) Rows,
     std.forall2 Ps Rows (p\r\ if (r = pr (pr K p) [K])
@@ -558,7 +545,7 @@ Elpi Accumulate lp:{{
     struct-ancestors Applications FlatParents,
     std.map Applications parent-names ParentNames,
     merge-names {std.flatten ParentNames} Initial,
-    plan-entries Slots Initial Final Entries,
+    plan-entries Slots Initial Final Entries Origins,
     std.forall Exports (e\ sigma ks\
       if (e = pr _ (some ks)) (std.forall ks (k\
         if (std.mem Final (named-field k _ _)) true (require-fresh Final k))) true),
@@ -572,7 +559,7 @@ Elpi Accumulate lp:{{
           add-distinct FlatParents [] ParentsRev,
           declare-packed Name {std.rev ParentsRev} Components {std.flatten Aliases} I Args,
           align-field-names I Components Final Ordered,
-          register-keys I Slots Ordered (
+          register-keys I Origins Ordered (
             register-aliases I Slots Ordered,
             active-family I Args =>
               finish Name Applications Branches Inherited Exports FlatParents Components Ordered I))).
