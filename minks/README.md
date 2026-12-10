@@ -273,6 +273,13 @@ without adding a constructor argument or dropping the view.
   `Minks.Inspect` reads the ordinary parameters and field arguments from
   the discharged constructor. In field lists, `param:B` refers to the
   ordinary binder `B`.
+- Bracketed field inputs such as `[A]` name a parameter, a section
+  variable or a component key by its spelling, so each spelling must denote
+  one object. A Struct parameter therefore needs a name, distinct from the
+  other parameters, the enclosing section variables and the component keys
+  in scope. A Mixin header has no such inputs: its parameters occur only in
+  Rocq terms, which follow Rocq's scoping rules, so a Mixin accepts the
+  repeated or shadowing parameter names that Rocq accepts.
 - In a later section, `extends LabelledPoint D` instantiates a discharged
   parent at the visible input `D`. Pass explicit parameters by position
   and implicit ones by name, as in `extends HeaderMap T x (A := X)`.
