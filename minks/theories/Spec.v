@@ -307,6 +307,14 @@ Elpi File minks.spec lp:{{
     std.map Env (p\c\ sigma x t\ p = pr x t, c = (copy x t :- !)) Hyps,
     Hyps => copy T U.
 
+  % Record a fact in the Minks database for later commands.
+  pred record-fact i:prop.
+  record-fact Fact :- coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Fact).
+
+  % Eliminate applied lambdas, keeping named heads.
+  pred beta i:term, o:term.
+  beta T U :- (@redflags! coq.redflags.beta => coq.reduction.lazy.norm T U).
+
   pred add-distinct i:list A, i:list A, o:list A.
   add-distinct Xs Acc Result :-
     std.fold Xs Acc (x\a\b\ if (std.mem a x) (b = a) (b = [x | a])) Result.

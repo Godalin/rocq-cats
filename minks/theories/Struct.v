@@ -175,7 +175,7 @@ Elpi Accumulate lp:{{
   pred parameter-telescope i:term, o:term.
   parameter-telescope Head Ty :-
     coq.typecheck Head Raw ok,
-    (@redflags! coq.redflags.beta => coq.reduction.lazy.norm Raw Ty).
+    beta Raw Ty.
 
   pred typecheck-arguments i:term, i:list term.
   typecheck-arguments Head Args :- coq.mk-app Head Args Ty, coq.typecheck-ty Ty _ ok.
@@ -349,8 +349,7 @@ Elpi Accumulate lp:{{
 
   pred save-view i:struct-conversion.
   save-view (conversion Source Target Ref Mode) :-
-    coq.elpi.accumulate execution-site "minks.flat.db"
-      (clause _ _ (recorded-view Source Target Ref Mode)).
+    record-fact (recorded-view Source Target Ref Mode).
 
   pred open-header i:arity, i:list header-binder, i:id, i:int.
   open-header (parameter N Kind Ty Rest) Rev ID Count :- !,
@@ -396,8 +395,8 @@ Elpi Accumulate lp:{{
          minks.stored-projections I [Field],
          Registration = native-base Head I,
          Signature = declared (indt I) (packed [] [field-names "carrier" [] []] [] []),
-         coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Registration),
-         coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Signature),
+         record-fact Registration,
+         record-fact Signature,
          Registration => Signature =>
            register-layout I [Field] [pr (pr "carrier" Field) []] (Continue I))
        (coq.error "Several visible bases for native parent; name the intended structure:" Head)).
@@ -433,7 +432,7 @@ Elpi Accumulate lp:{{
       (Decl = none,
        std.assert! (projection-identity Source Id) "Missing source component identity"),
     Row = registered-origin P Decl Id,
-    coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Row),
+    record-fact Row,
     recorded-origin P Decl Id => with-origins Ps Rows K.
 
   % Freeze binder modes at declaration, independently of later Arguments.
@@ -448,8 +447,7 @@ Elpi Accumulate lp:{{
         if (n > m) (out = pr n ks) (out = best)) (pr Old Suffix),
       minks.header-kinds I Current, Added is N - Old,
       std.take Added Current Prefix, std.append Prefix Suffix Kinds,
-      coq.elpi.accumulate execution-site "minks.flat.db"
-        (clause _ _ (registered-header I N Kinds))),
+      record-fact (registered-header I N Kinds)),
     recheck-layout I Kinds.
 
   pred check-reuses i:inductive, i:pair (list implicit_kind) (list key-identity),
@@ -458,7 +456,7 @@ Elpi Accumulate lp:{{
   check-reuses I Context [P | Ps] [pr Origin _ | Fields] [pr (pr Name _) Local | Rows] Index :-
     if (P = Origin ; Local = []) true
       (first-entry Origin Entry, minks.check-key Name Entry (pr I (pr Index Context)),
-       coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (reused-slot I Index Name))),
+       record-fact (reused-slot I Index Name)),
     Next is Index + 1, check-reuses I Context Ps Fields Rows Next.
 
   pred register-layout i:inductive, i:list gref, i:list (pair (pair id gref) (list id)), i:prop.
@@ -466,7 +464,7 @@ Elpi Accumulate lp:{{
     with-origins Ps Rows (
       std.map Ps projection-identity Fields, distinct-origins Fields,
       minks.header-kinds I Kinds, std.length Kinds N, Header = registered-header I N Kinds,
-      coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Header),
+      record-fact Header,
       registered-header I N Kinds => (check-reuses I (pr Kinds Fields) Ps Fields Rows 0, Continue)).
 
   pred register-keys i:inductive, i:list comp, i:list local-row, i:prop.
@@ -482,7 +480,7 @@ Elpi Accumulate lp:{{
     minks.stored-projections I Ps, std.map2 Cs Ps (c\p\r\ r = pr c p) Fields,
     std.forall Renames (a\ sigma c p\ std.mem Fields (pr c (const p)),
       std.mem {comp-spellings c} a, !,
-      coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (field-alias a p))).
+      record-fact (field-alias a p)).
 
   pred build i:id, i:list struct-parent, i:list pending-slot, i:list (pair id (option (list id))).
   build Name Applications Slots Exports :-
@@ -529,7 +527,7 @@ Elpi Accumulate lp:{{
               ("Could not generate relative interface " ^ label),
             out = pr interface fixed) Interfaces))),
     Data = packed Applications Names Packers Interfaces,
-    coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (declared (indt I) Data)).
+    record-fact (declared (indt I) Data).
   main _ :- usage.
 }}.
 Elpi Accumulate Db minks.flat.db.

@@ -126,9 +126,6 @@ Elpi Accumulate lp:{{
     std.map Found (f\n\ sigma r\ f = term-ref _ r, coq.gref->id r n) Names,
     std.append Names Rs Out.
 
-  pred beta i:term, o:term.
-  beta T U :- (@redflags! coq.redflags.beta => coq.reduction.lazy.norm T U).
-
   % A witness parameter. A keyed requirement is identified by the origin
   % of its key. An unkeyed one takes the key the plan chose for its head,
   % recording that choice by its declaration-local atom, or stays bare.
@@ -349,7 +346,7 @@ Elpi Accumulate lp:{{
     if (coq.TC.class? Ref) true (coq.error "Expected a class:" Name),
     coq.env.typeof Ref Raw,
     % Eliminate applied lambdas before reading dependencies; keep named heads.
-    (@redflags! coq.redflags.beta => coq.reduction.lazy.norm Raw Ty),
+    beta Raw Ty,
     std.assert! (witness-heads Ty Bindings Actual)
       "Expected ordinary parameters and registered mixin dependencies",
     if (Actual = Expected) true
@@ -373,7 +370,7 @@ Elpi Accumulate lp:{{
     std.map-filter Bindings (b\head\ b = some (pr head _)) Expected,
     Data = primitive Parents Bindings,
     (declared (indt I) Data => (mixin-bindings I _ Full, register-mixin (indt I) Full Expected)),
-    coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (declared (indt I) Data)).
+    record-fact (declared (indt I) Data).
   main _ :- coq.error "Use Minks.Mixin to declare and register a mixin.".
 }}.
 Elpi Accumulate Db minks.flat.db.

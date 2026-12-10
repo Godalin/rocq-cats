@@ -108,7 +108,7 @@ Elpi Accumulate lp:{{
     Title is "Minks mixin " ^ Name,
     Dependencies is "Direct dependencies: " ^ {bracketed Parents},
     coq.env.typeof Ref Raw,
-    (@redflags! coq.redflags.beta => coq.reduction.lazy.norm Raw Ty),
+    beta Raw Ty,
     mixin-lines Ty [] Components Params,
     combination-lines Ref Extra,
     coq.say {std.string.concat "\n" [Title, Dependencies, "Parameter order:" | {std.append Params Extra}]}.

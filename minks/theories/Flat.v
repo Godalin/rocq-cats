@@ -390,8 +390,7 @@ Elpi File minks.flat lp:{{
     std.append ParentViews BaseViews Declared,
     find-views I Declared OtherViews,
     coq.env.current-path Here,
-    coq.elpi.accumulate execution-site "minks.flat.db"
-      (clause _ _ (flat-structure Here I)),
+    record-fact (flat-structure Here I),
     std.append Declared OtherViews Views,
     std.forall ParentViews register-parent-view,
     std.filter Ancestors (p\ std.mem Parents p) DirectParents,

@@ -175,8 +175,7 @@ Elpi File minks.relative lp:{{
         (coq.gref->id (indt B) BaseName, Parameters = [BaseName | FixedKeys])
         (Parameters = FixedKeys),
       std.zip RemainingKeys Origins Supplied,
-      coq.elpi.accumulate execution-site "minks.flat.db"
-        (clause _ _ (declared (indt Export) (relative (relative-interface Base FixedKeys Supplied)))),
+      record-fact (declared (indt Export) (relative (relative-interface Base FixedKeys Supplied))),
       constructor Export MakeExport,
       family-global I (indt I) ChildTy,
       (pi x\ sigma env bases fields\ self-env I Cs x env,
