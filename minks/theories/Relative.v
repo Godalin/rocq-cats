@@ -16,86 +16,72 @@ Elpi File minks.relative lp:{{
       (coq.error "Repeated export selection:" Key) true,
     distinct-selection Keys.
 
-  % Declared ancestors already have instantiated inputs and child field names.
-  % For an independent base use the same alignment as structural views.
-  pred with-export-base i:inductive, i:list component, i:option inductive,
-      i:(list component -> prop).
-  with-export-base _ _ none K :- K [].
-  with-export-base _ _ (some Base) K :-
-    parent-inputs Base _, !, close Base Covered, K Covered.
-  with-export-base Child Cs (some Base) K :-
-    std.map Cs component-key Names, stored-fields Child Names Fields,
-    struct-spec Base _ TargetCs,
-    if (match-layout Child Cs Fields Base TargetCs Keys Indices) true
-      (coq.error "Export base is not a substructure:" Base),
-    active-family Child Args,
-    std.map Indices (parameter-term Args) Inputs,
-    std.map Keys (k\c\ std.mem Cs c, component-key c k) Covered,
-    parent-inputs Base Inputs => K Covered.
-
-  pred export-selection i:list component, i:list id, o:option inductive, o:list id.
-  export-selection Cs Selection Base Keys :-
+  % Component keys and at most one packed base.
+  pred export-selection i:list comp, i:list id, o:option inductive, o:list comp.
+  export-selection Cs Selection Base Selected :-
     distinct-selection Selection,
-    std.map Cs component-key Available,
-    std.partition Selection (k\ std.mem Available k) Keys Packed,
+    std.partition Selection (k\ keyed Cs k _) Keys Packed,
+    std.map Keys (keyed Cs) Selected,
     if (Packed = []) (Base = none) (
       if (Packed = [Name]) true
         (coq.error "Expected at most one packed export base:" Packed),
-      if (coq.locate-all Name [_ | _], coq.locate Name (indt I), spec I _ _) true
+      if (coq.locate-all Name [_ | _], coq.locate Name (indt I), struct-spec I _ _) true
         (coq.error "Unknown export parameter key or packed structure:" Name),
       Base = some I).
 
-  pred relative-layout i:list component, i:list component, i:list id,
-      o:list component, o:list component.
-  relative-layout Cs Covered Keys Fixed Remaining :-
-    std.rev Cs Reverse,
-    std.fold Reverse {std.append Keys {std.map Covered component-key} } (c\seen\out\
-      sigma key deps roots\
-        c = slot key _ deps,
-        if (std.mem seen key)
-          (std.map deps input-keys roots, std.append {std.flatten roots} seen out)
-          (out = seen))
-      Closure,
-    std.partition Cs (c\ std.mem Closure {component-key c}) AllFixed Remaining,
-    std.filter AllFixed (c\ not (contains-key {component-key c} Covered)) Fixed.
+  % A declared ancestor already has its instance. For an independent base,
+  % use the same identity alignment and index inference as structural views.
+  pred with-export-base i:list comp, i:option inductive, i:(list term -> prop).
+  with-export-base _ none K :- K [].
+  with-export-base Cs (some Base) K :- parent-inputs Base _, !, map-into Base Cs Xs, K Xs.
+  with-export-base Cs (some Base) K :-
+    local-header H, header-args H Params,
+    if (match-layout Base Params Cs Inputs Positions) true
+      (coq.error "Export base is not a substructure:" Base),
+    std.map Positions (i\x\ sigma c\ std.nth i Cs c, comp-var c x) Xs,
+    coq.env.global (indt Base) Head, coq.mk-app Head Inputs Ty,
+    parent-instance Base Ty => K Xs.
 
-  pred relative-source i:option inductive, i:list component, i:list struct-conversion,
-      i:list (pair id constant), i:term, o:list term.
-  relative-source none _ _ _ _ [].
-  relative-source (some Base) Covered Views Refs X [T] :-
-    if (std.mem Views (conversion _ Base View _))
-      (local-header H, header-global (const View) Head,
-       coq.mk-app Head {std.append {header-args H} [X]} T)
-      (flat-view-body Refs Base Covered Body, T = Body X).
+  % Fix the selection with its dependencies, in layout order; the rest remain.
+  pred relative-layout i:list comp, i:list term, i:list comp, o:list comp, o:list comp.
+  relative-layout Cs Covered Selected Fixed Remaining :-
+    std.map Selected comp-var Roots, std.append Roots Covered Seeds,
+    std.fold {std.rev Cs} Seeds (c\seen\out\ sigma x deps\ comp-var c x,
+      if (std.mem seen x) (comp-deps Cs {comp-type c} deps, std.append deps seen out)
+        (out = seen)) Closure,
+    std.partition Cs (c\ sigma x\ comp-var c x, std.mem Closure x) AllFixed Remaining,
+    std.filter AllFixed (c\ sigma x\ comp-var c x, not (std.mem Covered x)) Fixed.
 
-  pred relative-fields i:id, i:list component, i:list (pair id term), i:sort, o:sort, o:record-decl.
+  pred relative-fields i:id, i:list comp, i:list (pair term term), i:sort, o:sort, o:record-decl.
   relative-fields _ [] _ Sort Sort end-record.
   relative-fields N [C | Cs] Env Current Sort (field [] F Ty Tail) :-
-    component-key C Key, projection-id N C F, field-type C Env Ty,
+    projection-id N C F, comp-var C X, subst Env {comp-type C} Ty,
     std.assert-ok! (coq.typecheck-ty Ty FieldSort) ("Ill-typed field " ^ F),
     packed-sort Current FieldSort Next, coq.id->name F Name,
-    pi x\ @pi-decl Name Ty x\ relative-fields N Cs [pr Key x | Env] Next Sort (Tail x).
+    pi x\ @pi-decl Name Ty x\ relative-fields N Cs [pr X x | Env] Next Sort (Tail x).
 
-  pred relative-record i:id, i:list component, i:list component,
-      i:list (pair id term), o:indt-decl.
+  pred relative-record i:id, i:list comp, i:list comp, i:list (pair term term), o:indt-decl.
   relative-record Name [] Remaining Env (record Name (sort Sort) Ctor Body) :-
     Ctor is "Make" ^ Name,
     relative-fields Name Remaining Env prop Sort Body.
-  relative-record Name [C | Fixed] Remaining Env
-      (parameter Key explicit Ty Tail) :-
-    component-key C Key, field-type C Env Ty,
+  relative-record Name [C | Fixed] Remaining Env (parameter Key explicit Ty Tail) :-
+    comp-key C Key, comp-var C X, subst Env {comp-type C} Ty,
     pi x\ @pi-parameter Key Ty x\
-      relative-record Name Fixed Remaining [pr Key x | Env] (Tail x).
+      relative-record Name Fixed Remaining [pr X x | Env] (Tail x).
 
-  pred relative-declaration i:id, i:option inductive, i:list component,
-      i:list component, i:list component, o:indt-decl.
+  pred base-env i:inductive, i:list term, i:term, o:list (pair term term).
+  base-env Base Covered X Env :-
+    field-values Base X Vs, std.map2 Covered Vs (x\v\p\ p = pr x v) Env.
+
+  pred relative-declaration i:id, i:option inductive, i:list term, i:list comp,
+      i:list comp, o:indt-decl.
   relative-declaration Name none _ Fixed Remaining Decl :-
     relative-record Name Fixed Remaining [] Decl.
   relative-declaration Name (some Base) Covered Fixed Remaining
       (parameter "base" explicit Ty Tail) :-
-    parent-global Base (indt Base) Ty,
+    family-global Base (indt Base) Ty,
     pi x\ @pi-parameter "base" Ty x\
-      relative-record Name Fixed Remaining {base-bindings Base Covered x} (Tail x).
+      relative-record Name Fixed Remaining {base-env Base Covered x} (Tail x).
 
   pred binder-levels i:indt-decl, o:list univ.variable.
   binder-levels (parameter _ _ Ty _) Levels :- !, head-levels Ty Levels.
@@ -110,10 +96,9 @@ Elpi File minks.relative lp:{{
     if (occurs X Decl ; std.exists Rest (b\ sigma ty\ b = binder _ _ ty _, occurs X ty))
       (Out = [B | Rest]) (Out = Rest).
 
-  pred declare-relative i:id, i:option inductive, i:list component,
-      i:list component, i:list component, i:list component,
-      o:inductive, o:list (pair id constant), o:list term.
-  declare-relative Name Base Covered Cs Fixed Remaining Export Refs Args :-
+  pred declare-relative i:id, i:option inductive, i:list term, i:list comp,
+      i:list comp, i:list comp, o:inductive, o:list term.
+  declare-relative Name Base Covered Cs Fixed Remaining Export Args :-
     relative-declaration Name Base Covered Fixed Remaining Open,
     local-header H, used-header H Open Needed, bind-header Needed Open Decl,
     header-args Needed Args,
@@ -122,90 +107,97 @@ Elpi File minks.relative lp:{{
     header-universes Prefix, merge-levels Prefix {binder-levels Open} Levels,
     (@udecl! Levels tt [] tt => add-generated-record Decl Export),
     coq.TC.declare-class (indt Export),
-    stored-fields Export {std.map Remaining component-key} Refs,
+    minks.stored-projections Export Refs,
     std.map Fixed (c\k\ k = maximal) Implicits,
     if (Base = none) (All = Implicits) (All = [maximal | Implicits]),
     std.append {header-kinds Needed} All Kinds,
-    std.forall Refs (r\ sigma key p\
-      r = pr key p, set-binder-kinds Kinds (const p)),
-    std.forall Remaining (register-field (p\_\ coq.TC.declare-instance (const p) 2) Cs Refs).
+    std.forall Refs (set-binder-kinds Kinds),
+    std.map2 Remaining Refs (c\r\p\ sigma c'\ r = const c', p = pr c c') Fields,
+    std.forall Fields (register-field (p\_\ coq.TC.declare-instance (const p) 2) Cs).
 
-  pred from-relative-body i:term, i:term, i:list id, i:list id,
-      i:list (pair id constant), i:list term, i:list (pair id term), o:term.
-  from-relative-body Class Ctor FixedKeys Keys Refs Base Env (fun `view` ViewTy Body) :-
-    std.map FixedKeys (k\t\ lookup k Env t) FixedArgs,
-    std.append Base FixedArgs Args,
-    coq.mk-app Class Args ViewTy,
-    (pi v\ sigma inputs\
-      std.map Keys (k\t\ sigma proj\
-        if (std.mem Env (pr k t)) true
-          (read-field Refs k proj, coq.mk-app proj {std.append Args [v]} t)) inputs,
-      coq.mk-app Ctor inputs (Body v)).
+  % Pack the child from the base, the fixed components and the interface.
+  pred relative-packer i:option inductive, i:list term, i:list comp, i:list comp,
+      i:inductive, i:inductive, o:term.
+  relative-packer none _ Fixed Cs I Export T :- packer-body [] [] Fixed Cs I Export T.
+  relative-packer (some Base) Covered Fixed Cs I Export (fun `base` Ty Body) :-
+    family-global Base (indt Base) Ty,
+    pi x\ packer-body [x] {base-env Base Covered x} Fixed Cs I Export (Body x).
 
-  pred pack-base i:option inductive, i:list component,
-      i:(list term -> list (pair id term) -> term -> prop), o:term.
-  pack-base none _ Build Term :- Build [] [] Term.
-  pack-base (some Base) Covered Build (fun `base` Ty Body) :-
-    parent-global Base (indt Base) Ty,
-    pi x\ Build [x] {base-bindings Base Covered x} (Body x).
+  pred packer-body i:list term, i:list (pair term term), i:list comp, i:list comp,
+      i:inductive, i:inductive, o:term.
+  packer-body Bases Env Fixed Cs I Export T :-
+    pack-missing Fixed Env (env\t\ sigma fixed args class ty body\
+      std.map Fixed (c\v\ sigma x\ comp-var c x, subst env x v) fixed,
+      std.append Bases fixed args,
+      family-global Export (indt Export) class, coq.mk-app class args ty,
+      t = fun `view` ty body,
+      pi v\ sigma ps vs remaining read all ctor\
+        minks.stored-projections Export ps,
+        % Read the interface through its projection constants, as written by hand.
+        std.map ps (p\f\ sigma h\ family-global Export p h,
+          coq.mk-app h {std.append args [v]} f) vs,
+        std.filter Cs (c\ sigma x\ comp-var c x, not (std.mem env (pr x _))) remaining,
+        std.map2 remaining vs (c\w\p\ sigma x\ comp-var c x, p = pr x w) read,
+        std.append env read all,
+        constructor I ctor, assemble-vars ctor {std.map Cs comp-var} all (body v)) T.
 
-  pred declare-relative-packer i:id, i:option inductive, i:list component,
-      i:inductive, i:inductive, i:list component, i:list id, i:list id,
-      i:list (pair id constant).
-  declare-relative-packer Name Base Covered I Export Fixed FixedKeys Keys Refs :-
-    family-global (indt Export) Class,
-    coq.env.indt I tt _ _ _ [K] _, family-global (indc K) Ctor,
-    pack-base Base Covered (args\bindings\t\
-      pack-components Fixed bindings
-        (env\body\ from-relative-body Class Ctor FixedKeys Keys Refs args env body) t) Term,
-    declare-map Name Term _.
-
-  pred generate-relative i:id, i:inductive, i:list component,
+  pred generate-relative i:id, i:inductive, i:list comp,
       i:list inductive, i:list struct-conversion, i:id, i:list id,
       o:inductive, o:list id.
   generate-relative Child I Cs Ancestors Views Name Selection Export Parameters :-
     export-selection Cs Selection Base Selected,
-    with-export-base I Cs Base (covered\
+    with-export-base Cs Base (covered\
       emit-relative Child I Cs Ancestors Views Name Base covered Selected Export Parameters).
 
-  pred emit-relative i:id, i:inductive, i:list component, i:list inductive,
-      i:list struct-conversion, i:id, i:option inductive, i:list component, i:list id,
+  pred emit-relative i:id, i:inductive, i:list comp, i:list inductive,
+      i:list struct-conversion, i:id, i:option inductive, i:list term, i:list comp,
       o:inductive, o:list id.
   emit-relative Child I Cs Ancestors Views Name Base Covered Selected Export Parameters :-
-    std.forall Selected (k\
-      if (contains-key k Covered)
+    std.forall Selected (c\ sigma x k\ comp-var c x, comp-key c k,
+      if (std.mem Covered x)
         (coq.error "Export key is already supplied by the packed base:" k) true),
     relative-layout Cs Covered Selected Fixed Remaining,
     if (Remaining = []) (coq.error "No components remain to export:" Name) true,
-    declare-relative Name Base Covered Cs Fixed Remaining Export Refs Args,
+    declare-relative Name Base Covered Cs Fixed Remaining Export Args,
     active-family Export Args => (
-      std.map Fixed component-key FixedKeys,
-      std.map Remaining component-key RemainingKeys,
-      std.append FixedKeys RemainingKeys ConstructorKeys,
-      std.map Cs component-key Keys,
-      stored-fields I Keys ChildRefs,
-      std.map ConstructorKeys (read-field ChildRefs) FromChild,
+      std.map Fixed comp-key FixedKeys,
+      std.map Remaining comp-key RemainingKeys,
+      minks.stored-projections I ChildRefs,
+      std.map2 Cs ChildRefs (c\r\p\ sigma x c'\ comp-var c x, r = const c', p = pr x c') ByVar,
+      std.map Remaining (c\o\ sigma x\ comp-var c x, std.mem ByVar (pr x o)) Origins,
       coq.env.indt Export tt _ _ _ [Ctor] _,
       if (std.forall Remaining (auto-instance Cs))
-        (std.map Refs (r\p\ sigma c\ r = pr _ c, p = const c) Projections,
+        (minks.stored-projections Export Projections,
          minks.cut-assembly Projections (indc Ctor),
          coq.TC.declare-instance (indc Ctor) 3)
         true,
       if (Base = some B)
         (coq.gref->id (indt B) BaseName, Parameters = [BaseName | FixedKeys])
         (Parameters = FixedKeys),
-      std.map RemainingKeys (k\p\ std.mem ChildRefs (pr k p)) Origins,
-      Layout = relative-interface Base Fixed Remaining Origins,
+      std.zip RemainingKeys Origins Supplied,
       coq.elpi.accumulate execution-site "minks.flat.db"
-        (clause _ _ (declared (indt Export) (relative Layout))),
-      family-global (indc Ctor) MakeExport,
-      family-global (indt I) ChildTy,
-      (pi x\ sigma bases\ relative-source Base Covered Views ChildRefs x bases,
-        project-into {coq.mk-app MakeExport bases} FromChild x (Read x)),
+        (clause _ _ (declared (indt Export) (relative (relative-interface Base FixedKeys Supplied)))),
+      constructor Export MakeExport,
+      family-global I (indt I) ChildTy,
+      (pi x\ sigma env bases fields\ self-env I Cs x env,
+        relative-source Base Cs Views env x bases,
+        std.map {std.append Fixed Remaining} (c\t\ sigma v\ comp-var c v, subst env v t) fields,
+        coq.mk-app MakeExport {std.append bases fields} (Read x)),
       declare-view Child ChildTy Export Read Extraction,
       if (Fixed = [_ | _] ; Base = some Ancestor, std.mem Ancestors Ancestor)
         (register-packed-projection Extraction (indt Export))
         true,
       PackName is Child ^ "Of" ^ Name,
-      declare-relative-packer PackName Base Covered I Export Fixed FixedKeys Keys Refs).
+      relative-packer Base Covered Fixed Cs I Export Packer,
+      declare-map PackName Packer _).
+
+  % The packed base of an extraction: a declared view, or the assembled record.
+  pred relative-source i:option inductive, i:list comp, i:list struct-conversion,
+      i:list (pair term term), i:term, o:list term.
+  relative-source none _ _ _ _ [].
+  relative-source (some Base) Cs Views Env X [T] :-
+    if (std.mem Views (conversion _ Base View _))
+      (local-header H, header-global (const View) Head,
+       coq.mk-app Head {std.append {header-args H} [X]} T)
+      (assemble Base Cs Env T).
 }}.

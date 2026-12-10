@@ -375,17 +375,17 @@ Fail Minks.Struct MissingPairInputs (P Q : HasFlag)
 Minks.Struct ExplicitPairInputs (P Q : HasFlag)
   with  selectedPair : FlagPair [P, Q].
 
-(** When a later entry renames a field, both competing selections in the
-    diagnostic use the spelling available at the ambiguous entry. *)
+(** Entries are processed in order, so a diagnostic names each candidate
+    by the spelling current at the ambiguous entry, even if a later entry
+    renames that field. *)
 
 Elpi Query minks.struct lp:{{
   coq.locate "FlagPair" Ref, coq.env.global Ref Head,
-  coq.locate "HasFlag" Flag,
-  Left = named-field "leftFlag" [] [], Right = named-field "rightFlag" [] [],
-  Scope = visible-names [Left, Right] [named-field "later" ["leftFlag"] [], Right],
-  Fields = [slot "later" (mixin-kind Flag) [], slot "rightFlag" (mixin-kind Flag) []],
-  selection-message Scope "Ambiguous arguments for mixin: " Head Fields none
-    [["later", "rightFlag"], ["rightFlag", "later"]] Message,
+  coq.locate "HasFlag" Flag, coq.env.global Flag FlagTy,
+  @pi-decl `l` FlagTy l\ @pi-decl `r` FlagTy r\ sigma Cs Message\
+  Cs = [comp [] "leftFlag" [] (some Flag) l FlagTy,
+        comp [] "rightFlag" [] (some Flag) r FlagTy],
+  selection-message "Ambiguous arguments for mixin: " Head Cs none [[l, r], [r, l]] Message,
   rex.split "\n" Message
     [_, "Expected arguments (in order): [P : HasFlag, Q : HasFlag]",
      "Available fields: [leftFlag, rightFlag]", _,

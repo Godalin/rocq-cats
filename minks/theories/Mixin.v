@@ -20,13 +20,14 @@ Elpi Accumulate lp:{{
   % registered parent. Ordinary binder positions do not request witnesses.
   pred parent-info i:gref, o:parent-shape, o:list selection.
   parent-info P (pr Roles (some (pr (indc Ctor) Fields))) Requirements :-
-    mixin-combination P _ _ Parts Ctor Origins, !,
-    std.map2 Parts Origins export-field-info Fields,
-    std.zip Parts Fields Indexed,
-    std.map-filter Indexed (row\out\ sigma k head proj\
-      row = pr (slot k (mixin-kind head) _) (pr _ (pr _ proj)),
-      out = pr head (some (pr k proj))) Requirements,
+    mixin-combination P _ _ Parts Ctor, !,
     P = indt I, coq.env.indt I tt N _ _ _ _,
+    coq.env.typeof (indc Ctor) Ty, export-heads Ty N Heads,
+    std.map2 Parts Heads export-field-info Fields,
+    std.map2 Fields Heads (f\h\r\ r = pr f h) Indexed,
+    std.map-filter Indexed (row\out\ sigma k head proj\
+      row = pr (pr k (pr _ proj)) (some head),
+      out = pr head (some (pr k proj))) Requirements,
     std.map {std.iota N} (_\r\ r = none) Roles.
   parent-info P (pr Roles none) Requirements :-
     P = indt I, mixin-bindings I _ Bindings,
@@ -87,10 +88,25 @@ Elpi Accumulate lp:{{
     minks.witness-rows Plan Rows,
     std.assert! (minks.order-witnesses Rows Order) "Cyclic inherited mixin dependencies.".
 
-  pred export-field-info i:component, i:constant, o:export-field.
-  export-field-info (slot K Kind _) P (pr K (pr Ordinary Origin)) :-
+  % The mixin heads of the fields of an export constructor.
+  pred export-heads i:term, i:int, o:list (option gref).
+  export-heads (let _ _ V B) N Hs :- !, export-heads (B V) N Hs.
+  export-heads (prod _ _ B) N Hs :- N > 0, !, M is N - 1, pi x\ export-heads (B x) M Hs.
+  export-heads (prod _ T B) 0 [H | Hs] :- !, mixin-head T H, pi x\ export-heads (B x) 0 Hs.
+  export-heads _ 0 [].
+
+  pred export-field-info i:pair id constant, i:option gref, o:export-field.
+  export-field-info (pr K P) Head (pr K (pr Ordinary Origin)) :-
     projection-origin (const P) Origin,
-    if (Kind = native-kind _) (Ordinary = tt) (Ordinary = ff).
+    if (Head = none) (Ordinary = tt) (Ordinary = ff).
+
+  % The heads of the witness binders, in order.
+  pred witness-heads i:term, i:list (option selection), o:list gref.
+  witness-heads (let _ _ V B) Bs Hs :- !, witness-heads (B V) Bs Hs.
+  witness-heads (prod _ _ B) [none | Bs] Hs :- !, pi x\ witness-heads (B x) Bs Hs.
+  witness-heads (prod _ T B) [some _ | Bs] [H | Hs] :- !,
+    mixin-head T (some H), pi x\ witness-heads (B x) Bs Hs.
+  witness-heads _ [] [].
 
   % Only references to still-pending binders block a candidate.
   pred ready-witness i:list witness-row, o:bool, o:id.
@@ -108,9 +124,11 @@ Elpi Accumulate lp:{{
   register-mixin Ref Bindings Expected :-
     coq.gref->id Ref Name,
     if (coq.TC.class? Ref) true (coq.error "Expected a class:" Name),
-    std.assert! (read-mixin Ref Bindings Params)
+    coq.env.typeof Ref Raw,
+    % Eliminate applied lambdas before reading dependencies; keep named heads.
+    (@redflags! coq.redflags.beta => coq.reduction.lazy.norm Raw Ty),
+    std.assert! (witness-heads Ty Bindings Actual)
       "Expected ordinary parameters and registered mixin dependencies",
-    std.map-filter Params mixin-head Actual,
     if (Actual = Expected) true
       (coq.error "The generated class has different witness parameters:" Actual Expected).
 

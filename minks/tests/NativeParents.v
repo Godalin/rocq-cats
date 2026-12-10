@@ -50,15 +50,15 @@ Module IncompleteMetadata.
 Record Raw := PackRaw { raw : Type }.
 
 Fail Elpi Query minks.struct lp:{{
-  coq.locate "Raw" (indt I),
-  struct-spec I [] [slot "raw" (native-kind sort-head) []] =>
-    parent-names (named-parent I []) _.
+  coq.locate "Raw" (indt I), coq.env.global (indt I) Ty,
+  declared (indt I) (packed [] [field-names "raw" [] []] [] []) =>
+    parent-instance I Ty => merge-parents [I] [] [] (_\_\ true).
 }}.
 
 Fail Elpi Query minks.inspect lp:{{
   coq.locate "Raw" (indt I),
-  struct-spec I [] [slot "raw" (native-kind sort-head) []] =>
-    field-names I [] => inspect "Raw" (indt I).
+  declared (indt I) (packed [] [field-names "raw" [] []] [] []) =>
+    inspect "Raw" (indt I).
 }}.
 End IncompleteMetadata.
 

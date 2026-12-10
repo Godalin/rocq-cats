@@ -4,50 +4,19 @@ From Minks Require Search.
 
 (** * Flat structure generator
 
-    The generator builds a flat record and direct forgetful maps from
-    named components and their dependency graph. *)
+    The generator declares a flat record from a checked context and builds
+    the maps between records by assembling constructors from the
+    components that supply their fields. *)
 
 Elpi File minks.flat lp:{{
-  pred lookup i:id, i:list (pair id term), o:term.
-  lookup Key _ T :- ambient-value Key T, !.
-  lookup Key Env T :-
-    std.assert! (std.mem Env (pr Key T))
-      ("Missing or out-of-order component " ^ Key).
-
   pred field-name i:id, i:id, o:id.
   field-name N Key F :- F is N ^ "_" ^ Key.
 
-  pred apply-inputs i:term, i:list input, i:list (pair id term), o:term.
-  apply-inputs Head Inputs Env T :-
-    std.map Inputs (input-term Env) Args, coq.mk-app Head Args T.
-
-  pred interpret-dependency i:(pred i:A, o:term), i:(pred i:constant, o:term),
-      i:(pred i:scoped-term, o:scoped-term), i:dependency A, o:term.
-  interpret-dependency Resolve _ _ (leaf Key) T :- Resolve Key T.
-  interpret-dependency Resolve Project Body (projection-input P Inputs) T :-
-    Project P Head, std.map Inputs (interpret-dependency Resolve Project Body) Args,
-    coq.mk-app Head Args T.
-  interpret-dependency Resolve _ Body (host-input Expr Keys) T :-
-    std.map Keys Resolve Args, Body Expr Shape, open-scoped Shape Args T.
-
-  input-term Env Input T :-
-    interpret-dependency (k\v\ lookup k Env v) (p\h\ coq.env.global (const p) h)
-      (expr\shape\ shape = expr) Input T.
-
-  pred selected-head i:id, i:field-kind, o:term.
-  field-type (slot Key Kind Args) Env Ty :-
-    selected-head Key Kind Head, !,
-    apply-inputs Head Args Env Ty.
-  field-type (slot _ (mixin-kind Ref) Args) Env Ty :-
-    apply-inputs {coq.env.global Ref} Args Env Ty.
-  field-type (slot _ (native-kind (ref-head Ref)) Args) Env Ty :-
-    apply-inputs {coq.env.global Ref} Args Env Ty.
-  field-type (slot _ (native-kind sort-head) []) _ (sort (typ U)) :- coq.univ.new U.
-
-  pred projection-id i:id, i:component, o:id.
-  projection-id N (slot _ (native-kind (ref-head Ref)) _) F :- !,
-    coq.gref->id Ref Head, F is N ^ "To" ^ Head.
-  projection-id N C F :- component-key C K, field-name N K F.
+  % A native field with a global head is a view to that head.
+  pred projection-id i:id, i:comp, o:id.
+  projection-id N (comp _ _ _ none _ Ty) F :-
+    head-ref Ty Ref, !, coq.gref->id Ref Name, F is N ^ "To" ^ Name.
+  projection-id N C F :- comp-key C K, field-name N K F.
 
   % Declarations generated together share the universe prefix of their header.
   pred header-universes o:list univ.variable.
@@ -62,29 +31,24 @@ Elpi File minks.flat lp:{{
       coq.univ-instance Instance {std.append Levels Tail},
       @uinstance! Instance => coq.env.global Ref Head).
 
+  % The record being declared, and the instances of its parents and ancestors.
   pred active-family o:inductive, o:list term.
-  pred family-global i:gref, o:term.
-  family-global Ref T :-
-    if (active-family I Args,
-        (Ref = indt I ; coq.env.indt I tt _ _ _ [K] _, Ref = indc K ;
-         Ref = const P, coq.env.projections I Ps, std.mem Ps (some P)))
-      (header-global Ref Head, coq.mk-app Head Args T) (coq.env.global Ref T).
+  pred parent-instance i:inductive, o:term.
+  pred parent-inputs i:inductive, o:list term.
+  parent-inputs I Args :- parent-instance I Ty, coq.safe-dest-app Ty _ Args.
 
-  pred read-field i:list (pair id constant), i:id, o:term.
-  read-field Fs Key Head :-
-    std.mem Fs (pr Key C),
-    family-global (const C) Head.
+  pred family-args i:inductive, o:list term.
+  family-args I Args :- active-family I Args, !.
+  family-args I Args :- parent-inputs I Args, !.
 
-  pred parent-global i:inductive, i:gref, o:term.
-  parent-global I Ref Applied :-
-    coq.env.indt I tt Arity _ _ _ _,
-    if (parent-inputs I Args) true (Args = []),
-    std.length Args Arity, coq.env.global Ref Head, coq.mk-app Head Args Applied.
+  % A reference of record I applied to the arguments in use.
+  pred family-global i:inductive, i:gref, o:term.
+  family-global I Ref T :-
+    if (active-family I _) (header-global Ref Head) (coq.env.global Ref Head),
+    family-args I Args, coq.mk-app Head Args T.
 
-  pred stored-fields i:inductive, i:list id, o:list (pair id constant).
-  stored-fields I Keys Refs :-
-    minks.stored-projections I Ps,
-    std.map2 Keys Ps (k\p\r\ sigma c\ p = const c, r = pr k c) Refs.
+  pred constructor i:inductive, o:term.
+  constructor I Ctor :- coq.env.indt I tt _ _ _ [K] _, family-global I (indc K) Ctor.
 
   pred apply-fields i:list term, i:term, o:list term.
   apply-fields [] _ [].
@@ -97,14 +61,48 @@ Elpi File minks.flat lp:{{
       (T = app [F, X]),
     apply-fields Fs X Ts.
 
-  % Read the checked layout and the stored projections in the same field order.
-  pred base-bindings i:inductive, i:list component, i:term, o:list (pair id term).
-  base-bindings Base Cs X Env :-
-    minks.stored-projections Base Ps, std.map Ps (parent-global Base) Fields,
-    apply-fields Fields X Args, std.map2 Cs Args (c\t\b\ b = pr {component-key c} t) Env.
+  % The stored fields of a value X : I Args.
+  pred field-values i:inductive, i:term, o:list term.
+  field-values I X Vs :-
+    minks.stored-projections I Ps, std.map Ps (family-global I) Fs, apply-fields Fs X Vs.
 
-  pred project-into i:term, i:list term, i:term, o:term.
-  project-into Ctor Fields X T :- coq.mk-app Ctor {apply-fields Fields X} T.
+  % Bind the variables that supply the fields of record I to the fields of X.
+  pred field-env i:inductive, i:list comp, i:term, o:list (pair term term).
+  field-env I Cs X Env :-
+    map-into I Cs Xs, field-values I X Vs, std.map2 Xs Vs (x\v\p\ p = pr x v) Env.
+
+  % The record being declared stores its components in context order.
+  pred self-env i:inductive, i:list comp, i:term, o:list (pair term term).
+  self-env I Cs X Env :-
+    field-values I X Vs, std.map2 Cs Vs (c\v\p\ sigma x\ comp-var c x, p = pr x v) Env.
+
+  pred assemble-vars i:term, i:list term, i:list (pair term term), o:term.
+  assemble-vars Ctor Xs Env T :- std.map Xs (subst Env) Args, coq.mk-app Ctor Args T.
+
+  % The constructor of record I, applied to the components that supply its fields.
+  pred assemble i:inductive, i:list comp, i:list (pair term term), o:term.
+  assemble I Cs Env T :- constructor I Ctor, map-into I Cs Xs, assemble-vars Ctor Xs Env T.
+
+  % Abstract the components that Env does not supply, then build the body.
+  pred pack-missing i:list comp, i:list (pair term term),
+      i:(list (pair term term) -> term -> prop), o:term.
+  pack-missing [] Env Build T :- Build Env T.
+  pack-missing [C | Cs] Env Build T :-
+    comp-var C X,
+    if (std.mem Env (pr X _)) (pack-missing Cs Env Build T) (
+      comp-key C K, coq.id->name K N, subst Env {comp-type C} Ty,
+      T = fun N Ty Body, pi y\ pack-missing Cs [pr X y | Env] Build (Body y)).
+
+  % Bind the context variables of Cs as products around Tail.
+  pred close-comps i:list comp, i:(pred i:comp, o:name), i:term, o:term.
+  close-comps [] _ T T.
+  close-comps [C | Cs] Name T (prod N Ty Rest) :-
+    comp-var C X, comp-type C Ty, Name C N,
+    pi y\ sigma cs t\ ((copy X y :- !) => (std.map Cs copy-comp cs, copy T t)),
+      close-comps cs Name t (Rest y).
+
+  pred copy-comp i:comp, o:comp.
+  copy-comp (comp A K H M X T) (comp A K H M X U) :- copy T U.
 
   pred view-name i:id, i:inductive, o:id.
   view-name Child Ancestor Name :-
@@ -113,62 +111,27 @@ Elpi File minks.flat lp:{{
 
   pred declare-view i:id, i:term, i:inductive, i:(term -> term), o:constant.
   declare-view Child ChildTy Ancestor Body View :-
-    Term = fun `child` ChildTy Body,
     view-name Child Ancestor Name,
-    declare-map Name Term View.
-
-  pred flat-view-body i:list (pair id constant), i:inductive, i:list component,
-      o:(term -> term).
-  flat-view-body Fields Target Cs Body :-
-    coq.env.indt Target tt _ _ _ [K] _,
-    parent-global Target (indc K) Ctor,
-    std.map Cs (c\t\ read-field Fields {component-key c} t) Fs,
-    pi x\ project-into Ctor Fs x (Body x).
-
-  pred assemble-components i:term, i:list component, i:list (pair id term), o:term.
-  assemble-components Ctor Cs Env T :-
-    std.map Cs (c\v\ lookup {component-key c} Env v) Values, coq.mk-app Ctor Values T.
-
-  pred pack-components i:list component, i:list (pair id term),
-      i:(list (pair id term) -> term -> prop), o:term.
-  pack-components [] Env Build Term :- Build Env Term.
-  pack-components [C | Cs] Env Build (fun Name Ty Tail) :-
-    component-key C Key, field-type C Env Ty,
-    coq.id->name Key Name,
-    pi x\ pack-components Cs [pr Key x | Env] Build (Tail x).
-
-  pred pack-from-parent i:id, i:inductive, i:list component, i:inductive,
-      o:constant.
-  pack-from-parent Child I Cs Parent Pack :-
-    coq.gref->id (indt Parent) ParentName,
-    Name is Child ^ "Of" ^ ParentName,
-    parent-global Parent (indt Parent) ParentTy,
-    coq.env.indt I tt _ _ _ [K] _,
-    family-global (indc K) Ctor,
-    close Parent ParentCs,
-    std.filter Cs (c\ not (contains-key {component-key c} ParentCs)) Missing,
-    Term = fun `parent` ParentTy Body,
-    (pi p\ sigma env\ base-bindings Parent ParentCs p env,
-      pack-components Missing env (bindings\t\ assemble-components Ctor Cs bindings t) (Body p)),
-    declare-map Name Term Pack.
+    declare-map Name (fun `child` ChildTy Body) View.
 
   % Canonical inference must preserve the child's explicit mixin choices.
-  pred canonical-parent i:list component, i:list component.
-  canonical-parent Child Parent :-
-    std.forall Parent (c\ if (auto-instance Parent c) (auto-instance Child c) true).
+  pred canonical-parent i:list comp, i:inductive.
+  canonical-parent Cs P :-
+    parent-instance P Ty,
+    open-fields P Ty (ps\ std.forall ps (p\
+      if (auto-instance ps p) (sigma class c\ p = comp class _ _ _ _ _,
+        class-comp Cs class c, auto-instance Cs c) true)).
 
-  pred parent-view i:inductive, i:term, i:list (pair id constant),
-      i:list component, i:list inductive, i:inductive, o:struct-conversion.
-  parent-view I ChildTy Fields Cs Parents Parent (conversion I Parent View Mode) :-
+  pred ancestor-view i:inductive, i:term, i:list comp, i:list inductive, i:inductive,
+      o:struct-conversion.
+  ancestor-view I ChildTy Cs Parents P (conversion I P View Mode) :-
     coq.gref->id (indt I) Child,
-    close Parent ParentCs,
-    flat-view-body Fields Parent ParentCs Body,
-    declare-view Child ChildTy Parent Body View,
-    if (ParentCs = [_ | _], canonical-parent Cs ParentCs)
-      (if (std.mem Parents Parent) (Mode = coercion-canonical-view)
-        (Mode = canonical-view))
-      (if (std.mem Parents Parent) (Mode = coercion-view)
-        (Mode = explicit-view)).
+    (pi x\ sigma env\ self-env I Cs x env, assemble P Cs env (Body x)),
+    declare-view Child ChildTy P Body View,
+    field-classes P Rows,
+    if (Rows = [_ | _], canonical-parent Cs P)
+      (if (std.mem Parents P) (Mode = coercion-canonical-view) (Mode = canonical-view))
+      (if (std.mem Parents P) (Mode = coercion-view) (Mode = explicit-view)).
 
   pred register-parent-view i:struct-conversion.
   register-parent-view (conversion _ _ View Mode) :-
@@ -179,128 +142,114 @@ Elpi File minks.flat lp:{{
       (coq.CS.declare-instance (const View))
       true.
 
-  % Use rigid symbols for source parameter and field identities. Target
-  % formals are pattern variables shared by all their occurrences. The
-  % resulting substitution is checked on the actual Rocq constructor below.
-  pred with-symbols i:list id, i:list (pair id term), i:(list (pair id term) -> prop).
-  with-symbols [] Env K :- K Env.
-  with-symbols [Key | Keys] Env K :-
-    pi symbol\ with-symbols Keys [pr Key symbol | Env] K.
-
-  pred pattern-key i:list (pair id term), i:id, o:term.
-  pattern-key Env Key T :-
-    if (std.mem Env (pr Key T)) true (ambient-value Key T).
-
-  pred pattern-term i:list (pair id term), i:input, o:term.
-  pattern-term Env Input T :-
-    interpret-dependency (pattern-key Env) (p\h\ h = global (const p)) pattern-body Input T.
-
-  % Compare binding positions independently of the fresh universe instances.
-  pred pattern-body i:scoped-term, o:scoped-term.
-  pattern-body (scope-arg Body) (scope-arg Rest) :-
-    pi x\ pattern-body (Body x) (Rest x).
-  pattern-body (scope-body Body) (scope-body T) :-
-    (pi ref u\ copy (pglobal ref u) (global ref) :- !) => copy Body T.
-
-  pred match-descriptor i:list (pair id term), i:list (pair id term),
-      i:list component, i:component, i:id.
-  match-descriptor Source Target Cs (slot _ Kind Inputs) Key :-
-    std.mem Cs (slot Key Other Actual),
-    if (Kind = mixin-kind _) (Kind = Other) (Other = native-kind _),
-    std.map Inputs (pattern-term Target) Patterns,
-    std.map Actual (pattern-term Source) Terms, Patterns = Terms.
-
-  pred view-indices i:inductive, i:list component, i:inductive, i:list component, i:list id,
-      o:list argument-ref.
-  view-indices Source Cs Target Hs Aligned Indices :-
-    current-layout Source 0 Cs Names SourceCs,
-    current-layout Target 0 Hs Formals TargetCs,
-    std.map Names parameter-key SourceKeys, std.map Formals parameter-key TargetKeys,
-    std.map Cs component-key Fields,
-    with-symbols {std.append SourceKeys Fields} [] (env\ sigma bindings common target symbols\
-      std.map SourceKeys (k\x\ std.mem env (pr k x)) symbols,
-      std.map TargetKeys (k\p\ sigma x\ p = pr k x) bindings,
-      std.map2 TargetCs Aligned (c\k\p\ sigma x\ std.mem env (pr k x),
-        p = pr {component-key c} x) common,
-      std.append bindings common target,
-      std.forall2 TargetCs Aligned (match-descriptor env target SourceCs),
-      std.map bindings (p\i\ sigma actual\ p = pr _ actual, not (var actual),
-        parameter-ref symbols actual i) Indices).
-
-  % Align the target fields by registered identity, then infer its indices.
-  pred match-layout i:inductive, i:list component, i:list (pair id constant),
-      i:inductive, i:list component, o:list id, o:list argument-ref.
-  match-layout Source Cs Fields Target TargetCs Keys Indices :-
-    minks.stored-projections Target Projections,
-    std.map Projections (p\k\ sigma c\ std.mem Fields (pr k c),
-      minks.same-key (const c) p) Keys,
-    view-indices Source Cs Target TargetCs Keys Indices.
-
-  pred inferred-body i:term, i:term, i:list term, i:list argument-ref,
-      i:list (pair id constant), i:list id, i:constructor, o:term.
-  inferred-body (prod Name Ty Body) Applied Params Indices Fields Keys K
-      (fun Name Ty Rest) :- !,
-    pi x\ inferred-body (Body x) Applied {std.append Params [x]} Indices
-      Fields Keys K (Rest x).
-  inferred-body _ Head Params Indices Fields Keys K (fun `child` Ty Body) :-
-    coq.mk-app Head Params Ty,
-    std.map Indices (parameter-term Params) Actuals,
-    coq.env.global (indc K) Make, coq.mk-app Make Actuals Ctor,
-    std.map Keys (key\p\ sigma c proj\ std.mem Fields (pr key c),
-      coq.env.global (const c) proj, coq.mk-app proj Params p) Projections,
-    pi x\ project-into Ctor Projections x (Body x).
-
-  pred inferred-view i:inductive, i:list component,
-      i:inductive, i:list component, o:constant.
-  inferred-view Source Cs Target TargetCs View :-
-    std.length TargetCs N, std.length Cs M, N < M,
-    not (struct-view Source Target _ _),
-    coq.gref->id (indt Source) From, view-name From Target Name,
-    coq.env.fresh-global-id Name Name,
-    coq.env.current-path Here, std.append Here [Name] Path,
-    std.string.concat "." Path Qualified, coq.locate-all Qualified [],
-    stored-fields Source {std.map Cs component-key} Fields,
-    match-layout Source Cs Fields Target TargetCs Keys Indices,
-    coq.env.indt Target tt _ _ _ [K] _,
-    coq.env.global (indt Source) Head, coq.typecheck Head Arity ok,
-    inferred-body Arity Head [] Indices Fields Keys K Term,
-    coq.typecheck Term Ty ok,
-    @univpoly! => coq.env.add-const Name Term Ty @transparent! View.
-
-  pred find-views i:inductive, i:list component,
-      i:list struct-conversion, o:list struct-conversion.
-  find-views I Cs Declared Views :-
-    coq.env.current-path Here,
-    std.findall (flat-structure Here _) Previous,
-    std.map-filter Previous
-      (layout\v\ sigma old old-cs view\
-        layout = flat-structure Here old, struct-spec old _ old-cs,
-        inferred-view old old-cs I Cs view,
-        v = conversion old I view explicit-view)
-      Incoming,
-    std.map-filter Previous
-      (layout\v\ sigma old old-cs view\
-        layout = flat-structure Here old, struct-spec old _ old-cs,
-        not (std.mem Declared (conversion I old _ _)),
-        inferred-view I Cs old old-cs view,
-        v = conversion I old view explicit-view)
-      Outgoing,
-    std.append Outgoing Incoming Views.
+  % Pack the child from a direct parent and the components it lacks.
+  pred pack-from-parent i:id, i:inductive, i:list comp, i:inductive, o:constant.
+  pack-from-parent Child I Cs P Pack :-
+    coq.gref->id (indt P) PName, Name is Child ^ "Of" ^ PName,
+    family-global P (indt P) PTy, constructor I Ctor,
+    std.map Cs comp-var Xs,
+    (pi p\ sigma env\ field-env P Cs p env,
+      pack-missing Cs env (e\t\ assemble-vars Ctor Xs e t) (Body p)),
+    declare-map Name (fun `parent` PTy Body) Pack.
 
   pred register-packed-projection i:constant, i:gref.
   register-packed-projection C Target :-
     minks.projection-hint (const C) Target,
     coq.TC.declare-instance (const C) 4.
 
-  pred register-field i:(pred i:constant, i:gref), i:list component,
-      i:list (pair id constant), i:component.
-  register-field Register Cs Fs (slot Key (mixin-kind Ref) Ds) :-
-    if (auto-instance Cs (slot Key (mixin-kind Ref) Ds))
-      (std.mem Fs (pr Key C), Register C Ref)
-      true.
-  register-field _ _ Fs (slot Key (native-kind _) _) :-
-    std.mem Fs (pr Key C),
-    @global! => @reversible! => coq.coercion.declare (coercion (const C) _ _ _).
+  % Mixin fields are instances when they are the default of their class;
+  % native fields are coercions.
+  pred register-field i:(pred i:constant, i:gref), i:list comp, i:pair comp constant.
+  register-field Register Cs (pr C P) :-
+    if (C = comp _ _ _ (some Ref) _ _)
+      (if (auto-instance Cs C) (Register P Ref) true)
+      (@global! => @reversible! => coq.coercion.declare (coercion (const P) _ _ _)).
+
+  % ---------------------------------------------------------------------
+  % Views inferred from fields.
+
+  % Align the stored fields of Target with components of Cs by identity and
+  % infer Target's indices by matching their types. Indices must be
+  % ordinary parameters in Params or section variables.
+  pred match-layout i:inductive, i:list term, i:list comp, o:list term, o:list int.
+  match-layout Target Params Cs Indices Positions :-
+    field-classes Target Rows,
+    std.map Rows (r\i\ sigma class\ field-class r class, comp-position Cs class 0 i) Positions,
+    std.map Positions (i\c\ std.nth i Cs c) Aligned,
+    coq.env.indt Target tt N _ _ [K] _, coq.env.typeof (indc K) Raw,
+    field-pattern Raw CtorTy,
+    std.map {std.iota N} (_\u\ true) Indices,
+    coq.subst-prod Indices CtorTy Fields,
+    match-fields Fields Aligned,
+    coq.env.section-variables Section,
+    std.forall Indices (u\ not (var u),
+      (std.mem Params u ; u = global (const V), std.mem Section V)).
+
+  pred comp-position i:list comp, i:list gref, i:int, o:int.
+  comp-position [comp K _ _ _ _ _ | Cs] Class N I :-
+    if (meets Class K) (I = N) (M is N + 1, comp-position Cs Class M I).
+
+  % Compare argument positions independently of universe instances and
+  % sorts. Native heads are compared by their arguments, as for aliases.
+  pred field-pattern i:term, o:term.
+  field-pattern T P :-
+    (pi ref u\ copy (pglobal ref u) (global ref) :- !) =>
+    (pi s\ copy (sort s) (sort prop) :- !) => copy T P.
+
+  % A target mixin field needs a source field of that mixin; a native
+  % target field accepts any native source field with the same arguments.
+  pred match-fields i:term, i:list comp.
+  match-fields _ [].
+  match-fields (prod _ Ty Body) [comp _ _ _ Head X S | Cs] :-
+    mixin-head Ty Head, field-pattern S P,
+    argument-pattern Head Ty Q, argument-pattern Head P Q,
+    match-fields (Body X) Cs.
+
+  pred argument-pattern i:option gref, i:term, o:term.
+  argument-pattern (some _) T T :- !.
+  argument-pattern none T P :-
+    if (coq.safe-dest-app T _ Args, Args = [_ | _]) (P = app [sort prop | Args]) (P = sort prop).
+
+  pred inferred-body i:term, i:term, i:list term, i:inductive, i:inductive, o:term.
+  inferred-body (prod Name Ty Body) Head Params Source Target (fun Name Ty Rest) :- !,
+    @pi-decl Name Ty x\ inferred-body (Body x) Head [x | Params] Source Target (Rest x).
+  inferred-body _ Head Rev Source Target (fun `child` ChildTy Body) :-
+    std.rev Rev Params, coq.mk-app Head Params ChildTy,
+    open-fields Source ChildTy (cs\ match-layout Target Params cs Indices Positions),
+    coq.env.indt Target tt _ _ _ [K] _, coq.env.global (indc K) Make,
+    coq.mk-app Make Indices Ctor,
+    minks.stored-projections Source Ps,
+    std.map Ps (p\f\ sigma h\ coq.env.global p h, coq.mk-app h Params f) Fs,
+    pi x\ sigma values args\ apply-fields Fs x values,
+      std.map Positions (i\v\ std.nth i values v) args, coq.mk-app Ctor args (Body x).
+
+  pred inferred-view i:inductive, i:inductive, o:constant.
+  inferred-view Source Target View :-
+    field-classes Target Small, field-classes Source Large,
+    std.length Small N, std.length Large M, N < M,
+    not (struct-view Source Target _ _),
+    coq.gref->id (indt Source) From, view-name From Target Name,
+    coq.env.fresh-global-id Name Name,
+    coq.env.current-path Here, std.append Here [Name] Path,
+    std.string.concat "." Path Qualified, coq.locate-all Qualified [],
+    coq.env.global (indt Source) Head, coq.typecheck Head Arity ok,
+    inferred-body Arity Head [] Source Target Term,
+    coq.typecheck Term Ty ok,
+    @univpoly! => coq.env.add-const Name Term Ty @transparent! View.
+
+  pred find-views i:inductive, i:list struct-conversion, o:list struct-conversion.
+  find-views I Declared Views :-
+    coq.env.current-path Here,
+    std.findall (flat-structure Here _) Previous,
+    std.map-filter Previous (row\v\ sigma old view\ row = flat-structure Here old,
+        inferred-view old I view, v = conversion old I view explicit-view) Incoming,
+    std.map-filter Previous (row\v\ sigma old view\ row = flat-structure Here old,
+        not (std.mem Declared (conversion I old _ _)),
+        inferred-view I old view, v = conversion I old view explicit-view) Outgoing,
+    std.append Outgoing Incoming Views.
+
+  % ---------------------------------------------------------------------
+  % Records and maps.
 
   pred packed-sort i:sort, i:sort, o:sort.
   packed-sort (typ U) (typ V) (typ R) :- !, coq.univ.alg-max U V R.
@@ -327,41 +276,42 @@ Elpi File minks.flat lp:{{
     if (std.mem Used Name)
       (Next is Name ^ "'", unused-binder Next Used Key) (Key = Name).
 
-  pred base-record i:id, i:native-head, i:term, i:term, i:list id,
-      o:indt-decl, o:list id.
-  base-record N Head T (prod Binder Ty Rest) Rev (parameter Key explicit Ty Tail) Keys :- !,
+  pred base-record i:id, i:term, i:term, i:list id, o:indt-decl.
+  base-record N T (prod Binder Ty Rest) Rev (parameter Key explicit Ty Tail) :- !,
     coq.name->id Binder Hint,
     if (Hint = "_") (Stem = "arg") (Stem = Hint), unused-binder Stem Rev Key,
     pi x\ @pi-parameter Key Ty x\ sigma app\
       coq.mk-app T [x] app,
-      base-record N Head app (Rest x) [Key | Rev] (Tail x) Keys.
-  base-record N Head T (sort _) Rev (record N (sort S) Ctor Body) Keys :- !,
-    std.rev Rev Names, std.map Names parameter-key Keys,
+      base-record N app (Rest x) [Key | Rev] (Tail x).
+  base-record N T (sort _) _ (record N (sort S) Ctor Body) :- !,
     std.assert-ok! (coq.typecheck-ty T S) "Expected a native type",
-    projection-id N (slot "carrier" (native-kind Head) {key-inputs Keys}) Projection,
+    projection-id N (comp [] "carrier" [] none T T) Projection,
     Ctor is "Make" ^ N, Body = field [] Projection T (_\ end-record).
-
-  base-record N Head T Arity Rev Decl Keys :-
+  base-record N T Arity Rev Decl :-
     coq.reduction.lazy.whd Arity Telescope,
     (Telescope = prod _ _ _ ; Telescope = sort _),
-    base-record N Head T Telescope Rev Decl Keys.
+    base-record N T Telescope Rev Decl.
 
   pred add-generated-record i:indt-decl, o:inductive.
   add-generated-record Decl I :-
     (@primitive! => coq.env.add-indt Decl I), minks.glob-record-constructor I.
 
-  pred generate-base i:native-head, o:inductive, o:list component.
-  generate-base Head I Cs :- @keep-alg-univs! ==>
+  pred native-type i:native-head, o:term.
+  native-type sort-head (sort (typ U)) :- coq.univ.new U.
+  native-type (ref-head Ref) T :- coq.env.global Ref T.
+
+  pred generate-base i:native-head, o:inductive.
+  generate-base Head I :- @keep-alg-univs! ==>
     parent-label (native-parent Head []) Label, Name is Label ^ "Carrier",
-    field-type (slot "carrier" (native-kind Head) []) [] T,
+    native-type Head T,
     std.assert-ok! (coq.typecheck T Arity) "Ill-typed native parent",
-    base-record Name Head T Arity [] Decl Keys,
+    base-record Name T Arity [] Decl,
     std.assert-ok! (coq.typecheck-indt-decl Decl) ("Ill-typed native base " ^ Name),
     head-levels T Levels, (@udecl! Levels tt [] tt => add-generated-record Decl I),
     if (Head = ref-head Ref, coq.arguments.implicit Ref Imps, Imps = [_ | _])
       (@global! => coq.arguments.set-implicit (indt I) Imps) true,
-    C = slot "carrier" (native-kind Head) {key-inputs Keys}, Cs = [C],
-    coq.env.projections I [some P], register-field register-packed-projection Cs [pr "carrier" P] C.
+    coq.env.projections I [some P],
+    @global! => @reversible! => coq.coercion.declare (coercion (const P) _ _ _).
 
   pred struct-universes o:upoly-decl.
   pred bind-header i:list header-binder, i:indt-decl, o:indt-decl.
@@ -379,10 +329,12 @@ Elpi File minks.flat lp:{{
   merge-levels First Rest Levels :-
     std.filter Rest (l\ not (std.mem First l)) New, std.append First New Levels.
 
-  pred name-products i:list header-binder, i:term, o:term.
-  name-products [] T T.
-  name-products [binder N _ _ _ | H] (prod _ Ty Bo) (prod Name Ty Out) :-
-    coq.id->name N Name, pi x\ name-products H (Bo x) (Out x).
+  % Name the products of a map's type after the binders of its body. Rocq
+  % renames binders that clash with the context of the declaring command.
+  pred name-products i:term, i:term, o:term.
+  name-products (fun N _ B) (prod _ Ty Bo) (prod N Ty Out) :- !,
+    pi x\ name-products (B x) (Bo x) (Out x).
+  name-products _ T T.
 
   pred header-args i:list header-binder, o:list term.
   header-args H Args :- std.map H (b\x\ b = binder _ _ _ x) Args.
@@ -397,57 +349,57 @@ Elpi File minks.flat lp:{{
   declare-map Name Term Ref :-
     local-header H, abstract-term H Term Closed,
     std.assert-ok! (coq.typecheck Closed Ty) ("Ill-typed map " ^ Name),
-    name-products H Ty NamedTy, header-universes Levels,
+    name-products Closed Ty NamedTy, header-universes Levels,
     (@udecl! Levels tt [] tt => coq.env.add-const Name Closed NamedTy @transparent! Ref),
     if (H = []) true (set-binder-kinds {header-kinds H} (const Ref)).
 
   % Anonymous definitions retain the declared parent applications at discharge.
-  pred parent-fields i:list inductive, i:list (pair id term), i:term, o:term.
-  parent-fields [] _ Self Self.
-  parent-fields [P | Ps] Env Self (let `_` Ty Value Tail) :-
-    parent-instance P Ty _, coq.safe-dest-app Ty Head Args,
+  pred parent-fields i:list inductive, i:list comp, o:term.
+  parent-fields [] _ {{ Prop }}.
+  parent-fields [P | Ps] Cs (let `_` Ty Value _\ Tail) :-
+    parent-instance P Ty, coq.safe-dest-app Ty Head Args,
     coq.env.indt P tt _ _ _ [K] _,
     if (Head = pglobal _ U) (@uinstance! U => coq.env.global (indc K) Ctor)
       (coq.env.global (indc K) Ctor),
-    close P Cs, assemble-components {coq.mk-app Ctor Args} Cs Env Value,
-    pi x\ parent-fields Ps Env Self (Tail x).
+    map-into P Cs Xs, coq.mk-app Ctor Args Make, coq.mk-app Make Xs Value,
+    parent-fields Ps Cs Tail.
 
-  pred field-telescope i:id, i:list inductive, i:list component, i:list (pair id id),
-      i:list (pair id term), o:term.
-  field-telescope _ Ps [] _ Env T :- parent-fields Ps Env {{ Prop }} T.
-  field-telescope N Ps [C | Cs] Names Env (prod Name Ty Tail) :-
-    component-key C Key, field-type C Env Ty,
-    if (std.mem Names (pr Key F)) true (projection-id N C F),
-    coq.id->name F Name,
-    pi x\ field-telescope N Ps Cs Names [pr Key x | Env] (Tail x).
+  % A field is named by its written projection alias, otherwise by its key.
+  pred packed-name i:id, i:list (pair term id), i:comp, o:name.
+  packed-name N Projections C Name :-
+    comp-var C X,
+    if (std.mem Projections (pr X F)) true (projection-id N C F), coq.id->name F Name.
 
-  pred declare-packed i:id, i:list inductive, i:list component, i:list (pair id id),
+  pred declare-packed i:id, i:list inductive, i:list comp, i:list (pair term id),
       o:inductive, o:list term.
-  declare-packed N Parents Cs Names I Args :- @keep-alg-univs! ==>
+  declare-packed N Parents Cs Projections I Args :- @keep-alg-univs! ==>
     local-header H, header-args H Args,
-    field-telescope N Parents Cs Names [] Telescope,
+    parent-fields Parents Cs Tail,
+    close-comps Cs (packed-name N Projections) Tail Telescope,
     abstract-term H Telescope Bound,
     minks.add-record N Bound I,
     if (H = []) true (
       header-kinds H Kinds, coq.env.indt I tt _ _ _ [Ctor] _,
       set-binder-kinds Kinds (indc Ctor),
-      minks.stored-projections I Projections,
-      std.forall Projections (set-binder-kinds Kinds)).
+      minks.stored-projections I Stored,
+      std.forall Stored (set-binder-kinds Kinds)).
 
-  pred generate-views i:id, i:list inductive, i:list inductive, i:list component, i:inductive,
+  pred generate-views i:id, i:list inductive, i:list inductive, i:list comp, i:inductive,
       o:list struct-conversion, o:list constant.
   generate-views N Parents Ancestors Cs I Views Packers :-
-    family-global (indt I) ChildTy,
-    std.map Cs component-key Keys, stored-fields I Keys Fields,
-    std.forall Cs (register-field register-packed-projection Cs Fields),
+    family-global I (indt I) ChildTy,
+    minks.stored-projections I Ps,
+    std.map2 Cs Ps (c\p\r\ sigma c'\ p = const c', r = pr c c') Fields,
+    std.forall Fields (register-field register-packed-projection Cs),
     std.map Ancestors
-      (p\v\ std.assert! (parent-view I ChildTy Fields Cs Parents p v)
+      (p\v\ std.assert! (ancestor-view I ChildTy Cs Parents p v)
         "Could not generate an ancestor view") ParentViews,
-    std.map-filter Cs (c\v\ sigma key base proj\
-      c = slot key (native-kind (ref-head (indt base))) _, std.mem Fields (pr key proj),
+    std.map-filter Fields (f\v\ sigma ty head base proj\
+      f = pr (comp _ _ _ none _ ty) proj,
+      coq.safe-dest-app ty head _, coq.env.global (indt base) head,
       v = conversion I base proj coercion-view) BaseViews,
     std.append ParentViews BaseViews Declared,
-    find-views I Cs Declared OtherViews,
+    find-views I Declared OtherViews,
     coq.env.current-path Here,
     coq.elpi.accumulate execution-site "minks.flat.db"
       (clause _ _ (flat-structure Here I)),
