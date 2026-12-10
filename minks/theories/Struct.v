@@ -83,7 +83,7 @@ Elpi Accumulate lp:{{
 
   % Components with meeting identity classes are one component. Unrenamed
   % native fields with the same key may also share, as for aliased heads.
-  pred can-share i:comp, i:list gref, i:id, i:list id, i:option gref.
+  pred can-share i:comp, i:list identity, i:id, i:list id, i:option gref.
   can-share (comp K _ _ _ _ _) Class _ _ _ :- meets K Class, !.
   can-share (comp _ Key [] none _ _) _ Key [] none.
 
@@ -107,7 +107,7 @@ Elpi Accumulate lp:{{
        @pi-decl Name Ty x\
          merge-rows (Body x) Rows {std.append Cs [comp Class Key History Head x Ty]} [x | Xs] K).
 
-  pred merge-comp i:comp, i:list gref, i:id, i:list id, i:term, i:list comp, o:list comp, o:term.
+  pred merge-comp i:comp, i:list identity, i:id, i:list id, i:term, i:list comp, o:list comp, o:term.
   merge-comp C Class Key History Ty Cs Shared X :-
     C = comp CClass CKey CHistory Head X CTy,
     std.assert! (compatible Cs Head Ty CTy) ("Incompatible definitions of component " ^ CKey),
@@ -283,9 +283,9 @@ Elpi Accumulate lp:{{
        binding-key K Short Origin, Bindings = [pr Short Origin],
        if (Alias = some P) (Projections = [pr Short P]) (Projections = [])).
 
-  pred source-class i:option gref, o:list gref.
+  pred source-class i:option gref, o:list identity.
   source-class none [].
-  source-class (some P) [O] :- projection-origin P O.
+  source-class (some P) [origin O] :- projection-origin P O.
 
   % Introduce the fields of a telescope under the given keys.
   pred add-batch i:term, i:list (pair id (option gref)), i:list comp, i:(list comp -> prop).
@@ -421,7 +421,7 @@ Elpi Accumulate lp:{{
   key-row Locals (comp Class Key _ _ X _) P (pr (pr Original Source) Local) :-
     if (std.mem Locals (local-row X Original Reused _))
       (Local = [Original], if (Reused = some S) (Source = S) (Source = P))
-      (Class = [Source | _], Original = Key, Local = []).
+      (Class = [origin Source | _], Original = Key, Local = []).
 
   % Make origins available both to subsequent commands and to view
   % generation in this command, before accumulated clauses become visible.
@@ -513,7 +513,7 @@ Elpi Accumulate lp:{{
 
   pred field-row i:comp, o:field-names.
   field-row (comp Class Key History _ _ _) (field-names Key History Extra) :-
-    if (Class = [_ | Extra]) true (Extra = []).
+    if (Class = [_ | Rest]) (class-origins Rest Extra) (Extra = []).
 
   pred finish i:id, i:list struct-parent, i:list (list term), i:list inductive,
       i:list inductive, i:list comp, i:list (pair id (option (list id))), i:inductive.
@@ -606,7 +606,7 @@ Elpi Accumulate lp:{{
 
   % The direct parents with a field of the given current key.
   pred parent-sources i:list inductive, i:id, o:list id.
-  pred parent-classes o:list (pair id (list gref)).
+  pred parent-classes o:list (pair id (list identity)).
   parent-sources Parents Key Sources :-
     if (parent-classes Classes, std.mem Classes (pr Key Class))
       (std.map-filter Parents (p\n\ sigma rows\ field-classes p rows,

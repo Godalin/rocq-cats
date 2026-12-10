@@ -185,7 +185,7 @@ Elpi File minks.flat lp:{{
     std.forall Indices (u\ not (var u),
       (std.mem Params u ; u = global (const V), std.mem Section V)).
 
-  pred comp-position i:list comp, i:list gref, i:int, o:int.
+  pred comp-position i:list comp, i:list identity, i:int, o:int.
   comp-position [comp K _ _ _ _ _ | Cs] Class N I :-
     if (meets Class K) (I = N) (M is N + 1, comp-position Cs Class M I).
 

@@ -217,12 +217,20 @@ Elpi File minks.spec lp:{{
   % ---------------------------------------------------------------------
   % Checked contexts.
 
-  % A component: identity class (canonical origins; empty for a key
-  % introduced by the current declaration), current key, retired spellings
-  % (newest first), registered mixin head (none for a native field),
-  % bound variable, and type over the parameters and earlier variables.
+  % An identity atom. A key is identified by its canonical origin. While
+  % one Mixin declaration is planned, an unkeyed witness requirement is
+  % identified by its mixin head: attaching it to a component records the
+  % sharing chosen by that plan. Such atoms are never stored.
+  kind identity type.
+  type origin gref -> identity.
+  type bare gref -> identity.
+
+  % A component: identity class (empty for a key introduced by the current
+  % declaration), current key, retired spellings (newest first), registered
+  % mixin head (none for a native field), bound variable, and type over the
+  % parameters and earlier variables.
   kind comp type.
-  type comp list gref -> id -> list id -> option gref -> term -> term -> comp.
+  type comp list identity -> id -> list id -> option gref -> term -> term -> comp.
 
   pred comp-var i:comp, o:term.
   comp-var (comp _ _ _ _ X _) X.
@@ -286,14 +294,21 @@ Elpi File minks.spec lp:{{
     std.assert! (std.map2 Ps Names (p\n\r\ r = pr p n) Rows)
       ("Inconsistent field metadata in " ^ {coq.gref->id (indt I)}).
 
-  pred field-class i:pair gref field-names, o:list gref.
-  field-class (pr P (field-names _ _ Extra)) [Origin | Extra] :- projection-origin P Origin.
+  pred field-class i:pair gref field-names, o:list identity.
+  field-class (pr P (field-names _ _ Extra)) [origin Origin | Classes] :-
+    projection-origin P Origin, std.map Extra (o\i\ i = origin o) Classes.
 
-  pred meets i:list gref, i:list gref.
+  % The stored part of an identity class.
+  pred class-origins i:list identity, o:list gref.
+  class-origins Class Origins :-
+    std.map Class (i\o\ std.assert! (i = origin o)
+      "A declaration-local witness requirement cannot be stored") Origins.
+
+  pred meets i:list identity, i:list identity.
   meets A B :- std.exists A (x\ std.mem B x).
 
   % The component of Cs whose identity class meets Class.
-  pred class-comp i:list comp, i:list gref, o:comp.
+  pred class-comp i:list comp, i:list identity, o:comp.
   class-comp Cs Class C :- std.mem Cs C, C = comp K _ _ _ _ _, meets Class K, !.
 
   % The first component of each class head in the packed order is the

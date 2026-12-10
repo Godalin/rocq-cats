@@ -57,12 +57,15 @@ Elpi Accumulate lp:{{
   % ---------------------------------------------------------------------
   % Plans: the inherited binders under the elaborated header.
 
-  % An inherited binder: variable, mixin head (none for an ordinary field
-  % of an export), selected identity, written key, name, type, and whether
-  % a later parent shares it.
+  % An inherited binder: its component, binder name, the key written by the
+  % requirement that introduced it, and whether a later parent shares it.
+  % The component key is the selected key, or the binder name when the
+  % requirement shares no key.
   kind inherited type.
-  type inherited term -> option gref -> option (pair id gref) -> option id -> id ->
-    term -> bool -> inherited.
+  type inherited comp -> id -> option id -> bool -> inherited.
+
+  pred inherited-comp i:inherited, o:comp.
+  inherited-comp (inherited C _ _ _) C.
 
   % A parent view: variable, name, value and type.
   kind view type.
@@ -77,30 +80,26 @@ Elpi Accumulate lp:{{
   pred plan-fail i:string.
   plan-fail Message :- strict-plan, !, coq.error Message.
 
-  pred same-selection i:option (pair id gref), i:option (pair id gref).
-  same-selection none none.
-  same-selection (some (pr _ P)) (some (pr _ P)).
+  % The component of the same identity class as a requirement.
+  pred same-identity i:list inherited, i:list identity, o:comp.
+  same-identity Is Lookup C :- std.map Is inherited-comp Cs, class-comp Cs Lookup C.
 
-  % The variable and type of the binder with the same identity: mixin head
-  % and selected key.
-  pred find-inherited i:list inherited, i:option gref, i:option (pair id gref), o:term, o:term.
-  find-inherited Is Head Key X Ty :-
-    std.mem Is I, I = inherited X Head S _ _ Ty _, same-selection S Key, !.
-
-  pred share i:list inherited, i:term, o:list inherited.
-  share Is X Out :-
-    std.map Is (i\o\ sigma H S W N T\ if (i = inherited X H S W N T _)
-      (o = inherited X H S W N T tt) (o = i)) Out.
-
-  % A shared component must accept the type of each later use.
-  pred share-type i:term, i:term.
-  share-type Old New :-
-    if (coq.unify-leq Old New ok) true (
-      coq.term->string Old A, coq.term->string New B,
+  % Merge a requirement into that component. Its type must agree with the
+  % component's by dependency identities and by Rocq conversion.
+  pred merge-inherited i:list inherited, i:comp, i:list identity, i:option gref, i:term,
+    o:list inherited, o:term.
+  merge-inherited Is C Lookup Head Ty Merged X :-
+    std.map Is inherited-comp Cs,
+    C = comp Class Key History Head X Old,
+    if (compatible Cs Head Old Ty) true (
+      coq.term->string Old A, coq.term->string Ty B,
       if (A = B)
         (Message is "Inherited universe instances disagree for a shared mixin: " ^ A)
         (Message is "Incompatible uses of a shared inherited mixin: " ^ A ^ " and " ^ B),
-      plan-fail Message).
+      plan-fail Message),
+    add-distinct Lookup {std.rev Class} Rev, std.rev Rev Union,
+    std.map Is (i\o\ sigma N W\ if (i = inherited C N W _)
+      (o = inherited (comp Union Key History Head X Old) N W tt) (o = i)) Merged.
 
   pred lower-first i:string, o:string.
   lower-first S T :-
@@ -131,36 +130,46 @@ Elpi Accumulate lp:{{
   pred beta i:term, o:term.
   beta T U :- (@redflags! coq.redflags.beta => coq.reduction.lazy.norm T U).
 
-  % A witness parameter: reuse the binder with the same identity, or
-  % introduce one named after its written key or its mixin head.
+  % A witness parameter. A keyed requirement is identified by the origin
+  % of its key. An unkeyed one takes the key the plan chose for its head,
+  % recording that choice by its declaration-local atom, or stays bare.
+  pred requirement i:option (pair id gref), i:list selection, i:gref,
+    o:list identity, o:list identity, o:id.
+  requirement (some (pr Key P)) _ _ [origin P] [origin P] Key :- !.
+  requirement none Choices H [origin P] [origin P, bare H] Key :-
+    std.mem Choices (pr H (some (pr Key P))), !.
+  requirement none _ H [bare H] [bare H] "".
+
+  % Reuse the binder with the same identity, or introduce one named after
+  % its written key or its mixin head.
   pred add-witness i:term, i:option (pair id gref), i:list selection,
     i:plan, i:(plan -> term -> prop).
   add-witness Raw Written Choices (plan Is Vs Rs) K :-
     beta Raw Ty,
     std.assert! (mixin-head Ty (some H))
       "Expected a parent mixin parameter indexed by earlier parameters.",
-    if (Written = some _) (Selected = Written)
-      (if (std.mem Choices (pr H S), !) (Selected = S) (Selected = none)),
-    if (find-inherited Is (some H) Selected X Old)
-      (share-type Old Ty, share Is X Shared, K (plan Shared Vs Rs) X)
-      (if (Written = some (pr Key _)) (Base = Key) (head-name H Base),
+    requirement Written Choices H Lookup Class Key,
+    if (same-identity Is Lookup C)
+      (merge-inherited Is C Lookup (some H) Ty Merged X, K (plan Merged Vs Rs) X)
+      (if (Written = some (pr Base _)) true (head-name H Base),
        minks.fresh-id Base Rs N, coq.id->name N Name,
+       if (Key = "") (CompKey = N) (CompKey = Key),
        @pi-decl Name Ty x\
-         K (plan {std.append Is [inherited x (some H) Selected {written Written} N Ty ff]}
-           Vs [N | Rs]) x).
+         K (plan {std.append Is [inherited (comp Class CompKey [] (some H) x Ty) N
+           {written Written} ff]} Vs [N | Rs]) x).
 
   pred written i:option (pair id gref), o:option id.
   written (some (pr K _)) (some K).
   written none none.
 
-  % An ordinary field of an export is shared by key.
+  % An ordinary field of an export is shared by the origin of its key.
   pred add-ordinary i:term, i:pair id gref, i:plan, i:(plan -> term -> prop).
   add-ordinary Ty (pr Key P) (plan Is Vs Rs) K :-
-    if (find-inherited Is none (some (pr Key P)) X Old)
-      (share-type Old Ty, share Is X Shared, K (plan Shared Vs Rs) X)
+    if (same-identity Is [origin P] C)
+      (merge-inherited Is C [origin P] none Ty Merged X, K (plan Merged Vs Rs) X)
       (minks.fresh-id Key Rs N, coq.id->name N Name,
        @pi-decl Name Ty x\
-         K (plan {std.append Is [inherited x none (some (pr Key P)) (some Key) N Ty ff]}
+         K (plan {std.append Is [inherited (comp [origin P] Key [] none x Ty) N (some Key) ff]}
            Vs [N | Rs]) x).
 
   pred inherit i:list parent-entry, i:list selection, i:plan, i:(plan -> prop).
@@ -251,8 +260,8 @@ Elpi Accumulate lp:{{
     minks.order-witnesses Rest Order.
 
   pred witness-row i:list inherited, i:inherited, o:witness-row.
-  witness-row Is (inherited _ _ _ _ N Ty S) (pr N (pr S Deps)) :-
-    std.map-filter Is (i\d\ sigma y\ i = inherited y _ _ _ d _ _, occurs y Ty) Deps.
+  witness-row Is (inherited (comp _ _ _ _ _ Ty) N _ S) (pr N (pr S Deps)) :-
+    std.map-filter Is (i\d\ sigma y\ i = inherited (comp _ _ _ _ y _) d _ _, occurs y Ty) Deps.
 
   pred order-inherited i:list inherited, o:list inherited.
   order-inherited Is Ordered :-
@@ -261,7 +270,7 @@ Elpi Accumulate lp:{{
     std.map Order (named-inherited Is) Ordered.
 
   pred named-inherited i:list inherited, i:id, o:inherited.
-  named-inherited Is N I :- std.mem Is I, I = inherited _ _ _ _ N _ _, !.
+  named-inherited Is N I :- std.mem Is I, I = inherited _ N _ _, !.
 
   pred abstract i:term, i:term, o:term -> term.
   abstract X T F :- pi y\ (copy X y :- !) => copy T (F y).
@@ -270,12 +279,12 @@ Elpi Accumulate lp:{{
   close [] [] (sort prop).
   close [] [view X N V Ty | Vs] (let Name Ty V F) :-
     close [] Vs T, coq.id->name N Name, abstract X T F.
-  close [inherited X _ _ _ N Ty _ | Is] Vs (prod Name Ty F) :-
+  close [inherited (comp _ _ _ _ X Ty) N _ _ | Is] Vs (prod Name Ty F) :-
     close Is Vs T, coq.id->name N Name, abstract X T F.
 
   % Inherited component keys keep their spelling.
   pred keep-key i:inherited.
-  keep-key (inherited _ _ _ (some Key) Name _ _) :- not (Key = Name), !,
+  keep-key (inherited _ Name (some Key) _) :- not (Key = Name), !,
     coq.error {std.string.concat "" ["Inherited component key ", Key,
       " is already in scope; its parameter cannot be renamed."]}.
   keep-key _.
@@ -285,9 +294,15 @@ Elpi Accumulate lp:{{
     std.forall Is keep-key,
     order-inherited Is Ordered,
     close Ordered Vs Telescope,
-    std.map Ordered (i\b\ if (i = inherited _ (some _) _ _ _ _ _) (b = tt) (b = ff)) Mask,
-    std.map Ordered (i\r\ sigma H S\ if (i = inherited _ (some H) S _ _ _ _)
-      (r = some (pr H S)) (r = none)) Roles.
+    std.map Ordered (i\b\ if (i = inherited (comp _ _ _ (some _) _ _) _ _ _) (b = tt) (b = ff)) Mask,
+    std.map Ordered registration-role Roles.
+
+  % Only the selected keys are registered, never declaration-local atoms.
+  pred registration-role i:inherited, o:option selection.
+  registration-role (inherited (comp Class Key _ (some H) _ _) _ _ _) (some (pr H Selected)) :- !,
+    std.filter Class (i\ sigma o\ i = origin o) Origins,
+    if (Origins = [origin P | _]) (Selected = some (pr Key P)) (Selected = none).
+  registration-role _ none.
 
   % ---------------------------------------------------------------------
   % Selection: the unique inclusion-maximal sharing assignment.

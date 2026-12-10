@@ -17,12 +17,20 @@ A keyed point at an incompatible index does not supply a bare point.
 Parent order still determines the scope of explicit references.
 The [Mixin planner](../../theories/Mixin.v) opens the elaborated header,
 reads the registered parent shapes and builds each sharing assignment as a
-checked Elpi context: one variable per inherited binder, identified by its
-mixin head and selected key, and one local definition per export view.
+checked Elpi context: one variable per inherited binder and one local
+definition per export view. Each binder carries the same component record as a
+Struct field, whose identity class is a list of typed atoms: `origin P` for a
+registered projection and `bare H` for a witness requirement of mixin head `H`
+local to this declaration. A `bare` atom is never registered or stored; it
+joins an origin only when the plan under construction shares that requirement
+with an inherited component, and a keyed requirement never merges with another
+component merely because both have the same head.
 A [host builtin](../../plugin/mixin_parameters.ml) elaborates the ordinary
 arguments of each written parent in that context, so a later parent can use
 an earlier witness. A second use of an identity must have a type the first
-binder's type converts to; Rocq checks this by unification while merging,
+binder's type converts to. Finding the component of the same identity is a
+separate step from this check, which reuses the Struct compatibility test
+(dependency identities, then Rocq conversion); a failed check rejects the plan,
 so the generated class needs no separate check binders. Struct and Mixin
 choose through one selection step with a policy: Struct inputs need the unique
 legal candidate, a Mixin the unique inclusion-maximal sharing. The selected
