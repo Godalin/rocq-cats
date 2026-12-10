@@ -270,6 +270,16 @@ Elpi File minks.spec lp:{{
     if (Head = some _) (comp-deps Cs A D, comp-deps Cs B D) true,
     coq.unify-eq A B ok.
 
+  % Share component C of Cs with a use of type Ty and identities Added. The
+  % use must be compatible with C; the shared component keeps C's variable,
+  % type and names and adds the new identities after C's own. The caller
+  % chooses C, renames it if needed and replaces it in its context.
+  pred share-comp i:list comp, i:comp, i:list identity, i:term, o:comp.
+  share-comp Cs (comp Class Key History Head X Old) Added Ty
+      (comp Union Key History Head X Old) :-
+    compatible Cs Head Old Ty,
+    std.filter Added (i\ not (std.mem Class i)) New, std.append Class New Union.
+
   pred spelled i:list comp, i:id.
   spelled Cs K :- std.exists Cs (c\ std.mem {comp-spellings c} K).
 

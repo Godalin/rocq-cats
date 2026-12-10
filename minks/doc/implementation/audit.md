@@ -29,9 +29,12 @@ A [host builtin](../../plugin/mixin_parameters.ml) elaborates the ordinary
 arguments of each written parent in that context, so a later parent can use
 an earlier witness. A second use of an identity must have a type the first
 binder's type converts to. Finding the component of the same identity is a
-separate step from this check, which reuses the Struct compatibility test
-(dependency identities, then Rocq conversion); a failed check rejects the plan,
-so the generated class needs no separate check binders. Struct and Mixin
+separate step from sharing it. Struct parents and Mixin requirements share
+through one operation in [Spec.v](../../theories/Spec.v): it checks dependency
+identities, then Rocq conversion, and adds the new identities to the class.
+Each command keeps its own lookup (Struct also applies the native sharing
+rule) and its own naming; a failed check rejects the Mixin plan, so the
+generated class needs no separate check binders. Struct and Mixin
 choose through one selection step with a policy: Struct inputs need the unique
 legal candidate, a Mixin the unique inclusion-maximal sharing. The selected
 plan is ordered, externed under the header and appended to it; the native

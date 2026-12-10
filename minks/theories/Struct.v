@@ -101,18 +101,18 @@ Elpi Accumulate lp:{{
   merge-rows (prod _ Ty Body) [R | Rows] Cs Xs K :-
     R = pr _ (field-names Key History _), field-class R Class, mixin-head Ty Head,
     if (std.mem Cs C, can-share C Class Key History Head)
-      (merge-comp C Class Key History Ty Cs Shared X,
+      (merge-comp C Class Key History Ty Cs Shared, comp-var C X,
        merge-rows (Body X) Rows Shared [X | Xs] K)
       (coq.id->name Key Name,
        @pi-decl Name Ty x\
          merge-rows (Body x) Rows {std.append Cs [comp Class Key History Head x Ty]} [x | Xs] K).
 
-  pred merge-comp i:comp, i:list identity, i:id, i:list id, i:term, i:list comp, o:list comp, o:term.
-  merge-comp C Class Key History Ty Cs Shared X :-
-    C = comp CClass CKey CHistory Head X CTy,
-    std.assert! (compatible Cs Head Ty CTy) ("Incompatible definitions of component " ^ CKey),
+  pred merge-comp i:comp, i:list identity, i:id, i:list id, i:term, i:list comp, o:list comp.
+  merge-comp C Class Key History Ty Cs Shared :-
+    C = comp _ CKey CHistory _ _ _,
+    std.assert! (share-comp Cs C Class Ty (comp Merged _ _ Head X CTy))
+      ("Incompatible definitions of component " ^ CKey),
     share-names CKey CHistory Key History NKey NHistory,
-    std.filter Class (o\ not (std.mem CClass o)) New, std.append CClass New Merged,
     std.map Cs (c\d\ if (c = C) (d = comp Merged NKey NHistory Head X CTy) (d = c)) Shared.
 
   % Components common to two or more direct parents come first.

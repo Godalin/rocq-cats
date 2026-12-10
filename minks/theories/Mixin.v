@@ -90,17 +90,16 @@ Elpi Accumulate lp:{{
   pred merge-inherited i:list inherited, i:comp, i:list identity, i:option gref, i:term,
     o:list inherited, o:term.
   merge-inherited Is C Added Head Ty Merged X :-
-    std.map Is inherited-comp Cs,
-    C = comp Class Key History Head X Old,
-    if (compatible Cs Head Old Ty) true (
+    std.map Is inherited-comp Cs, C = comp _ _ _ Head X _,
+    if (share-comp Cs C Added Ty Shared) true (
+      C = comp _ _ _ _ _ Old,
       coq.term->string Old A, coq.term->string Ty B,
       if (A = B)
         (Message is "Inherited universe instances disagree for a shared mixin: " ^ A)
         (Message is "Incompatible uses of a shared inherited mixin: " ^ A ^ " and " ^ B),
       plan-fail Message),
-    add-distinct Added {std.rev Class} Rev, std.rev Rev Union,
     std.map Is (i\o\ sigma N W\ if (i = inherited C N W _)
-      (o = inherited (comp Union Key History Head X Old) N W tt) (o = i)) Merged.
+      (o = inherited Shared N W tt) (o = i)) Merged.
 
   pred lower-first i:string, o:string.
   lower-first S T :-
