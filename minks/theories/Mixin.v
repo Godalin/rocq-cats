@@ -84,11 +84,12 @@ Elpi Accumulate lp:{{
   pred same-identity i:list inherited, i:list identity, o:comp.
   same-identity Is Lookup C :- std.map Is inherited-comp Cs, class-comp Cs Lookup C.
 
-  % Merge a requirement into that component. Its type must agree with the
-  % component's by dependency identities and by Rocq conversion.
+  % Merge a requirement into that component, adding the identities of the
+  % requirement. Its type must agree with the component's by dependency
+  % identities and by Rocq conversion.
   pred merge-inherited i:list inherited, i:comp, i:list identity, i:option gref, i:term,
     o:list inherited, o:term.
-  merge-inherited Is C Lookup Head Ty Merged X :-
+  merge-inherited Is C Added Head Ty Merged X :-
     std.map Is inherited-comp Cs,
     C = comp Class Key History Head X Old,
     if (compatible Cs Head Old Ty) true (
@@ -97,7 +98,7 @@ Elpi Accumulate lp:{{
         (Message is "Inherited universe instances disagree for a shared mixin: " ^ A)
         (Message is "Incompatible uses of a shared inherited mixin: " ^ A ^ " and " ^ B),
       plan-fail Message),
-    add-distinct Lookup {std.rev Class} Rev, std.rev Rev Union,
+    add-distinct Added {std.rev Class} Rev, std.rev Rev Union,
     std.map Is (i\o\ sigma N W\ if (i = inherited C N W _)
       (o = inherited (comp Union Key History Head X Old) N W tt) (o = i)) Merged.
 
@@ -150,7 +151,7 @@ Elpi Accumulate lp:{{
       "Expected a parent mixin parameter indexed by earlier parameters.",
     requirement Written Choices H Lookup Class Key,
     if (same-identity Is Lookup C)
-      (merge-inherited Is C Lookup (some H) Ty Merged X, K (plan Merged Vs Rs) X)
+      (merge-inherited Is C Class (some H) Ty Merged X, K (plan Merged Vs Rs) X)
       (if (Written = some (pr Base _)) true (head-name H Base),
        minks.fresh-id Base Rs N, coq.id->name N Name,
        if (Key = "") (CompKey = N) (CompKey = Key),
