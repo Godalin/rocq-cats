@@ -1,0 +1,84 @@
+# Minks core refactor: plan and progress
+
+This file records the plan for the `minks-core-60` refactor, its constraints,
+and the measured result of each step. Update it in the same commit as each
+step. [audit.md](audit.md) describes the resulting implementation; this
+file tracks how it got there and what remains.
+
+## Constraints
+
+These hold for every step. A step that cannot meet them stops for a decision.
+
+- Component identity is primary. It is never derived from types, binder
+  names or convertibility.
+- Identity, compatibility (Rocq conversion) and binding stay separate.
+  Components of different identity and equal type are not merged; components
+  of the same identity must pass the compatibility check.
+- The native sharing rule (`canShare`: same key, neither renamed) stays a
+  separate lookup rule. `NativeFamilyAlias` behavior does not change.
+- Identity atoms are typed: `origin P` for a registered projection and
+  `bare H` for a requirement local to one declaration. A `bare` atom is never
+  registered or stored. It joins an origin only through a sharing decision of
+  the current plan. Keyed components never merge merely because they have the
+  same mixin head.
+- Mixin and Struct select through one step with a policy: a Mixin takes the
+  unique inclusion-maximal sharing, a Struct the unique legal candidate.
+- No symbolic dependency language: dependencies are read from checked terms.
+- Do not weaken component-identity semantics to reduce code size.
+- Replace old representations instead of wrapping them.
+- `Minks.Inspect` output syntax is preserved.
+- Documentation is committed with the code it describes.
+
+## Acceptance for each step
+
+- `dune build @minks/runtest` passes.
+- The Minks golden dump is unchanged, or each difference is explained in the
+  commit message. The dump prints every declaration, coercion, canonical
+  projection and instance of the Minks examples and tests.
+- The isolated failure cases keep their error messages, without anomalies.
+- Report the net production change (`minks/plugin`, `minks/theories`).
+  From the context unification onward, a step that does not reduce it is
+  not committed.
+- Before a push: `@check-library` and `@check-tests` at the exact commit,
+  and the golden dump including the Cats modules that use Minks.
+
+## Progress
+
+Production size is the total line count (`wc -l`) of `minks/plugin/*.ml`,
+`minks/plugin/*.mlg` and `minks/theories/*.v`, measured at each commit.
+
+| Step | Commits | Production lines | Change | Full library |
+| --- | --- | --- | --- | --- |
+| Before A | `8985a9ea~1` | 3518 | | |
+| A: Struct and Export core on identity-annotated contexts | `8985a9ea`..`9692398b` | 3404 | −114 | checked |
+| B: Mixin planning in Elpi; OCaml keeps syntax and host bridges | `ee23ffb0`, `d4daba95` (tests) | 3314 | −90 | checked |
+| C1: typed `origin`/`bare` identity atoms; Mixin binders use the Struct component | `dbc5294d` | 3344 | +30 | checked |
+| C2: one entry for both commands; Struct inputs elaborated under the opened header | `844aaad6` | 3349 | +5 | checked |
+| P0: a shared bare requirement records its identity regardless of order | `45f5ff6d` | 3350 | +1 | not yet |
+| P1 (partial): one `share-comp` operation for compatibility and identity union | `81daa56d` | 3359 | +9 | not yet |
+
+The steps after B added 45 lines. C1 and C2 unified representations and
+entry points without deleting algorithms. P1 extracted the shared operation
+but kept both surrounding merge procedures, which is a wrapper rather than
+a removal. The remaining work must delete one of the two context
+implementations.
+
+## Remaining work
+
+1. **One component context.** Mixin keeps `list inherited` (component,
+   binder name, written key, shared flag) with `same-identity`,
+   `merge-inherited`, `add-witness`, `add-ordinary`, `witness-row`,
+   `named-inherited`, `keep-key` and `close`. Struct keeps `list comp` with
+   `can-share`, `merge-comp`, `merge-rows` and `close-comps`. Make the Mixin
+   context a `list comp` with its extra data in a side table, so that
+   "look up, then share or introduce a variable" is one operation. Lookup
+   rules stay per command (`canShare` only in Struct).
+2. **One dependency ordering and telescope closing** (P2): Mixin `close` and
+   Struct `close-comps`.
+3. **Inspect** (P3): remove what remains of the symbolic dependency language,
+   keeping the output syntax.
+4. **Host interface** (P4): remove the global refs that pass pending
+   declarations to Elpi, consolidate the module-scope code, and evaluate
+   moving `component_keys` to Elpi.
+
+Before pushing the P0/P1 commits, run the full library check.

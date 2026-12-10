@@ -42,3 +42,9 @@ Use `opam exec --switch=rocq-cats -- dune runtest` for cross-command changes
 and check an affected Cats consumer when its interface changes. Update the
 [command reference](../../README.md) for public changes and the [audit](audit.md)
 for regression evidence and open obligations.
+
+## Track the refactor
+
+The [refactor plan](refactor-plan.md) records the constraints, acceptance
+checks and measured progress of the current core refactor. Update it in the
+commit that completes each step.
