@@ -118,27 +118,28 @@ let take_argument kind ann positional named =
         | None -> error ("Pass implicit ordinary parameter " ^ name ^ " by name."))
      | Anonymous -> error "An implicit ordinary parameter used in extends must have a name.")
 
-(* Struct parents take only ordinary inputs. Normalize named and positional
-   arguments to the declaration order consumed by the layout generator. *)
-let struct_arguments qid args =
-  let reference = Nametab.global qid in
+(* Arrange the written arguments of a parent in its declaration order. A
+   Mixin parent marks its witness positions, which become holes for the
+   planner; a Struct parent takes only ordinary inputs. *)
+let parent_arguments reference args mask =
   let env = Global.env () in
   let ty, _ = Typeops.type_of_global_in_context env reference in
-  let positional, named, implicits = read_arguments reference args in
-  let rec collect env ty statuses positional named =
-    match Constr.kind (Reduction.whd_all env ty) with
-    | Prod (ann, domain, body) ->
-      let status, rest = match statuses with
-        | [] -> None, [] | x :: xs -> x, xs in
-      let term, positional, named =
-        take_argument (Impargs.binding_kind_of_status status) ann positional named in
+  let positional, named, statuses = read_arguments reference args in
+  let rec collect env ty mask statuses positional named =
+    match Constr.kind (Reduction.whd_all env ty), mask with
+    | Prod (ann, domain, body), (None | Some (_ :: _)) ->
+      let witness, mask = match mask with Some (w :: m) -> w, Some m | _ -> false, None in
+      let status, statuses = match statuses with [] -> None, [] | s :: ss -> s, ss in
+      let arg, positional, named =
+        if witness then CAst.make (CHole None), positional, named
+        else take_argument (Impargs.binding_kind_of_status status) ann positional named in
       let env = Environ.push_rel (Context.Rel.Declaration.LocalAssum (ann, domain)) env in
-      term :: collect env body rest positional named
-    | _ ->
-      if positional <> [] || named <> [] then error "Unexpected or repeated parent argument.";
-      []
-  in
-  collect env ty implicits positional named
+      arg :: collect env body mask statuses positional named
+    | _, (None | Some []) when positional = [] && named = [] -> []
+    | _ -> error "Unexpected or repeated ordinary argument in extends." in
+  collect env ty mask statuses positional named
+
+let struct_arguments qid args = parent_arguments (Nametab.global qid) args None
 
 (* A virtual mixin retains the ordinary binders of the exported layout. *)
 
@@ -185,20 +186,7 @@ let struct_values env sigma =
    positions are holes; the planner selects their components. *)
 let parent_values env sigma index witnesses =
   let reference, instance, args = List.nth (pending ()).parents index in
-  let positional, named, implicits = read_arguments reference args in
-  let ty, _ = Typeops.type_of_global_in_context (Global.env ()) reference in
-  let rec collect ty witnesses kinds positional named =
-    match witnesses, Constr.kind ty with
-    | _, LetIn (_, v, _, body) -> collect (Vars.subst1 v body) witnesses kinds positional named
-    | witness :: rest, Prod (ann, _, body) ->
-      let kind, kinds = match kinds with [] -> None, [] | k :: ks -> k, ks in
-      let arg, positional, named =
-        if witness then CAst.make (CHole None), positional, named
-        else take_argument (Impargs.binding_kind_of_status kind) ann positional named in
-      arg :: collect body rest kinds positional named
-    | [], Sort _ when positional = [] && named = [] -> []
-    | _ -> error "Unexpected or repeated ordinary argument in extends." in
-  let args = collect ty witnesses implicits positional named in
+  let args = parent_arguments reference args (Some witnesses) in
   let sigma, checked = Constrintern.interp_type_evars env sigma
       (application reference instance args) in
   let head, values = EConstr.decompose_app_list sigma checked in

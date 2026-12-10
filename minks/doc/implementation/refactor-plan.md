@@ -63,6 +63,7 @@ Production size is the total line count (`wc -l`) of `minks/plugin/*.ml`,
 | Follow-up: one dependency-identity comparison (`same-dependencies`) | `d87c1b07` | 3297 | +1 | checked at `398a16b4` |
 | Follow-up: `Minks.Inspect` in its own module | `7ebcb916` | 3305 | +8 | checked at `398a16b4` |
 | Follow-up: `record-fact` and `beta` shared through Spec | `398a16b4` | 3306 | +1 | checked |
+| Follow-up: one reader for the written arguments of Mixin and Struct parents | the commit after `aa61b5ab` | 3294 | −12 | not yet |
 
 The follow-ups were approved for consistency and organization rather than
 size. A shared reader for the two telescope-to-syntax walks (Mixin class
