@@ -224,10 +224,10 @@ Elpi Accumulate lp:{{
   % matching native heads also admit their existing conversion check.
   pred parent-names i:struct-parent, o:list field-name-info.
   parent-names (named-parent I _) Names :-
-    close I Cs, checked-field-names I Cs Stored,
+    metadata I (packed _ Stored _ _),
     minks.stored-projections I Ps,
-    std.map2 Stored Ps (r\p\n\ sigma k history origins\
-      r = named-field k history origins,
+    std.map2 Stored Ps (r\p\n\ sigma c k history origins\
+      r = named-field c history origins, component-key c k,
       n = named-field k history [inherited-field I k {projection-origin p} | origins]) Names.
 
   pred shares i:field-name-info, i:field-name-info.
@@ -432,10 +432,10 @@ Elpi Accumulate lp:{{
     if (Known = [native-base _ I]) (Continue I)
       (if (Known = []) (
          generate-base Head I Cs,
-         std.map Cs (c\n\ n = named-field {component-key c} [] []) Names,
+         std.map Cs (c\f\ f = named-field c [] []) Layout,
          std.map Cs component-key Keys, minks.stored-projections I Fields,
          Registration = native-base Head I,
-         Signature = declared (indt I) (packed [] Cs Names [] []),
+         Signature = declared (indt I) (packed [] Layout [] []),
          coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Registration),
          coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ Signature),
          std.map2 Keys Fields (k\p\r\ r = pr (pr k p) []) Rows,
@@ -542,15 +542,15 @@ Elpi Accumulate lp:{{
       with-heads Heads (
           add-distinct FlatParents [] ParentsRev,
           declare-packed Name {std.rev ParentsRev} Components {std.flatten Aliases} I Args,
-          align-field-names I Components Final Ordered,
+          align-field-names I Components Final Layout, std.map Layout field-spelling Ordered,
           register-keys I Origins Ordered (
             register-aliases I Slots Ordered,
             active-family I Args =>
-              finish Name Applications Branches Inherited Exports FlatParents {std.rev All} Components Ordered I))).
+              finish Name Applications Branches Inherited Exports FlatParents {std.rev All} Components Layout I))).
 
   pred finish i:id, i:list struct-parent, i:list (list component), i:list component,
-      i:list (pair id (option (list id))), i:list inductive, i:list inductive, i:list component, i:list field-name-info, i:inductive.
-  finish Name Applications Branches Inherited Exports FlatParents Ancestors Components Names I :-
+      i:list (pair id (option (list id))), i:list inductive, i:list inductive, i:list component, i:list (field-info component), i:inductive.
+  finish Name Applications Branches Inherited Exports FlatParents Ancestors Components Layout I :-
     std.assert! (generate-views Name FlatParents Ancestors Components I Views Packers)
       "Could not generate the structure",
     std.forall Views save-view,
@@ -564,7 +564,7 @@ Elpi Accumulate lp:{{
             generate-relative Name I Components Ancestors Views label keys interface fixed)
             ("Could not generate relative interface " ^ label),
           out = pr interface fixed) Interfaces),
-    Data = packed Applications Components Names Packers Interfaces,
+    Data = packed Applications Layout Packers Interfaces,
     coq.elpi.accumulate execution-site "minks.flat.db" (clause _ _ (declared (indt I) Data)).
   main _ :- usage.
 }}.
@@ -581,9 +581,8 @@ Elpi Accumulate lp:{{
     print-mixin Name Ref Direct Params.
   inspect Name Ref :-
     Ref = indt I, spec I Parents _, !,
-    close I Cs, checked-field-names I Cs Names,
-    struct-views I Views,
-    metadata I (packed Declared _ _ Packers Exports),
+    metadata I (packed Declared Fields Packers Exports), std.map Fields field-spelling Names,
+    close I Cs, struct-views I Views,
     current-layout I 0 Cs Params Layout,
     inspection-names Names => print-struct Declared Name Params Parents Layout Views Packers Exports.
 

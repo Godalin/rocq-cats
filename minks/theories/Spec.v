@@ -52,11 +52,12 @@ Elpi Db minks.flat.db lp:{{
 
   kind parent-field type.
   type inherited-field inductive -> id -> gref -> parent-field.
-  kind field-name-info type.
-  type named-field id -> list id -> list parent-field -> field-name-info.
+  kind field-info type -> type.
+  type named-field A -> list id -> list parent-field -> field-info A.
+  typeabbrev field-name-info (field-info id).
   kind declaration type.
   type relative minks-export -> declaration.
-  type packed list struct-parent -> list component -> list field-name-info ->
+  type packed list struct-parent -> list (field-info component) ->
       list constant -> list (pair inductive (list id)) -> declaration.
   typeabbrev role (option (option (pair id gref))).
   typeabbrev selection (pair gref (option (pair id gref))).
@@ -221,11 +222,12 @@ Elpi File minks.spec lp:{{
   metadata I Data :- minks.scoped-info I (pr Data _).
 
   pred struct-spec i:inductive, o:list struct-parent, o:list component.
-  struct-spec I Parents Cs :- metadata I (packed Parents Cs _ _ _).
+  struct-spec I Parents Cs :-
+    metadata I (packed Parents Fields _ _), std.map Fields (f\c\ f = named-field c _ _) Cs.
 
   pred struct-views i:inductive, o:list struct-conversion.
   struct-views I Vs :- declared (indt I) _, !, recorded-views I Vs.
-  struct-views I Vs :- minks.scoped-info I (pr (packed _ _ _ _ _) Vs).
+  struct-views I Vs :- minks.scoped-info I (pr (packed _ _ _ _) Vs).
 
   pred struct-view i:inductive, i:inductive, o:constant, o:view-registration.
   struct-view I T C M :- struct-views I Views, std.mem Views (conversion I T C M).
@@ -500,19 +502,18 @@ Elpi File minks.spec lp:{{
 
   % Account for each metadata row exactly once, in physical field order.
   pred align-field-names i:inductive, i:list component, i:list field-name-info,
-      o:list field-name-info.
+      o:list (field-info component).
   align-field-names _ [] [] [] :- !.
   align-field-names I [] Extra _ :- coq.error "Unexpected field metadata in" I Extra.
-  align-field-names I [slot Key _ _ | Cs] Rows [Row | Ordered] :-
+  align-field-names I [C | Cs] Rows [named-field C History Origins | Ordered] :-
+    component-key C Key,
     std.partition Rows (r\ r = named-field Key _ _) Matches Rest,
-    if (Matches = [Row]) true
+    if (Matches = [named-field _ History Origins]) true
       (coq.error "Expected exactly one field metadata entry in" I "for key" Key),
     align-field-names I Cs Rest Ordered.
 
-  pred checked-field-names i:inductive, i:list component, o:list field-name-info.
-  checked-field-names I Cs Names :-
-    metadata I (packed _ _ Rows _ _),
-    align-field-names I Cs Rows Names.
+  pred field-spelling i:field-info component, o:field-name-info.
+  field-spelling (named-field C H Origins) (named-field {component-key C} H Origins).
 
   pred struct-ancestors i:list struct-parent, o:list inductive.
   struct-ancestors Ps Is :-
