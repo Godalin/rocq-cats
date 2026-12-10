@@ -18,10 +18,11 @@ Parent order still determines the scope of explicit references.
 The [Mixin planner](../../theories/Mixin.v) opens the elaborated header,
 reads the registered parent shapes and builds each sharing assignment as a
 checked Elpi context: one variable per inherited binder and one local
-definition per export view. Each binder carries the same component record as a
-Struct field, whose identity class is a list of typed atoms: `origin P` for a
-registered projection and `bare H` for a witness requirement of mixin head `H`
-local to this declaration. A `bare` atom is never registered or stored; it
+definition per export view. The plan holds the same component list as a
+Struct context, with binder names beside it, and closes it the same way.
+Each component is the same record as a Struct field, whose identity class
+is a list of typed atoms: `origin P` for a registered projection and `bare H`
+for a witness requirement of mixin head `H` local to this declaration. A `bare` atom is never registered or stored; it
 joins an origin only when the plan under construction shares that requirement
 with an inherited component, and a keyed requirement never merges with another
 component merely because both have the same head.

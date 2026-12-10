@@ -56,29 +56,27 @@ Production size is the total line count (`wc -l`) of `minks/plugin/*.ml`,
 | C2: one entry for both commands; Struct inputs elaborated under the opened header | `844aaad6` | 3349 | +5 | checked |
 | P0: a shared bare requirement records its identity regardless of order | `45f5ff6d` | 3350 | +1 | not yet |
 | P1 (partial): one `share-comp` operation for compatibility and identity union | `81daa56d` | 3359 | +9 | not yet |
+| P1: the Mixin plan holds a plain component list; Struct's telescope closing is shared | the commit after `81daa56d` | 3329 | −30 | not yet |
 
-The steps after B added 45 lines. C1 and C2 unified representations and
-entry points without deleting algorithms. P1 extracted the shared operation
-but kept both surrounding merge procedures, which is a wrapper rather than
-a removal. The remaining work must delete one of the two context
-implementations.
+C1 and C2 unified representations and entry points without deleting
+algorithms. The first P1 commit extracted the shared operation but kept both
+surrounding merge procedures, a wrapper rather than a removal. The second
+removed the Mixin `inherited` wrapper: the plan now holds the same `comp`
+list as Struct, with binder names and shared marks beside it. Lookup uses
+`class-comp`, dependencies `comp-deps`, and closing the Struct
+`close-comps` moved to Spec. The written-key check runs when the selected
+plan introduces a binder. Since B the net change is +15 lines.
 
 ## Remaining work
 
-1. **One component context.** Mixin keeps `list inherited` (component,
-   binder name, written key, shared flag) with `same-identity`,
-   `merge-inherited`, `add-witness`, `add-ordinary`, `witness-row`,
-   `named-inherited`, `keep-key` and `close`. Struct keeps `list comp` with
-   `can-share`, `merge-comp`, `merge-rows` and `close-comps`. Make the Mixin
-   context a `list comp` with its extra data in a side table, so that
-   "look up, then share or introduce a variable" is one operation. Lookup
-   rules stay per command (`canShare` only in Struct).
-2. **One dependency ordering and telescope closing** (P2): Mixin `close` and
-   Struct `close-comps`.
-3. **Inspect** (P3): remove what remains of the symbolic dependency language,
+1. **Dependency ordering** (P2). Telescope closing is shared. Only Mixin
+   orders witnesses by dependency (`minks.order-witnesses`); Struct orders
+   by parent branches. Check whether one ordering rule covers both without
+   changing generated layouts.
+2. **Inspect** (P3): remove what remains of the symbolic dependency language,
    keeping the output syntax.
-4. **Host interface** (P4): remove the global refs that pass pending
+3. **Host interface** (P4): remove the global refs that pass pending
    declarations to Elpi, consolidate the module-scope code, and evaluate
    moving `component_keys` to Elpi.
 
-Before pushing the P0/P1 commits, run the full library check.
+Before pushing the P0 and P1 commits, run the full library check.

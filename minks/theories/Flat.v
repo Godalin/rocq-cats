@@ -93,17 +93,6 @@ Elpi File minks.flat lp:{{
       comp-key C K, coq.id->name K N, subst Env {comp-type C} Ty,
       T = fun N Ty Body, pi y\ pack-missing Cs [pr X y | Env] Build (Body y)).
 
-  % Bind the context variables of Cs as products around Tail.
-  pred close-comps i:list comp, i:(pred i:comp, o:name), i:term, o:term.
-  close-comps [] _ T T.
-  close-comps [C | Cs] Name T (prod N Ty Rest) :-
-    comp-var C X, comp-type C Ty, Name C N,
-    pi y\ sigma cs t\ ((copy X y :- !) => (std.map Cs copy-comp cs, copy T t)),
-      close-comps cs Name t (Rest y).
-
-  pred copy-comp i:comp, o:comp.
-  copy-comp (comp A K H M X T) (comp A K H M X U) :- copy T U.
-
   pred view-name i:id, i:inductive, o:id.
   view-name Child Ancestor Name :-
     coq.gref->id (indt Ancestor) AncestorName,

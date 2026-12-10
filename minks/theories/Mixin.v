@@ -57,49 +57,48 @@ Elpi Accumulate lp:{{
   % ---------------------------------------------------------------------
   % Plans: the inherited binders under the elaborated header.
 
-  % An inherited binder: its component, binder name, the key written by the
-  % requirement that introduced it, and whether a later parent shares it.
-  % The component key is the selected key, or the binder name when the
-  % requirement shares no key.
-  kind inherited type.
-  type inherited comp -> id -> option id -> bool -> inherited.
-
-  pred inherited-comp i:inherited, o:comp.
-  inherited-comp (inherited C _ _ _) C.
-
   % A parent view: variable, name, value and type.
   kind view type.
   type view term -> id -> term -> term -> view.
 
-  % Inherited binders and views in introduction order, and the names in use.
+  % The inherited components in introduction order, their binder names,
+  % the variables a later requirement shared, the parent views and the
+  % names in use. A component's key is the selected key, or its binder name
+  % when the requirement shares no key.
   kind plan type.
-  type plan list inherited -> list view -> list id -> plan.
+  type plan list comp -> list (pair term id) -> list term -> list view -> list id -> plan.
 
   % The selected plan reports its errors; a trial plan fails instead.
   pred strict-plan.
   pred plan-fail i:string.
   plan-fail Message :- strict-plan, !, coq.error Message.
 
-  % The component of the same identity class as a requirement.
-  pred same-identity i:list inherited, i:list identity, o:comp.
-  same-identity Is Lookup C :- std.map Is inherited-comp Cs, class-comp Cs Lookup C.
-
-  % Merge a requirement into that component, adding the identities of the
-  % requirement. Its type must agree with the component's by dependency
-  % identities and by Rocq conversion.
-  pred merge-inherited i:list inherited, i:comp, i:list identity, i:option gref, i:term,
-    o:list inherited, o:term.
-  merge-inherited Is C Added Head Ty Merged X :-
-    std.map Is inherited-comp Cs, C = comp _ _ _ Head X _,
+  % Share component C with a requirement of type Ty and identities Added.
+  pred share-requirement i:comp, i:list identity, i:term, i:plan, i:(plan -> term -> prop).
+  share-requirement C Added Ty (plan Cs Ns Ss Vs Rs) K :-
+    C = comp _ _ _ _ X Old,
     if (share-comp Cs C Added Ty Shared) true (
-      C = comp _ _ _ _ _ Old,
       coq.term->string Old A, coq.term->string Ty B,
       if (A = B)
         (Message is "Inherited universe instances disagree for a shared mixin: " ^ A)
         (Message is "Incompatible uses of a shared inherited mixin: " ^ A ^ " and " ^ B),
       plan-fail Message),
-    std.map Is (i\o\ sigma N W\ if (i = inherited C N W _)
-      (o = inherited Shared N W tt) (o = i)) Merged.
+    std.map Cs (c\d\ if (c = C) (d = Shared) (d = c)) Merged,
+    K (plan Merged Ns [X | Ss] Vs Rs) X.
+
+  % Introduce a component as a binder named after Base. A written key
+  % keeps its spelling.
+  pred introduce i:list identity, i:id, i:bool, i:option gref, i:id, i:term,
+    i:plan, i:(plan -> term -> prop).
+  introduce Class Key Written Head Base Ty (plan Cs Ns Ss Vs Rs) K :-
+    minks.fresh-id Base Rs N,
+    if (strict-plan, Written = tt, not (N = Base))
+      (coq.error {std.string.concat "" ["Inherited component key ", Base,
+         " is already in scope; its parameter cannot be renamed."]}) true,
+    if (Key = "") (CompKey = N) (CompKey = Key),
+    coq.id->name N Name,
+    @pi-decl Name Ty x\
+      K (plan {std.append Cs [comp Class CompKey [] Head x Ty]} [pr x N | Ns] Ss Vs [N | Rs]) x.
 
   pred lower-first i:string, o:string.
   lower-first S T :-
@@ -144,33 +143,21 @@ Elpi Accumulate lp:{{
   % its written key or its mixin head.
   pred add-witness i:term, i:option (pair id gref), i:list selection,
     i:plan, i:(plan -> term -> prop).
-  add-witness Raw Written Choices (plan Is Vs Rs) K :-
+  add-witness Raw Written Choices Plan K :-
     beta Raw Ty,
     std.assert! (mixin-head Ty (some H))
       "Expected a parent mixin parameter indexed by earlier parameters.",
-    requirement Written Choices H Lookup Class Key,
-    if (same-identity Is Lookup C)
-      (merge-inherited Is C Class (some H) Ty Merged X, K (plan Merged Vs Rs) X)
-      (if (Written = some (pr Base _)) true (head-name H Base),
-       minks.fresh-id Base Rs N, coq.id->name N Name,
-       if (Key = "") (CompKey = N) (CompKey = Key),
-       @pi-decl Name Ty x\
-         K (plan {std.append Is [inherited (comp Class CompKey [] (some H) x Ty) N
-           {written Written} ff]} Vs [N | Rs]) x).
-
-  pred written i:option (pair id gref), o:option id.
-  written (some (pr K _)) (some K).
-  written none none.
+    requirement Written Choices H Lookup Class Key, Plan = plan Cs _ _ _ _,
+    if (class-comp Cs Lookup C) (share-requirement C Class Ty Plan K)
+      (if (Written = some (pr Base _)) (Keep = tt) (head-name H Base, Keep = ff),
+       introduce Class Key Keep (some H) Base Ty Plan K).
 
   % An ordinary field of an export is shared by the origin of its key.
   pred add-ordinary i:term, i:pair id gref, i:plan, i:(plan -> term -> prop).
-  add-ordinary Ty (pr Key P) (plan Is Vs Rs) K :-
-    if (same-identity Is [origin P] C)
-      (merge-inherited Is C [origin P] none Ty Merged X, K (plan Merged Vs Rs) X)
-      (minks.fresh-id Key Rs N, coq.id->name N Name,
-       @pi-decl Name Ty x\
-         K (plan {std.append Is [inherited (comp [origin P] Key [] none x Ty) N (some Key) ff]}
-           Vs [N | Rs]) x).
+  add-ordinary Ty (pr Key P) Plan K :-
+    Plan = plan Cs _ _ _ _,
+    if (class-comp Cs [origin P] C) (share-requirement C [origin P] Ty Plan K)
+      (introduce [origin P] Key tt none Key Ty Plan K).
 
   pred inherit i:list parent-entry, i:list selection, i:plan, i:(plan -> prop).
   inherit [] _ P K :- K P.
@@ -180,7 +167,7 @@ Elpi Accumulate lp:{{
   % Elaborate the written arguments in the current scope, with earlier
   % views unfolded, then add the parameters of the parent in order.
   pred inherit-parent i:int, i:gref, i:parent-shape, i:list selection, i:plan, i:(plan -> prop).
-  inherit-parent I Ref (pr Roles Combination) Choices (plan Is Vs Rs) K :-
+  inherit-parent I Ref (pr Roles Combination) Choices (plan Cs Ns Ss Vs Rs) K :-
     std.map Roles (r\b\ if (r = none) (b = ff) (b = tt)) Mask,
     minks.parent-values I Mask Head Raw Diagnostic,
     if (Diagnostic = ok) true (Diagnostic = error Message, plan-fail Message),
@@ -188,7 +175,7 @@ Elpi Accumulate lp:{{
     (Defs => std.map Raw (t\u\ copy t u) Values),
     std.fold Values Rs value-names Reserved,
     coq.typecheck Head Ty ok,
-    add-params Ty Roles Values Ref Head Combination Choices [] (plan Is Vs Reserved) K.
+    add-params Ty Roles Values Ref Head Combination Choices [] (plan Cs Ns Ss Vs Reserved) K.
 
   pred add-params i:term, i:list role, i:list term, i:gref, i:term,
     i:option (pair gref (list export-field)), i:list selection, i:list term, i:plan, i:(plan -> prop).
@@ -232,13 +219,13 @@ Elpi Accumulate lp:{{
 
   % Identical views are introduced once.
   pred add-view i:gref, i:term, i:list term, i:plan, i:(plan -> prop).
-  add-view Ref CtorHead Args (plan Is Vs Rs) K :-
+  add-view Ref CtorHead Args (plan Cs Ns Ss Vs Rs) K :-
     coq.mk-app CtorHead Args Value,
-    if (std.mem Vs (view _ _ Old _), same-view Old Value, !) (K (plan Is Vs Rs))
+    if (std.mem Vs (view _ _ Old _), same-view Old Value, !) (K (plan Cs Ns Ss Vs Rs))
       (if (coq.typecheck Value Ty ok) true
          (plan-fail {std.string.concat " " ["Ill-typed view of", {coq.gref->id Ref}]}),
        head-name Ref Base, minks.fresh-id Base Rs N, coq.id->name N Name,
-       @pi-def Name Ty Value x\ K (plan Is {std.append Vs [view x N Value Ty]} [N | Rs])).
+       @pi-def Name Ty Value x\ K (plan Cs Ns Ss {std.append Vs [view x N Value Ty]} [N | Rs])).
 
   % ---------------------------------------------------------------------
   % The selected plan as a telescope over the header.
@@ -259,47 +246,30 @@ Elpi Accumulate lp:{{
     !, std.filter Pending (row\ not (row = pr Key _)) Rest,
     minks.order-witnesses Rest Order.
 
-  pred witness-row i:list inherited, i:inherited, o:witness-row.
-  witness-row Is (inherited (comp _ _ _ _ _ Ty) N _ S) (pr N (pr S Deps)) :-
-    std.map-filter Is (i\d\ sigma y\ i = inherited (comp _ _ _ _ y _) d _ _, occurs y Ty) Deps.
+  pred witness-row i:list comp, i:list (pair term id), i:list term, i:comp, o:witness-row.
+  witness-row Cs Ns Ss C (pr N (pr Shared Deps)) :-
+    comp-var C X, std.lookup Ns X N,
+    if (std.mem Ss X) (Shared = tt) (Shared = ff),
+    comp-deps Cs {comp-type C} Ys, std.map Ys (std.lookup Ns) Deps.
 
-  pred order-inherited i:list inherited, o:list inherited.
-  order-inherited Is Ordered :-
-    std.map Is (witness-row Is) Rows,
-    std.assert! (minks.order-witnesses Rows Order) "Cyclic inherited mixin dependencies.",
-    std.map Order (named-inherited Is) Ordered.
-
-  pred named-inherited i:list inherited, i:id, o:inherited.
-  named-inherited Is N I :- std.mem Is I, I = inherited _ N _ _, !.
-
-  pred abstract i:term, i:term, o:term -> term.
-  abstract X T F :- pi y\ (copy X y :- !) => copy T (F y).
-
-  pred close i:list inherited, i:list view, o:term.
-  close [] [] (sort prop).
-  close [] [view X N V Ty | Vs] (let Name Ty V F) :-
-    close [] Vs T, coq.id->name N Name, abstract X T F.
-  close [inherited (comp _ _ _ _ X Ty) N _ _ | Is] Vs (prod Name Ty F) :-
-    close Is Vs T, coq.id->name N Name, abstract X T F.
-
-  % Inherited component keys keep their spelling.
-  pred keep-key i:inherited.
-  keep-key (inherited _ Name (some Key) _) :- not (Key = Name), !,
-    coq.error {std.string.concat "" ["Inherited component key ", Key,
-      " is already in scope; its parameter cannot be renamed."]}.
-  keep-key _.
+  pred close-views i:list view, o:term.
+  close-views [] (sort prop).
+  close-views [view X N V Ty | Vs] (let Name Ty V F) :-
+    close-views Vs T, coq.id->name N Name, pi y\ (copy X y :- !) => copy T (F y).
 
   pred finish-plan i:plan, o:term, o:list bool, o:list (option selection).
-  finish-plan (plan Is Vs _) Telescope Mask Roles :-
-    std.forall Is keep-key,
-    order-inherited Is Ordered,
-    close Ordered Vs Telescope,
-    std.map Ordered (i\b\ if (i = inherited (comp _ _ _ (some _) _ _) _ _ _) (b = tt) (b = ff)) Mask,
+  finish-plan (plan Cs Ns Ss Vs _) Telescope Mask Roles :-
+    std.map Cs (witness-row Cs Ns Ss) Rows,
+    std.assert! (minks.order-witnesses Rows Order) "Cyclic inherited mixin dependencies.",
+    std.map Order (n\c\ sigma x\ std.mem Ns (pr x n), with-var Cs x c) Ordered,
+    close-comps Ordered (c\n\ sigma x i\ comp-var c x, std.lookup Ns x i, coq.id->name i n)
+      {close-views Vs} Telescope,
+    std.map Ordered (c\b\ if (c = comp _ _ _ (some _) _ _) (b = tt) (b = ff)) Mask,
     std.map Ordered registration-role Roles.
 
   % Only the selected keys are registered, never declaration-local atoms.
-  pred registration-role i:inherited, o:option selection.
-  registration-role (inherited (comp Class Key _ (some H) _ _) _ _ _) (some (pr H Selected)) :- !,
+  pred registration-role i:comp, o:option selection.
+  registration-role (comp Class Key _ (some H) _ _) (some (pr H Selected)) :- !,
     std.filter Class (i\ sigma o\ i = origin o) Origins,
     if (Origins = [origin P | _]) (Selected = some (pr Key P)) (Selected = none).
   registration-role _ none.
@@ -309,7 +279,7 @@ Elpi Accumulate lp:{{
 
   pred feasible i:list parent-entry, i:list id, i:list selection.
   feasible Parents Reserved Chosen :-
-    not (not (inherit Parents Chosen (plan [] [] Reserved) (_\ true))).
+    not (not (inherit Parents Chosen (plan [] [] [] [] Reserved) (_\ true))).
 
   typeabbrev checked-choice (pair (list gref) (list selection)).
 
@@ -350,7 +320,7 @@ Elpi Accumulate lp:{{
     std.map Section (c\n\ coq.gref->id (const c) n) SectionNames,
     std.append Header SectionNames Reserved,
     select-plan Entries Reserved Choices Chosen,
-    strict-plan => inherit Entries Chosen (plan [] [] Reserved)
+    strict-plan => inherit Entries Chosen (plan [] [] [] [] Reserved)
       (p\ finish-plan p Telescope Mask Roles).
 
   % The mixin heads of the fields of an export constructor.

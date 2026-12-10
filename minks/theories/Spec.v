@@ -280,6 +280,17 @@ Elpi File minks.spec lp:{{
     compatible Cs Head Old Ty,
     std.filter Added (i\ not (std.mem Class i)) New, std.append Class New Union.
 
+  % Bind the context variables of Cs as products around Tail.
+  pred close-comps i:list comp, i:(pred i:comp, o:name), i:term, o:term.
+  close-comps [] _ T T.
+  close-comps [C | Cs] Name T (prod N Ty Rest) :-
+    comp-var C X, comp-type C Ty, Name C N,
+    pi y\ sigma cs t\ ((copy X y :- !) => (std.map Cs copy-comp cs, copy T t)),
+      close-comps cs Name t (Rest y).
+
+  pred copy-comp i:comp, o:comp.
+  copy-comp (comp A K H M X T) (comp A K H M X U) :- copy T U.
+
   pred spelled i:list comp, i:id.
   spelled Cs K :- std.exists Cs (c\ std.mem {comp-spellings c} K).
 
