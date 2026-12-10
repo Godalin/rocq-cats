@@ -26,7 +26,8 @@ These hold for every step. A step that cannot meet them stops for a decision.
 - No symbolic dependency language: dependencies are read from checked terms.
 - Do not weaken component-identity semantics to reduce code size.
 - Replace old representations instead of wrapping them.
-- `Minks.Inspect` output syntax is preserved.
+- `Minks.Inspect` output is preserved, except the mixin parameter summary,
+  which the user allowed to become a readable format (2026-12-10).
 - Documentation is committed with the code it describes.
 
 ## Acceptance for each step
@@ -58,6 +59,7 @@ Production size is the total line count (`wc -l`) of `minks/plugin/*.ml`,
 | P1 (partial): one `share-comp` operation for compatibility and identity union | `81daa56d` | 3359 | +9 | checked at `a968052a` |
 | P1: the Mixin plan holds a plain component list; Struct's telescope closing is shared | `a968052a` | 3329 | −30 | checked |
 | P4 (part): one pending-declaration record; one helper for closed-module queries | `30d1aa6e` | 3318 | −11 | checked |
+| P3: readable mixin Inspect output; the symbolic dependency language is removed | the commit after `3651b7b4` | 3296 | −22 | not yet |
 
 C1 and C2 unified representations and entry points without deleting
 algorithms. The first P1 commit extracted the shared operation but kept both
@@ -68,7 +70,7 @@ list as Struct, with binder names and shared marks beside it. Lookup uses
 `close-comps` moved to Spec. The written-key check runs when the selected
 plan introduces a binder. Since B the net change is +15 lines.
 
-## Remaining work
+## Work items
 
 1. **Dependency ordering** (P2): investigated, not changed. Telescope
    closing is shared. The two orderings use different notions of sharing:
@@ -82,17 +84,25 @@ plan introduces a binder. Since B the net change is +15 lines.
    Replacing the Mixin topological order by the partition makes that
    declaration fail; Struct using the topological order would only add code.
    Keep both.
-2. **Inspect** (P3): remove what remains of the symbolic dependency language,
-   keeping the output syntax.
+2. **Inspect** (P3): done. The mixin summary printed the internal
+   dependency structure (`mixin-val`, `mixin-dep`, `leaf (position N)`).
+   By the user's decision (2026-12-10) the output changed: each class
+   parameter is printed on its own line under its binder name, an ordinary
+   parameter with its Rocq type and a component with its mixin and inputs,
+   reusing the Struct field printer. The constraint that Inspect output be
+   kept verbatim no longer applies to this summary.
 3. **Host interface** (P4). Done: the five global refs that passed the
    declaration in progress to Elpi (Mixin parents and class declaration,
    Struct inputs, header and layout) are one `pending` record, and the four
    `minks.scoped-*` builtins share one closed-module query helper. They
    cannot be removed: command arguments cannot carry syntax to elaborate
    later under the opened header, and the native declarations need the
-   written binders. Remaining: `component_keys` (Key-Reuse check, descriptor
-   and Inspect printing), together with P3 and a separate plan, since the
-   Inspect output must stay identical.
+   written binders. `component_keys.ml` stays in OCaml (decided 2026-12-10). It
+   closes native telescopes, reindexes de Bruijn variables and prints with
+   the Rocq printer for Inspect, which are host operations. Only the
+   Key-Reuse `check` could move, which would add Elpi code without removing
+   the descriptor it shares with printing. Its judgment is the one Spec's
+   `compatible` applies, as [audit.md](audit.md) states.
 
 At `30d1aa6e`, `@check-library`, `@minks/runtest` and `@check-tests` pass
 and the full golden dump, including Cats modules, matches C2.

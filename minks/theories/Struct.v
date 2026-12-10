@@ -589,18 +589,24 @@ Elpi Accumulate lp:{{
 
   pred type-text i:labels, i:list inductive, i:string, i:id, i:term, o:string.
   type-text Env Parents Mode Key Ty Line :-
-    mixin-head Ty (some Ref), !,
-    coq.safe-dest-app Ty _ Args, std.map Args (input-text Env) Labels,
+    component-text Env Ty Text, !,
     parent-sources Parents Key Sources,
     if (Sources = []) (Suffix = " (declared here)")
       (Suffix is " (from " ^ {std.string.concat ", " Sources} ^ ")"),
-    Line is "  " ^ Key ^ " : " ^ {coq.gref->id Ref} ^ " " ^ {bracketed Labels} ^ Suffix ^ Mode.
+    Line is "  " ^ Key ^ " : " ^ Text ^ Suffix ^ Mode.
   type-text Env _ Mode Key Ty Line :-
     if (Ty = sort _) (Label = "Type") (
       coq.safe-dest-app Ty Head Args, head-ref Head Ref,
       std.map Args (input-text Env) Labels,
       std.string.concat " " [{coq.gref->id Ref} | Labels] Label),
     Line is "  " ^ Key ^ " : " ^ Label ^ Mode.
+
+  % A component type: its mixin and its inputs.
+  pred component-text i:labels, i:term, o:string.
+  component-text Env Ty Text :-
+    mixin-head Ty (some Ref), coq.safe-dest-app Ty _ Args,
+    std.map Args (input-text Env) Labels,
+    Text is {coq.gref->id Ref} ^ " " ^ {bracketed Labels}.
 
   % The direct parents with a field of the given current key.
   pred parent-sources i:list inductive, i:id, o:list id.
@@ -613,59 +619,29 @@ Elpi Accumulate lp:{{
       (Sources = []).
 
   % ---------------------------------------------------------------------
-  % Mixins: the parameter roles, with the inputs of each witness.
-  kind mixin-param type.
-  type mixin-val mixin-param.
-  type mixin-dep gref -> list (dependency argument-ref) -> mixin-param.
-  kind argument-ref type.
-  type position int -> argument-ref.
-  type section-ref constant -> argument-ref.
-  kind dependency type -> type.
-  type leaf A -> dependency A.
-  type projection-input constant -> list (dependency A) -> dependency A.
-  type host-input scoped-term -> list A -> dependency A.
-  kind scoped-term type.
-  type scope-arg (term -> scoped-term) -> scoped-term.
-  type scope-body term -> scoped-term.
+  % Mixins: each class parameter in telescope order, by its binder name.
+  % An ordinary parameter shows its Rocq type; a component witness shows
+  % its mixin and inputs as in Struct entries.
+  pred mixin-lines i:term, i:labels, i:list bool, o:list string.
+  mixin-lines (let _ _ V B) Env Cs Ls :- !, mixin-lines (B V) Env Cs Ls.
+  mixin-lines (prod N Ty B) Env [Component | Cs] [Line | Ls] :- !,
+    coq.name->id N Name,
+    if (Component = tt) (Label = Name) (Label is "param:" ^ Name),
+    if (Component = tt, component-text Env Ty T) (Text = T) (coq.term->string Ty Text),
+    Line is "  " ^ Name ^ " : " ^ Text,
+    @pi-decl N Ty x\ mixin-lines (B x) [pr x Label | Env] Cs Ls.
+  mixin-lines _ _ [] [].
 
-  pred parameter-input i:list (pair term argument-ref), i:term, o:dependency argument-ref.
-  parameter-input Env T (leaf R) :- std.mem Env (pr T R), !.
-  parameter-input Env T (projection-input C Args) :-
-    projection-app T C Terms, !, std.map Terms (parameter-input Env) Args.
-  parameter-input Env T (host-input Expr Refs) :- scope-term Env T Expr Refs.
-
-  % Abstract exactly the inputs that occur in the term.
-  pred scope-term i:list (pair term A), i:term, o:scoped-term, o:list A.
-  scope-term [] T (scope-body Body) [] :- copy T Body.
-  scope-term [pr Var Ref | Rest] T Expr Refs :-
-    if (pi marker\ sigma body\ ((copy Var marker :- !) => copy T body), occurs marker body)
-      (Expr = scope-arg Body, Refs = [Ref | More],
-       pi x\ (copy Var x :- !) => scope-term Rest T (Body x) More)
-      (scope-term Rest T Expr Refs).
-
-  pred mixin-params i:term, i:list (pair term argument-ref), i:int, i:list (option selection),
-      o:list mixin-param.
-  mixin-params (let _ _ V B) Env N Bs Ps :- !, mixin-params (B V) Env N Bs Ps.
-  mixin-params (prod _ Ty B) Env N [Binding | Bs] [P | Ps] :- !,
-    if (Binding = none) (P = mixin-val) (
-      mixin-head Ty (some Ref), coq.safe-dest-app Ty _ Args,
-      std.map Args (parameter-input Env) Inputs, P = mixin-dep Ref Inputs),
-    M is N + 1, pi x\ mixin-params (B x) [pr x (position N) | Env] M Bs Ps.
-  mixin-params _ _ _ [] [].
-
-  pred print-mixin i:id, i:gref, i:list gref, i:list (option selection).
-  print-mixin Name Ref Direct Bindings :-
+  pred print-mixin i:id, i:gref, i:list gref, i:list bool.
+  print-mixin Name Ref Direct Components :-
     std.map Direct coq.gref->id Parents,
     Title is "Minks mixin " ^ Name,
     Dependencies is "Direct dependencies: " ^ {bracketed Parents},
     coq.env.typeof Ref Raw,
     (@redflags! coq.redflags.beta => coq.reduction.lazy.norm Raw Ty),
-    coq.env.section-variables Vars,
-    std.map Vars (c\p\ p = pr (global (const c)) (section-ref c)) Ambient,
-    mixin-params Ty Ambient 0 Bindings Params,
-    Order is "Parameter order: " ^ {term_to_string Params},
+    mixin-lines Ty [] Components Params,
     combination-lines Ref Extra,
-    coq.say {std.string.concat "\n" [Title, Dependencies, Order | Extra]}.
+    coq.say {std.string.concat "\n" [Title, Dependencies, "Parameter order:" | {std.append Params Extra}]}.
 
   % An export prints its remaining fields over its parameters. Without a
   % packed base, the last parameters are the fixed components.
@@ -771,11 +747,13 @@ Elpi Accumulate lp:{{
   pred inspect i:id, i:gref.
   inspect Name (indt I) :-
     mixin-bindings I Direct Bindings, !,
-    print-mixin Name (indt I) Direct Bindings.
+    std.map Bindings (b\c\ if (b = none) (c = ff) (c = tt)) Components,
+    print-mixin Name (indt I) Direct Components.
   inspect Name (indt I) :-
-    mixin-combination (indt I) _ _ _ _, !,
-    coq.env.indt I tt N _ _ _ _, std.map {std.iota N} (_\b\ b = none) Bindings,
-    print-mixin Name (indt I) [] Bindings.
+    mixin-combination (indt I) _ Fixed _ _, !,
+    coq.env.indt I tt N _ _ _ _, Ordinary is N - {std.length Fixed},
+    std.map {std.iota N} (i\c\ if (i < Ordinary) (c = ff) (c = tt)) Components,
+    print-mixin Name (indt I) [] Components.
   inspect Name (indt I) :-
     metadata I (packed Declared _ Packers Exports), !,
     struct-views I Views, struct-ancestors Declared Parents,

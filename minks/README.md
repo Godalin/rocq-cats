@@ -147,8 +147,7 @@ Minks.Mixin Name binders
   a parent argument that is later supplied as `(A := B)`. Nested sections
   discharge one at a time. Importing the module preserves this information.
 - **Output.** Use `Minks.Inspect Name.` to see the direct dependencies and
-  the full parameter order. Positions shown in a dependency's argument list
-  are zero-based indices into that order.
+  the full parameter order, one parameter per line under its binder name.
 
 ### `Minks.Struct`
 
@@ -444,7 +443,21 @@ without adding a constructor argument or dropping the view.
   a stored projection such as `Rng_hasMul` also identifies its key.
   An alias can have different meanings in independent structures. The
   command reports every matching identity, with one telescope per key.
-- **Mixin output.** The command lists direct dependencies and ordered parameter metadata.
+- **Mixin output.** The command lists direct dependencies, then each class
+  parameter in telescope order under its actual binder name. An ordinary
+  parameter shows its Rocq type. A component witness shows its mixin and
+  inputs as in Struct entries: a component by its binder name, an ordinary
+  parameter or section variable as `param:A`, a projection applied to
+  inputs in parentheses, and any other term in parentheses:
+
+  ```
+  Parameter order:
+    A : Type
+    hasPoint : HasPoint [param:A]
+    hasChosen : HasChosen [param:A, hasPoint]
+  ```
+
+  For a field-key export, the fixed components are shown as components.
 - **Structure output.** The summary lists the resolved parents, including generated native bases.
   It reports fields in packed order, selected dependency keys, inherited sources,
   and instance status. It also lists conversions and
