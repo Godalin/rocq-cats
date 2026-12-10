@@ -65,6 +65,17 @@ Production size is the total line count (`wc -l`) of `minks/plugin/*.ml`,
 | Follow-up: `record-fact` and `beta` shared through Spec | `398a16b4` | 3306 | +1 | checked |
 | Follow-up: one reader for the written arguments of Mixin and Struct parents | `e66ce7c1` | 3294 | −12 | checked |
 
+Flat.v and Relative.v were reviewed for duplicated view and export
+generation (2026-12-10) and left unchanged. Assembly, packing and index
+inference already go through shared helpers (`self-env`, `field-env`,
+`assemble`, `pack-missing`, `match-layout`). Records are declared in two
+ways on purpose: a packed structure through the host, because its fields
+include local definitions for parent views and it reuses the written
+header; a generated native base or relative interface through Elpi
+`add-indt`, from a declaration Elpi builds. The remaining overlaps
+(`bind-header`/`abstract-term`, the projection reads in `inferred-body`)
+are a few lines each.
+
 The follow-ups were approved for consistency and organization rather than
 size. A shared reader for the two telescope-to-syntax walks (Mixin class
 binders, packed record fields) was tried and dropped: it added 8 lines.
