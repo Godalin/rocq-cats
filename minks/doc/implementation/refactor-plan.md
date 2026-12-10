@@ -63,7 +63,7 @@ Production size is the total line count (`wc -l`) of `minks/plugin/*.ml`,
 | Follow-up: one dependency-identity comparison (`same-dependencies`) | `d87c1b07` | 3297 | +1 | checked at `398a16b4` |
 | Follow-up: `Minks.Inspect` in its own module | `7ebcb916` | 3305 | +8 | checked at `398a16b4` |
 | Follow-up: `record-fact` and `beta` shared through Spec | `398a16b4` | 3306 | +1 | checked |
-| Follow-up: one reader for the written arguments of Mixin and Struct parents | the commit after `aa61b5ab` | 3294 | −12 | not yet |
+| Follow-up: one reader for the written arguments of Mixin and Struct parents | `e66ce7c1` | 3294 | −12 | checked |
 
 The follow-ups were approved for consistency and organization rather than
 size. A shared reader for the two telescope-to-syntax walks (Mixin class
@@ -112,5 +112,5 @@ plan introduces a binder. Since B the net change is +15 lines.
    the descriptor it shares with printing. Its judgment is the one Spec's
    `compatible` applies, as [audit.md](audit.md) states.
 
-At `398a16b4`, `@check-library`, `@minks/runtest` and `@check-tests` pass
+At `e66ce7c1`, `@check-library`, `@minks/runtest` and `@check-tests` pass
 and the full golden dump, including Cats modules, matches C2.
