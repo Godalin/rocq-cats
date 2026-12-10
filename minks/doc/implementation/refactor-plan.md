@@ -60,6 +60,13 @@ Production size is the total line count (`wc -l`) of `minks/plugin/*.ml`,
 | P1: the Mixin plan holds a plain component list; Struct's telescope closing is shared | `a968052a` | 3329 | −30 | checked |
 | P4 (part): one pending-declaration record; one helper for closed-module queries | `30d1aa6e` | 3318 | −11 | checked |
 | P3: readable mixin Inspect output; the symbolic dependency language is removed | `b9e971b2` | 3296 | −22 | checked |
+| Follow-up: one dependency-identity comparison (`same-dependencies`) | `d87c1b07` | 3297 | +1 | checked at `398a16b4` |
+| Follow-up: `Minks.Inspect` in its own module | `7ebcb916` | 3305 | +8 | checked at `398a16b4` |
+| Follow-up: `record-fact` and `beta` shared through Spec | `398a16b4` | 3306 | +1 | checked |
+
+The follow-ups were approved for consistency and organization rather than
+size. A shared reader for the two telescope-to-syntax walks (Mixin class
+binders, packed record fields) was tried and dropped: it added 8 lines.
 
 C1 and C2 unified representations and entry points without deleting
 algorithms. The first P1 commit extracted the shared operation but kept both
@@ -104,5 +111,5 @@ plan introduces a binder. Since B the net change is +15 lines.
    the descriptor it shares with printing. Its judgment is the one Spec's
    `compatible` applies, as [audit.md](audit.md) states.
 
-At `b9e971b2`, `@check-library`, `@minks/runtest` and `@check-tests` pass
+At `398a16b4`, `@check-library`, `@minks/runtest` and `@check-tests` pass
 and the full golden dump, including Cats modules, matches C2.
