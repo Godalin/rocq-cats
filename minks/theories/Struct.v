@@ -83,22 +83,19 @@ Elpi Accumulate lp:{{
   with-heads [selected-head Key Kind Head | Hs] Goal :-
     scope-head Key Kind Head (with-heads Hs Goal).
 
-  pred parent-telescope i:inductive, o:term.
-
   pred scope-parents i:list (pair inductive term), i:prop.
   scope-parents [] Goal :- Goal.
   scope-parents [pr I Ty | Rest] Goal :-
     spec I Parents _, coq.safe-dest-app Ty Head Args,
-    if (parent-type-in-scope I Prior)
+    if (parent-instance I Prior _)
       (std.assert-ok! (coq.unify-eq Ty Prior) "Incompatible applications of a shared parent",
        scope-parents Rest Goal)
       (close I Cs, coq.env.indt I tt _ _ _ [K] _,
        if (Head = pglobal _ U) (@uinstance! U => coq.env.typeof (indc K) CtorTy)
          (coq.env.typeof (indc K) CtorTy),
-       coq.subst-prod Args CtorTy FieldsTy, read-slots FieldsTy [] Cs Layout,
+       coq.subst-prod Args CtorTy FieldsTy, read-slots (c\h\s\ s = pr c h) FieldsTy [] Cs Slots,
        std.map Parents (ancestor-type I Ty Args) More,
-       parent-type-in-scope I Ty => parent-inputs I Args => parent-components I Layout =>
-         parent-telescope I FieldsTy => scope-parents {std.append More Rest} Goal).
+       parent-instance I Ty Slots => scope-parents {std.append More Rest} Goal).
 
   pred with-components i:list component, i:list (pair id term),
       i:(list (pair id term) -> prop).
@@ -335,20 +332,19 @@ Elpi Accumulate lp:{{
     if (Selection = some Ks)
       (std.map Ks (resolve-spelling Before Final) Values, Deps = some Values) (Deps = none).
 
-  pred remap-component i:list (pair id id), i:component, o:component.
-  remap-component Map (slot K Kind Ds) (slot J Kind Args) :-
+  pred rename-parent-slot i:list (pair id id), i:pair component term, o:pair component prop.
+  rename-parent-slot Map (pr (slot K Kind Ds) Head) (pr (slot J Kind Args) (selected-head J Kind Head)) :-
     std.mem Map (pr K J), std.map Ds (map-input (translate-key Map)) Args.
 
   pred scope-parent-keys i:list inductive, i:list field-name-info, i:prop.
   scope-parent-keys [] _ Goal :- Goal.
   scope-parent-keys [I | Is] Names Goal :-
-    close I Cs,
-    std.map Cs (c\p\ sigma k j os\ component-key c k,
+    parent-instance I _ Slots,
+    std.map Slots (s\p\ sigma k j os\ s = pr (slot k _ _) _,
       std.mem Names (named-field j _ os), std.mem os (inherited-field I k _), p = pr k j) Map,
     std.map Map (p\j\ p = pr _ j) Targets,
     distinct-selection Targets,
-    std.map Cs (remap-component Map) Layout,
-    parent-telescope I Ty, layout-heads Ty Layout Heads,
+    std.unzip {std.map Slots (rename-parent-slot Map)} Layout Heads,
     (parent-components I Layout :- !) => with-heads Heads (scope-parent-keys Is Names Goal).
 
   pred expand-parts i:list component, i:list id, i:list (pair id id), o:list component.
@@ -538,7 +534,7 @@ Elpi Accumulate lp:{{
       if (e = pr _ (some ks)) (std.forall ks (k\
         if (std.mem Final (named-field k _ _)) true (require-fresh Final k))) true),
     std.map Entries (e\ps\ e = entry _ ps _ _ _) Aliases,
-    ancestors FlatParents [] All,
+    std.assert! (ancestors FlatParents [] All) "Could not read the ancestors",
     scope-parent-keys All Final (
       std.map Applications parent-layout Branches, close-parents Branches Inherited,
       with-components Inherited [] (env\
@@ -550,12 +546,12 @@ Elpi Accumulate lp:{{
           register-keys I Origins Ordered (
             register-aliases I Slots Ordered,
             active-family I Args =>
-              finish Name Applications Branches Inherited Exports FlatParents Components Ordered I))).
+              finish Name Applications Branches Inherited Exports FlatParents {std.rev All} Components Ordered I))).
 
   pred finish i:id, i:list struct-parent, i:list (list component), i:list component,
-      i:list (pair id (option (list id))), i:list inductive, i:list component, i:list field-name-info, i:inductive.
-  finish Name Applications Branches Inherited Exports FlatParents Components Names I :-
-    std.assert! (generate-views Name FlatParents Components I Views Packers)
+      i:list (pair id (option (list id))), i:list inductive, i:list inductive, i:list component, i:list field-name-info, i:inductive.
+  finish Name Applications Branches Inherited Exports FlatParents Ancestors Components Names I :-
+    std.assert! (generate-views Name FlatParents Ancestors Components I Views Packers)
       "Could not generate the structure",
     std.forall Views save-view,
     % Check exports in the context of the completed record and its actual inputs.
@@ -565,7 +561,7 @@ Elpi Accumulate lp:{{
         (e\out\ sigma label selection keys interface fixed\
           e = pr label selection, export-keys Branches Inherited selection keys,
           std.assert! (@keep-alg-univs! =>
-            generate-relative Name I Components FlatParents Views label keys interface fixed)
+            generate-relative Name I Components Ancestors Views label keys interface fixed)
             ("Could not generate relative interface " ^ label),
           out = pr interface fixed) Interfaces),
     Data = packed Applications Components Names Packers Interfaces,

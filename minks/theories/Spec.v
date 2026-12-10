@@ -447,13 +447,16 @@ Elpi File minks.spec lp:{{
     N > 0, !, coq.name->id Name Label, Next is N - 1,
     parameter-key Label Key,
     pi x\ read-layout (Body x) Next [pr x Key | Inputs] Cs Params Out.
-  read-layout Ty 0 Inputs Cs [] Out :- read-slots Ty Inputs Cs Out.
+  read-layout Ty 0 Inputs Cs [] Out :- read-slots (c\_\s\ s = c) Ty Inputs Cs Out.
 
-  pred read-slots i:term, i:list (pair term id), i:list component, o:list component.
-  read-slots _ _ [] [].
-  read-slots (prod _ Ty Body) Inputs [slot Key Kind _ | Cs] [slot Key Kind Args | Rest] :-
-    coq.safe-dest-app Ty _ Terms, std.map Terms (read-input (input-label Inputs) (layout-environment Inputs)) Args,
-    pi x\ read-slots (Body x) [pr x Key | Inputs] Cs Rest.
+  pred read-slots i:(pred i:component, i:term, o:A), i:term, i:list (pair term id),
+      i:list component, o:list A.
+  read-slots _ _ _ [] [].
+  read-slots Keep (prod _ Ty Body) Inputs [slot Key Kind _ | Cs] [S | Rest] :-
+    coq.safe-dest-app Ty Head Terms,
+    std.map Terms (read-input (input-label Inputs) (layout-environment Inputs)) Args,
+    Keep (slot Key Kind Args) Head S,
+    pi x\ read-slots Keep (Body x) [pr x Key | Inputs] Cs Rest.
 
   pred current-layout i:inductive, i:int, i:list component, o:list id, o:list component.
   current-layout I Fixed Cs Params Layout :-
@@ -544,8 +547,11 @@ Elpi File minks.spec lp:{{
   close I Cs :- struct-spec I _ Cs.
 
   % During one declaration these entries specialize previously discharged parents.
+  pred parent-instance i:inductive, o:term, o:list (pair component term).
   pred parent-inputs i:inductive, o:list term.
+  parent-inputs I Args :- parent-instance I Ty _, coq.safe-dest-app Ty _ Args.
   pred parent-components i:inductive, o:list component.
+  parent-components I Layout :- parent-instance I _ Slots, std.map Slots (s\c\ s = pr c _) Layout.
 
   pred shared-key i:id, i:list (list component).
   shared-key Key [Branch | Branches] :-

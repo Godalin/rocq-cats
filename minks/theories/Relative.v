@@ -163,15 +163,15 @@ Elpi File minks.relative lp:{{
   pred generate-relative i:id, i:inductive, i:list component,
       i:list inductive, i:list struct-conversion, i:id, i:list id,
       o:inductive, o:list id.
-  generate-relative Child I Cs Parents Views Name Selection Export Parameters :-
+  generate-relative Child I Cs Ancestors Views Name Selection Export Parameters :-
     export-selection Cs Selection Base Selected,
     with-export-base I Cs Base (covered\
-      emit-relative Child I Cs Parents Views Name Base covered Selected Export Parameters).
+      emit-relative Child I Cs Ancestors Views Name Base covered Selected Export Parameters).
 
   pred emit-relative i:id, i:inductive, i:list component, i:list inductive,
       i:list struct-conversion, i:id, i:option inductive, i:list component, i:list id,
       o:inductive, o:list id.
-  emit-relative Child I Cs Parents Views Name Base Covered Selected Export Parameters :-
+  emit-relative Child I Cs Ancestors Views Name Base Covered Selected Export Parameters :-
     std.forall Selected (k\
       if (contains-key k Covered)
         (coq.error "Export key is already supplied by the packed base:" k) true),
@@ -203,8 +203,7 @@ Elpi File minks.relative lp:{{
       (pi x\ sigma bases\ relative-source Base Covered Views ChildRefs x bases,
         project-into {coq.mk-app MakeExport bases} FromChild x (Read x)),
       declare-view Child ChildTy Export Read Extraction,
-      if (Fixed = [_ | _] ; Base = some Ancestor,
-          ancestors Parents [] Ancestors, std.mem Ancestors Ancestor)
+      if (Fixed = [_ | _] ; Base = some Ancestor, std.mem Ancestors Ancestor)
         (register-packed-projection Extraction (indt Export))
         true,
       PackName is Child ^ "Of" ^ Name,

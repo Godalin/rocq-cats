@@ -402,11 +402,10 @@ Elpi File minks.flat lp:{{
     if (H = []) true (set-binder-kinds {header-kinds H} (const Ref)).
 
   % Anonymous definitions retain the declared parent applications at discharge.
-  pred parent-type-in-scope i:inductive, o:term.
   pred parent-fields i:list inductive, i:list (pair id term), i:term, o:term.
   parent-fields [] _ Self Self.
   parent-fields [P | Ps] Env Self (let `_` Ty Value Tail) :-
-    parent-type-in-scope P Ty, coq.safe-dest-app Ty Head Args,
+    parent-instance P Ty _, coq.safe-dest-app Ty Head Args,
     coq.env.indt P tt _ _ _ [K] _,
     if (Head = pglobal _ U) (@uinstance! U => coq.env.global (indc K) Ctor)
       (coq.env.global (indc K) Ctor),
@@ -435,14 +434,12 @@ Elpi File minks.flat lp:{{
       minks.stored-projections I Projections,
       std.forall Projections (set-binder-kinds Kinds)).
 
-  pred generate-views i:id, i:list inductive, i:list component, i:inductive,
+  pred generate-views i:id, i:list inductive, i:list inductive, i:list component, i:inductive,
       o:list struct-conversion, o:list constant.
-  generate-views N Parents Cs I Views Packers :-
+  generate-views N Parents Ancestors Cs I Views Packers :-
     family-global (indt I) ChildTy,
     std.map Cs component-key Keys, stored-fields I Keys Fields,
     std.forall Cs (register-field register-packed-projection Cs Fields),
-    std.assert! (ancestors Parents [] Reversed) "Could not read the ancestors",
-    std.rev Reversed Ancestors,
     std.map Ancestors
       (p\v\ std.assert! (parent-view I ChildTy Fields Cs Parents p v)
         "Could not generate an ancestor view") ParentViews,
