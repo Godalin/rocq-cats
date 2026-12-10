@@ -15,12 +15,19 @@ also support a diagonal pair and the export has that pair only for its
 right flag, the unique fully shared assignment selects the right flag.
 A keyed point at an incompatible index does not supply a bare point.
 Parent order still determines the scope of explicit references.
-The [Mixin planner](../../theories/Mixin.v) reads the registered parent
-shapes, searches sharing assignments and orders the selected binders in one
-query. The [native bridge](../../plugin/mixin_parameters.ml) elaborates each
-candidate in the original header, keeping its checked binders and local views
-for the duration of the declaration. The selected plan is appended to the
-header; the native Class declaration retains the user's field body.
+The [Mixin planner](../../theories/Mixin.v) opens the elaborated header,
+reads the registered parent shapes and builds each sharing assignment as a
+checked Elpi context: one variable per inherited binder, identified by its
+mixin head and selected key, and one local definition per export view.
+A [host builtin](../../plugin/mixin_parameters.ml) elaborates the ordinary
+arguments of each written parent in that context, so a later parent can use
+an earlier witness. A second use of an identity must have a type the first
+binder's type converts to; Rocq checks this by unification while merging,
+so the generated class needs no separate check binders. Struct and Mixin
+choose through one selection step with a policy: Struct inputs need the unique
+legal candidate, a Mixin the unique inclusion-maximal sharing. The selected
+plan is ordered, externed under the header and appended to it; the native
+Class declaration retains the user's field body.
 [Sharing.v](../../tests/Sharing.v)
 
 ## Component identity: what is stored where
@@ -119,10 +126,10 @@ need a second stored dependency graph.
 
 | Rules | Implementation and evidence | Coverage or outstanding obligation |
 | --- | --- | --- |
-| WF-Decl, WF-Extends, Mixin-Ext, Parent-Scan | [Mixin grammar](../../plugin/g_minks.mlg), [parameter construction](../../plugin/mixin_parameters.ml), [Sections.v](../../tests/Sections.v) | Parent applications take Rocq terms. [Sharing.v](../../tests/Sharing.v) checks convertible applications in both commands and rejects ill-typed arguments. Mixin inheritance inserts witnesses. [NativeParents.v](../../tests/NativeParents.v) checks dependent and unused Struct header indices, named implicit parent arguments, function coercions, and the generated parent and relative maps. |
+| WF-Decl, WF-Extends, Mixin-Ext, Parent-Scan | [Mixin grammar](../../plugin/g_minks.mlg), [parent arguments](../../plugin/mixin_parameters.ml), [Mixin planner](../../theories/Mixin.v), [Sections.v](../../tests/Sections.v) | Parent applications take Rocq terms. [Sharing.v](../../tests/Sharing.v) checks convertible applications in both commands and rejects ill-typed arguments. Mixin inheritance inserts witnesses. [NativeParents.v](../../tests/NativeParents.v) checks dependent and unused Struct header indices, named implicit parent arguments, function coercions, and the generated parent and relative maps. |
 | Input-Name, Args-Check, WF-With, Args-Infer, WF-Omit | [Struct.v](../../theories/Struct.v), [Sections.v](../../tests/Sections.v) | Explicit arguments distinguish ambient inputs from field keys. Omitted tuples are enumerated over fields and checked by Rocq. The completed declaration is checked again. |
-| Univ-Inst, Struct-Univ, Univ-Assemble | [native record declaration](../../plugin/packed_record.ml), [parameter construction](../../plugin/mixin_parameters.ml), [Universes.v](../../tests/Universes.v) | Tests exercise open and closed mixin universe binders, shared levels and conflicting instances. Handwritten and generated records agree on an inferred field bound, an incompatible field instance, and a strict constraint supplied only by the header. |
-| Witness-Share, Binder-Order | [parameter construction](../../plugin/mixin_parameters.ml), [binder ordering](../../theories/Mixin.v), [Sharing.v](../../tests/Sharing.v), [Commands.v](../../tests/Commands.v) | The examples cover keyed and unkeyed sharing, repeated direct parents, and inherited exports indexed by convertible functions. Incompatible indices fail even when the body ignores the witnesses. Among ready witnesses the implementation prioritizes shared entries. All declared header binders precede the inherited entries. |
+| Univ-Inst, Struct-Univ, Univ-Assemble | [native record declaration](../../plugin/packed_record.ml), [Mixin planner](../../theories/Mixin.v), [Universes.v](../../tests/Universes.v) | Tests exercise open and closed mixin universe binders, shared levels and conflicting instances. Handwritten and generated records agree on an inferred field bound, an incompatible field instance, and a strict constraint supplied only by the header. |
+| Witness-Share, Binder-Order | [Mixin planner and binder ordering](../../theories/Mixin.v), [Sharing.v](../../tests/Sharing.v), [Commands.v](../../tests/Commands.v) | The examples cover keyed and unkeyed sharing, repeated direct parents, and inherited exports indexed by convertible functions. Incompatible indices fail even when the body ignores the witnesses. Among ready witnesses the implementation prioritizes shared entries. All declared header binders precede the inherited entries. |
 | Key-New, Key-Reuse, Parent-Inst | [Registry](../../plugin/component_keys.ml), [NativeParents.v](../../tests/NativeParents.v), [Sharing.v](../../tests/Sharing.v) | Named keys include their declaring module. [Commands.v](../../tests/Commands.v) exercises qualified lookup, reuse, and independent same-name witnesses. Key reuse checks the whole ordinary telescope and the selected dependency identities. Independent views preserve renamed fields by conversion. Repeating a parent argument keeps both selected points and the path based at the first. |
 | Parent-Union, Ancestor-Agree, Struct-Pack | [Spec.v](../../theories/Spec.v), [Struct.v](../../theories/Struct.v), [Sections.v](../../tests/Sections.v) | Parent applications specialize inherited components. Rocq conversion checks the elaborated inputs of a shared ancestor. Merging the parent contexts identifies fields only by meeting identity classes; fields of different identity stay distinct even with equal types. A merged field must agree on its dependency identities and be convertible. The native rule (same key, neither renamed) is kept separately; the merged class keeps every origin, with the first parent's origin first. Packing puts components shared by several direct parents first. Native parents contribute ordinary layout entries. Empty parents contribute zero fields. [NativeParents.v](../../tests/NativeParents.v) checks that a native type and its transparent alias share one field, including for a polymorphic family at the same index. Distinct variable indices are rejected. |
 | Expand-Field, With-Assembly | [Struct.v](../../theories/Struct.v), [Spec.v](../../theories/Spec.v), [Sharing.v](../../tests/Sharing.v) | Entries are processed in order. One resolution procedure serves mixin arguments and the fixed inputs of an export: a written list is checked by Rocq; an omitted list enumerates components with the required mixin head and dependency identities, and Rocq selects the unique well-typed assignment. Both export forms bind the remaining fields in order, substitute earlier selections and check the constructor application. Tests cover key and projection arity and duplicate keys. |

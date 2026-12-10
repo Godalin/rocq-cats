@@ -68,6 +68,10 @@ let record_name (name, universes) =
   ) universes in
   name, universes
 
+let prop = CAst.make (Constrexpr.CSort (None, Glob_term.UNamed [Constrexpr.CProp, 0]))
+let polymorphic = CAst.make ("universes", Attributes.VernacFlagList
+    [CAst.make ("polymorphic", Attributes.VernacFlagEmpty)])
+
 let declare_struct ~atts ((name, universes), binders, parents, slots, exports) =
   let record_id = record_name (name, universes) in
   let header = record_id, binders in
@@ -97,13 +101,9 @@ let declare_struct ~atts ((name, universes), binders, parents, slots, exports) =
           Names.Id.Set.add id seen
         | _ -> CErrors.user_err (Pp.str "Structure parameters must have names.")
       ) section_names in
-    let open Constrexpr in
-    let stop = CAst.make (CSort (None, Glob_term.UNamed [CProp, 0])) in
     let inputs = List.fold_right (fun term body ->
-      Constrexpr_ops.mkLetInC (CAst.make Names.Name.Anonymous, term, None, body)) terms stop in
-    let poly = CAst.make ("universes", Attributes.VernacFlagList
-        [CAst.make ("polymorphic", Attributes.VernacFlagEmpty)]) in
-    let declaration : Cmd.raw = Cmd.ConstantDecl { name = [name]; atts = [poly];
+      Constrexpr_ops.mkLetInC (CAst.make Names.Name.Anonymous, term, None, body)) terms prop in
+    let declaration : Cmd.raw = Cmd.ConstantDecl { name = [name]; atts = [polymorphic];
       udecl = universes; typ = (binders, Some inputs); body = None; red = None } in
     run_minks ?loc "struct" ~atts [declaration; count] in
   Flags.with_modified_ref Struct_syntax.current (fun _ -> Some (fields, exports))
@@ -112,16 +112,22 @@ let declare_struct ~atts ((name, universes), binders, parents, slots, exports) =
   Lib.add_leaf (Mixin_parameters.replay_keys (family, false));
   if Lib.sections_are_opened () then Lib.add_leaf (rediscover_views (name, loc))
 
+(* Elpi plans the inherited binders under the elaborated header. The native
+   class then receives the written header followed by the planned binders. *)
 let declare_mixin ~atts decl parents =
   let parents = List.map (fun p ->
     let name, levels, args = Mixin_parameters.read_parent p in
     Nametab.locate name, levels, args) parents in
-  let decl, roles =
-    Mixin_parameters.add_to_declaration parents decl in
-  let ind = Packed_record.declare_native ~atts (Vernacexpr.Class true) decl in
-  let data = ind, (List.map (fun (p, _, _) -> p) parents, roles) in
-  Flags.with_modified_ref Mixin_parameters.registration (fun _ -> Some data)
-    (fun () -> run_minks "mixin" ~atts:[] []) ()
+  let ((coercion, (name, universes)), (binders, extra), sort, fields), notations = decl in
+  ignore (Mixin_parameters.parameter_names universes binders);
+  let udecl = Option.map (fun d ->
+    UState.{ d with univdecl_instance = List.map fst d.univdecl_instance }) universes in
+  let header : Cmd.raw = Cmd.ConstantDecl { name = [Names.Id.to_string name.CAst.v];
+    atts = [polymorphic]; udecl; typ = (binders, Some prop); body = None; red = None } in
+  let declare inherited =
+    let decl = ((coercion, (name, universes)), (binders @ inherited, extra), sort, fields), notations in
+    Packed_record.declare_native ~atts (Vernacexpr.Class true) decl in
+  Mixin_parameters.with_pending parents declare (fun () -> run_minks "mixin" ~atts:[] [header])
 }
 
 GRAMMAR EXTEND Gram

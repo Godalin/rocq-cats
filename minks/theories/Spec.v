@@ -349,6 +349,34 @@ Elpi File minks.spec lp:{{
   open-parameters _ Head Acc K :- std.rev Acc Ps, coq.mk-app Head Ps Ty, K Ps Ty.
 
   % ---------------------------------------------------------------------
+  % Selection among legal candidates. A candidate lists the components it
+  % introduces instead of sharing. Struct inputs need the unique legal
+  % candidate; a Mixin takes the unique inclusion-maximal sharing.
+
+  kind selection-policy type.
+  type unique-legal, maximal-sharing selection-policy.
+
+  kind choice-result type -> type.
+  type chosen A -> choice-result A.
+  type no-choice choice-result A.
+  type ambiguous-choice list A -> choice-result A.
+
+  pred fewer-fresh i:list B, i:list B.
+  fewer-fresh A B :- not (A = B), std.forall A (h\ std.mem! B h).
+
+  pred select-candidate i:selection-policy, i:list (pair (list B) A), o:choice-result A.
+  select-candidate unique-legal Cs R :- winners Cs R.
+  select-candidate maximal-sharing Cs R :-
+    std.filter Cs (c\ sigma f\ c = pr f _,
+      not (std.exists Cs (d\ sigma g\ d = pr g _, fewer-fresh g f))) Best,
+    winners Best R.
+
+  pred winners i:list (pair (list B) A), o:choice-result A.
+  winners [] no-choice :- !.
+  winners [pr _ X] (chosen X) :- !.
+  winners Cs (ambiguous-choice Xs) :- std.map Cs (c\x\ c = pr _ x) Xs.
+
+  % ---------------------------------------------------------------------
   % Ordinary parameters of the declaration being elaborated.
 
   kind header-binder type.

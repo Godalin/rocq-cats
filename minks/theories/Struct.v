@@ -196,8 +196,10 @@ Elpi Accumulate lp:{{
     std.map Rows (r\a\ r = candidate _ _ _ _ _ a) Candidates,
     % Check each candidate without retaining its universe constraints.
     std.filter Candidates (a\ not (not (typecheck-arguments Head a))) Matches,
-    if (Matches = [Args]) true (
-      if (Matches = []) (Message = Missing) (Message = Ambiguous),
+    std.map Matches (a\c\ c = pr [] a) Legal,
+    select-candidate unique-legal Legal Result,
+    if (Result = chosen Args) true (
+      if (Result = no-choice) (Message = Missing) (Message = Ambiguous),
       coq.error {selection-message Message Head Cs none Matches}).
 
   % A written spelling names a current component or an in-scope parameter.
