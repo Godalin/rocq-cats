@@ -85,27 +85,22 @@ let declare_struct ~atts ((name, universes), binders, parents, slots, exports) =
   let fields, heads = List.split (Option.default [] slots) in
   let count = Cmd.Int (List.length parents) in
   let terms = parents @ List.filter_map Fun.id heads in
-  let assemble () = match binders, universes with
-  | [], None -> run_minks ?loc "struct" ~atts (Cmd.String name :: count :: List.map (fun t -> Cmd.Term t) terms)
-  | _ ->
-    (* Elaborate the parent applications and mixin heads together, under
-       the actual header and universe declaration. Anonymous lets retain
-       the terms without introducing names visible to later inputs. *)
-    let section_names = Environ.ids_of_named_context_val
-        (Environ.named_context_val (Global.env ())) in
-    let _names = Mixin_parameters.parameter_names (snd record_id) binders
-      |> List.fold_left (fun seen -> function
-        | Names.Name.Name id ->
-          if Names.Id.Set.mem id seen then
-            CErrors.user_err Pp.(str "Duplicate structure parameter: " ++ Names.Id.print id);
-          Names.Id.Set.add id seen
-        | _ -> CErrors.user_err (Pp.str "Structure parameters must have names.")
-      ) section_names in
-    let inputs = List.fold_right (fun term body ->
-      Constrexpr_ops.mkLetInC (CAst.make Names.Name.Anonymous, term, None, body)) terms prop in
-    let declaration : Cmd.raw = Cmd.ConstantDecl { name = [name]; atts = [polymorphic];
-      udecl = universes; typ = (binders, Some inputs); body = None; red = None } in
-    run_minks ?loc "struct" ~atts [declaration; count] in
+  let section_names = Environ.ids_of_named_context_val
+      (Environ.named_context_val (Global.env ())) in
+  let _names = Mixin_parameters.parameter_names (snd record_id) binders
+    |> List.fold_left (fun seen -> function
+      | Names.Name.Name id ->
+        if Names.Id.Set.mem id seen then
+          CErrors.user_err Pp.(str "Duplicate structure parameter: " ++ Names.Id.print id);
+        Names.Id.Set.add id seen
+      | _ -> CErrors.user_err (Pp.str "Structure parameters must have names.")
+    ) section_names in
+  (* Elpi opens the elaborated header; a builtin then elaborates the parent
+     applications and mixin heads in order under it. *)
+  let header_decl : Cmd.raw = Cmd.ConstantDecl { name = [name]; atts = [polymorphic];
+    udecl = universes; typ = (binders, Some prop); body = None; red = None } in
+  let assemble () = Mixin_parameters.with_struct_inputs terms
+      (fun () -> run_minks ?loc "struct" ~atts [header_decl; count]) in
   Flags.with_modified_ref Struct_syntax.current (fun _ -> Some (fields, exports))
     (Packed_record.with_header header assemble) ();
   let family = Globnames.destIndRef (Nametab.locate (Libnames.qualid_of_string name)) in

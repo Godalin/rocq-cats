@@ -355,18 +355,15 @@ Elpi Accumulate lp:{{
     coq.elpi.accumulate execution-site "minks.flat.db"
       (clause _ _ (recorded-view Source Target Ref Mode)).
 
-  pred scoped-args i:term, o:list argument.
-  scoped-args (sort prop) [].
-  scoped-args (let _ _ T Rest) [trm T | Args] :- scoped-args (Rest T) Args.
-
   pred open-header i:arity, i:list header-binder, i:id, i:int.
   open-header (parameter N Kind Ty Rest) Rev ID Count :- !,
     coq.id->name N Name,
     @pi-decl Name Ty x\ open-header (Rest x) [binder N Kind Ty x | Rev] ID Count.
-  open-header (arity Body) Rev ID Count :-
-    std.rev Rev H, scoped-args Body Full,
-    struct-universes (upoly-decl Named _ _ _),
-    (header-universes Named :- !) => (local-header H :- !) => main [str ID, int Count | Full].
+  open-header (arity _) Rev ID Count :-
+    std.rev Rev H, struct-universes (upoly-decl Named _ _ _),
+    (header-universes Named :- !) => (local-header H :- !) => (
+      minks.struct-inputs Inputs, std.map Inputs (t\a\ a = trm t) Args,
+      declare-struct ID Count Args).
 
   main [str "#discharged", str Name] :- !,
     coq.locate Name (indt I), coq.env.current-path Here,
@@ -380,7 +377,8 @@ Elpi Accumulate lp:{{
     flat-structure Here I, find-views I [] Views, std.forall Views save-view.
   main [upoly-const-decl ID none Arity UD, int Count] :- !,
     struct-universes UD => open-header Arity [] ID Count.
-  main [str Name, int Count | Args] :-
+  pred declare-struct i:id, i:int, i:list argument.
+  declare-struct Name Count Args :-
     if (std.split-at Count Args ParentArgs Rest,
         std.map ParentArgs resolve-parent Applications,
         minks.struct-syntax (pr Fields Exports), field-terms Fields Rest Slots) true usage,

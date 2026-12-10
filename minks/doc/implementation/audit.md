@@ -38,6 +38,13 @@ plan is ordered, externed under the header and appended to it; the native
 Class declaration retains the user's field body.
 [Sharing.v](../../tests/Sharing.v)
 
+Struct enters Elpi the same way. The command passes the header as a
+polymorphic constant declaration of sort `Prop`; Elpi opens its binders and
+asks the host to elaborate the parent applications and mixin heads in order
+under them, threading one evar map. A structure without written binders has
+an empty header. The Elpi context already declares the header's universe
+levels, so neither command declares levels on its behalf.
+
 ## Component identity: what is stored where
 
 A key identifies a component, not its value or its position in a record. For a

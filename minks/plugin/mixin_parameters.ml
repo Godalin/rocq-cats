@@ -175,17 +175,25 @@ let with_pending written declare f =
   Flags.with_modified_ref parents (fun _ -> written)
     (Flags.with_modified_ref declare_class (fun _ -> Some declare) f) ()
 
-(* Elpi reads a polymorphic header without its anonymous levels. Declare
-   them as rigid levels before recording constraints on the header. *)
-let declare_context_levels env sigma =
-  let levels = Context.Rel.fold_outside (fun decl levels ->
-    Context.Rel.Declaration.fold_constr (fun t levels ->
-      snd (EConstr.universes_of_constr ~init:(Sorts.Quality.Set.empty, levels) sigma t))
-      decl levels) (EConstr.rel_context env) ~init:Univ.Level.Set.empty in
-  match UGraph.check_declared_universes (Evd.universes sigma) levels with
-  | Ok () -> sigma
-  | Error missing ->
-    Evd.merge_universe_context_set Evd.univ_rigid sigma (Univ.ContextSet.of_set missing)
+(* The structure being declared: its parent applications and mixin heads. *)
+let struct_inputs = ref []
+
+let with_struct_inputs inputs f = Flags.with_modified_ref struct_inputs (fun _ -> inputs) f ()
+
+(* Written inputs are elaborated in the Elpi context, whose evar map
+   already holds the header's universe levels. *)
+let resolved scope sigma value =
+  if Evarutil.has_undefined_evars sigma value then
+    error ("Unresolved " ^ scope ^ ".");
+  value
+
+(* Elaborate the parent applications and mixin heads of a structure in
+   order under its header, threading one evar map through them. *)
+let struct_values env sigma =
+  List.fold_left_map (fun sigma e ->
+    let sigma, value = Constrintern.interp_constr_evars env sigma e in
+    sigma, resolved "argument in the scope of this structure" sigma value)
+    sigma !struct_inputs
 
 (* Elaborate the ordinary arguments of a written parent in the current Elpi
    context: the header and the inherited binders planned so far. Inherited
@@ -206,15 +214,11 @@ let parent_values env sigma index witnesses =
     | [], Sort _ when positional = [] && named = [] -> []
     | _ -> error "Unexpected or repeated ordinary argument in extends." in
   let args = collect ty witnesses implicits positional named in
-  let sigma = declare_context_levels env sigma in
   let sigma, checked = Constrintern.interp_type_evars env sigma
       (application reference instance args) in
   let head, values = EConstr.decompose_app_list sigma checked in
   let values = List.concat (List.map2 (fun witness value ->
-    if witness then []
-    else if Evarutil.has_undefined_evars sigma value then
-      error "Unresolved ordinary argument in the scope of this parent."
-    else [value]) witnesses values) in
+    if witness then [] else [resolved "ordinary argument in the scope of this parent" sigma value]) witnesses values) in
   sigma, head, values
 
 (* The planned binders follow the written header: witnesses are
@@ -321,6 +325,14 @@ let () =
         | exception e when CErrors.noncritical e ->
           let message = error_text e in
           state, ((((), None), None), Some (Elpi.Builtin.mkERROR message)), [])),
+      BuiltIn.DocAbove);
+    BuiltIn.MLCode (Pred ("minks.struct-inputs",
+      COut (!>> list term, "Inputs",
+      Full (proof_context, "Elaborate the parent applications and mixin heads of the structure in context.")),
+      (fun _ ~depth proof_context _ state ->
+        let sigma, values = struct_values proof_context.Rocq.env (Rocq.get_sigma state) in
+        let state, goals = Rocq.set_current_sigma ~depth state sigma in
+        state, ((), Some values), goals)),
       BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.fresh-id",
       In (BuiltInData.string, "Base", In (list BuiltInData.string, "Reserved names",
