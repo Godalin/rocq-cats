@@ -145,9 +145,7 @@ Elpi Accumulate lp:{{
   type ordinary, witness, fixed param-role.
 
   pred fits i:term, i:list comp, i:comp.
-  fits Dom Cs (comp _ _ _ Head _ Ty) :-
-    mixin-head Dom Head,
-    if (Head = some _) (comp-deps Cs Dom D, comp-deps Cs Ty D) true.
+  fits Dom Cs (comp _ _ _ Head _ Ty) :- mixin-head Dom Head, same-dependencies Cs Head Dom Ty.
 
   pred choose i:param-role, i:option id, i:term, i:list comp, i:list term, o:term.
   choose ordinary _ _ Cs _ X :- std.mem Cs C, comp-var C X.

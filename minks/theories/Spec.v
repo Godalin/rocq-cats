@@ -263,12 +263,15 @@ Elpi File minks.spec lp:{{
   comp-deps Cs T Xs :-
     std.map-filter Cs (c\x\ comp-var c x, occurs x T) Xs.
 
-  % Identity of the dependencies, then Rocq conversion. A native field
-  % compares its type by conversion alone.
+  % Two uses of a mixin component depend on the same components. A native
+  % field has no component dependencies to compare.
+  pred same-dependencies i:list comp, i:option gref, i:term, i:term.
+  same-dependencies Cs Head A B :-
+    if (Head = some _) (comp-deps Cs A D, comp-deps Cs B D) true.
+
+  % Identity of the dependencies, then Rocq conversion.
   pred compatible i:list comp, i:option gref, i:term, i:term.
-  compatible Cs Head A B :-
-    if (Head = some _) (comp-deps Cs A D, comp-deps Cs B D) true,
-    coq.unify-eq A B ok.
+  compatible Cs Head A B :- same-dependencies Cs Head A B, coq.unify-eq A B ok.
 
   % Share component C of Cs with a use of type Ty and identities Added. The
   % use must be compatible with C; the shared component keeps C's variable,
