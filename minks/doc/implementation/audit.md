@@ -33,7 +33,7 @@ rather than creating an overload for a different type.
 | Question | Current source of the answer |
 | --- | --- |
 | Which declaration does a spelling select? | [Elpi name lookup](../../theories/Spec.v) uses visible keys and qualified module lookup. An alias names a projection, not a new key. |
-| Which slots supply a field's arguments, and in what order? | The Elpi layout contains ordered inputs. After Section discharge, use `current-layout` with the actual constructor telescope; the originally stored layout alone can omit a generalized parameter. |
+| Which slots supply a field's arguments, and in what order? | Each packed field keeps its component, spelling history and ancestor field mappings together. Parent instantiation reads the inputs and the actual type head from the same constructor binder. After Section discharge, use `current-layout` with the actual constructor telescope; the originally stored layout alone can omit a generalized parameter. |
 | Do two different projections denote the same slot? | At [registration](../../theories/Struct.v), Elpi records each stored projection and its canonical origin. Inheritance, structural views and Mixin sharing use this relation, not the visible-name index or an OCaml identity comparison. |
 | Is a later declaration compatible with the first? | Rocq identifies the origin projection’s owner; its position among stored projections gives the slot index. Elpi retains the declared binder kinds and derives the identity list in stored-projection order. The check aligns ordinary binders and dependency identities and asks Rocq to compare the closed types by conversion. A set of input keys alone cannot distinguish swapped arguments. |
 

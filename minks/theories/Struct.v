@@ -93,7 +93,9 @@ Elpi Accumulate lp:{{
       (close I Cs, coq.env.indt I tt _ _ _ [K] _,
        if (Head = pglobal _ U) (@uinstance! U => coq.env.typeof (indc K) CtorTy)
          (coq.env.typeof (indc K) CtorTy),
-       coq.subst-prod Args CtorTy FieldsTy, read-slots (c\h\s\ s = pr c h) FieldsTy [] Cs Slots,
+       coq.subst-prod Args CtorTy FieldsTy, read-slots (c\h\s\ s = pr c h) FieldsTy [] Cs Typed,
+       std.map2 Typed {minks.stored-projections I} (s\p\out\ sigma c h\
+         s = pr c h, out = parent-slot c h {projection-origin p}) Slots,
        std.map Parents (ancestor-type I Ty Args) More,
        parent-instance I Ty Slots => scope-parents {std.append More Rest} Goal).
 
@@ -225,18 +227,18 @@ Elpi Accumulate lp:{{
   pred parent-names i:struct-parent, o:list field-name-info.
   parent-names (named-parent I _) Names :-
     metadata I (packed _ Stored _ _),
-    minks.stored-projections I Ps,
-    std.map2 Stored Ps (r\p\n\ sigma c k history origins\
-      r = named-field c history origins, component-key c k,
-      n = named-field k history [inherited-field I k {projection-origin p} | origins]) Names.
+    std.map Stored (r\n\ sigma c k history ancestors\
+      r = named-field c history ancestors, component-key c k,
+      n = named-field k history [inherited-field I k | ancestors]) Names.
+
+  pred inherited-slot i:parent-field, o:field-kind, o:gref.
+  inherited-slot (inherited-field I K) Kind Origin :-
+    parent-instance I _ Slots, std.mem Slots (parent-slot (slot K Kind _) _ Origin).
 
   pred shares i:field-name-info, i:field-name-info.
-  shares (named-field _ _ [inherited-field _ _ Origin | _])
-      (named-field _ _ [inherited-field _ _ Origin | _]) :- !.
-  shares (named-field K [] [inherited-field I A _ | _])
-      (named-field K [] [inherited-field P B _ | _]) :-
-    struct-spec I _ Cs, std.mem Cs (slot A (native-kind _) _),
-    struct-spec P _ Ds, std.mem Ds (slot B (native-kind _) _).
+  shares (named-field K H [Left | _]) (named-field J G [Right | _]) :-
+    inherited-slot Left L Origin, inherited-slot Right R Other,
+    if (Origin = Other) true (K = J, H = [], G = [], L = native-kind _, R = native-kind _).
 
   pred connected i:list field-name-info, i:list field-name-info, o:list field-name-info.
   connected Group Others Out :-
@@ -332,16 +334,16 @@ Elpi Accumulate lp:{{
     if (Selection = some Ks)
       (std.map Ks (resolve-spelling Before Final) Values, Deps = some Values) (Deps = none).
 
-  pred rename-parent-slot i:list (pair id id), i:pair component term, o:pair component prop.
-  rename-parent-slot Map (pr (slot K Kind Ds) Head) (pr (slot J Kind Args) (selected-head J Kind Head)) :-
+  pred rename-parent-slot i:list (pair id id), i:instantiated-slot, o:pair component prop.
+  rename-parent-slot Map (parent-slot (slot K Kind Ds) Head _) (pr (slot J Kind Args) (selected-head J Kind Head)) :-
     std.mem Map (pr K J), std.map Ds (map-input (translate-key Map)) Args.
 
   pred scope-parent-keys i:list inductive, i:list field-name-info, i:prop.
   scope-parent-keys [] _ Goal :- Goal.
   scope-parent-keys [I | Is] Names Goal :-
     parent-instance I _ Slots,
-    std.map Slots (s\p\ sigma k j os\ s = pr (slot k _ _) _,
-      std.mem Names (named-field j _ os), std.mem os (inherited-field I k _), p = pr k j) Map,
+    std.map Slots (s\p\ sigma k j os\ s = parent-slot (slot k _ _) _ _,
+      std.mem Names (named-field j _ os), std.mem os (inherited-field I k), p = pr k j) Map,
     std.map Map (p\j\ p = pr _ j) Targets,
     distinct-selection Targets,
     std.unzip {std.map Slots (rename-parent-slot Map)} Layout Heads,
@@ -452,7 +454,7 @@ Elpi Accumulate lp:{{
   % locally written entries introduce or reuse a contextual key declaration.
   pred key-row i:list (pair id (option gref)), i:field-name-info, i:gref,
       o:pair (pair id gref) (list id).
-  key-row _ (named-field K _ [inherited-field _ _ Source | _]) _ (pr (pr K Source) []).
+  key-row _ (named-field K _ [First | _]) _ (pr (pr K Source) []) :- inherited-slot First _ Source.
   key-row Defaults (named-field K History []) Projection (pr (pr Original Source) [Original]) :-
     std.rev [K | History] [Original | _],
     if (std.mem Defaults (pr Original (some Source))) true (Source = Projection).

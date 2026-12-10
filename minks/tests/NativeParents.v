@@ -428,6 +428,15 @@ Example from_alias (A : Type) (x : Aliases A)
     = MakeBoxes A (AliasesToBoxAlias A x)
   := eq_refl.
 
+(** Renaming the merged field must preserve both native ancestor paths.
+    The two parent slots have convertible types but distinct origins. *)
+Minks.Struct NamedTogether (A : Type) extends Together A with carrier as chosen.
+
+Example both_native_paths (A : Type) (x : NamedTogether A)
+  : BoxesToBox A (NamedTogetherToBoxes A x)
+    = AliasesToBoxAlias A (NamedTogetherToAliases A x)
+  := eq_refl.
+
 Fail Minks.Struct Different (A B : Type) extends Boxes A, Aliases B.
 End NativeFamilyAlias.
 

@@ -51,7 +51,7 @@ Elpi Db minks.flat.db lp:{{
     -> struct-conversion.
 
   kind parent-field type.
-  type inherited-field inductive -> id -> gref -> parent-field.
+  type inherited-field inductive -> id -> parent-field.
   kind field-info type -> type.
   type named-field A -> list id -> list parent-field -> field-info A.
   typeabbrev field-name-info (field-info id).
@@ -548,11 +548,13 @@ Elpi File minks.spec lp:{{
   close I Cs :- struct-spec I _ Cs.
 
   % During one declaration these entries specialize previously discharged parents.
-  pred parent-instance i:inductive, o:term, o:list (pair component term).
+  kind instantiated-slot type.
+  type parent-slot component -> term -> gref -> instantiated-slot.
+  pred parent-instance i:inductive, o:term, o:list instantiated-slot.
   pred parent-inputs i:inductive, o:list term.
   parent-inputs I Args :- parent-instance I Ty _, coq.safe-dest-app Ty _ Args.
   pred parent-components i:inductive, o:list component.
-  parent-components I Layout :- parent-instance I _ Slots, std.map Slots (s\c\ s = pr c _) Layout.
+  parent-components I Layout :- parent-instance I _ Slots, std.map Slots (s\c\ s = parent-slot c _ _) Layout.
 
   pred shared-key i:id, i:list (list component).
   shared-key Key [Branch | Branches] :-
@@ -584,7 +586,7 @@ Elpi File minks.spec lp:{{
   parent-sources [P | Ps] Key Sources :-
     parent-sources Ps Key Rest,
     if (inspection-names Names, std.mem Names (named-field Key _ Origins),
-        std.mem Origins (inherited-field P _ _))
+        std.mem Origins (inherited-field P _))
       (coq.gref->id (indt P) Name, Sources = [Name | Rest])
       (Sources = Rest).
 
