@@ -126,6 +126,16 @@ Minks.Mixin PointLaws
 Check @PointLaws : ∀ P : HasPoint nat,
   AtPoint P → AtValue (@point nat P) → Prop.
 
+(** Rocq checks the repeated uses while the witnesses are merged, so the
+    class has no local definitions for these checks. *)
+
+Goal True.
+Proof.
+  lazymatch type of @PointLaws with
+  | ∀ (_ : _) (_ : _) (_ : _), Prop => idtac
+  end.
+Abort.
+
 Minks.Mixin OuterPointLaws (outer : HasPoint nat)
   extends HasPoint nat, AtPoint outer, AtValue (@point nat hasPoint)
   := { outer_point_laws : True }.
@@ -266,6 +276,16 @@ Minks.Mixin SharedPoint (L : Label)
   }.
 
 Check @SharedPoint : ∀ L, HasPoint (values L) → Type.
+
+(** The repeated export contributes one view, although each parent is
+    elaborated at its own universe instance. *)
+
+Goal True.
+Proof.
+  lazymatch type of @SharedPoint with
+  | ∀ (_ : _) (_ : _), let _ := _ in let _ := _ in Prop => idtac
+  end.
+Abort.
 
 Example shared_value (L : Label) (P : HasPoint (values L))
   : @left_value L P (@Build_SharedPoint L P) =
