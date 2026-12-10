@@ -69,10 +69,18 @@ plan introduces a binder. Since B the net change is +15 lines.
 
 ## Remaining work
 
-1. **Dependency ordering** (P2). Telescope closing is shared. Only Mixin
-   orders witnesses by dependency (`minks.order-witnesses`); Struct orders
-   by parent branches. Check whether one ordering rule covers both without
-   changing generated layouts.
+1. **Dependency ordering** (P2): investigated, not changed. Telescope
+   closing is shared. The two orderings use different notions of sharing:
+   a Struct component is shared when two direct parents contain it, a Mixin
+   binder when a later requirement merges into it. A Struct shared
+   component's dependencies are shared too, because merging requires equal
+   dependency identities, so a stable partition (shared first) respects
+   dependencies. A Mixin binder can instead be shared while its dependency
+   is referenced only by a written argument. In `PointLaws` (tests/Sharing.v)
+   the repeated `AtPoint hasPoint` is shared and `hasPoint` is not.
+   Replacing the Mixin topological order by the partition makes that
+   declaration fail; Struct using the topological order would only add code.
+   Keep both.
 2. **Inspect** (P3): remove what remains of the symbolic dependency language,
    keeping the output syntax.
 3. **Host interface** (P4): remove the global refs that pass pending
