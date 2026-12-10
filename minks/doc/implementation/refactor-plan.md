@@ -59,7 +59,7 @@ Production size is the total line count (`wc -l`) of `minks/plugin/*.ml`,
 | P1 (partial): one `share-comp` operation for compatibility and identity union | `81daa56d` | 3359 | +9 | checked at `a968052a` |
 | P1: the Mixin plan holds a plain component list; Struct's telescope closing is shared | `a968052a` | 3329 | −30 | checked |
 | P4 (part): one pending-declaration record; one helper for closed-module queries | `30d1aa6e` | 3318 | −11 | checked |
-| P3: readable mixin Inspect output; the symbolic dependency language is removed | the commit after `3651b7b4` | 3296 | −22 | not yet |
+| P3: readable mixin Inspect output; the symbolic dependency language is removed | `b9e971b2` | 3296 | −22 | checked |
 
 C1 and C2 unified representations and entry points without deleting
 algorithms. The first P1 commit extracted the shared operation but kept both
@@ -104,5 +104,5 @@ plan introduces a binder. Since B the net change is +15 lines.
    the descriptor it shares with printing. Its judgment is the one Spec's
    `compatible` applies, as [audit.md](audit.md) states.
 
-At `30d1aa6e`, `@check-library`, `@minks/runtest` and `@check-tests` pass
+At `b9e971b2`, `@check-library`, `@minks/runtest` and `@check-tests` pass
 and the full golden dump, including Cats modules, matches C2.
