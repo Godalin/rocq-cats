@@ -54,9 +54,9 @@ Production size is the total line count (`wc -l`) of `minks/plugin/*.ml`,
 | B: Mixin planning in Elpi; OCaml keeps syntax and host bridges | `ee23ffb0`, `d4daba95` (tests) | 3314 | −90 | checked |
 | C1: typed `origin`/`bare` identity atoms; Mixin binders use the Struct component | `dbc5294d` | 3344 | +30 | checked |
 | C2: one entry for both commands; Struct inputs elaborated under the opened header | `844aaad6` | 3349 | +5 | checked |
-| P0: a shared bare requirement records its identity regardless of order | `45f5ff6d` | 3350 | +1 | not yet |
-| P1 (partial): one `share-comp` operation for compatibility and identity union | `81daa56d` | 3359 | +9 | not yet |
-| P1: the Mixin plan holds a plain component list; Struct's telescope closing is shared | the commit after `81daa56d` | 3329 | −30 | not yet |
+| P0: a shared bare requirement records its identity regardless of order | `45f5ff6d` | 3350 | +1 | checked at `a968052a` |
+| P1 (partial): one `share-comp` operation for compatibility and identity union | `81daa56d` | 3359 | +9 | checked at `a968052a` |
+| P1: the Mixin plan holds a plain component list; Struct's telescope closing is shared | `a968052a` | 3329 | −30 | checked |
 
 C1 and C2 unified representations and entry points without deleting
 algorithms. The first P1 commit extracted the shared operation but kept both
@@ -79,4 +79,5 @@ plan introduces a binder. Since B the net change is +15 lines.
    declarations to Elpi, consolidate the module-scope code, and evaluate
    moving `component_keys` to Elpi.
 
-Before pushing the P0 and P1 commits, run the full library check.
+At `a968052a`, `@check-library`, `@minks/runtest` and `@check-tests` pass
+and the full golden dump, including Cats modules, matches C2.
