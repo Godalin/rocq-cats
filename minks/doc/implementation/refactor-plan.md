@@ -57,6 +57,7 @@ Production size is the total line count (`wc -l`) of `minks/plugin/*.ml`,
 | P0: a shared bare requirement records its identity regardless of order | `45f5ff6d` | 3350 | +1 | checked at `a968052a` |
 | P1 (partial): one `share-comp` operation for compatibility and identity union | `81daa56d` | 3359 | +9 | checked at `a968052a` |
 | P1: the Mixin plan holds a plain component list; Struct's telescope closing is shared | `a968052a` | 3329 | −30 | checked |
+| P4 (part): one pending-declaration record; one helper for closed-module queries | the commit after `9526e6f4` | 3318 | −11 | not yet |
 
 C1 and C2 unified representations and entry points without deleting
 algorithms. The first P1 commit extracted the shared operation but kept both
@@ -83,9 +84,15 @@ plan introduces a binder. Since B the net change is +15 lines.
    Keep both.
 2. **Inspect** (P3): remove what remains of the symbolic dependency language,
    keeping the output syntax.
-3. **Host interface** (P4): remove the global refs that pass pending
-   declarations to Elpi, consolidate the module-scope code, and evaluate
-   moving `component_keys` to Elpi.
+3. **Host interface** (P4). Done: the five global refs that passed the
+   declaration in progress to Elpi (Mixin parents and class declaration,
+   Struct inputs, header and layout) are one `pending` record, and the four
+   `minks.scoped-*` builtins share one closed-module query helper. They
+   cannot be removed: command arguments cannot carry syntax to elaborate
+   later under the opened header, and the native declarations need the
+   written binders. Remaining: `component_keys` (Key-Reuse check, descriptor
+   and Inspect printing), together with P3 and a separate plan, since the
+   Inspect output must stay identical.
 
 At `a968052a`, `@check-library`, `@minks/runtest` and `@check-tests` pass
 and the full golden dump, including Cats modules, matches C2.

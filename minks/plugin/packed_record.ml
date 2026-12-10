@@ -5,10 +5,6 @@ module Conversion = Elpi.API.Conversion
 module ContextualConversion = Elpi.API.ContextualConversion
 module Rocq = Elpi_plugin.Rocq_elpi_HOAS
 
-(* Retain the user's header syntax across the synchronous Elpi layout pass.
-   Re-elaborate the selected fields under these binders in a native Record. *)
-let header = ref None
-let with_header value = Flags.with_modified_ref header (fun _ -> Some value)
 
 let telescope = ContextualConversion.{
   ty = Conversion.TyName "term";
@@ -59,7 +55,9 @@ let declare_native ~atts kind decl =
 
 let declare ~scoped_term name sigma telescope =
   let open Vernacexpr in
-  let name, universes, binders = match !header with
+  (* Re-elaborate the selected fields under the written header of the
+     declared structure; a generated record has no written header. *)
+  let name, universes, binders = match Option.map (fun p -> p.Struct_syntax.header) !Struct_syntax.current with
     | Some ((id, universes), binders) when Id.to_string id.CAst.v = name ->
       id, universes, binders
     | _ -> CAst.make (Id.of_string name), None, [] in

@@ -37,32 +37,33 @@ let query_metadata predicate conversion input =
   | Execute.NoMoreSteps -> error "Elpi step limit reached in the Minks declaration query."
 
 
-(* Regular clauses participate in module substitution. Read a closed module
-   in a snapshot so qualified access never opens names in the caller. *)
+(* Regular clauses participate in module substitution. Query a closed
+   module in a snapshot so qualified access never opens names in the caller. *)
+let query_in_module path predicate conversion input =
+  Vernacstate.System.protect (fun () ->
+    Declaremods.Interp.import_module Libobject.unfiltered ~export:Lib.Import path;
+    query_metadata predicate conversion input) ()
+
 let in_module path predicate conversion input ~depth target =
   let open Elpi.API in
   (* Open modules already contribute their clauses to the running program.
      Only finished modules have a separate environment to consult. *)
   (try ignore (Environ.lookup_module path (Global.env ()))
    with Not_found -> raise BuiltInPredicate.No_clause);
-  Vernacstate.System.protect (fun () ->
-    Declaremods.Interp.import_module Libobject.unfiltered ~export:Lib.Import path;
-    match query_metadata predicate conversion input with
-    | None -> raise BuiltInPredicate.No_clause
-    | Some solution ->
-      match solution.relocate_assignment_to_runtime ~target ~depth "Result" with
-      | Ok term -> term
-      | Error msg -> error ("Could not read qualified Minks metadata: " ^ msg)) ()
+  match query_in_module path predicate conversion input with
+  | None -> raise BuiltInPredicate.No_clause
+  | Some solution ->
+    match solution.relocate_assignment_to_runtime ~target ~depth "Result" with
+    | Ok term -> term
+    | Error msg -> error ("Could not read qualified Minks metadata: " ^ msg)
 
 (* Rocq substitutes references when a module functor is applied. A replay
    token names the declaration only: the descriptor lives in the Elpi DB. *)
 let validate_substitution ind =
-  let path = MutInd.modpath (fst ind) in
-  Vernacstate.System.protect (fun () ->
-    Declaremods.Interp.import_module Libobject.unfiltered ~export:Lib.Import path;
-    match query_metadata recheck_pred Elpi_plugin.Rocq_elpi_HOAS.gref (GlobRef.IndRef ind) with
-    | Some _ -> ()
-    | None -> error "Missing substituted Minks component layout.") ()
+  let input = GlobRef.IndRef ind in
+  match query_in_module (MutInd.modpath (fst ind)) recheck_pred Elpi_plugin.Rocq_elpi_HOAS.gref input with
+  | Some _ -> ()
+  | None -> error "Missing substituted Minks component layout."
 
 let replay_keys =
   let obj = Libobject.superglobal_object "MINKS-CHECK-LAYOUT" ~cache:(fun (ind, changed) ->
@@ -73,9 +74,7 @@ let replay_keys =
       next, changed || not (Ind.UserOrd.equal next ind))) in
   Libobject.declare_object obj
 
-type parent_arguments =
-  | Regular of (constr_expr * explicitation CAst.t option) list
-  | Explicit of constr_expr list
+open Struct_syntax
 
 let read_parent parent =
   match parent.CAst.v with
@@ -166,20 +165,6 @@ let scoped_term env sigma value =
       | term -> term) expr in
   reopen () (Constrextern.extern_constr ~flags:{ flags with detype } env sigma value)
 
-(* The mixin being declared: its parents as written, and the native class
-   declaration that receives the planned inherited binders. *)
-let parents = ref []
-let declare_class = ref None
-
-let with_pending written declare f =
-  Flags.with_modified_ref parents (fun _ -> written)
-    (Flags.with_modified_ref declare_class (fun _ -> Some declare) f) ()
-
-(* The structure being declared: its parent applications and mixin heads. *)
-let struct_inputs = ref []
-
-let with_struct_inputs inputs f = Flags.with_modified_ref struct_inputs (fun _ -> inputs) f ()
-
 (* Written inputs are elaborated in the Elpi context, whose evar map
    already holds the header's universe levels. *)
 let resolved scope sigma value =
@@ -193,13 +178,13 @@ let struct_values env sigma =
   List.fold_left_map (fun sigma e ->
     let sigma, value = Constrintern.interp_constr_evars env sigma e in
     sigma, resolved "argument in the scope of this structure" sigma value)
-    sigma !struct_inputs
+    sigma (pending ()).inputs
 
 (* Elaborate the ordinary arguments of a written parent in the current Elpi
    context: the header and the inherited binders planned so far. Inherited
    positions are holes; the planner selects their components. *)
 let parent_values env sigma index witnesses =
-  let reference, instance, args = List.nth !parents index in
+  let reference, instance, args = List.nth (pending ()).parents index in
   let positional, named, implicits = read_arguments reference args in
   let ty, _ = Typeops.type_of_global_in_context (Global.env ()) reference in
   let rec collect ty witnesses kinds positional named =
@@ -279,11 +264,18 @@ let () =
   let proof_context ~depth hyps constraints state =
     let state, context, _, goals = Rocq.get_current_env_sigma ~depth hyps constraints state in
     state, context, constraints, goals in
-  let scoped_projection predicate p _ ~depth _ _ state =
-    let target = Option.get (State.get Elpi_plugin.Rocq_elpi_builtins.base state) in
-    let path = match p with GlobRef.ConstRef c -> Constant.modpath c | _ -> raise No_clause in
-    let data = in_module path predicate Rocq.gref p ~depth target in
-    state, ((), Some data), [] in
+  (* Read metadata of a closed module: the module of the input reference,
+     or the module given with the key. *)
+  let scoped name input output doc predicate path =
+    BuiltIn.MLCode (Pred (name, In (input, "Input", Out (BuiltInData.poly output, "Result",
+      Full (global, doc))), (fun x _ ~depth _ _ state ->
+        let target = Option.get (State.get Elpi_plugin.Rocq_elpi_builtins.base state) in
+        state, ((), Some (in_module (path x) predicate input x ~depth target)), [])),
+      BuiltIn.DocAbove) in
+  let owner = function
+    | GlobRef.ConstRef c -> Constant.modpath c
+    | GlobRef.IndRef (m, _) -> MutInd.modpath m
+    | _ -> raise No_clause in
   ignore (BuiltIn.declare ~file_name:"minks.projection-search" [
     BuiltIn.MLCode (Pred ("minks.projection-enabled",
       In (Rocq.gref, "Projection", In (Rocq.gref, "Class",
@@ -297,8 +289,7 @@ let () =
       Out (pair (list (pair Struct_syntax.binder (Elpi.Builtin.option (list BuiltInData.string))))
         (list (pair BuiltInData.string (Elpi.Builtin.option (list BuiltInData.string)))),
         "Field binders and exports", Easy "Read the parsed structure declaration."),
-      (fun _ ~depth:_ -> match !Struct_syntax.current with
-        | Some data -> (), Some data | None -> raise No_clause)), BuiltIn.DocAbove);
+      (fun _ ~depth:_ -> (), Some (pending ()).layout)), BuiltIn.DocAbove);
     BuiltIn.MLConstants [local_info_pred; recheck_pred; local_origin_pred; local_entry_pred; owned_key_pred];
     BuiltIn.LPCode {|
       pred minks.recheck-layout i:gref, o:bool.
@@ -309,7 +300,7 @@ let () =
     |};
     BuiltIn.MLCode (Pred ("minks.mixin-parents",
       Out (list Rocq.gref, "Parents", Easy "Read the parents of the mixin being declared."),
-      (fun _ ~depth:_ -> (), Some (List.map (fun (r, _, _) -> r) !parents))), BuiltIn.DocAbove);
+      (fun _ ~depth:_ -> (), Some (List.map (fun (r, _, _) -> r) (pending ()).parents))), BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.parent-values",
       In (BuiltInData.int, "Parent index",
       In (list Elpi.Builtin.bool, "Inherited positions",
@@ -347,10 +338,8 @@ let () =
       Out (Rocq.inductive, "Class",
       Full (proof_context, "Declare the native class with the written header and the planned binders.")))),
       (fun telescope witnesses _ ~depth:_ proof_context _ state ->
-        let declare = match !declare_class with
-          | Some declare -> declare | None -> error "Use Minks.Mixin to declare a mixin." in
         let binders = inherited_binders proof_context.Rocq.env (Rocq.get_sigma state) telescope witnesses in
-        let ind = declare binders in
+        let ind = (pending ()).declare_class binders in
         (* Registration reads the declared class afresh, as a new command would. *)
         Rocq.grab_global_env_drop_univs_and_sigma state, ((), Some ind), [])),
       BuiltIn.DocAbove);
@@ -423,16 +412,14 @@ let () =
       Easy "Print each selected key's paths and checked Rocq telescope."))),
       (fun name qualify groups ~depth:_ -> Component_keys.print_reports name qualify groups)),
       BuiltIn.DocAbove);
-    BuiltIn.MLCode (Pred ("minks.scoped-entry",
-      In (Rocq.gref, "Stored projection",
-      Out (BuiltInData.poly "key-entry", "First declaration",
-      Full (global, "Read a component descriptor in its defining module."))),
-      scoped_projection local_entry_pred), BuiltIn.DocAbove);
-    BuiltIn.MLCode (Pred ("minks.scoped-origin",
-      In (Rocq.gref, "Stored projection",
-      Out (BuiltInData.poly "key-identity", "Origin projection and original key",
-      Full (global, "Read a projection origin in its defining module."))),
-      scoped_projection local_origin_pred), BuiltIn.DocAbove);
+    scoped "minks.scoped-entry" Rocq.gref "key-entry"
+      "Read the first declaration of a stored projection's component." local_entry_pred owner;
+    scoped "minks.scoped-origin" Rocq.gref "key-identity"
+      "Read the origin projection and original key of a stored projection." local_origin_pred owner;
+    scoped "minks.scoped-key" (pair Rocq.modpath BuiltInData.string) "gref"
+      "Read the original projection of a key declared in a module." owned_key_pred fst;
+    scoped "minks.scoped-info" Rocq.gref "module-info"
+      "Read the metadata of a structure from its defining module." local_info_pred owner;
     BuiltIn.MLCode (Pred ("minks.stored-slot",
       In (Rocq.gref, "Projection", Out (pair Rocq.inductive BuiltInData.int, "Record and stored-field index",
       Easy "Locate a constructor field, excluding computed projections.")),
@@ -454,25 +441,5 @@ let () =
       Easy "Read the projections of constructor arguments in declaration order.")),
       (fun ind _ ~depth:_ ->
         (), Some (Packed_record.stored_projections ind))),
-      BuiltIn.DocAbove);
-    BuiltIn.MLCode (Pred ("minks.scoped-key",
-      In (Rocq.modpath, "Declaring module", In (BuiltInData.string, "Key",
-      Out (BuiltInData.poly "gref", "Original component projection",
-      Full (global, "Read a component key from a closed module.")))),
-      (fun path key _ ~depth _ _ state ->
-        let target = Option.get (State.get Elpi_plugin.Rocq_elpi_builtins.base state) in
-        let input = Elpi.Builtin.pair Rocq.modpath BuiltInData.string in
-        let data = in_module path owned_key_pred input (path, key) ~depth target in
-        state, ((), Some data), [])),
-      BuiltIn.DocAbove);
-    BuiltIn.MLCode (Pred ("minks.scoped-info",
-      In (Rocq.inductive, "Qualified declaration",
-      Out (BuiltInData.poly "module-info", "Metadata from its defining module",
-      Full (global, "Read a closed module without importing it in the client."))),
-      (fun ind _ ~depth _ _ state ->
-        let target = Option.get (State.get Elpi_plugin.Rocq_elpi_builtins.base state) in
-        let data = in_module (MutInd.modpath (fst ind)) local_info_pred Rocq.gref
-            (GlobRef.IndRef ind) ~depth target in
-        state, ((), Some data), [])),
       BuiltIn.DocAbove);
   ])

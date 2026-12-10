@@ -42,7 +42,7 @@ let rediscover_views =
     origin }
 
 let parent_argument (head, args) = match head.CAst.v with
-  | Constrexpr.CSort _ when args = Mixin_parameters.Regular [] -> head
+  | Constrexpr.CSort _ when args = Struct_syntax.Regular [] -> head
   | Constrexpr.CRef (name, instance) ->
     let inputs = Mixin_parameters.struct_arguments name args in
     CAst.make (Constrexpr.CAppExpl ((name, instance), inputs))
@@ -99,10 +99,8 @@ let declare_struct ~atts ((name, universes), binders, parents, slots, exports) =
      applications and mixin heads in order under it. *)
   let header_decl : Cmd.raw = Cmd.ConstantDecl { name = [name]; atts = [polymorphic];
     udecl = universes; typ = (binders, Some prop); body = None; red = None } in
-  let assemble () = Mixin_parameters.with_struct_inputs terms
-      (fun () -> run_minks ?loc "struct" ~atts [header_decl; count]) in
-  Flags.with_modified_ref Struct_syntax.current (fun _ -> Some (fields, exports))
-    (Packed_record.with_header header assemble) ();
+  Struct_syntax.(with_pending { empty with header; layout = fields, exports; inputs = terms })
+    (fun () -> run_minks ?loc "struct" ~atts [header_decl; count]);
   let family = Globnames.destIndRef (Nametab.locate (Libnames.qualid_of_string name)) in
   Lib.add_leaf (Mixin_parameters.replay_keys (family, false));
   if Lib.sections_are_opened () then Lib.add_leaf (rediscover_views (name, loc))
@@ -122,7 +120,8 @@ let declare_mixin ~atts decl parents =
   let declare inherited =
     let decl = ((coercion, (name, universes)), (binders @ inherited, extra), sort, fields), notations in
     Packed_record.declare_native ~atts (Vernacexpr.Class true) decl in
-  Mixin_parameters.with_pending parents declare (fun () -> run_minks "mixin" ~atts:[] [header])
+  Struct_syntax.(with_pending { empty with parents; declare_class = declare })
+    (fun () -> run_minks "mixin" ~atts:[] [header])
 }
 
 GRAMMAR EXTEND Gram
@@ -141,9 +140,9 @@ GRAMMAR EXTEND Gram
   struct_parent:
     [ [ "@"; head = term LEVEL "0";
         args = LIST0 [ parent_input; a = term LEVEL "9" -> { a } ] ->
-          { head, Mixin_parameters.Explicit args }
+          { head, Struct_syntax.Explicit args }
       | head = term LEVEL "0"; args = LIST0 struct_argument ->
-          { head, Mixin_parameters.Regular args } ] ];
+          { head, Struct_syntax.Regular args } ] ];
   struct_slot:
     [ [ key = qualid; "as"; f = ident; rhs = OPT slot_rhs ->
           { let k, n = key_name key, ident_name f in

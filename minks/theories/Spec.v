@@ -150,7 +150,7 @@ Elpi File minks.spec lp:{{
   qualified-key Prefix K P :-
     std.string.concat "." Prefix Name, coq.locate-all Name Matches,
     if (std.mem Matches (loc-modpath MP))
-      (if (minks.owned-key (pr MP K) P) true (minks.scoped-key MP K P))
+      (if (minks.owned-key (pr MP K) P) true (minks.scoped-key (pr MP K) P))
       (visible-key K P, coq.gref->path P Path, std.appendR _ Prefix Path,
        coq.env.current-path Here, std.appendR Path _ Here).
 
@@ -174,14 +174,14 @@ Elpi File minks.spec lp:{{
 
   pred metadata i:inductive, o:declaration.
   metadata I Data :- declared (indt I) Local, !, Data = Local.
-  metadata I Data :- minks.scoped-info I (pr Data _).
+  metadata I Data :- minks.scoped-info (indt I) (pr Data _).
 
   pred struct-spec i:inductive, o:list struct-parent, o:list field-names.
   struct-spec I Parents Names :- metadata I (packed Parents Names _ _).
 
   pred struct-views i:inductive, o:list struct-conversion.
   struct-views I Vs :- declared (indt I) _, !, recorded-views I Vs.
-  struct-views I Vs :- minks.scoped-info I (pr (packed _ _ _ _) Vs).
+  struct-views I Vs :- minks.scoped-info (indt I) (pr (packed _ _ _ _) Vs).
 
   pred struct-view i:inductive, i:inductive, o:constant, o:view-registration.
   struct-view I T C M :- struct-views I Views, std.mem Views (conversion I T C M).

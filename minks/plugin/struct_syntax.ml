@@ -1,4 +1,3 @@
-open Elpi.API
 
 type binder =
   | Rename of string * string
@@ -6,6 +5,7 @@ type binder =
   | Batch of string list option * string list option
 
 let binder =
+  let open Elpi.API in
   let open AlgebraicData in
   let name = BuiltInData.string in
   let names = Elpi.Builtin.option (BuiltInData.list name) in
@@ -25,5 +25,30 @@ let binder =
     ];
   } |> ContextualConversion.(!<)
 
-type declaration = (binder * string list option) list * (string * string list option) list
-let current : declaration option ref = ref None
+type parent_arguments =
+  | Regular of (Constrexpr.constr_expr * Constrexpr.explicitation CAst.t option) list
+  | Explicit of Constrexpr.constr_expr list
+
+(* The declaration a Minks command is processing, read by builtins while
+   its Elpi program runs. A Struct supplies its header syntax for the
+   native record, its field binders and exports, and its parent and mixin
+   inputs; a Mixin its written parents and the native class declaration. *)
+type pending = {
+  header : (Names.lident * Constrexpr.cumul_univ_decl_expr option) * Constrexpr.local_binder_expr list;
+  layout : (binder * string list option) list * (string * string list option) list;
+  inputs : Constrexpr.constr_expr list;
+  parents : (Names.GlobRef.t * Constrexpr.instance_expr option * parent_arguments) list;
+  declare_class : Constrexpr.local_binder_expr list -> Names.inductive;
+}
+
+let error message = CErrors.user_err (Pp.str message)
+
+let empty = { header = ((CAst.make (Names.Id.of_string "_"), None), []); layout = [], [];
+  inputs = []; parents = []; declare_class = fun _ -> error "Use Minks.Mixin to declare a mixin." }
+
+let current : pending option ref = ref None
+let with_pending value f = Flags.with_modified_ref current (fun _ -> Some value) f ()
+
+let pending () = match !current with
+  | Some p -> p
+  | None -> error "Use Minks.Struct or Minks.Mixin to declare a structure or mixin."
