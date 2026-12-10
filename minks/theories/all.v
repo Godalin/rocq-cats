@@ -5,6 +5,7 @@
 From elpi Require Import elpi.
 From Minks Require Import
   Mixin
-  Struct.
+  Struct
+  Inspect.
 
 Elpi Export minks.inspect As Minks.Inspect.

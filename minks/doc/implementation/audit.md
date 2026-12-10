@@ -82,7 +82,7 @@ available during the declaring command as well as after import. Closed-module
 lookup uses the same protected import mechanism as declaration metadata.
 [Commands.v](../../tests/Commands.v) and [Sections.v](../../tests/Sections.v)
 check origins across aliases, functor application, inheritance and discharge.
-[Key inspection](../../theories/Struct.v) resolves visible spellings, aliases
+[Key inspection](../../theories/Inspect.v) resolves visible spellings, aliases
 and projection paths through the same origin relation. It groups the paths by
 origin and qualifies ambiguous names. For computations in Elpi,
 [`key-descriptor`](../../theories/Spec.v) returns the first owner, canonical

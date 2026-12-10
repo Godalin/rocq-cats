@@ -1,0 +1,276 @@
+From elpi Require Import elpi.
+From Minks Require Import Spec.
+
+(** * Inspect mixins, structures and component keys
+
+    Inspection explains the component choices used by the generator: the
+    parameters of a mixin, the fields and views of a structure, and the
+    declaration that each component key denotes. *)
+
+Elpi Command minks.inspect.
+Elpi Accumulate Db Header minks.flat.db.
+Elpi Accumulate Plugin "minks.combinations".
+Elpi Accumulate File minks.spec.
+Elpi Accumulate lp:{{
+  pred parameter-names i:term, o:list id.
+  parameter-names (prod N _ B) [S | Ss] :- !, coq.name->id N S, pi x\ parameter-names (B x) Ss.
+  parameter-names (let _ _ V B) Ss :- !, parameter-names (B V) Ss.
+  parameter-names _ [].
+
+  pred section-lines i:string, i:list string, o:list string.
+  section-lines _ [] [].
+  section-lines Title [Line | Lines] [Title, Line | Lines].
+
+  pred registration-label i:view-registration, o:string.
+  registration-label explicit-view "explicit".
+  registration-label coercion-view "Coercion".
+  registration-label canonical-view "Canonical".
+  registration-label coercion-canonical-view "Coercion, Canonical".
+
+  % ---------------------------------------------------------------------
+  % Field types are printed in the input syntax of Struct entries: a
+  % component by its key, an ordinary parameter as param:Name, a
+  % projection applied to inputs in parentheses, otherwise the Rocq term.
+  % A projection of a packed base reads as the key of its field.
+  typeabbrev labels (list (pair term id)).
+
+  pred input-text i:labels, i:term, o:string.
+  input-text Env T L :- std.mem Env (pr T K), !, L = K.
+  input-text _ T L :- ordinary-binding N T, !, L is "param:" ^ N.
+  input-text Env T L :- projection-app T C Args, !,
+    std.map Args (input-text Env) Ls,
+    L is "(" ^ {coq.gref->id (const C)} ^ " " ^ {std.string.concat " " Ls} ^ ")".
+  input-text _ T L :- (@ppall! => coq.term->string T S), L is "(" ^ S ^ ")".
+
+  pred projection-app i:term, o:constant, o:list term.
+  projection-app (app [primitive (proj P _) | Args]) C Args :- !,
+    coq.env.primitive-projection? P C _.
+  projection-app T C Args :-
+    coq.safe-dest-app T Head Args, Args = [_ | _], head-ref Head (const C),
+    coq.env.projection? C _.
+
+  % The fields of a packed base, read through its projections.
+  pred base-labels i:inductive, i:term, o:labels.
+  base-labels Base X Env :-
+    field-classes Base Rows,
+    std.map-filter Rows (r\l\ sigma c key t p n\ r = pr (const c) (field-names key _ _),
+      coq.env.primitive-projection? p c n, t = app [primitive (proj p n), X],
+      l = pr t key) Env.
+
+  pred type-text i:labels, i:list inductive, i:string, i:id, i:term, o:string.
+  type-text Env Parents Mode Key Ty Line :-
+    component-text Env Ty Text, !,
+    parent-sources Parents Key Sources,
+    if (Sources = []) (Suffix = " (declared here)")
+      (Suffix is " (from " ^ {std.string.concat ", " Sources} ^ ")"),
+    Line is "  " ^ Key ^ " : " ^ Text ^ Suffix ^ Mode.
+  type-text Env _ Mode Key Ty Line :-
+    if (Ty = sort _) (Label = "Type") (
+      coq.safe-dest-app Ty Head Args, head-ref Head Ref,
+      std.map Args (input-text Env) Labels,
+      std.string.concat " " [{coq.gref->id Ref} | Labels] Label),
+    Line is "  " ^ Key ^ " : " ^ Label ^ Mode.
+
+  % A component type: its mixin and its inputs.
+  pred component-text i:labels, i:term, o:string.
+  component-text Env Ty Text :-
+    mixin-head Ty (some Ref), coq.safe-dest-app Ty _ Args,
+    std.map Args (input-text Env) Labels,
+    Text is {coq.gref->id Ref} ^ " " ^ {bracketed Labels}.
+
+  % The direct parents with a field of the given current key.
+  pred parent-sources i:list inductive, i:id, o:list id.
+  pred parent-classes o:list (pair id (list identity)).
+  parent-sources Parents Key Sources :-
+    if (parent-classes Classes, std.mem Classes (pr Key Class))
+      (std.map-filter Parents (p\n\ sigma rows\ field-classes p rows,
+         std.exists rows (r\ sigma class\ field-class r class, meets class Class),
+         coq.gref->id (indt p) n) Sources)
+      (Sources = []).
+
+  % ---------------------------------------------------------------------
+  % Mixins: each class parameter in telescope order, by its binder name.
+  % An ordinary parameter shows its Rocq type; a component witness shows
+  % its mixin and inputs as in Struct entries.
+  pred mixin-lines i:term, i:labels, i:list bool, o:list string.
+  mixin-lines (let _ _ V B) Env Cs Ls :- !, mixin-lines (B V) Env Cs Ls.
+  mixin-lines (prod N Ty B) Env [Component | Cs] [Line | Ls] :- !,
+    coq.name->id N Name,
+    if (Component = tt) (Label = Name) (Label is "param:" ^ Name),
+    if (Component = tt, component-text Env Ty T) (Text = T) (coq.term->string Ty Text),
+    Line is "  " ^ Name ^ " : " ^ Text,
+    @pi-decl N Ty x\ mixin-lines (B x) [pr x Label | Env] Cs Ls.
+  mixin-lines _ _ [] [].
+
+  pred print-mixin i:id, i:gref, i:list gref, i:list bool.
+  print-mixin Name Ref Direct Components :-
+    std.map Direct coq.gref->id Parents,
+    Title is "Minks mixin " ^ Name,
+    Dependencies is "Direct dependencies: " ^ {bracketed Parents},
+    coq.env.typeof Ref Raw,
+    (@redflags! coq.redflags.beta => coq.reduction.lazy.norm Raw Ty),
+    mixin-lines Ty [] Components Params,
+    combination-lines Ref Extra,
+    coq.say {std.string.concat "\n" [Title, Dependencies, "Parameter order:" | {std.append Params Extra}]}.
+
+  % An export prints its remaining fields over its parameters. Without a
+  % packed base, the last parameters are the fixed components.
+  pred combination-lines i:gref, o:list string.
+  combination-lines (indt I) Lines :-
+    mixin-combination (indt I) Base Fixed Remaining Ctor, !,
+    coq.env.indt I tt N _ _ _ _, coq.env.typeof (indc Ctor) CtorTy,
+    std.length Fixed F, Ordinary is N - F,
+    if (Base = some B) (
+      coq.gref->id (indt B) BaseName, BaseLine is "Packed base: " ^ BaseName,
+      export-lines CtorTy (with-base B) Ordinary Fixed Remaining FixedLines Fields,
+      section-lines "Additional fixed components:" FixedLines Additional,
+      std.append [BaseLine | Additional] ["Remaining components:" | Fields] Lines)
+     (FixedLine is "Fixed keys: " ^ {bracketed Fixed},
+      export-lines CtorTy no-base Ordinary Fixed Remaining _ Fields,
+      Lines = [FixedLine, "Expanded components:" | Fields]).
+  combination-lines _ [].
+
+  kind export-base type.
+  type no-base export-base.
+  type with-base inductive -> export-base.
+
+  pred export-lines i:term, i:export-base, i:int, i:list id, i:list (pair id constant),
+      o:list string, o:list string.
+  export-lines CtorTy Base Ordinary Fixed Remaining FixedLines Fields :-
+    std.map Remaining (r\k\ r = pr k _) Keys,
+    open-export CtorTy Base Ordinary Fixed [] (env\fixed\fields\
+      (std.map fixed (f\l\ sigma k t\ f = pr k t, type-text env [] " [fixed]" k t l) FixedLines,
+       std.map2 fields Remaining (f\r\l\ sigma k t p m\ f = pr k t, r = pr _ p,
+         field-mode t p m, type-text env [] m k t l) Fields))
+      Keys.
+
+  % Open the parameters, then the fields, collecting their labels.
+  pred open-export i:term, i:export-base, i:int, i:list id, i:labels,
+      i:(labels -> list (pair id term) -> list (pair id term) -> prop), i:list id.
+  open-export (let N Ty V B) Base O Fs Env K Keys :- !,
+    @pi-def N Ty V x\ open-export (B x) Base O Fs Env K Keys.
+  open-export (prod N Ty B) (with-base I) 1 Fs Env K Keys :- !,
+    @pi-decl N Ty x\ sigma labels all\ base-labels I x labels, std.append labels Env all,
+      open-fixed (B x) Fs all [] K Keys.
+  open-export (prod N Ty B) Base O Fs Env K Keys :- O > 0, !,
+    coq.name->id N Name, P is O - 1,
+    @pi-decl N Ty x\ open-export (B x) Base P Fs [pr x {calc ("param:" ^ Name)} | Env] K Keys.
+  open-export T no-base 0 Fs Env K Keys :- open-fixed T Fs Env [] K Keys.
+
+  pred open-fixed i:term, i:list id, i:labels, i:list (pair id term),
+      i:(labels -> list (pair id term) -> list (pair id term) -> prop), i:list id.
+  open-fixed (let N Ty V B) Fs Env Acc K Keys :- !,
+    @pi-def N Ty V x\ open-fixed (B x) Fs Env Acc K Keys.
+  open-fixed (prod N Ty B) [F | Fs] Env Acc K Keys :- !,
+    @pi-decl N Ty x\ open-fixed (B x) Fs [pr x F | Env] [pr F Ty | Acc] K Keys.
+  open-fixed T [] Env Acc K Keys :-
+    std.rev Acc Fixed, open-fields-by-key T Keys Env [] (env\fields\ K env Fixed fields).
+
+  pred open-fields-by-key i:term, i:list id, i:labels, i:list (pair id term),
+      i:(labels -> list (pair id term) -> prop).
+  open-fields-by-key (prod N Ty B) [K | Ks] Env Acc Done :- !,
+    @pi-decl N Ty x\ open-fields-by-key (B x) Ks [pr x K | Env] [pr K Ty | Acc] Done.
+  open-fields-by-key _ [] Env Acc Done :- Done Env {std.rev Acc}.
+
+  % A remaining field is an instance when its projection is registered as one.
+  pred field-mode i:term, i:constant, o:string.
+  field-mode Ty P Mode :- mixin-head Ty (some Ref), !,
+    if (coq.TC.db-for Ref Db, std.mem Db (tc-instance (const P) _))
+      (Mode = " [instance]") (Mode = " [explicit]").
+  field-mode _ _ " [Coercion]".
+
+  % ---------------------------------------------------------------------
+  % Structures.
+
+  pred field-lines i:labels, i:list inductive, i:list comp, i:comp, o:list string.
+  field-lines Env Parents Cs C [Line | Retired] :-
+    C = comp _ Key History Head _ Ty,
+    if (Head = none) (Mode = " [Coercion]")
+      (if (auto-instance Cs C) (Mode = " [instance]") (Mode = " [explicit]")),
+    type-text Env Parents Mode Key Ty Line,
+    if (History = [_ | _]) (Retired = ["    Retired keys: " ^ {bracketed History}]) (Retired = []).
+
+  pred print-struct i:list struct-parent, i:id, i:list id, i:list inductive, i:labels,
+      i:list comp, i:list struct-conversion, i:list constant, i:list (pair inductive (list id)).
+  print-struct Declared Name Params Parents Env Cs Views Packers Exports :-
+    std.map Declared parent-label Names,
+    Title is "Minks structure " ^ Name,
+    if (Params = []) (Header = [Title])
+      (ParamLine is "Parameters: " ^ {bracketed Params}, Header = [Title, ParamLine]),
+    if (Names = []) (ParentLine = "Direct parents: none")
+      (ParentLine is "Direct parents: " ^ {std.string.concat ", " Names}),
+    std.map Cs (c\k\ sigma key class\ c = comp class key _ _ _ _, k = pr key class) Classes,
+    (parent-classes Classes => std.map Cs (field-lines Env Parents Cs) FieldRows),
+    std.map Views (v\l\ sigma ref mode label\ v = conversion _ _ ref mode,
+      registration-label mode label,
+      l is "  " ^ {coq.gref->id (const ref)} ^ " [" ^ label ^ "]") ViewLines,
+    std.map Packers (p\l\ l is "  " ^ {coq.gref->id (const p)}) PackerLines,
+    std.map Exports (e\l\ sigma export keys\ e = pr export keys,
+      l is "  " ^ {coq.gref->id (indt export)} ^ " " ^ {bracketed keys}) ExportLines,
+    section-lines "Conversions:" ViewLines Conversions,
+    section-lines "Packing functions:" PackerLines Packing,
+    section-lines "Relative interfaces:" ExportLines Interfaces,
+    std.flatten [Header, [ParentLine, "Packed fields:"], {std.flatten FieldRows},
+                 Conversions, Packing, Interfaces] Lines,
+    coq.say {std.string.concat "\n" Lines}.
+
+  pred inspect i:id, i:gref.
+  inspect Name (indt I) :-
+    mixin-bindings I Direct Bindings, !,
+    std.map Bindings (b\c\ if (b = none) (c = ff) (c = tt)) Components,
+    print-mixin Name (indt I) Direct Components.
+  inspect Name (indt I) :-
+    mixin-combination (indt I) _ Fixed _ _, !,
+    coq.env.indt I tt N _ _ _ _, Ordinary is N - {std.length Fixed},
+    std.map {std.iota N} (i\c\ if (i < Ordinary) (c = ff) (c = tt)) Components,
+    print-mixin Name (indt I) [] Components.
+  inspect Name (indt I) :-
+    metadata I (packed Declared _ Packers Exports), !,
+    struct-views I Views, struct-ancestors Declared Parents,
+    coq.env.typeof (indt I) Arity, parameter-names Arity Params,
+    generic-context I (ps\cs\ sigma env params comps\
+      std.map2 ps Params (x\n\p\ p = pr x {calc ("param:" ^ n)}) params,
+      std.map cs (c\p\ sigma x k\ comp-var c x, comp-key c k, p = pr x k) comps,
+      std.append comps params env,
+      print-struct Declared Name Params Parents env cs Views Packers Exports).
+
+  % A spelling, an alias and a projection may all find the same key.
+  % Keep each kind of path, but emit only one descriptor per origin.
+  kind inspect-path type.
+  type key-match inspect-path.
+  type alias-match, projection-match gref -> inspect-path.
+  pred inspect-groups i:list (pair gref inspect-path),
+      o:list (pair gref (pair (list gref) (list gref))).
+  inspect-groups [] [].
+  inspect-groups [pr Origin Path | Rest] [pr Origin (pr Aliases Refs) | Groups] :-
+    std.partition Rest (hit\ hit = pr Origin _) Same Other,
+    Hits = [pr Origin Path | Same],
+    std.map-filter Hits (hit\p\ hit = pr _ (alias-match p)) Aliases,
+    std.map-filter Hits (hit\p\ hit = pr _ (projection-match p)) Refs,
+    inspect-groups Other Groups.
+
+  pred key-reports i:id, i:list located, o:bool,
+      o:list (pair gref (pair (list gref) (list gref))).
+  key-reports Name Found Qualify Groups :-
+    std.findall (field-alias Name _) Matches,
+    std.map Matches (m\hit\ sigma p origin\ m = field-alias _ p,
+      projection-origin (const p) origin, hit = pr origin (alias-match (const p))) Aliases,
+    std.map-filter Found (l\hit\ sigma p origin\ l = loc-gref (const p),
+      coq.env.projection? p _, projection-origin (const p) origin,
+      hit = pr origin (projection-match (const p))) Refs,
+    lookup-key Name _ Prefix Keys,
+    std.map Keys (p\hit\ hit = pr {projection-origin p} key-match) Resolved,
+    inspect-groups {std.flatten [Resolved, Aliases, Refs]} Groups,
+    if (Prefix = [], Groups = [_]) (Qualify = ff) (Qualify = tt).
+
+  main [str Name] :- !,
+    coq.locate-all Name Found,
+    if (std.mem Found (loc-gref Ref), inspect Name Ref) (Declaration = tt) (Declaration = ff),
+    key-reports Name Found Qualify Groups,
+    if (Groups = []) (std.assert! (Declaration = tt) ("No registered Minks declaration or key named " ^ Name))
+      (std.map Groups (g\r\ sigma origin paths first\ g = pr origin paths,
+         first-entry origin first, r = pr first paths) Reports,
+       minks.print-key-reports Name Qualify Reports).
+  main _ :- coq.error "Usage: Minks.Inspect Name.".
+}}.
+Elpi Accumulate Db minks.flat.db.
