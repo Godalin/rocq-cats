@@ -51,13 +51,13 @@ Context {G : Graph} {C : Cat} (D : G →G UnderlyingGraph C).
 
 (** 递归解释恒等、生成边与路径复合。 *)
 
-Fixpoint path_eval {x y} (f : Path G x y)
+Fixpoint path_eval {x y} (f : x →*[G] y)
   : Hom (D x) (D y)
   := match f with
-  | path_id _ => id
-  | path_edge e => edge_map D e
-  | path_comp g f => path_eval g ∘ path_eval f
-  end.
+    | path_id _ => id
+    | path_edge e => edge_map D e
+    | path_comp g f => path_eval g ∘ path_eval f
+    end.
 
 (** The operation respects the specified equivalences of its arguments. *)
 
@@ -75,7 +75,7 @@ Proof.
   - apply comp_id_r.
   - apply comp_id_l.
   - apply comp_assoc.
-Defined.
+Qed.
 
 (** The functor induced by an interpretation of generating edges. *)
 
@@ -84,7 +84,7 @@ Defined.
 Program Definition FreeF
   : Fct (FreeCat G) C
   :=
-  {|fobj := vertex_map D
+  {|fobj := D
   ; fmap x y := path_eval
   ; isFct :=
       {|fmap_proper := _
@@ -95,16 +95,15 @@ Program Definition FreeF
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
 
-End Interpretation.
-
 (** The extended functor has the specified action on each generator. *)
 
 (** 延拓函子在每条生成边上具有给定作用。 *)
 
-Lemma free_extend_β {G : Graph} {C : Cat} (D : G →G UnderlyingGraph C)
-    {x y} (e : x →[G] y)
-  : fmap (FreeF D) (path_edge e) ≈ edge_map D e.
+Lemma free_extend_β {x y} (e : x →[G] y)
+  : fmap FreeF (ιG e) ≈ edge_map D e.
 Proof. reflexivity. Qed.
+
+End Interpretation.
 
 (** A functor is determined on paths by its action on generating edges. Object
     functions are fixed; comparisons below use hom equivalence. *)
@@ -115,12 +114,8 @@ Proof. reflexivity. Qed.
 Program Definition RestrictGraph {G : Graph} {C : Cat}
     (F : Fct (FreeCat G) C)
   : G →G UnderlyingGraph C
-  :=
-  {|vertex_map := F
-  ; edge_map x y :=
-      {|func e := fmap F (path_edge e)
-      |}
-  |}.
+  := MakeGraphMap F
+    {|edge_map x y := {|func e := fmap F (ιG e)|}|}.
 Next Obligation.
   intros e f H. apply fmap_proper. apply path_edge_equiv. exact H.
 Qed.
@@ -130,7 +125,7 @@ Qed.
 (** 先限制再自由延拓，恢复原来在路径上的作用。 *)
 
 Lemma free_extend_η {G : Graph} {C : Cat} (F : Fct (FreeCat G) C)
-    {x y} (p : Path G x y)
+    {x y} (p : x →*[G] y)
   : fmap (FreeF (RestrictGraph F)) p ≈ fmap F p.
 Proof.
   induction p; cbn.
@@ -150,7 +145,7 @@ Program Definition FreeN {G : Graph} {C : Cat}
     {F H : Fct (FreeCat G) C}
     (α : ∀ x, Hom (F x) (H x))
     (Hα : ∀ x y (e : x →[G] y),
-      α y ∘ fmap F (path_edge e) ≈ fmap H (path_edge e) ∘ α x)
+      α y ∘ fmap F (ιG e) ≈ fmap H (ιG e) ∘ α x)
   : F ⇒ H
   := MakeNat {|nt := α|} {|nat_naturality := _|}.
 Next Obligation.
@@ -159,8 +154,8 @@ Next Obligation.
       (fmap_id (IsFct := isFct H) (X := x)), comp_id_r, comp_id_l.
     reflexivity.
   - apply Hα.
-  - rewrite (@fmap_comp _ _ _ _ (@isFct (FreeCat G) C F) x y z f1 f2),
-      (@fmap_comp _ _ _ _ (@isFct (FreeCat G) C H) x y z f1 f2).
+  - rewrite (fmap_comp (IsFct := isFct F) f1 f2),
+      (fmap_comp (IsFct := isFct H) f1 f2).
     rewrite <- comp_assoc, IHf1, comp_assoc, IHf2, <- comp_assoc.
     reflexivity.
 Qed.

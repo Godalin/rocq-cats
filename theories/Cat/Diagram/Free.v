@@ -16,7 +16,7 @@ From Cats Require Import
 
 Definition FreeCone {G : Graph} {C : Cat} {D : Fct (FreeCat G) C}
     {X : C} (κ : ∀ x, Hom X (D x))
-    (Hκ : ∀ x y (e : x →[G] y), fmap D (path_edge e) ∘ κ x ≈ κ y)
+    (Hκ : ∀ x y (e : x →[G] y), fmap D (ιG e) ∘ κ x ≈ κ y)
   : X ⇒Δ D.
 Proof.
   refine (@FreeN G C (ConstF (FreeCat G) X) D κ _).
@@ -29,8 +29,8 @@ Defined.
 
 Lemma free_cone_edge {G : Graph} {C : Cat} {D : Fct (FreeCat G) C}
     {X : C} (κ : X ⇒Δ D) {x y} (e : x →[G] y)
-  : fmap D (path_edge e) ∘ κ x ≈ κ y.
+  : fmap D (ιG e) ∘ κ x ≈ κ y.
 Proof.
-  pose proof (nat_naturality κ (path_edge e)) as H.
+  pose proof (nat_naturality κ (ιG e)) as H.
   cbn in H. rewrite comp_id_r in H. symmetry. exact H.
 Qed.
