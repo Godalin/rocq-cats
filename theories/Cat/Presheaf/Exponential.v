@@ -53,21 +53,18 @@ Universes o h e l u.
 Constraint o <= u.
 Constraint h <= u.
 Constraint e <= u.
-Context (C : Cat@{o h e l l}).
-Context (A B : Fct (C^op) SetCat@{u u _ _}).
+Context (C : Cat@{o h e l l}) (A B : Fct (C^op) SetCat@{u u _ _}).
 
 (** Package the existing respectful evaluation as a component arrow. *)
 
 (** 将既有的保相等求值打包为分量箭头。 *)
 
-Program Definition psh_eval_resp (X : @Ob C)
+Program Definition psh_eval_resp (X : C)
   : KripkeFunctionS A B X ×S A X →r B X
-  :=
-  {|func p := kripke_eval A B (fst p) (snd p)
-  |}.
+  := {|func p := kripke_eval A B (fst p) (snd p)|}.
 Next Obligation.
   intros [k a] [j b] [Hk Ha]. apply kripke_eval_proper; assumption.
-Defined.
+Qed.
 
 (** The previously proved evaluation/restriction law supplies naturality. *)
 
@@ -78,7 +75,7 @@ Program Definition PshEvalN
   := MakeNat {|nt X := psh_eval_resp X|} {|nat_naturality := _|}.
 Next Obligation.
   intros [k a]. symmetry. apply kripke_eval_reindex.
-Defined.
+Qed.
 
 (** ** Unlifted Contexts at the Common Bound
 
@@ -100,11 +97,9 @@ Context {Z : Fct (C^op) SetCat@{u u _ _}}.
 (** 柯里化使用原分量函数，不包装值。 *)
 
 Program Definition psh_curry_resp (t : PointwiseProductF Z A ⇒ B)
-    (X : @Ob C)
+    (X : C)
   : Z X →r KripkeFunctionS A B X
-  :=
-  {|func := kripke_curry_at A B Z t X
-  |}.
+  := {|func := kripke_curry_at A B Z t X|}.
 
 (** Existing restriction compatibility assembles the native transpose. *)
 
@@ -115,7 +110,7 @@ Program Definition PshCurryN (t : PointwiseProductF Z A ⇒ B)
   := MakeNat {|nt X := psh_curry_resp t X|} {|nat_naturality := _|}.
 Next Obligation.
   intros z. symmetry. apply kripke_curry_at_reindex.
-Defined.
+Qed.
 
 (** Reuse the old respectful transposition law at wrapped context elements. *)
 
@@ -125,9 +120,8 @@ Global Instance psh_curry_proper
   : Proper (NatEq ==> NatEq) PshCurryN.
 Proof.
   intros t s Ht X z.
-  exact (KripkeCurryN_proper A B Z t s Ht X {|lower := z
-                                          |}).
-Defined.
+  exact (KripkeCurryN_proper A B Z t s Ht X (Lift z)).
+Qed.
 
 (** Precompose any native function family with the transparent unwrapping
     of the context. This is the input expected by the old universal law. *)
@@ -137,22 +131,19 @@ Defined.
 Program Definition PshLiftedContextN (k : Z ⇒ B ^K A)
   : (LiftF ∘F Z) ⇒ B ^K A
   := MakeNat
-    {|nt X :=
-      {|func z := k X (lower z)
-      |}
-    |}
+    {|nt X := {|func z := k X (lower z)|}|}
     {|nat_naturality := _|}.
 Next Obligation.
   intros [z] [w] [Hzw]. exact (@func_proper _ _ (k X) z w Hzw).
-Defined.
-Next Obligation. intros [z]. exact (nat_naturality k f z). Defined.
+Qed.
+Next Obligation. intros [z]. exact (nat_naturality k f z). Qed.
 
 (** The old beta law is definitionally the required native evaluation law. *)
 
 (** 原 β 律按定义就是所需的原生求值律。 *)
 
 Lemma psh_exp_β (t : PointwiseProductF Z A ⇒ B)
-  : (PshEvalN ∘Nv PointwiseProductN (PshCurryN t) (IdN (F := A))) ≈N t.
+  : (PshEvalN ∘Nv PointwiseProductN (PshCurryN t) IdN) ≈N t.
 Proof. exact (kripke_curry_β A B Z t). Qed.
 
 (** The existing unique transpose applies to the lifted context; evaluation
@@ -163,13 +154,12 @@ Proof. exact (kripke_curry_β A B Z t). Qed.
 
 Lemma psh_exp_unique (t : PointwiseProductF Z A ⇒ B)
     (k : Z ⇒ B ^K A)
-    (Hk : (PshEvalN ∘Nv PointwiseProductN k (IdN (F := A))) ≈N t)
+    (Hk : (PshEvalN ∘Nv PointwiseProductN k IdN) ≈N t)
   : k ≈N PshCurryN t.
 Proof.
   pose proof (kripke_curry_unique A B Z t (PshLiftedContextN k) Hk)
     as Hu.
-  intros X z Y f a. exact (Hu X {|lower := z
-                               |} Y f a).
+  intros X z Y f a. exact (Hu X (Lift z) Y f a).
 Qed.
 
 End Transpose.
@@ -185,7 +175,7 @@ End Transpose.
 
 Local Instance psh_products
   : HasProduct (FctCat (C^op) SetCat@{u u _ _})
-  := @FctCat_HasProduct _ _ SetCat_HasProduct.
+  := FctCat_HasProduct _ _.
 
 (** The original transposition laws give the full exponential property. *)
 
@@ -196,9 +186,7 @@ Definition psh_exp_universal
       A B (B ^K A) PshEvalN.
 Proof.
   intros Z t. exists (PshCurryN t).
-  refine {|this := _
-         ; that := _
-         |}.
+  refine {|this := _; that := _|}.
   - exact (psh_exp_β t).
   - intros k Hk. apply psh_exp_unique. exact Hk.
 Defined.
@@ -215,7 +203,7 @@ End PresheafExponential.
 Program Definition Psh_HasExponential@{o h e l u +}
     (C : Cat@{o h e l l})
   : @HasExponential (FctCat (C^op) SetCat@{u u _ _})
-      (@FctCat_HasProduct _ _ SetCat_HasProduct)
+      (FctCat_HasProduct _ _)
   :=
   {|exp B A := B ^K A
   ; eval A B := PshEvalN C A B
@@ -230,6 +218,6 @@ Next Obligation. apply psh_exp_universal. Defined.
 Program Definition Psh_CCC@{o h e l u +} (C : Cat@{o h e l l})
   : CCC
   := MakeCCC (FctCat (C^op) SetCat@{u u _ _})
-      (@FctCat_HasTerminal _ _ SetCat_HasTerminal)
-      (@FctCat_HasProduct _ _ SetCat_HasProduct)
+      (FctCat_HasTerminal _ _)
+      (FctCat_HasProduct _ _)
       (Psh_HasExponential C).

@@ -16,8 +16,7 @@ From Cats Require Import
 
 (** 预层是反变广集值函子，其态射为自然变换。 *)
 
-Definition Psh C
-  := FctCat (op C) SetCat.
+Definition Psh (C : Cat) := FctCat (C^op) SetCat.
 
 (** ** The Yoneda Embedding
 
@@ -28,7 +27,7 @@ Definition Psh C
 
     固定范畴 [C]，将对象映为反变可表函子，并证明得到的预层嵌入全忠实。 *)
 
-Section Psh.
+Section YonedaEmbedding.
 Context {C : Cat}.
 
 (** The Yoneda embedding sends an object to its contravariant representable. *)
@@ -54,19 +53,18 @@ Next Obligation. apply nt_comp_post_comp. Qed.
 
 (** 可表函子之间的自然变换由其在恒等态射处的值决定；逆映射保持透明。 *)
 
-Theorem embedding_hom_iso {X Y : @Ob C}
+Theorem embedding_hom_iso {X Y : C}
   : @is_iso SetCat _ _ (fmap_resp Embedding (X := X) (Y := Y)).
 Proof.
-  unshelve notypeclasses refine (({|func := _
-                                  |}); _).
+  unshelve notypeclasses refine ({|func := _|}; _).
   - exact (λ α, α X id).
-  - intros α β Hαβ. exact (Hαβ X id).
+  - intros α β H. exact (H X id).
   - split.
-    + intros f. change (f ∘ id ≈ f). apply comp_id_r.
+    + intros f. exact (comp_id_r f).
     + intros α Z h. change (α X id ∘ h ≈ α Z h).
-      pose proof (nat_naturality α (X := X) (Y := Z) h) as Hα.
-      specialize (Hα id). simpl in Hα. rewrite comp_id_l in Hα.
-      symmetry. exact Hα.
+      transitivity (α Z (id ∘ h)).
+      * symmetry. exact (nat_naturality α h id).
+      * apply func_proper. apply comp_id_l.
 Defined.
 
 (** The Yoneda embedding is fully faithful by the representable hom
@@ -81,14 +79,14 @@ Proof.
   intros X Y. apply embedding_hom_iso.
 Defined.
 
-End Psh.
+End YonedaEmbedding.
 
 (** * Yoneda Embedding into Larger Value Universes *)
 
 (** * 进入更大值宇宙的 Yoneda 嵌入 *)
 
 (** Lift representables into an independently chosen pair of value universes.
-    This also applies when the category is small and its presheaves are large. *)
+    This covers small categories with large presheaves. *)
 
 (** 将可表函子提升到独立选择的一对值宇宙；适用于小范畴上的较大预层。 *)
 
@@ -105,20 +103,17 @@ Program Definition RaisedEmbedding@{u p +} {C : Cat}
   |}.
 Next Obligation.
   intros f g H Z [h].
-  exact {|lower := @comp_proper C _ _ _ f g H h h (reflexivity h)
-         |}.
+  exact (Lift (comp_proper f g H h h (reflexivity h))).
 Qed.
 Next Obligation.
-  intros Z [h]. exact {|lower := comp_id_l h
-                      |}.
+  intros Z [h]. exact (Lift (comp_id_l h)).
 Qed.
 Next Obligation.
-  intros W [h]. exact {|lower := comp_assoc f g h
-                      |}.
+  intros W [h]. exact (Lift (comp_assoc f g h)).
 Qed.
 
 (** Raising values preserves full faithfulness. Yoneda reconstruction gives
-    fullness; identity evaluation recovers the original arrow for faithfulness. *)
+    fullness. Evaluation at the identity recovers the original arrow. *)
 
 (** 提升值保持全忠实性；Yoneda 重构给出满性，恒等处求值恢复原箭头而给出忠实性。 *)
 
@@ -127,13 +122,11 @@ Theorem raised_embedding_fully_faithful@{u p +} {C : Cat}
       (RaisedEmbedding : Fct C (FctCat (C^op) SetCat@{u p _ _})).
 Proof.
   split.
-  - intros X Y α. exists (lower (presheaf_yoneda_resp
-      (C := C) (P := RaisedEmbedding Y) (X := X) α)).
+  - intros X Y α. exists (lower (presheaf_yoneda_resp (X := X) α)).
     exact (presheaf_yoneda_η α).
   - intros X Y f g H.
     transitivity (f ∘ id). symmetry. apply comp_id_r.
     transitivity (g ∘ id).
-    + exact (lower (H X {|lower := id
-                        |})).
+    + exact (lower (H X (Lift id))).
     + apply comp_id_r.
 Defined.

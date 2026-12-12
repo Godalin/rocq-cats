@@ -1,8 +1,7 @@
 From Cats Require Import
   Cat.Core
   Cat.Functor.Core
-  Cat.Natural.
-From Cats Require Import
+  Cat.Natural
   Instance.Set.Core
   Instance.Set.Hom
   Instance.Set.Lift.
@@ -19,11 +18,12 @@ From Cats Require Import
 
 (** 表示是从协变 Hom 函子出发的自然同构。 *)
 
-Definition represents {C : Cat} (F : Fct C SetCat) (X : @Ob C)
-  := Hom( X ,-) ≅N F.
+Definition represents {C : Cat} (F : Fct C SetCat) (X : C)
+  := Hom(X,-) ≅N F.
 
 Notation "X '⦂' 'Rep' F" := (represents F X)
-  (at level 50, no associativity, format "X  ⦂  Rep  F") : cat_scope.
+  (at level 50, no associativity, format "X  ⦂  Rep  F")
+  : cat_scope.
 
 (** Retain a representing object and its natural isomorphism. *)
 
@@ -36,11 +36,9 @@ Definition is_representable {C : Cat} (F : Fct C SetCat)
 
 (** 协变 Hom 函子由其源对象表示。 *)
 
-Proposition represents_self {C : Cat} {X : @Ob C}
+Proposition represents_self {C : Cat} {X : C}
   : X ⦂ Rep Hom(X,-).
 Proof. exists IdN. intros Y. exists id. cato. Defined.
-
-
 
 (** ** Yoneda Lemma *)
 
@@ -50,12 +48,11 @@ Proof. exists IdN. intros Y. exists id. cato. Defined.
 
 (** 以逐点分量相等比较自然变换的广集。 *)
 
-Program Canonical Nat_SetS {C D : Cat}
-  (F G : Fct C D)
+Program Canonical Nat_SetS {C D : Cat} (F G : Fct C D)
   :=
   {|carrier := F ⇒ G
   ; carrier_equiv := NatEq
-  |} .
+  |}.
 
 (** ** The Covariant Yoneda Correspondence
 
@@ -64,11 +61,11 @@ Program Canonical Nat_SetS {C D : Cat}
 
 (** ** 协变 Yoneda 对应
 
-    固定 [F : Fct C SetCat]，由恒等态射处的求值及函子作用构造互逆的保相等映射，得到 Yoneda 同构。 *)
+    固定 [F : Fct C SetCat]，由恒等态射处的求值及函子作用构造互逆的
+    保相等映射，得到 Yoneda 同构。 *)
 
 Section Yoneda.
-Context {C : Cat}.
-Context {F : Fct C SetCat}.
+Context {C : Cat} {F : Fct C SetCat}.
 
 (** Evaluate a natural transformation from a representable at the identity. *)
 
@@ -76,12 +73,8 @@ Context {F : Fct C SetCat}.
 
 Program Canonical yoneda_func {X}
   : (Hom(X,-) ⇒ F) →r F X
-  :=
-  {|func α := α X id
-  |}.
-Next Obligation. intros a a' Ha.
-  pose (HaX := Ha X id). cato.
-Qed.
+  := {|func α := α X id|}.
+Next Obligation. intros α β H. exact (H X id). Qed.
 
 (** Send an element to the transformation obtained by applying the functor to
     arrows. *)
@@ -95,20 +88,13 @@ Program Canonical yoneda_func_inv {X}
     MakeNat {|nt Y := {|func f := fmap F f x|}|} {|nat_naturality := _|}
   |}.
 Next Obligation.
-  intros f f' Hf.
-  assert (H : fmap F f ≈ fmap F f').
-  { rewrite Hf. cato. }
-  specialize (H x). cato.
-Qed.
-Next Obligation. intros g.
-  assert (H : fmap F (f ∘ g) ≈ fmap F f ∘ fmap F g).
-  { rewrite fmap_comp. cato. }
-  specialize (H x). cato.
+  intros f g H. exact (fmap_proper (IsFct := isFct F) f g H x).
 Qed.
 Next Obligation.
-  intros a a' Ha Y. simpl.
-  intros f. simpl in f.
-  exact (@func_proper _ _ (fmap F f) a a' Ha).
+  intros g. exact (fmap_comp (IsFct := isFct F) f g x).
+Qed.
+Next Obligation.
+  intros x y H Y f. exact (@func_proper _ _ (fmap F f) x y H).
 Qed.
 
 (** Reconstruction from identity evaluation recovers the natural
@@ -116,21 +102,21 @@ Qed.
 
 (** 由恒等处求值重构后恢复原自然变换。 *)
 
-Theorem yoneda_func_inv_func {X : @Ob C} (α : Hom(X,-) ⇒ F)
+Theorem yoneda_func_inv_func {X : C} (α : Hom(X,-) ⇒ F)
   : yoneda_func_inv (yoneda_func α) ≈N α.
 Proof.
-  intros Y f.
-  exact (transitivity (symmetry (nat_naturality α f id))
-    (@func_proper _ _ (α Y) (f ∘ id) f (comp_id_r f))).
-Defined.
+  intros Y f. transitivity (α Y (f ∘ id)).
+  - symmetry. exact (nat_naturality α f id).
+  - apply func_proper. apply comp_id_r.
+Qed.
 
-(** Evaluating the reconstructed transformation recovers the original element. *)
+(** Evaluating the reconstructed transformation recovers the element. *)
 
 (** 求值重构的自然变换后恢复原元素。 *)
 
-Theorem yoneda_func_func_inv {X : @Ob C} (x : F X)
+Theorem yoneda_func_func_inv {X : C} (x : F X)
   : yoneda_func (yoneda_func_inv x) ≈S x.
-Proof. exact (fmap_id (IsFct := @isFct C SetCat F) x). Defined.
+Proof. exact (fmap_id (IsFct := isFct F) x). Qed.
 
 (** Natural transformations can be larger than values of F. Lift both sets
     into a common ambient category without identifying their native sizes. *)
@@ -138,14 +124,12 @@ Proof. exact (fmap_id (IsFct := @isFct C SetCat F) x). Defined.
 (** 自然变换的大小可能超过 F 的值；把两个广集提升到共同环境范畴，不等同它们原
     有的大小。 *)
 
-Definition yoneda_lemma_iso@{n e +} {X : @Ob C}
+Definition yoneda_lemma_iso@{n e +} {X : C}
   : LiftS@{_ _ n e} (Nat_SetS Hom(X,-) F) ≅[SetCat] LiftS@{_ _ n e} (F X).
 Proof.
   exists (yoneda_func^↑S), (yoneda_func_inv^↑S). split.
-  - intros [α]. refine {|lower := _
-                       |}. apply yoneda_func_inv_func.
-  - intros [x]. refine {|lower := _
-                       |}. apply yoneda_func_func_inv.
+  - intros [α]. exact (Lift (yoneda_func_inv_func α)).
+  - intros [x]. exact (Lift (yoneda_func_func_inv x)).
 Defined.
 
 End Yoneda.
@@ -155,8 +139,7 @@ End Yoneda.
 (** Yoneda 求值与目标函子的自然变换交换。 *)
 
 Theorem yoneda_func_natural_fct {C : Cat} {F G : Fct C SetCat}
-    {X : @Ob C}
-    (β : F ⇒ G) (α : Hom(X,-) ⇒ F)
+    {X : C} (β : F ⇒ G) (α : Hom(X,-) ⇒ F)
   : yoneda_func (β ∘Nv α) ≈S β X (yoneda_func α).
 Proof. reflexivity. Qed.
 
@@ -165,18 +148,23 @@ Proof. reflexivity. Qed.
 (** Yoneda 求值在表示对象上自然。 *)
 
 Theorem yoneda_func_natural_object {C : Cat} {F : Fct C SetCat}
-    {X Y : @Ob C} (f : Hom X Y)
-    (α : Hom(X,-) ⇒ F)
-  : yoneda_func (α ∘Nv f ^*N) ≈S fmap F f (yoneda_func α).
+    {X Y : C} (f : Hom X Y) (α : Hom(X,-) ⇒ F)
+  : yoneda_func (α ∘Nv f^*N) ≈S fmap F f (yoneda_func α).
 Proof.
-  pose proof (nat_naturality α f) as Hα.
-  specialize (Hα id). simpl in Hα. rewrite comp_id_r in Hα.
-  simpl. rewrite comp_id_l. exact Hα.
+  change (α Y (id ∘ f) ≈S fmap F f (α X id)).
+  transitivity (α Y (f ∘ id)).
+  - apply func_proper. rewrite comp_id_l, comp_id_r. reflexivity.
+  - exact (nat_naturality α f id).
 Qed.
 
-(** ** Presheaf Yoneda Correspondence *)
+(** ** Presheaf Yoneda Correspondence
 
-(** ** 预层的 Yoneda 对应 *)
+    Fix a presheaf [P] on [C]. Raise representables to the value universes
+    of [P] and evaluate at the lifted identity. *)
+
+(** ** 预层的 Yoneda 对应
+
+    固定 [C] 上的预层 [P]，把可表函子提升到 [P] 的值宇宙，再在提升的恒等处求值。 *)
 
 Section PresheafYoneda.
 Universes u p.
@@ -189,20 +177,17 @@ Context {C : Cat} {P : Fct (C^op) SetCat@{u p _ _}}.
 (** 在提升的恒等处求值。将可表函子提升到 P 的值宇宙，允许小定义域上的较大值；
     P 的两个层级均保持独立于原 Hom 广集的大小。 *)
 
-Program Definition presheaf_yoneda_resp {X : @Ob C}
+Program Definition presheaf_yoneda_resp {X : C}
   : Nat_SetS (LiftF ∘F Hom(-,X)) P →r P X
-  :=
-  {|func α := α X {|lower := id
-                 |}
-  |}.
-Next Obligation. intros α β H. apply H. Defined.
+  := {|func α := α X (Lift id)|}.
+Next Obligation. intros α β H. apply H. Qed.
 
 (** The inverse applies P to the underlying arrow. This is the opposite
     Yoneda construction with explicit size wrappers. *)
 
 (** 逆映射将 P 作用于底层箭头；这是带显式大小包装的反范畴 Yoneda 构造。 *)
 
-Program Definition presheaf_yoneda_inv_resp {X : @Ob C}
+Program Definition presheaf_yoneda_inv_resp {X : C}
   : P X →r Nat_SetS (LiftF ∘F Hom(-,X)) P
   :=
   {|func x :=
@@ -212,54 +197,49 @@ Program Definition presheaf_yoneda_inv_resp {X : @Ob C}
   |}.
 Next Obligation.
   intros [f] [g] [H]. exact (fmap_proper (IsFct := isFct P) _ _ H x).
-Defined.
+Qed.
 Next Obligation.
   intros [g]. exact (fmap_comp (IsFct := isFct P) f g x).
-Defined.
+Qed.
 Next Obligation.
   intros x y H Y [f]. exact (@func_proper _ _ (fmap P f) x y H).
-Defined.
+Qed.
 
 (** Reconstruction after evaluation recovers every transformation. *)
 
 (** 求值后重构恢复每个变换。 *)
 
-Lemma presheaf_yoneda_η {X : @Ob C}
+Lemma presheaf_yoneda_η {X : C}
     (α : (LiftF ∘F Hom(-,X)) ⇒ P)
   : presheaf_yoneda_inv_resp (presheaf_yoneda_resp α) ≈N α.
 Proof.
   intros Y [f].
-  transitivity (α Y {|lower := id ∘ f
-                    |}).
-  - symmetry. exact (nat_naturality α f {|lower := id
-                                       |}).
-  - apply func_proper. exact {|lower := comp_id_l f
-                             |}.
-Defined.
+  transitivity (α Y (Lift (id ∘ f))).
+  - symmetry. exact (nat_naturality α f (Lift id)).
+  - apply func_proper. exact (Lift (comp_id_l f)).
+Qed.
 
 (** Evaluation after reconstruction recovers the element. *)
 
 (** 重构后求值恢复原元素。 *)
 
-Lemma presheaf_yoneda_β {X : @Ob C} (x : P X)
+Lemma presheaf_yoneda_β {X : C} (x : P X)
   : presheaf_yoneda_resp (presheaf_yoneda_inv_resp x) ≈S x.
-Proof. exact (fmap_id (IsFct := isFct P) x). Defined.
+Proof. exact (fmap_id (IsFct := isFct P) x). Qed.
 
 (** Package the correspondence as an isomorphism at a common ambient size,
     keeping the native transformation and element universes independent. *)
 
 (** 在共同环境大小中将对应组织为同构，保持变换与元素原有宇宙的独立性。 *)
 
-Definition presheaf_yoneda_iso@{n e +} {X : @Ob C}
+Definition presheaf_yoneda_iso@{n e +} {X : C}
   : LiftS@{_ _ n e} (Nat_SetS (LiftF ∘F Hom(-,X)) P) ≅[SetCat]
       LiftS@{_ _ n e} (P X).
 Proof.
   exists (presheaf_yoneda_resp^↑S), (presheaf_yoneda_inv_resp^↑S).
   split.
-  - intros [α]. refine {|lower := _
-                       |}. apply presheaf_yoneda_η.
-  - intros [x]. refine {|lower := _
-                       |}. apply presheaf_yoneda_β.
+  - intros [α]. exact (Lift (presheaf_yoneda_η α)).
+  - intros [x]. exact (Lift (presheaf_yoneda_β x)).
 Defined.
 
 End PresheafYoneda.
@@ -269,10 +249,10 @@ End PresheafYoneda.
 (** 求值与预层映射交换。 *)
 
 Lemma presheaf_yoneda_natural_presheaf@{u p +} {C : Cat}
-    {P Q : Fct (C^op) SetCat@{u p _ _}} {X : @Ob C}
+    {P Q : Fct (C^op) SetCat@{u p _ _}} {X : C}
     (β : P ⇒ Q) (α : (LiftF ∘F Hom(-,X)) ⇒ P)
-  : presheaf_yoneda_resp (C := C) (P := Q) (X := X) (β ∘Nv α) ≈S
-      β X (presheaf_yoneda_resp (C := C) (P := P) (X := X) α).
+  : presheaf_yoneda_resp (X := X) (β ∘Nv α)
+    ≈S β X (presheaf_yoneda_resp (X := X) α).
 Proof. reflexivity. Qed.
 
 (** Evaluation is contravariantly natural in the representing object. *)
@@ -280,23 +260,14 @@ Proof. reflexivity. Qed.
 (** 求值在表示对象上反变自然。 *)
 
 Lemma presheaf_yoneda_natural_object@{u p +} {C : Cat}
-    {P : Fct (C^op) SetCat@{u p _ _}} {X Y : @Ob C}
+    {P : Fct (C^op) SetCat@{u p _ _}} {X Y : C}
     (f : Hom X Y) (α : (LiftF ∘F Hom(-,Y)) ⇒ P)
-  : presheaf_yoneda_resp (C := C) (P := P) (X := X)
-      (α ∘Nv (LiftF ∘Nl f _*N)) ≈S
-      fmap P f (presheaf_yoneda_resp (C := C) (P := P) (X := Y) α).
+  : presheaf_yoneda_resp (X := X) (α ∘Nv (LiftF ∘Nl f _*N))
+    ≈S fmap P f (presheaf_yoneda_resp (X := Y) α).
 Proof.
-  change (α X {|lower := f ∘ id
-              |} ≈S fmap P f (α Y {|lower := id
-                                   |})).
-  transitivity (α X {|lower := f
-                    |}).
-  - apply func_proper. exact {|lower := comp_id_r f
-                             |}.
-  - transitivity (α X {|lower := id ∘ f
-                      |}).
-    + apply func_proper. exact {|lower := symmetry (comp_id_l f)
-                               |}.
-    + exact (nat_naturality α f {|lower := id
-                               |}).
+  change (α X (Lift (f ∘ id)) ≈S fmap P f (α Y (Lift id))).
+  transitivity (α X (Lift (id ∘ f))).
+  - apply func_proper.
+    exact (Lift (transitivity (comp_id_r f) (symmetry (comp_id_l f)))).
+  - exact (nat_naturality α f (Lift id)).
 Qed.

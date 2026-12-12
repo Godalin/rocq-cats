@@ -222,7 +222,8 @@ Definition region_union_pushout@{u p +} {C : Cat}
     (R : PresheafRegion Q) (S : PresheafRegion Q)
   : is_pushout (C := FctCat (C^op) SetCat@{u p _ _})
       (RegionInterLeftN R S) (RegionInterRightN R S)
-      (RegionPsh (RegionUnion R S)) (RegionUnionLeftN R S) (RegionUnionRightN R S).
+      (RegionPsh (RegionUnion R S))
+      (RegionUnionLeftN R S) (RegionUnionRightN R S).
 Proof.
   split.
   - intros X x. change (x.1 ≈S x.1). reflexivity.
