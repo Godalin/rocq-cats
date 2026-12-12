@@ -20,7 +20,7 @@ From Cats.Set.Relation Require Export StrongNormalization.
 
 (** 载体、边、中性性和成员性的宇宙独立；归一化树与量化定律另有大小界。 *)
 
-Class IsReducibilityCandidate@{a r n p s l} {A : Type@{a}}
+Minks.Mixin IsReducibilityCandidate@{a r n p s l} {A : Type@{a}}
     (R : A → A → Type@{r}) (N : A → Type@{n}) (P : A → Type@{p})
   : Type@{l}
   :=
@@ -29,13 +29,13 @@ Class IsReducibilityCandidate@{a r n p s l} {A : Type@{a}}
 
   (** 成员性提供覆盖每个有向后续的树。 *)
 
-    candidate_sn : ∀ x, P x → SN@{a r s} R x
+    candidate_sn {x : A} : P x → SN@{a r s} R x
 
   (** Every immediate reduct inherits membership. *)
 
   (** 每个直接后继继承成员性。 *)
 
-  ; candidate_step : ∀ x y, R x y → P x → P y
+  ; candidate_step {x y : A} : R x y → P x → P y
 
   (** A neutral element belongs when all its immediate reducts belong;
       it need not have a reduct, so neutral terminal elements belong too. *)
@@ -43,12 +43,8 @@ Class IsReducibilityCandidate@{a r n p s l} {A : Type@{a}}
   (** 中性元素的全部直接后继属于候选时，它也属于候选；它不必具有后继，
       因而终止的中性元素同样属于候选。 *)
 
-  ; candidate_expand : ∀ x, N x → (∀ y, R x y → P y) → P x
+  ; candidate_expand (x : A) : N x → (∀ y, R x y → P y) → P x
   }.
-
-Arguments candidate_sn {_ _ _ _} {_} _ _.
-Arguments candidate_step {_ _ _ _} {_} _ _ _ _.
-Arguments candidate_expand {_ _ _ _} {_} _ _ _.
 
 (** Step closure iterates along a finite directed path. The path and
     normalization-tree universes are independent: membership transport
@@ -59,14 +55,30 @@ Arguments candidate_expand {_ _ _ _} {_} _ _ _.
 
 Definition candidate_rtc@{a r n p s k w +} {A : Type@{a}}
     {R : A → A → Type@{r}} {N : A → Type@{n}} {P : A → Type@{p}}
-    (hP : IsReducibilityCandidate@{a r n p s k} R N P)
+    `{hP : !IsReducibilityCandidate@{a r n p s k} R N P}
     {x y : A} (h : ReflTransClos@{a r w} R x y)
   : P x → P y.
 Proof.
   induction h as [x | x y z h q ih]; intros p.
   - exact p.
-  - exact (ih (@candidate_step _ _ _ _ hP x y h p)).
+  - exact (ih (candidate_step h p)).
 Defined.
+
+(** Transport the candidate laws along a pointwise equivalence. Each
+    reduct is sent back to the original predicate before expansion. *)
+
+(** 沿逐点等价传递候选律。展开前，将每个后继的成员见证送回原谓词。 *)
+
+Definition candidate_transport {A : Type} {R : crelation A}
+    {N P Q : A → Type} (e : ∀ x, P x ↔ Q x)
+    (h : IsReducibilityCandidate R N P)
+  : IsReducibilityCandidate R N Q
+  :=
+  {|candidate_sn x q := candidate_sn (snd (e x) q)
+  ; candidate_step x y k q := fst (e y) (candidate_step k (snd (e x) q))
+  ; candidate_expand x n next :=
+      fst (e x) (candidate_expand x n (λ y k, snd (e y) (next y k)))
+  |}.
 
 (** Pointwise equivalent predicates have equivalent candidate laws. This
     transports membership evidence rather than equating predicates or
@@ -80,23 +92,9 @@ Global Instance IsReducibilityCandidate_proper@{a r n p s l +}
   : Proper (pointwise_relation A iffT ==> iffT)
       (@IsReducibilityCandidate@{a r n p s l} A R N).
 Proof.
-  intros P Q e. split; intros h.
-  - refine {|candidate_sn := λ x p,
-              @candidate_sn A R N P h x (snd (e x) p)
-            ; candidate_step := λ x y k p,
-                fst (e y) (@candidate_step A R N P h x y k (snd (e x) p))
-            ; candidate_expand := λ x n next,
-                fst (e x) (@candidate_expand A R N P h x n
-                  (λ y k, snd (e y) (next y k)))
-            |}.
-  - refine {|candidate_sn := λ x p,
-              @candidate_sn A R N Q h x (fst (e x) p)
-            ; candidate_step := λ x y k p,
-                snd (e y) (@candidate_step A R N Q h x y k (fst (e x) p))
-            ; candidate_expand := λ x n next,
-                snd (e x) (@candidate_expand A R N Q h x n
-                  (λ y k, fst (e y) (next y k)))
-            |}.
+  intros P Q e. split.
+  - exact (candidate_transport e).
+  - exact (candidate_transport (λ x, (snd (e x), fst (e x)))).
 Defined.
 
 (** ** The Normalization Predicate
@@ -118,12 +116,11 @@ Context {A : Type} (R : crelation A) (N : A → Type).
 (** 归一化的候选律保留全部向外分支。 *)
 
 Global Instance SN_IsReducibilityCandidate
-  : IsReducibilityCandidate R N (SN R).
-Proof.
-  refine {|candidate_sn := λ x p, p
-          ; candidate_step := λ x y h p, sn_step p h
-          ; candidate_expand := λ x n next, sn_intro next
-          |}.
-Defined.
+  : IsReducibilityCandidate R N (SN R)
+  :=
+  {|candidate_sn x p := p
+  ; candidate_step x y h p := sn_step p h
+  ; candidate_expand x n next := sn_intro next
+  |}.
 
 End NormalizationCandidate.

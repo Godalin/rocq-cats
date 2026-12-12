@@ -193,13 +193,12 @@ Definition reducible_expand (A : Ty B) (Γ : Ctx B)
 
 Global Instance Reducible_IsReducibilityCandidate (A : Ty B) (Γ : Ctx B)
   : IsReducibilityCandidate (@BetaStep@{b e l b} B Γ A)
-      (@is_neutral_tm B Γ A) (Reducible A Γ).
-Proof.
-  refine {|candidate_sn := reducible_sn A Γ
-          ; candidate_step := reducible_step A Γ
-          ; candidate_expand := reducible_expand A Γ
-          |}.
-Defined.
+      (@is_neutral_tm B Γ A) (Reducible A Γ)
+  :=
+  {|candidate_sn := reducible_sn A Γ
+  ; candidate_step := reducible_step A Γ
+  ; candidate_expand := reducible_expand A Γ
+  |}.
 
 (** Every variable is reducible, including the fresh function test. *)
 

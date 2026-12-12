@@ -23,14 +23,14 @@ Universes p a r w s k.
 Constraint p < a, a < r, r < w, w < s, s < k.
 Context {X : Type@{a}} (R : X → X → Type@{r}) (N : X → Set).
 Context (P : X → Type@{p}).
-Context (hP : IsReducibilityCandidate@{a r Set p s k} R N P).
+Context `{hP : !IsReducibilityCandidate@{a r Set p s k} R N P}.
 
 (** Small paths need not share the normalization-tree size. *)
 
 Definition smaller_path_membership {x y : X}
     (h : ReflTransClos@{a r w} R x y)
   : P x → P y
-  := candidate_rtc hP h.
+  := candidate_rtc h.
 
 End SmallerPaths.
 
@@ -44,14 +44,14 @@ Universes r a s p k w.
 Constraint r < a, a < s, s < p, p < k, k < w.
 Context {X : Type@{a}} (R : X → X → Type@{r}) (N : X → Set).
 Context (P : X → Type@{p}).
-Context (hP : IsReducibilityCandidate@{a r Set p s k} R N P).
+Context `{hP : !IsReducibilityCandidate@{a r Set p s k} R N P}.
 
 (** No path-to-tree or path-to-law resizing is assumed. *)
 
 Definition larger_path_membership {x y : X}
     (h : ReflTransClos@{a r w} R x y)
   : P x → P y
-  := candidate_rtc hP h.
+  := candidate_rtc h.
 
 End LargerPaths.
 
@@ -65,15 +65,15 @@ Universes p b e s k l.
 Constraint p < b, b < e, e < s, s < k, k < l.
 Context {B : Type@{b}} {Γ : Ctx B} {A U : Ty B}.
 Context (P : Tm Γ U → Type@{p}).
-Context (hP : IsReducibilityCandidate@{b e Set p s k}
-  (@BetaStep@{b e l b} B Γ U) (@is_neutral_tm B Γ U) P).
+Context `{hP : !IsReducibilityCandidate@{b e Set p s k}
+  (@BetaStep@{b e l b} B Γ U) (@is_neutral_tm B Γ U) P}.
 
 (** Function beta expansion retains the independent candidate bounds. *)
 
 Definition small_candidate_beta (t : Tm (Γ ▻ A) U) (u : Tm Γ A)
     (hu : SN@{b e s} (@BetaStep@{b e l b} B Γ A) u) (ht : P t[u/])
   : P ((ƛ t) · u)
-  := candidate_beta_function P hP t u hu ht.
+  := candidate_beta_function P t u hu ht.
 
 (** A projection may discard a component whose evidence is much larger
     than the selected component's membership. *)
@@ -81,7 +81,7 @@ Definition small_candidate_beta (t : Tm (Γ ▻ A) U) (u : Tm Γ A)
 Definition small_candidate_projection (t : Tm Γ U) (u : Tm Γ A)
     (ht : P t) (hu : SN@{b e s} (@BetaStep@{b e l b} B Γ A) u)
   : P (π₁ ⟨t, u⟩)
-  := candidate_fst_pair P hP t u ht hu.
+  := candidate_fst_pair P t u ht hu.
 
 End SmallCandidate.
 
@@ -95,22 +95,22 @@ Universes b e l s p k.
 Constraint b < e, e < l, l < s, s < p, p < k.
 Context {B : Type@{b}} {Γ : Ctx B} {A U : Ty B}.
 Context (P : Tm Γ U → Type@{p}).
-Context (hP : IsReducibilityCandidate@{b e Set p s k}
-  (@BetaStep@{b e l b} B Γ U) (@is_neutral_tm B Γ U) P).
+Context `{hP : !IsReducibilityCandidate@{b e Set p s k}
+  (@BetaStep@{b e l b} B Γ U) (@is_neutral_tm B Γ U) P}.
 
 (** The beta result is allowed to carry data larger than its SN trees. *)
 
 Definition large_candidate_beta (t : Tm (Γ ▻ A) U) (u : Tm Γ A)
     (hu : SN@{b e s} (@BetaStep@{b e l b} B Γ A) u) (ht : P t[u/])
   : P ((ƛ t) · u)
-  := candidate_beta_function P hP t u hu ht.
+  := candidate_beta_function P t u hu ht.
 
 (** The other projection keeps the same independent bounds. *)
 
 Definition large_candidate_projection (t : Tm Γ A) (u : Tm Γ U)
     (ht : SN@{b e s} (@BetaStep@{b e l b} B Γ A) t) (hu : P u)
   : P (π₂ ⟨t, u⟩)
-  := candidate_snd_pair P hP t u ht hu.
+  := candidate_snd_pair P t u ht hu.
 
 End LargeCandidate.
 

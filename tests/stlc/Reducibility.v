@@ -23,13 +23,13 @@ Universes p a r n s k.
 Constraint p < a, a < r, r < s, s < k, n < k.
 Context {X : Type@{a}} (R : X → X → Type@{r}).
 Context (N : X → Type@{n}) (P Q : X → Type@{p}).
-Context (h : IsReducibilityCandidate@{a r n p s k} R N P).
+Context `{h : !IsReducibilityCandidate@{a r n p s k} R N P}.
 
 (** The general interface preserves a separate tree universe. *)
 
 Definition small_membership_sn (x : X) (p : P x)
   : SN@{a r s} R x
-  := @candidate_sn _ R N P h x p.
+  := candidate_sn p.
 
 (** Pointwise equivalence transports all laws, retaining the same bounds. *)
 
@@ -50,13 +50,13 @@ Universes n r a s p k.
 Constraint n < r, r < a, a < s, s < p, p < k.
 Context {X : Type@{a}} (R : X → X → Type@{r}).
 Context (N : X → Type@{n}) (P : X → Type@{p}).
-Context (h : IsReducibilityCandidate@{a r n p s k} R N P).
+Context `{h : !IsReducibilityCandidate@{a r n p s k} R N P}.
 
 (** Membership and normalization evidence need not share a universe. *)
 
 Definition large_membership_sn (x : X) (p : P x)
   : SN@{a r s} R x
-  := @candidate_sn _ R N P h x p.
+  := candidate_sn p.
 
 End LargeMembership.
 
@@ -135,7 +135,7 @@ Definition larger_tree_function_test {U : Ty B} (f : Tm Γ (A ⇒ U))
 Definition larger_tree_candidate (t : Tm Γ A)
     (p : Reducible@{b e s l} A Γ t)
   : SN@{b e s} (@BetaStep@{b e l b} B Γ A) t
-  := @candidate_sn _ _ _ _ (Reducible_IsReducibilityCandidate A Γ) t p.
+  := candidate_sn p.
 
 End LargerTrees.
 
