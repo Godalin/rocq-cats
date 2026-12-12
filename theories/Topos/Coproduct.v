@@ -102,9 +102,7 @@ Qed.
 
 Program Definition ToposDoubleDualMono (X : C)
   : X ↣ (Ω ^ (Ω ^ X))
-  :=
-  {|mor := ExpDoubleDualUnit Ω X
-  |}.
+  := MakeMono (ExpDoubleDualUnit Ω X) {|mor_mono := _|}.
 Next Obligation.
   intros Q f g H.
   change (ExpDoubleDualUnit Ω X ∘ f ≈ ExpDoubleDualUnit Ω X ∘ g) in H.
@@ -397,7 +395,7 @@ Proof. symmetry. exact (topos_copair_factored f g).2. Qed.
 Theorem topos_coproduct_β1 {A B Z : C} (f : Hom A Z) (g : Hom B Z)
   : topos_copair f g ∘ topos_inl A B ≈ f.
 Proof.
-  apply (@mor_mono C Z _ (ToposDoubleDualMono Z) A
+  apply (mor_mono (ToposDoubleDualMono Z) A
     (topos_copair f g ∘ topos_inl A B) f).
   rewrite <- comp_assoc, (topos_copair_comm f g), comp_assoc,
     (topos_inl_comm A B), (coproduct_lift_left f g). reflexivity.
@@ -410,7 +408,7 @@ Qed.
 Theorem topos_coproduct_β2 {A B Z : C} (f : Hom A Z) (g : Hom B Z)
   : topos_copair f g ∘ topos_inr A B ≈ g.
 Proof.
-  apply (@mor_mono C Z _ (ToposDoubleDualMono Z) B
+  apply (mor_mono (ToposDoubleDualMono Z) B
     (topos_copair f g ∘ topos_inr A B) g).
   rewrite <- comp_assoc, (topos_copair_comm f g), comp_assoc,
     (topos_inr_comm A B), (coproduct_lift_right f g). reflexivity.
@@ -453,7 +451,7 @@ Proof.
       exact (@equalizer_β C EQ _ Z B u v (topos_inr A B) Hr). }
   destruct (topos_coproduct_minimal A B s Hleft Hright) as [t Ht].
   assert (Hs : e ∘ t ≈ (@Cats.Cat.Core.id C (ToposCoproduct A B))).
-  { apply (@mor_mono C _ _ (sub_mono _ (ToposCoproductSub A B)) _
+  { apply (mor_mono (ToposCoproductSub A B) _
       (e ∘ t) (@Cats.Cat.Core.id C (ToposCoproduct A B))).
     rewrite <- comp_assoc.
     transitivity (ToposCoproductSub A B :

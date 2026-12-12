@@ -1202,6 +1202,9 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 | Previous use | Current use | Source |
 | --- | --- | --- |
 | `matching_value a i` | `a i` via `SieveMatchingToMatchingValues` | [Sieve/Matching.v](../../theories/Cat/Presheaf/Sieve/Matching.v) |
+| `mor m` | `MonoToHom m`, or `m` at the expected Hom type | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
+| `Build_Mono X Y f H` | `MakeMono f {\|mor_mono := H\|}` | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
+| `object_of_Sub m` for `m : X ↣ Y` | Use the domain `X` directly. A subobject coerces to its own domain. | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
 | `slice_map f` | `SliceHomToHom f`, or `f` at the expected Hom type | [Slice/Core.v](../../theories/Cat/Slice/Core.v) |
 | `element_map_base P f` | `ElementMapToHom f`, or `f` at the expected Hom type | [Presheaf/Elements.v](../../theories/Cat/Presheaf/Elements.v) |
 | `element_map_eq P f` | `element_map_eq f` | [Presheaf/Elements.v](../../theories/Cat/Presheaf/Elements.v) |

@@ -19,12 +19,10 @@ From Cats Require Import
 Program Definition EqualizerMono {C : Cat} {X Y E : C}
     {f g : Hom X Y} {e : Hom E X} (HE : is_equalizer f g E e)
   : E ↣ X
-  :=
-  {|mor := e
-  |}.
+  := MakeMono e {|mor_mono := _|}.
 Next Obligation.
   intros Q u v H. exact (equalizer_hom_ext HE u v H).
-Defined.
+Qed.
 
 (** Factoring through this inclusion is equivalent to equalizing the
     parallel pair. The reverse map keeps the supplied universal mediator. *)

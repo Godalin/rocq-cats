@@ -57,7 +57,7 @@ Proof. symmetry. exact epi_descent_factor.2. Qed.
 
 Theorem epi_descent_top : epi_descent ∘ e ≈ a.
 Proof.
-  apply (@mor_mono C X Y m A). rewrite <- comp_assoc, epi_descent_bottom.
+  apply (mor_mono m A). rewrite <- comp_assoc, epi_descent_bottom.
   symmetry. exact H.
 Qed.
 
@@ -67,7 +67,7 @@ Qed.
 
 Theorem epi_descent_unique (d : Hom B X) (Hd : m ∘ d ≈ b)
   : d ≈ epi_descent.
-Proof. apply (@mor_mono C X Y m B). rewrite Hd, epi_descent_bottom. reflexivity. Qed.
+Proof. apply (mor_mono m B). rewrite Hd, epi_descent_bottom. reflexivity. Qed.
 
 End EpiDescent.
 
@@ -147,10 +147,10 @@ Proof.
   pose (K := symmetry H).
   pose (r := epi_descent d D m e n K).
   exists r. unfold r. split.
-  - apply (@mor_mono C I B m I).
+  - apply (mor_mono m I).
     rewrite <- comp_assoc, (epi_descent_bottom d D m e n K).
     rewrite epi_mono_compare_target, comp_id_r. reflexivity.
-  - apply (@mor_mono C J B n J).
+  - apply (mor_mono n J).
     rewrite <- comp_assoc, epi_mono_compare_target.
     rewrite (epi_descent_bottom d D m e n K), comp_id_r. reflexivity.
 Defined.

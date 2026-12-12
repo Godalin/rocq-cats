@@ -2,14 +2,9 @@ From Cats Require Import
   Cat.Core
   Cat.Terminal.
 
-
-
 (** * Morphisms *)
 
 (** * 态射 *)
-
-Section Morphism.
-Context {C : Cat}.
 
 (** ** Monomorphisms
 
@@ -32,6 +27,10 @@ Context {C : Cat}.
 
     消去性质构造性地推出其逆否形式；一般情况下，反方向需要额外假设，故两种性质
     分开并使用最弱的充分假设。满态射也有类似定义。 *)
+
+Section Monomorphisms.
+
+Context {C : Cat}.
 
 Definition is_mono {Y Z : C} (f : Hom Y Z)
   := ∀ X, ∀ x y : Hom X Y, f ∘ x ≈ f ∘ y → x ≈ y.
@@ -57,9 +56,8 @@ Proof. firstorder. Qed.
 
 Proposition mono_id {X : C}
   : is_mono id[X].
-Proof. intros Y x y Heq.
-  rewrite comp_id_l in Heq.
-  rewrite comp_id_l in Heq. auto.
+Proof.
+  intros Y x y H. rewrite !comp_id_l in H. exact H.
 Qed.
 
 (** A composite of monomorphisms is monic. *)
@@ -68,9 +66,9 @@ Qed.
 
 Proposition mono_comp {X Y Z : C} (f : Hom X Y) (g : Hom Y Z)
   : is_mono f → is_mono g → is_mono (g ∘ f).
-Proof. intros Hf Hg W x y Heq.
-  apply Hf. apply Hg.
-  repeat rewrite <- comp_assoc. auto.
+Proof.
+  intros Hf Hg W x y H. apply Hf. apply Hg.
+  rewrite <- !comp_assoc. exact H.
 Qed.
 
 (** The contrapositive mono property is closed under composition. *)
@@ -80,12 +78,10 @@ Qed.
 Proposition mono_contrapositive_comp {X Y Z : C} (f : Hom X Y) (g : Hom Y Z)
   : is_mono_contrapositive f → is_mono_contrapositive g
     → is_mono_contrapositive (g ∘ f).
-Proof. intros Hf Hg W x y Hneq.
-  repeat rewrite comp_assoc.
-  apply Hg. apply Hf. auto.
+Proof.
+  intros Hf Hg W x y H. rewrite !comp_assoc.
+  apply Hg. apply Hf. exact H.
 Qed.
-
-(* TODO: contrapositive version of left cancellation. *)
 
 (** If a composite is monic, its first-applied factor is monic. *)
 
@@ -93,9 +89,21 @@ Qed.
 
 Proposition mono_cancel_l {X Y Z : C} (f : Hom X Y) (g : Hom Y Z)
   : is_mono (g ∘ f) → is_mono f.
-Proof. intros Hgf W x y Hf.
-  apply (comp_l g) in Hf. apply Hgf.
-  repeat rewrite comp_assoc. auto.
+Proof.
+  intros Hgf W x y H. apply Hgf.
+  rewrite !comp_assoc. apply comp_proper; [reflexivity | exact H].
+Qed.
+
+(** The contrapositive property also descends to the first factor. *)
+
+(** 复合的逆否性质也传递给先作用的因子。 *)
+
+Proposition mono_contrapositive_cancel_l {X Y Z : C}
+    (f : Hom X Y) (g : Hom Y Z)
+  : is_mono_contrapositive (g ∘ f) → is_mono_contrapositive f.
+Proof.
+  intros Hgf W x y H E. apply (Hgf W x y H).
+  rewrite !comp_assoc. apply comp_proper; [reflexivity | exact E].
 Qed.
 
 (** Every invertible arrow is monic. Cancellation stays transparent so
@@ -106,7 +114,7 @@ Qed.
 Proposition iso_mono {X Y : C} (f : Hom X Y)
   : is_iso f → is_mono f.
 Proof.
-  intros [fi [H1 H2]] Z x y H.
+  intros [fi [H1 _]] Z x y H.
   transitivity (id ∘ x); [symmetry; apply comp_id_l |].
   transitivity ((fi ∘ f) ∘ x).
   - apply comp_proper; [symmetry; exact H1 | reflexivity].
@@ -119,53 +127,72 @@ Proof.
       * apply comp_id_l.
 Defined.
 
+End Monomorphisms.
 
+(** Cancellation on a fixed arrow. *)
 
-(** An arrow bundled with its left-cancellation property. *)
+(** 固定箭头上的消去律。 *)
 
-(** 箭头及其左消去性质的组合。 *)
-
-Record Mono (X Y : C)
+Minks.Mixin IsMono {C : Cat} {X Y : C} (f : Hom X Y)
   :=
-  { mor :> Hom X Y
-  ; mor_mono : is_mono mor
+  { mor_mono : is_mono f
   }.
 
-Notation "X ↣ Y" := (Mono X Y)
-  (at level 35, no associativity) : cat_scope.
+(** Bundle an arrow with its cancellation law. *)
+
+(** 将箭头与其消去律打包。 *)
+
+Minks.Struct Mono {C : Cat} (X Y : C)
+  extends @Hom C X Y
+  with  isMono as isMono : IsMono [C, X, Y, carrier].
+
+Arguments MakeMono {_ _ _} _ _.
+Arguments MonoToHom {_ _ _} _.
+Arguments isMono {_ _ _} _.
+Arguments mor_mono {_ _ _ _} _.
+
+Coercion isMono : Mono >-> IsMono.
+
+Notation "X '↣' Y" := (Mono X Y)
+  (at level 35, no associativity)
+  : cat_scope.
+
+(** ** Bundled Monomorphisms
+
+    Work in [C] and compare monomorphisms by factorization. *)
+
+(** ** 打包的单态射
+
+    在 [C] 中通过分解比较单态射。 *)
+
+Section BundledMonos.
+
+Context {C : Cat}.
 
 (** The identity arrow bundled as a monomorphism. *)
 
 (** 将恒等箭头组合为单态射。 *)
 
-Program Canonical Mono_id {X : C}
-  :=
-  {|mor := id[X]
-  |}.
-Next Obligation. apply mono_id. Qed.
+Definition Mono_id {X : C} : X ↣ X
+  := MakeMono id[X] {|mor_mono := mono_id|}.
 
 (** Compose two bundled monomorphisms. *)
 
 (** 复合两个组合单态射。 *)
 
-Program Canonical Mono_comp {X Y Z : C} (f : Y ↣ Z) (g : X ↣ Y)
-  :=
-  {|mor := f ∘ g
-  |}.
-Next Obligation. apply mono_comp.
-  apply mor_mono. apply mor_mono.
-Qed.
+Definition Mono_comp {X Y Z : C} (f : Y ↣ Z) (g : X ↣ Y) : X ↣ Z
+  := MakeMono (f ∘ g)
+    {|mor_mono := mono_comp g f (mor_mono g) (mor_mono f)|}.
 
 (** An arrow from a terminal object is monic. *)
 
-(** 从终对象出发的箭头是单态射。 *)
+(** 从终对象出发的箭头为单态射。 *)
 
-Program Canonical Mono_term `{HT : !HasTerminal C} {X : C} (f : Hom 1 X)
-  :=
-  {|mor := f
-  |}.
-Next Obligation. intros Y x y _.
-  rewrite term_η. rewrite (term_η y). reflexivity.
+Program Definition Mono_term `{HT : !HasTerminal C} {X : C} (f : Hom 1 X)
+  : 1 ↣ X
+  := MakeMono f {|mor_mono := _|}.
+Next Obligation.
+  intros Y x y _. rewrite term_η, (term_η y). reflexivity.
 Qed.
 
 (** An arrow factors through another with a retained factorization witness. *)
@@ -180,23 +207,25 @@ Definition is_factored_through {X Y Z : C} (g : Hom Y Z) (f : Hom X Z)
 (** 彼此分解的单态射具有同构定义域。 *)
 
 Proposition iso_by_factor {X Y Z : C} {f : X ↣ Z} {g : Y ↣ Z}
-  : is_factored_through g f → is_factored_through f g
-  → X ≅ Y.
-Proof. intros [h1 H1] [h2 H2].
-  exists h1, h2. split; simpl.
-  assert (f ∘ (h2 ∘ h1) ≈ f ∘ id).
-  { cacl. rewrite <- H2, H1. cato. }
-  eapply mor_mono. eauto.
-  assert (g ∘ (h1 ∘ h2) ≈ g ∘ id).
-  { cacl. rewrite <- H1, H2. cato. }
-  eapply mor_mono. eauto.
-Qed.
+  : is_factored_through g f → is_factored_through f g → X ≅ Y.
+Proof.
+  intros [h1 H1] [h2 H2]. exists h1, h2. split.
+  - apply (mor_mono f). rewrite <- comp_assoc, <- H2, <- H1, comp_id_r.
+    reflexivity.
+  - apply (mor_mono g). rewrite <- comp_assoc, <- H1, <- H2, comp_id_r.
+    reflexivity.
+Defined.
 
+End BundledMonos.
 
+Arguments is_factored_through {_ _ _ _} _ _ /.
 
 (** *** Sub-Objects *)
 
 (** *** 子对象 *)
+
+Section Morphism.
+Context {C : Cat}.
 
 (** An object together with a monomorphism into the ambient object. *)
 
@@ -204,17 +233,9 @@ Qed.
 
 Record Sub (X : C)
   :=
-  { sub : C
+  { sub :> C
   ; sub_mono :> sub ↣ X
   }.
-
-(** The domain object of a bundled monomorphism. *)
-
-(** 组合单态射的定义域对象。 *)
-
-Definition object_of_Sub {X Y : C} (f : X ↣ Y)
-  := X.
-Coercion object_of_Sub : Mono >-> Ob.
 
 (** The largest subobject, represented by the identity monomorphism. *)
 
@@ -236,7 +257,7 @@ Program Canonical term_Sub
   : Sub X
   :=
   {|sub := 1
-  ; sub_mono := f
+  ; sub_mono := Mono_term f
   |}.
 
 (** The subobject preorder given by factorization. *)
@@ -333,20 +354,10 @@ Global Program Instance Sub_eq_Equivalence {Z : C}
 
 Proposition Sub_le_Mono {Z : C} {i j : Sub Z}
   : i ≲Sub j → ∃ k : Hom i j, is_mono k.
-Proof. intros [h H].
-  assert (Hmi : is_mono (j ∘ h)).
-  { intros W x y H1. rewrite <- H in H1.
-    apply sub_mono. auto. }
-  assert (Hmh : is_mono h).
-  { eapply mono_cancel_l. eauto. }
-  exists {|sub := i
-         ; sub_mono :=
-{|mor := h
-; mor_mono := Hmh
-|}
-         |}.
-  auto.
-Qed.
+Proof.
+  intros [h H]. exists h. apply (mono_cancel_l h j).
+  intros W x y E. rewrite <- H in E. exact (mor_mono i W x y E).
+Defined.
 
 (** Equivalent subobjects have isomorphic representing domains. *)
 
@@ -355,8 +366,6 @@ Qed.
 Proposition iso_by_Sub_eq {Z : C} {i j : Sub Z}
   : i ~Sub j → i ≅ j .
 Proof. intros [H1 H2]. eapply iso_by_factor; eauto. Qed.
-
-
 
 (** ** Epimorphisms
 
@@ -387,13 +396,7 @@ Proof. firstorder. Qed.
 
 End Morphism.
 
-
-
-Arguments is_factored_through {_ _ _ _} _ _ /.
 Arguments sub {_ _} _.
-
-Notation "X '↣' Y" := (Mono X Y)
-  (at level 35, no associativity) : cat_scope.
 
 Notation "X '⊆' Z" := (X : Sub Z)
   (at level 50) : cat_scope.

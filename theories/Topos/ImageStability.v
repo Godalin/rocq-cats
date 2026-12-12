@@ -153,7 +153,7 @@ Theorem topos_image_pullback_factor_boundary
   : pb2 k (ToposImage f) ∘ topos_image_pullback_factor
     ≈ topos_image_factor f ∘ u.
 Proof.
-  apply (sub_mono _ (ToposImage f)).
+  apply (mor_mono (ToposImage f)).
   rewrite <- !comp_assoc, <- (pullback_comm (f := k) (g := ToposImage f)).
   rewrite comp_assoc, topos_image_pullback_factor_comm, topos_image_factor_comm.
   symmetry. exact (fst H).

@@ -126,9 +126,7 @@ Program Definition InitialProductSub (X : C)
   : Sub (1 : C)
   :=
   {|sub := ToposInitial × X
-  ; sub_mono :=
-    {|mor := !
-    |}
+  ; sub_mono := MakeMono ! {|mor_mono := _|}
   |}.
 Next Obligation.
   intros Q u v _.
