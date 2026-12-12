@@ -7,7 +7,7 @@ From CatsTests.dtt Require Import UnitModel SigmaModel.
 Local Existing Instance EC.
 Definition P : Ty E (BoolS ▹[E] S) := @const_resp _ Codes first_code.
 Program Definition result : Tm E (BoolS ▹[E] S) P
-  := {|section x := x.2.1|}.
+  := MakeSectionS_resp (λ x, x.2.1) {|section_proper := _|}.
 Next Obligation.
   destruct x as [x [a b]], y as [y [c d]], p as [p [q r]].
   cbn in p. destruct p. cbn in q. exact q.

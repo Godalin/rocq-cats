@@ -15,22 +15,45 @@ From Cats Require Export Cat.Section.
     截面在每个纤维中选择元素，并通过族运输保留基底相等。截面相等逐点比较元素，
     不比较保相等证明。 *)
 
-Record SectionS_resp {X : SetC} (A : FamS X)
+(** A dependent choice of elements, before imposing coherence. *)
+
+(** 逐纤维选取元素，尚未要求相干性。 *)
+
+Definition SectionValues {X : SetC} (A : FamS X) := ∀ x : X, A x.
+
+Identity Coercion section_values_fun : SectionValues >-> Funclass.
+
+(** Transport along every base equivalence preserves the chosen values. *)
+
+(** 沿任意基底相等的运输都保持选定值。 *)
+
+Minks.Mixin IsSection {X : SetC} {A : FamS X} (s : SectionValues A)
   :=
-  { section :> ∀ x : X, A x
-  ; section_proper {x y : X} (p : x ≈S y)
-    : transpS A p (section x) ≈S section y
+  { section_proper {x y : X} (p : x ≈S y)
+    : transpS A p (s x) ≈S s y
   }.
 
-Arguments section {_ _} _ _.
-Arguments section_proper {_ _} _ {_ _} _.
+(** A coherent section acts directly on indices. *)
+
+(** 相干截面可直接作用于指标。 *)
+
+Minks.Struct SectionS_resp {X : SetC} (A : FamS X)
+  extends @SectionValues X A
+  with  isSection as isSection : IsSection [X, A, carrier].
+
+Arguments MakeSectionS_resp {_ _} _ _.
+Arguments SectionS_respToSectionValues {_ _} _.
+Arguments isSection {_ _} _.
+Arguments section_proper {_ _ _} _ {_ _} _.
+
+Coercion isSection : SectionS_resp >-> IsSection.
 
 (** Coherent sections are equal when their values are fiberwise equal. *)
 
 (** 相干截面相等，当且仅当其值逐纤维相等。 *)
 
 Definition SectionEq {X : SetC} {A : FamS X} (s t : SectionS_resp A)
-  := ∀ x, s x ≈S t x.
+  := PiEq (D := A) s t.
 
 Infix "≈s" := SectionEq
   (at level 70, no associativity)
@@ -71,10 +94,8 @@ Program Canonical SectionS {X : SetC} (A : FamS X)
 Program Definition section_reindex {X Y : SetC} {A : FamS Y}
     (s : SectionS_resp A) (f : X →r Y)
   : SectionS_resp A[f]S
-  :=
-  {|section x := s (f x)
-  |}.
-Next Obligation. exact (section_proper s (@func_proper _ _ f x y p)). Defined.
+  := MakeSectionS_resp (λ x, s (f x)) {|section_proper := _|}.
+Next Obligation. exact (section_proper s (func_proper _ _ f x y p)). Qed.
 
 (** Section reindexing as a respectful map between section setoids. *)
 
@@ -87,14 +108,15 @@ Program Definition section_reindex_resp {X Y : SetC} (A : FamS Y) (f : X →r Y)
   |}.
 Next Obligation.
   intros s t H x. exact (H (f x)).
-Defined.
+Qed.
 
 (** These laws compare values in the same fiber. They do not assert equality
     of the differently indexed family records or their coherence proofs. *)
 
 (** 这些定律在同一纤维内比较值，不声称不同索引的族记录或相干性证明原生相等。 *)
 
-Theorem section_reindex_id {X : SetC} {A : FamS X} (s : SectionS_resp A) (x : X)
+Theorem section_reindex_id {X : SetC} {A : FamS X}
+    (s : SectionS_resp A) (x : X)
   : section_reindex s (id_resp (X := X)) x ≈S s x.
 Proof. reflexivity. Qed.
 
@@ -127,15 +149,13 @@ Proof. reflexivity. Qed.
 Program Definition section_of_total {X Y : SetC} (A : FamS Y)
     (h : X →r SigS Y A)
   : SectionS_resp A[sig_base_resp A ∘r h]S
-  :=
-  {|section x := (h x).2
-  |}.
+  := MakeSectionS_resp (λ x, (h x).2) {|section_proper := _|}.
 Next Obligation.
-  pose (Hh := @func_proper _ _ h x y p).
+  pose (Hh := func_proper _ _ h x y p).
   transitivity (transpS A Hh.1 (h x).2).
   - apply transpS_witness_independent.
   - exact Hh.2.
-Defined.
+Qed.
 
 (** The second projection is the generic section over the total space. *)
 
@@ -143,26 +163,35 @@ Defined.
 
 Program Definition section_var {X : SetC} (A : FamS X)
   : SectionS_resp A[sig_base_resp A]S
-  :=
-  {|section a := a.2
-  |}.
-Next Obligation. destruct p as [q Hq]. exact Hq. Defined.
+  := MakeSectionS_resp (λ a, a.2) {|section_proper := _|}.
+Next Obligation. destruct p as [q Hq]. exact Hq. Qed.
+
+(** ** Pairing over a Fixed Base Map
+
+    For [f : X →r Y], sections of the reindexed family give maps into
+    the total space over [f]. *)
+
+(** ** 固定基底映射上的配对
+
+    给定 [f : X →r Y]，重索引族的截面给出位于 [f] 上的全空间映射。 *)
+
+Section SectionPairing.
+
+Context {X Y : SetC} (A : FamS Y) (f : X →r Y).
 
 (** A base map and a reindexed section determine a unique map into the total
     space. *)
 
 (** 基底映射与重索引截面唯一确定指向全空间的映射。 *)
 
-Definition section_pair_universal {X Y : SetC} (A : FamS Y) (f : X →r Y)
-    (s : SectionS_resp A[f]S)
+Definition section_pair_universal (s : SectionS_resp A[f]S)
   : ∃ h : X →r SigS Y A,
       is_unique (λ h : X →r SigS Y A, ∃ p : sig_base_resp A ∘r h ≈f f,
         ∀ x, transpS A (p x) (h x).2 ≈S s x) h.
 Proof.
-  unshelve notypeclasses refine (({|func := _
-                                  |}); _).
-  - exact (λ x, (f x; s x)).
-  - intros x y p. exists (@func_proper _ _ f x y p). exact (section_proper s p).
+  unshelve notypeclasses refine
+    ({|func x := (f x; s x); func_proper := _|}; _).
+  - intros x y p. exists (func_proper _ _ f x y p). exact (section_proper s p).
   - split.
     + exists (λ x, reflS (x := f x)). intros x. apply transpS_id.
     + intros h [p Hp] x. exists (p x). exact (Hp x).
@@ -173,17 +202,16 @@ Defined.
 
 (** 配对基底映射与截面得到的保相等全空间映射。 *)
 
-Definition section_pair_resp {X Y : SetC} (A : FamS Y) (f : X →r Y)
-    (s : SectionS_resp A[f]S)
+Definition section_pair_resp (s : SectionS_resp A[f]S)
   : X →r SigS Y A
-  := (section_pair_universal A f s).1.
+  := (section_pair_universal s).1.
 
 (** The operation respects the specified equivalences of its arguments. *)
 
 (** 该运算保持各参数指定的等价关系。 *)
 
-Global Instance section_pair_proper {X Y : SetC} (A : FamS Y) (f : X →r Y)
-  : Proper (SectionEq ==> FunEq) (section_pair_resp A f).
+Global Instance section_pair_proper
+  : Proper (SectionEq ==> FunEq) section_pair_resp.
 Proof.
   intros s t H x. exists (reflS (x := f x)).
   transitivity (s x); [apply transpS_id | exact (H x)].
@@ -193,9 +221,8 @@ Qed.
 
 (** 截面配对的第一投影恢复基底映射。 *)
 
-Theorem section_pair_β1 {X Y : SetC} (A : FamS Y) (f : X →r Y)
-    (s : SectionS_resp A[f]S)
-  : sig_base_resp A ∘r section_pair_resp A f s ≈f f.
+Theorem section_pair_β1 (s : SectionS_resp A[f]S)
+  : sig_base_resp A ∘r section_pair_resp s ≈f f.
 Proof. intros x. reflexivity. Qed.
 
 (** After aligning the base projection, section pairing recovers its section
@@ -203,10 +230,11 @@ Proof. intros x. reflexivity. Qed.
 
 (** 对齐基底投影后，截面配对恢复截面的值。 *)
 
-Theorem section_pair_β2 {X Y : SetC} (A : FamS Y) (f : X →r Y)
-    (s : SectionS_resp A[f]S) (x : X)
-  : section_var A (section_pair_resp A f s x) ≈S s x.
+Theorem section_pair_β2 (s : SectionS_resp A[f]S) (x : X)
+  : section_var A (section_pair_resp s x) ≈S s x.
 Proof. reflexivity. Qed.
+
+End SectionPairing.
 
 (** A total-space map is recovered from its base projection and fiber section. *)
 
@@ -228,7 +256,11 @@ Qed.
 
     范畴截面保留右逆见证，其相等只比较底层映射，与所选见证无关。 *)
 
-Program Definition section_to_projection_resp {X : SetC} (A : FamS X)
+Section ProjectionSections.
+
+Context {X : SetC} (A : FamS X).
+
+Program Definition section_to_projection_resp
   : SectionS A →r SectionOfS (C := SetCat) (sig_base_resp A)
   :=
   {|func s := (section_pair_resp A (id_resp (X := X)) (section_reindex s id_resp);
@@ -237,7 +269,7 @@ Program Definition section_to_projection_resp {X : SetC} (A : FamS X)
 Next Obligation.
   intros s t H x. exists (reflS (x := x)).
   transitivity (s x); [apply transpS_id | exact (H x)].
-Defined.
+Qed.
 
 (** The image of a categorical section may lie over a representative only
     equivalent to its argument. Its right-inverse witness supplies the
@@ -245,14 +277,13 @@ Defined.
 
 (** 范畴截面的像可能仅落在与参数等价的基底代表上，其右逆见证提供所需运输。 *)
 
-Program Definition section_from_projection {X : SetC} (A : FamS X)
+Program Definition section_from_projection
     (s : SectionOfS (C := SetCat) (sig_base_resp A))
   : SectionS_resp A
-  :=
-  {|section x := transpS A (s.2 x) (s.1 x).2
-  |}.
+  := MakeSectionS_resp (λ x, transpS A (s.2 x) (s.1 x).2)
+    {|section_proper := _|}.
 Next Obligation.
-  destruct (@func_proper _ _ s.1 x y p) as [q Hq].
+  destruct (func_proper _ _ s.1 x y p) as [q Hq].
   assert (r : (s.1 x).1 ≈S y).
   { transitivity x; [exact (s.2 x) | exact p]. }
   transitivity (transpS A r (s.1 x).2).
@@ -260,17 +291,17 @@ Next Obligation.
   - transitivity (transpS A (s.2 y) (transpS A q (s.1 x).2)).
     + apply transpS_comp.
     + apply func_proper. exact Hq.
-Defined.
+Qed.
 
 (** Recover a coherent fiber section from a categorical section of the total
     projection. *)
 
 (** 从全空间投影的范畴截面恢复相干纤维截面。 *)
 
-Program Definition section_from_projection_resp {X : SetC} (A : FamS X)
+Program Definition section_from_projection_resp
   : SectionOfS (C := SetCat) (sig_base_resp A) →r SectionS A
   :=
-  {|func := section_from_projection A
+  {|func := section_from_projection
   |}.
 Next Obligation.
   intros s t H x. destruct (H x) as [p Hp].
@@ -278,20 +309,22 @@ Next Obligation.
   transitivity (transpS A (t.2 x) (transpS A p (s.1 x).2)).
   - apply transpS_comp.
   - apply func_proper. exact Hp.
-Defined.
+Qed.
 
 (** Coherent sections are isomorphic to categorical sections of the total
     projection. *)
 
 (** 相干截面同构于全空间投影的范畴截面。 *)
 
-Definition section_projection_iso {X : SetC} (A : FamS X)
+Definition section_projection_iso
   : SectionS A ≅[SetCat] SectionOfS (C := SetCat) (sig_base_resp A).
 Proof.
-  exists (section_to_projection_resp A), (section_from_projection_resp A). split.
+  exists section_to_projection_resp, section_from_projection_resp. split.
   - intros s x. apply transpS_id.
   - intros s x.
     change ((x; transpS A (s.2 x) (s.1 x).2) ≈ΣS s.1 x).
     assert (p : x ≈S (s.1 x).1) by (symmetry; exact (s.2 x)).
     exists p. apply transpS_inv.
 Defined.
+
+End ProjectionSections.

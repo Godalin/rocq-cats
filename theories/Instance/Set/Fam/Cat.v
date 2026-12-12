@@ -102,15 +102,22 @@ Definition fam_id {U : FamC}
   : FamF U U
   := MakeFamF id_resp {|fiber_map := fam_map_reindex_id U|}.
 
+(** Pull a fiber map back along [f] and compare successive reindexings
+    with reindexing along the composite. *)
+
+(** 沿 [f] 拉回纤维映射，并将逐次重索引与沿复合映射的重索引比较。 *)
+
+Definition fiber_map_over {X : SetC} {U V : FamC} (φ : FamF U V) (f : X →r U)
+  : U[f]S →Fam V[φ ∘r f]S
+  := V⟨φ, f⟩Fam ∘Fam fam_map_reindex f (fiber_map φ).
+
 (** Compose base maps and the corresponding fiber maps of family morphisms. *)
 
 (** 复合族态射的基底映射及对应纤维映射。 *)
 
 Definition fam_comp {U V W : FamC} (g : FamF V W) (f : FamF U V)
   : FamF U W
-  := MakeFamF (g ∘r f)
-    {|fiber_map := W⟨g, f⟩Fam ∘Fam fam_map_reindex f (fiber_map g)
-        ∘Fam fiber_map f|}.
+  := MakeFamF (g ∘r f) {|fiber_map := fiber_map_over g f ∘Fam fiber_map f|}.
 
 (** The operation respects the specified equivalences of its arguments. *)
 

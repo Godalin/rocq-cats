@@ -262,9 +262,7 @@ Program Definition A
 Next Obligation. intros x y p. exact tt. Defined.
 Program Definition t
   : SectionS Decode[A]S
-  :=
-  {|section _ := false
-  |}.
+  := MakeSectionS_resp (λ _, false) {|section_proper := _|}.
 Next Obligation. reflexivity. Defined.
 
 Definition T

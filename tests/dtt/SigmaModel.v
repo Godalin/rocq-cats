@@ -88,13 +88,14 @@ Defined.
 (* The first component varies with the context; the second really depends on it.
    Its explicit properness witness is transparent because B's decoding computes
    through that witness in the dependent second coordinate. *)
-Program Definition a : Tm E BoolS A := {|section x := x|}.
+Program Definition a : Tm E BoolS A
+  := MakeSectionS_resp (λ x, x) {|section_proper := _|}.
 Next Obligation. destruct p. exact eq_refl. Defined.
 Definition b_data (x : BoolS) : El[B[(a^Sec[E, A]).1]Ty[E]]S x.
 Proof. destruct x; [exact false | exact true]. Defined.
 Local Obligation Tactic := idtac.
 Program Definition b : Tm E BoolS B[(a^Sec[E, A]).1]Ty[E]
-  := {|section := b_data|}.
+  := MakeSectionS_resp b_data {|section_proper := _|}.
 Next Obligation.
   intros x y p. destruct p. apply transpS_id.
 Qed.

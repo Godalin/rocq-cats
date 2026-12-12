@@ -1,12 +1,11 @@
 From Cats Require Import
   Cat.Core
   Instance.Set.Core
-  Instance.Set.Fam.Core.
-From Cats Require Import
+  Instance.Set.Fam.Core
+  Instance.Set.Fam.Fixed
   Instance.Set.Fam.Cat
+  Instance.Set.Fam.Fibration
   Instance.Set.Fam.Section.
-From Cats Require Import Instance.Set.Fam.Fibration.
-From Cats Require Import Instance.Set.Fam.Fixed.
 
 (** * Family Morphisms Acting on Sections *)
 
@@ -16,95 +15,48 @@ From Cats Require Import Instance.Set.Fam.Fixed.
 
 (** 固定基底上的逐纤维映射作用于相干截面。 *)
 
-Program Definition section_fam_map_resp {X : SetC} {A B : FamS X} (φ : A →Fam B)
+Program Definition section_fam_map_resp {X : SetC} {A B : FamS X}
+    (φ : A →Fam B)
   : SectionS A →r SectionS B
   :=
-  {|func s :=
-     {|section x := φ x (s x)
-     |}
+  {|func s := MakeSectionS_resp (λ x, φ x (s x)) {|section_proper := _|}
   |}.
 Next Obligation.
   transitivity (φ y (transpS A p (s x))).
   - symmetry. apply (fam_map_naturality φ).
-  - apply func_proper. apply section_proper.
-Defined.
-Next Obligation. intros s t H x. apply func_proper. exact (H x). Defined.
+  - apply func_proper. exact (section_proper s p).
+Qed.
+Next Obligation. intros s t H x. apply func_proper. exact (H x). Qed.
 
 Infix "▷Fam" := section_fam_map_resp
-  (at level 40, left associativity) : cat_scope.
+  (at level 40, left associativity)
+  : cat_scope.
 
-(** Apply a fixed-base family morphism to every value of a section. *)
+(** The fiber map sends sections to sections over the reindexed target. *)
 
-(** 将固定基底族态射作用于截面的每个值。 *)
-
-Program Definition section_map {U V : FamC} (φ : FamF U V) (s : SectionS_resp U)
-  : SectionS_resp V[φ]S
-  :=
-  {|section x := fiber_map φ x (s x)
-  |}.
-Next Obligation.
-  change (transpS V (@func_proper _ _ φ x y p)
-    (fiber_map φ x (s x)) ≈S fiber_map φ y (s y)).
-  transitivity (fiber_map φ y (transpS U p (s x))).
-  - symmetry. apply (fam_map_naturality (fiber_map φ)).
-  - apply func_proper. exact (section_proper s p).
-Defined.
-
-Infix "▷" := section_map (at level 40, left associativity) : cat_scope.
-
-(** The operation respects the specified equivalences of its arguments. *)
-
-(** 该运算保持各参数指定的等价关系。 *)
-
-Global Instance section_map_proper {U V : FamC} (φ : FamF U V)
-  : Proper (SectionEq ==> SectionEq) (section_map φ).
-Proof. intros s t H x. apply func_proper. exact (H x). Qed.
-
-(** A family morphism acts respectfully on the setoid of coherent sections. *)
-
-(** 族态射保相等地作用于相干截面广集。 *)
+(** 纤维映射将截面送到重索引后目标族的截面。 *)
 
 Definition section_map_resp {U V : FamC} (φ : FamF U V)
   : SectionS U →r SectionS V[φ]S
-  :=
-  {|func := section_map φ
-  ; func_proper := section_map_proper φ
-  |}.
+  := section_fam_map_resp (fiber_map φ).
 
-(** A section over an arbitrary map into the source family can also be mapped
-    fiberwise. The output lies over the composite base map. *)
+Infix "▷" := section_map_resp
+  (at level 40, left associativity)
+  : cat_scope.
 
-(** 沿任意指向源族的基底映射的截面也可逐纤维映射，输出位于复合基底映射之上。 *)
+(** Over a further base map, use the composition comparison to land in
+    the family reindexed along the composite. *)
 
-Program Definition section_map_over {X : SetC} {U V : FamC} (φ : FamF U V)
-    (f : X →r U) (s : SectionS_resp U[f]S)
-  : SectionS_resp V[φ ∘r f]S
-  :=
-  {|section x := fiber_map φ (f x) (s x)
-  |}.
-Next Obligation.
-  change (transpS V (@func_proper _ _ (φ ∘r f) x y p)
-    (fiber_map φ (f x) (s x)) ≈S fiber_map φ (f y) (s y)).
-  pose (q := @func_proper _ _ f x y p).
-  transitivity (transpS V (@func_proper _ _ φ _ _ q)
-    (fiber_map φ (f x) (s x))).
-  - apply transpS_witness_independent.
-  - transitivity (fiber_map φ (f y) (transpS U q (s x))).
-    + symmetry. apply (fam_map_naturality (fiber_map φ)).
-    + apply func_proper. exact (section_proper s p).
-Defined.
+(** 再沿基底映射重索引时，用复合比较将截面送到沿复合映射重索引的族。 *)
 
-Notation "φ '▷[' f ']' s" := (section_map_over φ f s)
-  (at level 40, left associativity, format "φ  ▷[ f ]  s") : cat_scope.
-
-(** The operation respects the specified equivalences of its arguments. *)
-
-(** 该运算保持各参数指定的等价关系。 *)
-
-Global Instance section_map_over_proper {X : SetC} {U V : FamC}
+Definition section_map_over_resp {X : SetC} {U V : FamC}
     (φ : FamF U V) (f : X →r U)
-  : Proper (SectionEq ==> SectionEq) (section_map_over φ f).
-Proof. intros s t H x. apply func_proper. exact (H x). Qed.
+  : SectionS U[f]S →r SectionS V[φ ∘r f]S
+  := section_fam_map_resp (fiber_map_over φ f).
+
+Notation "φ '▷[' f ']' s" := (section_map_over_resp φ f s)
+  (at level 40, left associativity, format "φ  ▷[ f ]  s")
+  : cat_scope.
 
 (** Equivalent family morphisms may have different base representatives. Their
     images are compared after transport along the retained base witness. *)
@@ -122,17 +74,17 @@ Proof.
   - apply func_proper. exact (Hst x).
 Qed.
 
-(** Compatibility with identities for [section_map]. *)
+(** Compatibility with identities for [section_map_resp]. *)
 
-(** [section_map] 与恒等的相容性。 *)
+(** [section_map_resp] 与恒等的相容性。 *)
 
 Theorem section_map_id {U : FamC} (s : SectionS_resp U) (x : U)
   : (fam_id ▷ s) x ≈S s x.
 Proof. reflexivity. Qed.
 
-(** Compatibility with composition for [section_map]. *)
+(** Compatibility with composition for [section_map_resp]. *)
 
-(** [section_map] 与复合的相容性。 *)
+(** [section_map_resp] 与复合的相容性。 *)
 
 Theorem section_map_comp {U V W : FamC} (ψ : FamF V W) (φ : FamF U V)
     (s : SectionS_resp U)

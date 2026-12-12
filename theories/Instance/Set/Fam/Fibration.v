@@ -75,7 +75,7 @@ Next Obligation. apply fam_reindex_cartesian. Defined.
 Definition fam_reindex_map {X : SetC} {U V : FamC} (φ : FamF U V)
     (f : X →r U)
   : FamF U[f] V[φ ∘r f]
-  := fam_map_to_fam (V⟨φ, f⟩Fam ∘Fam fam_map_reindex f (fiber_map φ)).
+  := fam_map_to_fam (fiber_map_over φ f).
 
 Notation "φ '⟦' f '⟧'" := (fam_reindex_map φ f)
   (at level 1, left associativity, format "φ ⟦ f ⟧")

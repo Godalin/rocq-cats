@@ -1222,6 +1222,9 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 | `famF_base f` | `f` at the base map type, or `FamFToFunS_resp f` | [Fam/Cat.v](../../theories/Instance/Set/Fam/Cat.v) |
 | `famF_fam f`, `famF_naturality f` | `fiber_map f`, `fam_map_naturality (fiber_map f)` | [Fam/Cat.v](../../theories/Instance/Set/Fam/Cat.v) |
 | `Build_FamF U V f m n` | `MakeFamF f {\|fiber_map := MakeFamMap m {\|fam_map_naturality := n\|}\|}` | [Fam/Cat.v](../../theories/Instance/Set/Fam/Cat.v) |
+| `section s` | `s` as a function, or `SectionS_respToSectionValues s` | [Fam/Section.v](../../theories/Instance/Set/Fam/Section.v) |
+| `Build_SectionS_resp X A s p` | `MakeSectionS_resp s {\|section_proper := p\|}` | [Fam/Section.v](../../theories/Instance/Set/Fam/Section.v) |
+| `section_map φ`, `section_map_over φ f` | `section_map_resp φ`, `section_map_over_resp φ f` with the same action notation | [Fam/SectionMap.v](../../theories/Instance/Set/Fam/SectionMap.v) |
 | `vertex_map D` | `D` as a function, or `GraphMapToVtxMap D` | [Graph/Morphism.v](../../theories/Graph/Morphism.v) |
 | `Build_GraphMap G H f m` | `MakeGraphMap f {\|edge_map := m\|}` at `G →G H` | [Graph/Morphism.v](../../theories/Graph/Morphism.v) |
 | `slice_map f` | `SliceHomToHom f`, or `f` at the expected Hom type | [Slice/Core.v](../../theories/Cat/Slice/Core.v) |
