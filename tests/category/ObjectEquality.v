@@ -1,5 +1,5 @@
 From Cats Require Import
-  Cat.ObjectEquality
+  Cat.Functor.ObjectEquality
   Cat.Bicategory.Thin
   Cat.Bicategory.Strict
   Cat.Bicategory.Core
@@ -22,6 +22,46 @@ Example recover_comparison
   := eq_refl.
 
 End Transport.
+
+(** Both factors preserve the selected witnesses, even when the source
+    and target relations live at different levels. *)
+
+Section Functors.
+Universes e h o l.
+Constraint e < h, h < o, o < l.
+Context (C : EqCat@{e o h e l}) (D : EqCat@{o e h o l})
+  (F : EqFct C D) (X Y : C) (p : X ≈₀ Y).
+
+Example object_rewrite : F X ≈₀ F Y.
+Proof. rewrite p. reflexivity. Qed.
+
+Example map_transport {X' Y' : C} (u : X ≈₀ X') (v : Y ≈₀ Y')
+    (u' : F X ≈₀ F X') (v' : F Y ≈₀ F Y') (f : Hom X Y)
+  : fmap F (f⟦u,v⟧₀) ≈ (fmap F f)⟦u',v'⟧₀.
+Proof. apply (fmap_hom_transport F). Qed.
+
+Example factor_comparison
+  : @ob_eq_hom (InducedEqCat F) _ X Y p = fmap F (ob_eq_hom p)
+  := eq_refl.
+
+Example factor_witness
+  : fobj_proper (F := CompEqF (InducedInclusionEqF F) (InducedEqF F)) X Y p
+    = fobj_proper (F := F) X Y p
+  := eq_refl.
+
+Example opposite_comparison
+  : @ob_eq_hom (OpEqCat C) _ X Y p = ob_eq_hom (symmetry p)
+  := eq_refl.
+
+Example opposite_witness
+  : fobj_proper (F := OpEqF F) X Y p = fobj_proper (F := F) X Y p
+  := eq_refl.
+
+Example identity_witness
+  : fobj_proper (F := IdEqF C) X Y p = p
+  := eq_refl.
+
+End Functors.
 
 (** A labelled category keeps both the original labels and their transport. *)
 Section Labels.

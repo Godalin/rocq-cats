@@ -1,8 +1,7 @@
 From Cats Require Export
-  Cat.Induced
+  Cat.Functor.ObjectEquality
   Instance.Set.Groupoid.
 From Cats Require Import
-  Cat.ObjectEquality
   Instance.Set.Functor.
 
 (** * Diagrams with Specified Vertex Transport
@@ -31,6 +30,17 @@ Definition VtxCat
   : Cat
   := InducedCat X T.
 
+(** The induced category keeps the equality of labels, even if distinct
+    labels select the same ambient object. Its comparisons are the
+    images of equality witnesses under [T]. *)
+
+(** 诱导范畴保留标签相等，即使不同标签选中同一环境对象也是如此。
+    其比较箭头是相等见证在 [T] 下的像。 *)
+
+Definition VtxEqCat
+  : EqCat
+  := InducedEqCat (EC := EqGpd_HasObEq X) T.
+
 (** Object equality acts by the chosen functor, with no native equality
     requirement on objects or on equality witnesses. *)
 
@@ -54,10 +64,13 @@ Notation "T '⟦' p '⟧Ob'" := (vertex_transport T p)
 
 (** ** 带标签顶点图式的相等
 
-    固定呈现 [T] 及其沿 [X] 中相等的相干运输，用这些运输比较带标签图式，并证明相等与比较的定律。 *)
+    固定呈现 [T] 及其沿 [X] 中相等的相干运输，用这些运输比较带标签图式，
+    并证明相等与比较的定律。 *)
 
 Section VertexDiagrams.
 Context {X : SetC} {C : Cat} (T : Fct (EqGpd X) C).
+
+Let comparison_laws := isObEq (C := VtxEqCat T).
 
 (** Parallel equality witnesses have equal transport arrows. *)
 
@@ -65,7 +78,7 @@ Context {X : SetC} {C : Cat} (T : Fct (EqGpd X) C).
 
 Lemma vertex_transport_witness_independent {x y : X} (p q : x ≈S y)
   : T⟦p⟧Ob ≈ T⟦q⟧Ob.
-Proof. exact (@fmap_proper _ _ _ _ (isFct T) x y p q tt). Defined.
+Proof. exact (ob_eq_hom_unique (S := comparison_laws) p q). Qed.
 
 (** Every reflexive witness acts as an identity. *)
 
@@ -73,11 +86,7 @@ Proof. exact (@fmap_proper _ _ _ _ (isFct T) x y p q tt). Defined.
 
 Lemma vertex_transport_id {x : X} (p : x ≈S x)
   : T⟦p⟧Ob ≈ id.
-Proof.
-  transitivity (fmap T (@Cats.Cat.Core.id (EqGpd X) x)).
-  - apply vertex_transport_witness_independent.
-  - exact (@fmap_id _ _ _ _ (isFct T) x).
-Defined.
+Proof. exact (ob_eq_hom_id (IsObEq := comparison_laws) x p). Qed.
 
 (** Any composite witness gives the composite of its transports. *)
 
@@ -87,32 +96,8 @@ Lemma vertex_transport_comp {x y z : X}
     (p : x ≈S y) (q : y ≈S z) (r : x ≈S z)
   : T⟦r⟧Ob ≈ T⟦q⟧Ob ∘ T⟦p⟧Ob.
 Proof.
-  transitivity (fmap T (@comp (EqGpd X) x y z q p)).
-  - apply vertex_transport_witness_independent.
-  - exact (@fmap_comp _ _ _ _ (isFct T) x y z q p).
-Defined.
-
-(** The labelled category carries the given vertex equality. The
-    comparison arrows are the original transports, even when two labels
-    happen to select the same object in the ambient category. *)
-
-(** 带标签范畴保留指定的顶点相等。即使两个标签在环境范畴中选到同一个对象，
-    比较箭头仍取原来的顶点运输。 *)
-
-Definition VtxCat_HasObEq
-  : HasObEq (VtxCat T).
-Proof.
-  refine {|ObEq (x y : VtxCat T) := x ≈S y
-          ; ob_eq_hom x y p := T⟦p⟧Ob
-          ; isObEq := _
-          |}.
-  constructor.
-  - exact (carrier_setoid X).
-  - exact @vertex_transport_id.
-  - exact @vertex_transport_comp.
-Defined.
-
-Definition VtxEqCat : EqCat := MakeEqCat (VtxCat T) VtxCat_HasObEq.
+  exact (ob_eq_hom_comp (IsObEq := comparison_laws) x y z p q r).
+Qed.
 
 (** Opposite equality witnesses give inverse transports. *)
 

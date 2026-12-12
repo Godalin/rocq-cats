@@ -8,6 +8,7 @@ Homotopy/Core.v
 Exponential/Core.v
 CCC
 ObjectEquality.v
+Functor/ObjectEquality.v
 Bicategory
 Monoidal
 Applicative
