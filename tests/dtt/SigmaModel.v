@@ -17,10 +17,12 @@ Definition Values (c : Code) : SetC :=
   | second_code => UnitFiber
   | sum_code => SigS BoolS Decode
   end.
-Program Definition El : FamS Codes :=
-  {|fam := Values
-  ; transpS x y p := match p in (_ = z) return (Values x →r Values z) with
-      | eq_refl => id_resp end|}.
+Program Definition El : FamS Codes
+  := MakeFamS Values
+    {|transpS x y p :=
+        match p in (_ = z) return (Values x →r Values z) with
+        | eq_refl => id_resp
+        end|}.
 Next Obligation.
   assert (p = eq_refl) by (apply UIP_dec; exact code_dec).
   subst p. reflexivity.

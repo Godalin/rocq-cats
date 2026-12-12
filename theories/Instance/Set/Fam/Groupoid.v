@@ -50,21 +50,19 @@ Next Obligation. intros a. apply transpS_comp. Qed.
 Program Definition ActionFamS {X : SetC}
     (F : Fct (EqGpd X) SetCat)
   : FamS X
-  :=
-  {|fam x := F x
-  ; transpS x y p := fmap F p
-  |}.
+  := MakeFamS F
+    {|transpS x y p := fmap F p|}.
 Next Obligation.
   transitivity (fmap F (@Cats.Cat.Core.id (EqGpd X) x) v).
   - apply (@fmap_proper _ _ _ _ (isFct F) x x p
       (@Cats.Cat.Core.id (EqGpd X) x) tt).
   - exact (@fmap_id _ _ _ _ (isFct F) x v).
-Defined.
+Qed.
 Next Obligation.
   transitivity (fmap F (transitivity p q) v).
   - apply (@fmap_proper _ _ _ _ (isFct F) x z r (transitivity p q) tt).
   - exact (@fmap_comp _ _ _ _ (isFct F) x y z q p v).
-Defined.
+Qed.
 
 (** A fiberwise family map is a natural transformation of the corresponding
     actions; its transport law is exactly naturality. *)

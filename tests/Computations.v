@@ -249,12 +249,10 @@ Program Definition Values
 
 Program Definition Decode
   : FamS Codes
-  :=
-  {|fam _ := Values
-  ; transpS x y p := match p with tt => id_resp end
-  |}.
-Next Obligation. destruct p. reflexivity. Defined.
-Next Obligation. destruct p, q, r. reflexivity. Defined.
+  := MakeFamS (λ _, Values)
+    {|transpS x y p := match p with tt => id_resp end|}.
+Next Obligation. destruct p. reflexivity. Qed.
+Next Obligation. destruct p, q, r. reflexivity. Qed.
 
 Program Definition A
   : UnitS →r Codes
