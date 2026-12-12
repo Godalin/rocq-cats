@@ -203,9 +203,8 @@ Definition sieve_generator (i : bool)
 
 Program Definition sieve_value
   : SieveMatching sieve_generator B
-  :=
-  {|matching_value (i : bool) := (true : B 0)
-  |}.
+  := MakeSieveMatching (λ (i : bool), (true : B 0))
+      {|matching_overlap := _|}.
 Next Obligation. reflexivity. Defined.
 
 Definition sieve_descended

@@ -24,13 +24,12 @@ Context {X : SetC} {C : Cat} (T : Fct (EqGpd X) C).
 Program Definition outer_horn2_matching {A B D : X}
     (f : (@Hom (VtxCat T)) A B) (h : (@Hom (VtxCat T)) A D)
   : HornMatchingS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 1 fin_first
-  :=
-  {|matching_value j := match j.1 with
+  := MakeSieveMatching (λ j, match j.1 with
       | inl _ => △₁[T; A; D] h
       | inr (inl _) => △₁[T; A; D] h
       | inr (inr _) => △₁[T; A; B] f
-      end
-  |}.
+      end)
+      {|matching_overlap := _|}.
 Next Obligation.
   destruct i as [i Hi], j as [j Hj].
   destruct i as [[] | [[] | [[] | []]]];

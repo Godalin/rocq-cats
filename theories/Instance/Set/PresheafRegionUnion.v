@@ -57,16 +57,15 @@ S \arrow[r] \arrow[drr,bend right=20,"b"'] & R\cup S
 Section UnionPushout.
 Universes u p.
 Context {C : Cat} {Q : Fct (C^op) SetCat@{u p _ _}}.
-Context (R : PresheafRegion Q).
-Context (S : PresheafRegion Q).
+Context (R S : PresheafRegion Q).
 
 Let I
   : Type
-  := ((∃ X : @Ob C, RegionPsh R X) +
-      (∃ X : @Ob C, RegionPsh S X))%type.
+  := ((∃ X : C, RegionPsh R X) +
+      (∃ X : C, RegionPsh S X))%type.
 
 Let D (i : I)
-  : @Ob C
+  : C
   := match i with inl x => x.1 | inr x => x.1 end.
 
 (** Each element of either side is a representable generator of the union. *)
@@ -89,10 +88,10 @@ Definition region_union_cover
   : is_presheaf_cover region_union_generator.
 Proof.
   intros X [x [H | H]].
-  - exists (inl (X; (x; H))), (id : (@Hom C) X X).
-    change (fmap Q (id : (@Hom C) X X) x ≈S x). exact (fmap_id (IsFct := isFct Q) x).
-  - exists (inr (X; (x; H))), (id : (@Hom C) X X).
-    change (fmap Q (id : (@Hom C) X X) x ≈S x). exact (fmap_id (IsFct := isFct Q) x).
+  - exists (inl (X; (x; H))), id[X].
+    exact (fmap_id (IsFct := isFct Q) x).
+  - exists (inr (X; (x; H))), id[X].
+    exact (fmap_id (IsFct := isFct Q) x).
 Defined.
 
 Context {P : Fct (C^op) SetCat@{u p _ _}}.
@@ -154,7 +153,7 @@ Proof.
     + transitivity (b X (fmap (RegionPsh S) g y)).
       * apply func_proper. exact E.
       * exact (nat_naturality b g y).
-Defined.
+Qed.
 
 (** Reuse descent for the actual cover and overlap compatibility. *)
 
@@ -177,7 +176,7 @@ Proof.
   intros X x.
   exact (presheaf_descend_β region_union_generator region_union_cover
     (region_union_values a b) (region_union_compatible a b H) (inl (X; x))).
-Defined.
+Qed.
 
 (** Restriction to the right side recovers its prescribed map. *)
 
@@ -190,7 +189,7 @@ Proof.
   intros X x.
   exact (presheaf_descend_β region_union_generator region_union_cover
     (region_union_values a b) (region_union_compatible a b H) (inr (X; x))).
-Defined.
+Qed.
 
 (** Equal side maps give equal mediators with independently supplied
     agreement witnesses. Reuse descent's respectfulness on generator values. *)
@@ -207,7 +206,7 @@ Definition region_union_gluing_proper
 Proof.
   apply presheaf_descend_proper.
   intros [[X x] | [X x]]; [exact (E X x) | exact (F X x)].
-Defined.
+Qed.
 
 End UnionPushout.
 

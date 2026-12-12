@@ -152,9 +152,8 @@ Program Definition CofaceFacesMatching
           (λ F, E (symmetry F))] (a k))
   : @SieveMatchingS Δ (S (S n)) (∃ j, P j)
       (λ _, S n) (λ j, δ[S n; j.1]) X
-  :=
-  {|matching_value j := a j.1
-  |}.
+  := MakeSieveMatching (λ j, a j.1)
+      {|matching_overlap := _|}.
 Next Obligation.
   destruct i as [j0 Hj], j as [k Hk].
   rename j0 into j.
@@ -269,13 +268,10 @@ Program Definition BoundaryFacesMatching
         d[X; n; coface_intersection_index k j
           (λ F, E (symmetry F))] (a k))
   : BoundaryMatchingS X (S n)
-  :=
-  {|matching_value j := a j
-  |}.
+  := MakeSieveMatching (λ j, a j)
+      {|matching_overlap := _|}.
 Next Obligation.
-  exact (@matching_overlap Δ (S (S n))
-    (∃ j : Ordinal (S (S n)), unit) (λ _, S n)
-    (λ j, δ[S n; j.1]) X
+  exact (matching_overlap
     (CofaceFacesMatching (λ _, unit) a (λ j k _ _, H j k))
     X0 (i; tt) (j; tt) f h E).
 Defined.

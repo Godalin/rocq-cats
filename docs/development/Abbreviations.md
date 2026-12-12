@@ -1197,6 +1197,12 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 | --- | --- | --- |
 | `Build_LiftT` | `Lift` | [Set/Core.v](../../theories/Set/Core.v) |
 
+## Selected components and generated views
+
+| Previous use | Current use | Source |
+| --- | --- | --- |
+| `matching_value a i` | `a i` via `SieveMatchingToMatchingValues` | [Sieve/Matching.v](../../theories/Instance/Set/Sieve/Matching.v) |
+
 ## Nat records and direct N constructions
 
 On `828db11`, the user approved using direct `IdN` / `CompN` names and

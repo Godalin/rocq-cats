@@ -73,8 +73,8 @@ h(D_i) \arrow[r,"{e_i}"] \arrow[dr,"{a_i}"']
 Section PresheafDescent.
 Universes u p.
 Context {C : Cat}
-    {Q : Fct (C^op) SetCat@{u p _ _}}
-    {I : Type} {D : I → @Ob C} (e : ∀ i, Q (D i)).
+  {Q : Fct (C^op) SetCat@{u p _ _}}
+  {I : Type} {D : I → C} (e : ∀ i, Q (D i)).
 
 (** Every source element has a retained generator and restriction arrow.
     The last equation uses the source's specified equality. *)
@@ -83,7 +83,8 @@ Context {C : Cat}
 
 Definition is_presheaf_cover
   : Type
-  := ∀ (X : @Ob C) (x : Q X), ∃ i, ∃ h : (@Hom C) X (D i), fmap Q h (e i) ≈S x.
+  := ∀ (X : C) (x : Q X),
+    ∃ i, ∃ h : Hom X (D i), fmap Q h (e i) ≈S x.
 
 Context {P : Fct (C^op) SetCat@{u p _ _}}.
 
@@ -94,7 +95,7 @@ Context {P : Fct (C^op) SetCat@{u p _ _}}.
 
 Definition presheaf_values_compatible (a : ∀ i, P (D i))
   : Type
-  := ∀ X i j (f : (@Hom C) X (D i)) (h : (@Hom C) X (D j)),
+  := ∀ X i j (f : Hom X (D i)) (h : Hom X (D j)),
       fmap Q f (e i) ≈S fmap Q h (e j) →
       fmap P f (a i) ≈S fmap P h (a j).
 
@@ -111,7 +112,7 @@ Proof.
   - transitivity (α X (fmap Q h (e j))).
     + apply func_proper. exact E.
     + exact (nat_naturality α h (e j)).
-Defined.
+Qed.
 
 (** A cover detects equality of maps just on its generators. *)
 
@@ -133,7 +134,7 @@ Proof.
         -- transitivity (β X (fmap Q h (e i))).
            ++ symmetry. exact (nat_naturality β h (e i)).
            ++ apply func_proper. exact E.
-Defined.
+Qed.
 
 (** Evaluate at the supplied factorization. Compatibility proves
     respectfulness and naturality even when the cover changes its choice. *)
@@ -145,10 +146,11 @@ Program Definition PresheafDescendN (cover : is_presheaf_cover)
   : Q ⇒ P
   :=
   {|nt X :=
-      {|func x := match cover X x with
-          | (i; (h; _)) => fmap P h (a i)
-          end
-      |}
+    {|func x :=
+      match cover X x with
+      | (i; (h; _)) => fmap P h (a i)
+      end
+    |}
   |}.
 Next Obligation.
   intros x y E. destruct (cover X x) as [i [h F]].
@@ -156,7 +158,7 @@ Next Obligation.
   apply (H X i j h k).
   transitivity x; [exact F |].
   transitivity y; [exact E | symmetry; exact G].
-Defined.
+Qed.
 Next Obligation.
   intros x. destruct (cover X x) as [i [h E]].
   destruct (cover Y (fmap Q f x)) as [j [k F]].
@@ -167,7 +169,7 @@ Next Obligation.
     + apply func_proper. symmetry. exact E.
     + symmetry. exact (fmap_comp (IsFct := isFct Q) f h (e i)).
   - exact (fmap_comp (IsFct := isFct P) f h (a i)).
-Defined.
+Qed.
 
 (** Any valid factorization computes the descended value, irrespective of
     which one the cover used. No equality of factorization witnesses occurs. *)
@@ -176,13 +178,13 @@ Defined.
 
 Lemma presheaf_descend_factor (cover : is_presheaf_cover)
     (a : ∀ i, P (D i)) (H : presheaf_values_compatible a)
-    X (x : Q X) i (h : (@Hom C) X (D i))
+    (X : C) (x : Q X) i (h : Hom X (D i))
     (E : fmap Q h (e i) ≈S x)
   : PresheafDescendN cover a H X x ≈S fmap P h (a i).
 Proof.
   cbn. destruct (cover X x) as [j [k F]].
   apply (H X j i k h). transitivity x; [exact F | symmetry; exact E].
-Defined.
+Qed.
 
 (** Generator evaluation recovers the prescribed value. *)
 
@@ -195,7 +197,7 @@ Proof.
   transitivity (fmap P (@Cat.Core.id C (D i)) (a i)).
   - apply presheaf_descend_factor. exact (fmap_id (IsFct := isFct Q) (e i)).
   - exact (fmap_id (IsFct := isFct P) (a i)).
-Defined.
+Qed.
 
 (** Descending the values of an existing map recovers that map. *)
 
@@ -207,7 +209,7 @@ Lemma presheaf_descend_η (cover : is_presheaf_cover) (α : Q ⇒ P)
 Proof.
   apply (snd (presheaf_cover_map_eq cover _ _)).
   intros i. apply presheaf_descend_β.
-Defined.
+Qed.
 
 (** This is the full universal property: the given values have a unique
     extension, compared by natural specified equality. *)
@@ -240,7 +242,7 @@ Proof.
   apply (snd (presheaf_cover_map_eq cover _ _)).
   intros i. transitivity (a i); [apply presheaf_descend_β |].
   transitivity (b i); [exact (E i) | symmetry; apply presheaf_descend_β].
-Defined.
+Qed.
 
 (** Package descent as a respectful map, reusing the existing indexed
     product and retained subset. Their equality compares only the values. *)
@@ -255,6 +257,6 @@ Program Definition presheaf_descend_resp (cover : is_presheaf_cover)
   |}.
 Next Obligation.
   intros [a H] [b K] E. exact (presheaf_descend_proper cover cover a b H K E).
-Defined.
+Qed.
 
 End PresheafDescent.
