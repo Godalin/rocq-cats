@@ -15,25 +15,6 @@ From Cats Require Import
     每个生成元上的值若在全部共同因子上相容，就唯一给出从生成筛出发的映射。
     交叠见证保留在 Type 中，不选取优先分解，也不比较见证。 *)
 
-(** The retained membership factor is a cover of the sieve presheaf in the
-    sense of %\coqref{Cats.Cat.Presheaf.Descent.is presheaf cover}
-    {%[is_presheaf_cover]%}%. The generator is its actual sieve member. *)
-
-(** 保留的隶属分解给出筛预层的
-    %\coqref{Cats.Cat.Presheaf.Descent.is presheaf cover}
-    {%[is_presheaf_cover]%}% 覆盖；生成元就是实际筛成员。 *)
-
-Definition generated_sieve_cover@{u p +} {C : Cat} {A : C}
-    {I : Type} {D : I → C} (g : ∀ i, Hom (D i) A)
-  : is_presheaf_cover
-      (Q := SievePsh (GeneratedSieve D g) :
-        Fct (C^op) SetCat@{u p _ _})
-      (λ i, Lift (g i; generated_sieve_member g i)).
-Proof.
-  intros X [[f [i [h E]]]]. exists i, h.
-  exact (Lift (symmetry E)).
-Defined.
-
 (** Values on the generators form a dependent family before any
     compatibility condition is imposed. *)
 
@@ -157,15 +138,15 @@ Next Obligation.
   exact (@func_proper _ _
     (PresheafDescendN _ (generated_sieve_cover g) (λ i, a i)
       (sieve_matching_compatible a) X)
-    {|lower := (f; (i; (h; E)))|}
-    {|lower := (f'; (j; (k; F)))|} {|lower := H|}).
+    (Lift (f; (i; (h; E))))
+    (Lift (f'; (j; (k; F)))) (Lift H)).
 Qed.
 Next Obligation.
   intros [[a0 [i [h E]]]].
   exact (nat_naturality
     (PresheafDescendN _ (generated_sieve_cover g) (λ i, a i)
       (sieve_matching_compatible a)) f
-    {|lower := (a0; (i; (h; E)))|}).
+    (Lift (a0; (i; (h; E))))).
 Qed.
 
 (** The original raw map is the general descent in specified natural
@@ -215,7 +196,7 @@ Next Obligation.
   exact (presheaf_descend_proper _ (generated_sieve_cover g)
     (generated_sieve_cover g) (λ i, a i) (λ i, b i)
     (sieve_matching_compatible a) (sieve_matching_compatible b) H X
-    {|lower := (f; (i; (h; E)))|}).
+    (Lift (f; (i; (h; E))))).
 Qed.
 
 (** Extraction preserves equality of natural transformations. *)
@@ -264,9 +245,7 @@ Definition matching_descend_universal (a : SieveMatching g P)
   : is_unique (R := @NatEq _ _ _ _)
       (λ α, MatchingEq (SieveMatchingOfN α) a) (SieveMatchingN a).
 Proof.
-  refine {|this := _
-          ; that := _
-          |}.
+  refine {|this := _; that := _|}.
   - exact (matching_descend_β a).
   - intros α H.
     transitivity (PresheafDescendN _ (generated_sieve_cover g)

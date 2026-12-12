@@ -40,7 +40,7 @@ Definition is_sieve_filler@{u p +} {C : Cat} {A : C}
 Section MapFillers.
 Universes u p.
 Context {C : Cat} {A : C} (S : Sieve C A)
-    {P Q : Fct (C^op) SetCat@{u p _ _}}.
+  {P Q : Fct (C^op) SetCat@{u p _ _}}.
 
 (** Naturality commutes with restricting an element to a sieve. *)
 
@@ -78,8 +78,8 @@ End MapFillers.
 Section Retractions.
 Universes u p.
 Context {C : Cat} {A : C} (S : Sieve C A)
-    {P Q : Fct (C^op) SetCat@{u p _ _}}
-    (r : P ⇒ Q) (s : Q ⇒ P) (R : (r ∘Nv s) ≈N IdN).
+  {P Q : Fct (C^op) SetCat@{u p _ _}}
+  (r : P ⇒ Q) (s : Q ⇒ P) (R : (r ∘Nv s) ≈N IdN).
 
 (** Pull the matching map back, use its supplied filler, then retract.
     The first projection computes without inspecting the retraction law. *)
@@ -136,7 +136,7 @@ End Retractions.
 Section Products.
 Universes u p.
 Context {C : Cat} {A : C} (S : Sieve C A)
-    {P Q : Fct (C^op) SetCat@{u p _ _}}.
+  {P Q : Fct (C^op) SetCat@{u p _ _}}.
 
 Let PQ := @PointwiseProductF _ _ SetCat_HasProduct P Q.
 
@@ -173,7 +173,8 @@ Program Definition sieve_unique_filler_pair
   : ∃ z : PQ A,
       is_unique (R := carrier_equiv (PQ A)) (is_sieve_filler S h) z
   := (((U (PointwiseFstN (C^op) SetCat P Q ∘Nv h)).1,
-        (V (PointwiseSndN (C^op) SetCat P Q ∘Nv h)).1); {|this := _; that := _|}).
+        (V (PointwiseSndN (C^op) SetCat P Q ∘Nv h)).1);
+      {|this := _; that := _|}).
 Next Obligation.
   exact ((sieve_filler_pair h
     ((U (PointwiseFstN (C^op) SetCat P Q ∘Nv h)).1;
