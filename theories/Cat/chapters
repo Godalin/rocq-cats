@@ -12,6 +12,7 @@ Bicategory
 Monoidal
 Applicative
 Monad
+Comonad
 Computational
 Comma
 FreeObject

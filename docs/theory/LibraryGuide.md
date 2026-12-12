@@ -998,6 +998,10 @@ object from the Topos structure; this batch preserves the existing ETCS field.
   quasi-inverse functors and natural isomorphisms for the two composites.
   The double-opposite comparison is a natural isomorphism whose component
   functors act as identities on objects and morphisms.
+  [Comonads](../../theories/Cat/Comonad/Core.v) reuse monads on the opposite
+  category. The [co-Kleisli adjunction](../../theories/Cat/Comonad/Kleisli.v)
+  has extension as its left adjoint. The [store example](../../theories/Cat/Comonad/Store.v)
+  derives extraction and duplication from products and exponentials.
   [Object equality](../../theories/Cat/ObjectEquality.v) equips a category
   with a setoid of objects and coherent change of arrow endpoints.
   [Bicategory](../../theories/Cat/Bicategory/Core.v) builds `Semibicat` from
