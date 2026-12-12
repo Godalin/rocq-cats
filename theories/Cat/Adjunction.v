@@ -19,7 +19,7 @@ From Cats Require Import
     [InvN] 导出逆向自然性。环境广集的宇宙仅为独立上界，不把两侧原有的
     Hom 大小等同。 *)
 
-Class Adj@{u p +} {C D : Cat}
+Minks.Mixin Adj@{u p +} {C D : Cat}
     (F : Fct C D) (G : Fct D C)
   :=
   { adj_hom : @NatIso _ SetCat@{u p _ _}
@@ -28,7 +28,8 @@ Class Adj@{u p +} {C D : Cat}
 
 Arguments adj_hom {_ _ _ _} _.
 Infix "⊣" := Adj
-  (at level 50, no associativity) : cat_scope.
+  (at level 50, no associativity)
+  : cat_scope.
 
 (** ** Transposition along an Adjunction
 
@@ -124,10 +125,8 @@ Qed.
 
 (** 正向转置在两个 Hom 变量上自然。 *)
 
-Lemma adjunct_naturality
-    {X X' : @Ob C} {Y Y' : @Ob D}
-    (h : Hom X' X) (k : Hom Y Y')
-    (f : Hom (F X) Y)
+Lemma adjunct_naturality {X X' : C} {Y Y' : D}
+    (h : Hom X' X) (k : Hom Y Y') (f : Hom (F X) Y)
   : adjunct (k ∘ f ∘ fmap F h)
     ≈ fmap G k ∘ adjunct f ∘ h.
 Proof.
@@ -163,7 +162,7 @@ Qed.
 
 (** 逆向转置在两个 Hom 变量上自然。 *)
 
-Lemma unadjunct_naturality {X X' : @Ob C} {Y Y' : @Ob D}
+Lemma unadjunct_naturality {X X' : C} {Y Y' : D}
     (h : Hom X' X) (k : Hom Y Y') (g : Hom X (G Y))
   : unadjunct (fmap G k ∘ g ∘ h) ≈ k ∘ unadjunct g ∘ fmap F h.
 Proof.
@@ -267,7 +266,7 @@ Qed.
 
 (** 单位与余单位满足左三角方程。 *)
 
-Theorem adj_triangle_l (X : @Ob C)
+Theorem adj_triangle_l (X : C)
   : adj_counit (F X) ∘ fmap F (adj_unit X) ≈ id.
 Proof.
   transitivity (unadjunct (adjunct (id[F X]))).
@@ -279,7 +278,7 @@ Qed.
 
 (** 单位与余单位满足右三角方程。 *)
 
-Theorem adj_triangle_r (Y : @Ob D)
+Theorem adj_triangle_r (Y : D)
   : fmap G (adj_counit Y) ∘ adj_unit (G Y) ≈ id.
 Proof.
   transitivity (adjunct (unadjunct (id[G Y]))).
@@ -359,8 +358,8 @@ Program Definition HomAdjunctN
   |}.
 Next Obligation.
   intros [h]. constructor.
-  change (φ (fst Y) (snd Y) (snd f ∘ h ∘ fmap F (fst f)) ≈
-    fmap G (snd f) ∘ φ (fst X) (snd X) h ∘ fst f).
+  change (φ (fst Y) (snd Y) (snd f ∘ h ∘ fmap F (fst f))
+    ≈ fmap G (snd f) ∘ φ (fst X) (snd X) h ∘ fst f).
   rewrite hom_comp_r, hom_comp_l. reflexivity.
 Qed.
 
@@ -440,7 +439,7 @@ Proof. reflexivity. Qed.
 (** 反伴随的单位逐对象为原伴随的余单位。 *)
 
 Lemma adj_op_unit {C D : Cat} {F : Fct C D} {G : Fct D C}
-    (A : F ⊣ G) (Y : @Ob D)
+    (A : F ⊣ G) (Y : D)
   : adj_unit (OpAdj A) Y ≈ adj_counit A Y.
 Proof. reflexivity. Qed.
 
@@ -449,7 +448,7 @@ Proof. reflexivity. Qed.
 (** 反伴随的余单位逐对象为原伴随的单位。 *)
 
 Lemma adj_op_counit {C D : Cat} {F : Fct C D} {G : Fct D C}
-    (A : F ⊣ G) (X : @Ob C)
+    (A : F ⊣ G) (X : C)
   : adj_counit (OpAdj A) X ≈ adj_unit A X.
 Proof. reflexivity. Qed.
 
@@ -483,13 +482,15 @@ Proof.
     change (adjunct A (adjunct B (unadjunct B (unadjunct A g))) ≈ g).
     rewrite (adj_η B), (adj_η A). reflexivity.
   - intros X X' Y f h.
-    change (adjunct A (adjunct B (f ∘ fmap L (fmap F h))) ≈
-      adjunct A (adjunct B f) ∘ h).
-    rewrite (adjunct_comp_r B f (fmap F h)), (adjunct_comp_r A (adjunct B f) h).
+    change (adjunct A (adjunct B (f ∘ fmap L (fmap F h)))
+      ≈ adjunct A (adjunct B f) ∘ h).
+    rewrite (adjunct_comp_r B f (fmap F h)),
+      (adjunct_comp_r A (adjunct B f) h).
     reflexivity.
   - intros X Y Y' k f.
-    change (adjunct A (adjunct B (k ∘ f)) ≈
-      fmap G (fmap R k) ∘ adjunct A (adjunct B f)).
-    rewrite (adjunct_comp_l B k f), (adjunct_comp_l A (fmap R k) (adjunct B f)).
+    change (adjunct A (adjunct B (k ∘ f))
+      ≈ fmap G (fmap R k) ∘ adjunct A (adjunct B f)).
+    rewrite (adjunct_comp_l B k f),
+      (adjunct_comp_l A (fmap R k) (adjunct B f)).
     reflexivity.
 Defined.

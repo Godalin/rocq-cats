@@ -12,7 +12,7 @@ From Cats Require Import
     基底中的交换三角形沿候选态射唯一提升；交换性和唯一性均使用指定态射相等。 *)
 
 Definition is_cartesian {E B : Cat} (P : Fct E B)
-    {X Y : @Ob E} (f : Hom X Y)
+    {X Y : E} (f : Hom X Y)
   := ∀ Z (g : Hom Z Y) (u : Hom (P Z) (P X)),
     fmap P f ∘ u ≈ fmap P g
     → ∃ h : Hom Z X, is_unique (λ h : Hom Z X, fmap P h ≈ u ∧ f ∘ h ≈ g) h.
@@ -27,8 +27,8 @@ Notation "f '⦂' 'Cart(' P ')'" := (is_cartesian P f)
 (** 位于指定基底分解上、经过笛卡尔箭头的唯一分解。 *)
 
 Definition cartesian_factor {E B : Cat} {P : Fct E B}
-    {X Y : @Ob E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
-    {Z : @Ob E} (g : Hom Z Y) (u : Hom (P Z) (P X))
+    {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
+    {Z : E} (g : Hom Z Y) (u : Hom (P Z) (P X))
     (H : fmap P f ∘ u ≈ fmap P g)
   : Hom Z X
   := (Hf Z g u H).1.
@@ -38,8 +38,8 @@ Definition cartesian_factor {E B : Cat} {P : Fct E B}
 (** 选定笛卡尔分解满足基底、复合与唯一性定律。 *)
 
 Theorem cartesian_factor_unique {E B : Cat} {P : Fct E B}
-    {X Y : @Ob E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
-    {Z : @Ob E} (g : Hom Z Y) (u : Hom (P Z) (P X))
+    {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
+    {Z : E} (g : Hom Z Y) (u : Hom (P Z) (P X))
     (H : fmap P f ∘ u ≈ fmap P g)
   : is_unique (λ h : Hom Z X, fmap P h ≈ u ∧ f ∘ h ≈ g)
       (cartesian_factor Hf g u H).
@@ -50,30 +50,34 @@ Proof. exact (Hf Z g u H).2. Qed.
 (** 笛卡尔分解位于给定基底箭头之上。 *)
 
 Theorem cartesian_factor_base {E B : Cat} {P : Fct E B}
-    {X Y : @Ob E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
-    {Z : @Ob E} (g : Hom Z Y) (u : Hom (P Z) (P X))
+    {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
+    {Z : E} (g : Hom Z Y) (u : Hom (P Z) (P X))
     (H : fmap P f ∘ u ≈ fmap P g)
   : fmap P (cartesian_factor Hf g u H) ≈ u.
-Proof. exact (fst (this (cartesian_factor_unique Hf g u H))). Qed.
+Proof.
+  exact (fst (this (cartesian_factor_unique Hf g u H))).
+Qed.
 
 (** Compatibility with composition for [cartesian_factor]. *)
 
 (** [cartesian_factor] 与复合的相容性。 *)
 
 Theorem cartesian_factor_comp {E B : Cat} {P : Fct E B}
-    {X Y : @Ob E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
-    {Z : @Ob E} (g : Hom Z Y) (u : Hom (P Z) (P X))
+    {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
+    {Z : E} (g : Hom Z Y) (u : Hom (P Z) (P X))
     (H : fmap P f ∘ u ≈ fmap P g)
   : f ∘ cartesian_factor Hf g u H ≈ g.
-Proof. exact (snd (this (cartesian_factor_unique Hf g u H))). Qed.
+Proof.
+  exact (snd (this (cartesian_factor_unique Hf g u H))).
+Qed.
 
 (** The operation respects the specified equivalences of its arguments. *)
 
 (** 该运算保持各参数指定的等价关系。 *)
 
 Theorem cartesian_factor_proper {E B : Cat} {P : Fct E B}
-    {X Y : @Ob E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
-    {Z : @Ob E} {g g' : Hom Z Y} {u u' : Hom (P Z) (P X)}
+    {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
+    {Z : E} {g g' : Hom Z Y} {u u' : Hom (P Z) (P X)}
     (H : fmap P f ∘ u ≈ fmap P g) (H' : fmap P f ∘ u' ≈ fmap P g')
   : g ≈ g' → u ≈ u'
     → cartesian_factor Hf g u H ≈ cartesian_factor Hf g' u' H'.
@@ -88,7 +92,7 @@ Qed.
 (** 该运算保持各参数指定的等价关系。 *)
 
 Definition cartesian_proper {E B : Cat} {P : Fct E B}
-    {X Y : @Ob E} {f f' : Hom X Y} (Hff' : f ≈ f')
+    {X Y : E} {f f' : Hom X Y} (Hff' : f ≈ f')
     (Hf : f ⦂ Cart(P))
   : f' ⦂ Cart(P).
 Proof.
@@ -119,7 +123,7 @@ Defined.
 (** 笛卡尔箭头的复合仍为笛卡尔箭头。 *)
 
 Definition cartesian_comp {E B : Cat} {P : Fct E B}
-    {X Y W : @Ob E} {f : Hom X Y} {g : Hom Y W}
+    {X Y W : E} {f : Hom X Y} {g : Hom Y W}
     (Hg : g ⦂ Cart(P)) (Hf : f ⦂ Cart(P))
   : (g ∘ f) ⦂ Cart(P).
 Proof.
@@ -143,8 +147,8 @@ Defined.
 (** 基底分解及其复合都相等时，中介态射相等；这就是笛卡尔性给出的消去性质。 *)
 
 Theorem cartesian_cancel {E B : Cat} {P : Fct E B}
-    {X Y : @Ob E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
-    {Z : @Ob E} {h k : Hom Z X}
+    {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
+    {Z : E} {h k : Hom Z X}
   : fmap P h ≈ fmap P k → f ∘ h ≈ f ∘ k → h ≈ k.
 Proof.
   intros Hbase Hcomp.
@@ -163,7 +167,7 @@ Qed.
 (** 通过基底同构连接的笛卡尔提升彼此同构；基底比较作为数据给出，不把对象等同。 *)
 
 Definition cartesian_factor_is_iso {E B : Cat} {P : Fct E B}
-    {X X' Y : @Ob E} {f : Hom X Y} {g : Hom X' Y}
+    {X X' Y : E} {f : Hom X Y} {g : Hom X' Y}
     (Hf : f ⦂ Cart(P)) (Hg : g ⦂ Cart(P))
     (u : Hom (P X) (P X')) (Hu : is_iso u)
     (H : fmap P g ∘ u ≈ fmap P f)
@@ -180,7 +184,8 @@ Proof.
     + etransitivity; [symmetry; apply comp_assoc |].
       etransitivity.
       * apply comp_proper; [apply cartesian_factor_comp | reflexivity].
-      * etransitivity; [apply cartesian_factor_comp | symmetry; apply comp_id_r].
+      * etransitivity;
+        [apply cartesian_factor_comp | symmetry; apply comp_id_r].
   - apply (cartesian_cancel Hg).
     + rewrite fmap_comp. transitivity (u ∘ ui).
       * apply comp_proper; apply cartesian_factor_base.
@@ -188,7 +193,8 @@ Proof.
     + etransitivity; [symmetry; apply comp_assoc |].
       etransitivity.
       * apply comp_proper; [apply cartesian_factor_comp | reflexivity].
-      * etransitivity; [apply cartesian_factor_comp | symmetry; apply comp_id_r].
+      * etransitivity;
+        [apply cartesian_factor_comp | symmetry; apply comp_id_r].
 Defined.
 
 (** Cartesian lifts of the same base arrow and codomain have isomorphic
@@ -197,7 +203,7 @@ Defined.
 (** 同一基底箭头和余域的笛卡尔提升具有同构的定义域。 *)
 
 Definition cartesian_unique {E B : Cat} {P : Fct E B}
-    {X X' Y : @Ob E} {f : Hom X Y} {g : Hom X' Y}
+    {X X' Y : E} {f : Hom X Y} {g : Hom X' Y}
     (Hf : f ⦂ Cart(P)) (Hg : g ⦂ Cart(P))
     (u : Hom (P X) (P X')) (Hu : is_iso u)
     (H : fmap P g ∘ u ≈ fmap P f)
@@ -214,7 +220,7 @@ Definition cartesian_unique {E B : Cat} {P : Fct E B}
     基底对象的识别作为显式数据保留；不要求其见证相等，也不预设提升的严格恒等律
     或复合律。 *)
 
-Class HasCartLift {E B : Cat} (P : Fct E B)
+Minks.Mixin HasCartLift {E B : Cat} (P : Fct E B)
   :=
   { CartLift {Y : E} {X : B} (f : Hom X (P Y)) : E
   ; cartesian_lift_base {Y X} (f : Hom X (P Y))
@@ -223,7 +229,7 @@ Class HasCartLift {E B : Cat} (P : Fct E B)
     : Hom (CartLift f) Y
   ; cartesian_lift_comm {Y X} (f : Hom X (P Y))
     : fmap P (cartesian_lift f)
-        ≈ f ∘ eq_to_hom (cartesian_lift_base f)
+      ≈ f ∘ eq_to_hom (cartesian_lift_base f)
   ; cartesian_lift_universal {Y X} (f : Hom X (P Y))
     : (cartesian_lift f) ⦂ Cart(P)
   }.
@@ -235,4 +241,5 @@ Arguments cartesian_lift_comm {_ _ _ _ _ _} _.
 Arguments cartesian_lift_universal {_ _ _ _ _ _} _.
 
 Notation "f '^*[' P ']' Y" := (@CartLift _ _ P _ Y _ f)
-  (at level 35, no associativity, format "f  ^*[ P ]  Y") : cat_scope.
+  (at level 35, no associativity, format "f  ^*[ P ]  Y")
+  : cat_scope.
