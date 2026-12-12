@@ -43,8 +43,8 @@ Definition tm_rtc_lift {Γ Δ : Ctx B} {A U : Ty B}
     (c : TmOperation (Γ, A) (Δ, U)) {t u : Tm Γ A}
     (h : ReflTransClos@{b e p} (R Γ A) t u)
   : ReflTransClos@{b e p} (R Δ U)
-      (TmContexts B _ _ c t) (TmContexts B _ _ c u)
-  := rtc_preserves (TmContexts B _ _ c)
+      (tm_context_action c t) (tm_context_action c u)
+  := rtc_preserves (tm_context_action c)
       (λ x y k, rtc_step (compatible _ _ c x y k)) h.
 
 Context (rename_steps : ∀ Γ A (t u : Tm Γ A), R Γ A t u →
