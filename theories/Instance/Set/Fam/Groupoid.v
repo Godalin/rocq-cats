@@ -73,9 +73,7 @@ Defined.
 
 Program Definition FamMapActionN {X : SetC} {A B : FamS X} (φ : A →Fam B)
   : FamActionF A ⇒ FamActionF B
-  :=
-  {|nt x := fam_map φ x
-  |}.
+  := MakeNat {|nt x := fam_map φ x|} {|nat_naturality := _|}.
 Next Obligation. intros a. apply fam_map_naturality. Qed.
 
 (** Conversely, a natural transformation is a coherent fiberwise map. *)
@@ -167,9 +165,7 @@ Defined.
 
 Program Definition FamActionFamN (X : SetC)
   : (ActionFamCatF X ∘F FamActionCatF X) ⇒ (@IdF (FamSCat X))
-  :=
-  {|nt := fam_action_fam_elim
-  |}.
+  := MakeNat {|nt := fam_action_fam_elim|} {|nat_naturality := _|}.
 Next Obligation. intros x a. reflexivity. Qed.
 
 (** Family to action to family is naturally isomorphic to the identity. *)
@@ -188,9 +184,7 @@ Definition fam_action_fam_nat_iso (X : SetC)
 Program Definition ActionFamMapN {X : SetC}
     (F : Fct (EqGpd X) SetCat)
   : FamActionF (ActionFamS F) ⇒ F
-  :=
-  {|nt x := id_resp
-  |}.
+  := MakeNat {|nt x := id_resp|} {|nat_naturality := _|}.
 Next Obligation. intros a. reflexivity. Qed.
 
 (** The identity components make the action comparison invertible. *)
@@ -212,9 +206,7 @@ Defined.
 Program Definition ActionFamActionN (X : SetC)
   : (FamActionCatF X ∘F ActionFamCatF X) ⇒
       (@IdF (FctCat (EqGpd X) SetCat))
-  :=
-  {|nt := ActionFamMapN
-  |}.
+  := MakeNat {|nt := ActionFamMapN|} {|nat_naturality := _|}.
 Next Obligation. intros x a. reflexivity. Qed.
 
 (** Action to family to action is naturally isomorphic to the identity. *)
@@ -245,9 +237,7 @@ Definition fam_action_equiv (X : SetC)
 Program Definition FamActionReindexN {X Y : SetC}
     (f : X →r Y) (A : FamS Y)
   : FamActionF A[f]S ⇒ (FamActionF A ∘F EqGpdF f)
-  :=
-  {|nt x := id_resp
-  |}.
+  := MakeNat {|nt x := id_resp|} {|nat_naturality := _|}.
 Next Obligation. intros a. reflexivity. Qed.
 
 (** The reindexing comparison is a natural isomorphism. This compares the

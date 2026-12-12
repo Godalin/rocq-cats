@@ -64,9 +64,7 @@ Definition PrismTransformationN
 
 Program Definition PrismReconstructionN
   : NatPrismF PrismTransformationN ⇒ K
-  :=
-  {|nt p := _
-  |}.
+  := MakeNat {|nt p := _|} {|nat_naturality := _|}.
 Next Obligation.
   destruct p as [x [[] | [[] | []]]]; exact id.
 Defined.
@@ -119,9 +117,7 @@ Context {C D : Cat} {F G : Fct C D} (α : F ⇒ G).
 Program Definition NatPrismBoundaryN (i : Ordinal 1)
   : AtRF (NatPrismF α) i ⇒
       (if ordinal_interval_side i then G else F)
-  :=
-  {|nt x := _
-  |}.
+  := MakeNat {|nt x := _|} {|nat_naturality := _|}.
 Next Obligation.
   destruct i as [[] | [[] | []]]; exact id.
 Defined.

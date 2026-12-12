@@ -49,7 +49,7 @@ Context {C : Cat} (Q : Comonad C).
 
 Program Definition comonad_counit
   : W[Q] ⇒ IdF
-  := {|nt X := η[Q] X|}.
+  := MakeNat {|nt X := η[Q] X|} {|nat_naturality := _|}.
 Next Obligation. symmetry. exact (nat_naturality (η[Q]) f). Qed.
 
 (** Comultiplication duplicates the context. *)
@@ -58,7 +58,7 @@ Next Obligation. symmetry. exact (nat_naturality (η[Q]) f). Qed.
 
 Program Definition comonad_comul
   : W[Q] ⇒ W[Q] ∘F W[Q]
-  := {|nt X := μ[Q] X|}.
+  := MakeNat {|nt X := μ[Q] X|} {|nat_naturality := _|}.
 Next Obligation. symmetry. exact (nat_naturality (μ[Q]) f). Qed.
 
 End Operations.

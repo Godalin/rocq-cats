@@ -54,9 +54,7 @@ Context (β : DayTripleValuesF F G H ⇒ (K ∘F Tensor3LF T)).
 
 Program Definition DayTripleLeftSliceN (Z : C)
   : DayParamF (H Z) (DayValuesF F G) ⇒ ((K ∘F AtRF T Z) ∘F T)
-  :=
-  {|nt q := β (q,Z)
-  |}.
+  := MakeNat {|nt q := β (q,Z)|} {|nat_naturality := _|}.
 Next Obligation.
   intros [xy w].
   transitivity (β (Y,Z)
@@ -102,9 +100,7 @@ Context `{HFG : !HasDay T F G}.
 
 Program Definition DayTripleLeftOperationN
   : DayValuesF (DayF T F G) H ⇒ (K ∘F T)
-  :=
-  {|nt q := _
-  |}.
+  := MakeNat {|nt q := _|} {|nat_naturality := _|}.
 Next Obligation.
   destruct q as [a b].
   exact (DayParamExtN T (DayTripleLeftSliceN b) a).
@@ -205,9 +201,7 @@ Context (β : DayTripleValuesF F G H ⇒ (K ∘F Tensor3RF T)).
 
 Program Definition DayTripleRightSliceN (X : C)
   : DayParamF (F X) (DayValuesF G H) ⇒ ((K ∘F AtLF T X) ∘F T)
-  :=
-  {|nt q := _
-  |}.
+  := MakeNat {|nt q := _|} {|nat_naturality := _|}.
 Next Obligation.
   destruct q as [a b].
   unshelve notypeclasses refine
@@ -265,9 +259,7 @@ Context `{HGH : !HasDay T G H}.
 
 Program Definition DayTripleRightOperationN
   : DayValuesF F (DayF T G H) ⇒ (K ∘F T)
-  :=
-  {|nt q := _
-  |}.
+  := MakeNat {|nt q := _|} {|nat_naturality := _|}.
 Next Obligation.
   destruct q as [a b].
   unshelve notypeclasses refine
@@ -364,9 +356,7 @@ Context (F G H : Fct C (SetCat@{u p _ _}))
 
 Program Definition DayTripleLeftGenN
   : DayTripleValuesF F G H ⇒ (DayF T (DayF T F G) H ∘F Tensor3LF T)
-  :=
-  {|nt q := _
-  |}.
+  := MakeNat {|nt q := _|} {|nat_naturality := _|}.
 Next Obligation.
   destruct q as [[a b] d].
   unshelve notypeclasses refine
@@ -509,9 +499,7 @@ Context (F G H : Fct C (SetCat@{u p _ _}))
 
 Program Definition DayTripleRightGenN
   : DayTripleValuesF F G H ⇒ (DayF T F (DayF T G H) ∘F Tensor3RF T)
-  :=
-  {|nt q := _
-  |}.
+  := MakeNat {|nt q := _|} {|nat_naturality := _|}.
 Next Obligation.
   destruct q as [[a b] d].
   unshelve notypeclasses refine

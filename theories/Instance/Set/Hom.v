@@ -75,8 +75,7 @@ Notation "'Hom(-,'  X ')'" := (ℎ2F X)
 
 Program Definition hom_op_nat_iso {C : Cat} (X : @Ob C)
   : @ℎ1F (C^op) X ≅N Hom(-,X)
-  := ({|nt Y := id_resp
-      |}; _).
+  := (MakeNat {|nt Y := id_resp|} {|nat_naturality := _|}; _).
 Next Obligation. intros h. reflexivity. Defined.
 Next Obligation. intros Y. exists id_resp. split; intros h; reflexivity. Defined.
 
@@ -87,9 +86,7 @@ Next Obligation. intros Y. exists id_resp. split; intros h; reflexivity. Defined
 
 Program Definition nt_comp_pre {C : Cat} {X Y : @Ob C} (f : Hom X Y)
   : Hom(Y,-) ⇒ Hom(X,-)
-  :=
-  {|nt Z := f ^*
-  |}.
+  := MakeNat {|nt Z := f ^*|} {|nat_naturality := _|}.
 Next Obligation. intros h. simpl. apply comp_assoc. Qed.
 
 Notation "f ^*N" := (nt_comp_pre f)
@@ -128,9 +125,7 @@ Proof. intros W h. simpl. symmetry. apply comp_assoc. Qed.
 
 Program Definition nt_comp_post {C : Cat} {X Y : @Ob C} (f : Hom X Y)
   : Hom(-,X) ⇒ Hom(-,Y)
-  :=
-  {|nt Z := f _*
-  |}.
+  := MakeNat {|nt Z := f _*|} {|nat_naturality := _|}.
 Next Obligation. intros h. simpl. symmetry. apply comp_assoc. Qed.
 
 Notation "f _*N" := (nt_comp_post f)

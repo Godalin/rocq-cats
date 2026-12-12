@@ -42,12 +42,12 @@ Example existential_selected_reverse (p : Hom W Ω)
 Example universal_composite_naturality (p q : Hom W Ω) (h : p ⊢Ω q)
   : universal_composite.1 q ∘ fmap (PredicateForallAlongF l ∘F PredicateForallAlongF k) h
     ≈ fmap (PredicateForallAlongF (l ∘ k)) h ∘ universal_composite.1 p.
-Proof. apply nat_naturality. Qed.
+Proof. exact (nat_naturality universal_composite.1 h). Qed.
 
 Example existential_composite_naturality (p q : Hom W Ω) (h : p ⊢Ω q)
   : existential_composite.1 q ∘ fmap (PredicateExistsF l ∘F PredicateExistsF k) h
     ≈ fmap (PredicateExistsF (l ∘ k)) h ∘ existential_composite.1 p.
-Proof. apply nat_naturality. Qed.
+Proof. exact (nat_naturality existential_composite.1 h). Qed.
 
 Example universal_composite_rewriting (p q : Hom W Ω) (E : p ≈ q)
   : ∀Ω⟦l; ∀Ω⟦k; p⟧⟧ ≈ ∀Ω⟦l ∘ k; q⟧.

@@ -19,14 +19,20 @@ Module SmallModel.
 Definition C := CodiscreteCat@{Set Set Set Set} unit.
 Definition T : Fct (C ×C C) C := ConstF (C ×C C) (C := C) tt.
 
-Program Definition assocN : Tensor3LF T ⇒ Tensor3RF T := {|nt _ := tt|}.
+Program Definition assocN : Tensor3LF T ⇒ Tensor3RF T := MakeNat
+  {|nt _ := tt|}
+  {|nat_naturality := _|}.
 Next Obligation. exact tt. Qed.
 Definition assocI : Tensor3LF T ≅N Tensor3RF T
   := (assocN; λ _, (tt; (tt,tt))).
-Program Definition leftN : AtLF T tt ⇒ IdF := {|nt _ := tt|}.
+Program Definition leftN : AtLF T tt ⇒ IdF := MakeNat
+  {|nt _ := tt|}
+  {|nat_naturality := _|}.
 Next Obligation. exact tt. Qed.
 Definition leftI : AtLF T tt ≅N IdF := (leftN; λ _, (tt; (tt,tt))).
-Program Definition rightN : AtRF T tt ⇒ IdF := {|nt _ := tt|}.
+Program Definition rightN : AtRF T tt ⇒ IdF := MakeNat
+  {|nt _ := tt|}
+  {|nat_naturality := _|}.
 Next Obligation. exact tt. Qed.
 Definition rightI : AtRF T tt ≅N IdF := (rightN; λ _, (tt; (tt,tt))).
 Definition MC : HasMonoidal C
@@ -42,7 +48,7 @@ Program Definition HC
 Definition P : Fct ((C^op) ×C C) (SetCat@{Set Set _ _})
   := ConstF ((C^op) ×C C) (C := SetCat) BoolS.
 Program Definition contextN (K : C) : P ⇒ ProfContext (MC := MC) P K
-  := {|nt _ := id_resp|}.
+  := MakeNat {|nt _ := id_resp|} {|nat_naturality := _|}.
 Next Obligation. intros x. reflexivity. Qed.
 Program Definition S : HasProfStrength (MC := MC) P := {|prof_strengthN := contextN|}.
 Next Obligation. intros x. reflexivity. Qed.

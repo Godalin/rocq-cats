@@ -205,8 +205,7 @@ Defined.
 
 Program Definition standard_nerve_iso@{u p +} (n : nat)
   : (Δ[n] : Fct (Δ^op) SetCat@{u p _ _}) ≅N N≅([Ord n])
-  := ({|nt m := id_resp
-      |}; _).
+  := (MakeNat {|nt m := id_resp|} {|nat_naturality := _|}; _).
 Next Obligation. intros [F]. reflexivity. Defined.
 Next Obligation.
   intros m. exists id_resp. split; intros [F]; reflexivity.
@@ -219,9 +218,7 @@ Defined.
 Program Definition StandardNerveN@{u p +}
   : (StandardSimplexF : Fct Δ (FctCat (Δ^op) SetCat@{u p _ _})) ⇒
       (DiagramNerveF ∘F SimplexInclusionF)
-  :=
-  {|nt n := (standard_nerve_iso n).1
-  |}.
+  := MakeNat {|nt n := (standard_nerve_iso n).1|} {|nat_naturality := _|}.
 Next Obligation. intros m [F]. reflexivity. Defined.
 
 (** The standard-simplex embedding factors through ordinal interpretation

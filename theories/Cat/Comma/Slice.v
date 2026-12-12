@@ -66,7 +66,9 @@ Next Obligation. reflexivity. Qed.
 
 Program Definition SliceCommaRoundtripN (C : Cat) (X : C)
   : (CommaSliceF C X ∘F SliceCommaF C X) ⇒ IdF
-  := {|nt A := MakeSliceHom id {|slice_comm := _|}|}.
+  := MakeNat
+    {|nt A := MakeSliceHom id {|slice_comm := _|}|}
+    {|nat_naturality := _|}.
 Next Obligation. apply comp_id_r. Qed.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
@@ -97,12 +99,13 @@ Defined.
 
 Program Definition CommaSliceRoundtripN (C : Cat) (X : C)
   : (SliceCommaF C X ∘F CommaSliceF C X) ⇒ IdF
-  :=
-  {|nt A :=
-    {|commaSides := {|comma_left := tt; comma_right := id|}
-    ; isCommaHom := {|comma_comm := _|}
+  := MakeNat
+    {|nt A :=
+      {|commaSides := {|comma_left := tt; comma_right := id|}
+      ; isCommaHom := {|comma_comm := _|}
+      |}
     |}
-  |}.
+    {|nat_naturality := _|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 Next Obligation.
   split; [exact tt |]. cbn. rewrite comp_id_l, comp_id_r. reflexivity.

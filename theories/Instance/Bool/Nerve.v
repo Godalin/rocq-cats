@@ -210,8 +210,7 @@ Next Obligation. intros; reflexivity. Defined.
 
 Program Definition constants_nat_iso
   : ConstantVtxF false ≅N ConstantVtxF true
-  := ({|nt x := tt
-       |}; _).
+  := (MakeNat {|nt x := tt|} {|nat_naturality := _|}; _).
 Next Obligation. exact tt. Defined.
 Next Obligation. intros x. exists tt. split; exact tt. Defined.
 

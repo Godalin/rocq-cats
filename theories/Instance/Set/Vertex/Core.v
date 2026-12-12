@@ -162,7 +162,7 @@ Definition vertex_diagram_comparison {J : Cat}
   : VtxDiagramEq F G.
 Proof.
   exists e. intros i j f. rewrite <- (H i), <- (H j).
-  apply nat_naturality.
+  exact (nat_naturality α f).
 Defined.
 
 (** Labelled diagrams form a setoid. Objects, homs, and the two equality
@@ -185,8 +185,7 @@ Program Definition VtxDiagramS (J : Cat)
 Program Definition vertex_diagram_iso {J : Cat}
     {F G : Fct J (VtxCat T)} (e : VtxDiagramEq F G)
   : F ≅N G
-  := ({|nt j := T⟦e.1 j⟧Ob
-      |}; _).
+  := (MakeNat {|nt j := T⟦e.1 j⟧Ob|} {|nat_naturality := _|}; _).
 Next Obligation. exact (e.2 _ _ f). Defined.
 Next Obligation.
   intros j. assert (p : (G j : X) ≈S F j) by (symmetry; exact (e.1 j)).

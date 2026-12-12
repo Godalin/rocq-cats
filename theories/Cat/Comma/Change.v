@@ -118,7 +118,7 @@ Qed.
 
 Program Definition CommaChangeLeftN
   : (CommaLeftF F' G' ∘F CommaChangeF) ⇒ (L ∘F CommaLeftF F G)
-  := {|nt X := id|}.
+  := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** Thus the left projection comparison is a natural isomorphism. *)
@@ -138,7 +138,7 @@ Defined.
 
 Program Definition CommaChangeRightN
   : (CommaRightF F' G' ∘F CommaChangeF) ⇒ (R ∘F CommaRightF F G)
-  := {|nt X := id|}.
+  := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** The right projection comparison has a transparent inverse. *)
@@ -192,12 +192,13 @@ Defined.
 
 Program Definition CommaChangeEqN (Hα : α ≈N α') (Hβ : β ≈N β')
   : CommaChangeF L R K α β ⇒ CommaChangeF L R K α' β'
-  :=
-  {|nt X :=
-    {|commaSides := {|comma_left := id; comma_right := id|}
-    ; isCommaHom := {|comma_comm := _|}
+  := MakeNat
+    {|nt X :=
+      {|commaSides := {|comma_left := id; comma_right := id|}
+      ; isCommaHom := {|comma_comm := _|}
+      |}
     |}
-  |}.
+    {|nat_naturality := _|}.
 Next Obligation.
   rewrite (fmap_id (IsFct := isFct G')), (fmap_id (IsFct := isFct F')),
     comp_id_l, comp_id_r.
@@ -270,7 +271,7 @@ Context {A B C : Cat} (F : Fct A C) (G : Fct B C).
 
 Program Definition CommaChangeIdLeftN
   : (F ∘F IdF) ⇒ (IdF ∘F F)
-  := {|nt X := id|}.
+  := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** The right identity boundary has the opposite required direction. *)
@@ -279,7 +280,7 @@ Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 Program Definition CommaChangeIdRightN
   : (IdF ∘F G) ⇒ (G ∘F IdF)
-  := {|nt X := id|}.
+  := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** Compare identity change with the unchanged comma category. *)
@@ -289,12 +290,13 @@ Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 Program Definition CommaChangeIdN
   : CommaChangeF IdF IdF IdF CommaChangeIdLeftN CommaChangeIdRightN
       ⇒ IdF
-  :=
-  {|nt X :=
-    {|commaSides := {|comma_left := id; comma_right := id|}
-    ; isCommaHom := {|comma_comm := _|}
+  := MakeNat
+    {|nt X :=
+      {|commaSides := {|comma_left := id; comma_right := id|}
+      ; isCommaHom := {|comma_comm := _|}
+      |}
     |}
-  |}.
+    {|nat_naturality := _|}.
 Next Obligation.
   rewrite (fmap_id (IsFct := isFct G)), (fmap_id (IsFct := isFct F)).
   cbn. rewrite !comp_id_l, !comp_id_r. reflexivity.
@@ -363,7 +365,7 @@ Context (α' : (F'' ∘F L') ⇒ (K' ∘F F'))
 
 Program Definition CommaChangeCompLeftN
   : (F'' ∘F (L' ∘F L)) ⇒ ((K' ∘F K) ∘F F)
-  := {|nt X := fmap K' (α X) ∘ α' (L X)|}.
+  := MakeNat {|nt X := fmap K' (α X) ∘ α' (L X)|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite (comp_assoc (fmap K' (α Y))),
     (nat_naturality α' (fmap L f)).
@@ -385,7 +387,7 @@ Qed.
 
 Program Definition CommaChangeCompRightN
   : ((K' ∘F K) ∘F G) ⇒ (G'' ∘F (R' ∘F R))
-  := {|nt X := β' (R X) ∘ fmap K' (β X)|}.
+  := MakeNat {|nt X := β' (R X) ∘ fmap K' (β X)|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite (comp_assoc (β' (R Y))).
   rewrite <- (fmap_comp (IsFct := isFct K')
@@ -426,12 +428,13 @@ Program Definition CommaChangeCompN
   : (CommaChangeF L' R' K' α' β' ∘F CommaChangeF L R K α β) ⇒
       CommaChangeF (L' ∘F L) (R' ∘F R) (K' ∘F K)
         CommaChangeCompLeftN CommaChangeCompRightN
-  :=
-  {|nt X :=
-    {|commaSides := {|comma_left := id; comma_right := id|}
-    ; isCommaHom := {|comma_comm := _|}
+  := MakeNat
+    {|nt X :=
+      {|commaSides := {|comma_left := id; comma_right := id|}
+      ; isCommaHom := {|comma_comm := _|}
+      |}
     |}
-  |}.
+    {|nat_naturality := _|}.
 Next Obligation.
   rewrite (fmap_id (IsFct := isFct G'')), (fmap_id (IsFct := isFct F'')),
     comp_id_l, comp_id_r.

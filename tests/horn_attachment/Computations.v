@@ -127,9 +127,7 @@ Definition W
 
 Program Definition old_horn
   : HornS W 3 fin_first⁺⁺
-  :=
-  {|nt n := {|func z := true|}
-  |}.
+  := MakeNat {|nt n := {|func z := true|}|} {|nat_naturality := _|}.
 Next Obligation. intros x y E. exact true. Defined.
 Next Obligation. intros z. exact false. Defined.
 

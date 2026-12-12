@@ -57,9 +57,7 @@ Context {W : SetC@{u p}}
 
 Program Definition DayParamSliceN (w : W)
   : DayValuesF F G ⇒ (K ∘F T)
-  :=
-  {|nt q := {|func xy := β q (xy,w)|}
-  |}.
+  := MakeNat {|nt q := {|func xy := β q (xy,w)|}|} {|nat_naturality := _|}.
 Next Obligation.
   intros xy xy' H.
   exact (@func_proper _ _ (β q) (xy,w) (xy',w) (H, reflexivity w)).
@@ -99,9 +97,7 @@ Definition day_param_ext (Z : C)
 
 Program Definition DayParamExtN
   : DayParamF W (DayF T F G) ⇒ K
-  :=
-  {|nt Z := day_param_ext Z
-  |}.
+  := MakeNat {|nt Z := day_param_ext Z|} {|nat_naturality := _|}.
 Next Obligation.
   intros [z w].
   exact (nat_naturality (DayExtN T (DayParamSliceN w)) f z).

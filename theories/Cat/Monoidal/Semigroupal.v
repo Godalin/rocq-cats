@@ -97,7 +97,9 @@ Context {C : Cat}
 
 Program Definition TensorAssocIsoN
   : Tensor3LF tensorF ≅N Tensor3RF tensorF
-  := ({|nt p := α[fst (fst p); snd (fst p); snd p]|};
+  := (MakeNat
+    {|nt p := α[fst (fst p); snd (fst p); snd p]|}
+    {|nat_naturality := _|};
       λ p, (tensor_assoc (fst (fst p)) (snd (fst p)) (snd p)).2).
 Next Obligation.
   destruct X as [[x y] z], Y as [[x' y'] z'], f as [[f g] h].

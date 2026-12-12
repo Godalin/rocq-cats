@@ -15,7 +15,7 @@ Local Open Scope ob_scope.
 Module Model.
 Module B := PromonadMonoid.Model.
 Program Definition eraseN : B.Q ⇒ B.Q
-  := {|nt XY := {|func _ := @id_resp BoolS|}|}.
+  := MakeNat {|nt XY := {|func _ := @id_resp BoolS|}|} {|nat_naturality := _|}.
 Next Obligation. intros f g E b. reflexivity. Qed.
 Next Obligation. intros x b. reflexivity. Qed.
 Lemma erase_strength

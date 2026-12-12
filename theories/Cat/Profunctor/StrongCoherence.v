@@ -50,9 +50,7 @@ Let a R Q P := @StrongProfAssociator C MC R Q P
 
 Program Definition StrongProfAssociatorFctN
   : Tensor3LF T ⇒ Tensor3RF T
-  :=
-  {|nt '((R,Q),P) := (a R Q P).2.1
-  |}.
+  := MakeNat {|nt '((R,Q),P) := (a R Q P).2.1|} {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [[R Q] P], Y as [[R' Q'] P'], f as [[γ β] α].
   exact (@prof_associator_inv_natural C C C C R R' Q Q' P P'

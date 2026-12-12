@@ -151,10 +151,9 @@ Program Definition TaggedTerminalBoundaryN
         (ConstF SetCat TaggedGluingS)) ⇒
       (@CompF SetCat SetCat SetCat (ConstF SetCat TaggedGluingS)
         (@IdF SetCat))
-  :=
-  {|nt X := gluing_toggle
-  ; nat_naturality X Y f x := (eq_refl, true)
-  |}.
+  := MakeNat
+    {|nt X := gluing_toggle|}
+    {|nat_naturality X Y f x := (eq_refl, true)|}.
 
 (** Only the component at the supplied unit object is given an inverse. *)
 
@@ -273,10 +272,7 @@ Program Definition EmptyStableBoundaryN
   : (@CompF SetCat SetCat SetCat (ConstF SetCat EmptyS)
         (ConstF SetCat EmptyS)) ⇒
       (@CompF SetCat SetCat SetCat (ConstF SetCat EmptyS) (@IdF SetCat))
-  :=
-  {|nt X := id
-  ; nat_naturality X Y f x := tt
-  |}.
+  := MakeNat {|nt X := id|} {|nat_naturality X Y f x := tt|}.
 
 (** The local inverse is the original identity isomorphism. *)
 
@@ -327,10 +323,9 @@ Section MissingTerminalBoundary.
 Program Definition EmptyUnitBoundaryN
   : (@CompF SetCat SetCat SetCat (@IdF SetCat) (ConstF SetCat EmptyS)) ⇒
       (@CompF SetCat SetCat SetCat (ConstF SetCat UnitS) (@IdF SetCat))
-  :=
-  {|nt X := @term SetCat SetCat_HasTerminal EmptyS
-  ; nat_naturality X Y f x := tt
-  |}.
+  := MakeNat
+    {|nt X := @term SetCat SetCat_HasTerminal EmptyS|}
+    {|nat_naturality X Y f x := tt|}.
 
 (** Its inverse would give a point of the empty setoid. *)
 

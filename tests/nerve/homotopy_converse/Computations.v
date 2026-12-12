@@ -24,9 +24,9 @@ Definition FinalF
 
 Program Definition DirectedN
   : InitialF ⇒ FinalF
-  :=
-  {|nt x := ordinal_step (n := 1) fin_first
-  |}.
+  := MakeNat
+    {|nt x := ordinal_step (n := 1) fin_first|}
+    {|nat_naturality := _|}.
 Next Obligation. exact tt. Defined.
 
 (** The reverse component would inhabit the empty reverse ordinal hom. *)

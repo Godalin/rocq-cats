@@ -83,11 +83,12 @@ Definition SimplicialParameterMapN {m n : nat} (θ : (@Hom Δ) m n)
 
 Program Definition SimplicialParameterPointN {m : nat} (j : Ordinal m)
   : A ⇒ SimplicialParameterF m
-  :=
-  {|nt n :=
+  := MakeNat
+    {|nt n :=
       {|func a := (a, {|lower := ConstF [Ord n] (C := [Ord m]) j|})
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros a a' E. split; [exact E |]. refine {|lower := _|}. reflexivity.
 Defined.

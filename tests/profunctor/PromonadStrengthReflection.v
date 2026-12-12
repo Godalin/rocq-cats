@@ -9,7 +9,9 @@ Definition P := ConstPromonadOps B.S.C BoolS_Monoid.
 Definition HP := hasPromonadOps P.
 Definition SP := ConstPromonadStrength B.S.MC BoolS_Monoid.
 Program Definition a : P ⇒ B.Q
-  := {|nt XY := {|func x := {|func y := xorb x y|}|}|}.
+  := MakeNat
+    {|nt XY := {|func x := {|func y := xorb x y|}|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros x y. reflexivity. Qed.
 Lemma pure (X Y : B.S.C) (f : Hom X Y)
   : a (X,Y) (promonad_pure HP f) ≈S promonad_pure B.M.H f.

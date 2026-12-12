@@ -102,10 +102,11 @@ Let comparison_inverse := InvN gluing_interpretation_base_iso.1
 Program Definition GluingInterpretationN
   : (GluingLeftF F ∘F (@TypeInterpretF B GC I)) ⇒
       (F ∘F (@TypeInterpretF B C (λ b, comma_right_ob (I b))))
-  :=
-  {|nt A := fmap F (comparison_inverse A) ∘
+  := MakeNat
+    {|nt A := fmap F (comparison_inverse A) ∘
       comma_arrow (@TypeInterpretF B GC I A)
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   change ((fmap F (comparison_inverse Y) ∘
     comma_arrow (@TypeInterpretF B GC I Y)) ∘

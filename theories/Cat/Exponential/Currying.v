@@ -261,9 +261,7 @@ Qed.
 
 Program Definition ExpIteratedN (A B : C)
   : ((-^ B) ∘F (-^ A)) ⇒ (-^ (A × B))
-  :=
-  {|nt Y := (exp_iterated_iso A B Y).1
-  |}.
+  := MakeNat {|nt Y := (exp_iterated_iso A B Y).1|} {|nat_naturality := _|}.
 Next Obligation.
   change ((exp_iterated_iso A B Y).1 ∘
     exp_map (X := B) (exp_map (X := A) f) ≈

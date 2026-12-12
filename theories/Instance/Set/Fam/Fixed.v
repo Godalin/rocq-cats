@@ -248,9 +248,7 @@ Defined.
 
 Program Definition FamReindexIdN (X : SetC)
   : (@IdF (FamSCat X)) ⇒ (FamReindexF (id_resp (X := X)))
-  :=
-  {|nt := fam_map_reindex_id
-  |}.
+  := MakeNat {|nt := fam_map_reindex_id|} {|nat_naturality := _|}.
 Next Obligation. intros x a. reflexivity. Qed.
 
 (** Identity reindexing is naturally isomorphic to the identity on fixed-base
@@ -301,9 +299,7 @@ Defined.
 
 Program Definition FamReindexCompN {X Y Z : SetC} (f : Y →r Z) (g : X →r Y)
   : (FamReindexF g ∘F FamReindexF f) ⇒ (FamReindexF (f ∘r g))
-  :=
-  {|nt A := A⟨f,g⟩Fam
-  |}.
+  := MakeNat {|nt A := A⟨f,g⟩Fam|} {|nat_naturality := _|}.
 Next Obligation. intros x a. reflexivity. Qed.
 
 (** Iterated family reindexing is naturally isomorphic to composite
@@ -363,9 +359,7 @@ Defined.
 
 Program Definition FamReindexEqN {X Y : SetC} {f g : X →r Y} (H : f ≈f g)
   : FamReindexF f ⇒ FamReindexF g
-  :=
-  {|nt := fam_map_reindex_equiv H
-  |}.
+  := MakeNat {|nt := fam_map_reindex_equiv H|} {|nat_naturality := _|}.
 Next Obligation.
   intros x a. cbn. symmetry. exact (fam_map_naturality f0 (H x) a).
 Qed.

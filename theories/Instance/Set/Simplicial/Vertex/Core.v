@@ -265,9 +265,9 @@ Proof. apply vertex_nerve_restrict. Defined.
 Program Definition VtxDiagramN@{u p +} {X : SetC} {C : Cat}
     (T : Fct (EqGpd X) C)
   : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ N≅(C)
-  :=
-  {|nt n := (vertex_diagram_forget_resp T)^↑S
-  |}.
+  := MakeNat
+    {|nt n := (vertex_diagram_forget_resp T)^↑S|}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [F]. refine {|lower := _
                       |}.

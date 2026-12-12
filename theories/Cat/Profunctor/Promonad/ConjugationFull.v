@@ -69,7 +69,7 @@ Qed.
 
 Program Definition PromonadFullBoundaryN
     (Hfix : PromonadConjugateN P Q HP HQ a Hu Hm E ≈N a)
-  : (@IdF CQ) ⇒ (@IdF CQ) := {|nt X := E.1 X|}.
+  : (@IdF CQ) ⇒ (@IdF CQ) := MakeNat {|nt X := E.1 X|} {|nat_naturality := _|}.
 Next Obligation. exact (promonad_full_boundary_commutes Hfix X Y f). Qed.
 
 (** Retain the given inverse operation and its original Type-valued laws. *)

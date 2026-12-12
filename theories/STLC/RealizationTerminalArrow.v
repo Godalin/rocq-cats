@@ -97,9 +97,14 @@ Next Obligation. exact tt. Qed.
 
 Program Definition RealizationUnitArrowN (A : Ty B)
   : ConstF (W^op) UnitS ⇒ R (ty_arr A ty_unit)
-  := {|nt Γ := {|func _ :=
-      (({|lower := tm_lam tm_unit|}, {|lower := realization_unit_function A Γ|});
-        λ Δ ρ a v h, tt)|}|}.
+  := MakeNat
+    {|nt Γ :=
+      {|func _ :=
+        ((Lift (tm_lam tm_unit), Lift (realization_unit_function A Γ));
+          λ Δ ρ a v h, tt)
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros x y h. split; refine {|lower := _|}.
   - reflexivity.
@@ -120,7 +125,9 @@ Program Definition RealizationUnitArrowM (A : Ty B)
   :=
   {|commaSides :=
     {|comma_left := RealizationUnitArrowN A
-    ; comma_right := {|nt Γ := {|func _ := Lift (tm_lam tm_unit)|}|}
+    ; comma_right := MakeNat
+      {|nt Γ := {|func _ := Lift (tm_lam tm_unit)|}|}
+      {|nat_naturality := _|}
     |}
   ; isCommaHom := {|comma_comm := _|}
   |}.

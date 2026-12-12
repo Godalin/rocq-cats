@@ -123,9 +123,7 @@ Context {C : Cat} `{MC : !HasMonoidal C}.
 
 Program Definition IdLaxTensorN
   : (tensorF (C := C) ∘F (IdF ×F IdF)) ⇒ (IdF ∘F tensorF)
-  :=
-  {|nt p := _
-  |}.
+  := MakeNat {|nt p := _|} {|nat_naturality := _|}.
 Next Obligation. destruct p as [X Y]. exact id. Defined.
 Next Obligation.
   destruct X as [x y], Y as [x' y'],

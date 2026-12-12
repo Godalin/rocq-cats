@@ -85,13 +85,14 @@ Definition VtxNerveProduct
 Program Definition VtxNerveProductN
   : (Nᵥ(VtxProductObjF T U) :
       Fct (Δ^op) SetCat@{u p _ _}) ⇒ VtxNerveProduct
-  :=
-  {|nt n :=
+  := MakeNat
+    {|nt n :=
       {|func x :=
           (⟨fst (vertex_diagram_product_split_resp T U [Ord n] (lower x))⟩ᵥ,
            ⟨snd (vertex_diagram_product_split_resp T U [Ord n] (lower x))⟩ᵥ)
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [F] [G] [H].
   destruct (@func_proper _ _ (vertex_diagram_product_split_resp T U [Ord n])
@@ -122,12 +123,13 @@ Program Definition VtxNerveProductInvN
   : VtxNerveProduct ⇒
       (Nᵥ(VtxProductObjF T U) :
         Fct (Δ^op) SetCat@{u p _ _})
-  :=
-  {|nt n :=
+  := MakeNat
+    {|nt n :=
       {|func xy := ⟨vertex_diagram_product_pair_resp T U [Ord n]
           (lower (fst xy), lower (snd xy))⟩ᵥ
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [[F] [G]] [[F'] [G']] [[H] [K]]. refine {|lower := _
                                                |}.

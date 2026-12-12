@@ -76,7 +76,9 @@ Local Instance gluing_terminal : HasTerminal G := Gluing_HasTerminal IdF.
 
 Program Definition RealizationUnitInputSyntaxN (A : Ty B)
   : S (ty_arr ty_unit A) ⇒ S A
-  := {|nt Γ := {|func t := {|lower := tm_app (lower t) tm_unit|}|}|}.
+  := MakeNat
+    {|nt Γ := {|func t := Lift (tm_app (lower t) tm_unit)|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros [t] [u] [h]. refine {|lower := _|}.
   apply tm_eq_app; [exact h | reflexivity]. Qed.
 Next Obligation. intros [t]. refine {|lower := _|}. reflexivity. Qed.
@@ -87,7 +89,9 @@ Next Obligation. intros [t]. refine {|lower := _|}. reflexivity. Qed.
 
 Program Definition RealizationUnitInputSyntaxInvN (A : Ty B)
   : S A ⇒ S (ty_arr ty_unit A)
-  := {|nt Γ := {|func t := {|lower := tm_lam (rename (lower t) ren_weaken)|}|}|}.
+  := MakeNat
+    {|nt Γ := {|func t := Lift (tm_lam (rename (lower t) ren_weaken))|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros [t] [u] [h]. refine {|lower := _|}.
   apply tm_eq_lam. apply tm_eq_rename. exact h. Qed.
 Next Obligation. intros [t]. refine {|lower := _|}.
@@ -109,9 +113,14 @@ Definition realization_unit_input_value (A : Ty B) (Γ : Ctx B) (v : SemF A Γ)
 
 Program Definition RealizationUnitInputN (A : Ty B)
   : R (ty_arr ty_unit A) ⇒ R A
-  := {|nt Γ := {|func z :=
-      (({|lower := tm_app (lower (fst z.1)) tm_unit|},
-        {|lower := kripke_eval (SemF ty_unit) (SemF A) (lower (snd z.1)) tt|}); _)|}|}.
+  := MakeNat
+    {|nt Γ :=
+      {|func z :=
+        ((Lift (tm_app (lower (fst z.1)) tm_unit),
+          Lift (kripke_eval (SemF ty_unit) (SemF A) (lower (snd z.1)) tt)); _)
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   destruct z as [[[t] [v]] h].
   exact (realizes_tm_eq A Γ _ _ _
@@ -137,9 +146,14 @@ Qed.
 
 Program Definition RealizationUnitInputInvN (A : Ty B)
   : R A ⇒ R (ty_arr ty_unit A)
-  := {|nt Γ := {|func z :=
-      (({|lower := tm_lam (rename (lower (fst z.1)) ren_weaken)|},
-        {|lower := realization_unit_input_value A Γ (lower (snd z.1))|}); _)|}|}.
+  := MakeNat
+    {|nt Γ :=
+      {|func z :=
+        ((Lift (tm_lam (rename (lower (fst z.1)) ren_weaken)),
+          Lift (realization_unit_input_value A Γ (lower (snd z.1)))); _)
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   destruct z as [[[t] [v]] h]. intros Δ ρ a w k.
   refine (realizes_tm_eq A Δ (rename t ρ) _ _ _

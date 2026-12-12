@@ -30,11 +30,12 @@ Program Definition VtxNerveTerminalN@{u p +}
   : (Nᵥ(VtxTerminalObjF@{x e o h q l a b}) :
       Fct (Δ^op) SetCat@{u p _ _}) ⇒
       ConstF (Δ^op) (C := SetCat@{u p _ _}) UnitS@{u p}
-  :=
-  {|nt n :=
+  := MakeNat
+    {|nt n :=
       {|func x := tt
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation. intros x y H. exact tt. Defined.
 Next Obligation. intros x. exact tt. Defined.
 
@@ -46,12 +47,13 @@ Program Definition VtxNerveTerminalInvN@{u p +}
   : ConstF (Δ^op) (C := SetCat@{u p _ _}) UnitS@{u p} ⇒
       (Nᵥ(VtxTerminalObjF@{x e o h q l a b}) :
         Fct (Δ^op) SetCat@{u p _ _})
-  :=
-  {|nt n :=
+  := MakeNat
+    {|nt n :=
       {|func x := ⟨ConstF [Ord n]
           (C := VtxCat VtxTerminalObjF@{x e o h q l a b}) tt⟩ᵥ
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros x y H. refine {|lower := _
                        |}. apply vertex_diagram_terminal_eq.

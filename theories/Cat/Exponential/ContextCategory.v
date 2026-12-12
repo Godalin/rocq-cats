@@ -62,7 +62,7 @@ Next Obligation. exact (@exp_comp_sub C HP HE W V _ _ _ _ _ s). Qed.
 
 Program Definition ExpContextIdIso (W : @Ob C)
   : ExpContextF (id[W]) ≅N @IdF (ExpContextCat W)
-  := ({|nt X := @id (ExpContextCat W) X|}; _).
+  := (MakeNat {|nt X := @id (ExpContextCat W) X|} {|nat_naturality := _|}; _).
 Next Obligation.
   transitivity f.
   - rewrite exp_comp_id_l, comp_id_r. reflexivity.
@@ -80,7 +80,7 @@ Defined.
 
 Program Definition ExpContextCompIso {U V W : @Ob C} (s : Hom V W) (t : Hom U V)
   : ExpContextF (s ∘ t) ≅N (ExpContextF t ∘F ExpContextF s)
-  := ({|nt X := @id (ExpContextCat U) X|}; _).
+  := (MakeNat {|nt X := @id (ExpContextCat U) X|} {|nat_naturality := _|}; _).
 Next Obligation.
   rewrite (@exp_comp_id_l C HP HE U _ _ _), (@exp_comp_id_r C HP HE U _ _ _).
   symmetry. exact (@comp_assoc C _ _ _ _ _ _ _).
@@ -97,7 +97,7 @@ Defined.
 
 Program Definition ExpContextEqIso {V W : @Ob C} (s t : Hom V W) (H : s ≈ t)
   : ExpContextF s ≅N ExpContextF t
-  := ({|nt X := @id (ExpContextCat V) X|}; _).
+  := (MakeNat {|nt X := @id (ExpContextCat V) X|} {|nat_naturality := _|}; _).
 Next Obligation.
   rewrite (@exp_comp_id_l C HP HE V _ _ _), (@exp_comp_id_r C HP HE V _ _ _).
   rewrite H. reflexivity.

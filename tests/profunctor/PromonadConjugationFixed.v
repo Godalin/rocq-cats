@@ -2,7 +2,9 @@ From Cats Require Import Cat.Core Cat.Profunctor.Promonad.ConjugationFixed.
 From CatsTests.profunctor Require Import PromonadConjugationCoherence.
 Module Model.
 Module M := PromonadConjugationCoherence.Model.
-Program Definition erase : M.P ⇒ M.P := {|nt XY := {|func _ := @id_resp M.State|}|}.
+Program Definition erase : M.P ⇒ M.P := MakeNat
+  {|nt XY := {|func _ := @id_resp M.State|}|}
+  {|nat_naturality := _|}.
 Next Obligation. intros f g E [x y]. split; reflexivity. Qed.
 Next Obligation. intros x [s t]. split; reflexivity. Qed.
 Lemma pure (X Y : M.S.C) (f : Hom X Y)

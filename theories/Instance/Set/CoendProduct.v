@@ -279,9 +279,9 @@ Definition CoendProductLeftF
 
 Program Definition CoendProductSwapN
   : CoendProductRightF F W ⇒ CoendProductLeftF
-  :=
-  {|nt X := {|func xw := (snd xw, fst xw)|}
-  |}.
+  := MakeNat
+    {|nt X := {|func xw := (snd xw, fst xw)|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros [x w] [x' w'] [H K]. split; assumption. Defined.
 Next Obligation. intros [x w]. split; reflexivity. Defined.
 

@@ -99,7 +99,7 @@ Program Definition FamLiftBaseN@{v q +}
   : (FamBaseF ∘F
       (FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q}))
       ⇒ FamBaseF
-  := {|nt U := id|}.
+  := MakeNat {|nt U := id|} {|nat_naturality := _|}.
 Next Obligation. intros x. reflexivity. Defined.
 
 (** The base comparison has transparent identity inverse data. No

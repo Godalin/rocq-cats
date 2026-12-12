@@ -27,8 +27,7 @@ Program Definition monoid_diagram_iso@{u p +}
     {J : Cat} (F G : Fct J B(M))
     (H : ∀ i j (f : (@Hom J) i j), fmap F f ≈S fmap G f)
   : F ≅N G
-  := ({|nt j := 1
-      |}; _).
+  := (MakeNat {|nt j := 1|} {|nat_naturality := _|}; _).
 Next Obligation.
   change (1 ⋅ fmap F f ≈S fmap G f ⋅ 1).
   rewrite mul_unit_l, mul_unit_r.

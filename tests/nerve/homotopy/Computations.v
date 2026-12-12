@@ -48,9 +48,7 @@ Next Obligation. exact tt. Defined.
 
 Program Definition ArrowTransformation
   : EndpointVertexF false ⇒ EndpointVertexF true
-  :=
-  {|nt x := tt
-  |}.
+  := MakeNat {|nt x := tt|} {|nat_naturality := _|}.
 Next Obligation. exact tt. Qed.
 
 Definition ArrowNerve
@@ -135,9 +133,7 @@ Definition BooleanIdentityF
 
 Program Definition BooleanLoopTransformation
   : BooleanIdentityF ⇒ BooleanIdentityF
-  :=
-  {|nt x := true
-  |}.
+  := MakeNat {|nt x := true|} {|nat_naturality := _|}.
 Next Obligation. destruct f; reflexivity. Qed.
 
 Definition BooleanVertexNerve

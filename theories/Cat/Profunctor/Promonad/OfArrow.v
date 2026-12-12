@@ -33,7 +33,9 @@ Let P : Fct ((C^op) ×C C) (SetCat@{u p _ _}) := FctHomProf A A.
 
 Program Definition ArrowProfStrengthN (Z : C)
   : P ⇒ ProfContext (MC := MC) P Z
-  := {|nt XY := {|func f := {|lower := context[A; Z; lower f]|}|}|}.
+  := MakeNat
+    {|nt XY := {|func f := {|lower := context[A; Z; lower f]|}|}|}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros f g E. refine {|lower := _|}.
   exact (arrow_context_proper A (HasArrow := hasArrow A) Z _ _ (lower E)).

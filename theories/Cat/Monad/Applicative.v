@@ -80,9 +80,7 @@ Local Ltac monad_pair_law M t :=
 
 Program Definition MonadTensorN
   : tensorF ∘F (M ×F M) ⇒ M ∘F tensorF
-  :=
-  {|nt p := @monad_pair (fst p) (snd p)
-  |}.
+  := MakeNat {|nt p := @monad_pair (fst p) (snd p)|} {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
   rewrite (cartesian_tensor_map (fmap M f) (fmap M g)),

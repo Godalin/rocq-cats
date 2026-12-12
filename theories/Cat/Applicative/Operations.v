@@ -272,9 +272,7 @@ Qed.
 
 Program Definition OperationsTensorN
   : tensorF ∘F (O ×F O) ⇒ O ∘F tensorF
-  :=
-  {|nt p := lift₂ᵒ[O; id[fst p × snd p]]
-  |}.
+  := MakeNat {|nt p := lift₂ᵒ[O; id[fst p × snd p]]|} {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
   rewrite (cartesian_tensor_map (fmap O f) (fmap O g)),

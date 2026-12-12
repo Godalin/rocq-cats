@@ -18,17 +18,15 @@ Local Open Scope ordinal_scope.
 
 Program Definition boundary_time
   : SimplicialParameterF (∂Δ[2]) 2 ⇒ (Δ[2])
-  :=
-  {|nt n := {|func x := snd x|}
-  |}.
+  := MakeNat {|nt n := {|func x := snd x|}|} {|nat_naturality := _|}.
 Next Obligation. intros [a t] [a' t'] [E F]. exact F. Defined.
 Next Obligation. intros x. reflexivity. Defined.
 
 Program Definition face_time (j : Ordinal 2)
   : SimplicialCylinderF (Δ[2]) ⇒ (Δ[2])
-  :=
-  {|nt n := {|func x := {|lower := δ[1; j] ∘ lower (snd x)|}|}
-  |}.
+  := MakeNat
+    {|nt n := {|func x := {|lower := δ[1; j] ∘ lower (snd x)|}|}|}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [a t] [a' t'] [E F].
   refine {|lower := _|}.
@@ -118,9 +116,7 @@ Proof. vm_compute. reflexivity. Defined.
 
 Program Definition direct_time (r : Ordinal 2)
   : TriangleHornStage r 0 ⇒ (Δ[2])
-  :=
-  {|nt n := {|func x := snd x.1|}
-  |}.
+  := MakeNat {|nt n := {|func x := snd x.1|}|} {|nat_naturality := _|}.
 Next Obligation.
   intros [[a t] M] [[a' t'] M'] [E F]. exact F.
 Defined.
@@ -153,17 +149,13 @@ Definition W
 
 Program Definition boundary_value (v : bool)
   : SimplicialParameterF (∂Δ[2]) 2 ⇒ W
-  :=
-  {|nt n := {|func x := v|}
-  |}.
+  := MakeNat {|nt n := {|func x := v|}|} {|nat_naturality := _|}.
 Next Obligation. intros x y E. exact true. Defined.
 Next Obligation. intros x. exact true. Defined.
 
 Program Definition face_value (v : bool) (j : Ordinal 2)
   : SimplicialCylinderF (Δ[2]) ⇒ W
-  :=
-  {|nt n := {|func x := v|}
-  |}.
+  := MakeNat {|nt n := {|func x := v|}|} {|nat_naturality := _|}.
 Next Obligation. intros x y E. exact false. Defined.
 Next Obligation. intros x. exact true. Defined.
 
@@ -251,9 +243,7 @@ Definition DiscreteF
 
 Program Definition constant_map (A : Fct (Δ^op) SetCat) (v : bool)
   : A ⇒ DiscreteF
-  :=
-  {|nt n := {|func x := v|}
-  |}.
+  := MakeNat {|nt n := {|func x := v|}|} {|nat_naturality := _|}.
 Next Obligation. intros x y E. reflexivity. Defined.
 Next Obligation. intros x. reflexivity. Defined.
 

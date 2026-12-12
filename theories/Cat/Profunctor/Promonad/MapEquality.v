@@ -37,7 +37,9 @@ Let G := PromonadMapF P Q HP HQ b Hbu Hbm.
 
 (** 指定相等给出恒等分量的自然性。 *)
 
-Program Definition PromonadMapEqN : F ⇒ G := {|nt X := @id K X|}.
+Program Definition PromonadMapEqN : F ⇒ G := MakeNat
+  {|nt X := @id K X|}
+  {|nat_naturality := _|}.
 Next Obligation.
   change (@HomEq K X Y
     (@comp K X Y Y (@id K Y) (a (X,Y) f))

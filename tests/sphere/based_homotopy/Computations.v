@@ -46,19 +46,18 @@ Next Obligation. intros x y E. exact E. Defined.
 
 Program Definition FlipN
   : WitnessX ⇒ WitnessX
-  :=
-  {|nt n := flip_resp
-  |}.
+  := MakeNat {|nt n := flip_resp|} {|nat_naturality := _|}.
 Next Obligation. intros x. exact true. Defined.
 
 Program Definition MovingN
   : SimplicialCylinderF WitnessX ⇒ WitnessX
-  :=
-  {|nt n :=
+  := MakeNat
+    {|nt n :=
       {|func z := if Nat.eqb (fin_rank (lower (snd z) fin_first)) 0
           then fst z else negb (fst z)
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation. intros z z' E. exact true. Defined.
 Next Obligation. intros z. exact false. Defined.
 

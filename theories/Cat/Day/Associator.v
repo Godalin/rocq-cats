@@ -311,9 +311,7 @@ Context (A : Tensor3LF T ≅N Tensor3RF T).
 
 Program Definition DayAssociatorFctN
   : Tensor3LF (DayTensorF T) ⇒ Tensor3RF (DayTensorF T)
-  :=
-  {|nt q := _
-  |}.
+  := MakeNat {|nt q := _|} {|nat_naturality := _|}.
 Next Obligation.
   destruct q as [[F G] H].
   exact (@DayAssociatorN C T A F G H (hasDay F G) (hasDay G H)

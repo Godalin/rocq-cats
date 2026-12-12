@@ -152,10 +152,9 @@ Program Definition comparison_argument
 
 Program Definition ComparisonUnitN
   : (@IdF SetCat) ⇒ ConstF SetCat UnitS
-  :=
-  {|nt X := @term SetCat SetCat_HasTerminal X
-  ; nat_naturality X Y f x := tt
-  |}.
+  := MakeNat
+    {|nt X := @term SetCat SetCat_HasTerminal X|}
+    {|nat_naturality X Y f x := tt|}.
 
 (** Reuse the earlier concrete proof that this component is not invertible. *)
 

@@ -394,8 +394,8 @@ Definition exp_change_reader_products (A B : SetC)
 Program Definition ExpChangeSwapN
   : (@CompF SetCat SetCat SetCat IdF ExpChangeReaderF) ⇒
       (@CompF SetCat SetCat SetCat ExpChangeReaderF IdF)
-  :=
-  {|nt X :=
+  := MakeNat
+    {|nt X :=
       {|func f :=
           {|func b := f (negb b)
           ; func_proper b c H :=
@@ -403,7 +403,8 @@ Program Definition ExpChangeSwapN
           |}
       ; func_proper f g H b := H (negb b)
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation. intros g b. reflexivity. Defined.
 
 (** The same reversal is an inverse at each object. *)
@@ -704,10 +705,7 @@ Program Definition ExpEmptyProbe
 Program Definition ExpEmptyBoundaryN
   : (@CompF SetCat SetCat SetCat (ConstF SetCat EmptyS) IdF) ⇒
       (@CompF SetCat SetCat SetCat (ConstF SetCat EmptyS) IdF)
-  :=
-  {|nt X := id
-  ; nat_naturality X Y f x := tt
-  |}.
+  := MakeNat {|nt X := id|} {|nat_naturality X Y f x := tt|}.
 
 (** This boundary has explicit identity inverse components. *)
 

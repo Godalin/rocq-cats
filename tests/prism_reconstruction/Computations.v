@@ -21,9 +21,7 @@ Definition FinalF
 
 Program Definition DirectedN
   : InitialF ⇒ FinalF
-  :=
-  {|nt x := tt
-  |}.
+  := MakeNat {|nt x := tt|} {|nat_naturality := _|}.
 Next Obligation. exact tt. Defined.
 
 (** The reverse component would be an inhabitant of the empty hom. *)

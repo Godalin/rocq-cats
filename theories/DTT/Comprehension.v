@@ -187,9 +187,7 @@ Next Obligation. reflexivity. Qed.
 
 Program Definition CwFProjectionN
   : CwFExtF ⇒ CwFBaseF
-  :=
-  {|nt X := context_proj T X.2
-  |}.
+  := MakeNat {|nt X := context_proj T X.2|} {|nat_naturality := _|}.
 Next Obligation. exact (arrow_comm f). Qed.
 
 End ContextCategory.

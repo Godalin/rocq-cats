@@ -51,11 +51,12 @@ Context (X : @Ob C) (Z : @Ob D).
 Program Definition ProfRightUnitKernelN
   : BifctIndexOpF (ProfCompKernel P (HomProf C) X Z) ⇒
       CoyonedaKernel (AtRF P Z) X
-  :=
-  {|nt AB :=
+  := MakeNat
+    {|nt AB :=
       {|func w := (snd w,{|lower := lower (fst w)|})
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [h x] [k y] [Hh Hx]. split; [exact Hx |].
   exact {|lower := lower Hh|}.
@@ -303,9 +304,7 @@ Defined.
 Program Definition ProfRightUnitorN
     `{HC : !HasProfComp C C D P (HomProf C)}
   : P ∘Pr HomProf C ⇒ P
-  :=
-  {|nt '(X,Z) := prof_right_unit_out P X Z
-  |}.
+  := MakeNat {|nt '(X,Z) := prof_right_unit_out P X Z|} {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [X Z], Y as [X' Z'], f as [f g]. cbn.
   refine (@coend_hom_ext C (SetCat@{u p _ _})

@@ -122,7 +122,9 @@ Program Definition TermContextReindexIso {Y Z : Ty B} (p : P Y ⇒ P Z)
   : (TermFunctionReindexF p ∘F TermContextSyntaxF Z) ≅N
       (TermContextSyntaxF Y ∘F
         @ExpContextF T syntax_products syntax_exponentials Y Z (term_syntax_preimage p))
-  := ({|nt A := @Cats.Cat.Core.id (TermFunctionCat Y) A|}; _).
+  := (MakeNat
+    {|nt A := @Cats.Cat.Core.id (TermFunctionCat Y) A|}
+    {|nat_naturality := _|}; _).
 Next Obligation.
   rewrite term_compose_id_l, term_compose_id_r.
   transitivity (fmap F f ∘Nv fmap F (term_syntax_preimage p)).

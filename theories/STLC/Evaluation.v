@@ -225,11 +225,12 @@ Program Definition SemanticCurryN
       SetCat@{s s _ _})
     (α : PointwiseProductF H (SemF A) ⇒ SemF U)
   : H ⇒ SemF (A ⇒ U)
-  :=
-  {|nt Δ :=
-     {|func h := kripke_curry_at (SemF A) (SemF U) H α Δ h
-     |}
-  |}.
+  := MakeNat
+    {|nt Δ :=
+      {|func h := kripke_curry_at (SemF A) (SemF U) H α Δ h
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros h. symmetry. apply kripke_curry_at_reindex.
 Defined.
@@ -241,11 +242,12 @@ Defined.
 
 Program Definition SemanticApplyN (A U : Ty B)
   : PointwiseProductF (SemF (A ⇒ U)) (SemF A) ⇒ SemF U
-  :=
-  {|nt Δ :=
-     {|func p := kripke_eval (SemF A) (SemF U) (fst p) (snd p)
-     |}
-  |}.
+  := MakeNat
+    {|nt Δ :=
+      {|func p := kripke_eval (SemF A) (SemF U) (fst p) (snd p)
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [f x] [g y] [h k]. apply kripke_eval_proper; assumption.
 Defined.

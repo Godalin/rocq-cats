@@ -69,12 +69,13 @@ Next Obligation. split; reflexivity. Qed.
 
 Program Definition CommaArrowRoundtripN (C : Cat)
   : (ArrowCommaF C ∘F CommaArrowF C) ⇒ IdF
-  :=
-  {|nt X :=
-    {|commaSides := {|comma_left := id; comma_right := id|}
-    ; isCommaHom := {|comma_comm := _|}
+  := MakeNat
+    {|nt X :=
+      {|commaSides := {|comma_left := id; comma_right := id|}
+      ; isCommaHom := {|comma_comm := _|}
+      |}
     |}
-  |}.
+    {|nat_naturality := _|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 Next Obligation. split; cbn; rewrite comp_id_l, comp_id_r; reflexivity. Qed.
 
@@ -109,12 +110,13 @@ Defined.
 
 Program Definition ArrowCommaRoundtripN (C : Cat)
   : (CommaArrowF C ∘F ArrowCommaF C) ⇒ IdF
-  :=
-  {|nt X :=
-    {|arrowSides := {|arrow_top := id; arrow_bottom := id|}
-    ; isArrowHom := {|arrow_comm := _|}
+  := MakeNat
+    {|nt X :=
+      {|arrowSides := {|arrow_top := id; arrow_bottom := id|}
+      ; isArrowHom := {|arrow_comm := _|}
+      |}
     |}
-  |}.
+    {|nat_naturality := _|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 Next Obligation. split; cbn; rewrite comp_id_l, comp_id_r; reflexivity. Qed.
 

@@ -48,9 +48,9 @@ Program Definition ArrowN {C : Cat} {F G : Fct ArrowShape C}
     (a : Hom (F false) (G false)) (b : Hom (F true) (G true))
     (H : b ∘ fmap F arrow_step ≈ fmap G arrow_step ∘ a)
   : F ⇒ G
-  :=
-  {|nt x := if x as v return Hom (F v) (G v) then b else a
-  |}.
+  := MakeNat
+    {|nt x := if x as v return Hom (F v) (G v) then b else a|}
+    {|nat_naturality := _|}.
 Next Obligation.
   destruct X, Y; cbn in *; destruct f.
   - change (b ∘ fmap F (@Cat.Core.id ArrowShape true) ≈

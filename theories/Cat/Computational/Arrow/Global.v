@@ -69,7 +69,9 @@ Qed.
 Program Definition ArrowGlobalTensorN
   : tensorF ∘F (ArrowGlobalF A ×F ArrowGlobalF A)
     ⇒ ArrowGlobalF A ∘F tensorF
-  := {|nt XY := arrow_global_pair (fst XY) (snd XY)|}.
+  := MakeNat
+    {|nt XY := arrow_global_pair (fst XY) (snd XY)|}
+    {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g]. intros [u v].
   pose proof (@cartesian_tensor_map SetCat _ _ _ _ _ (fmap (ArrowGlobalF A) f)

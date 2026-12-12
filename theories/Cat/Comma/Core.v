@@ -222,5 +222,5 @@ Next Obligation. reflexivity. Qed.
 Program Definition CommaSquareN {A B C : Cat}
     (F : Fct A C) (G : Fct B C)
   : (F ∘F CommaLeftF F G) ⇒ (G ∘F CommaRightF F G)
-  := {|nt := comma_arrow|}.
+  := MakeNat {|nt := comma_arrow|} {|nat_naturality := _|}.
 Next Obligation. symmetry. exact (comma_comm f). Qed.

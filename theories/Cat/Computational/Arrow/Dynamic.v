@@ -409,8 +409,8 @@ Definition ArrowMonad
     不要求函子结构或定律字段相等。 *)
 
 Program Definition ArrowMonadUnderlyingIso
-  : ArrowMonad ≅N ArrowGlobalF AA
-  := ({|nt X := id_resp|}; _).
+  : (ArrowMonad : Fct SetCat SetCat) ≅N ArrowGlobalF AA
+  := (MakeNat {|nt X := id_resp|} {|nat_naturality := _|}; _).
 Next Obligation. intros m. reflexivity. Qed.
 Next Obligation.
   intros X. exists id_resp. split; intros m; reflexivity.
@@ -541,8 +541,8 @@ Qed.
 (** 先命名再求值自然同构于原索引计算范畴的恒等，比较为透明恒等映射。 *)
 
 Program Definition DynamicEvaluationNamingIso
-  : (DynamicEvaluationF ∘F DynamicNamingF) ≅N IdF
-  := ({|nt X := id|}; _).
+  : (DynamicEvaluationF ∘F DynamicNamingF) ≅N (@IdF (ComputationCat AA))
+  := (MakeNat {|nt X := id|} {|nat_naturality := _|}; _).
 Next Obligation.
   change (id ∘ arrow_dynamic_eval AA (arrow_dynamic_name AA f)
     ≈ f ∘ id).
@@ -559,8 +559,9 @@ Defined.
 (** 先求值再命名自然同构于 Kleisli 恒等，恒等分量是回收 Monad 的单位。 *)
 
 Program Definition DynamicNamingEvaluationIso
-  : (DynamicNamingF ∘F DynamicEvaluationF) ≅N IdF
-  := ({|nt X := id|}; _).
+  : (DynamicNamingF ∘F DynamicEvaluationF) ≅N
+    (@IdF (KleisliCat (ArrowMonad AA)))
+  := (MakeNat {|nt X := id|} {|nat_naturality := _|}; _).
 Next Obligation.
   etransitivity.
   - exact (kleisli_comp_id_l (ArrowMonad AA)

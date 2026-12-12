@@ -44,9 +44,9 @@ Context (HP : ∀ i, is_pullback (α i) (β i) (P i) (p i) (q i)).
 Program Definition PointwisePullbackLiftN {Q : Fct J C}
     (u : Q ⇒ F) (v : Q ⇒ G) (Hu : (α ∘Nv u) ≈N (β ∘Nv v))
   : Q ⇒ P
-  :=
-  {|nt i := (snd (HP i) (Q i) (u i) (v i) (Hu i)).1
-  |}.
+  := MakeNat
+    {|nt i := (snd (HP i) (Q i) (u i) (v i) (Hu i)).1|}
+    {|nat_naturality := _|}.
 Next Obligation.
   destruct (snd (HP X) (Q X) (u X) (v X) (Hu X)).2
     as [[HX1 HX2] HX_unique].
@@ -191,9 +191,7 @@ Qed.
 
 Program Definition PointwisePullbackFstN
   : PointwisePullbackF ⇒ F
-  :=
-  {|nt i := pb1 (α i) (β i)
-  |}.
+  := MakeNat {|nt i := pb1 (α i) (β i)|} {|nat_naturality := _|}.
 Next Obligation. apply pointwise_pullback_map_β1. Qed.
 
 (** The second component projections form the other natural cone leg. *)
@@ -202,9 +200,7 @@ Next Obligation. apply pointwise_pullback_map_β1. Qed.
 
 Program Definition PointwisePullbackSndN
   : PointwisePullbackF ⇒ G
-  :=
-  {|nt i := pb2 (α i) (β i)
-  |}.
+  := MakeNat {|nt i := pb2 (α i) (β i)|} {|nat_naturality := _|}.
 Next Obligation. apply pointwise_pullback_map_β2. Qed.
 
 End Chosen.

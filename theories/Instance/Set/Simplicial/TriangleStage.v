@@ -159,9 +159,9 @@ Program Definition TriangleHornCellInverseN
   : RegionPsh TriangleHornCellRegion ⇒
       (Δ[S (simplex_triangle_horn_face_dim s)] :
         Fct (Δ^op) SetCat@{u p _ _})
-  :=
-  {|nt n := {|func x := {|lower := x.2.1|}|}
-  |}.
+  := MakeNat
+    {|nt n := {|func x := {|lower := x.2.1|}|}|}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [[[a] [b]] [h [A B]]] [[[a'] [b']] [h' [A' B']]] [[E] [F]].
   refine {|lower := _|}. apply (triangle_horn_cell_factors_eq r s).

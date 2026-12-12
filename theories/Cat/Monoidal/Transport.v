@@ -187,9 +187,9 @@ Program Definition LaxMonoidN
     {L K : LaxMonoidalFct C D}
     (α : L ⇒ K) (Hα : is_lax_monoidal_hom L K α)
   : LaxMonoidF L ⇒ LaxMonoidF K
-  :=
-  {|nt A := (α A; lax_monoidal_monoid_hom α Hα A)
-  |}.
+  := MakeNat
+    {|nt A := (α A; lax_monoidal_monoid_hom α Hα A)|}
+    {|nat_naturality := _|}.
 Next Obligation. exact (nat_naturality α f.1). Qed.
 
 (** Equality compares the same components regardless of preservation

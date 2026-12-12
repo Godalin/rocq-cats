@@ -78,7 +78,7 @@ Context {C : Cat} (MC : HasMonoidal C) (M : Monoid).
 Program Definition ConstPromonadStrength
   : HasProfStrength (MC := MC) (ConstPromonadOps C M)
   :=
-  {|prof_strengthN Z := {|nt XY := id_resp|}
+  {|prof_strengthN Z := MakeNat {|nt XY := id_resp|} {|nat_naturality := _|}
   |}.
 Next Obligation. intros x. reflexivity. Qed.
 Next Obligation. intros x. reflexivity. Qed.

@@ -49,9 +49,7 @@ Qed.
 
 Program Definition TransportN
   : TransportF ⇒ F
-  :=
-  {|nt X := (e X).1
-  |}.
+  := MakeNat {|nt X := (e X).1|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite <- !comp_assoc, (snd (e Y).2.2), comp_id_l. reflexivity.
 Qed.

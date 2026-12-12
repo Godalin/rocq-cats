@@ -51,11 +51,12 @@ Next Obligation. reflexivity. Qed.
 Program Definition MonoidVtxN@{u p v q +} {M : Monoid@{v q _}}
   : (LiftF ∘F Nₘ(M) : Fct (Δ^op) SetCat@{u p _ _}) ⇒
       Nᵥ(MonoidObjF M)
-  :=
-  {|nt n :=
+  := MakeNat
+    {|nt n :=
       {|func xs := ⟨MonoidVtxF M ∘F MonoidChainF (lower xs)⟩ᵥ
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [xs] [ys] [H]. refine {|lower := _
                               |}.
@@ -154,13 +155,14 @@ Defined.
 Program Definition VtxMonoidN@{u p v q +} {M : Monoid@{v q _}}
   : (Nᵥ(MonoidObjF M) : Fct (Δ^op) SetCat@{u p _ _}) ⇒
       (LiftF ∘F Nₘ(M))
-  :=
-  {|nt n :=
+  := MakeNat
+    {|nt n :=
       {|func F :=
           {|lower := monoid_vertex_chain (lower F)
           |}
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [F] [G] [[e H]]. refine {|lower := _
                                 |}.

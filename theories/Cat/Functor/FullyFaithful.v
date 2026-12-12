@@ -93,7 +93,7 @@ Qed.
 
 Program Definition FullyFaithfulUnitN
   : (FullyFaithfulInverseF ∘F InducedF F) ⇒ (@IdF C)
-  := {|nt X := id|}.
+  := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation.
   change (id ∘ fully_faithful_preimage (fmap F f) ≈ f ∘ id).
   rewrite comp_id_l, comp_id_r. apply fully_faithful_preimage_image.
@@ -116,7 +116,7 @@ Defined.
 
 Program Definition FullyFaithfulCounitN
   : (InducedF F ∘F FullyFaithfulInverseF) ⇒ (@IdF (InducedCat C F))
-  := {|nt X := id|}.
+  := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation.
   change (id ∘ fmap F (fully_faithful_preimage f) ≈ f ∘ id).
   rewrite comp_id_l, comp_id_r. apply fully_faithful_image_preimage.

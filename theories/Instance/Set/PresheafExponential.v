@@ -75,9 +75,7 @@ Defined.
 
 Program Definition PshEvalN
   : PointwiseProductF (B ^K A) A ⇒ B
-  :=
-  {|nt X := psh_eval_resp X
-  |}.
+  := MakeNat {|nt X := psh_eval_resp X|} {|nat_naturality := _|}.
 Next Obligation.
   intros [k a]. symmetry. apply kripke_eval_reindex.
 Defined.
@@ -114,9 +112,7 @@ Program Definition psh_curry_resp (t : PointwiseProductF Z A ⇒ B)
 
 Program Definition PshCurryN (t : PointwiseProductF Z A ⇒ B)
   : Z ⇒ B ^K A
-  :=
-  {|nt X := psh_curry_resp t X
-  |}.
+  := MakeNat {|nt X := psh_curry_resp t X|} {|nat_naturality := _|}.
 Next Obligation.
   intros z. symmetry. apply kripke_curry_at_reindex.
 Defined.
@@ -140,11 +136,12 @@ Defined.
 
 Program Definition PshLiftedContextN (k : Z ⇒ B ^K A)
   : (LiftF ∘F Z) ⇒ B ^K A
-  :=
-  {|nt X :=
-    {|func z := k X (lower z)
+  := MakeNat
+    {|nt X :=
+      {|func z := k X (lower z)
+      |}
     |}
-  |}.
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [z] [w] [Hzw]. exact (@func_proper _ _ (k X) z w Hzw).
 Defined.

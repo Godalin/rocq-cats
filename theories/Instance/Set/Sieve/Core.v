@@ -68,13 +68,14 @@ Program Definition SieveInclusionN@{u p +} {C : Cat} {A : @Ob C}
     (S : Sieve C A)
   : (SievePsh S : Fct (C^op) SetCat@{u p _ _}) ⇒
       RaisedEmbedding A
-  :=
-  {|nt X :=
+  := MakeNat
+    {|nt X :=
       {|func x :=
         {|lower := (lower x).1
         |}
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation. intros x y H. exact H. Defined.
 Next Obligation. intros x. reflexivity. Defined.
 
@@ -97,13 +98,14 @@ Program Definition SieveMapN@{u p +} {C : Cat} {A : @Ob C}
     {S R : Sieve C A}
     (H : ∀ X (f : Hom X A), f ∈Sv S → f ∈Sv R)
   : (SievePsh S : Fct (C^op) SetCat@{u p _ _}) ⇒ SievePsh R
-  :=
-  {|nt X :=
+  := MakeNat
+    {|nt X :=
       {|func x :=
         {|lower := ((lower x).1; H X (lower x).1 (lower x).2)
         |}
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation. intros x y E. exact E. Defined.
 Next Obligation.
   intros x. exact {|lower := reflexivity ((lower x).1 ∘ f)
@@ -131,13 +133,14 @@ Program Definition SieveFactorN@{u p +} {C : Cat} {A B : @Ob C}
     {S : Sieve C A} (f : Hom B A) (H : f ∈Sv S)
   : (RaisedEmbedding B : Fct (C^op) SetCat@{u p _ _}) ⇒
       SievePsh S
-  :=
-  {|nt X :=
+  := MakeNat
+    {|nt X :=
       {|func x :=
         {|lower := (f ∘ lower x; sieve_precomp S f (lower x) H)
         |}
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [x] [y] [E]. exact {|lower := comp_proper _ _ (reflexivity f) _ _ E
                             |}.

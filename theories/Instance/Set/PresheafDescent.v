@@ -144,14 +144,15 @@ Qed.
 Program Definition PresheafDescendN (cover : is_presheaf_cover)
     (a : ∀ i, P (D i)) (H : presheaf_values_compatible a)
   : Q ⇒ P
-  :=
-  {|nt X :=
-    {|func x :=
-      match cover X x with
-      | (i; (h; _)) => fmap P h (a i)
-      end
+  := MakeNat
+    {|nt X :=
+      {|func x :=
+        match cover X x with
+        | (i; (h; _)) => fmap P h (a i)
+        end
+      |}
     |}
-  |}.
+    {|nat_naturality := _|}.
 Next Obligation.
   intros x y E. destruct (cover X x) as [i [h F]].
   destruct (cover X y) as [j [k G]].

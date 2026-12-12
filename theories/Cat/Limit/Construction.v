@@ -121,9 +121,7 @@ Program Definition ProductsEqualizerCone {E : @Ob C}
     (e : Hom E ∏[DiagramObj D])
     (H : diagram_product_source ∘ e ≈ diagram_product_target ∘ e)
   : E ⇒Δ D
-  :=
-  {|nt j := π∏[DiagramObj D] j ∘ e
-  |}.
+  := MakeNat {|nt j := π∏[DiagramObj D] j ∘ e|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite comp_id_r. symmetry. apply diagram_product_comm. exact H.
 Qed.

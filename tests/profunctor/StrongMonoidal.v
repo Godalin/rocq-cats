@@ -47,7 +47,9 @@ Example selected_associator_inverse
   := eq_refl.
 
 Program Definition flip : BoolS →r BoolS := {|func := negb|}.
-Program Definition flipN : A ⇒ A := {|nt _ := flip|}.
+Program Definition flipN : A ⇒ A := MakeNat
+  {|nt _ := flip|}
+  {|nat_naturality := _|}.
 Next Obligation. intros x. reflexivity. Qed.
 Definition flipA : StrongProfHomS (MC := M.MC) A A
   := (flipN; λ _ _ _ _, eq_refl).

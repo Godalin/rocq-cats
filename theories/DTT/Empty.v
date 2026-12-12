@@ -235,7 +235,7 @@ Next Obligation. apply empty_context_map_comp. Qed.
 (** 原投影组成指向恒等函子的自然变换；不声称它们可逆。 *)
 
 Program Definition EmptyProjectionN : EmptyContextF ⇒ IdF
-  := {|nt Γ := context_proj T (EmptyTy Γ)|}.
+  := MakeNat {|nt Γ := context_proj T (EmptyTy Γ)|} {|nat_naturality := _|}.
 Next Obligation. apply empty_context_map_proj. Qed.
 
 End ChosenEmptyTypes.

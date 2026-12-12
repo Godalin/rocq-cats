@@ -150,9 +150,9 @@ Program Definition OrdinalCompareN {n m : nat}
     (F G : Fct [Ord n] [Ord m])
     (H : ∀ x, fin_rank (F x) = fin_rank (G x))
   : F ⇒ G
-  :=
-  {|nt x := @nat_le_of_le (fin_rank (F x)) (fin_rank (G x)) _
-  |}.
+  := MakeNat
+    {|nt x := @nat_le_of_le (fin_rank (F x)) (fin_rank (G x)) _|}
+    {|nat_naturality := _|}.
 Next Obligation. rewrite H. reflexivity. Defined.
 Next Obligation. exact tt. Defined.
 

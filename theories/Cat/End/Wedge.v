@@ -144,7 +144,7 @@ Program Definition wedge_map {C D : Cat}
   := MakeWedge (λ X, α (X, X) ∘ κ X)
       {|wedge_comm := _|}.
 Next Obligation.
-  rewrite <- !comp_assoc, <- !nat_naturality, !comp_assoc,
+  rewrite <- !comp_assoc, <- !(nat_naturality α), !comp_assoc,
     (wedge_comm κ f). reflexivity.
 Qed.
 

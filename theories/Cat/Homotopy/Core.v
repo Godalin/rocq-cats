@@ -84,9 +84,7 @@ Definition CylinderF
 
 Program Definition CylinderEndpointN (b : bool)
   : @IdF C ⇒ CylinderF
-  :=
-  {|nt X := ⟨id, interval_point I b ∘ !⟩
-  |}.
+  := MakeNat {|nt X := ⟨id, interval_point I b ∘ !⟩|} {|nat_naturality := _|}.
 Next Obligation.
   change (⟨id, interval_point I b ∘ !⟩ ∘ f ≈
     (f × id) ∘ ⟨id, interval_point I b ∘ !⟩).

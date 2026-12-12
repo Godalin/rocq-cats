@@ -161,7 +161,7 @@ Definition thin_bicat_homotopy_equiv
   : BicatHomotopyCat ThinBicat ≃C C.
 Proof.
   exists FromThinHomotopyF, ToThinHomotopyF. split.
-  all: unshelve refine ({|nt := _|}; _);
+  all: unshelve refine (MakeNat {|nt := _|} {|nat_naturality := _|}; _);
     [exact (λ X, id[X]) | | exact (nat_id_iso IdF)].
   all: intros X Y f; transitivity f;
     [apply comp_id_l | symmetry; apply comp_id_r].

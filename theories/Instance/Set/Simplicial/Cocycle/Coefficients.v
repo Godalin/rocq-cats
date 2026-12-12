@@ -37,10 +37,11 @@ Context {M N : Monoid} (F : Fct B(M) B(N)).
 
 Program Definition CocycleCoefficientN
   : (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Z²(N)
-  :=
-  {|nt n :=
+  := MakeNat
+    {|nt n :=
       {|func c := {|lower := TwoCocycleMap F (lower c)|}|}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros x y E. refine {|lower := _|}.
   exact (@func_proper _ _ (two_cocycle_map_resp F) _ _ (lower E)).

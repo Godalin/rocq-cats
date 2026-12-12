@@ -52,7 +52,7 @@ Next Obligation. exact (Hm X Y Z g f). Qed.
 
 Program Definition PromonadMapPureN
   : (PromonadMapF ∘F PromonadPureF P HP) ⇒ PromonadPureF Q HQ
-  := {|nt X := @id CQ X|}.
+  := MakeNat {|nt X := @id CQ X|} {|nat_naturality := _|}.
 Next Obligation.
   change (@HomEq CQ X Y
     (@comp CQ X Y Y (@id CQ Y) (a (X,Y) pureᵖ[HP; f]))

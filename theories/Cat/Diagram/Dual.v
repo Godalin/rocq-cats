@@ -29,9 +29,7 @@ Arguments op_cone {_ _ _ _} _.
 Program Definition CoconeN {J C : Cat} {D : Fct J C} {X : @Ob C}
     (κ : Cocone D X)
   : D ⇒ ConstF J X
-  :=
-  {|nt j := op_cone κ j
-  |}.
+  := MakeNat {|nt j := op_cone κ j|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite comp_id_l. symmetry.
   exact (@cone_naturality (J^op) (C^op) (D^opF) X (op_cone κ) Y X0 f).
@@ -151,9 +149,7 @@ Program Definition CoconeOfN {J C : Cat} {D : Fct J C} {X : @Ob C}
     (κ : D ⇒ ConstF J X)
   : D ⇒∇ X
   :=
-  {|op_cone :=
-      {|nt j := κ j
-      |}
+  {|op_cone := MakeNat {|nt j := κ j|} {|nat_naturality := _|}
   |}.
 Next Obligation.
   pose proof (nat_naturality κ f) as H. cbn in H.
@@ -169,9 +165,7 @@ Program Definition ConeOp {J C : Cat} {D : Fct J C} {X : @Ob C}
     (κ : X ⇒Δ D)
   : D^opF ⇒∇ X
   :=
-  {|op_cone :=
-      {|nt j := κ j
-      |}
+  {|op_cone := MakeNat {|nt j := κ j|} {|nat_naturality := _|}
   |}.
 Next Obligation. exact (nat_naturality κ f). Qed.
 
@@ -193,9 +187,7 @@ Program Definition DualCone {J C : Cat} {D : Fct J (C^op)} {X}
     (κ : X ⇒Δ D)
   : DualDiagram D ⇒∇ X
   :=
-  {|op_cone :=
-      {|nt j := κ j
-      |}
+  {|op_cone := MakeNat {|nt j := κ j|} {|nat_naturality := _|}
   |}.
 Next Obligation. exact (nat_naturality κ f). Qed.
 
@@ -206,9 +198,7 @@ Next Obligation. exact (nat_naturality κ f). Qed.
 Program Definition ConeUnop {J C : Cat} {D : Fct J C} {X : @Ob C}
     (κ : D^opF ⇒∇ X)
   : X ⇒Δ D
-  :=
-  {|nt j := κ j
-  |}.
+  := MakeNat {|nt j := κ j|} {|nat_naturality := _|}.
 Next Obligation. exact (nat_naturality (op_cone κ) f). Qed.
 
 (** Cocone objects and morphisms are supplied by the opposite cone category. *)

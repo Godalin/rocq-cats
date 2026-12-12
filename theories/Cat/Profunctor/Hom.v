@@ -48,13 +48,14 @@ Program Definition HomProfMapN@{u p a b +} {C D : Cat}
     (F : Fct@{_ _ _ _ a b _ _ _ _} C D)
   : (HomProf C : Fct ((C^op) ×C C) (SetCat@{u p _ _})) ⇒
       (FctHomProf F F)
-  :=
-  {|nt XY :=
+  := MakeNat
+    {|nt XY :=
       {|func h :=
           {|lower := fmap F (lower h)
           |}
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros h k E. refine {|lower := _|}.
   exact (@fmap_proper _ _ _ _ (@isFct C D F) _ _ (lower h) (lower k) (lower E)).
@@ -152,13 +153,14 @@ Let H
 
 Program Definition HomProfStrengthN (Z : C)
   : H ⇒ ProfContext (MC := MC) H Z
-  :=
-  {|nt XY :=
+  := MakeNat
+    {|nt XY :=
       {|func h :=
           {|lower := fmap (@TensorAtLF C _ Z) (lower h)
           |}
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros f g E. refine {|lower := _|}.
   exact (@fmap_proper _ _ _ _ (@isFct C C (@TensorAtLF C _ Z))

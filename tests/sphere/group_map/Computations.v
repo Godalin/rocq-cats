@@ -45,9 +45,7 @@ Next Obligation. intros x y E. exact E. Defined.
 
 Program Definition FlipN
   : WitnessX ⇒ WitnessX
-  :=
-  {|nt n := flip_resp
-  |}.
+  := MakeNat {|nt n := flip_resp|} {|nat_naturality := _|}.
 Next Obligation. intros x. exact true. Defined.
 
 (** Retain its actual inverse map; inverse laws use the Boolean relation. *)

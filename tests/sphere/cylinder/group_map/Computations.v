@@ -41,9 +41,7 @@ Next Obligation. intros a c E. exact E. Defined.
 
 Program Definition FlipN
   : W ⇒ W
-  :=
-  {|nt n := flip_resp
-  |}.
+  := MakeNat {|nt n := flip_resp|} {|nat_naturality := _|}.
 Next Obligation. intros a. exact true. Defined.
 
 (** The original input retains its boundary witnesses. *)

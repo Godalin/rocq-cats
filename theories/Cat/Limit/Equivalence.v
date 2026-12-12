@@ -79,9 +79,7 @@ Definition quasi_inverse_preserves_limit {J : Cat} {K : Fct J C}
 
 Program Definition QuasiInverseDiagramN {J : Cat} (K : Fct J D)
   : (F ∘F (G ∘F K)) ⇒ K
-  :=
-  {|nt j := v.1 (K j)
-  |}.
+  := MakeNat {|nt j := v.1 (K j)|} {|nat_naturality := _|}.
 Next Obligation. exact (nat_naturality v.1 (fmap K f)). Qed.
 
 (** Each diagram comparison component keeps its supplied inverse. *)

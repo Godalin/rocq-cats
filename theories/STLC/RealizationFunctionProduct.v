@@ -341,8 +341,13 @@ Defined.
 
 Program Definition FunctionProductSyntaxN (A U V : Ty B)
   : S (ty_arr A (ty_prod U V)) ⇒ PointwiseProductF (S (ty_arr A U)) (S (ty_arr A V))
-  := {|nt Γ := {|func t :=
-      ({|lower := function_fst_tm (lower t)|}, {|lower := function_snd_tm (lower t)|})|}|}.
+  := MakeNat
+    {|nt Γ :=
+      {|func t :=
+        (Lift (function_fst_tm (lower t)), Lift (function_snd_tm (lower t)))
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [t] [u] [h]. split; refine {|lower := _|}.
   - apply tm_eq_lam. apply tm_eq_fst. apply tm_eq_app; [apply tm_eq_rename; exact h | reflexivity].
@@ -359,8 +364,13 @@ Qed.
 
 Program Definition FunctionProductSyntaxInvN (A U V : Ty B)
   : PointwiseProductF (S (ty_arr A U)) (S (ty_arr A V)) ⇒ S (ty_arr A (ty_prod U V))
-  := {|nt Γ := {|func z :=
-      {|lower := function_pair_tm (lower (fst z)) (lower (snd z))|}|}|}.
+  := MakeNat
+    {|nt Γ :=
+      {|func z :=
+        Lift (function_pair_tm (lower (fst z)) (lower (snd z)))
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [[f] [g]] [[f'] [g']] [[hf] [hg]]. refine {|lower := _|}.
   apply tm_eq_lam. apply tm_eq_pair; apply tm_eq_app;
@@ -377,11 +387,16 @@ Qed.
 
 Program Definition FunctionProductN (A U V : Ty B)
   : R (ty_arr A (ty_prod U V)) ⇒ PointwiseProductF (R (ty_arr A U)) (R (ty_arr A V))
-  := {|nt Γ := {|func z :=
-      ((({|lower := function_fst_tm (lower (fst z.1))|},
-          {|lower := function_fst_value (lower (snd z.1))|}); _),
-       (({|lower := function_snd_tm (lower (fst z.1))|},
-          {|lower := function_snd_value (lower (snd z.1))|}); _))|}|}.
+  := MakeNat
+    {|nt Γ :=
+      {|func z :=
+        (((Lift (function_fst_tm (lower (fst z.1))),
+            Lift (function_fst_value (lower (snd z.1)))); _),
+         ((Lift (function_snd_tm (lower (fst z.1))),
+            Lift (function_snd_value (lower (snd z.1)))); _))
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   exact (@function_fst_realizes Γ A U V _ _ z.2).
 Defined.
@@ -409,9 +424,14 @@ Qed.
 
 Program Definition FunctionProductInvN (A U V : Ty B)
   : PointwiseProductF (R (ty_arr A U)) (R (ty_arr A V)) ⇒ R (ty_arr A (ty_prod U V))
-  := {|nt Γ := {|func z :=
-      (({|lower := function_pair_tm (lower (fst (fst z).1)) (lower (fst (snd z).1))|},
-        {|lower := function_pair_value (lower (snd (fst z).1)) (lower (snd (snd z).1))|}); _)|}|}.
+  := MakeNat
+    {|nt Γ :=
+      {|func z :=
+        ((Lift (function_pair_tm (lower (fst (fst z).1)) (lower (fst (snd z).1))),
+          Lift (function_pair_value (lower (snd (fst z).1)) (lower (snd (snd z).1)))); _)
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   exact (@function_pair_realizes Γ A U V _ _ _ _ (fst z).2 (snd z).2).
 Defined.

@@ -351,9 +351,7 @@ Qed.
 
 Program Definition TypeComparisonN
   : TypeInterpretF I ⇒ F
-  :=
-  {|nt A := (type_compare A).1
-  |}.
+  := MakeNat {|nt A := (type_compare A).1|} {|nat_naturality := _|}.
 Next Obligation. exact (type_compare_natural f). Qed.
 
 (** Any CCC functor with the specified base-type isomorphisms is naturally

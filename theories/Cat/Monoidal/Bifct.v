@@ -105,9 +105,7 @@ Qed.
 
 Program Definition BifctTensorN
   : tensorF ⇒ T
-  :=
-  {|nt p := _
-  |}.
+  := MakeNat {|nt p := _|} {|nat_naturality := _|}.
 Next Obligation. destruct p as [X Y]. exact id. Defined.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
@@ -147,7 +145,8 @@ Program Definition Bifct_HasTensorAssoc
   : HasTensorAssoc C
   :=
   {|TensorAssocRIso X Y :=
-    ({|nt Z := A.1 ((X, Y), Z)|}; λ Z, A.2 ((X, Y), Z))
+    (MakeNat {|nt Z := A.1 ((X, Y), Z)|} {|nat_naturality := _|};
+      λ Z, A.2 ((X, Y), Z))
   ; isTensorAssoc :=
     {|assoc_natural_l Y Z :=
       {|nat_iso_naturality X X' f := _|}

@@ -237,7 +237,7 @@ Qed.
 (** 单位箭头给出比较自然变换。 *)
 
 Program Definition CocycleRecoveryComparisonN : CocycleRecoveredF A ⇒ F
-  := {|nt _ := (1 : N)|}.
+  := MakeNat {|nt _ := (1 : N)|} {|nat_naturality := _|}.
 Next Obligation.
   destruct X, Y.
   change ((1 : N) ⋅ @fmap _ _ (CocycleRecoveredF A) tt tt f ≈S

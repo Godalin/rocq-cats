@@ -44,7 +44,5 @@ Definition GluingRightF {C D : Cat} (F : Fct C D)
 
 Program Definition GluingArrowN {C D : Cat} (F : Fct C D)
   : GluingLeftF F ⇒ F ∘F GluingRightF F
-  :=
-  {|nt X := comma_arrow X
-  |}.
+  := MakeNat {|nt X := comma_arrow X|} {|nat_naturality := _|}.
 Next Obligation. symmetry. exact (comma_comm f). Defined.

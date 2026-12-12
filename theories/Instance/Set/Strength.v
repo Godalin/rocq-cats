@@ -113,9 +113,9 @@ Defined.
 
 Program Definition SetStrengthN
   : tensorF ∘F (IdF ×F F) ⇒ F ∘F tensorF
-  :=
-  {|nt p := set_strength_map (fst p) (snd p)
-  |}.
+  := MakeNat
+    {|nt p := set_strength_map (fst p) (snd p)|}
+    {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
   intros [x v].

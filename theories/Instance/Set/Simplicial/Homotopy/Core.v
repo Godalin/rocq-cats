@@ -103,14 +103,15 @@ Local Existing Instance simplicial_product.
 
 Program Definition SimplicialIntervalPointN (b : bool)
   : ConstF (Δ^op) (C := SetCat@{u r _ _}) UnitS@{u r} ⇒ Δ[1]
-  :=
-  {|nt n :=
+  := MakeNat
+    {|nt n :=
       {|func x :=
           {|lower := ConstF [Ord n] (C := [Ord 1])
               (simplex_interval_position b)
           |}
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros x y H. refine {|lower := _
                        |}. reflexivity.

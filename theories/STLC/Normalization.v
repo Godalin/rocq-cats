@@ -408,11 +408,12 @@ Program Definition NormalizeN@{q +} (A : Ty B)
   : (TmRenamingPsh A : Fct
       ((RenamingCat B : Cat@{b b r l l})^op) SetCat@{b q _ _})
       ⇒ NfPsh A
-  :=
-  {|nt Γ :=
-     {|func := nf
-     |}
-  |}.
+  := MakeNat
+    {|nt Γ :=
+      {|func := nf
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation. intros t u h. exact (nf_tm_eq h). Defined.
 Next Obligation. intros t. apply nf_rename. Defined.
 

@@ -87,11 +87,12 @@ Program Definition TriangleHornOverlapN
   : RegionPsh (RegionIntersection O N) ⇒
       (Λ[S (simplex_triangle_horn_face_dim s); simplex_triangle_horn_missing r s]
         : Fct (Δ^op) SetCat@{u p _ _})
-  :=
-  {|nt n :=
+  := MakeNat
+    {|nt n :=
       {|func x := {|lower := ((snd x.2).1; triangle_horn_overlap_member n x)|}
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros x y E.
   exact (@func_proper _ _ (TriangleHornCellInverseN r s n)

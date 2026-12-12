@@ -167,11 +167,12 @@ Defined.
 Program Definition MonoidDiagramN@{u p v q +} {M : Monoid@{v q _}}
   : (LiftF ∘F Nₘ(M) : Fct (Δ^op) SetCat@{u p _ _}) ⇒
       N≅(B(M))
-  :=
-  {|nt n :=
+  := MakeNat
+    {|nt n :=
       {|func xs := ⟨MonoidChainF (lower xs)⟩N
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [xs] [ys] [H]. refine {|lower := _
                               |}. apply MonoidChainF_proper. exact H.

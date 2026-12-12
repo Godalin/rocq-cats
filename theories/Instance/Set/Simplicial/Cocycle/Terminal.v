@@ -37,7 +37,9 @@ Let T : Fct (Δ^op) SetCat@{u p _ _} := Z²(CocycleUnitMonoid@{h e l}).
 (** 所有三角形标签均为选定幺半群单位。 *)
 
 Program Definition CocycleUnitN (A : Fct (Δ^op) SetCat@{u p _ _}) : A ⇒ T
-  := {|nt n := {|func _ := {|lower := UnitTwoCocycle|}|}|}.
+  := MakeNat
+    {|nt n := {|func _ := {|lower := UnitTwoCocycle|}|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros a b H. refine {|lower := _|}. intros x y z v w. exact tt. Qed.
 Next Obligation. intros a. refine {|lower := _|}. intros x y z v w. exact tt. Qed.
 

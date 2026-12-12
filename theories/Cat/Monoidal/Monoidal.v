@@ -44,7 +44,8 @@ Context `{UC : !@HasTensorUnitors C BC}.
 
 Program Definition TensorUnitorLIsoN
   : AtLF tensorF 𝐈 ≅N IdF
-  := ({|nt X := λ[X]|}; λ X, (tensor_unitor_l X).2).
+  := (MakeNat {|nt X := λ[X]|} {|nat_naturality := _|};
+      λ X, (tensor_unitor_l X).2).
 Next Obligation.
   change (λ[Y] ∘ (id[𝐈] ⊗ f) ≈ f ∘ λ[X]).
   unfold tensor_map. rewrite tensor_sequence_left.
@@ -57,7 +58,8 @@ Qed.
 
 Program Definition TensorUnitorRIsoN
   : AtRF tensorF 𝐈 ≅N IdF
-  := ({|nt X := ρ[X]|}; λ X, (tensor_unitor_r X).2).
+  := (MakeNat {|nt X := ρ[X]|} {|nat_naturality := _|};
+      λ X, (tensor_unitor_r X).2).
 Next Obligation.
   change (ρ[Y] ∘ (f ⊗ id[𝐈]) ≈ f ∘ ρ[X]).
   unfold tensor_map. rewrite tensor_sequence_right.

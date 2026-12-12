@@ -77,7 +77,9 @@ Qed.
 
 Context (Hfix : PromonadConjugateN P Q HP HQ a Hu Hm E ≈N a).
 
-Program Definition PromonadFixedBoundaryN : F ⇒ F := {|nt X := E.1 X|}.
+Program Definition PromonadFixedBoundaryN : F ⇒ F := MakeNat
+  {|nt X := E.1 X|}
+  {|nat_naturality := _|}.
 Next Obligation.
   exact (fst promonad_conjugate_fixed_iff Hfix X Y f).
 Qed.

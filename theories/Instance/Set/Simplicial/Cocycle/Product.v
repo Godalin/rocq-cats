@@ -44,7 +44,9 @@ Definition CocycleProductSplitN : P ⇒ Q
 (** 配对给定坐标 cocycle，不选择新标签。 *)
 
 Program Definition CocycleProductJoinN : Q ⇒ P
-  := {|nt n := {|func c := {|lower := TwoCocyclePair (lower (fst c)) (lower (snd c))|}|}|}.
+  := MakeNat
+    {|nt n := {|func c := Lift (TwoCocyclePair (lower (fst c)) (lower (snd c)))|}|}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [c d] [c' d'] [H K]. refine {|lower := _|}.
   apply two_cocycle_pair_proper; [exact (lower H) | exact (lower K)].

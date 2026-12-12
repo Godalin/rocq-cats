@@ -85,7 +85,7 @@ Qed.
 
 Program Definition ContextElementsBaseN
   : (CwFBaseF T ∘F ContextElementsF) ⇒ ElementsBaseF P
-  := {|nt X := id|}.
+  := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Defined.
 
 (** The base comparison has transparent identity inverse data. *)

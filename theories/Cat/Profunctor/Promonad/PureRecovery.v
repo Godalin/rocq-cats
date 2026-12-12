@@ -31,7 +31,7 @@ Let F := PromonadGivenF P Q HP HQ m HF.
 Program Definition PromonadGivenPureN
     (Hu : ∀ (X Y : C) (f : Hom X Y), m X Y pureᵖ[HP; f] ≈S pureᵖ[HQ; f])
   : (F ∘F PromonadPureF P HP) ⇒ PromonadPureF Q HQ
-  := {|nt X := @id CQ X|}.
+  := MakeNat {|nt X := @id CQ X|} {|nat_naturality := _|}.
 Next Obligation.
   change (@HomEq CQ X Y
     (@comp CQ X Y Y (@id CQ Y) (m X Y pureᵖ[HP; f]))

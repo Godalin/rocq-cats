@@ -128,7 +128,9 @@ Definition base_probe_tm {Γ : Ctx B} (f : Tm Γ (ty_arr Base Base)) (a : Tm Γ 
 
 Program Definition BaseProbeSyntaxN
   : PointwiseProductF (S (ty_arr Base Base)) (S Base) ⇒ S Base
-  := {|nt Γ := {|func z := {|lower := base_probe_tm (lower (fst z)) (lower (snd z))|}|}|}.
+  := MakeNat
+    {|nt Γ := {|func z := Lift (base_probe_tm (lower (fst z)) (lower (snd z)))|}|}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [[f] [a]] [[g] [c]] [[hf] [ha]]. refine {|lower := _|}.
   unfold base_probe_tm. cbn [fst snd lower] in *. rewrite (head_proper _ _ _ ha).
