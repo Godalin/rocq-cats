@@ -337,7 +337,7 @@ Lemma eval_lam_β {Γ : Ctx B} {A U : Ty B}
       eval t Δ (γ, a).
 Proof.
   cbn [eval EvalN SemanticCurryN nt kripke_eval kripke_curry_at
-    kripke_apply].
+    hasKripkeApply kripke_apply].
   apply func_proper. split.
   - exact (fmap_id (IsFct := isFct (EnvF Γ)) γ).
   - reflexivity.

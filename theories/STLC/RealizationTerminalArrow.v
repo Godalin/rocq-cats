@@ -87,7 +87,9 @@ Qed.
 
 Program Definition realization_unit_function (A : Ty B) (Γ : Ctx B)
   : SemF (ty_arr A ty_unit) Γ
-  := {|kripke_apply Δ ρ a := tt|}.
+  := MakeKripkeFunction
+    {|kripke_apply Δ ρ a := tt|}
+    {|kripke_apply_proper := _; kripke_naturality := _|}.
 Next Obligation. intros ρ τ h a c k. exact tt. Qed.
 Next Obligation. exact tt. Qed.
 

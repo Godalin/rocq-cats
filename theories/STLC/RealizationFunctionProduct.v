@@ -232,14 +232,18 @@ Proof. destruct x as [x1 x2]. split; reflexivity. Qed.
 (** 投影首个未来结果，将原函数保留为输入。 *)
 
 Program Definition function_fst_value {Γ : Ctx B} {A U V : Ty B}
-    (v : SemF (ty_arr A (ty_prod U V)) Γ) : SemF (ty_arr A U) Γ
-  := {|kripke_apply Δ ρ a := fst (v Δ ρ a)|}.
+    (v : SemF (ty_arr A (ty_prod U V)) Γ)
+  : SemF (ty_arr A U) Γ
+  := MakeKripkeFunction
+    {|kripke_apply Δ ρ a := fst (v Δ ρ a)|}
+    {|kripke_apply_proper := _; kripke_naturality := _|}.
 Next Obligation.
   intros ρ τ h a c k.
-  exact (sem_product_fst_eq _ _ (@kripke_apply_proper W (SemF A) (SemF (ty_prod U V)) Γ v _ ρ τ h a c k)).
+  apply sem_product_fst_eq. apply kripke_apply_proper; assumption.
 Qed.
 Next Obligation.
-  exact (sem_product_fst_eq _ _ (@kripke_naturality W (SemF A) (SemF (ty_prod U V)) Γ v _ _ _ _ _)).
+  exact (sem_product_fst_eq _ _
+    (kripke_naturality (hasKripkeApply := v) f g x)).
 Qed.
 
 (** The first function observation preserves realization by beta transport. *)
@@ -263,14 +267,18 @@ Defined.
 (** 投影第二个未来结果，将原函数保留为输入。 *)
 
 Program Definition function_snd_value {Γ : Ctx B} {A U V : Ty B}
-    (v : SemF (ty_arr A (ty_prod U V)) Γ) : SemF (ty_arr A V) Γ
-  := {|kripke_apply Δ ρ a := snd (v Δ ρ a)|}.
+    (v : SemF (ty_arr A (ty_prod U V)) Γ)
+  : SemF (ty_arr A V) Γ
+  := MakeKripkeFunction
+    {|kripke_apply Δ ρ a := snd (v Δ ρ a)|}
+    {|kripke_apply_proper := _; kripke_naturality := _|}.
 Next Obligation.
   intros ρ τ h a c k.
-  exact (sem_product_snd_eq _ _ (@kripke_apply_proper W (SemF A) (SemF (ty_prod U V)) Γ v _ ρ τ h a c k)).
+  apply sem_product_snd_eq. apply kripke_apply_proper; assumption.
 Qed.
 Next Obligation.
-  exact (sem_product_snd_eq _ _ (@kripke_naturality W (SemF A) (SemF (ty_prod U V)) Γ v _ _ _ _ _)).
+  exact (sem_product_snd_eq _ _
+    (kripke_naturality (hasKripkeApply := v) f g x)).
 Qed.
 
 (** The second function observation preserves realization by beta transport. *)
@@ -296,15 +304,15 @@ Defined.
 Program Definition function_pair_value {Γ : Ctx B} {A U V : Ty B}
     (v : SemF (ty_arr A U) Γ) (w : SemF (ty_arr A V) Γ)
   : SemF (ty_arr A (ty_prod U V)) Γ
-  := {|kripke_apply Δ ρ a := (v Δ ρ a, w Δ ρ a)|}.
+  := MakeKripkeFunction
+    {|kripke_apply Δ ρ a := (v Δ ρ a, w Δ ρ a)|}
+    {|kripke_apply_proper := _; kripke_naturality := _|}.
 Next Obligation.
-  intros ρ τ h a c k. split.
-  - exact (@kripke_apply_proper W (SemF A) (SemF U) Γ v _ ρ τ h a c k).
-  - exact (@kripke_apply_proper W (SemF A) (SemF V) Γ w _ ρ τ h a c k).
+  intros ρ τ h a c k. split; apply kripke_apply_proper; assumption.
 Qed.
 Next Obligation. split.
-  - exact (@kripke_naturality W (SemF A) (SemF U) Γ v _ _ _ _ _).
-  - exact (@kripke_naturality W (SemF A) (SemF V) Γ w _ _ _ _ _).
+  - exact (kripke_naturality (hasKripkeApply := v) f g x).
+  - exact (kripke_naturality (hasKripkeApply := w) f g x).
 Qed.
 
 (** Realization of the pair uses the two supplied witnesses at the same
