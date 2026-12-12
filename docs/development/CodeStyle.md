@@ -116,6 +116,17 @@ Once the body spans lines, put `Qed.` or `Defined.` on its own line.
 The first short step may stay after `Proof.` or `Next Obligation.`;
 one tactic per line is not compulsory.
 
+When a single `exact` makes an obligation long, give the opening, the
+indented tactic and the closing their own lines. Keep the witness pair
+together when it fits. Adjacent short obligations can stay on one line.
+
+```coq
+Next Obligation. exact (unitor_l f; unitor_l_iso f). Defined.
+Next Obligation.
+  exact (associator f g h; associator_iso f g h).
+Defined.
+```
+
 ## Proof transparency
 
 Use `Qed` for laws whose statements suffice to use them. This includes
@@ -155,9 +166,12 @@ more tightly. The reference declarations are in `Corelib.Init.Notations`
 | --- | --- | ---: | --- |
 | Closed bracket forms | `id[X]`, `≈[X,Y]`, `lmap[P; f]` | 0 | Closed |
 | Projection-like suffixes | `C^op` | 1 | Postfix |
-| Ordinary composition and multiplication | `∘`, `∘r`, `∘Pr`, `⋅` | 40 | Left, as for Rocq’s `∘` and `*` |
+| Ordinary composition and multiplication | `∘`, `∘r`, `∘Pr`, `∘₁`, `∘CoK[Q]`, `⋅` | 40 | Left, as for Rocq’s `∘` and `*` |
+| Horizontal 2-cell composition | `⋆` | 48 | Left |
+| Vertical 2-cell composition | `∘₂` | 49 | Right |
+| Cell types | `→₁`, `⇒₂` | 50 | None |
 | Addition | `+S` | 50 | Left, as for `+` |
-| Equality, inequivalence and order | `≈`, `≉`, `≈S`, `≈f`, `≈N`, `≈₂`, `⊆R`, `≲Sub` | 70 | None, as for `=`, `<>` and `<=` |
+| Equality, inequivalence and order | `≈`, `≉`, `≈S`, `≈f`, `≈N`, `≈₀`, `≈₁`, `≈₂`, `⊆R`, `≲Sub` | 70 | None, as for `=`, `<>` and `<=` |
 | Isomorphism between two objects or functors | `≅`, `≅[C]`, `≅N` | 70 | None |
 
 A specialized infix equality uses level 70 in every scope. Give its
@@ -202,6 +216,12 @@ Infix "∘Nh" := HCompN
 For record literals, keep named fields, the first field immediately after
 `{|`, and aligned `;` and `|}`. Put a multiline record's closing delimiter on
 its own line. Prefer a short constructor for a single-field wrapper.
+
+When a field contains a multiline record, end the field line with `:=`.
+Indent the inner `{|` two spaces from the outer field's `;`. Align the
+inner separators and closing delimiter with that opening, then return to
+the outer indentation for the next field. See
+[BicatHomotopyCat](../../theories/Cat/Bicategory/Homotopy.v).
 
 Use public notation for operations in statements, terms and proofs. Put it in
 the module introducing the operation; inherit it through the appropriate
