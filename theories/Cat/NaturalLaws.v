@@ -14,7 +14,7 @@ From Cats Require Export
     多个自然性方向可以引用同一同构族。固定该族，只补充自然性；普通自然同构
     视图复用同一份正向及逆向映射。 *)
 
-Class IsNatIso {C D : Cat} (F G : Fct C D)
+Minks.Mixin IsNatIso {C D : Cat} (F G : Fct C D)
     (components : ∀ X : C, F X ≅ G X)
   :=
   { nat_iso_naturality {X Y : C} (f : Hom X Y)

@@ -27,20 +27,22 @@ From Cats Require Import
     定理得到普通伴随。这是自由范畴泛性质的有效图式版本，不声称在 [CatCat]
     中获得全局伴随。 *)
 
-Class GenNat {G : Graph} {C : Cat}
+Minks.Mixin GenNat {G : Graph} {C : Cat}
     (D E : G →G UnderlyingGraph C)
   :=
   { generator_component :> ∀ x, Hom (D x) (E x)
-  ; generator_naturality : ∀ x y (e : Edge x y),
-      generator_component y ∘ edge_map D e ≈
-        edge_map E e ∘ generator_component x
+  ; generator_naturality
+    : ∀ x y (e : Edge x y),
+      generator_component y ∘ edge_map D e
+        ≈ edge_map E e ∘ generator_component x
   }.
 
 Arguments generator_component {_ _ _ _} _ _.
 Arguments generator_naturality {_ _ _ _} _ {_ _} _.
 
 Notation "D '⇒G' E" := (GenNat D E)
-  (at level 50, no associativity) : type_scope.
+  (at level 50, no associativity)
+  : type_scope.
 
 (** Interpretations are compared componentwise, ignoring naturality witnesses. *)
 
@@ -121,7 +123,9 @@ Program Definition GenDiagramCat (G : Graph) (C : Cat)
   ; id := GenId
   ; comp D E H := GenComp
   |}.
-Next Obligation. intros α α' Hα β β' Hβ x. apply comp_proper; auto. Defined.
+Next Obligation.
+  intros α α' Hα β β' Hβ x. apply comp_proper; auto.
+Defined.
 Next Obligation. intros x. apply comp_id_r. Defined.
 Next Obligation. intros x. apply comp_id_l. Defined.
 Next Obligation. intros x. apply comp_assoc. Defined.
@@ -134,13 +138,12 @@ Program Definition RestrictGenF (G : Graph) (C : Cat)
   : Fct (FctCat (FreeCat G) C) (GenDiagramCat G C)
   :=
   {|fobj := RestrictGraph
-  ; fmap F H α := {|generator_component := α
-                  |}
+  ; fmap F H α := {|generator_component := α|}
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. exact (nat_naturality α (path_edge e)). Defined.
 Next Obligation. intros α β E x. exact (E x). Defined.

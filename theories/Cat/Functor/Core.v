@@ -1,7 +1,5 @@
 From Cats Require Import Cat.Core.
 
-
-
 (** * Functor *)
 
 (** * 函子 *)
@@ -17,7 +15,7 @@ From Cats Require Import Cat.Core.
     为给定的对象与态射映射单独提供保持性见证。上下文作用可以共享一个对象
     张量，并在左右两侧分别使用同一个定律接口。 *)
 
-Class IsFct {C D : Cat} (obj : C → D)
+Minks.Mixin IsFct {C D : Cat} (obj : C → D)
     (map : ∀ {X Y : C}, Hom X Y → Hom (obj X) (obj Y))
   :=
   (** Respect the specified equality on each hom-set. *)
@@ -31,8 +29,8 @@ Class IsFct {C D : Cat} (obj : C → D)
 
   (** 在同一组映射上保持恒等及复合。 *)
 
-  ; fmap_id (X : C) :
-    map (id[X]) ≈ id[obj X]
+  ; fmap_id (X : C)
+    : map (id[X]) ≈ id[obj X]
 
   ; fmap_comp {X Y Z : C} (f : Hom Y Z) (g : Hom X Y)
     : map (f ∘ g) ≈ map f ∘ map g
@@ -192,10 +190,10 @@ Program Definition AtRF
   {|fobj c := F (c, d)
   ; fmap X Y f := fmap F ((f, id[d]) : _)
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation.
   intros u v Huv.
@@ -219,10 +217,10 @@ Program Definition AtLF
   {|fobj d := F (c, d)
   ; fmap X Y f := fmap F ((id[c], f) : _)
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation.
   intros u v Huv. apply fmap_proper. split; cato.
@@ -237,7 +235,8 @@ Qed.
 End PartialFunctor.
 
 Infix "∘F" := CompF
-  (at level 40) : cat_scope.
+  (at level 40)
+  : cat_scope.
 
 (** Independent functors act componentwise on a product category. *)
 
@@ -250,10 +249,10 @@ Program Definition ProdF {C D E K : Cat}
   {|fobj p := (F (fst p), G (snd p))
   ; fmap X Y f := (fmap F (fst f), fmap G (snd f))
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation.
   intros [f g] [f' g'] [Hf Hg]. split; cbn.
@@ -292,10 +291,10 @@ Program Definition OpF {C D : Cat} (F : Fct C D)
   {|fobj X := F X
   ; fmap X Y f := fmap F f
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation.
   intros u v Huv.
@@ -309,7 +308,8 @@ Next Obligation.
 Qed.
 
 Notation "F '^opF'" := (OpF F)
-  (at level 1) : cat_scope.
+  (at level 1)
+  : cat_scope.
 
 (** Taking opposites preserves chosen arrow preimages. *)
 
@@ -346,10 +346,10 @@ Program Definition UnopF {C D : Cat}
   {|fobj X := F X
   ; fmap X Y f := fmap F f
   ; isFct :=
-      {|fmap_proper _ _ f g H := fmap_proper (IsFct := isFct F) f g H
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper _ _ f g H := fmap_proper (IsFct := isFct F) f g H
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation.
   exact (fmap_id (IsFct := isFct F) (X := X)).
@@ -359,7 +359,8 @@ Next Obligation.
 Qed.
 
 Notation "F '^unopF'" := (UnopF F)
-  (at level 1) : cat_scope.
+  (at level 1)
+  : cat_scope.
 
 (** The identity action from a category to its double opposite. *)
 
@@ -371,10 +372,10 @@ Program Definition ToDoubleOpF {C : Cat}
   {|fobj X := X
   ; fmap X Y f := f
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros f g Hfg. exact Hfg. Qed.
 Next Obligation. reflexivity. Qed.
@@ -390,10 +391,10 @@ Program Definition FromDoubleOpF {C : Cat}
   {|fobj X := X
   ; fmap X Y f := f
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros f g Hfg. exact Hfg. Qed.
 Next Obligation. reflexivity. Qed.
