@@ -43,7 +43,8 @@ Definition code : Ty TT BoolS := @const_resp BoolS Tokens tt.
 Definition i : BoolS →r BoolS := id_resp.
 Definition inv_law : (i ∘r i) ≈f i := λ x, eq_refl.
 Definition square_law : (i ∘r i) ≈f (i ∘r i) := λ x, eq_refl.
-Program Definition token_branch : Tm TT BoolS code[i]Ty[TT] := {|section x := x|}.
+Program Definition token_branch : Tm TT BoolS code[i]Ty[TT]
+  := MakeSectionS_resp (λ x, x) {|section_proper := _|}.
 Next Obligation. exact p. Qed.
 Definition e_false : code[i]Ty[TT][i]Ty[TT] ≈S code[i]Ty[TT][i]Ty[TT] := λ x, false.
 Definition e_true : code[i]Ty[TT][i]Ty[TT] ≈S code[i]Ty[TT][i]Ty[TT] := λ x, true.

@@ -21,13 +21,13 @@ Definition s := (unit_type_proj_iso T HU).1.
 (* The motive decodes to an ordinary two-element set, not a unit fiber. *)
 Definition B : Ty T (BoolS ▹[T] A) := @const_resp (BoolS ▹[T] A) BoolS true.
 Program Definition base_case : Tm T BoolS B[s]Ty[T]
-  := {|section x := x|}.
+  := MakeSectionS_resp (λ x, x) {|section_proper := _|}.
 Next Obligation. exact p. Qed.
 Program Definition direct_term : Tm T (BoolS ▹[T] A) B
-  := {|section x := x.1|}.
+  := MakeSectionS_resp (λ x, x.1) {|section_proper := _|}.
 Next Obligation. exact p.1. Qed.
 Program Definition constant_case (b : bool) : Tm T BoolS B[s]Ty[T]
-  := {|section _ := b|}.
+  := MakeSectionS_resp (λ _, b) {|section_proper := _|}.
 Next Obligation. reflexivity. Qed.
 
 Definition eliminated := unit_elim_resp T HU B base_case.
@@ -100,10 +100,12 @@ Proof. reflexivity. Qed.
 (* This motive changes decoded equality with the actual base coordinate. *)
 Definition varying_motive : Ty T (BoolS ▹[T] A) := context_proj T A.
 Program Definition varying_case : Tm T BoolS varying_motive[s]Ty[T]
-  := {|section x := match x as b return Decode b with
-                    | true => true
-                    | false => false
-                    end|}.
+  := MakeSectionS_resp
+    (λ x, match x as b return Decode b with
+      | true => true
+      | false => false
+      end)
+    {|section_proper := _|}.
 Next Obligation. destruct p. destruct x; reflexivity. Qed.
 
 Definition varying_eliminated := unit_elim_resp T HU varying_motive varying_case.

@@ -38,7 +38,7 @@ Program Definition CodeUnitTypes
   :=
   {|UnitTy Γ := const[Γ] u
   ; unit_ty_sub Γ Δ σ := λ δ, reflexivity u
-  ; unit_intro Γ := {|section _ := v|}
+  ; unit_intro Γ := MakeSectionS_resp (λ _, v) {|section_proper := _|}
   ; unit_intro_η Γ t := λ δ, that Hv (t δ) I
   |}.
 Next Obligation. apply transpS_id. Qed.

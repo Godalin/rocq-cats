@@ -30,6 +30,15 @@ Reindexing the target lets both kinds of morphism use the same
 identify the iterated substitution with the composite substitution.
 `FamFixedF X` embeds fixed-base maps over the identity of `X`.
 
+## Coherent sections
+
+A [section](../../theories/Instance/Set/Fam/Section.v) chooses a value in
+each fiber. `IsSection` requires transport to preserve those values.
+`SectionS A` compares sections pointwise. The
+[action on sections](../../theories/Instance/Set/Fam/SectionMap.v) uses
+one fixed-base operation. For a varying-base map `φ`, use `fiber_map φ`
+to compute `φ ▷ s` or `fiber_map_over φ f` to compute `φ ▷[f] s`.
+
 ## The equivalence
 
 [FamSlice](../../theories/Instance/Set/Fam/Slice.v) provides both functors:
