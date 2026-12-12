@@ -46,6 +46,6 @@ Example mono_domain_recovery (C : Topos) {A B K : C} (m : A ↣ B)
   : (∃Ω[m] q) ∘ m ≈ q.
 Proof.
   apply (predicate_descent_beta H).
-  assert (F : u ≈ v) by (apply (@mor_mono C A B m K); exact (fst H)).
+  assert (F : u ≈ v) by (apply (mor_mono m K); exact (fst H)).
   rewrite F. reflexivity.
 Qed.

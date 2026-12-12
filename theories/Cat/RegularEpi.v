@@ -48,7 +48,7 @@ Definition regular_epi_diagonal : Hom B X.
 Proof.
   destruct E as [K [r [s F]]].
   assert (L : a ∘ r ≈ a ∘ s).
-  { apply (@mor_mono C X Y m K).
+  { apply (mor_mono m K).
     rewrite <- !comp_assoc, H, !comp_assoc, (fst F). reflexivity. }
   exact ((snd F X a L).1 : Hom B X).
 Defined.

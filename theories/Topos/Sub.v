@@ -42,17 +42,17 @@ Proposition sub_subobject_1 {Ω : C} {Ω0 : Sub Ω}
   : is_subobject_classifier Ω Ω0
     → is_terminal Ω0.
 Proof. unfold is_subobject_classifier. intros HSubOC.
-  intro A. specialize (HSubOC A id).
+  intro A. specialize (HSubOC A id_Sub).
   destruct HSubOC as [χ [[v H1] H2]].
   exists v. split. auto. intros u _.
   destruct H1 as [H1 H3].
   assert (H4 : ∃ a, is_pullback (Ω0 ∘ u) Ω0 A id a).
   { exists u. split. cato. intros. exists q1.
     rewrite comp_assoc in X.
-    apply sub_mono in X. split; cato.
+    apply (mor_mono Ω0) in X. split; cato.
     intros h [H4 H5]. rewrite comp_id_l in H4. cato. }
   specialize (H2 (Ω0 ∘ u) H4).
-  apply (sub_mono _ Ω0).
+  apply (mor_mono Ω0).
   rewrite H2. rewrite comp_id_r in H1. rewrite H1.
   reflexivity.
 Qed.

@@ -150,7 +150,7 @@ Program Definition QuotientMapMono
     (V : ∀ Q (x y : Hom Q A),
       is_factored_through S ⟨f ∘ x, f ∘ y⟩ → is_factored_through R ⟨x, y⟩)
   : EquivalenceQuotient R ↣ EquivalenceQuotient S
-  := {|mor := QuotientMap R S ER ES f F|}.
+  := MakeMono (QuotientMap R S ER ES f F) {|mor_mono := _|}.
 Next Obligation. exact (quotient_map_mono V). Qed.
 
 (** Coverage and reflection give a specified quotient inverse by the

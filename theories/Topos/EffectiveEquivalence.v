@@ -215,8 +215,7 @@ Proof.
   pose (I := @topos_image_factor_comm C HT HC PB HP HX A (Ω ^ A)
     (RelationClassMap R)). split.
   - intros F.
-    apply (@mor_mono C EquivalenceQuotient (Ω ^ A)
-      (sub_mono _ (ToposImage (RelationClassMap R))) Q).
+    apply (mor_mono (ToposImage (RelationClassMap R)) Q).
     unfold equivalence_quotient. rewrite <- !comp_assoc.
     transitivity (RelationClassMap R ∘ x); [exact (comp_r x I) |].
     transitivity (RelationClassMap R ∘ y).
@@ -252,7 +251,7 @@ Proof.
       * rewrite comp_assoc, <- Hk, product_β1. reflexivity.
       * rewrite comp_assoc, <- Hk, product_β2. reflexivity.
     + intros z [Hz1 Hz2].
-      apply (@mor_mono C R (A × A) (sub_mono _ R) Q).
+      apply (mor_mono R Q).
       transitivity ⟨x, y⟩.
       * apply (product_pair_unique Q x y).
         split; rewrite <- comp_assoc; assumption.

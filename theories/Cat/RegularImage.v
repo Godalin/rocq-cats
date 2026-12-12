@@ -74,10 +74,10 @@ Proof. apply regular_epi_diagonal_bottom. Qed.
 Definition regular_image_compare_iso : is_iso regular_image_compare.
 Proof.
   exists (regular_epi_diagonal d D m e n (symmetry H)). split.
-  - apply (@mor_mono C I B m I).
+  - apply (mor_mono m I).
     rewrite <- comp_assoc, regular_epi_diagonal_bottom.
     rewrite regular_image_compare_target, comp_id_r. reflexivity.
-  - apply (@mor_mono C J B n J).
+  - apply (mor_mono n J).
     rewrite <- comp_assoc, regular_image_compare_target.
     rewrite regular_epi_diagonal_bottom, comp_id_r. reflexivity.
 Defined.

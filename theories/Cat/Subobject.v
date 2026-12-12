@@ -42,11 +42,9 @@ Program Definition PullbackMono {C : Cat} {X Y Z P : C}
     {p1 : Hom P X} {p2 : Hom P Y}
     (HP : is_pullback f m P p1 p2)
   : P ↣ X
-  :=
-  {|mor := p1
-  |}.
+  := MakeMono p1 {|mor_mono := _|}.
 Next Obligation.
-  apply (pullback_mono HP). apply mor_mono.
+  apply (pullback_mono HP). exact (mor_mono m).
 Qed.
 
 (** Replace the displayed subobject of a pullback by an equivalent one.
@@ -65,9 +63,9 @@ Proof.
   destruct H as [[u Hu] [v Hv]].
   assert (Hv_iso : is_iso v).
   { exists u. split.
-    - apply (sub_mono _ j).
+    - apply (mor_mono j).
       rewrite <- comp_assoc, <- Hu, <- Hv, comp_id_r. reflexivity.
-    - apply (sub_mono _ i).
+    - apply (mor_mono i).
       rewrite <- comp_assoc, <- Hv, <- Hu, comp_id_r. reflexivity. }
   exists (a ∘ v).
   exact (pullback_iso v Hv_iso (symmetry Hv) (reflexivity _) HP).

@@ -233,7 +233,7 @@ Proof.
   split.
   - symmetry. exact (topos_image_minimal f s H).2.
   - intros k Hk.
-    apply (@mor_mono C s Y (sub_mono _ s) _ k
+    apply (mor_mono s _ k
       (topos_image_mediator f s H)).
     rewrite Hk. exact (topos_image_minimal f s H).2.
 Qed.

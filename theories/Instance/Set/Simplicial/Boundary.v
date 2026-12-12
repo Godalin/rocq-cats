@@ -158,10 +158,8 @@ Notation "'ιΛ[' n ';' i ']'" := (HornInclusionN n i) : hom_scope.
 
 Program Definition BoundaryMono@{u p +} (n : nat)
   : @Mono (FctCat (Δ^op) SetCat@{u p _ _}) ∂Δ[n] Δ[n]
-  :=
-  {|mor := ι∂[n]
-  |}.
-Next Obligation. exact (@sieve_inclusion_mono Δ n (BoundarySieve n)). Defined.
+  := MakeMono ι∂[n] {|mor_mono := _|}.
+Next Obligation. exact (@sieve_inclusion_mono Δ n (BoundarySieve n)). Qed.
 
 (** Horn inclusion is monic for the same reason. *)
 
@@ -169,10 +167,8 @@ Next Obligation. exact (@sieve_inclusion_mono Δ n (BoundarySieve n)). Defined.
 
 Program Definition HornMono@{u p +} (n : nat) (i : Ordinal n)
   : @Mono (FctCat (Δ^op) SetCat@{u p _ _}) Λ[n; i] Δ[n]
-  :=
-  {|mor := ιΛ[n; i]
-  |}.
-Next Obligation. exact (@sieve_inclusion_mono Δ n (HornSieve n i)). Defined.
+  := MakeMono ιΛ[n; i] {|mor_mono := _|}.
+Next Obligation. exact (@sieve_inclusion_mono Δ n (HornSieve n i)). Qed.
 
 (** Every horn member is a boundary member, by forgetting the excluded-face
     condition while retaining the same chosen factorization. *)

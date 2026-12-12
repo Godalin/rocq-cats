@@ -118,7 +118,7 @@ Qed.
 (** 单态射视图恰好保留给定配对。 *)
 
 Program Definition RelationSpanMono (J : is_jointly_monic r s) : R ↣ (A × A)
-  := {|mor := ⟨r,s⟩|}.
+  := MakeMono ⟨r,s⟩ {|mor_mono := _|}.
 Next Obligation. exact (relation_span_pair_mono J). Qed.
 
 (** The Sub view stores exactly the original relation object. *)

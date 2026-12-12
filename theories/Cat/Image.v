@@ -52,7 +52,7 @@ Proof.
       exact (@equalizer_β C EQ I Z X u v e Huv). }
   destruct (snd HI s Hf) as [r Hr].
   assert (Hs : j ∘ r ≈ (@Cats.Cat.Core.id C I)).
-  { apply (@mor_mono C I Y m I (j ∘ r) (@Cats.Cat.Core.id C I)).
+  { apply (mor_mono m I (j ∘ r) (@Cats.Cat.Core.id C I)).
     rewrite <- comp_assoc. transitivity (m : Hom I Y).
     - symmetry. exact Hr.
     - symmetry. apply comp_id_r. }

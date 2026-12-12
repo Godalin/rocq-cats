@@ -75,7 +75,7 @@ Definition topos_coeq {A B : C} (f g : Hom A B)
 Theorem topos_coequalizer_comm {A B : C} (f g : Hom A B)
   : topos_coeq f g ∘ f ≈ topos_coeq f g ∘ g.
 Proof.
-  apply (@mor_mono C _ _ (sub_mono _ (ToposCoequalizerSub f g)) A
+  apply (mor_mono (ToposCoequalizerSub f g) A
     (topos_coeq f g ∘ f) (topos_coeq f g ∘ g)).
   unfold topos_coeq, ToposCoequalizerSub.
   rewrite <- !comp_assoc, (topos_image_factor_comm (EqualizingEvaluation Ω f g)).
@@ -143,7 +143,7 @@ Theorem topos_coequalizer_β {A B Z : C} {f g : Hom A B}
     (h : Hom B Z) (Hh : h ∘ f ≈ h ∘ g)
   : topos_coequalize h Hh ∘ topos_coeq f g ≈ h.
 Proof.
-  apply (@mor_mono C _ _ (ToposDoubleDualMono Z) B
+  apply (mor_mono (ToposDoubleDualMono Z) B
     (topos_coequalize h Hh ∘ topos_coeq f g) h).
   rewrite <- comp_assoc, (topos_coequalize_comm h Hh), comp_assoc.
   unfold topos_coeq, ToposCoequalizerSub.

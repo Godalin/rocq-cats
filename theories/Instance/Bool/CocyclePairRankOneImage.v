@@ -30,12 +30,11 @@ Let C := FctCat (Δ^op) SetCat@{Set Set _ _}.
 
 (** 原收缩证明原包含为单态射。 *)
 
-Definition BoolPairRankOneImageMono : @Mono C BoolCocycleModel BoolPairCocycleModel.
-Proof.
-  unshelve refine ({|mor := _; mor_mono := _|} : @Mono C BoolCocycleModel BoolPairCocycleModel).
-  - exact (BoolPairRankOneInclusionN c).
-  - exact (@mono_of_left_inverse C _ _ _ _ (bool_pair_rank_one_inclusion_split c)).
-Defined.
+Definition BoolPairRankOneImageMono
+  : @Mono C BoolCocycleModel BoolPairCocycleModel
+  := @MakeMono C _ _ (BoolPairRankOneInclusionN c)
+    {|mor_mono := @mono_of_left_inverse C _ _ _ _
+        (bool_pair_rank_one_inclusion_split c)|}.
 
 (** Instantiate the accepted image construction with the original projection and section. *)
 
@@ -98,7 +97,7 @@ Proof. symmetry. exact (snd bool_pair_rank_one_image s (h;K)).2. Qed.
 Lemma bool_pair_rank_one_image_factor_source
   : @HomEq C _ _ (@comp C _ _ _ BoolPairRankOneImageFactor (BoolPairRankOneProjectionN c)) h.
 Proof.
-  apply (@mor_mono C _ _ (sub_mono _ s)).
+  apply (mor_mono s).
   rewrite <- comp_assoc, bool_pair_rank_one_image_factor_target.
   transitivity a; [apply bool_pair_rank_one_actual_factor; exact H | exact K].
 Qed.
@@ -111,7 +110,7 @@ Lemma bool_pair_rank_one_image_factor_unique (q : @Hom C BoolCocycleModel s)
   (Q : @HomEq C _ _ (@comp C _ _ _ (sub_mono _ s) q) (BoolPairRankOneInclusionN c))
   : @HomEq C _ _ q BoolPairRankOneImageFactor.
 Proof.
-  apply (@mor_mono C _ _ (sub_mono _ s)).
+  apply (mor_mono s).
   transitivity (BoolPairRankOneInclusionN c); [exact Q | symmetry].
   exact bool_pair_rank_one_image_factor_target.
 Qed.
