@@ -494,3 +494,17 @@ Proof.
       (adjunct_comp_l A (fmap R k) (adjunct B f)).
     reflexivity.
 Defined.
+
+(** The double opposite and the original category have identical hom
+    setoids. Their identity correspondence removes a double opposite
+    when composing adjunctions. *)
+
+(** 双重反范畴与原范畴的 Hom 广集相同。复合伴随时可用其恒等对应消去双重取反。 *)
+
+Definition DoubleOpAdj (C : Cat)
+  : @FromDoubleOpF C ⊣ ToDoubleOpF.
+Proof.
+  refine (AdjOfHom (@FromDoubleOpF C) (@ToDoubleOpF C)
+    (λ X Y, id_resp) (λ X Y, id_resp) _ _ _ _);
+    intros; reflexivity.
+Defined.
