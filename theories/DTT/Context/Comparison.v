@@ -38,10 +38,11 @@ Program Definition ContextElementsFiberMap@{v q +} (Γ : @Ob C)
   : (LiftFamS (Tm T Γ) : FamS@{_ _ _ v q} (Ty T Γ)) →Fam
       (LiftFamS (@DisplayTerms C P HD Γ)
         : FamS@{_ _ _ v q} (Ty T Γ))
-  := {|fam_map A := (context_elements_term_resp T A)^↑S|}.
+  := MakeFamMap (λ A, (context_elements_term_resp T A)^↑S)
+    {|fam_map_naturality := _|}.
 Next Obligation.
   destruct a as [t]. constructor. apply context_elements_term_conv.
-Defined.
+Qed.
 
 (** The lifted backward term map uses the accepted inverse transport
     coherence, without comparing law witnesses. *)
@@ -52,10 +53,11 @@ Program Definition ContextElementsFiberInvMap@{v q +} (Γ : @Ob C)
   : (LiftFamS (@DisplayTerms C P HD Γ)
         : FamS@{_ _ _ v q} (Ty T Γ)) →Fam
       (LiftFamS (Tm T Γ) : FamS@{_ _ _ v q} (Ty T Γ))
-  := {|fam_map A := (context_elements_term_inv_resp T A)^↑S|}.
+  := MakeFamMap (λ A, (context_elements_term_inv_resp T A)^↑S)
+    {|fam_map_naturality := _|}.
 Next Obligation.
   destruct a as [s]. constructor. apply context_elements_term_inv_conv.
-Defined.
+Qed.
 
 (** Pointwise inverse laws give an inverse in the fixed-base family
     category. Both directions retain their computational data. *)

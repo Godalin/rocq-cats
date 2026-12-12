@@ -71,8 +71,8 @@ Qed.
 
 Program Definition FamMapActionN {X : SetC} {A B : FamS X} (φ : A →Fam B)
   : FamActionF A ⇒ FamActionF B
-  := MakeNat {|nt x := fam_map φ x|} {|nat_naturality := _|}.
-Next Obligation. intros a. apply fam_map_naturality. Qed.
+  := MakeNat {|nt x := φ x|} {|nat_naturality := _|}.
+Next Obligation. intros a. apply (fam_map_naturality φ). Qed.
 
 (** Conversely, a natural transformation is a coherent fiberwise map. *)
 
@@ -81,10 +81,8 @@ Next Obligation. intros a. apply fam_map_naturality. Qed.
 Program Definition action_nat_fam_map {X : SetC}
     {F G : Fct (EqGpd X) SetCat} (α : F ⇒ G)
   : ActionFamS F →Fam ActionFamS G
-  :=
-  {|fam_map x := α x
-  |}.
-Next Obligation. exact (nat_naturality α p a). Defined.
+  := MakeFamMap (λ x, α x) {|fam_map_naturality := _|}.
+Next Obligation. exact (nat_naturality α p a). Qed.
 
 (** Families and their maps form a functor into the action category. *)
 
@@ -131,10 +129,8 @@ Next Obligation. intros x a. reflexivity. Qed.
 
 Program Definition fam_action_fam_elim {X : SetC} (A : FamS X)
   : ActionFamS (FamActionF A) →Fam A
-  :=
-  {|fam_map x := id_resp
-  |}.
-Next Obligation. reflexivity. Defined.
+  := MakeFamMap (λ x, id_resp) {|fam_map_naturality := _|}.
+Next Obligation. reflexivity. Qed.
 
 (** The inverse comparison also keeps every fiber element. *)
 
@@ -142,10 +138,8 @@ Next Obligation. reflexivity. Defined.
 
 Program Definition fam_action_fam_intro {X : SetC} (A : FamS X)
   : A →Fam ActionFamS (FamActionF A)
-  :=
-  {|fam_map x := id_resp
-  |}.
-Next Obligation. reflexivity. Defined.
+  := MakeFamMap (λ x, id_resp) {|fam_map_naturality := _|}.
+Next Obligation. reflexivity. Qed.
 
 (** Both family comparison maps are mutually inverse under family equality. *)
 

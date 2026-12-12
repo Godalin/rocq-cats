@@ -1215,6 +1215,13 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 | `Build_Graph V E` | `MakeGraph V {\|EdgeSet := E\|}` | [Graph/Core.v](../../theories/Graph/Core.v) |
 | `fam X A` | `A` as a function, or `FamSToFibers A` | [Fam/Core.v](../../theories/Instance/Set/Fam/Core.v) |
 | `Build_FamS X F t i c` | `MakeFamS F {\|transpS := t; transpS_id := i; transpS_comp := c\|}` | [Fam/Core.v](../../theories/Instance/Set/Fam/Core.v) |
+| `fam_map f` | `f` as a function, or `FamMapToFiberMaps f` | [Fam/Fixed.v](../../theories/Instance/Set/Fam/Fixed.v) |
+| `Build_FamMap X A B f n` | `MakeFamMap f {\|fam_map_naturality := n\|}` | [Fam/Fixed.v](../../theories/Instance/Set/Fam/Fixed.v) |
+| `famC_base U`, `famC_fam U` | `U` at `SetC` or `FamS U`, respectively | [Fam/Cat.v](../../theories/Instance/Set/Fam/Cat.v) |
+| `Build_FamC X A` | `FixedFamC A` | [Fam/Cat.v](../../theories/Instance/Set/Fam/Cat.v) |
+| `famF_base f` | `f` at the base map type, or `FamFToFunS_resp f` | [Fam/Cat.v](../../theories/Instance/Set/Fam/Cat.v) |
+| `famF_fam f`, `famF_naturality f` | `fiber_map f`, `fam_map_naturality (fiber_map f)` | [Fam/Cat.v](../../theories/Instance/Set/Fam/Cat.v) |
+| `Build_FamF U V f m n` | `MakeFamF f {\|fiber_map := MakeFamMap m {\|fam_map_naturality := n\|}\|}` | [Fam/Cat.v](../../theories/Instance/Set/Fam/Cat.v) |
 | `vertex_map D` | `D` as a function, or `GraphMapToVtxMap D` | [Graph/Morphism.v](../../theories/Graph/Morphism.v) |
 | `Build_GraphMap G H f m` | `MakeGraphMap f {\|edge_map := m\|}` at `G →G H` | [Graph/Morphism.v](../../theories/Graph/Morphism.v) |
 | `slice_map f` | `SliceHomToHom f`, or `f` at the expected Hom type | [Slice/Core.v](../../theories/Cat/Slice/Core.v) |

@@ -4,6 +4,7 @@ From Cats Require Import
   Cat.Terminal.
 From Cats Require Import
   Instance.Set.Fam.Core
+  Instance.Set.Fam.Fixed
   Instance.Set.Fam.Cat.
 
 (** * Categories with Families
@@ -27,14 +28,15 @@ Context {C : Cat} (T : Fct (C^op) FamCat).
 
 Definition Ty (Γ : @Ob C)
   : SetC
-  := famC_base (T Γ).
+  := T Γ.
+
 (** The coherent family of terms indexed by the context's type setoid. *)
 
 (** 以上下文类型广集为索引的相干项族。 *)
 
 Definition Tm (Γ : @Ob C)
   : FamS (Ty Γ)
-  := famC_fam (T Γ).
+  := T Γ.
 
 (** Substitute types along a context morphism. *)
 
@@ -42,7 +44,7 @@ Definition Tm (Γ : @Ob C)
 
 Definition ty_sub {Δ Γ : @Ob C} (σ : Hom Δ Γ)
   : Ty Γ →r Ty Δ
-  := famF_base (fmap T σ).
+  := fmap T σ.
 
 (** Substitute a term into the correspondingly substituted type. *)
 
@@ -50,7 +52,7 @@ Definition ty_sub {Δ Γ : @Ob C} (σ : Hom Δ Γ)
 
 Definition tm_sub {Δ Γ : @Ob C} (σ : Hom Δ Γ) {A : Ty Γ}
   : Tm Γ A →r Tm Δ (ty_sub σ A)
-  := famF_fam (fmap T σ) A.
+  := fiber_map (fmap T σ) A.
 
 (** Substitution sends designated type equality to designated type equality. *)
 
@@ -152,7 +154,7 @@ Theorem tm_sub_conv {Γ Δ : @Ob C} (σ : Hom Δ Γ)
     {A B : Ty Γ} (e : A ≈S B) (t : Tm Γ A)
   : tm_sub σ (tm_conv e t) ≈S
     tm_conv (ty_eq_sub σ e) (tm_sub σ t).
-Proof. exact (famF_naturality (fmap T σ) e t). Qed.
+Proof. exact (fam_map_naturality (fiber_map (fmap T σ)) e t). Qed.
 
 (** Compatibility with identities for [tm_sub]. *)
 

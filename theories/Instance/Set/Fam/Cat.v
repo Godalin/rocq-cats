@@ -4,7 +4,8 @@ From Cats Require Import
   Cat.Natural.
 From Cats Require Import
   Instance.Set.Core
-  Instance.Set.Fam.Core.
+  Instance.Set.Fam.Core
+  Instance.Set.Fam.Fixed.
 
 (** * The Category of Coherent Families *)
 
@@ -14,29 +15,41 @@ From Cats Require Import
 
 (** 基底广集及其上的相干族。 *)
 
-Record FamC
-  :=
-  { famC_base : SetC
-  ; famC_fam :> FamS famC_base
-  }.
+Minks.Mixin HasFamily (X : SetC)
+  := { famC_fam :> FamS X }.
 
-(** A respectful base map with fiberwise maps commuting with coherent
-    transport. *)
+(** A bundled family acts as its base in types and as its fibers on indices. *)
 
-(** 保相等基底映射及与相干运输交换的逐纤维映射。 *)
+(** 打包后的族可用作基底类型，也可作用于指标以取得纤维。 *)
 
-Record FamF (U V : FamC)
-  :=
-  { famF_base :> famC_base U →r famC_base V
-  ; famF_fam (x : famC_base U) : U x →r V (famF_base x)
-  ; famF_naturality {x y : famC_base U} (p : x ≈S y) (a : U x)
-    : famF_fam y (transpS U p a) ≈S
-        transpS V (@func_proper _ _ famF_base x y p) (famF_fam x a)
-  }.
+Minks.Struct FamC@{u p l v q}
+  extends SetC@{u p}
+  with  hasFamily as hasFamily : HasFamily@{u p l v q}.
 
-Arguments famF_base {_ _} _.
-Arguments famF_fam {_ _} _ _.
-Arguments famF_naturality {_ _} _ {_ _} _ _.
+Coercion hasFamily : FamC >-> HasFamily.
+
+(** Reindex the target along the base map. The remaining data is exactly
+    a fixed-base morphism, with its transport law. *)
+
+(** 沿基底映射重索引目标族。剩余数据恰是一个固定基底的态射及其运输律。 *)
+
+Minks.Mixin HasFiberMap (U V : FamC) (f : U →r V)
+  := { fiber_map : U →Fam V[f]S }.
+
+(** A morphism acts on the base by application and on fibers by [fiber_map]. *)
+
+(** 态射通过函数应用作用于基底，通过 [fiber_map] 作用于纤维。 *)
+
+Minks.Struct FamF (U V : FamC)
+  extends FunS_resp U V
+  with  hasFiberMap as hasFiberMap : HasFiberMap [U, V, carrier].
+
+Arguments MakeFamF {_ _} _ _.
+Arguments FamFToFunS_resp {_ _} _.
+Arguments hasFiberMap {_ _} _.
+Arguments fiber_map {_ _ _} _.
+
+Coercion hasFiberMap : FamF >-> HasFiberMap.
 
 (** Base maps are compared pointwise. Their witnesses transport the fiber
     outputs into the same fiber; law proofs are not compared. *)
@@ -44,9 +57,9 @@ Arguments famF_naturality {_ _} _ {_ _} _ _.
 (** 基底映射逐点比较，其见证把纤维输出运输到同一纤维；不比较定律证明。 *)
 
 Definition FamFEq {U V : FamC} (f g : FamF U V)
-  := ∃ p : famF_base f ≈f famF_base g,
+  := ∃ p : f ≈f g,
     ∀ x (a : U x),
-      transpS V (p x) (famF_fam f x a) ≈S famF_fam g x a.
+      transpS V (p x) (fiber_map f x a) ≈S fiber_map g x a.
 
 (** [FamFEq] is an equivalence relation. *)
 
@@ -56,22 +69,22 @@ Global Instance FamFEq_Equivalence {U V}
   : Equivalence (@FamFEq U V).
 Proof.
   split.
-  - intros f. exists (λ x, reflS (x := famF_base f x)).
+  - intros f. exists (λ x, reflS (x := f x)).
     intros x a. apply transpS_id.
   - intros f g [p Hp].
-    assert (q : famF_base g ≈f famF_base f).
+    assert (q : g ≈f f).
     { intros x. symmetry. exact (p x). }
     exists q. intros x a.
-    transitivity (transpS V (q x) (transpS V (p x) (famF_fam f x a))).
+    transitivity (transpS V (q x) (transpS V (p x) (fiber_map f x a))).
     + apply func_proper. symmetry. exact (Hp x a).
     + apply transpS_inv.
   - intros f g h [p Hp] [q Hq].
-    assert (r : famF_base f ≈f famF_base h).
-    { intros x. transitivity (famF_base g x); [exact (p x) | exact (q x)]. }
+    assert (r : f ≈f h).
+    { intros x. transitivity (g x); [exact (p x) | exact (q x)]. }
     exists r. intros x a.
-    transitivity (transpS V (q x) (transpS V (p x) (famF_fam f x a))).
+    transitivity (transpS V (q x) (transpS V (p x) (fiber_map f x a))).
     + apply transpS_comp.
-    + transitivity (transpS V (q x) (famF_fam g x a)).
+    + transitivity (transpS V (q x) (fiber_map g x a)).
       * apply func_proper. exact (Hp x a).
       * exact (Hq x a).
 Defined.
@@ -85,33 +98,19 @@ Defined.
 
 (** 恒等基底映射与恒等纤维映射组成恒等族态射。 *)
 
-Program Definition fam_id {U : FamC}
+Definition fam_id {U : FamC}
   : FamF U U
-  :=
-  {|famF_base := id_resp (X := famC_base U)
-  ; famF_fam x := id_resp (X := U x)
-  |}.
-Next Obligation. simpl. apply transpS_witness_independent. Defined.
+  := MakeFamF id_resp {|fiber_map := fam_map_reindex_id U|}.
 
 (** Compose base maps and the corresponding fiber maps of family morphisms. *)
 
 (** 复合族态射的基底映射及对应纤维映射。 *)
 
-Program Definition fam_comp {U V W : FamC} (g : FamF V W) (f : FamF U V)
+Definition fam_comp {U V W : FamC} (g : FamF V W) (f : FamF U V)
   : FamF U W
-  :=
-  {|famF_base := famF_base g ∘r famF_base f
-  ; famF_fam x := famF_fam g (famF_base f x) ∘r famF_fam f x
-  |}.
-Next Obligation.
-  simpl.
-  pose (q := @func_proper _ _ (famF_base f) x y p).
-  transitivity (famF_fam g (famF_base f y)
-    (transpS V q (famF_fam f x a))).
-  - apply func_proper. apply famF_naturality.
-  - etransitivity. apply famF_naturality.
-    apply transpS_witness_independent.
-Defined.
+  := MakeFamF (g ∘r f)
+    {|fiber_map := W⟨g, f⟩Fam ∘Fam fam_map_reindex f (fiber_map g)
+        ∘Fam fiber_map f|}.
 
 (** The operation respects the specified equivalences of its arguments. *)
 
@@ -121,24 +120,22 @@ Global Instance fam_comp_proper {U V W}
   : Proper (FamFEq ==> FamFEq ==> FamFEq) (@fam_comp U V W).
 Proof.
   intros g g' [q Hq] f f' [p Hp].
-  assert (r : (famF_base g ∘r famF_base f) ≈f
-              (famF_base g' ∘r famF_base f')).
-  { intros x. transitivity (famF_base g (famF_base f' x)).
-    - exact (@func_proper _ _ (famF_base g) _ _ (p x)).
-    - exact (q (famF_base f' x)). }
+  assert (r : (g ∘r f) ≈f (g' ∘r f')).
+  { intros x. transitivity (g (f' x)).
+    - exact (func_proper _ _ g _ _ (p x)).
+    - exact (q (f' x)). }
   exists r. intros x a.
-  pose (s := @func_proper _ _ (famF_base g)
-    (famF_base f x) (famF_base f' x) (p x)).
-  transitivity (transpS W (q (famF_base f' x))
-    (transpS W s (famF_fam g (famF_base f x) (famF_fam f x a)))).
+  pose (s := func_proper _ _ g (f x) (f' x) (p x)).
+  transitivity (transpS W (q (f' x))
+    (transpS W s (fiber_map g (f x) (fiber_map f x a)))).
   - apply transpS_comp.
-  - transitivity (transpS W (q (famF_base f' x))
-      (famF_fam g (famF_base f' x) (transpS V (p x) (famF_fam f x a)))).
-    + apply func_proper. symmetry. apply famF_naturality.
-    + transitivity (famF_fam g' (famF_base f' x)
-        (transpS V (p x) (famF_fam f x a))).
-      * exact (Hq (famF_base f' x) (transpS V (p x) (famF_fam f x a))).
-      * exact (@func_proper _ _ (famF_fam g' (famF_base f' x)) _ _ (Hp x a)).
+  - transitivity (transpS W (q (f' x))
+      (fiber_map g (f' x) (transpS V (p x) (fiber_map f x a)))).
+    + apply func_proper. symmetry. apply (fam_map_naturality (fiber_map g)).
+    + transitivity (fiber_map g' (f' x)
+        (transpS V (p x) (fiber_map f x a))).
+      * exact (Hq (f' x) (transpS V (p x) (fiber_map f x a))).
+      * exact (func_proper _ _ (fiber_map g' (f' x)) _ _ (Hp x a)).
 Qed.
 
 (** Right identity law for [fam_comp]. *)
@@ -148,7 +145,7 @@ Qed.
 Theorem fam_comp_id_r {U V} (f : FamF U V)
   : FamFEq (fam_comp f fam_id) f.
 Proof.
-  exists (λ x, reflS (x := famF_base f x)).
+  exists (λ x, reflS (x := f x)).
   intros x a. apply transpS_id.
 Qed.
 
@@ -159,7 +156,7 @@ Qed.
 Theorem fam_comp_id_l {U V} (f : FamF U V)
   : FamFEq (fam_comp fam_id f) f.
 Proof.
-  exists (λ x, reflS (x := famF_base f x)).
+  exists (λ x, reflS (x := f x)).
   intros x a. apply transpS_id.
 Qed.
 
@@ -170,7 +167,7 @@ Qed.
 Theorem fam_comp_assoc {U V W Z} (h : FamF W Z) (g : FamF V W) (f : FamF U V)
   : FamFEq (fam_comp (fam_comp h g) f) (fam_comp h (fam_comp g f)).
 Proof.
-  exists (λ x, reflS (x := famF_base h (famF_base g (famF_base f x)))).
+  exists (λ x, reflS (x := h (g (f x)))).
   intros x a. apply transpS_id.
 Qed.
 
@@ -210,8 +207,8 @@ Canonical Structure FamCat
 Program Definition FamBaseF
   : Fct FamCat SetCat
   :=
-  {|fobj := famC_base
-  ; fmap U V f := famF_base f
+  {|fobj := FamCToSetC
+  ; fmap U V f := f
   ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
@@ -228,15 +225,15 @@ Next Obligation. intros x. reflexivity. Qed.
 (** 族态射同时作用于两个坐标；与运输的相容性保证其保留依赖和相等。 *)
 
 Program Definition fam_total_resp {U V : FamC} (f : FamF U V)
-  : SigS (famC_base U) U →r SigS (famC_base V) V
+  : SigS U U →r SigS V V
   :=
-  {|func a := (famF_base f a.1; famF_fam f a.1 a.2)
+  {|func a := (f a.1; fiber_map f a.1 a.2)
   |}.
 Next Obligation.
   intros [x a] [y b] [p Hp].
-  exists (@func_proper _ _ (famF_base f) x y p).
-  transitivity (famF_fam f y (transpS U p a)).
-  - symmetry. apply famF_naturality.
+  exists (func_proper _ _ f x y p).
+  transitivity (fiber_map f y (transpS U p a)).
+  - symmetry. apply (fam_map_naturality (fiber_map f)).
   - apply func_proper. exact Hp.
 Defined.
 
@@ -257,7 +254,7 @@ Qed.
 Program Definition FamTotalF
   : Fct FamCat SetCat
   :=
-  {|fobj U := SigS (famC_base U) U
+  {|fobj U := SigS U U
   ; fmap U V f := fam_total_resp f
   ; isFct :=
       {|fmap_proper := _
@@ -277,3 +274,53 @@ Program Definition FamProjectionN
   : FamTotalF ⇒ FamBaseF
   := MakeNat {|nt U := sig_base_resp U|} {|nat_naturality := _|}.
 Next Obligation. intros a. reflexivity. Qed.
+
+(** Relate fixed-base maps to the existing category of all families. *)
+
+(** 将固定基底映射关联到已有的全族范畴。 *)
+
+Definition FixedFamC {X : SetC} (A : FamS X)
+  : FamC
+  := MakeFamC X {|famC_fam := A|}.
+
+(** View a fixed-base fiber map as a family morphism over identity. *)
+
+(** 将固定基底纤维映射视为恒等基底上的族态射。 *)
+
+Program Definition fam_map_to_fam {X : SetC} {A B : FamS X} (f : A →Fam B)
+  : FamF (FixedFamC A) (FixedFamC B)
+  := MakeFamF id_resp {|fiber_map := fam_map_reindex_id B ∘Fam f|}.
+
+(** Embed fixed-base families into the category of all coherent families. *)
+
+(** 将固定基底族嵌入全部相干族的范畴。 *)
+
+Program Definition FamFixedF (X : SetC)
+  : Fct (FamSCat X) FamCat
+  :=
+  {|fobj := FixedFamC
+  ; fmap A B := fam_map_to_fam
+  ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+  |}.
+Next Obligation.
+  intros f g H. exists (λ x, reflS (x := x)). intros x a.
+  transitivity (f x a); [apply transpS_id | exact (H x a)].
+Qed.
+Next Obligation.
+  exists (λ x, reflS (x := x)). intros x a. apply transpS_id.
+Qed.
+Next Obligation.
+  exists (λ x, reflS (x := x)). intros x a. apply transpS_id.
+Qed.
+
+(** A fixed-base family map induces a respectful map of total spaces. *)
+
+(** 固定基底族映射诱导全空间的保相等映射。 *)
+
+Definition fam_map_total_resp {X : SetC} {A B : FamS X} (f : A →Fam B)
+  : SigS X A →r SigS X B
+  := fam_total_resp (fam_map_to_fam f).

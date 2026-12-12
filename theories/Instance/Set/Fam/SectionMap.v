@@ -20,12 +20,12 @@ Program Definition section_fam_map_resp {X : SetC} {A B : FamS X} (φ : A →Fam
   : SectionS A →r SectionS B
   :=
   {|func s :=
-     {|section x := fam_map φ x (s x)
+     {|section x := φ x (s x)
      |}
   |}.
 Next Obligation.
-  transitivity (fam_map φ y (transpS A p (s x))).
-  - symmetry. apply fam_map_naturality.
+  transitivity (φ y (transpS A p (s x))).
+  - symmetry. apply (fam_map_naturality φ).
   - apply func_proper. apply section_proper.
 Defined.
 Next Obligation. intros s t H x. apply func_proper. exact (H x). Defined.
@@ -38,15 +38,15 @@ Infix "▷Fam" := section_fam_map_resp
 (** 将固定基底族态射作用于截面的每个值。 *)
 
 Program Definition section_map {U V : FamC} (φ : FamF U V) (s : SectionS_resp U)
-  : SectionS_resp V[famF_base φ]S
+  : SectionS_resp V[φ]S
   :=
-  {|section x := famF_fam φ x (s x)
+  {|section x := fiber_map φ x (s x)
   |}.
 Next Obligation.
-  change (transpS V (@func_proper _ _ (famF_base φ) x y p)
-    (famF_fam φ x (s x)) ≈S famF_fam φ y (s y)).
-  transitivity (famF_fam φ y (transpS U p (s x))).
-  - symmetry. apply famF_naturality.
+  change (transpS V (@func_proper _ _ φ x y p)
+    (fiber_map φ x (s x)) ≈S fiber_map φ y (s y)).
+  transitivity (fiber_map φ y (transpS U p (s x))).
+  - symmetry. apply (fam_map_naturality (fiber_map φ)).
   - apply func_proper. exact (section_proper s p).
 Defined.
 
@@ -65,7 +65,7 @@ Proof. intros s t H x. apply func_proper. exact (H x). Qed.
 (** 族态射保相等地作用于相干截面广集。 *)
 
 Definition section_map_resp {U V : FamC} (φ : FamF U V)
-  : SectionS U →r SectionS V[famF_base φ]S
+  : SectionS U →r SectionS V[φ]S
   :=
   {|func := section_map φ
   ; func_proper := section_map_proper φ
@@ -77,20 +77,20 @@ Definition section_map_resp {U V : FamC} (φ : FamF U V)
 (** 沿任意指向源族的基底映射的截面也可逐纤维映射，输出位于复合基底映射之上。 *)
 
 Program Definition section_map_over {X : SetC} {U V : FamC} (φ : FamF U V)
-    (f : X →r famC_base U) (s : SectionS_resp U[f]S)
-  : SectionS_resp V[famF_base φ ∘r f]S
+    (f : X →r U) (s : SectionS_resp U[f]S)
+  : SectionS_resp V[φ ∘r f]S
   :=
-  {|section x := famF_fam φ (f x) (s x)
+  {|section x := fiber_map φ (f x) (s x)
   |}.
 Next Obligation.
-  change (transpS V (@func_proper _ _ (famF_base φ ∘r f) x y p)
-    (famF_fam φ (f x) (s x)) ≈S famF_fam φ (f y) (s y)).
+  change (transpS V (@func_proper _ _ (φ ∘r f) x y p)
+    (fiber_map φ (f x) (s x)) ≈S fiber_map φ (f y) (s y)).
   pose (q := @func_proper _ _ f x y p).
-  transitivity (transpS V (@func_proper _ _ (famF_base φ) _ _ q)
-    (famF_fam φ (f x) (s x))).
+  transitivity (transpS V (@func_proper _ _ φ _ _ q)
+    (fiber_map φ (f x) (s x))).
   - apply transpS_witness_independent.
-  - transitivity (famF_fam φ (f y) (transpS U q (s x))).
-    + symmetry. apply famF_naturality.
+  - transitivity (fiber_map φ (f y) (transpS U q (s x))).
+    + symmetry. apply (fam_map_naturality (fiber_map φ)).
     + apply func_proper. exact (section_proper s p).
 Defined.
 
@@ -102,7 +102,7 @@ Notation "φ '▷[' f ']' s" := (section_map_over φ f s)
 (** 该运算保持各参数指定的等价关系。 *)
 
 Global Instance section_map_over_proper {X : SetC} {U V : FamC}
-    (φ : FamF U V) (f : X →r famC_base U)
+    (φ : FamF U V) (f : X →r U)
   : Proper (SectionEq ==> SectionEq) (section_map_over φ f).
 Proof. intros s t H x. apply func_proper. exact (H x). Qed.
 
@@ -113,11 +113,11 @@ Proof. intros s t H x. apply func_proper. exact (H x). Qed.
 
 Theorem section_map_equiv {U V : FamC} {φ ψ : FamF U V}
     (Hφψ : FamFEq φ ψ) {s t : SectionS_resp U} (Hst : s ≈s t)
-  : ∃ p : famF_base φ ≈f famF_base ψ,
+  : ∃ p : φ ≈f ψ,
       ∀ x, transpS V (p x) ((φ ▷ s) x) ≈S (ψ ▷ t) x.
 Proof.
   destruct Hφψ as [p Hp]. exists p. intros x.
-  transitivity (famF_fam ψ x (s x)).
+  transitivity (fiber_map ψ x (s x)).
   - exact (Hp x (s x)).
   - apply func_proper. exact (Hst x).
 Qed.
@@ -126,7 +126,7 @@ Qed.
 
 (** [section_map] 与恒等的相容性。 *)
 
-Theorem section_map_id {U : FamC} (s : SectionS_resp U) (x : famC_base U)
+Theorem section_map_id {U : FamC} (s : SectionS_resp U) (x : U)
   : (fam_id ▷ s) x ≈S s x.
 Proof. reflexivity. Qed.
 
@@ -136,7 +136,7 @@ Proof. reflexivity. Qed.
 
 Theorem section_map_comp {U V W : FamC} (ψ : FamF V W) (φ : FamF U V)
     (s : SectionS_resp U)
-  : (fam_comp ψ φ ▷ s) ≈s (ψ ▷[famF_base φ] (φ ▷ s)).
+  : (fam_comp ψ φ ▷ s) ≈s (ψ ▷[φ] (φ ▷ s)).
 Proof. intros x. reflexivity. Qed.
 
 (** The action over a base map is the ordinary action of the corresponding
@@ -146,7 +146,7 @@ Proof. intros x. reflexivity. Qed.
 (** 基底映射上的作用等于相应重索引族态射的普通作用，再接截面的恒等比较。 *)
 
 Theorem section_map_reindex_family {X : SetC} {U V : FamC} (φ : FamF U V)
-    (f : X →r famC_base U) (s : SectionS_resp U[f]S)
+    (f : X →r U) (s : SectionS_resp U[f]S)
   : (φ⟦f⟧ ▷ s) ≈s section_reindex (φ ▷[f] s) (id_resp (X := X)).
 Proof. intros x. reflexivity. Qed.
 
@@ -156,7 +156,7 @@ Proof. intros x. reflexivity. Qed.
 (** 重索引与映射在同一纤维中给出相同值，两个重索引族记录由复合比较关联。 *)
 
 Theorem section_map_reindex {X : SetC} {U V : FamC} (φ : FamF U V)
-    (s : SectionS_resp U) (f : X →r famC_base U) (x : X)
+    (s : SectionS_resp U) (f : X →r U) (x : X)
   : (φ ▷[f] (section_reindex s f)) x ≈S section_reindex (φ ▷ s) f x.
 Proof. reflexivity. Qed.
 
@@ -165,7 +165,7 @@ Proof. reflexivity. Qed.
 (** 截面上的作用与其指向全空间的配对映射交换。 *)
 
 Theorem section_map_pair {U V : FamC} (φ : FamF U V) (s : SectionS_resp U)
-  : (fam_total_resp φ ∘r section_pair_resp U (id_resp (X := famC_base U))
-      (section_reindex s (id_resp (X := famC_base U))))
-    ≈f section_pair_resp V (famF_base φ) (φ ▷ s).
+  : (fam_total_resp φ ∘r section_pair_resp U (id_resp (X := U))
+      (section_reindex s (id_resp (X := U))))
+    ≈f section_pair_resp V φ (φ ▷ s).
 Proof. intros x. reflexivity. Qed.

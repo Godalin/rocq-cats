@@ -7,6 +7,7 @@ From Cats Require Import
 From Cats Require Import Instance.Set.Core.
 From Cats Require Import
   Instance.Set.Fam.Core
+  Instance.Set.Fam.Fixed
   Instance.Set.Fam.Cat.
 
 (** * Terms as Sections of Coherent Display Maps
@@ -53,12 +54,9 @@ Qed.
 
 (** 在一个上下文中组合类型及其显示截面族。 *)
 
-Program Definition DisplayTyTm (Γ : @Ob C)
+Definition DisplayTyTm (Γ : @Ob C)
   : FamC
-  :=
-  {|famC_base := P Γ
-  ; famC_fam := DisplayTerms Γ
-  |}.
+  := FixedFamC (DisplayTerms Γ).
 
 (** Substitute display sections by pulling them back. *)
 
@@ -163,10 +161,9 @@ Qed.
 
 Program Definition display_sub_fam {Γ Δ : @Ob C} (σ : Hom Δ Γ)
   : FamF (DisplayTyTm P Γ) (DisplayTyTm P Δ)
-  :=
-  {|famF_base := type_sub P σ
-  ; famF_fam A := display_term_sub_resp P σ (A := A)
-  |}.
+  := MakeFamF (type_sub P σ)
+    {|fiber_map := MakeFamMap (λ A, display_term_sub_resp P σ (A := A))
+        {|fam_map_naturality := _|}|}.
 Next Obligation. apply display_term_sub_conv. Qed.
 
 (** Coherent display sections form a family-valued presheaf. Its
