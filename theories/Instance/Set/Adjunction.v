@@ -29,9 +29,7 @@ Context {C D : Cat} {F : Fct C D} {G : Fct D C} (A : F ⊣ G).
 
 Program Definition AdjunctN@{u p +}
   : @Nat _ SetCat@{u p _ _} (LeftHomF F) (RightHomF G)
-  :=
-  {|nt X := (adjunct_resp A)^↑S
-  |}.
+  := MakeNat {|nt X := (adjunct_resp A)^↑S|} {|nat_naturality := _|}.
 Next Obligation.
   intros [h]. constructor.
   change ((snd f ∘ h ∘ fmap F (fst f))^♯[A] ≈

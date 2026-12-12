@@ -148,9 +148,7 @@ Defined.
 
 Program Definition FamFiberTotalN@{u p +} (X : SetC@{u p})
   : (FamSumF X ∘F SliceFamF X) ⇒ (@IdF (SetCat /C X))
-  :=
-  {|nt := fiber_total_slice
-  |}.
+  := MakeNat {|nt := fiber_total_slice|} {|nat_naturality := _|}.
 Next Obligation. intros a. reflexivity. Qed.
 
 (** Taking fibers and then total spaces is naturally isomorphic to the slice
@@ -239,9 +237,7 @@ Defined.
 
 Program Definition FamTotalFiberN@{u p +} (X : SetC@{u p})
   : (SliceFamF X ∘F FamSumF X) ⇒ (@IdF (FamSCat X))
-  :=
-  {|nt := total_fiber_elim
-  |}.
+  := MakeNat {|nt := total_fiber_elim|} {|nat_naturality := _|}.
 Next Obligation.
   intros x [[y a] p]. cbn.
   transitivity (transpS Y p (fam_map f y a)).

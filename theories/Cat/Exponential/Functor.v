@@ -168,9 +168,7 @@ Definition ExpContraF (Y : @Ob C)
 
 Program Definition ExpFixedN (X : @Ob C)
   : AtLF ExpBiF X ⇒ ExpF X
-  :=
-  {|nt Y := id
-  |}.
+  := MakeNat {|nt Y := id|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite comp_id_l, comp_id_r. apply exp_dimap_id_r.
 Qed.

@@ -138,9 +138,9 @@ Next Obligation. intros p. exact (fmap_comp (obj := FG) f g p.1). Qed.
 
 Program Definition RelationGluingLeftN
   : RelationGluingF ⇒ F
-  :=
-  {|nt X := π1[F X,G X] ∘r subset_inclusion_resp
-  |}.
+  := MakeNat
+    {|nt X := π1[F X,G X] ∘r subset_inclusion_resp|}
+    {|nat_naturality := _|}.
 Next Obligation. intros p. reflexivity. Qed.
 
 (** Forget the syntactic/left value and the relation witness. *)
@@ -149,9 +149,9 @@ Next Obligation. intros p. reflexivity. Qed.
 
 Program Definition RelationGluingRightN
   : RelationGluingF ⇒ G
-  :=
-  {|nt X := π2[F X,G X] ∘r subset_inclusion_resp
-  |}.
+  := MakeNat
+    {|nt X := π2[F X,G X] ∘r subset_inclusion_resp|}
+    {|nat_naturality := _|}.
 Next Obligation. intros p. reflexivity. Qed.
 
 (** ** Lifting Related Natural Maps
@@ -178,9 +178,9 @@ Context {H : Fct J SetCat@{u q _ _}}
 
 Program Definition RelationGluingPairN
   : H ⇒ RelationGluingF
-  :=
-  {|nt X := subset_pair_resp ⟨α X, β X⟩ (related X)
-  |}.
+  := MakeNat
+    {|nt X := subset_pair_resp ⟨α X, β X⟩ (related X)|}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros x. exact (nat_naturality α f x, nat_naturality β f x).
 Qed.

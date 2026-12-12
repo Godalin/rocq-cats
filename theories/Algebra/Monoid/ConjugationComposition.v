@@ -53,7 +53,7 @@ Context {C : Cat}.
 
 Program Definition EndMonoidConjugationIdN (X : C)
   : EndMonoidConjugationF (@iso_refl C X) ⇒ IdF
-  := {|nt _ := id[X]|}.
+  := MakeNat {|nt _ := id[X]|} {|nat_naturality := _|}.
 Next Obligation.
   change (@HomEq C X X
     (@comp C X X X id[X] (@fmap _ _ (EndMonoidConjugationF (@iso_refl C X)) tt tt f))
@@ -80,7 +80,7 @@ Program Definition EndMonoidConjugationCompN {X Y Z : C}
     (i : X ≅ Y) (j : Y ≅ Z)
   : EndMonoidConjugationF (iso_trans i j) ⇒
       (EndMonoidConjugationF j ∘F EndMonoidConjugationF i)
-  := {|nt _ := id[Z]|}.
+  := MakeNat {|nt _ := id[Z]|} {|nat_naturality := _|}.
 Next Obligation.
   change (@HomEq C Z Z
     (@comp C Z Z Z id[Z] (@fmap _ _ (EndMonoidConjugationF (iso_trans i j)) tt tt f))
@@ -125,7 +125,7 @@ Context {C : Cat}.
 Program Definition EndMonoidConjugationEqN {X Y : C}
     (i j : X ≅ Y) (E : i.1 ≈ j.1)
   : EndMonoidConjugationF i ⇒ EndMonoidConjugationF j
-  := {|nt _ := id[Y]|}.
+  := MakeNat {|nt _ := id[Y]|} {|nat_naturality := _|}.
 Next Obligation.
   change (@HomEq C Y Y
     (@comp C Y Y Y id[Y] (@fmap _ _ (EndMonoidConjugationF i) tt tt f))

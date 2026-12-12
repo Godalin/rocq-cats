@@ -17,6 +17,5 @@ From Cats Require Import
 Program Definition CodiscreteNatIso {J : Cat} {X : Type}
     (F G : Fct J (CodiscreteCat X))
   : F ≅N G
-  := ({|nt x := tt
-       |}; λ x, (tt; (tt, tt))).
+  := (MakeNat {|nt x := tt|} {|nat_naturality := _|}; λ x, (tt; (tt, tt))).
 Next Obligation. exact tt. Defined.

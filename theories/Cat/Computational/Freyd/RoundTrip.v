@@ -148,9 +148,7 @@ Next Obligation. reflexivity. Qed.
 
 Program Definition FreydRoundTripToN
   : (FreydRoundTripToF ∘F FreydRoundTripFromF) ⇒ (@IdF D)
-  :=
-  {|nt X := id
-  |}.
+  := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation.
   transitivity f; [exact (@comp_id_l D X Y f) |
     symmetry; exact (@comp_id_r D X Y f)].
@@ -163,9 +161,7 @@ Qed.
 Program Definition FreydRoundTripFromN
   : (FreydRoundTripFromF ∘F FreydRoundTripToF) ⇒
       (@IdF (FreydComputations FreydRoundTrip))
-  :=
-  {|nt X := id
-  |}.
+  := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation.
   transitivity f;
     [exact (@comp_id_l (FreydComputations FreydRoundTrip) X Y f) |

@@ -59,9 +59,9 @@ N_{\mathrm v}(T)_m \arrow[r,"{N_{\mathrm v}(F)_m}"'] & N_{\mathrm v}(U)_m
 Program Definition VtxNerveN@{u p +} {X Y : SetC} {C D : Cat}
     {T : Fct (EqGpd X) C} {U : Fct (EqGpd Y) D} (F : T →ᵥ U)
   : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Nᵥ(U)
-  :=
-  {|nt n := (vertex_diagram_postcomp_resp (J := [Ord n]) F)^↑S
-  |}.
+  := MakeNat
+    {|nt n := (vertex_diagram_postcomp_resp (J := [Ord n]) F)^↑S|}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [P]. refine {|lower := _
                      |}.

@@ -139,7 +139,7 @@ Definition slice_reindex_square_cartesian {X Y : C} (f : Hom X Y)
 
 Program Definition SliceReindexSquareN {X Y : C} (f : Hom X Y)
   : (SliceArrowF C X ∘F SliceReindexF f) ⇒ SliceArrowF C Y
-  := {|nt := slice_reindex_square f|}.
+  := MakeNat {|nt := slice_reindex_square f|} {|nat_naturality := _|}.
 Next Obligation.
   split.
   - apply slice_reindex_map_β2.

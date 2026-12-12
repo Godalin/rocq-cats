@@ -218,9 +218,7 @@ Next Obligation. intros n m h. destruct h. reflexivity. Defined.
 
 Program Definition NeEmbedN (A : Ty B)
   : NePsh A ⇒ TmRenamingPsh A
-  :=
-  {|nt Γ := embed_ne_resp Γ A
-  |}.
+  := MakeNat {|nt Γ := embed_ne_resp Γ A|} {|nat_naturality := _|}.
 Next Obligation. intros n. apply tm_eq_of_eq. apply embed_rename_ne. Qed.
 
 (** The normal embedding is natural for the same reason. *)
@@ -229,9 +227,7 @@ Next Obligation. intros n. apply tm_eq_of_eq. apply embed_rename_ne. Qed.
 
 Program Definition NfEmbedN (A : Ty B)
   : NfPsh A ⇒ TmRenamingPsh A
-  :=
-  {|nt Γ := embed_nf_resp Γ A
-  |}.
+  := MakeNat {|nt Γ := embed_nf_resp Γ A|} {|nat_naturality := _|}.
 Next Obligation. intros v. apply tm_eq_of_eq. apply embed_rename_nf. Qed.
 
 (** The strict eta-expansion/renaming law is exactly naturality. *)
@@ -240,9 +236,7 @@ Next Obligation. intros v. apply tm_eq_of_eq. apply embed_rename_nf. Qed.
 
 Program Definition NeutralEtaN (A : Ty B)
   : NePsh A ⇒ NfPsh A
-  :=
-  {|nt Γ := eta_expand_ne_resp Γ A
-  |}.
+  := MakeNat {|nt Γ := eta_expand_ne_resp Γ A|} {|nat_naturality := _|}.
 Next Obligation. intros n. apply eta_expand_ne_rename. Qed.
 
 (** The two paths from neutral syntax to beta/eta terms agree as natural

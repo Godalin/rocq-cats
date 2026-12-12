@@ -167,7 +167,7 @@ Definition slice_reindex_id_iso {X : C} (A : SliceOb C X)
 
 Program Definition SliceReindexIdN (X : C)
   : (@IdF (C /C X)) ⇒ (SliceReindexF (id[X]))
-  := {|nt := slice_reindex_id|}.
+  := MakeNat {|nt := slice_reindex_id|} {|nat_naturality := _|}.
 Next Obligation.
   apply (pullback_hom_ext (pullback_universal (f := id[X]) (g := slice_arrow Y))).
   - cbn. rewrite <- !comp_assoc, !pb_β1. exact (slice_comm f).
@@ -230,7 +230,7 @@ Definition slice_reindex_comp_iso {X Y Z : C}
 Program Definition SliceReindexCompN {X Y Z : C} (f : Hom Y Z) (g : Hom X Y)
   : (SliceReindexF g ∘F SliceReindexF f)
       ⇒ (SliceReindexF (f ∘ g))
-  := {|nt := slice_reindex_comp f g|}.
+  := MakeNat {|nt := slice_reindex_comp f g|} {|nat_naturality := _|}.
 Next Obligation.
   apply (pullback_hom_ext
     (pullback_universal (f := f ∘ g) (g := slice_arrow Y0))).
@@ -313,7 +313,7 @@ Defined.
 
 Program Definition SliceReindexEqN {X Y : C} {f g : Hom X Y} (H : f ≈ g)
   : SliceReindexF f ⇒ SliceReindexF g
-  := {|nt := slice_reindex_equiv H|}.
+  := MakeNat {|nt := slice_reindex_equiv H|} {|nat_naturality := _|}.
 Next Obligation.
   apply (pullback_hom_ext (pullback_universal (f := g) (g := slice_arrow Y0)));
     repeat first [rewrite <- comp_assoc | rewrite pb_β1 | rewrite pb_β2].
@@ -400,7 +400,8 @@ Qed.
 Theorem slice_reindex_unit_l {X Y : C} (f : Hom X Y)
     (H : id ∘ f ≈ f) (A : SliceOb C Y)
   : SliceHomToHom (A⟦H⟧C ∘/C A⟨id, f⟩C ∘/C
-      slice_reindex_map f (slice_reindex_id A)) ≈ SliceHomToHom (slice_id A[f]C).
+      slice_reindex_map f (slice_reindex_id A))
+    ≈ SliceHomToHom (slice_id A[f]C).
 Proof.
   apply slice_reindex_hom_ext. cbn.
   repeat first [rewrite <- comp_assoc | rewrite pb_β2 | rewrite comp_id_l

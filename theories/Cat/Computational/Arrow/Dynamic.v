@@ -358,8 +358,7 @@ Definition ArrowMonad
 
 Program Definition ArrowMonadUnderlyingIso
   : (ArrowMonad : Fct SetCat SetCat) ≅N ArrowGlobalF AA
-  := ({|nt X := id_resp
-      |}; _).
+  := (MakeNat {|nt X := id_resp|} {|nat_naturality := _|}; _).
 Next Obligation. intros m. reflexivity. Qed.
 Next Obligation.
   intros X. exists id_resp. split; intros m; reflexivity.
@@ -488,8 +487,7 @@ Program Definition DynamicNamingF
 
 Program Definition DynamicEvaluationNamingIso
   : (DynamicEvaluationF ∘F DynamicNamingF) ≅N (@IdF (ComputationCat AA))
-  := ({|nt X := id
-      |}; _).
+  := (MakeNat {|nt X := id|} {|nat_naturality := _|}; _).
 Next Obligation.
   change (id ∘ arrow_dynamic_eval AA (arrow_dynamic_name AA f) ≈ f ∘ id).
   rewrite comp_id_l, comp_id_r. exact (arrow_dynamic_eval_name AA f).
@@ -508,8 +506,7 @@ Defined.
 Program Definition DynamicNamingEvaluationIso
   : (DynamicNamingF ∘F DynamicEvaluationF) ≅N
     (@IdF (KleisliCat (ArrowMonad AA)))
-  := ({|nt X := id
-      |}; _).
+  := (MakeNat {|nt X := id|} {|nat_naturality := _|}; _).
 Next Obligation.
   transitivity (arrow_dynamic_name AA (arrow_dynamic_eval AA f)).
   - exact (@kleisli_comp_id_l SetCat (ArrowMonad AA) X Y

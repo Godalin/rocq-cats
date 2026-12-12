@@ -184,7 +184,7 @@ Next Obligation. exact (kleisli_extend_assoc M g f). Qed.
 Program Definition KleisliCompositeIso
   : KleisliExtendF ∘F KleisliPureF
     ≅N (M : Fct C C)
-  := ({|nt X := id|}; _).
+  := (MakeNat {|nt X := id|} {|nat_naturality := _|}; _).
 Next Obligation.
   change (id ∘ kleisli_extend M (return[M; f])
     ≈ fmap M f ∘ id).

@@ -216,9 +216,7 @@ Qed.
 
 Program Definition adj_unit
   : IdF ⇒ G ∘F F
-  :=
-  {|nt X := adjunct id
-  |}.
+  := MakeNat {|nt X := adjunct id|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite <- (adjunct_comp_r id f), comp_id_l.
   rewrite <- (adjunct_comp_l (fmap F f) id), comp_id_r. reflexivity.
@@ -230,9 +228,7 @@ Qed.
 
 Program Definition adj_counit
   : F ∘F G ⇒ IdF
-  :=
-  {|nt Y := unadjunct id
-  |}.
+  := MakeNat {|nt Y := unadjunct id|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite <- (unadjunct_comp_r (id[G Y]) (fmap G f)), comp_id_l.
   rewrite <- (unadjunct_comp_l f (id[G X])), comp_id_r. reflexivity.
@@ -353,9 +349,7 @@ Context (hom_comp_l : ∀ X Y Y' (k : Hom Y Y') (f : Hom (F X) Y),
 
 Program Definition HomAdjunctN
   : LeftHomF F ⇒ RightHomF G
-  :=
-  {|nt X := (φ (fst X) (snd X))^↑S
-  |}.
+  := MakeNat {|nt X := (φ (fst X) (snd X))^↑S|} {|nat_naturality := _|}.
 Next Obligation.
   intros [h]. constructor.
   change (φ (fst Y) (snd Y) (snd f ∘ h ∘ fmap F (fst f))

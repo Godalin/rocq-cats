@@ -27,4 +27,4 @@ Example actual_naturality (f : BoolTripleAutGroup)
   : E.1 tt ∘ @fmap _ _ BoolTripleAutActionF tt tt f ≈
       @fmap _ _ BoolTripleAutActionF tt tt
         (@fmap _ _ BoolTripleAutSwapTransportF tt tt f) ∘ E.1 tt.
-Proof. exact (@nat_naturality _ _ _ _ E.1 tt tt f). Qed.
+Proof. exact (nat_naturality E.1 f). Qed.

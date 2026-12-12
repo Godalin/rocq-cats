@@ -41,7 +41,7 @@ Example square_naturality (f g : Hom (Y × A) Ω) (H : f ⊢Ω g)
       ∘ fmap (PredicateReindexF k ∘F PredicateExistsF (π1 : Hom (Y × A) Y)) H
     ≈ fmap (PredicateExistsF (π1 : Hom (X × A) X)
         ∘F PredicateReindexF (k × id[A])) H ∘ existential_square.1 f.
-Proof. apply nat_naturality. Qed.
+Proof. exact (nat_naturality existential_square.1 H). Qed.
 
 Example substitution_stability (f : Hom (Y × A) Ω)
   : (∃Ω[(π1 : Hom (Y × A) Y)] f) ∘ k

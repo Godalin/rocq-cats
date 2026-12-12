@@ -73,7 +73,9 @@ Local Instance gluing_terminal : HasTerminal G := Gluing_HasTerminal IdF.
 
 Program Definition RealizationSyntaxAppN (A U : Ty B)
   : PointwiseProductF (S (ty_arr A U)) (S A) ⇒ S U
-  := {|nt Γ := {|func z := {|lower := tm_app (lower (fst z)) (lower (snd z))|}|}|}.
+  := MakeNat
+    {|nt Γ := {|func z := Lift (tm_app (lower (fst z)) (lower (snd z)))|}|}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [[t] [a]] [[v] [c]] [[h] [k]]. refine {|lower := _|}.
   exact (tm_eq_app h k).
@@ -87,10 +89,15 @@ Next Obligation. intros [[t] [a]]. refine {|lower := _|}. reflexivity. Qed.
 
 Program Definition RealizationAppN (A U : Ty B)
   : PointwiseProductF (R (ty_arr A U)) (R A) ⇒ R U
-  := {|nt Γ := {|func z :=
-      (({|lower := tm_app (lower (fst (fst z).1)) (lower (fst (snd z).1))|},
-        {|lower := kripke_eval (SemF A) (SemF U)
-          (lower (snd (fst z).1)) (lower (snd (snd z).1))|}); _)|}|}.
+  := MakeNat
+    {|nt Γ :=
+      {|func z :=
+        ((Lift (tm_app (lower (fst (fst z).1)) (lower (fst (snd z).1))),
+          {|lower := kripke_eval (SemF A) (SemF U)
+            (lower (snd (fst z).1)) (lower (snd (snd z).1))|}); _)
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   destruct z as [[[[t] [v]] h] [[[a] [w]] k]].
   exact (realizes_tm_eq U Γ _ _ _

@@ -41,9 +41,9 @@ Program Definition ArrowHasAssociator
   : @HasTensorAssoc (ComputationCat A) (ArrowHasBinoidal A)
   :=
   {|TensorAssocRIso X Y :=
-      ({|nt Z := fmap J (@tensor_assoc C _ _ X Y Z).1
-        ; nat_naturality Z Z' h := arrow_context_assoc A h
-        |}; λ Z,
+      (MakeNat
+        {|nt Z := fmap J (@tensor_assoc C _ _ X Y Z).1|}
+        {|nat_naturality Z Z' h := arrow_context_assoc A h|}; λ Z,
           let i := @tensor_assoc C _ _ X Y Z in
           fct_is_iso J i.1 i.2)
   ; isTensorAssoc :=
@@ -75,15 +75,15 @@ Program Definition ArrowHasUnitors
   :=
   {|tensor_unit := (𝐈 : C)
   ; TensorUnitorLIso :=
-      ({|nt X := fmap J (@tensor_unitor_l C _ _ X).1
-        ; nat_naturality X Y f := arrow_second_projection A f 1
-        |}; λ X,
+      (MakeNat
+        {|nt X := fmap J (@tensor_unitor_l C _ _ X).1|}
+        {|nat_naturality X Y f := arrow_second_projection A f 1|}; λ X,
           let i := @tensor_unitor_l C _ _ X in
           fct_is_iso J i.1 i.2)
   ; TensorUnitorRIso :=
-      ({|nt X := fmap J (@tensor_unitor_r C _ _ X).1
-        ; nat_naturality X Y f := arrow_first_projection A f 1
-        |}; λ X,
+      (MakeNat
+        {|nt X := fmap J (@tensor_unitor_r C _ _ X).1|}
+        {|nat_naturality X Y f := arrow_first_projection A f 1|}; λ X,
           let i := @tensor_unitor_r C _ _ X in
           fct_is_iso J i.1 i.2)
   ; isTensorUnitors :=

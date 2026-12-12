@@ -138,11 +138,12 @@ Definition sample_position (n : nat)
 
 Program Definition TimeN
   : SimplicialCylinderF (Δ[2]) ⇒ WitnessX
-  :=
-  {|nt n :=
+  := MakeNat
+    {|nt n :=
       {|func z := Nat.eqb (fin_rank (lower (snd z) (sample_position n))) 0
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation. intros z z' E. exact true. Defined.
 Next Obligation. intros z. exact false. Defined.
 

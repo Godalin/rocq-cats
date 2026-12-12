@@ -69,7 +69,9 @@ Qed.
 
 (** 用完全相同的给定保相等分量恢复自然映射。 *)
 
-Program Definition PromonadRecoveredN : P ⇒ Q := {|nt XY := match XY as xy return (P xy →r Q xy) with (X,Y) => m X Y end|}.
+Program Definition PromonadRecoveredN : P ⇒ Q := MakeNat
+  {|nt XY := match XY as xy return (P xy →r Q xy) with (X,Y) => m X Y end|}
+  {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [A B], Y as [A' B'], f as [f g]. intro x.
   change (m A' B' (dimap[P; f; g] x) ≈S dimap[Q; f; g] (m A B x)).
@@ -94,7 +96,7 @@ Definition PromonadGivenF : Fct CP CQ
 
 Program Definition PromonadRecoveredCompareN
   : PromonadMapF P Q HP HQ PromonadRecoveredN Hu promonad_recovery_seq ⇒ PromonadGivenF
-  := {|nt X := @id CQ X|}.
+  := MakeNat {|nt X := @id CQ X|} {|nat_naturality := _|}.
 Next Obligation.
   change (@HomEq CQ X Y (@comp CQ X Y Y (@id CQ Y) (m X Y f))
     (@comp CQ X X Y (m X Y f) (@id CQ X))).

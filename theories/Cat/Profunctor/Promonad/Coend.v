@@ -114,7 +114,7 @@ Context (H : HasPromonadOps P) `{HC : !HasProfComp C C C P P}.
 (** 乘法在每个边界处恰好使用选定中介。 *)
 
 Program Definition PromonadCompN : (P ∘Pr P) ⇒ P
-  := {|nt '(X,Z) := promonad_coend_mul P H|}.
+  := MakeNat {|nt '(X,Z) := promonad_coend_mul P H|} {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [X Z], Y as [X' Z'], f as [f g].
   change ((promonad_coend_mul P H ∘r dimap[P ∘Pr P; f; g]) ≈f

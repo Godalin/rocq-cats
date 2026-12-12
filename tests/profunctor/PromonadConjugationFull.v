@@ -12,7 +12,9 @@ Definition sequencing (X Y Z : S.B.S.C) (x : P (X,Y)) (y : P (Y,Z))
 Definition F := PromonadMapF P P H H IdN pure sequencing.
 Definition full : is_full F.
 Proof. intros X Y y. exists y. reflexivity. Defined.
-Program Definition flipN : PromonadPureF P H ⇒ PromonadPureF P H := {|nt X := true|}.
+Program Definition flipN : PromonadPureF P H ⇒ PromonadPureF P H := MakeNat
+  {|nt X := true|}
+  {|nat_naturality := _|}.
 Next Obligation. reflexivity. Qed.
 Definition E : PromonadPureF P H ≅N PromonadPureF P H.
 Proof. exists flipN. intro X. exists true. split; reflexivity. Defined.

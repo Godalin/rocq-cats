@@ -586,6 +586,27 @@ foundation at a time and adapt all actual importers in its candidate.
 | D3. Categories | [Cat/Core.v](../../theories/Cat/Core.v), ordinary category constructions/models and every affected generated category-parent view. | Preserve selected HomSet, derived Hom/HomEq and independent object/Hom/equality/law levels. Keep the current setoid and respectful-map foundation. Include the full library/full Cats boundary because the impact is global. |
 | D4. Setoids and respectful maps | [Set/Core.v](../../theories/Set/Core.v), [Set/Morphism.v](../../theories/Set/Morphism.v), foundational set operations and every actual downstream construction. | Migrate SetC/FunS_resp, preserving carrier/equality independence, selected equality laws, function coercion, Proper rewriting and accepted primitive composition/transport computations. Keep Set free of category dependencies. This is the final broad foundational gate. |
 
+#### Packed inputs for D2 and D3
+
+`Nat` extends `Components`. Its naturality witness depends directly on the
+inherited `hasComponents` key. Use the same projection to evaluate `α X` and
+to state naturality so that rewriting sees the same term on both paths.
+Check that packing a chosen family with `NatOfComponents` and projecting
+it back preserves both the family and the supplied witness by reduction.
+
+`Fct` and `Cat` still serve as native parents. Moving these two bundles
+requires a separate Minks capability. For example, `HasMonad` takes the
+whole endofunctor. Once a generated functor parent is flattened, the
+object map alone cannot fill that slot. Similarly, `HasTerminal` needs
+the whole category in `CartCat`. A `with` input currently names a field
+or parameter, so neither the parent name nor one of its fields suffices.
+
+Before migrating either bundle, check that a child can use the instantiated
+parent reconstructed from its inherited keys as a mixin argument. The
+reconstruction must preserve the selected maps and laws by reduction,
+without storing a second parent or searching for a replacement. Check both
+the child and its relative exports at independent universe levels.
+
 ### Wave E: final closure
 
 Re-scan the final source and include newly introduced interfaces. Check all

@@ -1204,12 +1204,13 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 | `matching_value a i` | `a i` via `SieveMatchingToMatchingValues` | [Sieve/Matching.v](../../theories/Instance/Set/Sieve/Matching.v) |
 | `slice_map f` | `SliceHomToHom f`, or `f` at the expected Hom type | [Slice/Core.v](../../theories/Cat/Slice/Core.v) |
 | `MakeContextMap T X Y square` | `ContextMapOfArrowHom T X Y square` | [DTT/Comprehension.v](../../theories/DTT/Comprehension.v) |
+| `NatOfComponents` on a raw function and proof | `MakeNat` on the two components, or `NatOfComponents` on a packed family and its naturality | [Cat/Natural.v](../../theories/Cat/Natural.v) |
 
 ## Nat records and direct N constructions
 
 On `828db11`, the user approved using direct `IdN` / `CompN` names and
-`CartCat`. This coordinated slice makes `Nat F G` a record with constructor
-`NatOfComponents`. `IdN`, `CompN`, `InvN`, `WhiskerLN`,
+`CartCat`. The original record constructor `NatOfComponents` is now the
+generated packing function from `Components`. `IdN`, `CompN`, `InvN`, `WhiskerLN`,
 `WhiskerRN`, `HCompN` and `OpN` are the construction definitions
 themselves. The former `idN` notation and default transformation instances
 are removed. Laws and the naturality field use the reviewed `nat_*`

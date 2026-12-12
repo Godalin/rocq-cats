@@ -154,9 +154,7 @@ Program Definition FreeN {G : Graph} {C : Cat}
     (Hα : ∀ x y (e : Edge x y),
       α y ∘ fmap F (path_edge e) ≈ fmap H (path_edge e) ∘ α x)
   : F ⇒ H
-  :=
-  {|nt := α
-  |}.
+  := MakeNat {|nt := α|} {|nat_naturality := _|}.
 Next Obligation.
   induction f; cbn.
   - rewrite (fmap_id (IsFct := isFct F) (X := x)),

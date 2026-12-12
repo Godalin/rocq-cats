@@ -53,9 +53,7 @@ Defined.
 
 Program Definition ArrowValuePureN
   : IdF ⇒ ArrowGlobalF A
-  :=
-  {|nt X := arrow_value_pure X
-  |}.
+  := MakeNat {|nt X := arrow_value_pure X|} {|nat_naturality := _|}.
 Next Obligation.
   intros x.
   change (arr[A; const_resp UnitS (f x)] ≈

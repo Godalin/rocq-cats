@@ -116,7 +116,7 @@ Context {C : Cat} {X Y : @Ob C} (i : X ≅ Y).
 Program Definition EndMonoidConjugationUnitN
   : (EndMonoidConjugationF (iso_symm i) ∘F EndMonoidConjugationF i) ⇒
       (IdF : Fct B(EndMonoid C X) B(EndMonoid C X))
-  := {|nt _ := id[X]|}.
+  := MakeNat {|nt _ := id[X]|} {|nat_naturality := _|}.
 Next Obligation.
   change (@HomEq C X X
     (@comp C X X X id[X] (@fmap _ _ (EndMonoidConjugationF (iso_symm i)) tt tt
@@ -132,7 +132,7 @@ Qed.
 Program Definition EndMonoidConjugationCounitN
   : (EndMonoidConjugationF i ∘F EndMonoidConjugationF (iso_symm i)) ⇒
       (IdF : Fct B(EndMonoid C Y) B(EndMonoid C Y))
-  := {|nt _ := id[Y]|}.
+  := MakeNat {|nt _ := id[Y]|} {|nat_naturality := _|}.
 Next Obligation.
   change (@HomEq C Y Y
     (@comp C Y Y Y id[Y] (@fmap _ _ (EndMonoidConjugationF i) tt tt

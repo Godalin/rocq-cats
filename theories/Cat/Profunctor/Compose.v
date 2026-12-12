@@ -361,9 +361,7 @@ Program Definition ProfCompInputN@{u p +} {C D E : Cat}
     {P P' : Fct ((C^op) ×C D) (SetCat@{u p _ _})}
     (β : Q ⇒ Q') (α : P ⇒ P') (X : C) (Z : E)
   : ProfCompKernel Q P X Z ⇒ ProfCompKernel Q' P' X Z
-  :=
-  {|nt AB := α (X,snd AB) × β (fst AB,Z)
-  |}.
+  := MakeNat {|nt AB := α (X,snd AB) × β (fst AB,Z)|} {|nat_naturality := _|}.
 Next Obligation.
   intros [x y]. split.
   - exact (nat_naturality α
@@ -462,9 +460,9 @@ Program Definition ProfCompMapN@{u p +} {C D E : Cat}
     `{HC' : !HasProfComp C D E Q' P'}
     (β : Q ⇒ Q') (α : P ⇒ P')
   : Q ∘Pr P ⇒ Q' ∘Pr P'
-  :=
-  {|nt XZ := coend_map (ProfCompInputN β α (fst XZ) (snd XZ))
-  |}.
+  := MakeNat
+    {|nt XZ := coend_map (ProfCompInputN β α (fst XZ) (snd XZ))|}
+    {|nat_naturality := _|}.
 Next Obligation.
   transitivity (coend_map (ProfCompInputN β α (fst Y) (snd Y)
     ∘Nv ProfCompBoundaryN Q P (fst f) (snd f))).
@@ -994,9 +992,9 @@ Defined.
 
 Program Definition ProfCompStrengthN (Z : C)
   : Q ∘Pr P ⇒ ProfContext (MC := MC) (Q ∘Pr P) Z
-  :=
-  {|nt XY := prof_comp_strength Z (fst XY) (snd XY)
-  |}.
+  := MakeNat
+    {|nt XY := prof_comp_strength Z (fst XY) (snd XY)|}
+    {|nat_naturality := _|}.
 Next Obligation.
   exact (prof_comp_strength_natural Z (fst f) (snd f)).
 Qed.

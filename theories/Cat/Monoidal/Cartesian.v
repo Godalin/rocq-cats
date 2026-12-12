@@ -58,10 +58,11 @@ Proof. apply bifct_sequence. Qed.
 
 Program Definition CartAssociatorN
   : Tensor3LF ProductF ⇒ Tensor3RF ProductF
-  :=
-  {|nt '((X, Y), Z)
-    := product_assoc.1
-  |}.
+  := MakeNat
+    {|nt '((X, Y), Z)
+      := product_assoc.1
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [[A B] D], Y as [[A' B'] D'],
     f as [[a b] d]. cbn.
@@ -125,9 +126,7 @@ Context {C : Cat} `{HC : !HasCart C}.
 
 Program Definition CartUnitorLN
   : (1 ×-) ⇒ IdF
-  :=
-  {|nt X := π2
-  |}.
+  := MakeNat {|nt X := π2|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite cross_η, product_β2. reflexivity.
 Qed.
@@ -138,9 +137,7 @@ Qed.
 
 Program Definition CartUnitorRN
   : (-× 1) ⇒ IdF
-  :=
-  {|nt X := π1
-  |}.
+  := MakeNat {|nt X := π1|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite cross_η, product_β1. reflexivity.
 Qed.

@@ -98,9 +98,9 @@ Let t Q P := @StrongProfComp C MC Q P (HC Q P).
 
 Program Definition StrongProfLeftUnitorFctN
   : AtLF T I ⇒ IdF
-  :=
-  {|nt P := (@StrongProfLeftUnitor C MC P (HC I P)).1
-  |}.
+  := MakeNat
+    {|nt P := (@StrongProfLeftUnitor C MC P (HC I P)).1|}
+    {|nat_naturality := _|}.
 Next Obligation.
   exact (@prof_left_unitor_natural C C X Y f.1 (HC I X) (HC I Y)).
 Qed.
@@ -122,9 +122,9 @@ Defined.
 
 Program Definition StrongProfRightUnitorFctN
   : AtRF T I ⇒ IdF
-  :=
-  {|nt P := (@StrongProfRightUnitor C MC P (HC P I)).1
-  |}.
+  := MakeNat
+    {|nt P := (@StrongProfRightUnitor C MC P (HC P I)).1|}
+    {|nat_naturality := _|}.
 Next Obligation.
   exact (@prof_right_unitor_natural C C X Y f.1 (HC X I) (HC Y I)).
 Qed.
@@ -190,9 +190,7 @@ Proof. exact (@bifct_sequence K T Q Q' P P' β α). Qed.
 
 Program Definition StrongProfTensorN
   : tensorF (IM := HasMonoidal_interchange StrongProfMonoidal) ⇒ T
-  :=
-  {|nt QP := id
-  |}.
+  := MakeNat {|nt QP := id|} {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [Q P], Y as [Q' P'], f as [β α].
   exact (strong_prof_monoidal_map β α).

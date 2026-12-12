@@ -61,9 +61,7 @@ Proof. apply free_object_extend_β. Qed.
 
 Program Definition FreeUnitN
   : IdF ⇒ U ∘F FreeFct
-  :=
-  {|nt := free_unit U
-  |}.
+  := MakeNat {|nt := free_unit U|} {|nat_naturality := _|}.
 Next Obligation. symmetry. apply free_fct_unit. Qed.
 
 (** Factorization gives the forward hom map. *)
@@ -186,9 +184,9 @@ Definition free_object_choice_iso {C D : Cat} (U : Fct D C)
 Program Definition FreeFctChoiceN {C D : Cat} (U : Fct D C)
     (K L : HasFreeObj U)
   : @FreeFct C D U K ⇒ @FreeFct C D U L
-  :=
-  {|nt X := (free_object_choice_iso U K L X).1.1
-  |}.
+  := MakeNat
+    {|nt X := (free_object_choice_iso U K L X).1.1|}
+    {|nat_naturality := _|}.
 Next Obligation.
   apply (universal_arrow_hom_unique U (@free_universal C D U K X)).
   rewrite (@fmap_comp _ _ _ _ (@isFct D C U) _ _ _
@@ -223,9 +221,7 @@ Definition free_fct_choice_iso {C D : Cat} (U : Fct D C)
 Program Definition AdjFreeRoundtripN {C D : Cat}
     {F : Fct C D} {U : Fct D C} (A : F ⊣ U)
   : @FreeFct C D U (AdjFreeObj A) ⇒ F
-  :=
-  {|nt X := id
-  |}.
+  := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite comp_id_l, comp_id_r.
   change (@free_object_extend C D U (AdjFreeObj A) X (F Y)

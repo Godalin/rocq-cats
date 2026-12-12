@@ -72,9 +72,7 @@ Qed.
 Local Program Definition DayUnitOpN (η : DayUnitF I ⇒ F)
   : (LiftF ∘F (ℎ2F (C := C^op) I)) ⇒
       (F ∘F FromDoubleOpF)
-  :=
-  {|nt X := η X
-  |}.
+  := MakeNat {|nt X := η X|} {|nat_naturality := _|}.
 Next Obligation. exact (nat_naturality η f). Qed.
 
 (** Extension after evaluation reuses presheaf Yoneda on the opposite,
@@ -124,9 +122,9 @@ Context {C : Cat} `{MC : !HasMonoidal C}.
 Program Definition LaxDayTensorN
     (L : LaxMonoidalFct C (SetCat@{u p _ _}))
   : DayValuesF L L ⇒ (L ∘F tensorF)
-  :=
-  {|nt q := lax_tensorN (hasLaxMonoidalF L) q
-  |}.
+  := MakeNat
+    {|nt q := lax_tensorN (hasLaxMonoidalF L) q|}
+    {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
   intros [x y]. exact (lax_tensor_natural L f g (x,y)).
@@ -140,9 +138,7 @@ Program Definition DayLaxTensorN
     {F : Fct C (SetCat@{u p _ _})}
     (β : DayValuesF F F ⇒ (F ∘F tensorF))
   : (tensorF ∘F (F ×F F)) ⇒ (F ∘F tensorF)
-  :=
-  {|nt q := β q
-  |}.
+  := MakeNat {|nt q := β q|} {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
   change (β (Y1,Y2) ∘ tensor_map (fmap F f) (fmap F g)

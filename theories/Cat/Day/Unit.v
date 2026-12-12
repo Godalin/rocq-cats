@@ -223,9 +223,7 @@ Context (F : Fct C (SetCat@{u p _ _})).
 
 Program Definition DayLeftOperationN
   : DayValuesF (DayUnitF I) F ⇒ (F ∘F T)
-  :=
-  {|nt q := _
-  |}.
+  := MakeNat {|nt q := _|} {|nat_naturality := _|}.
 Next Obligation.
   destruct q as [X Y].
   unshelve notypeclasses refine
@@ -279,9 +277,7 @@ Context (F : Fct C (SetCat@{u p _ _})).
 
 Program Definition DayRightOperationN
   : DayValuesF F (DayUnitF I) ⇒ (F ∘F T)
-  :=
-  {|nt q := _
-  |}.
+  := MakeNat {|nt q := _|} {|nat_naturality := _|}.
 Next Obligation.
   destruct q as [X Y].
   unshelve notypeclasses refine
@@ -750,9 +746,9 @@ Context {C : Cat} {T : Fct (C ×C C) C} {I : C}
 
 Program Definition DayUnitorLFctN (L : AtLF T I ≅N IdF)
   : AtLF (DayTensorF T) (DayUnitF I) ⇒ IdF
-  :=
-  {|nt F := @DayUnitorLN C T I L F (hasDay (DayUnitF I) F)
-  |}.
+  := MakeNat
+    {|nt F := @DayUnitorLN C T I L F (hasDay (DayUnitF I) F)|}
+    {|nat_naturality := _|}.
 Next Obligation.
   exact (@day_left_unitor_natural C T I X Y L
     (hasDay (DayUnitF I) X) (hasDay (DayUnitF I) Y) f).
@@ -776,9 +772,9 @@ Defined.
 
 Program Definition DayUnitorRFctN (R : AtRF T I ≅N IdF)
   : AtRF (DayTensorF T) (DayUnitF I) ⇒ IdF
-  :=
-  {|nt F := @DayUnitorRN C T I R F (hasDay F (DayUnitF I))
-  |}.
+  := MakeNat
+    {|nt F := @DayUnitorRN C T I R F (hasDay F (DayUnitF I))|}
+    {|nat_naturality := _|}.
 Next Obligation.
   exact (@day_right_unitor_natural C T I X Y R
     (hasDay X (DayUnitF I)) (hasDay Y (DayUnitF I)) f).

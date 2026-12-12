@@ -313,11 +313,12 @@ Program Definition CoyonedaInputN
     {F G : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _})}
     (α : F ⇒ G) (Z : @Ob C)
   : CoyonedaKernel F Z ⇒ CoyonedaKernel G Z
-  :=
-  {|nt AB :=
+  := MakeNat
+    {|nt AB :=
       {|func w := (α (snd AB) (fst w),snd w)
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [x h] [y k] [Hx Hh]. split.
   - exact (@func_proper _ _ (α (snd AB)) x y Hx).
@@ -335,11 +336,12 @@ Program Definition CoyonedaPostN
     (F : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _}))
     {Z Z' : @Ob C} (f : Hom Z Z')
   : CoyonedaKernel F Z ⇒ CoyonedaKernel F Z'
-  :=
-  {|nt AB :=
+  := MakeNat
+    {|nt AB :=
       {|func w := (fst w,{|lower := f ∘ lower (snd w)|})
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [x h] [y k] [Hx Hh]. split; [exact Hx |].
   refine {|lower := _|}. apply comp_proper; [reflexivity | exact (lower Hh)].

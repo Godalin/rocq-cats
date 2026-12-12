@@ -209,9 +209,7 @@ Definition gluing_fiber_lift_cartesian {A B : C} (f : Hom A B)
 Program Definition GluingFiberLiftN {A B : C} (f : Hom A B)
   : (GluingFiberInclusionF F A ∘F GluingFiberReindexF f)
       ⇒ GluingFiberInclusionF F B
-  :=
-  {|nt R := gluing_fiber_lift f R
-  |}.
+  := MakeNat {|nt R := gluing_fiber_lift f R|} {|nat_naturality := _|}.
 Next Obligation.
   split.
   - apply slice_reindex_map_β2.
@@ -320,7 +318,7 @@ Definition gluing_fiber_reindex_id_β2 (A : C) (R : GluingFiber F A)
       SliceHomToHom (GluingFiberReindexIdN A R) ≈ id.
 Proof.
   change (pb2 (fmap F (id[A])) (slice_arrow R) ∘
-    (SliceHomToHom (slice_reindex_equiv (symmetry (fmap_id (IsFct := isFct F) (X := A))) R)
+    (SliceHomToHom R⟦symmetry (fmap_id (IsFct := isFct F) (X := A))⟧C
       ∘ SliceHomToHom (slice_reindex_id R)) ≈ id).
   rewrite <- comp_assoc, slice_reindex_equiv_β2.
   apply slice_reindex_lift_β2.

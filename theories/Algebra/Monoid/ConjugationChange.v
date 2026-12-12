@@ -30,7 +30,7 @@ Context {C : Cat} {X Y : C} (i j : X ≅ Y).
 
 Program Definition EndMonoidConjugationChangeN
   : EndMonoidConjugationF i ⇒ EndMonoidConjugationF j
-  := {|nt _ := j.1 ∘ i.2.1|}.
+  := MakeNat {|nt _ := j.1 ∘ i.2.1|} {|nat_naturality := _|}.
 Next Obligation.
   change (@HomEq C Y Y
     (@comp C Y Y Y (j.1 ∘ i.2.1) (i.1 ∘ f ∘ i.2.1))

@@ -217,9 +217,7 @@ Next Obligation. apply display_element_map_comp. Qed.
 
 Program Definition DisplayElementsProjectionN
   : DisplayElementsF ⇒ ElementsBaseF P
-  :=
-  {|nt X := display_proj P X.2
-  |}.
+  := MakeNat {|nt X := display_proj P X.2|} {|nat_naturality := _|}.
 Next Obligation. apply display_element_map_proj. Qed.
 
 (** Every element square is a display pullback transported by a conversion
@@ -337,9 +335,9 @@ Proof. destruct X as [Γ A]. exact id. Defined.
 Program Definition ComprehensionDisplayN
     (K : Comprehension (ElementsBaseF P))
   : @DisplayElementsF C P (Comprehension_HasDisplay P K) ⇒ ExtF K
-  :=
-  {|nt := comprehension_display_component K
-  |}.
+  := MakeNat
+    {|nt := comprehension_display_component K|}
+    {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [Γ A], Y as [Δ B].
   cbn [comprehension_display_component].

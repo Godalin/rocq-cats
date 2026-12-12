@@ -324,11 +324,12 @@ Defined.
 
 Program Definition ProfAssociatorN
   : R ∘Pr (Q ∘Pr P) ⇒ (R ∘Pr Q) ∘Pr P
-  :=
-  {|nt '(X,W) := @prof_associator C D E B R Q P HPQ HQR X W
+  := MakeNat
+    {|nt '(X,W) := @prof_associator C D E B R Q P HPQ HQR X W
       (@hasProfCompCoend C E B R (Q ∘Pr P) HL X W)
       (@hasProfCompCoend C D B (R ∘Pr Q) P HR X W)
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [X W], Y as [X' W'], f as [f g].
   change ((@prof_associator C D E B R Q P HPQ HQR X' W'

@@ -34,9 +34,7 @@ Program Definition DiagF (J C : Cat)
   : Fct C (FctCat J C)
   :=
   {|fobj X := ConstF J X
-  ; fmap X Y f :=
-      {|nt j := f
-      |}
+  ; fmap X Y f := MakeNat {|nt j := f|} {|nat_naturality := _|}
   ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
@@ -114,9 +112,7 @@ Proof. intros j. apply comp_assoc. Qed.
 Program Definition MapCone {J C E : Cat} (F : Fct C E)
     {D : Fct J C} {X : @Ob C} (κ : X ⇒Δ D)
   : F X ⇒Δ (F ∘F D)
-  :=
-  {|nt j := fmap F (κ j)
-  |}.
+  := MakeNat {|nt j := fmap F (κ j)|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite comp_id_r, <- (fmap_comp (IsFct := @isFct C E F)).
   apply fmap_proper.

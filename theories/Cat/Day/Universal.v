@@ -161,9 +161,7 @@ Defined.
 
 Program Definition DayGenN
   : DayValuesF F G ⇒ (DayF T F G ∘F T)
-  :=
-  {|nt p := day_inject p id
-  |}.
+  := MakeNat {|nt p := day_inject p id|} {|nat_naturality := _|}.
 Next Obligation.
   change (day_inject Y id ∘ fmap (DayValuesF F G) f ≈
     fmap (DayF T F G) (fmap T f) ∘ day_inject X id).
@@ -255,9 +253,7 @@ Qed.
 
 Program Definition DayExtN `{HD : !HasDay T F G}
   : DayF T F G ⇒ H
-  :=
-  {|nt Z := coend⟨DayExtCowedge Z⟩
-  |}.
+  := MakeNat {|nt Z := coend⟨DayExtCowedge Z⟩|} {|nat_naturality := _|}.
 Next Obligation.
   change (coend⟨DayExtCowedge Y⟩ ∘ coend_map (DayPostN T f) ≈
     fmap H f ∘ coend⟨DayExtCowedge X⟩).

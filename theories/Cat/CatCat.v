@@ -58,13 +58,13 @@ Definition op_involution (C : Cat)
   : (C^op)^op ≃C C.
 Proof.
   exists FromDoubleOpF, ToDoubleOpF. split.
-  - unshelve notypeclasses refine (({|nt := _
-                                    |}); _).
+  - unshelve notypeclasses refine
+      (MakeNat {|nt := _|} {|nat_naturality := _|}; _).
     + exact (λ X, id).
     + intros X Y f. simpl. carw.
     + intros X. exists id. split; apply comp_id_l.
-  - unshelve notypeclasses refine (({|nt := _
-                                    |}); _).
+  - unshelve notypeclasses refine
+      (MakeNat {|nt := _|} {|nat_naturality := _|}; _).
     + exact (λ X, id).
     + intros X Y f. simpl. carw.
     + intros X. exists id. split; apply comp_id_l.
@@ -96,12 +96,10 @@ Next Obligation. apply OpF_comp. Defined.
 
 Program Definition OpInvolutionN
   : (OpCatF ∘F OpCatF) ⇒ (@IdF CatCat)
-  :=
-  {|nt C := FromDoubleOpF (C := C)
-  |}.
+  := MakeNat {|nt C := FromDoubleOpF (C := C)|} {|nat_naturality := _|}.
 Next Obligation.
-  unshelve notypeclasses refine (({|nt := _
-                                  |}); _).
+  unshelve notypeclasses refine
+    (MakeNat {|nt := _|} {|nat_naturality := _|}; _).
   - exact (λ X, id).
   - intros A B g. simpl. carw.
   - intros A. exists id. split; apply comp_id_l.

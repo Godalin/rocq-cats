@@ -69,9 +69,7 @@ Program Definition cone_extend_resp {I J C : Cat} {Q : Fct I J}
 Program Definition ConeRestrictN {I J C : Cat}
     (Q : Fct I J) (D : Fct J C)
   : Cone(-,D) ⇒ Cone(-,D ∘F Q)
-  :=
-  {|nt X := (cone_restrict_resp Q)^↑S
-  |}.
+  := MakeNat {|nt X := (cone_restrict_resp Q)^↑S|} {|nat_naturality := _|}.
 Next Obligation.
   intros [κ]. refine {|lower := _
                       |}. apply cone_restrict_comp.

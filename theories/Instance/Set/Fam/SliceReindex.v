@@ -59,9 +59,7 @@ Definition fam_sum_reindex_iso@{u +} {X Y : SetC@{u _}} (f : X →r Y)
 Program Definition FamSumReindexN@{u +} {X Y : SetC@{u _}} (f : X →r Y)
   : (FamSumF X ∘F FamReindexF f)
       ⇒ (SliceReindexF (C := SetCat) f ∘F FamSumF Y)
-  :=
-  {|nt := fam_sum_reindex f
-  |}.
+  := MakeNat {|nt := fam_sum_reindex f|} {|nat_naturality := _|}.
 Next Obligation. intros [x a]. split; reflexivity. Defined.
 
 (** Taking total spaces commutes with reindexing up to natural isomorphism. *)
@@ -182,9 +180,7 @@ Defined.
 Program Definition SliceFamReindexN@{u +} {X Y : SetC@{u _}} (f : X →r Y)
   : (FamReindexF f ∘F SliceFamF Y)
       ⇒ (SliceFamF X ∘F SliceReindexF (C := SetCat) f)
-  :=
-  {|nt := slice_fiber_reindex f
-  |}.
+  := MakeNat {|nt := slice_fiber_reindex f|} {|nat_naturality := _|}.
 Next Obligation. intros x a. split; reflexivity. Defined.
 
 (** Taking fibers commutes with base change up to natural isomorphism. *)

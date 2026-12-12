@@ -38,7 +38,9 @@ Let T : Fct B(G) SetCat@{h e _ _}
 Local Obligation Tactic := intros.
 
 Program Definition CocycleAutActionTransportN : F ⇒ T
-  := {|nt _ := cocycle_recovered_coefficient_resp a|}.
+  := MakeNat
+    {|nt _ := cocycle_recovered_coefficient_resp a|}
+    {|nat_naturality := _|}.
 Next Obligation.
   destruct X, Y. intros x. symmetry.
   transitivity (@fmap _ _ (CocycleRecoveredF a) tt tt

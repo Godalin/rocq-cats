@@ -35,9 +35,7 @@ From Cats Require Import
 
 Program Definition GluingChangeLeftBoundaryN {D D' : Cat} (K : Fct D D')
   : (IdF ∘F K) ⇒ (K ∘F IdF)
-  :=
-  {|nt X := id
-  |}.
+  := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** ** The Induced Functor and Projections

@@ -132,9 +132,7 @@ Defined.
 
 Program Definition StatePureN@{r e u p +} (R : SetC@{r e})
   : IdF ⇒ StateF@{r e u p _} R
-  :=
-  {|nt X := state_pure R X
-  |}.
+  := MakeNat {|nt X := state_pure R X|} {|nat_naturality := _|}.
 Next Obligation. intros x r. split; reflexivity. Qed.
 
 (** Stateful flattening is natural in its ordinary result type. *)
@@ -144,9 +142,7 @@ Next Obligation. intros x r. split; reflexivity. Qed.
 Program Definition StateJoinN@{r e u p +} (R : SetC@{r e})
   : (StateF@{r e u p _} R ∘F
       StateF R) ⇒ StateF R
-  :=
-  {|nt X := state_join R X
-  |}.
+  := MakeNat {|nt X := state_join R X|} {|nat_naturality := _|}.
 Next Obligation. intros k r. split; reflexivity. Qed.
 
 (** Explicitly choose the ordinary state monad. *)
@@ -202,9 +198,9 @@ Program Definition StateStrengthN@{r e u p +} (R : SetC@{r e})
   : (tensorF (C := SetCat@{u p _ _}) ∘F
       (IdF ×F StateF@{r e u p _} R)) ⇒
       (StateF R ∘F tensorF (C := SetCat@{u p _ _}))
-  :=
-  {|nt p := state_strength R (fst p) (snd p)
-  |}.
+  := MakeNat
+    {|nt p := state_strength R (fst p) (snd p)|}
+    {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
   intros [x k] r. cbn.

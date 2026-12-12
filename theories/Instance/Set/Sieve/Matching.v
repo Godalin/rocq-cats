@@ -143,14 +143,15 @@ Proof. intros X i j f h [E]. exact (matching_overlap a X i j f h E). Qed.
 
 Program Definition SieveMatchingN (a : SieveMatching g P)
   : SievePsh (GeneratedSieve D g) ⇒ P
-  :=
-  {|nt X :=
-    {|func x :=
-      match (lower x).2 with
-      | (i; (h; _)) => fmap P h (a i)
-      end
+  := MakeNat
+    {|nt X :=
+      {|func x :=
+        match (lower x).2 with
+        | (i; (h; _)) => fmap P h (a i)
+        end
+      |}
     |}
-  |}.
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [[f [i [h E]]]] [[f' [j [k F]]]] [H].
   exact (@func_proper _ _

@@ -170,9 +170,7 @@ Qed.
 
 Program Definition FreydContextBoundaryN {Z W : @Ob C} (p : Z = W)
   : FreydContextF Z ⇒ TensorAtLF (C := D) W
-  :=
-  {|nt X := (FreydContextBoundary p X).1
-  |}.
+  := MakeNat {|nt X := (FreydContextBoundary p X).1|} {|nat_naturality := _|}.
 Next Obligation. exact (freyd_context_changed_boundary p f). Qed.
 
 (** Two value contexts have a boundary into the nested computation tensor. *)
@@ -237,9 +235,7 @@ Qed.
 Program Definition FreydNestedBoundaryN (Z W : @Ob C)
   : (FreydContextF Z ∘F FreydContextF W) ⇒
       (TensorAtLF (C := D) Z ∘F TensorAtLF (C := D) W)
-  :=
-  {|nt X := (FreydNestedBoundary Z W X).1
-  |}.
+  := MakeNat {|nt X := (FreydNestedBoundary Z W X).1|} {|nat_naturality := _|}.
 Next Obligation. exact (freyd_nested_context_boundary Z W f). Qed.
 
 (** The inverse components are the same selected nested inverse boundaries. *)

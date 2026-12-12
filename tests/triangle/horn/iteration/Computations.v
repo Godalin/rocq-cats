@@ -30,9 +30,7 @@ Definition W
 
 Program Definition old_map (r : Ordinal 2)
   : TriangleHornStage r 0 ⇒ W
-  :=
-  {|nt n := {|func x := true|}
-  |}.
+  := MakeNat {|nt n := {|func x := true|}|} {|nat_naturality := _|}.
 Next Obligation. intros x y E. exact false. Defined.
 Next Obligation. intros x. exact true. Defined.
 
@@ -141,9 +139,7 @@ Fail Definition iteration_selects_all_pushouts
 
 Program Definition spatial_projection
   : TriangleHornAmbient ⇒ (Δ[2] : Fct (Δ^op) SetCat)
-  :=
-  {|nt n := {|func x := fst x|}
-  |}.
+  := MakeNat {|nt n := {|func x := fst x|}|} {|nat_naturality := _|}.
 Next Obligation. intros [a b] [a' b'] [E F]. exact E. Defined.
 Next Obligation. intros [a b]. reflexivity. Defined.
 

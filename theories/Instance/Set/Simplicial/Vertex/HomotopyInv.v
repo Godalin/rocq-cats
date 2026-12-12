@@ -316,9 +316,9 @@ Defined.
 
 Program Definition VtxNerveInvHomotopyN
   : F ⇒ G
-  :=
-  {|nt x := PrismTransformationN NerveHomotopyAlignedF x
-  |}.
+  := MakeNat
+    {|nt x := PrismTransformationN NerveHomotopyAlignedF x|}
+    {|nat_naturality := _|}.
 Next Obligation.
   pose (E := nat_naturality (PrismTransformationN NerveHomotopyAlignedF) f).
   rewrite (nerve_homotopy_aligned_0 f), (nerve_homotopy_aligned_1 f) in E.
@@ -333,9 +333,7 @@ Qed.
 Program Definition NerveHomotopyBoundaryN (b : bool)
   : (if b then G else F) ⇒
       AtRF NerveHomotopyAlignedF (simplex_interval_position b)
-  :=
-  {|nt x := _
-  |}.
+  := MakeNat {|nt x := _|} {|nat_naturality := _|}.
 Next Obligation. destruct b; exact id. Defined.
 Next Obligation.
   destruct b.

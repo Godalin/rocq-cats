@@ -73,9 +73,9 @@ N_{\mathrm v}([n]) \arrow[r,"{c_n}"'] & \Delta[n]
 Program Definition OrdinalVtxNerveN@{u p +} (n : nat)
   : (Nᵥ(OrdinalObjF n) :
       Fct (Δ^op) SetCat@{u p _ _}) ⇒ Δ[n]
-  :=
-  {|nt m := (vertex_ordinal_diagram_resp m n)^↑S
-  |}.
+  := MakeNat
+    {|nt m := (vertex_ordinal_diagram_resp m n)^↑S|}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [P]. refine {|lower := _
                       |}.
@@ -89,9 +89,9 @@ Defined.
 Program Definition StandardVtxNerveN@{u p +} (n : nat)
   : (Δ[n] : Fct (Δ^op) SetCat@{u p _ _}) ⇒
       Nᵥ(OrdinalObjF n)
-  :=
-  {|nt m := (vertex_ordinal_diagram_inv_resp m n)^↑S
-  |}.
+  := MakeNat
+    {|nt m := (vertex_ordinal_diagram_inv_resp m n)^↑S|}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [P]. refine {|lower := _
                       |}.

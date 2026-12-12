@@ -146,13 +146,15 @@ Definition cat_bicat_homotopy_equiv
   : BicatHomotopyCat CatBicat ≃C CatCat.
 Proof.
   exists ToCatCatF, FromCatCatF. split.
-  - unshelve notypeclasses refine ({|nt := _|}; _).
+  - unshelve notypeclasses refine
+      (MakeNat {|nt := _|} {|nat_naturality := _|}; _).
     + exact (λ C, @IdF C).
     + intros C D F. apply (snd (cat_bicat_homotopy_eq _ _)).
       transitivity F; [apply CompF_id_l | symmetry; apply CompF_id_r].
     + intros C. exists (@IdF C). split;
         apply (snd (cat_bicat_homotopy_eq _ _)); apply CompF_id_l.
-  - unshelve notypeclasses refine ({|nt := _|}; _).
+  - unshelve notypeclasses refine
+      (MakeNat {|nt := _|} {|nat_naturality := _|}; _).
     + exact (λ C, @IdF C).
     + intros C D F.
       transitivity F; [apply CompF_id_l | symmetry; apply CompF_id_r].

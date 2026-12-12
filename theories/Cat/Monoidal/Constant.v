@@ -30,9 +30,7 @@ Context {C D : Cat}
 Program Definition ConstLaxTensorN
   : tensorF ∘F (ConstF C A ×F ConstF C A)
     ⇒ ConstF C A ∘F tensorF
-  :=
-  {|nt p := m[A]
-  |}.
+  := MakeNat {|nt p := m[A]|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite tensor_map_id, comp_id_r, comp_id_l.
   reflexivity.

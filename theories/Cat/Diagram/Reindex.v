@@ -18,9 +18,7 @@ From Cats Require Import
 Program Definition RestrictCone {I J C : Cat} (Q : Fct I J)
     {D : Fct J C} {X} (κ : X ⇒Δ D)
   : X ⇒Δ (D ∘F Q)
-  :=
-  {|nt i := κ (Q i)
-  |}.
+  := MakeNat {|nt i := κ (Q i)|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite comp_id_r. apply cone_naturality.
 Qed.
@@ -113,9 +111,7 @@ Qed.
 
 Program Definition ExtendCone {X} (κ : X ⇒Δ (D ∘F Q))
   : X ⇒Δ D
-  :=
-  {|nt j := cone_extend_leg κ j
-  |}.
+  := MakeNat {|nt j := cone_extend_leg κ j|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite comp_id_r. unfold cone_extend_leg at 2.
   rewrite <- comp_assoc, <- fmap_comp.

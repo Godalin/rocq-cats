@@ -392,10 +392,11 @@ Context {C : Cat} (F : Fct C SetCat@{u p _ _}).
 
 Program Definition LiftedYonedaN {X : @Ob C} (x : F X)
   : (LiftF ∘F Hom(X,-)) ⇒ F
-  :=
-  {|nt Y := presheaf_yoneda_inv_resp (C := C^op)
+  := MakeNat
+    {|nt Y := presheaf_yoneda_inv_resp (C := C^op)
       (P := F ∘F FromDoubleOpF) x Y
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   exact (nat_naturality (presheaf_yoneda_inv_resp (C := C^op)
     (P := F ∘F FromDoubleOpF) x) f).

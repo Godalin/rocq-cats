@@ -157,10 +157,7 @@ Qed.
 Definition StaticInterpretPureN
   : (StaticInterpretF ∘F StaticPureF (ArrowA K A)) ⇒ A.
 Proof.
-  unshelve refine
-    {|nt := _
-    ; nat_naturality := _
-    |}.
+  unshelve refine (MakeNat {|nt := _|} {|nat_naturality := _|}).
   - intro X. exact id[A X].
   - exact static_interpret_pure_naturality.
 Defined.

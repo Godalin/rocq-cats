@@ -100,9 +100,7 @@ Program Definition DayMapN@{u p +} {C : Cat}
     `{HD : !HasDay T F G} `{HD' : !HasDay T F' G'}
     (α : F ⇒ F') (β : G ⇒ G')
   : DayF T F G ⇒ DayF T F' G'
-  :=
-  {|nt Z := coend_map (DayInputN T α β Z)
-  |}.
+  := MakeNat {|nt Z := coend_map (DayInputN T α β Z)|} {|nat_naturality := _|}.
 Next Obligation.
   transitivity (coend_map (DayInputN T α β Y ∘Nv DayPostN T f)).
   - symmetry. apply (@coend_map_comp (C ×C C) SetCat).

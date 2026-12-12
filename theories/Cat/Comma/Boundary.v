@@ -34,7 +34,7 @@ Context (β : G ⇒ G').
 (** 在右边界保留给定分量。 *)
 
 Program Definition CommaRightBoundaryN : (IdF ∘F G) ⇒ (G' ∘F IdF)
-  := {|nt X := β X|}.
+  := MakeNat {|nt X := β X|} {|nat_naturality := _|}.
 Next Obligation. exact (nat_naturality β f). Qed.
 
 (** Reuse the original comma square action. *)
@@ -66,12 +66,13 @@ Let R := CommaRightBoundaryF F (InvN β Hβ).
 (** 单位是具有恒等侧边的方形。 *)
 
 Program Definition CommaBoundaryUnitN : IdF ⇒ (R ∘F T)
-  :=
-  {|nt X :=
-    {|commaSides := {|comma_left := id; comma_right := id|}
-    ; isCommaHom := {|comma_comm := _|}
+  := MakeNat
+    {|nt X :=
+      {|commaSides := {|comma_left := id; comma_right := id|}
+      ; isCommaHom := {|comma_comm := _|}
+      |}
     |}
-  |}.
+    {|nat_naturality := _|}.
 Next Obligation.
   cbn. rewrite !fmap_id, !comp_id_l, !comp_id_r.
   rewrite <- comp_assoc, (fst (Hβ (comma_right_ob X)).2), comp_id_l.
@@ -84,12 +85,13 @@ Next Obligation. split; cbn; rewrite comp_id_l, comp_id_r; reflexivity. Qed.
 (** 余单位在同一侧边上使用另一条互逆方程。 *)
 
 Program Definition CommaBoundaryCounitN : (T ∘F R) ⇒ IdF
-  :=
-  {|nt X :=
-    {|commaSides := {|comma_left := id; comma_right := id|}
-    ; isCommaHom := {|comma_comm := _|}
+  := MakeNat
+    {|nt X :=
+      {|commaSides := {|comma_left := id; comma_right := id|}
+      ; isCommaHom := {|comma_comm := _|}
+      |}
     |}
-  |}.
+    {|nat_naturality := _|}.
 Next Obligation.
   cbn. rewrite !fmap_id, !comp_id_l, !comp_id_r.
   rewrite <- comp_assoc, (snd (Hβ (comma_right_ob X)).2), comp_id_l.

@@ -174,9 +174,7 @@ Next Obligation. reflexivity. Qed.
 Program Definition MonadMonoidRoundtripN (C : Cat)
   : MonoidMonadF C ∘F MonadMonoidF C
     ⇒ @IdF (MonadCat C)
-  :=
-  {|nt M := monad_hom_id M
-  |}.
+  := MakeNat {|nt M := monad_hom_id M|} {|nat_naturality := _|}.
 Next Obligation.
   intros Z. cbn. rewrite comp_id_l, comp_id_r. reflexivity.
 Qed.
@@ -202,9 +200,7 @@ Defined.
 Program Definition MonoidMonadRoundtripN (C : Cat)
   : MonadMonoidF C ∘F MonoidMonadF C
     ⇒ @IdF (MonoidCat (FctCat C C))
-  :=
-  {|nt A := monoid_hom_id A
-  |}.
+  := MakeNat {|nt A := monoid_hom_id A|} {|nat_naturality := _|}.
 Next Obligation.
   intros Z. cbn. rewrite comp_id_l, comp_id_r.
   reflexivity.

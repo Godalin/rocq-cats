@@ -84,7 +84,9 @@ Program Definition ContextElementsTyTmN@{v q +}
       ∘F T) ⇒
     ((FamLiftF : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q})
       ∘F @DisplayTyTmF C P HD)
-  := {|nt Γ := fam_map_to_fam (ContextElementsFiberMap Γ)|}.
+  := MakeNat
+    {|nt Γ := fam_map_to_fam (ContextElementsFiberMap Γ)|}
+    {|nat_naturality := _|}.
 Next Obligation.
   exists (λ A, reflS (x := (fmap P f A))). intros A [t].
   constructor. etransitivity.

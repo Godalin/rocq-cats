@@ -14,9 +14,13 @@ Program Definition flip1 : State →r State := {|func xy := (negb (fst xy),snd x
 Next Obligation. intros [x y] [x' y'] [Ex Ey]. cbn in *. subst. split; reflexivity. Qed.
 Program Definition swap : State →r State := {|func xy := (snd xy,fst xy)|}.
 Next Obligation. intros [x y] [x' y'] [Ex Ey]. cbn in *. subst. split; reflexivity. Qed.
-Program Definition flipN : PromonadPureF P H ⇒ PromonadPureF P H := {|nt X := flip1|}.
+Program Definition flipN : PromonadPureF P H ⇒ PromonadPureF P H := MakeNat
+  {|nt X := flip1|}
+  {|nat_naturality := _|}.
 Next Obligation. intros [x y]. split; reflexivity. Qed.
-Program Definition swapN : PromonadPureF P H ⇒ PromonadPureF P H := {|nt X := swap|}.
+Program Definition swapN : PromonadPureF P H ⇒ PromonadPureF P H := MakeNat
+  {|nt X := swap|}
+  {|nat_naturality := _|}.
 Next Obligation. intros [x y]. split; reflexivity. Qed.
 Definition E : PromonadPureF P H ≅N PromonadPureF P H.
 Proof. exists flipN. intro X. exists flip1. split; intros [x y]; destruct x,y; split; reflexivity. Defined.

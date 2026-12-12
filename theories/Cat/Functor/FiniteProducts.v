@@ -20,9 +20,7 @@ Context (J C : Cat) `{TC : !HasTerminal C} `{PC : !HasProduct C}.
 
 Program Definition PointwiseTerminalN (F : Fct J C)
   : F ⇒ ConstF J (@Term C TC)
-  :=
-  {|nt i := !
-  |}.
+  := MakeNat {|nt i := !|} {|nat_naturality := _|}.
 Next Obligation.
   transitivity (@term C TC (F X)); [apply term_η | symmetry; apply term_η].
 Defined.
@@ -55,9 +53,7 @@ Program Definition FctCat_HasTerminal
 
 Program Definition PointwiseFstN (F G : Fct J C)
   : PointwiseProductF F G ⇒ F
-  :=
-  {|nt i := π1
-  |}.
+  := MakeNat {|nt i := π1|} {|nat_naturality := _|}.
 Next Obligation. unfold cross. rewrite product_β1. reflexivity. Defined.
 
 (** The second projection satisfies the other product equation. *)
@@ -66,9 +62,7 @@ Next Obligation. unfold cross. rewrite product_β1. reflexivity. Defined.
 
 Program Definition PointwiseSndN (F G : Fct J C)
   : PointwiseProductF F G ⇒ G
-  :=
-  {|nt i := π2
-  |}.
+  := MakeNat {|nt i := π2|} {|nat_naturality := _|}.
 Next Obligation. unfold cross. rewrite product_β2. reflexivity. Defined.
 
 (** Pair natural transformations using the chosen component mediators. *)
@@ -78,11 +72,10 @@ Next Obligation. unfold cross. rewrite product_β2. reflexivity. Defined.
 Program Definition PointwisePairN {F G H : Fct J C}
     (α : H ⇒ F) (β : H ⇒ G)
   : H ⇒ PointwiseProductF F G
-  :=
-  {|nt i := ⟨α i, β i⟩
-  |}.
+  := MakeNat {|nt i := ⟨α i, β i⟩|} {|nat_naturality := _|}.
 Next Obligation.
-  rewrite product_comp_r, product_comp_l, !nat_naturality. reflexivity.
+  rewrite product_comp_r, product_comp_l,
+    (nat_naturality α f), (nat_naturality β f). reflexivity.
 Defined.
 
 (** The pointwise cone satisfies the full product universal property. *)

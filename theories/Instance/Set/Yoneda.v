@@ -92,11 +92,7 @@ Program Canonical yoneda_func_inv {X}
   : F X →r (Hom(X,-) ⇒ F)
   :=
   {|func (x : F X) :=
-     {|nt Y :=
-    {|func f :=
-  (fmap F f) x
-    |}
-     |}
+    MakeNat {|nt Y := {|func f := fmap F f x|}|} {|nat_naturality := _|}
   |}.
 Next Obligation.
   intros f f' Hf.
@@ -210,10 +206,9 @@ Program Definition presheaf_yoneda_inv_resp {X : @Ob C}
   : P X →r Nat_SetS (LiftF ∘F Hom(-,X)) P
   :=
   {|func x :=
-    {|nt Y :=
-      {|func f := fmap P (lower f) x
-      |}
-    |}
+    MakeNat
+      {|nt Y := {|func f := fmap P (lower f) x|}|}
+      {|nat_naturality := _|}
   |}.
 Next Obligation.
   intros [f] [g] [H]. exact (fmap_proper (IsFct := isFct P) _ _ H x).

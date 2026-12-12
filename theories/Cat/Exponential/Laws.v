@@ -149,9 +149,9 @@ Qed.
 
 Program Definition ExpProdN (A : @Ob C)
   : ((-^ A) ∘F ProductF) ⇒ (ProductF ∘F ((-^ A) ×F (-^ A)))
-  :=
-  {|nt XY := (exp_product_iso A (fst XY) (snd XY)).1
-  |}.
+  := MakeNat
+    {|nt XY := (exp_product_iso A (fst XY) (snd XY)).1|}
+    {|nat_naturality := _|}.
 Next Obligation. destruct f as [f g]. apply exp_product_natural. Qed.
 
 (** Exponentiation distributes over products naturally in both factors. *)
@@ -255,9 +255,7 @@ Qed.
 
 Program Definition ExpUnitN
   : (-^ 1) ⇒ (@IdF C)
-  :=
-  {|nt Y := exp_unit_eval Y
-  |}.
+  := MakeNat {|nt Y := exp_unit_eval Y|} {|nat_naturality := _|}.
 Next Obligation. apply exp_unit_natural. Qed.
 
 (** Exponentiation by the terminal object is naturally the identity. *)

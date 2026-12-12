@@ -5,7 +5,7 @@ From CatsTests.gluing Require Import Gluing GluingChangeExponential.
 (** * Actual Boundary Equivalence and Selected Data *)
 
 Program Definition ReaderBoundaryN : ExpChangeReaderF ⇒ ExpChangeReaderF
-  := {|nt X := ExpChangeSwapN X|}.
+  := MakeNat {|nt X := ExpChangeSwapN X|} {|nat_naturality := _|}.
 Next Obligation. exact (nat_naturality ExpChangeSwapN f). Qed.
 
 Definition reader_boundary_iso : ReaderBoundaryN ⦂ _ ≅N _

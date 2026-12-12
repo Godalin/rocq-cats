@@ -65,7 +65,7 @@ Notation "'π[' K ']' A" := (projectionN K A)
 Theorem comprehension_comm {E B : Cat} {P : Fct E B} (K : Comprehension P)
     {X Y : E} (f : Hom X Y)
   : π[K] Y ∘ fmap (ExtF K) f ≈ fmap P f ∘ π[K] X.
-Proof. apply nat_naturality. Qed.
+Proof. exact (nat_naturality (projectionN K) f). Qed.
 
 (** The arrow-category presentation is available for every comprehension.
     Fullness and faithfulness are separate properties, not fields of [K]. *)

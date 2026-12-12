@@ -42,7 +42,9 @@ Local Open Scope stlc_tm_scope.
 
 Program Definition TermProductSplitN (A U : Ty B)
   : P (ty_prod A U) ⇒ PointwiseProductF (P A) (P U)
-  := {|nt Γ := {|func t := (tm_fst t, tm_snd t)|}|}.
+  := MakeNat
+    {|nt Γ := {|func t := (tm_fst t, tm_snd t)|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros t u H. split; [apply tm_eq_fst | apply tm_eq_snd]; exact H. Qed.
 Next Obligation. intros t. split; reflexivity. Qed.
 
@@ -52,7 +54,9 @@ Next Obligation. intros t. split; reflexivity. Qed.
 
 Program Definition TermProductPairN (A U : Ty B)
   : PointwiseProductF (P A) (P U) ⇒ P (ty_prod A U)
-  := {|nt Γ := {|func z := tm_pair (fst z) (snd z)|}|}.
+  := MakeNat
+    {|nt Γ := {|func z := tm_pair (fst z) (snd z)|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros [t u] [v w] [H K]. apply tm_eq_pair; assumption. Qed.
 Next Obligation. intros [t u]. reflexivity. Qed.
 
@@ -89,7 +93,7 @@ Defined.
 
 Program Definition TermUnitN
   : P ty_unit ⇒ ConstF (C^op) UnitS@{b e}
-  := {|nt Γ := {|func _ := tt|}|}.
+  := MakeNat {|nt Γ := {|func _ := tt|}|} {|nat_naturality := _|}.
 Next Obligation. intros t u H. exact tt. Qed.
 Next Obligation. intros t. exact tt. Qed.
 
@@ -99,7 +103,7 @@ Next Obligation. intros t. exact tt. Qed.
 
 Program Definition TermUnitInvN
   : ConstF (C^op) UnitS@{b e} ⇒ P ty_unit
-  := {|nt Γ := {|func _ := tm_unit|}|}.
+  := MakeNat {|nt Γ := {|func _ := tm_unit|}|} {|nat_naturality := _|}.
 Next Obligation. intros t u H. reflexivity. Qed.
 Next Obligation. intros t. reflexivity. Qed.
 

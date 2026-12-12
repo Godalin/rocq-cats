@@ -67,7 +67,7 @@ Let G := PromonadMapF Q P HQ HP b promonad_inverse_pure promonad_inverse_seq.
 (** 选定逆将计算映回；恒等分量在指定相等中将复合函子与恒等比较。 *)
 
 Program Definition PromonadMapInverseLeftN : (G ∘F F) ⇒ (@IdF CP)
-  := {|nt X := @id CP X|}.
+  := MakeNat {|nt X := @id CP X|} {|nat_naturality := _|}.
 Next Obligation.
   change (@HomEq CP X Y
     (@comp CP X Y Y (@id CP Y) (b (X,Y) (I.1 (X,Y) f)))
@@ -81,7 +81,7 @@ Qed.
 (** 正向复合使用另一条给定互逆律比较。 *)
 
 Program Definition PromonadMapInverseRightN : (F ∘F G) ⇒ (@IdF CQ)
-  := {|nt X := @id CQ X|}.
+  := MakeNat {|nt X := @id CQ X|} {|nat_naturality := _|}.
 Next Obligation.
   change (@HomEq CQ X Y
     (@comp CQ X Y Y (@id CQ Y) (I.1 (X,Y) (b (X,Y) f)))

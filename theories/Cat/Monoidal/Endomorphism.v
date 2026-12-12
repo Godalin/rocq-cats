@@ -55,9 +55,7 @@ Proof. apply bifct_sequence. Qed.
 
 Program Definition EndoAssociatorN
   : Tensor3LF T ⇒ Tensor3RF T
-  :=
-  {|nt '((h, g), f) := associator h g f
-  |}.
+  := MakeNat {|nt '((h, g), f) := associator h g f|} {|nat_naturality := _|}.
 Next Obligation.
   destruct X0 as [[h g] f0], Y as [[h' g'] f1],
     f as [[γ β] α]. cbn.
@@ -105,9 +103,7 @@ Let T := comp1F X X X.
 
 Program Definition EndoUnitorLN
   : AtLF T (𝟙₁ X) ⇒ IdF
-  :=
-  {|nt f := unitor_l f
-  |}.
+  := MakeNat {|nt f := unitor_l f|} {|nat_naturality := _|}.
 Next Obligation. exact (unitor_l_naturality f). Qed.
 
 (** The bicategory right unitor is natural on the endohom category. *)
@@ -116,9 +112,7 @@ Next Obligation. exact (unitor_l_naturality f). Qed.
 
 Program Definition EndoUnitorRN
   : AtRF T (𝟙₁ X) ⇒ IdF
-  :=
-  {|nt f := unitor_r f
-  |}.
+  := MakeNat {|nt f := unitor_r f|} {|nat_naturality := _|}.
 Next Obligation. exact (unitor_r_naturality f). Qed.
 
 (** The identity cell and the two unitors supply the unit component. *)

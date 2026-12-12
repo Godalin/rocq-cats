@@ -53,9 +53,7 @@ Defined.
 
 Program Definition SetPureN
   : (@IdF (SetCat@{u p _ _})) ⇒ F
-  :=
-  {|nt X := set_pure_map X
-  |}.
+  := MakeNat {|nt X := set_pure_map X|} {|nat_naturality := _|}.
 Next Obligation.
   intros x. change (fmap F (const_resp UnitS (f x)) e ≈S
     fmap F f (fmap F (const_resp UnitS x) e)).

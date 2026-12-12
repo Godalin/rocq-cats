@@ -53,8 +53,9 @@ Local Obligation Tactic := idtac.
 Program Definition ContextElementsPairN@{v q +} {Γ : @Ob C} (A : Ty T Γ)
   : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF T A) ⇒
       ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF R A)
-  :=
-  {|nt Δ := (@context_elements_pair_resp C T HC Γ A Δ)^↑S|}.
+  := MakeNat
+    {|nt Δ := (@context_elements_pair_resp C T HC Γ A Δ)^↑S|}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros Γ A X Y f [x]. constructor.
   exact (@context_elements_pair_sub C T HC Γ X Y A f x).

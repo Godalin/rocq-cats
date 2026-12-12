@@ -202,9 +202,7 @@ Program Definition ChainCompareN {C : Cat} {n : nat} (c : Chain C n)
     (H : ∀ i, α (fin_next i) ∘ chain_edge c i ≈
       fmap F (ordinal_step i) ∘ α (fin_weaken i))
   : ⟦c⟧Ch ⇒ F
-  :=
-  {|nt := α
-  |}.
+  := MakeNat {|nt := α|} {|nat_naturality := _|}.
 Next Obligation.
   refine (ordinal_naturality_steps ⟦c⟧Ch F α _ X Y f). intros i.
   change (α (fin_next i) ∘ chain_segment c _ _ (ordinal_step i) ≈

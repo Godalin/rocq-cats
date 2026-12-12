@@ -30,7 +30,8 @@ Definition NatIsoOfComponents {C D : Cat} {F G : Fct C D}
     (H : IsNatIso F G components)
   : F ≅N G.
 Proof.
-  exists (NatOfComponents (λ X, (components X).1)
-    (λ X Y f, @nat_iso_naturality C D F G components H X Y f)).
-  exact (λ X, (components X).2).
+  unshelve refine (NatOfComponents (MakeComponents {|nt X := (components X).1|})
+    {|nat_naturality := _|}; _).
+  - intros X Y f. exact (nat_iso_naturality (IsNatIso := H) f).
+  - exact (λ X, (components X).2).
 Defined.

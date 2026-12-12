@@ -52,17 +52,13 @@ Defined.
 
 Program Definition left_map
   : RegionPsh LeftRegion ⇒ Q
-  :=
-  {|nt X := {|func x := (fst x.1, false)|}
-  |}.
+  := MakeNat {|nt X := {|func x := (fst x.1, false)|}|} {|nat_naturality := _|}.
 Next Obligation. intros x y E. exact E. Defined.
 Next Obligation. intros x. reflexivity. Defined.
 
 Program Definition right_map
   : RegionPsh RightRegion ⇒ Q
-  :=
-  {|nt X := {|func x := (fst x.1, true)|}
-  |}.
+  := MakeNat {|nt X := {|func x := (fst x.1, true)|}|} {|nat_naturality := _|}.
 Next Obligation. intros x y E. exact E. Defined.
 Next Obligation. intros x. reflexivity. Defined.
 
@@ -145,13 +141,13 @@ Definition B
 
 Program Definition false_map
   : RegionPsh LeftRegion ⇒ B
-  := {|nt X := {|func x := false|}|}.
+  := MakeNat {|nt X := {|func x := false|}|} {|nat_naturality := _|}.
 Next Obligation. intros x y E. reflexivity. Defined.
 Next Obligation. intros x. reflexivity. Defined.
 
 Program Definition true_map
   : RegionPsh RightRegion ⇒ B
-  := {|nt X := {|func x := true|}|}.
+  := MakeNat {|nt X := {|func x := true|}|} {|nat_naturality := _|}.
 Next Obligation. intros x y E. reflexivity. Defined.
 Next Obligation. intros x. reflexivity. Defined.
 

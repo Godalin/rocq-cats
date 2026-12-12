@@ -71,9 +71,7 @@ Next Obligation. reflexivity. Defined.
 
 Program Definition InducedFactorN {C D : Cat} (F : Fct C D)
   : (InducedInclusionF (@Ob C) F ∘F InducedF F) ⇒ F
-  :=
-  {|nt X := id
-  |}.
+  := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** The factorization comparison retains identity inverse components. *)
@@ -122,9 +120,7 @@ Qed.
 
 Program Definition InducedCounitN
   : (InducedInclusionF O j ∘F InducedRepresentativesF) ⇒ (@IdF C)
-  :=
-  {|nt X := (ε X).1
-  |}.
+  := MakeNat {|nt X := (ε X).1|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite <- !comp_assoc, (snd (ε Y).2.2), comp_id_l. reflexivity.
 Qed.
@@ -144,9 +140,7 @@ Proof. exists InducedCounitN. intros X. exact (ε X).2. Defined.
 Program Definition InducedUnitN
   : (InducedRepresentativesF ∘F InducedInclusionF O j) ⇒
       (@IdF (InducedCat O j))
-  :=
-  {|nt X := (ε (j X)).1
-  |}.
+  := MakeNat {|nt X := (ε (j X)).1|} {|nat_naturality := _|}.
 Next Obligation.
   change ((ε (j Y)).1 ∘ ((ε (j Y)).2.1 ∘ f ∘ (ε (j X)).1) ≈
     f ∘ (ε (j X)).1)%cat.

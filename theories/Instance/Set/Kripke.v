@@ -288,11 +288,12 @@ Defined.
 
 Program Definition KripkeCurryN (α : PointwiseProductF H F ⇒ G)
   : LiftF ∘F H ⇒ G ^K F
-  :=
-  {|nt X :=
-     {|func h := kripke_curry_at α X (lower h)
-     |}
-  |}.
+  := MakeNat
+    {|nt X :=
+      {|func h := kripke_curry_at α X (lower h)
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [h] [j] [p]. apply kripke_curry_at_proper. exact p.
 Defined.
@@ -308,13 +309,14 @@ Defined.
 Program Definition KripkeUncurryN
     (β : LiftF ∘F H ⇒ G ^K F)
   : PointwiseProductF H F ⇒ G
-  :=
-  {|nt X :=
-     {|func p := kripke_eval F G
-         (β X {|lower := fst p
-               |}) (snd p)
-     |}
-  |}.
+  := MakeNat
+    {|nt X :=
+      {|func p := kripke_eval F G
+          (β X {|lower := fst p
+                |}) (snd p)
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [h x] [j y] [p q]. apply kripke_eval_proper.
   - exact (@func_proper _ _ (β X)

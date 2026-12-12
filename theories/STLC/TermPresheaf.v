@@ -58,7 +58,7 @@ Program Definition TmSubstitutionPsh@{k +} (A : Ty B)
 
 Program Definition SingletonTermN (A : Ty B)
   : @ℎ2F C (∅ ▻ A) ⇒ TmSubstitutionPsh A
-  := {|nt Γ := {|func σ := σ A 𝟘|}|}.
+  := MakeNat {|nt Γ := {|func σ := σ A 𝟘|}|} {|nat_naturality := _|}.
 Next Obligation. intros σ τ H. exact (H A 𝟘). Qed.
 Next Obligation. intros σ. reflexivity. Qed.
 
@@ -69,7 +69,7 @@ Next Obligation. intros σ. reflexivity. Qed.
 
 Program Definition TermSingletonN (A : Ty B)
   : TmSubstitutionPsh A ⇒ @ℎ2F C (∅ ▻ A)
-  := {|nt Γ := {|func t := sub_empty ▻Sub t|}|}.
+  := MakeNat {|nt Γ := {|func t := sub_empty ▻Sub t|}|} {|nat_naturality := _|}.
 Next Obligation.
   intros t u H V [x | x]; [destruct x | destruct x]. exact H.
 Qed.
@@ -100,7 +100,7 @@ Program Definition TermRenamingRestrictionN@{r +} (A : Ty B)
       (RenamingToContextF@{b r e l _ _ _ _ _ _} B)^opF) ⇒
     (TmRenamingPsh A : Fct ((RenamingCat B : Cat@{b b r l l})^op)
       SetCat@{b e _ e})
-  := {|nt Γ := id_resp|}.
+  := MakeNat {|nt Γ := id_resp|} {|nat_naturality := _|}.
 Next Obligation. intros t. apply tm_eq_of_eq@{b e b}. apply subst_ren. Qed.
 
 (** The comparison keeps each actual term unchanged in both directions. *)

@@ -21,7 +21,9 @@ Example different_preimages (f : T.Q (tt,tt))
 Proof. discriminate. Qed.
 
 (** Erasure can hide failure of pure preservation: faithfulness is essential. *)
-Program Definition bad : A.B.Q ⇒ A.B.Q := {|nt XY := {|func _ := A.B.M.E.reset|}|}.
+Program Definition bad : A.B.Q ⇒ A.B.Q := MakeNat
+  {|nt XY := {|func _ := A.B.M.E.reset|}|}
+  {|nat_naturality := _|}.
 Next Obligation. intros f g Eq z. reflexivity. Qed.
 Next Obligation. intros x z. reflexivity. Qed.
 Lemma hidden_pure (X Y : A.B.S.C) (f : Hom X Y)

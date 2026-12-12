@@ -68,9 +68,7 @@ Definition StaticRecoveryIso (X : C)
 
 Program Definition StaticRecoveryN
   : StaticRecoveredA ⇒ B
-  :=
-  {|nt X := (StaticRecoveryIso X).1
-  |}.
+  := MakeNat {|nt X := (StaticRecoveryIso X).1|} {|nat_naturality := _|}.
 Next Obligation.
   intros h.
   change (static_value B (static_arr B f ∘ˢ[B] h) tt ≈S

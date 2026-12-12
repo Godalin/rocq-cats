@@ -26,9 +26,7 @@ Context {C D J : Cat} {F : Fct C D} {G : Fct D C} (A : F ⊣ G).
 Program Definition UnadjunctCone {K : Fct J D} {X : @Ob C}
     (κ : X ⇒Δ (G ∘F K))
   : F X ⇒Δ K
-  :=
-  {|nt j := (κ j)^♭[A]
-  |}.
+  := MakeNat {|nt j := (κ j)^♭[A]|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite comp_id_r, <- (unadjunct_comp_l A (fmap K f) (κ X0)).
   apply (unadjunct_proper A).

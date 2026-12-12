@@ -20,9 +20,7 @@ From Cats Require Import
 Program Definition InitialCone {J C : Cat} {j : J}
     (Hj : is_initial j) (F : Fct J C)
   : F j ⇒Δ F
-  :=
-  {|nt k := fmap F (Hj k).1
-  |}.
+  := MakeNat {|nt k := fmap F (Hj k).1|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite comp_id_r, <- fmap_comp.
   apply fmap_proper. symmetry.

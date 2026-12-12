@@ -289,9 +289,7 @@ Proof. apply context_pair_unique. exists H. reflexivity. Qed.
 
 Program Definition context_extensionN {Γ : @Ob C} (A : Ty T Γ)
   : Hom(-, Γ ▹[T] A) ⇒ ContextPairF T A
-  :=
-  {|nt Δ := context_unpair_resp A Δ
-  |}.
+  := MakeNat {|nt Δ := context_unpair_resp A Δ|} {|nat_naturality := _|}.
 Next Obligation.
   intros h. change ((context_proj T A; context_var T A)[h ∘ f]Pair[T, A]
     ≈S (context_proj T A; context_var T A)[h]Pair[T, A][f]Pair[T, A]).

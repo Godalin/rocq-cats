@@ -56,7 +56,7 @@ Qed.
 (** 降低对原作用自然。 *)
 
 Program Definition PromonadReturnLowerN : PromonadReturn ⇒ P
-  := {|nt '(X,Y) := {|func x := lower x|}|}.
+  := MakeNat {|nt '(X,Y) := {|func x := lower x|}|} {|nat_naturality := _|}.
 Next Obligation. intros x y E. exact (lower E). Qed.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2].
@@ -69,7 +69,7 @@ Qed.
 (** 提升保留同一原值，不选择代表。 *)
 
 Program Definition PromonadReturnRaiseN : P ⇒ PromonadReturn
-  := {|nt '(X,Y) := {|func x := Lift x|}|}.
+  := MakeNat {|nt '(X,Y) := {|func x := Lift x|}|} {|nat_naturality := _|}.
 Next Obligation. intros x y E. exact (Lift E). Qed.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2].

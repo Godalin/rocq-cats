@@ -8,7 +8,7 @@ Definition P := A.B.Q.
 Definition H := A.B.M.H.
 Definition K := A.K.
 Program Definition flipN : PromonadPureF P H ⇒ PromonadPureF P H
-  := {|nt X := A.B.M.E.flip|}.
+  := MakeNat {|nt X := A.B.M.E.flip|} {|nat_naturality := _|}.
 Next Obligation. intro b. reflexivity. Qed.
 Definition E : PromonadPureF P H ≅N PromonadPureF P H.
 Proof.

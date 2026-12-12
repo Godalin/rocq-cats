@@ -31,9 +31,7 @@ Context {C D : Cat}
 
 Program Definition AdjMonadMul
   : (U ∘F F) ∘F (U ∘F F) ⇒ U ∘F F
-  :=
-  {|nt X := (U ∘Nl (adj_counit A ∘Nr F)) X
-  |}.
+  := MakeNat {|nt X := (U ∘Nl (adj_counit A ∘Nr F)) X|} {|nat_naturality := _|}.
 Next Obligation.
   exact (nat_naturality (U ∘Nl (adj_counit A ∘Nr F)) f).
 Qed.

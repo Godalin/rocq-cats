@@ -255,10 +255,11 @@ Program Definition EmptyIncomingN
   : (@CompF SetCat SetCat SetCat
         (ConstF SetCat EmptyS) (@IdF SetCat)) ⇒
       (@CompF SetCat SetCat SetCat (@IdF SetCat) (@IdF SetCat))
-  :=
-  {|nt X := {|func x := match x with end
-             |}
-  |}.
+  := MakeNat
+    {|nt X := {|func x := match x with end
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation. intros x. destruct x. Defined.
 Next Obligation. intros x. destruct x. Defined.
 

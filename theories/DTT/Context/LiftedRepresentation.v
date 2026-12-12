@@ -37,8 +37,7 @@ Context {C : Cat} (T : Fct (C^op) FamCat)
 Program Definition ContextPairLiftN@{v q +} {Γ : @Ob C} (A : Ty T Γ)
   : ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F ContextPairF T A) ⇒
       ((LiftF : Fct SetCat SetCat@{v q _ _}) ∘F Hom(-, Γ ▹[T] A))
-  :=
-  {|nt Δ := (context_pair_resp T A Δ)^↑S|}.
+  := MakeNat {|nt Δ := (context_pair_resp T A Δ)^↑S|} {|nat_naturality := _|}.
 Next Obligation.
   intros [[σ t]]. constructor. symmetry.
   exact (@context_pair_comp C T HC Γ X Y A σ t f).

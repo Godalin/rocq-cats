@@ -34,9 +34,7 @@ Context {F G : Fct C D}.
 
 Program Definition PreorderN (H : ∀ c, R (F c) (G c))
   : F ⇒ G
-  :=
-  {|nt := H
-  |}.
+  := MakeNat {|nt := H|} {|nat_naturality := _|}.
 Next Obligation. exact tt. Defined.
 
 (** Components are definitionally the supplied relation witnesses. *)

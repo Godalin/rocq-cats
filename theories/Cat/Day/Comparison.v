@@ -151,9 +151,7 @@ Defined.
 
 Program Definition DayLaxRoundtripN
   : (DayMonoidLaxF ∘F LaxDayMonoidF) ⇒ IdF
-  :=
-  {|nt L := (IdN; day_lax_roundtrip_hom L)
-  |}.
+  := MakeNat {|nt L := (IdN; day_lax_roundtrip_hom L)|} {|nat_naturality := _|}.
 Next Obligation. intros Q x. reflexivity. Qed.
 
 (** Its reverse comparison keeps the same identity components. *)
@@ -162,9 +160,9 @@ Next Obligation. intros Q x. reflexivity. Qed.
 
 Program Definition DayLaxRoundtripInvN
   : IdF ⇒ (DayMonoidLaxF ∘F LaxDayMonoidF)
-  :=
-  {|nt L := (IdN; day_lax_roundtrip_inv_hom L)
-  |}.
+  := MakeNat
+    {|nt L := (IdN; day_lax_roundtrip_inv_hom L)|}
+    {|nat_naturality := _|}.
 Next Obligation. intros Q x. reflexivity. Qed.
 
 (** Both chosen comparisons are inverse by the underlying identity laws. *)
@@ -184,9 +182,9 @@ Defined.
 
 Program Definition DayMonoidRoundtripN
   : (LaxDayMonoidF ∘F DayMonoidLaxF) ⇒ IdF
-  :=
-  {|nt M := (IdN; day_monoid_roundtrip_hom M)
-  |}.
+  := MakeNat
+    {|nt M := (IdN; day_monoid_roundtrip_hom M)|}
+    {|nat_naturality := _|}.
 Next Obligation. intros Q x. reflexivity. Qed.
 
 (** The reverse comparison preserves the same chosen Day operations. *)
@@ -195,9 +193,9 @@ Next Obligation. intros Q x. reflexivity. Qed.
 
 Program Definition DayMonoidRoundtripInvN
   : IdF ⇒ (LaxDayMonoidF ∘F DayMonoidLaxF)
-  :=
-  {|nt M := (IdN; day_monoid_roundtrip_inv_hom M)
-  |}.
+  := MakeNat
+    {|nt M := (IdN; day_monoid_roundtrip_inv_hom M)|}
+    {|nat_naturality := _|}.
 Next Obligation. intros Q x. reflexivity. Qed.
 
 (** The Day monoid comparison is a natural isomorphism, not record equality. *)

@@ -52,7 +52,9 @@ Qed.
 (** 保留直接像分量，并通过一般理论导出自然性。 *)
 
 Program Definition PromonadHandlerBoundaryN
-  : PromonadPureF R HR ⇒ PromonadPureF R HR := {|nt X := b (X,X) (E.1 X)|}.
+  : PromonadPureF R HR ⇒ PromonadPureF R HR := MakeNat
+    {|nt X := b (X,X) (E.1 X)|}
+    {|nat_naturality := _|}.
 Next Obligation.
   exact (nt_naturality_boundary I.1 I beta (λ X, b (X,X) (E.1 X))
     promonad_handler_boundary_square f).

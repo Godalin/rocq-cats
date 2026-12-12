@@ -62,14 +62,14 @@ Example universal_naturality (q r : Hom X Ω) (K : q ⊢Ω r)
       ∘ fmap (PredicateReindexF k ∘F PredicateForallAlongF f) K
     ≈ fmap (PredicateForallAlongF v ∘F PredicateReindexF u) K
       ∘ universal_square.1 q.
-Proof. apply nat_naturality. Qed.
+Proof. exact (nat_naturality universal_square.1 K). Qed.
 
 Example existential_naturality (q r : Hom X Ω) (K : q ⊢Ω r)
   : existential_square.1 r
       ∘ fmap (PredicateReindexF k ∘F PredicateExistsF f) K
     ≈ fmap (PredicateExistsF v ∘F PredicateReindexF u) K
       ∘ existential_square.1 q.
-Proof. apply nat_naturality. Qed.
+Proof. exact (nat_naturality existential_square.1 K). Qed.
 
 Lemma quantifier_rewriting (q r : Hom X Ω) (K : q ≈ r)
   : (∀Ω⟦f; q⟧) ∘ k ≈ ∀Ω⟦v; r ∘ u⟧.

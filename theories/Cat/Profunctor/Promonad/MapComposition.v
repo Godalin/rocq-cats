@@ -76,7 +76,7 @@ Definition PromonadMapComposeF : Fct CP CR
 (** 恒等箭头自然比较两个实际提升。 *)
 
 Program Definition PromonadMapComposeN : PromonadMapComposeF ⇒ (G ∘F F)
-  := {|nt X := @id CR X|}.
+  := MakeNat {|nt X := @id CR X|} {|nat_naturality := _|}.
 Next Obligation.
   change (@HomEq CR X Y
     (@comp CR X Y Y (@id CR Y) (b (X,Y) (a (X,Y) f)))
@@ -135,7 +135,9 @@ Let F := PromonadMapF P P H H IdN
 
 (** 所有分量及其选定逆都是计算恒等。 *)
 
-Program Definition PromonadMapIdentityN : F ⇒ (@IdF K) := {|nt X := @id K X|}.
+Program Definition PromonadMapIdentityN : F ⇒ (@IdF K) := MakeNat
+  {|nt X := @id K X|}
+  {|nat_naturality := _|}.
 Next Obligation.
   change (@HomEq K X Y (@comp K X Y Y (@id K Y) f)
     (@comp K X X Y f (@id K X))).

@@ -101,7 +101,7 @@ Next Obligation. intros x. exact (fmap_comp (IsFct := isFct Q) f g x.1). Qed.
 
 Program Definition RegionInclusionN (R : PresheafRegion Q)
   : RegionPsh R ⇒ Q
-  := {|nt X := subset_inclusion_resp|}.
+  := MakeNat {|nt X := subset_inclusion_resp|} {|nat_naturality := _|}.
 Next Obligation. intros x. reflexivity. Qed.
 
 (** Containment changes only membership, retaining the underlying value. *)
@@ -111,10 +111,11 @@ Next Obligation. intros x. reflexivity. Qed.
 Program Definition RegionMapN {R S : PresheafRegion Q}
     (H : ∀ (X : C) (x : Q X), region_member R x → region_member S x)
   : RegionPsh R ⇒ RegionPsh S
-  :=
-  {|nt X :=
-    {|func x := (x.1; H X x.1 x.2)|}
-  |}.
+  := MakeNat
+    {|nt X :=
+      {|func x := (x.1; H X x.1 x.2)|}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation. intros x y E. exact E. Qed.
 Next Obligation.
   intros x. change (fmap Q f x.1 ≈S fmap Q f x.1). reflexivity.
@@ -145,7 +146,7 @@ Program Definition RegionFactorN {P : Fct (C^op) SetCat@{u p _ _}}
     (R : PresheafRegion Q) (α : P ⇒ Q)
     (H : ∀ X x, region_member R (α X x))
   : P ⇒ RegionPsh R
-  := {|nt X := subset_pair_resp (α X) (H X)|}.
+  := MakeNat {|nt X := subset_pair_resp (α X) (H X)|} {|nat_naturality := _|}.
 Next Obligation. intros x. exact (nat_naturality α f x). Qed.
 
 (** The lift has exactly the given underlying map. *)

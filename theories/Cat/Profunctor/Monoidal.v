@@ -58,10 +58,11 @@ Definition ProfTensorF
 
 Program Definition ProfAssociatorFctN
   : Tensor3LF ProfTensorF ⇒ Tensor3RF ProfTensorF
-  :=
-  {|nt '((R,Q),P) := @ProfAssociatorInvN C C C C R Q P
+  := MakeNat
+    {|nt '((R,Q),P) := @ProfAssociatorInvN C C C C R Q P
       (HC Q P) (HC R Q) (HC R (Q ∘Pr P)) (HC (R ∘Pr Q) P)
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [[R Q] P], Y as [[R' Q'] P'], f as [[γ β] α].
   exact (@prof_associator_inv_natural C C C C R R' Q Q' P P'
@@ -202,9 +203,9 @@ Let I
 
 Program Definition ProfLeftUnitorFctN
   : AtLF AssemblyTensorF I ⇒ IdF
-  :=
-  {|nt P := @ProfLeftUnitorN C C P (HC I P)
-  |}.
+  := MakeNat
+    {|nt P := @ProfLeftUnitorN C C P (HC I P)|}
+    {|nat_naturality := _|}.
 Next Obligation.
   exact (@prof_left_unitor_natural C C X Y f (HC I X) (HC I Y)).
 Qed.
@@ -226,9 +227,9 @@ Defined.
 
 Program Definition ProfRightUnitorFctN
   : AtRF AssemblyTensorF I ⇒ IdF
-  :=
-  {|nt P := @ProfRightUnitorN C C P (HC P I)
-  |}.
+  := MakeNat
+    {|nt P := @ProfRightUnitorN C C P (HC P I)|}
+    {|nat_naturality := _|}.
 Next Obligation.
   exact (@prof_right_unitor_natural C C X Y f (HC X I) (HC Y I)).
 Qed.
@@ -302,9 +303,7 @@ Proof. exact (@bifct_sequence K AssemblyTensorF Q Q' P P' β α). Defined.
 
 Program Definition ProfTensorN
   : tensorF (IM := HasMonoidal_interchange ProfMonoidal) ⇒ ProfCompF C C C HC
-  :=
-  {|nt p := _
-  |}.
+  := MakeNat {|nt p := _|} {|nat_naturality := _|}.
 Next Obligation. destruct p as [Q P]. exact IdN. Defined.
 Next Obligation.
   destruct X as [Q P], Y as [Q' P'], f as [β α].

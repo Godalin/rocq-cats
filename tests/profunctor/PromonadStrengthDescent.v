@@ -8,7 +8,9 @@ Definition M := EndMonoid ((SetCat@{Set Set _ _})^op) (UnitS@{Set Set}).
 Definition Q := ConstPromonadOps B.S.C M.
 Definition HQ := hasPromonadOps Q.
 Definition SQ := ConstPromonadStrength B.S.MC M.
-Program Definition a : B.Q ⇒ Q := {|nt XY := {|func _ := @id_resp UnitS|}|}.
+Program Definition a : B.Q ⇒ Q := MakeNat
+  {|nt XY := {|func _ := @id_resp UnitS|}|}
+  {|nat_naturality := _|}.
 Next Obligation. intros f g E v. exact tt. Qed.
 Next Obligation. intros x v. exact tt. Qed.
 Lemma pure (X Y : B.S.C) (f : Hom X Y)

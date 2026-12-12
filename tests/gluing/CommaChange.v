@@ -169,10 +169,11 @@ Program Definition NoninvertLeftN
         (ConstF BoolGpd (C := SetCat) BoolS) (@IdF BoolGpd)) ⇒
       (CompF (C := BoolGpd) (@IdF SetCat)
         (ConstF BoolGpd TaggedGluingS))
-  :=
-  {|nt X := {|func b := (0, false)
-             |}
-  |}.
+  := MakeNat
+    {|nt X := {|func b := (0, false)
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation. intros b. exact (eq_refl, false). Defined.
 
 (** The right boundary forgets all tagged data. *)
@@ -182,10 +183,11 @@ Program Definition NoninvertRightN
         (ConstF BoolGpd (C := SetCat) TaggedGluingS)) ⇒
       (@CompF BoolGpd BoolGpd SetCat
         (ConstF BoolGpd UnitS) (@IdF BoolGpd))
-  :=
-  {|nt X := {|func x := tt
-             |}
-  |}.
+  := MakeNat
+    {|nt X := {|func x := tt
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation. intros x y H. exact tt. Defined.
 Next Obligation. intros x. exact tt. Defined.
 
@@ -259,10 +261,11 @@ Program Definition TaggedAlternativeN
         (ConstF BoolGpd (C := SetCat) BoolS) (@IdF BoolGpd)) ⇒
       (CompF (C := BoolGpd) (@IdF SetCat)
         (ConstF BoolGpd TaggedGluingS))
-  :=
-  {|nt X := {|func b := (0, true)
-             |}
-  |}.
+  := MakeNat
+    {|nt X := {|func b := (0, true)
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation. intros b. exact (eq_refl, true). Defined.
 
 (** A specified equality with an observable false witness compares them. *)
@@ -302,10 +305,11 @@ Program Definition SecondLeftN
         (ConstF BoolGpd (C := SetCat) UnitS) (@IdF BoolGpd)) ⇒
       (CompF (C := BoolGpd) (@IdF SetCat)
         (ConstF BoolGpd BoolS))
-  :=
-  {|nt X := {|func x := false
-             |}
-  |}.
+  := MakeNat
+    {|nt X := {|func x := false
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation. intros x y H. reflexivity. Defined.
 Next Obligation. intros x. reflexivity. Defined.
 
@@ -316,10 +320,11 @@ Program Definition SecondRightN
         (ConstF BoolGpd (C := SetCat) UnitS)) ⇒
       (@CompF BoolGpd BoolGpd SetCat
         (ConstF BoolGpd BoolS) (@IdF BoolGpd))
-  :=
-  {|nt X := {|func x := true
-             |}
-  |}.
+  := MakeNat
+    {|nt X := {|func x := true
+      |}
+    |}
+    {|nat_naturality := _|}.
 Next Obligation. intros x y H. reflexivity. Defined.
 Next Obligation. intros x. reflexivity. Defined.
 

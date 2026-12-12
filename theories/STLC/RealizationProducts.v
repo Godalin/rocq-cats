@@ -77,15 +77,16 @@ Let R (A : Ty B) : Ob P := target (evaluation A).
 
 Program Definition RealizationProductN (A U : Ty B)
   : R (ty_prod A U) ⇒ PointwiseProductF (R A) (R U)
-  :=
-  {|nt Γ :=
+  := MakeNat
+    {|nt Γ :=
       {|func z :=
           ((({|lower := tm_fst (lower (fst z.1))|},
               {|lower := fst (lower (snd z.1))|}); fst z.2),
            (({|lower := tm_snd (lower (fst z.1))|},
               {|lower := snd (lower (snd z.1))|}); snd z.2))
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [[[t] [[a u]]] h] [[[t'] [[a' u']]] h'] [[ht] [[ha hu]]]. split; split; refine {|lower := _|}.
   - exact (tm_eq_fst ht).
@@ -106,14 +107,15 @@ Qed.
 
 Program Definition RealizationProductInvN (A U : Ty B)
   : PointwiseProductF (R A) (R U) ⇒ R (ty_prod A U)
-  :=
-  {|nt Γ :=
+  := MakeNat
+    {|nt Γ :=
       {|func z :=
           (({|lower := tm_pair (lower (fst (fst z).1))
                 (lower (fst (snd z).1))|},
             {|lower := (lower (snd (fst z).1), lower (snd (snd z).1))|}); _)
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   split.
   - exact (realizes_tm_eq A Γ _ _ _
@@ -188,11 +190,12 @@ Definition RealizationUnitN : R ty_unit ⇒ ConstF (W^op) UnitS
 (** 逆选择实际单位项、语义单位及其原有单位实现见证。 *)
 
 Program Definition RealizationUnitInvN : ConstF (W^op) UnitS ⇒ R ty_unit
-  :=
-  {|nt Γ :=
+  := MakeNat
+    {|nt Γ :=
       {|func _ := (({|lower := tm_unit|}, {|lower := tt|}); tt)
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros x y H. split; refine {|lower := _|}.
   - apply tm_eq_refl.

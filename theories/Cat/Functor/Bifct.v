@@ -64,7 +64,7 @@ Notation "F '^uncF'" := (UncurryF F)
 Program Definition UncurryN {A B C : Cat}
     {F G : Fct A (FctCat B C)} (α : F ⇒ G)
   : F^uncF ⇒ G^uncF
-  := {|nt p := α (fst p) (snd p)|}.
+  := MakeNat {|nt p := α (fst p) (snd p)|} {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [a b], Y as [a' b'], f as [u v]. cbn.
   pose proof (nat_naturality α u b) as Hu. cbn in Hu.

@@ -101,7 +101,9 @@ Context {A B C : Cat} (K : Fct (A ×C B) C).
 
 Program Definition ProductAtN {b b' : B} (a : Hom b b')
   : AtRF K b ⇒ AtRF K b'
-  := {|nt x := fmap K (X := (x, b)) (Y := (x, b')) (id, a)|}.
+  := MakeNat
+    {|nt x := fmap K (X := (x, b)) (Y := (x, b')) (id, a)|}
+    {|nat_naturality := _|}.
 Next Obligation.
   cbn. rewrite <- !fmap_comp. apply fmap_proper.
   split; carw.
@@ -165,7 +167,9 @@ End ProductRestrictions.
 Program Definition ProductFirstAtN {A B C : Cat}
     (K : Fct (A ×C B) C) {a a' : A} (f : Hom a a')
   : AtLF K a ⇒ AtLF K a'
-  := {|nt b := fmap K (X := (a,b)) (Y := (a',b)) (f,id)|}.
+  := MakeNat
+    {|nt b := fmap K (X := (a,b)) (Y := (a',b)) (f,id)|}
+    {|nat_naturality := _|}.
 Next Obligation.
   exact (nat_naturality
     (ProductAtN (K ∘F PairF (π2F B A) (π1F B A)) f) f0).
@@ -178,7 +182,7 @@ Qed.
 Program Definition ProductRestrictionN {A B C : Cat}
     {K L : Fct (A ×C B) C} (β : K ⇒ L) (b : B)
   : AtRF K b ⇒ AtRF L b
-  := {|nt x := β (x, b)|}.
+  := MakeNat {|nt x := β (x, b)|} {|nat_naturality := _|}.
 Next Obligation.
   exact (nat_naturality β (X := (X, b)) (Y := (Y, b)) (f, id)).
 Qed.
@@ -275,11 +279,12 @@ Program Definition PointwiseProductN {J : Cat} {C : Cat}
     `{HP : !HasProduct C} {F F' G G' : Fct J C}
     (α : F ⇒ F') (β : G ⇒ G')
   : PointwiseProductF F G ⇒ PointwiseProductF F' G'
-  := {|nt i := α i × β i|}.
+  := MakeNat {|nt i := α i × β i|} {|nat_naturality := _|}.
 Next Obligation.
   change ((α Y × β Y) ∘ (fmap F f × fmap G f)
     ≈ (fmap F' f × fmap G' f) ∘ (α X × β X)).
-  rewrite <- !cross_comp, !nat_naturality. reflexivity.
+  rewrite <- !cross_comp,
+    (nat_naturality α f), (nat_naturality β f). reflexivity.
 Qed.
 
 (** ** Natural Comparisons of Product-Valued Functors
@@ -302,7 +307,8 @@ Program Definition ProdNatIso {J C D : Cat}
     (α : (π1F C D ∘F H) ≅N (π1F C D ∘F K))
     (β : (π2F C D ∘F H) ≅N (π2F C D ∘F K))
   : H ≅N K
-  := ({|nt X := (α.1 X, β.1 X)|}; λ X, (((α.2 X).1, (β.2 X).1); _)).
+  := (MakeNat {|nt X := (α.1 X, β.1 X)|} {|nat_naturality := _|};
+      λ X, (((α.2 X).1, (β.2 X).1); _)).
 Next Obligation.
   split; [exact (nat_naturality α.1 f) | exact (nat_naturality β.1 f)].
 Qed.
@@ -319,7 +325,7 @@ Qed.
 Program Definition FstPairIso {J C D : Cat}
     (F : Fct J C) (G : Fct J D)
   : (π1F C D ∘F PairF F G) ≅N F
-  := ({|nt X := id|}; _).
+  := (MakeNat {|nt X := id|} {|nat_naturality := _|}; _).
 Next Obligation. cbn. carw. Qed.
 Next Obligation.
   intro X. exists id.
@@ -333,7 +339,7 @@ Defined.
 Program Definition SndPairIso {J C D : Cat}
     (F : Fct J C) (G : Fct J D)
   : (π2F C D ∘F PairF F G) ≅N G
-  := ({|nt X := id|}; _).
+  := (MakeNat {|nt X := id|} {|nat_naturality := _|}; _).
 Next Obligation. cbn. carw. Qed.
 Next Obligation.
   intro X. exists id.

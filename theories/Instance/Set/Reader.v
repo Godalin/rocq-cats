@@ -81,9 +81,7 @@ Program Definition ReaderTensorN@{r e u p +} (R : SetC@{r e})
   : (tensorF (C := SetCat@{u p _ _}) ∘F
       (ReaderF@{r e u p _ _ _ _} R ×F ReaderF R)) ⇒
       (ReaderF R ∘F tensorF (C := SetCat@{u p _ _}))
-  :=
-  {|nt p := reader_pair R (fst p) (snd p)
-  |}.
+  := MakeNat {|nt p := reader_pair R (fst p) (snd p)|} {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [P Q], Y as [P' Q'], f as [f g].
   intros [a b] r. split; reflexivity.
@@ -116,9 +114,7 @@ Defined.
 
 Program Definition ReaderPureN@{r e u p +} (R : SetC@{r e})
   : IdF ⇒ ReaderF@{r e u p _ _ _ _} R
-  :=
-  {|nt X := reader_pure R X
-  |}.
+  := MakeNat {|nt X := reader_pure R X|} {|nat_naturality := _|}.
 Next Obligation. intros x r. reflexivity. Qed.
 
 (** Explicitly choose the lawful reader Applicative [ReaderA]. Pin the

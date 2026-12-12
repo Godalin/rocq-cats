@@ -12,7 +12,9 @@ Local Open Scope ob_scope.
 Module Model.
 Module B := PromonadMonoid.Model.
 Program Definition conjugateN : B.Q ⇒ B.Q
-  := {|nt XY := {|func f := B.M.E.flip ∘r f ∘r B.M.E.flip|}|}.
+  := MakeNat
+    {|nt XY := {|func f := B.M.E.flip ∘r f ∘r B.M.E.flip|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros f g E b. cbn. rewrite (E (negb b)). reflexivity. Qed.
 Next Obligation. intros x b. reflexivity. Qed.
 Lemma involutive (XY : B.S.C * B.S.C) (f : B.Q XY)

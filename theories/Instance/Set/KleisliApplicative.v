@@ -48,9 +48,7 @@ Context (M : StrongMonad (SetCat@{u u _ _})).
 
 Program Definition KleisliApplicativeN
   : ArrowA (KleisliCat M) (KleisliArrow M) ⇒ MonadA M
-  :=
-  {|nt X := KleisliRecoveryN M X
-  |}.
+  := MakeNat {|nt X := KleisliRecoveryN M X|} {|nat_naturality := _|}.
 Next Obligation. exact (nat_naturality (KleisliRecoveryN M) f). Defined.
 
 (** Keep the exact evaluation/constant inverse components of Monad recovery. *)

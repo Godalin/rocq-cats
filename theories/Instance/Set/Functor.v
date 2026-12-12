@@ -128,9 +128,7 @@ Program Definition FctPshN@{u p +} {S : Cat}
     (J : Fct S CatCat) {C D : Cat} (F : Fct C D)
   : (FctPsh J C : Fct (S^op) SetCat@{u p _ _}) ⇒
       FctPsh J D
-  :=
-  {|nt s := (fct_postcomp_resp F)^↑S
-  |}.
+  := MakeNat {|nt s := (fct_postcomp_resp F)^↑S|} {|nat_naturality := _|}.
 Next Obligation.
   intros [G]. refine {|lower := _
                      |}. symmetry. apply CompF_assoc.

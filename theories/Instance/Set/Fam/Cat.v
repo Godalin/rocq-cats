@@ -275,7 +275,5 @@ Next Obligation. intros [x a]. reflexivity. Qed.
 
 Program Definition FamProjectionN
   : FamTotalF ⇒ FamBaseF
-  :=
-  {|nt U := sig_base_resp U
-  |}.
+  := MakeNat {|nt U := sig_base_resp U|} {|nat_naturality := _|}.
 Next Obligation. intros a. reflexivity. Qed.

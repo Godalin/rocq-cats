@@ -73,11 +73,12 @@ Definition bool_nerve_product_vertex
 
 Program Definition BoolCocycleSectionN
   : BoolCocycleModel ⇒ BoolCocycleNerveProduct
-  :=
-  {|nt n :=
+  := MakeNat
+    {|nt n :=
       {|func x := (x, simplex_constant BoolVtxNerve bool_nerve_product_vertex n)
       |}
-  |}.
+    |}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros x y H. split; [exact H |]. refine {|lower := _|}. reflexivity.
 Qed.

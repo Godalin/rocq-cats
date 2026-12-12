@@ -115,7 +115,7 @@ Proof. reflexivity. Qed.
 
 Program Definition FctPromonadPureN
   : (FctPromonadLowerF ∘F PromonadPureF P FctHasPromonadOps) ⇒ InducedF F
-  := {|nt X := id|}.
+  := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** Retain identity inverse arrows for the pure comparison. *)
@@ -137,7 +137,7 @@ Defined.
 Program Definition FctPromonadLowerRaiseN
   : (FctPromonadLowerF ∘F FctPromonadRaiseF) ⇒
       (@IdF (InducedCat (@Ob C) F))
-  := {|nt X := id|}.
+  := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** The comparison stores the same identity arrow as its specified inverse. *)
@@ -160,7 +160,7 @@ Defined.
 Program Definition FctPromonadRaiseLowerN
   : (FctPromonadRaiseF ∘F FctPromonadLowerF) ⇒
       (@IdF (PromonadCompCat P FctHasPromonadOps))
-  := {|nt X := id|}.
+  := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation.
   refine {|lower := _|}. cbn.
   rewrite !fmap_id, comp_id_l, comp_id_r. reflexivity.

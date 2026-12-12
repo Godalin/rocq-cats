@@ -1,7 +1,6 @@
-From Cats Require Import Cat.Core.
-From Cats Require Import Cat.Functor.Core.
-
-
+From Cats Require Import
+  Cat.Core
+  Cat.Functor.Core.
 
 (** * Natural Transformations *)
 
@@ -17,17 +16,31 @@ From Cats Require Import Cat.Functor.Core.
     对象像。自然性使各分量相容，组成函子之间的同一个变换。分量无须可逆，
     其两端也无须是相等的对象。 *)
 
-Record Nat {C D : Cat} (F G : Fct C D)
-  := NatOfComponents
+(** A family selects one arrow at each object. Its function view [nt]
+    evaluates the selected arrow without requiring naturality. *)
 
-  (** [nt X] is the component from [F X] to [G X]. The [:>] coercion lets
-      a transformation [α] act as a component family, written [α X]. *)
+(** 分量族在每个对象处选取一条箭头，函数视图 [nt] 的求值不需要自然性。 *)
 
-  (** [nt X] 是从 [F X] 到 [G X] 的分量。[:>] 强制转换使自然变换 [α]
-      可直接作为分量族使用，记作 [α X]。 *)
+Minks.Mixin HasComponents {C D : Cat} (F G : Fct C D)
+  :=
+  { nt (X : C) :> Hom (F X) (G X)
+  }.
 
-  { nt (X : C) :> (@Hom D) (F X) (G X)
+Arguments nt {_ _ _ _} _ _.
 
+(** A family can be fixed before supplying its naturality witness. *)
+
+(** 可以先固定分量族，再给出它的自然性见证。 *)
+
+Minks.Struct Components {C D : Cat} (F G : Fct C D)
+  with  hasComponents as hasComponents : HasComponents [C, D, F, G].
+
+Arguments MakeComponents {_ _ _ _} _.
+Arguments hasComponents {_ _ _ _} _.
+
+Minks.Mixin IsNatural {C D : Cat} (F G : Fct C D)
+  extends @HasComponents C D F G
+  :=
   (** [nat_naturality] requires [α Y ∘ fmap F f ≈ fmap G f ∘ α X].
       Both sides go from [F X] to [G Y]: one first follows [F] along [f]
       and then changes to [G]; the other first changes to [G] and then
@@ -38,17 +51,33 @@ Record Nat {C D : Cat} (F G : Fct C D)
       再切换到 [G]；另一条先切换到 [G]，再沿 [G] 映射的 [f] 前进。
       两条路径在 [D] 的 Hom 相等下相等。 *)
 
-  ; nat_naturality
-    : ∀ X Y : C, ∀ f : Hom X Y,
-      nt Y ∘ fmap F f ≈ fmap G f ∘ nt X
+  { nat_naturality (X Y : C) (f : Hom X Y)
+    : hasComponents Y ∘ fmap F f ≈ fmap G f ∘ hasComponents X
   }.
 
+(** A natural transformation retains its components. [NatOfComponents]
+    equips a given family with naturality, and [α X] evaluates it. *)
+
+(** 自然变换保留原分量。[NatOfComponents] 为给定分量族装备自然性，
+    [α X] 直接取出相应分量。 *)
+
+Minks.Struct Nat {C D : Cat} (F G : Fct C D)
+  extends @Components C D F G
+  with  isNatural as isNatural : IsNatural [C, D, F, G, hasComponents].
+
+Arguments MakeNat {_ _ _ _} _ _.
 Arguments NatOfComponents {_ _ _ _} _ _.
-Arguments nt {_ _ _ _} _ _.
-Arguments nat_naturality {_ _ _ _} _ {_ _} _.
+Arguments NatToComponents {_ _ _ _} _.
+Arguments Nat_hasComponents {_ _ _ _} _.
+Arguments isNatural {_ _ _ _} _.
+Arguments nat_naturality {_ _ _ _ _} _ {_ _} _.
+
+Coercion Nat_hasComponents : Nat >-> HasComponents.
+Coercion isNatural : Nat >-> IsNatural.
 
 Notation "F ⇒ G" := (Nat F G)
-  (at level 50, no associativity) : type_scope.
+  (at level 50, no associativity)
+  : type_scope.
 
 (** Two transformations with fixed endpoints are equal when every pair of
     corresponding components is equal in [D]. This is written [α ≈N β].
@@ -117,15 +146,13 @@ Infix "≅N" := NatIso
 Program Definition InvN {C D : Cat} {F G : Fct C D}
     (α : F ⇒ G) (Niso : is_nat_iso F G α)
   : G ⇒ F
-  :=
-  {|nt := λ X, (Niso X).1
-  |}.
+  := MakeNat {|nt := λ X, (Niso X).1|} {|nat_naturality := _|}.
 Next Obligation.
   pose (Hid := λ X, (Niso X).2).
   simpl in Hid.
   rewrite <- comp_id_r. cacr.
   rewrite <- (snd (Hid X)).
-  cacl (fmap G f). rewrite <- nat_naturality.
+  cacl (fmap G f). rewrite <- (nat_naturality α f).
   cacl. cacl. rewrite (fst (Hid Y)). carw.
 Qed.
 
@@ -150,9 +177,7 @@ Defined.
 
 Program Definition IdN {C D : Cat} {F : Fct C D}
   : F ⇒ F
-  :=
-  {|nt _ := id
-  |}.
+  := MakeNat {|nt _ := id|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite comp_id_l.
   rewrite comp_id_r.
@@ -171,9 +196,7 @@ Qed.
 Program Definition CompN {C D : Cat} {F G H : Fct C D}
     (α : G ⇒ H) (β : F ⇒ G)
   : F ⇒ H
-  :=
-  {|nt X := (α X) ∘ (β X)
-  |}.
+  := MakeNat {|nt X := (α X) ∘ (β X)|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite comp_assoc.
   rewrite (nat_naturality β f).
@@ -363,13 +386,10 @@ Defined.
 Program Definition WhiskerLN {C D E : Cat} (G : Fct D E)
     {F F' : Fct C D} (α : F ⇒ F')
   : (G ∘F F) ⇒ (G ∘F F')
-  :=
-  {|nt X := fmap G (α X)
-  |}.
+  := MakeNat {|nt X := fmap G (α X)|} {|nat_naturality := _|}.
 Next Obligation.
-  rewrite <- (@fmap_comp _ _ _ _ (@isFct D E G) _ _ _ (α Y) (fmap F f)),
-    <- (@fmap_comp _ _ _ _ (@isFct D E G) _ _ _ (fmap F' f) (α X)).
-  apply fmap_proper. apply nat_naturality.
+  rewrite <- !(fmap_comp (IsFct := isFct G)).
+  apply fmap_proper. exact (nat_naturality α f).
 Qed.
 
 (** Evaluate a natural transformation after a source functor. *)
@@ -379,10 +399,8 @@ Qed.
 Program Definition WhiskerRN {C D E : Cat} {G G' : Fct D E}
     (β : G ⇒ G') (F : Fct C D)
   : (G ∘F F) ⇒ (G' ∘F F)
-  :=
-  {|nt X := β (F X)
-  |}.
-Next Obligation. apply nat_naturality. Qed.
+  := MakeNat {|nt X := β (F X)|} {|nat_naturality := _|}.
+Next Obligation. exact (nat_naturality β (fmap F f)). Qed.
 
 Infix "∘Nl" := WhiskerLN (at level 51, right associativity) : cat_scope.
 Infix "∘Nr" := WhiskerRN (at level 51, right associativity) : cat_scope.
@@ -561,8 +579,8 @@ Global Instance AtRF_proper {C D E : Cat} (d : D)
   : Proper (NatIso ==> NatIso) (λ F : Fct (C ×C D) E, AtRF F d).
 Proof.
   intros F G [α Hα].
-  unshelve notypeclasses refine (({|nt := _
-                                  |}); _).
+  unshelve notypeclasses refine
+    (MakeNat {|nt := _|} {|nat_naturality := _|}; _).
   - exact (λ c, α (c, d)).
   - intros X Y f. exact (nat_naturality α (X := (X, d)) (Y := (Y, d)) (f, id)).
   - intros X. exact (Hα (X, d)).
@@ -577,8 +595,8 @@ Global Instance AtLF_proper {C D E : Cat} (c : C)
     (λ F : Fct (C ×C D) E, AtLF F c).
 Proof.
   intros F G [α Hα].
-  unshelve notypeclasses refine (({|nt := _
-                                  |}); _).
+  unshelve notypeclasses refine
+    (MakeNat {|nt := _|} {|nat_naturality := _|}; _).
   - exact (λ d, α (c, d)).
   - intros X Y f. exact (nat_naturality α (X := (c, X)) (Y := (c, Y)) (id, f)).
   - intros X. exact (Hα (c, X)).
@@ -592,8 +610,7 @@ Defined.
 Program Definition CompF_id_l {C D : Cat}
     (F : Fct C D)
   : IdF ∘F F ≅N F
-  := ({|nt X := id
-      |}; _).
+  := (MakeNat {|nt X := id|} {|nat_naturality := _|}; _).
 Next Obligation. simpl. carw. Qed.
 Next Obligation. intros X. exists id.
   split; cbn; apply comp_id_l.
@@ -606,8 +623,7 @@ Defined.
 Program Definition CompF_id_r {C D : Cat}
     (F : Fct C D)
   : F ∘F IdF ≅N F
-  := ({|nt X := id
-      |}; _).
+  := (MakeNat {|nt X := id|} {|nat_naturality := _|}; _).
 Next Obligation. simpl. carw. Qed.
 Next Obligation. intros X. exists id.
   split; cbn; apply comp_id_l.
@@ -620,8 +636,7 @@ Defined.
 Program Definition CompF_assoc {B C D E : Cat}
     (H : Fct D E) (G : Fct C D) (F : Fct B C)
   : (H ∘F G) ∘F F ≅N H ∘F (G ∘F F)
-  := ({|nt X := id
-      |}; _).
+  := (MakeNat {|nt X := id|} {|nat_naturality := _|}; _).
 Next Obligation. simpl. carw. Qed.
 Next Obligation. intros X. exists id.
   split; cbn; apply comp_id_l.
@@ -639,9 +654,7 @@ Defined.
 Program Definition OpN {C D : Cat}
   {F G : Fct C D} (α : F ⇒ G)
   : G^opF ⇒ F^opF
-  :=
-  {|nt X := α X
-  |}.
+  := MakeNat {|nt X := α X|} {|nat_naturality := _|}.
 Next Obligation. symmetry.
   exact (nat_naturality α f).
 Qed.
@@ -724,8 +737,7 @@ Defined.
 
 Program Definition OpF_id {C : Cat}
   : (@IdF C)^opF ≅N (@IdF (C^op))
-  := ({|nt X := id
-      |}; _).
+  := (MakeNat {|nt X := id|} {|nat_naturality := _|}; _).
 Next Obligation. simpl. carw. Qed.
 Next Obligation.
   intros X. exists id.
@@ -740,8 +752,7 @@ Defined.
 Program Definition OpF_comp {C D E : Cat}
     (G : Fct D E) (F : Fct C D)
   : (G ∘F F)^opF ≅N (G^opF ∘F F^opF)
-  := ({|nt X := id
-      |}; _).
+  := (MakeNat {|nt X := id|} {|nat_naturality := _|}; _).
 Next Obligation. simpl. carw. Qed.
 Next Obligation.
   intros X. exists id. split;
@@ -757,8 +768,7 @@ Defined.
 Program Definition OpF_involution {C D : Cat}
     (F : Fct C D)
   : FromDoubleOpF ∘F ((F^opF)^opF ∘F ToDoubleOpF) ≅N F
-  := ({|nt X := id
-      |}; _).
+  := (MakeNat {|nt X := id|} {|nat_naturality := _|}; _).
 Next Obligation. simpl. carw. Qed.
 Next Obligation.
   intros X. exists id.
@@ -773,8 +783,7 @@ Defined.
 Program Definition OpUnopF {C D : Cat}
     (F : Fct (C^op) (D^op))
   : (F^unopF)^opF ≅N F
-  := ({|nt X := id
-      |}; _).
+  := (MakeNat {|nt X := id|} {|nat_naturality := _|}; _).
 Next Obligation. cbn. carw. Qed.
 Next Obligation.
   intros X. exists id. split;
