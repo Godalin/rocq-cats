@@ -103,10 +103,8 @@ Definition FiniteHomEdges (i j : Fin finite_object_count)
 
 Program Definition FiniteHomGraphMap
   : FiniteGraph FiniteHomEdges →G UnderlyingGraph J
-  :=
-  {|vertex_map := finite_object
-  ; edge_map i j := @finite_enum _ (hasFiniteHom i j)
-  |}.
+  := MakeGraphMap finite_object
+    {|edge_map i j := @finite_enum _ (hasFiniteHom i j)|}.
 
 (** Extend the finite hom enumeration to paths by the free-category theory. *)
 

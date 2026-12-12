@@ -14,21 +14,17 @@ From Cats Require Import
 
 (** 为无生成边的图赋予对象。 *)
 
-Program Definition DiscreteGraphMap {C : Cat} {V : Type} (D : V → @Ob C)
+Program Definition DiscreteGraphMap {C : Cat} {V : Type} (D : V → C)
   : DiscreteGraph V →G UnderlyingGraph C
-  :=
-  {|vertex_map := D
-  ; edge_map x y :=
-      {|func e := match e with end
-      |}
-  |}.
+  := MakeGraphMap D
+    {|edge_map x y := {|func e := match e with end|}|}.
 Next Obligation. intros []. Qed.
 
 (** Extend an object family to a discrete diagram. *)
 
 (** 将对象族延拓为离散图式。 *)
 
-Definition DiscreteF {C : Cat} {V : Type} (D : V → @Ob C)
+Definition DiscreteF {C : Cat} {V : Type} (D : V → C)
   : Fct (DiscreteCat V) C
   := FreeF (DiscreteGraphMap D).
 
@@ -51,7 +47,7 @@ Defined.
 (** 任意锥腿族给出离散图式上的锥。 *)
 
 Definition DiscreteCone {C : Cat} {V : Type} {D : Fct (DiscreteCat V) C}
-    {X : @Ob C} (κ : ∀ v, Hom X (D v))
+    {X : C} (κ : ∀ v, Hom X (D v))
   : X ⇒Δ D.
 Proof. refine (FreeCone κ _). intros x y []. Defined.
 
@@ -59,23 +55,27 @@ Proof. refine (FreeCone κ _). intros x y []. Defined.
 
 (** [false] 是左端点，[true] 是右端点。 *)
 
-Definition PairDiagram {C : Cat} (X Y : @Ob C)
+Definition PairDiagram {C : Cat} (X Y : C)
   : Fct PairShape C
   := DiscreteF (λ b : bool, if b then Y else X).
 
-Notation "'⟨' X ',' Y '⟩D'" := (PairDiagram X Y) : cat_scope.
+Notation "'⟨' X ',' Y '⟩D'" := (PairDiagram X Y)
+  (at level 0, format "⟨ X , Y ⟩D")
+  : cat_scope.
 
 (** The cone determined by two maps with a common domain. *)
 
 (** 由两条同定义域映射确定的锥。 *)
 
-Definition PairCone {C : Cat} {X Y P : @Ob C} (p : Hom P X) (q : Hom P Y)
+Definition PairCone {C : Cat} {X Y P : C} (p : Hom P X) (q : Hom P Y)
   : P ⇒Δ ⟨X, Y⟩D
   := @DiscreteCone C bool (PairDiagram X Y) P
     (λ b : bool, if b as v return Hom P (if v then Y else X)
     then q else p).
 
-Notation "'⟨' p ',' q '⟩Cone'" := (PairCone p q) : cat_scope.
+Notation "'⟨' p ',' q '⟩Cone'" := (PairCone p q)
+  (at level 0, format "⟨ p , q ⟩Cone")
+  : cat_scope.
 
 (** * Empty and Single-Object Diagrams *)
 
@@ -93,7 +93,7 @@ Definition EmptyDiagram (C : Cat)
 
 (** 空图式上没有锥腿的锥。 *)
 
-Definition EmptyCone {C : Cat} {D : Fct EmptyShape C} (X : @Ob C)
+Definition EmptyCone {C : Cat} {D : Fct EmptyShape C} (X : C)
   : X ⇒Δ D
   := DiscreteCone (λ x : Empty_set, match x with end).
 
@@ -101,6 +101,6 @@ Definition EmptyCone {C : Cat} {D : Fct EmptyShape C} (X : @Ob C)
 
 (** 取指定值的离散单对象图式。 *)
 
-Definition PointDiagram {C : Cat} (X : @Ob C)
+Definition PointDiagram {C : Cat} (X : C)
   : Fct PointShape C
   := DiscreteF (λ _ : unit, X).

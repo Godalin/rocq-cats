@@ -406,7 +406,7 @@ the earlier rows point directly to their current final names.
 | `OrdinalVertexNerveN` | `OrdinalVtxNerveN` | [Instance/Set/Simplicial/Vertex/Ordinal.v](../../theories/Instance/Set/Simplicial/Vertex/Ordinal.v) |
 | `OrdinalVertexPointF` | `OrdinalVtxPointF` | [Instance/Set/Vertex/Ordinal.v](../../theories/Instance/Set/Vertex/Ordinal.v) |
 | `StandardVertexNerveN` | `StandardVtxNerveN` | [Instance/Set/Simplicial/Vertex/Ordinal.v](../../theories/Instance/Set/Simplicial/Vertex/Ordinal.v) |
-| `Vertex` | `Vtx` | [Graph/Core.v](../../theories/Graph/Core.v) |
+| `Vertex` | `Vtx`, now the vertex type of `G : Graph` via coercion | [Graph/Core.v](../../theories/Graph/Core.v) |
 | `VertexCat` | `VtxCat` | [Instance/Set/Vertex/Core.v](../../theories/Instance/Set/Vertex/Core.v) |
 | `VertexCat_IsGroupoid` | `VtxCat_IsGroupoid` | [Instance/Set/Simplicial/Vertex/Horn2.v](../../theories/Instance/Set/Simplicial/Vertex/Horn2.v) |
 | `VertexChainEq` | `VtxChainEq` | [Instance/Set/Vertex/Chain.v](../../theories/Instance/Set/Vertex/Chain.v) |
@@ -1213,6 +1213,8 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 | `@Edge G x y` | `x →[G] y` | [Graph/Core.v](../../theories/Graph/Core.v) |
 | `@EdgeSet G x y` | `EdgeSet x y` for `x y : G` | [Graph/Core.v](../../theories/Graph/Core.v) |
 | `Build_Graph V E` | `MakeGraph V {\|EdgeSet := E\|}` | [Graph/Core.v](../../theories/Graph/Core.v) |
+| `vertex_map D` | `D` as a function, or `GraphMapToVtxMap D` | [Graph/Morphism.v](../../theories/Graph/Morphism.v) |
+| `Build_GraphMap G H f m` | `MakeGraphMap f {\|edge_map := m\|}` at `G →G H` | [Graph/Morphism.v](../../theories/Graph/Morphism.v) |
 | `slice_map f` | `SliceHomToHom f`, or `f` at the expected Hom type | [Slice/Core.v](../../theories/Cat/Slice/Core.v) |
 | `element_map_base P f` | `ElementMapToHom f`, or `f` at the expected Hom type | [Presheaf/Elements.v](../../theories/Cat/Presheaf/Elements.v) |
 | `element_map_eq P f` | `element_map_eq f` | [Presheaf/Elements.v](../../theories/Cat/Presheaf/Elements.v) |
