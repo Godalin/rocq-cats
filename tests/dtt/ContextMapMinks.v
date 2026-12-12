@@ -16,7 +16,7 @@ Context {C : Cat} (T : Fct (C^op) FamCat)
 Context (s : ArrowHom (ContextProjectionArrow T X) (ContextProjectionArrow T Y)).
 
 Example context_square_view
-  : (MakeContextMap T X Y s
+  : (ContextMapOfArrowHom T X Y s
       : ArrowHom (ContextProjectionArrow T X) (ContextProjectionArrow T Y)) = s.
 Proof. reflexivity. Qed.
 
@@ -76,12 +76,12 @@ Definition low_equality_context_square (X Y : ContextType U)
 Definition high_equality_square_constructor (X Y : ContextType T)
     (s : ArrowHom (ContextProjectionArrow T X) (ContextProjectionArrow T Y))
   : ContextMap T X Y
-  := MakeContextMap T X Y s.
+  := ContextMapOfArrowHom T X Y s.
 
 Definition low_equality_square_constructor (X Y : ContextType U)
     (s : ArrowHom (ContextProjectionArrow U X) (ContextProjectionArrow U Y))
   : ContextMap U X Y
-  := MakeContextMap U X Y s.
+  := ContextMapOfArrowHom U X Y s.
 
 Fail Definition context_square_forced_small (X Y : ContextType T)
   : Type@{h}

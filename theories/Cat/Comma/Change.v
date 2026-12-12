@@ -38,7 +38,7 @@ Context {F : Fct A C} {G : Fct B C}.
 Context {F' : Fct A' C'} {G' : Fct B' C'}.
 Context (L : Fct A A') (R : Fct B B') (K : Fct C C').
 Context (α : (F' ∘F L) ⇒ (K ∘F F))
-    (β : (K ∘F G) ⇒ (G' ∘F R)).
+  (β : (K ∘F G) ⇒ (G' ∘F R)).
 
 (** Map the structural arrow and compose with the two boundaries. *)
 
@@ -58,17 +58,20 @@ Program Definition CommaChangeOb (X : F ↓C G)
 (** 侧边保留给定端点函子的箭头作用。 *)
 
 Program Definition comma_change_map {X Y : F ↓C G} (h : Hom X Y)
-  : (@Hom (F' ↓C G')) (CommaChangeOb X) (CommaChangeOb Y)
+  : Hom[F' ↓C G'] (CommaChangeOb X) (CommaChangeOb Y)
   :=
-  {|comma_left := fmap L (comma_left h)
-  ; comma_right := fmap R (comma_right h)
+  {|commaSides :=
+    {|comma_left := fmap L (comma_left h)
+    ; comma_right := fmap R (comma_right h)
+    |}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite <- !(@comp_assoc C').
   rewrite <- (nat_naturality β (comma_right h)).
   change ((β (comma_right_ob Y) ∘ fmap K (fmap G (comma_right h))) ∘
-    fmap K (comma_arrow X) ∘ α (comma_left_ob X) ≈
-    β (comma_right_ob Y) ∘ fmap K (comma_arrow Y) ∘
+    fmap K (comma_arrow X) ∘ α (comma_left_ob X)
+    ≈ β (comma_right_ob Y) ∘ fmap K (comma_arrow Y) ∘
     α (comma_left_ob Y) ∘ fmap F' (fmap L (comma_left h))).
   rewrite (comp_assoc (β (comma_right_ob Y))).
   rewrite <- (fmap_comp (IsFct := isFct K)
@@ -78,7 +81,7 @@ Next Obligation.
     (comma_arrow Y) (fmap F (comma_left h))).
   rewrite !(@comp_assoc C'), (nat_naturality α (comma_left h)).
   reflexivity.
-Defined.
+Qed.
 
 (** Changing the whole diagram is functorial on the original squares. *)
 
@@ -90,10 +93,10 @@ Program Definition CommaChangeF
   {|fobj := CommaChangeOb
   ; fmap X Y := comma_change_map
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation.
   intros h k [Hl Hr]. split.
@@ -115,9 +118,7 @@ Qed.
 
 Program Definition CommaChangeLeftN
   : (CommaLeftF F' G' ∘F CommaChangeF) ⇒ (L ∘F CommaLeftF F G)
-  :=
-  {|nt X := id
-  |}.
+  := {|nt X := id|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** Thus the left projection comparison is a natural isomorphism. *)
@@ -137,9 +138,7 @@ Defined.
 
 Program Definition CommaChangeRightN
   : (CommaRightF F' G' ∘F CommaChangeF) ⇒ (R ∘F CommaRightF F G)
-  :=
-  {|nt X := id
-  |}.
+  := {|nt X := id|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** The right projection comparison has a transparent inverse. *)
@@ -172,7 +171,7 @@ Context {F : Fct A C} {G : Fct B C}.
 Context {F' : Fct A' C'} {G' : Fct B' C'}.
 Context (L : Fct A A') (R : Fct B B') (K : Fct C C').
 Context {α α' : (F' ∘F L) ⇒ (K ∘F F)}
-    {β β' : (K ∘F G) ⇒ (G' ∘F R)}.
+  {β β' : (K ∘F G) ⇒ (G' ∘F R)}.
 
 (** Equivalent boundaries give equal structural arrows. *)
 
@@ -180,8 +179,8 @@ Context {α α' : (F' ∘F L) ⇒ (K ∘F F)}
 
 Definition comma_change_equiv_arrow (Hα : α ≈N α') (Hβ : β ≈N β')
     (X : F ↓C G)
-  : comma_arrow (CommaChangeOb L R K α β X) ≈
-      comma_arrow (CommaChangeOb L R K α' β' X).
+  : comma_arrow (CommaChangeOb L R K α β X)
+      ≈ comma_arrow (CommaChangeOb L R K α' β' X).
 Proof.
   cbn. rewrite (Hα (comma_left_ob X)), (Hβ (comma_right_ob X)).
   reflexivity.
@@ -194,18 +193,19 @@ Defined.
 Program Definition CommaChangeEqN (Hα : α ≈N α') (Hβ : β ≈N β')
   : CommaChangeF L R K α β ⇒ CommaChangeF L R K α' β'
   :=
-  {|nt X := {|comma_left := id
-             ; comma_right := id
-             |}
+  {|nt X :=
+    {|commaSides := {|comma_left := id; comma_right := id|}
+    ; isCommaHom := {|comma_comm := _|}
+    |}
   |}.
 Next Obligation.
   rewrite (fmap_id (IsFct := isFct G')), (fmap_id (IsFct := isFct F')),
     comp_id_l, comp_id_r.
   exact (comma_change_equiv_arrow Hα Hβ X).
-Defined.
+Qed.
 Next Obligation.
   split; cbn; rewrite comp_id_l, comp_id_r; reflexivity.
-Defined.
+Qed.
 
 (** The reverse comparison keeps the same identity side maps. *)
 
@@ -213,17 +213,17 @@ Defined.
 
 Program Definition comma_change_equiv_inverse
     (Hα : α ≈N α') (Hβ : β ≈N β') (X : F ↓C G)
-  : (@Hom (F' ↓C G')) (CommaChangeOb L R K α' β' X)
+  : Hom[F' ↓C G'] (CommaChangeOb L R K α' β' X)
       (CommaChangeOb L R K α β X)
   :=
-  {|comma_left := id
-  ; comma_right := id
+  {|commaSides := {|comma_left := id; comma_right := id|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite (fmap_id (IsFct := isFct G')), (fmap_id (IsFct := isFct F')),
     comp_id_l, comp_id_r.
   symmetry. exact (comma_change_equiv_arrow Hα Hβ X).
-Defined.
+Qed.
 
 (** Both directions keep transparent identity components. *)
 
@@ -270,9 +270,7 @@ Context {A B C : Cat} (F : Fct A C) (G : Fct B C).
 
 Program Definition CommaChangeIdLeftN
   : (F ∘F IdF) ⇒ (IdF ∘F F)
-  :=
-  {|nt X := id
-  |}.
+  := {|nt X := id|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** The right identity boundary has the opposite required direction. *)
@@ -281,9 +279,7 @@ Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 Program Definition CommaChangeIdRightN
   : (IdF ∘F G) ⇒ (G ∘F IdF)
-  :=
-  {|nt X := id
-  |}.
+  := {|nt X := id|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** Compare identity change with the unchanged comma category. *)
@@ -294,33 +290,34 @@ Program Definition CommaChangeIdN
   : CommaChangeF IdF IdF IdF CommaChangeIdLeftN CommaChangeIdRightN
       ⇒ IdF
   :=
-  {|nt X := {|comma_left := id
-             ; comma_right := id
-             |}
+  {|nt X :=
+    {|commaSides := {|comma_left := id; comma_right := id|}
+    ; isCommaHom := {|comma_comm := _|}
+    |}
   |}.
 Next Obligation.
   rewrite (fmap_id (IsFct := isFct G)), (fmap_id (IsFct := isFct F)).
   cbn. rewrite !comp_id_l, !comp_id_r. reflexivity.
-Defined.
+Qed.
 Next Obligation.
   split; cbn; rewrite comp_id_l, comp_id_r; reflexivity.
-Defined.
+Qed.
 
 (** The reverse identity comparison keeps both endpoints unchanged. *)
 
 (** 反向恒等比较保持两端点不变。 *)
 
 Program Definition comma_change_id_inverse (X : F ↓C G)
-  : (@Hom (F ↓C G)) X
+  : Hom[F ↓C G] X
       (CommaChangeF IdF IdF IdF CommaChangeIdLeftN CommaChangeIdRightN X)
   :=
-  {|comma_left := id
-  ; comma_right := id
+  {|commaSides := {|comma_left := id; comma_right := id|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite (fmap_id (IsFct := isFct G)), (fmap_id (IsFct := isFct F)).
   cbn. rewrite !comp_id_l, !comp_id_r. reflexivity.
-Defined.
+Qed.
 
 (** Identity diagram change is naturally isomorphic to identity. *)
 
@@ -356,9 +353,9 @@ Context {F'' : Fct A'' C''} {G'' : Fct B'' C''}.
 Context (L : Fct A A') (R : Fct B B') (K : Fct C C').
 Context (L' : Fct A' A'') (R' : Fct B' B'') (K' : Fct C' C'').
 Context (α : (F' ∘F L) ⇒ (K ∘F F))
-    (β : (K ∘F G) ⇒ (G' ∘F R)).
+  (β : (K ∘F G) ⇒ (G' ∘F R)).
 Context (α' : (F'' ∘F L') ⇒ (K' ∘F F'))
-    (β' : (K' ∘F G') ⇒ (G'' ∘F R')).
+  (β' : (K' ∘F G') ⇒ (G'' ∘F R')).
 
 (** The composite left boundary is mapped inner, then supplied outer. *)
 
@@ -366,15 +363,13 @@ Context (α' : (F'' ∘F L') ⇒ (K' ∘F F'))
 
 Program Definition CommaChangeCompLeftN
   : (F'' ∘F (L' ∘F L)) ⇒ ((K' ∘F K) ∘F F)
-  :=
-  {|nt X := fmap K' (α X) ∘ α' (L X)
-  |}.
+  := {|nt X := fmap K' (α X) ∘ α' (L X)|}.
 Next Obligation.
   rewrite (comp_assoc (fmap K' (α Y))),
     (nat_naturality α' (fmap L f)).
   change (fmap K' (α Y) ∘
-    (fmap K' (fmap F' (fmap L f)) ∘ α' (L X)) ≈
-    fmap K' (fmap K (fmap F f)) ∘ (fmap K' (α X) ∘ α' (L X))).
+    (fmap K' (fmap F' (fmap L f)) ∘ α' (L X))
+    ≈ fmap K' (fmap K (fmap F f)) ∘ (fmap K' (α X) ∘ α' (L X))).
   rewrite <- (comp_assoc (fmap K' (α Y))).
   rewrite <- (fmap_comp (IsFct := isFct K')
     (α Y) (fmap F' (fmap L f))), (nat_naturality α f).
@@ -390,17 +385,15 @@ Qed.
 
 Program Definition CommaChangeCompRightN
   : ((K' ∘F K) ∘F G) ⇒ (G'' ∘F (R' ∘F R))
-  :=
-  {|nt X := β' (R X) ∘ fmap K' (β X)
-  |}.
+  := {|nt X := β' (R X) ∘ fmap K' (β X)|}.
 Next Obligation.
   rewrite (comp_assoc (β' (R Y))).
   rewrite <- (fmap_comp (IsFct := isFct K')
     (β Y) (fmap K (fmap G f))), (nat_naturality β f).
   rewrite (fmap_comp (IsFct := isFct K')
     (fmap G' (fmap R f)) (β X)).
-  change (β' (R Y) ∘ (fmap K' (fmap G' (fmap R f)) ∘ fmap K' (β X)) ≈
-    fmap G'' (fmap R' (fmap R f)) ∘ (β' (R X) ∘ fmap K' (β X))).
+  change (β' (R Y) ∘ (fmap K' (fmap G' (fmap R f)) ∘ fmap K' (β X))
+    ≈ fmap G'' (fmap R' (fmap R f)) ∘ (β' (R X) ∘ fmap K' (β X))).
   rewrite <- (comp_assoc (β' (R Y))).
   rewrite (nat_naturality β' (fmap R f)), (@comp_assoc C'').
   reflexivity.
@@ -412,8 +405,8 @@ Qed.
 
 Definition comma_change_comp_arrow (X : F ↓C G)
   : comma_arrow (CommaChangeF L' R' K' α' β'
-      (CommaChangeF L R K α β X)) ≈
-    comma_arrow (CommaChangeF (L' ∘F L) (R' ∘F R) (K' ∘F K)
+      (CommaChangeF L R K α β X))
+    ≈ comma_arrow (CommaChangeF (L' ∘F L) (R' ∘F R) (K' ∘F K)
       CommaChangeCompLeftN CommaChangeCompRightN X).
 Proof.
   cbn.
@@ -434,18 +427,19 @@ Program Definition CommaChangeCompN
       CommaChangeF (L' ∘F L) (R' ∘F R) (K' ∘F K)
         CommaChangeCompLeftN CommaChangeCompRightN
   :=
-  {|nt X := {|comma_left := id
-             ; comma_right := id
-             |}
+  {|nt X :=
+    {|commaSides := {|comma_left := id; comma_right := id|}
+    ; isCommaHom := {|comma_comm := _|}
+    |}
   |}.
 Next Obligation.
   rewrite (fmap_id (IsFct := isFct G'')), (fmap_id (IsFct := isFct F'')),
     comp_id_l, comp_id_r.
   exact (comma_change_comp_arrow X).
-Defined.
+Qed.
 Next Obligation.
   split; cbn; rewrite comp_id_l, comp_id_r; reflexivity.
-Defined.
+Qed.
 
 (** Reverse the comparison while preserving both endpoint values. *)
 
@@ -457,14 +451,14 @@ Program Definition comma_change_comp_inverse (X : F ↓C G)
         CommaChangeCompLeftN CommaChangeCompRightN X)
       ((CommaChangeF L' R' K' α' β' ∘F CommaChangeF L R K α β) X)
   :=
-  {|comma_left := id
-  ; comma_right := id
+  {|commaSides := {|comma_left := id; comma_right := id|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite (fmap_id (IsFct := isFct G'')), (fmap_id (IsFct := isFct F'')),
     comp_id_l, comp_id_r.
   symmetry. exact (comma_change_comp_arrow X).
-Defined.
+Qed.
 
 (** Consecutive changes compose up to this specified natural isomorphism. *)
 

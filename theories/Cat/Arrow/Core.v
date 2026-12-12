@@ -23,20 +23,47 @@ Arguments arrow_dom {_} _.
 Arguments arrow_cod {_} _.
 Arguments arrow_map {_} _.
 
-(** A commuting square between two arrows. *)
+(** A candidate square selects a map on domains and one on codomains. *)
 
-(** 两条箭头之间的交换方形。 *)
+(** 候选方形选取定义域与余域上的两条侧边。 *)
 
-Record ArrowHom {C : Cat} (A B : ArrowOb C)
+Minks.Mixin ArrowSides {C : Cat} (A B : ArrowOb C)
   :=
   { arrow_top : Hom (arrow_dom A) (arrow_dom B)
   ; arrow_bottom : Hom (arrow_cod A) (arrow_cod B)
-  ; arrow_comm : arrow_map B ∘ arrow_top ≈ arrow_bottom ∘ arrow_map A
   }.
 
 Arguments arrow_top {_ _ _} _.
 Arguments arrow_bottom {_ _ _} _.
-Arguments arrow_comm {_ _ _} _.
+
+(** Commutativity is a property of those same sides. *)
+
+(** 交换性是同一对侧边满足的性质。 *)
+
+Minks.Mixin IsArrowHom {C : Cat} (A B : ArrowOb C)
+  extends @ArrowSides C A B
+  :=
+  { arrow_comm
+    : arrow_map B ∘ arrow_top arrowSides
+      ≈ arrow_bottom arrowSides ∘ arrow_map A
+  }.
+
+Arguments arrow_comm {_ _ _ _} _.
+
+(** An arrow morphism retains both the sides and their square witness. *)
+
+(** 箭头范畴的态射保留两条侧边及其交换性见证。 *)
+
+Minks.Struct ArrowHom {C : Cat} (A B : ArrowOb C)
+  with  arrowSides as arrowSides : ArrowSides [C, A, B],
+        isArrowHom as isArrowHom : IsArrowHom [C, A, B, arrowSides].
+
+Arguments MakeArrowHom {_ _ _} _ _.
+Arguments arrowSides {_ _ _} _.
+Arguments isArrowHom {_ _ _} _.
+
+Coercion arrowSides : ArrowHom >-> ArrowSides.
+Coercion isArrowHom : ArrowHom >-> IsArrowHom.
 
 (** The identity arrow regarded as an object of the arrow category. *)
 
@@ -59,10 +86,10 @@ Program Definition arrow_from_identity {C : Cat} (B : ArrowOb C) {X : C}
     (H : arrow_map B ∘ v ≈ u)
   : ArrowHom (IdentityArrow X) B
   :=
-  {|arrow_top := v
-  ; arrow_bottom := u
+  {|arrowSides := {|arrow_top := v; arrow_bottom := u|}
+  ; isArrowHom := {|arrow_comm := _|}
   |}.
-Next Obligation. rewrite comp_id_r. exact H. Defined.
+Next Obligation. rewrite comp_id_r. exact H. Qed.
 
 (** Componentwise equality of the two sides of a commuting square. *)
 
@@ -97,10 +124,10 @@ Defined.
 Program Definition arrow_id {C : Cat} (A : ArrowOb C)
   : ArrowHom A A
   :=
-  {|arrow_top := id
-  ; arrow_bottom := id
+  {|arrowSides := {|arrow_top := id; arrow_bottom := id|}
+  ; isArrowHom := {|arrow_comm := _|}
   |}.
-Next Obligation. rewrite comp_id_r, comp_id_l. reflexivity. Defined.
+Next Obligation. rewrite comp_id_r, comp_id_l. reflexivity. Qed.
 
 (** Compose the two sides of commuting squares. *)
 
@@ -110,15 +137,20 @@ Program Definition arrow_comp {C : Cat} {A B D : ArrowOb C}
     (g : ArrowHom B D) (f : ArrowHom A B)
   : ArrowHom A D
   :=
-  {|arrow_top := arrow_top g ∘ arrow_top f
-  ; arrow_bottom := arrow_bottom g ∘ arrow_bottom f
+  {|arrowSides :=
+    {|arrow_top := arrow_top g ∘ arrow_top f
+    ; arrow_bottom := arrow_bottom g ∘ arrow_bottom f
+    |}
+  ; isArrowHom := {|arrow_comm := _|}
   |}.
 Next Obligation.
   rewrite <- comp_assoc, (arrow_comm g), comp_assoc, (arrow_comm f),
     <- comp_assoc. reflexivity.
-Defined.
+Qed.
 
-Infix "∘Arr" := arrow_comp (at level 40, left associativity) : cat_scope.
+Infix "∘Arr" := arrow_comp
+  (at level 40, left associativity)
+  : cat_scope.
 
 (** The arrow category with equality on the two side maps. *)
 
@@ -129,19 +161,19 @@ Program Definition Arr (C : Cat)
   :=
   {|Ob := ArrowOb C
   ; HomSet A B :=
-      {|carrier := ArrowHom A B
-      ; carrier_equiv := ArrowHomEq
-      ; carrier_setoid := ArrowHomEq_Equivalence
-      |}
+    {|carrier := ArrowHom A B
+    ; carrier_equiv := ArrowHomEq
+    ; carrier_setoid := ArrowHomEq_Equivalence
+    |}
   ; id := arrow_id
   ; comp A B D := arrow_comp
   |}.
 Next Obligation.
   intros g g' [Ht Hb] f f' [Kt Kb]. split; apply comp_proper; assumption.
-Defined.
-Next Obligation. split; apply comp_id_r. Defined.
-Next Obligation. split; apply comp_id_l. Defined.
-Next Obligation. split; apply comp_assoc. Defined.
+Qed.
+Next Obligation. split; apply comp_id_r. Qed.
+Next Obligation. split; apply comp_id_l. Qed.
+Next Obligation. split; apply comp_assoc. Qed.
 
 (** Take the domain object and the domain side of a square. *)
 
@@ -153,10 +185,10 @@ Program Definition ArrowDomF (C : Cat)
   {|fobj := arrow_dom
   ; fmap A B := arrow_top
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros f g H. exact (fst H). Qed.
 Next Obligation. reflexivity. Qed.
@@ -172,10 +204,10 @@ Program Definition ArrowCodF (C : Cat)
   {|fobj := arrow_cod
   ; fmap A B := arrow_bottom
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros f g H. exact (snd H). Qed.
 Next Obligation. reflexivity. Qed.
@@ -189,26 +221,24 @@ Program Definition NatArrowF {C D : Cat} {F G : Fct C D} (α : F ⇒ G)
   : Fct C (Arr D)
   :=
   {|fobj X :=
-     {|arrow_dom := F X
-     ; arrow_cod := G X
-     ; arrow_map := α X
-     |}
+    {|arrow_dom := F X
+    ; arrow_cod := G X
+    ; arrow_map := α X
+    |}
   ; fmap X Y f :=
-      {|arrow_top := fmap F f
-      ; arrow_bottom := fmap G f
-      ; arrow_comm := nat_naturality α f
-      |}
+    {|arrowSides := {|arrow_top := fmap F f; arrow_bottom := fmap G f|}
+    ; isArrowHom := {|arrow_comm := nat_naturality α f|}
+    |}
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation.
-  intros f g H. exact (@fmap_proper _ _ _ _ (@isFct C D F) X Y f g H,
-    @fmap_proper _ _ _ _ (@isFct C D G) X Y f g H).
+  intros f g H. split.
+  - exact (fmap_proper (IsFct := isFct F) f g H).
+  - exact (fmap_proper (IsFct := isFct G) f g H).
 Qed.
-Next Obligation. exact (@fmap_id _ _ _ _ (@isFct C D F) X, @fmap_id _ _ _ _ (@isFct C D G) X). Qed.
-Next Obligation.
-  exact (@fmap_comp _ _ _ _ (@isFct C D F) X Y Z f g, @fmap_comp _ _ _ _ (@isFct C D G) X Y Z f g).
-Qed.
+Next Obligation. split; cbn; apply fmap_id. Qed.
+Next Obligation. split; cbn; apply fmap_comp. Qed.

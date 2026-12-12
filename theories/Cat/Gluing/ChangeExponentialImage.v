@@ -140,8 +140,11 @@ Program Definition GluingExpImageM
       (GluingExp F' (GluingChangeF H K α X) (GluingChangeF H K α Y)
         (K E) (gluing_change_exp_right H K α base X Y ∘ fmap K q))
   :=
-  {|comma_left := id
-  ; comma_right := exp_cmp H base (comma_right_ob X) (comma_right_ob Y)
+  {|commaSides :=
+    {|comma_left := id
+    ; comma_right := exp_cmp H base (comma_right_ob X) (comma_right_ob Y)
+    |}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite !comp_id_r. unfold gluing_change_exp_right.
@@ -190,7 +193,7 @@ Lemma gluing_exp_image_eval
           (GluingExp F X Y E q) X.
 Proof.
   split.
-  - cbn [comma_left fmap Gluing Comma comp comma_comp gluing_eval
+  - cbn [comma_left commaSides fmap Gluing Comma comp comma_comp gluing_eval
       GluingChangeF CommaChangeF comma_change_map].
     rewrite gluing_cross_left.
     etransitivity; [| apply comp_proper; [reflexivity | symmetry;
@@ -210,7 +213,7 @@ Proof.
     rewrite N.
     rewrite <- !comp_assoc, <- exp_cmp_eval, comp_assoc,
       <- cross_comp, comp_id_l. reflexivity.
-  - cbn [comma_right fmap Gluing Comma comp comma_comp gluing_eval
+  - cbn [comma_right commaSides fmap Gluing Comma comp comma_comp gluing_eval
       GluingChangeF CommaChangeF comma_change_map].
     rewrite gluing_cross_right.
     etransitivity; [| apply comp_proper; [reflexivity | symmetry;

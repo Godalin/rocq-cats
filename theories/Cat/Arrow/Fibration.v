@@ -22,26 +22,24 @@ Definition arrow_pullback_cartesian {A B : ArrowOb C} (f : ArrowHom A B)
   : f ⦂ Cart(ArrowCodF C).
 Proof.
   intros D g u H.
-  assert (Hcone : arrow_bottom f ∘ (u ∘ arrow_map D) ≈
-      arrow_map B ∘ arrow_top g).
-  { rewrite <- comp_assoc, H. symmetry. apply arrow_comm. }
+  assert (Hcone : arrow_bottom f ∘ (u ∘ arrow_map D)
+      ≈ arrow_map B ∘ arrow_top g).
+  { rewrite <- comp_assoc, H. symmetry. exact (arrow_comm g). }
   destruct (snd HP (arrow_dom D) (u ∘ arrow_map D) (arrow_top g) Hcone)
     as [h [[Hh1 Hh2] Hhu]].
-  pose (k := ({|arrow_top := h
-              ; arrow_bottom := u
-              ; arrow_comm := Hh1
-              |}
-    : ArrowHom D A)).
-  exists k. refine {|this := _
-                   ; that := _
-                   |}.
-  - split; [reflexivity | split; [exact Hh2 | exact H]].
-  - intros l [Hlbase [Hltop _]]. split; [| exact Hlbase].
-    apply Hhu. split.
-    + transitivity (arrow_bottom l ∘ arrow_map D).
-      * apply arrow_comm.
-      * rewrite Hlbase. reflexivity.
-    + exact Hltop.
+  unshelve refine (existT _
+    {|arrowSides := {|arrow_top := h; arrow_bottom := u|}
+    ; isArrowHom := {|arrow_comm := _|}
+    |} _).
+  - exact Hh1.
+  - refine {|this := _; that := _|}.
+    + split; [reflexivity | split; [exact Hh2 | exact H]].
+    + intros l [Hlbase [Hltop _]]. split; [| exact Hlbase].
+      apply Hhu. split.
+      * transitivity (arrow_bottom l ∘ arrow_map D).
+        -- exact (arrow_comm l).
+        -- rewrite Hlbase. reflexivity.
+      * exact Hltop.
 Defined.
 
 (** Test cartesianness on the identity arrow of each cone's vertex. *)
@@ -53,7 +51,7 @@ Definition arrow_cartesian_pullback {A B : ArrowOb C} (f : ArrowHom A B)
   : is_pullback (arrow_bottom f) (arrow_map B)
       (arrow_dom A) (arrow_map A) (arrow_top f).
 Proof.
-  split; [symmetry; apply arrow_comm |].
+  split; [symmetry; exact (arrow_comm f) |].
   intros Q q1 q2 Hq.
   pose (g := arrow_from_identity B (arrow_bottom f ∘ q1) q2 (symmetry Hq)).
   destruct (Hf (IdentityArrow Q) g q1 (reflexivity (arrow_bottom f ∘ q1)))
@@ -68,7 +66,8 @@ Proof.
     + exact Hkt.
   - intros l [Hl1 Hl2].
     pose (j := arrow_from_identity A q1 l Hl1).
-    exact (fst (Hku j (reflexivity q1, (Hl2, reflexivity (arrow_bottom f ∘ q1))))).
+    exact (fst (Hku j
+      (reflexivity q1, (Hl2, reflexivity (arrow_bottom f ∘ q1))))).
 Defined.
 
 (** Codomain-cartesian squares are exactly pullback squares. *)
@@ -79,7 +78,9 @@ Theorem arrow_cartesian_iff_pullback {A B : ArrowOb C} (f : ArrowHom A B)
   : f ⦂ Cart(ArrowCodF C) ↔
     is_pullback (arrow_bottom f) (arrow_map B)
       (arrow_dom A) (arrow_map A) (arrow_top f).
-Proof. split; [apply arrow_cartesian_pullback | apply arrow_pullback_cartesian]. Defined.
+Proof.
+  split; [apply arrow_cartesian_pullback | apply arrow_pullback_cartesian].
+Defined.
 
 End CartesianSquares.
 
@@ -94,7 +95,7 @@ Context {C : Cat} `{HPb : !HasPullback C}.
 
 (** 沿新余域映射拉回后得到的箭头。 *)
 
-Program Definition ArrowReindexOb (B : ArrowOb C) {X : @Ob C}
+Program Definition ArrowReindexOb (B : ArrowOb C) {X : C}
     (σ : Hom X (arrow_cod B))
   : ArrowOb C
   :=
@@ -107,20 +108,20 @@ Program Definition ArrowReindexOb (B : ArrowOb C) {X : @Ob C}
 
 (** 从拉回箭头到原箭头的标准方形。 *)
 
-Program Definition arrow_reindex (B : ArrowOb C) {X : @Ob C}
+Program Definition arrow_reindex (B : ArrowOb C) {X : C}
     (σ : Hom X (arrow_cod B))
   : ArrowHom (ArrowReindexOb B σ) B
   :=
-  {|arrow_top := pb2 σ (arrow_map B)
-  ; arrow_bottom := σ
+  {|arrowSides := {|arrow_top := pb2 σ (arrow_map B); arrow_bottom := σ|}
+  ; isArrowHom := {|arrow_comm := _|}
   |}.
-Next Obligation. symmetry. apply pullback_comm. Defined.
+Next Obligation. symmetry. apply pullback_comm. Qed.
 
 (** The chosen base-change square is codomain-cartesian. *)
 
 (** 选定基变换方形对余域函子是笛卡尔的。 *)
 
-Definition arrow_reindex_cartesian (B : ArrowOb C) {X : @Ob C}
+Definition arrow_reindex_cartesian (B : ArrowOb C) {X : C}
     (σ : Hom X (arrow_cod B))
   : (arrow_reindex B σ) ⦂ Cart(ArrowCodF C)
   := arrow_pullback_cartesian (arrow_reindex B σ) pullback_universal.
@@ -136,7 +137,7 @@ Program Definition ArrowCodF_HasCartLift
   ; cartesian_lift_base B X σ := eq_refl
   ; cartesian_lift B X σ := arrow_reindex B σ
   |}.
-Next Obligation. symmetry. apply comp_id_r. Defined.
+Next Obligation. symmetry. apply comp_id_r. Qed.
 Next Obligation. apply arrow_reindex_cartesian. Defined.
 
 End PullbackLifts.
@@ -156,7 +157,7 @@ Context {C : Cat} `{HL : !HasCartLift (ArrowCodF C)}.
 
 (** 由选定余域笛卡尔提升恢复的拉回顶点。 *)
 
-Definition ArrowPullback {X Y Z : @Ob C} (f : Hom X Z) (g : Hom Y Z)
+Definition ArrowPullback {X Y Z : C} (f : Hom X Z) (g : Hom Y Z)
   : ArrowOb C
   := f^*[ArrowCodF C] {|arrow_dom := Y
                       ; arrow_cod := Z
@@ -167,7 +168,7 @@ Definition ArrowPullback {X Y Z : @Ob C} (f : Hom X Z) (g : Hom Y Z)
 
 (** 恢复拉回的第一投影。 *)
 
-Definition arrow_pullback_pr1 {X Y Z : @Ob C} (f : Hom X Z) (g : Hom Y Z)
+Definition arrow_pullback_pr1 {X Y Z : C} (f : Hom X Z) (g : Hom Y Z)
   : Hom (arrow_dom (ArrowPullback f g)) X
   := eq_to_hom (cartesian_lift_base (P := ArrowCodF C)
       (Y :=
@@ -181,7 +182,7 @@ Definition arrow_pullback_pr1 {X Y Z : @Ob C} (f : Hom X Z) (g : Hom Y Z)
 
 (** 恢复拉回的第二投影。 *)
 
-Definition arrow_pullback_pr2 {X Y Z : @Ob C} (f : Hom X Z) (g : Hom Y Z)
+Definition arrow_pullback_pr2 {X Y Z : C} (f : Hom X Z) (g : Hom Y Z)
   : Hom (arrow_dom (ArrowPullback f g)) Y
   := arrow_top (cartesian_lift (P := ArrowCodF C)
     (Y :=
@@ -194,7 +195,7 @@ Definition arrow_pullback_pr2 {X Y Z : @Ob C} (f : Hom X Z) (g : Hom Y Z)
 
 (** 恢复的顶点及投影满足拉回性质。 *)
 
-Definition arrow_pullback_universal {X Y Z : @Ob C} (f : Hom X Z) (g : Hom Y Z)
+Definition arrow_pullback_universal {X Y Z : C} (f : Hom X Z) (g : Hom Y Z)
   : is_pullback f g (arrow_dom (ArrowPullback f g))
       (arrow_pullback_pr1 f g) (arrow_pullback_pr2 f g).
 Proof.

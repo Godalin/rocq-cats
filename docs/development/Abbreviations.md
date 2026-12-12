@@ -1202,6 +1202,8 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 | Previous use | Current use | Source |
 | --- | --- | --- |
 | `matching_value a i` | `a i` via `SieveMatchingToMatchingValues` | [Sieve/Matching.v](../../theories/Instance/Set/Sieve/Matching.v) |
+| `slice_map f` | `SliceHomToHom f`, or `f` at the expected Hom type | [Slice/Core.v](../../theories/Cat/Slice/Core.v) |
+| `MakeContextMap T X Y square` | `ContextMapOfArrowHom T X Y square` | [DTT/Comprehension.v](../../theories/DTT/Comprehension.v) |
 
 ## Nat records and direct N constructions
 

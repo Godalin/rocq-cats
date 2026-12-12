@@ -30,7 +30,7 @@ From Cats Require Export
 
 Section SuppliedCommaProduct.
 Context {A B C : Cat} (F : Fct A C) (G : Fct B C).
-Context {X Y P : @Ob (F ↓C G)} (p : Hom P X) (q : Hom P Y).
+Context {X Y P : (F ↓C G)} (p : Hom P X) (q : Hom P Y).
 
 (** Endpoint mediators form a square by image-product extensionality.
     Endpoint uniqueness proves comma uniqueness without comparing square
@@ -54,8 +54,8 @@ Proof.
     as [l [[l1 l2] lu]].
   destruct (right (comma_right_ob Z) (comma_right f) (comma_right g))
     as [r [[r1 r2] ru]].
-  assert (square : fmap G r ∘ comma_arrow Z ≈
-      comma_arrow P ∘ fmap F l).
+  assert (square : fmap G r ∘ comma_arrow Z
+      ≈ comma_arrow P ∘ fmap F l).
   { apply (product_cone_ext image).
     - rewrite <- comp_assoc, <- fmap_comp, r1, (comma_comm f).
       rewrite <- comp_assoc, (comma_comm p).
@@ -64,9 +64,8 @@ Proof.
       rewrite <- comp_assoc, (comma_comm q).
       rewrite comp_assoc, <- fmap_comp, l2. reflexivity. }
   unshelve refine (existT _
-    {|comma_left := _
-    ; comma_right := _
-    ; comma_comm := _
+    {|commaSides := {|comma_left := _; comma_right := _|}
+    ; isCommaHom := {|comma_comm := _|}
     |} _).
   - exact l.
   - exact r.
@@ -95,12 +94,12 @@ End SuppliedCommaProduct.
 
 Section CommaProduct.
 Context {A B C : Cat} (F : Fct A C) (G : Fct B C).
-Context (X Y : @Ob (F ↓C G)).
-Context (P : @Ob A) (Q : @Ob B).
+Context (X Y : (F ↓C G)).
+Context (P : A) (Q : B).
 Context (p1 : Hom P (comma_left_ob X)) (p2 : Hom P (comma_left_ob Y)).
 Context (q1 : Hom Q (comma_right_ob X)) (q2 : Hom Q (comma_right_ob Y)).
 Context (image : is_product (G (comma_right_ob X)) (G (comma_right_ob Y))
-    (G Q) (fmap G q1) (fmap G q2)).
+  (G Q) (fmap G q1) (fmap G q2)).
 
 (** The preserved right cone receives the two structure composites. *)
 
@@ -116,7 +115,7 @@ Definition comma_product_arrow
 (** 底层对象为给定的两个锥顶点。 *)
 
 Program Definition CommaProduct
-  : @Ob (F ↓C G)
+  : (F ↓C G)
   :=
   {|comma_left_ob := P
   ; comma_right_ob := Q
@@ -128,32 +127,32 @@ Program Definition CommaProduct
 (** 像积的第一方程就是第一个交换方形。 *)
 
 Program Definition comma_product_π1
-  : (@Hom (F ↓C G)) CommaProduct X
+  : Hom[F ↓C G] CommaProduct X
   :=
-  {|comma_left := p1
-  ; comma_right := q1
+  {|commaSides := {|comma_left := p1; comma_right := q1|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   exact (fst (this
     (image (F P) (comma_arrow X ∘ fmap F p1)
       (comma_arrow Y ∘ fmap F p2)).2)).
-Defined.
+Qed.
 
 (** The second image-product equation supplies the other square. *)
 
 (** 像积的第二方程提供另一个交换方形。 *)
 
 Program Definition comma_product_π2
-  : (@Hom (F ↓C G)) CommaProduct Y
+  : Hom[F ↓C G] CommaProduct Y
   :=
-  {|comma_left := p2
-  ; comma_right := q2
+  {|commaSides := {|comma_left := p2; comma_right := q2|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   exact (snd (this
     (image (F P) (comma_arrow X ∘ fmap F p1)
       (comma_arrow Y ∘ fmap F p2)).2)).
-Defined.
+Qed.
 
 (** The supplied-cone theorem applies to these constructed projections.
     Its mediator is still the original pair of endpoint mediators. *)
@@ -186,12 +185,13 @@ End CommaProduct.
 Section ChosenCommaProducts.
 Context {A B C : Cat} (F : Fct A C) (G : Fct B C).
 Context `{PA : !HasProduct A} `{PB : !HasProduct B}.
-Context (preserves : ∀ X Y : @Ob B,
+Context (preserves : ∀ X Y : B,
     is_product (G X) (G Y) (G ((X × Y)%ob)) (fmap G π1) (fmap G π2)).
 
-(** Chosen products reuse the same candidate and universal mediator. *)
+(** Chosen products reuse the same candidate. The universal witness stays
+    transparent so both side maps of a pairing compute. *)
 
-(** 选定积复用同一候选及泛中介。 *)
+(** 选定积复用同一候选，泛性质见证保持透明以计算配对的两条侧边。 *)
 
 Program Definition Comma_HasProduct
   : HasProduct (F ↓C G)

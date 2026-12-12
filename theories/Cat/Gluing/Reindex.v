@@ -69,8 +69,8 @@ Program Definition gluing_fiber_inclusion_map {R S : GluingFiber F A}
   : (@Hom (Gluing F)) (GluingFiberInclusionOb R)
       (GluingFiberInclusionOb S)
   :=
-  {|comma_left := slice_map h
-  ; comma_right := id
+  {|commaSides := {|comma_left := SliceHomToHom h; comma_right := id|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite fmap_id, comp_id_l. symmetry. exact (slice_comm h).
@@ -113,8 +113,7 @@ Program Definition gluing_fiber_vertical_map {R S : GluingFiber F A}
       (GluingFiberInclusionOb S)) (H : comma_right h ≈ id)
   : (@Hom (GluingFiber F A)) R S
   :=
-  {|slice_map := comma_left h
-  |}.
+  MakeSliceHom (comma_left h) {|slice_comm := _|}.
 Next Obligation.
   transitivity (fmap F (comma_right h) ∘ slice_arrow R).
   - symmetry. exact (comma_comm h).
@@ -139,8 +138,8 @@ Proof. split; [reflexivity | symmetry; exact H]. Defined.
 Definition gluing_fiber_slice_roundtrip {R S : GluingFiber F A}
     (h : Hom R S)
     (H : comma_right (gluing_fiber_inclusion_map h) ≈ id)
-  : slice_map (gluing_fiber_vertical_map (gluing_fiber_inclusion_map h) H)
-      ≈ slice_map h.
+  : SliceHomToHom (gluing_fiber_vertical_map (gluing_fiber_inclusion_map h) H)
+      ≈ SliceHomToHom h.
 Proof. reflexivity. Defined.
 
 End FiberInclusion.
@@ -308,7 +307,7 @@ Defined.
 Definition gluing_fiber_reindex_equiv_β2 {A B : C} {f g : Hom A B}
     (H : f ≈ g) (R : GluingFiber F B)
   : pb2 (fmap F g) (slice_arrow R) ∘
-      slice_map (GluingFiberReindexEqN H R) ≈
+      SliceHomToHom (GluingFiberReindexEqN H R) ≈
     pb2 (fmap F f) (slice_arrow R)
   := slice_reindex_equiv_β2 (fmap_proper (IsFct := isFct F) _ _ H) R.
 
@@ -318,11 +317,11 @@ Definition gluing_fiber_reindex_equiv_β2 {A B : C} {f g : Hom A B}
 
 Definition gluing_fiber_reindex_id_β2 (A : C) (R : GluingFiber F A)
   : pb2 (fmap F (id[A])) (slice_arrow R) ∘
-      slice_map (GluingFiberReindexIdN A R) ≈ id.
+      SliceHomToHom (GluingFiberReindexIdN A R) ≈ id.
 Proof.
   change (pb2 (fmap F (id[A])) (slice_arrow R) ∘
-    (slice_map (slice_reindex_equiv (symmetry (fmap_id (IsFct := isFct F) (X := A))) R)
-      ∘ slice_map (slice_reindex_id R)) ≈ id).
+    (SliceHomToHom (slice_reindex_equiv (symmetry (fmap_id (IsFct := isFct F) (X := A))) R)
+      ∘ SliceHomToHom (slice_reindex_id R)) ≈ id).
   rewrite <- comp_assoc, slice_reindex_equiv_β2.
   apply slice_reindex_lift_β2.
 Defined.
@@ -335,14 +334,14 @@ Defined.
 Definition gluing_fiber_reindex_comp_β2 {A B E : C} (f : Hom B E)
     (g : Hom A B) (R : GluingFiber F E)
   : pb2 (fmap F (f ∘ g)) (slice_arrow R) ∘
-      slice_map (GluingFiberReindexCompN f g R) ≈
+      SliceHomToHom (GluingFiberReindexCompN f g R) ≈
     pb2 (fmap F f) (slice_arrow R) ∘
       pb2 (fmap F g) (slice_arrow (GluingFiberReindexF f R)).
 Proof.
   change (pb2 (fmap F (f ∘ g)) (slice_arrow R) ∘
-    (slice_map (slice_reindex_equiv
+    (SliceHomToHom (slice_reindex_equiv
       (symmetry (fmap_comp (IsFct := isFct F) f g)) R) ∘
-      slice_map (slice_reindex_comp (fmap F f) (fmap F g) R)) ≈
+      SliceHomToHom (slice_reindex_comp (fmap F f) (fmap F g) R)) ≈
     pb2 (fmap F f) (slice_arrow R) ∘
       pb2 (fmap F g) (slice_arrow (GluingFiberReindexF f R))).
   rewrite <- comp_assoc, slice_reindex_equiv_β2.
@@ -400,20 +399,20 @@ Definition gluing_fiber_reindex_comp_equiv {A B E : C}
     {f f' : Hom B E} {g g' : Hom A B}
     (Hf : f ≈ f') (Hg : g ≈ g') (Hfg : f ∘ g ≈ f' ∘ g')
     (R : GluingFiber F E)
-  : slice_map (GluingFiberReindexEqN Hfg R ∘/C
+  : SliceHomToHom (GluingFiberReindexEqN Hfg R ∘/C
       GluingFiberReindexCompN f g R) ≈
-    slice_map (GluingFiberReindexCompN f' g' R ∘/C
+    SliceHomToHom (GluingFiberReindexCompN f' g' R ∘/C
       GluingFiberReindexEqN Hg (GluingFiberReindexF f' R) ∘/C
       slice_reindex_map (fmap F g) (GluingFiberReindexEqN Hf R)).
 Proof.
   apply (slice_reindex_hom_ext (fmap F (f' ∘ g')) R).
   change (pb2 (fmap F (f' ∘ g')) (slice_arrow R) ∘
-    (slice_map (GluingFiberReindexEqN Hfg R) ∘
-      slice_map (GluingFiberReindexCompN f g R)) ≈
+    (SliceHomToHom (GluingFiberReindexEqN Hfg R) ∘
+      SliceHomToHom (GluingFiberReindexCompN f g R)) ≈
     pb2 (fmap F (f' ∘ g')) (slice_arrow R) ∘
-    ((slice_map (GluingFiberReindexCompN f' g' R) ∘
-      slice_map (GluingFiberReindexEqN Hg (GluingFiberReindexF f' R))) ∘
-      slice_map (slice_reindex_map (fmap F g)
+    ((SliceHomToHom (GluingFiberReindexCompN f' g' R) ∘
+      SliceHomToHom (GluingFiberReindexEqN Hg (GluingFiberReindexF f' R))) ∘
+      SliceHomToHom (slice_reindex_map (fmap F g)
         (GluingFiberReindexEqN Hf R)))).
   rewrite <- !(@comp_assoc D), gluing_fiber_reindex_equiv_β2,
     !gluing_fiber_reindex_comp_β2.
@@ -486,16 +485,16 @@ Defined.
 
 Definition gluing_fiber_reindex_unit_l {A B : C} (f : Hom A B)
     (H : id ∘ f ≈ f) (R : GluingFiber F B)
-  : slice_map (GluingFiberReindexEqN H R ∘/C
+  : SliceHomToHom (GluingFiberReindexEqN H R ∘/C
       GluingFiberReindexCompN id f R ∘/C
       slice_reindex_map (fmap F f) (GluingFiberReindexIdN B R)) ≈
-    slice_map (slice_id (GluingFiberReindexF f R)).
+    SliceHomToHom (slice_id (GluingFiberReindexF f R)).
 Proof.
   apply (slice_reindex_hom_ext (fmap F f) R).
   change (pb2 (fmap F f) (slice_arrow R) ∘
-    ((slice_map (GluingFiberReindexEqN H R) ∘
-      slice_map (GluingFiberReindexCompN id f R)) ∘
-      slice_map (slice_reindex_map (fmap F f)
+    ((SliceHomToHom (GluingFiberReindexEqN H R) ∘
+      SliceHomToHom (GluingFiberReindexCompN id f R)) ∘
+      SliceHomToHom (slice_reindex_map (fmap F f)
         (GluingFiberReindexIdN B R))) ≈
     pb2 (fmap F f) (slice_arrow R) ∘ id).
   rewrite <- !(@comp_assoc D), gluing_fiber_reindex_equiv_β2,
@@ -512,16 +511,16 @@ Defined.
 
 Definition gluing_fiber_reindex_unit_r {A B : C} (f : Hom A B)
     (H : f ∘ id ≈ f) (R : GluingFiber F B)
-  : slice_map (GluingFiberReindexEqN H R ∘/C
+  : SliceHomToHom (GluingFiberReindexEqN H R ∘/C
       GluingFiberReindexCompN f id R ∘/C
       GluingFiberReindexIdN A (GluingFiberReindexF f R)) ≈
-    slice_map (slice_id (GluingFiberReindexF f R)).
+    SliceHomToHom (slice_id (GluingFiberReindexF f R)).
 Proof.
   apply (slice_reindex_hom_ext (fmap F f) R).
   change (pb2 (fmap F f) (slice_arrow R) ∘
-    ((slice_map (GluingFiberReindexEqN H R) ∘
-      slice_map (GluingFiberReindexCompN f id R)) ∘
-      slice_map (GluingFiberReindexIdN A (GluingFiberReindexF f R))) ≈
+    ((SliceHomToHom (GluingFiberReindexEqN H R) ∘
+      SliceHomToHom (GluingFiberReindexCompN f id R)) ∘
+      SliceHomToHom (GluingFiberReindexIdN A (GluingFiberReindexF f R))) ≈
     pb2 (fmap F f) (slice_arrow R) ∘ id).
   rewrite <- !(@comp_assoc D), gluing_fiber_reindex_equiv_β2,
     gluing_fiber_reindex_comp_β2.
@@ -537,21 +536,21 @@ Defined.
 Definition gluing_fiber_reindex_assoc {A B E L : C} (f : Hom E L)
     (g : Hom B E) (h : Hom A B)
     (H : (f ∘ g) ∘ h ≈ f ∘ (g ∘ h)) (R : GluingFiber F L)
-  : slice_map (GluingFiberReindexEqN H R ∘/C
+  : SliceHomToHom (GluingFiberReindexEqN H R ∘/C
       GluingFiberReindexCompN (f ∘ g) h R ∘/C
       slice_reindex_map (fmap F h) (GluingFiberReindexCompN f g R)) ≈
-    slice_map (GluingFiberReindexCompN f (g ∘ h) R ∘/C
+    SliceHomToHom (GluingFiberReindexCompN f (g ∘ h) R ∘/C
       GluingFiberReindexCompN g h (GluingFiberReindexF f R)).
 Proof.
   apply (slice_reindex_hom_ext (fmap F (f ∘ (g ∘ h))) R).
   change (pb2 (fmap F (f ∘ (g ∘ h))) (slice_arrow R) ∘
-    ((slice_map (GluingFiberReindexEqN H R) ∘
-      slice_map (GluingFiberReindexCompN (f ∘ g) h R)) ∘
-      slice_map (slice_reindex_map (fmap F h)
+    ((SliceHomToHom (GluingFiberReindexEqN H R) ∘
+      SliceHomToHom (GluingFiberReindexCompN (f ∘ g) h R)) ∘
+      SliceHomToHom (slice_reindex_map (fmap F h)
         (GluingFiberReindexCompN f g R))) ≈
     pb2 (fmap F (f ∘ (g ∘ h))) (slice_arrow R) ∘
-      (slice_map (GluingFiberReindexCompN f (g ∘ h) R) ∘
-        slice_map (GluingFiberReindexCompN g h (GluingFiberReindexF f R)))).
+      (SliceHomToHom (GluingFiberReindexCompN f (g ∘ h) R) ∘
+        SliceHomToHom (GluingFiberReindexCompN g h (GluingFiberReindexF f R)))).
   transitivity ((pb2 (fmap F f) (slice_arrow R) ∘
     pb2 (fmap F g) (slice_arrow (GluingFiberReindexF f R))) ∘
     pb2 (fmap F h)

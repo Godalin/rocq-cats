@@ -227,8 +227,13 @@ Defined.
 
 Program Definition RealizationUnitInputM (A : Ty B)
   : @Hom G (O (ty_arr ty_unit A)) (O A)
-  := {|comma_left := RealizationUnitInputN A
-      ; comma_right := RealizationUnitInputSyntaxN A|}.
+  :=
+  {|commaSides :=
+    {|comma_left := RealizationUnitInputN A
+    ; comma_right := RealizationUnitInputSyntaxN A
+    |}
+  ; isCommaHom := {|comma_comm := _|}
+  |}.
 Next Obligation. intros Γ z. refine {|lower := _|}. reflexivity. Qed.
 
 (** The comma criterion retains the two explicitly supplied inverse maps. *)

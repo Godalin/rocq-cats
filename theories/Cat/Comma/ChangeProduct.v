@@ -35,8 +35,8 @@ Context {F : Fct A C} {G : Fct B C}.
 Context {F' : Fct A' C'} {G' : Fct B' C'}.
 Context (L : Fct A A') (R : Fct B B') (K : Fct C C').
 Context (α : (F' ∘F L) ⇒ (K ∘F F))
-    (β : (K ∘F G) ⇒ (G' ∘F R)).
-Context {X Y P : @Ob (F ↓C G)} (p : Hom P X) (q : Hom P Y).
+  (β : (K ∘F G) ⇒ (G' ∘F R)).
+Context {X Y P : (F ↓C G)} (p : Hom P X) (q : Hom P Y).
 
 (** The mapped cone is recognized without replacing its structural arrow
     or identifying commutativity witnesses. The transparent mediator is

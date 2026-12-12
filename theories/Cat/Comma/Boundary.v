@@ -66,7 +66,12 @@ Let R := CommaRightBoundaryF F (InvN β Hβ).
 (** 单位是具有恒等侧边的方形。 *)
 
 Program Definition CommaBoundaryUnitN : IdF ⇒ (R ∘F T)
-  := {|nt X := {|comma_left := id; comma_right := id|}|}.
+  :=
+  {|nt X :=
+    {|commaSides := {|comma_left := id; comma_right := id|}
+    ; isCommaHom := {|comma_comm := _|}
+    |}
+  |}.
 Next Obligation.
   cbn. rewrite !fmap_id, !comp_id_l, !comp_id_r.
   rewrite <- comp_assoc, (fst (Hβ (comma_right_ob X)).2), comp_id_l.
@@ -79,7 +84,12 @@ Next Obligation. split; cbn; rewrite comp_id_l, comp_id_r; reflexivity. Qed.
 (** 余单位在同一侧边上使用另一条互逆方程。 *)
 
 Program Definition CommaBoundaryCounitN : (T ∘F R) ⇒ IdF
-  := {|nt X := {|comma_left := id; comma_right := id|}|}.
+  :=
+  {|nt X :=
+    {|commaSides := {|comma_left := id; comma_right := id|}
+    ; isCommaHom := {|comma_comm := _|}
+    |}
+  |}.
 Next Obligation.
   cbn. rewrite !fmap_id, !comp_id_l, !comp_id_r.
   rewrite <- comp_assoc, (snd (Hβ (comma_right_ob X)).2), comp_id_l.

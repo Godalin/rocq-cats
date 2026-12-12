@@ -79,9 +79,9 @@ Definition fam_sum_reindex_nat_iso@{u +} {X Y : SetC@{u _}} (f : X →r Y)
 (** 自然比较与选定恒等、复合替换比较交换；这些是切片中映射的方程。 *)
 
 Theorem fam_sum_reindex_id@{u +} {X : SetC@{u _}} (A : FamS X)
-  : slice_map
+  : SliceHomToHom
       (fam_sum_reindex id_resp A ∘/C fam_sum_map (fam_map_reindex_id A)) ≈f
-      slice_map (slice_reindex_id (C := SetCat) (FamSumOb A)).
+      SliceHomToHom (slice_reindex_id (C := SetCat) (FamSumOb A)).
 Proof. intros [x a]. split; reflexivity. Qed.
 
 (** Compatibility with composition for [fam_sum_reindex]. *)
@@ -90,9 +90,9 @@ Proof. intros [x a]. split; reflexivity. Qed.
 
 Theorem fam_sum_reindex_comp@{u +} {X Y Z : SetC@{u _}}
     (f : Y →r Z) (g : X →r Y) (A : FamS Z)
-  : slice_map (fam_sum_reindex (f ∘r g) A ∘/C
+  : SliceHomToHom (fam_sum_reindex (f ∘r g) A ∘/C
       fam_sum_map A⟨f, g⟩Fam) ≈f
-    slice_map (slice_reindex_comp (C := SetCat) f g (FamSumOb A) ∘/C
+    SliceHomToHom (slice_reindex_comp (C := SetCat) f g (FamSumOb A) ∘/C
       slice_reindex_map (C := SetCat) g (fam_sum_reindex f A) ∘/C
       fam_sum_reindex g A[f]S).
 Proof. intros [x a]. split; reflexivity. Qed.
@@ -209,9 +209,9 @@ Definition slice_fam_reindex_nat_iso@{u +} {X Y : SetC@{u _}} (f : X →r Y)
 
 Theorem slice_fam_reindex_fiber_total@{u +} {X Y : SetC@{u _}}
     (f : X →r Y) (A : SliceOb SetCat Y)
-  : slice_map (slice_reindex_map (C := SetCat) f (fiber_total_slice A) ∘/C
+  : SliceHomToHom (slice_reindex_map (C := SetCat) f (fiber_total_slice A) ∘/C
       fam_sum_reindex f (FiberFamS (slice_arrow A))) ≈f
-    slice_map (fiber_total_slice (SliceReindexOb (C := SetCat) f A) ∘/C
+    SliceHomToHom (fiber_total_slice (SliceReindexOb (C := SetCat) f A) ∘/C
       fam_sum_map (slice_fiber_reindex f A)).
 Proof. intros [x [a q]]. split; reflexivity. Qed.
 
@@ -242,9 +242,9 @@ Qed.
 
 Theorem fam_sum_reindex_equiv@{u +} {X Y : SetC@{u _}} {f g : X →r Y}
     (H : f ≈f g) (A : FamS Y)
-  : slice_map (slice_reindex_equiv (C := SetCat) H (FamSumOb A) ∘/C
+  : SliceHomToHom (slice_reindex_equiv (C := SetCat) H (FamSumOb A) ∘/C
       fam_sum_reindex f A) ≈f
-    slice_map (fam_sum_reindex g A ∘/C fam_sum_map A⟦H⟧Fam).
+    SliceHomToHom (fam_sum_reindex g A ∘/C fam_sum_map A⟦H⟧Fam).
 Proof.
   intros [x a]. split; [reflexivity | exists (H x); reflexivity].
 Qed.

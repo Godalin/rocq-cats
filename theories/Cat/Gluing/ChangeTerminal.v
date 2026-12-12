@@ -62,8 +62,8 @@ Program Definition gluing_change_terminal_map
   : Hom (GluingChangeF H K α (GluingTerminal F T))
       (GluingTerminal F' (H T))
   :=
-  {|comma_left := α T
-  ; comma_right := id
+  {|commaSides := {|comma_left := α T; comma_right := id|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite fmap_id, comp_id_l, comp_id_l.
@@ -78,8 +78,8 @@ Program Definition gluing_change_terminal_inverse (Hα : is_iso (α T))
   : Hom (GluingTerminal F' (H T))
       (GluingChangeF H K α (GluingTerminal F T))
   :=
-  {|comma_left := Hα.1
-  ; comma_right := id
+  {|commaSides := {|comma_left := Hα.1; comma_right := id|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite fmap_id, comp_id_l, gluing_change_terminal_arrow.

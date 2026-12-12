@@ -76,29 +76,28 @@ Proof.
   { rewrite <- (cartesian_factor_base HA
       (fmap (GluingDiagramF F) g) (fmap F u) Himage).
     symmetry. exact (arrow_comm a). }
-  pose (h := ({|comma_left := arrow_top a
-              ; comma_right := u
-              ; comma_comm := square
-              |} : (@Hom (Gluing F)) Z X)).
-  exists h. refine {|this := _
-                   ; that := _
-                   |}.
-  - split; [reflexivity |]. split.
-    + exact (fst (cartesian_factor_comp HA
-        (fmap (GluingDiagramF F) g) (fmap F u) Himage)).
-    + exact H.
-  - intros k [Hbase Hcomp].
-    assert (Hk : fmap (GluingDiagramF F) k ≈ a).
-    { apply (that (cartesian_factor_unique HA
-        (fmap (GluingDiagramF F) g) (fmap F u) Himage)).
-      split.
-      - change (fmap F (comma_right k) ≈ fmap F u).
-        exact (fmap_proper (IsFct := isFct F) _ _ Hbase).
-      - change (fmap (GluingDiagramF F) f ∘
-          fmap (GluingDiagramF F) k ≈ fmap (GluingDiagramF F) g).
-        rewrite <- fmap_comp.
-        exact (fmap_proper (IsFct := isFct (GluingDiagramF F)) _ _ Hcomp). }
-    exact (fst Hk, Hbase).
+  unshelve refine (existT _
+    {|commaSides := {|comma_left := arrow_top a; comma_right := u|}
+    ; isCommaHom := {|comma_comm := _|}
+    |} _).
+  - exact square.
+  - refine {|this := _; that := _|}.
+    + split; [reflexivity |]. split.
+      * exact (fst (cartesian_factor_comp HA
+          (fmap (GluingDiagramF F) g) (fmap F u) Himage)).
+      * exact H.
+    + intros k [Hbase Hcomp].
+      assert (Hk : fmap (GluingDiagramF F) k ≈ a).
+      { apply (that (cartesian_factor_unique HA
+          (fmap (GluingDiagramF F) g) (fmap F u) Himage)).
+        split.
+        - change (fmap F (comma_right k) ≈ fmap F u).
+          exact (fmap_proper (IsFct := isFct F) _ _ Hbase).
+        - change (fmap (GluingDiagramF F) f ∘
+            fmap (GluingDiagramF F) k ≈ fmap (GluingDiagramF F) g).
+          rewrite <- fmap_comp.
+          exact (fmap_proper (IsFct := isFct (GluingDiagramF F)) _ _ Hcomp). }
+      exact (fst Hk, Hbase).
 Defined.
 
 (** Every target cone can be regarded as a gluing object over the source
@@ -120,9 +119,8 @@ Proof.
     ; comma_arrow := _
     |}; exact q1) : Gluing F)).
   pose (g := (ltac:(unshelve refine
-    {|comma_left := _
-    ; comma_right := _
-    ; comma_comm := _
+    {|commaSides := {|comma_left := _; comma_right := _|}
+    ; isCommaHom := {|comma_comm := _|}
     |}; [exact q2 | exact (comma_right f) | exact Hq])
       : (@Hom (Gluing F)) Z Y)).
   assert (Hbase : fmap (GluingRightF F) f ∘ id ≈
@@ -148,9 +146,8 @@ Proof.
     assert (square : fmap F id ∘ q1 ≈ comma_arrow X ∘ k).
     { rewrite fmap_id, comp_id_l. symmetry. exact H1. }
     pose (l := (ltac:(unshelve refine
-      {|comma_left := _
-      ; comma_right := _
-      ; comma_comm := _
+      {|commaSides := {|comma_left := _; comma_right := _|}
+      ; isCommaHom := {|comma_comm := _|}
       |}; [exact k | exact id | exact square]) : (@Hom (Gluing F)) Z X)).
     assert (Hl : fmap (GluingRightF F) l ≈ id ∧ f ∘ l ≈ g).
     { split; [reflexivity |]. split; [exact H2 | apply comp_id_r]. }
@@ -206,8 +203,8 @@ Next Obligation. exact r. Defined.
 Program Definition gluing_pullback_lift
   : (@Hom (Gluing F)) GluingPullbackOb Y
   :=
-  {|comma_left := v
-  ; comma_right := σ
+  {|commaSides := {|comma_left := v; comma_right := σ|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. exact (fst HP). Defined.
 

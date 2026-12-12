@@ -128,7 +128,7 @@ Definition tagged_vertical_slice
 (** Recovering the slice map keeps the changed tag by computation. *)
 
 Example tagged_vertical_slice_computes
-  : slice_map tagged_vertical_slice (3, false) = (3, true).
+  : SliceHomToHom tagged_vertical_slice (3, false) = (3, true).
 Proof. reflexivity. Defined.
 
 (** The square round trip uses specified equality on both side maps. *)
@@ -181,14 +181,14 @@ Definition BooleanFiberOb
 (** The identity comparison stores both original Boolean coordinates. *)
 
 Example boolean_unit_computes
-  : let x := slice_map (GluingFiberReindexIdN BoolActionF tt BooleanFiberOb)
+  : let x := SliceHomToHom (GluingFiberReindexIdN BoolActionF tt BooleanFiberOb)
       false in (x.1, x.2.1) = (false, false).
 Proof. reflexivity. Defined.
 
 (** The explicitly stored unit inverse computes the original element. *)
 
 Example boolean_unit_inverse_computes
-  : slice_map ((gluing_fiber_reindex_id_iso BoolActionF tt).2
+  : SliceHomToHom ((gluing_fiber_reindex_id_iso BoolActionF tt).2
       BooleanFiberOb).1 (false; (false; eq_refl)) = false.
 Proof. reflexivity. Defined.
 
@@ -202,7 +202,7 @@ Definition boolean_iterated_point
 (** The composition comparison flattens the two original projections. *)
 
 Example boolean_composite_computes
-  : let x := slice_map (GluingFiberReindexCompN BoolActionF
+  : let x := SliceHomToHom (GluingFiberReindexCompN BoolActionF
       bool_loop bool_loop BooleanFiberOb) boolean_iterated_point in
     (x.1, x.2.1) = (false, false).
 Proof. reflexivity. Defined.

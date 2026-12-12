@@ -501,8 +501,13 @@ Definition function_product_iso (A U V : Ty B)
 
 Program Definition RealizationFunctionProductM (A U V : Ty B)
   : @Hom G (O (ty_arr A (ty_prod U V))) (O (ty_arr A U) × O (ty_arr A V))
-  := {|comma_left := FunctionProductN A U V
-      ; comma_right := FunctionProductSyntaxN A U V|}.
+  :=
+  {|commaSides :=
+    {|comma_left := FunctionProductN A U V
+    ; comma_right := FunctionProductSyntaxN A U V
+    |}
+  ; isCommaHom := {|comma_comm := _|}
+  |}.
 Next Obligation. intros Γ z. split; refine {|lower := _|}; reflexivity. Qed.
 
 (** The comma criterion retains both specified inverse diagrams. *)

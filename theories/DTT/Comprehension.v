@@ -90,7 +90,7 @@ Defined.
 
 Definition context_map_id (X : ContextType T)
   : ContextMap X X
-  := MakeContextMap X X (arrow_id (ContextProjectionArrow X)).
+  := ContextMapOfArrowHom X X (arrow_id (ContextProjectionArrow X)).
 
 (** Compose the stored squares using ordinary arrow composition. *)
 
@@ -99,7 +99,7 @@ Definition context_map_id (X : ContextType T)
 Definition context_map_comp {X Y Z : ContextType T}
     (g : ContextMap Y Z) (f : ContextMap X Y)
   : ContextMap X Z
-  := MakeContextMap X Z (arrow_comp g f).
+  := ContextMapOfArrowHom X Z (arrow_comp g f).
 
 End ContextMaps.
 
@@ -227,9 +227,9 @@ Context {C : Cat} (T : Fct (C^op) FamCat) `{HC : !HasContextExtension T}.
 Program Definition context_type_reindex (Y : ContextType T) {Γ : @Ob C}
     (σ : Hom Γ Y.1)
   : ContextMap T Y[σ]Ctx[T] Y
-  := MakeContextMap T _ _
-    {|arrow_bottom := σ
-    ; arrow_top := σ^+[T, Y.2]
+  := ContextMapOfArrowHom T Y[σ]Ctx[T] Y
+    {|arrowSides := {|arrow_bottom := σ; arrow_top := σ^+[T, Y.2]|}
+    ; isArrowHom := {|arrow_comm := _|}
     |}.
 Next Obligation. apply context_lift_proj. Defined.
 
@@ -250,11 +250,13 @@ Proof.
   destruct (snd HP (Z.1 ▹[T] Z.2) (u ∘ context_proj T Z.2) (arrow_top g) Hcone)
     as [h [[Hbase Hext] Hunique]].
   pose (k := (ltac:(
-    refine (MakeContextMap T Z X _);
-    unshelve refine {|arrow_top := _
-                    ; arrow_bottom := _
-                    ; arrow_comm := _
-                    |};
+    refine (ContextMapOfArrowHom T Z X _);
+    unshelve refine {|arrowSides :=
+        {|arrow_top := _
+        ; arrow_bottom := _
+        |}
+      ; isArrowHom := {|arrow_comm := _|}
+      |};
     [exact h | exact u | exact Hbase]) : ContextMap T Z X)).
   exists k. refine {|this := _
                    ; that := _
@@ -376,7 +378,7 @@ Definition CwFComprehensionF
 Program Definition context_map_from_arrow {X Y : ContextType T}
     (f : Hom (CwFComprehensionF X) (CwFComprehensionF Y))
   : ContextMap T X Y
-  := MakeContextMap T X Y f.
+  := ContextMapOfArrowHom T X Y f.
 
 (** The CwF comprehension embedding into the arrow category is fully faithful. *)
 
