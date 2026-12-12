@@ -334,7 +334,8 @@ Proof.
       etransitivity.
       * exact (eval_embed_ne Γ (A ⇒ U) n Δ ρ Δ idRen
           (EvalN (embed_nf v) Δ (reflected_env Γ Δ ρ))).
-      * cbn [TypeReification reflect_ne reflect_function_value kripke_apply].
+      * cbn [TypeReification reflect_ne reflect_function_value
+          hasKripkeApply kripke_apply].
         apply reflect_ne_proper.
         rewrite rename_ne_id, (reify_eval_embed_nf Γ A v Δ ρ).
         reflexivity.

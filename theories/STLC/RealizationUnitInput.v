@@ -228,7 +228,7 @@ Proof.
     + apply realization_unit_input_eta.
     + intros Δ ρ a.
       transitivity (v Δ (idRen ∘Ren ρ) tt).
-      * exact (@kripke_naturality W (SemF ty_unit) (SemF A) Γ v Γ Δ idRen ρ tt).
+      * exact (kripke_naturality (hasKripkeApply := v) idRen ρ tt).
       * apply kripke_apply_proper; [apply ren_comp_id_l | exact tt].
   - intros [[[t] [v]] h]. split; refine {|lower := _|}.
     + apply realization_unit_input_beta.

@@ -198,10 +198,8 @@ Definition reflect_function_value {B : Type} (A U : Ty B)
   : SemF (A ⇒ U) Γ.
 Proof.
   unshelve notypeclasses refine
-    {|kripke_apply := _
-    ; kripke_apply_proper := _
-    ; kripke_naturality := _
-    |}.
+    (MakeKripkeFunction {|kripke_apply := _|}
+      {|kripke_apply_proper := _; kripke_naturality := _|}).
   - intros Δ ρ x.
     exact (reflect_ne RU Δ (ne_app (n⟨ρ⟩ne) (reify_sem RA Δ x))).
   - intros Δ ρ τ h x y k. apply reflect_ne_proper.
@@ -332,7 +330,7 @@ Lemma reify_reflect_eta (A : Ty B)
 Proof.
   induction A; intros Γ n;
     cbn [TypeReification reflect_ne reify_sem reflect_function_value
-      kripke_apply eta_expand_ne].
+      hasKripkeApply kripke_apply eta_expand_ne].
   - reflexivity.
   - reflexivity.
   - f_equal.
