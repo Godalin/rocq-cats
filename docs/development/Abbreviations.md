@@ -1213,6 +1213,9 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 | `@Edge G x y` | `x →[G] y` | [Graph/Core.v](../../theories/Graph/Core.v) |
 | `@EdgeSet G x y` | `EdgeSet x y` for `x y : G` | [Graph/Core.v](../../theories/Graph/Core.v) |
 | `Build_Graph V E` | `MakeGraph V {\|EdgeSet := E\|}` | [Graph/Core.v](../../theories/Graph/Core.v) |
+| `is_closure R c` | `IsClos R c`, with named monotonicity, inflation and flattening witnesses | [Closure/Core.v](../../theories/Set/Closure/Core.v) |
+| `closure_map R c`, `closure_laws R c` | `c` as a function (or `ClosToClosMap c`), `isClos c` | [Closure/Core.v](../../theories/Set/Closure/Core.v) |
+| `Build_Clos X R c laws` | `MakeClos c laws` with `laws : IsClos R c` | [Closure/Core.v](../../theories/Set/Closure/Core.v) |
 | `fam X A` | `A` as a function, or `FamSToFibers A` | [Fam/Core.v](../../theories/Instance/Set/Fam/Core.v) |
 | `Build_FamS X F t i c` | `MakeFamS F {\|transpS := t; transpS_id := i; transpS_comp := c\|}` | [Fam/Core.v](../../theories/Instance/Set/Fam/Core.v) |
 | `fam_map f` | `f` as a function, or `FamMapToFiberMaps f` | [Fam/Fixed.v](../../theories/Instance/Set/Fam/Fixed.v) |

@@ -72,15 +72,30 @@ Local Program Instance witness_order_PreOrder
 (** Negation is a closure for this preorder, despite not being idempotent
     under native Boolean equality. The laws return observable witness data. *)
 
-Program Definition WitnessClosure
+Definition WitnessClosure
   : Clos WitnessOrder
-  :=
-  {|closure_map := negb
-  |}.
-Next Obligation.
-  split; [intros x y h; exact (S h) |].
-  split; intros x; [exact 7 | exact 11].
-Defined.
+  := MakeClos negb
+    {|closure_monotone x y h := S h
+    ; closure_inflate x := 7
+    ; closure_flatten x := 11
+    |}.
+
+(** The same endofunction can carry different computational witnesses.
+    Each bundle must keep its own choices even at identical inputs. *)
+
+Program Definition OtherWitnessClosure
+  : Clos WitnessOrder
+  := MakeClos negb
+    {|closure_monotone x y h := h
+    ; closure_inflate x := 2
+    ; closure_flatten x := 3
+    |}.
+
+Example selected_closure_laws
+  : (closure_inflate WitnessClosure true,
+      closure_inflate OtherWitnessClosure true)
+    = (7, 2).
+Proof. reflexivity. Qed.
 
 (** Extending and restricting comparisons compute through the chosen laws. *)
 

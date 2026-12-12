@@ -12,73 +12,55 @@ From Cats.Set Require Export Core.
     闭包单调地扩张对象，第二次应用可以压平。预序无须反对称；幂等性表示
     双向比较，不表示对象、函数或见证的原生相等。本层不依赖范畴结构。 *)
 
-(** Candidate closure laws for a specified operation. The final field is
-    only the flattening direction; inflation supplies the reverse one. *)
+(** An endofunction before any order or closure laws are supplied. *)
 
-(** 指定操作的候选闭包律。最后一项只要求压平方向，反向由扩张律提供。 *)
+(** 尚未指定顺序与闭包律的自映射。 *)
 
-Definition is_closure {X : Type} (R : crelation X) (c : X → X)
-  : Type
-  := (∀ x y, R x y → R (c x) (c y)) ∧
-      ((∀ x, R x (c x)) ∧ (∀ x, R (c (c x)) (c x))).
+Definition ClosMap (X : Type) := X → X.
 
-(** A chosen operation with its closure laws. The unique function coercion
-    exposes the operation; constructing a closure always supplies its laws. *)
+Identity Coercion clos_map_fun : ClosMap >-> Funclass.
 
-(** 选定的操作及其闭包律。唯一的函数强制转换暴露操作；构造闭包时须提供定律。 *)
+(** Monotonicity, inflation and flattening for the same operation.
+    Inflation at [c x] already gives the reverse of flattening. *)
 
-Record Clos {X : Type} (R : crelation X)
+(** 同一操作的单调性、扩张律与压平律。在 [c x] 处应用扩张律即可得到
+    压平律的反向比较。 *)
+
+Minks.Mixin IsClos {X : Type} (R : crelation X) (c : ClosMap X)
   :=
-  {
-  (** The selected extension operation. *)
-
-  (** 选定的扩张操作。 *)
-
-    closure_map :> X → X
-
-  (** Monotonicity, inflation and flattening for that same operation. *)
-
-  (** 同一操作的单调性、扩张律与压平律。 *)
-
-  ; closure_laws : is_closure R closure_map
+  { closure_monotone {x y : X} : R x y → R (c x) (c y)
+  ; closure_inflate (x : X) : R x (c x)
+  ; closure_flatten (x : X) : R (c (c x)) (c x)
   }.
 
-(** ** Basic Closure Laws and Comparisons
+(** A closure acts by application and retains its chosen comparison witnesses. *)
 
-    Fix a type [X] and a Type-valued relation [R]. Extract closure laws,
-    define closed elements, and compare operators pointwise without yet
-    assuming [R] is a preorder. *)
+(** 闭包可直接作用于元素，并保留选定的比较见证。 *)
 
-(** ** 闭包的基本定律与比较
+Minks.Struct Clos {X : Type} (R : crelation X)
+  extends ClosMap X
+  with  isClos as isClos : IsClos [X, R, carrier].
 
-    固定类型 [X] 及 Type 值关系 [R]，提取闭包定律、定义闭元素并逐点比较算子，此处尚不假定 [R] 为预序。 *)
+Arguments MakeClos {_ _} _ _.
+Arguments ClosToClosMap {_ _} _.
+Arguments isClos {_ _} _.
+Arguments closure_monotone {_ _ _} _ {_ _} _.
+Arguments closure_inflate {_ _ _} _ _.
+Arguments closure_flatten {_ _ _} _ _.
 
-Section ClosureLaws.
+Coercion isClos : Clos >-> IsClos.
+
+(** ** Closed Elements and Comparisons
+
+    Closedness and pointwise order use only the supplied relation [R]. *)
+
+(** ** 闭元素与比较
+
+    闭性和逐点顺序只需要给定的关系 [R]。 *)
+
+Section ClosureComparisons.
+
 Context {X : Type} {R : crelation X}.
-
-(** Monotonicity transports an input comparison to the closed objects. *)
-
-(** 单调性将输入比较运输到闭包后的对象。 *)
-
-Definition closure_monotone (c : Clos R) {x y : X} (h : R x y)
-  : R (c x) (c y)
-  := fst (closure_laws R c) x y h.
-
-(** Inflation embeds each input into its chosen closed extension. *)
-
-(** 扩张将每个输入嵌入其选定闭扩张。 *)
-
-Definition closure_inflate (c : Clos R) (x : X)
-  : R x (c x)
-  := fst (snd (closure_laws R c)) x.
-
-(** Flattening removes one layer without identifying the two objects. *)
-
-(** 压平消去一层闭包，不把两个对象判为原生相等。 *)
-
-Definition closure_flatten (c : Clos R) (x : X)
-  : R (c (c x)) (c x)
-  := snd (snd (closure_laws R c)) x.
 
 (** A closed object admits the reverse comparison to inflation. This
     predicate records a witness, rather than an equation of representations. *)
@@ -114,11 +96,13 @@ Definition ClosEq (c d : Clos R)
   : Type
   := ClosLe c d ∧ ClosLe d c.
 
-End ClosureLaws.
+End ClosureComparisons.
 
 Declare Scope closure_scope.
 Delimit Scope closure_scope with closure.
-Infix "⊑Cl" := ClosLe (at level 70) : closure_scope.
+Infix "⊑Cl" := ClosLe
+  (at level 70, no associativity)
+  : closure_scope.
 Infix "≈Cl" := ClosEq
   (at level 70, no associativity)
   : closure_scope.
@@ -135,6 +119,7 @@ Local Open Scope closure_scope.
     现在假定 [R] 为预序，通过与闭元素的比较刻画闭包，导出唯一性，并构造恒等闭包及由泛数据确定的闭包。 *)
 
 Section PreorderClosures.
+
 Context {X : Type} {R : crelation X} `{HR : !PreOrder R}.
 
 (** A comparison from an input to a closed target extends through closure.
@@ -239,15 +224,13 @@ Defined.
 
 (** 任意预序上的恒等操作都是闭包。 *)
 
-Program Definition IdentityClos
+Definition IdentityClos
   : Clos R
-  :=
-  {|closure_map x := x
-  |}.
-Next Obligation.
-  split; [intros x y h; exact h |].
-  split; intros x; reflexivity.
-Defined.
+  := MakeClos (λ x, x)
+    {|closure_monotone x y h := h
+    ; closure_inflate x := reflexivity x
+    ; closure_flatten x := reflexivity x
+    |}.
 
 (** A candidate least extension into a specified predicate. The chosen map
     is supplied explicitly; this predicate does not choose witnesses from
@@ -277,21 +260,15 @@ Definition closure_is_universal (c : Clos R)
 (** 选定泛扩张满足闭包律。此构造不将 [P] 与不动对象谓词直接识别；要作这种
     识别，还须假设 [P] 在双向比较下保持。 *)
 
-Program Definition ClosOfUniversal (P : X → Type) (c : X → X)
+Definition ClosOfUniversal (P : X → Type) (c : X → X)
     (h : is_closure_universal P c)
   : Clos R
-  :=
-  {|closure_map := c
-  |}.
-Next Obligation.
-  split.
-  - intros x y k. apply (snd (snd (h x))).
-    + exact (fst (h y)).
-    + exact (transitivity k (fst (snd (h y)))).
-  - split.
-    + intros x. exact (fst (snd (h x))).
-    + intros x. apply (snd (snd (h (c x))));
-        [exact (fst (h x)) | reflexivity].
-Defined.
+  := MakeClos c
+    {|closure_monotone x y k := snd (snd (h x)) (c y) (fst (h y))
+        (transitivity k (fst (snd (h y))))
+    ; closure_inflate x := fst (snd (h x))
+    ; closure_flatten x := snd (snd (h (c x))) (c x) (fst (h x))
+        (reflexivity (c x))
+    |}.
 
 End PreorderClosures.

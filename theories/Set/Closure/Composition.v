@@ -23,7 +23,8 @@ Local Open Scope closure_scope.
 
     固定预序 [R] 及闭包算子 [c]、[d]，由单向交换律证明复合仍为闭包，并给出最小扩张泛性质。 *)
 
-Section Composition.
+Section ClosureComposition.
+
 Context {X : Type} {R : crelation X} `{HR : !PreOrder R}.
 Context (c d : Clos R).
 
@@ -45,22 +46,17 @@ Context (h : is_closure_interchange).
 (** 复合先应用 [c] 再应用 [d]。压平证明用交换将中间的 [c] 移过 [d]，
     再用两个原有压平律消去重复层。 *)
 
-Program Definition CompositeClos
+Definition CompositeClos
   : Clos R
-  :=
-  {|closure_map x := d (c x)
-  |}.
-Next Obligation.
-  split.
-  - intros x y k. exact (closure_monotone d (closure_monotone c k)).
-  - split.
-    + intros x. exact (transitivity (closure_inflate c x)
-        (closure_inflate d (c x))).
-    + intros x.
-      exact (transitivity (closure_monotone d (h (c x)))
-        (transitivity (closure_flatten d (c (c x)))
-          (closure_monotone d (closure_flatten c x)))).
-Defined.
+  := MakeClos (λ x, d (c x))
+    {|closure_monotone x y k := closure_monotone d (closure_monotone c k)
+    ; closure_inflate x :=
+        transitivity (closure_inflate c x) (closure_inflate d (c x))
+    ; closure_flatten x :=
+        transitivity (closure_monotone d (h (c x)))
+          (transitivity (closure_flatten d (c (c x)))
+            (closure_monotone d (closure_flatten c x)))
+    |}.
 
 (** A composite-closed object is closed under each factor. Conversely,
     successive monotonicity and closedness flatten the composite at every
@@ -117,4 +113,4 @@ Proof.
   - exact (fst (closure_le_iff_closed d e) hd x hx).
 Defined.
 
-End Composition.
+End ClosureComposition.

@@ -19,13 +19,8 @@ From Cats.Set.Closure Require Export Core.
 Program Definition PointwiseClos {I : Type} {X : I → Type}
     (R : ∀ i, crelation (X i)) (c : ∀ i, Clos (R i))
   : Clos (λ x y : ∀ i, X i, ∀ i, R i (x i) (y i))
-  :=
-  {|closure_map x i := c i (x i)
-  |}.
-Next Obligation.
-  split.
-  - intros x y h i. exact (closure_monotone (c i) (h i)).
-  - split.
-    + intros x i. exact (closure_inflate (c i) (x i)).
-    + intros x i. exact (closure_flatten (c i) (x i)).
-Defined.
+  := MakeClos (λ x i, c i (x i))
+    {|closure_monotone x y h i := closure_monotone (c i) (h i)
+    ; closure_inflate x i := closure_inflate (c i) (x i)
+    ; closure_flatten x i := closure_flatten (c i) (x i)
+    |}.
