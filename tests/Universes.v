@@ -1342,10 +1342,10 @@ Definition low_eq_elements
   := ElementsCat Q.
 Definition high_eq_elements_lifts
   : HasCartLift (ElementsBaseF P)
-  := ElementsBaseF_HasCartesianLift P.
+  := ElementsBaseF_HasCartLift P.
 Definition low_eq_elements_lifts
   : HasCartLift (ElementsBaseF Q)
-  := ElementsBaseF_HasCartesianLift Q.
+  := ElementsBaseF_HasCartLift Q.
 Context (K : Comprehension (ElementsBaseF P))
     (L : Comprehension (ElementsBaseF Q)).
 Definition high_eq_comprehension_display

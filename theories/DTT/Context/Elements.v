@@ -56,7 +56,7 @@ Program Definition ContextElementsF
   ; fmap X Y f :=
       ContextMapOfArrowHom T X Y
         {|arrowSides :=
-          {|arrow_bottom := element_map_base P f
+          {|arrow_bottom := f
           ; arrow_top := display_element_map P f
           |}
         ; isArrowHom := {|arrow_comm := display_element_map_proj P f|}
