@@ -29,6 +29,7 @@ From Cats Require Import
   Cat.Functor.Core
   Cat.CCC.Functor
   Cat.Natural
+  Cat.ObjectEquality
   Cat.Bicategory.Core
   Cat.Bicategory.Thin.
 From Cats Require Import Cat.CCC.Core.
@@ -323,7 +324,7 @@ Definition high_eq_slice_codomain_comp
 Definition low_eq_slice_codomain_comp
   := @slice_reindex_comp_cartesian_factor D.
 Definition high_eq_thin
-  : Bicat@{o h p Set _ _ _}
+  : Bicat@{o _ _ h p Set _}
   := ThinBicat C.
 Definition low_eq_thin
   := ThinBicat D.
@@ -1051,6 +1052,21 @@ End SmallShapeLevels.
 (** The same hom-category must retain distinct 1-cell, 2-cell and
     2-cell-equivalence levels through the bicategory projections. *)
 
+(** Object equality is independent of both arrow and arrow-equality sizes. *)
+Section ObjectEqualityLevels.
+Universe o h p q l.
+Constraint o < h.
+Constraint h < p.
+Constraint p < q.
+Constraint p <= l.
+Context (C : EqCat@{q o h p l}) (D : EqCat@{o h p q _}).
+
+Definition high_object_equality : SetC@{o q} := ObSet C.
+Definition low_object_equality : SetC@{h o} := ObSet D.
+Definition independent_comparison (X Y : C) (p : X ≈₀ Y)
+  : Hom X Y := ob_eq_hom p.
+End ObjectEqualityLevels.
+
 Section BicategoryLevels.
 Universe o h t p a b l.
 Constraint o < h.
@@ -1059,15 +1075,15 @@ Constraint t < p.
 Constraint p < a.
 Constraint a <= b.
 Constraint p <= l.
-Context (K : Bicat@{o h t p a b l}) (L : Bicat@{o h p t a b l}).
+Context (K : Bicat@{o a b h t p l}) (L : Bicat@{o a b h p t l}).
 
-Definition independent_hom (X Y : ObB K)
+Definition independent_hom (X Y : K)
   : Cat@{h t p l l}
   := HomCat X Y.
-Definition independent_hom_reverse (X Y : ObB L)
+Definition independent_hom_reverse (X Y : L)
   : Cat@{h p t l l}
   := HomCat X Y.
-Definition independent_cells (X Y : ObB K)
+Definition independent_cells (X Y : K)
   : Type@{h}
   := Cell1 X Y.
 End BicategoryLevels.

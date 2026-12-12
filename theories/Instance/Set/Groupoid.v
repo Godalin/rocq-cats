@@ -2,6 +2,7 @@ From Cats Require Export
   Cat.Groupoid.Core.
 From Cats Require Import
   Cat.Functor.Core
+  Cat.ObjectEquality
   Cat.Groupoid.Preorder
   Cat.Preorder.
 From Cats.Set Require Import
@@ -52,3 +53,42 @@ Definition EqGpdF {X Y : SetC} (f : X →r Y)
       (HR := equivalence_preorder (carrier_equiv X))
       (HS := equivalence_preorder (carrier_equiv Y))
       f (λ x y p, @func_proper X Y f x y p).
+
+(** ** Object Equality and Equality Groupoids
+
+    Each setoid acts on its equality groupoid by the witnesses themselves.
+    Conversely the chosen comparisons of any category with object equality
+    give a functor from the equality groupoid of its objects. *)
+
+(** ** 对象相等与相等群胚
+
+    每个广集通过见证本身作用于其相等群胚。反过来，带对象相等的范畴的
+    比较箭头给出从其对象相等群胚出发的函子。 *)
+
+Definition EqGpd_HasObEq (X : SetC)
+  : HasObEq (EqGpd X).
+Proof.
+  refine {|ObEq (x y : EqGpd X) := x ≈S y
+          ; ob_eq_hom x y p := p
+          ; isObEq := _
+          |}.
+  constructor.
+  - exact (carrier_setoid X).
+  - intros. exact tt.
+  - intros. exact tt.
+Defined.
+
+Program Definition ObEqF (C : Cat) `{E : !HasObEq C}
+  : Fct (EqGpd (ObSet C)) C
+  :=
+  {|fobj X := X
+  ; fmap X Y p := ob_eq_hom p
+  ; isFct :=
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
+  |}.
+Next Obligation. intros p q _. apply ob_eq_hom_unique. Qed.
+Next Obligation. apply ob_eq_hom_id. Qed.
+Next Obligation. apply ob_eq_hom_comp. Qed.

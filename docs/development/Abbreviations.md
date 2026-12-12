@@ -1895,6 +1895,10 @@ and ancestor views. The bundled interchange field is `Magmoidal.isMagmoidal`.
 | `PremonoidalAssocLIso`, `PremonoidalAssocMIso`, `PremonoidalAssocRIso` | `TensorAssocLIso`, `TensorAssocMIso`, `TensorAssocRIso` |
 | `premonoidal_unitor_l/r`, `premonoidal_unit_l/r_*` | `tensor_unitor_l/r`, `tensor_unitor_l/r_*` |
 | `PremonoidalUnitorLIso`, `PremonoidalUnitorRIso` | `TensorUnitorLIso`, `TensorUnitorRIso` |
+| `left_unitor`, `right_unitor` | `unitor_l`, `unitor_r` |
+| `left_unitor_iso`, `right_unitor_iso` | `unitor_l_iso`, `unitor_r_iso` |
+| `left_unitor_naturality`, `right_unitor_naturality` | `unitor_l_naturality`, `unitor_r_naturality` |
+| `left_unitor_strict`, `right_unitor_strict` | `unitor_l_strict`, `unitor_r_strict` |
 | `EndoLeftUnitorN`, `EndoRightUnitorN` | `EndoUnitorLN`, `EndoUnitorRN` |
 | `DayLeftUnitor`, `DayRightUnitor` | `DayUnitorLIsoN`, `DayUnitorRIsoN` |
 | `DayLeftUnitorN`, `DayRightUnitorN` | `DayUnitorLN`, `DayUnitorRN` |

@@ -1,11 +1,12 @@
 From Cats Require Import
   Cat.Core
   Cat.Functor.Core
-  Cat.Bicategory.Strict.
-From Cats Require Import
   Cat.Natural
-  Cat.CatCat
-  Cat.Bicategory.Homotopy.
+  Cat.CatCat.
+From Cats Require Import
+  Cat.Bicategory.Strict
+  Cat.Bicategory.Homotopy
+  Instance.Set.Groupoid.
 
 (** * A Locally Thin Bicategory from a Category
 
@@ -18,33 +19,27 @@ From Cats Require Import
     [C] 的对象和态射分别作为零胞和一胞，二胞是 [HomEq] 见证，平行二胞总是等价。
     保留证明见证而不要求其原生相等。 *)
 
-Program Definition ThinHomCat (C : Cat) (X Y : @Ob C)
+Section ThinModel.
+Context (C : Cat).
+
+(** The equality groupoid of a hom-set supplies the hom-category. *)
+
+(** Hom 广集的相等群胚给出 Hom 范畴。 *)
+
+Definition ThinHomCat (X Y : C)
   : Cat
-  :=
-  {|Ob := Hom X Y
-  ; HomSet f g :=
-      {|carrier := f ≈ g
-      ; carrier_equiv _ _ := unit
-      |}
-  ; id f := reflexivity f
-  ; comp f g h β α := transitivity α β
-  |}.
-Next Obligation. split; red; intros; exact tt. Defined.
-Next Obligation. intros α α' Hα β β' Hβ. exact tt. Defined.
-Next Obligation. exact tt. Defined.
-Next Obligation. exact tt. Defined.
-Next Obligation. exact tt. Defined.
+  := EqGpd (HomSet X Y).
 
 (** An invertible 2-cell retains exactly the original arrow equivalence. *)
 
 (** 可逆二胞恰好保留原范畴的箭头相等。 *)
 
-Definition thin_hom_iso_eq {C : Cat} {X Y : @Ob C} (f g : Hom X Y)
-  : f ≅[ThinHomCat C X Y] g ↔ f ≈ g.
+Definition thin_hom_iso_eq {X Y : C} (f g : Hom X Y)
+  : f ≅[ThinHomCat X Y] g ↔ f ≈ g.
 Proof.
   split.
   - intros H. exact H.1.
-  - intros p. exists p, (symmetry p). split; exact tt.
+  - intros p. exact (gpd_arrow_iso (C := ThinHomCat X Y) p).
 Defined.
 
 (** Horizontal composition of hom-equality witnesses as a hom-category
@@ -52,17 +47,16 @@ Defined.
 
 (** 将 Hom 相等见证的水平复合组织为 Hom 范畴函子。 *)
 
-Program Definition thin_horizontalF (C : Cat) (X Y Z : @Ob C)
-  : Fct (ThinHomCat C Y Z ×C ThinHomCat C X Y) (ThinHomCat C X Z)
+Program Definition thin_horizontalF (X Y Z : C)
+  : Fct (ThinHomCat Y Z ×C ThinHomCat X Y) (ThinHomCat X Z)
   :=
   {|fobj p := fst p ∘ snd p
-  ; fmap u v α := @comp_proper C X Y Z
-      (fst u) (fst v) (fst α) (snd u) (snd v) (snd α)
+  ; fmap u v α := comp_proper _ _ (fst α) _ _ (snd α)
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros α β H. exact tt. Qed.
 Next Obligation. exact tt. Qed.
@@ -72,107 +66,107 @@ Next Obligation. exact tt. Qed.
 
 (** 将态射相等作为局部薄双范畴的二胞。 *)
 
-Program Definition ThinBicat (C : Cat)
+Program Definition ThinBicat
   : Bicat
-  :=
-  {|ObB := @Ob C
-  ; HomCat := ThinHomCat C
-  ; id1 X := id[X]
-  ; comp1F := thin_horizontalF C
-  ; associator W X Y Z h g f := @comp_assoc C W X Y Z h g f
-  ; left_unitor X Y f := @comp_id_l C X Y f
-  ; right_unitor X Y f := @comp_id_r C X Y f
-  |}.
-Next Obligation.
-  exists (symmetry (@comp_assoc C W X Y Z h g f)). split; exact tt.
-Defined.
-Next Obligation. exists (symmetry (@comp_id_l C X Y f)). split; exact tt. Defined.
-Next Obligation. exists (symmetry (@comp_id_r C X Y f)). split; exact tt. Defined.
-Next Obligation. exact tt. Defined.
-Next Obligation. exact tt. Defined.
-Next Obligation. exact tt. Defined.
-Next Obligation. exact tt. Defined.
-Next Obligation. exact tt. Defined.
+  := MakeBicat C
+    {|HomCat := ThinHomCat|}
+    {|comp1F := thin_horizontalF|}
+    {|associator W X Y Z h g f := comp_assoc h g f|}
+    {|id1 X := id[X]
+    ; unitor_l X Y f := comp_id_l f
+    ; unitor_r X Y f := comp_id_r f
+    |}
+    {|bicat_triangle := _|}.
+Next Obligation. apply (gpd_iso (C := ThinHomCat W Z)). Defined.
+Next Obligation. exact tt. Qed.
+Next Obligation. exact tt. Qed.
+Next Obligation. apply (gpd_iso (C := ThinHomCat X Y)). Defined.
+Next Obligation. apply (gpd_iso (C := ThinHomCat X Y)). Defined.
+Next Obligation. exact tt. Qed.
+Next Obligation. exact tt. Qed.
+Next Obligation. exact tt. Qed.
 
 (** The specified strict 1-cell equality is precisely the original [HomEq].
-    Its comparison 2-cell is the witness itself. Enable this structure
-    locally. *)
+    Its comparison 2-cell is the witness itself. *)
 
-(** 指定的严格一胞相等就是原来的 [HomEq]，比较二胞就是该见证；此结构须在使用处
-    显式启用。 *)
+(** 指定的严格一胞相等就是原来的 [HomEq]，比较二胞就是该见证。 *)
 
-Program Definition ThinBicat_IsStrictTwoCat (C : Cat)
-  : IsStrictTwoCat (ThinBicat C)
-      (λ X Y, @Cats.Cat.Core.HomEq C X Y) (λ X Y f g p, p)
-  :=
-  {|Cell1Eq_Equivalence X Y := @HomEq_Equivalence C X Y
-  ; comp1_proper X Y Z := @comp_proper C X Y Z
-  ; comp1_id_l X Y f := @comp_id_l C X Y f
-  ; comp1_id_r X Y f := @comp_id_r C X Y f
-  ; comp1_assoc W X Y Z h g f := @comp_assoc C W X Y Z h g f
-  |}.
-Next Obligation. exact tt. Defined.
-Next Obligation. exact tt. Defined.
-Next Obligation. exact tt. Defined.
-Next Obligation. exact tt. Defined.
-Next Obligation. exact tt. Defined.
-Next Obligation. exact tt. Defined.
+Program Definition ThinStrictTwoCat
+  : StrictTwoCat
+  := StrictTwoCatOfBicat ThinBicat
+    {|hom_hasObEq X Y := EqGpd_HasObEq (HomSet X Y)|}
+    {|comp1_proper X Y Z := comp_proper
+    ; comp1_id_l X Y f := comp_id_l f
+    ; comp1_id_r X Y f := comp_id_r f
+    ; comp1_assoc W X Y Z h g f := comp_assoc h g f
+    |}.
+Next Obligation. exact tt. Qed.
+Next Obligation. exact tt. Qed.
+Next Obligation. exact tt. Qed.
+Next Obligation. exact tt. Qed.
+
+(** ** Recovering the Original Category
+
+    The two comparison functors act identically on objects and arrows.
+    They translate between isomorphisms in the hom-categories and the
+    original hom-set equalities. *)
+
+(** ** 恢复原范畴
+
+    两个比较函子在对象与箭头上均为恒等，在 Hom 范畴的同构与原 Hom 广集的
+    相等之间转换。 *)
 
 (** Recover an original-category arrow from the thin homotopy category. *)
 
 (** 从薄同伦范畴恢复原范畴箭头。 *)
 
-Program Definition FromThinHomotopyF (C : Cat)
-  : Fct (BicatHomotopyCat (ThinBicat C)) C
+Program Definition FromThinHomotopyF
+  : Fct (BicatHomotopyCat ThinBicat) C
   :=
   {|fobj X := X
   ; fmap X Y f := f
   ; isFct :=
-      {|fmap_proper X Y f g H := fst (thin_hom_iso_eq (C := C) f g) H
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper X Y f g := fst (thin_hom_iso_eq f g)
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
-Next Obligation. reflexivity. Defined.
-Next Obligation. reflexivity. Defined.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
 
 (** View an original-category arrow in its thin homotopy category. *)
 
 (** 将原范畴箭头视为薄同伦范畴的箭头。 *)
 
-Program Definition ToThinHomotopyF (C : Cat)
-  : Fct C (BicatHomotopyCat (ThinBicat C))
+Program Definition ToThinHomotopyF
+  : Fct C (BicatHomotopyCat ThinBicat)
   :=
   {|fobj X := X
   ; fmap X Y f := f
   ; isFct :=
-      {|fmap_proper X Y f g H := snd (thin_hom_iso_eq (C := C) f g) H
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper X Y f g := snd (thin_hom_iso_eq f g)
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
-Next Obligation. apply (snd (thin_hom_iso_eq (C := C) _ _)). reflexivity. Defined.
-Next Obligation. apply (snd (thin_hom_iso_eq (C := C) _ _)). reflexivity. Defined.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
 
 (** The thin bicategory's homotopy category is equivalent to the original
     category. *)
 
 (** 薄双范畴的同伦范畴等价于原范畴。 *)
 
-Definition thin_bicat_homotopy_equiv (C : Cat)
-  : BicatHomotopyCat (ThinBicat C) ≃C C.
+Definition thin_bicat_homotopy_equiv
+  : BicatHomotopyCat ThinBicat ≃C C.
 Proof.
-  exists (FromThinHomotopyF C), (ToThinHomotopyF C). split.
-  - unshelve notypeclasses refine (({|nt := _
-                                    |}); _).
-    + exact (λ X, id[X]).
-    + intros X Y f. apply (snd (thin_hom_iso_eq (C := C) _ _)). cbn. carw.
-    + intros X. exists (id[X]). split;
-        apply (snd (thin_hom_iso_eq (C := C) _ _));
-        exact (@comp_id_l C X X (@Cats.Cat.Core.id C X)).
-  - unshelve notypeclasses refine (({|nt := _
-                                    |}); _).
-    + exact (λ X, id[X]).
-    + intros X Y f. cbn. carw.
-    + intros X. exists (id[X]). split; apply comp_id_l.
+  exists FromThinHomotopyF, ToThinHomotopyF. split.
+  all: unshelve refine ({|nt := _|}; _);
+    [exact (λ X, id[X]) | | exact (nat_id_iso IdF)].
+  all: intros X Y f; transitivity f;
+    [apply comp_id_l | symmetry; apply comp_id_r].
 Defined.
+
+End ThinModel.
+
+Arguments thin_hom_iso_eq {_ _ _} _ _.

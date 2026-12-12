@@ -17,12 +17,12 @@ Local Open Scope bicat_scope.
 Program Definition BicatHomotopyCat (K : Bicat)
   : Cat
   :=
-  {|Ob := ObB K
+  {|Ob := K
   ; HomSet X Y :=
-      {|carrier := Cell1 X Y
-      ; carrier_equiv := @iso (HomCat X Y)
-      ; carrier_setoid := iso_Equivalence
-      |}
+    {|carrier := X →₁ Y
+    ; carrier_equiv := @iso (HomCat X Y)
+    ; carrier_setoid := iso_Equivalence
+    |}
   ; id X := 𝟙₁ X
   ; comp X Y Z g f := g ∘₁ f
   |}.
@@ -37,6 +37,8 @@ Next Obligation.
   - exact (snd Hg.2.2).
   - exact (snd Hf.2.2).
 Defined.
-Next Obligation. exact (right_unitor f; right_unitor_iso f). Defined.
-Next Obligation. exact (left_unitor f; left_unitor_iso f). Defined.
-Next Obligation. exact (associator f g h; associator_iso f g h). Defined.
+Next Obligation. exact (unitor_r f; unitor_r_iso f). Defined.
+Next Obligation. exact (unitor_l f; unitor_l_iso f). Defined.
+Next Obligation.
+  exact (associator f g h; associator_iso f g h).
+Defined.

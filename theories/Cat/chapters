@@ -7,6 +7,8 @@ Product/Core.v
 Homotopy/Core.v
 Exponential/Core.v
 CCC
+ObjectEquality.v
+Bicategory
 Monoidal
 Applicative
 Monad

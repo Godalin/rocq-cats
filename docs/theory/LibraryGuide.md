@@ -998,10 +998,13 @@ object from the Topos structure; this batch preserves the existing ETCS field.
   quasi-inverse functors and natural isomorphisms for the two composites.
   The double-opposite comparison is a natural isomorphism whose component
   functors act as identities on objects and morphisms.
-  [Bicategory](../../theories/Cat/Bicategory/Core.v) introduces hom-categories, horizontal
-  composition, interchange, and coherent associators/unitors.
+  [Object equality](../../theories/Cat/ObjectEquality.v) equips a category
+  with a setoid of objects and coherent change of arrow endpoints.
+  [Bicategory](../../theories/Cat/Bicategory/Core.v) builds `Semibicat` from
+  hom-categories, horizontal composition and an associator. `Bicat` adds
+  identity 1-cells, unitors and the triangle.
   [Bicategory.Strict](../../theories/Cat/Bicategory/Strict.v) expresses strictness relative to
-  a specified 1-cell equivalence (`f ≈₁[R] g`), with coherent comparison
+  a specified 1-cell equivalence (`f ≈₁ g`), with coherent comparison
   2-cells and strict associators/unitors. Write `α⟦p, q⟧₂` for transport of
   both endpoints of a 2-cell along specified 1-cell equivalences.
   [Bicategory.Thin](../../theories/Cat/Bicategory/Thin.v) gives a locally thin strict model
