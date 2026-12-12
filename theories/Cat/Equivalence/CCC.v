@@ -3,7 +3,7 @@ From Cats Require Export
 From Cats Require Import
   Cat.Core
   Cat.Functor.Core
-  Cat.Functor.ProductPreservation
+  Cat.Functor.Product
   Cat.Functor.Cartesian
   Cat.CCC.Functor
   Cat.Natural
@@ -14,7 +14,7 @@ From Cats Require Import
   Cat.Exponential.Core
   Cat.Exponential.Transport
   Cat.Exponential.Preservation
-  Cat.Functor.ExponentialPreservation.
+  Cat.Functor.Exponential.
 
 (** * Cartesian Closed Structure along Specified Equivalences
 

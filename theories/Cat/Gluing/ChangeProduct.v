@@ -4,7 +4,7 @@ From Cats Require Export
 From Cats Require Import
   Cat.Comma.ChangeProduct
   Cat.Functor.Cartesian
-  Cat.Functor.ProductPreservation.
+  Cat.Functor.Product.
 
 (** * Binary Products under Gluing Model Change
 

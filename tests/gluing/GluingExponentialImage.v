@@ -3,7 +3,7 @@ From Cats Require Import
   Cat.Product.Core
   Cat.Exponential.Core
   Cat.Exponential.Transport
-  Cat.Functor.ExponentialComparison
+  Cat.Functor.Exponential
   Cat.Gluing.ChangeExponentialImage
   Cat.Natural
   Cat.Pullback

@@ -1,5 +1,5 @@
 From Cats Require Export
-  Cat.Functor.ExponentialComparison.
+  Cat.Functor.Exponential.
 From Cats Require Import
   Cat.Core
   Cat.Natural

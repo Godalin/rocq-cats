@@ -4,7 +4,7 @@ From Cats Require Import
   Cat.Core
   Cat.Natural
   Cat.Induced
-  Cat.Product.Core.
+  Cat.Product.Transport.
 
 (** * Pairing Functors and Pointwise Products
 
@@ -27,10 +27,10 @@ Program Definition π1F (C : Cat) (D : Cat)
   {|fobj := fst
   ; fmap X Y := fst
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros [f g] [h k] [H K]. exact H. Qed.
 Next Obligation. reflexivity. Qed.
@@ -46,10 +46,10 @@ Program Definition π2F (C : Cat) (D : Cat)
   {|fobj := snd
   ; fmap X Y := snd
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros [f g] [h k] [H K]. exact K. Qed.
 Next Obligation. reflexivity. Qed.
@@ -66,10 +66,10 @@ Program Definition PairF {J : Cat} {C : Cat} {D : Cat}
   {|fobj i := (F i, G i)
   ; fmap i j f := (fmap F f, fmap G f)
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation.
   intros f g H. split; apply fmap_proper; exact H.
@@ -101,9 +101,7 @@ Context {A B C : Cat} (K : Fct (A ×C B) C).
 
 Program Definition ProductAtN {b b' : B} (a : Hom b b')
   : AtRF K b ⇒ AtRF K b'
-  :=
-  {|nt x := fmap K (X := (x, b)) (Y := (x, b')) (id, a)
-  |}.
+  := {|nt x := fmap K (X := (x, b)) (Y := (x, b')) (id, a)|}.
 Next Obligation.
   cbn. rewrite <- !fmap_comp. apply fmap_proper.
   split; carw.
@@ -113,8 +111,8 @@ Qed.
 
 (** 相等的参数箭头诱导逐点相等的自然变换。 *)
 
-Global Instance product_at_proper {b b' : @Ob B}
-  : Proper (@HomEq B b b' ==> NatEq) (@ProductAtN b b').
+Global Instance product_at_proper {b b' : B}
+  : Proper (≈[b,b'] ==> NatEq) (@ProductAtN b b').
 Proof.
   intros a a' H x. cbn. apply fmap_proper.
   split; [reflexivity | exact H].
@@ -124,9 +122,11 @@ Defined.
 
 (** 恒等参数箭头给出恒等自然变换。 *)
 
-Lemma product_at_id (b : @Ob B)
-  : ProductAtN (@Cat.Core.id B b) ≈N IdN.
-Proof. intros x. exact (@fmap_id _ _ _ _ (isFct K) (x, b)). Defined.
+Lemma product_at_id (b : B)
+  : ProductAtN id[b] ≈N IdN.
+Proof.
+  intros x. exact (fmap_id (IsFct := isFct K) (X := (x,b))).
+Defined.
 
 (** Composition in the parameter becomes vertical composition. *)
 
@@ -165,9 +165,7 @@ End ProductRestrictions.
 Program Definition ProductFirstAtN {A B C : Cat}
     (K : Fct (A ×C B) C) {a a' : A} (f : Hom a a')
   : AtLF K a ⇒ AtLF K a'
-  :=
-  {|nt b := fmap K (X := (a,b)) (Y := (a',b)) (f,id)
-  |}.
+  := {|nt b := fmap K (X := (a,b)) (Y := (a',b)) (f,id)|}.
 Next Obligation.
   exact (nat_naturality
     (ProductAtN (K ∘F PairF (π2F B A) (π1F B A)) f) f0).
@@ -178,11 +176,9 @@ Qed.
 (** 将自然比较限制在一个参数值。 *)
 
 Program Definition ProductRestrictionN {A B C : Cat}
-    {K L : Fct (A ×C B) C} (β : K ⇒ L) (b : @Ob B)
+    {K L : Fct (A ×C B) C} (β : K ⇒ L) (b : B)
   : AtRF K b ⇒ AtRF L b
-  :=
-  {|nt x := β (x, b)
-  |}.
+  := {|nt x := β (x, b)|}.
 Next Obligation.
   exact (nat_naturality β (X := (X, b)) (Y := (Y, b)) (f, id)).
 Qed.
@@ -230,10 +226,10 @@ Program Definition InducedProductF
   {|fobj xy := xy
   ; fmap x y f := f
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. split; reflexivity. Qed.
@@ -253,10 +249,10 @@ Program Definition InducedProductInvF
   {|fobj xy := xy
   ; fmap x y f := f
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. split; reflexivity. Qed.
@@ -279,12 +275,10 @@ Program Definition PointwiseProductN {J : Cat} {C : Cat}
     `{HP : !HasProduct C} {F F' G G' : Fct J C}
     (α : F ⇒ F') (β : G ⇒ G')
   : PointwiseProductF F G ⇒ PointwiseProductF F' G'
-  :=
-  {|nt i := α i × β i
-  |}.
+  := {|nt i := α i × β i|}.
 Next Obligation.
-  change ((α Y × β Y) ∘ (fmap F f × fmap G f) ≈
-    (fmap F' f × fmap G' f) ∘ (α X × β X)).
+  change ((α Y × β Y) ∘ (fmap F f × fmap G f)
+    ≈ (fmap F' f × fmap G' f) ∘ (α X × β X)).
   rewrite <- !cross_comp, !nat_naturality. reflexivity.
 Qed.
 
@@ -308,8 +302,7 @@ Program Definition ProdNatIso {J C D : Cat}
     (α : (π1F C D ∘F H) ≅N (π1F C D ∘F K))
     (β : (π2F C D ∘F H) ≅N (π2F C D ∘F K))
   : H ≅N K
-  := ({|nt X := (α.1 X, β.1 X)
-       |}; λ X, (((α.2 X).1, (β.2 X).1); _)).
+  := ({|nt X := (α.1 X, β.1 X)|}; λ X, (((α.2 X).1, (β.2 X).1); _)).
 Next Obligation.
   split; [exact (nat_naturality α.1 f) | exact (nat_naturality β.1 f)].
 Qed.
@@ -326,8 +319,7 @@ Qed.
 Program Definition FstPairIso {J C D : Cat}
     (F : Fct J C) (G : Fct J D)
   : (π1F C D ∘F PairF F G) ≅N F
-  := ({|nt X := id
-       |}; _).
+  := ({|nt X := id|}; _).
 Next Obligation. cbn. carw. Qed.
 Next Obligation.
   intro X. exists id.
@@ -341,10 +333,190 @@ Defined.
 Program Definition SndPairIso {J C D : Cat}
     (F : Fct J C) (G : Fct J D)
   : (π2F C D ∘F PairF F G) ≅N G
-  := ({|nt X := id
-       |}; _).
+  := ({|nt X := id|}; _).
 Next Obligation. cbn. carw. Qed.
 Next Obligation.
   intro X. exists id.
   split; apply comp_id_l.
 Defined.
+
+(** * Comparisons from Binary-Product Preservation
+
+    Preservation is supplied as a family of candidate universal properties.
+    No terminal object or terminal preservation is needed. The comparison
+    maps use the original transparent product mediators. *)
+
+(** * 从二元积保持性得到比较
+
+    保持性以一族候选泛性质给出，不需要终对象或终对象保持性。比较映射使用
+    原有的透明积中介。 *)
+
+Local Open Scope ob_scope.
+
+(** ** Comparing Chosen Products
+
+    Fix chosen binary products in both categories and a functor preserving
+    the source cones. Construct their canonical comparison and derive its
+    pairing and naturality equations using only these cones. *)
+
+(** ** 比较选定积
+
+    固定两侧的选定二元积和保持来源锥的函子。仅用这些锥构造规范比较，并
+    导出配对和自然性方程。 *)
+
+Section ProductPreservation.
+Context {C D : Cat} (F : Fct C D).
+Context `{PC : !HasProduct C} `{PD : !HasProduct D}.
+Context
+  (preserves : ∀ X Y : C,
+    is_product (F X) (F Y) (F (X × Y)) (fmap F π1) (fmap F π2)).
+
+(** Preservation of the chosen cones extends to any candidate product.
+    Transport through its canonical apex isomorphism; no target product
+    choice, terminal structure or equality of witnesses is needed. *)
+
+(** 选定锥的保持性推广到任意候选积。沿规范顶点同构运输，不需要目标积
+    选择、终对象结构或见证相等。 *)
+
+Definition preserved_product_cone {X Y P : C}
+    {p : Hom P X} {q : Hom P Y} (HP : is_product X Y P p q)
+  : is_product (F X) (F Y) (F P) (fmap F p) (fmap F q).
+Proof.
+  pose (i := product_unique (@product_universal C PC X Y) HP).
+  refine (product_apex_iso (preserves X Y)
+    (fmap F i.1; fct_is_iso F i.1 i.2) (fmap F p) (fmap F q) _ _).
+  - change (fmap F p ∘ fmap F i.1 ≈ fmap F π1).
+    rewrite <- fmap_comp. apply fmap_proper.
+    exact (fst (this (HP _ π1 π2).2)).
+  - change (fmap F q ∘ fmap F i.1 ≈ fmap F π2).
+    rewrite <- fmap_comp. apply fmap_proper.
+    exact (snd (this (HP _ π1 π2).2)).
+Defined.
+
+(** The two product universal properties determine the canonical isomorphism. *)
+
+(** 两个积泛性质确定规范同构。 *)
+
+Definition preserved_product_iso (X Y : C)
+  : F (X × Y) ≅ (F X × F Y)
+  := product_unique (preserves X Y) product_universal.
+
+(** The inverse comparison is the mediator into the image product cone. *)
+
+(** 逆比较是指向像积锥的中介。 *)
+
+Definition preserved_product_inv (X Y : C)
+  : Hom (F X × F Y) (F (X × Y))
+  := (preserves X Y _ π1 π2).1.
+
+(** Its projections are the chosen target projections in specified equality. *)
+
+(** 按指定相等，其两个投影就是选定的目标投影。 *)
+
+Lemma preserved_product_inv_β (X Y : C)
+  : (fmap F π1 ∘ preserved_product_inv X Y ≈ π1) ∧
+    (fmap F π2 ∘ preserved_product_inv X Y ≈ π2).
+Proof. exact (this (preserves X Y _ π1 π2).2). Qed.
+
+(** The image pairing factors through the inverse comparison. *)
+
+(** 配对的像通过逆比较分解。 *)
+
+Lemma preserved_pair {X Y Z : C} (f : Hom Z X) (g : Hom Z Y)
+  : fmap F ⟨f, g⟩ ≈ preserved_product_inv X Y ∘ ⟨fmap F f, fmap F g⟩.
+Proof.
+  apply (product_cone_ext (preserves X Y)).
+  - rewrite <- !comp_assoc, <- fmap_comp, product_β1,
+      (fst (preserved_product_inv_β X Y)), product_β1. reflexivity.
+  - rewrite <- !comp_assoc, <- fmap_comp, product_β2,
+      (snd (preserved_product_inv_β X Y)), product_β2. reflexivity.
+Qed.
+
+(** The inverse comparison is natural in both factors. *)
+
+(** 逆比较在两个因子上自然。 *)
+
+Lemma preserved_product_inv_natural {X Y X' Y' : C}
+    (f : Hom X X') (g : Hom Y Y')
+  : fmap F (f × g) ∘ preserved_product_inv X Y
+    ≈ preserved_product_inv X' Y' ∘ (fmap F f × fmap F g).
+Proof.
+  apply (product_cone_ext (preserves X' Y')).
+  - rewrite <- !comp_assoc, <- fmap_comp, cross_η, product_β1,
+      fmap_comp, comp_assoc, (fst (preserved_product_inv_β X Y)),
+      (fst (preserved_product_inv_β X' Y')), cross_η, product_β1.
+    reflexivity.
+  - rewrite <- !comp_assoc, <- fmap_comp, cross_η, product_β2,
+      fmap_comp, comp_assoc, (snd (preserved_product_inv_β X Y)),
+      (snd (preserved_product_inv_β X' Y')), cross_η, product_β2.
+    reflexivity.
+Qed.
+
+End ProductPreservation.
+
+(** ** Composition with Binary Products Only
+
+    Fix three categories with independently chosen products and two
+    functors preserving their source cones. Candidate preservation gives
+    the composite cones. Its inverse comparison is independent, up to
+    specified equality, of the supplied composite preservation witness. *)
+
+(** ** 只依赖二元积的复合
+
+    固定三个具有独立积选择的范畴及两个保持来源锥的函子。候选保持性给出
+    复合锥。按指定相等，复合的逆比较不依赖另给的复合保持见证。 *)
+
+Section ProductComposition.
+Context {C D E : Cat} (F : Fct C D) (G : Fct D E).
+Context `{PC : !HasProduct C} `{PD : !HasProduct D}.
+Context
+  (preservesF : ∀ X Y : C,
+    is_product (F X) (F Y) (F (X × Y)) (fmap F π1) (fmap F π2)).
+Context
+  (preservesG : ∀ X Y : D,
+    is_product (G X) (G Y) (G (X × Y)) (fmap G π1) (fmap G π2)).
+
+(** Choose the composite candidate by the existing apex transport. There
+    is no new choice of products or implicit preservation instance. *)
+
+(** 通过既有顶点运输给出复合候选，不另选积，也不隐式注册保持实例。 *)
+
+Definition preserved_product_comp (X Y : C)
+  : is_product ((G ∘F F) X) ((G ∘F F) Y)
+      ((G ∘F F) (X × Y))
+      (fmap (G ∘F F) π1) (fmap (G ∘F F) π2)
+  := preserved_product_cone G preservesG (preservesF X Y).
+
+Context `{PE : !HasProduct E}.
+Context
+  (preservesGF : ∀ X Y : C,
+    is_product ((G ∘F F) X) ((G ∘F F) Y)
+      ((G ∘F F) (X × Y))
+      (fmap (G ∘F F) π1) (fmap (G ∘F F) π2)).
+
+(** Any supplied composite witness has the same inverse comparison as
+    the two consecutive comparisons. The witnesses need not be equal. *)
+
+(** 任意指定复合见证的逆比较均与连续两次比较相等，无需见证本身相等。 *)
+
+Lemma preserved_product_inv_comp (X Y : C)
+  : preserved_product_inv (G ∘F F) preservesGF X Y
+    ≈ fmap G (preserved_product_inv F preservesF X Y)
+      ∘ preserved_product_inv G preservesG (F X) (F Y).
+Proof.
+  symmetry. apply (preservesGF X Y _ π1 π2).2. split.
+  - change (fmap G (fmap F π1) ∘
+      (fmap G (preserved_product_inv F preservesF X Y) ∘
+        preserved_product_inv G preservesG (F X) (F Y)) ≈ π1).
+    rewrite <- comp_assoc, <- fmap_comp,
+      (fst (preserved_product_inv_β F preservesF X Y)).
+    exact (fst (preserved_product_inv_β G preservesG (F X) (F Y))).
+  - change (fmap G (fmap F π2) ∘
+      (fmap G (preserved_product_inv F preservesF X Y) ∘
+        preserved_product_inv G preservesG (F X) (F Y)) ≈ π2).
+    rewrite <- comp_assoc, <- fmap_comp,
+      (snd (preserved_product_inv_β F preservesF X Y)).
+    exact (snd (preserved_product_inv_β G preservesG (F X) (F Y))).
+Defined.
+
+End ProductComposition.

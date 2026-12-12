@@ -7,7 +7,7 @@ From Cats Require Import
   Cat.Exponential.Core
   Cat.Pullback
   Cat.Gluing.ChangeTerminal
-  Cat.Functor.ExponentialPreservation
+  Cat.Functor.Exponential
   Cat.CCC.Functor.
 
 (** * Cartesian Closed Gluing Model Change

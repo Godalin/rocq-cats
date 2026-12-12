@@ -4,19 +4,19 @@ From Cats Require Import
   Cat.Terminal
   Cat.Product.Core
   Cat.Product.Transport
-  Cat.Functor.ProductPreservation.
+  Cat.Functor.Product.
 
 (** * Functors Preserving Finite Products
 
     Preservation concerns full universal properties. The canonical comparison
     and its inverse are derived, without equality of chosen objects. The
-    binary-product arguments reuse [Cat.Functor.ProductPreservation], whose
+    binary-product arguments reuse [Cat.Functor.Product], whose
     weaker interface does not require terminal preservation. *)
 
 (** * 保持有限积的函子
 
     保持性使用完整泛性质；规范比较及其逆由此导出，不要求选定对象原生相等。
-    二元积论证复用 [Cat.Functor.ProductPreservation]，其较弱接口不要求终对象
+    二元积论证复用 [Cat.Functor.Product]，其较弱接口不要求终对象
     保持性。 *)
 
 Local Open Scope hom_scope.

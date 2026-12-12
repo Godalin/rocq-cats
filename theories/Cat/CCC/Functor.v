@@ -1,6 +1,6 @@
 From Cats Require Export
   Cat.Functor.Cartesian
-  Cat.Functor.ExponentialComparison.
+  Cat.Functor.Exponential.
 From Cats Require Import
   Cat.Core
   Cat.Isomorphism
@@ -8,20 +8,19 @@ From Cats Require Import
   Cat.Product.Core
   Cat.Exponential.Core
   Cat.Exponential.Functor
-  Cat.CCC.Core
-  Cat.Functor.ExponentialComparison.
+  Cat.CCC.Core.
 
 (** * Cartesian Closed Functors
 
     Product preservation uses universal properties. Exponential preservation
     asks that its canonical comparison be invertible, not an object equation.
-    Evaluation and currying reuse [Cat.Functor.ExponentialComparison]; that
+    Evaluation and currying reuse [Cat.Functor.Exponential]; that
     weaker interface also applies without terminal preservation. *)
 
 (** * 笛卡尔闭函子
 
     积保持性使用泛性质；指数保持性要求规范比较可逆，不要求对象方程。
-    求值与柯里化复用 [Cat.Functor.ExponentialComparison]，其较弱接口也适用于
+    求值与柯里化复用 [Cat.Functor.Exponential]，其较弱接口也适用于
     不保持终对象的函子。 *)
 
 Local Open Scope hom_scope.

@@ -7,7 +7,7 @@ From Cats Require Import
   Cat.Natural
   Cat.Diagram.Span
   Cat.Gluing.ChangeExponential
-  Cat.Functor.ExponentialComparison
+  Cat.Functor.Exponential
   Cat.Limit.Exponential
   Instance.Set.Core
   Instance.Set.Product
