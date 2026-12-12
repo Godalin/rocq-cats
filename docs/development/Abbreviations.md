@@ -1203,6 +1203,9 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 | --- | --- | --- |
 | `matching_value a i` | `a i` via `SieveMatchingToMatchingValues` | [Sieve/Matching.v](../../theories/Cat/Presheaf/Sieve/Matching.v) |
 | `slice_map f` | `SliceHomToHom f`, or `f` at the expected Hom type | [Slice/Core.v](../../theories/Cat/Slice/Core.v) |
+| `element_map_base P f` | `ElementMapToHom f`, or `f` at the expected Hom type | [Presheaf/Elements.v](../../theories/Cat/Presheaf/Elements.v) |
+| `element_map_eq P f` | `element_map_eq f` | [Presheaf/Elements.v](../../theories/Cat/Presheaf/Elements.v) |
+| `ElementsBaseF_HasCartesianLift` | `ElementsBaseF_HasCartLift` | [Presheaf/Elements.v](../../theories/Cat/Presheaf/Elements.v) |
 | `MakeContextMap T X Y square` | `ContextMapOfArrowHom T X Y square` | [DTT/Comprehension.v](../../theories/DTT/Comprehension.v) |
 | `NatOfComponents` on a raw function and proof | `MakeNat` on the two components, or `NatOfComponents` on a packed family and its naturality | [Cat/Natural.v](../../theories/Cat/Natural.v) |
 

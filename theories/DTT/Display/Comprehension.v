@@ -50,16 +50,16 @@ Next Obligation.
 Defined.
 Next Obligation.
   transitivity (fmap (ExtF K) (element_map_id P (Γ; A))).
-  - apply (@fmap_proper _ _ _ _ (@isFct (ElementsCat P) C (ExtF K))).
+  - apply fmap_proper.
     change (id[Γ] ≈ id). reflexivity.
   - exact (fmap_id (IsFct := isFct (ExtF K)) (X := (Γ; A))).
 Defined.
 Next Obligation.
   transitivity (fmap (ExtF K)
     (element_map_comp P (element_conv P d) (element_conv P e))).
-  - apply (@fmap_proper _ _ _ _ (@isFct (ElementsCat P) C (ExtF K))).
+  - apply fmap_proper.
     change (id[Γ] ≈ id ∘ id). symmetry. apply comp_id_l.
-  - exact (fmap_comp (IsFct := @isFct (ElementsCat P) C (ExtF K))
+  - exact (fmap_comp (IsFct := isFct (ExtF K))
       (element_conv P d) (element_conv P e)).
 Defined.
 Next Obligation.
@@ -67,24 +67,24 @@ Next Obligation.
     (element_map_cartesian P (element_lift P σ A))).
 Defined.
 Next Obligation.
-  apply (@fmap_proper _ _ _ _ (@isFct (ElementsCat P) C (ExtF K))).
+  apply fmap_proper.
   change (id[Γ] ≈ id). reflexivity.
 Defined.
 Next Obligation.
-  rewrite <- !(fmap_comp (IsFct := @isFct (ElementsCat P) C (ExtF K))).
-  apply (@fmap_proper _ _ _ _ (@isFct (ElementsCat P) C (ExtF K))).
+  rewrite <- !(fmap_comp (IsFct := isFct (ExtF K))).
+  apply fmap_proper.
   change (σ ∘ τ ≈ (σ ∘ τ) ∘ id).
   symmetry. apply comp_id_r.
 Defined.
 Next Obligation.
-  rewrite <- (fmap_comp (IsFct := @isFct (ElementsCat P) C (ExtF K))).
-  apply (@fmap_proper _ _ _ _ (@isFct (ElementsCat P) C (ExtF K))).
+  rewrite <- (fmap_comp (IsFct := isFct (ExtF K))).
+  apply fmap_proper.
   change (σ ≈ σ' ∘ id).
   transitivity σ'; [exact H | symmetry; apply comp_id_r].
 Defined.
 Next Obligation.
-  rewrite <- !(fmap_comp (IsFct := @isFct (ElementsCat P) C (ExtF K))).
-  apply (@fmap_proper _ _ _ _ (@isFct (ElementsCat P) C (ExtF K))).
+  rewrite <- !(fmap_comp (IsFct := isFct (ExtF K))).
+  apply fmap_proper.
   change (σ ∘ id ≈ id ∘ σ).
   transitivity σ; [apply comp_id_r | symmetry; apply comp_id_l].
 Defined.
@@ -120,7 +120,7 @@ Context {C : Cat} (P : Fct (C^op) SetCat) `{HD : !HasDisplay C P}.
 Definition display_element_map {X Y : PshElement P}
     (f : ElementMap P X Y)
   : Hom (Display P X.2) (Display P Y.2)
-  := (element_map_base P f)^D[P, Y.2] ∘ (element_map_eq P f)^D[P].
+  := f^D[P, Y.2] ∘ (element_map_eq f)^D[P].
 
 (** This action lies over the element map's base arrow. *)
 
@@ -129,7 +129,7 @@ Definition display_element_map {X Y : PshElement P}
 Theorem display_element_map_proj {X Y : PshElement P}
     (f : ElementMap P X Y)
   : display_proj P Y.2 ∘ display_element_map f
-      ≈ element_map_base P f ∘ display_proj P X.2.
+    ≈ f ∘ display_proj P X.2.
 Proof.
   unfold display_element_map.
   rewrite <- comp_assoc, display_lift_proj, comp_assoc, display_conv_proj.
@@ -156,7 +156,7 @@ Defined.
 Theorem display_element_map_id (X : PshElement P)
   : display_element_map (element_map_id P X) ≈ id.
 Proof.
-  unfold display_element_map. cbn [element_map_base].
+  unfold display_element_map. cbn [ElementMapToHom].
   rewrite display_lift_id.
   transitivity ((reflexivity X.2)^D[P]).
   - symmetry. apply display_conv_comp.
@@ -170,22 +170,19 @@ Defined.
 Theorem display_element_map_comp {X Y Z : PshElement P}
     (g : ElementMap P Y Z) (f : ElementMap P X Y)
   : display_element_map (element_map_comp P g f)
-      ≈ display_element_map g ∘ display_element_map f.
+    ≈ display_element_map g ∘ display_element_map f.
 Proof.
-  pose (e := transitivity (element_map_eq P f)
-    ((element_map_eq P g)[element_map_base P f]EqF[P])).
-  symmetry. unfold display_element_map. cbn [element_map_base].
+  pose (e := transitivity (element_map_eq f)
+    ((element_map_eq g)[f]EqF[P])).
+  symmetry. unfold display_element_map. cbn [ElementMapToHom].
   rewrite comp_assoc.
-  rewrite <- (comp_assoc ((element_map_eq P g)^D[P])
-    ((element_map_base P f)^D[P, Y.2]) ((element_map_eq P f)^D[P])).
-  rewrite <- (display_lift_conv (element_map_base P f)
-    (element_map_eq P g)).
+  rewrite <- (comp_assoc ((element_map_eq g)^D[P])
+    (f^D[P, Y.2]) ((element_map_eq f)^D[P])).
+  rewrite <- (display_lift_conv f (element_map_eq g)).
   rewrite <- !comp_assoc.
-  rewrite (display_lift_comp (element_map_base P g)
-    (element_map_base P f) Z.2), !comp_assoc.
+  rewrite (display_lift_comp g f Z.2), !comp_assoc.
   apply comp_l.
-  transitivity ((type_sub_comp P (element_map_base P g)
-    (element_map_base P f) Z.2)^D[P] ∘ e^D[P]).
+  transitivity ((type_sub_comp P g f Z.2)^D[P] ∘ e^D[P]).
   - apply comp_l. symmetry. apply display_conv_comp.
   - symmetry. apply display_conv_comp.
 Defined.
@@ -229,11 +226,11 @@ Definition display_elements_comprehension_universal
   : is_comprehension DisplayElementsProjectionN.
 Proof.
   intros X Y f _.
-  exact (pullback_iso ((element_map_eq P f)^D[P])
-    (display_conv_is_iso P (element_map_eq P f))
-    (display_conv_proj (element_map_eq P f))
+  exact (pullback_iso ((element_map_eq f)^D[P])
+    (display_conv_is_iso P (element_map_eq f))
+    (display_conv_proj (element_map_eq f))
     (reflexivity (display_element_map f))
-    (display_lift_universal (element_map_base P f) Y.2)).
+    (display_lift_universal (ElementMapToHom f) Y.2)).
 Defined.
 
 (** Coherent displays supply comprehension on the specified type elements.
@@ -258,7 +255,7 @@ Theorem display_elements_conv {Γ : @Ob C} {A B : P Γ} (e : A ≈S B)
 Proof.
   change (@display_lift C P HD Γ Γ id B ∘
     @display_conv C P HD Γ A (fmap P id B)
-      (element_map_eq P (element_conv P e))
+      (element_map_eq (element_conv P e))
       ≈ @display_conv C P HD Γ A B e).
   rewrite (@display_lift_id C P HD Γ B).
   symmetry. apply (@display_conv_comp C P HD).
@@ -307,12 +304,12 @@ Theorem comprehension_display_map
   : @display_element_map C P (Comprehension_HasDisplay P K)
       (Γ; A) (Δ; B) f ≈ fmap (ExtF K) f.
 Proof.
-  change (fmap (ExtF K) (element_lift P (element_map_base P f) B) ∘
-    fmap (ExtF K) (element_conv P (element_map_eq P f))
+  change (fmap (ExtF K) (element_lift P f B) ∘
+    fmap (ExtF K) (element_conv P (element_map_eq f))
       ≈ fmap (ExtF K) f).
-  rewrite <- (fmap_comp (IsFct := @isFct (ElementsCat P) C (ExtF K))).
-  apply (@fmap_proper _ _ _ _ (@isFct (ElementsCat P) C (ExtF K))).
-  change (element_map_base P f ∘ id ≈ element_map_base P f).
+  rewrite <- (fmap_comp (IsFct := isFct (ExtF K))).
+  apply fmap_proper.
+  change (f ∘ id ≈ f).
   apply comp_id_r.
 Defined.
 

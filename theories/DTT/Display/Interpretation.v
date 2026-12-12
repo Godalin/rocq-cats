@@ -42,7 +42,7 @@ Context {C E : Cat} (P : Fct (C^op) SetCat)
 Definition InterpretedElementsComprehension
   : Comprehension (ElementsBaseF P)
   := RestrictedComprehension S β π Hπ
-    (λ X Y f _, HS X Y f) (ElementsBaseF_HasCartesianLift P).
+    (λ X Y f _, HS X Y f) (ElementsBaseF_HasCartLift P).
 
 (** The restricted comprehension supplies coherent displays for the given
     type presheaf. This definition registers no chosen model. *)
