@@ -79,11 +79,25 @@ For `p : X ≈₀ X'`, `q : Y ≈₀ Y'` and `f : Hom X Y`, the arrow
 and postcomposes with the comparison for `q`. Transport preserves identities
 and composition, and changing the intermediate representative cancels.
 
+[EqFct](../../theories/Cat/Functor/ObjectEquality.v) equips a functor with
+an action on object equalities and a law preserving comparison arrows.
+The law only asks about the selected target witness. Witness independence
+extends it to arbitrary parallel witnesses, so `fmap_hom_transport` can
+change both endpoints using any corresponding target equalities.
+
+For `F : Fct C D`, a choice on `C` suffices to equip `InducedEqCat F`
+with the same object equality and comparisons mapped by `F`.
+The first factor `InducedEqF F` keeps each witness unchanged. If `F`
+also preserves a choice on `D`, the inclusion `InducedInclusionEqF F`
+preserves equality as well.
+
 [ObEqF](../../theories/Instance/Set/Groupoid.v) reads this action as a
 functor from the equality groupoid of `ObSet C` to `C`. In the other
 direction [VtxEqCat](../../theories/Instance/Set/Vertex/Core.v) equips
 the category induced by a labelled family with its original label
-equality and transports. The [regression tests](../../tests/category/ObjectEquality.v)
+equality and transports. [VtxEqF](../../theories/Instance/Set/Vertex/Functor.v)
+reads a vertex functor with the same selected action on labels.
+The [regression tests](../../tests/category/ObjectEquality.v)
 check both actions by reduction.
 
 ## Strictness relative to a 1-cell setoid

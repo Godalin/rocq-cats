@@ -2,7 +2,6 @@ From Cats Require Export
   Instance.Set.Vertex.Core.
 From Cats Require Import
   Cat.Core
-  Cat.Functor.Core
   Cat.Natural.
 
 (** * Functors Preserving Specified Vertex Transport
@@ -36,7 +35,7 @@ Minks.Mixin IsVtxFct {X Y : SetC} {C D : Cat}
   }.
 
 Arguments vertex_fct_ob_proper {_ _ _ _ _ _ _} _ _ _ _.
-Arguments vertex_fct_transport {_ _ _ _ _ _ _} _ {x y} _.
+Arguments vertex_fct_transport {_ _ _ _ _ _ _} _ {_ _} _.
 
 (** A vertex functor retains one underlying functor and its fixed-data
     transport witness. Minks generates the unique [VtxFctToFct] view and
@@ -57,7 +56,8 @@ Arguments isVtxFct {_ _ _ _ _ _} _.
 Arguments MakeVtxFct {_ _ _ _ _ _} _ _.
 
 Notation "T '→ᵥ' U" := (VtxFct T U)
-  (at level 99, right associativity) : type_scope.
+  (at level 99, right associativity)
+  : type_scope.
 
 (** The bundled object map respects label equality through its stored
     witness, including when another witness has the same underlying functor. *)
@@ -70,32 +70,47 @@ Notation "T '→ᵥ' U" := (VtxFct T U)
   : Proper (carrier_equiv X ==> carrier_equiv Y) F
   := vertex_fct_ob_proper (isVtxFct F).
 
-(** The respectful object-map view is explicit, so the functor remains
-    the unique coercion and no competing function path is introduced. *)
+(** ** Vertex Functors and Object Equality
 
-(** 保相等对象映射的视图保持显式，从而函子仍为唯一强制转换，不引入竞争函数路径。 *)
+    Read the two labelled categories with their induced object equality.
+    The functor carries the selected action on label witnesses unchanged. *)
 
-Program Definition vertex_fct_ob_resp {X Y : SetC} {C D : Cat}
-    {T : Fct (EqGpd X) C} {U : Fct (EqGpd Y) D} (F : T →ᵥ U)
+(** ** 顶点函子与对象相等
+
+    对两个带标签范畴采用诱导的对象相等。函子保留其选定的标签见证作用。 *)
+
+Section VertexEquality.
+Context {X Y : SetC} {C D : Cat}
+  {T : Fct (EqGpd X) C} {U : Fct (EqGpd Y) D} (F : T →ᵥ U).
+
+Program Definition VtxEqF
+  : EqFct (VtxEqCat T) (VtxEqCat U)
+  := MakeEqFct F
+    {|fobj_proper := vertex_fct_ob_proper (isVtxFct F)
+    ; fmap_ob_eq _ _ p := vertex_fct_transport (isVtxFct F) p
+    |}.
+
+(** The object action is a respectful map of label setoids. *)
+
+(** 对象作用给出标签广集之间的保相等映射。 *)
+
+Program Definition vertex_fct_ob_resp
   : X →r Y
   :=
   {|func := F
-  ; func_proper := vertex_fct_ob_proper (isVtxFct F)
+  ; func_proper := fobj_proper (F := VtxEqF)
   |}.
 
 (** The transport equation holds for every parallel target witness. *)
 
 (** 运输方程对任意平行目标见证均成立。 *)
 
-Lemma vertex_fct_transport_witness {X Y : SetC} {C D : Cat}
-    {T : Fct (EqGpd X) C} {U : Fct (EqGpd Y) D} (F : T →ᵥ U)
-    {x y : X} (p : x ≈S y) (q : (F x : Y) ≈S F y)
+Lemma vertex_fct_transport_witness {x y : X}
+    (p : x ≈S y) (q : (F x : Y) ≈S F y)
   : fmap F T⟦p⟧Ob ≈ U⟦q⟧Ob.
-Proof.
-  transitivity U⟦vertex_fct_ob_proper (isVtxFct F) x y p⟧Ob.
-  - exact (vertex_fct_transport (isVtxFct F) p).
-  - apply vertex_transport_witness_independent.
-Defined.
+Proof. exact (fmap_ob_eq_witness VtxEqF p q). Qed.
+
+End VertexEquality.
 
 (** Identity preserves the specified transport without selecting new data. *)
 
@@ -135,7 +150,9 @@ Next Obligation.
   - apply vertex_fct_transport_witness.
 Defined.
 
-Infix "∘Fᵥ" := VtxCompF (at level 40) : cat_scope.
+Infix "∘Fᵥ" := VtxCompF
+  (at level 40, left associativity)
+  : cat_scope.
 
 (** Functors compare by the target's specified vertex transports. This
     records a natural isomorphism with prescribed components, and does not
