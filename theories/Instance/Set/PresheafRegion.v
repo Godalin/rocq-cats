@@ -34,9 +34,9 @@ From Cats.Set Require Export
 
 (** 隶属及其定律在给定环境预层上组成一个接口；隶属宇宙与取值相等独立。 *)
 
-Class PresheafRegion {C : Cat} (Q : Fct (C^op) SetCat)
+Minks.Mixin PresheafRegion {C : Cat} (Q : Fct (C^op) SetCat)
   :=
-  { region_member {X : @Ob C} : Q X → Type
+  { region_member {X : C} : Q X → Type
 
   (** Specified-equal values transport membership in both directions. *)
 
@@ -49,7 +49,7 @@ Class PresheafRegion {C : Cat} (Q : Fct (C^op) SetCat)
 
   (** 限制保留同一区域中的实际见证。 *)
 
-  ; region_precomp {X Y} (f : (@Hom C) Y X) (x : Q X)
+  ; region_precomp {X Y : C} (f : Hom Y X) (x : Q X)
     : region_member x → region_member (fmap Q f x)
   }.
 
@@ -81,20 +81,19 @@ Program Definition RegionPsh (R : PresheafRegion Q)
   :=
   {|fobj X := SubsetS (Q X) (region_member R)
   ; fmap X Y f :=
-      {|func x := (fmap Q f x.1; region_precomp R f x.1 x.2)
-      |}
+    {|func x := (fmap Q f x.1; region_precomp R f x.1 x.2)|}
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
-Next Obligation. intros x y E. exact (@func_proper _ _ (fmap Q f) _ _ E). Defined.
+Next Obligation. intros x y E. apply func_proper. exact E. Qed.
 Next Obligation.
   intros f g E x. exact (fmap_proper (IsFct := isFct Q) f g E x.1).
-Defined.
-Next Obligation. intros x. exact (fmap_id (IsFct := isFct Q) x.1). Defined.
-Next Obligation. intros x. exact (fmap_comp (IsFct := isFct Q) f g x.1). Defined.
+Qed.
+Next Obligation. intros x. exact (fmap_id (IsFct := isFct Q) x.1). Qed.
+Next Obligation. intros x. exact (fmap_comp (IsFct := isFct Q) f g x.1). Qed.
 
 (** Forget membership by the original respectful subset inclusion. *)
 
@@ -102,36 +101,33 @@ Next Obligation. intros x. exact (fmap_comp (IsFct := isFct Q) f g x.1). Defined
 
 Program Definition RegionInclusionN (R : PresheafRegion Q)
   : RegionPsh R ⇒ Q
-  :=
-  {|nt X := subset_inclusion_resp
-  |}.
+  := {|nt X := subset_inclusion_resp|}.
 Next Obligation. intros x. reflexivity. Qed.
 
 (** Containment changes only membership, retaining the underlying value. *)
 
 (** 包含关系只改变隶属，保留底层值。 *)
 
-Program Definition RegionMapN {R : PresheafRegion Q} {S : PresheafRegion Q}
-    (H : ∀ (X : @Ob C) (x : Q X), region_member R x → region_member S x)
+Program Definition RegionMapN {R S : PresheafRegion Q}
+    (H : ∀ (X : C) (x : Q X), region_member R x → region_member S x)
   : RegionPsh R ⇒ RegionPsh S
   :=
   {|nt X :=
-      {|func x := (x.1; H X x.1 x.2)
-      |}
+    {|func x := (x.1; H X x.1 x.2)|}
   |}.
-Next Obligation. intros x y E. exact E. Defined.
+Next Obligation. intros x y E. exact E. Qed.
 Next Obligation.
   intros x. change (fmap Q f x.1 ≈S fmap Q f x.1). reflexivity.
-Defined.
+Qed.
 
 (** Containment commutes with the two inclusions in specified equality. *)
 
 (** 包含关系按指定相等与两个包含映射交换。 *)
 
-Definition region_map_comm {R : PresheafRegion Q} {S : PresheafRegion Q}
-    (H : ∀ (X : @Ob C) (x : Q X), region_member R x → region_member S x)
+Definition region_map_comm {R S : PresheafRegion Q}
+    (H : ∀ (X : C) (x : Q X), region_member R x → region_member S x)
   : (RegionInclusionN S ∘Nv RegionMapN H) ≈N RegionInclusionN R.
-Proof. intros X x. reflexivity. Defined.
+Proof. intros X x. reflexivity. Qed.
 
 (** The realized inclusion is monic without comparing membership records. *)
 
@@ -139,7 +135,7 @@ Proof. intros X x. reflexivity. Defined.
 
 Definition region_inclusion_mono (R : PresheafRegion Q)
   : @is_mono (FctCat (C^op) SetCat@{u p _ _}) _ _ (RegionInclusionN R).
-Proof. intros P α β E X x. exact (E X x). Defined.
+Proof. intros P α β E X x. exact (E X x). Qed.
 
 (** A given map whose values belong to the region lifts transparently. *)
 
@@ -149,9 +145,7 @@ Program Definition RegionFactorN {P : Fct (C^op) SetCat@{u p _ _}}
     (R : PresheafRegion Q) (α : P ⇒ Q)
     (H : ∀ X x, region_member R (α X x))
   : P ⇒ RegionPsh R
-  :=
-  {|nt X := subset_pair_resp (α X) (H X)
-  |}.
+  := {|nt X := subset_pair_resp (α X) (H X)|}.
 Next Obligation. intros x. exact (nat_naturality α f x). Qed.
 
 (** The lift has exactly the given underlying map. *)
@@ -162,7 +156,7 @@ Definition region_factor_comm {P : Fct (C^op) SetCat@{u p _ _}}
     (R : PresheafRegion Q) (α : P ⇒ Q)
     (H : ∀ X x, region_member R (α X x))
   : (RegionInclusionN R ∘Nv RegionFactorN R α H) ≈N α.
-Proof. intros X x. reflexivity. Defined.
+Proof. intros X x. reflexivity. Qed.
 
 (** ** Intersections and Unions
 
@@ -173,8 +167,7 @@ Proof. intros X x. reflexivity. Defined.
 
     固定同一环境预层的两个区域；只有隶属数据改变，实现的相等仍使用底层值。 *)
 
-Context (R : PresheafRegion Q).
-Context (S : PresheafRegion Q).
+Context (R S : PresheafRegion Q).
 
 (** An intersection retains both membership witnesses. *)
 

@@ -85,9 +85,8 @@ Defined.
 Program Definition SphereTetrahedronMatching (i : Ordinal 3)
     (a : Ordinal 3 → TwoSphereS X b)
   : HornMatchingS X 2 i
-  :=
-  {|matching_value j := (a j.1).1
-  |}.
+  := MakeSieveMatching (λ j, (a j.1).1)
+      {|matching_overlap := _|}.
 Next Obligation.
   destruct j as [k Hk], i0 as [j Hj].
   destruct (Nat.eq_dec (@fin_rank 4 j) (@fin_rank 4 k)) as [F | F].

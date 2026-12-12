@@ -23,18 +23,57 @@ From Cats Require Import
     %\coqref{Cats.Instance.Set.PresheafDescent.is presheaf cover}
     {%[is_presheaf_cover]%}% 覆盖；生成元就是实际筛成员。 *)
 
-Definition generated_sieve_cover@{u p +} {C : Cat} {A : @Ob C}
-    {I : Type} {D : I → @Ob C} (g : ∀ i, Hom (D i) A)
+Definition generated_sieve_cover@{u p +} {C : Cat} {A : C}
+    {I : Type} {D : I → C} (g : ∀ i, Hom (D i) A)
   : is_presheaf_cover
       (Q := SievePsh (GeneratedSieve D g) :
         Fct (C^op) SetCat@{u p _ _})
-      (λ i, {|lower := (g i; generated_sieve_member g i)
-             |}).
+      (λ i, Lift (g i; generated_sieve_member g i)).
 Proof.
   intros X [[f [i [h E]]]]. exists i, h.
-  exact {|lower := symmetry E
-         |}.
+  exact (Lift (symmetry E)).
 Defined.
+
+(** Values on the generators form a dependent family before any
+    compatibility condition is imposed. *)
+
+(** 生成元上的取值先组成依赖族，尚未要求交叠相容性。 *)
+
+Definition MatchingValues {C : Cat} {I : Type} (D : I → C)
+    (P : Fct (C^op) SetCat)
+  := ∀ i, P (D i).
+
+Identity Coercion matching_values_fun : MatchingValues >-> Funclass.
+
+(** Two restrictions of the given values agree on every common factor. *)
+
+(** 给定取值在任一共同因子上的两个限制相等。 *)
+
+Minks.Mixin IsSieveMatching {C : Cat} {A : C} {I : Type} {D : I → C}
+    (g : ∀ i, Hom (D i) A) (P : Fct (C^op) SetCat)
+    (a : MatchingValues D P)
+  :=
+  { matching_overlap (X : C) (i j : I)
+      (f : Hom X (D i)) (h : Hom X (D j))
+      (E : g i ∘ f ≈ g j ∘ h)
+    : fmap P f (a i) ≈S fmap P h (a j)
+  }.
+
+(** A matching family evaluates at each generator by [a i]. *)
+
+(** 匹配族在生成元处的取值写作 [a i]。 *)
+
+Minks.Struct SieveMatching {C : Cat} {A : C} {I : Type} {D : I → C}
+    (g : ∀ i, Hom (D i) A) (P : Fct (C^op) SetCat)
+  extends @MatchingValues C I D P
+  with  isSieveMatching as isSieveMatching
+          : IsSieveMatching [C, A, I, D, g, P, carrier].
+
+Arguments MakeSieveMatching {_ _ _ _ _ _} _ _.
+Arguments isSieveMatching {_ _ _ _ _ _} _.
+Arguments matching_overlap {_ _ _ _ _ _ _} _ _ _ _ _ _ _.
+
+Coercion isSieveMatching : SieveMatching >-> IsSieveMatching.
 
 (** ** Matching and Descent
 
@@ -49,29 +88,15 @@ Defined.
 
 Section Matching.
 Universes v q.
-Context {C : Cat} {A : @Ob C} {I : Type} {D : I → @Ob C}
-    (g : ∀ i, Hom (D i) A)
-    (P : Fct (C^op) SetCat@{v q _ _}).
-
-(** Matching values satisfy the restriction equation on every overlap.
-    Coercion evaluates the matching data at a generator as [a i]. *)
-
-(** 匹配值在每个交叠上满足限制方程；强制转换以 [a i] 在生成元处求值。 *)
-
-Record SieveMatching
-  :=
-  { matching_value (i : I) :> P (D i)
-  ; matching_overlap (X : @Ob C) (i j : I)
-      (f : Hom X (D i)) (h : Hom X (D j))
-      (E : g i ∘ f ≈ g j ∘ h)
-    : fmap P f (matching_value i) ≈S fmap P h (matching_value j)
-  }.
+Context {C : Cat} {A : C} {I : Type} {D : I → C}
+  (g : ∀ i, Hom (D i) A)
+  (P : Fct (C^op) SetCat@{v q _ _}).
 
 (** Equality compares only generator values, with their specified equality. *)
 
 (** 相等只按指定相等比较生成元处的值。 *)
 
-Definition MatchingEq (a b : SieveMatching)
+Definition MatchingEq (a b : SieveMatching g P)
   : Type
   := ∀ i, a i ≈S b i.
 
@@ -86,7 +111,7 @@ Proof.
   - intros a i. reflexivity.
   - intros a b H i. symmetry. apply H.
   - intros a b c H K i. transitivity (b i); [apply H | apply K].
-Defined.
+Qed.
 
 (** The canonical matching setoid retains all overlap data in its carrier;
     its projection supports inference from the matching-data type. *)
@@ -96,7 +121,7 @@ Defined.
 Program Canonical SieveMatchingS
   : SetC
   :=
-  {|carrier := SieveMatching
+  {|carrier := SieveMatching g P
   ; carrier_equiv := MatchingEq
   |}.
 
@@ -105,26 +130,26 @@ Program Canonical SieveMatchingS
 
 (** 筛的交叠正是其预层中生成元限制的相等；隶属见证无需一致。 *)
 
-Lemma sieve_matching_compatible (a : SieveMatching)
+Lemma sieve_matching_compatible (a : SieveMatching g P)
   : presheaf_values_compatible
       (Q := SievePsh (GeneratedSieve D g))
-      (λ i, {|lower := (g i; generated_sieve_member g i)
-             |}) (λ i, a i).
-Proof. intros X i j f h [E]. exact (matching_overlap a X i j f h E). Defined.
+      (λ i, Lift (g i; generated_sieve_member g i)) (λ i, a i).
+Proof. intros X i j f h [E]. exact (matching_overlap a X i j f h E). Qed.
 
 (** Descend matching data by evaluating the same retained factorization
     as before. The general theorem supplies respectfulness and naturality. *)
 
 (** 仍沿原保留分解求值使匹配数据下降；保相等性和自然性由一般定理提供。 *)
 
-Program Definition SieveMatchingN (a : SieveMatching)
+Program Definition SieveMatchingN (a : SieveMatching g P)
   : SievePsh (GeneratedSieve D g) ⇒ P
   :=
   {|nt X :=
-      {|func x := match (lower x).2 with
-          | (i; (h; _)) => fmap P h (a i)
-          end
-      |}
+    {|func x :=
+      match (lower x).2 with
+      | (i; (h; _)) => fmap P h (a i)
+      end
+    |}
   |}.
 Next Obligation.
   intros [[f [i [h E]]]] [[f' [j [k F]]]] [H].
@@ -133,14 +158,14 @@ Next Obligation.
       (sieve_matching_compatible a) X)
     {|lower := (f; (i; (h; E)))|}
     {|lower := (f'; (j; (k; F)))|} {|lower := H|}).
-Defined.
+Qed.
 Next Obligation.
   intros [[a0 [i [h E]]]].
   exact (nat_naturality
     (PresheafDescendN _ (generated_sieve_cover g) (λ i, a i)
       (sieve_matching_compatible a)) f
     {|lower := (a0; (i; (h; E)))|}).
-Defined.
+Qed.
 
 (** The original raw map is the general descent in specified natural
     equality. Keeping its original component expression also preserves
@@ -149,10 +174,10 @@ Defined.
 (** 原始映射按指定自然相等就是一般下降；保留原分量表达式也保持含不透明
     筛元素的客户端所需的定义转换。 *)
 
-Lemma sieve_matching_descend_eq (a : SieveMatching)
+Lemma sieve_matching_descend_eq (a : SieveMatching g P)
   : PresheafDescendN _ (generated_sieve_cover g) (λ i, a i)
       (sieve_matching_compatible a) ≈N SieveMatchingN a.
-Proof. intros X [[f [i [h E]]]]. reflexivity. Defined.
+Proof. intros X [[f [i [h E]]]]. reflexivity. Qed.
 
 (** Restrict a sieve map to its generating members. Naturality and
     respectfulness provide all overlap equations. *)
@@ -161,24 +186,21 @@ Proof. intros X [[f [i [h E]]]]. reflexivity. Defined.
 
 Program Definition SieveMatchingOfN
     (α : SievePsh (GeneratedSieve D g) ⇒ P)
-  : SieveMatching
-  :=
-  {|matching_value i := α (D i)
-      {|lower := (g i; generated_sieve_member g i)
-      |}
-  |}.
+  : SieveMatching g P
+  := MakeSieveMatching
+      (λ i, α (D i) (Lift (g i; generated_sieve_member g i)))
+      {|matching_overlap := _|}.
 Next Obligation.
-  pose (a := {|lower := (g i; generated_sieve_member g i)
-              |} : SievePsh (GeneratedSieve D g) (D i)).
-  pose (b := {|lower := (g j; generated_sieve_member g j)
-              |} : SievePsh (GeneratedSieve D g) (D j)).
+  pose (a := Lift (g i; generated_sieve_member g i)
+    : SievePsh (GeneratedSieve D g) (D i)).
+  pose (b := Lift (g j; generated_sieve_member g j)
+    : SievePsh (GeneratedSieve D g) (D j)).
   transitivity (α X (fmap (SievePsh (GeneratedSieve D g)) f a)).
   - symmetry. exact (nat_naturality α f a).
   - transitivity (α X (fmap (SievePsh (GeneratedSieve D g)) h b)).
-    + apply func_proper. exact {|lower := E
-                               |}.
+    + apply func_proper. exact (Lift E).
     + exact (nat_naturality α h b).
-Defined.
+Qed.
 
 (** Descent preserves pointwise equality of the matching values. *)
 
@@ -186,16 +208,14 @@ Defined.
 
 Program Definition matching_descend_resp
   : SieveMatchingS →r Nat_SetS (SievePsh (GeneratedSieve D g)) P
-  :=
-  {|func := SieveMatchingN
-  |}.
+  := {|func := SieveMatchingN|}.
 Next Obligation.
   intros a b H X [[f [i [h E]]]].
   exact (presheaf_descend_proper _ (generated_sieve_cover g)
     (generated_sieve_cover g) (λ i, a i) (λ i, b i)
     (sieve_matching_compatible a) (sieve_matching_compatible b) H X
     {|lower := (f; (i; (h; E)))|}).
-Defined.
+Qed.
 
 (** Extraction preserves equality of natural transformations. *)
 
@@ -203,21 +223,19 @@ Defined.
 
 Program Definition matching_extract_resp
   : Nat_SetS (SievePsh (GeneratedSieve D g)) P →r SieveMatchingS
-  :=
-  {|func := SieveMatchingOfN
-  |}.
-Next Obligation. intros α β H i. exact (H _ _). Defined.
+  := {|func := SieveMatchingOfN|}.
+Next Obligation. intros α β H i. exact (H _ _). Qed.
 
 (** Extracting the descended values recovers the original matching data. *)
 
 (** 提取下降后的值，恢复原匹配数据。 *)
 
-Lemma matching_descend_β (a : SieveMatching)
+Lemma matching_descend_β (a : SieveMatching g P)
   : MatchingEq (SieveMatchingOfN (SieveMatchingN a)) a.
 Proof.
   intros i. exact (presheaf_descend_β _ (generated_sieve_cover g)
     (λ i, a i) (sieve_matching_compatible a) i).
-Defined.
+Qed.
 
 (** Descending the generator values recovers the entire map. *)
 
@@ -234,14 +252,14 @@ Proof.
       (λ i, SieveMatchingOfN α i) (presheaf_map_values_compatible _ α)).
     + apply presheaf_descend_proper. intros i. reflexivity.
     + apply presheaf_descend_η.
-Defined.
+Qed.
 
 (** Matching data have a unique descent with the prescribed generator
     values. The universal property is the general cover descent theorem. *)
 
 (** 匹配数据具有生成元值指定的唯一下降；泛性质复用一般覆盖下降定理。 *)
 
-Definition matching_descend_universal (a : SieveMatching)
+Definition matching_descend_universal (a : SieveMatching g P)
   : is_unique (R := @NatEq _ _ _ _)
       (λ α, MatchingEq (SieveMatchingOfN α) a) (SieveMatchingN a).
 Proof.
@@ -264,16 +282,14 @@ End Matching.
 
 (** 双向对应经通常的大小嵌入进入共同载体及相等宇宙后，组成广集同构。 *)
 
-Definition sieve_matching_iso@{u p v q +} {C : Cat} {A : @Ob C}
-    {I : Type} {D : I → @Ob C} (g : ∀ i, Hom (D i) A)
+Definition sieve_matching_iso@{u p v q +} {C : Cat} {A : C}
+    {I : Type} {D : I → C} (g : ∀ i, Hom (D i) A)
     (P : Fct (C^op) SetCat@{v q _ _})
   : LiftS@{_ _ u p} (SieveMatchingS g P) ≅[SetCat]
       LiftS@{_ _ u p} (Nat_SetS (SievePsh (GeneratedSieve D g)) P).
 Proof.
   exists ((matching_descend_resp g P)^↑S), ((matching_extract_resp g P)^↑S).
   split.
-  - intros [a]. exact {|lower := matching_descend_β g P a
-                       |}.
-  - intros [α]. exact {|lower := matching_descend_η g P α
-                       |}.
+  - intros [a]. exact (Lift (matching_descend_β g P a)).
+  - intros [α]. exact (Lift (matching_descend_η g P α)).
 Defined.

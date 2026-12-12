@@ -97,8 +97,7 @@ Definition boundary_face_overlap@{u p +}
     {m : nat} (f g : (@Hom Δ) m n)
     (E : δ[n; j] ∘ f ≈ δ[n; k] ∘ g)
   : X[f]Δ (face∂[j] b) ≈S X[g]Δ (face∂[k] b)
-  := @matching_overlap Δ (S n) (Ordinal (S n))
-      (λ _, n) (λ j, δ[n; j]) X
+  := matching_overlap
       (@SieveMatchingOfN Δ (S n) (Ordinal (S n))
         (λ _, n) (λ j, δ[n; j]) X b) m j k f g E.
 
@@ -193,8 +192,7 @@ Definition horn_face_overlap@{u p +}
     (h : HornS X (S n) i) {m : nat}
     (f g : (@Hom Δ) m n) (E : δ[n; j] ∘ f ≈ δ[n; k] ∘ g)
   : X[f]Δ (face[i; j; Hj] h) ≈S X[g]Δ (face[i; k; Hk] h)
-  := @matching_overlap Δ (S n) (∃ j : Ordinal (S n), ¬ j = i)
-      (λ _, n) (λ j, δ[n; j.1]) X
+  := matching_overlap
       (@SieveMatchingOfN Δ (S n) (∃ j : Ordinal (S n), ¬ j = i)
         (λ _, n) (λ j, δ[n; j.1]) X h) m (j; Hj) (k; Hk) f g E.
 
