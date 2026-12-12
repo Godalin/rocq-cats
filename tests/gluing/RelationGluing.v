@@ -36,7 +36,7 @@ Next Obligation. intros x x' hx y y' hy. exact ((λ h, h), (λ h, h)). Defined.
 
 Definition large_witness_gluing
   : Fct J SetCat@{u q _ _}
-  := RelationGluingF F G LargeRelation.
+  := RelationGluingF LargeRelation.
 
 End LargeWitnesses.
 
@@ -65,7 +65,7 @@ Next Obligation. intros x x' hx y y' hy. exact ((λ h, h), (λ h, h)). Defined.
 
 Definition large_equality_gluing
   : Fct J SetCat@{u q _ _}
-  := RelationGluingF F G SmallRelation.
+  := RelationGluingF SmallRelation.
 
 End LargeEquality.
 
@@ -96,13 +96,13 @@ Program Definition TaggedRelation
 (** A displayed related pair with tag seven. *)
 
 Definition tagged_pair
-  : RelationGluingF NumbersF NumbersF TaggedRelation tt
+  : RelationGluingF TaggedRelation tt
   := ((2, 3); 7).
 
 (** Identity transport computes the changed tag, while preserving values. *)
 
 Example identity_tag_computes
-  : let p := fmap (RelationGluingF NumbersF NumbersF TaggedRelation)
+  : let p := fmap (RelationGluingF TaggedRelation)
       (@Cats.Cat.Core.id (CodiscreteCat unit) tt) tagged_pair in
     (p.1, p.2) = ((2, 3), 8).
 Proof. reflexivity. Defined.
@@ -110,7 +110,7 @@ Proof. reflexivity. Defined.
 (** The functor identity still holds in the specified setoid equality. *)
 
 Example identity_values_agree
-  : fmap (RelationGluingF NumbersF NumbersF TaggedRelation)
+  : fmap (RelationGluingF TaggedRelation)
       (@Cats.Cat.Core.id (CodiscreteCat unit) tt) tagged_pair ≈S tagged_pair.
 Proof. exact (eq_refl, eq_refl). Defined.
 

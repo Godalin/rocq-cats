@@ -122,8 +122,7 @@ Defined.
 Definition NormalizationGluingF (A : Ty B)
   : Fct ((RenamingCat B : Cat@{b b r l l})^op)
       SetCat@{u p _ _}
-  := RelationGluingF (GluingSyntaxF A) (GluingValuesF A)
-      (NormalizationRelation A).
+  := RelationGluingF (NormalizationRelation A).
 
 (** The first projection remembers syntax and forgets its realization. *)
 
@@ -131,7 +130,7 @@ Definition NormalizationGluingF (A : Ty B)
 
 Definition GluingSyntaxN (A : Ty B)
   : NormalizationGluingF A ⇒ GluingSyntaxF A
-  := RelationGluingLeftN _ _ (NormalizationRelation A).
+  := RelationGluingLeftN (NormalizationRelation A).
 
 (** The second projection remembers the semantic value. *)
 
@@ -139,7 +138,7 @@ Definition GluingSyntaxN (A : Ty B)
 
 Definition GluingValuesN (A : Ty B)
   : NormalizationGluingF A ⇒ GluingValuesF A
-  := RelationGluingRightN _ _ (NormalizationRelation A).
+  := RelationGluingRightN (NormalizationRelation A).
 
 (** Evaluate an open term in its reflected initial environment. The
     explicit lifts retain independent syntax and semantic sizes. *)
@@ -172,7 +171,7 @@ Defined.
 Definition OpenEvaluationGlueN (A : Ty B)
   : GluingSyntaxF A ⇒ NormalizationGluingF A.
 Proof.
-  refine (RelationGluingPairN _ _ (NormalizationRelation A)
+  refine (RelationGluingPairN (NormalizationRelation A)
     IdN (OpenEvaluationN A) _).
   intros Γ [t].
   apply eval_reflected_realizes.
