@@ -32,8 +32,7 @@ Definition FamSumOb {X : SetC} (A : FamS X)
 Program Definition fam_sum_map {X : SetC} {A B : FamS X} (f : A →Fam B)
   : SliceHom (FamSumOb A) (FamSumOb B)
   :=
-  {|slice_map := fam_map_total_resp f
-  |}.
+  MakeSliceHom (fam_map_total_resp f) {|slice_comm := _|}.
 Next Obligation. intros [x a]. reflexivity. Defined.
 
 (** Send a fixed-base family to its total projection in the slice category. *)
@@ -66,7 +65,7 @@ Program Definition slice_fiber_map_resp {X : SetC} {A B : SliceOb SetCat X}
     (f : SliceHom A B) (x : X)
   : FiberS (slice_arrow A) x →r FiberS (slice_arrow B) x
   :=
-  {|func a := (slice_map f a.1; _)
+  {|func a := (SliceHomToHom f a.1; _)
   |}.
 Next Obligation.
   transitivity (slice_arrow A a.1); [exact (slice_comm f a.1) | exact a.2].
@@ -117,8 +116,7 @@ Program Definition fiber_total_slice@{u p +} {X : SetC@{u p}}
     (A : SliceOb SetCat X)
   : SliceHom (FamSumOb (FiberFamS (slice_arrow A))) A
   :=
-  {|slice_map := fiber_total_proj_resp (slice_arrow A)
-  |}.
+  MakeSliceHom (fiber_total_proj_resp (slice_arrow A)) {|slice_comm := _|}.
 Next Obligation. intros [x [a p]]. exact p. Defined.
 
 (** Present a slice point in the fiber over its own image. *)
@@ -129,8 +127,7 @@ Program Definition fiber_total_slice_inv@{u p +} {X : SetC@{u p}}
     (A : SliceOb SetCat X)
   : SliceHom A (FamSumOb (FiberFamS (slice_arrow A)))
   :=
-  {|slice_map := fiber_total_intro_resp (slice_arrow A)
-  |}.
+  MakeSliceHom (fiber_total_intro_resp (slice_arrow A)) {|slice_comm := _|}.
 Next Obligation. intros a. reflexivity. Defined.
 
 (** The total-space fiber comparison is an isomorphism in the slice. *)

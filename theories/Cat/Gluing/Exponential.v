@@ -220,8 +220,8 @@ Program Definition GluingExp
 Program Definition gluing_eval
   : (@Hom (Gluing F)) ((GluingExp × X)%ob) Y
   :=
-  {|comma_left := eval ∘ (p × id)
-  ; comma_right := eval
+  {|commaSides := {|comma_left := eval ∘ (p × id); comma_right := eval|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   change (fmap F eval ∘ comma_arrow ((GluingExp × X)%ob) ≈
@@ -296,8 +296,11 @@ Program Definition gluing_curry {Z : @Ob (Gluing F)}
     (f : (@Hom (Gluing F)) ((Z × X)%ob) Y)
   : (@Hom (Gluing F)) Z GluingExp
   :=
-  {|comma_left := gluing_curry_left f
-  ; comma_right := ƛ (comma_right f)
+  {|commaSides :=
+    {|comma_left := gluing_curry_left f
+    ; comma_right := ƛ (comma_right f)
+    |}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   symmetry. exact (snd (this (gluing_curry_left_unique f))).

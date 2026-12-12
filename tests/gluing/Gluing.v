@@ -130,8 +130,8 @@ Program Definition TaggedGluingObj
 Program Definition tagged_gluing_toggle
   : (@Hom (Gluing (@IdF SetCat))) TaggedGluingObj TaggedGluingObj
   :=
-  {|comma_left := gluing_toggle
-  ; comma_right := gluing_toggle
+  {|commaSides := {|comma_left := gluing_toggle; comma_right := gluing_toggle|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. intros [n b]. exact (eq_refl, true). Defined.
 

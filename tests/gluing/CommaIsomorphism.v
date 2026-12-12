@@ -194,16 +194,16 @@ Program Definition UnitCommaOb
 Program Definition comma_only_left_invertible
   : @Hom ((@IdF SetCat) ↓C (@IdF SetCat)) EmptyCommaOb MixedCommaOb
   :=
-  {|comma_left := id
-  ; comma_right := comma_empty_to_unit
+  {|commaSides := {|comma_left := id; comma_right := comma_empty_to_unit|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. intros x. destruct x. Qed.
 
 Program Definition comma_only_right_invertible
   : @Hom ((@IdF SetCat) ↓C (@IdF SetCat)) MixedCommaOb UnitCommaOb
   :=
-  {|comma_left := comma_empty_to_unit
-  ; comma_right := id
+  {|commaSides := {|comma_left := comma_empty_to_unit; comma_right := id|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. intros x. destruct x. Qed.
 

@@ -215,8 +215,8 @@ Program Definition ConstantCommaOb
 Program Definition constant_comma_loop
   : Hom ConstantCommaOb ConstantCommaOb
   :=
-  {|comma_left := bool_loop
-  ; comma_right := bool_loop
+  {|commaSides := {|comma_left := bool_loop; comma_right := bool_loop|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. intros [n b]. exact (eq_refl, true). Defined.
 

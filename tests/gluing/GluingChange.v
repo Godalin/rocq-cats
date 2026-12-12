@@ -206,8 +206,8 @@ Program Definition UnitGluingOb (b : bool)
 Program Definition unit_gluing_step
   : Hom (UnitGluingOb false) (UnitGluingOb true)
   :=
-  {|comma_left := id
-  ; comma_right := arrow_step
+  {|commaSides := {|comma_left := id; comma_right := arrow_step|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. intros x. exact tt. Defined.
 

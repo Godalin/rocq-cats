@@ -19,20 +19,19 @@ Program Definition CommaArrowF (C : Cat)
   : Fct ((@IdF C) ↓C IdF) (Arr C)
   :=
   {|fobj X :=
-     {|arrow_dom := comma_left_ob X
-     ; arrow_cod := comma_right_ob X
-     ; arrow_map := comma_arrow X
-     |}
+    {|arrow_dom := comma_left_ob X
+    ; arrow_cod := comma_right_ob X
+    ; arrow_map := comma_arrow X
+    |}
   ; fmap X Y f :=
-      {|arrow_top := comma_left f
-      ; arrow_bottom := comma_right f
-      ; arrow_comm := symmetry (comma_comm f)
-      |}
+    {|arrowSides := {|arrow_top := comma_left f; arrow_bottom := comma_right f|}
+    ; isArrowHom := {|arrow_comm := symmetry (comma_comm f)|}
+    |}
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. split; reflexivity. Qed.
@@ -46,20 +45,19 @@ Program Definition ArrowCommaF (C : Cat)
   : Fct (Arr C) ((@IdF C) ↓C IdF)
   :=
   {|fobj X :=
-     {|comma_left_ob := arrow_dom X
-     ; comma_right_ob := arrow_cod X
-     ; comma_arrow := arrow_map X
-     |}
+    {|comma_left_ob := arrow_dom X
+    ; comma_right_ob := arrow_cod X
+    ; comma_arrow := arrow_map X
+    |}
   ; fmap X Y f :=
-      {|comma_left := arrow_top f
-      ; comma_right := arrow_bottom f
-      ; comma_comm := symmetry (arrow_comm f)
-      |}
+    {|commaSides := {|comma_left := arrow_top f; comma_right := arrow_bottom f|}
+    ; isCommaHom := {|comma_comm := symmetry (arrow_comm f)|}
+    |}
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. split; reflexivity. Qed.
@@ -72,26 +70,27 @@ Next Obligation. split; reflexivity. Qed.
 Program Definition CommaArrowRoundtripN (C : Cat)
   : (ArrowCommaF C ∘F CommaArrowF C) ⇒ IdF
   :=
-  {|nt X := {|comma_left := id
-             ; comma_right := id
-             |}
+  {|nt X :=
+    {|commaSides := {|comma_left := id; comma_right := id|}
+    ; isCommaHom := {|comma_comm := _|}
+    |}
   |}.
-Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Defined.
-Next Obligation. split; cbn; rewrite comp_id_l, comp_id_r; reflexivity. Defined.
+Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
+Next Obligation. split; cbn; rewrite comp_id_l, comp_id_r; reflexivity. Qed.
 
 (** The reverse comparison keeps the same identity side maps. *)
 
 (** 逆向比较使用同样的恒等侧边。 *)
 
 Program Definition comma_arrow_inverse (C : Cat)
-    (X : @Ob ((@IdF C) ↓C IdF))
-  : (@Hom ((@IdF C) ↓C IdF)) X
+    (X : ((@IdF C) ↓C IdF))
+  : Hom[(@IdF C) ↓C IdF] X
       ((ArrowCommaF C ∘F CommaArrowF C) X)
   :=
-  {|comma_left := id
-  ; comma_right := id
+  {|commaSides := {|comma_left := id; comma_right := id|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
-Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Defined.
+Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** The comma round trip is naturally isomorphic to the identity. *)
 
@@ -111,24 +110,25 @@ Defined.
 Program Definition ArrowCommaRoundtripN (C : Cat)
   : (CommaArrowF C ∘F ArrowCommaF C) ⇒ IdF
   :=
-  {|nt X := {|arrow_top := id
-             ; arrow_bottom := id
-             |}
+  {|nt X :=
+    {|arrowSides := {|arrow_top := id; arrow_bottom := id|}
+    ; isArrowHom := {|arrow_comm := _|}
+    |}
   |}.
-Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Defined.
-Next Obligation. split; cbn; rewrite comp_id_l, comp_id_r; reflexivity. Defined.
+Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
+Next Obligation. split; cbn; rewrite comp_id_l, comp_id_r; reflexivity. Qed.
 
 (** The reverse arrow-category comparison. *)
 
 (** 箭头范畴中的逆向比较。 *)
 
 Program Definition arrow_comma_inverse (C : Cat) (X : ArrowOb C)
-  : (@Hom (Arr C)) X ((CommaArrowF C ∘F ArrowCommaF C) X)
+  : Hom[Arr C] X ((CommaArrowF C ∘F ArrowCommaF C) X)
   :=
-  {|arrow_top := id
-  ; arrow_bottom := id
+  {|arrowSides := {|arrow_top := id; arrow_bottom := id|}
+  ; isArrowHom := {|arrow_comm := _|}
   |}.
-Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Defined.
+Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** The arrow-category round trip is naturally isomorphic to the identity. *)
 

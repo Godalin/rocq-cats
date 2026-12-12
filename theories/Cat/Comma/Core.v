@@ -23,26 +23,52 @@ Context {A B C : Cat} (F : Fct A C) (G : Fct B C).
 
 Record CommaOb
   :=
-  { comma_left_ob : @Ob A
-  ; comma_right_ob : @Ob B
+  { comma_left_ob : A
+  ; comma_right_ob : B
   ; comma_arrow : Hom (F comma_left_ob) (G comma_right_ob)
   }.
 
-(** A pair of side maps whose square commutes in [C]. *)
+(** Keep both original side maps, even when [F] or [G] is not faithful. *)
 
-(** 在 [C] 中构成交换方形的一对侧边映射。 *)
+(** 即使 [F] 或 [G] 不忠实，也保留两条原始侧边。 *)
 
-Record CommaHom (X Y : CommaOb)
+Minks.Mixin CommaSides (X Y : CommaOb)
   :=
   { comma_left : Hom (comma_left_ob X) (comma_left_ob Y)
   ; comma_right : Hom (comma_right_ob X) (comma_right_ob Y)
-  ; comma_comm : fmap G comma_right ∘ comma_arrow X ≈
-      comma_arrow Y ∘ fmap F comma_left
   }.
 
 Arguments comma_left {_ _} _.
 Arguments comma_right {_ _} _.
-Arguments comma_comm {_ _} _.
+
+(** The images of the selected maps form a commuting square in [C]. *)
+
+(** 所选映射的像在 [C] 中构成交换方形。 *)
+
+Minks.Mixin IsCommaHom (X Y : CommaOb)
+  extends CommaSides X Y
+  :=
+  { comma_comm
+    : fmap G (comma_right commaSides) ∘ comma_arrow X
+      ≈ comma_arrow Y ∘ fmap F (comma_left commaSides)
+  }.
+
+Arguments comma_comm {_ _ _} _.
+
+(** A comma morphism bundles the sides with their commutativity witness. *)
+
+(** 逗号范畴的态射将两条侧边与交换性见证打包。 *)
+
+Minks.Struct CommaHom (X Y : CommaOb)
+  with  commaSides as commaSides : CommaSides [X, Y],
+        isCommaHom as isCommaHom : IsCommaHom [X, Y, commaSides].
+
+Arguments MakeCommaHom {_ _} _ _.
+Arguments commaSides {_ _} _.
+Arguments isCommaHom {_ _} _.
+
+Coercion commaSides : CommaHom >-> CommaSides.
+Coercion isCommaHom : CommaHom >-> IsCommaHom.
 
 (** Componentwise hom equality does not compare commutativity witnesses. *)
 
@@ -84,12 +110,12 @@ Program Canonical CommaHomS (X Y : CommaOb)
 Program Definition comma_id (X : CommaOb)
   : CommaHom X X
   :=
-  {|comma_left := id
-  ; comma_right := id
+  {|commaSides := {|comma_left := id; comma_right := id|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite !fmap_id, comp_id_l, comp_id_r. reflexivity.
-Defined.
+Qed.
 
 (** Paste two squares; only functoriality and associativity are needed. *)
 
@@ -99,15 +125,17 @@ Program Definition comma_comp {X Y Z : CommaOb}
     (g : CommaHom Y Z) (f : CommaHom X Y)
   : CommaHom X Z
   :=
-  {|comma_left := comma_left g ∘ comma_left f
-  ; comma_right := comma_right g ∘ comma_right f
+  {|commaSides :=
+    {|comma_left := comma_left g ∘ comma_left f
+    ; comma_right := comma_right g ∘ comma_right f
+    |}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
-  rewrite (@fmap_comp _ _ _ _ (@isFct B C G) _ _ _ (comma_right g) (comma_right f)),
-    (@fmap_comp _ _ _ _ (@isFct A C F) _ _ _ (comma_left g) (comma_left f)).
+  rewrite !fmap_comp.
   rewrite comp_assoc, (comma_comm f), <- comp_assoc,
     (comma_comm g), comp_assoc. reflexivity.
-Defined.
+Qed.
 
 End CommaData.
 
@@ -117,7 +145,8 @@ Arguments comma_arrow {_ _ _ _ _} _.
 Arguments CommaHom {_ _ _ _ _} _ _.
 Arguments comma_left {_ _ _ _ _ _ _} _.
 Arguments comma_right {_ _ _ _ _ _ _} _.
-Arguments comma_comm {_ _ _ _ _ _ _} _.
+Arguments comma_comm {_ _ _ _ _ _ _ _} _.
+Arguments MakeCommaHom {_ _ _ _ _ _ _} _ _.
 Arguments CommaHomEq {_ _ _ _ _ _ _} _ _.
 Arguments CommaHomS {_ _ _ _ _} _ _.
 Arguments comma_id {_ _ _ _ _} _.
@@ -137,12 +166,14 @@ Program Definition Comma {A B C : Cat} (F : Fct A C) (G : Fct B C)
   |}.
 Next Obligation.
   intros g g' [Hl Hr] f f' [Kl Kr]. split; apply comp_proper; assumption.
-Defined.
-Next Obligation. split; apply comp_id_r. Defined.
-Next Obligation. split; apply comp_id_l. Defined.
-Next Obligation. split; apply comp_assoc. Defined.
+Qed.
+Next Obligation. split; apply comp_id_r. Qed.
+Next Obligation. split; apply comp_id_l. Qed.
+Next Obligation. split; apply comp_assoc. Qed.
 
-Infix "↓C" := Comma (at level 40, no associativity) : cat_scope.
+Infix "↓C" := Comma
+  (at level 40, no associativity)
+  : cat_scope.
 
 (** Projection to the left endpoint category. *)
 
@@ -155,10 +186,10 @@ Program Definition CommaLeftF {A B C : Cat}
   {|fobj := comma_left_ob
   ; fmap X Y := comma_left
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros f g H. exact (fst H). Qed.
 Next Obligation. reflexivity. Qed.
@@ -175,10 +206,10 @@ Program Definition CommaRightF {A B C : Cat}
   {|fobj := comma_right_ob
   ; fmap X Y := comma_right
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros f g H. exact (snd H). Qed.
 Next Obligation. reflexivity. Qed.
@@ -191,7 +222,5 @@ Next Obligation. reflexivity. Qed.
 Program Definition CommaSquareN {A B C : Cat}
     (F : Fct A C) (G : Fct B C)
   : (F ∘F CommaLeftF F G) ⇒ (G ∘F CommaRightF F G)
-  :=
-  {|nt := comma_arrow
-  |}.
+  := {|nt := comma_arrow|}.
 Next Obligation. symmetry. exact (comma_comm f). Qed.

@@ -15,82 +15,76 @@ From Cats Require Import
     指向 [X] 的箭头就是反范畴中从 [X] 出发的结构箭头。已有切片等价于这个
     反逗号范畴，不另行定义独立的对偶逗号构造。 *)
 
-Program Definition SliceCommaF (C : Cat) (X : @Ob C)
+Program Definition SliceCommaF (C : Cat) (X : C)
   : Fct (C /C X) ((X ↓[(@IdF (C^op))])^op)
   :=
   {|fobj A := @StructuredOb (C^op) (C^op) IdF X (slice_dom A)
       (slice_arrow A)
   ; fmap A B f :=
-      {|comma_left := tt
-      ; comma_right := slice_map f
-      |}
+    {|commaSides := {|comma_left := tt; comma_right := f|}
+    ; isCommaHom := {|comma_comm := _|}
+    |}
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
-Next Obligation. rewrite comp_id_l. exact (slice_comm f). Defined.
-Next Obligation. intros f g E. split; [exact tt | exact E]. Defined.
-Next Obligation. split; [exact tt | reflexivity]. Defined.
-Next Obligation. split; [exact tt | reflexivity]. Defined.
+Next Obligation. rewrite comp_id_l. exact (slice_comm f). Qed.
+Next Obligation. intros f g E. split; [exact tt | exact E]. Qed.
+Next Obligation. split; [exact tt | reflexivity]. Qed.
+Next Obligation. split; [exact tt | reflexivity]. Qed.
 
 (** Read the opposite structured arrow as a slice object and triangle. *)
 
 (** 将反结构箭头读作切片对象及交换三角形。 *)
 
-Program Definition CommaSliceF (C : Cat) (X : @Ob C)
+Program Definition CommaSliceF (C : Cat) (X : C)
   : Fct ((X ↓[(@IdF (C^op))])^op) (C /C X)
   :=
   {|fobj A := {|slice_dom := comma_right_ob A
              ; slice_arrow := comma_arrow A
              |}
-  ; fmap A B f := {|slice_map := comma_right f
-                |}
+  ; fmap A B f := MakeSliceHom (comma_right f) {|slice_comm := _|}
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation.
   pose proof (comma_comm f) as E. cbn in E.
   rewrite comp_id_l in E. exact E.
-Defined.
-Next Obligation. intros f g E. exact (snd E). Defined.
-Next Obligation. reflexivity. Defined.
-Next Obligation. reflexivity. Defined.
+Qed.
+Next Obligation. intros f g E. exact (snd E). Qed.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
 
 (** The slice round trip is compared by identity underlying maps. *)
 
 (** 用底层恒等映射比较切片中的往返。 *)
 
-Program Definition SliceCommaRoundtripN (C : Cat) (X : @Ob C)
+Program Definition SliceCommaRoundtripN (C : Cat) (X : C)
   : (CommaSliceF C X ∘F SliceCommaF C X) ⇒ IdF
-  :=
-  {|nt A := {|slice_map := id
-             |}
-  |}.
-Next Obligation. apply comp_id_r. Defined.
-Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Defined.
+  := {|nt A := MakeSliceHom id {|slice_comm := _|}|}.
+Next Obligation. apply comp_id_r. Qed.
+Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** The reverse slice comparison uses the same underlying identity. *)
 
 (** 切片的逆向比较使用同一底层恒等映射。 *)
 
-Program Definition slice_comma_inverse (C : Cat) (X : @Ob C)
+Program Definition slice_comma_inverse (C : Cat) (X : C)
     (A : SliceOb C X)
-  : (@Hom (C /C X)) A ((CommaSliceF C X ∘F SliceCommaF C X) A)
-  :=
-  {|slice_map := id
-  |}.
-Next Obligation. apply comp_id_r. Defined.
+  : Hom[C /C X] A ((CommaSliceF C X ∘F SliceCommaF C X) A)
+  := MakeSliceHom id {|slice_comm := _|}.
+Next Obligation. apply comp_id_r. Qed.
 
 (** The slice round trip is naturally isomorphic to its identity. *)
 
 (** 切片往返自然同构于其恒等函子。 *)
 
-Definition slice_comma_roundtrip_iso (C : Cat) (X : @Ob C)
+Definition slice_comma_roundtrip_iso (C : Cat) (X : C)
   : (CommaSliceF C X ∘F SliceCommaF C X) ≅N IdF.
 Proof.
   exists (SliceCommaRoundtripN C X). intros A.
@@ -101,37 +95,38 @@ Defined.
 
 (** 逗号范畴中的往返保留单元素侧边与恒等侧边。 *)
 
-Program Definition CommaSliceRoundtripN (C : Cat) (X : @Ob C)
+Program Definition CommaSliceRoundtripN (C : Cat) (X : C)
   : (SliceCommaF C X ∘F CommaSliceF C X) ⇒ IdF
   :=
-  {|nt A := {|comma_left := tt
-             ; comma_right := id
-             |}
+  {|nt A :=
+    {|commaSides := {|comma_left := tt; comma_right := id|}
+    ; isCommaHom := {|comma_comm := _|}
+    |}
   |}.
-Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Defined.
+Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 Next Obligation.
   split; [exact tt |]. cbn. rewrite comp_id_l, comp_id_r. reflexivity.
-Defined.
+Qed.
 
 (** The reverse comma comparison retains the same two sides. *)
 
 (** 逆向逗号比较保留同样两条侧边。 *)
 
-Program Definition comma_slice_inverse (C : Cat) (X : @Ob C)
-    (A : @Ob ((X ↓[(@IdF (C^op))])^op))
-  : (@Hom ((X ↓[(@IdF (C^op))])^op)) A
+Program Definition comma_slice_inverse (C : Cat) (X : C)
+    (A : ((X ↓[(@IdF (C^op))])^op))
+  : Hom[(X ↓[(@IdF (C^op))])^op] A
       ((SliceCommaF C X ∘F CommaSliceF C X) A)
   :=
-  {|comma_left := tt
-  ; comma_right := id
+  {|commaSides := {|comma_left := tt; comma_right := id|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
-Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Defined.
+Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
 (** The comma round trip is naturally isomorphic to its identity. *)
 
 (** 逗号范畴中的往返自然同构于其恒等函子。 *)
 
-Definition comma_slice_roundtrip_iso (C : Cat) (X : @Ob C)
+Definition comma_slice_roundtrip_iso (C : Cat) (X : C)
   : (SliceCommaF C X ∘F CommaSliceF C X) ≅N IdF.
 Proof.
   exists (CommaSliceRoundtripN C X). intros A.
@@ -144,7 +139,7 @@ Defined.
 
 (** 已有切片与反结构箭头范畴等价，并保留选定比较自然变换。 *)
 
-Definition slice_comma_equiv (C : Cat) (X : @Ob C)
+Definition slice_comma_equiv (C : Cat) (X : C)
   : (C /C X) ≃C ((X ↓[(@IdF (C^op))])^op)
   := (SliceCommaF C X; (CommaSliceF C X;
       (slice_comma_roundtrip_iso C X, comma_slice_roundtrip_iso C X))).

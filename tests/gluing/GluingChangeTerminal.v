@@ -238,9 +238,8 @@ Program Definition tagged_terminal_alternative
   : Hom TaggedTerminalProbe
       (GluingChangeF IdF IdF TaggedTerminalBoundaryN TaggedTerminalProbe)
   :=
-  {|comma_left := id
-  ; comma_right := id
-  ; comma_comm x := (eq_refl, true)
+  {|commaSides := {|comma_left := id; comma_right := id|}
+  ; isCommaHom := {|comma_comm x := (eq_refl, true)|}
   |}.
 
 (** Terminal uniqueness compares these different native maps. *)

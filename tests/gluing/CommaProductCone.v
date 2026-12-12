@@ -171,8 +171,8 @@ Program Definition SuppliedTaggedProduct
 Program Definition supplied_tagged_π1
   : Hom SuppliedTaggedProduct TaggedGluingObj
   :=
-  {|comma_left := π1
-  ; comma_right := π1
+  {|commaSides := {|comma_left := π1; comma_right := π1|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. intros [[n b] [m c]]. exact (eq_refl, true). Defined.
 
@@ -181,8 +181,8 @@ Next Obligation. intros [[n b] [m c]]. exact (eq_refl, true). Defined.
 Program Definition supplied_tagged_π2
   : Hom SuppliedTaggedProduct TaggedGluingObj
   :=
-  {|comma_left := π2
-  ; comma_right := π2
+  {|commaSides := {|comma_left := π2; comma_right := π2|}
+  ; isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. intros [[n b] [m c]]. exact (eq_refl, false). Defined.
 
