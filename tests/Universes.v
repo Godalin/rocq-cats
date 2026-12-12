@@ -99,7 +99,7 @@ From Cats Require Import
   DTT.Display.Section
   DTT.Display.Representation
   DTT.Display.Comprehension
-  Instance.Set.Elements
+  Cat.Presheaf.Elements
   Cat.Fibration
   Cat.Comprehension.
 From Cats Require Import DTT.Context.Pullback.
@@ -122,7 +122,7 @@ From Cats Require Import
   Instance.Set.Fam.Cat
   Instance.Set.CwF.
 From Cats Require Import
-  Instance.Set.Yoneda
+  Cat.Yoneda
   Instance.Set.Representable.
 From Cats Require Import
   Instance.Set.Coproduct

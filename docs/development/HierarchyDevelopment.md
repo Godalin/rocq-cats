@@ -134,6 +134,11 @@ End PackedUse.
 
 ## Proofs, modules and checks
 
+- Place a construction with the theory it develops. For example,
+  [presheaves](../../theories/Cat/Presheaf/Core.v) on an arbitrary category
+  belong under `Cat/` even though they take values in `SetCat`. The
+  [simplicial model](../../theories/Instance/Set/Simplicial/Core.v)
+  specializes that theory to a particular indexing category.
 - Express an equation first at the level where it is easy to prove.
   `SetStrengthN` proves equality of the pairing maps, applies `fmap_proper`
   once, then rewrites `fmap_comp`. Prefer public comparison laws such as

@@ -11,7 +11,7 @@ From Cats Require Import
   Instance.Set.Core
   Instance.Set.Lift
   Instance.Set.Product
-  Instance.Set.PresheafExponential.
+  Cat.Presheaf.Exponential.
 
 (** * Categorical Normalization Interfaces
 

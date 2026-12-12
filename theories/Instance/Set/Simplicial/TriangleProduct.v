@@ -2,7 +2,7 @@ From Cats Require Export
   Cat.Shape.Simplex.TriangleProductIntersection
   Instance.Set.Simplicial.Homotopy.Triangle.
 From Cats Require Import
-  Instance.Set.PresheafDescent
+  Cat.Presheaf.Descent
   Cat.Core.
 
 Local Open Scope nat_scope.
@@ -13,7 +13,7 @@ Local Open Scope ordinal_scope.
     The two shape coordinates give generators of the actual parameter
     presheaf [Δ[2] × Δ[2]], with independent carrier/equality bounds.
     The computed factorization is a cover in the sense of
-    %\coqref{Cats.Instance.Set.PresheafDescent.is_presheaf_cover}
+    %\coqref{Cats.Cat.Presheaf.Descent.is presheaf cover}
     {%[is_presheaf_cover]%}%. Consequently a given map out of this
     product is determined by six four-simplex values.
 
@@ -26,7 +26,7 @@ Local Open Scope ordinal_scope.
 (** * 六个单形覆盖实际三角积
 
     两个形状坐标给出实际参数预层 [Δ[2] × Δ[2]] 的生成元，载体／相等界
-    独立。计算分解是 %\coqref{Cats.Instance.Set.PresheafDescent.is_presheaf_cover}
+    独立。计算分解是 %\coqref{Cats.Cat.Presheaf.Descent.is presheaf cover}
     {%[is_presheaf_cover]%}% 意义下的覆盖，因此从该积出发的给定映射由六个
     四单形值确定。
 

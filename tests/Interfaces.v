@@ -138,7 +138,7 @@ From Cats Require Import
   Cat.Functor.Core
   Instance.Set.Fam.Core
   Instance.Set.Fam.Fixed
-  Instance.Set.Sieve.Matching.
+  Cat.Presheaf.Sieve.Matching.
 
 (** Canonical projections infer the specified set equality from the carrier
     types, without an explicit set annotation or comparison of law fields. *)

@@ -1,6 +1,6 @@
 From Cats Require Import
-  Instance.Set.PresheafDescent
-  Instance.Set.Sieve.Matching
+  Cat.Presheaf.Descent
+  Cat.Presheaf.Sieve.Matching
   Instance.Set.Simplicial.Horn
   Instance.Bool.Group
   Cat.Diagram.Core

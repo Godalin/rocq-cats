@@ -44,7 +44,8 @@ Program Definition GeneratedSieve {C : Cat} {A : @Ob C}
     {I : Type} (D : I → @Ob C) (g : ∀ i, Hom (D i) A)
   : Sieve C A
   :=
-  {|sieve_member X f := ∃ i : I, ∃ h : Hom X (D i), f ≈ g i ∘ h
+  {|sieve_member X f
+    := ∃ i : I, ∃ h : Hom X (D i), f ≈ g i ∘ h
   |}.
 Next Obligation.
   intros f f' H. split; intros [i [h K]]; exists i, h.

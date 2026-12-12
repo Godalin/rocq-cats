@@ -1,6 +1,6 @@
 From Cats Require Export
   Instance.Set.Simplicial.Cocycle.Low
-  Instance.Set.Sieve.Core.
+  Cat.Presheaf.Sieve.Core.
 From Cats Require Import
   Cat.Chain
   Instance.Nat.Order.

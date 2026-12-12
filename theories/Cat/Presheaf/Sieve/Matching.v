@@ -1,8 +1,8 @@
 From Cats Require Export
-  Instance.Set.Sieve.Core.
+  Cat.Presheaf.Sieve.Core.
 From Cats Require Import
   Instance.Set.Isomorphism
-  Instance.Set.PresheafDescent.
+  Cat.Presheaf.Descent.
 
 (** * Matching Data for Generated Sieves
 
@@ -16,11 +16,11 @@ From Cats Require Import
     交叠见证保留在 Type 中，不选取优先分解，也不比较见证。 *)
 
 (** The retained membership factor is a cover of the sieve presheaf in the
-    sense of %\coqref{Cats.Instance.Set.PresheafDescent.is presheaf cover}
+    sense of %\coqref{Cats.Cat.Presheaf.Descent.is presheaf cover}
     {%[is_presheaf_cover]%}%. The generator is its actual sieve member. *)
 
 (** 保留的隶属分解给出筛预层的
-    %\coqref{Cats.Instance.Set.PresheafDescent.is presheaf cover}
+    %\coqref{Cats.Cat.Presheaf.Descent.is presheaf cover}
     {%[is_presheaf_cover]%}% 覆盖；生成元就是实际筛成员。 *)
 
 Definition generated_sieve_cover@{u p +} {C : Cat} {A : C}

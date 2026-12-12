@@ -1201,7 +1201,7 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 
 | Previous use | Current use | Source |
 | --- | --- | --- |
-| `matching_value a i` | `a i` via `SieveMatchingToMatchingValues` | [Sieve/Matching.v](../../theories/Instance/Set/Sieve/Matching.v) |
+| `matching_value a i` | `a i` via `SieveMatchingToMatchingValues` | [Sieve/Matching.v](../../theories/Cat/Presheaf/Sieve/Matching.v) |
 | `slice_map f` | `SliceHomToHom f`, or `f` at the expected Hom type | [Slice/Core.v](../../theories/Cat/Slice/Core.v) |
 | `MakeContextMap T X Y square` | `ContextMapOfArrowHom T X Y square` | [DTT/Comprehension.v](../../theories/DTT/Comprehension.v) |
 | `NatOfComponents` on a raw function and proof | `MakeNat` on the two components, or `NatOfComponents` on a packed family and its naturality | [Cat/Natural.v](../../theories/Cat/Natural.v) |
@@ -1584,9 +1584,9 @@ in `Cat.CCC.Functor`; the new `isCartF` field belongs to `CartFct` instead.
 | `preserved_exponential_comparison_comp` | `exp_cmp_comp` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
 | `preserved_exponential_computes` | `preserved_exp_computes` | [tests/category/ProductPreservation.v](../../tests/category/ProductPreservation.v) |
 | `preserved_exponential_natural` | `exp_cmp_natural` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
-| `psh_exponential_unique` | `psh_exp_unique` | [theories/Instance/Set/PresheafExponential.v](../../theories/Instance/Set/PresheafExponential.v) |
-| `psh_exponential_universal` | `psh_exp_universal` | [theories/Instance/Set/PresheafExponential.v](../../theories/Instance/Set/PresheafExponential.v) |
-| `psh_exponential_β` | `psh_exp_β` | [theories/Instance/Set/PresheafExponential.v](../../theories/Instance/Set/PresheafExponential.v) |
+| `psh_exponential_unique` | `psh_exp_unique` | [theories/Cat/Presheaf/Exponential.v](../../theories/Cat/Presheaf/Exponential.v) |
+| `psh_exponential_universal` | `psh_exp_universal` | [theories/Cat/Presheaf/Exponential.v](../../theories/Cat/Presheaf/Exponential.v) |
+| `psh_exponential_β` | `psh_exp_β` | [theories/Cat/Presheaf/Exponential.v](../../theories/Cat/Presheaf/Exponential.v) |
 | `reverse_native_nerve_functor` | `reverse_native_nerve_fct` | [tests/nerve/functor/Universes.v](../../tests/nerve/functor/Universes.v) |
 | `reverse_vertex_functor_inverse` | `reverse_vertex_fct_inverse` | [tests/Universes.v](../../tests/Universes.v) |
 | `reverse_vertex_functor_set` | `reverse_vertex_fct_set` | [tests/Universes.v](../../tests/Universes.v) |
@@ -1607,7 +1607,7 @@ in `Cat.CCC.Functor`; the new `isCartF` field belongs to `CartFct` instead.
 | `vertex_functor_reconstruction_computes` | `vertex_fct_reconstruction_computes` | [tests/Computations.v](../../tests/Computations.v) |
 | `vertex_functor_transport` | `vertex_fct_transport` | [theories/Instance/Set/Vertex/Functor.v](../../theories/Instance/Set/Vertex/Functor.v) |
 | `vertex_functor_transport_witness` | `vertex_fct_transport_witness` | [theories/Instance/Set/Vertex/Functor.v](../../theories/Instance/Set/Vertex/Functor.v) |
-| `yoneda_func_natural_functor` | `yoneda_func_natural_fct` | [theories/Instance/Set/Yoneda.v](../../theories/Instance/Set/Yoneda.v) |
+| `yoneda_func_natural_functor` | `yoneda_func_natural_fct` | [theories/Cat/Yoneda.v](../../theories/Cat/Yoneda.v) |
 
 The record/naming checkpoint passed all 612 theory and 175 test modules with
 `opam exec --switch=rocq-cats -- dune build -j 2 @check-library @check-tests`

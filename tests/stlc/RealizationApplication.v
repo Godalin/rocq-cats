@@ -1,7 +1,7 @@
 From Cats Require Import
   STLC.RealizationApplication
   STLC.CategoricalGluing
-  Instance.Set.Kripke
+  Cat.Presheaf.Kripke
   Cat.Exponential.Core
   Cat.Core
   Cat.Natural

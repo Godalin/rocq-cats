@@ -1,5 +1,5 @@
 From Cats Require Export
-  Instance.Set.PresheafRegion.
+  Cat.Presheaf.Region.
 From Cats Require Import
   Cat.Core.
 

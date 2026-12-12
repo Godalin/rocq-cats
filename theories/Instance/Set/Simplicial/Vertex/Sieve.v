@@ -1,6 +1,6 @@
 From Cats Require Export
   Instance.Set.Simplicial.Vertex.Edge
-  Instance.Set.Sieve.Core.
+  Cat.Presheaf.Sieve.Core.
 From Cats Require Import
   Cat.Core
   Cat.Diagram.Core.

@@ -2,7 +2,7 @@ From Cats Require Export
   Cat.Diagram.CocycleMap
   Instance.Set.Simplicial.Cocycle.Coskeletal.
 From Cats Require Import
-  Instance.Set.Sieve.Filling.
+  Cat.Presheaf.Sieve.Filling.
 
 (** * Coefficient Maps of Actual Cocycle Models
 

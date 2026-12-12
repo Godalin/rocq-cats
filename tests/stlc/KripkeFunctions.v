@@ -7,7 +7,7 @@ From Cats Require Import
   Instance.Set.Core
   Instance.Set.Product
   Instance.Set.Lift
-  Instance.Set.Kripke
+  Cat.Presheaf.Kripke
   STLC.NormalPresheaf.
 
 (** * Coherent Function Interface Regressions *)

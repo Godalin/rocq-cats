@@ -7,7 +7,7 @@ From Cats Require Import
   Cat.Functor.Core
   Cat.Natural
   Cat.Diagram.Core
-  Instance.Set.Yoneda
+  Cat.Yoneda
   Instance.Set.Isomorphism.
 
 Local Open Scope nat_scope.

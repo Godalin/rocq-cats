@@ -1,6 +1,6 @@
 From Cats Require Export
   Instance.Set.Simplicial.PrismOverlap
-  Instance.Set.PresheafDescent.
+  Cat.Presheaf.Descent.
 From Cats Require Import
   Cat.Core.
 From Cats.Set Require Import
@@ -16,7 +16,7 @@ Local Open Scope ordinal_scope.
     %\coqref{Cats.Instance.Set.Simplicial.Prism.simplex prism eval factor}
     {%[simplex_prism_eval_factor]%}% reads a given map from its staircase
     values. We now construct a map from compatible supplied values.
-    %\coqref{Cats.Instance.Set.PresheafDescent.PresheafDescendN}
+    %\coqref{Cats.Cat.Presheaf.Descent.PresheafDescendN}
     {%[PresheafDescendN]%}% does the descent: a cylinder element retains
     both spatial and time coordinates, and the computed prism factor
     places it in a maximal staircase. The dashed map is the result.
@@ -29,7 +29,7 @@ Local Open Scope ordinal_scope.
     %\coqref{Cats.Instance.Set.Simplicial.Prism.simplex prism eval factor}
     {%[simplex_prism_eval_factor]%}% 从阶梯值读取给定映射。现在反过来，
     从给定相容值构造映射。一般下降
-    %\coqref{Cats.Instance.Set.PresheafDescent.PresheafDescendN}
+    %\coqref{Cats.Cat.Presheaf.Descent.PresheafDescendN}
     {%[PresheafDescendN]%}% 承担粘合：柱元素保留空间及时间两个坐标，
     计算所得棱柱因子将它置于某块最大阶梯。虚线表示构造出的映射；三角形按
     指定自然相等交换，不比较映射或相容记录的原生相等，也不要求 Kan 选择。 *)

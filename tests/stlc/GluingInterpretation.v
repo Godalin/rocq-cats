@@ -12,7 +12,7 @@ From Cats Require Import
   Instance.Set.Lift
   Instance.Set.Pullback
   Instance.Set.Product
-  Instance.Set.PresheafExponential
+  Cat.Presheaf.Exponential
   STLC.CCC
   STLC.TypeInterpretation
   STLC.CategoricalGluing

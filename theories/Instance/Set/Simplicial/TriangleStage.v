@@ -1,6 +1,6 @@
 From Cats Require Export
   Instance.Set.Simplicial.TriangleHorn
-  Instance.Set.PresheafRegionUnion.
+  Cat.Presheaf.RegionUnion.
 From Cats Require Import
   Cat.Core.
 From Stdlib Require Import

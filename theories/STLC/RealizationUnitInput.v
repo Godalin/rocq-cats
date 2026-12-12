@@ -2,7 +2,7 @@ From Cats Require Export
   STLC.RealizationTerminalArrow.
 From Cats Require Import
   STLC.LogicalRelation
-  Instance.Set.Kripke
+  Cat.Presheaf.Kripke
   STLC.CategoricalGluing
   Cat.Exponential.Comparison
   Cat.Exponential.Transport

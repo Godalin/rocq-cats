@@ -1,6 +1,6 @@
 From Cats Require Export
   Instance.Set.Simplicial.Horn
-  Instance.Set.Sieve.Matching.
+  Cat.Presheaf.Sieve.Matching.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

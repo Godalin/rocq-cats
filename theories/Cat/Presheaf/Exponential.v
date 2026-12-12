@@ -11,7 +11,7 @@ From Cats Require Import
   Instance.Set.Product
   Instance.Set.Terminal
   Instance.Set.Lift
-  Instance.Set.Kripke.
+  Cat.Presheaf.Kripke.
 
 (** * Presheaf Exponentials from Existing Kripke Functions
 

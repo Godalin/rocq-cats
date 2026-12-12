@@ -2,7 +2,7 @@ From Cats Require Export
   Cat.Shape.Simplex.Core
   Cat.Natural
   Instance.Set.Core
-  Instance.Set.Presheaf.
+  Cat.Presheaf.Core.
 
 (** * Simplicial Sets with Specified Equality
 

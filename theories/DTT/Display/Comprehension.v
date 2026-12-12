@@ -7,7 +7,7 @@ From Cats Require Import
   Cat.Pullback
   Cat.Terminal
   Instance.Set.Core
-  Instance.Set.Elements
+  Cat.Presheaf.Elements
   DTT.CwF
   DTT.Display.Core
   DTT.Display.Representation.

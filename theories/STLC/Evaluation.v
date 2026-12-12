@@ -8,7 +8,7 @@ From Cats Require Import
   Instance.Set.Core
   Instance.Set.Product
   Instance.Set.Terminal
-  Instance.Set.Kripke.
+  Cat.Presheaf.Kripke.
 
 (** * Evaluation in Semantic Environments
 

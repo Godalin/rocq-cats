@@ -9,8 +9,8 @@ From Cats Require Import
   Cat.Induced
   Instance.Set.Core
   Instance.Set.Product
-  Instance.Set.Kripke
-  Instance.Set.PresheafExponential.
+  Cat.Presheaf.Kripke
+  Cat.Presheaf.Exponential.
 From CatsTests.gluing Require Import
   Gluing.
 

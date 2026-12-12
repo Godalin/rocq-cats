@@ -3,7 +3,7 @@ From Cats Require Export
   Cat.Functor.Core
   Cat.Natural
   Instance.Set.Core
-  Instance.Set.Yoneda.
+  Cat.Yoneda.
 From Cats.Set Require Import
   Pi
   Subset.
@@ -39,13 +39,13 @@ From Cats.Set Require Import
     in specified natural equality, after any required common size
     inclusions; factorization witnesses are not equated.
     The existing
-    %\coqref{Cats.Instance.Set.Sieve.Matching.SieveMatchingN}
+    %\coqref{Cats.Cat.Presheaf.Sieve.Matching.SieveMatchingN}
     {%[SieveMatchingN]%}% now specializes this construction. *)
 
 (** 按 Yoneda，[e i] 与 [a i] 表示从可表预层 [h(D i)] 出发的映射。下文构造
     虚线映射；按需先嵌入共同大小后，三角形按指定自然相等交换，不比较分解
     见证。现有
-    %\coqref{Cats.Instance.Set.Sieve.Matching.SieveMatchingN}
+    %\coqref{Cats.Cat.Presheaf.Sieve.Matching.SieveMatchingN}
     {%[SieveMatchingN]%}% 将复用此构造。 *)
 
 (** @lang both
