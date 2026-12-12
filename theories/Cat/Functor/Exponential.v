@@ -1,21 +1,24 @@
-From Cats Require Export Cat.Functor.ProductPreservation.
+From Cats Require Export Cat.Functor.Product.
 From Cats Require Import
   Cat.Core
+  Cat.Isomorphism
   Cat.Terminal
   Cat.Product.Core
   Cat.Exponential.Core
+  Cat.Exponential.Comparison
+  Cat.Exponential.Transport
   Cat.Functor.Cartesian.
 
-(** * Exponential Comparisons without Terminal Preservation
+(** * Exponential Comparison and Preservation
 
     Binary-product preservation alone transports evaluation and currying.
-    The comparison need not be invertible: no exponential preservation is
-    assumed, and no terminal choices enter its construction. *)
+    The comparison criterion characterizes exponential preservation
+    without requiring a chosen terminal object. *)
 
-(** * 不依赖终对象保持性的指数比较
+(** * 指数比较与保持性
 
-    仅二元积保持性即可运输求值与柯里化。比较不一定可逆：构造不假设指数
-    保持性，也不引入终对象选择。 *)
+    仅二元积保持性即可运输求值与柯里化。比较同构刻画指数保持性，
+    无需选定终对象。 *)
 
 Local Open Scope ob_scope.
 
@@ -52,8 +55,8 @@ Definition exp_cmp (X Y : C)
 (** 求值恢复运输后的求值映射。 *)
 
 Lemma exp_cmp_eval (X Y : C)
-  : eval ∘ (exp_cmp X Y × id) ≈
-      fmap F eval ∘ preserved_product_inv F preserves (Y ^ X) X.
+  : eval ∘ (exp_cmp X Y × id)
+    ≈ fmap F eval ∘ preserved_product_inv F preserves (Y ^ X) X.
 Proof. apply exp_β. Qed.
 
 (** Context substitution commutes with transposition through the comparison. *)
@@ -62,17 +65,81 @@ Proof. apply exp_β. Qed.
 
 Lemma exp_cmp_curry {X Y Z : C} (f : Hom (Z × X) Y)
   : exp_cmp X Y ∘ fmap F (ƛ f)
-    ≈ ƛ (fmap F f
-      ∘ preserved_product_inv F preserves Z X).
+    ≈ ƛ (fmap F f ∘ preserved_product_inv F preserves Z X).
 Proof.
   unfold exp_cmp.
   rewrite <- exp_curry_comp_r. apply exp_curry_proper.
-  rewrite <- (@fmap_id _ _ _ _ (@isFct C D F) X).
+  rewrite <- (fmap_id (IsFct := isFct F) (X := X)).
   rewrite comp_assoc, <- preserved_product_inv_natural,
     <- comp_assoc, <- fmap_comp.
-  pose proof (@exp_β C PC EC X Y Z f) as Hβ.
+  pose proof (exp_β f) as Hβ.
   unfold uncurry in Hβ. rewrite Hβ. reflexivity.
 Qed.
+
+(** ** Recognizing Exponential Preservation
+
+    The canonical comparison is invertible exactly when mapped evaluation,
+    after the selected inverse product comparison, represents the target
+    exponential. This criterion needs only binary products and exponentials;
+    no terminal object or cartesian-preservation class is assumed. *)
+
+(** ** 识别指数保持性
+
+    规范比较可逆，当且仅当求值的像在选定逆积比较之后表示目标指数。此判据
+    只需要二元积与指数，不假设终对象或笛卡尔保持类。 *)
+
+Section ExponentialPreservation.
+Context (X Y : C).
+
+(** An inverse comparison gives the inverse evaluation equation. *)
+
+(** 比较的逆给出逆向求值方程。 *)
+
+Lemma exp_cmp_eval_inv (comparison : is_iso (exp_cmp X Y))
+  : (fmap F eval ∘ preserved_product_inv F preserves (Y ^ X) X)
+    ∘ (comparison.1 × id[F X])
+    ≈ eval[F X,F Y].
+Proof.
+  rewrite <- (exp_cmp_eval X Y), comp_assoc, <- cross_comp,
+    (snd comparison.2), comp_id_l, cross_id, comp_id_r. reflexivity.
+Qed.
+
+(** Transport the chosen target universal property to the actual image
+    through the supplied comparison inverse. Its mediator remains data. *)
+
+(** 沿给定比较逆将所选目标泛性质运输到实际像，泛中介仍保留为数据。 *)
+
+Definition exp_cmp_universal (comparison : is_iso (exp_cmp X Y))
+  : is_exp (F X) (F Y) (F (Y ^ X))
+      (fmap F eval ∘ preserved_product_inv F preserves (Y ^ X) X)
+  := exp_apex_iso exp_universal
+      (iso_symm (exp_cmp X Y; comparison)) _
+      (exp_cmp_eval_inv comparison).
+
+(** Compare an image universal property with the independently selected
+    target exponential. General candidate uniqueness retains its inverse. *)
+
+(** 将像泛性质与独立选定的目标指数比较；一般候选唯一性保留其逆。 *)
+
+Definition exp_cmp_is_iso
+    (image : is_exp (F X) (F Y) (F (Y ^ X))
+      (fmap F eval ∘ preserved_product_inv F preserves (Y ^ X) X))
+  : is_iso (exp_cmp X Y)
+  := is_iso_equiv (exp_unique_map image exp_universal)
+      (exp_unique image exp_universal).2.
+
+(** Both directions are Type-valued and retain their computational
+    witnesses; the equivalence does not compare law records. *)
+
+(** 两个方向均取值于 Type 并保留可计算见证；该等价不比较定律记录。 *)
+
+Definition exp_cmp_iso_iff
+  : is_iso (exp_cmp X Y)
+    ↔ is_exp (F X) (F Y) (F (Y ^ X))
+      (fmap F eval ∘ preserved_product_inv F preserves (Y ^ X) X)
+  := (exp_cmp_universal, exp_cmp_is_iso).
+
+End ExponentialPreservation.
 
 End ExponentialComparison.
 
@@ -92,14 +159,18 @@ End ExponentialComparison.
 
 Section ExponentialComposition.
 Context {C D E : Cat} (F : Fct C D) (G : Fct D E).
-Context `{PC : !HasProduct C} `{EC : !HasExponential PC}
-    `{PD : !HasProduct D} `{ED : !HasExponential PD}
-    `{PE : !HasProduct E} `{EE : !HasExponential PE}.
-Context (preservesF : ∀ X Y : C,
+Context
+  `{PC : !HasProduct C} `{EC : !HasExponential PC}
+  `{PD : !HasProduct D} `{ED : !HasExponential PD}
+  `{PE : !HasProduct E} `{EE : !HasExponential PE}.
+Context
+  (preservesF : ∀ X Y : C,
     is_product (F X) (F Y) (F (X × Y)) (fmap F π1) (fmap F π2)).
-Context (preservesG : ∀ X Y : D,
+Context
+  (preservesG : ∀ X Y : D,
     is_product (G X) (G Y) (G (X × Y)) (fmap G π1) (fmap G π2)).
-Context (preservesGF : ∀ X Y : C,
+Context
+  (preservesGF : ∀ X Y : C,
     is_product ((G ∘F F) X) ((G ∘F F) Y)
       ((G ∘F F) (X × Y))
       (fmap (G ∘F F) π1) (fmap (G ∘F F) π2)).
@@ -110,9 +181,8 @@ Context (preservesGF : ∀ X Y : C,
 (** 复合比较分解为首比较的像与第二个比较；所有映射保留原数据。 *)
 
 Lemma exp_cmp_comp (X Y : C)
-  : exp_cmp (G ∘F F) preservesGF X Y ≈
-      exp_cmp G preservesG (F X) (F Y) ∘
-        fmap G (exp_cmp F preservesF X Y).
+  : exp_cmp (G ∘F F) preservesGF X Y
+    ≈ exp_cmp G preservesG (F X) (F Y) ∘ fmap G (exp_cmp F preservesF X Y).
 Proof.
   apply exp_ext.
   unfold exp_cmp at 1 2.
@@ -120,8 +190,8 @@ Proof.
     (preserved_product_inv_comp F G preservesF preservesG preservesGF).
   change (fmap G (fmap F eval) ∘
     (fmap G (preserved_product_inv F preservesF (Y ^ X) X) ∘
-      preserved_product_inv G preservesG (F (Y ^ X)) (F X)) ≈
-    (fmap G eval ∘
+      preserved_product_inv G preservesG (F (Y ^ X)) (F X))
+    ≈ (fmap G eval ∘
       preserved_product_inv G preservesG (F Y ^ F X) (F X)) ∘
       (fmap G (exp_cmp F preservesF X Y) × id)).
   transitivity (fmap G (fmap F eval ∘
@@ -132,9 +202,8 @@ Proof.
       !comp_assoc.
     apply comp_proper; [reflexivity |].
     pose proof (preserved_product_inv_natural G preservesG
-      (exp_cmp F preservesF X Y)
-      (@Cats.Cat.Core.id D (F X))) as H.
-    rewrite (@fmap_id _ _ _ _ (@isFct D E G)) in H. exact H.
+      (exp_cmp F preservesF X Y) id[F X]) as H.
+    rewrite (fmap_id (IsFct := isFct G)) in H. exact H.
 Defined.
 
 End ExponentialComposition.
@@ -147,14 +216,15 @@ End ExponentialComposition.
 
 (** ** 沿函子比较指数对象
 
-    固定来源的终对象与积、目标的积以及两侧的指数结构，为笛卡尔函子 [F] 构造指数比较，并给出求值和柯里化方程。 *)
+    固定来源的终对象与积、目标的积以及两侧的指数结构，为笛卡尔函子 [F]
+    构造指数比较，并给出求值和柯里化方程。 *)
 
-Section ExponentialComparison.
+Section CartesianComparison.
 Context {C D : Cat} (F : Fct C D)
-    `{TC : !HasTerminal C} `{PC : !HasProduct C}
-    `{EC : !HasExponential PC}
-    `{PD : !HasProduct D} `{ED : !HasExponential PD}
-    `{HF : !IsCartF F TC PC}.
+  `{TC : !HasTerminal C} `{PC : !HasProduct C}
+  `{EC : !HasExponential PC}
+  `{PD : !HasProduct D} `{ED : !HasExponential PD}
+  `{HF : !IsCartF F TC PC}.
 
 (** Transpose the image evaluation after the inverse product comparison. *)
 
@@ -162,16 +232,15 @@ Context {C D : Cat} (F : Fct C D)
 
 Definition fct_exp_cmp (X Y : C)
   : Hom (F (Y ^ X)) (F Y ^ F X)
-  := exp_cmp F
-    (fct_product (F := F)) X Y.
+  := exp_cmp F (fct_product (F := F)) X Y.
 
 (** Currying is preserved through the canonical comparisons. *)
 
 (** 柯里化通过规范比较得到保持。 *)
 
 Lemma fct_curry {X Y Z : C} (f : Hom (Z × X) Y)
-  : fct_exp_cmp X Y ∘ fmap F (ƛ f) ≈
-      ƛ (fmap F f ∘ fct_product_inv F Z X).
+  : fct_exp_cmp X Y ∘ fmap F (ƛ f)
+    ≈ ƛ (fmap F f ∘ fct_product_inv F Z X).
 Proof. apply exp_cmp_curry. Qed.
 
 (** Evaluation is preserved in the same comparison square. *)
@@ -179,8 +248,8 @@ Proof. apply exp_cmp_curry. Qed.
 (** 求值在同一比较方形中得到保持。 *)
 
 Lemma fct_eval (X Y : C)
-  : eval ∘ (fct_exp_cmp X Y × id) ≈
-      fmap F eval ∘ fct_product_inv F (Y ^ X) X.
+  : eval ∘ (fct_exp_cmp X Y × id)
+    ≈ fmap F eval ∘ fct_product_inv F (Y ^ X) X.
 Proof. apply exp_cmp_eval. Qed.
 
-End ExponentialComparison.
+End CartesianComparison.

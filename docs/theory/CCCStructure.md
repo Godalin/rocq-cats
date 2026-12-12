@@ -38,7 +38,7 @@ The theory is organized by mathematical subject:
 | [CCC/Core.v](../../theories/Cat/CCC/Core.v) | The complete CCC record and inherited choices |
 | [CCC/Functor.v](../../theories/Cat/CCC/Functor.v) | `IsCCCF`, `CCCFct`, its parent view `CCCFctToCartFct`, identity and composition |
 | [CCC/Category.v](../../theories/Cat/CCC/Category.v) | `CCCCat`, hom equality and the forgetful functor |
-| [Functor/ExponentialComparison.v](../../theories/Cat/Functor/ExponentialComparison.v) | General comparison, evaluation and currying, with weaker hypotheses |
+| [Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) | General comparison, evaluation and currying, with weaker hypotheses |
 
 `CCCCat` has complete `CCC` bundles as objects and `CCCFct C D` as
 arrows. `CCCFctEq` compares only their underlying functors by a Type-valued
@@ -220,7 +220,7 @@ The construction has reusable prerequisites rather than model-specific proofs:
    [Equivalence.Cartesian](../../theories/Cat/Equivalence/Cartesian.v) specializes
    this to empty and pair-shaped limits, choosing terminal objects and products
    independently.
-3. [Functor.ProductPreservation](../../theories/Cat/Functor/ProductPreservation.v) extracts product
+3. [Functor.Product](../../theories/Cat/Functor/Product.v) extracts product
    comparison maps and naturality without terminal assumptions; the existing
    cartesian-functor interface delegates to it.
    [Exponential.Preservation](../../theories/Cat/Exponential/Preservation.v)
@@ -234,7 +234,7 @@ The construction has reusable prerequisites rather than model-specific proofs:
    右伴随极限保持性及图式同构运输；全忠实反映不要求本质满性。
    [Equivalence.Cartesian](../../theories/Cat/Equivalence/Cartesian.v) 将其特化为
    空形状及对象对形状的极限，分别选择终对象及积。
-3. [Functor.ProductPreservation](../../theories/Cat/Functor/ProductPreservation.v) 抽取不要求终对象的积比较
+3. [Functor.Product](../../theories/Cat/Functor/Product.v) 抽取不要求终对象的积比较
    及自然性，原笛卡尔函子接口委托它实现。
    [Exponential.Preservation](../../theories/Cat/Exponential/Preservation.v) 在
    全忠实且保持积的函子下反映指数候选；加入指定本质满性后也保持指数。

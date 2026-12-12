@@ -1,7 +1,7 @@
 From Cats Require Import
   Cat.Core
   Cat.Functor.Core
-  Cat.Functor.ProductPreservation
+  Cat.Functor.Product
   Cat.Isomorphism
   Cat.Product.Core
   Cat.Product.Transport

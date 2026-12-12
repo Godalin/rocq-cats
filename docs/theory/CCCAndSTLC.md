@@ -124,7 +124,7 @@ equality. The [abstract selection regression](../../tests/category/ExponentialPr
 checks primitive projection of both selected transposes and of the functor
 comparison's inverse without inspecting their law witnesses.
 
-[Exponential preservation](../../theories/Cat/Functor/ExponentialPreservation.v)
+[Exponential preservation](../../theories/Cat/Functor/Exponential.v)
 characterizes invertibility of the canonical functor comparison by the full
 universal property of mapped evaluation, after the selected inverse product
 comparison. Both directions retain their Type-valued data. The criterion

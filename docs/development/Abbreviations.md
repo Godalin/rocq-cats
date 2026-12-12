@@ -1296,10 +1296,12 @@ source links move together, with no compatibility modules.
 | --- | --- |
 | `Cat.CCC` | `Cat.CCC.Core` |
 | `Cat.Functor.Closed` | `Cat.CCC.Functor` |
+| `Cat.Functor.ProductPreservation` | `Cat.Functor.Product` |
+| `Cat.Functor.ExponentialComparison`, `Cat.Functor.ExponentialPreservation` | `Cat.Functor.Exponential` |
 
 The three general wrappers `functor_exponential_comparison`, `functor_curry`
 and `functor_eval` move from the former Closed module to
-`Cat.Functor.ExponentialComparison`. Their weaker hypotheses and public
+`Cat.Functor.Exponential`. Their weaker hypotheses and public
 names remain; the comparison is a transparent view of the existing
 `preserved_exponential_comparison` construction.
 
@@ -1479,10 +1481,10 @@ in `Cat.CCC.Functor`; the new `isCartF` field belongs to `CartFct` instead.
 | `fct_id` | `fmap_id` | [theories/Cat/Functor/Core.v](../../theories/Cat/Functor/Core.v) |
 | `fct_fmap_proper` | `fmap_proper` | [theories/Cat/Functor/Core.v](../../theories/Cat/Functor/Core.v) |
 | `functor_comp` | `fmap_comp` | [theories/Cat/Functor/Core.v](../../theories/Cat/Functor/Core.v) |
-| `functor_curry` | `fct_curry` | [theories/Cat/Functor/ExponentialComparison.v](../../theories/Cat/Functor/ExponentialComparison.v) |
-| `functor_eval` | `fct_eval` | [theories/Cat/Functor/ExponentialComparison.v](../../theories/Cat/Functor/ExponentialComparison.v) |
+| `functor_curry` | `fct_curry` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
+| `functor_eval` | `fct_eval` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
 | `functor_exponential` | `fct_exp` | [theories/Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
-| `functor_exponential_comparison` | `fct_exp_cmp` | [theories/Cat/Functor/ExponentialComparison.v](../../theories/Cat/Functor/ExponentialComparison.v) |
+| `functor_exponential_comparison` | `fct_exp_cmp` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
 | `functor_exponential_comparison_comp` | `fct_exp_cmp_comp` | [theories/Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
 | `functor_fmap_proper` | `fmap_proper` | [theories/Cat/Functor/Core.v](../../theories/Cat/Functor/Core.v) |
 | `functor_fully_faithful_iff_hom_iso` | `fct_fully_faithful_iff_hom_iso` | [theories/Instance/Set/Hom.v](../../theories/Instance/Set/Hom.v) |
@@ -1555,8 +1557,8 @@ in `Cat.CCC.Functor`; the new `isCartF` field belongs to `CartFct` instead.
 | `ordinal_functor_rank_iso` | `ordinal_fct_rank_iso` | [theories/Cat/Shape/Ordinal.v](../../theories/Cat/Shape/Ordinal.v) |
 | `ordinal_functor_rebuild_iso` | `ordinal_fct_rebuild_iso` | [theories/Cat/Shape/Ordinal.v](../../theories/Cat/Shape/Ordinal.v) |
 | `preserved_exponential_boundary` | `exp_cmp_boundary` | [theories/Cat/Functor/ComparisonNaturality.v](../../theories/Cat/Functor/ComparisonNaturality.v) |
-| `preserved_exponential_comparison` | `exp_cmp` | [theories/Cat/Functor/ExponentialComparison.v](../../theories/Cat/Functor/ExponentialComparison.v) |
-| `preserved_exponential_comparison_comp` | `exp_cmp_comp` | [theories/Cat/Functor/ExponentialComparison.v](../../theories/Cat/Functor/ExponentialComparison.v) |
+| `preserved_exponential_comparison` | `exp_cmp` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
+| `preserved_exponential_comparison_comp` | `exp_cmp_comp` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
 | `preserved_exponential_computes` | `preserved_exp_computes` | [tests/category/ProductPreservation.v](../../tests/category/ProductPreservation.v) |
 | `preserved_exponential_natural` | `exp_cmp_natural` | [theories/Cat/Functor/ComparisonNaturality.v](../../theories/Cat/Functor/ComparisonNaturality.v) |
 | `psh_exponential_unique` | `psh_exp_unique` | [theories/Instance/Set/PresheafExponential.v](../../theories/Instance/Set/PresheafExponential.v) |
@@ -1622,13 +1624,13 @@ The earlier fct/exp table's targets are updated to these final names.
 
 | Previous identifier | Current identifier | Source |
 | --- | --- | --- |
-| `preserved_exp_comparison` | `exp_cmp` | [theories/Cat/Functor/ExponentialComparison.v](../../theories/Cat/Functor/ExponentialComparison.v) |
-| `preserved_exp_comparison_comp` | `exp_cmp_comp` | [theories/Cat/Functor/ExponentialComparison.v](../../theories/Cat/Functor/ExponentialComparison.v) |
-| `preserved_eval` | `exp_cmp_eval` | [theories/Cat/Functor/ExponentialComparison.v](../../theories/Cat/Functor/ExponentialComparison.v) |
-| `preserved_curry` | `exp_cmp_curry` | [theories/Cat/Functor/ExponentialComparison.v](../../theories/Cat/Functor/ExponentialComparison.v) |
+| `preserved_exp_comparison` | `exp_cmp` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
+| `preserved_exp_comparison_comp` | `exp_cmp_comp` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
+| `preserved_eval` | `exp_cmp_eval` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
+| `preserved_curry` | `exp_cmp_curry` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
 | `preserved_exp_natural` | `exp_cmp_natural` | [theories/Cat/Functor/ComparisonNaturality.v](../../theories/Cat/Functor/ComparisonNaturality.v) |
 | `preserved_exp_boundary` | `exp_cmp_boundary` | [theories/Cat/Functor/ComparisonNaturality.v](../../theories/Cat/Functor/ComparisonNaturality.v) |
-| `fct_exp_comparison` | `fct_exp_cmp` | [theories/Cat/Functor/ExponentialComparison.v](../../theories/Cat/Functor/ExponentialComparison.v) |
+| `fct_exp_comparison` | `fct_exp_cmp` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
 | `fct_exp_comparison_comp` | `fct_exp_cmp_comp` | [theories/Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
 | `empty_constant_exp_comparison` | `empty_constant_exp_cmp` | [tests/category/ProductPreservation.v](../../tests/category/ProductPreservation.v) |
 | `exp_comparison_large_equality` | `exp_cmp_large_equality` | [tests/category/ProductPreservation.v](../../tests/category/ProductPreservation.v) |

@@ -5,7 +5,7 @@ From Cats Require Import
   Cat.Product.Transport
   Cat.Exponential.Core
   Cat.Exponential.Functor
-  Cat.Functor.ExponentialComparison
+  Cat.Functor.Exponential
   Cat.Pullback.
 
 (** * Gluing Exponentials from Particular Pullbacks

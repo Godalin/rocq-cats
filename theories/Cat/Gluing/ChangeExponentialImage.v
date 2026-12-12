@@ -6,7 +6,7 @@ From Cats Require Import
   Cat.Exponential.Core
   Cat.Exponential.Transport
   Cat.Comma.Isomorphism
-  Cat.Functor.ExponentialComparison
+  Cat.Functor.Exponential
   Cat.Pullback
   Cat.Gluing.ChangeProduct.
 

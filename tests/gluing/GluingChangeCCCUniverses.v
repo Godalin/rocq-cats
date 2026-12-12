@@ -3,7 +3,7 @@ From Cats Require Import
   Cat.Terminal
   Cat.Product.Core
   Cat.Exponential.Core
-  Cat.Functor.ExponentialPreservation
+  Cat.Functor.Exponential
   Cat.Gluing.ChangeCCC
   Cat.CCC.Functor
   Cat.Pullback.

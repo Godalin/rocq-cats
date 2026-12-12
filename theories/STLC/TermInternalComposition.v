@@ -11,7 +11,6 @@ From Cats Require Import
   Cat.Core
   Cat.Natural
   Cat.Functor.Core
-  Cat.Functor.ProductPreservation
   Cat.Functor.FiniteProducts
   Cat.Functor.Product
   Cat.Product.Core

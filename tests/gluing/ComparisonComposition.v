@@ -4,7 +4,7 @@ From Cats Require Import
   Cat.Product.Core
   Cat.Exponential.Core
   Cat.Exponential.Functor
-  Cat.Functor.ExponentialComparison
+  Cat.Functor.Exponential
   Cat.Limit.Exponential
   Cat.Diagram.Core
   Instance.Set.Core

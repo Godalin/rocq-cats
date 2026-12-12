@@ -543,7 +543,7 @@ in [CCC/Functor.v](../../theories/Cat/CCC/Functor.v), and the category of
 complete CCCs in [CCC/Category.v](../../theories/Cat/CCC/Category.v).
 The former `Cat.CCC` and `Cat.Functor.Closed` module paths are removed
 without compatibility stubs. General exponential comparison wrappers now
-live in `Cat.Functor.ExponentialComparison`, as transparent views of its
+live in `Cat.Functor.Exponential`, as transparent views of its
 existing construction. They do not import the CCC theory.
 
 `CCCCat` uses complete bundles as objects and CCC-preserving functors as
