@@ -824,10 +824,10 @@ Constraint p < n.
 Constraint n < l.
 Context (G : Graph@{o e p}) (H : Graph@{o p e}) (K : Graph@{n e p}).
 
-Definition high_eq_graph_path (x y : @Vtx G)
+Definition high_eq_graph_path (x y : G)
   : Type@{e}
   := Path G x y.
-Definition low_eq_graph_path (x y : @Vtx H)
+Definition low_eq_graph_path (x y : H)
   : Type@{p}
   := Path H x y.
 Definition high_eq_free
@@ -857,30 +857,30 @@ Definition low_eq_finite_graph {n : nat} (k : Fin n → Fin n → nat)
   := FiniteGraph k.
 
 Context `{HEC : !HasEqualizer C} `{HED : !HasEqualizer D}.
-Context `{HOC : !HasLimitsOfShape C (DiscreteCat (@Vtx G))}.
+Context `{HOC : !HasLimitsOfShape C (DiscreteCat G)}.
 Context `{HGC : !HasLimitsOfShape C (DiscreteCat (GraphEdges G))}.
-Context `{HOD : !HasLimitsOfShape D (DiscreteCat (@Vtx G))}.
+Context `{HOD : !HasLimitsOfShape D (DiscreteCat G)}.
 Context `{HGD : !HasLimitsOfShape D (DiscreteCat (GraphEdges G))}.
 Definition high_eq_graph_generated_limits
   := @GraphProductsEqualizerLimits G C HOC HGC HEC.
 Definition low_eq_graph_generated_limits
   := @GraphProductsEqualizerLimits G D HOD HGD HED.
 
-Context (HFC : ∀ x : @Vtx G,
-  HasLimitsOfShape C (DiscreteCat (∃ y : @Vtx G, Edge x y))).
-Context (HFD : ∀ x : @Vtx G,
-  HasLimitsOfShape D (DiscreteCat (∃ y : @Vtx G, Edge x y))).
+Context (HFC : ∀ x : G,
+  HasLimitsOfShape C (DiscreteCat (∃ y : G, x →[G] y))).
+Context (HFD : ∀ x : G,
+  HasLimitsOfShape D (DiscreteCat (∃ y : G, x →[G] y))).
 Definition high_eq_sigma_edge_products
-  := @SigmaProductLimits C (@Vtx G) (λ x, ∃ y : @Vtx G, Edge x y) HOC HFC.
+  := @SigmaProductLimits C G (λ x, ∃ y : G, x →[G] y) HOC HFC.
 Definition low_eq_sigma_edge_products
-  := @SigmaProductLimits D (@Vtx G) (λ x, ∃ y : @Vtx G, Edge x y) HOD HFD.
+  := @SigmaProductLimits D G (λ x, ∃ y : G, x →[G] y) HOD HFD.
 (** Opposite graph colimits need only vertex and generator-source coproducts,
     while preserving either ordering of target hom and equality levels. *)
 
 Context `{HQC : !HasCoequalizer C} `{HQD : !HasCoequalizer D}.
-Context `{HCO : !HasColimitsOfShape C (DiscreteCat (@Vtx G))}.
+Context `{HCO : !HasColimitsOfShape C (DiscreteCat G)}.
 Context `{HCG : !HasColimitsOfShape C (DiscreteCat (GraphEdges (G^opG)))}.
-Context `{HDO : !HasColimitsOfShape D (DiscreteCat (@Vtx G))}.
+Context `{HDO : !HasColimitsOfShape D (DiscreteCat G)}.
 Context `{HDG : !HasColimitsOfShape D (DiscreteCat (GraphEdges (G^opG)))}.
 
 Definition high_eq_graph_colimits

@@ -17,7 +17,7 @@ From Cats Require Export
 
 Definition GraphTargets {G : Graph} {C : Cat} (D : Fct (FreeCat G) C)
     (a : GraphEdges G)
-  : @Ob C
+  : C
   := D a.2.1.
 
 (** ** Limits of Graph-Generated Diagrams
@@ -57,14 +57,15 @@ Definition graph_product_target
 
 (** 等化生成边约束，得到每条边上的交换性。 *)
 
-Lemma graph_product_comm {E : @Ob C} (e : Hom E ∏[DiagramObj D])
+Lemma graph_product_comm {E : C} (e : Hom E ∏[DiagramObj D])
     (H : graph_product_source ∘ e ≈ graph_product_target ∘ e)
-    {x y : @Vtx G} (f : Edge x y)
+    {x y : G} (f : x →[G] y)
   : fmap D (ιG f) ∘ (π∏[DiagramObj D] x ∘ e) ≈ π∏[DiagramObj D] y ∘ e.
 Proof.
   pose (a := ((x; (y; f)) : GraphEdges G)).
   transitivity ((π∏[GraphTargets D] a ∘ graph_product_source) ∘ e).
-  - unfold graph_product_source. rewrite indexed_product_β, comp_assoc. reflexivity.
+  - unfold graph_product_source.
+    rewrite indexed_product_β, comp_assoc. reflexivity.
   - rewrite comp_assoc, H, <- comp_assoc.
     unfold graph_product_target. rewrite indexed_product_β. reflexivity.
 Qed.
@@ -73,7 +74,7 @@ Qed.
 
 (** 将顶点上的等化子锥腿延拓到所有自由路径。 *)
 
-Definition GraphEqualizerCone {E : @Ob C} (e : Hom E ∏[DiagramObj D])
+Definition GraphEqualizerCone {E : C} (e : Hom E ∏[DiagramObj D])
     (H : graph_product_source ∘ e ≈ graph_product_target ∘ e)
   : E ⇒Δ D
   := @FreeCone G C D E (λ x, π∏[DiagramObj D] x ∘ e)
@@ -83,7 +84,7 @@ Definition GraphEqualizerCone {E : @Ob C} (e : Hom E ∏[DiagramObj D])
 
 (** 生成边约束的等化子给出自由图式的极限。 *)
 
-Definition graph_products_equalizer_limit {E : @Ob C}
+Definition graph_products_equalizer_limit {E : C}
     {e : Hom E ∏[DiagramObj D]}
     (H : graph_product_source ∘ e ≈ graph_product_target ∘ e)
     (HE : is_equalizer graph_product_source graph_product_target E e)
@@ -110,7 +111,9 @@ Program Definition GraphProductsEqualizerLimit `{HE : !HasEqualizer C}
   ; limit_cone := GraphEqualizerCone
       ιeq[graph_product_source, graph_product_target] equalizer_comm
   |}.
-Next Obligation. apply graph_products_equalizer_limit. exact equalizer_universal. Defined.
+Next Obligation.
+  apply graph_products_equalizer_limit. exact equalizer_universal.
+Defined.
 
 End GraphLimits.
 
@@ -120,7 +123,7 @@ End GraphLimits.
 (** 由顶点积、生成边积及等化子选择自由形状的全部极限。 *)
 
 Program Definition GraphProductsEqualizerLimits {G : Graph} {C : Cat}
-    `{HO : !HasLimitsOfShape C (DiscreteCat (@Vtx G))}
+    `{HO : !HasLimitsOfShape C (DiscreteCat G)}
     `{HG : !HasLimitsOfShape C (DiscreteCat (GraphEdges G))}
     `{HE : !HasEqualizer C}
   : HasLimitsOfShape C (FreeCat G)

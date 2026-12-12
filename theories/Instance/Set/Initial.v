@@ -1,3 +1,4 @@
+From Cats.Set Require Export Empty.
 From Cats Require Import
   Cat.Core
   Cat.Terminal
@@ -6,20 +7,6 @@ From Cats Require Import
 (** * An Initial Setoid *)
 
 (** * 始广集 *)
-
-(** The empty carrier as a setoid. *)
-
-(** 空载体所组成的广集。 *)
-
-Program Definition EmptyS@{u r}
-  : SetC@{u r}
-  :=
-  {|carrier := Empty_set
-  ; carrier_equiv := λ _ _, unit
-  |}.
-Next Obligation.
-  split; red; intros; exact tt.
-Defined.
 
 (** Choose the empty setoid as the initial object. *)
 

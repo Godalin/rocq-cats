@@ -14,8 +14,8 @@ From Cats Require Import
 
 (** 将两个源对象及共同目标赋给余跨度顶点。 *)
 
-Definition CospanOb {C : Cat} (X Y Z : @Ob C) (v : CospanVtx)
-  : @Ob C
+Definition CospanOb {C : Cat} (X Y Z : C) (v : CospanVtx)
+  : C
   := match v with
   | cospan_left => X
   | cospan_right => Y
@@ -26,9 +26,9 @@ Definition CospanOb {C : Cat} (X Y Z : @Ob C) (v : CospanVtx)
 
 (** 将余跨度生成边保相等地送到对应箭头。 *)
 
-Program Definition cospan_edge_resp {C : Cat} {X Y Z : @Ob C}
-    (f : Hom X Z) (g : Hom Y Z) (x y : CospanVtx)
-  : @EdgeSet CospanGraph x y →r HomSet (CospanOb X Y Z x) (CospanOb X Y Z y)
+Program Definition cospan_edge_resp {C : Cat} {X Y Z : C}
+    (f : Hom X Z) (g : Hom Y Z) (x y : CospanGraph)
+  : EdgeSet x y →r HomSet (CospanOb X Y Z x) (CospanOb X Y Z y)
   :=
   {|func e := _
   |}.
@@ -37,13 +37,13 @@ Next Obligation.
 Defined.
 Next Obligation.
   intros e e' H. destruct x, y; cbn in *; destruct e, e'; reflexivity.
-Defined.
+Qed.
 
 (** The graph interpretation of a pair of arrows with common target. *)
 
 (** 共同目标的两条箭头对应的图解释。 *)
 
-Program Definition CospanGraphMap {C : Cat} {X Y Z : @Ob C}
+Program Definition CospanGraphMap {C : Cat} {X Y Z : C}
     (f : Hom X Z) (g : Hom Y Z)
   : CospanGraph →G UnderlyingGraph C
   :=
@@ -55,7 +55,7 @@ Program Definition CospanGraphMap {C : Cat} {X Y Z : @Ob C}
 
 (** 将余跨度解释延拓为自由图式。 *)
 
-Definition CospanDiagram {C : Cat} {X Y Z : @Ob C} (f : Hom X Z) (g : Hom Y Z)
+Definition CospanDiagram {C : Cat} {X Y Z : C} (f : Hom X Z) (g : Hom Y Z)
   : Fct CospanShape C
   := FreeF (CospanGraphMap f g).
 
@@ -65,7 +65,7 @@ Notation "'⟨' f '→←' g '⟩D'" := (CospanDiagram f g) : cat_scope.
 
 (** 用交换的两条锥腿构造任意余跨度图式上的锥。 *)
 
-Definition CospanConeOver {C : Cat} {D : Fct CospanShape C} {P : @Ob C}
+Definition CospanConeOver {C : Cat} {D : Fct CospanShape C} {P : C}
     (p : Hom P (D cospan_left)) (q : Hom P (D cospan_right))
     (H : fmap D (path_edge cospan_l) ∘ p ≈ fmap D (path_edge cospan_r) ∘ q)
   : P ⇒Δ D.
@@ -85,7 +85,7 @@ Defined.
 
 (** 给定余跨度图式上的拉回候选锥。 *)
 
-Definition CospanCone {C : Cat} {X Y Z P : @Ob C}
+Definition CospanCone {C : Cat} {X Y Z P : C}
     {f : Hom X Z} {g : Hom Y Z} (p : Hom P X) (q : Hom P Y)
     (H : f ∘ p ≈ g ∘ q)
   : P ⇒Δ ⟨f →← g⟩D
@@ -95,7 +95,7 @@ Definition CospanCone {C : Cat} {X Y Z P : @Ob C}
 
 (** 余跨度锥的两条外侧锥腿具有相等复合。 *)
 
-Lemma cospan_cone_comm {C : Cat} {D : Fct CospanShape C} {P : @Ob C}
+Lemma cospan_cone_comm {C : Cat} {D : Fct CospanShape C} {P : C}
     (κ : P ⇒Δ D)
   : fmap D (path_edge cospan_l) ∘ κ cospan_left ≈
       fmap D (path_edge cospan_r) ∘ κ cospan_right.
@@ -113,7 +113,7 @@ Qed.
 
 (** 对余跨度图式取反得到跨度图式。 *)
 
-Definition SpanDiagram {C : Cat} {X Y Z : @Ob C} (f : Hom Z X) (g : Hom Z Y)
+Definition SpanDiagram {C : Cat} {X Y Z : C} (f : Hom Z X) (g : Hom Z Y)
   : Fct SpanShape C
   := FromDoubleOpF ∘F (CospanDiagram (C := C^op) f g)^opF.
 

@@ -1209,6 +1209,10 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 | `sub_mono _ s` | `sub_mono s`, or `s` at the expected Mono or Hom type | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
 | `Build_Sub X A m` | `MakeSub A {\|sub_mono := m\|}` | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
 | `SubFactorPreorder X` | The inferred `Sub_le_PreOrder` instance for `Sub_le X` | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
+| `@Vtx G` | `G` as a type, or `Graph_carrier G` | [Graph/Core.v](../../theories/Graph/Core.v) |
+| `@Edge G x y` | `x →[G] y` | [Graph/Core.v](../../theories/Graph/Core.v) |
+| `@EdgeSet G x y` | `EdgeSet x y` for `x y : G` | [Graph/Core.v](../../theories/Graph/Core.v) |
+| `Build_Graph V E` | `MakeGraph V {\|EdgeSet := E\|}` | [Graph/Core.v](../../theories/Graph/Core.v) |
 | `slice_map f` | `SliceHomToHom f`, or `f` at the expected Hom type | [Slice/Core.v](../../theories/Cat/Slice/Core.v) |
 | `element_map_base P f` | `ElementMapToHom f`, or `f` at the expected Hom type | [Presheaf/Elements.v](../../theories/Cat/Presheaf/Elements.v) |
 | `element_map_eq P f` | `element_map_eq f` | [Presheaf/Elements.v](../../theories/Cat/Presheaf/Elements.v) |

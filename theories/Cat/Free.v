@@ -18,25 +18,21 @@ From Cats Require Import
 Program Definition FreeCat (G : Graph)
   : Cat
   :=
-  {|Ob := @Vtx G
+  {|Ob := G
   ; HomSet := PathS G
-  ; id x := path_id x
-  ; comp x y z := path_comp
+  ; id x := εG x
+  ; comp x y z g f := g ∘P f
   |}.
-Next Obligation. apply path_id_r. Defined.
-Next Obligation. apply path_id_l. Defined.
-Next Obligation. apply path_assoc. Defined.
+Next Obligation. apply path_id_r. Qed.
+Next Obligation. apply path_id_l. Qed.
+Next Obligation. apply path_assoc. Qed.
 
 (** Forget identities and composition, retaining hom-setoids as edge sets. *)
 
 (** 忘却恒等与复合，保留 Hom 广集作为边集。 *)
 
-Program Definition UnderlyingGraph (C : Cat)
-  : Graph
-  :=
-  {|Vtx := @Ob C
-  ; EdgeSet := @HomSet C
-  |}.
+Definition UnderlyingGraph (C : Cat) : Graph
+  := MakeGraph C {|EdgeSet := @HomSet C|}.
 
 (** ** Interpreting a Free Category
 
@@ -96,8 +92,8 @@ Program Definition FreeF
       ; fmap_comp := _
       |}
   |}.
-Next Obligation. reflexivity. Defined.
-Next Obligation. reflexivity. Defined.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
 
 End Interpretation.
 
@@ -106,7 +102,7 @@ End Interpretation.
 (** 延拓函子在每条生成边上具有给定作用。 *)
 
 Lemma free_extend_β {G : Graph} {C : Cat} (D : G →G UnderlyingGraph C)
-    {x y} (e : Edge x y)
+    {x y} (e : x →[G] y)
   : fmap (FreeF D) (path_edge e) ≈ edge_map D e.
 Proof. reflexivity. Qed.
 
@@ -125,7 +121,9 @@ Program Definition RestrictGraph {G : Graph} {C : Cat}
       {|func e := fmap F (path_edge e)
       |}
   |}.
-Next Obligation. intros e f H. apply fmap_proper. apply path_edge_equiv. exact H. Qed.
+Next Obligation.
+  intros e f H. apply fmap_proper. apply path_edge_equiv. exact H.
+Qed.
 
 (** Restriction followed by free extension recovers the original path action. *)
 
@@ -151,7 +149,7 @@ Qed.
 Program Definition FreeN {G : Graph} {C : Cat}
     {F H : Fct (FreeCat G) C}
     (α : ∀ x, Hom (F x) (H x))
-    (Hα : ∀ x y (e : Edge x y),
+    (Hα : ∀ x y (e : x →[G] y),
       α y ∘ fmap F (path_edge e) ≈ fmap H (path_edge e) ∘ α x)
   : F ⇒ H
   := MakeNat {|nt := α|} {|nat_naturality := _|}.
@@ -196,8 +194,8 @@ Program Definition OpFreeF (G : Graph)
       ; fmap_comp := _
       |}
   |}.
-Next Obligation. reflexivity. Defined.
-Next Obligation. reflexivity. Defined.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
 
 (** Every opposite free arrow has its reversed path as a chosen preimage. *)
 
@@ -205,7 +203,7 @@ Next Obligation. reflexivity. Defined.
 
 Definition op_free_full (G : Graph)
   : is_full (OpFreeF G).
-Proof. intros x y p. exists (path_op p). apply path_unop_op. Defined.
+Proof. intros x y p. exists p^opP. apply path_unop_op. Defined.
 
 (** The comparison is identity on vertices, hence essentially surjective. *)
 
@@ -230,8 +228,8 @@ Program Definition UnopFreeF (G : Graph)
       ; fmap_comp := _
       |}
   |}.
-Next Obligation. reflexivity. Defined.
-Next Obligation. reflexivity. Defined.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
 
 (** Reading back paths supplies the inverse comparison's chosen preimages. *)
 
@@ -239,7 +237,7 @@ Next Obligation. reflexivity. Defined.
 
 Definition unop_free_full (G : Graph)
   : is_full (UnopFreeF G).
-Proof. intros x y p. exists (path_unop p). apply path_op_unop. Defined.
+Proof. intros x y p. exists p^unopP. apply path_op_unop. Defined.
 
 (** The inverse comparison also keeps all vertices. *)
 
