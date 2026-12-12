@@ -1,4 +1,5 @@
 From Cats Require Export Graph.Core.
+From Cats.Set Require Import Empty.
 
 (** * A Walking Cospan
 
@@ -19,10 +20,10 @@ Inductive CospanVtx
 Definition CospanEdge (x y : CospanVtx)
   : Type
   := match x, y with
-  | cospan_left, cospan_tip => unit
-  | cospan_right, cospan_tip => unit
-  | _, _ => Empty_set
-  end.
+    | cospan_left, cospan_tip => unit
+    | cospan_right, cospan_tip => unit
+    | _, _ => Empty_set
+    end.
 
 (** The graph with two arrows into one common target. *)
 
@@ -30,28 +31,28 @@ Definition CospanEdge (x y : CospanVtx)
 
 Program Definition CospanGraph
   : Graph
-  :=
-  {|Vtx := CospanVtx
-  ; EdgeSet x y :=
-      {|carrier := CospanEdge x y
-      ; carrier_equiv _ _ := unit
-      |}
-  |}.
-Next Obligation. split; repeat intro; exact tt. Defined.
+  := MakeGraph CospanVtx
+    {|EdgeSet x y :=
+        {|carrier := CospanEdge x y
+        ; carrier_equiv _ _ := unit
+        |}
+    |}.
+Next Obligation. split; repeat intro; exact tt. Qed.
 
 (** The left generating edge of the cospan graph. *)
 
 (** 余跨度图的左生成边。 *)
 
 Definition cospan_l
-  : @Edge CospanGraph cospan_left cospan_tip
+  : cospan_left →[CospanGraph] cospan_tip
   := tt.
+
 (** The right generating edge of the cospan graph. *)
 
 (** 余跨度图的右生成边。 *)
 
 Definition cospan_r
-  : @Edge CospanGraph cospan_right cospan_tip
+  : cospan_right →[CospanGraph] cospan_tip
   := tt.
 
 (** * Two Vertices with a Set of Parallel Generators
@@ -63,21 +64,9 @@ Definition cospan_r
 
     边集保留指定相等，不因端点相同就把不同标签等同。 *)
 
-Program Definition LabelledArrowGraph (S : SetC)
-  : Graph
-  :=
-  {|Vtx := bool
-  ; EdgeSet x y :=
-      if x then {|carrier := Empty_set
-                ; carrier_equiv _ _ := unit
-                |}
-      else if y then S
-      else {|carrier := Empty_set
-           ; carrier_equiv _ _ := unit
-           |}
-  |}.
-Next Obligation. split; repeat intro; exact tt. Defined.
-Next Obligation. split; repeat intro; exact tt. Defined.
+Definition LabelledArrowGraph (S : SetC) : Graph
+  := MakeGraph bool
+    {|EdgeSet (x y : bool) := if x then EmptyS else if y then S else EmptyS|}.
 
 (** The two-vertex graph with two independent parallel generators. *)
 
@@ -96,12 +85,13 @@ Definition ParallelGraph
 (** 第一条平行生成边。 *)
 
 Definition parallel_l
-  : @Edge ParallelGraph false true
+  : false →[ParallelGraph] true
   := false.
+
 (** The second parallel generator. *)
 
 (** 第二条平行生成边。 *)
 
 Definition parallel_r
-  : @Edge ParallelGraph false true
+  : false →[ParallelGraph] true
   := true.

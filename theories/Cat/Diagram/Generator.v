@@ -32,7 +32,7 @@ Minks.Mixin GenNat {G : Graph} {C : Cat}
   :=
   { generator_component :> ∀ x, Hom (D x) (E x)
   ; generator_naturality
-    : ∀ x y (e : Edge x y),
+    : ∀ x y (e : x →[G] y),
       generator_component y ∘ edge_map D e
         ≈ edge_map E e ∘ generator_component x
   }.

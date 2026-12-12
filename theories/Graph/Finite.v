@@ -10,9 +10,6 @@ From Cats.Set Require Export Finite.
 
     有限位置同时标记顶点与每对端点间的平行生成边，不携带端点相等证明字段。 *)
 
-Program Definition FiniteGraph@{o e p +} {n : nat} (k : Fin n → Fin n → nat)
+Definition FiniteGraph@{o e p +} {n : nat} (k : Fin n → Fin n → nat)
   : Graph@{o e p}
-  :=
-  {|Vtx := Fin n
-  ; EdgeSet x y := FinS (k x y)
-  |}.
+  := MakeGraph (Fin n) {|EdgeSet x y := FinS (k x y)|}.
