@@ -165,7 +165,7 @@ Qed.
 (** 经保留的子对象比较传递已有最小像性质；见证仍是实际分解因子。 *)
 
 Definition topos_image_pullback_is_image
-  : is_image v (sub_mono _ (Sub_fmap k (ToposImage f))).
+  : is_image v (Sub_fmap k (ToposImage f)).
 Proof.
   split.
   - exists topos_image_pullback_factor.
@@ -184,7 +184,7 @@ Theorem topos_image_pullback_factor_epi
 Proof.
   exact (@image_factor_epi C (@ProductPullbackEqualizer C HP PB)
     P Z (Sub_fmap k (ToposImage f)) v
-    (sub_mono _ (Sub_fmap k (ToposImage f))) topos_image_pullback_is_image
+    (Sub_fmap k (ToposImage f)) topos_image_pullback_is_image
     topos_image_pullback_factor topos_image_pullback_factor_comm).
 Qed.
 
@@ -216,8 +216,8 @@ Theorem image_predicate_epi {X Y : C} (f : Hom X Y)
     (E : image_predicate f ≈ truth ∘ !)
   : is_epi f.
 Proof.
-  assert (T : is_factored_through (ToposImage f) id[Y]).
-  { apply (fst (classifier_char_factor (sub_mono _ (ToposImage f)) id[Y])).
+  assert (T : id_Sub ≲Sub ToposImage f).
+  { apply (fst (classifier_char_factor (ToposImage f) id[Y])).
     unfold ToposImage. rewrite classified_sub_char, E, comp_id_r. reflexivity. }
   assert (I : is_image f (Mono_id : Y ↣ Y)).
   { split.

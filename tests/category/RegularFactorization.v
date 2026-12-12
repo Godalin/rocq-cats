@@ -26,7 +26,7 @@ Let RF := @ToposRegularFactorization C _ _ _ _ _.
 
 Example original_object : @RegularFactorObj C RF _ _ f = (ToposImage f : C) := eq_refl.
 Example original_factor : @regular_factor C RF _ _ f = topos_image_factor f := eq_refl.
-Example original_mono : @regular_mono C RF _ _ f = sub_mono _ (ToposImage f) := eq_refl.
+Example original_mono : @regular_mono C RF _ _ f = ToposImage f := eq_refl.
 Example original_equation : @regular_factor_comm C RF _ _ f = topos_image_factor_comm f := eq_refl.
 Example original_regularity
   : @regular_factor_regular C RF _ _ f = topos_image_factor_regular f := eq_refl.

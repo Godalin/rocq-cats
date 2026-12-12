@@ -120,7 +120,7 @@ Definition image_predicates_name {X Y : C} (f : Hom X Y)
   : is_factored_through (ImagePredicates f) (exp_name q).
 Proof.
   apply (fst (classifier_char_factor
-    (sub_mono _ (ImagePredicates f)) (exp_name q))).
+    (ImagePredicates f) (exp_name q))).
   unfold ImagePredicates. rewrite classified_sub_char.
   unfold image_contains. rewrite forall_predicate_comp.
   apply (snd (forall_predicate_true X _)).
@@ -165,7 +165,7 @@ Definition ToposImage {X Y : C} (f : Hom X Y)
 Definition topos_image_factored {X Y : C} (f : Hom X Y)
   : is_factored_through (ToposImage f) f.
 Proof.
-  apply (fst (classifier_char_factor (sub_mono _ (ToposImage f)) f)).
+  apply (fst (classifier_char_factor (ToposImage f) f)).
   unfold ToposImage. rewrite classified_sub_char. apply image_predicate_factor.
 Defined.
 
@@ -194,8 +194,8 @@ Definition topos_image_minimal {X Y : C} (f : Hom X Y) (s : Sub Y)
     (H : is_factored_through s f)
   : ToposImage f ≲Sub s
   := sub_factor_comp
-      (image_predicate_le f (χ (sub_mono _ s))
-        (snd (classifier_char_factor (sub_mono _ s) f) H))
+      (image_predicate_le f (χ s)
+        (snd (classifier_char_factor s f) H))
       (fst (classified_char_sub s)).
 
 (** This Type-valued correspondence is the image's least-subobject
@@ -243,7 +243,7 @@ Qed.
 (** 单态射自身已是包含它的最小子对象。 *)
 
 Definition topos_image_mono {X Y : C} (m : X ↣ Y)
-  : ToposImage m ~Sub {|sub := X; sub_mono := m|}.
+  : ToposImage m ~Sub MakeSub X {|sub_mono := m|}.
 Proof.
   split.
   - apply topos_image_minimal. exists (@Cats.Cat.Core.id C X).
@@ -274,7 +274,7 @@ Defined.
 (** 此构造满足一般候选像性质，保留其分解因子与各最小性中介。 *)
 
 Definition topos_image_is_image {X Y : C} (f : Hom X Y)
-  : is_image f (sub_mono _ (ToposImage f))
+  : is_image f (ToposImage f)
   := (topos_image_factored f, topos_image_minimal f).
 
 (** The general image theorem proves the factor epimorphic using the
@@ -286,7 +286,7 @@ Theorem topos_image_factor_epi {X Y : C} (f : Hom X Y)
   : is_epi (topos_image_factor f).
 Proof.
   exact (@image_factor_epi C (@ProductPullbackEqualizer C HP PB)
-    X Y (ToposImage f) f (sub_mono _ (ToposImage f))
+    X Y (ToposImage f) f (ToposImage f)
     (topos_image_is_image f) (topos_image_factor f)
     (topos_image_factor_comm f)).
 Qed.

@@ -12,7 +12,7 @@ Let H : ToposImage f ∘ topos_image_factor f ≈ m ∘ e
   := topos_image_factor_comm f.
 
 Definition chosen_image_compare
-  := epi_mono_compare e E m (topos_image_factor f) (sub_mono _ (ToposImage f)) H.
+  := epi_mono_compare e E m (topos_image_factor f) (ToposImage f) H.
 
 Example chosen_image_compare_source
   : chosen_image_compare ∘ e ≈ topos_image_factor f.
@@ -24,7 +24,7 @@ Proof. apply epi_mono_compare_target. Qed.
 
 Definition chosen_image_compare_iso : is_iso chosen_image_compare
   := epi_mono_compare_iso e E m (topos_image_factor f)
-      (topos_image_factor_epi f) (sub_mono _ (ToposImage f)) H.
+      (topos_image_factor_epi f) (ToposImage f) H.
 
 Example chosen_image_compare_rewrite {Q : C} (x y : Hom Q I) (F : x ≈ y)
   : ToposImage f ∘ (chosen_image_compare ∘ x) ≈ m ∘ y.

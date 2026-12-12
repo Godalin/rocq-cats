@@ -30,7 +30,7 @@ Context {C : Cat} `{HT : !HasTerminal C}
 
 Program Definition ToposRegularFactorization : HasRegularFactorization C
   := {|regular_factorization A B f :=
-        (ToposImage f; (topos_image_factor f; (sub_mono _ (ToposImage f);
+        (ToposImage f; (topos_image_factor f; (ToposImage f;
           (topos_image_factor_comm f, topos_image_factor_regular f))))|}.
 
 End ToposRegularFactorization.

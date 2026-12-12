@@ -152,7 +152,7 @@ Definition predicate_le_mono_restriction {X Y : C} (m : X ↣ Y)
     (f g : Hom Y Ω)
   : f ∧Ω χ m ⊢Ω g ↔ f ∘ m ⊢Ω g ∘ m.
 Proof.
-  pose (s := {|sub := X; sub_mono := m|}).
+  pose (s := MakeSub X {|sub_mono := m|}).
   pose (E := classified_char_sub s).
   pose (R := predicate_le_restriction (χ m) f g).
   pose (K := classified_sub_congr (conjunction_comm f (χ m))). split.

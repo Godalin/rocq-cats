@@ -24,7 +24,8 @@ Context {C : Cat} `{HP : !HasProduct C} {R A Q : C}
   (r s : Hom R A) (J : is_jointly_monic r s) (x y : Hom Q A)
   (M : relation_span r s x y) (N : is_factored_through ⟨r,s⟩ ⟨x,y⟩).
 Example original_object : (RelationSpanSub r s J : C) = R := eq_refl.
-Example original_pair : (sub_mono _ (RelationSpanSub r s J) : Hom R (A × A)) = ⟨r,s⟩ := eq_refl.
+Example original_pair
+  : (RelationSpanSub r s J : Hom R (A × A)) = ⟨r,s⟩ := eq_refl.
 Example forward_factor : (relation_span_pair_factor r s M).1 = M.1 := eq_refl.
 Example backward_factor : (pair_factor_relation_span r s N).1 = N.1 := eq_refl.
 End ProductDisplay.

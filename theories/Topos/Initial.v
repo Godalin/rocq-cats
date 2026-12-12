@@ -56,15 +56,12 @@ Definition bottom_true_section {X Y : C}
   : ∃ s : Hom Y X, m ∘ s ≈ (@Cats.Cat.Core.id C Y).
 Proof.
   pose (B := SubBottom Y).
-  assert (K : χ (sub_mono _ B) ∘ (@Cats.Cat.Core.id C Y) ≈ truth ∘ !).
+  assert (K : χ B ∘ (@Cats.Cat.Core.id C Y) ≈ truth ∘ !).
   { unfold B, SubBottom. rewrite comp_id_r, classified_sub_char. exact H. }
-  destruct (fst (classifier_char_factor (sub_mono _ B)
+  destruct (fst (classifier_char_factor B
     (@Cats.Cat.Core.id C Y)) K)
     as [s Hs].
-  pose (t := sub_bottom
-    {|sub := X
-    ; sub_mono := m
-    |}).
+  pose (t := sub_bottom (MakeSub X {|sub_mono := m|})).
   exists (t.1 ∘ s).
   rewrite <- comp_assoc, <- t.2. symmetry. exact Hs.
 Defined.
@@ -98,7 +95,7 @@ Qed.
 
 Definition ToposInitial
   : C
-  := sub (SubBottom (1 : C)).
+  := SubBottom (1 : C).
 
 (** False is true on its own classified subobject, by the existing
     classified truth criterion. *)
@@ -124,10 +121,8 @@ Qed.
 
 Program Definition InitialProductSub (X : C)
   : Sub (1 : C)
-  :=
-  {|sub := ToposInitial × X
-  ; sub_mono := MakeMono ! {|mor_mono := _|}
-  |}.
+  := MakeSub (ToposInitial × X)
+    {|sub_mono := MakeMono ! {|mor_mono := _|}|}.
 Next Obligation.
   intros Q u v _.
   apply (bottom_true_hom_eq

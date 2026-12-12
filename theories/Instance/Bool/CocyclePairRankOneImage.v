@@ -64,7 +64,7 @@ Proof. reflexivity. Qed.
 
 Section Factor.
 Context (s : @Sub C BoolPairCocycleModel) (h : @Hom C BoolPairCocycleModel s)
-  (K : @HomEq C _ _ a (@comp C _ _ _ (sub_mono _ s) h)).
+  (K : @HomEq C _ _ a (@comp C _ _ _ s h)).
 
 (** Read the original mediator from image minimality. *)
 
@@ -86,7 +86,7 @@ Proof. reflexivity. Qed.
 (** 目标边界是像已有的最小性方程。 *)
 
 Lemma bool_pair_rank_one_image_factor_target
-  : @HomEq C _ _ (@comp C _ _ _ (sub_mono _ s) BoolPairRankOneImageFactor)
+  : @HomEq C _ _ (@comp C _ _ _ s BoolPairRankOneImageFactor)
       (BoolPairRankOneInclusionN c).
 Proof. symmetry. exact (snd bool_pair_rank_one_image s (h;K)).2. Qed.
 
@@ -107,7 +107,7 @@ Qed.
 (** 任何满足目标边界的中介都与此保留中介按指定相等一致。 *)
 
 Lemma bool_pair_rank_one_image_factor_unique (q : @Hom C BoolCocycleModel s)
-  (Q : @HomEq C _ _ (@comp C _ _ _ (sub_mono _ s) q) (BoolPairRankOneInclusionN c))
+  (Q : @HomEq C _ _ (@comp C _ _ _ s q) (BoolPairRankOneInclusionN c))
   : @HomEq C _ _ q BoolPairRankOneImageFactor.
 Proof.
   apply (mor_mono s).

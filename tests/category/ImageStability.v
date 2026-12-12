@@ -33,7 +33,7 @@ Example stable_factor_selected
   := eq_refl.
 
 Definition stable_candidate_image
-  : is_image v (sub_mono _ (Sub_fmap k (ToposImage f)))
+  : is_image v (Sub_fmap k (ToposImage f))
   := topos_image_pullback_is_image H.
 
 Example stable_factor_comm

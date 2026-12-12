@@ -158,10 +158,10 @@ Definition classified_product_sub (A : C) {X : C} (r : Hom X Ω)
 Proof.
   apply (snd (classifier_char_subobject_eq _ _)).
   rewrite classified_sub_char. symmetry.
-  transitivity (χ (sub_mono _ (ClassifiedSub r))
+  transitivity (χ (ClassifiedSub r)
     ∘ (π1 : Hom (X × A) X)).
-  - exact (classifier_char_pullback π1 (sub_mono _ (ClassifiedSub r))
-      (sub_mono _ (SubProduct (ClassifiedSub r) A)) π1
+  - exact (classifier_char_pullback π1 (ClassifiedSub r)
+      (SubProduct (ClassifiedSub r) A) π1
       (product_projection_pullback (ClassifiedSub r) A)).
   - rewrite classified_sub_char. reflexivity.
 Defined.
@@ -176,7 +176,7 @@ Definition predicate_le_product (A : C) {X : C}
   : r ∘ π1 ⊢Ω f ↔ f ∘ (ClassifiedSub r × id) ≈ truth ∘ !.
 Proof.
   pose (E := classified_product_sub A r).
-  pose (F := classifier_char_factor (sub_mono _ (ClassifiedSub f))
+  pose (F := classifier_char_factor (ClassifiedSub f)
     (SubProduct (ClassifiedSub r) A)). split.
   - intros H. pose (K := snd F (sub_factor_comp (snd E) H)).
     rewrite classified_sub_char in K. exact K.

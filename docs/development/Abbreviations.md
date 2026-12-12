@@ -1205,6 +1205,10 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 | `mor m` | `MonoToHom m`, or `m` at the expected Hom type | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
 | `Build_Mono X Y f H` | `MakeMono f {\|mor_mono := H\|}` | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
 | `object_of_Sub m` for `m : X ↣ Y` | Use the domain `X` directly. A subobject coerces to its own domain. | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
+| `sub s` | `SubToOb s`, or `s` at the expected object type | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
+| `sub_mono _ s` | `sub_mono s`, or `s` at the expected Mono or Hom type | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
+| `Build_Sub X A m` | `MakeSub A {\|sub_mono := m\|}` | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
+| `SubFactorPreorder X` | The inferred `Sub_le_PreOrder` instance for `Sub_le X` | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
 | `slice_map f` | `SliceHomToHom f`, or `f` at the expected Hom type | [Slice/Core.v](../../theories/Cat/Slice/Core.v) |
 | `element_map_base P f` | `ElementMapToHom f`, or `f` at the expected Hom type | [Presheaf/Elements.v](../../theories/Cat/Presheaf/Elements.v) |
 | `element_map_eq P f` | `element_map_eq f` | [Presheaf/Elements.v](../../theories/Cat/Presheaf/Elements.v) |

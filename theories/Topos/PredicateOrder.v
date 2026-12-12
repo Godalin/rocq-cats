@@ -60,8 +60,7 @@ Context {C : Cat} `{HT : !HasTerminal C}
 
 Definition PredicatePreorder (X : C)
   : PreOrder (@predicate_le C HT HC PB X)
-  := @pullback_preorder ((@Hom C) X Ω) (Sub X) (Sub_le X)
-      (SubFactorPreorder X) (@ClassifiedSub C HT HC PB X).
+  := pullback_preorder (Sub_le X) ClassifiedSub.
 
 (** Entailment identity keeps the identity factor. *)
 
@@ -129,7 +128,7 @@ Defined.
 Definition predicate_le_truth {X : C} (f g : Hom X Ω)
   : f ⊢Ω g ↔ g ∘ ClassifiedSub f ≈ truth ∘ !.
 Proof.
-  pose (H := classifier_char_factor (sub_mono _ (ClassifiedSub g))
+  pose (H := classifier_char_factor (ClassifiedSub g)
     (ClassifiedSub f)). split.
   - intros K. pose (T := snd H K).
     rewrite classified_sub_char in T. exact T.
@@ -147,9 +146,9 @@ Definition classified_sub_precomp {X Y : C}
 Proof.
   apply (snd (classifier_char_subobject_eq _ _)).
   rewrite classified_sub_char. symmetry.
-  transitivity (χ (sub_mono _ (ClassifiedSub f)) ∘ k).
-  - exact (classifier_char_pullback k (sub_mono _ (ClassifiedSub f))
-      (sub_mono _ (Sub_fmap k (ClassifiedSub f)))
+  transitivity (χ (ClassifiedSub f) ∘ k).
+  - exact (classifier_char_pullback k (ClassifiedSub f)
+      (Sub_fmap k (ClassifiedSub f))
       (pb2 k (ClassifiedSub f)) pullback_universal).
   - rewrite classified_sub_char. reflexivity.
 Defined.
