@@ -5,6 +5,7 @@ From Cats Require Import
 From Cats Require Import
   Instance.Set.Core
   Instance.Set.Fam.Core
+  Instance.Set.Fam.Fixed
   Instance.Set.Fam.Cat
   Instance.Set.Fam.Reindex.
 
@@ -17,29 +18,13 @@ From Cats Require Import
 
 (** 沿其基底分解，将族态射分解经过标准重索引。 *)
 
-Program Definition fam_reindex_factor {X : SetC} (U : FamC)
-    (f : X →r famC_base U)
-    {V : FamC} (g : FamF V U) (u : famC_base V →r X)
-    (H : (f ∘r u) ≈f famF_base g)
+Program Definition fam_reindex_factor {X : SetC} (U : FamC) (f : X →r U)
+    {V : FamC} (g : FamF V U) (u : V →r X)
+    (H : (f ∘r u) ≈f g)
   : FamF V U[f]
-  :=
-  {|famF_base := u
-  ; famF_fam x := transpS U (symmetry (H x)) ∘r famF_fam g x
-  |}.
-Next Obligation.
-  pose (q := λ x, symmetry (H x)).
-  change (transpS U (q y) (famF_fam g y (transpS V p a)) ≈S
-    transpS U (@func_proper _ _ f _ _ (@func_proper _ _ u x y p))
-      (transpS U (q x) (famF_fam g x a))).
-  pose (r := @func_proper _ _ (famF_base g) x y p).
-  assert (t : famF_base g x ≈S f (u y)).
-  { transitivity (famF_base g y); [exact r | exact (q y)]. }
-  transitivity (transpS U (q y) (transpS U r (famF_fam g x a))).
-  - apply func_proper. apply famF_naturality.
-  - transitivity (transpS U t (famF_fam g x a)).
-    + symmetry. apply transpS_comp.
-    + apply transpS_comp.
-Defined.
+  := MakeFamF u
+    {|fiber_map := (fam_map_reindex_comp_iso f u U).1
+        ∘Fam U⟦symmetry H⟧Fam ∘Fam fiber_map g|}.
 
 (** Reindexing is universal among family morphisms above a specified base
     factor. Uniqueness retains base equivalence and compares fibers by
@@ -48,18 +33,18 @@ Defined.
 (** 重索引对给定基底分解上的族态射具有泛性质；唯一性保留基底相等，并通过运输比
     较纤维。 *)
 
-Definition fam_reindex_cartesian {X : SetC} (U : FamC) (f : X →r famC_base U)
+Definition fam_reindex_cartesian {X : SetC} (U : FamC) (f : X →r U)
   : (fam_reindex U f) ⦂ Cart(FamBaseF).
 Proof.
   intros V g u H. exists (fam_reindex_factor U f g u H). split.
   - split.
     + intros x. reflexivity.
-    + exists H. intros x a. apply transpS_inv.
+    + exists H. intros x a.
+      exact (transpS_inv U (symmetry (H x)) (H x) (fiber_map g x a)).
   - intros h [Hbase [p Hp]]. exists Hbase. intros x a.
-    cbn [fam_reindex_factor famF_fam comp_resp func].
     etransitivity.
-    + apply (transpS_comp U (p x)).
-    + apply func_proper. exact (Hp x a).
+    + apply (transpS_comp U (p x) (symmetry (H x))).
+    + exact (func_proper _ _ (transpS U (symmetry (H x))) _ _ (Hp x a)).
 Defined.
 
 (** This chosen structure is enabled explicitly by clients. Its base-object
@@ -87,19 +72,10 @@ Next Obligation. apply fam_reindex_cartesian. Defined.
 
     直接构造保留纤维上的计算，其泛性质刻画与抽象笛卡尔分解一致。 *)
 
-Program Definition fam_reindex_map {X : SetC} {U V : FamC} (φ : FamF U V)
-    (f : X →r famC_base U)
-  : FamF U[f] V[famF_base φ ∘r f]
-  :=
-  {|famF_base := id_resp (X := X)
-  ; famF_fam x := famF_fam φ (f x)
-  |}.
-Next Obligation.
-  change (famF_fam φ (f y) (transpS U (@func_proper _ _ f x y p) a) ≈S
-    transpS V (@func_proper _ _ (famF_base φ ∘r f) x y
-      (@func_proper _ _ (id_resp (X := X)) x y p)) (famF_fam φ (f x) a)).
-  etransitivity. apply famF_naturality. apply transpS_witness_independent.
-Defined.
+Definition fam_reindex_map {X : SetC} {U V : FamC} (φ : FamF U V)
+    (f : X →r U)
+  : FamF U[f] V[φ ∘r f]
+  := fam_map_to_fam (V⟨φ, f⟩Fam ∘Fam fam_map_reindex f (fiber_map φ)).
 
 Notation "φ '⟦' f '⟧'" := (fam_reindex_map φ f)
   (at level 1, left associativity, format "φ ⟦ f ⟧")
@@ -111,11 +87,11 @@ Notation "φ '⟦' f '⟧'" := (fam_reindex_map φ f)
 (** 重索引族态射与标准重索引箭头交换。 *)
 
 Theorem fam_reindex_map_comm {X : SetC} {U V : FamC} (φ : FamF U V)
-    (f : X →r famC_base U)
-  : FamFEq (fam_comp (fam_reindex V (famF_base φ ∘r f)) φ⟦f⟧)
+    (f : X →r U)
+  : FamFEq (fam_comp (fam_reindex V (φ ∘r f)) φ⟦f⟧)
       (fam_comp φ (fam_reindex U f)).
 Proof.
-  exists (λ x, reflS (x := famF_base φ (f x))). intros x a. apply transpS_id.
+  exists (λ x, reflS (x := φ (f x))). intros x a. apply transpS_id.
 Qed.
 
 (** The direct reindexed family map equals the abstract cartesian factor. *)
@@ -123,15 +99,15 @@ Qed.
 (** 直接构造的重索引族映射等于抽象笛卡尔分解。 *)
 
 Theorem fam_reindex_map_factor {X : SetC} {U V : FamC} (φ : FamF U V)
-    (f : X →r famC_base U)
-    (H : fmap FamBaseF (fam_reindex V (famF_base φ ∘r f)) ∘ id
+    (f : X →r U)
+    (H : fmap FamBaseF (fam_reindex V (φ ∘r f)) ∘ id
       ≈ fmap FamBaseF (fam_comp φ (fam_reindex U f)))
   : FamFEq φ⟦f⟧
-      (cartesian_factor (fam_reindex_cartesian V (famF_base φ ∘r f))
+      (cartesian_factor (fam_reindex_cartesian V (φ ∘r f))
         (fam_comp φ (fam_reindex U f)) id H).
 Proof.
   apply (that (cartesian_factor_unique
-    (fam_reindex_cartesian V (famF_base φ ∘r f))
+    (fam_reindex_cartesian V (φ ∘r f))
     (fam_comp φ (fam_reindex U f)) id H)). split.
   - intros x. reflexivity.
   - apply fam_reindex_map_comm.

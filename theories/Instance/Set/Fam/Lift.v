@@ -4,6 +4,7 @@ From Cats Require Import
   Cat.Natural
   Instance.Set.Core
   Instance.Set.Fam.Core
+  Instance.Set.Fam.Fixed
   Instance.Set.Fam.Cat.
 
 (** * Raising Fibers of Coherent Families
@@ -35,10 +36,7 @@ Next Obligation. constructor. apply transpS_comp. Qed.
 
 Definition LiftFamC@{v q +} (U : FamC)
   : FamC@{_ _ _ v q}
-  :=
-  {|famC_base := famC_base U
-  ; famC_fam := LiftFamS U
-  |}.
+  := FixedFamC (LiftFamS U).
 
 (** A lifted family morphism retains its base map and applies the original
     fiber map between the wrappers. Coherence uses the original witness.
@@ -48,16 +46,15 @@ Definition LiftFamC@{v q +} (U : FamC)
     输入映射的辅助载体上界 [s] 与 [v] 独立。 *)
 
 Program Definition lift_fam_map@{v q s +} {U V : FamC}
-    (f : FamF@{_ _ _ _ _ _ _ _ s _ _ _ _ _} U V)
+    (f : FamF@{s _ _ _ _ _ _ _ _ _ _ _ _ _} U V)
   : FamF (LiftFamC U : FamC@{_ _ _ v q})
       (LiftFamC V : FamC@{_ _ _ v q})
-  :=
-  {|famF_base := f
-  ; famF_fam x := (famF_fam f x)^↑S
-  |}.
+  := MakeFamF f
+    {|fiber_map := MakeFamMap (λ x, (fiber_map f x)^↑S)
+        {|fam_map_naturality := _|}|}.
 Next Obligation.
-  constructor. exact (@famF_naturality U V f x y p (lower a)).
-Defined.
+  constructor. exact (fam_map_naturality (fiber_map f) p (lower a)).
+Qed.
 
 (** Fiber lifting preserves family-morphism equality, identity and
     composition. The base and its equality witnesses are not lifted. *)

@@ -2482,12 +2482,12 @@ Definition low_eq_base_iso
   : (FamBaseF ∘F low_eq_family_fct) ≅N FamBaseF
   := fam_lift_base_iso.
 Definition high_aux_family_map
-    (f : FamF@{_ _ _ _ _ _ _ _ l _ _ _ _ _} U V)
+    (f : FamF@{l _ _ _ _ _ _ _ _ _ _ _ _ _} U V)
   : FamF (LiftFamC U : FamC@{u p l c d})
       (LiftFamC V : FamC@{u p l c d})
   := lift_fam_map f.
 Definition low_aux_family_map
-    (f : FamF@{_ _ _ _ _ _ _ _ l _ _ _ _ _} W Z)
+    (f : FamF@{l _ _ _ _ _ _ _ _ _ _ _ _ _} W Z)
   : FamF (LiftFamC W : FamC@{p u l d c})
       (LiftFamC Z : FamC@{p u l d c})
   := lift_fam_map f.

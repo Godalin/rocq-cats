@@ -18,9 +18,17 @@ the original `HomEq` on `h`, without comparing the triangle witnesses.
 [FamFixed](../../theories/Instance/Set/Fam/Fixed.v) defines `FamSCat X`. Its
 objects are the existing coherent families `FamS X`. A map `A →Fam B` is
 a family of respectful maps `φ_x : A x →r B x` commuting with transport.
-The relation `φ ≈Fam ψ` compares their values pointwise. `FamFixedF X`
-maps this data into the existing category of all families, using the
-identity base map. `FamReindexF f` extends substitution to these fiberwise maps.
+The relation `φ ≈Fam ψ` compares their values pointwise.
+`FamReindexF f` extends substitution to these fiberwise maps.
+
+[The category of all families](../../theories/Instance/Set/Fam/Cat.v)
+also allows a change of base. For `f : FamF U V`, the base map acts
+by `f x` and the fiber map has type `fiber_map f : U →Fam V[f]S`.
+Reindexing the target lets both kinds of morphism use the same
+`fam_map_naturality` law. To compose with `g : FamF V W`, reindex
+`fiber_map g` along `f`, compose on fibers, then use `W⟨g, f⟩Fam` to
+identify the iterated substitution with the composite substitution.
+`FamFixedF X` embeds fixed-base maps over the identity of `X`.
 
 ## The equivalence
 

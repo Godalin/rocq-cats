@@ -46,10 +46,7 @@ Next Obligation. intros γ. cbn. apply transpS_comp. Qed.
 
 Definition CodeFamily (Γ : SetC)
   : FamC
-  :=
-  {|famC_base := Γ →S Code
-  ; famC_fam := CodeTerms Γ
-  |}.
+  := FixedFamC (CodeTerms Γ).
 
 (** Substitute code-valued functions and decoded sections together. *)
 
@@ -57,15 +54,14 @@ Definition CodeFamily (Γ : SetC)
 
 Program Definition code_sub {Δ Γ : SetC} (σ : Δ →r Γ)
   : FamF (CodeFamily Γ) (CodeFamily Δ)
-  :=
-  {|famF_base :=
-     {|func A := A ∘r σ
-     |}
-  ; famF_fam A := section_fam_map_resp El⟨A, σ⟩Fam
-      ∘r section_reindex_resp El[A]S σ
-  |}.
+  := MakeFamF {|func A := A ∘r σ|}
+    {|fiber_map :=
+        MakeFamMap (λ A, section_fam_map_resp El⟨A, σ⟩Fam
+          ∘r section_reindex_resp El[A]S σ)
+          {|fam_map_naturality := _|}
+    |}.
 Next Obligation. intros A B H δ. exact (H (σ δ)). Defined.
-Next Obligation. intros δ. cbn. apply transpS_witness_independent. Defined.
+Next Obligation. intros δ. cbn. apply transpS_witness_independent. Qed.
 
 (** Codes and decoded sections form the type-and-term family-valued
     presheaf. Its functoriality witnesses compute the transports for

@@ -123,10 +123,8 @@ Program Definition slice_fiber_reindex@{u +} {X Y : SetC@{u _}}
     (f : X →r Y) (A : SliceOb SetCat Y)
   : (FiberFamS (slice_arrow A))[f]S →Fam
       FiberFamS (slice_arrow (C := SetCat) A[f]C)
-  :=
-  {|fam_map := slice_fiber_reindex_resp f A
-  |}.
-Next Obligation. split; [symmetry; exact p | reflexivity]. Defined.
+  := MakeFamMap (slice_fiber_reindex_resp f A) {|fam_map_naturality := _|}.
+Next Obligation. split; [symmetry; exact p | reflexivity]. Qed.
 
 (** A pullback point need only have an equivalent first coordinate. Its
     fiber-membership witness transports that coordinate along f. *)
@@ -155,10 +153,8 @@ Program Definition slice_fiber_reindex_inv@{u +} {X Y : SetC@{u _}}
     (f : X →r Y) (A : SliceOb SetCat Y)
   : FiberFamS (slice_arrow (C := SetCat) A[f]C) →Fam
       (FiberFamS (slice_arrow A))[f]S
-  :=
-  {|fam_map := slice_fiber_reindex_inv_resp f A
-  |}.
-Next Obligation. reflexivity. Defined.
+  := MakeFamMap (slice_fiber_reindex_inv_resp f A) {|fam_map_naturality := _|}.
+Next Obligation. reflexivity. Qed.
 
 (** The comparison between fiber formation and slice reindexing is invertible. *)
 

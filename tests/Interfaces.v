@@ -138,6 +138,7 @@ From Cats Require Import
   Cat.Functor.Core
   Instance.Set.Fam.Core
   Instance.Set.Fam.Fixed
+  Instance.Set.Fam.Cat
   Cat.Presheaf.Sieve.Matching.
 
 (** Canonical projections infer the specified set equality from the carrier
@@ -153,6 +154,21 @@ Definition inferred_matching_equality {C : Cat} {A : @Ob C}
     (P : Fct (C^op) SetCat) (a b : SieveMatching g P)
   : Type
   := a ≈S b.
+
+(** Reindexing the target exposes the selected fixed-base morphism.
+    The comparison for composition leaves its values unchanged. *)
+
+Section FamilyActions.
+
+Context {U V W : FamC} (f : FamF U V) (g : FamF V W).
+
+Definition selected_fiber_map : U →Fam V[f]S := fiber_map f.
+
+Example fiber_composition (x : U) (a : U x)
+  : fiber_map (fam_comp g f) x a = fiber_map g (f x) (fiber_map f x a)
+  := eq_refl.
+
+End FamilyActions.
 
 From Cats Require Import
   Cat.FreeObject.Adjunction.

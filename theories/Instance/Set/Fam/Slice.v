@@ -7,7 +7,8 @@ From Cats Require Import
 From Cats Require Import
   Instance.Set.Core
   Instance.Set.Fam.Core
-  Instance.Set.Fam.Fixed.
+  Instance.Set.Fam.Fixed
+  Instance.Set.Fam.Cat.
 
 (** * Coherent Families and Slices
 
@@ -52,7 +53,7 @@ Program Definition FamSumF (X : SetC)
   |}.
 Next Obligation.
   intros f g H [x a]. exists (reflS (x := x)).
-  transitivity (fam_map f x a); [apply transpS_id | exact (H x a)].
+  transitivity (f x a); [apply transpS_id | exact (H x a)].
 Qed.
 Next Obligation. intros [x a]. reflexivity. Qed.
 Next Obligation. intros [x a]. reflexivity. Qed.
@@ -79,10 +80,8 @@ Next Obligation. intros a b H. apply func_proper. exact H. Defined.
 Program Definition slice_fiber_map {X : SetC} {A B : SliceOb SetCat X}
     (f : SliceHom A B)
   : FiberFamS (slice_arrow A) →Fam FiberFamS (slice_arrow B)
-  :=
-  {|fam_map := slice_fiber_map_resp f
-  |}.
-Next Obligation. reflexivity. Defined.
+  := MakeFamMap (slice_fiber_map_resp f) {|fam_map_naturality := _|}.
+Next Obligation. reflexivity. Qed.
 
 (** Send a slice object to its coherent family of fibers. *)
 
@@ -188,10 +187,8 @@ Defined.
 
 Program Definition total_fiber_elim {X : SetC} (A : FamS X)
   : FiberFamS (sig_base_resp A) →Fam A
-  :=
-  {|fam_map := total_fiber_elim_resp A
-  |}.
-Next Obligation. apply transpS_comp. Defined.
+  := MakeFamMap (total_fiber_elim_resp A) {|fam_map_naturality := _|}.
+Next Obligation. apply transpS_comp. Qed.
 
 (** Present a family element in the corresponding fiber of its total
     projection. *)
@@ -214,10 +211,8 @@ Defined.
 
 Program Definition total_fiber_intro {X : SetC} (A : FamS X)
   : A →Fam FiberFamS (sig_base_resp A)
-  :=
-  {|fam_map := total_fiber_intro_resp A
-  |}.
-Next Obligation. exists (symmetry p). apply transpS_inv. Defined.
+  := MakeFamMap (total_fiber_intro_resp A) {|fam_map_naturality := _|}.
+Next Obligation. exists (symmetry p). apply transpS_inv. Qed.
 
 (** A family is isomorphic to the fibers of its total projection. *)
 
@@ -240,9 +235,9 @@ Program Definition FamTotalFiberN@{u p +} (X : SetC@{u p})
   := MakeNat {|nt := total_fiber_elim|} {|nat_naturality := _|}.
 Next Obligation.
   intros x [[y a] p]. cbn.
-  transitivity (transpS Y p (fam_map f y a)).
+  transitivity (transpS Y p (f y a)).
   - apply transpS_witness_independent.
-  - symmetry. apply fam_map_naturality.
+  - symmetry. apply (fam_map_naturality f).
 Qed.
 
 (** Taking total spaces and then fibers is naturally isomorphic to the family

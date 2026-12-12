@@ -4,8 +4,7 @@ From Cats Require Import
   Cat.Natural.
 From Cats Require Import
   Instance.Set.Core
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Cat.
+  Instance.Set.Fam.Core.
 
 (** * Coherent Families over a Fixed Setoid
 
@@ -18,17 +17,39 @@ From Cats Require Import
     态射逐纤维作用并与运输交换；相等比较值，不比较保相等或相干性证明。
     强制转换使逐纤维映射可直接写为 [f x a]。 *)
 
-Record FamMap {X : SetC} (A B : FamS X)
+Definition FiberMaps {X : SetC} (A B : FamS X)
+  := ∀ x : X, A x →r B x.
+
+Identity Coercion fiber_maps_fun : FiberMaps >-> Funclass.
+
+(** Naturality compares the two ways to transport a fiber element. *)
+
+(** 自然性比较先映射再运输和先运输再映射的结果。 *)
+
+Minks.Mixin IsFamMap {X : SetC} {A B : FamS X} (f : FiberMaps A B)
   :=
-  { fam_map (x : X) :> A x →r B x
-  ; fam_map_naturality {x y : X} (p : x ≈S y) (a : A x)
-    : fam_map y (transpS A p a) ≈S transpS B p (fam_map x a)
+  { fam_map_naturality {x y : X} (p : x ≈S y) (a : A x)
+    : f y (transpS A p a) ≈S transpS B p (f x a)
   }.
 
-Arguments fam_map {_ _ _} _ _.
-Arguments fam_map_naturality {_ _ _} _ {_ _} _ _.
+(** Bundle the fiber maps with their naturality over the same base. *)
 
-Infix "→Fam" := FamMap (at level 99) : cat_scope.
+(** 将逐纤维映射和它们在同一基底上的自然性打包。 *)
+
+Minks.Struct FamMap {X : SetC} (A B : FamS X)
+  extends @FiberMaps X A B
+  with  isFamMap as isFamMap : IsFamMap [X, A, B, carrier].
+
+Arguments MakeFamMap {_ _ _} _ _.
+Arguments FamMapToFiberMaps {_ _ _} _.
+Arguments isFamMap {_ _ _} _.
+Arguments fam_map_naturality {_ _ _ _} _ {_ _} _ _.
+
+Coercion isFamMap : FamMap >-> IsFamMap.
+
+Infix "→Fam" := FamMap
+  (at level 99)
+  : cat_scope.
 
 (** Pointwise equality of fiber maps over the same base. *)
 
@@ -70,7 +91,9 @@ Program Canonical FamMapS {X : SetC} (A B : FamS X)
   ; carrier_setoid := FamMapEq_Equivalence
   |}.
 
-Infix "→FamS" := FamMapS (at level 99) : cat_scope.
+Infix "→FamS" := FamMapS
+  (at level 99)
+  : cat_scope.
 
 (** The identity fiberwise map over a fixed base. *)
 
@@ -78,10 +101,8 @@ Infix "→FamS" := FamMapS (at level 99) : cat_scope.
 
 Program Definition fam_map_id {X : SetC} (A : FamS X)
   : A →Fam A
-  :=
-  {|fam_map x := id_resp
-  |}.
-Next Obligation. reflexivity. Defined.
+  := MakeFamMap (λ x, id_resp) {|fam_map_naturality := _|}.
+Next Obligation. reflexivity. Qed.
 
 (** Compose fixed-base maps independently in each fiber. *)
 
@@ -90,15 +111,16 @@ Next Obligation. reflexivity. Defined.
 Program Definition fam_map_comp {X : SetC} {A B D : FamS X}
     (g : B →Fam D) (f : A →Fam B)
   : A →Fam D
-  :=
-  {|fam_map x := g x ∘r f x
-  |}.
+  := MakeFamMap (λ x, g x ∘r f x) {|fam_map_naturality := _|}.
 Next Obligation.
-  rewrite (fam_map_naturality f p), (fam_map_naturality g p). reflexivity.
-Defined.
+  transitivity (g y (transpS B p (f x a))).
+  - apply func_proper. exact (fam_map_naturality f p a).
+  - exact (fam_map_naturality g p (f x a)).
+Qed.
 
 Infix "∘Fam" := fam_map_comp
-  (at level 40, left associativity) : cat_scope.
+  (at level 40, left associativity)
+  : cat_scope.
 
 (** The category of coherent families over one fixed base setoid. *)
 
@@ -117,72 +139,10 @@ Next Obligation.
   transitivity (g x (f' x a)).
   - apply func_proper. exact (Hf x a).
   - exact (Hg x (f' x a)).
-Defined.
-Next Obligation. intros x a. reflexivity. Defined.
-Next Obligation. intros x a. reflexivity. Defined.
-
-Next Obligation. intros x a. reflexivity. Defined.
-
-(** Relate fixed-base maps to the existing category of all families. *)
-
-(** 将固定基底映射关联到已有的全族范畴。 *)
-
-Definition FixedFamC {X : SetC} (A : FamS X)
-  : FamC
-  :=
-  {|famC_base := X
-  ; famC_fam := A
-  |}.
-
-(** View a fixed-base fiber map as a family morphism over identity. *)
-
-(** 将固定基底纤维映射视为恒等基底上的族态射。 *)
-
-Program Definition fam_map_to_fam {X : SetC} {A B : FamS X} (f : A →Fam B)
-  : FamF (FixedFamC A) (FixedFamC B)
-  :=
-  {|famF_base := id_resp
-  ; famF_fam := f
-  |}.
-Next Obligation.
-  transitivity (transpS B p (f x a)).
-  - apply fam_map_naturality.
-  - apply transpS_witness_independent.
-Defined.
-
-(** Embed fixed-base families into the category of all coherent families. *)
-
-(** 将固定基底族嵌入全部相干族的范畴。 *)
-
-Program Definition FamFixedF (X : SetC)
-  : Fct (FamSCat X) FamCat
-  :=
-  {|fobj := FixedFamC
-  ; fmap A B := fam_map_to_fam
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
-Next Obligation.
-  intros f g H. exists (λ x, reflS (x := x)). intros x a.
-  transitivity (f x a); [apply transpS_id | exact (H x a)].
 Qed.
-Next Obligation.
-  exists (λ x, reflS (x := x)). intros x a. apply transpS_id.
-Qed.
-Next Obligation.
-  exists (λ x, reflS (x := x)). intros x a. apply transpS_id.
-Qed.
-
-(** A fixed-base family map induces a respectful map of total spaces. *)
-
-(** 固定基底族映射诱导全空间的保相等映射。 *)
-
-Definition fam_map_total_resp {X : SetC} {A B : FamS X} (f : A →Fam B)
-  : SigS X A →r SigS X B
-  := fam_total_resp (fam_map_to_fam f).
+Next Obligation. intros x a. reflexivity. Qed.
+Next Obligation. intros x a. reflexivity. Qed.
+Next Obligation. intros x a. reflexivity. Qed.
 
 (** Substitution is already available on families; extend it to maps. *)
 
@@ -191,10 +151,8 @@ Definition fam_map_total_resp {X : SetC} {A B : FamS X} (f : A →Fam B)
 Program Definition fam_map_reindex {X Y : SetC} {A B : FamS Y}
     (f : X →r Y) (φ : A →Fam B)
   : A[f]S →Fam B[f]S
-  :=
-  {|fam_map x := φ (f x)
-  |}.
-Next Obligation. apply fam_map_naturality. Defined.
+  := MakeFamMap (λ x, φ (f x)) {|fam_map_naturality := _|}.
+Next Obligation. apply (fam_map_naturality φ). Qed.
 
 (** Reindex both coherent families and fixed-base family maps along a base
     arrow. *)
@@ -223,10 +181,8 @@ Next Obligation. intros x a. reflexivity. Qed.
 
 Program Definition fam_map_reindex_id {X : SetC} (A : FamS X)
   : A →Fam A[id_resp]S
-  :=
-  {|fam_map x := id_resp
-  |}.
-Next Obligation. apply transpS_witness_independent. Defined.
+  := MakeFamMap (λ x, id_resp) {|fam_map_naturality := _|}.
+Next Obligation. apply transpS_witness_independent. Qed.
 
 (** The fiberwise comparison for identity reindexing is invertible. *)
 
@@ -235,8 +191,8 @@ Next Obligation. apply transpS_witness_independent. Defined.
 Definition fam_map_reindex_id_iso {X : SetC} (A : FamS X)
   : @is_iso (FamSCat X) _ _ (fam_map_reindex_id A).
 Proof.
-  unshelve notypeclasses refine (({|fam_map := _
-                                  |}); _).
+  unshelve notypeclasses refine
+    (MakeFamMap _ {|fam_map_naturality := _|}; _).
   - exact (λ x, id_resp).
   - intros x y p a. cbn. apply transpS_witness_independent.
   - split; intros x a; reflexivity.
@@ -267,10 +223,8 @@ Definition fam_reindex_id_nat_iso (X : SetC)
 Program Definition fam_map_reindex_comp {X Y Z : SetC}
     (f : Y →r Z) (g : X →r Y) (A : FamS Z)
   : A[f]S[g]S →Fam A[f ∘r g]S
-  :=
-  {|fam_map x := id_resp
-  |}.
-Next Obligation. apply transpS_witness_independent. Defined.
+  := MakeFamMap (λ x, id_resp) {|fam_map_naturality := _|}.
+Next Obligation. apply transpS_witness_independent. Qed.
 
 Notation "A '⟨' f ',' g '⟩Fam'"
   := (fam_map_reindex_comp f g A)
@@ -286,8 +240,8 @@ Definition fam_map_reindex_comp_iso {X Y Z : SetC}
     (f : Y →r Z) (g : X →r Y) (A : FamS Z)
   : @is_iso (FamSCat X) _ _ A⟨f, g⟩Fam.
 Proof.
-  unshelve notypeclasses refine (({|fam_map := _
-                                  |}); _).
+  unshelve notypeclasses refine
+    (MakeFamMap _ {|fam_map_naturality := _|}; _).
   - exact (λ x, id_resp).
   - intros x y p a. cbn. apply transpS_witness_independent.
   - split; intros x a; reflexivity.
@@ -323,14 +277,12 @@ Definition fam_reindex_comp_nat_iso {X Y Z : SetC} (f : Y →r Z) (g : X →r Y)
 Program Definition fam_map_reindex_equiv {X Y : SetC} {f g : X →r Y}
     (H : f ≈f g) (A : FamS Y)
   : A[f]S →Fam A[g]S
-  :=
-  {|fam_map x := transpS A (H x)
-  |}.
+  := MakeFamMap (λ x, transpS A (H x)) {|fam_map_naturality := _|}.
 Next Obligation.
   transitivity (transpS A (transitivity (@func_proper _ _ f x y p) (H y)) a).
   - symmetry. apply transpS_comp.
   - apply transpS_comp.
-Defined.
+Qed.
 
 Notation "A '⟦' H '⟧Fam'" := (fam_map_reindex_equiv H A)
   (at level 1, left associativity, format "A ⟦ H ⟧Fam")

@@ -27,24 +27,24 @@ Definition fam_comprehension_universal
   : is_comprehension FamProjectionN.
 Proof.
   intros U V φ Hφ.
-  pose (f := famF_base φ).
-  assert (H : fmap FamBaseF (fam_reindex V f) ∘ id ≈ fmap FamBaseF φ).
+  assert (H : fmap FamBaseF (fam_reindex V φ) ∘ id ≈ fmap FamBaseF φ).
   { intros x. reflexivity. }
-  pose (k := cartesian_factor (fam_reindex_cartesian V f) φ id H).
+  pose (k := cartesian_factor (fam_reindex_cartesian V φ) φ id H).
   assert (Hk_iso : @is_iso FamCat _ _ k).
-  { apply (cartesian_factor_is_iso Hφ (fam_reindex_cartesian V f) id).
+  { apply (cartesian_factor_is_iso Hφ (fam_reindex_cartesian V φ) id).
     exists id. split; apply comp_id_l. }
   assert (Hk_base : fmap FamBaseF k ≈ id).
-  { exact (cartesian_factor_base (fam_reindex_cartesian V f) φ id H). }
-  assert (Hk_comp : FamFEq (fam_comp (fam_reindex V f) k) φ).
-  { exact (cartesian_factor_comp (fam_reindex_cartesian V f) φ id H). }
-  eapply (pullback_iso (C := SetCat) (p1 := sig_base_resp V[f]S)
-    (p2 := fam_total_resp (fam_reindex V f))
+  { exact (cartesian_factor_base (fam_reindex_cartesian V φ) φ id H). }
+  assert (Hk_comp : FamFEq (fam_comp (fam_reindex V φ) k) φ).
+  { exact (cartesian_factor_comp (fam_reindex_cartesian V φ) φ id H). }
+  eapply (pullback_iso (C := SetCat) (p1 := sig_base_resp V[φ]S)
+    (p2 := fam_total_resp (fam_reindex V φ))
     (fmap FamTotalF k) (fct_is_iso FamTotalF k Hk_iso)).
   - transitivity (fmap FamBaseF k ∘ FamProjectionN U).
     + exact (nat_naturality FamProjectionN k).
     + rewrite Hk_base, comp_id_l. reflexivity.
-  - change (fmap FamTotalF (fam_reindex V f) ∘ fmap FamTotalF k ≈ fmap FamTotalF φ).
+  - change (fmap FamTotalF (fam_reindex V φ) ∘ fmap FamTotalF k
+      ≈ fmap FamTotalF φ).
     rewrite <- fmap_comp, Hk_comp. reflexivity.
   - apply fam_reindex_pullback.
 Defined.
