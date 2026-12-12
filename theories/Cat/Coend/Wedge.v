@@ -1,9 +1,7 @@
 From Cats Require Import
   Cat.Core
-  Cat.Functor.Core
+  Cat.Functor.Bifct
   Cat.Natural.
-From Cats Require Import
-  Cat.Functor.OppositeProduct.
 From Cats Require Export
   Cat.End.Wedge.
 
@@ -22,7 +20,7 @@ Record Cowedge {C D : Cat} (F : Fct ((C^op) ×C C) D) (W : D)
 
   (** 唯一存储的表示是反范畴中的楔。 *)
 
-  { op_wedge : @Wedge (C^op) (D^op) (BifunctorOpF F) W
+  { op_wedge : @Wedge (C^op) (D^op) (BifctOpF F) W
   }.
 
 Arguments CowedgeOfOpWedge {_ _ _ _} _.
@@ -116,7 +114,7 @@ Global Instance cowedge_comp_proper {C D : Cat}
       (@cowedge_comp C D F W V).
 Proof.
   intros f g H κ μ K.
-  exact (@wedge_comp_proper (C^op) (D^op) (BifunctorOpF F) W V
+  exact (@wedge_comp_proper (C^op) (D^op) (BifctOpF F) W V
     (op_wedge κ) (op_wedge μ) K f g H).
 Qed.
 
@@ -148,7 +146,7 @@ Definition cowedge_precompose {C D : Cat}
     {F G : Fct ((C^op) ×C C) D} {W}
     (κ : Cowedge G W) (α : F ⇒ G)
   : Cowedge F W
-  := CowedgeOfOpWedge (wedge_map (bifunctor_op_nt α) (op_wedge κ)).
+  := CowedgeOfOpWedge (wedge_map (bifct_op_nt α) (op_wedge κ)).
 
 (** Precomposition respects both cowedge and transformation equality. *)
 

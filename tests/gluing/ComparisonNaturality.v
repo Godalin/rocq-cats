@@ -6,7 +6,7 @@ From Cats Require Import
   Cat.Product.Core
   Cat.Exponential.Core
   Cat.Exponential.Functor
-  Cat.Functor.ComparisonNaturality
+  Cat.Functor.Exponential
   Instance.Set.Core
   Instance.Set.Product
   Instance.Set.Exponential

@@ -2,9 +2,7 @@ From Cats Require Export
   Cat.Diagram.Arrow.
 From Cats Require Import
   Cat.Core
-  Cat.Functor.Core
-  Cat.Functor.Product
-  Cat.Functor.Uncurry
+  Cat.Functor.Bifct
   Cat.Natural.
 
 (** * Prisms from Natural Transformations

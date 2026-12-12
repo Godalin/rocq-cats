@@ -1288,16 +1288,30 @@ requirements. Complete-model choices remain explicitly enabled.
 
 ## CCC theory module organization
 
-The user reviewed the following module moves with the CCC-category
-construction. Declaration names stay unchanged; all clients and current
-source links move together, with no compatibility modules.
+The following module moves group constructions by their mathematical
+role. Clients and source links move together, with no compatibility modules.
 
 | Previous module | Current module |
 | --- | --- |
 | `Cat.CCC` | `Cat.CCC.Core` |
 | `Cat.Functor.Closed` | `Cat.CCC.Functor` |
 | `Cat.Functor.ProductPreservation` | `Cat.Functor.Product` |
+| `Cat.Functor.ComparisonNaturality` | `Cat.Functor.Product` for `preserved_product_inv_boundary`, `Cat.Functor.Exponential` for `exp_cmp_natural` and `exp_cmp_boundary` |
 | `Cat.Functor.ExponentialComparison`, `Cat.Functor.ExponentialPreservation` | `Cat.Functor.Exponential` |
+| `Cat.Functor.Uncurry`, `Cat.Functor.OppositeProduct`, `Cat.Functor.IndexReversal` | `Cat.Functor.Bifct` |
+| `Cat.Functor.RelationGluing` | `Instance.Set.RelationGluing` |
+
+In [Cat/Functor/Bifct.v](../../theories/Cat/Functor/Bifct.v) the two
+transformation renames also apply with the suffixes `_proper`, `_id`,
+`_comp` and `_NatIso`. The names of the uncurrying operations and
+`ProductOpF` stay unchanged.
+
+| Previous identifier | Current identifier |
+| --- | --- |
+| `BifunctorOpF` | `BifctOpF` |
+| `bifunctor_op_nt` | `bifct_op_nt` |
+| `BifunctorIndexOpF` | `BifctIndexOpF` |
+| `bifunctor_index_op_nt` | `bifct_index_op_nt` |
 
 The three general wrappers `functor_exponential_comparison`, `functor_curry`
 and `functor_eval` move from the former Closed module to
@@ -1556,11 +1570,11 @@ in `Cat.CCC.Functor`; the new `isCartF` field belongs to `CartFct` instead.
 | `ordinal_functor_monotone` | `ordinal_fct_monotone` | [theories/Cat/Shape/Ordinal.v](../../theories/Cat/Shape/Ordinal.v) |
 | `ordinal_functor_rank_iso` | `ordinal_fct_rank_iso` | [theories/Cat/Shape/Ordinal.v](../../theories/Cat/Shape/Ordinal.v) |
 | `ordinal_functor_rebuild_iso` | `ordinal_fct_rebuild_iso` | [theories/Cat/Shape/Ordinal.v](../../theories/Cat/Shape/Ordinal.v) |
-| `preserved_exponential_boundary` | `exp_cmp_boundary` | [theories/Cat/Functor/ComparisonNaturality.v](../../theories/Cat/Functor/ComparisonNaturality.v) |
+| `preserved_exponential_boundary` | `exp_cmp_boundary` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
 | `preserved_exponential_comparison` | `exp_cmp` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
 | `preserved_exponential_comparison_comp` | `exp_cmp_comp` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
 | `preserved_exponential_computes` | `preserved_exp_computes` | [tests/category/ProductPreservation.v](../../tests/category/ProductPreservation.v) |
-| `preserved_exponential_natural` | `exp_cmp_natural` | [theories/Cat/Functor/ComparisonNaturality.v](../../theories/Cat/Functor/ComparisonNaturality.v) |
+| `preserved_exponential_natural` | `exp_cmp_natural` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
 | `psh_exponential_unique` | `psh_exp_unique` | [theories/Instance/Set/PresheafExponential.v](../../theories/Instance/Set/PresheafExponential.v) |
 | `psh_exponential_universal` | `psh_exp_universal` | [theories/Instance/Set/PresheafExponential.v](../../theories/Instance/Set/PresheafExponential.v) |
 | `psh_exponential_β` | `psh_exp_β` | [theories/Instance/Set/PresheafExponential.v](../../theories/Instance/Set/PresheafExponential.v) |
@@ -1628,8 +1642,8 @@ The earlier fct/exp table's targets are updated to these final names.
 | `preserved_exp_comparison_comp` | `exp_cmp_comp` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
 | `preserved_eval` | `exp_cmp_eval` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
 | `preserved_curry` | `exp_cmp_curry` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
-| `preserved_exp_natural` | `exp_cmp_natural` | [theories/Cat/Functor/ComparisonNaturality.v](../../theories/Cat/Functor/ComparisonNaturality.v) |
-| `preserved_exp_boundary` | `exp_cmp_boundary` | [theories/Cat/Functor/ComparisonNaturality.v](../../theories/Cat/Functor/ComparisonNaturality.v) |
+| `preserved_exp_natural` | `exp_cmp_natural` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
+| `preserved_exp_boundary` | `exp_cmp_boundary` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
 | `fct_exp_comparison` | `fct_exp_cmp` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
 | `fct_exp_comparison_comp` | `fct_exp_cmp_comp` | [theories/Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
 | `empty_constant_exp_comparison` | `empty_constant_exp_cmp` | [tests/category/ProductPreservation.v](../../tests/category/ProductPreservation.v) |

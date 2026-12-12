@@ -1,7 +1,6 @@
 From Cats Require Import
   Cat.Core
-  Cat.Functor.Core
-  Cat.Functor.OppositeProduct
+  Cat.Functor.Bifct
   Cat.Natural
   Cat.Arrow.Core
   Cat.Limit.Core
@@ -23,7 +22,7 @@ From Cats Require Export
 Definition CoendDiag {C D : Cat} (F : Fct ((C^op) ×C C) D)
     (X : @Ob C)
   : @Ob D
-  := EndDiag (BifunctorOpF F) X.
+  := EndDiag (BifctOpF F) X.
 
 (** Reversed arrows index the original opposite constraints. An original
     arrow [X → Y] contributes [F (Y,X)], without storing an equality proof. *)
@@ -33,7 +32,7 @@ Definition CoendDiag {C D : Cat} (F : Fct ((C^op) ×C C) D)
 Definition CoendSources {C D : Cat} (F : Fct ((C^op) ×C C) D)
     (a : ArrowOb (C^op))
   : @Ob D
-  := EndTargets (BifunctorOpF F) a.
+  := EndTargets (BifctOpF F) a.
 
 (** ** Coproduct Constraints
 
@@ -72,7 +71,7 @@ Local Definition coend_sources_product
 
 Definition coend_coproduct_source
   : Hom ∐[CoendSources F] ∐[CoendDiag F]
-  := @end_product_contravariant (C^op) (D^op) (BifunctorOpF F)
+  := @end_product_contravariant (C^op) (D^op) (BifctOpF F)
       coend_diagonal_product coend_sources_product.
 
 (** For [f : X → Y], apply [F (id,f)] then inject at [Y]. This is the
@@ -82,7 +81,7 @@ Definition coend_coproduct_source
 
 Definition coend_coproduct_target
   : Hom ∐[CoendSources F] ∐[CoendDiag F]
-  := @end_product_covariant (C^op) (D^op) (BifunctorOpF F)
+  := @end_product_covariant (C^op) (D^op) (BifctOpF F)
       coend_diagonal_product coend_sources_product.
 
 (** A coequalizing arrow gives a cowedge through the same opposite wedge. *)
@@ -94,7 +93,7 @@ Definition CoproductsCoequalizerCowedge {E : @Ob D}
     (H : e ∘ coend_coproduct_target ≈ e ∘ coend_coproduct_source)
   : Cowedge F E
   :=
-  {|op_wedge := @ProductsEqualizerWedge (C^op) (D^op) (BifunctorOpF F)
+  {|op_wedge := @ProductsEqualizerWedge (C^op) (D^op) (BifctOpF F)
       coend_diagonal_product coend_sources_product E e H
   |}.
 
@@ -108,7 +107,7 @@ Definition coproducts_coequalizer_coend {E : @Ob D}
     (H : e ∘ coend_coproduct_target ≈ e ∘ coend_coproduct_source)
     (HE : is_coequalizer coend_coproduct_target coend_coproduct_source E e)
   : is_coend (CoproductsCoequalizerCowedge e H)
-  := @products_equalizer_end (C^op) (D^op) (BifunctorOpF F)
+  := @products_equalizer_end (C^op) (D^op) (BifctOpF F)
       coend_diagonal_product coend_sources_product E e H HE.
 
 (** One candidate coequalizer selects the same opposite end. *)
@@ -120,7 +119,7 @@ Program Definition CoproductsCoequalizerCoendOf {E : @Ob D}
     (HE : is_coequalizer coend_coproduct_target coend_coproduct_source E e)
   : HasCoend D F
   :=
-  {|hasOpEnd := @ProductsEqualizerEndOf (C^op) (D^op) (BifunctorOpF F)
+  {|hasOpEnd := @ProductsEqualizerEndOf (C^op) (D^op) (BifctOpF F)
       coend_diagonal_product coend_sources_product E e HE
   |}.
 

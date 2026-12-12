@@ -1,6 +1,6 @@
 From Cats Require Export
   STLC.Normalization
-  Cat.Functor.RelationGluing.
+  Instance.Set.RelationGluing.
 From Cats Require Import
   STLC.LogicalRelation
   STLC.EvaluationEquivalence

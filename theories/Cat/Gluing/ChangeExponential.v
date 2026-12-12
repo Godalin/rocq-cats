@@ -8,7 +8,7 @@ From Cats Require Import
   Cat.Product.Core
   Cat.Pullback
   Cat.Exponential.Functor
-  Cat.Functor.ComparisonNaturality
+  Cat.Functor.Exponential
   Cat.Limit.Pullback
   Cat.Limit.Transport.
 

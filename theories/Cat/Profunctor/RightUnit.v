@@ -49,7 +49,7 @@ Context (X : @Ob C) (Z : @Ob D).
 (** 将反转核的 Hom／值因子交换为 co-Yoneda 的次序。 *)
 
 Program Definition ProfRightUnitKernelN
-  : BifunctorIndexOpF (ProfCompKernel P (HomProf C) X Z) ⇒
+  : BifctIndexOpF (ProfCompKernel P (HomProf C) X Z) ⇒
       CoyonedaKernel (AtRF P Z) X
   :=
   {|nt AB :=
@@ -71,7 +71,7 @@ Defined.
 
 Program Definition prof_right_unit_kernel_iso
   : ProfRightUnitKernelN ⦂
-      BifunctorIndexOpF (ProfCompKernel P (HomProf C) X Z) ≅N
+      BifctIndexOpF (ProfCompKernel P (HomProf C) X Z) ≅N
       CoyonedaKernel (AtRF P Z) X
   := λ AB,
       ({|func w := ({|lower := lower (snd w)|},fst w)|}; _).
@@ -91,7 +91,7 @@ Defined.
 
 Definition ProfRightUnitKernelInvN
   : CoyonedaKernel (AtRF P Z) X ⇒
-      BifunctorIndexOpF (ProfCompKernel P (HomProf C) X Z)
+      BifctIndexOpF (ProfCompKernel P (HomProf C) X Z)
   := ProfRightUnitKernelN ^-1N prof_right_unit_kernel_iso.
 
 (** Read evaluation back on the original index with the existing wrapper. *)

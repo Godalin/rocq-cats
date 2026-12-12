@@ -3,7 +3,7 @@ From Cats Require Export
   Cat.End.IndexReversal.
 From Cats Require Import
   Cat.Core
-  Cat.Functor.OppositeProduct.
+  Cat.Functor.Bifct.
 
 (** * Coends under Reversal of the Index
 
@@ -27,10 +27,10 @@ From Cats Require Import
 
 Definition cowedge_index_op {C D : Cat}
     {F : Fct ((C^op) ×C C) D} {W} (κ : Cowedge F W)
-  : Cowedge (BifunctorIndexOpF F) W.
+  : Cowedge (BifctIndexOpF F) W.
 Proof.
   refine (CowedgeOfOpWedge
-    (MakeWedge (F := BifunctorOpF (BifunctorIndexOpF F))
+    (MakeWedge (F := BifctOpF (BifctIndexOpF F))
       (λ X, wedge_index_op (op_wedge κ) X) {|wedge_comm := _|})).
   intros X Y f. exact (wedge_comm (wedge_index_op (op_wedge κ)) f).
 Defined.
@@ -44,11 +44,11 @@ Defined.
 
 Definition cowedge_index_unop {C D : Cat}
     {F : Fct ((C^op) ×C C) D} {W}
-    (κ : Cowedge (BifunctorIndexOpF F) W)
+    (κ : Cowedge (BifctIndexOpF F) W)
   : Cowedge F W.
 Proof.
   refine (CowedgeOfOpWedge
-    (MakeWedge (F := BifunctorOpF F) (λ X, κ X) {|wedge_comm := _|})).
+    (MakeWedge (F := BifctOpF F) (λ X, κ X) {|wedge_comm := _|})).
   intros X Y f. exact (symmetry (wedge_comm (op_wedge κ) f)).
 Defined.
 
@@ -77,7 +77,7 @@ Proof. exact H. Qed.
 (** 反向重定向保持同一相等。 *)
 
 Lemma cowedge_index_unop_proper
-    (κ μ : Cowedge (BifunctorIndexOpF F) W) (H : κ ≈CW μ)
+    (κ μ : Cowedge (BifctIndexOpF F) W) (H : κ ≈CW μ)
   : cowedge_index_unop κ ≈CW cowedge_index_unop μ.
 Proof. exact H. Qed.
 
@@ -93,7 +93,7 @@ Proof. intros X. reflexivity. Qed.
 
 (** 反向再正向保留给定反指标腿。 *)
 
-Lemma cowedge_index_op_inv_r (κ : Cowedge (BifunctorIndexOpF F) W)
+Lemma cowedge_index_op_inv_r (κ : Cowedge (BifctIndexOpF F) W)
   : cowedge_index_op (cowedge_index_unop κ) ≈CW κ.
 Proof. intros X. reflexivity. Qed.
 
@@ -115,7 +115,7 @@ Definition coend_index_op_universal {C D : Cat}
 
 Definition coend_index_unop_universal {C D : Cat}
     {F : Fct ((C^op) ×C C) D} {E}
-    {κ : Cowedge (BifunctorIndexOpF F) E} (Hκ : is_coend κ)
+    {κ : Cowedge (BifctIndexOpF F) E} (Hκ : is_coend κ)
   : is_coend (cowedge_index_unop κ)
   := λ W μ, Hκ W (op_wedge (cowedge_index_op {|op_wedge := μ|})).
 
@@ -125,7 +125,7 @@ Definition coend_index_unop_universal {C D : Cat}
 
 Program Definition CoendIndexOp {C D : Cat}
     {F : Fct ((C^op) ×C C) D} `{HC : !HasCoend D F}
-  : HasCoend D (BifunctorIndexOpF F)
+  : HasCoend D (BifctIndexOpF F)
   :=
   {|hasOpEnd :=
       {|EndObj := coend[F]
@@ -140,15 +140,15 @@ Program Definition CoendIndexOp {C D : Cat}
 
 Program Definition CoendIndexUnop {C D : Cat}
     {F : Fct ((C^op) ×C C) D}
-    `{HC : !HasCoend D (BifunctorIndexOpF F)}
+    `{HC : !HasCoend D (BifctIndexOpF F)}
   : HasCoend D F
   :=
   {|hasOpEnd :=
-      {|EndObj := coend[BifunctorIndexOpF F]
+      {|EndObj := coend[BifctIndexOpF F]
       ; end_wedge := op_wedge
-          (cowedge_index_unop ιcoend[BifunctorIndexOpF F])
+          (cowedge_index_unop ιcoend[BifctIndexOpF F])
       ; end_universal := coend_index_unop_universal
-          (coend_universal (BifunctorIndexOpF F))
+          (coend_universal (BifctIndexOpF F))
       |}
   |}.
 
@@ -159,8 +159,8 @@ Program Definition CoendIndexUnop {C D : Cat}
 
 Lemma coend_index_op_desc {C D : Cat}
     {F : Fct ((C^op) ×C C) D} `{HC : !HasCoend D F} {W}
-    (κ : Cowedge (BifunctorIndexOpF F) W)
-  : @coend_desc (C^op) D (BifunctorIndexOpF F) CoendIndexOp W κ
+    (κ : Cowedge (BifctIndexOpF F) W)
+  : @coend_desc (C^op) D (BifctIndexOpF F) CoendIndexOp W κ
       ≈ coend⟨cowedge_index_unop κ⟩.
 Proof. reflexivity. Qed.
 
@@ -170,7 +170,7 @@ Proof. reflexivity. Qed.
 
 Lemma coend_index_unop_desc {C D : Cat}
     {F : Fct ((C^op) ×C C) D}
-    `{HC : !HasCoend D (BifunctorIndexOpF F)} {W} (κ : Cowedge F W)
+    `{HC : !HasCoend D (BifctIndexOpF F)} {W} (κ : Cowedge F W)
   : @coend_desc C D F CoendIndexUnop W κ
       ≈ coend⟨cowedge_index_op κ⟩.
 Proof. reflexivity. Qed.
