@@ -23,19 +23,26 @@ From Cats Require Import
 
 Program Definition CatBicat
   : Bicat
-  :=
-  {|ObB := Cat
-  ; HomCat := FctCat
-  ; id1 C := @IdF C
-  ; comp1F := CompNF
-  ; associator W X Y Z H G F := (@CompF_assoc W X Y Z H G F).1
-  ; left_unitor X Y F := (@CompF_id_l X Y F).1
-  ; right_unitor X Y F := (@CompF_id_r X Y F).1
-  |}.
+  := MakeBicat Cat
+    {|HomCat := FctCat|}
+    {|comp1F := CompNF|}
+    {|associator W X Y Z H G F := (@CompF_assoc W X Y Z H G F).1|}
+    {|id1 C := @IdF C
+    ; unitor_l X Y F := (@CompF_id_l X Y F).1
+    ; unitor_r X Y F := (@CompF_id_r X Y F).1
+    |}
+    {|bicat_triangle := _|}.
 Next Obligation.
   apply nat_iso_is_iso.
   exact (CompF_assoc _ _ _).2.
 Defined.
+Next Obligation.
+  intros A. cbn. rewrite comp_id_l, comp_id_r, fmap_comp, comp_assoc.
+  reflexivity.
+Qed.
+Next Obligation.
+  intros A. cbn. repeat rewrite fmap_id. carw.
+Qed.
 Next Obligation.
   apply nat_iso_is_iso.
   exact (CompF_id_l _).2.
@@ -44,21 +51,13 @@ Next Obligation.
   apply nat_iso_is_iso.
   exact (CompF_id_r _).2.
 Defined.
+Next Obligation. intros A. cbn. carw. Qed.
 Next Obligation.
-  intros A. cbn. rewrite comp_id_l, comp_id_r,
-  fmap_comp, comp_assoc.
-reflexivity.
-Defined.
-Next Obligation. intros A. cbn. carw. Defined.
-Next Obligation. intros A. cbn.
-  rewrite fmap_id. carw.
-Defined.
-Next Obligation. intros A. cbn.
-  repeat rewrite fmap_id. carw.
-Defined.
-Next Obligation. intros A. cbn.
-  repeat rewrite fmap_id. carw.
-Defined.
+  intros A. cbn. rewrite fmap_id. carw.
+Qed.
+Next Obligation.
+  intros A. cbn. repeat rewrite fmap_id. carw.
+Qed.
 
 (** Bicategorical left whiskering in Cat agrees with functor whiskering. *)
 
@@ -113,11 +112,10 @@ Program Definition ToCatCatF
   {|fobj C := C
   ; fmap C D F := F
   ; isFct :=
-      {|fmap_proper C D F G H :=
-          fst (cat_bicat_homotopy_eq F G) H
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper C D F G H := fst (cat_bicat_homotopy_eq F G) H
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. reflexivity. Defined.
 Next Obligation. reflexivity. Defined.
@@ -132,11 +130,10 @@ Program Definition FromCatCatF
   {|fobj C := C
   ; fmap C D F := F
   ; isFct :=
-      {|fmap_proper C D F G H :=
-          snd (cat_bicat_homotopy_eq F G) H
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper C D F G H := snd (cat_bicat_homotopy_eq F G) H
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. reflexivity. Defined.
 Next Obligation. reflexivity. Defined.
@@ -149,15 +146,13 @@ Definition cat_bicat_homotopy_equiv
   : BicatHomotopyCat CatBicat ≃C CatCat.
 Proof.
   exists ToCatCatF, FromCatCatF. split.
-  - unshelve notypeclasses refine (({|nt := _
-                                    |}); _).
+  - unshelve notypeclasses refine ({|nt := _|}; _).
     + exact (λ C, @IdF C).
     + intros C D F. apply (snd (cat_bicat_homotopy_eq _ _)).
       transitivity F; [apply CompF_id_l | symmetry; apply CompF_id_r].
     + intros C. exists (@IdF C). split;
         apply (snd (cat_bicat_homotopy_eq _ _)); apply CompF_id_l.
-  - unshelve notypeclasses refine (({|nt := _
-                                    |}); _).
+  - unshelve notypeclasses refine ({|nt := _|}; _).
     + exact (λ C, @IdF C).
     + intros C D F.
       transitivity F; [apply CompF_id_l | symmetry; apply CompF_id_r].

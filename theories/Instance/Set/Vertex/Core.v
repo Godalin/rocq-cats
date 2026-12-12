@@ -2,6 +2,7 @@ From Cats Require Export
   Cat.Induced
   Instance.Set.Groupoid.
 From Cats Require Import
+  Cat.ObjectEquality
   Instance.Set.Functor.
 
 (** * Diagrams with Specified Vertex Transport
@@ -90,6 +91,28 @@ Proof.
   - apply vertex_transport_witness_independent.
   - exact (@fmap_comp _ _ _ _ (isFct T) x y z q p).
 Defined.
+
+(** The labelled category carries the given vertex equality. The
+    comparison arrows are the original transports, even when two labels
+    happen to select the same object in the ambient category. *)
+
+(** 带标签范畴保留指定的顶点相等。即使两个标签在环境范畴中选到同一个对象，
+    比较箭头仍取原来的顶点运输。 *)
+
+Definition VtxCat_HasObEq
+  : HasObEq (VtxCat T).
+Proof.
+  refine {|ObEq (x y : VtxCat T) := x ≈S y
+          ; ob_eq_hom x y p := T⟦p⟧Ob
+          ; isObEq := _
+          |}.
+  constructor.
+  - exact (carrier_setoid X).
+  - exact @vertex_transport_id.
+  - exact @vertex_transport_comp.
+Defined.
+
+Definition VtxEqCat : EqCat := MakeEqCat (VtxCat T) VtxCat_HasObEq.
 
 (** Opposite equality witnesses give inverse transports. *)
 

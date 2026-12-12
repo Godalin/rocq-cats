@@ -26,9 +26,9 @@ Local Open Scope monoidal_scope.
 
 (** 任意双范畴中，结合子和单位子是 Monad 定律的必要组成，因此保留结构呈现。 *)
 
-Definition BicatMonad (B : Bicat) (X : ObB B)
+Definition BicatMonad (B : Bicat) (X : B)
   : Type
-  := MonoidObj (@HomCat B X X).
+  := MonoidObj (HomCat X X).
 
 (** Composition is the tensor of endofunctors; the identity is its unit. *)
 
@@ -137,10 +137,10 @@ Program Definition MonadMonoidF (C : Cat)
   {|fobj := MonadMonoid
   ; fmap M N α := (α.1; fst (monad_monoid_hom M N α.1) α.2)
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros α β E. exact E. Qed.
 Next Obligation. reflexivity. Qed.
@@ -157,10 +157,10 @@ Program Definition MonoidMonadF (C : Cat)
   ; fmap A B α := (α.1; snd (monad_monoid_hom
     (MonoidMonad A) (MonoidMonad B) α.1) α.2)
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros α β E. exact E. Qed.
 Next Obligation. reflexivity. Qed.

@@ -17,8 +17,17 @@ Local Open Scope bicat_scope.
     水平复合给出 [B(X,X)] 的张量，全部相干性继承自双范畴，不增加严格性假设，
     也不要求 Hom 范畴具有积或终对象。 *)
 
-Section Endomorphisms.
-Context (B : Bicat) (X : B).
+(** ** Endomorphisms in a Semibicategory
+
+    The composition bifunctor and pentagon suffice for a semigroupal
+    structure on each endomorphism category. *)
+
+(** ** 半双范畴中的自同态
+
+    复合双函子与五边形律足以在各自同态范畴上给出半群性张量结构。 *)
+
+Section SemigroupalEndomorphisms.
+Context (B : Semibicat) (X : B).
 
 Let T := comp1F X X X.
 
@@ -34,8 +43,8 @@ Global Instance Endo_HasBinoidal
 
 (** 两个胞腔的导出张量与水平复合相等。 *)
 
-Lemma endomorphism_tensor_map {f f' g g' : Cell1 X X}
-    (β : Cell2 g g') (α : Cell2 f f')
+Lemma endomorphism_tensor_map {f f' g g' : X →₁ X}
+    (β : g ⇒₂ g') (α : f ⇒₂ f')
   : tensor_map β α ≈ comp2_h β α.
 Proof. apply bifct_sequence. Qed.
 
@@ -67,6 +76,29 @@ Next Obligation.
   intros W X0 Y Z. exact (bicat_pentagon W X0 Y Z).
 Qed.
 
+(** Package the tensor and associator without choosing a unit. *)
+
+(** 打包张量和结合子，无需选取单位。 *)
+
+Definition EndoSemigroupalCat
+  : SemigroupalCat
+  := MakeSemigroupalCat (HomCat X X) _ _ _.
+
+End SemigroupalEndomorphisms.
+
+(** ** Units in a Bicategory
+
+    Identity one-cells and the two unitors extend the same tensor. *)
+
+(** ** 双范畴中的单位
+
+    恒等一胞和两个单位子扩展同一张量。 *)
+
+Section Endomorphisms.
+Context (B : Bicat) (X : B).
+
+Let T := comp1F X X X.
+
 (** The bicategory left unitor is natural on the endohom category. *)
 
 (** 双范畴左单位子在自同态范畴上自然。 *)
@@ -74,9 +106,9 @@ Qed.
 Program Definition EndoUnitorLN
   : AtLF T (𝟙₁ X) ⇒ IdF
   :=
-  {|nt f := left_unitor f
+  {|nt f := unitor_l f
   |}.
-Next Obligation. exact (left_unitor_naturality f). Qed.
+Next Obligation. exact (unitor_l_naturality f). Qed.
 
 (** The bicategory right unitor is natural on the endohom category. *)
 
@@ -85,9 +117,9 @@ Next Obligation. exact (left_unitor_naturality f). Qed.
 Program Definition EndoUnitorRN
   : AtRF T (𝟙₁ X) ⇒ IdF
   :=
-  {|nt f := right_unitor f
+  {|nt f := unitor_r f
   |}.
-Next Obligation. exact (right_unitor_naturality f). Qed.
+Next Obligation. exact (unitor_r_naturality f). Qed.
 
 (** The identity cell and the two unitors supply the unit component. *)
 
@@ -96,8 +128,8 @@ Next Obligation. exact (right_unitor_naturality f). Qed.
 Global Instance Endo_HasTensorUnitors
   : HasTensorUnitors (HomCat X X)
   := Bifct_HasTensorUnitors T (𝟙₁ X)
-    (EndoUnitorLN; λ f, left_unitor_iso f)
-    (EndoUnitorRN; λ f, right_unitor_iso f).
+    (EndoUnitorLN; λ f, unitor_l_iso f)
+    (EndoUnitorRN; λ f, unitor_r_iso f).
 
 (** The triangle is exactly the bicategory triangle. *)
 

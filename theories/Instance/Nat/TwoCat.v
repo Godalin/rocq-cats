@@ -25,10 +25,10 @@ Program Definition NatHomCat
   :=
   {|Ob := unit
   ; HomSet _ _ :=
-      {|carrier := nat
-      ; carrier_equiv := eq
-      ; carrier_setoid := eq_equivalence
-      |}
+    {|carrier := nat
+    ; carrier_equiv := eq
+    ; carrier_setoid := eq_equivalence
+    |}
   ; id _ := 0
   ; comp _ _ _ m n := m + n
   |}.
@@ -46,12 +46,14 @@ Program Definition nat_horizontalF
   {|fobj _ := tt
   ; fmap _ _ p := fst p + snd p
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
-Next Obligation. intros [a b] [a' b'] [Ha Hb]. cbn in *. now subst. Qed.
+Next Obligation.
+  intros [a b] [a' b'] [Ha Hb]. cbn in *. now subst.
+Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. destruct f, g. cbn. lia. Qed.
 
@@ -62,61 +64,50 @@ Next Obligation. destruct f, g. cbn. lia. Qed.
 
 Program Definition NatBicat
   : Bicat
-  :=
-  {|ObB := unit
-  ; HomCat _ _ := NatHomCat
-  ; id1 _ := tt
-  ; comp1F _ _ _ := nat_horizontalF
-  ; associator _ _ _ _ _ _ _ := 0
-  ; left_unitor _ _ _ := 0
-  ; right_unitor _ _ _ := 0
-  |}.
+  := MakeBicat unit
+    {|HomCat _ _ := NatHomCat|}
+    {|comp1F _ _ _ := nat_horizontalF|}
+    {|associator _ _ _ _ _ _ _ := 0|}
+    {|id1 _ := tt
+    ; unitor_l _ _ _ := 0
+    ; unitor_r _ _ _ := 0
+    |}
+    {|bicat_triangle := _|}.
+Next Obligation. exists 0. split; reflexivity. Defined.
+Next Obligation. cbn. lia. Qed.
+Next Obligation. reflexivity. Qed.
 Next Obligation. exists 0. split; reflexivity. Defined.
 Next Obligation. exists 0. split; reflexivity. Defined.
-Next Obligation. exists 0. split; reflexivity. Defined.
-Next Obligation. cbn. lia. Defined.
-Next Obligation. cbn. lia. Defined.
-Next Obligation. cbn. lia. Defined.
-Next Obligation. reflexivity. Defined.
-Next Obligation. reflexivity. Defined.
+Next Obligation. cbn. lia. Qed.
+Next Obligation. cbn. lia. Qed.
+Next Obligation. reflexivity. Qed.
 
-(** The specified equality of the singleton one-cell carrier. *)
+(** The singleton one-cell carrier has a unique comparison, the zero
+    two-cell. Other endomorphisms of the one-cell need not be invertible. *)
 
-(** 单元素一胞载体上的指定相等。 *)
+(** 单元素一胞载体的唯一指定比较为零二胞。一胞的其他自态射无需可逆。 *)
 
-Definition NatCell1Eq (X Y : ObB NatBicat)
-    (f g : @Cell1 NatBicat X Y)
-  := unit.
-
-(** A one-cell equality is represented by the zero two-cell. *)
-
-(** 用零二胞表示一胞相等。 *)
-
-Definition nat_cell1_eq_to_cell2 X Y (f g : @Cell1 NatBicat X Y)
-    (_ : NatCell1Eq X Y f g)
-  : @Cell2 NatBicat X Y f g
-  := 0.
-
-(** The natural-number bicategory is strict relative to its singleton one-cell
-    setoid. *)
-
-(** 自然数双范畴相对于单元素一胞广集是严格的。 *)
-
-Program Definition NatBicat_IsStrictTwoCat
-  : IsStrictTwoCat NatBicat NatCell1Eq nat_cell1_eq_to_cell2
-  :=
-  {|comp1_id_l _ _ _ := tt
-  ; comp1_id_r _ _ _ := tt
-  ; comp1_assoc _ _ _ _ _ _ _ := tt
-  |}.
+Program Definition NatStrictTwoCat
+  : StrictTwoCat
+  := StrictTwoCatOfBicat NatBicat
+    {|hom_hasObEq _ _ :=
+      {|ObEq _ _ := unit
+      ; ob_eq_hom _ _ _ := 0
+      ; isObEq := {|ObEq_Equivalence := _|}
+      |}
+    |}
+    {|comp1_id_l _ _ _ := tt
+    ; comp1_id_r _ _ _ := tt
+    ; comp1_assoc _ _ _ _ _ _ _ := tt
+    |}.
 Next Obligation. split; red; intros; exact tt. Defined.
-Next Obligation. intros g g' p f f' q. exact tt. Defined.
-Next Obligation. reflexivity. Defined.
-Next Obligation. reflexivity. Defined.
-Next Obligation. reflexivity. Defined.
-Next Obligation. reflexivity. Defined.
-Next Obligation. reflexivity. Defined.
-Next Obligation. reflexivity. Defined.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
+Next Obligation. intros g g' p f f' q. exact tt. Qed.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
 
 (** A positive natural-number two-cell has no additive inverse. *)
 
