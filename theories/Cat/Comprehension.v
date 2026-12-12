@@ -4,8 +4,8 @@ From Cats Require Import
   Cat.Functor.Core
   Cat.Natural
   Cat.Fibration
-  Cat.Pullback.
-From Cats Require Import Cat.Arrow.Core.
+  Cat.Pullback
+  Cat.Arrow.Core.
 
 (** * Comprehension
 
@@ -20,36 +20,50 @@ Definition is_comprehension {E B : Cat} {P T : Fct E B} (π : T ⇒ P)
   := ∀ X Y (f : Hom X Y), f ⦂ Cart(P)
     → is_pullback (fmap P f) (π Y) (T X) (π X) (fmap T f).
 
-(** A fibration projection and a natural display projection preserving
-    cartesian squares as pullbacks. *)
+(** A display projection takes cartesian arrows to pullback squares.
+    This choice does not require a cleavage. *)
 
-(** 纤维化投影及自然显示投影，把笛卡尔方形送到拉回。 *)
+(** 显示投影将笛卡尔箭头送到拉回方形，此选择不需要预先选定提升。 *)
 
-Record Comprehension {E B : Cat} (P : Fct E B)
+Minks.Mixin HasDisplayProjection {E B : Cat} (P : Fct E B)
   :=
-  { comprehension_lifts : HasCartLift P
-  ; ExtF : Fct E B
+  { ExtF : Fct E B
   ; projectionN : ExtF ⇒ P
   ; comprehension_universal : is_comprehension projectionN
   }.
 
-Arguments comprehension_lifts {_ _ _} _.
 Arguments ExtF {_ _ _} _.
 Arguments projectionN {_ _ _} _.
 Arguments comprehension_universal {_ _ _} _ {_ _} _ _.
+
+(** Choose lifts and a display over the same projection [P]. *)
+
+(** 在同一投影 [P] 上选定提升及显示结构。 *)
+
+Minks.Struct Comprehension {E B : Cat} (P : Fct E B)
+  with  hasCartLift as comprehension_lifts : HasCartLift [E, B, P],
+        hasDisplayProjection as hasDisplayProjection
+          : HasDisplayProjection [E, B, P].
+
+Arguments MakeComprehension {_ _ _} _ _.
+Arguments comprehension_lifts {_ _ _} _.
+Arguments hasDisplayProjection {_ _ _} _.
+
+Coercion hasDisplayProjection : Comprehension >-> HasDisplayProjection.
 
 Notation "A '^ext[' K ']'" := (ExtF K A)
   (at level 1, no associativity, format "A ^ext[ K ]")
   : cat_scope.
 Notation "'π[' K ']' A" := (projectionN K A)
-  (at level 35, format "π[ K ]  A") : cat_scope.
+  (at level 35, format "π[ K ]  A")
+  : cat_scope.
 
 (** The display projection commutes with every total-category morphism. *)
 
 (** 显示投影与全范畴的每条态射交换。 *)
 
 Theorem comprehension_comm {E B : Cat} {P : Fct E B} (K : Comprehension P)
-    {X Y : @Ob E} (f : Hom X Y)
+    {X Y : E} (f : Hom X Y)
   : π[K] Y ∘ fmap (ExtF K) f ≈ fmap P f ∘ π[K] X.
 Proof. apply nat_naturality. Qed.
 
@@ -79,7 +93,7 @@ Definition ComprehensionF {E B : Cat} {P : Fct E B} (K : Comprehension P)
 
 Section Restriction.
 Context {D E B : Cat} {P T : Fct E B} {Q : Fct D B}
-    (S : Fct D E) (β : (P ∘F S) ≅N Q) (π : T ⇒ P).
+  (S : Fct D E) (β : (P ∘F S) ≅N Q) (π : T ⇒ P).
 
 (** Evaluate the source projection along the interpretation, then apply the
     given base comparison. Naturality follows by whiskering and composition. *)
@@ -96,7 +110,7 @@ Definition ComprehensionRestrictionN
 (** 每条保持的笛卡尔箭头跨自然基底边界给出拉回，不使用函子或选定提升的相等。 *)
 
 Definition comprehension_restrict_universal (Hπ : is_comprehension π)
-    (HS : ∀ X Y (f : (@Hom D) X Y),
+    (HS : ∀ X Y : D, ∀ f : Hom X Y,
       f ⦂ Cart(Q) → (fmap S f) ⦂ Cart(P))
   : is_comprehension ComprehensionRestrictionN.
 Proof.
@@ -115,15 +129,17 @@ Defined.
     导入此构造不会启用选定模型。 *)
 
 Program Definition RestrictedComprehension (Hπ : is_comprehension π)
-    (HS : ∀ X Y (f : (@Hom D) X Y),
+    (HS : ∀ X Y : D, ∀ f : Hom X Y,
       f ⦂ Cart(Q) → (fmap S f) ⦂ Cart(P))
     (HQ : HasCartLift Q)
   : Comprehension Q
   :=
   {|comprehension_lifts := HQ
-  ; ExtF := T ∘F S
-  ; projectionN := ComprehensionRestrictionN
-  ; comprehension_universal := comprehension_restrict_universal Hπ HS
+  ; hasDisplayProjection :=
+    {|ExtF := T ∘F S
+    ; projectionN := ComprehensionRestrictionN
+    ; comprehension_universal := comprehension_restrict_universal Hπ HS
+    |}
   |}.
 
 End Restriction.
