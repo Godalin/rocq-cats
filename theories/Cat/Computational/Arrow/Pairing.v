@@ -63,7 +63,7 @@ Proof.
 Qed.
 
 (** Three ordered computations reassociate along the selected product
-    associator. The three context naturality squares compose by [comp_square]. *)
+    associator. Compose the three naturality squares with [comp_square]. *)
 
 (** 三个有序计算沿选定积结合子重排括号；三个上下文自然性方块通过
     [comp_square] 复合。 *)
@@ -73,16 +73,17 @@ Lemma arrow_split_assoc {X X' Y Y' Z Z' : C}
     (h : Hom (A Z) (A Z'))
   : arr[A; (@product_assoc C _ X' Y' Z').1]
       ∘ ((f ***[A] g) ***[A] h)
-      ≈ (f ***[A] (g ***[A] h))
-        ∘ arr[A; (@product_assoc C _ X Y Z).1].
+    ≈ (f ***[A] (g ***[A] h))
+      ∘ arr[A; (@product_assoc C _ X Y Z).1].
 Proof.
   unfold arrow_split. rewrite arrow_first_comp, arrow_second_comp.
-  assert (Hh : arr[A; (@product_assoc C _ X' Y' Z').1] ∘
-    second[A; h; (X' × Y')%ob] ≈
-    second[A; second[A; h; Y']; X'] ∘
-      arr[A; (@product_assoc C _ X' Y' Z).1]).
-  { exact (arrow_context_assoc A (HasArrow := hasArrow A) h). }
-  pose proof (comp_square _ _ _ _ _ _ _ (arrow_first_assoc A (Z := Y) (W := Z) f)
+  assert (Hh : arr[A; (@product_assoc C _ X' Y' Z').1]
+    ∘ second[A; h; (X' × Y')%ob]
+    ≈ second[A; second[A; h; Y']; X']
+      ∘ arr[A; (@product_assoc C _ X' Y' Z).1]).
+  { exact (arrow_context_assoc A h). }
+  pose proof (comp_square _ _ _ _ _ _ _
+    (arrow_first_assoc A (Z := Y) (W := Z) f)
     (arrow_middle_assoc A (X := X') (Z := Z) g)) as Hfg.
   pose proof (comp_square _ _ _ _ _ _ _ Hfg Hh) as H.
   rewrite !comp_assoc in *. exact H.

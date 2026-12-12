@@ -18,18 +18,19 @@ Local Open Scope ob_scope.
 (** Reserve both pure forms. The pure field locally binds its notation
     for subsequent laws; public interpretations follow the declarations. *)
 
-(** 预留两种纯值语法。纯值字段为后续定律局部绑定记号；公共解释仍在声明后绑定。 *)
+(** 预留两种纯值语法。纯值字段为后续定律局部绑定记号；
+    公共解释仍在声明后绑定。 *)
 
 Declare Scope applicative_scope.
 Delimit Scope applicative_scope with applicative.
 Reserved Notation "'pure[' A ']'"
-  (at level 0).
+  (at level 0, format "pure[ A ]").
 Reserved Notation "'pure[' A ';' x ']'"
-  (at level 0).
+  (at level 0, format "pure[ A ;  x ]").
 Local Open Scope applicative_scope.
 
 Minks.Mixin HasApplicative {C : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
+    `{HC : !HasCart C}
     (F : Fct C C)
   extends @HasLaxMonoidalF C C _ _ F
   :=
@@ -37,8 +38,7 @@ Minks.Mixin HasApplicative {C : Cat}
 
   (** 纯值与通常映射交换。 *)
 
-  { applicative_pure
-    : IdF ⇒ F
+  { applicative_pure : IdF ⇒ F
     where "'pure[' X ']'" := (applicative_pure X)
       : applicative_scope
 
@@ -64,21 +64,21 @@ Minks.Mixin HasApplicative {C : Cat}
 (** 在选定的笛卡尔 lax 自函子上打包纯值映射。 *)
 
 Minks.Struct Applicative (C : Cat)
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
+    `{HC : !HasCart C}
   extends @LaxMonoidalFct C C _ _
   with  hasApplicative as hasApplicative
-    : HasApplicative [C, HT, HP, carrier, hasLaxMonoidalF].
+    : HasApplicative [C, HC, carrier, hasLaxMonoidalF].
 
-Arguments ApplicativeOfLaxMonoidalFct {_ _ _} _ _.
-Arguments ApplicativeToLaxMonoidalFct {_ _ _} _.
-Arguments hasApplicative {_ _ _} _.
-Arguments applicative_pure {_ _ _ _ _} _.
-Arguments applicative_pure_unit {_ _ _ _ _} _.
-Arguments applicative_pure_product {_ _ _ _ _} _ _ _.
+Arguments ApplicativeOfLaxMonoidalFct {_ _} _ _.
+Arguments ApplicativeToLaxMonoidalFct {_ _} _.
+Arguments hasApplicative {_ _} _.
+Arguments applicative_pure {_ _ _ _} _.
+Arguments applicative_pure_unit {_ _ _ _} _.
+Arguments applicative_pure_product {_ _ _ _} _ _ _.
 
 Notation "'pure[' A ']'"
   := (applicative_pure (hasApplicative A))
-  (at level 0)
+  (at level 0, format "pure[ A ]")
   : applicative_scope.
 
 (** Embed an ordinary value in any shared context. *)
@@ -86,14 +86,14 @@ Notation "'pure[' A ']'"
 (** 在任意共同上下文中嵌入通常值。 *)
 
 Definition applicative_pure_value {C : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
+    `{HC : !HasCart C}
     (A : Applicative C) {W X : C}
     (x : Hom W X)
   : Hom W (A X)
   := pure[A] X ∘ x.
 
 Notation "'pure[' A ';' x ']'" := (applicative_pure_value A x)
-  (at level 0)
+  (at level 0, format "pure[ A ;  x ]")
   : applicative_scope.
 
 (** ** Pure Values and Binary Lifting
@@ -103,12 +103,11 @@ Notation "'pure[' A ';' x ']'" := (applicative_pure_value A x)
 
 (** ** 纯值与二元提升
 
-    固定选定有限积上的 Applicative，导出自然性、单位及部分求值方程，不假设闭性。 *)
+    固定选定有限积上的 Applicative，导出自然性、单位及部分求值方程，
+    不假设闭性。 *)
 
 Section Laws.
-Context {C : Cat}
-  `{HT : !HasTerminal C} `{HP : !HasProduct C}
-  (A : Applicative C).
+Context {C : Cat} `{HC : !HasCart C} (A : Applicative C).
 
 (** Pure embedding preserves the specified equality of contextual values. *)
 
@@ -117,10 +116,9 @@ Context {C : Cat}
 Global Instance applicative_pure_value_proper
     {W X : C}
   : Proper (HomEq ==> HomEq)
-      (@applicative_pure_value C HT HP A W X).
-Proof. intros x y H.
-  unfold applicative_pure_value.
-  rewrite H. reflexivity.
+      (@applicative_pure_value C HC A W X).
+Proof.
+  intros x y H. unfold applicative_pure_value. rewrite H. reflexivity.
 Qed.
 
 (** Naturality is the ordinary-map law for pure values. *)
@@ -157,7 +155,7 @@ Lemma applicative_unit_l (X : C)
 Proof.
   unfold lax_lift2. rewrite (applicative_pure_unit (hasApplicative A)).
   pose proof (lax_unit_l (hasLaxMonoidalF A) X) as H.
-  rewrite (cartesian_tensor_map (HP := HP)) in H. exact H.
+  rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
 Qed.
 
 (** The terminal pure input on the right can be removed. *)
@@ -170,7 +168,7 @@ Lemma applicative_unit_r (X : C)
 Proof.
   unfold lax_lift2. rewrite (applicative_pure_unit (hasApplicative A)).
   pose proof (lax_unit_r (hasLaxMonoidalF A) X) as H.
-  rewrite (cartesian_tensor_map (HP := HP)) in H. exact H.
+  rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
 Qed.
 
 (** A fixed pure left input reduces lifting to an ordinary unary map.
@@ -185,8 +183,8 @@ Lemma applicative_lift2_pure_l {X Y Z : C}
     ≈ fmap A g ∘ π2.
 Proof.
   rewrite (applicative_pure_natural x).
-  assert (K : (fmap A x ∘ pure[A] 1) × id ≈
-      (fmap A x × fmap A (id[Y])) ∘ (pure[A] 1 × id)).
+  assert (K : (fmap A x ∘ pure[A] 1) × id
+      ≈ (fmap A x × fmap A (id[Y])) ∘ (pure[A] 1 × id)).
   { rewrite fmap_id, <- cross_comp, comp_id_l.
     reflexivity. }
   rewrite K, <- comp_assoc,
@@ -194,9 +192,7 @@ Proof.
   transitivity (lift₂[A; g ∘ (π2 : Hom (1 × Y) Y)]
     ∘ (pure[A] 1 × id)).
   - apply comp_proper; [| reflexivity].
-    unfold lax_lift2. apply comp_proper;
-      [exact (@fmap_proper _ _ _ _ (@isFct C C A) _ _ _ _ H)
-      | reflexivity].
+    exact (lax_lift2_proper A _ _ H).
   - rewrite <- (lax_lift2_post A (π2 : Hom (1 × Y) Y) g),
     comp_assoc, (applicative_unit_l Y). reflexivity.
 Qed.
@@ -211,15 +207,14 @@ Lemma applicative_lift2_pure_r {X Y Z : C}
   : lift₂[A; f] ∘ (id × (pure[A] Y ∘ y)) ≈ fmap A g ∘ π1.
 Proof.
   rewrite (applicative_pure_natural y).
-  assert (K : id × (fmap A y ∘ pure[A] 1) ≈
-      (fmap A (id[X]) × fmap A y) ∘ (id × pure[A] 1)).
+  assert (K : id × (fmap A y ∘ pure[A] 1)
+      ≈ (fmap A (id[X]) × fmap A y) ∘ (id × pure[A] 1)).
   { rewrite fmap_id, <- cross_comp, comp_id_l. reflexivity. }
   rewrite K, <- comp_assoc, (cartesian_lift2_pre A f id y).
   transitivity
     (lift₂[A; g ∘ (π1 : Hom (X × 1) X)] ∘ (id × pure[A] 1)).
   - apply comp_proper; [| reflexivity].
-    unfold lax_lift2. apply comp_proper;
-      [exact (@fmap_proper _ _ _ _ (@isFct C C A) _ _ _ _ H) | reflexivity].
+    exact (lax_lift2_proper A _ _ H).
   - rewrite <- (lax_lift2_post A (π1 : Hom (X × 1) X) g),
       comp_assoc, (applicative_unit_r X). reflexivity.
 Qed.

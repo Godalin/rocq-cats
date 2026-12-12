@@ -23,11 +23,6 @@ Section Cartesian.
 Context {C K : Cat} `{HC : !HasCart C}
   (A : @Arrow C K CartCat_HasMonoidal).
 
-Let V
-  : HasMonoidal C
-  := CartCat_HasMonoidal.
-Local Existing Instance V.
-
 Let J
   : Fct C (ComputationCat A)
   := ArrowPureF A.
@@ -47,7 +42,7 @@ Program Definition ArrowHasAssociator
   :=
   {|TensorAssocRIso X Y :=
       ({|nt Z := fmap J (@tensor_assoc C _ _ X Y Z).1
-        ; nat_naturality Z Z' h := arrow_context_assoc A (HasArrow := hasArrow A) h
+        ; nat_naturality Z Z' h := arrow_context_assoc A h
         |}; λ Z,
           let i := @tensor_assoc C _ _ X Y Z in
           fct_is_iso J i.1 i.2)
@@ -67,8 +62,8 @@ Next Obligation.
         ∘ first[A; arr[A; (@product_assoc C _ W X Y).1]; Z])).
   rewrite arrow_second_arr, arrow_first_arr, <- !fmap_comp.
   apply fmap_proper.
-  exact (@tensor_assoc_pentagon C _ _ W X Y Z).
-Defined.
+  exact (tensor_assoc_pentagon W X Y Z).
+Qed.
 
 (** Lift only the unitors, with no dependence on the computation
     associator. Their naturality follows from the projection laws. *)
@@ -112,8 +107,8 @@ Next Obligation.
     ≈ first[A; arr[A; (π1 : Hom (X × 1) X)]; Y]).
   rewrite arrow_second_arr, arrow_first_arr, <- fmap_comp.
   apply fmap_proper.
-  exact (tensor_triangle (IsPremonoidal := HasMonoidal_isPremonoidal V) X Y).
-Defined.
+  exact (tensor_triangle X Y).
+Qed.
 
 (** Pack the same tensor, associator and coherent unitors. *)
 

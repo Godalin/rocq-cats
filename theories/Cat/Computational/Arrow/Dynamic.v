@@ -66,7 +66,7 @@ Program Definition arrow_dynamic_name {X Y : SetC@{u p}}
 Next Obligation.
   intros x x' H. apply comp_proper; [reflexivity |].
   apply fmap_proper. intros z. exact H.
-Defined.
+Qed.
 
 (** Naming respects native computation equality. *)
 
@@ -86,8 +86,8 @@ Lemma arrow_dynamic_name_pre {X X' Y : SetC@{u p}}
   : arrow_dynamic_name (f ∘ arr[A; h])
     ≈f (arrow_dynamic_name f ∘r h).
 Proof.
-  intros x. change ((f ∘ arr[A; h]) ∘ arr[A; const_resp UnitS x] ≈
-    f ∘ arr[A; const_resp UnitS (h x)]).
+  intros x. change ((f ∘ arr[A; h]) ∘ arr[A; const_resp UnitS x]
+    ≈ f ∘ arr[A; const_resp UnitS (h x)]).
   rewrite comp_assoc, <- fmap_comp. apply comp_proper;
     [reflexivity |]. apply fmap_proper. intros []. reflexivity.
 Qed.
@@ -141,23 +141,23 @@ Qed.
 
 Lemma arrow_dynamic_name_context {X Y : SetC@{u p}} (Z : SetC@{u p})
     (f : Hom (A X) (A Y)) (z : Z) (x : X)
-  : arrow_dynamic_name (context[A; Z; f]) (z,x) ≈
-    fmap (ArrowGlobalF A) ⟨const_resp Y z, id⟩ (arrow_dynamic_name f x).
+  : arrow_dynamic_name (context[A; Z; f]) (z,x)
+    ≈ fmap (ArrowGlobalF A) ⟨const_resp Y z, id⟩ (arrow_dynamic_name f x).
 Proof.
-  change (second[A; f; Z] ∘ arr[A; const_resp UnitS (z,x)] ≈
-    arr[A; ⟨const_resp Y z, id⟩] ∘
-      (f ∘ arr[A; const_resp UnitS x])).
+  change (second[A; f; Z] ∘ arr[A; const_resp UnitS (z,x)]
+    ≈ arr[A; ⟨const_resp Y z, id⟩]
+      ∘ (f ∘ arr[A; const_resp UnitS x])).
   pose proof (iso_square_inv
     (arr[A; (π2 : UnitS ×S X →r X)];
       fct_is_iso A _ (CartUnitorLIso.2 X))
     (arr[A; (π2 : UnitS ×S Y →r Y)];
       fct_is_iso A _ (CartUnitorLIso.2 Y))
-    (second[A; f; UnitS]) f (arrow_context_unit A (HasArrow := hasArrow A) f)) as Hu.
-  change (arr[A; (⟨!,id⟩ : Y →r UnitS ×S Y)] ∘ f ≈
-    second[A; f; UnitS] ∘ arr[A; (⟨!,id⟩ : X →r UnitS ×S X)]) in Hu.
-  transitivity (arr[A; const_resp UnitS z × (id_resp (X := Y))] ∘
-    (second[A; f; UnitS] ∘ arr[A; (⟨!,id⟩ : X →r UnitS ×S X)]) ∘
-      arr[A; const_resp UnitS x]).
+    (second[A; f; UnitS]) f (arrow_context_unit A f)) as Hu.
+  change (arr[A; (⟨!,id⟩ : Y →r UnitS ×S Y)] ∘ f
+    ≈ second[A; f; UnitS] ∘ arr[A; (⟨!,id⟩ : X →r UnitS ×S X)]) in Hu.
+  transitivity (arr[A; const_resp UnitS z × (id_resp (X := Y))]
+    ∘ (second[A; f; UnitS] ∘ arr[A; (⟨!,id⟩ : X →r UnitS ×S X)])
+      ∘ arr[A; const_resp UnitS x]).
   - symmetry. rewrite <- !comp_assoc,
       (arrow_second_natural (HC := SetCat_HasCart) A f (const_resp UnitS z)),
       !comp_assoc, <- !fmap_comp. apply comp_proper; [reflexivity|].
@@ -248,8 +248,8 @@ Proof.
   - unfold arrow_dynamic_eval.
     rewrite comp_assoc, <- fmap_comp. apply comp_proper;
       [reflexivity |]. apply fmap_proper. intros x. split.
-    + change (f ∘ arr[AA; const_resp UnitS x] ≈
-        (f ∘ arr[AA; q]) ∘ arr[AA; ⟨const_resp UnitS x, id⟩]).
+    + change (f ∘ arr[AA; const_resp UnitS x]
+        ≈ (f ∘ arr[AA; q]) ∘ arr[AA; ⟨const_resp UnitS x, id⟩]).
       rewrite comp_assoc, <- fmap_comp. apply comp_proper;
         [reflexivity |]. apply fmap_proper. intros []. reflexivity.
     + exact tt.
@@ -292,7 +292,6 @@ End Evaluation.
 
 Import Cats.Cat.Core Cats.Cat.Product.Core.
 
-Local Open Scope computation_scope.
 Local Open Scope monad_scope.
 
 (** * The Monad of a Dynamic Arrow
@@ -322,10 +321,10 @@ Program Definition ArrowApplyAdj
   : InducedF AA ⊣ (@ℎ1F (ComputationCat AA) UnitS)
   := AdjOfHom (InducedF AA) (@ℎ1F (ComputationCat AA) UnitS)
       (arrow_dynamic_name_resp AA) (arrow_dynamic_eval_resp AA) _ _ _ _.
-Next Obligation. exact (arrow_dynamic_eval_name AA f). Defined.
-Next Obligation. exact (arrow_dynamic_name_eval AA g). Defined.
-Next Obligation. exact (arrow_dynamic_name_pre AA f h). Defined.
-Next Obligation. exact (arrow_dynamic_name_post AA f k). Defined.
+Next Obligation. exact (arrow_dynamic_eval_name AA f). Qed.
+Next Obligation. exact (arrow_dynamic_name_eval AA g). Qed.
+Next Obligation. exact (arrow_dynamic_name_pre AA f h). Qed.
+Next Obligation. exact (arrow_dynamic_name_post AA f k). Qed.
 
 (** Forward transposition names the supplied computation. *)
 
@@ -361,7 +360,7 @@ Program Definition ArrowMonadUnderlyingIso
   : (ArrowMonad : Fct SetCat SetCat) ≅N ArrowGlobalF AA
   := ({|nt X := id_resp
       |}; _).
-Next Obligation. intros m. reflexivity. Defined.
+Next Obligation. intros m. reflexivity. Qed.
 Next Obligation.
   intros X. exists id_resp. split; intros m; reflexivity.
 Defined.
@@ -379,8 +378,8 @@ Proof. exact (@comp_id_l K _ _ (arr[AA; const_resp UnitS x])). Qed.
 (** 乘法运行动态返回的全局计算。 *)
 
 Lemma arrow_monad_mul (X : SetC@{u p})
-  : μ[ArrowMonad] X ≈f
-      comp_l_resp (C := K) (f := arrow_dynamic_eval AA
+  : μ[ArrowMonad] X
+    ≈f comp_l_resp (C := K) (f := arrow_dynamic_eval AA
         (id_resp (X := ArrowGlobalF AA X))).
 Proof. reflexivity. Qed.
 
@@ -391,12 +390,12 @@ Proof. reflexivity. Qed.
 
 Lemma arrow_monad_extend {X Y : SetC@{u p}}
     (f : X →r ArrowGlobalF AA Y)
-  : kleisli_extend ArrowMonad f ≈f
-      comp_l_resp (C := K) (f := arrow_dynamic_eval AA f).
+  : kleisli_extend ArrowMonad f
+    ≈f comp_l_resp (C := K) (f := arrow_dynamic_eval AA f).
 Proof.
   intros m.
-  change (arrow_dynamic_eval AA (id_resp (X := ArrowGlobalF AA Y)) ∘
-    (arr[AA; f] ∘ m) ≈ arrow_dynamic_eval AA f ∘ m).
+  change (arrow_dynamic_eval AA (id_resp (X := ArrowGlobalF AA Y))
+    ∘ (arr[AA; f] ∘ m) ≈ arrow_dynamic_eval AA f ∘ m).
   rewrite <- comp_assoc. apply comp_proper; [|reflexivity].
   symmetry. exact (unadjunct_counit ArrowApplyAdj f).
 Qed.
@@ -405,8 +404,6 @@ End Theory.
 
 Import Cats.Cat.Core Cats.Cat.Product.Core.
 
-Local Open Scope computation_scope.
-Local Open Scope monad_scope.
 Local Open Scope monoidal_scope.
 
 (** * Dynamic Arrow Reconstruction through Kleisli Computations
@@ -472,24 +469,17 @@ Definition dynamic_evaluation_fully_faithful
 
 Program Definition DynamicNamingF
   : Fct (ComputationCat AA) (KleisliCat (ArrowMonad AA))
-  :=
-  {|fobj X := X
-  ; fmap X Y f := arrow_dynamic_name AA f
-  ; isFct :=
-      {|fmap_proper X Y := arrow_dynamic_name_proper AA
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
-Next Obligation.
-  exact (@fmap_id _ _ _ _ (isFct (FullyFaithfulInverseF DynamicEvaluationF
-    dynamic_evaluation_fully_faithful)) X).
-Qed.
-
-Next Obligation.
-  exact (@fmap_comp _ _ _ _ (isFct (FullyFaithfulInverseF DynamicEvaluationF
-    dynamic_evaluation_fully_faithful)) X Y Z f g).
-Qed.
+  := let inverse := FullyFaithfulInverseF DynamicEvaluationF
+       dynamic_evaluation_fully_faithful in
+     {|fobj X := X
+     ; fmap X Y f := arrow_dynamic_name AA f
+     ; isFct :=
+         {|fmap_proper X Y := arrow_dynamic_name_proper AA
+         ; fmap_id X := fmap_id (IsFct := isFct inverse) (X := X)
+         ; fmap_comp X Y Z f g :=
+             fmap_comp (IsFct := isFct inverse) (X := X) (Y := Y) (Z := Z) f g
+         |}
+     |}.
 
 (** Evaluation after naming is naturally isomorphic to the original
     indexed computation category identity, with transparent identity maps. *)
@@ -503,7 +493,7 @@ Program Definition DynamicEvaluationNamingIso
 Next Obligation.
   change (id ∘ arrow_dynamic_eval AA (arrow_dynamic_name AA f) ≈ f ∘ id).
   rewrite comp_id_l, comp_id_r. exact (arrow_dynamic_eval_name AA f).
-Defined.
+Qed.
 
 Next Obligation.
   intros X. exists id. split;
@@ -526,7 +516,7 @@ Next Obligation.
       (arrow_dynamic_name AA (arrow_dynamic_eval AA f))).
   - transitivity f; [exact (arrow_dynamic_name_eval AA f)|].
     symmetry. exact (@kleisli_comp_id_r SetCat (ArrowMonad AA) X Y f).
-Defined.
+Qed.
 
 Next Obligation.
   intros X. exists id. split;
@@ -541,8 +531,8 @@ Lemma dynamic_naming_pure {X Y : SetC@{u p}} (f : X →r Y)
   : arrow_dynamic_name AA arr[AA; f] ≈f return[ArrowMonad AA; f].
 Proof.
   intros x. transitivity (arrow_value_pure K AA Y (f x)).
-  - change (arr[AA; f] ∘ arr[AA; const_resp UnitS x] ≈
-      arr[AA; const_resp UnitS (f x)]).
+  - change (arr[AA; f] ∘ arr[AA; const_resp UnitS x]
+      ≈ arr[AA; const_resp UnitS (f x)]).
     rewrite <- fmap_comp. apply fmap_proper. intros []. reflexivity.
   - symmetry. exact (arrow_monad_unit AA Y (f x)).
 Qed.
@@ -567,10 +557,10 @@ Qed.
 
 Lemma dynamic_naming_comp {X Y Z : SetC@{u p}}
     (g : Hom (AA Y) (AA Z)) (f : Hom (AA X) (AA Y))
-  : arrow_dynamic_name AA (g ∘ f) ≈f
-    arrow_dynamic_name AA g ∘K[ArrowMonad AA] arrow_dynamic_name AA f.
+  : arrow_dynamic_name AA (g ∘ f)
+    ≈f arrow_dynamic_name AA g ∘K[ArrowMonad AA] arrow_dynamic_name AA f.
 Proof.
-  exact (@fmap_comp _ _ _ _ (@isFct (ComputationCat AA) (KleisliCat (ArrowMonad AA)) DynamicNamingF) X Y Z g f).
+  exact (fmap_comp (IsFct := isFct DynamicNamingF) g f).
 Qed.
 
 (** Ordinary input substitution commutes with dynamic evaluation. *)
@@ -601,10 +591,10 @@ Qed.
 
 Lemma dynamic_evaluation_comp {X Y Z : SetC@{u p}}
     (g : Y →r ArrowMonad AA Z) (f : X →r ArrowMonad AA Y)
-  : arrow_dynamic_eval AA (g ∘K[ArrowMonad AA] f) ≈
-    arrow_dynamic_eval AA g ∘ arrow_dynamic_eval AA f.
+  : arrow_dynamic_eval AA (g ∘K[ArrowMonad AA] f)
+    ≈ arrow_dynamic_eval AA g ∘ arrow_dynamic_eval AA f.
 Proof.
-  exact (@fmap_comp _ _ _ _ (@isFct (KleisliCat (ArrowMonad AA)) (ComputationCat AA) DynamicEvaluationF) X Y Z g f).
+  exact (fmap_comp (IsFct := isFct DynamicEvaluationF) g f).
 Qed.
 
 (** The inverse comparison also preserves the original ordinary context
@@ -614,8 +604,8 @@ Qed.
 
 Lemma dynamic_evaluation_context {X Y : SetC@{u p}} (Z : SetC@{u p})
     (f : X →r ArrowMonad AA Y)
-  : arrow_dynamic_eval AA (context[ArrowKleisli; Z; f]) ≈
-    context[AA; Z; arrow_dynamic_eval AA f].
+  : arrow_dynamic_eval AA (context[ArrowKleisli; Z; f])
+    ≈ context[AA; Z; arrow_dynamic_eval AA f].
 Proof.
   transitivity (arrow_dynamic_eval AA (arrow_dynamic_name AA
     (context[AA; Z; arrow_dynamic_eval AA f]))).
@@ -669,8 +659,8 @@ Lemma dynamic_naming_apply (X Y : SetC@{u u})
       (arrow_dynamic_name_resp AA X Y × id_resp)).
 Proof.
   intros [f x].
-  change (apply[AA; X; Y] ∘ arr[AA; const_resp UnitS (f,x)] ≈
-    f ∘ arr[AA; const_resp UnitS x]).
+  change (apply[AA; X; Y] ∘ arr[AA; const_resp UnitS (f,x)]
+    ≈ f ∘ arr[AA; const_resp UnitS x]).
   transitivity (arrow_apply_const AA f ∘ arr[AA; const_resp UnitS x]).
   - unfold arrow_apply_const. rewrite comp_assoc, <- fmap_comp.
     apply comp_proper; [reflexivity|].
@@ -708,9 +698,6 @@ End Application.
 
 Import Cats.Cat.Core Cats.Cat.Product.Core.
 
-Local Open Scope computation_scope.
-Local Open Scope monad_scope.
-Local Open Scope monoidal_scope.
 Local Open Scope applicative_scope.
 
 (** * Applicative Compatibility of Dynamic Reconstruction
@@ -748,13 +735,11 @@ Proof.
     first[ArrowKleisli AA; arrow_dynamic_name AA f; Z]).
   unfold arrow_first, arrow_second.
   etransitivity.
-  - exact (@fmap_comp _ _ _ _ (@isFct (ComputationCat AA) (KleisliCat (ArrowMonad AA)) (DynamicNamingF AA))
-      (X ×S Z) (Z ×S X) (Y ×S Z) _ _).
+  - exact (@dynamic_naming_comp _ AA (X ×S Z) (Z ×S X) (Y ×S Z) _ _).
   - apply (@comp_proper (KleisliCat (ArrowMonad AA))
       (X ×S Z) (Z ×S X) (Y ×S Z)).
     + etransitivity.
-      * exact (@fmap_comp _ _ _ _ (@isFct (ComputationCat AA) (KleisliCat (ArrowMonad AA)) (DynamicNamingF AA))
-          (Z ×S X) (Z ×S Y) (Y ×S Z) _ _).
+      * exact (@dynamic_naming_comp _ AA (Z ×S X) (Z ×S Y) (Y ×S Z) _ _).
       * apply (@comp_proper (KleisliCat (ArrowMonad AA))
           (Z ×S X) (Z ×S Y) (Y ×S Z)).
         -- exact (dynamic_naming_pure AA _).
@@ -776,8 +761,7 @@ Proof.
     (arrow_dynamic_name AA f ***[ArrowKleisli AA] arrow_dynamic_name AA g)).
   unfold arrow_split, arrow_second.
   etransitivity.
-  - exact (@fmap_comp _ _ _ _ (@isFct (ComputationCat AA) (KleisliCat (ArrowMonad AA)) (DynamicNamingF AA))
-      (X ×S X') (Y ×S X') (Y ×S Y') _ _).
+  - exact (@dynamic_naming_comp _ AA (X ×S X') (Y ×S X') (Y ×S Y') _ _).
   - apply (@comp_proper (KleisliCat (ArrowMonad AA))
       (X ×S X') (Y ×S X') (Y ×S Y')).
     + exact (dynamic_naming_context AA Y g).
@@ -799,8 +783,7 @@ Proof.
     (arrow_dynamic_name AA f &&&[ArrowKleisli AA] arrow_dynamic_name AA g)).
   unfold arrow_fanout.
   etransitivity.
-  - exact (@fmap_comp _ _ _ _ (@isFct (ComputationCat AA) (KleisliCat (ArrowMonad AA)) (DynamicNamingF AA))
-      W (W ×S W) (X ×S Y) _ _).
+  - exact (@dynamic_naming_comp _ AA W (W ×S W) (X ×S Y) _ _).
   - apply (@comp_proper (KleisliCat (ArrowMonad AA)) W (W ×S W) (X ×S Y)).
     + exact (dynamic_naming_split f g).
     + exact (dynamic_naming_pure AA _).
@@ -845,7 +828,8 @@ Proof.
       SetCat_HasCart (ArrowKleisli AA)
       UnitS X Y nf ng tt).
     * exact (@dynamic_naming_fanout UnitS X Y f g tt).
-    * transitivity (@monad_pair SetCat SetCat_HasCart (ArrowStrongM AA) X Y (nf tt,ng tt)).
+    * transitivity (@monad_pair SetCat SetCat_HasCart (ArrowStrongM AA)
+        X Y (nf tt, ng tt)).
       -- exact (@kleisli_arrow_fanout SetCat SetCat_HasCart
            (ArrowStrongM AA) UnitS X Y nf ng tt).
       -- apply func_proper. split;

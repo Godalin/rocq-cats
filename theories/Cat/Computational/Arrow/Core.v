@@ -102,7 +102,8 @@ Arguments arrow_context_assoc {_ _ _} _ {_ _ _ _ _} _.
     the stored action, even when other actions on the same functor exist. *)
 
 (** 将纯函子及其上下文作用打包为计算 Arrow。[Arrow C K] 使用 [C] 上的
-    隐式幺半选择。即便同一函子上还有其他作用，打包结构的上下文记号也使用所存作用。 *)
+    隐式幺半选择。即便同一函子上还有其他作用，
+    打包结构的上下文记号也使用所存作用。 *)
 
 Minks.Struct Arrow (C K : Cat) `{MC : !HasMonoidal C}
   extends Fct C K
@@ -131,10 +132,11 @@ Local Open Scope computation_scope.
 
 (** ** 诱导计算范畴
 
-    固定具名幺半范畴上的计算 Arrow，按值对象重索引计算，并导出纯态射及固定上下文函子。 *)
+    固定具名幺半范畴上的计算 Arrow，按值对象重索引计算，
+    并导出纯态射及固定上下文函子。 *)
 
 Section Derived.
-Context {C K : Cat} `{MC : !HasMonoidal C} (A : @Arrow C K MC).
+Context {C K : Cat} `{MC : !HasMonoidal C} (A : Arrow C K).
 
 (** Reindex the existing computation category by the pure object map. *)
 
@@ -171,7 +173,7 @@ Program Definition ContextF (Z : C)
   {|fobj X := Z ⊗ X
   ; fmap X Y f := context[A; Z; f]
   ; isFct :=
-      {|fmap_proper X Y := arrow_context_proper A (HasArrow := hasArrow A) Z
+      {|fmap_proper X Y := arrow_context_proper A Z
       ; fmap_id := _
       ; fmap_comp := _
       |}
@@ -182,7 +184,7 @@ Next Obligation.
     tensor_map_id, fmap_id. reflexivity.
 Qed.
 Next Obligation.
-  exact (arrow_context_comp A (HasArrow := hasArrow A) Z f g).
+  exact (arrow_context_comp A Z f g).
 Qed.
 
 End Derived.

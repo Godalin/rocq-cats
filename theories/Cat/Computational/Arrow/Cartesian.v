@@ -23,7 +23,7 @@ Local Open Scope computation_scope.
 
 Definition arrow_second {C K : Cat}
     `{HC : !HasCart C}
-    (A : @Arrow C K (CartCat_HasMonoidal (C := C)))
+    (A : @Arrow C K CartCat_HasMonoidal)
     {X Y : C} (Z : C) (f : Hom (A X) (A Y))
   : Hom (A (Z × X)%ob) (A (Z × Y)%ob)
   := context[A; Z; f].
@@ -38,7 +38,7 @@ Notation "'second[' A ';' f ';' Z ']'" := (arrow_second A Z f)
 
 Definition arrow_first {C K : Cat}
     `{HC : !HasCart C}
-    (A : @Arrow C K (CartCat_HasMonoidal (C := C)))
+    (A : @Arrow C K CartCat_HasMonoidal)
     {X Y : C} (Z : C) (f : Hom (A X) (A Y))
   : Hom (A (X × Z)%ob) (A (Y × Z)%ob)
   := arr[A; ⟨π2, π1⟩] ∘ second[A; f; Z] ∘ arr[A; ⟨π2, π1⟩].
@@ -47,40 +47,35 @@ Notation "'first[' A ';' f ';' Z ']'" := (arrow_first A Z f)
   (at level 0, format "first[ A ;  f ;  Z ]")
   : computation_scope.
 
+(** ** Cartesian Arrow Laws
+
+    Fix a computational Arrow over the selected finite products. Derive the
+    first, second, parallel and fanout laws using exchange and copying. *)
+
+(** ** 笛卡尔 Arrow 定律
+
+    固定选定有限积上的计算 Arrow，利用通常交换与复制导出 first、second、
+    并行及扇出定律。 *)
+
+Section Cartesian.
+Context {C K : Cat} `{HC : !HasCart C}
+  (A : @Arrow C K CartCat_HasMonoidal).
+
 (** The derived operations respect computation equality. *)
 
 (** 导出运算保持计算相等。 *)
 
-Global Instance arrow_second_proper {C K : Cat}
-    `{HC : !HasCart C}
-    (A : @Arrow C K (CartCat_HasMonoidal (C := C)))
-    {X Y : C} (Z : C)
+Global Instance arrow_second_proper {X Y : C} (Z : C)
   : Proper (HomEq ==> HomEq) (@arrow_second C K HC A X Y Z).
-Proof. exact (arrow_context_proper A (HasArrow := hasArrow A) Z). Qed.
+Proof. exact (arrow_context_proper A Z). Qed.
 
 (** Right-context action also respects computation equality. *)
 
 (** 右上下文作用也保持计算相等。 *)
 
-Global Instance arrow_first_proper {C K : Cat}
-    `{HC : !HasCart C}
-    (A : @Arrow C K (CartCat_HasMonoidal (C := C)))
-    {X Y : C} (Z : C)
+Global Instance arrow_first_proper {X Y : C} (Z : C)
   : Proper (HomEq ==> HomEq) (@arrow_first C K HC A X Y Z).
 Proof. intros f g H. unfold arrow_first. rewrite H. reflexivity. Qed.
-
-(** ** Cartesian Arrow Laws
-
-    Fix a computational Arrow over the selected finite products. Derive the
-    first, second, parallel and fanout laws using ordinary exchange and copying. *)
-
-(** ** 笛卡尔 Arrow 定律
-
-    固定选定有限积上的计算 Arrow，利用通常交换与复制导出 first、second、并行及扇出定律。 *)
-
-Section Cartesian.
-Context {C K : Cat} `{HC : !HasCart C}
-  (A : @Arrow C K CartCat_HasMonoidal).
 
 (** Pure exchange is involutive by the product equations. *)
 
@@ -101,7 +96,7 @@ Qed.
 Lemma arrow_second_arr {X Y : C} (f : Hom X Y) (Z : C)
   : second[A; arr[A; f]; Z] ≈ arr[A; id[Z] × f].
 Proof.
-  pose proof (arrow_context_arr A (HasArrow := hasArrow A) Z f) as H.
+  pose proof (arrow_context_arr A Z f) as H.
   rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
 Qed.
 
@@ -112,7 +107,7 @@ Qed.
 Lemma arrow_second_comp {X Y W : C}
     (g : Hom (A Y) (A W)) (f : Hom (A X) (A Y)) (Z : C)
   : second[A; g ∘ f; Z] ≈ second[A; g; Z] ∘ second[A; f; Z].
-Proof. exact (arrow_context_comp A (HasArrow := hasArrow A) Z g f). Qed.
+Proof. exact (arrow_context_comp A Z g f). Qed.
 
 (** Ordinary context maps commute with left-context action. *)
 
@@ -123,7 +118,7 @@ Lemma arrow_second_natural {X Y Z W : C}
   : arr[A; h × id[Y]] ∘ second[A; f; Z]
     ≈ second[A; f; W] ∘ arr[A; h × id[X]].
 Proof.
-  pose proof (arrow_context_natural A (HasArrow := hasArrow A) f h) as H.
+  pose proof (arrow_context_natural A f h) as H.
   rewrite !(cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
 Qed.
 
@@ -166,9 +161,9 @@ Lemma arrow_second_projection {X Y : C}
   : arr[A; (π2 : Hom (Z × Y) Y)] ∘ second[A; f; Z]
     ≈ f ∘ arr[A; (π2 : Hom (Z × X) X)].
 Proof.
-  pose proof (arrow_context_unit A (HasArrow := hasArrow A) f) as Hu.
-  change (arr[A; (π2 : Hom (1 × Y) Y)] ∘ second[A; f; 1] ≈
-    f ∘ arr[A; (π2 : Hom (1 × X) X)]) in Hu.
+  pose proof (arrow_context_unit A f) as Hu.
+  change (arr[A; (π2 : Hom (1 × Y) Y)] ∘ second[A; f; 1]
+    ≈ f ∘ arr[A; (π2 : Hom (1 × X) X)]) in Hu.
   pose proof (arrow_second_natural f (! : Hom Z 1)) as Hn.
   transitivity ((arr[A; (π2 : Hom (1 × Y) Y)]
     ∘ arr[A; (! : Hom Z 1) × id[Y]]) ∘ second[A; f; Z]).
@@ -229,18 +224,18 @@ Qed.
 
 Lemma arrow_second_nested {X Y : C}
     (f : Hom (A X) (A Y)) (Z W : C)
-  : second[A; second[A; f; W]; Z] ≈
-      arr[A; (@product_assoc C _ Z W Y).1] ∘
-      second[A; f; (Z × W)%ob] ∘
-      arr[A; (@product_assoc C _ Z W X).2.1].
+  : second[A; second[A; f; W]; Z]
+    ≈ arr[A; (@product_assoc C _ Z W Y).1]
+      ∘ second[A; f; (Z × W)%ob]
+      ∘ arr[A; (@product_assoc C _ Z W X).2.1].
 Proof.
-  pose proof (arrow_context_assoc A (HasArrow := hasArrow A) (Z := Z) (W := W) f) as H.
-  change (arr[A; (@product_assoc C _ Z W Y).1] ∘
-    second[A; f; (Z × W)%ob] ≈ second[A; second[A; f; W]; Z] ∘
-      arr[A; (@product_assoc C _ Z W X).1]) in H.
-  transitivity ((second[A; second[A; f; W]; Z] ∘
-    arr[A; (@product_assoc C _ Z W X).1]) ∘
-    arr[A; (@product_assoc C _ Z W X).2.1]).
+  pose proof (arrow_context_assoc A (Z := Z) (W := W) f) as H.
+  change (arr[A; (@product_assoc C _ Z W Y).1]
+    ∘ second[A; f; (Z × W)%ob] ≈ second[A; second[A; f; W]; Z]
+      ∘ arr[A; (@product_assoc C _ Z W X).1]) in H.
+  transitivity ((second[A; second[A; f; W]; Z]
+    ∘ arr[A; (@product_assoc C _ Z W X).1])
+    ∘ arr[A; (@product_assoc C _ Z W X).2.1]).
   - rewrite comp_assoc, <- fmap_comp,
       (snd (@product_assoc C _ Z W X).2.2), fmap_id, comp_id_r.
     reflexivity.
@@ -271,10 +266,10 @@ Local Ltac normalize_arr :=
 
 Lemma arrow_first_assoc {X Y Z W : C}
     (f : Hom (A X) (A Y))
-  : arr[A; (@product_assoc C _ Y Z W).1] ∘
-      first[A; first[A; f; Z]; W] ≈
-      first[A; f; (Z × W)%ob] ∘
-        arr[A; (@product_assoc C _ X Z W).1].
+  : arr[A; (@product_assoc C _ Y Z W).1]
+      ∘ first[A; first[A; f; Z]; W]
+    ≈ first[A; f; (Z × W)%ob]
+      ∘ arr[A; (@product_assoc C _ X Z W).1].
 Proof.
   unfold arrow_first.
   rewrite !arrow_second_comp, !arrow_second_arr, arrow_second_nested.
@@ -303,9 +298,9 @@ Proof.
   rewrite <- (comp_assoc
     arr[A; ((⟨π2, π1⟩ : Hom (W × Z) (Z × W)) × id[Y])]
     (second[A; f; (W × Z)%ob])
-    arr[A; (@product_assoc C _ W Z X).2.1 ∘
-      ((id[W] × (⟨π2, π1⟩ : Hom (X × Z) (Z × X))) ∘
-        (⟨π2, π1⟩ : Hom ((X × Z) × W) (W × (X × Z))))]),
+    arr[A; (@product_assoc C _ W Z X).2.1
+      ∘ ((id[W] × (⟨π2, π1⟩ : Hom (X × Z) (Z × X)))
+        ∘ (⟨π2, π1⟩ : Hom ((X × Z) × W) (W × (X × Z))))]),
     arrow_second_natural.
   normalize_arr. rewrite Hi. reflexivity.
 Qed.
@@ -320,8 +315,8 @@ Lemma arrow_middle_assoc {X Y Y' Z : C}
     (f : Hom (A Y) (A Y'))
   : arr[A; (@product_assoc C _ X Y' Z).1]
       ∘ first[A; second[A; f; X]; Z]
-      ≈ second[A; first[A; f; Z]; X]
-        ∘ arr[A; (@product_assoc C _ X Y Z).1].
+    ≈ second[A; first[A; f; Z]; X]
+      ∘ arr[A; (@product_assoc C _ X Y Z).1].
 Proof.
   unfold arrow_first.
   rewrite !arrow_second_comp, !arrow_second_arr, !arrow_second_nested.
@@ -350,8 +345,8 @@ Proof.
   rewrite <- (comp_assoc
     arr[A; ((⟨π2, π1⟩ : Hom (Z × X) (X × Z)) × id[Y'])]
     (second[A; f; (Z × X)%ob])
-    arr[A; (@product_assoc C _ Z X Y).2.1 ∘
-      (⟨π2, π1⟩ : Hom ((X × Y) × Z) (Z × (X × Y)))]),
+    arr[A; (@product_assoc C _ Z X Y).2.1
+      ∘ (⟨π2, π1⟩ : Hom ((X × Y) × Z) (Z × (X × Y)))]),
     arrow_second_natural.
   normalize_arr. rewrite Hi. reflexivity.
 Qed.
@@ -365,7 +360,7 @@ End Cartesian.
 
 Definition arrow_split {C K : Cat}
     `{HC : !HasCart C}
-    (A : @Arrow C K (CartCat_HasMonoidal (C := C)))
+    (A : @Arrow C K CartCat_HasMonoidal)
     {X Y X' Y' : C}
     (f : Hom (A X) (A Y)) (g : Hom (A X') (A Y'))
   : Hom (A (X × X')%ob) (A (Y × Y')%ob)
@@ -381,7 +376,7 @@ Notation "f '***[' A ']' g" := (arrow_split A f g)
 
 Definition arrow_fanout {C K : Cat}
     `{HC : !HasCart C}
-    (A : @Arrow C K (CartCat_HasMonoidal (C := C))) {X Y Z : C}
+    (A : @Arrow C K CartCat_HasMonoidal) {X Y Z : C}
     (f : Hom (A X) (A Y)) (g : Hom (A X) (A Z))
   : Hom (A X) (A (Y × Z)%ob)
   := (f ***[A] g) ∘ arr[A; ⟨id, id⟩].
@@ -390,14 +385,23 @@ Notation "f '&&&[' A ']' g" := (arrow_fanout A f g)
   (at level 41, right associativity, format "f  &&&[ A ]  g")
   : computation_scope.
 
+(** ** Respectfulness of Ordered Combinations
+
+    Fix a cartesian Arrow and vary both input computations. *)
+
+(** ** 有序组合的保相等性
+
+    固定笛卡尔 Arrow，同时改变两个输入计算。 *)
+
+Section OrderedCombinations.
+Context {C K : Cat} `{HC : !HasCart C}
+  (A : @Arrow C K CartCat_HasMonoidal).
+
 (** Ordered splitting preserves both specified computation equalities. *)
 
 (** 有序分开组合保持两个指定计算相等。 *)
 
-Global Instance arrow_split_proper {C K : Cat}
-    `{HC : !HasCart C}
-    (A : @Arrow C K (CartCat_HasMonoidal (C := C)))
-    {X Y X' Y' : C}
+Global Instance arrow_split_proper {X Y X' Y' : C}
   : Proper (HomEq ==> HomEq ==> HomEq) (@arrow_split C K HC A X Y X' Y').
 Proof.
   intros f f' Hf g g' Hg. unfold arrow_split. rewrite Hf, Hg. reflexivity.
@@ -407,10 +411,10 @@ Qed.
 
 (** 有序扇出组合保持两个指定计算相等。 *)
 
-Global Instance arrow_fanout_proper {C K : Cat}
-    `{HC : !HasCart C}
-    (A : @Arrow C K (CartCat_HasMonoidal (C := C))) {X Y Z : C}
+Global Instance arrow_fanout_proper {X Y Z : C}
   : Proper (HomEq ==> HomEq ==> HomEq) (@arrow_fanout C K HC A X Y Z).
 Proof.
   intros f f' Hf g g' Hg. unfold arrow_fanout. rewrite Hf, Hg. reflexivity.
 Qed.
+
+End OrderedCombinations.

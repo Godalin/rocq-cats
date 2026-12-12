@@ -71,7 +71,7 @@ Qed.
     载体／相等层级与选定所在广集层级对应。 *)
 
 Program Definition ArrowA
-  : @Applicative SetCat SetCat_HasTerminal SetCat_HasProduct
+  : Applicative SetCat
   := ApplicativeOfLaxMonoidalFct
     (ArrowGlobalLax (HC := SetCat_HasCart) A)
     {|applicative_pure := ArrowValuePureN

@@ -25,7 +25,7 @@ Local Open Scope applicative_scope.
     并将来源方程作为 Type 值输入保留。 *)
 
 Minks.Mixin IsApplicativeOps {C : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
+    `{HC : !HasCart C}
     (F : Fct C C) (pure : IdF ⇒ F)
     (lift : ∀ {X Y Z : C}, Hom (X × Y) Z →
       Hom (F X × F Y) (F Z))
@@ -95,7 +95,7 @@ Minks.Mixin IsApplicativeOps {C : Cat}
 (** 提升的逐点相等可运输固定数据上的定律，不要求函数或证明字段相等。 *)
 
 Program Definition applicative_ops_transport {C : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
+    `{HC : !HasCart C}
     {F : Fct C C} {pure : IdF ⇒ F}
     {b c : ∀ {X Y Z : C}, Hom (X × Y) Z →
       Hom (F X × F Y) (F Z)}
@@ -114,28 +114,28 @@ Program Definition applicative_ops_transport {C : Cat}
 Next Obligation.
   intros f g H. rewrite <- (E _ _ _ f), <- (E _ _ _ g).
   exact (ops_proper (IsApplicativeOps := B) _ _ H).
-Defined.
+Qed.
 Next Obligation.
   rewrite <- (E _ _ _ f), <- (E _ _ _ (g ∘ f)).
   exact (ops_post (IsApplicativeOps := B) f g).
-Defined.
+Qed.
 Next Obligation.
   rewrite <- (E _ _ _ f), <- (E _ _ _ (f ∘ (g × h))).
   exact (ops_pre (IsApplicativeOps := B) f g h).
-Defined.
+Qed.
 Next Obligation.
   rewrite <- (E _ _ _ f). exact (ops_pure (IsApplicativeOps := B) f).
-Defined.
+Qed.
 Next Obligation.
   rewrite <- E. exact (ops_unit_l (IsApplicativeOps := B) X).
-Defined.
+Qed.
 Next Obligation.
   rewrite <- E. exact (ops_unit_r (IsApplicativeOps := B) X).
-Defined.
+Qed.
 Next Obligation.
   rewrite <- (E _ _ _ f), <- (E _ _ _ g), <- (E _ _ _ h), <- (E _ _ _ k).
   exact (ops_assoc (IsApplicativeOps := B) f g h k H).
-Defined.
+Qed.
 
 (** An endofunctor and its coherent pure/binary operations. The single
     underlying view is the functor; no tensorator is stored here. *)
@@ -143,7 +143,7 @@ Defined.
 (** 自函子及其相干纯值／二元运算。唯一底层视图为函子，此处不存储 tensorator。 *)
 
 Minks.Mixin HasApplicativeOps {C : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
+    `{HC : !HasCart C}
     (F : Fct C C)
   :=
   (** Pure embedding is natural, including for non-global contextual values. *)
@@ -168,22 +168,22 @@ Minks.Mixin HasApplicativeOps {C : Cat}
   }.
 
 Minks.Struct ApplicativeOps (C : Cat)
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
+    `{HC : !HasCart C}
   extends Fct C C
   with  hasApplicativeOps as hasApplicativeOps
-    : HasApplicativeOps [C, HT, HP, carrier].
+    : HasApplicativeOps [C, HC, carrier].
 
-Arguments MakeApplicativeOps {_ _ _} _ _.
-Arguments hasApplicativeOps {_ _ _} _.
-Arguments operations_pure {_ _ _ _} _.
-Arguments operations_lift {_ _ _ _} _ {_ _ _} _.
-Arguments operations_laws {_ _ _ _} _.
+Arguments MakeApplicativeOps {_ _} _ _.
+Arguments hasApplicativeOps {_ _} _.
+Arguments operations_pure {_ _ _} _.
+Arguments operations_lift {_ _ _} _ {_ _ _} _.
+Arguments operations_laws {_ _ _} _.
 
 Notation "'pureᵒ[' O ']'" := (operations_pure (hasApplicativeOps O))
-  (at level 0)
+  (at level 0, format "pureᵒ[ O ]")
   : applicative_scope.
 Notation "'lift₂ᵒ[' O ';' f ']'" := (operations_lift (hasApplicativeOps O) f)
-  (at level 0)
+  (at level 0, format "lift₂ᵒ[ O ;  f ]")
   : applicative_scope.
 
 (** Respectfulness for the bundled operation has an explicit owner,
@@ -192,18 +192,21 @@ Notation "'lift₂ᵒ[' O ';' f ']'" := (operations_lift (hasApplicativeOps O) f
 (** 打包运算的保相等性显式指定归属，避免广集重写时推断无关的纯值映射。 *)
 
 Global Instance operations_lift_proper {C : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C}
+    `{HC : !HasCart C}
     (O : ApplicativeOps C) {X Y Z : C}
-  : Proper (HomEq ==> HomEq) (@operations_lift C HT HP O (hasApplicativeOps O) X Y Z).
-Proof. exact (ops_proper (IsApplicativeOps := operations_laws (hasApplicativeOps O))). Qed.
+  : Proper (HomEq ==> HomEq)
+      (@operations_lift C HC O (hasApplicativeOps O) X Y Z).
+Proof.
+  exact (ops_proper
+    (IsApplicativeOps := operations_laws (hasApplicativeOps O))).
+Qed.
 
 (** ** Binary lifting from a fixed structural Applicative *)
 
 (** ** 从固定的结构式 Applicative 得到二元提升 *)
 
 Section BinaryOperations.
-Context {C : Cat}
-  `{HT : !HasTerminal C} `{HP : !HasProduct C} (A : Applicative C).
+Context {C : Cat} `{HC : !HasCart C} (A : Applicative C).
 
 (** The existing generic lax-lifting proofs supply all operation laws. *)
 
@@ -242,12 +245,14 @@ End BinaryOperations.
 
 (** ** 重建结构式 Applicative
 
-    固定选定有限积上的相干纯值与二元运算，重建 tensorator、lax 结构及 Applicative 包。 *)
+    固定选定有限积上的相干纯值与二元运算，重建 tensorator、
+    lax 结构及 Applicative 包。 *)
 
 Section Reconstruction.
-Context {C : Cat}
-  `{HT : !HasTerminal C} `{HP : !HasProduct C}
+Context {C : Cat} `{HC : !HasCart C}
   (O : ApplicativeOps C).
+
+Let laws := operations_laws (hasApplicativeOps O).
 
 (** Result naturality determines every lifting from the lifted pairing
     operation, the identity on the chosen product. *)
@@ -255,9 +260,9 @@ Context {C : Cat}
 (** 结果自然性使每个提升都由配对运算的提升确定；配对运算即选定积上的恒等。 *)
 
 Lemma operations_lift_pair {X Y Z : C} (f : Hom (X × Y) Z)
-  : lift₂ᵒ[O; f] ≈ fmap O f ∘ lift₂ᵒ[O; (id[X × Y])].
+  : lift₂ᵒ[O; f] ≈ fmap O f ∘ lift₂ᵒ[O; id[X × Y]].
 Proof.
-  pose proof (ops_post (IsApplicativeOps := operations_laws (hasApplicativeOps O)) id f) as H.
+  pose proof (ops_post (IsApplicativeOps := laws) id f) as H.
   rewrite comp_id_r in H. symmetry. exact H.
 Qed.
 
@@ -266,22 +271,21 @@ Qed.
 (** 提升后的配对在两个积因子上自然。 *)
 
 Program Definition OperationsTensorN
-  : (tensorF ∘F (O ×F O)) ⇒
-      (O ∘F tensorF)
+  : tensorF ∘F (O ×F O) ⇒ O ∘F tensorF
   :=
-  {|nt p := lift₂ᵒ[O; (id[fst p × snd p])]
+  {|nt p := lift₂ᵒ[O; id[fst p × snd p]]
   |}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
-  rewrite (@cartesian_tensor_map C HP _ _ _ _ (fmap O f) (fmap O g)),
-    (@cartesian_tensor_map C HP _ _ _ _ f g).
-  pose proof (ops_pre (IsApplicativeOps := operations_laws (hasApplicativeOps O))
-    (id[Y1 × Y2]) f g) as H.
+  rewrite (cartesian_tensor_map (fmap O f) (fmap O g)),
+    (cartesian_tensor_map f g).
+  pose proof (ops_pre (IsApplicativeOps := laws)
+    id[Y1 × Y2] f g) as H.
   cbn in H. rewrite comp_id_l in H.
   rewrite H, <- operations_lift_pair. reflexivity.
 Qed.
 
-(** Reconstruct the lax structure from pure terminal value and lifted pairing. *)
+(** Recover the lax structure from the pure terminal value and pairing. *)
 
 (** 从纯终值及提升后的配对恢复 lax 结构。 *)
 
@@ -292,36 +296,32 @@ Program Definition OperationsLax
     ; lax_tensorN := OperationsTensorN
     |}.
 Next Obligation.
-  change (fmap O (π2 : Hom (1 × X) X) ∘ lift₂ᵒ[O; (id[1 × X])] ∘
-    (tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal)
-      (pureᵒ[O] 1) (id[O X])) ≈ π2).
-  rewrite (cartesian_tensor_map (HP := HP)).
+  change (fmap O (π2 : Hom (1 × X) X) ∘ lift₂ᵒ[O; id[1 × X]]
+    ∘ (pureᵒ[O] 1 ⊗ id[O X]) ≈ π2).
+  rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)).
   rewrite <- operations_lift_pair.
-  exact (ops_unit_l (IsApplicativeOps := operations_laws (hasApplicativeOps O)) X).
-Defined.
+  exact (ops_unit_l (IsApplicativeOps := laws) X).
+Qed.
 Next Obligation.
-  change (fmap O (π1 : Hom (X × 1) X) ∘ lift₂ᵒ[O; (id[X × 1])] ∘
-    (tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal)
-      (id[O X]) (pureᵒ[O] 1)) ≈ π1).
-  rewrite (cartesian_tensor_map (HP := HP)).
+  change (fmap O (π1 : Hom (X × 1) X) ∘ lift₂ᵒ[O; id[X × 1]]
+    ∘ (id[O X] ⊗ pureᵒ[O] 1) ≈ π1).
+  rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)).
   rewrite <- operations_lift_pair.
-  exact (ops_unit_r (IsApplicativeOps := operations_laws (hasApplicativeOps O)) X).
-Defined.
+  exact (ops_unit_r (IsApplicativeOps := laws) X).
+Qed.
 Next Obligation.
-  change (fmap O (product_assoc (X := X) (Y := Y) (Z := Z)).1 ∘
-    lift₂ᵒ[O; (id[(X × Y) × Z])] ∘
-      (tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal)
-        lift₂ᵒ[O; (id[X × Y])] (id[O Z])) ≈
-    lift₂ᵒ[O; (id[X × (Y × Z)])] ∘
-      (tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal)
-        (id[O X]) lift₂ᵒ[O; (id[Y × Z])]) ∘
-      (@product_assoc C HP (O X) (O Y) (O Z)).1).
-  rewrite !(cartesian_tensor_map (HP := HP)).
+  change (fmap O (product_assoc (X := X) (Y := Y) (Z := Z)).1
+    ∘ lift₂ᵒ[O; id[(X × Y) × Z]]
+      ∘ (lift₂ᵒ[O; id[X × Y]] ⊗ id[O Z])
+    ≈ lift₂ᵒ[O; id[X × (Y × Z)]]
+      ∘ (id[O X] ⊗ lift₂ᵒ[O; id[Y × Z]])
+      ∘ (@product_assoc C _ (O X) (O Y) (O Z)).1).
+  rewrite !(cartesian_tensor_map (HP := HasCart_hasProduct HC)).
   rewrite <- operations_lift_pair.
-  apply (ops_assoc (IsApplicativeOps := operations_laws (hasApplicativeOps O)) id
+  apply (ops_assoc (IsApplicativeOps := laws) id
     (product_assoc (X := X) (Y := Y) (Z := Z)).1 id id).
   rewrite !cross_id, !comp_id_l, !comp_id_r. reflexivity.
-Defined.
+Qed.
 
 (** Restore the structural Applicative without changing its pure operation. *)
 
@@ -332,12 +332,11 @@ Program Definition OperationsA
   := ApplicativeOfLaxMonoidalFct OperationsLax
     {|applicative_pure := pureᵒ[O]
     |}.
-Next Obligation. reflexivity. Defined.
+Next Obligation. reflexivity. Qed.
 Next Obligation.
-  symmetry. pose proof (ops_pure (IsApplicativeOps := operations_laws (hasApplicativeOps O))
-    (id[X × Y])) as H.
+  symmetry. pose proof (ops_pure (IsApplicativeOps := laws) id[X × Y]) as H.
   rewrite comp_id_r in H. exact H.
-Defined.
+Qed.
 
 (** The operation round trip preserves every lifted binary arrow. *)
 
@@ -364,12 +363,11 @@ End Reconstruction.
 
 (** ** 结构式往返
 
-    固定使用同一终对象与积选择的结构式 Applicative，比较恢复的 tensorator、单位及纯值分量。 *)
+    固定使用同一终对象与积选择的结构式 Applicative，比较恢复的 tensorator、
+    单位及纯值分量。 *)
 
 Section StructuralRoundtrip.
-Context {C : Cat}
-  `{HT : !HasTerminal C} `{HP : !HasProduct C}
-  (A : Applicative C).
+Context {C : Cat} `{HC : !HasCart C} (A : Applicative C).
 
 (** The structural round trip preserves the tensorator componentwise. *)
 

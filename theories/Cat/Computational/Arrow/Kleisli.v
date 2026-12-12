@@ -18,7 +18,7 @@ Local Open Scope ob_scope.
     构造直接使用指定张量强度，不假定积、对称性或交换性。 *)
 
 Section Kleisli.
-Context {C : Cat} `{MC : !HasMonoidal C} (M : @StrongMonad C MC).
+Context {C : Cat} `{MC : !HasMonoidal C} (M : StrongMonad C).
 
 (** Carry the ordinary left context through the computation's result. *)
 
@@ -48,7 +48,7 @@ Qed.
     箭头函子。 *)
 
 Program Definition KleisliArrow
-  : @Arrow C (KleisliCat M) MC
+  : Arrow C (KleisliCat M)
   := MakeArrow (KleisliPureF M)
     {|arrow_context X Y Z f := kleisli_context Z f
     ; arrow_context_proper X Y Z := kleisli_context_proper Z
@@ -57,49 +57,45 @@ Next Obligation.
   change (kleisli_context Z (return[M; f])
     ≈ return[M; id ⊗ f]).
   unfold kleisli_context, monad_return.
-  transitivity ((st[Z; Y] ∘ (id ⊗ η[M] Y)) ∘
-    (id ⊗ f)).
+  transitivity ((st[Z; Y] ∘ (id ⊗ η[M] Y))
+    ∘ (id ⊗ f)).
   - rewrite comp_assoc. apply comp_proper; [reflexivity |].
-    pose proof (@tensor_map_comp C _ (HasMonoidal_interchange MC) Z Z Z X Y (M Y)
-      id id (η[M] Y) f) as H.
+    pose proof (tensor_map_comp id[Z] id[Z] (η[M] Y) f) as H.
     rewrite comp_id_l in H. exact H.
   - rewrite (strongmonad_unit M Z Y). reflexivity.
 Qed.
 Next Obligation.
-  change ((@Hom C) X (M Y)) in f.
-  change ((@Hom C) Y (M W)) in g.
-  change (kleisli_context Z (g ∘K[M] f) ≈
-    kleisli_context Z g ∘K[M] kleisli_context Z f).
+  change (Hom X (M Y)) in f.
+  change (Hom Y (M W)) in g.
+  change (kleisli_context Z (g ∘K[M] f)
+    ≈ kleisli_context Z g ∘K[M] kleisli_context Z f).
   unfold kleisli_context, kleisli_comp.
-  transitivity ((st[Z; W] ∘
-    (id ⊗ kleisli_extend M g)) ∘ (id ⊗ f)).
+  transitivity ((st[Z; W]
+    ∘ (id ⊗ kleisli_extend M g)) ∘ (id ⊗ f)).
   - rewrite comp_assoc. apply comp_proper; [reflexivity |].
-    pose proof (@tensor_map_comp C _ (HasMonoidal_interchange MC) Z Z Z X (M Y) (M W)
-      id id (kleisli_extend M g) f) as H.
+    pose proof (tensor_map_comp id[Z] id[Z] (kleisli_extend M g) f) as H.
     rewrite comp_id_l in H. exact H.
   - rewrite (strength_kleisli M g), !comp_assoc. reflexivity.
 Qed.
 Next Obligation.
-  change ((@Hom C) X (M Y)) in f.
-  change (return[M; h ⊗ id] ∘K[M] kleisli_context Z f ≈
-    kleisli_context W f ∘K[M] return[M; h ⊗ id]).
+  change (Hom X (M Y)) in f.
+  change (return[M; h ⊗ id] ∘K[M] kleisli_context Z f
+    ≈ kleisli_context W f ∘K[M] return[M; h ⊗ id]).
   rewrite kleisli_comp_pure_l, kleisli_comp_pure_r.
   unfold kleisli_context.
   rewrite <- comp_assoc, <- (strength_natural h id[Y]),
     fmap_id, !comp_assoc.
   apply comp_proper; [reflexivity |].
   transitivity ((h ⊗ f)%hom).
-  - pose proof (@tensor_map_comp C _ (HasMonoidal_interchange MC) Z Z W X (M Y) (M Y)
-      h id id f) as H.
+  - pose proof (tensor_map_comp h id[Z] id[M Y] f) as H.
     rewrite comp_id_l, comp_id_r in H. symmetry. exact H.
-  - pose proof (@tensor_map_comp C _ (HasMonoidal_interchange MC) Z W W X X (M Y)
-      id h f id) as H.
+  - pose proof (tensor_map_comp id[W] h f id[X]) as H.
     rewrite comp_id_l, comp_id_r in H. exact H.
 Qed.
 Next Obligation.
-  change ((@Hom C) X (M Y)) in f.
-  change (return[M; λ[Y]] ∘K[M] kleisli_context 𝐈 f ≈
-    f ∘K[M] return[M; λ[X]]).
+  change (Hom X (M Y)) in f.
+  change (return[M; λ[Y]] ∘K[M] kleisli_context 𝐈 f
+    ≈ f ∘K[M] return[M; λ[X]]).
   rewrite kleisli_comp_pure_l, kleisli_comp_pure_r.
   unfold kleisli_context. rewrite <- comp_assoc,
     (strength_unit (hasStrength M) Y).
@@ -107,21 +103,16 @@ Next Obligation.
   apply tensor_unitor_l_natural.
 Qed.
 Next Obligation.
-  change ((@Hom C) X (M Y)) in f.
-  change (return[M; α[Z; W; Y]] ∘K[M] kleisli_context (Z ⊗ W) f ≈
-    kleisli_context Z (kleisli_context W f) ∘K[M]
-      return[M; α[Z; W; X]]).
+  change (Hom X (M Y)) in f.
+  change (return[M; α[Z; W; Y]] ∘K[M] kleisli_context (Z ⊗ W) f
+    ≈ kleisli_context Z (kleisli_context W f)
+      ∘K[M] return[M; α[Z; W; X]]).
   rewrite kleisli_comp_pure_l, kleisli_comp_pure_r.
   unfold kleisli_context.
   rewrite <- comp_assoc, (strength_assoc (hasStrength M) Z W Y).
-  pose proof (@tensor_map_comp C _ (HasMonoidal_interchange MC) Z Z Z
-    (W ⊗ X) (W ⊗ M Y) (M (W ⊗ Y)) id id
-    st[W; Y] (id ⊗ f)) as Ht.
+  pose proof (tensor_map_comp id[Z] id[Z] st[W; Y] (id[W] ⊗ f)) as Ht.
   rewrite comp_id_l in Ht.
-  pose proof (tensor_assoc_sequence_natural
-    (X := Z) (X' := Z) (Y := W) (Y' := W)
-    (Z := X) (Z' := (M Y))
-    id id f) as Ha.
+  pose proof (tensor_assoc_sequence_natural id[Z] id[W] f) as Ha.
   rewrite tensor_sequence_id in Ha.
   rewrite Ht, !comp_assoc.
   rewrite Ha. repeat rewrite comp_assoc. reflexivity.

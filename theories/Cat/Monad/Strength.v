@@ -65,10 +65,11 @@ Arguments strongmonad_mul {_ _} _ {_ _ _} _ _.
 
 (** ** 通过张量强度扩张
 
-    固定选定幺半结构上的 StrongMonad，从其强度与乘法导出上下文扩张及顺序组合定律。 *)
+    固定选定幺半结构上的 StrongMonad，
+    从其强度与乘法导出上下文扩张及顺序组合定律。 *)
 
 Section Extension.
-Context {C : Cat} `{MC : !HasMonoidal C} (M : @StrongMonad C MC).
+Context {C : Cat} `{MC : !HasMonoidal C} (M : StrongMonad C).
 
 (** Extend an effectful arrow while retaining an ordinary tensor context. *)
 
@@ -162,12 +163,12 @@ Proof.
   unfold kleisli_extend.
   transitivity ((st[X; Z] ∘ (id ⊗ μ[M] Z)) ∘ (id ⊗ fmap M f)).
   - rewrite comp_assoc,
-      <- (@tensor_map_comp C _ (HasMonoidal_interchange MC) X X X (M Y) (M (M Z)) (M Z)
-        id id (μ[M] Z) (fmap M f)), comp_id_l. reflexivity.
+      <- (tensor_map_comp id[X] id[X] (μ[M] Z) (fmap M f)),
+      comp_id_l. reflexivity.
   - rewrite (strongmonad_mul M X Z), !comp_assoc,
       (strength_natural id[X] f),
-      (@fmap_comp _ _ _ _ (@isFct C C M) _ _ _ st[X; Z]
-        (tensor_map (IM := HasMonoidal_interchange MC) id f)), <- !comp_assoc. reflexivity.
+      (fmap_comp (IsFct := isFct M) st[X; Z] (id[X] ⊗ f)),
+      <- !comp_assoc. reflexivity.
 Qed.
 
 (** Nested contexts compose by the chosen associator. Effects keep their
@@ -182,13 +183,13 @@ Lemma strong_extend_assoc {X Y Z U V : C}
     ≈ strong_extend (strong_extend g ∘ (id ⊗ f) ∘ α[X; Y; Z]).
 Proof.
   unfold strong_extend.
-  transitivity (kleisli_extend M g ∘
-    (st[X; U] ∘ (id ⊗ kleisli_extend M f)) ∘
-    (id ⊗ st[Y; Z]) ∘ α[X; Y; M Z]).
-  - assert (K : (id[X] ⊗ (kleisli_extend M f ∘
-        st[Y; Z])) ≈
-        (id ⊗ kleisli_extend M f) ∘
-          (id ⊗ st[Y; Z])).
+  transitivity (kleisli_extend M g
+    ∘ (st[X; U] ∘ (id ⊗ kleisli_extend M f))
+    ∘ (id ⊗ st[Y; Z]) ∘ α[X; Y; M Z]).
+  - assert (K : (id[X] ⊗ (kleisli_extend M f
+        ∘ st[Y; Z]))
+        ≈ (id ⊗ kleisli_extend M f)
+          ∘ (id ⊗ st[Y; Z])).
     { rewrite <- tensor_map_comp, comp_id_l. reflexivity. }
     rewrite K, !comp_assoc. reflexivity.
   - rewrite (strength_kleisli f), <- !comp_assoc,

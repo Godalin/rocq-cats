@@ -99,12 +99,19 @@ Notation "'μ[' M ']'"
   : monad_scope.
 Local Open Scope monad_scope.
 
+(** ** Transformation Laws for a Fixed Monad *)
+
+(** ** 固定 Monad 的自然变换定律 *)
+
+Section TransformationLaws.
+Context {C : Cat} (M : Monad C).
+
 (** The canonical left unitor aligns the source functors. Its components
     are identity arrows, so this is precisely the first component law. *)
 
 (** 规范左单位子对齐来源函子，其分量是恒等箭头，因此恰好恢复第一条分量律。 *)
 
-Lemma monad_unit_l {C : Cat} (M : Monad C)
+Lemma monad_unit_l
   : (μ[M] ∘Nv (η[M] ∘Nr T[M])) ≈N (CompF_id_l T[M]).1.
 Proof. exact (monad_unit_l_component M). Qed.
 
@@ -112,7 +119,7 @@ Proof. exact (monad_unit_l_component M). Qed.
 
 (** 右单位子给出自然变换层面的第二条单位律。 *)
 
-Lemma monad_unit_r {C : Cat} (M : Monad C)
+Lemma monad_unit_r
   : (μ[M] ∘Nv (T[M] ∘Nl η[M])) ≈N (CompF_id_r T[M]).1.
 Proof. exact (monad_unit_r_component M). Qed.
 
@@ -121,7 +128,7 @@ Proof. exact (monad_unit_r_component M). Qed.
 
 (** 规范结合子对齐不同加括号方式的复合；比较使用 [NatEq]，不用函子原生相等。 *)
 
-Lemma monad_assoc {C : Cat} (M : Monad C)
+Lemma monad_assoc
   : (μ[M] ∘Nv (μ[M] ∘Nr T[M]))
     ≈N (μ[M] ∘Nv (T[M] ∘Nl μ[M])
       ∘Nv (CompF_assoc T[M] T[M] T[M]).1).
@@ -129,3 +136,5 @@ Proof.
   intros X. cbn. rewrite comp_id_r.
   exact (monad_assoc_component M X).
 Qed.
+
+End TransformationLaws.

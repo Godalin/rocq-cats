@@ -251,8 +251,7 @@ Qed.
 (** 通过一般转换导出带定律的状态 Applicative；先运行左状态转移，再运行右侧。 *)
 
 Definition StateA@{r e u p +} (R : SetC@{r e})
-  : @Applicative (SetCat@{u p _ _})
-      SetCat_HasTerminal SetCat_HasProduct
+  : Applicative (SetCat@{u p _ _})
   := MonadA (StateStrongM R).
 
 (** Derive the state Arrow from the same chosen strong Monad. Its

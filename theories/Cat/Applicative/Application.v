@@ -18,13 +18,14 @@ Local Open Scope applicative_scope.
     在任意闭范畴中，不将四条经典全局值方程单独作为这些条件的替代。 *)
 
 (** First fix binary products, exponentials, an endofunctor and an application
-    operation. Recover binary lifting without assuming a pure map or terminal. *)
+    operation. Recover binary lifting without assuming a pure map or
+    terminal. *)
 
-(** 首先固定二元积、指数、自函子及应用运算，恢复二元提升；此处不假设纯值映射或终对象。 *)
+(** 首先固定二元积、指数、自函子及应用运算，恢复二元提升；
+    此处不假设纯值映射或终对象。 *)
 
 Section RawApplication.
-Context {C : Cat}
-  `{HP : !HasProduct C} `{HE : !HasExponential HP}
+Context {C : Cat} `{HP : !HasProduct C} `{HE : !HasExponential HP}
   (F : Fct C C)
   (a : ∀ {X Y : C}, Hom (F (Y ^ X) × F X) (F Y)).
 
@@ -68,9 +69,7 @@ End RawApplication.
     固定选定有限积、指数及相干二元运算呈现，构造应用并恢复原提升。 *)
 
 Section OperationApplication.
-Context {C : Cat}
-  `{HT : !HasTerminal C} `{HP : !HasProduct C}
-  `{HE : !HasExponential HP} (O : ApplicativeOps C).
+Context {C : Cat} `{CC : !HasCC C} (O : ApplicativeOps C).
 
 (** An operational presentation applies by lifting evaluation. *)
 
@@ -89,10 +88,11 @@ Lemma operations_lift_from_ap {X Y Z : C} (f : Hom (X × Y) Z)
   : lift₂ᵒ[O; f] ≈ application_lift O (@operations_ap) f.
 Proof.
   unfold application_lift, operations_ap.
-  pose proof (ops_pre (IsApplicativeOps := operations_laws (hasApplicativeOps O))
+  pose proof (ops_pre
+    (IsApplicativeOps := operations_laws (hasApplicativeOps O))
     (eval (X := Y) (Y := Z)) (ƛ f) id) as H.
-  change (lift₂ᵒ[O; (eval (X := Y) (Y := Z))] ∘
-    (fmap O (ƛ f) × fmap O (id[Y])) ≈ lift₂ᵒ[O; uncurry (ƛ f)]) in H.
+  change (lift₂ᵒ[O; (eval (X := Y) (Y := Z))]
+    ∘ (fmap O (ƛ f) × fmap O (id[Y])) ≈ lift₂ᵒ[O; uncurry (ƛ f)]) in H.
   rewrite fmap_id, exp_β in H. symmetry. exact H.
 Qed.
 
@@ -106,7 +106,7 @@ End OperationApplication.
     tensorator 或二元提升；条件恰为 [IsApplicativeOps] 中列出的定律。 *)
 
 Minks.Mixin HasApplicativeAp {C : Cat}
-    `{HT : !HasTerminal C} `{HP : !HasProduct C} `{HE : !HasExponential HP}
+    `{CC : !HasCC C}
     (F : Fct C C)
   :=
   (** Pure embedding commutes with every ordinary arrow. *)
@@ -128,36 +128,34 @@ Minks.Mixin HasApplicativeAp {C : Cat}
 
   ; application_laws
     :: IsApplicativeOps F application_pure
-      (@application_lift C HP HE F (@application_ap))
+      (@application_lift C _ _ F (@application_ap))
   }.
 
 Minks.Struct ApplicativeAp (C : Cat)
-    `{HT : !HasTerminal C} `{HP : !HasProduct C} `{HE : !HasExponential HP}
+    `{CC : !HasCC C}
   extends Fct C C
   with  hasApplicativeAp as hasApplicativeAp
-    : HasApplicativeAp [C, HT, HP, HE, carrier].
+    : HasApplicativeAp [C, CC, carrier].
 
-Arguments MakeApplicativeAp {_ _ _ _} _ _.
-Arguments hasApplicativeAp {_ _ _ _} _.
-Arguments application_pure {_ _ _ _ _} _.
-Arguments application_ap {_ _ _ _ _} _ {_ _}.
-Arguments application_laws {_ _ _ _ _} _.
+Arguments MakeApplicativeAp {_ _} _ _.
+Arguments hasApplicativeAp {_ _} _.
+Arguments application_pure {_ _ _} _.
+Arguments application_ap {_ _ _} _ {_ _}.
+Arguments application_laws {_ _ _} _.
 
 Notation "'pureᵃ[' P ']'" := (application_pure (hasApplicativeAp P))
-  (at level 0)
+  (at level 0, format "pureᵃ[ P ]")
   : applicative_scope.
 Notation "'apᵃ[' P ']'" := (application_ap (hasApplicativeAp P))
-  (at level 0)
+  (at level 0, format "apᵃ[ P ]")
   : applicative_scope.
 
-(** ** Conversions and round trips over fixed finite products and exponentials *)
+(** ** Conversions and Round Trips in a Cartesian Closed Category *)
 
 (** ** 固定有限积和指数上的呈现转换及往返 *)
 
 Section Presentations.
-Context {C : Cat}
-  `{HT : !HasTerminal C} `{HP : !HasProduct C}
-  `{HE : !HasExponential HP}.
+Context {C : Cat} `{CC : !HasCC C}.
 
 (** Read binary operations from a coherent application presentation. *)
 

@@ -128,8 +128,7 @@ Next Obligation. intros x r. reflexivity. Qed.
     环境的所在层级。 *)
 
 Program Definition ReaderA@{r e u p +} (R : SetC@{r e})
-  : @Applicative (SetCat@{u p _ _})
-      SetCat_HasTerminal SetCat_HasProduct
+  : Applicative (SetCat@{u p _ _})
   := ApplicativeOfLaxMonoidalFct (ReaderLax R)
     {|applicative_pure := ReaderPureN R
     |}.

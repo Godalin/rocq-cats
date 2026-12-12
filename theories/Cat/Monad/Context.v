@@ -18,10 +18,10 @@ Local Open Scope monad_scope.
 
 Section Context.
 Context {C : Cat} `{HC : !HasCart C}
-  (M : @StrongMonad C (CartCat_HasMonoidal (C := C))).
+  (M : @StrongMonad C CartCat_HasMonoidal).
 
 (** The cartesian specialization exposes product endpoints directly.
-    This keeps product rewriting independent of the chosen monoidal packaging. *)
+    Product rewriting is independent of the monoidal packaging. *)
 
 (** 笛卡尔特化直接暴露积端点，使积重写不依赖选定幺半结构的包装。 *)
 
@@ -90,10 +90,10 @@ Qed.
 
 Lemma context_extend_assoc {W V X Y Z : C}
     (k : Hom (V × X) (M Y)) (h : Hom (W × Y) (M Z))
-  : context_extend h ∘ (id × context_extend k) ∘
-      (@product_assoc C _ W V (M X)).1 ≈
-      context_extend (context_extend h ∘ (id × k) ∘
-        (@product_assoc C _ W V X).1).
+  : context_extend h ∘ (id × context_extend k)
+      ∘ (@product_assoc C _ W V (M X)).1
+    ≈ context_extend (context_extend h ∘ (id × k)
+      ∘ (@product_assoc C _ W V X).1).
 Proof.
   pose proof (strong_extend_assoc M k h) as H.
   rewrite !(cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
@@ -132,8 +132,8 @@ Lemma context_bind_comp {W V X Y : C}
     ≈ context_bind (u ∘ σ) (k ∘ (σ × id)).
 Proof.
   unfold context_bind.
-  transitivity ((context_extend k ∘ (σ × fmap M id[X])) ∘
-    ⟨id, u ∘ σ⟩).
+  transitivity ((context_extend k ∘ (σ × fmap M id[X]))
+    ∘ ⟨id, u ∘ σ⟩).
   - rewrite fmap_id, !comp_assoc.
     apply comp_proper; [reflexivity |].
     transitivity ⟨σ, u ∘ σ⟩.
@@ -165,7 +165,8 @@ Lemma context_bind_unit {W X : C}
   : context_bind u (η[M] X ∘ π2) ≈ u.
 Proof.
   unfold context_bind. rewrite context_extend_return,
-    (cartesian_strength_projection (HC := HC) (S := hasStrength M) (F := M) W X), product_β2.
+    (cartesian_strength_projection (F := M) (S := hasStrength M) W X),
+    product_β2.
   reflexivity.
 Qed.
 
@@ -246,14 +247,14 @@ Lemma context_bind_assoc {W X Y Z : C}
     ≈ context_bind u (context_bind k (h ∘ (π1 × id))).
 Proof.
   unfold context_bind.
-  transitivity ((context_extend h ∘ (id × context_extend k) ∘
-    (@product_assoc C _ W W (M X)).1) ∘ ⟨⟨id, id⟩, u⟩).
+  transitivity ((context_extend h ∘ (id × context_extend k)
+    ∘ (@product_assoc C _ W W (M X)).1) ∘ ⟨⟨id, id⟩, u⟩).
   - rewrite !comp_assoc, product_assoc_pair, product_comp_l,
       !comp_id_l. reflexivity.
   - rewrite (context_extend_assoc k h).
     transitivity ((context_extend
-      (context_extend h ∘ (id × k) ∘ (@product_assoc C _ W W X).1) ∘
-        (⟨id, id⟩ × fmap M id[X])) ∘ ⟨id, u⟩).
+      (context_extend h ∘ (id × k) ∘ (@product_assoc C _ W W X).1)
+        ∘ (⟨id, id⟩ × fmap M id[X])) ∘ ⟨id, u⟩).
     + rewrite fmap_id, !comp_assoc, product_comp_l,
         !comp_id_l, comp_id_r. reflexivity.
     + rewrite (context_extend_pre _ ⟨id, id⟩ id).
@@ -280,7 +281,7 @@ Proof.
   unfold context_bind, context_extend, strong_extend.
   rewrite kleisli_extend_pre,
     (comp_assoc (kleisli_extend M k) _ _),
-    (cartesian_strength_projection (HC := HC) (S := hasStrength M) (F := M) W X),
+    (cartesian_strength_projection (F := M) (S := hasStrength M) W X),
     comp_assoc, product_β2. reflexivity.
 Qed.
 
@@ -346,7 +347,8 @@ Ltac monad_context_law M t :=
 (** Simplify the operands using their congruence laws, then simplify the
     result. Each step constructs its equality at the subterm it changes. *)
 
-(** 先用相容性定律化简各操作数，再化简结果。每一步都在所改动的子项处构造等式。 *)
+(** 先用相容性定律化简各操作数，再化简结果。
+    每一步都在所改动的子项处构造等式。 *)
 
 Ltac monad_context_normalize law M :=
   lazymatch goal with
@@ -354,13 +356,17 @@ Ltac monad_context_normalize law M :=
     etransitivity;
     [ lazymatch term with
       | ?f ∘ ?g =>
-          refine (comp_proper f _ _ g _ _); monad_context_normalize law M
+          refine (comp_proper f _ _ g _ _);
+            monad_context_normalize law M
       | ⟨?f, ?g⟩ =>
-          refine (product_pair_proper f _ _ g _ _); monad_context_normalize law M
+          refine (product_pair_proper f _ _ g _ _);
+            monad_context_normalize law M
       | context_bind M ?u ?k =>
-          refine (context_bind_proper M u _ _ k _ _); monad_context_normalize law M
+          refine (context_bind_proper M u _ _ k _ _);
+            monad_context_normalize law M
       | monad_return ?N ?x =>
-          refine (monad_return_proper N x _ _); monad_context_normalize law M
+          refine (monad_return_proper N x _ _);
+            monad_context_normalize law M
       | _ => reflexivity
       end
     | lazymatch goal with
@@ -372,7 +378,7 @@ Ltac monad_context_normalize law M :=
   end.
 
 (** Normalize both sides and leave their comparison as the goal.
-    A caller can extend [monad_context_law] with equations for its operations. *)
+    Clients can extend [monad_context_law] with their own equations. *)
 
 (** 分别规范化两边，将两者的比较保留为目标。调用方可为自己的运算补充
     [monad_context_law] 使用的方程。 *)

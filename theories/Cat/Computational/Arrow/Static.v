@@ -56,15 +56,15 @@ Notation "g '∘ˢ[' A ']' f" := (static_comp A g f)
 (** ** The Static Computation Category and Arrow
 
     Fix an Applicative and the selected finite products and exponentials of
-    its base. Prove sequential composition laws, then construct the static Arrow. *)
+    its base. Prove composition laws and construct the static Arrow. *)
 
 (** ** 静态计算范畴与 Arrow
 
-    固定 Applicative 及其基底的选定有限积与指数，证明顺序复合定律，再构造静态 Arrow。 *)
+    固定 Applicative 及其基底的选定有限积与指数，证明顺序复合定律，
+    再构造静态 Arrow。 *)
 
 Section Static.
 Context {C : Cat} `{CC : !HasCC C} (A : Applicative C).
-Let HC : HasCart C := _.
 
 (** Pure lifting respects the specified base equality. *)
 
@@ -90,10 +90,11 @@ Lemma static_comp_pure_r {X Y Z : C}
     (g : Hom 1 (A (Z ^ Y)%ob)) (f : Hom X Y)
   : g ∘ˢ[A] static_arr A f ≈ fmap A (exp_dimap f id) ∘ g.
 Proof.
-  exact (applicative_combine_pure_l A
+  pose proof (applicative_combine_pure_l A
     (internal_then X Y Z)
     (exp_name f) (exp_dimap f id)
-    (internal_then_name_l f Z) g).
+    (internal_then_name_l f Z) g) as H.
+  rewrite <- (term_η id[1]), comp_id_r in H. exact H.
 Qed.
 
 (** A pure second computation maps the ordinary result. *)
@@ -104,10 +105,11 @@ Lemma static_comp_pure_l {X Y Z : C}
     (g : Hom Y Z) (f : Hom 1 (A (Y ^ X)%ob))
   : static_arr A g ∘ˢ[A] f ≈ fmap A (exp_map g) ∘ f.
 Proof.
-  exact (applicative_combine_pure_r A
+  pose proof (applicative_combine_pure_r A
     (internal_then X Y Z)
     (exp_name g) (exp_map g)
-    (internal_then_name_r g X) f).
+    (internal_then_name_r g X) f) as H.
+  rewrite <- (term_η id[1]), comp_id_r in H. exact H.
 Qed.
 
 (** Pure identity is neutral on the input side. *)
@@ -175,9 +177,9 @@ Program Definition StaticCat
   ; comp X Y Z g f := g ∘ˢ[A] f
   ; comp_proper X Y Z := @static_comp_proper X Y Z
   |}.
-Next Obligation. apply static_comp_id_r. Defined.
-Next Obligation. apply static_comp_id_l. Defined.
-Next Obligation. apply static_comp_assoc. Defined.
+Next Obligation. apply static_comp_id_r. Qed.
+Next Obligation. apply static_comp_id_l. Qed.
+Next Obligation. apply static_comp_assoc. Qed.
 
 (** Embed ordinary arrows as pure named functions, keeping objects fixed. *)
 
@@ -236,8 +238,8 @@ Qed.
 
 Lemma static_context_comp {X Y W : C} (Z : C)
     (g : (@Hom StaticCat) Y W) (f : (@Hom StaticCat) X Y)
-  : static_context Z (g ∘ˢ[A] f) ≈
-      static_context Z g ∘ˢ[A] static_context Z f.
+  : static_context Z (g ∘ˢ[A] f)
+    ≈ static_context Z g ∘ˢ[A] static_context Z f.
 Proof.
   unfold static_context, static_comp.
   rewrite applicative_combine_post, applicative_combine_pre,
@@ -259,21 +261,18 @@ Program Definition StaticArrow
     |}.
 Next Obligation.
   change (static_context Z (static_arr A f) ≈ static_arr A
-    (tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal) id[Z] f)).
+    (tensor_map id[Z] f)).
   transitivity (static_arr A (id[Z] × f)).
   - exact (static_context_arr Z f).
-  - apply (static_arr_proper _ _). symmetry. exact (cartesian_tensor_map (HP := HasCart_hasProduct HC) id[Z] f).
+  - apply (static_arr_proper _ _). symmetry. apply cartesian_tensor_map.
 Qed.
 Next Obligation.
-  pose (MC := CartCat_HasMonoidal (C := C)).
-  change (static_arr A (tensor_map (IM := HasMonoidal_interchange MC) h id[Y])
-    ∘ˢ[A] static_context Z f ≈ static_context W f ∘ˢ[A]
-      static_arr A (tensor_map (IM := HasMonoidal_interchange MC) h id[X])).
-  assert (E : ∀ B : C, tensor_map (IM := HasMonoidal_interchange MC) h id[B]
-    ≈ h × id[B]) by (intro B; exact (cartesian_tensor_map (HP := HasCart_hasProduct HC) h id[B])).
-  rewrite (E Y), (E X).
-  change (static_arr A (h × id[Y]) ∘ˢ[A] static_context Z f ≈
-    static_context W f ∘ˢ[A] static_arr A (h × id[X])).
+  change (static_arr A (tensor_map h id[Y])
+    ∘ˢ[A] static_context Z f ≈ static_context W f
+      ∘ˢ[A] static_arr A (tensor_map h id[X])).
+  rewrite (cartesian_tensor_map h id[Y]), (cartesian_tensor_map h id[X]).
+  change (static_arr A (h × id[Y]) ∘ˢ[A] static_context Z f
+    ≈ static_context W f ∘ˢ[A] static_arr A (h × id[X])).
   rewrite static_comp_pure_l, static_comp_pure_r.
   unfold static_context. rewrite <- !comp_assoc, <- !fmap_comp.
   apply comp_proper; [| reflexivity]. apply fmap_proper.
@@ -288,10 +287,10 @@ Next Obligation.
   exact (internal_context_unit X Y).
 Qed.
 Next Obligation.
-  change (static_arr A (@product_assoc C _ Z W Y).1 ∘ˢ[A]
-    static_context (Z × W) f ≈
-    static_context Z (static_context W f) ∘ˢ[A]
-      static_arr A (@product_assoc C _ Z W X).1).
+  change (static_arr A (@product_assoc C _ Z W Y).1
+    ∘ˢ[A] static_context (Z × W) f
+    ≈ static_context Z (static_context W f)
+      ∘ˢ[A] static_arr A (@product_assoc C _ Z W X).1).
   rewrite static_comp_pure_l, static_comp_pure_r.
   unfold static_context. rewrite <- !comp_assoc, <- !fmap_comp.
   apply comp_proper; [| reflexivity]. apply fmap_proper.
@@ -301,9 +300,6 @@ Qed.
 End Static.
 
 Import Cats.Cat.Exponential.Core.
-
-Local Open Scope applicative_scope.
-Local Open Scope computation_scope.
 
 (** * Values of Static Computations
 
@@ -338,7 +334,7 @@ Definition static_function {W Y : C} (v : Hom W (A Y))
   : Hom W (A (Y ^ 1)%ob)
   := fmap A (exp_unit_iso Y).2.1 ∘ v.
 
-(** Evaluation respects the specified equality, including in external contexts. *)
+(** Evaluation respects equality in every external context. *)
 
 (** 求值保持指定相等，也适用于外部上下文。 *)
 
@@ -349,7 +345,7 @@ Proof.
   rewrite H. reflexivity.
 Qed.
 
-(** Abstraction respects the same equality without comparing function records. *)
+(** Abstraction respects the same equality pointwise. *)
 
 (** 抽象保持同一相等，不比较函数记录。 *)
 
@@ -438,13 +434,13 @@ Qed.
 
 Lemma static_value_comp {Y Z : C}
     (g : Hom 1 (A (Z ^ Y)%ob)) (f : Hom 1 (A (Y ^ 1)%ob))
-  : static_value (g ∘ˢ[A] f) ≈
-      lift₂[A; app π2 π1; static_value f; g].
+  : static_value (g ∘ˢ[A] f)
+    ≈ lift₂[A; app π2 π1; static_value f; g].
 Proof.
   unfold static_value, static_comp.
   rewrite applicative_combine_post.
-  transitivity (lift₂[A; (app π2 π1) ∘
-    (exp_unit_eval Y × id); f; g]).
+  transitivity (lift₂[A; (app π2 π1)
+    ∘ (exp_unit_eval Y × id); f; g]).
   - apply applicative_combine_proper;
       [apply exp_unit_then | reflexivity | reflexivity].
   - rewrite <- applicative_combine_pre, fmap_id, comp_id_l. reflexivity.
@@ -495,8 +491,8 @@ Qed.
 
 Lemma static_function_comp {Y Z : C}
     (g : Hom 1 (A (Z ^ Y)%ob)) (v : Hom 1 (A Y))
-  : static_function (lift₂[A; app π2 π1; v; g]) ≈
-      g ∘ˢ[A] static_function v.
+  : static_function (lift₂[A; app π2 π1; v; g])
+    ≈ g ∘ˢ[A] static_function v.
 Proof.
   apply static_value_reflects.
   rewrite static_value_function, static_value_comp, static_value_function.
@@ -537,9 +533,6 @@ Qed.
 
 End Values.
 
-Local Open Scope applicative_scope.
-Local Open Scope computation_scope.
-
 (** * Cartesian Operations of Static Arrows
 
     Fix an Applicative on selected finite products and exponentials. Compare
@@ -557,19 +550,19 @@ Section StaticCartesian.
 Context {C : Cat} `{CC : !HasCC C} (A : Applicative C).
 
 (** The derived static first operation maps the ordinary right-context
-    extension. Its conjugating exchanges are pure, so no effects are reordered. *)
+    extension. Pure exchanges preserve the order of effects. *)
 
 (** 导出的静态 first 映射通常右上下文扩展。共轭的交换为纯态射，不重排效应。 *)
 
 Lemma static_first {X Y : C} (Z : C)
     (f : Hom 1 (A (Y ^ X)%ob))
-  : first[StaticArrow A; f; Z] ≈
-      fmap A (internal_context_right Z X Y) ∘ f.
+  : first[StaticArrow A; f; Z]
+    ≈ fmap A (internal_context_right Z X Y) ∘ f.
 Proof.
   unfold arrow_first.
-  change ((static_arr A ⟨π2, π1⟩ ∘ˢ[A] static_context A Z f) ∘ˢ[A]
-    static_arr A ⟨π2, π1⟩ ≈
-      fmap A (internal_context_right Z X Y) ∘ f).
+  change ((static_arr A ⟨π2, π1⟩ ∘ˢ[A] static_context A Z f)
+    ∘ˢ[A] static_arr A ⟨π2, π1⟩
+      ≈ fmap A (internal_context_right Z X Y) ∘ f).
   rewrite static_comp_pure_r, static_comp_pure_l.
   unfold static_context, internal_context_right.
   rewrite <- !comp_assoc, <- !fmap_comp.
@@ -585,15 +578,15 @@ Qed.
 
 Lemma static_split {X Y X' Y' : C}
     (f : Hom 1 (A (Y ^ X)%ob)) (g : Hom 1 (A (Y' ^ X')%ob))
-  : f ***[StaticArrow A] g ≈
-      lift₂[A; (exp_product_iso (X × X') Y Y').2.1 ∘
-        (exp_dimap π1 id × exp_dimap π2 id); f; g].
+  : f ***[StaticArrow A] g
+    ≈ lift₂[A; (exp_product_iso (X × X') Y Y').2.1
+        ∘ (exp_dimap π1 id × exp_dimap π2 id); f; g].
 Proof.
   unfold arrow_split. rewrite static_first.
-  change (static_context A Y g ∘ˢ[A]
-    (fmap A (internal_context_right X' X Y) ∘ f) ≈
-      lift₂[A; (exp_product_iso (X × X') Y Y').2.1 ∘
-        (exp_dimap π1 id × exp_dimap π2 id); f; g]).
+  change (static_context A Y g
+    ∘ˢ[A] (fmap A (internal_context_right X' X Y) ∘ f)
+      ≈ lift₂[A; (exp_product_iso (X × X') Y Y').2.1
+        ∘ (exp_dimap π1 id × exp_dimap π2 id); f; g]).
   unfold static_comp, static_context. rewrite applicative_combine_pre.
   apply applicative_combine_proper;
     [apply internal_context_split | reflexivity | reflexivity].
@@ -607,18 +600,18 @@ Qed.
 
 Lemma static_fanout {X Y Z : C}
     (f : Hom 1 (A (Y ^ X)%ob)) (g : Hom 1 (A (Z ^ X)%ob))
-  : f &&&[StaticArrow A] g ≈
-      lift₂[A; (exp_product_iso X Y Z).2.1; f; g].
+  : f &&&[StaticArrow A] g
+    ≈ lift₂[A; (exp_product_iso X Y Z).2.1; f; g].
 Proof.
   unfold arrow_fanout, arrow_split.
-  change ((second[StaticArrow A; g; Y] ∘ˢ[A]
-    first[StaticArrow A; f; X]) ∘ˢ[A] static_arr A ⟨id, id⟩ ≈
-      lift₂[A; (exp_product_iso X Y Z).2.1; f; g]).
+  change ((second[StaticArrow A; g; Y]
+    ∘ˢ[A] first[StaticArrow A; f; X]) ∘ˢ[A] static_arr A ⟨id, id⟩
+      ≈ lift₂[A; (exp_product_iso X Y Z).2.1; f; g]).
   rewrite static_comp_pure_r, static_first.
-  change (fmap A (exp_dimap ⟨id, id⟩ id) ∘
-    (static_context A Y g ∘ˢ[A]
-      (fmap A (internal_context_right X X Y) ∘ f)) ≈
-      lift₂[A; (exp_product_iso X Y Z).2.1; f; g]).
+  change (fmap A (exp_dimap ⟨id, id⟩ id)
+    ∘ (static_context A Y g
+      ∘ˢ[A] (fmap A (internal_context_right X X Y) ∘ f))
+      ≈ lift₂[A; (exp_product_iso X Y Z).2.1; f; g]).
   unfold static_context, static_comp.
   rewrite applicative_combine_pre, applicative_combine_post.
   apply applicative_combine_proper; [| reflexivity | reflexivity].
@@ -631,8 +624,8 @@ Qed.
 
 Lemma static_value_fanout {Y Z : C}
     (f : Hom 1 (A (Y ^ 1)%ob)) (g : Hom 1 (A (Z ^ 1)%ob))
-  : static_value A (f &&&[StaticArrow A] g) ≈
-      lift₂[A; id; static_value A f; static_value A g].
+  : static_value A (f &&&[StaticArrow A] g)
+    ≈ lift₂[A; id; static_value A f; static_value A g].
 Proof.
   rewrite static_fanout. unfold static_value.
   rewrite applicative_combine_post, applicative_combine_pre, comp_id_l.
@@ -647,8 +640,8 @@ Qed.
 
 Lemma static_function_fanout {Y Z : C}
     (u : Hom 1 (A Y)) (v : Hom 1 (A Z))
-  : static_function A (lift₂[A; id; u; v]) ≈
-      static_function A u &&&[StaticArrow A] static_function A v.
+  : static_function A (lift₂[A; id; u; v])
+    ≈ static_function A u &&&[StaticArrow A] static_function A v.
 Proof.
   apply (static_value_reflects A).
   rewrite static_value_function. symmetry.
@@ -660,12 +653,13 @@ Qed.
 (** Pure postcomposition of fanout recovers any ordinary binary operation
     lifted by the Applicative, with the same execution order. *)
 
-(** fanout 的纯后合成恢复 Applicative 对任意通常二元运算的提升，保持执行次序。 *)
+(** fanout 的纯后合成恢复 Applicative 对任意通常二元运算的提升，
+    保持执行次序。 *)
 
 Lemma static_value_fanout_map {X Y Z : C} (h : Hom (X × Y) Z)
     (f : Hom 1 (A (X ^ 1)%ob)) (g : Hom 1 (A (Y ^ 1)%ob))
-  : static_value A (static_arr A h ∘ˢ[A] (f &&&[StaticArrow A] g)) ≈
-      lift₂[A; h; static_value A f; static_value A g].
+  : static_value A (static_arr A h ∘ˢ[A] (f &&&[StaticArrow A] g))
+    ≈ lift₂[A; h; static_value A f; static_value A g].
 Proof.
   rewrite static_value_map. etransitivity.
   - apply comp_proper; [reflexivity | exact (static_value_fanout f g)].
@@ -679,9 +673,9 @@ Qed.
 
 Lemma static_function_fanout_map {X Y Z : C} (h : Hom (X × Y) Z)
     (u : Hom 1 (A X)) (v : Hom 1 (A Y))
-  : static_function A (lift₂[A; h; u; v]) ≈
-      static_arr A h ∘ˢ[A]
-        (static_function A u &&&[StaticArrow A] static_function A v).
+  : static_function A (lift₂[A; h; u; v])
+    ≈ static_arr A h
+        ∘ˢ[A] (static_function A u &&&[StaticArrow A] static_function A v).
 Proof.
   apply (static_value_reflects A).
   rewrite static_value_function. symmetry.
@@ -693,7 +687,6 @@ Qed.
 End StaticCartesian.
 
 Import Cats.Cat.Exponential.Core.
-Local Open Scope computation_scope.
 
 (** * Interpreting Global Internal Functions
 
@@ -710,16 +703,8 @@ Local Open Scope computation_scope.
     上下文保持性；此处不假设 Applicative 自函子表示。 *)
 
 Section StaticEvaluation.
-Context {C K : Cat} `{CC : !HasCC C}.
-
-(** Use the same terminal and product choices for evaluation and the
-    cartesian Arrow laws. *)
-
-(** 求值与笛卡尔 Arrow 定律沿用同一组选定终对象和积。 *)
-
-Let HC : HasCart C := _.
-Local Existing Instances HC HasCart_hasTerminal HasCart_hasProduct.
-Context (A : @Arrow C K CartCat_HasMonoidal).
+Context {C K : Cat} `{CC : !HasCC C}
+  (A : @Arrow C K CartCat_HasMonoidal).
 
 (** Interpret a global internal function by carrying its argument and
     applying ordinary evaluation. *)
@@ -729,8 +714,8 @@ Context (A : @Arrow C K CartCat_HasMonoidal).
 Definition arrow_static_eval {X Y : C}
     (f : Hom (A 1) (A (Y ^ X)%ob))
   : Hom (A X) (A Y)
-  := arr[A; (app π2 π1 : Hom (X × (Y ^ X)) Y)] ∘
-    arrow_global_context A X f.
+  := arr[A; (app π2 π1 : Hom (X × (Y ^ X)) Y)]
+    ∘ arrow_global_context A X f.
 
 (** Interpretation respects the specified computation equality. *)
 
@@ -763,8 +748,8 @@ Qed.
 Lemma arrow_static_eval_map {P X Y : C} (h : Hom P (Y ^ X))
     (f : Hom (A 1) (A P))
   : arrow_static_eval (arr[A; h] ∘ f)
-    ≈ arr[A; (app (h ∘ π2) π1 : Hom (X × P) Y)] ∘
-        arrow_global_context A X f.
+    ≈ arr[A; (app (h ∘ π2) π1 : Hom (X × P) Y)]
+        ∘ arrow_global_context A X f.
 Proof.
   unfold arrow_static_eval. rewrite arrow_global_context_map, <- comp_assoc,
     <- fmap_comp. apply comp_proper; [| reflexivity].
@@ -783,8 +768,8 @@ Qed.
 Lemma arrow_static_eval_comp {X Y Z : C}
     (f : Hom (A 1) (A (Y ^ X)%ob))
     (g : Hom (A 1) (A (Z ^ Y)%ob))
-  : arrow_static_eval (arr[A; internal_then X Y Z] ∘ (f &&&[A] g)) ≈
-      arrow_static_eval g ∘ arrow_static_eval f.
+  : arrow_static_eval (arr[A; internal_then X Y Z] ∘ (f &&&[A] g))
+    ≈ arrow_static_eval g ∘ arrow_static_eval f.
 Proof.
   rewrite arrow_static_eval_map, arrow_global_context_pair.
   unfold arrow_static_eval.
@@ -799,9 +784,7 @@ Proof.
     rewrite cross_η | rewrite product_comp_r | rewrite comp_assoc |
     rewrite product_β1 | rewrite product_β2 | rewrite comp_id_l |
     rewrite comp_id_r].
-  etransitivity; [apply internal_then_app |].
-  apply exp_app_proper; [apply product_β2 |].
-  apply exp_app_proper; [apply product_β1 | reflexivity].
+  reflexivity.
 Qed.
 
 (** Interpreting internal context extension agrees with the original Arrow
@@ -811,15 +794,15 @@ Qed.
 
 Lemma arrow_static_eval_context {X Y : C} (W : C)
     (f : Hom (A 1) (A (Y ^ X)%ob))
-  : arrow_static_eval (arr[A; internal_context W X Y] ∘ f) ≈
-      context[A; W; arrow_static_eval f].
+  : arrow_static_eval (arr[A; internal_context W X Y] ∘ f)
+    ≈ context[A; W; arrow_static_eval f].
 Proof.
   rewrite arrow_static_eval_map. unfold arrow_static_eval.
   change (arr[A; (app (internal_context W X Y ∘ π2) π1 :
-    Hom ((W × X) × (Y ^ X)) (W × Y))] ∘
-      arrow_global_context A (W × X)%ob f ≈
-    second[A; arr[A; (app π2 π1 : Hom (X × (Y ^ X)) Y)] ∘
-    arrow_global_context A X f; W]).
+    Hom ((W × X) × (Y ^ X)) (W × Y))]
+      ∘ arrow_global_context A (W × X)%ob f
+    ≈ second[A; arr[A; (app π2 π1 : Hom (X × (Y ^ X)) Y)]
+        ∘ arrow_global_context A X f; W]).
   rewrite arrow_second_comp, arrow_second_arr, arrow_global_context_nested,
     <- !comp_assoc.
   apply comp_proper; [| reflexivity].
@@ -835,8 +818,6 @@ Qed.
 End StaticEvaluation.
 
 Import Cats.Cat.Exponential.Core.
-Local Open Scope computation_scope.
-Local Open Scope applicative_scope.
 
 (** * Static Global-Function Representations
 
@@ -847,7 +828,9 @@ Local Open Scope applicative_scope.
 
 (** * 全局函数的静态表示
 
-    固定具有选定指数的笛卡尔 Arrow。当其指定全局函数求值的每个 Hom 映射具有显式逆时，称该表示为静态。两个范畴大小保持独立；以下恢复与唯一表示定律使用此性质。 *)
+    固定具有选定指数的笛卡尔 Arrow。
+    当其指定全局函数求值的每个 Hom 映射具有显式逆时，称该表示为静态。
+    两个范畴大小保持独立；以下恢复与唯一表示定律使用此性质。 *)
 
 Section General.
 Context {C K : Cat} `{CC : !HasCC C}
@@ -866,7 +849,8 @@ Program Definition arrow_static_eval_resp (X Y : C)
     retaining inverse witnesses in Type. It is a property of the supplied
     Arrow and choices. *)
 
-(** 静态性表示这些指定求值映射可逆，在 Type 中保留逆见证；它是所给 Arrow 及选择的性质。 *)
+(** 静态性表示这些指定求值映射可逆，在 Type 中保留逆见证；
+    它是所给 Arrow 及选择的性质。 *)
 
 Definition is_static_arrow
   : Type
@@ -926,7 +910,8 @@ End General.
 
 (** * 唯一表示与结构恢复
 
-    固定同样的有限积与指数数据，以 Type 值唯一纤维刻画静态性，再证明其逆保持纯命名、执行次序复合及通常上下文。 *)
+    固定同样的有限积与指数数据，以 Type 值唯一纤维刻画静态性，
+    再证明其逆保持纯命名、执行次序复合及通常上下文。 *)
 
 Section UniversalCriterion.
 Context {C K : Cat} `{CC : !HasCC C}
@@ -996,8 +981,8 @@ Qed.
 
 Lemma arrow_reify_comp {X Y Z : C}
     (f : Hom (A X) (A Y)) (g : Hom (A Y) (A Z))
-  : arrow_reify A H (g ∘ f) ≈ arr[A; internal_then X Y Z] ∘
-      (arrow_reify A H f &&&[A] arrow_reify A H g).
+  : arrow_reify A H (g ∘ f) ≈ arr[A; internal_then X Y Z]
+      ∘ (arrow_reify A H f &&&[A] arrow_reify A H g).
 Proof.
   apply arrow_static_eval_reflects.
   rewrite arrow_eval_reify, arrow_static_eval_comp, !arrow_eval_reify.
@@ -1011,8 +996,8 @@ Qed.
 
 Lemma arrow_reify_context {X Y : C} (Z : C)
     (f : Hom (A X) (A Y))
-  : arrow_reify A H (context[A; Z; f]) ≈
-      arr[A; internal_context Z X Y] ∘ arrow_reify A H f.
+  : arrow_reify A H (context[A; Z; f])
+    ≈ arr[A; internal_context Z X Y] ∘ arrow_reify A H f.
 Proof.
   apply arrow_static_eval_reflects.
   etransitivity; [apply arrow_eval_reify |]. symmetry.
@@ -1033,7 +1018,9 @@ End UniversalCriterion.
 
 (** * 由 Applicative 生成的静态 Arrow 满足条件
 
-    固定选定有限积与指数上的任意 Applicative，比较实际全局函数解释与已有终输入值映射，并复用其透明逆。此处不要求广集基底或良点性。 *)
+    固定选定有限积与指数上的任意 Applicative，
+    比较实际全局函数解释与已有终输入值映射，并复用其透明逆。
+    此处不要求广集基底或良点性。 *)
 
 Section StaticModel.
 Context {C : Cat}
@@ -1071,7 +1058,8 @@ Qed.
 (** Every Applicative-generated static Arrow has the transparent inverse
     already supplied by [static_function]. *)
 
-(** 每个由 Applicative 生成的静态 Arrow 都具有 [static_function] 已提供的透明逆。 *)
+(** 每个由 Applicative 生成的静态 Arrow 都具有 [static_function]
+    已提供的透明逆。 *)
 
 Definition static_arrow_is_static
   : is_static_arrow (StaticArrow B).

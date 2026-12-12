@@ -38,7 +38,7 @@ Definition ArrowGlobalF {C K : Cat}
 
 (** ** Lax Monoidal Structure on Global Computations
 
-    Use the Arrow and its selected finite products to pair global computations. *)
+    Pair global computations using the Arrow and its finite products. *)
 
 (** ** 全局计算的 lax 幺半结构
 
@@ -58,7 +58,7 @@ Program Definition arrow_global_pair (X Y : C)
 Next Obligation.
   intros [f g] [f' g'] [Hf Hg].
   apply arrow_fanout_proper; assumption.
-Defined.
+Qed.
 
 (** Pure result naturality supplies the tensorator. Derived tensor maps
     are compared with the chosen product maps before applying pairing laws. *)
@@ -67,9 +67,8 @@ Defined.
     配对定律。 *)
 
 Program Definition ArrowGlobalTensorN
-  : (tensorF (IM := HasMonoidal_interchange (CartCat_HasMonoidal (C := SetCat)))
-      ∘F (ArrowGlobalF A ×F ArrowGlobalF A)) ⇒
-      (ArrowGlobalF A ∘F tensorF (IM := HasMonoidal_interchange CartCat_HasMonoidal))
+  : tensorF ∘F (ArrowGlobalF A ×F ArrowGlobalF A)
+    ⇒ ArrowGlobalF A ∘F tensorF
   := {|nt XY := arrow_global_pair (fst XY) (snd XY)|}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g]. intros [u v].
@@ -77,14 +76,13 @@ Next Obligation.
     (fmap (ArrowGlobalF A) g) (u,v)) as Ht.
   etransitivity.
   - exact (@func_proper _ _ (arrow_global_pair Y1 Y2) _ _ Ht).
-  - change ((arr[A; f] ∘ u) &&&[A] (arr[A; g] ∘ v) ≈
-      arr[A; tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal) f g] ∘
-        (u &&&[A] v)).
+  - change ((arr[A; f] ∘ u) &&&[A] (arr[A; g] ∘ v)
+      ≈ arr[A; f ⊗ g]
+        ∘ (u &&&[A] v)).
     etransitivity; [symmetry; apply arrow_fanout_post |].
     apply comp_proper; [| reflexivity]. apply fmap_proper.
     symmetry. apply cartesian_tensor_map.
-
-Defined.
+Qed.
 
 (** Pure identity is the global unit computation. *)
 
@@ -93,7 +91,7 @@ Defined.
 Program Definition arrow_global_unit
   : UnitS →r ArrowGlobalF A 1
   := {|func _ := id[A 1]|}.
-Next Obligation. intros x y H. reflexivity. Defined.
+Next Obligation. intros x y H. reflexivity. Qed.
 
 (** The terminal-input Hom functor is lax monoidal from values to setoids.
     Unit and associativity diagrams are precisely the general pairing laws;
@@ -103,8 +101,7 @@ Next Obligation. intros x y H. reflexivity. Defined.
     不假设这些 Hom 广集可在值范畴内部表示。 *)
 
 Program Definition ArrowGlobalLax
-  : @LaxMonoidalFct C SetCat CartCat_HasMonoidal
-      (CartCat_HasMonoidal (C := SetCat))
+  : LaxMonoidalFct C SetCat
   := MakeLaxMonoidalFct (ArrowGlobalF A)
     {|lax_unit := arrow_global_unit
     ; lax_tensorN := ArrowGlobalTensorN
@@ -114,22 +111,20 @@ Next Obligation.
   change (arr[A; (π2 : Hom (1 × X) X)]
     ∘ (id[A 1] &&&[A] f) ≈ f).
   apply arrow_fanout_unit_l.
-Defined.
+Qed.
 Next Obligation.
   intros [f u].
   change (arr[A; (π1 : Hom (X × 1) X)] ∘ (f &&&[A] id[A 1]) ≈ f).
   apply arrow_fanout_unit_r.
-Defined.
+Qed.
 Next Obligation.
   intros [[f g] h].
-  change (arr[A; (@product_assoc C _ X Y Z).1] ∘
-    ((f &&&[A] g) &&&[A] h) ≈ f &&&[A] (g &&&[A] h)).
+  change (arr[A; (@product_assoc C _ X Y Z).1]
+    ∘ ((f &&&[A] g) &&&[A] h) ≈ f &&&[A] (g &&&[A] h)).
   apply arrow_fanout_assoc.
-Defined.
+Qed.
 
 End Global.
-
-Local Open Scope computation_scope.
 
 (** * Carrying Global Computations through Ordinary Inputs
 
@@ -211,8 +206,8 @@ Proof.
   rewrite arrow_arr_id, comp_id_r in H.
   unfold arrow_global_context, arrow_fanout. rewrite <- H.
   unfold arrow_split. rewrite !comp_assoc, <- fmap_comp.
-  assert (Hi : ((id[X] × (! : Hom X 1)) ∘ ⟨id, id⟩) ≈
-    (⟨id, !⟩ : Hom X (X × 1))).
+  assert (Hi : ((id[X] × (! : Hom X 1)) ∘ ⟨id, id⟩)
+    ≈ (⟨id, !⟩ : Hom X (X × 1))).
   { repeat first [rewrite cross_η | rewrite product_comp_r |
       rewrite comp_assoc | rewrite product_β1 | rewrite product_β2 |
       rewrite comp_id_l | rewrite comp_id_r]. reflexivity. }
@@ -241,9 +236,9 @@ Qed.
 
 Lemma arrow_global_context_pair {P Q : C} (X : C)
     (f : Hom (A 1) (A P)) (g : Hom (A 1) (A Q))
-  : arrow_global_context X (f &&&[A] g) ≈
-      arr[A; (@product_assoc C _ X P Q).1] ∘
-        arrow_global_context (X × P)%ob g ∘ arrow_global_context X f.
+  : arrow_global_context X (f &&&[A] g)
+    ≈ arr[A; (@product_assoc C _ X P Q).1]
+        ∘ arrow_global_context (X × P)%ob g ∘ arrow_global_context X f.
 Proof.
   rewrite comp_assoc, arrow_global_context_post, !arrow_global_context_fanout,
     arrow_fanout_pre, arrow_fanout_assoc. reflexivity.
@@ -309,9 +304,9 @@ Qed.
 
 Lemma arrow_global_context_nested {P : C} (Z X : C)
     (f : Hom (A 1) (A P))
-  : second[A; arrow_global_context X f; Z] ≈
-      arr[A; (@product_assoc C _ Z X P).1] ∘
-        arrow_global_context (Z × X)%ob f.
+  : second[A; arrow_global_context X f; Z]
+    ≈ arr[A; (@product_assoc C _ Z X P).1]
+        ∘ arrow_global_context (Z × X)%ob f.
 Proof.
   unfold arrow_global_context.
   rewrite arrow_second_comp, arrow_second_arr,

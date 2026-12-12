@@ -33,21 +33,17 @@ Program Definition ArrowHasBinoidal
   {|tensor X Y := @Prod C _ X Y
   ; tensor_l X Y Z f := second[A; f; Z]
   ; tensor_r X Y Z f := first[A; f; Z]
-  ; isBinoidalL Z :=
-      {|fmap_proper X Y := arrow_second_proper A Z
-      |}
+  ; isBinoidalL Z := isFct (ContextF A Z)
   ; isBinoidalR Z :=
       {|fmap_proper X Y := arrow_first_proper A Z
       |}
   |}.
-Next Obligation. exact (@fmap_id _ _ _ _ (isFct (ContextF A Z)) X). Defined.
-Next Obligation. exact (arrow_second_comp A f g Z). Defined.
 Next Obligation.
   change (first[A; id[A X]; Z] ≈ id).
   rewrite <- (arrow_arr_id A X), arrow_first_arr,
     cross_id, fmap_id. reflexivity.
-Defined.
-Next Obligation. exact (arrow_first_comp A f g Z). Defined.
+Qed.
+Next Obligation. exact (arrow_first_comp A f g Z). Qed.
 
 (** Bundle the computation category and the same chosen context actions. *)
 
@@ -82,7 +78,7 @@ Proof.
   - change (second[A; arr[A; f]; W] ∘ first[A; g; X]
       ≈ first[A; g; Y] ∘ second[A; arr[A; f]; Z]).
     rewrite !arrow_second_arr. exact (arrow_first_natural A g f).
-Defined.
+Qed.
 
 (** Generic left-before-right sequencing is exactly the existing Arrow
     split, in the specified computation equality. *)

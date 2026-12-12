@@ -22,8 +22,7 @@ Local Open Scope applicative_scope.
     可逆比较将同样的定律传递给其选定逆。 *)
 
 Section Comparisons.
-Context {C : Cat}
-  `{HT : !HasTerminal C} `{HP : !HasProduct C}.
+Context {C : Cat} `{HC : !HasCart C}.
 
 (** Laws on a supplied natural transformation; no new underlying functor
     or equality of law records is selected. Pairing retains its order. *)
@@ -79,11 +78,11 @@ Proof.
   - intros X. change ((β X ∘ α X) ∘ pure[A] X ≈ pure[D] X).
     rewrite comp_assoc, Hαu. exact (Hβu X).
   - intros X Y.
-    change ((β (X × Y)%ob ∘ α (X × Y)%ob) ∘ φ₂[A; X; Y] ≈
-      φ₂[D; X; Y] ∘ ((β X ∘ α X) × (β Y ∘ α Y))).
+    change ((β (X × Y)%ob ∘ α (X × Y)%ob) ∘ φ₂[A; X; Y]
+      ≈ φ₂[D; X; Y] ∘ ((β X ∘ α X) × (β Y ∘ α Y))).
     rewrite comp_assoc, Hαp, <- comp_assoc, Hβp, comp_assoc.
     apply comp_proper; [reflexivity|]. symmetry.
-    exact (@cross_comp C HP _ _ _ _ _ _ (β X) (β Y) (α X) (α Y)).
+    exact (cross_comp (β X) (β Y) (α X) (α Y)).
 Qed.
 
 (** Pure preservation already includes the lax unit comparison. *)
@@ -134,7 +133,7 @@ Lemma applicative_hom_lift2_context (A B : Applicative C)
 Proof.
   rewrite <- comp_assoc, (applicative_hom_lift2 A B α Hα h), comp_assoc.
   apply comp_proper; [reflexivity|].
-  exact (@product_comp_l C HP _ _ _ _ _ f g (α X) (α Y)).
+  exact (product_comp_l f g (α X) (α Y)).
 Qed.
 
 (** The chosen inverse of an operation-preserving natural isomorphism
@@ -151,12 +150,12 @@ Proof.
     change (α X ∘ ((I X).1 ∘ pure[B] X) ≈ α X ∘ pure[A] X).
     rewrite <- comp_assoc, (snd (I X).2), comp_id_l, Hu. reflexivity.
   - intros X Y. apply (iso_cancel_l (α (X × Y)%ob; I (X × Y)%ob)).
-    change (α (X × Y)%ob ∘ ((I (X × Y)%ob).1 ∘ φ₂[B; X; Y]) ≈
-      α (X × Y)%ob ∘ (φ₂[A; X; Y] ∘ ((I X).1 × (I Y).1))).
+    change (α (X × Y)%ob ∘ ((I (X × Y)%ob).1 ∘ φ₂[B; X; Y])
+      ≈ α (X × Y)%ob ∘ (φ₂[A; X; Y] ∘ ((I X).1 × (I Y).1))).
     rewrite <- !comp_assoc, (snd (I (X × Y)%ob).2), comp_id_l,
       Hp, comp_assoc,
-      <- (@cross_comp C HP _ _ _ _ _ _ (α X) (α Y) (I X).1 (I Y).1),
-      (snd (I X).2), (snd (I Y).2), (@cross_id C HP), comp_id_r.
+      <- (cross_comp (α X) (α Y) (I X).1 (I Y).1),
+      (snd (I X).2), (snd (I Y).2), cross_id, comp_id_r.
     reflexivity.
 Qed.
 
@@ -173,9 +172,7 @@ End Comparisons.
     给出其比较。 *)
 
 Section Application.
-Context {C : Cat}
-  `{HT : !HasTerminal C} `{HP : !HasProduct C}
-  `{HE : !HasExponential HP}.
+Context {C : Cat} `{CC : !HasCC C}.
 
 (** Preserve effectful application without additional strength assumptions. *)
 

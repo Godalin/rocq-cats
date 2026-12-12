@@ -18,9 +18,7 @@ Local Open Scope applicative_scope.
     不要求指数或强度。 *)
 
 Section Lifting.
-Context {C : Cat}
-  `{HT : !HasTerminal C} `{HP : !HasProduct C}
-  (A : Applicative C).
+Context {C : Cat} `{HC : !HasCart C} (A : Applicative C).
 
 (** Combine two contextual computations with an ordinary binary operation. *)
 
@@ -29,13 +27,13 @@ Context {C : Cat}
 Definition applicative_combine {W X Y Z : C}
     (h : Hom (X × Y) Z) (u : Hom W (A X)) (v : Hom W (A Y))
   : Hom W (A Z)
-  := @Cats.Cat.Core.comp C W (A X × A Y)%ob (A Z) lift₂[A; h] ⟨u, v⟩.
+  := comp (Y := (A X × A Y)%ob) lift₂[A; h] ⟨u, v⟩.
 
 End Lifting.
 
 Notation "'lift₂[' A ';' h ';' u ';' v ']'"
   := (applicative_combine A h u v)
-  (at level 0)
+  (at level 0, format "lift₂[ A ;  h ;  u ;  v ]")
   : applicative_scope.
 
 (** ** Contextual Lifting Laws
@@ -45,12 +43,11 @@ Notation "'lift₂[' A ';' h ';' u ';' v ']'"
 
 (** ** 上下文提升定律
 
-    固定 Applicative 及其选定有限积，从 lax 提升导出共同上下文替换、纯输入及结合律。 *)
+    固定 Applicative 及其选定有限积，从 lax 提升导出共同上下文替换、
+    纯输入及结合律。 *)
 
 Section Laws.
-Context {C : Cat}
-  `{HT : !HasTerminal C} `{HP : !HasProduct C}
-  (A : Applicative C).
+Context {C : Cat} `{HC : !HasCart C} (A : Applicative C).
 
 Local Opaque lax_lift2.
 
@@ -60,7 +57,7 @@ Local Opaque lax_lift2.
 
 Global Instance applicative_combine_proper {W X Y Z : C}
   : Proper (HomEq ==> HomEq ==> HomEq ==> HomEq)
-      (@applicative_combine C HT HP A W X Y Z).
+      (@applicative_combine C HC A W X Y Z).
 Proof.
   intros h h' H u u' K v v' L. unfold applicative_combine.
   rewrite H, K, L. reflexivity.
@@ -118,38 +115,40 @@ Proof.
   apply comp_proper; [exact (applicative_lift2_pure A h) | reflexivity].
 Qed.
 
-(** A global pure first input reduces to ordinary partial evaluation. *)
+(** A fixed pure first input gives partial evaluation in every context. *)
 
-(** 全局纯第一输入归约为通常部分求值。 *)
+(** 在任意上下文中，固定的纯第一输入给出通常部分求值。 *)
 
-Lemma applicative_combine_pure_l {X Y Z : C}
+Lemma applicative_combine_pure_l {W X Y Z : C}
     (h : Hom (X × Y) Z) (x : Hom 1 X) (g : Hom Y Z)
-    (H : h ∘ (x × id) ≈ g ∘ π2) (v : Hom 1 (A Y))
-  : lift₂[A; h; pure[A; x]; v] ≈ fmap A g ∘ v.
+    (H : h ∘ (x × id) ≈ g ∘ π2) (v : Hom W (A Y))
+  : lift₂[A; h; pure[A; x ∘ !]; v] ≈ fmap A g ∘ v.
 Proof.
   unfold applicative_combine, applicative_pure_value.
-  transitivity ((lift₂[A; h] ∘ ((pure[A] X ∘ x) × id)) ∘ ⟨id, v⟩).
+  transitivity ((lift₂[A; h] ∘ ((pure[A] X ∘ x) × id)) ∘ ⟨!, v⟩).
   - rewrite comp_assoc. apply comp_proper; [reflexivity |]. symmetry.
-    etransitivity; [exact (product_comp_l id v (pure[A] X ∘ x) id) |].
-    rewrite comp_id_l, comp_id_r. reflexivity.
+    etransitivity.
+    + exact (product_comp_l (! : Hom W 1) v (pure[A] X ∘ x) id).
+    + rewrite comp_id_l, comp_assoc. reflexivity.
   - rewrite (applicative_lift2_pure_l A h x g H), comp_assoc, product_β2.
     reflexivity.
 Qed.
 
-(** A global pure second input similarly reduces to post-evaluation. *)
+(** A fixed pure second input gives the other partial evaluation. *)
 
-(** 全局纯第二输入同样归约为后求值。 *)
+(** 固定的纯第二输入给出另一侧的部分求值。 *)
 
-Lemma applicative_combine_pure_r {X Y Z : C}
+Lemma applicative_combine_pure_r {W X Y Z : C}
     (h : Hom (X × Y) Z) (y : Hom 1 Y) (g : Hom X Z)
-    (H : h ∘ (id × y) ≈ g ∘ π1) (u : Hom 1 (A X))
-  : lift₂[A; h; u; pure[A; y]] ≈ fmap A g ∘ u.
+    (H : h ∘ (id × y) ≈ g ∘ π1) (u : Hom W (A X))
+  : lift₂[A; h; u; pure[A; y ∘ !]] ≈ fmap A g ∘ u.
 Proof.
   unfold applicative_combine, applicative_pure_value.
-  transitivity ((lift₂[A; h] ∘ (id × (pure[A] Y ∘ y))) ∘ ⟨u, id⟩).
+  transitivity ((lift₂[A; h] ∘ (id × (pure[A] Y ∘ y))) ∘ ⟨u, !⟩).
   - rewrite comp_assoc. apply comp_proper; [reflexivity |]. symmetry.
-    etransitivity; [exact (product_comp_l u id id (pure[A] Y ∘ y)) |].
-    rewrite comp_id_l, comp_id_r. reflexivity.
+    etransitivity.
+    + exact (product_comp_l u (! : Hom W 1) id (pure[A] Y ∘ y)).
+    + rewrite comp_id_l, comp_assoc. reflexivity.
   - rewrite (applicative_lift2_pure_r A h y g H), comp_assoc, product_β1.
     reflexivity.
 Qed.
