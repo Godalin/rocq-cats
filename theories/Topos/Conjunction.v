@@ -179,21 +179,20 @@ Context {C : Cat} `{HT : !HasTerminal C}
 (** 交由两个特征箭头的合取分类；证明复用子对象交对任意箭头的分解性质。 *)
 
 Theorem classifier_char_intersection {X : @Ob C} (s t : Sub X)
-  : χ (sub_mono _ (s ∩Sub t)) ≈
-      χ (sub_mono _ s) ∧Ω χ (sub_mono _ t).
+  : χ (s ∩Sub t) ≈ χ s ∧Ω χ t.
 Proof.
   symmetry. apply classifier_char_by_factors.
   intros Q f. split.
   - intros Hf. rewrite conjunction_comp in Hf.
     destruct (fst (conjunction_true _ _) Hf) as [Hs Ht].
     apply (snd (sub_intersection_factor s t f)). split.
-    + exact (fst (classifier_char_factor (sub_mono _ s) f) Hs).
-    + exact (fst (classifier_char_factor (sub_mono _ t) f) Ht).
+    + exact (fst (classifier_char_factor s f) Hs).
+    + exact (fst (classifier_char_factor t f) Ht).
   - intros Hf. rewrite conjunction_comp.
     destruct (fst (sub_intersection_factor s t f) Hf) as [Hs Ht].
     apply (snd (conjunction_true _ _)). split.
-    + exact (snd (classifier_char_factor (sub_mono _ s) f) Hs).
-    + exact (snd (classifier_char_factor (sub_mono _ t) f) Ht).
+    + exact (snd (classifier_char_factor s f) Hs).
+    + exact (snd (classifier_char_factor t f) Ht).
 Qed.
 
 (** Reconstructing a conjunction gives the intersection of the two

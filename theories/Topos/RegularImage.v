@@ -43,7 +43,7 @@ Proof. rewrite topos_image_factor_comm, H. reflexivity. Qed.
 
 Definition topos_regular_image_compare : Hom I (ToposImage f)
   := regular_image_compare e E m (topos_image_factor f)
-       (sub_mono _ (ToposImage f))
+       (ToposImage f)
        topos_regular_image_square.
 
 (** The source factor is preserved in specified Hom equality. *)
@@ -68,7 +68,7 @@ Proof. apply regular_image_compare_target. Qed.
 
 Definition topos_regular_image_compare_iso : is_iso topos_regular_image_compare
   := regular_image_compare_iso e E m (topos_image_factor f)
-       (topos_image_factor_regular f) (sub_mono _ (ToposImage f))
+       (topos_image_factor_regular f) (ToposImage f)
        topos_regular_image_square.
 
 End ToposRegularImage.

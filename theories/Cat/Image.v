@@ -40,9 +40,8 @@ Proof.
   intros Z u v Huv.
   pose (j := @eqι C EQ I Z u v).
   pose (E := @equalizer_universal C EQ I Z u v).
-  pose (s := {|sub := @EqObj C EQ I Z u v
-             ; sub_mono := Mono_comp m (EqualizerMono E)
-             |}).
+  pose (s := MakeSub (@EqObj C EQ I Z u v)
+    {|sub_mono := Mono_comp m (EqualizerMono E)|}).
   assert (Hf : is_factored_through s f).
   { pose (q := @equalize C EQ I Z X u v e Huv).
     exists q. change (f ≈ (m ∘ j) ∘ q).

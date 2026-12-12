@@ -63,11 +63,11 @@ Qed.
 (** 分类真子对象的逆像，恢复原箭头。 *)
 
 Theorem classified_sub_char {X : @Ob C} (f : Hom X Ω)
-  : χ (sub_mono _ (ClassifiedSub f)) ≈ f.
+  : χ (ClassifiedSub f) ≈ f.
 Proof.
   transitivity (χ (Mono_term truth) ∘ f).
   - exact (classifier_char_pullback f (Mono_term truth)
-      (sub_mono _ (ClassifiedSub f)) (pb2 f truth) pullback_universal).
+      (ClassifiedSub f) (pb2 f truth) pullback_universal).
   - rewrite classifier_char_truth, comp_id_l. reflexivity.
 Qed.
 
@@ -77,7 +77,7 @@ Qed.
 (** 沿特征箭头拉回真子对象，在相互分解等价下恢复原子对象。 *)
 
 Definition classified_char_sub {X : @Ob C} (s : Sub X)
-  : ClassifiedSub (χ (sub_mono _ s)) ~Sub s.
+  : ClassifiedSub (χ s) ~Sub s.
 Proof.
   apply (snd (classifier_char_subobject_eq _ _)).
   apply classified_sub_char.
@@ -115,15 +115,15 @@ Definition classifier_truth_universal
       (LiftF ∘F @SubF C HPb : Fct (C^op) SetCat@{u p _ _})
       (@SubOC C HT HSC) {|lower := @term_Sub C HT _ (@truth C HT HSC)|}.
 Proof.
-  intros X [s]. exists (χ (sub_mono _ s)).
+  intros X [s]. exists (χ s).
   refine {|this := _
           ; that := _
           |}.
   - exact {|lower := classified_char_sub s|}.
   - intros f Hf.
     change ((@Hom C) X (@SubOC C HT HSC)) in f.
-    change (@HomEq C X (@SubOC C HT HSC) f (χ (sub_mono _ s))).
-    transitivity (χ (sub_mono _ (@ClassifiedSub C HT HSC HPb X f))).
+    change (@HomEq C X (@SubOC C HT HSC) f (χ s)).
+    transitivity (χ (@ClassifiedSub C HT HSC HPb X f)).
     + symmetry. exact (@classified_sub_char C HT HSC HPb X f).
     + exact (classifier_char_subobject_proper _ _ (lower Hf)).
 Defined.
@@ -161,7 +161,7 @@ Proof. reflexivity. Qed.
 
 Theorem subobject_representation_inverse {X : @Ob C} (s : Sub X)
   : lower ((SubobjectRepresentation.2 X).1 {|lower := s|})
-      ≈ χ (sub_mono _ s).
+      ≈ χ s.
 Proof. reflexivity. Qed.
 
 End SubobjectRepresentations.

@@ -155,7 +155,7 @@ Definition SubBottom (X : C)
 
 Definition sub_bottom {X : C} (s : Sub X)
   : SubBottom X ≲Sub s
-  := sub_factor_comp (predicate_bottom (χ (sub_mono _ s)))
+  := sub_factor_comp (predicate_bottom (χ s))
       (fst (classified_char_sub s)).
 
 (** Least subobjects are equivalent by their actual mutual factors. *)

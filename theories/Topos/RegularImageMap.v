@@ -45,8 +45,8 @@ Qed.
 
 Definition topos_image_map : Hom (ToposImage f) (ToposImage g)
   := regular_image_map (topos_image_factor f) (topos_image_factor_regular f)
-       (sub_mono _ (ToposImage f)) (topos_image_factor g)
-       (sub_mono _ (ToposImage g)) a b topos_image_map_square.
+       (ToposImage f) (topos_image_factor g)
+       (ToposImage g) a b topos_image_map_square.
 
 (** The source equation keeps the old factors over [a]. *)
 
@@ -76,8 +76,8 @@ Proof.
       ≈ (ToposImage f ∘ topos_image_factor f) ∘ a').
   { rewrite !topos_image_factor_comm. exact G. }
   exact (regular_image_map_iso (topos_image_factor f) (topos_image_factor_regular f)
-    (sub_mono _ (ToposImage f)) (topos_image_factor g)
-    (topos_image_factor_regular g) (sub_mono _ (ToposImage g))
+    (ToposImage f) (topos_image_factor g)
+    (topos_image_factor_regular g) (ToposImage g)
     a b topos_image_map_square a' b' K L R).
 Defined.
 

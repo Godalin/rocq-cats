@@ -58,7 +58,7 @@ Definition ToposCoequalizerSub {A B : C} (f g : Hom A B)
 
 Definition ToposCoequalizer {A B : C} (f g : Hom A B)
   : C
-  := sub (ToposCoequalizerSub f g).
+  := ToposCoequalizerSub f g.
 
 (** Retain the same image factor as the coequalizer projection. *)
 

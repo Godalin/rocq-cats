@@ -251,7 +251,7 @@ Definition ToposCoproductSub (A B : C)
 
 Definition ToposCoproduct (A B : C)
   : C
-  := sub (ToposCoproductSub A B).
+  := ToposCoproductSub A B.
 
 (** The left injection retains the image factor and the disjunction's
     left introduction factor. *)
@@ -321,12 +321,12 @@ Definition topos_coproduct_minimal (A B : C)
   := sub_factor_comp
       (snd (predicate_disjunction_universal
         (image_predicate (coproduct_raw_left A B))
-        (image_predicate (coproduct_raw_right A B)) (χ (sub_mono _ s)))
-        (image_predicate_le (coproduct_raw_left A B) (χ (sub_mono _ s))
-          (snd (classifier_char_factor (sub_mono _ s)
+        (image_predicate (coproduct_raw_right A B)) (χ s))
+        (image_predicate_le (coproduct_raw_left A B) (χ s)
+          (snd (classifier_char_factor s
             (coproduct_raw_left A B)) Hl),
-         image_predicate_le (coproduct_raw_right A B) (χ (sub_mono _ s))
-          (snd (classifier_char_factor (sub_mono _ s)
+         image_predicate_le (coproduct_raw_right A B) (χ s)
+          (snd (classifier_char_factor s
             (coproduct_raw_right A B)) Hr)))
       (fst (classified_char_sub s)).
 
@@ -427,10 +427,8 @@ Theorem topos_coproduct_hom_ext {A B Z : C}
 Proof.
   pose (e := @eqι C EQ (ToposCoproduct A B) Z u v).
   pose (E := @equalizer_universal C EQ (ToposCoproduct A B) Z u v).
-  pose (s := {|sub := @EqObj C EQ (ToposCoproduct A B) Z u v
-             ; sub_mono := Mono_comp (sub_mono _ (ToposCoproductSub A B))
-                 (EqualizerMono E)
-             |}).
+  pose (s := MakeSub (@EqObj C EQ (ToposCoproduct A B) Z u v)
+    {|sub_mono := Mono_comp (ToposCoproductSub A B) (EqualizerMono E)|}).
   assert (Hleft : is_factored_through s (coproduct_raw_left A B)).
   { pose (q := @equalize C EQ _ Z A u v (topos_inl A B) Hl).
     exists q. change (coproduct_raw_left A B ≈

@@ -82,9 +82,7 @@ Arguments classifier_universal {_ _ _} _ _.
 Definition char {C : Cat} `{HT : !HasTerminal C}
     `{HSC : !HasSubObjClassifier HT} {X Y : C} (m : X ↣ Y)
   : Hom Y SubOC
-  := (classifier_universal Y {|sub := X
-                             ; sub_mono := m
-                             |}).1.
+  := (classifier_universal Y (MakeSub X {|sub_mono := m|})).1.
 
 Abbreviation Ω := SubOC.
 Abbreviation χ := char.
@@ -98,9 +96,7 @@ Theorem classifier_char_unique {C : Cat} `{HT : !HasTerminal C}
     `{HSC : !HasSubObjClassifier HT} {X Y : C} {m : Mono X Y}
   : is_unique (λ c, is_pullback c truth X m !) (χ m).
 Proof.
-  destruct (classifier_universal Y {|sub := X
-                                   ; sub_mono := m
-                                   |}).2
+  destruct (classifier_universal Y (MakeSub X {|sub_mono := m|})).2
     as [[a [Hcomm Hpb]] Hunique].
   split.
   - split.
@@ -136,10 +132,10 @@ Context {C : Cat} `{HT : !HasTerminal C}
 
 Theorem classifier_char_subobject_proper {Y : C} (i j : Sub Y)
     (H : i ~Sub j)
-  : χ (sub_mono _ i) ≈ χ (sub_mono _ j).
+  : χ i ≈ χ j.
 Proof.
-  destruct (classifier_char_unique (m := sub_mono _ i)) as [Hi _].
-  destruct (classifier_char_unique (m := sub_mono _ j)) as [_ Hj].
+  destruct (classifier_char_unique (m := i)) as [Hi _].
+  destruct (classifier_char_unique (m := j)) as [_ Hj].
   destruct (pullback_subobject Hi H) as [a HP].
   apply Hj.
   exact (pullback_congr (reflexivity _) (reflexivity _)
@@ -155,12 +151,7 @@ Theorem classifier_char_proper {X Y : C} (m n : X ↣ Y) (H : m ≈ n)
   : χ m ≈ χ n.
 Proof.
   apply (classifier_char_subobject_proper
-    {|sub := X
-    ; sub_mono := m
-    |}
-    {|sub := X
-    ; sub_mono := n
-    |}).
+    (MakeSub X {|sub_mono := m|}) (MakeSub X {|sub_mono := n|})).
   split; exists id; simpl; rewrite comp_id_r; [exact H | symmetry; exact H].
 Qed.
 
@@ -179,17 +170,17 @@ Proof. intros m n H. exact (classifier_char_proper m n H). Qed.
 (** 相等的特征箭头也给出相互分解，因此恰好检测指定的子对象等价。 *)
 
 Theorem classifier_char_subobject_eq {Y : C} (i j : Sub Y)
-  : i ~Sub j ↔ χ (sub_mono _ i) ≈ χ (sub_mono _ j).
+  : i ~Sub j ↔ χ i ≈ χ j.
 Proof.
   split; [apply classifier_char_subobject_proper | intros H].
-  destruct (classifier_char_unique (m := sub_mono _ i)) as [Hi _].
-  destruct (classifier_char_unique (m := sub_mono _ j)) as [Hj _].
+  destruct (classifier_char_unique (m := i)) as [Hi _].
+  destruct (classifier_char_unique (m := j)) as [Hj _].
   split.
-  - assert (Hcone : χ (sub_mono _ j) ∘ i ≈ truth ∘ !).
+  - assert (Hcone : χ j ∘ i ≈ truth ∘ !).
     { rewrite <- H. exact (fst Hi). }
     destruct (snd Hj i i ! Hcone) as [h [[Hh _] _]].
     exists h. symmetry. exact Hh.
-  - assert (Hcone : χ (sub_mono _ i) ∘ j ≈ truth ∘ !).
+  - assert (Hcone : χ i ∘ j ≈ truth ∘ !).
     { rewrite H. exact (fst Hj). }
     destruct (snd Hi j j ! Hcone) as [h [[Hh _] _]].
     exists h. symmetry. exact Hh.

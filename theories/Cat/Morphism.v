@@ -202,17 +202,18 @@ Qed.
 Definition is_factored_through {X Y Z : C} (g : Hom Y Z) (f : Hom X Z)
   := ∃ h, f ≈ g ∘ h.
 
-(** Monic arrows factoring through each other have isomorphic domains. *)
+(** Mutual factors of monic arrows are the two maps of an isomorphism
+    between their domains. *)
 
-(** 彼此分解的单态射具有同构定义域。 *)
+(** 单态射之间的两个相互分解因子构成其定义域之间的同构。 *)
 
 Proposition iso_by_factor {X Y Z : C} {f : X ↣ Z} {g : Y ↣ Z}
   : is_factored_through g f → is_factored_through f g → X ≅ Y.
 Proof.
-  intros [h1 H1] [h2 H2]. exists h1, h2. split.
-  - apply (mor_mono f). rewrite <- comp_assoc, <- H2, <- H1, comp_id_r.
+  intros a b. exists a.1, b.1. split.
+  - apply (mor_mono f). rewrite <- comp_assoc, <- b.2, <- a.2, comp_id_r.
     reflexivity.
-  - apply (mor_mono g). rewrite <- comp_assoc, <- H1, <- H2, comp_id_r.
+  - apply (mor_mono g). rewrite <- comp_assoc, <- a.2, <- b.2, comp_id_r.
     reflexivity.
 Defined.
 
@@ -220,152 +221,164 @@ End BundledMonos.
 
 Arguments is_factored_through {_ _ _ _} _ _ /.
 
-(** *** Sub-Objects *)
+(** ** Subobjects
 
-(** *** 子对象 *)
+    A subobject of [X] chooses a domain [A] and a monomorphism into [X].
+    Its order retains the factorization arrow. *)
 
-Section Morphism.
-Context {C : Cat}.
+(** ** 子对象
 
-(** An object together with a monomorphism into the ambient object. *)
+    [X] 的子对象选取定义域 [A] 以及到 [X] 的单态射。其序关系保留分解箭头。 *)
 
-(** 对象及其指向环境对象的单态射。 *)
+(** Choose an inclusion with fixed domain and codomain. *)
 
-Record Sub (X : C)
+(** 在固定的定义域和余域之间选取包含映射。 *)
+
+Minks.Mixin HasInclusion {C : Cat} (X A : C)
   :=
-  { sub :> C
-  ; sub_mono :> sub ↣ X
+  { sub_mono :> A ↣ X
   }.
 
-(** The largest subobject, represented by the identity monomorphism. *)
+(** The domain is the same object used by the chosen inclusion. *)
 
-(** 由恒等单态射表示的最大子对象。 *)
+(** 子对象的定义域就是所选包含映射的定义域。 *)
 
-Program Canonical id_Sub {X : C}
-  : Sub X
-  :=
-  {|sub := X
-  ; sub_mono := Mono_id
-  |}.
+Minks.Struct Sub {C : Cat} (X : C)
+  extends @Ob C
+  with  hasInclusion as hasInclusion : HasInclusion [C, X, carrier].
+
+Arguments MakeSub {_ _} _ _.
+Arguments SubToOb {_ _} _.
+Arguments hasInclusion {_ _} _.
+Arguments sub_mono {_ _ _} _.
+
+Coercion hasInclusion : Sub >-> HasInclusion.
+
+Notation "X '⊆' Z" := (X : Sub Z)
+  (at level 50)
+  : cat_scope.
+
+(** The largest subobject is represented by the identity. *)
+
+(** 最大子对象由恒等单态射表示。 *)
+
+Definition id_Sub {C : Cat} {X : C} : Sub X
+  := MakeSub X {|sub_mono := Mono_id|}.
 
 (** A global point regarded as a subobject. *)
 
 (** 将全局点视为子对象。 *)
 
-Program Canonical term_Sub
-    `{HT : !HasTerminal C} {X : C} (f : Hom 1 X)
+Definition term_Sub {C : Cat} `{HT : !HasTerminal C} {X : C} (f : Hom 1 X)
   : Sub X
-  :=
-  {|sub := 1
-  ; sub_mono := Mono_term f
-  |}.
+  := MakeSub 1 {|sub_mono := Mono_term f|}.
 
-(** The subobject preorder given by factorization. *)
+(** The subobject preorder is given by factorization. *)
 
-(** 由分解给出的子对象预序。 *)
+(** 分解给出子对象的预序。 *)
 
-Definition Sub_le Z (i j : Sub Z)
+Definition Sub_le {C : Cat} (Z : C) (i j : Sub Z)
   := is_factored_through j i.
 
 Infix "≲Sub" := (Sub_le _)
   (at level 70, no associativity)
   : cat_scope.
 
-Infix "≲Sub[ Z  ]" := (Sub_le Z)
-  (at level 70, no associativity)
+Notation "i '≲Sub[' Z ']' j" := (Sub_le Z i j)
+  (at level 70, no associativity, only parsing)
   : cat_scope.
 
 (** Subobject equivalence means mutual factorization. *)
 
 (** 子对象等价就是相互分解。 *)
 
-Definition Sub_eq Z (i j : Sub Z)
+Definition Sub_eq {C : Cat} (Z : C) (i j : Sub Z)
   := i ≲Sub j ∧ j ≲Sub i.
 
 Infix "~Sub" := (Sub_eq _)
   (at level 70, no associativity)
   : cat_scope.
 
-Infix "~Sub[ Z  ]" := (Sub_eq Z)
-  (at level 70, no associativity)
+Notation "i '~Sub[' Z ']' j" := (Sub_eq Z i j)
+  (at level 70, no associativity, only parsing)
   : cat_scope.
 
-(** [Sub_le] is reflexive. *)
+(** *** Factorization over a Fixed Object
 
-(** [Sub_le] 是自反的。 *)
+    Fix [Z] in [C]. Keep the identity and composite factors transparent
+    so that they compute as arrows of the subobject category. *)
 
-Global Program Instance Sub_le_Reflexive {Z : C}
-  : Reflexive (Sub_le Z).
-Next Obligation. exists id. cato. Qed.
+(** *** 固定对象上的分解
 
-(** [Sub_le] is transitive. *)
+    固定 [C] 的对象 [Z]。恒等与复合分解保持透明，使其可作为子对象范畴
+    的箭头参与计算。 *)
 
-(** [Sub_le] 是传递的。 *)
+Section SubobjectOrder.
 
-Global Program Instance Sub_le_Transitive {Z : C}
-  : Transitive (Sub_le Z).
-Next Obligation. destruct X as [g Hg]. destruct X0 as [h Hh].
-  exists (h ∘ g).
-  rewrite <- comp_assoc.
-  rewrite Hg. rewrite Hh. cato.
+Context {C : Cat} {Z : C}.
+
+(** The identity arrow factors each inclusion through itself. *)
+
+(** 恒等箭头使每个包含映射经过自身分解。 *)
+
+Definition sub_factor_id (s : Sub Z) : s ≲Sub s.
+Proof. exists id. symmetry. apply comp_id_r. Defined.
+
+(** Compose retained factorizations by composing their arrows. *)
+
+(** 通过复合箭头复合所保留的分解。 *)
+
+Definition sub_factor_comp {r s t : Sub Z} (a : r ≲Sub s) (b : s ≲Sub t)
+  : r ≲Sub t.
+Proof.
+  exists (b.1 ∘ a.1).
+  rewrite <- comp_assoc, <- b.2. exact a.2.
+Defined.
+
+(** The preorder uses those same computational witnesses. *)
+
+(** 预序直接使用上述可计算的见证。 *)
+
+Global Instance Sub_le_PreOrder : PreOrder (Sub_le Z)
+  :=
+  {|PreOrder_Reflexive := sub_factor_id
+  ; PreOrder_Transitive r s t := sub_factor_comp
+  |}.
+
+(** Mutual factorization is an equivalence relation. *)
+
+(** 相互分解是等价关系。 *)
+
+Global Instance Sub_eq_Equivalence : Equivalence (Sub_eq Z).
+Proof.
+  split.
+  - intros i. split; reflexivity.
+  - intros i j [a b]. split; assumption.
+  - intros i j k [a b] [c d]. split; transitivity j; assumption.
 Qed.
-
-(** [Sub_le] is a preorder. *)
-
-(** [Sub_le] 是预序。 *)
-
-Global Program Instance Sub_le_PreOrder {Z : C}
-  : PreOrder (Sub_le Z).
-
-(** Sub_eq is [Equivalence] *)
-
-(** [Sub_eq] 是 [Equivalence]。 *)
-
-Global Program Instance Sub_eq_Reflexive {Z : C}
-  : Reflexive (Sub_eq Z).
-Next Obligation. split; reflexivity. Qed.
-
-(** [Sub_eq] is symmetric. *)
-
-(** [Sub_eq] 是对称的。 *)
-
-Global Program Instance Sub_eq_Symmetric {Z : C}
-  : Symmetric (Sub_eq Z).
-Next Obligation. destruct X. split; auto. Qed.
-
-(** [Sub_eq] is transitive. *)
-
-(** [Sub_eq] 是传递的。 *)
-
-Global Program Instance Sub_eq_Transitive {Z : C}
-  : Transitive (Sub_eq Z).
-Next Obligation. destruct X, X0. split; transitivity y; auto. Qed.
-
-(** [Sub_eq] is an equivalence relation. *)
-
-(** [Sub_eq] 是等价关系。 *)
-
-Global Program Instance Sub_eq_Equivalence {Z : C}
-  : Equivalence (Sub_eq Z).
 
 (** The factor between two subobjects is monic. *)
 
 (** 两个子对象之间的分解映射为单态射。 *)
 
-Proposition Sub_le_Mono {Z : C} {i j : Sub Z}
+Proposition Sub_le_Mono {i j : Sub Z}
   : i ≲Sub j → ∃ k : Hom i j, is_mono k.
 Proof.
-  intros [h H]. exists h. apply (mono_cancel_l h j).
-  intros W x y E. rewrite <- H in E. exact (mor_mono i W x y E).
+  intros a. exists a.1. apply (mono_cancel_l a.1 j).
+  intros W x y E. rewrite <- a.2 in E. exact (mor_mono i W x y E).
 Defined.
 
 (** Equivalent subobjects have isomorphic representing domains. *)
 
 (** 等价子对象具有同构的表示定义域。 *)
 
-Proposition iso_by_Sub_eq {Z : C} {i j : Sub Z}
-  : i ~Sub j → i ≅ j .
-Proof. intros [H1 H2]. eapply iso_by_factor; eauto. Qed.
+Proposition iso_by_Sub_eq {i j : Sub Z}
+  : i ~Sub j → i ≅ j.
+Proof.
+  intros H. exact (iso_by_factor (f := i) (g := j) (fst H) (snd H)).
+Defined.
+
+End SubobjectOrder.
 
 (** ** Epimorphisms
 
@@ -375,6 +388,10 @@ Proof. intros [H1 H2]. eapply iso_by_factor; eauto. Qed.
 (** ** 满态射
 
     与单态射一样，消去性质与其逆否形式分开。 *)
+
+Section Epimorphisms.
+
+Context {C : Cat}.
 
 Definition is_epi {X Y : C} (f : Hom X Y)
   := ∀ Z, ∀ x y : Hom Y Z, x ∘ f ≈ y ∘ f → x ≈ y.
@@ -394,25 +411,4 @@ Proposition epi_implies_contrapositive {X Y : C} (f : Hom X Y)
   : is_epi f → is_epi_contrapositive f.
 Proof. firstorder. Qed.
 
-End Morphism.
-
-Arguments sub {_ _} _.
-
-Notation "X '⊆' Z" := (X : Sub Z)
-  (at level 50) : cat_scope.
-
-Infix "≲Sub" := (Sub_le _)
-  (at level 70, no associativity)
-  : cat_scope.
-
-Infix "≲Sub[ Z  ]" := (Sub_le Z)
-  (at level 70, no associativity)
-  : cat_scope.
-
-Infix "~Sub" := (Sub_eq _)
-  (at level 70, no associativity)
-  : cat_scope.
-
-Infix "~Sub[ Z  ]" := (Sub_eq Z)
-  (at level 70, no associativity)
-  : cat_scope.
+End Epimorphisms.

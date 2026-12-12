@@ -139,7 +139,7 @@ Definition predicate_pullback_graph_restriction {X Y Z P : C}
 Proof.
   pose (g := graph_predicate f ∘ (k × id[X])).
   assert (B : is_factored_through (ClassifiedSub g) ⟨v, u⟩).
-  { apply (fst (classifier_char_factor (sub_mono _ (ClassifiedSub g)) ⟨v, u⟩)).
+  { apply (fst (classifier_char_factor (ClassifiedSub g) ⟨v, u⟩)).
     rewrite classified_sub_char. unfold g. rewrite comp_assoc.
     apply (snd (graph_predicate_true f _)).
     rewrite !cross_η, !comp_assoc, !product_comp_r,

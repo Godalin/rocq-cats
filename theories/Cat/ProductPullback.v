@@ -51,7 +51,5 @@ Defined.
 Program Definition SubProduct {C : Cat} `{HP : !HasProduct C}
     {X : C} (s : Sub X) (A : C)
   : Sub (X × A)
-  :=
-  {|sub := sub s × A
-  ; sub_mono := PullbackMono (product_projection_pullback s A)
-  |}.
+  := MakeSub (s × A)
+    {|sub_mono := PullbackMono (product_projection_pullback s A)|}.

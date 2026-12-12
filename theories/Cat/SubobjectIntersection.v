@@ -19,53 +19,19 @@ From Cats Require Import
     分解见证组成子对象预序范畴的箭头。其终对象不需要极限选择，拉回给出
     二元积。这个薄范畴中平行分解因子等价，不用原生相等识别其数据。 *)
 
-(** Identity factorization retains its arrow transparently. *)
-
-(** 恒等分解透明保留其箭头。 *)
-
-Definition sub_factor_id {C : Cat} {X : @Ob C} (s : Sub X)
-  : s ≲Sub s.
-Proof. exists id. symmetry. apply comp_id_r. Defined.
-
-(** Compose retained factorization witnesses by composing their arrows. *)
-
-(** 通过复合箭头来复合所保留的分解见证。 *)
-
-Definition sub_factor_comp {C : Cat} {X : @Ob C} {r s t : Sub X}
-    (a : r ≲Sub s) (b : s ≲Sub t)
-  : r ≲Sub t.
-Proof.
-  exists (b.1 ∘ a.1).
-  rewrite <- comp_assoc, <- b.2. exact a.2.
-Defined.
-
-(** An explicit transparent version of the existing preorder: its ordinary
-    instance proofs are opaque, so use these witnesses for categorical
-    identity and composition without changing that existing interface. *)
-
-(** 显式给出既有预序的透明版本：通常的实例证明不透明，因此范畴的恒等与
-    复合使用这些见证，不修改已有接口。 *)
-
-Program Definition SubFactorPreorder {C : Cat} (X : @Ob C)
-  : PreOrder (Sub_le X)
-  :=
-  {|PreOrder_Reflexive := sub_factor_id
-  ; PreOrder_Transitive r s t := sub_factor_comp
-  |}.
-
 (** The existing Type-valued subobject preorder as a category. *)
 
 (** 将既有的 Type 值子对象预序视为范畴。 *)
 
-Definition SubCat {C : Cat} (X : @Ob C)
+Definition SubCat {C : Cat} (X : C)
   : Cat
-  := @PreorderCat _ (Sub_le X) (SubFactorPreorder X).
+  := PreorderCat (Sub_le X).
 
 (** Every subobject factors through the identity subobject. *)
 
 (** 每个子对象都经过恒等子对象分解。 *)
 
-Definition sub_top {C : Cat} {X : @Ob C} (s : Sub X)
+Definition sub_top {C : Cat} {X : C} (s : Sub X)
   : s ≲Sub id_Sub.
 Proof. exists s. simpl. symmetry. apply comp_id_l. Defined.
 
@@ -74,7 +40,7 @@ Proof. exists s. simpl. symmetry. apply comp_id_l. Defined.
 
 (** 显式选择最大子对象为终对象；导入本模块不将此选择启用为全局实例。 *)
 
-Program Definition SubCat_HasTerminal {C : Cat} (X : @Ob C)
+Program Definition SubCat_HasTerminal {C : Cat} (X : C)
   : HasTerminal (SubCat X)
   :=
   {|Term := id_Sub
@@ -88,16 +54,14 @@ Defined.
 (** 经过第一拉回投影的公共复合是单态射。 *)
 
 Program Definition SubIntersection {C : Cat} `{HP : !HasPullback C}
-    {X : @Ob C} (s t : Sub X)
+    {X : C} (s t : Sub X)
   : Sub X
-  :=
-  {|sub := Pb s t
-  ; sub_mono := Mono_comp (sub_mono _ s)
-      (PullbackMono pullback_universal)
-  |}.
+  := MakeSub (Pb s t)
+    {|sub_mono := Mono_comp s (PullbackMono pullback_universal)|}.
 
 Infix "∩Sub" := SubIntersection
-  (at level 40, left associativity) : cat_scope.
+  (at level 40, left associativity)
+  : cat_scope.
 
 (** ** Binary Intersections from Pullbacks
 
@@ -166,7 +130,7 @@ Definition sub_intersection_universal {X} (s t r : Sub X)
 
 (** 二元交是既有预序范畴的选定积；此选择也由使用者显式启用。 *)
 
-Program Definition SubCat_HasProduct (X : @Ob C)
+Program Definition SubCat_HasProduct (X : C)
   : HasProduct (SubCat X)
   :=
   {|Prod := SubIntersection

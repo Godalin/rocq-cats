@@ -10,14 +10,11 @@ Example original_factor_computes
    ((fst Candidate).1 2 Triangle) = true.
 Proof. reflexivity. Qed.
 Definition C := FctCat (Δ^op) SetCat@{Set Set _ _}.
-Definition S : @Sub C BoolPairCocycleModel.
-Proof.
- unshelve refine ({|sub := _; sub_mono := _|} : @Sub C BoolPairCocycleModel).
- - exact BoolCocycleModel.
- - exact (BoolPairRankOneImageMono A).
-Defined.
+Definition S : @Sub C BoolPairCocycleModel
+  := @MakeSub C _ BoolCocycleModel
+    {|sub_mono := BoolPairRankOneImageMono A|}.
 Definition Factor := BoolPairRankOneProjectionN (BoolPairEndEncode A).
-Definition Equation : @HomEq C _ _ A (@comp C _ _ _ (sub_mono _ S) Factor).
+Definition Equation : @HomEq C _ _ A (@comp C _ _ _ S Factor).
 Proof. symmetry. exact (bool_pair_rank_one_actual_factor A Rank). Qed.
 Definition Mediator := BoolPairRankOneImageFactor A Rank S Factor Equation.
 Definition SingleTriangle : BoolCocycleModel 2

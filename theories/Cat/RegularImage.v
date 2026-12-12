@@ -27,8 +27,8 @@ Proof.
   - intros s [a F].
     assert (K : s ∘ a ≈ m ∘ e).
     { transitivity f; [symmetry; exact F | symmetry; exact H]. }
-    exists (regular_epi_diagonal e E (sub_mono _ s) a m K).
-    symmetry. exact (regular_epi_diagonal_bottom e E (sub_mono _ s) a m K).
+    exists (regular_epi_diagonal e E s a m K).
+    symmetry. exact (regular_epi_diagonal_bottom e E s a m K).
 Defined.
 
 (** ** Comparing Two Given Factorizations

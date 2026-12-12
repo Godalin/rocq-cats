@@ -103,10 +103,7 @@ Context {C : Cat} `{HP : !HasPullback C}.
 Program Definition Sub_fmap {X Y : C}
     (f : Hom X Y) (sY : Sub Y)
   : Sub X
-  :=
-  {|sub := Pb f sY
-  ; sub_mono := PullbackMono pullback_universal
-  |}.
+  := MakeSub (Pb f sY) {|sub_mono := PullbackMono pullback_universal|}.
 
 (** The chosen inverse-image subobject has the selected pullback as its
     domain. *)
@@ -115,7 +112,7 @@ Program Definition Sub_fmap {X Y : C}
 
 Proposition Sub_fmap_Ob {X Y : C}
     {f : Hom X Y} {r : Sub Y}
-  : sub (Sub_fmap f r) = X ×[f,r] (sub r).
+  : SubToOb (Sub_fmap f r) = X ×[f,r] r.
 Proof. reflexivity. Qed.
 
 (** A factor through an inverse image is exactly a factor of the composite

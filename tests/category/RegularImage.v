@@ -36,7 +36,7 @@ Context (C : Topos) {A B I : C} (f : Hom A B)
 
 Example original_image_diagonal
   : topos_regular_image_compare f e E m H
-      = regular_epi_diagonal e E (sub_mono _ (ToposImage f))
+      = regular_epi_diagonal e E (ToposImage f)
           (topos_image_factor f) m (topos_regular_image_square f e m H)
   := eq_refl.
 

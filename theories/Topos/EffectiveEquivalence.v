@@ -40,14 +40,14 @@ Context {A : C} (R : Sub (A × A))
 
 (** 类映射记录固定第一坐标后的特征谓词，不选择商代表元集合。 *)
 
-Definition RelationClassMap : Hom A (Ω ^ A) := ƛ (χ (sub_mono _ R)).
+Definition RelationClassMap : Hom A (Ω ^ A) := ƛ (χ R).
 
 (** Evaluation is the original currying substitution law. *)
 
 (** 求值就是原柯里化代入定律。 *)
 
 Local Theorem relation_class_app {Q : C} (x y : Hom Q A)
-  : app (RelationClassMap ∘ x) y ≈ χ (sub_mono _ R) ∘ ⟨x, y⟩.
+  : app (RelationClassMap ∘ x) y ≈ χ R ∘ ⟨x, y⟩.
 Proof.
   unfold RelationClassMap. rewrite <- exp_curry_comp_r, exp_app_β.
   rewrite ?comp_assoc, ?cross_η, ?product_comp_r, ?comp_assoc,
@@ -76,13 +76,13 @@ Local Theorem predicate_truth_ext {X : C} (f g : Hom X Ω)
       f ∘ a ≈ truth ∘ ! ↔ g ∘ a ≈ truth ∘ !)
   : f ≈ g.
 Proof.
-  transitivity (χ (sub_mono _ (ClassifiedSub g))).
+  transitivity (χ (ClassifiedSub g)).
   - apply classifier_char_by_factors. intros Q a. split.
     + intros Hf. apply (fst (classifier_char_factor
-        (sub_mono _ (ClassifiedSub g)) a)).
+        (ClassifiedSub g) a)).
       rewrite classified_sub_char. exact (fst (F Q a) Hf).
     + intros Hf. pose (Hg := snd (classifier_char_factor
-        (sub_mono _ (ClassifiedSub g)) a) Hf).
+        (ClassifiedSub g) a) Hf).
       rewrite classified_sub_char in Hg. exact (snd (F Q a) Hg).
   - apply classified_sub_char.
 Qed.
@@ -96,12 +96,12 @@ Definition relation_class_member {Q : C} (x y : Hom Q A)
     (F : RelationClassMap ∘ x ≈ RelationClassMap ∘ y)
   : is_factored_through R ⟨x, y⟩.
 Proof.
-  apply (fst (classifier_char_factor (sub_mono _ R) ⟨x, y⟩)).
+  apply (fst (classifier_char_factor R ⟨x, y⟩)).
   transitivity (app (RelationClassMap ∘ x) y).
   - symmetry. apply relation_class_app.
   - rewrite F, relation_class_app.
     destruct (ER Q) as [Hr Hs Ht].
-    exact (snd (classifier_char_factor (sub_mono _ R) ⟨y, y⟩) (Hr y)).
+    exact (snd (classifier_char_factor R ⟨y, y⟩) (Hr y)).
 Defined.
 
 (** Transporting the parameterized characteristic predicate gives its
@@ -111,8 +111,8 @@ Defined.
 
 Local Theorem relation_parameter_test {Q D : C} (x : Hom Q A)
     (a : Hom D (Q × A))
-  : (χ (sub_mono _ R) ∘ (x × id[A])) ∘ a
-    ≈ χ (sub_mono _ R) ∘ ⟨x ∘ (π1 ∘ a), π2 ∘ a⟩.
+  : (χ R ∘ (x × id[A])) ∘ a
+    ≈ χ R ∘ ⟨x ∘ (π1 ∘ a), π2 ∘ a⟩.
 Proof.
   rewrite comp_assoc, cross_η, product_comp_r, !comp_assoc, comp_id_l.
   reflexivity.
@@ -134,17 +134,17 @@ Proof.
   destruct (ER D) as [Hr Hs Ht]. split.
   - intros Hx. rewrite relation_parameter_test in Hx.
     rewrite relation_parameter_test.
-    apply (snd (classifier_char_factor (sub_mono _ R)
+    apply (snd (classifier_char_factor R
       ⟨y ∘ (π1 ∘ a), π2 ∘ a⟩)).
     exact (Ht _ _ _ (Hs _ _ K)
-      (fst (classifier_char_factor (sub_mono _ R)
+      (fst (classifier_char_factor R
         ⟨x ∘ (π1 ∘ a), π2 ∘ a⟩) Hx)).
   - intros Hy.
     rewrite relation_parameter_test in Hy.
     rewrite relation_parameter_test.
-    apply (snd (classifier_char_factor (sub_mono _ R)
+    apply (snd (classifier_char_factor R
       ⟨x ∘ (π1 ∘ a), π2 ∘ a⟩)).
-    exact (Ht _ _ _ K (fst (classifier_char_factor (sub_mono _ R)
+    exact (Ht _ _ _ K (fst (classifier_char_factor R
       ⟨y ∘ (π1 ∘ a), π2 ∘ a⟩) Hy)).
 Qed.
 

@@ -126,7 +126,7 @@ Next Obligation. exact (relation_span_pair_mono J). Qed.
 (** 子对象视图恰好存储原关系对象。 *)
 
 Program Definition RelationSpanSub (J : is_jointly_monic r s) : Sub (A × A)
-  := {|sub := R; sub_mono := RelationSpanMono J|}.
+  := MakeSub R {|sub_mono := RelationSpanMono J|}.
 
 (** Transport equivalence operations by the two actual factor conversions.
     Keep this data transparent so relation-factor consumers can compute. *)
