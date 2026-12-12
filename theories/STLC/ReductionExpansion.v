@@ -80,8 +80,8 @@ Universes b e p s l k.
 Constraint b <= e, e <= s, e < l.
 Context {B : Type@{b}} {Γ : Ctx B} {U : Ty B}.
 Context (P : Tm Γ U → Type@{p}).
-Context (hP : IsReducibilityCandidate@{b e Set p s k}
-  (@BetaStep@{b e l b} B Γ U) (@is_neutral_tm B Γ U) P).
+Context `{hP : !IsReducibilityCandidate@{b e Set p s k}
+  (@BetaStep@{b e l b} B Γ U) (@is_neutral_tm B Γ U) P}.
 
 (** The first projection expands when its selected component belongs to
     the candidate and its discarded component is strongly normalizing. *)
@@ -93,15 +93,15 @@ Definition candidate_fst_pair {A : Ty B} (t : Tm Γ U) (u : Tm Γ A)
   : P (π₁ ⟨t, u⟩).
 Proof.
   refine (sn_pair_induction (λ t u, P t → P (π₁ ⟨t, u⟩)) _
-    (@candidate_sn _ _ _ _ hP t ht) hu ht).
+    (candidate_sn ht) hu ht).
   intros a c ihA ihC pa.
-  apply (@candidate_expand _ _ _ _ hP); [exact tt |]. intros v h.
+  apply candidate_expand; [exact tt |]. intros v h.
   destruct (beta_step_fst_inv h) as [r | [q [k z]]].
   - pose proof (root_beta_unique r (root_beta_fst a c)) as z.
     subst v. exact pa.
   - destruct (beta_step_pair_inv k) as [[a' [h' z']] | [c' [h' z']]];
       subst q; subst v.
-    + exact (ihA a' h' (@candidate_step _ _ _ _ hP a a' h' pa)).
+    + exact (ihA a' h' (candidate_step h' pa)).
     + exact (ihC c' h' pa).
 Defined.
 
@@ -115,16 +115,16 @@ Definition candidate_snd_pair {A : Ty B} (t : Tm Γ A) (u : Tm Γ U)
   : P (π₂ ⟨t, u⟩).
 Proof.
   refine (sn_pair_induction (λ t u, P u → P (π₂ ⟨t, u⟩)) _
-    ht (@candidate_sn _ _ _ _ hP u hu) hu).
+    ht (candidate_sn hu) hu).
   intros a c ihA ihC pc.
-  apply (@candidate_expand _ _ _ _ hP); [exact tt |]. intros v h.
+  apply candidate_expand; [exact tt |]. intros v h.
   destruct (beta_step_snd_inv h) as [r | [q [k z]]].
   - pose proof (root_beta_unique r (root_beta_snd a c)) as z.
     subst v. exact pc.
   - destruct (beta_step_pair_inv k) as [[a' [h' z']] | [c' [h' z']]];
       subst q; subst v.
     + exact (ihA a' h' pc).
-    + exact (ihC c' h' (@candidate_step _ _ _ _ hP c c' h' pc)).
+    + exact (ihC c' h' (candidate_step h' pc)).
 Defined.
 
 (** Beta expansion accounts for reductions of the body and argument.
@@ -141,19 +141,18 @@ Definition candidate_beta_function {A : Ty B} (t : Tm (Γ ▻ A) U)
     (ht : P t[u/])
   : P ((ƛ t) · u).
 Proof.
-  pose (st := sn_beta_subst_inv t (sub_single u)
-    (@candidate_sn _ _ _ _ hP t[u/] ht)).
+  pose (st := sn_beta_subst_inv t (sub_single u) (candidate_sn ht)).
   refine (sn_pair_induction (λ t u, P t[u/] → P ((ƛ t) · u)) _ st hu ht).
   intros a c ihA ihC pc.
-  apply (@candidate_expand _ _ _ _ hP); [exact tt |]. intros v h.
+  apply candidate_expand; [exact tt |]. intros v h.
   destruct (beta_step_app_inv h) as [r | [[f [k z]] | [c' [k z]]]].
   - pose proof (root_beta_unique r (root_beta_function a c)) as z.
     subst v. exact pc.
   - destruct (beta_step_lam_inv k) as [a' [h' z']]. subst f. subst v.
-    exact (ihA a' h' (@candidate_step _ _ _ _ hP _ _
+    exact (ihA a' h' (candidate_step
       (beta_step_subst h' Γ (sub_single c)) pc)).
   - subst v. exact (ihC c' k
-      (candidate_rtc hP (beta_rtc_single a (rtc_step k)) pc)).
+      (candidate_rtc (beta_rtc_single a (rtc_step k)) pc)).
 Defined.
 
 End CandidateExpansion.

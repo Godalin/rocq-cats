@@ -63,11 +63,9 @@ Definition reducible_pair {A U : Ty B} {t : Tm Γ A} {u : Tm Γ U}
   : Reducible@{b e s l} (A × U) Γ (⟨t, u⟩).
 Proof.
   split.
-  - exact (candidate_fst_pair (Reducible A Γ)
-      (Reducible_IsReducibilityCandidate A Γ) t u ht
+  - exact (candidate_fst_pair (Reducible A Γ) t u ht
       (reducible_sn U Γ u hu)).
-  - exact (candidate_snd_pair (Reducible U Γ)
-      (Reducible_IsReducibilityCandidate U Γ) t u
+  - exact (candidate_snd_pair (Reducible U Γ) t u
       (reducible_sn A Γ t ht) hu).
 Defined.
 
@@ -116,8 +114,7 @@ Definition reducible_lam {A U : Ty B} (t : Tm (Γ ▻ A) U)
   : Reducible@{b e s l} (A ⇒ U) Γ (ƛ t).
 Proof.
   intros Δ ρ u hu.
-  exact (candidate_beta_function (Reducible U Δ)
-    (Reducible_IsReducibilityCandidate U Δ) t⟨ρ^↑Ren⟩ u
+  exact (candidate_beta_function (Reducible U Δ) t⟨ρ^↑Ren⟩ u
     (reducible_sn A Δ u hu) (ht Δ ρ u hu)).
 Defined.
 
