@@ -24,8 +24,7 @@ Local Open Scope monoidal_scope.
 (** For an arbitrary bicategory, the associator and unitors are essential
     parts of the monad laws, so the structural presentation is retained. *)
 
-(** 任意双范畴中，结合子和单位子是 Monad 定律的必要组成，
-    因此保留结构呈现。 *)
+(** 任意双范畴中，结合子和单位子是 Monad 定律的必要组成，因此保留结构呈现。 *)
 
 Definition BicatMonad (B : Bicat) (X : ObB B)
   : Type
@@ -61,10 +60,9 @@ Proof.
   - rewrite (@endomorphism_tensor_map CatBicat C _ _ _ _ μ id),
       (@endomorphism_tensor_map CatBicat C _ _ _ _ id μ).
     intros X.
-    change (μ X ∘ (μ (T X) ∘ fmap T (fmap T id)) ≈
-      (μ X ∘ (id ∘ fmap T (μ X))) ∘ id).
-    rewrite (@fmap_id _ _ _ _ (@isFct C C T) (T X)),
-      (@fmap_id _ _ _ _ (@isFct C C T) (T (T X))).
+    change (μ X ∘ (μ (T X) ∘ fmap T (fmap T id))
+      ≈ (μ X ∘ (id ∘ fmap T (μ X))) ∘ id).
+    rewrite !fmap_id.
     rewrite (comp_id_r (μ (T X))), (comp_id_l (fmap T (μ X))),
       (comp_id_r (μ X ∘ fmap T (μ X))). apply Ha.
   - rewrite (@endomorphism_tensor_map CatBicat C _ _ _ _ η id) in Hu.
@@ -81,10 +79,9 @@ Proof.
       (@endomorphism_tensor_map CatBicat C _ _ _ _ id μ) in Ha.
     intros X.
     specialize (Ha X).
-    change (μ X ∘ (μ (T X) ∘ fmap T (fmap T id)) ≈
-      (μ X ∘ (id ∘ fmap T (μ X))) ∘ id) in Ha.
-    rewrite (@fmap_id _ _ _ _ (@isFct C C T) (T X)),
-      (@fmap_id _ _ _ _ (@isFct C C T) (T (T X))) in Ha.
+    change (μ X ∘ (μ (T X) ∘ fmap T (fmap T id))
+      ≈ (μ X ∘ (id ∘ fmap T (μ X))) ∘ id) in Ha.
+    rewrite !fmap_id in Ha.
     rewrite (comp_id_r (μ (T X))), (comp_id_l (fmap T (μ X))),
       (comp_id_r (μ X ∘ fmap T (μ X))) in Ha. exact Ha.
 Qed.
@@ -94,19 +91,18 @@ Qed.
 (** 复用固定数据上的定理，将普通 Monad 看作幺半群对象。 *)
 
 Program Definition MonadMonoid {C : Cat} (M : Monad C)
-  : MonoidObj _
+  : MonoidObj (FctCat C C)
   := MakeMonoidObj M
     {|monoid_obj_unit := η[M]
     ; monoid_obj_mul := μ[M]
-    ; isMonoidObj :=
-        fst (monad_monoid_laws _ _ _) (@isMonad C M (hasMonad M))
+    ; isMonoidObj := fst (monad_monoid_laws _ _ _) (isMonad M)
     |}.
 
 (** Recover the ordinary axioms from a monoid, preserving all its data. *)
 
 (** 从幺半群对象恢复通常公理，保持全部数据。 *)
 
-Program Definition MonoidMonad {C : Cat} (A : MonoidObj _)
+Program Definition MonoidMonad {C : Cat} (A : MonoidObj (FctCat C C))
   : Monad C
   := MakeMonad (A : FctCat C C)
       {|monad_unit := e[A]
@@ -114,10 +110,9 @@ Program Definition MonoidMonad {C : Cat} (A : MonoidObj _)
       ; isMonad := snd (monad_monoid_laws _ _ _) (isMonoidObj A)
       |}.
 
-(** The two independently stated preservation predicates coincide on the
-    same natural transformation. Both directions retain the witnesses. *)
+(** The same transformation preserves both presentations of the operations. *)
 
-(** 两个独立陈述的保持性谓词在同一自然变换上一致；双向映射均保留见证。 *)
+(** 同一自然变换在两种呈现下保持运算的条件一致。 *)
 
 Theorem monad_monoid_hom {C : Cat} (M N : Monad C)
     (α : M ⇒ N)
@@ -130,23 +125,22 @@ Proof.
   - exact Hu.
   - rewrite (@endomorphism_tensor_map CatBicat C _ _ _ _ α α) in Hm.
     exact Hm.
-Defined.
+Qed.
 
-(** The structure conversion acts identically
-    on underlying transformations. *)
+(** The structure conversion acts identically on underlying transformations. *)
 
 (** 结构转换在底层自然变换上取恒等作用。 *)
 
 Program Definition MonadMonoidF (C : Cat)
-  : Fct (MonadCat C) (@MonoidCat _ _)
+  : Fct (MonadCat C) (MonoidCat (FctCat C C))
   :=
   {|fobj := MonadMonoid
   ; fmap M N α := (α.1; fst (monad_monoid_hom M N α.1) α.2)
   ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
   |}.
 Next Obligation. intros α β E. exact E. Qed.
 Next Obligation. reflexivity. Qed.
@@ -157,16 +151,16 @@ Next Obligation. reflexivity. Qed.
 (** 恢复普通 Monad 及底层相同的同态。 *)
 
 Program Definition MonoidMonadF (C : Cat)
-  : Fct (@MonoidCat _ _) (MonadCat C)
+  : Fct (MonoidCat (FctCat C C)) (MonadCat C)
   :=
   {|fobj := MonoidMonad
   ; fmap A B α := (α.1; snd (monad_monoid_hom
     (MonoidMonad A) (MonoidMonad B) α.1) α.2)
   ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
   |}.
 Next Obligation. intros α β E. exact E. Qed.
 Next Obligation. reflexivity. Qed.
@@ -175,8 +169,7 @@ Next Obligation. reflexivity. Qed.
 (** The Monad round trip has identity components: its operations are
     computationally unchanged, even though its law witnesses may differ. *)
 
-(** Monad 往返比较的分量为恒等态射：
-    运算的计算保持不变，定律见证则可以不同。 *)
+(** Monad 往返比较的分量为恒等态射：运算的计算保持不变，定律见证则可以不同。 *)
 
 Program Definition MonadMonoidRoundtripN (C : Cat)
   : MonoidMonadF C ∘F MonadMonoidF C
@@ -208,7 +201,7 @@ Defined.
 
 Program Definition MonoidMonadRoundtripN (C : Cat)
   : MonadMonoidF C ∘F MonoidMonadF C
-    ⇒ @IdF (@MonoidCat _ _)
+    ⇒ @IdF (MonoidCat (FctCat C C))
   :=
   {|nt A := monoid_hom_id A
   |}.
@@ -223,7 +216,7 @@ Qed.
 
 Definition monoid_monad_roundtrip_iso (C : Cat)
   : MonadMonoidF C ∘F MonoidMonadF C
-    ≅N @IdF (@MonoidCat _ _).
+    ≅N @IdF (MonoidCat (FctCat C C)).
 Proof.
   exists (MonoidMonadRoundtripN C). intros A.
   exists (monoid_hom_id A).
@@ -233,11 +226,10 @@ Defined.
 (** Ordinary monads are equivalent to monoid objects in the endofunctor
     monoidal category, on objects and fixed-base morphisms. *)
 
-(** 普通 Monad 在对象及固定基底态射层面
-    等价于自函子幺半范畴中的幺半群对象。 *)
+(** 普通 Monad 在对象及固定基底态射层面等价于自函子幺半范畴中的幺半群对象。 *)
 
 Definition monad_monoid_equiv (C : Cat)
-  : MonadCat C ≃C (@MonoidCat _ _)
+  : MonadCat C ≃C (MonoidCat (FctCat C C))
   := (MonadMonoidF C; (MonoidMonadF C;
       (monad_monoid_roundtrip_iso C,
         monoid_monad_roundtrip_iso C))).

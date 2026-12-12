@@ -9,9 +9,8 @@ Local Open Scope monad_scope.
 
 (** * Binding in a Shared Cartesian Context
 
-    Strength extends a computation without losing
-    its ordinary context. The resulting laws support
-    ordered sequencing and context substitution. *)
+    Strength extends a computation without losing its ordinary context.
+    The resulting laws support ordered sequencing and context substitution. *)
 
 (** * 共同笛卡尔上下文中的绑定
 
@@ -19,11 +18,10 @@ Local Open Scope monad_scope.
 
 Section Context.
 Context {C : Cat} `{HC : !HasCart C}
-  (M : @StrongMonad C (CartCat_HasMonoidal (C := C))).
+  (M : @StrongMonad C CartCat_HasMonoidal).
 
-(** The cartesian specialization exposes product
-    endpoints directly. This keeps product rewriting
-    independent of the chosen monoidal packaging. *)
+(** The cartesian specialization exposes product endpoints directly.
+    Product rewriting is independent of the monoidal packaging. *)
 
 (** 笛卡尔特化直接暴露积端点，使积重写不依赖选定幺半结构的包装。 *)
 
@@ -49,8 +47,7 @@ Lemma context_extend_pure {W X Y : C}
   : context_extend k ∘ (id × η[M] X) ≈ k.
 Proof.
   pose proof (strong_extend_pure M k) as H.
-  rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H.
-  exact H.
+  rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
 Qed.
 
 (** Pure continuations are ordinary maps after strength. *)
@@ -84,8 +81,7 @@ Lemma context_extend_pre {W W' X X' Y : C}
     ≈ context_extend (k ∘ (f × g)).
 Proof.
   pose proof (strong_extend_pre M k f g) as H.
-  rewrite !(cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H.
-  exact H.
+  rewrite !(cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
 Qed.
 
 (** Nested extensions reassociate their ordinary product contexts. *)
@@ -94,14 +90,13 @@ Qed.
 
 Lemma context_extend_assoc {W V X Y Z : C}
     (k : Hom (V × X) (M Y)) (h : Hom (W × Y) (M Z))
-  : context_extend h ∘ (id × context_extend k) ∘
-      (@product_assoc C _ W V (M X)).1 ≈
-      context_extend (context_extend h ∘ (id × k) ∘
-        (@product_assoc C _ W V X).1).
+  : context_extend h ∘ (id × context_extend k)
+      ∘ (@product_assoc C _ W V (M X)).1
+    ≈ context_extend (context_extend h ∘ (id × k)
+      ∘ (@product_assoc C _ W V X).1).
 Proof.
   pose proof (strong_extend_assoc M k h) as H.
-  rewrite !(cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H.
-  exact H.
+  rewrite !(cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
 Qed.
 
 (** Run the first computation, then pass its result together with the
@@ -126,8 +121,7 @@ Proof.
   rewrite H, K. reflexivity.
 Qed.
 
-(** Ordinary changes of context can be performed
-    before either computation. *)
+(** Ordinary changes of context can be performed before either computation. *)
 
 (** 通常上下文变换可以在两个计算之前进行。 *)
 
@@ -138,8 +132,8 @@ Lemma context_bind_comp {W V X Y : C}
     ≈ context_bind (u ∘ σ) (k ∘ (σ × id)).
 Proof.
   unfold context_bind.
-  transitivity ((context_extend k ∘ (σ × fmap M id[X])) ∘
-    ⟨id, u ∘ σ⟩).
+  transitivity ((context_extend k ∘ (σ × fmap M id[X]))
+    ∘ ⟨id, u ∘ σ⟩).
   - rewrite fmap_id, !comp_assoc.
     apply comp_proper; [reflexivity |].
     transitivity ⟨σ, u ∘ σ⟩.
@@ -171,8 +165,8 @@ Lemma context_bind_unit {W X : C}
   : context_bind u (η[M] X ∘ π2) ≈ u.
 Proof.
   unfold context_bind. rewrite context_extend_return,
-    (cartesian_strength_projection (HC := HC) (S := hasStrength M)
-      (F := M) W X), product_β2.
+    (cartesian_strength_projection (F := M) (S := hasStrength M) W X),
+    product_β2.
   reflexivity.
 Qed.
 
@@ -253,14 +247,14 @@ Lemma context_bind_assoc {W X Y Z : C}
     ≈ context_bind u (context_bind k (h ∘ (π1 × id))).
 Proof.
   unfold context_bind.
-  transitivity ((context_extend h ∘ (id × context_extend k) ∘
-    (@product_assoc C _ W W (M X)).1) ∘ ⟨⟨id, id⟩, u⟩).
+  transitivity ((context_extend h ∘ (id × context_extend k)
+    ∘ (@product_assoc C _ W W (M X)).1) ∘ ⟨⟨id, id⟩, u⟩).
   - rewrite !comp_assoc, product_assoc_pair, product_comp_l,
       !comp_id_l. reflexivity.
   - rewrite (context_extend_assoc k h).
     transitivity ((context_extend
-      (context_extend h ∘ (id × k) ∘ (@product_assoc C _ W W X).1) ∘
-        (⟨id, id⟩ × fmap M id[X])) ∘ ⟨id, u⟩).
+      (context_extend h ∘ (id × k) ∘ (@product_assoc C _ W W X).1)
+        ∘ (⟨id, id⟩ × fmap M id[X])) ∘ ⟨id, u⟩).
     + rewrite fmap_id, !comp_assoc, product_comp_l,
         !comp_id_l, comp_id_r. reflexivity.
     + rewrite (context_extend_pre _ ⟨id, id⟩ id).
@@ -278,8 +272,7 @@ Qed.
 (** A continuation that discards the ordinary context is plain Kleisli
     extension. This connects contextual and noncontextual sequencing. *)
 
-(** 丢弃通常上下文的后续计算就是普通 Kleisli 扩张，
-    关联上下文与无上下文组合。 *)
+(** 丢弃通常上下文的后续计算就是普通 Kleisli 扩张，关联上下文与无上下文组合。 *)
 
 Lemma context_bind_discard {W X Y : C}
     (u : Hom W (M X)) (k : Hom X (M Y))
@@ -288,8 +281,7 @@ Proof.
   unfold context_bind, context_extend, strong_extend.
   rewrite kleisli_extend_pre,
     (comp_assoc (kleisli_extend M k) _ _),
-    (cartesian_strength_projection (HC := HC) (S := hasStrength M)
-      (F := M) W X),
+    (cartesian_strength_projection (F := M) (S := hasStrength M) W X),
     comp_assoc, product_β2. reflexivity.
 Qed.
 
@@ -364,7 +356,8 @@ Ltac monad_context_normalize law M :=
     etransitivity;
     [ lazymatch term with
       | ?f ∘ ?g =>
-          refine (comp_proper f _ _ g _ _); monad_context_normalize law M
+          refine (comp_proper f _ _ g _ _);
+            monad_context_normalize law M
       | ⟨?f, ?g⟩ =>
           refine (product_pair_proper f _ _ g _ _);
             monad_context_normalize law M
@@ -384,9 +377,8 @@ Ltac monad_context_normalize law M :=
       end ]
   end.
 
-(** Normalize both sides and leave their comparison as
-    the goal. A caller can extend [monad_context_law]
-    with equations for its operations. *)
+(** Normalize both sides and leave their comparison as the goal.
+    Clients can extend [monad_context_law] with their own equations. *)
 
 (** 分别规范化两边，将两者的比较保留为目标。调用方可为自己的运算补充
     [monad_context_law] 使用的方程。 *)

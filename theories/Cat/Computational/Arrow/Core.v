@@ -138,7 +138,7 @@ Local Open Scope computation_scope.
     并导出纯态射及固定上下文函子。 *)
 
 Section Derived.
-Context {C K : Cat} `{MC : !HasMonoidal C} (A : @Arrow C K MC).
+Context {C K : Cat} `{MC : !HasMonoidal C} (A : Arrow C K).
 
 (** Reindex the existing computation category by the pure object map. *)
 
@@ -175,7 +175,7 @@ Program Definition ContextF (Z : C)
   {|fobj X := Z ⊗ X
   ; fmap X Y f := context[A; Z; f]
   ; isFct :=
-      {|fmap_proper X Y := arrow_context_proper A (HasArrow := hasArrow A) Z
+      {|fmap_proper X Y := arrow_context_proper A Z
       ; fmap_id := _
       ; fmap_comp := _
       |}
@@ -186,7 +186,7 @@ Next Obligation.
     tensor_map_id, fmap_id. reflexivity.
 Qed.
 Next Obligation.
-  exact (arrow_context_comp A (HasArrow := hasArrow A) Z f g).
+  exact (arrow_context_comp A Z f g).
 Qed.
 
 End Derived.

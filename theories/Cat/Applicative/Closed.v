@@ -1,5 +1,6 @@
 From Cats Require Export
-  Cat.Applicative.Core
+  Cat.Applicative.Lifting
+  Cat.CCC.Core
   Cat.Exponential.InternalHom.
 From Cats Require Import
   Cat.Product.Transport.
@@ -9,11 +10,10 @@ Local Open Scope applicative_scope.
 
 (** * Applicative Application in a Closed Base
 
-    Lifting evaluation defines application. Pure values
-    and the four classical laws use designated hom equality.
-    A shared context is allowed; fixed ordinary functions
-    and arguments are global values pulled into that context.
-    No strength of an arbitrary functor is assumed. *)
+    Lifting evaluation defines application. Pure values and the four
+    classical laws use designated hom equality. A shared context is
+    allowed; fixed ordinary functions and arguments are global values
+    pulled into that context. No strength of an arbitrary functor is assumed. *)
 
 (** * 闭基底中的 Applicative 应用
 
@@ -21,9 +21,7 @@ Local Open Scope applicative_scope.
     固定的通常函数及参数是拉入该上下文的全局值。不假定任意函子具有强度。 *)
 
 Section Application.
-Context {C : Cat}
-  `{HT : !HasTerminal C} `{HP : !HasProduct C}
-  `{HE : !HasExponential HP} (A : Applicative C).
+Context {C : Cat} `{CC : !HasCC C} (A : Applicative C).
 
 (** Apply an effectful internal function to an effectful argument. *)
 
@@ -44,21 +42,20 @@ Definition applicative_apply {W X Y : C}
 
 End Application.
 
-Arguments applicative_ap {_ _ _ _} _ {_ _}.
-Arguments applicative_apply {_ _ _ _} _ {_ _ _} _ _.
+Arguments applicative_ap {_ _} _ {_ _}.
+Arguments applicative_apply {_ _} _ {_ _ _} _ _.
 
 Notation "'ap[' A ']'" := (applicative_ap A)
-  (at level 0)
+  (at level 0, format "ap[ A ]")
   : applicative_scope.
 Notation "u '⋆[' A ']' v" := (applicative_apply A u v)
-  (at level 40, left associativity)
+  (at level 40, left associativity, format "u  ⋆[ A ]  v")
   : applicative_scope.
 
 (** ** Application Laws
 
-    Fix an Applicative on the chosen finite products
-    and exponentials. Derive the classical application
-    equations in arbitrary shared contexts. *)
+    Fix an Applicative on the chosen finite products and exponentials. Derive
+    the classical application equations in arbitrary shared contexts. *)
 
 (** ** 应用定律
 
@@ -66,9 +63,7 @@ Notation "u '⋆[' A ']' v" := (applicative_apply A u v)
     在任意共同上下文中导出经典应用方程。 *)
 
 Section Laws.
-Context {C : Cat}
-  `{HT : !HasTerminal C} `{HP : !HasProduct C}
-  `{HE : !HasExponential HP} (A : Applicative C).
+Context {C : Cat} `{CC : !HasCC C} (A : Applicative C).
 
 (** Application is respectful in both contextual inputs. *)
 
@@ -76,10 +71,9 @@ Context {C : Cat}
 
 Global Instance applicative_apply_proper {W X Y : C}
   : Proper (HomEq ==> HomEq ==> HomEq)
-      (@applicative_apply C HT HP HE A W X Y).
+      (@applicative_apply C CC A W X Y).
 Proof.
-  intros u u' H v v' K.
-  unfold applicative_apply. rewrite H, K. reflexivity.
+  intros u u' H v v' K. unfold applicative_apply. rewrite H, K. reflexivity.
 Qed.
 
 (** Application commutes with changing the shared context. *)
@@ -90,12 +84,10 @@ Lemma applicative_apply_comp {W V X Y : C}
     (u : Hom W (A (Y ^ X))) (v : Hom W (A X)) (σ : Hom V W)
   : (u ⋆[A] v) ∘ σ ≈ (u ∘ σ) ⋆[A] (v ∘ σ).
 Proof.
-  unfold applicative_apply.
-  rewrite comp_assoc, product_comp_r. reflexivity.
+  unfold applicative_apply. rewrite comp_assoc, product_comp_r. reflexivity.
 Qed.
 
-(** Homomorphism: application of two pure values
-    is pure ordinary application. *)
+(** Applying two pure values gives the pure result of application. *)
 
 (** 同态律：两个纯值的应用，就是通常应用的纯值。 *)
 
@@ -103,19 +95,10 @@ Lemma applicative_homomorphism {W X Y : C}
     (f : Hom W (Y ^ X)) (x : Hom W X)
   : pure[A; f] ⋆[A] pure[A; x] ≈ pure[A; app f x].
 Proof.
-  unfold applicative_apply, applicative_ap,
-    applicative_pure_value.
-  transitivity ((lift₂[A; (eval (X := X) (Y := Y))]
-    ∘ (pure[A] (Y ^ X) × pure[A] X)) ∘ ⟨f, x⟩).
-  - rewrite !comp_assoc,
-      (product_comp_l f x (pure[A] (Y ^ X)) (pure[A] X)).
-    reflexivity.
-  - rewrite (applicative_lift2_pure A (eval (X := X) (Y := Y))).
-    unfold app. apply comp_assoc.
+  exact (applicative_combine_pure A (eval (X := X) (Y := Y)) f x).
 Qed.
 
-(** Applying a fixed pure function agrees
-    with the ordinary functor action. *)
+(** Applying a fixed pure function agrees with the ordinary functor action. *)
 
 (** 应用固定纯函数，与通常函子作用相同。 *)
 
@@ -123,21 +106,11 @@ Lemma applicative_pure_map {W X Y : C}
     (f : Hom X Y) (u : Hom W (A X))
   : pure[A; (ƛ (f ∘ π2) : Hom 1 (Y ^ X)) ∘ !] ⋆[A] u ≈ fmap A f ∘ u.
 Proof.
-  unfold applicative_apply, applicative_ap, applicative_pure_value.
-  transitivity ((lift₂[A; (eval (X := X) (Y := Y))] ∘
-    ((pure[A] (Y ^ X) ∘ (ƛ (f ∘ π2))) × id)) ∘ ⟨!, u⟩).
-  - rewrite !comp_assoc. apply comp_proper; [reflexivity |].
-    symmetry. etransitivity.
-    + exact (product_comp_l (! : Hom W 1) u
-        (pure[A] (Y ^ X) ∘ (ƛ (f ∘ π2) : Hom 1 (Y ^ X))) id).
-    + rewrite comp_id_l, comp_assoc. reflexivity.
-  - rewrite (applicative_lift2_pure_l A (eval (X := X) (Y := Y))
-      (ƛ (f ∘ π2)) f (exp_β (f ∘ π2))).
-    rewrite comp_assoc, product_β2. reflexivity.
+  exact (applicative_combine_pure_l A (eval (X := X) (Y := Y))
+    (ƛ (f ∘ π2)) f (exp_β (f ∘ π2)) u).
 Qed.
 
-(** Identity: the pure internal identity leaves
-    every effectful value alone. *)
+(** Identity: the pure internal identity leaves every effectful value alone. *)
 
 (** 恒等律：纯内部恒等函数保持每个带效应值。 *)
 
@@ -147,8 +120,8 @@ Proof.
   pose proof (applicative_pure_map (id[X]) u) as H.
   unfold applicative_pure_value in *.
   rewrite comp_id_l in H.
-  change ((pure[A] (X ^ X) ∘ (idᴱ[X] ∘ !)) ⋆[A] u ≈
-    fmap A (id[X]) ∘ u) in H.
+  change ((pure[A] (X ^ X) ∘ (idᴱ[X] ∘ !)) ⋆[A] u
+    ≈ fmap A (id[X]) ∘ u) in H.
   rewrite exp_id_comp, fmap_id, comp_id_l in H. exact H.
 Qed.
 
@@ -161,21 +134,13 @@ Lemma applicative_interchange_map {W X Y : C}
     (u : Hom W (A (Y ^ X))) (y : Hom 1 X)
   : u ⋆[A] pure[A; y ∘ !] ≈ fmap A (app id (y ∘ !)) ∘ u.
 Proof.
-  assert (H : (eval (X := X) (Y := Y)) ∘ (id × y) ≈
-      app id (y ∘ !) ∘ π1).
+  assert (H : (eval (X := X) (Y := Y)) ∘ (id × y)
+      ≈ app id (y ∘ !) ∘ π1).
   { unfold app. rewrite comp_assoc, product_comp_r, comp_id_l.
     rewrite cross_η, comp_id_l, comp_assoc.
     rewrite (term_η (! ∘ π1)),
       (term_η (π2 : Hom ((Y ^ X) × 1) 1)). reflexivity. }
-  unfold applicative_apply, applicative_ap, applicative_pure_value.
-  transitivity ((lift₂[A; (eval (X := X) (Y := Y))] ∘
-    (id × (pure[A] X ∘ y))) ∘ ⟨u, !⟩).
-  - rewrite !comp_assoc. apply comp_proper; [reflexivity |].
-    symmetry. etransitivity.
-    + exact (product_comp_l u (! : Hom W 1) id (pure[A] X ∘ y)).
-    + rewrite comp_id_l, comp_assoc. reflexivity.
-  - rewrite (applicative_lift2_pure_r A _ y _ H).
-    rewrite comp_assoc, product_β1. reflexivity.
+  exact (applicative_combine_pure_r A _ y _ H u).
 Qed.
 
 (** The classical interchange equation names the ordinary evaluation map
@@ -200,17 +165,11 @@ Qed.
 Lemma applicative_apply_fmap {W X Y Z : C}
     (f : Hom X (Z ^ Y)) (u : Hom W (A X)) (v : Hom W (A Y))
   : (fmap A f ∘ u) ⋆[A] v
-    ≈ lift₂[A; (eval (X := Y) (Y := Z)) ∘ (f × id)] ∘ ⟨u, v⟩.
+    ≈ lift₂[A; (eval (X := Y) (Y := Z)) ∘ (f × id); u; v].
 Proof.
-  unfold applicative_apply, applicative_ap.
-  transitivity ((lift₂[A; (eval (X := Y) (Y := Z))] ∘
-    (fmap A f × fmap A (id[Y]))) ∘ ⟨u, v⟩).
-  - rewrite !comp_assoc. apply comp_proper; [reflexivity |].
-    symmetry. etransitivity.
-    + exact (product_comp_l u v (fmap A f) (fmap A (id[Y]))).
-    + rewrite fmap_id, comp_id_l. reflexivity.
-  - apply comp_proper; [| reflexivity].
-    exact (cartesian_lift2_pre A (eval (X := Y) (Y := Z)) f (id[Y])).
+  pose proof (applicative_combine_pre A (eval (X := Y) (Y := Z))
+    f id[Y] u v) as H.
+  rewrite fmap_id, comp_id_l in H. exact H.
 Qed.
 
 (** The uncurried composition equation is a lifted evaluation diagram.
@@ -221,27 +180,11 @@ Qed.
 Lemma applicative_composition_eval {W X Y Z : C}
     (u : Hom W (A (Z ^ Y))) (v : Hom W (A (Y ^ X)))
     (w : Hom W (A X))
-  : (lift₂[A; internal_comp X Y Z] ∘ ⟨u, v⟩) ⋆[A] w ≈ u ⋆[A] (v ⋆[A] w).
+  : lift₂[A; internal_comp X Y Z; u; v] ⋆[A] w ≈ u ⋆[A] (v ⋆[A] w).
 Proof.
-  unfold applicative_apply, applicative_ap.
-  transitivity ((lift₂[A; (eval (X := X) (Y := Z))] ∘
-    (lift₂[A; internal_comp X Y Z] × id)) ∘ ⟨⟨u, v⟩, w⟩).
-  - rewrite !comp_assoc. apply comp_proper; [reflexivity |].
-    symmetry. etransitivity.
-    + exact (product_comp_l ⟨u, v⟩ w (lift₂[A; internal_comp X Y Z]) id).
-    + rewrite comp_id_l. reflexivity.
-  - transitivity ((lift₂[A; (eval (X := Y) (Y := Z))] ∘
-      (id × lift₂[A; (eval (X := X) (Y := Y))]) ∘
-      (@product_assoc C HP (A (Z ^ Y)) (A (Y ^ X)) (A X)).1) ∘
-      ⟨⟨u, v⟩, w⟩).
-    + apply comp_proper; [| reflexivity].
-      exact (cartesian_lift2_assoc A (internal_comp X Y Z)
-        (eval (X := X) (Y := Z)) (eval (X := X) (Y := Y))
-        (eval (X := Y) (Y := Z)) (internal_comp_eval X Y Z)).
-    + rewrite !comp_assoc, (product_assoc_pair u v w).
-      rewrite (product_comp_l u ⟨v, w⟩ id
-        (lift₂[A; (eval (X := X) (Y := Y))])), comp_id_l.
-      reflexivity.
+  exact (applicative_combine_assoc A (internal_comp X Y Z)
+    (eval (X := X) (Y := Z)) (eval (X := X) (Y := Y))
+    (eval (X := Y) (Y := Z)) (internal_comp_eval X Y Z) u v w).
 Qed.
 
 (** Composition: the pure curried composition function followed by three
@@ -257,7 +200,7 @@ Lemma applicative_composition {W X Y Z : C}
       ⋆[A] u) ⋆[A] v) ⋆[A] w ≈ u ⋆[A] (v ⋆[A] w).
 Proof.
   rewrite applicative_pure_map, applicative_apply_fmap.
-  change ((lift₂[A; uncurry (ƛ (internal_comp X Y Z))] ∘ ⟨u, v⟩)
+  change (lift₂[A; uncurry (ƛ (internal_comp X Y Z)); u; v]
     ⋆[A] w ≈ u ⋆[A] (v ⋆[A] w)).
   rewrite (exp_β (internal_comp X Y Z)).
   apply applicative_composition_eval.

@@ -6,6 +6,7 @@ From Cats Require Import
   Instance.Set.Core
   Instance.Set.Terminal
   Instance.Set.Product
+  Instance.Set.CCC
   Instance.Set.Exponential.
 From Cats.Set Require Import
   Constant.
@@ -291,10 +292,8 @@ Defined.
 Lemma day_applicative_ap_roundtrip
     (A : Applicative SC)
     (X Y : SetC@{u u})
-  : @applicative_ap SC SetCat_HasTerminal SetCat_HasProduct
-      SetCat_HasExponential (DayMonoidA (ApplicativeDayMonoid A)) X Y ≈
-    @applicative_ap SC SetCat_HasTerminal SetCat_HasProduct
-      SetCat_HasExponential A X Y.
+  : @applicative_ap SC SetCat_HasCC (DayMonoidA (ApplicativeDayMonoid A)) X Y ≈
+    @applicative_ap SC SetCat_HasCC A X Y.
 Proof. exact (day_applicative_lift2_roundtrip A eval_resp). Defined.
 
 (** The identity comparison preserves recovered pure and pairing. *)

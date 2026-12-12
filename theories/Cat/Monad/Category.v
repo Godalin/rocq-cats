@@ -113,16 +113,16 @@ Program Definition MonadCat (C : Cat)
 Next Obligation.
   intros [β Hβ] [β' Hβ'] Eβ [α Hα] [α' Hα'] Eα.
   exact (comp_proper (c := FctCat C C) β β' Eβ α α' Eα).
-Defined.
+Qed.
 Next Obligation.
   exact (comp_id_r (c := FctCat C C) f.1).
-Defined.
+Qed.
 Next Obligation.
   exact (comp_id_l (c := FctCat C C) f.1).
-Defined.
+Qed.
 Next Obligation.
   exact (comp_assoc (c := FctCat C C) f.1 g.1 h.1).
-Defined.
+Qed.
 
 (** A monad morphism preserves its unit. *)
 

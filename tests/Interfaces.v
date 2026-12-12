@@ -131,7 +131,7 @@ From Cats Require Import
 (** Importing the theory must not select an Applicative on the model. *)
 
 Fail Definition unchosen_set_applicative
-  : @Applicative SetCat SetCat_HasTerminal SetCat_HasProduct
+  : Applicative SetCat
   := ltac:(typeclasses eauto).
 
 From Cats Require Import

@@ -37,7 +37,8 @@ Next Obligation.
       ∘ arr[A; (⟨π2, π1⟩ : Hom (X × Y) (Y × X))]).
   unfold arrow_first.
   rewrite <- !comp_assoc, arrow_exchange_inv, comp_id_l. reflexivity.
-Defined.
+Qed.
+
 (** The pure functor carries the cartesian hexagon to computations. *)
 
 (** 纯函子将笛卡尔六边形送到计算范畴。 *)
@@ -57,7 +58,8 @@ Next Obligation.
   apply fmap_proper.
   exact (tensor_sym_hexagon
     (IsSymHexagon := HasProduct_IsSymHexagon) X Y Z).
-Defined.
+Qed.
+
 (** The pure functor also preserves the exchange equation for unitors. *)
 
 (** 纯函子也保持交换与单位子的相容方程。 *)
@@ -73,7 +75,7 @@ Next Obligation.
   rewrite <- fmap_comp. apply fmap_proper.
   exact (tensor_sym_unit
     (IsSymUnit := HasCart_IsSymUnit) X).
-Defined.
+Qed.
 
 (** Add pure exchange to the existing premonoidal computation category. *)
 

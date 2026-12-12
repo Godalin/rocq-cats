@@ -1,7 +1,8 @@
 From Cats Require Export
   Cat.Computational.Arrow.Cartesian
   Cat.Computational.Arrow.Kleisli
-  Cat.Monad.Applicative.
+  Cat.Monad.Applicative
+  Cat.Applicative.Lifting.
 
 Local Open Scope computation_scope.
 Local Open Scope monad_scope.
@@ -121,6 +122,20 @@ Lemma kleisli_arrow_applicative_pair (X Y : C)
     ≈ φ₂[MonadA M; X; Y].
 Proof.
   rewrite kleisli_arrow_split, cross_id, comp_id_r. reflexivity.
+Qed.
+
+(** Ordered fanout followed by a pure binary map is exactly Applicative
+    lifting in the shared input context. *)
+
+(** 有序扇出后接纯二元映射，恰好就是共同输入上下文中的 Applicative 提升。 *)
+
+Lemma kleisli_arrow_lift2 {W X Y Z : C}
+    (h : Hom (X × Y) Z) (f : Hom W (M X)) (g : Hom W (M Y))
+  : arr[KleisliArrow M; h] ∘K[M] (f &&&[KleisliArrow M] g)
+    ≈ lift₂[MonadA M; h; f; g].
+Proof.
+  rewrite kleisli_arrow_arr, kleisli_comp_pure_l, kleisli_arrow_fanout.
+  unfold applicative_combine, lax_lift2. symmetry. apply comp_assoc.
 Qed.
 
 Local Transparent context_bind monad_return.

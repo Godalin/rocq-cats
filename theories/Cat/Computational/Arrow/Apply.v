@@ -177,9 +177,9 @@ Lemma arrow_apply_const_post {X Y Z : SetC@{u p}}
   : arrow_apply_const (h ∘ f) ≈ h ∘ arrow_apply_const f.
 Proof.
   unfold arrow_apply_const.
-  transitivity ((apply[AA; X; Z] ∘
-    arr[AA; h _* × id_resp]) ∘
-      arr[AA; ⟨const_resp X f, id⟩]).
+  transitivity ((apply[AA; X; Z]
+    ∘ arr[AA; h _* × id_resp])
+      ∘ arr[AA; ⟨const_resp X f, id⟩]).
   - rewrite comp_assoc, <- fmap_comp. apply comp_proper;
       [reflexivity |]. apply fmap_proper. intros x.
     split; reflexivity.
@@ -197,8 +197,8 @@ Proof.
   pose (q := (π2 : (UnitS ×S X) →r X)).
   assert (Hj : arrow_apply_const arr[AA; j] ≈ arr[AA; j]).
   { unfold arrow_apply_const.
-    transitivity ((apply[AA; X; UnitS ×S X] ∘
-      arr[AA; arrow_apply_pair AA UnitS X × id_resp]) ∘ arr[AA; j]).
+    transitivity ((apply[AA; X; UnitS ×S X]
+      ∘ arr[AA; arrow_apply_pair AA UnitS X × id_resp]) ∘ arr[AA; j]).
     - rewrite comp_assoc, <- fmap_comp. apply comp_proper;
         [reflexivity |]. apply fmap_proper. intros x.
       split; reflexivity.
