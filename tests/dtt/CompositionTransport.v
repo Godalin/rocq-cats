@@ -153,10 +153,13 @@ Example section_total_native (choice : bool)
   : section_of_total TokenFamily (token_total choice) tt = true.
 Proof. reflexivity. Qed.
 Example section_total_coherent (choice witness : bool)
-  : transpS TokenFamily witness
+  : transpS TokenFamily (x := tt) (y := tt) witness
       (section_of_total TokenFamily (token_total choice) tt)
       ≈S section_of_total TokenFamily (token_total choice) tt.
-Proof. exact (section_proper (section_of_total TokenFamily (token_total choice)) witness). Qed.
+Proof.
+  exact (section_proper (section_of_total TokenFamily (token_total choice))
+    (x := tt) (y := tt) witness).
+Qed.
 Example total_base_witnesses_differ
   : (@func_proper _ _ (token_total false) tt tt true).1
       <> (@func_proper _ _ (token_total true) tt tt true).1.

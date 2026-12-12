@@ -24,12 +24,10 @@ From Cats Require Import
 
 Program Definition LiftFamS@{v q +} {X : SetC} (A : FamS X)
   : FamS@{_ _ _ v q} X
-  :=
-  {|fam x := LiftS@{_ _ v q} (A x)
-  ; transpS x y p := (transpS A p)^↑S
-  |}.
-Next Obligation. constructor. apply transpS_id. Defined.
-Next Obligation. constructor. apply transpS_comp. Defined.
+  := MakeFamS (λ x, LiftS@{_ _ v q} (A x))
+    {|transpS x y p := (transpS A p)^↑S|}.
+Next Obligation. constructor. apply transpS_id. Qed.
+Next Obligation. constructor. apply transpS_comp. Qed.
 
 (** Package the lifted fibers with the same base setoid. *)
 

@@ -1213,6 +1213,8 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 | `@Edge G x y` | `x →[G] y` | [Graph/Core.v](../../theories/Graph/Core.v) |
 | `@EdgeSet G x y` | `EdgeSet x y` for `x y : G` | [Graph/Core.v](../../theories/Graph/Core.v) |
 | `Build_Graph V E` | `MakeGraph V {\|EdgeSet := E\|}` | [Graph/Core.v](../../theories/Graph/Core.v) |
+| `fam X A` | `A` as a function, or `FamSToFibers A` | [Fam/Core.v](../../theories/Instance/Set/Fam/Core.v) |
+| `Build_FamS X F t i c` | `MakeFamS F {\|transpS := t; transpS_id := i; transpS_comp := c\|}` | [Fam/Core.v](../../theories/Instance/Set/Fam/Core.v) |
 | `vertex_map D` | `D` as a function, or `GraphMapToVtxMap D` | [Graph/Morphism.v](../../theories/Graph/Morphism.v) |
 | `Build_GraphMap G H f m` | `MakeGraphMap f {\|edge_map := m\|}` at `G →G H` | [Graph/Morphism.v](../../theories/Graph/Morphism.v) |
 | `slice_map f` | `SliceHomToHom f`, or `f` at the expected Hom type | [Slice/Core.v](../../theories/Cat/Slice/Core.v) |

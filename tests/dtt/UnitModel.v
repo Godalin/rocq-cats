@@ -23,11 +23,11 @@ Next Obligation. split; red; intros; exact true. Defined.
 
 Definition Fiber (b : bool) : SetC := if b then BoolS else UnitFiber.
 Program Definition Decode : FamS BoolS
-  := {|fam := Fiber
-      ; transpS x y p :=
-          match p in (_ = z) return (Fiber x →r Fiber z) with
-          | eq_refl => id_resp
-          end|}.
+  := MakeFamS Fiber
+    {|transpS x y p :=
+        match p in (_ = z) return (Fiber x →r Fiber z) with
+        | eq_refl => id_resp
+        end|}.
 Next Obligation.
   assert (H : p = eq_refl) by (apply UIP_dec; exact bool_dec).
   rewrite H. reflexivity.

@@ -35,12 +35,10 @@ Context {Code : SetC} (El : FamS Code).
 
 Program Definition CodeTerms (Γ : SetC)
   : FamS (Γ →S Code)
-  :=
-  {|fam A := SectionS El[A]S
-  ; transpS A B H := section_fam_map_resp El⟦H⟧Fam
-  |}.
-Next Obligation. intros γ. cbn. apply transpS_id. Defined.
-Next Obligation. intros γ. cbn. apply transpS_comp. Defined.
+  := MakeFamS (λ A, SectionS El[A]S)
+    {|transpS A B H := section_fam_map_resp El⟦H⟧Fam|}.
+Next Obligation. intros γ. cbn. apply transpS_id. Qed.
+Next Obligation. intros γ. cbn. apply transpS_comp. Qed.
 
 (** Bundle code-valued types and their decoded section family at one context. *)
 

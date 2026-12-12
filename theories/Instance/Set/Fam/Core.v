@@ -20,20 +20,47 @@ From Cats Require Import
     运输是保相等映射，定律只比较其在元素上的作用，不比较相等见证本身。对同一基
     底相等的任意见证量化表达相干性：复合律接受任意见证 r，见证独立性由此导出。 *)
 
-Record FamS (X : SetC)
+(** A collection of fibers before transport has been chosen. *)
+
+(** 尚未选择运输的纤维族。 *)
+
+Definition Fibers (X : SetC) := X → SetC.
+
+Identity Coercion fibers_fun : Fibers >-> Funclass.
+
+(** Coherent transport on these fibers compares maps pointwise. *)
+
+(** 这些纤维上的相干运输逐点比较映射。 *)
+
+Minks.Mixin HasTransport {X : SetC} (A : Fibers X)
   :=
-  { fam :> X → SetC
-  ; transpS {x y : X} : x ≈S y → fam x →r fam y
-  ; transpS_id {x} (p : x ≈S x) (v : fam x)
+  { transpS {x y : X} : x ≈S y → A x →r A y
+  ; transpS_id {x} (p : x ≈S x) (v : A x)
     : transpS p v ≈S v
   ; transpS_comp {x y z} (p : x ≈S y) (q : y ≈S z) (r : x ≈S z)
-      (v : fam x)
+      (v : A x)
     : transpS r v ≈S transpS q (transpS p v)
   }.
 
-Arguments transpS {_} _ {_ _} _.
-Arguments transpS_id {_} _ {_} _ _.
-Arguments transpS_comp {_} _ {_ _ _} _ _ _ _.
+Arguments transpS {_ _} _ {_ _} _.
+Arguments transpS_id {_ _} _ {_} _ _.
+Arguments transpS_comp {_ _} _ {_ _ _} _ _ _ _.
+
+(** A family acts on indices directly. Its transport has a separate law
+    bound [l] for the fiber carrier and equality levels [v] and [q]. *)
+
+(** 族可直接作用于指标。纤维载体和相等层级 [v] 与 [q] 的上界 [l]
+    单独用于运输的保相等律。 *)
+
+Minks.Struct FamS@{u p l v q} (X : SetC@{u p})
+  extends Fibers@{u p v q} X
+  with  hasTransport as hasTransport : HasTransport@{u p l v q} [X, carrier].
+
+Arguments MakeFamS {_} _ _.
+Arguments FamSToFibers {_} _.
+Arguments hasTransport {_} _.
+
+Coercion hasTransport : FamS >-> HasTransport.
 
 (** The chosen reflexive equality witness of a setoid element. *)
 
@@ -43,16 +70,28 @@ Theorem reflS {X : SetC} {x : X}
   : x ≈S x.
 Proof. reflexivity. Qed.
 
+(** ** Transport Laws
+
+    Fix a family and compare transports along equivalent endpoints. *)
+
+(** ** 运输定律
+
+    固定一个族，比较相等端点间的不同运输。 *)
+
+Section TransportLaws.
+
+Context {X : SetC} {A : Fibers X} (T : HasTransport A).
+
 (** Different witnesses induce equivalent maps; no proof irrelevance is used. *)
 
 (** 不同见证诱导等价映射，不使用证明无关性。 *)
 
-Theorem transpS_witness_independent {X} (Y : FamS X) {x y} (p q : x ≈S y)
-  : transpS Y p ≈f transpS Y q.
+Theorem transpS_witness_independent {x y} (p q : x ≈S y)
+  : transpS T p ≈f transpS T q.
 Proof.
-  intros v. assert (e : x ≈S x) by reflexivity.
-  transitivity (transpS Y q (transpS Y e v)).
-  - exact (transpS_comp Y e q p v).
+  intros v.
+  transitivity (transpS T q (transpS T reflS v)).
+  - exact (transpS_comp T reflS q p v).
   - apply func_proper. apply transpS_id.
 Qed.
 
@@ -60,13 +99,11 @@ Qed.
 
 (** 沿反向基底相等的运输在元素上抵消。 *)
 
-Theorem transpS_inv {X} (Y : FamS X) {x y}
-    (p : x ≈S y) (q : y ≈S x) (v : Y x)
-  : transpS Y q (transpS Y p v) ≈S v.
+Theorem transpS_inv {x y} (p : x ≈S y) (q : y ≈S x) (v : A x)
+  : transpS T q (transpS T p v) ≈S v.
 Proof.
-  assert (e : x ≈S x) by reflexivity.
-  transitivity (transpS Y e v).
-  - symmetry. exact (transpS_comp Y p q e v).
+  transitivity (transpS T reflS v).
+  - symmetry. exact (transpS_comp T p q reflS v).
   - apply transpS_id.
 Qed.
 
@@ -74,13 +111,14 @@ Qed.
 
 (** 纤维同构由相干运输导出。 *)
 
-Definition transpS_iso {X} (Y : FamS X) {x y} (p : x ≈S y)
-  : Y x ≅[SetCat] Y y.
+Definition transpS_iso {x y} (p : x ≈S y)
+  : A x ≅[SetCat] A y.
 Proof.
-  assert (q : y ≈S x) by (symmetry; exact p).
-  exists (transpS Y p), (transpS Y q); split; intros v;
-    apply transpS_inv.
+  exists (transpS T p), (transpS T (symmetry p)).
+  split; intros v; apply transpS_inv.
 Defined.
+
+End TransportLaws.
 
 (** The constant coherent family with identity transport. *)
 
@@ -88,12 +126,10 @@ Defined.
 
 Program Definition ConstFamS (X A : SetC)
   : FamS X
-  :=
-  {|fam _ := A
-  ; transpS _ _ _ := id_resp (X := A)
-  |}.
-Next Obligation. reflexivity. Defined.
-Next Obligation. reflexivity. Defined.
+  := MakeFamS (λ _, A)
+    {|transpS _ _ _ := id_resp|}.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
 
 (** Reindexing keeps the fiber over the image and transports along the image
     of the base equivalence. Coherence follows from the original family. *)
@@ -102,18 +138,14 @@ Next Obligation. reflexivity. Defined.
 
 Program Definition ReindexFamS {X Y : SetC} (A : FamS Y) (f : X →r Y)
   : FamS X
-  :=
-  {|fam x := A (f x)
-  ; transpS x y p := transpS A (@func_proper _ _ f x y p)
-  |}.
-Next Obligation. apply transpS_id. Defined.
-Next Obligation. apply transpS_comp. Defined.
+  := MakeFamS (λ x, A (f x))
+    {|transpS x y p := transpS A (func_proper _ _ f x y p)|}.
+Next Obligation. apply transpS_id. Qed.
+Next Obligation. apply transpS_comp. Qed.
 
 Notation "A '[' f ']S'" := (ReindexFamS A f)
   (at level 1, left associativity, format "A [ f ]S")
   : cat_scope.
-
-
 
 (** ** Dependent Sums
 
@@ -139,8 +171,7 @@ Global Instance SigEq_Equivalence {X Y}
   : Equivalence (@SigEq X Y).
 Proof.
   split.
-  - intros [x v]. assert (p : x ≈S x) by reflexivity.
-    exists p. apply transpS_id.
+  - intros [x v]. exists reflS. apply transpS_id.
   - intros [x v] [y w] [p Hp].
     assert (q : y ≈S x) by (symmetry; exact p).
     exists q. transitivity (transpS Y q (transpS Y p v)).
@@ -199,7 +230,7 @@ Next Obligation.
   - intros a. reflexivity.
   - intros a b H. symmetry. exact H.
   - intros a b c H1 H2. transitivity b.1; assumption.
-Defined.
+Qed.
 
 (** Transport fiber membership along equality of target elements. *)
 
@@ -212,7 +243,7 @@ Program Definition fiber_transp_resp {E X : SetC} (f : E →r X)
   {|func a := (a.1; _)
   |}.
 Next Obligation. transitivity x; [exact a.2 | exact p]. Defined.
-Next Obligation. intros a b H. exact H. Defined.
+Next Obligation. intros a b H. exact H. Qed.
 
 (** The coherent family of fibers of a respectful setoid map. *)
 
@@ -220,12 +251,10 @@ Next Obligation. intros a b H. exact H. Defined.
 
 Program Definition FiberFamS {E X : SetC} (f : E →r X)
   : FamS X
-  :=
-  {|fam := FiberS f
-  ; transpS x y p := fiber_transp_resp f p
-  |}.
-Next Obligation. reflexivity. Defined.
-Next Obligation. reflexivity. Defined.
+  := MakeFamS (FiberS f)
+    {|transpS x y p := fiber_transp_resp f p|}.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
 
 (** The total space recovers the domain of the original map, up to setoid
     isomorphism. This also shows that transport-based sum equality identifies
@@ -241,7 +270,7 @@ Program Definition fiber_total_proj_resp {E X : SetC} (f : E →r X)
   |}.
 Next Obligation.
   intros a b [p Hp]. exact Hp.
-Defined.
+Qed.
 
 (** Send an element to its image together with its reflexive fiber witness. *)
 

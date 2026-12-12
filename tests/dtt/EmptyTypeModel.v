@@ -20,11 +20,11 @@ From CatsTests.dtt Require Import UnitModel.
 (* The actual code family has an empty code and a nonempty Boolean code. *)
 Definition EmptyFiber (b : bool) : SetC := if b then BoolS else EmptyS.
 Program Definition EmptyDecode : FamS BoolS
-  := {|fam := EmptyFiber
-      ; transpS x y p :=
-          match p in (_ = z) return (EmptyFiber x →r EmptyFiber z) with
-          | eq_refl => id_resp
-          end|}.
+  := MakeFamS EmptyFiber
+    {|transpS x y p :=
+        match p in (_ = z) return (EmptyFiber x →r EmptyFiber z) with
+        | eq_refl => id_resp
+        end|}.
 Next Obligation.
   assert (H : p = eq_refl) by (apply UIP_dec; exact bool_dec).
   rewrite H. reflexivity.

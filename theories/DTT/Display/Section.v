@@ -38,10 +38,8 @@ Definition display_term_conv_resp@{s +} {Γ : @Ob C} {A B : P Γ} (e : A ≈S B)
 
 Program Definition DisplayTerms@{s +} (Γ : @Ob C)
   : FamS@{_ _ _ s _} (P Γ)
-  :=
-  {|fam A := Sec(display_proj P A)
-  ; transpS A B e := display_term_conv_resp e
-  |}.
+  := MakeFamS (λ A, Sec(display_proj P A))
+    {|transpS A B e := display_term_conv_resp e|}.
 Next Obligation.
   change (p^D[P] ∘ v.1 ≈ v.1).
   rewrite display_conv_id. apply comp_id_l.
