@@ -198,8 +198,8 @@ Defined.
 Definition eta_expansion_root_context {i j : TmIndex B}
     (c : TmOperation i j) {x y : TmAt i}
     (h : EtaExpandStep@{b e l b} x y) {z : TmAt j}
-    (r : RootBeta@{b e b} (TmContexts B _ _ c x) z)
-  : ∃ v, BetaStep@{b e l b} (TmContexts B _ _ c y) v ∧
+    (r : RootBeta@{b e b} (tm_context_action c x) z)
+  : ∃ v, BetaStep@{b e l b} (tm_context_action c y) v ∧
       ReflTransClos@{b e p} BetaEtaContractStep@{b e l} v z.
 Proof.
   pose proof (root_beta_contractum r) as target.

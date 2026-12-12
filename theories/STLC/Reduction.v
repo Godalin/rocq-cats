@@ -115,20 +115,28 @@ Arguments op_app_r {_ _ _ _} _.
 
 (** 用原项构造器解释操作标签。显式依赖返回类型保持源、目标索引精确。 *)
 
-Program Definition TmContexts@{b} (B : Type@{b})
+Definition tm_context_action@{b} {B : Type@{b}} {i j : TmIndex B}
+    (c : TmOperation i j)
+  : TmAt i → TmAt j
+  := match c in TmOperation s t return TmAt s → TmAt t with
+    | op_pair_l u => λ t, ⟨t, u⟩
+    | op_pair_r t => λ u, ⟨t, u⟩
+    | op_fst => λ t, π₁ t
+    | op_snd => λ t, π₂ t
+    | op_lam => λ t, ƛ t
+    | op_app_l u => λ t, t · u
+    | op_app_r t => λ u, t · u
+    end.
+
+(** The context system uses these same operations for every reduction rule. *)
+
+(** 所有归约规则都通过这个上下文系统使用同一组操作。 *)
+
+Definition TmContexts@{b} (B : Type@{b})
   : ContextSystem@{b b b} (@TmAt B)
   :=
   {|context_operation := TmOperation
-  ; context_action i j c :=
-      match c in TmOperation s t return TmAt s → TmAt t with
-      | op_pair_l u => λ t, ⟨t, u⟩
-      | op_pair_r t => λ u, ⟨t, u⟩
-      | op_fst => λ t, π₁ t
-      | op_snd => λ t, π₂ t
-      | op_lam => λ t, ƛ t
-      | op_app_l u => λ t, t · u
-      | op_app_r t => λ u, t · u
-      end
+  ; context_action i j := tm_context_action
   |}.
 
 (** Root beta contracts an introduction immediately followed by an
@@ -207,8 +215,7 @@ Definition context_step_lift@{b e +} {B : Type@{b}}
     (R : TmRelation@{b e _} B) {Γ Δ : Ctx B} {A U : Ty B}
     (c : TmOperation (Γ, A) (Δ, U)) {t u : Tm Γ A}
     (h : ContextStep R t u)
-  : ContextStep R (TmContexts B (Γ, A) (Δ, U) c t)
-      (TmContexts B (Γ, A) (Δ, U) c u)
+  : ContextStep R (tm_context_action c t) (tm_context_action c u)
   := context_lift (K := TmContexts B) c h.
 
 (** Beta steps in all contexts remain usable on their own. *)
@@ -470,8 +477,7 @@ Definition zig_star_step@{b e +} {B : Type@{b}}
 Definition zig_star_lift@{b e +} {B : Type@{b}}
     {Γ Δ : Ctx B} {A U : Ty B} (c : TmOperation (Γ, A) (Δ, U))
     {t u : Tm Γ A} (h : ZigStar@{b e _ _} t u)
-  : ZigStar@{b e _ _} (TmContexts B (Γ, A) (Δ, U) c t)
-      (TmContexts B (Γ, A) (Δ, U) c u)
+  : ZigStar@{b e _ _} (tm_context_action c t) (tm_context_action c u)
   := zig_star_compatible (Γ, A) (Δ, U) c t u h.
 
 (** Lift under abstraction; its source context contains the bound variable. *)

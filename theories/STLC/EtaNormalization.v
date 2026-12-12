@@ -51,7 +51,7 @@ Context {B : Type}.
 Definition tm_size_context_lt {i j : TmIndex B}
     (c : TmOperation i j) {t u : TmAt i}
     (h : tm_size u < tm_size t)
-  : tm_size (TmContexts B _ _ c u) < tm_size (TmContexts B _ _ c t).
+  : tm_size (tm_context_action c u) < tm_size (tm_context_action c t).
 Proof. destruct c; cbn in *; lia. Defined.
 
 (** Any root system decreasing this measure does so under all contexts.

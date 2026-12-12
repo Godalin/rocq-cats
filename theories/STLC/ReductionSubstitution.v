@@ -153,8 +153,7 @@ Defined.
 Definition beta_step_lift {Γ Δ : Ctx B} {A U : Ty B}
     (c : TmOperation (Γ, A) (Δ, U)) {t u : Tm Γ A}
     (h : BetaStep@{b e _ _} t u)
-  : BetaStep@{b e _ _} (TmContexts B (Γ, A) (Δ, U) c t)
-      (TmContexts B (Γ, A) (Δ, U) c u)
+  : BetaStep@{b e _ _} (tm_context_action c t) (tm_context_action c u)
   := context_step_lift (@RootBeta@{b e _} B) c h.
 
 (** Expose constructor preservation as an indexed compatibility witness. *)
@@ -195,9 +194,9 @@ Definition beta_rtc_rename {Γ : Ctx B} {A : Ty B} {t u : Tm Γ A}
 Definition beta_rtc_lift {Γ Δ : Ctx B} {A U : Ty B}
     (c : TmOperation (Γ, A) (Δ, U)) {t u : Tm Γ A}
     (h : ((@BetaStep@{b e _ _} B Γ A)^*) t u)
-  : ((@BetaStep@{b e _ _} B Δ U)^*) (TmContexts B (Γ, A) (Δ, U) c t)
-      (TmContexts B (Γ, A) (Δ, U) c u)
-  := rtc_preserves (TmContexts B (Γ, A) (Δ, U) c)
+  : ((@BetaStep@{b e _ _} B Δ U)^*) (tm_context_action c t)
+      (tm_context_action c u)
+  := rtc_preserves (tm_context_action c)
       (λ x y p, rtc_step (beta_step_lift c p)) h.
 
 (** Both pair components may follow their own finite paths. Concatenate

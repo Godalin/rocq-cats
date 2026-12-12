@@ -51,7 +51,7 @@ Definition beta_eta_rtc_lift {Γ Δ : Ctx B} {A U : Ty B}
     (c : TmOperation (Γ, A) (Δ, U)) {t u : Tm Γ A}
     (h : ReflTransClos@{b e p} BetaEtaContractStep@{b e l} t u)
   : ReflTransClos@{b e p} BetaEtaContractStep@{b e l}
-      (TmContexts B _ _ c t) (TmContexts B _ _ c u)
+      (tm_context_action c t) (tm_context_action c u)
   := tm_rtc_lift _ beta_eta_contract_compatible c h.
 
 (** Rename every edge without changing the path's direction. *)

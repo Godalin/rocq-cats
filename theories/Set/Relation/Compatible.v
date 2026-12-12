@@ -30,7 +30,7 @@ Local Open Scope relation_scope.
 
 (** 指定纤维之间带标签的一元操作族。 *)
 
-Class ContextSystem@{i a o +} {I : Type@{i}} (A : I → Type@{a})
+Minks.Mixin ContextSystem@{i a o} {I : Type@{i}} (A : I → Type@{a})
   :=
   {
   (** Labels specify the source and target indices. They can retain fixed
@@ -79,15 +79,29 @@ Inductive ContextClos {I : Type} {A : I → Type}
 
 Arguments context_step {_ _ _ _ _ _ _} _.
 Arguments context_lift {_ _ _ _ _ _} _ {_ _} _.
+
 Notation "R '^C[' K ']'" := (ContextClos K R)
-  (at level 1) : relation_scope.
+  (at level 1, format "R ^C[ K ]")
+  : relation_scope.
+
+(** ** Closure under a Fixed System
+
+    Keep the operation labels and their action fixed while varying the
+    generators and targets of the context fold. *)
+
+(** ** 固定系统下的闭包
+
+    固定操作标签和对应作用，改变上下文折叠的生成关系与目标关系。 *)
+
+Section ContextClosureLaws.
+
+Context {I : Type} {A : I → Type} (K : ContextSystem A).
 
 (** Context iteration itself is compatible, by adding an outer operation. *)
 
 (** 上下文迭代本身相容，只须增加一个外层操作。 *)
 
-Definition context_closure_compatible {I : Type} {A : I → Type}
-    (K : ContextSystem A) (R : RelationFamily A)
+Definition context_closure_compatible (R : RelationFamily A)
   : is_compatible K (R^C[K])
   := λ i j c x y p, context_lift c p.
 
@@ -95,8 +109,7 @@ Definition context_closure_compatible {I : Type} {A : I → Type}
 
 (** 将上下文折叠到接收生成元的任意相容目标。 *)
 
-Definition context_closure_preserves {I : Type} {A : I → Type}
-    (K : ContextSystem A) {R S : RelationFamily A}
+Definition context_closure_preserves {R S : RelationFamily A}
     (hs : is_compatible K S) (h : R ⊆ᵢ S)
   : R^C[K] ⊆ᵢ S.
 Proof.
@@ -109,10 +122,9 @@ Defined.
 
 (** 包含作用于每个上下文中唯一的生成见证。 *)
 
-Definition context_closure_map {I : Type} {A : I → Type}
-    (K : ContextSystem A) {R S : RelationFamily A} (h : R ⊆ᵢ S)
+Definition context_closure_map {R S : RelationFamily A} (h : R ⊆ᵢ S)
   : R^C[K] ⊆ᵢ S^C[K]
-  := context_closure_preserves K (context_closure_compatible K S)
+  := context_closure_preserves (context_closure_compatible S)
       (λ i x y p, context_step (h i x y p)).
 
 (** Reversing a contextual edge is the same construction on reversed
@@ -122,12 +134,11 @@ Definition context_closure_map {I : Type} {A : I → Type}
 (** 上下文边反向后，是对反向生成元作同一构造。一般折叠反转端点，不改变
     上下文标签，也不识别推导。 *)
 
-Definition context_closure_reverse {I : Type} {A : I → Type}
-    (K : ContextSystem A) (R : RelationFamily A)
+Definition context_closure_reverse (R : RelationFamily A)
     {i : I} {x y : A i} (h : (R^C[K]) i x y)
   : ((λ i x y, R i y x)^C[K]) i y x.
 Proof.
-  refine (context_closure_preserves K
+  refine (context_closure_preserves
     (S := λ i x y, ((λ i x y, R i y x)^C[K]) i y x)
     _ _ i x y h).
   - intros j k c v w p. exact (context_lift c p).
@@ -139,12 +150,11 @@ Defined.
 
 (** 上下文迭代是包含生成元的最小相容关系。两个映射不识别上下文推导。 *)
 
-Definition context_closure_universal {I : Type} {A : I → Type}
-    (K : ContextSystem A) (R S : RelationFamily A)
+Definition context_closure_universal (R S : RelationFamily A)
     (hs : is_compatible K S)
   : R^C[K] ⊆ᵢ S ↔ R ⊆ᵢ S
   := ((λ h i x y p, h i x y (context_step p)),
-      context_closure_preserves K hs).
+      context_closure_preserves hs).
 
 (** Package context iteration using the generic universal-extension
     constructor. The common witness bound must contain the stored context
@@ -153,18 +163,16 @@ Definition context_closure_universal {I : Type} {A : I → Type}
 (** 用一般泛扩张构造封装上下文迭代。共同见证界须容纳所存上下文数据；原始
     构造则可以另用更大的结果界。 *)
 
-Definition CompatibleClosOp {I : Type} {A : I → Type}
-    (K : ContextSystem A)
+Definition CompatibleClosOp
   : Clos (@RelationFamilyLe I A).
 Proof.
-  refine (@ClosOfUniversal (RelationFamily A)
-    (@RelationFamilyLe I A) (RelationFamilyPreorder A)
+  refine (ClosOfUniversal (HR := RelationFamilyPreorder A)
     (is_compatible K) (ContextClos K) _).
   intros R. split.
-  - exact (context_closure_compatible K R).
+  - exact (context_closure_compatible R).
   - split.
     + intros i x y p. exact (context_step p).
-    + intros S hs h. exact (snd (context_closure_universal K R S hs) h).
+    + intros S hs h. exact (snd (context_closure_universal R S hs) h).
 Defined.
 
 (** Closed relations are precisely compatible ones: collapse a lifted
@@ -172,15 +180,14 @@ Defined.
 
 (** 闭关系恰好是相容关系：压平提升后的生成边，或将上下文折叠到相容关系。 *)
 
-Definition compatible_closure_closed {I : Type} {A : I → Type}
-    (K : ContextSystem A) (R : RelationFamily A)
-  : is_closed (CompatibleClosOp K) R ↔ is_compatible K R.
+Definition compatible_closure_closed (R : RelationFamily A)
+  : is_closed CompatibleClosOp R ↔ is_compatible K R.
 Proof.
   split.
   - intros h i j c x y p.
     exact (h j (K i j c x) (K i j c y)
       (context_lift c (context_step p))).
-  - intros hs. exact (snd (context_closure_universal K R R hs)
+  - intros hs. exact (snd (context_closure_universal R R hs)
       (λ i, relation_incl_id (R i))).
 Defined.
 
@@ -189,11 +196,12 @@ Defined.
 
 (** 按指定等价替换生成元，使上下文闭包按同样的逐点等价变化。 *)
 
-Global Instance ContextClos_proper {I : Type} {A : I → Type}
-    (K : ContextSystem A)
+Global Instance ContextClos_proper
   : Proper (RelationFamilyEq ==> RelationFamilyEq) (ContextClos K).
 Proof.
   intros R S h. apply relation_family_equiv_of_inclusions.
-  - exact (context_closure_map K (λ i, relation_equiv_forward (h i))).
-  - exact (context_closure_map K (λ i, relation_equiv_backward (h i))).
+  - exact (context_closure_map (λ i, relation_equiv_forward (h i))).
+  - exact (context_closure_map (λ i, relation_equiv_backward (h i))).
 Defined.
+
+End ContextClosureLaws.

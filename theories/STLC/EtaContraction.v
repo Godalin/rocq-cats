@@ -87,8 +87,7 @@ Definition eta_contract_root@{b e +} {B : Type@{b}}
 Definition eta_contract_lift@{b e +} {B : Type@{b}}
     {Γ Δ : Ctx B} {A U : Ty B} (c : TmOperation (Γ, A) (Δ, U))
     {t u : Tm Γ A} (h : EtaContractStep@{b e _} t u)
-  : EtaContractStep@{b e _} (TmContexts B _ _ c t)
-      (TmContexts B _ _ c u)
+  : EtaContractStep@{b e _} (tm_context_action c t) (tm_context_action c u)
   := context_step_lift (@RootEtaExpand@{b e b} B) c h.
 
 (** The generic reversal fold presents the same edge using contexts over
@@ -132,8 +131,8 @@ Arguments BetaEtaContractStep {_ _ _} _ _.
 Definition beta_eta_contract_lift@{b e +} {B : Type@{b}}
     {Γ Δ : Ctx B} {A U : Ty B} (c : TmOperation (Γ, A) (Δ, U))
     {t u : Tm Γ A} (h : BetaEtaContractStep@{b e _} t u)
-  : BetaEtaContractStep@{b e _} (TmContexts B _ _ c t)
-      (TmContexts B _ _ c u).
+  : BetaEtaContractStep@{b e _} (tm_context_action c t)
+      (tm_context_action c u).
 Proof.
   destruct h as [h | h].
   - exact (inl (beta_step_lift c h)).

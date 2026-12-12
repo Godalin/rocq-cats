@@ -66,9 +66,8 @@ Context (rootS : ∀ Γ A (x y z : Tm Γ A), S Γ A x z →
 Definition context_join_lift {Γ Δ : Ctx B} {A U : Ty B}
     (c : TmOperation (Γ, A) (Δ, U)) {t u : Tm Γ A}
     (h : Join@{b e p} (T Γ A) t u)
-  : Join@{b e p} (T Δ U)
-      (TmContexts B _ _ c t) (TmContexts B _ _ c u)
-  := join_preserves (TmContexts B _ _ c)
+  : Join@{b e p} (T Δ U) (tm_context_action c t) (tm_context_action c u)
+  := join_preserves (tm_context_action c)
       (λ x y k, compatible _ _ c x y k) h.
 
 (** The recursive target resolves every second step. A second root step
