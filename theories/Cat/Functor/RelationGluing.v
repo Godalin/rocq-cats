@@ -3,9 +3,12 @@ From Cats Require Export
   Cat.Functor.Core
   Cat.Natural.
 From Cats Require Import
+  Cat.Functor.Product
+  Cat.Product.Core
   Instance.Set.Core
   Instance.Set.Product.
-From Cats.Set Require Import Subset.
+From Cats.Set Require Import
+  Subset.
 
 (** * Witness-Preserving Relation Gluing of Diagrams
 
@@ -44,29 +47,27 @@ From Cats.Set Require Import Subset.
 
 (** 两个图式之间的保相等关系，带选定的沿箭头运输；不要求运输见证相等。 *)
 
-Class DiagramRelation@{w +} {J : Cat} (F G : Fct J SetCat)
+Minks.Mixin DiagramRelation@{w +} {J : Cat} (F G : Fct J SetCat)
   :=
-  {
   (** The unique function view exposes the pointwise relation. *)
 
   (** 唯一的函数视图暴露逐点关系。 *)
 
-    diagram_relation :> ∀ X, F X → G X → Type@{w}
+  { diagram_relation :> ∀ X, F X → G X → Type@{w}
 
   (** Changing either value by its specified equality preserves membership. *)
 
   (** 按指定相等改变任一值，保持隶属。 *)
 
   ; diagram_relation_proper X
-      :: Proper ([≈S] ==> [≈S] ==> iffT) (diagram_relation X)
+    :: Proper ([≈S] ==> [≈S] ==> iffT) (diagram_relation X)
 
   (** Map a related pair along one diagram arrow, retaining its witness. *)
 
   (** 沿图式箭头映射相关配对，并保留其见证。 *)
 
-  ; diagram_relation_map : ∀ X Y (f : Hom X Y) x y,
-      diagram_relation X x y →
-        diagram_relation Y (fmap F f x) (fmap G f y)
+  ; diagram_relation_map {X Y : J} (f : Hom X Y) {x y}
+    : diagram_relation X x y → diagram_relation Y (fmap F f x) (fmap G f y)
   }.
 
 Arguments diagram_relation {_ _ _} _ _ _ _.
@@ -86,8 +87,10 @@ Arguments diagram_relation_map {_ _ _} _ {_ _} _ {_ _} _.
 
 Section RelationGluing.
 Universes u q.
-Context {J : Cat} (F G : Fct J SetCat@{u q _ _}).
-Context (R : DiagramRelation F G).
+Context {J : Cat} {F G : Fct J SetCat@{u q _ _}}
+  (R : DiagramRelation F G).
+
+Let FG := PointwiseProductF F G.
 
 (** The subset inherits componentwise setoid equality. Membership
     evidence can be larger than that equality. *)
@@ -96,27 +99,21 @@ Context (R : DiagramRelation F G).
 
 Definition RelationGluingS (X : J)
   : SetC@{u q}
-  := SubsetS (F X ×S G X) (λ p, R X (fst p) (snd p)).
+  := SubsetS (FG X) (λ p, R X (fst p) (snd p)).
 
 (** Map both values and retain the supplied transport of membership. *)
 
 (** 映射两个值，并保留给定的隶属运输。 *)
 
-Program Definition relation_gluing_map {X Y : J} (f : Hom X Y)
+Definition relation_gluing_map {X Y : J} (f : Hom X Y)
   : RelationGluingS X →r RelationGluingS Y
-  :=
-  {|func p := ((fmap F f (fst p.1), fmap G f (snd p.1));
-      diagram_relation_map R f p.2)
-  |}.
-Next Obligation.
-  intros [[x y] h] [[x' y'] h'] [hx hy]. split;
-    apply func_proper; assumption.
-Qed.
+  := subset_pair_resp (fmap FG f ∘r subset_inclusion_resp)
+    (λ p, diagram_relation_map R f p.2).
 
-(** The two original functor laws prove all laws of the glued diagram;
-    no equation between membership witnesses is asserted. *)
+(** The glued diagram inherits its laws from the pointwise product.
+    Equality ignores the transported membership witnesses. *)
 
-(** 两个原函子的定律证明粘合图式的全部函子律，不断言隶属见证之间的方程。 *)
+(** 粘合图式的函子律继承自逐点积。相等忽略运输后的隶属见证。 *)
 
 Program Definition RelationGluingF
   : Fct J SetCat@{u q _ _}
@@ -124,26 +121,16 @@ Program Definition RelationGluingF
   {|fobj := RelationGluingS
   ; fmap X Y := relation_gluing_map
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation.
-  intros f g h [[x y] r]. split.
-  - exact (fmap_proper (IsFct := isFct F) f g h x).
-  - exact (fmap_proper (IsFct := isFct G) f g h y).
+  intros f g h p. exact (fmap_proper (obj := FG) f g h p.1).
 Qed.
-Next Obligation.
-  intros [[x y] h]. split.
-  - exact (@fmap_id _ _ _ _ (@isFct J SetCat F) X x).
-  - exact (@fmap_id _ _ _ _ (@isFct J SetCat G) X y).
-Qed.
-Next Obligation.
-  intros [[x y] h]. split.
-  - exact (fmap_comp (IsFct := isFct F) f g x).
-  - exact (fmap_comp (IsFct := isFct G) f g y).
-Qed.
+Next Obligation. intros p. exact (fmap_id (obj := FG) (X := X) p.1). Qed.
+Next Obligation. intros p. exact (fmap_comp (obj := FG) f g p.1). Qed.
 
 (** Forget the semantic/right value and the relation witness. *)
 
@@ -152,12 +139,9 @@ Qed.
 Program Definition RelationGluingLeftN
   : RelationGluingF ⇒ F
   :=
-  {|nt X :=
-     {|func p := fst p.1
-     |}
+  {|nt X := π1[F X,G X] ∘r subset_inclusion_resp
   |}.
-Next Obligation. intros [[x y] h] [[x' y'] h'] [hx hy]. exact hx. Qed.
-Next Obligation. intros [[x y] h]. reflexivity. Qed.
+Next Obligation. intros p. reflexivity. Qed.
 
 (** Forget the syntactic/left value and the relation witness. *)
 
@@ -166,12 +150,9 @@ Next Obligation. intros [[x y] h]. reflexivity. Qed.
 Program Definition RelationGluingRightN
   : RelationGluingF ⇒ G
   :=
-  {|nt X :=
-     {|func p := snd p.1
-     |}
+  {|nt X := π2[F X,G X] ∘r subset_inclusion_resp
   |}.
-Next Obligation. intros [[x y] h] [[x' y'] h'] [hx hy]. exact hy. Qed.
-Next Obligation. intros [[x y] h]. reflexivity. Qed.
+Next Obligation. intros p. reflexivity. Qed.
 
 (** ** Lifting Related Natural Maps
 
@@ -187,8 +168,9 @@ Next Obligation. intros [[x y] h]. reflexivity. Qed.
     假设。 *)
 
 Section RelatedMaps.
-Context {H : Fct J SetCat@{u q _ _}} (α : H ⇒ F) (β : H ⇒ G).
-Context (related : ∀ X x, R X (α X x) (β X x)).
+Context {H : Fct J SetCat@{u q _ _}}
+  (α : H ⇒ F) (β : H ⇒ G)
+  (related : ∀ X x, R X (α X x) (β X x)).
 
 (** Retain the two component images with their chosen relatedness. *)
 
@@ -197,49 +179,42 @@ Context (related : ∀ X x, R X (α X x) (β X x)).
 Program Definition RelationGluingPairN
   : H ⇒ RelationGluingF
   :=
-  {|nt X :=
-     {|func x := ((α X x, β X x); related X x)
-     |}
+  {|nt X := subset_pair_resp ⟨α X, β X⟩ (related X)
   |}.
-Next Obligation. intros x y h. split; apply func_proper; exact h. Qed.
 Next Obligation.
-  intros x. split; [exact (nat_naturality α f x) |
-    exact (nat_naturality β f x)].
+  intros x. exact (nat_naturality α f x, nat_naturality β f x).
 Qed.
 
 (** The left projection recovers the first natural map. *)
 
 (** 左投影恢复第一个自然映射。 *)
 
-Definition relation_gluing_pair_β1
-  : (RelationGluingLeftN ∘Nv RelationGluingPairN) ≈N α.
-Proof. intros X x. reflexivity. Defined.
+Lemma relation_gluing_pair_β1
+  : RelationGluingLeftN ∘Nv RelationGluingPairN ≈N α.
+Proof. intros X x. reflexivity. Qed.
 
 (** The right projection recovers the second natural map. *)
 
 (** 右投影恢复第二个自然映射。 *)
 
-Definition relation_gluing_pair_β2
-  : (RelationGluingRightN ∘Nv RelationGluingPairN) ≈N β.
-Proof. intros X x. reflexivity. Defined.
+Lemma relation_gluing_pair_β2
+  : RelationGluingRightN ∘Nv RelationGluingPairN ≈N β.
+Proof. intros X x. reflexivity. Qed.
 
 (** Both projection equations suffice for mediator uniqueness. This
     compares the stored values, never the relation witnesses. *)
 
 (** 两个投影方程足以保证中介唯一；比较保存的值，不比较关系见证。 *)
 
-Definition relation_gluing_pair_unique (k : H ⇒ RelationGluingF)
-    (left : (RelationGluingLeftN ∘Nv k) ≈N α)
-    (right : (RelationGluingRightN ∘Nv k) ≈N β)
+Lemma relation_gluing_pair_unique (k : H ⇒ RelationGluingF)
+    (left : RelationGluingLeftN ∘Nv k ≈N α)
+    (right : RelationGluingRightN ∘Nv k ≈N β)
   : k ≈N RelationGluingPairN.
 Proof.
-  intros X x.
-  assert (joint : ∀ p : RelationGluingS X,
-    fst p.1 ≈S α X x → snd p.1 ≈S β X x →
-    p ≈S RelationGluingPairN X x).
-  { intros [[y z] h] hl hr. exact (hl, hr). }
-  exact (joint (k X x) (left X x) (right X x)).
-Defined.
+  intros X.
+  exact (that (product_pair_unique (H X) (α X) (β X))
+    (subset_inclusion_resp ∘r k X) (left X, right X)).
+Qed.
 
 (** The full lifting property chooses a mediator with both projection
     equations and its uniqueness. Chosen relatedness is retained by the
@@ -250,13 +225,14 @@ Defined.
 
 Definition relation_gluing_universal
   : ∃ k : H ⇒ RelationGluingF, is_unique (R := NatEq)
-      (λ k, (RelationGluingLeftN ∘Nv k) ≈N α ∧
-        (RelationGluingRightN ∘Nv k) ≈N β) k.
+      (λ k, RelationGluingLeftN ∘Nv k ≈N α ∧
+        RelationGluingRightN ∘Nv k ≈N β) k.
 Proof.
   exists RelationGluingPairN.
-  refine {|this := (relation_gluing_pair_β1, relation_gluing_pair_β2)
-          ; that := _
-          |}.
+  refine
+    {|this := (relation_gluing_pair_β1, relation_gluing_pair_β2)
+    ; that := _
+    |}.
   intros k [hl hr]. exact (relation_gluing_pair_unique k hl hr).
 Defined.
 
