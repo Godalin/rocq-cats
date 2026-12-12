@@ -31,6 +31,7 @@ Local Open Scope monad_scope.
     固定预序 [R] 及闭包算子 [c]，构造闭对象范畴及其全包含，再导出反射伴随和相应单子。 *)
 
 Section Reflection.
+
 Context {X : Type} {R : crelation X} `{HR : !PreOrder R}.
 Context (c : Clos R).
 
@@ -89,26 +90,26 @@ Next Obligation. exact tt. Qed.
 
 (** 正向 Hom 映射沿扩张限制。终点是闭对象，但限制不需要其闭性见证。 *)
 
-Program Definition closure_adjunct_resp (x : X) (y : @Ob ClosedCat)
+Program Definition closure_adjunct_resp (x : X) (y : ClosedCat)
   : @HomSet ClosedCat (ClosF x) y →r
       @HomSet (PreorderCat R) x (ClosedInclusionF y)
   :=
   {|func h := closure_restrict c h
   |}.
-Next Obligation. repeat intro; exact tt. Defined.
+Next Obligation. repeat intro; exact tt. Qed.
 
 (** The reverse hom map extends to a closed target using its stored witness.
     Both maps compute with the original comparison data. *)
 
 (** 反向 Hom 映射使用所存见证延拓到闭目标；两个映射都用原始比较数据计算。 *)
 
-Program Definition closure_unadjunct_resp (x : X) (y : @Ob ClosedCat)
+Program Definition closure_unadjunct_resp (x : X) (y : ClosedCat)
   : @HomSet (PreorderCat R) x (ClosedInclusionF y) →r
       @HomSet ClosedCat (ClosF x) y
   :=
   {|func h := closure_extend c y.2 h
   |}.
-Next Obligation. repeat intro; exact tt. Defined.
+Next Obligation. repeat intro; exact tt. Qed.
 
 (** The least-extension correspondence assembles the existing adjunction
     interface. Inverse and naturality laws use specified thin hom equality,
