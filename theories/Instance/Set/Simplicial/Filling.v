@@ -1,6 +1,6 @@
 From Cats Require Export
   Instance.Set.Simplicial.Coskeletal
-  Instance.Set.Sieve.Filling.
+  Cat.Presheaf.Sieve.Filling.
 From Cats Require Import
   Cat.Functor.FiniteProducts
   Instance.Set.Product.

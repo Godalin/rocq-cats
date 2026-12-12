@@ -6,9 +6,11 @@ theories/Cat/Functor/Core.v
 theories/Cat/Natural.v
 theories/Cat/Shape/Ordinal.v
 theories/Cat/Shape/Simplex
-theories/Instance/Set/PresheafDescent.v
-theories/Instance/Set/PresheafRegion.v
-theories/Instance/Set/PresheafRegionUnion.v
+theories/Cat/Yoneda.v
+theories/Cat/Presheaf/Core.v
+theories/Cat/Presheaf/Descent.v
+theories/Cat/Presheaf/Region.v
+theories/Cat/Presheaf/RegionUnion.v
 theories/Instance/Set/Simplicial
 theories/Instance/Bool/Nerve.v
 theories/Algebra/Group/Cocycle.v

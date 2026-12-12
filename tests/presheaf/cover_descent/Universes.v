@@ -1,7 +1,7 @@
 From Cats Require Import
   Instance.Set.Lift
-  Instance.Set.PresheafDescent
-  Instance.Set.Sieve.Matching.
+  Cat.Presheaf.Descent
+  Cat.Presheaf.Sieve.Matching.
 From Cats.Set Require Import
   Pi
   Subset.

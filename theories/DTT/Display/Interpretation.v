@@ -6,7 +6,7 @@ From Cats Require Import
   Cat.Comprehension
   Cat.Terminal
   Instance.Set.Core
-  Instance.Set.Elements
+  Cat.Presheaf.Elements
   DTT.CwF
   DTT.Display.Core
   DTT.Display.Comprehension.

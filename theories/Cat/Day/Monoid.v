@@ -10,7 +10,7 @@ From Cats Require Import
   Instance.Set.Core
   Instance.Set.Lift
   Instance.Set.Hom
-  Instance.Set.Yoneda
+  Cat.Yoneda
   Instance.Set.Terminal
   Instance.Set.Product
   Instance.Set.Representable.

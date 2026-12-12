@@ -5,7 +5,7 @@ From Cats Require Import
   Cat.Core
   Cat.Functor.Core
   Cat.Natural
-  Instance.Set.Yoneda.
+  Cat.Yoneda.
 
 (** * The Vertex Nerve on Transport-Preserving Functors
 

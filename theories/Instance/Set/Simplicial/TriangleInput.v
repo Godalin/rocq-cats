@@ -12,7 +12,7 @@ Local Open Scope ordinal_scope.
     [(∂Δ[2] × Δ[2]) ∪ (Δ[2] × Λ[2; r])]. A boundary map and the
     retained time-edge maps provide this input when they agree on all
     overlaps. We reuse
-    %\coqref{Cats.Instance.Set.PresheafDescent.PresheafDescendN}
+    %\coqref{Cats.Cat.Presheaf.Descent.PresheafDescendN}
     {%[PresheafDescendN]%}%, rather than assuming that the required initial
     map has already been constructed. This map supplies the actual input
     of %\coqref{Cats.Instance.Set.Simplicial.TriangleIteration.TriangleHornProductExtension}
@@ -28,7 +28,7 @@ Local Open Scope ordinal_scope.
     九步延拓从 [(∂Δ[2] × Δ[2]) ∪ (Δ[2] × Λ[2; r])] 上的实际映射
     开始。空间边界映射与保留时间边映射在全部交叠上一致时给出这一输入。
     此处复用任意预层下降
-    %\coqref{Cats.Instance.Set.PresheafDescent.PresheafDescendN}
+    %\coqref{Cats.Cat.Presheaf.Descent.PresheafDescendN}
     {%[PresheafDescendN]%}%，不假定所需初始映射已经构造完成。此映射给出
     %\coqref{Cats.Instance.Set.Simplicial.TriangleIteration.TriangleHornProductExtension}
     {%[TriangleHornProductExtension]%}% 所需的实际输入。

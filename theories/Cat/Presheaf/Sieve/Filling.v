@@ -1,5 +1,5 @@
 From Cats Require Export
-  Instance.Set.Sieve.Core.
+  Cat.Presheaf.Sieve.Core.
 From Cats Require Import
   Cat.Functor.FiniteProducts
   Instance.Set.Product.

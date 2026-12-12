@@ -9,7 +9,7 @@ From Cats Require Import
   Cat.Natural
   Instance.Set.Core
   Instance.Set.Product
-  Instance.Set.Kripke.
+  Cat.Presheaf.Kripke.
 
 (** * Normalization by Evaluation
 

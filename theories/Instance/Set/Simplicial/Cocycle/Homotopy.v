@@ -3,7 +3,7 @@ From Cats Require Export
   Instance.Set.Simplicial.Homotopy.OneReduced.
 From Cats Require Import
   Cat.Natural
-  Instance.Set.Yoneda.
+  Cat.Yoneda.
 
 Local Open Scope nat_scope.
 

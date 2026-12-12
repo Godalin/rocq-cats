@@ -9,7 +9,7 @@ From Cats Require Import
   Cat.Section
   Cat.Terminal
   Instance.Set.Core
-  Instance.Set.Elements
+  Cat.Presheaf.Elements
   Instance.Set.Fam.Core
   Instance.Set.Fam.Cat
   DTT.CwF

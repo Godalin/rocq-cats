@@ -5,7 +5,7 @@ From Cats Require Import
   Cat.Natural
   Instance.Set.Core
   Instance.Set.Lift
-  Instance.Set.Kripke.
+  Cat.Presheaf.Kripke.
 
 (** * A Logical Relation for Normalization
 

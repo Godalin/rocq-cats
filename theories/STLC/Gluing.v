@@ -6,7 +6,7 @@ From Cats Require Import
   STLC.EvaluationEquivalence
   Instance.Set.Core
   Instance.Set.Lift
-  Instance.Set.Kripke.
+  Cat.Presheaf.Kripke.
 
 (** * A Relation Gluing Model for Normalization
 

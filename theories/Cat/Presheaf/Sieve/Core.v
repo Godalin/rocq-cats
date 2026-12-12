@@ -3,8 +3,8 @@ From Cats Require Export
   Cat.Functor.Core
   Cat.Natural
   Instance.Set.Core
-  Instance.Set.Presheaf
-  Instance.Set.Yoneda.
+  Cat.Presheaf.Core
+  Cat.Yoneda.
 From Cats Require Import
   Cat.Morphism
   Instance.Set.Lift.

@@ -32,7 +32,7 @@ terms and their pairing operations under reindexing.
 
 ## Comprehension over chosen type elements
 
-[Elements](../../theories/Instance/Set/Elements.v) constructs `ElementsCat P`
+[Elements](../../theories/Cat/Presheaf/Elements.v) constructs `ElementsCat P`
 for a fixed `P : Fct (C^op) SetCat`. Objects are pairs `(Γ,A)`; an arrow
 from `(Γ,A)` to `(Δ,B)` retains `σ : Hom Γ Δ` and `A ≈S fmap P σ B`.
 Arrow equality compares the base arrows, keeping the Type-valued element

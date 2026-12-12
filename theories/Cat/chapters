@@ -2,6 +2,8 @@ Morphism.v
 Isomorphism.v
 Functor/Core.v
 Natural.v
+Yoneda.v
+Presheaf
 Terminal.v
 Product/Core.v
 Homotopy/Core.v

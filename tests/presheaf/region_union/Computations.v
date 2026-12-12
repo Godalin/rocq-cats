@@ -1,5 +1,5 @@
 From Cats Require Import
-  Instance.Set.PresheafRegionUnion
+  Cat.Presheaf.RegionUnion
   Instance.Set.Simplicial.Core
   Instance.Bool.Group
   Cat.Diagram.Core

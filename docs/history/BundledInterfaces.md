@@ -758,7 +758,7 @@ CCC-to-functor coercion or globally chosen concrete functor is introduced.
 | [CwF](../../theories/DTT/CwF.v) | `TyTmF :> Fct (C^op) FamCat` | Already bundles the functor and context extension; inherited terminal/context structures use `::` |
 | [GraphMap](../../theories/Graph/Morphism.v), [GenNat](../../theories/Cat/Diagram/Generator.v), [Chain](../../theories/Cat/Chain.v) | Vertex map or component family | Existing coercions support direct application |
 | [FamS](../../theories/Instance/Set/Fam/Core.v), [FamMap](../../theories/Instance/Set/Fam/Fixed.v), [FamC and FamF](../../theories/Instance/Set/Fam/Cat.v) | Fiber family, fiberwise maps or base map | Keep the selected view; other family components stay explicit |
-| [SectionS_resp](../../theories/Instance/Set/Fam/Section.v), [SieveMatching](../../theories/Instance/Set/Sieve/Matching.v) | Section or generator values | Already apply directly and compare values without proof-field equality |
+| [SectionS_resp](../../theories/Instance/Set/Fam/Section.v), [SieveMatching](../../theories/Cat/Presheaf/Sieve/Matching.v) | Section or generator values | Already apply directly and compare values without proof-field equality |
 | [Mono and Sub](../../theories/Cat/Morphism.v), [SliceHom](../../theories/Cat/Slice/Core.v) | Underlying arrow | Already bundled; `Mono` also has an explicit domain-object view, which should be considered during any future coercion changes |
 | [Cone](../../theories/Cat/Diagram/Core.v), [Cocone](../../theories/Cat/Diagram/Dual.v) | Natural transformation | Cone is a specialization of `Nat`; cocone exposes the ordinary view through `CoconeN` and reuses opposite-cone data |
 
@@ -1338,7 +1338,7 @@ assumption results above belong to their stated stages.
 | [FamS](../../theories/Instance/Set/Fam/Core.v) | `Record` | Families and matching |
 | [FamMap](../../theories/Instance/Set/Fam/Fixed.v) | `Record` | Families and matching |
 | [SectionS_resp](../../theories/Instance/Set/Fam/Section.v) | `Record` | Families and matching |
-| [SieveMatching](../../theories/Instance/Set/Sieve/Matching.v) | `Record` | Families and matching |
+| [SieveMatching](../../theories/Cat/Presheaf/Sieve/Matching.v) | `Record` | Families and matching |
 | [IsCoskeletal](../../theories/Instance/Set/Simplicial/Coskeletal.v) | `Class` | Fixed-data laws and relations |
 | [HasHornFillers](../../theories/Instance/Set/Simplicial/Horn.v) | `Class` | Chosen construction |
 | [HasKanFillers](../../theories/Instance/Set/Simplicial/Horn.v) | `Class` | Chosen construction |

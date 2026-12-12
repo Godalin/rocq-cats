@@ -34,9 +34,13 @@ and dependent type theory.
 
 - In the [category of sets](../../theories/Instance/Set/Core.v), objects are setoids and arrows are respectful maps.
 
-- The Yoneda lemma is proved as a setoid isomorphism, with naturality equations
-  in the representing object and the set-valued functor
-  [see here](../../theories/Instance/Set/Yoneda.v).
+- The [Yoneda lemma](../../theories/Cat/Yoneda.v) gives a setoid isomorphism
+  natural in the representing object and the setoid-valued functor.
+  The [presheaf category](../../theories/Cat/Presheaf/Core.v) carries the
+  fully faithful Yoneda embedding. Further constructions include the
+  [category of elements](../../theories/Cat/Presheaf/Elements.v),
+  [presheaf exponentials](../../theories/Cat/Presheaf/Exponential.v) and
+  [descent along representable generators](../../theories/Cat/Presheaf/Descent.v).
 
 - Explicit setoid models cover binary/indexed products and coproducts,
   equalizers/coequalizers, pullbacks/pushouts and finite, finitely generated,
@@ -117,7 +121,7 @@ and dependent type theory.
   with all simplex operators and identifies the two chosen interval points
   with the existing simplicial endpoints.
 
-  [Sieve filling](../../theories/Instance/Set/Sieve/Filling.v) transports
+  [Sieve filling](../../theories/Cat/Presheaf/Sieve/Filling.v) transports
   actual extension witnesses and unique fibers along specified natural
   retractions and pointwise products. Its
   [simplicial specialization](../../theories/Instance/Set/Simplicial/Filling.v)

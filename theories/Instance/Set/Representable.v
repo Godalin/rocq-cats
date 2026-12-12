@@ -6,7 +6,7 @@ From Cats Require Import
   Instance.Set.Core
   Instance.Set.Hom
   Instance.Set.Lift
-  Instance.Set.Yoneda.
+  Cat.Yoneda.
 
 (** * Representations and Universal Elements
 

@@ -3,7 +3,7 @@ From Cats Require Export
 From Cats Require Import
   Instance.Set.Hom
   Instance.Set.Lift
-  Instance.Set.Yoneda.
+  Cat.Yoneda.
 
 Local Open Scope nat_scope.
 

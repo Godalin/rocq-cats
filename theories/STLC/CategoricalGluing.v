@@ -14,7 +14,7 @@ From Cats Require Import
   Instance.Set.Core
   Instance.Set.Lift
   STLC.LogicalRelation
-  Instance.Set.PresheafExponential
+  Cat.Presheaf.Exponential
   Instance.Set.Pullback
   Instance.Set.Terminal
   Instance.Set.Product.

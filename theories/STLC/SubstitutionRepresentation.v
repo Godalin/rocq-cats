@@ -9,7 +9,7 @@ From Cats Require Import
   Cat.Natural
   Cat.Functor.Core
   Instance.Set.Hom
-  Instance.Set.Yoneda.
+  Cat.Yoneda.
 
 (** * Syntax Natural under All Substitutions *)
 

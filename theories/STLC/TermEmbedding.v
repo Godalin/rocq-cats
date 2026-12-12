@@ -11,8 +11,8 @@ From Cats Require Import
   Cat.Functor.FullyFaithful
   Instance.Set.Core
   Instance.Set.Hom
-  Instance.Set.Presheaf
-  Instance.Set.Yoneda.
+  Cat.Presheaf.Core
+  Cat.Yoneda.
 
 (** * Representing the Type Category by Actual Term Presheaves *)
 

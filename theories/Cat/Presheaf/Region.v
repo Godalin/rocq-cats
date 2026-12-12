@@ -1,5 +1,5 @@
 From Cats Require Export
-  Instance.Set.PresheafDescent
+  Cat.Presheaf.Descent
   Cat.Pushout.
 From Cats Require Import
   Cat.Morphism
@@ -16,7 +16,7 @@ From Cats.Set Require Export
 
     Region unions are formed with a retained alternative and intersections
     with a retained pair. Their gluing uses
-    %\coqref{Cats.Instance.Set.PresheafDescent.PresheafDescendN}
+    %\coqref{Cats.Cat.Presheaf.Descent.PresheafDescendN}
     {%[PresheafDescendN]%}%; it will provide a reusable prerequisite for
     actual triangle-horn stage presheaves and attachment squares. *)
 
@@ -26,7 +26,7 @@ From Cats.Set Require Export
     继承该相等，忽略隶属见证。与筛不同，环境预层无需可表。
 
     区域的并保留一个分支，交保留一对见证。粘合复用
-    %\coqref{Cats.Instance.Set.PresheafDescent.PresheafDescendN}
+    %\coqref{Cats.Cat.Presheaf.Descent.PresheafDescendN}
     {%[PresheafDescendN]%}%，作为实际三角 horn 阶段预层及附着方形的通用前置。 *)
 
 (** Membership and its laws form one interface on the supplied ambient

@@ -1,5 +1,5 @@
 From Cats Require Import
-  Instance.Set.PresheafRegionUnion
+  Cat.Presheaf.RegionUnion
   Cat.Morphism.
 
 (** * Independent Membership and Equality Sizes *)

@@ -2,7 +2,7 @@ From Cats Require Import
   STLC.RealizationFunctionProduct
   STLC.CategoricalGluing
   STLC.LogicalRelation
-  Instance.Set.Kripke
+  Cat.Presheaf.Kripke
   Cat.Exponential.Product
   Cat.Exponential.Core
   Cat.Core
