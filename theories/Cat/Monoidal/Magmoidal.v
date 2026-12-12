@@ -38,7 +38,7 @@ Minks.Struct MagmoidalCat
 (** Tensor two arrows when the chosen actions satisfy interchange. The
     map computes by the left-then-right order of [tensor_sequence]. *)
 
-(** 当选定作用满足交换律时张量两条态射。映射按照 [tensor_sequence] 先左后右计算。 *)
+(** 当两侧作用满足交换律时，按 [tensor_sequence] 先左后右计算态射张量。 *)
 
 Definition tensor_map {C : Cat}
     `{BC : !HasBinoidal C}

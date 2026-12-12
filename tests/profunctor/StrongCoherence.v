@@ -30,7 +30,7 @@ Program Definition rightN : AtRF T tt ⇒ IdF := {|nt _ := tt|}.
 Next Obligation. exact tt. Qed.
 Definition rightI : AtRF T tt ≅N IdF := (rightN; λ _, (tt; (tt,tt))).
 Definition MC : HasMonoidal C
-  := BifctHasMonoidal T tt assocI leftI rightI
+  := Bifct_HasMonoidal T tt assocI leftI rightI
       (λ _ _ _ _, tt) (λ _ _, tt).
 
 Program Definition HC

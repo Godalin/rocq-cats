@@ -22,13 +22,13 @@ Context (B : Bicat) (X : B).
 
 Let T := comp1F X X X.
 
-(** Horizontal composition tensors endomorphisms, with the right factor acting first. *)
+(** In horizontal composition the right factor acts first. *)
 
 (** 水平复合给出自同态的张量，其中右因子先作用。 *)
 
 Global Instance Endo_HasBinoidal
   : HasBinoidal (HomCat X X)
-  := BifctHasBinoidal T.
+  := Bifct_HasBinoidal T.
 
 (** The derived tensor of two cells agrees with horizontal composition. *)
 
@@ -61,7 +61,8 @@ Qed.
 
 Global Program Instance Endo_HasTensorAssoc
   : HasTensorAssoc (HomCat X X)
-  := BifctHasAssoc T (EndoAssociatorN; λ '((h, g), f), associator_iso h g f) _.
+  := Bifct_HasTensorAssoc T
+    (EndoAssociatorN; λ '((h, g), f), associator_iso h g f) _.
 Next Obligation.
   intros W X0 Y Z. exact (bicat_pentagon W X0 Y Z).
 Qed.
@@ -88,13 +89,13 @@ Program Definition EndoUnitorRN
   |}.
 Next Obligation. exact (right_unitor_naturality f). Qed.
 
-(** The identity cell and the two bicategory unitors supply the unit component. *)
+(** The identity cell and the two unitors supply the unit component. *)
 
 (** 恒等胞腔与双范畴的左右单位子给出单位组件。 *)
 
 Global Instance Endo_HasTensorUnitors
   : HasTensorUnitors (HomCat X X)
-  := BifctHasUnitors T (𝟙₁ X)
+  := Bifct_HasTensorUnitors T (𝟙₁ X)
     (EndoUnitorLN; λ f, left_unitor_iso f)
     (EndoUnitorRN; λ f, right_unitor_iso f).
 

@@ -18,15 +18,20 @@ Local Open Scope ob_scope.
     中心交换相干地互换通常张量位置。其自然性每次只使用一个计算，不主张
     两个效应的交换律。对合性给出逆并导出另一变量的自然性。 *)
 
+Reserved Notation "'σₚ[' X ';' Y ']'"
+  (at level 0, format "σₚ[ X ;  Y ]").
+
 Minks.Mixin HasTensorSym (C : Cat)
   extends HasBinoidal C
   :=
   { tensor_sym (X Y : C)
     : Hom (X ⊗ Y) (Y ⊗ X)
+    where "'σₚ[' X ';' Y ']'" := (tensor_sym X Y)
+      : monoidal_scope
   ; tensor_sym_central (X Y : C)
-    : is_central (tensor_sym X Y)
+    : is_central σₚ[X; Y]
   ; tensor_sym_involutive (X Y : C)
-    : tensor_sym Y X ∘ tensor_sym X Y ≈ id
+    : σₚ[Y; X] ∘ σₚ[X; Y] ≈ id
 
   (** Store naturality in the left position; right naturality is derived. *)
 
@@ -34,11 +39,14 @@ Minks.Mixin HasTensorSym (C : Cat)
 
   ; tensor_sym_natural_l {X X' : C}
       (Y : C) (f : Hom X X')
-    : tensor_sym X' Y ∘ (f ⊳ Y)
-      ≈ (Y ⊲ f) ∘ tensor_sym X Y
+    : σₚ[X'; Y] ∘ (f ⊳ Y) ≈ (Y ⊲ f) ∘ σₚ[X; Y]
   }.
 
 Arguments tensor_sym {_ _ _} _ _.
+
+Notation "'σₚ[' X ';' Y ']'" := (tensor_sym X Y)
+  (at level 0, format "σₚ[ X ;  Y ]")
+  : monoidal_scope.
 
 (** The selected exchange agrees with the selected associator. *)
 
@@ -48,8 +56,8 @@ Minks.Mixin IsSymHexagon (C : Cat)
   extends HasTensorSym C, HasTensorAssoc C
   :=
   { tensor_sym_hexagon (X Y Z : C)
-    : α[Y; Z; X] ∘ (tensor_sym X (Y ⊗ Z) ∘ α[X; Y; Z])
-      ≈ (Y ⊲ tensor_sym X Z) ∘ (α[Y; X; Z] ∘ (tensor_sym X Y ⊳ Z))
+    : α[Y; Z; X] ∘ (σₚ[X; Y ⊗ Z] ∘ α[X; Y; Z])
+      ≈ (Y ⊲ σₚ[X; Z]) ∘ (α[Y; X; Z] ∘ (σₚ[X; Y] ⊳ Z))
   }.
 
 Arguments tensor_sym_hexagon {_ _ _ _ _} _ _ _.
@@ -62,7 +70,7 @@ Minks.Mixin IsSymUnit (C : Cat)
   extends HasTensorSym C, HasTensorUnitors C
   :=
   { tensor_sym_unit (X : C)
-    : λ[X] ∘ tensor_sym X 𝐈 ≈ ρ[X]
+    : λ[X] ∘ σₚ[X; 𝐈] ≈ ρ[X]
   }.
 
 Arguments tensor_sym_unit {_ _ _ _ _} _.
@@ -87,10 +95,6 @@ Minks.Struct SymMonoidalCat
   extends MonoidalCat, SymPremonoidalCat
   exports HasSymMonoidal [carrier].
 
-Notation "'σₚ[' X ';' Y ']'"
-  := (tensor_sym X Y)
-  (at level 0, format "'σₚ[' X ;  Y ]")
-  : monoidal_scope.
 
 (** ** Derived Symmetry Laws
 

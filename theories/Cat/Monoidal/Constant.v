@@ -19,7 +19,7 @@ Local Open Scope monoidal_scope.
 
 Section ConstantLax.
 Context {C D : Cat}
-  `{MC : HasMonoidal C} `{MD : HasMonoidal D}
+  `{MC : !HasMonoidal C} `{MD : !HasMonoidal D}
   (A : MonoidObj D).
 
 (** The multiplication of [A] is the constant tensorator. Naturality

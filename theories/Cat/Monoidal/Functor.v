@@ -24,7 +24,7 @@ Local Open Scope ob_scope.
     三个交换图表达它们与选定的单位子和结合子的相容性。 *)
 
 Minks.Mixin HasLaxMonoidalF {C D : Cat}
-    `{MC : HasMonoidal C} `{MD : HasMonoidal D}
+    `{MC : !HasMonoidal C} `{MD : !HasMonoidal D}
     (F : Fct C D)
   :=
   (** The unit comparison points into the source unit's image. *)
@@ -45,18 +45,14 @@ Minks.Mixin HasLaxMonoidalF {C D : Cat}
   (** 左单位相干律使用给定的来源及目标单位子。 *)
 
   ; lax_unit_l (X : C)
-    : fmap F λ[X] ∘ lax_tensorN (𝐈, X)
-          ∘ (lax_unit ⊗ id)
-        ≈ λ[F X]
+    : fmap F λ[X] ∘ lax_tensorN (𝐈, X) ∘ (lax_unit ⊗ id) ≈ λ[F X]
 
   (** Right-unit coherence uses those same named monoidal structures. *)
 
   (** 右单位相干律使用同一对具名幺半结构。 *)
 
   ; lax_unit_r (X : C)
-    : fmap F ρ[X] ∘ lax_tensorN (X, 𝐈)
-          ∘ (id ⊗ lax_unit)
-        ≈ ρ[F X]
+    : fmap F ρ[X] ∘ lax_tensorN (X, 𝐈) ∘ (id ⊗ lax_unit) ≈ ρ[F X]
 
   (** Associativity coherence retains the selected associators. *)
 
@@ -64,10 +60,9 @@ Minks.Mixin HasLaxMonoidalF {C D : Cat}
 
   ; lax_assoc (X Y Z : C)
     : fmap F α[X; Y; Z] ∘ lax_tensorN (X ⊗ Y, Z)
-          ∘ (lax_tensorN (X, Y) ⊗ id)
-        ≈ lax_tensorN (X, Y ⊗ Z) ∘
-          (id ⊗ lax_tensorN (Y, Z)) ∘
-            α[F X; F Y; F Z]
+      ∘ (lax_tensorN (X, Y) ⊗ id)
+      ≈ lax_tensorN (X, Y ⊗ Z)
+        ∘ (id ⊗ lax_tensorN (Y, Z)) ∘ α[F X; F Y; F Z]
   }.
 
 Arguments lax_unit {_ _ _ _ _} _.
@@ -81,10 +76,10 @@ Arguments lax_assoc {_ _ _ _ _} _ _ _ _.
 (** 将函子与选定的比较映射和相干律打包。 *)
 
 Minks.Struct LaxMonoidalFct (C D : Cat)
-    `{MC : HasMonoidal C} `{MD : HasMonoidal D}
+    `{MC : !HasMonoidal C} `{MD : !HasMonoidal D}
   extends Fct C D
   with  hasLaxMonoidalF as hasLaxMonoidalF
-        : HasLaxMonoidalF [C, D, MC, MD, carrier].
+    : HasLaxMonoidalF [C, D, MC, MD, carrier].
 
 Arguments MakeLaxMonoidalFct {_ _ _ _} _ _.
 Arguments LaxMonoidalFctToFct {_ _ _ _} _.
@@ -92,11 +87,11 @@ Arguments hasLaxMonoidalF {_ _ _ _} _.
 
 Notation "'φ₀[' L ']'"
   := (lax_unit (hasLaxMonoidalF L))
-  (at level 0)
+  (at level 0, format "φ₀[ L ]")
   : monoidal_scope.
 Notation "'φ₂[' L ';' X ';' Y ']'"
   := (lax_tensorN (hasLaxMonoidalF L) (X, Y))
-  (at level 0)
+  (at level 0, format "φ₂[ L ;  X ;  Y ]")
   : monoidal_scope.
 
 (** Naturality of the tensorator, expressed using the source and target
@@ -105,21 +100,28 @@ Notation "'φ₂[' L ';' X ';' Y ']'"
 (** 用给定 lax 函子的来源和目标张量表达张量子的自然性。 *)
 
 Lemma lax_tensor_natural {C D : Cat}
-    `{MC : HasMonoidal C} `{MD : HasMonoidal D}
+    `{MC : !HasMonoidal C} `{MD : !HasMonoidal D}
     (L : LaxMonoidalFct C D)
     {X X' Y Y' : C} (f : Hom X X') (g : Hom Y Y')
-  : φ₂[L; X'; Y'] ∘ (fmap L f ⊗ fmap L g) ≈
-      fmap L (f ⊗ g)%hom ∘ φ₂[L; X; Y].
+  : φ₂[L; X'; Y'] ∘ (fmap L f ⊗ fmap L g)
+    ≈ fmap L (f ⊗ g) ∘ φ₂[L; X; Y].
 Proof.
   exact (nat_naturality (lax_tensorN (hasLaxMonoidalF L)) (f, g)).
 Qed.
+
+(** Fix the monoidal structure for the identity functor and its tensorator. *)
+
+(** 固定幺半结构，构造恒等函子及其张量子。 *)
+
+Section LaxIdentity.
+Context {C : Cat} `{MC : !HasMonoidal C}.
 
 (** The identity tensorator has identity components even though its source
     and target functor records need not be equal. *)
 
 (** 恒等 tensorator 的分量为恒等态射，不要求来源与目标函子记录相等。 *)
 
-Program Definition IdLaxTensorN {C : Cat} `{MC : HasMonoidal C}
+Program Definition IdLaxTensorN
   : (tensorF (C := C) ∘F (IdF ×F IdF)) ⇒ (IdF ∘F tensorF)
   :=
   {|nt p := _
@@ -136,8 +138,7 @@ Qed.
 
 (** 每个幺半结构都给出须显式选择的 lax 恒等函子；导入本模块不会启用选定结构。 *)
 
-Program Definition IdLaxMonoidalF {C : Cat}
-    `{MC : HasMonoidal C}
+Program Definition IdLaxMonoidalF
   : LaxMonoidalFct C C
   := MakeLaxMonoidalFct IdF
     {|lax_unit := id
@@ -153,6 +154,7 @@ Next Obligation.
   rewrite !tensor_map_id, !comp_id_r, !comp_id_l. reflexivity.
 Qed.
 
+End LaxIdentity.
 
 (** ** Monoidal Functors
 
@@ -169,7 +171,7 @@ Qed.
     及相干律均继承自唯一 lax 父结构。这与带张量强度的函子是不同概念。 *)
 
 Minks.Mixin IsStrongMonoidalF {C D : Cat}
-    `{MC : HasMonoidal C} `{MD : HasMonoidal D}
+    `{MC : !HasMonoidal C} `{MD : !HasMonoidal D}
     (F : Fct C D)
   extends @HasLaxMonoidalF C D MC MD F
   :=
@@ -197,22 +199,27 @@ Arguments monoidal_tensor_iso {_ _ _ _} _ {_ _} _ _.
 (** 在 lax 函子的两份比较映射上加入可逆性。 *)
 
 Minks.Struct MonoidalFct (C D : Cat)
-    `{MC : HasMonoidal C} `{MD : HasMonoidal D}
+    `{MC : !HasMonoidal C} `{MD : !HasMonoidal D}
   extends @LaxMonoidalFct C D MC MD
   with  isStrongMonoidalF
-        : IsStrongMonoidalF
-          [C, D, MC, MD, carrier, hasLaxMonoidalF].
+    : IsStrongMonoidalF [C, D, MC, MD, carrier, hasLaxMonoidalF].
 
 Arguments MonoidalFctOfLaxMonoidalFct {_ _ _ _} _ _.
 Arguments MonoidalFctToLaxMonoidalFct {_ _ _ _} _.
+
+(** Fix a strong monoidal functor and recover its comparison isomorphisms. *)
+
+(** 固定强幺半函子，取出其比较同构。 *)
+
+Section Comparisons.
+Context {C D : Cat} `{MC : !HasMonoidal C} `{MD : !HasMonoidal D}
+  (F : MonoidalFct C D).
 
 (** The unit isomorphism exposes the stored forward map and inverse. *)
 
 (** 单位同构暴露保存的正向映射及逆。 *)
 
-Definition MonoidalUnitIso {C D : Cat}
-    `{MC : HasMonoidal C} `{MD : HasMonoidal D}
-    (F : MonoidalFct C D)
+Definition MonoidalUnitIso
   : 𝐈 ≅ F 𝐈
   := (φ₀[F]; monoidal_unit_iso F).
 
@@ -221,9 +228,7 @@ Definition MonoidalUnitIso {C D : Cat}
 
 (** 自然同构是父结构张量子及给定分量之逆的透明视图。 *)
 
-Definition MonoidalTensorIso {C D : Cat}
-    `{MC : HasMonoidal C} `{MD : HasMonoidal D}
-    (F : MonoidalFct C D)
+Definition MonoidalTensorIso
   : (tensorF ∘F (F ×F F)) ≅N (F ∘F tensorF).
 Proof.
   exists (lax_tensorN (hasLaxMonoidalF F)). intros [X Y].
@@ -235,18 +240,18 @@ Defined.
 
 (** 逆张量子复用一般的逆自然性，无须额外的自然性字段或相干要求。 *)
 
-Definition MonoidalTensorInvN {C D : Cat}
-    `{MC : HasMonoidal C} `{MD : HasMonoidal D}
-    (F : MonoidalFct C D)
+Definition MonoidalTensorInvN
   : (F ∘F tensorF) ⇒ (tensorF ∘F (F ×F F))
-  := (MonoidalTensorIso F).1 ^-1N (MonoidalTensorIso F).2.
+  := MonoidalTensorIso.1 ^-1N MonoidalTensorIso.2.
+
+End Comparisons.
 
 (** The monoidal identity extends the exact lax identity with identity
     inverses; clients select this construction explicitly. *)
 
 (** 幺半恒等函子为原有 lax 恒等函子补充恒等逆；由客户端显式选择此构造。 *)
 
-Program Definition IdMonoidalF {C : Cat} `{MC : HasMonoidal C}
+Program Definition IdMonoidalF {C : Cat} `{MC : !HasMonoidal C}
   : MonoidalFct C C
   := MonoidalFctOfLaxMonoidalFct IdLaxMonoidalF
     {|monoidal_unit_iso := _; monoidal_tensor_iso := _|}.

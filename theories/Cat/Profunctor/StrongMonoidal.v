@@ -167,7 +167,7 @@ Qed.
 
 Definition StrongProfMonoidal
   : HasMonoidal K
-  := BifctHasMonoidal T I (StrongProfAssociatorFct MC HC)
+  := Bifct_HasMonoidal T I (StrongProfAssociatorFct MC HC)
       StrongProfLeftUnitorFct StrongProfRightUnitorFct
       (strong_prof_monoidal_pentagon MC HC) strong_prof_monoidal_triangle.
 

@@ -41,7 +41,7 @@ Context {C : Cat} `{HP : !HasProduct C}.
 
 Global Instance HasProduct_HasBinoidal
   : HasBinoidal C
-  := BifctHasBinoidal ProductF.
+  := Bifct_HasBinoidal ProductF.
 
 (** The derived tensor action agrees with the selected product bimap. *)
 
@@ -103,20 +103,20 @@ Qed.
 
 Global Instance HasProduct_HasTensorAssoc
   : HasTensorAssoc C
-  := BifctHasAssoc ProductF CartAssocIsoN
+  := Bifct_HasTensorAssoc ProductF CartAssocIsoN
       cart_tensor_pentagon.
 
 End ProductTensor.
 
 (** ** Cartesian unitors
 
-    Use the terminal object and the products selected by one cartesian interface. *)
+    Use the terminal object and products of one cartesian structure. *)
 
 (** ** 笛卡尔单位子
 
     使用同一份笛卡尔接口选定的终对象和积。 *)
 
-Section CartUnitors.
+Section CartesianMonoidal.
 Context {C : Cat} `{HC : !HasCart C}.
 
 (** Projection from a product with the terminal object on the left. *)
@@ -184,7 +184,7 @@ Defined.
 
 Global Instance HasCart_HasTensorUnitors
   : HasTensorUnitors C
-  := BifctHasUnitors ProductF 1 CartUnitorLIso CartUnitorRIso.
+  := Bifct_HasTensorUnitors ProductF 1 CartUnitorLIso CartUnitorRIso.
 
 (** The triangle relates precisely these product comparisons. *)
 
@@ -201,8 +201,6 @@ Next Obligation.
   reflexivity.
 Qed.
 
-End CartUnitors.
-
 (** ** Cartesian monoidal views
 
     Assemble the structure from the selected terminal object and products. *)
@@ -210,9 +208,6 @@ End CartUnitors.
 (** ** 笛卡尔幺半视图
 
     从选定的终对象和积装配结构。 *)
-
-Section ProductViews.
-Context {C : Cat} `{HC : !HasCart C}.
 
 (** Name the monoidal interface inferred from the cartesian components. *)
 
@@ -252,8 +247,8 @@ Proof.
   pose proof (monoid_obj_unit_l (isMonoidObj A)) as H.
   setoid_rewrite cartesian_tensor_map in H.
   change (m[A] ∘ (e[A] × id) ≈ π2) in H.
-  transitivity ((m[A] ∘ (e[A] × id)) ∘
-    (⟨!, id⟩ : Hom A (1 × A))).
+  transitivity ((m[A] ∘ (e[A] × id))
+    ∘ (⟨!, id⟩ : Hom A (1 × A))).
   - symmetry. rewrite comp_assoc.
     apply comp_proper; [reflexivity |].
     etransitivity.
@@ -272,8 +267,8 @@ Proof.
   pose proof (monoid_obj_unit_r (isMonoidObj A)) as H.
   setoid_rewrite cartesian_tensor_map in H.
   change (m[A] ∘ (id × e[A]) ≈ π1) in H.
-  transitivity ((m[A] ∘ (id × e[A])) ∘
-    (⟨id, !⟩ : Hom A (A × 1))).
+  transitivity ((m[A] ∘ (id × e[A]))
+    ∘ (⟨id, !⟩ : Hom A (A × 1))).
   - symmetry. rewrite comp_assoc.
     apply comp_proper; [reflexivity |].
     etransitivity.
@@ -294,7 +289,7 @@ Proof.
   setoid_rewrite cartesian_tensor_map in H. exact H.
 Qed.
 
-End ProductViews.
+End CartesianMonoidal.
 
 (** ** Cartesian Exchange
 
@@ -310,7 +305,7 @@ End ProductViews.
 Section ProductExchange.
 Context {C : Cat} `{HP : !HasProduct C}.
 
-(** Swapping the two projections gives the symmetry of the selected product tensor. *)
+(** Swapping the projections gives the symmetry of the product tensor. *)
 
 (** 交换两个投影给出所选积张量的对称子。 *)
 
@@ -341,8 +336,7 @@ Qed.
 
 Global Program Instance HasProduct_IsSymHexagon
   : IsSymHexagon C
-  :=
-  {|tensor_sym_hexagon := _|}.
+  := {|tensor_sym_hexagon := _|}.
 Next Obligation.
   unfold product_assoc. cbn.
   rewrite !cross_η.
@@ -368,8 +362,7 @@ Context {C : Cat} `{HC : !HasCart C}.
 
 Global Program Instance HasCart_IsSymUnit
   : IsSymUnit C
-  :=
-  {|tensor_sym_unit := _|}.
+  := {|tensor_sym_unit := _|}.
 Next Obligation. apply product_β2. Qed.
 
 (** Pack the product swap and its coherence with the associator and unitors. *)
@@ -411,8 +404,8 @@ Proof.
   change (st[1; Y] ∘ (! × fmap F (id[Y]))
     ≈ fmap F (! × id[Y]) ∘ st[X; Y]) in H.
   rewrite fmap_id in H.
-  transitivity ((fmap F (π2 : Hom (1 × Y) Y) ∘ st[1; Y]) ∘
-    ((! : Hom X 1) × id[F Y])).
+  transitivity ((fmap F (π2 : Hom (1 × Y) Y) ∘ st[1; Y])
+    ∘ ((! : Hom X 1) × id[F Y])).
   - rewrite comp_assoc, H, <- comp_assoc, <- fmap_comp,
       cross_η, product_β2, comp_id_l. reflexivity.
   - rewrite (strength_unit S Y). cbn.

@@ -30,77 +30,34 @@ Arguments is_tensor_pentagon {_} _ _.
 
 (** ** 从双函子得到分别作用
 
-    固定范畴上的张量双函子，恢复两个分别作用，并将组装映射与原双函子作用比较。 *)
+    固定张量双函子，恢复两侧作用，并将组装映射与原双函子作用比较。 *)
 
 Section TensorAssembly.
 Context {C : Cat} (T : Fct (C ×C C) C).
 
-(** Reuse the same object tensor, fixing one identity arrow at a time. *)
+(** Fixing either argument of [T] already gives a functor. Reuse its
+    arrow map and laws for the corresponding tensor action. *)
 
-(** 复用同一对象张量，每次固定一侧恒等态射。 *)
+(** 固定 [T] 的任一参数就得到一个函子。两侧张量作用直接复用相应函子的
+    态射映射及其定律。 *)
 
-#[local] Program Instance BifctHasBinoidal
+#[local] Instance Bifct_HasBinoidal
   : HasBinoidal C
   :=
   {|tensor X Y := T (X, Y)
-  ; tensor_l X Y Z f := fmap T ((id[Z], f) : _)
-  ; tensor_r X Y Z f := fmap T ((f, id[Z]) : _)
-  ; isBinoidalL Z :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  ; isBinoidalR Z :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+  ; tensor_l X Y Z := fmap (AtLF T Z)
+  ; tensor_r X Y Z := fmap (AtRF T Z)
+  ; isBinoidalL Z := isFct (AtLF T Z)
+  ; isBinoidalR Z := isFct (AtRF T Z)
   |}.
-Next Obligation.
-  intros f g H. apply fmap_proper.
-  split; [reflexivity | exact H].
-Qed.
-Next Obligation. exact (fmap_id (obj := T)). Qed.
-Next Obligation.
-  rewrite <- fmap_comp. apply fmap_proper.
-  split; [symmetry; apply comp_id_l | reflexivity].
-Qed.
-Next Obligation.
-  intros f g H. apply fmap_proper. split; [exact H | reflexivity].
-Qed.
-Next Obligation. exact (fmap_id (obj := T)). Qed.
-Next Obligation.
-  rewrite <- fmap_comp. apply fmap_proper.
-  split; [reflexivity | symmetry; apply comp_id_l].
-Qed.
 
 (** The complete bundle retains this exact category and chosen extension. *)
 
 (** 完整打包保留同一范畴及选定扩展。 *)
 
-Definition BifctBinoidal
+Definition BifctBinoidalCat
   : BinoidalCat
-  := MakeBinoidalCat C BifctHasBinoidal.
-
-(** Both execution orders agree by bifunctoriality alone. *)
-
-(** 仅由双函子性，两种执行次序相等。 *)
-
-Definition bifct_arrow_central {X Y : C} (f : Hom X Y)
-  : is_central f.
-Proof.
-  intros Z W g. split.
-  - change (fmap T (f, id[W]) ∘ fmap T (id[X], g)
-      ≈ fmap T (id[Y], g) ∘ fmap T (f, id[Z])).
-    rewrite <- !fmap_comp.
-    apply fmap_proper. split; rewrite comp_id_l, comp_id_r;
-      reflexivity.
-  - change (fmap T (id[W], f) ∘ fmap T (g, id[X])
-      ≈ fmap T (g, id[Y]) ∘ fmap T (id[Z], f)).
-    rewrite <- !fmap_comp.
-    apply fmap_proper. split; rewrite comp_id_l, comp_id_r;
-      reflexivity.
-Qed.
+  := MakeBinoidalCat C _.
 
 (** Ordered context actions recover the given bifunctor's arrow map
     in specified hom equality, without equality of functor records. *)
@@ -125,26 +82,21 @@ Qed.
 
 (** ** 从双函子恢复交换律
 
-    使用给定张量双函子的分别作用。函子性给出其交换律，并将恢复的双函子与原双函子比较。 *)
+    由函子性导出两侧作用的交换律，并将恢复的双函子与原双函子比较。 *)
 
-(** The interchange witness belongs to the actions extracted from [T]. *)
+(** Both orders compose to the same pair of arrows in the product category. *)
 
-(** 交换律见证属于从 [T] 提取的张量作用。 *)
+(** 两种次序在积范畴中复合得到同一对态射。 *)
 
-Global Instance BifctTensorInterchange
+Global Program Instance Bifct_IsMagmoidal
   : IsMagmoidal C
-  :=
-  {|tensor_interchange X X' Y Y' f g :=
-      fst (bifct_arrow_central f Y Y' g)
-  |}.
-
-(** Pack the tensor actions and their interchange. *)
-
-(** 打包张量作用及其交换律。 *)
-
-Definition BifctMagmoidal
-  : MagmoidalCat
-  := MagmoidalCatOfBinoidalCat BifctBinoidal BifctTensorInterchange.
+  := {|tensor_interchange := _|}.
+Next Obligation.
+  change (fmap T (f, id[Y']) ∘ fmap T (id[X], g)
+    ≈ fmap T (id[X'], g) ∘ fmap T (f, id[Y])).
+  rewrite <- !fmap_comp.
+  apply fmap_proper. split; rewrite comp_id_l, comp_id_r; reflexivity.
+Qed.
 
 (** Compare the reconstructed tensor functor with the supplied one by
     identity components, rather than equality of their records. *)
@@ -166,7 +118,7 @@ Qed.
 
 (** 对每个对象对，两个比较方向都计算为恒等。 *)
 
-Definition bifct_tensor_iso
+Definition BifctTensorIso
   : tensorF ≅N T.
 Proof.
   exists BifctTensorN. intros [X Y].
@@ -191,7 +143,7 @@ Context (A : Tensor3LF T ≅N Tensor3RF T)
 
 (** 最后变量族保存原映射及逆，其他方向约束同一组分量。 *)
 
-Program Definition BifctHasAssoc
+Program Definition Bifct_HasTensorAssoc
   : HasTensorAssoc C
   :=
   {|TensorAssocRIso X Y :=
@@ -201,7 +153,7 @@ Program Definition BifctHasAssoc
       {|nat_iso_naturality X X' f := _|}
     ; assoc_natural_m X Z :=
       {|nat_iso_naturality Y Y' g := _|}
-    ; assoc_central X Y Z := bifct_arrow_central _
+    ; assoc_central X Y Z := tensor_arrow_central _
     ; assoc_pentagon := Hp
     |}
   |}.
@@ -223,14 +175,6 @@ Next Obligation.
   exact (nat_naturality A.1 (prod_cat_hom (id[X], g), id[Z])).
 Qed.
 
-(** Add the chosen associator to the magmoidal tensor. *)
-
-(** 为带交换律的张量加入选定的结合子。 *)
-
-Definition BifctSemigroupal
-  : SemigroupalCat
-  := SemigroupalCatOfMagmoidalCat BifctMagmoidal BifctHasAssoc.
-
 End Associativity.
 
 (** * Structural Choices from a Tensor Bifunctor
@@ -246,13 +190,13 @@ End Associativity.
 
 (** ** Unit Choices without an Associator
 
-    Fix one unit and two joint unitors. Repackage their components at the
-    derived action functors, retaining the supplied inverse witnesses. *)
+    Fix a unit object and two unitors. The action functors compute to the
+    partial applications of [T], so the isomorphisms can be used directly. *)
 
 (** ** 不带结合子的单位选择
 
-    固定唯一单位及两个联合单位子。按导出的作用函子重新打包分量，保留给定
-    的逆见证。 *)
+    固定单位对象和两个单位子。两侧作用函子按定义就是 [T] 的部分应用，
+    因而可以直接使用给定的自然同构。 *)
 
 Section Unit.
 Context (I : C)
@@ -262,61 +206,78 @@ Context (I : C)
 
 (** 此处无需结合性或与结合子的相干性。 *)
 
-Program Definition BifctHasUnitors
+Definition Bifct_HasTensorUnitors
   : HasTensorUnitors C
   :=
   {|tensor_unit := I
-  ; TensorUnitorLIso
-    := ({|nt X := L.1 X|}; L.2)
-  ; TensorUnitorRIso
-    := ({|nt X := R.1 X|}; R.2)
+  ; TensorUnitorLIso := L
+  ; TensorUnitorRIso := R
   ; isTensorUnitors :=
-    {|unitor_l_central X := bifct_arrow_central _
-    ; unitor_r_central X := bifct_arrow_central _
+    {|unitor_l_central X := tensor_arrow_central _
+    ; unitor_r_central X := tensor_arrow_central _
     |}
   |}.
-Next Obligation. exact (nat_naturality L.1 f). Qed.
-Next Obligation. exact (nat_naturality R.1 f). Qed.
 
 End Unit.
 
 (** ** Assembly from a Tensor Bifunctor
 
-    Existing models may supply one bifunctor and natural structural
-    isomorphisms. This constructor obtains interchange and associativity
-    in the semigroupal parent, then adds the supplied unitors and triangle. *)
+    Assemble the interface and the complete category from the same
+    components. The associator and unitors are selected only within this
+    section: the underlying category alone cannot determine them. *)
 
 (** ** 从张量双函子装配
 
-    已有模型可以提供一个双函子及自然结构同构。本构造在半群张量父结构中
-    提取交换律和结合子，再加入给定单位子及三角形。 *)
+    用同一组组件装配接口和完整范畴。结合子和单位子的选择仅在本节内生效：
+    仅凭底层范畴无法确定它们。 *)
 
 Section Compatibility.
 Context (I : C) (A : Tensor3LF T ≅N Tensor3RF T)
-    (L : AtLF T I ≅N IdF) (R : AtRF T I ≅N IdF)
-    (Hp : is_tensor_pentagon T A)
-    (Ht : ∀ X Y : C,
-      fmap (AtLF T X) (L.1 Y) ∘ A.1 ((X, I), Y)
-        ≈ fmap (AtRF T Y) (R.1 X)).
+  (L : AtLF T I ≅N IdF) (R : AtRF T I ≅N IdF)
+  (Hp : is_tensor_pentagon T A)
+  (Ht : ∀ X Y : C,
+    fmap (AtLF T X) (L.1 Y) ∘ A.1 ((X, I), Y)
+      ≈ fmap (AtRF T Y) (R.1 X)).
 
-(** Retain every supplied object and structural inverse. Only derived
-    action laws, centrality and separate naturality are reconstructed. *)
+(** Use the supplied associator in this assembly. *)
 
-(** 保留给定的全部对象与结构逆；仅重建导出的作用定律、中心性及分别自然性。 *)
+(** 在此次装配中使用给定的结合子。 *)
 
-Program Definition BifctMonoidal
-  : MonoidalCat
-  := MonoidalCatOfSemigroupalCat (BifctSemigroupal A Hp)
-    (BifctHasUnitors I L R) {|tensor_triangle := _|}.
-Next Obligation. exact (Ht X Y). Qed.
+#[local] Instance Selected_HasTensorAssoc
+  : HasTensorAssoc C
+  := Bifct_HasTensorAssoc A Hp.
 
-(** Read the same structure on the original fixed category. *)
+(** Use the supplied unit and unitors on the same tensor. *)
 
-(** 在原固定范畴上读取同一结构。 *)
+(** 在同一张量上使用给定的单位对象与单位子。 *)
 
-Definition BifctHasMonoidal
+#[local] Instance Selected_HasTensorUnitors
+  : HasTensorUnitors C
+  := Bifct_HasTensorUnitors I L R.
+
+(** The supplied triangle relates these exact choices. *)
+
+(** 给定的三角形律连接上述同一组选择。 *)
+
+#[local] Instance Bifct_IsPremonoidal
+  : IsPremonoidal C
+  := {|tensor_triangle := Ht|}.
+
+(** Name the monoidal interface assembled on the original category. *)
+
+(** 为在原范畴上装配的幺半接口命名。 *)
+
+Definition Bifct_HasMonoidal
   : HasMonoidal C
-  := MonoidalCatToHasMonoidal BifctMonoidal.
+  := _.
+
+(** Pack the original category with the same chosen components. *)
+
+(** 用同一组选定组件打包原范畴。 *)
+
+Definition BifctMonoidalCat
+  : MonoidalCat
+  := MakeMonoidalCat C _ _ _ _ _.
 
 End Compatibility.
 End TensorAssembly.

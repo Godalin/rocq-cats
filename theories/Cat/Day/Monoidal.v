@@ -34,7 +34,7 @@ Context {C : Cat}
 
 Global Instance Day_HasBinoidal
   : HasBinoidal (FctCat C (SetCat@{u p _ _}))
-  := BifctHasBinoidal (DayTensorF tensorF).
+  := Bifct_HasBinoidal (DayTensorF tensorF).
 
 Context `{AC : !@HasTensorAssoc C BC}.
 
@@ -44,7 +44,7 @@ Context `{AC : !@HasTensorAssoc C BC}.
 
 Global Instance Day_HasTensorAssoc
   : HasTensorAssoc (FctCat C (SetCat@{u p _ _}))
-  := BifctHasAssoc (DayTensorF tensorF)
+  := Bifct_HasTensorAssoc (DayTensorF tensorF)
       (DayAssociatorFct TensorAssocIsoN)
       (λ F G H K, day_pentagon tensorF TensorAssocIsoN tensor_pentagon F G H K).
 
@@ -74,7 +74,7 @@ Context {C : Cat}
 
 Global Instance Day_HasTensorUnitors
   : HasTensorUnitors (FctCat C (SetCat@{u p _ _}))
-  := BifctHasUnitors (DayTensorF tensorF) (DayUnitF 𝐈)
+  := Bifct_HasTensorUnitors (DayTensorF tensorF) (DayUnitF 𝐈)
       (DayUnitorLFctIsoN TensorUnitorLIsoN)
       (DayUnitorRFctIsoN TensorUnitorRIsoN).
 
@@ -128,6 +128,6 @@ Proof. exact (bifct_sequence (DayTensorF tensorF) α β). Qed.
 
 Definition DayTensorIso
   : tensorF ≅N DayTensorF tensorF
-  := bifct_tensor_iso (DayTensorF tensorF).
+  := BifctTensorIso (DayTensorF tensorF).
 
 End DayTensorComparison.
