@@ -1,4 +1,4 @@
-From Cats.Cat.Functor Require Import RelationGluing.
+From Cats.Instance.Set Require Import RelationGluing.
 From Cats Require Import
   Cat.Preorder
   Cat.Diagram.Core

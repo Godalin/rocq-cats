@@ -1,10 +1,11 @@
 From Cats Require Export Cat.Functor.Product.
 From Cats Require Import
   Cat.Core
+  Cat.Natural
   Cat.Isomorphism
   Cat.Terminal
   Cat.Product.Core
-  Cat.Exponential.Core
+  Cat.Exponential.Functor
   Cat.Exponential.Comparison
   Cat.Exponential.Transport
   Cat.Functor.Cartesian.
@@ -76,6 +77,28 @@ Proof.
   unfold uncurry in Hβ. rewrite Hβ. reflexivity.
 Qed.
 
+(** Argument change is contravariant and result change covariant, with
+    their original arrow actions retained on either side. *)
+
+(** 参数变换反变而结果变换协变，两侧均保留原有箭头作用。 *)
+
+Lemma exp_cmp_natural {X X' Y Y' : C}
+    (u : Hom X' X) (v : Hom Y Y')
+  : exp_cmp X' Y' ∘ fmap F (v ^ u)
+    ≈ (fmap F v ^ fmap F u) ∘ exp_cmp X Y.
+Proof.
+  unfold exp_dimap at 1. rewrite exp_cmp_curry.
+  symmetry. apply exp_curry_unique.
+  change (uncurry ((fmap F v ^ fmap F u) ∘ exp_cmp X Y)
+    ≈ fmap F (v ∘ eval ∘ (id × u))
+      ∘ preserved_product_inv F preserves (Y ^ X) X').
+  rewrite exp_uncurry_dimap.
+  unfold uncurry. rewrite exp_cmp_eval.
+  pose proof (preserved_product_inv_natural F preserves id[Y ^ X] u) as HP.
+  rewrite (fmap_id (IsFct := isFct F)) in HP.
+  rewrite !fmap_comp, !comp_assoc, HP. reflexivity.
+Qed.
+
 (** ** Recognizing Exponential Preservation
 
     The canonical comparison is invertible exactly when mapped evaluation,
@@ -142,6 +165,60 @@ Definition exp_cmp_iso_iff
 End ExponentialPreservation.
 
 End ExponentialComparison.
+
+(** ** Exponential Comparisons along a Natural Transformation
+
+    For product-preserving functors and [α : F ⇒ G], both paths go
+    from [F (Y ^ X)] to [G Y ^ F X]. One changes the result along [α Y].
+    The other changes the representing object along [α (Y ^ X)] and
+    restricts the argument along [α X]. *)
+
+(** ** 沿自然变换的指数比较
+
+    给定保积函子和自然变换 [α : F ⇒ G]，两条路径都从 [F (Y ^ X)] 到
+    [G Y ^ F X]。一条沿 [α Y] 改变结果，另一条先沿 [α (Y ^ X)] 改变
+    表示对象，再沿 [α X] 限制参数。 *)
+
+Section ExponentialBoundary.
+Context {C D : Cat} (F G : Fct C D).
+Context
+  `{PC : !HasProduct C} `{EC : !HasExponential PC}
+  `{PD : !HasProduct D} `{ED : !HasExponential PD}.
+Context
+  (preservesF : ∀ X Y : C,
+    is_product (F X) (F Y) (F (X × Y)) (fmap F π1) (fmap F π2)).
+Context
+  (preservesG : ∀ X Y : C,
+    is_product (G X) (G Y) (G (X × Y)) (fmap G π1) (fmap G π2)).
+Context (α : F ⇒ G).
+
+(** Naturality of evaluation and the product comparison law
+    establish compatibility without an inverse of any component. *)
+
+(** 求值的自然性及积比较的相容律给出相容性，无需任何分量的逆。 *)
+
+Lemma exp_cmp_boundary (X Y : C)
+  : (α Y ^ id[F X]) ∘ exp_cmp F preservesF X Y
+    ≈ (id[G Y] ^ α X) ∘ exp_cmp G preservesG X Y ∘ α (Y ^ X).
+Proof.
+  apply exp_ext.
+  change (uncurry ((α Y ^ id[F X]) ∘ exp_cmp F preservesF X Y)
+    ≈ uncurry ((id[G Y] ^ α X) ∘ exp_cmp G preservesG X Y ∘ α (Y ^ X))).
+  rewrite (comp_assoc (id[G Y] ^ α X)
+    (exp_cmp G preservesG X Y) (α (Y ^ X))).
+  rewrite !exp_uncurry_dimap, exp_uncurry_comp_r.
+  unfold uncurry.
+  rewrite (exp_cmp_eval F preservesF X Y),
+    (exp_cmp_eval G preservesG X Y), cross_id, comp_id_r, comp_id_l.
+  rewrite !comp_assoc, <- cross_comp, comp_id_r, comp_id_l.
+  rewrite <- (comp_assoc (α Y) (fmap F eval)
+    (preserved_product_inv F preservesF (Y ^ X) X)).
+  rewrite (nat_naturality α eval), comp_assoc,
+    (preserved_product_inv_boundary F G preservesF preservesG α).
+  reflexivity.
+Qed.
+
+End ExponentialBoundary.
 
 (** ** Composition without Exponential Preservation
 

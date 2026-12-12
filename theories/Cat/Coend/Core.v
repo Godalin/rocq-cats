@@ -1,7 +1,6 @@
 From Cats Require Import
   Cat.Core
-  Cat.Functor.Core
-  Cat.Functor.OppositeProduct
+  Cat.Functor.Bifct
   Cat.Natural.
 From Cats Require Export
   Cat.Coend.Wedge.
@@ -45,7 +44,7 @@ Minks.Mixin HasCoend (D : Cat) {C : Cat} (F : Fct ((C^op) ×C C) D)
 
   (** 恰好继承选定反 end 及其见证。 *)
 
-  { hasOpEnd :: HasEnd (D^op) (BifunctorOpF F)
+  { hasOpEnd :: HasEnd (D^op) (BifctOpF F)
   }.
 
 (** ** The Selected Opposite End
@@ -67,7 +66,7 @@ Context {C D : Cat} (F : Fct ((C^op) ×C C) D)
 
 Definition CoendObj
   : D
-  := end[BifunctorOpF F].
+  := end[BifctOpF F].
 
 (** The chosen cowedge reads the stored opposite-end projections as injections. *)
 
@@ -75,7 +74,7 @@ Definition CoendObj
 
 Definition coend_cowedge
   : Cowedge F CoendObj
-  := CowedgeOfOpWedge πend[BifunctorOpF F].
+  := CowedgeOfOpWedge πend[BifctOpF F].
 
 (** Universality reuses the same witness without rebuilding mediators. *)
 
@@ -83,7 +82,7 @@ Definition coend_cowedge
 
 Definition coend_universal
   : is_coend coend_cowedge
-  := end_universal (BifunctorOpF F).
+  := end_universal (BifctOpF F).
 
 End CoendData.
 
@@ -142,7 +141,7 @@ Proof. exact (end_β (op_wedge κ)). Qed.
 
 Theorem coend_η {W} (f : Hom (coend[F]) W)
   : coend⟨f ∘Cowedge ιcoend[F]⟩ ≈ f.
-Proof. exact (@end_η (C^op) (D^op) (BifunctorOpF F) _ W f). Qed.
+Proof. exact (@end_η (C^op) (D^op) (BifctOpF F) _ W f). Qed.
 
 (** Descent respects pointwise cowedge equality. *)
 
@@ -152,7 +151,7 @@ Global Instance coend_desc_proper {W}
   : Proper (CowedgeEq ==> ≈[coend[F], W]) (@coend_desc C D F HC W).
 Proof.
   intros κ μ H.
-  exact (@end_lift_proper (C^op) (D^op) (BifunctorOpF F) _ W
+  exact (@end_lift_proper (C^op) (D^op) (BifctOpF F) _ W
     (op_wedge κ) (op_wedge μ) H).
 Qed.
 
@@ -171,7 +170,7 @@ Proof. exact (end_lift_comp (op_wedge κ) f). Qed.
 Lemma coend_hom_ext {W} (f g : Hom (coend[F]) W)
     (H : ∀ X, f ∘ ιcoend[F] X ≈ g ∘ ιcoend[F] X)
   : f ≈ g.
-Proof. exact (@end_hom_ext (C^op) (D^op) (BifunctorOpF F) _ W f g H). Qed.
+Proof. exact (@end_hom_ext (C^op) (D^op) (BifctOpF F) _ W f g H). Qed.
 
 End ChosenCoend.
 
@@ -219,7 +218,7 @@ Context {C D : Cat} {F G : Fct ((C^op) ×C C) D}
 
 Definition coend_map (α : F ⇒ G)
   : Hom (coend[F]) (coend[G])
-  := end_map (bifunctor_op_nt α).
+  := end_map (bifct_op_nt α).
 
 (** The induced coend map has the prescribed injection components. *)
 
@@ -227,7 +226,7 @@ Definition coend_map (α : F ⇒ G)
 
 Lemma coend_map_β (α : F ⇒ G) (X : C)
   : coend_map α ∘ ιcoend[F] X ≈ ιcoend[G] X ∘ α (X, X).
-Proof. exact (end_map_β (bifunctor_op_nt α) X). Qed.
+Proof. exact (end_map_β (bifct_op_nt α) X). Qed.
 
 (** Coend maps respect the same natural-transformation equality. *)
 
@@ -238,8 +237,8 @@ Global Instance coend_map_proper
 Proof.
   intros α β H.
   apply (@end_map_proper (C^op) (D^op)
-    (BifunctorOpF G) (BifunctorOpF F)).
-  exact (bifunctor_op_nt_proper α β H).
+    (BifctOpF G) (BifctOpF F)).
+  exact (bifct_op_nt_proper α β H).
 Qed.
 
 End ChosenCoendMaps.
@@ -253,8 +252,8 @@ Lemma coend_map_id {C D : Cat} {F : Fct ((C^op) ×C C) D}
   : coend_map (IdN (F := F)) ≈ id.
 Proof.
   transitivity (@end_map (C^op) (D^op)
-    (BifunctorOpF F) (BifunctorOpF F) _ _ IdN).
-  - apply (@end_map_proper (C^op) (D^op)). apply bifunctor_op_nt_id.
+    (BifctOpF F) (BifctOpF F) _ _ IdN).
+  - apply (@end_map_proper (C^op) (D^op)). apply bifct_op_nt_id.
   - apply (@end_map_id (C^op) (D^op)).
 Qed.
 
@@ -268,10 +267,10 @@ Lemma coend_map_comp {C D : Cat} {F G K : Fct ((C^op) ×C C) D}
   : coend_map (β ∘Nv α) ≈ coend_map β ∘ coend_map α.
 Proof.
   transitivity (@end_map (C^op) (D^op)
-    (BifunctorOpF K) (BifunctorOpF F) _ _
-    (bifunctor_op_nt α ∘Nv bifunctor_op_nt β)).
-  - apply (@end_map_proper (C^op) (D^op)). apply bifunctor_op_nt_comp.
-  - exact (end_map_comp (bifunctor_op_nt α) (bifunctor_op_nt β)).
+    (BifctOpF K) (BifctOpF F) _ _
+    (bifct_op_nt α ∘Nv bifct_op_nt β)).
+  - apply (@end_map_proper (C^op) (D^op)). apply bifct_op_nt_comp.
+  - exact (end_map_comp (bifct_op_nt α) (bifct_op_nt β)).
 Qed.
 
 (** Natural isomorphisms induce coend isomorphisms through the same
@@ -285,8 +284,8 @@ Definition coend_map_is_iso {C D : Cat}
     (α : F ⇒ G) (Hα : α ⦂ F ≅N G)
   : is_iso (coend_map α).
 Proof.
-  pose (i := end_map_is_iso (bifunctor_op_nt α)
-    (bifunctor_op_nt_NatIso α Hα)).
+  pose (i := end_map_is_iso (bifct_op_nt α)
+    (bifct_op_nt_NatIso α Hα)).
   exists i.1. split; [exact (snd i.2) | exact (fst i.2)].
 Defined.
 
@@ -298,4 +297,4 @@ Lemma coend_desc_map {C D : Cat} {F G : Fct ((C^op) ×C C) D}
     `{HF : !HasCoend D F} `{HG : !HasCoend D G} (α : F ⇒ G) {W}
     (κ : Cowedge G W)
   : coend⟨cowedge_precompose κ α⟩ ≈ coend⟨κ⟩ ∘ coend_map α.
-Proof. exact (end_lift_map (bifunctor_op_nt α) (op_wedge κ)). Qed.
+Proof. exact (end_lift_map (bifct_op_nt α) (op_wedge κ)). Qed.

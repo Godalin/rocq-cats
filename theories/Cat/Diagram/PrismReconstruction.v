@@ -3,8 +3,7 @@ From Cats Require Export
   Cat.Functor.Product.
 From Cats Require Import
   Cat.Core
-  Cat.Functor.Core
-  Cat.Functor.Uncurry
+  Cat.Functor.Bifct
   Cat.Natural.
 
 (** * Reading a Natural Transformation from a Prism
@@ -182,12 +181,12 @@ Context {C D : Cat} {F G F' G' : Fct C D}
     transformation. The hypothesis [H] is the commutativity of this square.
     Its extension reuses
     %\coqref{Cats.Cat.Diagram.Arrow.ArrowN}{%[ArrowN]%}% and
-    %\coqref{Cats.Cat.Functor.Uncurry.UncurryN}{%[UncurryN]%}%. *)
+    %\coqref{Cats.Cat.Functor.Bifct.UncurryN}{%[UncurryN]%}%. *)
 
 (** 此处四个顶点是函子，每条边是自然变换；假设 [H] 就是这个方形的交换性。
     其延拓复用
     %\coqref{Cats.Cat.Diagram.Arrow.ArrowN}{%[ArrowN]%}% 和
-    %\coqref{Cats.Cat.Functor.Uncurry.UncurryN}{%[UncurryN]%}%。 *)
+    %\coqref{Cats.Cat.Functor.Bifct.UncurryN}{%[UncurryN]%}%。 *)
 
 (** @lang both
     %\[

@@ -1,9 +1,8 @@
 From Cats Require Export Cat.Diagram.Arrow.
 From Cats Require Import
   Cat.Core
-  Cat.Functor.Core
-  Cat.Natural
-  Cat.Functor.Uncurry.
+  Cat.Functor.Bifct
+  Cat.Natural.
 
 (** * Commuting Squares
 

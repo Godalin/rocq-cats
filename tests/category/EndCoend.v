@@ -61,9 +61,9 @@ Example coend_descent_computes (b : bool)
 Proof. reflexivity. Qed.
 
 Example reversed_descent_computes (b : bool)
-  : @coend_desc (C^op) D (BifunctorIndexOpF F) CoendIndexOp _
+  : @coend_desc (C^op) D (BifctIndexOpF F) CoendIndexOp _
       (cowedge_index_op μ)
-      (@coend_cowedge (C^op) D (BifunctorIndexOpF F) CoendIndexOp tt b)
+      (@coend_cowedge (C^op) D (BifctIndexOpF F) CoendIndexOp tt b)
     = b.
 Proof. reflexivity. Qed.
 

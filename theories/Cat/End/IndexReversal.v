@@ -1,6 +1,6 @@
 From Cats Require Export
   Cat.End.Core
-  Cat.Functor.IndexReversal.
+  Cat.Functor.Bifct.
 From Cats Require Import
   Cat.Core
   Cat.Natural.
@@ -23,7 +23,7 @@ From Cats Require Import
 
 Program Definition wedge_index_op {C D : Cat}
     {F : Fct ((C^op) ×C C) D} {W} (κ : Wedge F W)
-  : Wedge (BifunctorIndexOpF F) W
+  : Wedge (BifctIndexOpF F) W
   := MakeWedge (λ X, κ X)
       {|wedge_comm := _|}.
 Next Obligation. symmetry. exact (wedge_comm κ f). Qed.
@@ -35,7 +35,7 @@ Next Obligation. symmetry. exact (wedge_comm κ f). Qed.
 
 Program Definition wedge_index_unop {C D : Cat}
     {F : Fct ((C^op) ×C C) D} {W}
-    (κ : Wedge (BifunctorIndexOpF F) W)
+    (κ : Wedge (BifctIndexOpF F) W)
   : Wedge F W
   := MakeWedge (λ X, κ X)
       {|wedge_comm := _|}.
@@ -66,7 +66,7 @@ Proof. exact H. Qed.
 (** 反向重定向保持同一相等。 *)
 
 Lemma wedge_index_unop_proper
-    (κ μ : Wedge (BifunctorIndexOpF F) W) (H : κ ≈W μ)
+    (κ μ : Wedge (BifctIndexOpF F) W) (H : κ ≈W μ)
   : wedge_index_unop κ ≈W wedge_index_unop μ.
 Proof. exact H. Qed.
 
@@ -82,7 +82,7 @@ Proof. intros X. reflexivity. Qed.
 
 (** 反向往返也恢复给定的腿。 *)
 
-Lemma wedge_index_op_inv_r (κ : Wedge (BifunctorIndexOpF F) W)
+Lemma wedge_index_op_inv_r (κ : Wedge (BifctIndexOpF F) W)
   : wedge_index_op (wedge_index_unop κ) ≈W κ.
 Proof. intros X. reflexivity. Qed.
 
@@ -104,7 +104,7 @@ Definition end_index_op_universal {C D : Cat}
 
 Definition end_index_unop_universal {C D : Cat}
     {F : Fct ((C^op) ×C C) D} {E}
-    {κ : Wedge (BifunctorIndexOpF F) E} (Hκ : is_end κ)
+    {κ : Wedge (BifctIndexOpF F) E} (Hκ : is_end κ)
   : is_end (wedge_index_unop κ)
   := λ W μ, Hκ W (wedge_index_op μ).
 
@@ -115,7 +115,7 @@ Definition end_index_unop_universal {C D : Cat}
 
 Program Definition EndIndexOp {C D : Cat}
     {F : Fct ((C^op) ×C C) D} `{HE : !HasEnd D F}
-  : HasEnd D (BifunctorIndexOpF F)
+  : HasEnd D (BifctIndexOpF F)
   :=
   {|EndObj := end[F]
   ; end_wedge := wedge_index_op πend[F]
@@ -128,13 +128,13 @@ Program Definition EndIndexOp {C D : Cat}
 
 Program Definition EndIndexUnop {C D : Cat}
     {F : Fct ((C^op) ×C C) D}
-    `{HE : !HasEnd D (BifunctorIndexOpF F)}
+    `{HE : !HasEnd D (BifctIndexOpF F)}
   : HasEnd D F
   :=
-  {|EndObj := end[BifunctorIndexOpF F]
-  ; end_wedge := wedge_index_unop πend[BifunctorIndexOpF F]
+  {|EndObj := end[BifctIndexOpF F]
+  ; end_wedge := wedge_index_unop πend[BifctIndexOpF F]
   ; end_universal := end_index_unop_universal
-      (end_universal (BifunctorIndexOpF F))
+      (end_universal (BifctIndexOpF F))
   |}.
 
 (** The reoriented mediator is the original mediator applied to the
@@ -144,8 +144,8 @@ Program Definition EndIndexUnop {C D : Cat}
 
 Lemma end_index_op_lift {C D : Cat}
     {F : Fct ((C^op) ×C C) D} `{HE : !HasEnd D F} {W}
-    (κ : Wedge (BifunctorIndexOpF F) W)
-  : @end_lift (C^op) D (BifunctorIndexOpF F) EndIndexOp W κ
+    (κ : Wedge (BifctIndexOpF F) W)
+  : @end_lift (C^op) D (BifctIndexOpF F) EndIndexOp W κ
       ≈ end⟨wedge_index_unop κ⟩.
 Proof. reflexivity. Qed.
 
@@ -155,6 +155,6 @@ Proof. reflexivity. Qed.
 
 Lemma end_index_unop_lift {C D : Cat}
     {F : Fct ((C^op) ×C C) D}
-    `{HE : !HasEnd D (BifunctorIndexOpF F)} {W} (κ : Wedge F W)
+    `{HE : !HasEnd D (BifctIndexOpF F)} {W} (κ : Wedge F W)
   : @end_lift C D F EndIndexUnop W κ ≈ end⟨wedge_index_op κ⟩.
 Proof. reflexivity. Qed.

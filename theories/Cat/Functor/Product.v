@@ -454,6 +454,50 @@ Qed.
 
 End ProductPreservation.
 
+(** ** Product Comparisons along a Natural Transformation
+
+    Fix two functors with the same source and target, named product
+    choices and preservation witnesses. Naturality at both projections
+    identifies their inverse comparisons by image-product uniqueness. *)
+
+(** ** 沿自然变换的积比较
+
+    固定同源同目标的两个函子、具名积选择及保持见证。两个投影处的自然性
+    通过像积唯一性确定逆比较的相容性。 *)
+
+Section ProductBoundary.
+Context {C D : Cat} (F G : Fct C D).
+Context `{PC : !HasProduct C} `{PD : !HasProduct D}.
+Context
+  (preservesF : ∀ X Y : C,
+    is_product (F X) (F Y) (F (X × Y)) (fmap F π1) (fmap F π2)).
+Context
+  (preservesG : ∀ X Y : C,
+    is_product (G X) (G Y) (G (X × Y)) (fmap G π1) (fmap G π2)).
+Context (α : F ⇒ G).
+
+(** The comparison square commutes for every natural transformation,
+    including those with noninvertible components. *)
+
+(** 对任意自然变换，比较方块都交换，分量无需可逆。 *)
+
+Lemma preserved_product_inv_boundary (X Y : C)
+  : α (X × Y) ∘ preserved_product_inv F preservesF X Y
+    ≈ preserved_product_inv G preservesG X Y ∘ (α X × α Y).
+Proof.
+  apply (product_cone_ext (preservesG X Y)).
+  - rewrite <- !comp_assoc, <- (nat_naturality α π1), comp_assoc,
+      (fst (preserved_product_inv_β F preservesF X Y)),
+      (fst (preserved_product_inv_β G preservesG X Y)), cross_η, product_β1.
+    reflexivity.
+  - rewrite <- !comp_assoc, <- (nat_naturality α π2), comp_assoc,
+      (snd (preserved_product_inv_β F preservesF X Y)),
+      (snd (preserved_product_inv_β G preservesG X Y)), cross_η, product_β2.
+    reflexivity.
+Qed.
+
+End ProductBoundary.
+
 (** ** Composition with Binary Products Only
 
     Fix three categories with independently chosen products and two

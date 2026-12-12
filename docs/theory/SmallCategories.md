@@ -21,7 +21,7 @@ Discrete and freely generated diagrams use graph interpretations. A square
 also imposes a relation. Its commutativity proof supplies the naturality of
 `ArrowN`; uncurrying this transformation gives the square diagram. Each edge
 has a hom equation. Parallel cones similarly expose the one equation needed
-to construct equalizers. [Arrow diagrams](../../theories/Cat/Diagram/Arrow.v) · [Square diagrams](../../theories/Cat/Diagram/Square.v) · [Uncurrying](../../theories/Cat/Functor/Uncurry.v)
+to construct equalizers. [Arrow diagrams](../../theories/Cat/Diagram/Arrow.v) · [Square diagrams](../../theories/Cat/Diagram/Square.v) · [Uncurrying](../../theories/Cat/Functor/Bifct.v)
 
 Finite positions use `Fin n`; the natural-number order category has a
 computational, type-valued order. Tests exercise diagram constructions

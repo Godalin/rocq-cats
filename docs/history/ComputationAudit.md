@@ -1889,7 +1889,7 @@ in the wedge category, including the projection equation of that comparison.
 
 [Cowedges](../../theories/Cat/Coend/Wedge.v) and
 [coends](../../theories/Cat/Coend/Core.v) store only the corresponding opposite
-wedge and end. [The domain adapter](../../theories/Cat/Functor/OppositeProduct.v)
+wedge and end. [The domain adapter](../../theories/Cat/Functor/Bifct.v)
 compares a product of opposite categories with the opposite product. Reversing
 a mixed-variance bifunctor changes its index category to the opposite category;
 it does not swap the object pair. Injection, descent and comparison laws are
@@ -2544,11 +2544,11 @@ strength and the strong-promonad/Arrow/free constructions remain later work.
 
 ### Reversing end/coend indices without reversing values
 
-[The index adapter](../../theories/Cat/Functor/IndexReversal.v) exchanges the
+[The index adapter](../../theories/Cat/Functor/Bifct.v) exchanges the
 mixed-variance coordinates and views the index as its opposite, retaining the
 codomain. It reuses product projection/pairing and the double-opposite
 adapter; transformations retain their direction, components and computed
-inverses. It differs from `BifunctorOpF`, which reverses the codomain too.
+inverses. It differs from `BifctOpF`, which reverses the codomain too.
 
 [The end wrappers](../../theories/Cat/End/IndexReversal.v) retain each wedge's
 apex and exact legs, reading its commuting equation in reverse. The existing
