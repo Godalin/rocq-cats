@@ -22,12 +22,23 @@ Notation "f '⦂' 'Cart(' P ')'" := (is_cartesian P f)
     format "f  ⦂  Cart( P )")
   : cat_scope.
 
+(** ** Factorization over a Fixed Functor
+
+    Fix [P] and study the factors supplied by a cartesian arrow. *)
+
+(** ** 固定函子上的分解
+
+    固定 [P]，研究笛卡尔箭头给出的分解。 *)
+
+Section CartesianFactors.
+
+Context {E B : Cat} {P : Fct E B}.
+
 (** The unique factor through a cartesian arrow over a specified base factor. *)
 
 (** 位于指定基底分解上、经过笛卡尔箭头的唯一分解。 *)
 
-Definition cartesian_factor {E B : Cat} {P : Fct E B}
-    {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
+Definition cartesian_factor {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
     {Z : E} (g : Hom Z Y) (u : Hom (P Z) (P X))
     (H : fmap P f ∘ u ≈ fmap P g)
   : Hom Z X
@@ -37,8 +48,7 @@ Definition cartesian_factor {E B : Cat} {P : Fct E B}
 
 (** 选定笛卡尔分解满足基底、复合与唯一性定律。 *)
 
-Theorem cartesian_factor_unique {E B : Cat} {P : Fct E B}
-    {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
+Theorem cartesian_factor_unique {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
     {Z : E} (g : Hom Z Y) (u : Hom (P Z) (P X))
     (H : fmap P f ∘ u ≈ fmap P g)
   : is_unique (λ h : Hom Z X, fmap P h ≈ u ∧ f ∘ h ≈ g)
@@ -49,8 +59,7 @@ Proof. exact (Hf Z g u H).2. Qed.
 
 (** 笛卡尔分解位于给定基底箭头之上。 *)
 
-Theorem cartesian_factor_base {E B : Cat} {P : Fct E B}
-    {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
+Theorem cartesian_factor_base {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
     {Z : E} (g : Hom Z Y) (u : Hom (P Z) (P X))
     (H : fmap P f ∘ u ≈ fmap P g)
   : fmap P (cartesian_factor Hf g u H) ≈ u.
@@ -62,8 +71,7 @@ Qed.
 
 (** [cartesian_factor] 与复合的相容性。 *)
 
-Theorem cartesian_factor_comp {E B : Cat} {P : Fct E B}
-    {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
+Theorem cartesian_factor_comp {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
     {Z : E} (g : Hom Z Y) (u : Hom (P Z) (P X))
     (H : fmap P f ∘ u ≈ fmap P g)
   : f ∘ cartesian_factor Hf g u H ≈ g.
@@ -71,12 +79,11 @@ Proof.
   exact (snd (this (cartesian_factor_unique Hf g u H))).
 Qed.
 
-(** The operation respects the specified equivalences of its arguments. *)
+(** Equivalent input maps have equivalent cartesian factors. *)
 
-(** 该运算保持各参数指定的等价关系。 *)
+(** 相等的输入映射给出相等的笛卡尔分解。 *)
 
-Theorem cartesian_factor_proper {E B : Cat} {P : Fct E B}
-    {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
+Theorem cartesian_factor_proper {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
     {Z : E} {g g' : Hom Z Y} {u u' : Hom (P Z) (P X)}
     (H : fmap P f ∘ u ≈ fmap P g) (H' : fmap P f ∘ u' ≈ fmap P g')
   : g ≈ g' → u ≈ u'
@@ -87,12 +94,11 @@ Proof.
   - transitivity g; [apply cartesian_factor_comp | exact Hg].
 Qed.
 
-(** The operation respects the specified equivalences of its arguments. *)
+(** Transport cartesianness along the specified hom equality. *)
 
-(** 该运算保持各参数指定的等价关系。 *)
+(** 沿指定的态射相等运输笛卡尔性。 *)
 
-Definition cartesian_proper {E B : Cat} {P : Fct E B}
-    {X Y : E} {f f' : Hom X Y} (Hff' : f ≈ f')
+Definition cartesian_proper {X Y : E} {f f' : Hom X Y} (Hff' : f ≈ f')
     (Hf : f ⦂ Cart(P))
   : f' ⦂ Cart(P).
 Proof.
@@ -104,6 +110,8 @@ Proof.
   - intros k [Hk_base Hk_comp]. apply Hh_unique. split. exact Hk_base.
     rewrite Hff'. exact Hk_comp.
 Defined.
+
+End CartesianFactors.
 
 (** Every identity arrow is cartesian. *)
 
@@ -118,12 +126,24 @@ Proof.
   - intros h [_ Hh]. rewrite comp_id_l in Hh. exact Hh.
 Defined.
 
+(** ** Composition and Comparison
+
+    Over a fixed functor, cartesian arrows compose and lifts admit
+    comparison along a base isomorphism. *)
+
+(** ** 复合与比较
+
+    在固定函子上，笛卡尔箭头可复合，提升可沿基底同构比较。 *)
+
+Section CartesianComparison.
+
+Context {E B : Cat} {P : Fct E B}.
+
 (** A composite of cartesian arrows is cartesian. *)
 
 (** 笛卡尔箭头的复合仍为笛卡尔箭头。 *)
 
-Definition cartesian_comp {E B : Cat} {P : Fct E B}
-    {X Y W : E} {f : Hom X Y} {g : Hom Y W}
+Definition cartesian_comp {X Y W : E} {f : Hom X Y} {g : Hom Y W}
     (Hg : g ⦂ Cart(P)) (Hf : f ⦂ Cart(P))
   : (g ∘ f) ⦂ Cart(P).
 Proof.
@@ -146,8 +166,7 @@ Defined.
 
 (** 基底分解及其复合都相等时，中介态射相等；这就是笛卡尔性给出的消去性质。 *)
 
-Theorem cartesian_cancel {E B : Cat} {P : Fct E B}
-    {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
+Theorem cartesian_cancel {X Y : E} {f : Hom X Y} (Hf : f ⦂ Cart(P))
     {Z : E} {h k : Hom Z X}
   : fmap P h ≈ fmap P k → f ∘ h ≈ f ∘ k → h ≈ k.
 Proof.
@@ -166,8 +185,7 @@ Qed.
 
 (** 通过基底同构连接的笛卡尔提升彼此同构；基底比较作为数据给出，不把对象等同。 *)
 
-Definition cartesian_factor_is_iso {E B : Cat} {P : Fct E B}
-    {X X' Y : E} {f : Hom X Y} {g : Hom X' Y}
+Definition cartesian_factor_is_iso {X X' Y : E} {f : Hom X Y} {g : Hom X' Y}
     (Hf : f ⦂ Cart(P)) (Hg : g ⦂ Cart(P))
     (u : Hom (P X) (P X')) (Hu : is_iso u)
     (H : fmap P g ∘ u ≈ fmap P f)
@@ -202,13 +220,14 @@ Defined.
 
 (** 同一基底箭头和余域的笛卡尔提升具有同构的定义域。 *)
 
-Definition cartesian_unique {E B : Cat} {P : Fct E B}
-    {X X' Y : E} {f : Hom X Y} {g : Hom X' Y}
+Definition cartesian_unique {X X' Y : E} {f : Hom X Y} {g : Hom X' Y}
     (Hf : f ⦂ Cart(P)) (Hg : g ⦂ Cart(P))
     (u : Hom (P X) (P X')) (Hu : is_iso u)
     (H : fmap P g ∘ u ≈ fmap P f)
   : X ≅ X'
   := (cartesian_factor Hg f u H; cartesian_factor_is_iso Hf Hg u Hu H).
+
+End CartesianComparison.
 
 (** ** Chosen Cartesian Lifts
 

@@ -58,9 +58,11 @@ Definition FamComprehension
   : Comprehension FamBaseF
   :=
   {|comprehension_lifts := FamBaseF_HasCartLift
-  ; ExtF := FamTotalF
-  ; projectionN := FamProjectionN
-  ; comprehension_universal := fam_comprehension_universal
+  ; hasDisplayProjection :=
+    {|ExtF := FamTotalF
+    ; projectionN := FamProjectionN
+    ; comprehension_universal := fam_comprehension_universal
+    |}
   |}.
 
 (** Terms of the family are exactly sections of its display projection, with

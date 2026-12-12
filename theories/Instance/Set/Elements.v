@@ -246,9 +246,11 @@ Definition ElementsComprehension {T : Fct (ElementsCat P) C}
   : Comprehension (ElementsBaseF P)
   :=
   {|comprehension_lifts := ElementsBaseF_HasCartesianLift
-  ; ExtF := T
-  ; projectionN := π
-  ; comprehension_universal := Hπ
+  ; hasDisplayProjection :=
+    {|ExtF := T
+    ; projectionN := π
+    ; comprehension_universal := Hπ
+    |}
   |}.
 
 End ElementsFibration.

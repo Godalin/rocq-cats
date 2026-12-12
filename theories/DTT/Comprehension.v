@@ -328,9 +328,11 @@ Program Definition CwFComprehension
   : Comprehension (CwFBaseF T)
   :=
   {|comprehension_lifts := CwFBaseF_HasCartLift
-  ; ExtF := CwFExtF T
-  ; projectionN := CwFProjectionN T
-  ; comprehension_universal := cwf_comprehension_universal
+  ; hasDisplayProjection :=
+    {|ExtF := CwFExtF T
+    ; projectionN := CwFProjectionN T
+    ; comprehension_universal := cwf_comprehension_universal
+    |}
   |}.
 
 (** A context map is cartesian exactly when its display square is a pullback. *)
