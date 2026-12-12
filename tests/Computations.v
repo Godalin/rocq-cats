@@ -158,7 +158,7 @@ From Cats Require Import
 Module BinoidalComputations.
 
 Definition ProductBinoidal
-  := BifctBinoidal (@ProductF SetCat SetCat_HasProduct).
+  := BifctBinoidalCat (@ProductF SetCat SetCat_HasProduct).
 
 Definition Flip
   := mul_l_resp (M := BoolS_Magma) true.

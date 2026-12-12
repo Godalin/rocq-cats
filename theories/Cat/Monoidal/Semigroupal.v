@@ -40,10 +40,10 @@ Program Definition Tensor3RF {C : Cat} (T : Fct (C ×C C) C)
   {|fobj p := T (fst (fst p), T (snd (fst p), snd p))
   ; fmap p q f := fmap T ((fst (fst f), fmap T ((snd (fst f), snd f) : _)) : _)
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation.
   intros [[f g] h] [[f' g'] h'] [[Hf Hg] Hh]. cbn.
@@ -75,8 +75,8 @@ Notation "T ( T ( X , Y ) , Z )"
     format "T  ( T  ( X ,  Y ) ,  Z )")
   : monoidal_scope.
 #[warnings="-postfix-notation-not-level-1"]
-Notation "T ( X , T ( Y , Z ) )" :=
-  (fobj (Tensor3RF T) ((X, Y), Z))
+Notation "T ( X , T ( Y , Z ) )"
+  := (fobj (Tensor3RF T) ((X, Y), Z))
   (at level 10, T at level 9, only printing,
     format "T  ( X ,  T  ( Y ,  Z ) )")
   : monoidal_scope.
@@ -91,7 +91,7 @@ Context {C : Cat}
   `{BC : !HasBinoidal C} `{IM : !@IsMagmoidal C BC}
   `{AC : !@HasTensorAssoc C BC}.
 
-(** The joint associator uses separate naturality and keeps the chosen inverses. *)
+(** Joint naturality preserves the chosen associator inverses. *)
 
 (** 联合结合子由分别自然性得到，并沿用选定的分量逆。 *)
 

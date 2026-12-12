@@ -123,4 +123,5 @@ End Lifting.
 Arguments lax_lift2 {_ _ _ _} _ {_ _ _} _.
 
 Notation "'lift₂[' L ';' f ']'" := (lax_lift2 L f)
+  (at level 0, format "lift₂[ L ;  f ]")
   : monoidal_scope.

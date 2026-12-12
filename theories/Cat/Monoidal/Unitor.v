@@ -21,13 +21,13 @@ Local Open Scope ob_scope.
 Reserved Notation "'𝐈'"
   (at level 0).
 Reserved Notation "'λ[' X ']'"
-  (at level 0).
+  (at level 0, format "λ[ X ]").
 Reserved Notation "'ρ[' X ']'"
-  (at level 0).
+  (at level 0, format "ρ[ X ]").
 Reserved Notation "'λ⁻¹[' X ']'"
-  (at level 0).
+  (at level 0, format "λ⁻¹[ X ]").
 Reserved Notation "'ρ⁻¹[' X ']'"
-  (at level 0).
+  (at level 0, format "ρ⁻¹[ X ]").
 
 (** ** Characterization at a Fixed Unit
 
@@ -39,7 +39,7 @@ Reserved Notation "'ρ⁻¹[' X ']'"
     给定自然同构已包含其逆及自然性；这里只需正向中心性，逆的中心性由此推出。 *)
 
 Minks.Mixin IsTensorUnitors {C : Cat}
-    `{hasBinoidal : HasBinoidal C}
+    `{hasBinoidal : !HasBinoidal C}
     (I : C) (L : (I ⊗-) ≅N IdF) (R : (-⊗ I) ≅N IdF)
   :=
   { unitor_l_central (X : C)
@@ -103,16 +103,16 @@ Notation "'𝐈[' P ']'" := (tensor_unit P)
   (at level 0, format "'𝐈[' P ]")
   : monoidal_scope.
 Notation "'λ[' X ']'" := (tensor_unitor_l X).1
-  (at level 0)
+  (at level 0, format "λ[ X ]")
   : monoidal_scope.
 Notation "'ρ[' X ']'" := (tensor_unitor_r X).1
-  (at level 0)
+  (at level 0, format "ρ[ X ]")
   : monoidal_scope.
 Notation "'λ⁻¹[' X ']'" := (tensor_unitor_l X).2.1
-  (at level 0)
+  (at level 0, format "λ⁻¹[ X ]")
   : monoidal_scope.
 Notation "'ρ⁻¹[' X ']'" := (tensor_unitor_r X).2.1
-  (at level 0)
+  (at level 0, format "ρ⁻¹[ X ]")
   : monoidal_scope.
 
 (** ** Selected Unitor Laws

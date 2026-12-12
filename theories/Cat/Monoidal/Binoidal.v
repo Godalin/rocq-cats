@@ -98,7 +98,7 @@ Minks.Struct BinoidalCat
 
 (** ** 选定作用的定律
 
-    固定具名范畴及其选定张量作用，从两份给定函子律组提供按数学主题命名的定律。 *)
+    固定范畴及选定的张量作用，分别从两组函子律导出左右作用的定律。 *)
 
 Section TensorActions.
 Context {C : Cat} `{BC : !HasBinoidal C}.
@@ -155,12 +155,11 @@ Proof. exact (fmap_comp g f). Qed.
 
 (** ** Fixed-Context Functors
 
-    Fix a binoidal structure on the named category. Bundle left and right
-    context actions as functors and derive their identity and composition laws. *)
+    Fix one tensor argument and bundle the other action as a functor. *)
 
 (** ** 固定上下文函子
 
-    固定具名范畴上的双侧张量结构，将左右上下文作用打包为函子，并导出恒等与复合定律。 *)
+    固定张量的一个参数，将另一侧的作用打包为函子。 *)
 
 (** Tensor with a fixed object on the left. Its object map is derived
     from the same selected tensor, not stored as another choice. *)

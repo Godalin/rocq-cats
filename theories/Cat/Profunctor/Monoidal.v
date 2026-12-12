@@ -274,7 +274,7 @@ Defined.
 Definition ProfMonoidal
   : HasMonoidal K.
 Proof.
-  refine (BifctHasMonoidal AssemblyTensorF I (ProfAssociatorFct (C := C) HC)
+  refine (Bifct_HasMonoidal AssemblyTensorF I (ProfAssociatorFct (C := C) HC)
     ProfLeftUnitorFct ProfRightUnitorFct _ _).
   - exact (prof_monoidal_pentagon (C := C) HC).
   - exact prof_monoidal_triangle.

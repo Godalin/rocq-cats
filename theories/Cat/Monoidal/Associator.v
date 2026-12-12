@@ -20,9 +20,9 @@ Local Open Scope ob_scope.
     其他方向、中心性和五边形约束同一映射，不要求交换律。 *)
 
 Reserved Notation "'α[' X ';' Y ';' Z ']'"
-  (at level 0).
+  (at level 0, format "α[ X ;  Y ;  Z ]").
 Reserved Notation "'α⁻¹[' X ';' Y ';' Z ']'"
-  (at level 0).
+  (at level 0, format "α⁻¹[ X ;  Y ;  Z ]").
 
 (** ** Properties of a Specified Associator
 
@@ -34,7 +34,7 @@ Reserved Notation "'α⁻¹[' X ';' Y ';' Z ']'"
     固定范畴及张量作用。定律只使用给定自然同构，不选择单位或第二份结合子。 *)
 
 Minks.Mixin IsTensorAssoc {C : Cat}
-    `{hasBinoidal : HasBinoidal C}
+    `{hasBinoidal : !HasBinoidal C}
     (a : ∀ X Y : C, ((X ⊗ Y) ⊗-) ≅N (X ⊗-) ∘F (Y ⊗-))
   :=
   { assoc_natural_l (Y Z : C)
@@ -59,8 +59,8 @@ Minks.Mixin IsTensorAssoc {C : Cat}
 
   ; assoc_pentagon (W X Y Z : C)
     : (a W X).1 (Y ⊗ Z) ∘ (a (W ⊗ X) Y).1 Z
-      ≈ (W ⊲ (a X Y).1 Z) ∘
-          ((a W (X ⊗ Y)).1 Z ∘ ((a W X).1 Y ⊳ Z))
+      ≈ (W ⊲ (a X Y).1 Z)
+        ∘ ((a W (X ⊗ Y)).1 Z ∘ ((a W X).1 Y ⊳ Z))
   }.
 
 Arguments assoc_natural_l {_ _ _ _} _ _.
@@ -102,11 +102,11 @@ Arguments isTensorAssoc {_ _ _}.
 
 Notation "'α[' X ';' Y ';' Z ']'"
   := (tensor_assoc X Y Z).1
-  (at level 0)
+  (at level 0, format "α[ X ;  Y ;  Z ]")
   : monoidal_scope.
 Notation "'α⁻¹[' X ';' Y ';' Z ']'"
   := (tensor_assoc X Y Z).2.1
-  (at level 0)
+  (at level 0, format "α⁻¹[ X ;  Y ;  Z ]")
   : monoidal_scope.
 
 (** ** Natural Views and Selected Laws
@@ -116,7 +116,7 @@ Notation "'α⁻¹[' X ';' Y ';' Z ']'"
 
 (** ** 自然视图及选定定律
 
-    固定结合子，不假设单位子。所有视图保留保存的正向及逆分量，定律读取其证据。 *)
+    固定结合子，不假设单位子。所有视图沿用给定的正向分量和逆分量。 *)
 
 Section Laws.
 Context {C : Cat}

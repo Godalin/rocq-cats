@@ -118,7 +118,7 @@ Qed.
 (** The induced functor on monoid objects maps homomorphisms by [fmap L].
     Its respectfulness and category laws are inherited from [L]. *)
 
-(** 幺半群对象上的诱导函子用 [fmap L] 映射同态；其保相等性及范畴律继承自 [L]。 *)
+(** 诱导函子用 [fmap L] 映射同态，保相等性及函子律继承自 [L]。 *)
 
 Program Definition LaxMonoidF
   : Fct (MonoidCat C) (MonoidCat D)
@@ -177,7 +177,7 @@ Proof.
     rewrite <- comp_assoc,
       (nat_naturality α m[A]), comp_assoc, (Ht A A).
     rewrite <- comp_assoc. reflexivity.
-Defined.
+Qed.
 
 (** The same components are natural in monoid homomorphisms. *)
 
@@ -204,7 +204,7 @@ Lemma lax_monoid_nt_proper
     (Hβ : is_lax_monoidal_hom L K β)
     (E : α ≈N β)
   : LaxMonoidN α Hα ≈N LaxMonoidN β Hβ.
-Proof. intros A. exact (E A). Defined.
+Proof. intros A. exact (E A). Qed.
 
 (** Transport respects the identity monoidal transformation. *)
 
@@ -213,9 +213,8 @@ Proof. intros A. exact (E A). Defined.
 Lemma lax_monoid_nt_id (L : LaxMonoidalFct C D)
   : LaxMonoidN IdN (lax_monoidal_hom_id L) ≈N IdN.
 Proof.
-  intros A.
-  change (@id D (L A) ≈ @id D (L A)). reflexivity.
-Defined.
+  intros A. change (id[L A] ≈ id[L A]). reflexivity.
+Qed.
 
 (** Transport respects vertical composition in designated equality. *)
 
@@ -230,7 +229,7 @@ Lemma lax_monoid_nt_comp
     ≈N (LaxMonoidN β Hβ ∘Nv LaxMonoidN α Hα).
 Proof.
   intros A. change (β A ∘ α A ≈ β A ∘ α A). reflexivity.
-Defined.
+Qed.
 
 (** The existing lax monoid functors now vary functorially with the lax
     functor, providing a general client of monoidal natural transformations. *)
@@ -245,10 +244,10 @@ Program Definition LaxMonoidTransportF
   {|fobj := LaxMonoidF
   ; fmap L K α := LaxMonoidN α.1 α.2
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation.
   intros [α Hα] [β Hβ] E.

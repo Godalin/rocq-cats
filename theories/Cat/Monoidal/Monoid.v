@@ -26,7 +26,7 @@ Local Open Scope ob_scope.
     数据可能不同的完整结构包。 *)
 
 Minks.Mixin IsMonoidObj {C : Cat}
-    `{MC : HasMonoidal C}
+    `{MC : !HasMonoidal C}
     (A : C) (e : Hom 𝐈 A) (m : Hom (A ⊗ A) A)
   :=
   { monoid_obj_unit_l : m ∘ (e ⊗ id) ≈ λ[A]
@@ -44,7 +44,7 @@ Arguments monoid_obj_assoc {_ _ _ _ _} _.
 (** 在 [A] 上选定单位和乘法，并验证它们的交换图。 *)
 
 Minks.Mixin HasMonoidObj {C : Cat}
-    `{MC : HasMonoidal C} (A : C)
+    `{MC : !HasMonoidal C} (A : C)
   :=
   { monoid_obj_unit : Hom 𝐈 A
   ; monoid_obj_mul : Hom (A ⊗ A) A
@@ -61,7 +61,7 @@ Arguments isMonoidObj {_ _} _ {_}.
 (** 幺半群对象打包一个载体对象及其上选定的幺半群结构。 *)
 
 Minks.Struct MonoidObj (C : Cat)
-    `{MC : HasMonoidal C}
+    `{MC : !HasMonoidal C}
   extends @Ob C
   with  hasMonoidObj as hasMonoidObj
     : HasMonoidObj [C, MC, carrier].
@@ -72,11 +72,11 @@ Arguments hasMonoidObj {_ _} _.
 
 Notation "'e[' A ']'"
   := (@monoid_obj_unit _ _ _ (hasMonoidObj A))
-  (at level 0)
+  (at level 0, format "e[ A ]")
   : monoidal_scope.
 Notation "'m[' A ']'"
   := (@monoid_obj_mul _ _ _ (hasMonoidObj A))
-  (at level 0)
+  (at level 0, format "m[ A ]")
   : monoidal_scope.
 
 (** ** Homomorphisms of Monoid Objects
@@ -87,10 +87,11 @@ Notation "'m[' A ']'"
 
 (** ** 幺半群对象的同态
 
-    固定 [C] 上的幺半结构 [MC]，以保持单位和乘法定义同态，比较底层箭头，并构造恒等与复合同态。 *)
+    固定 [C] 上的幺半结构 [MC]，以保持单位和乘法定义同态。
+    按底层箭头比较同态，并构造恒等与复合同态。 *)
 
 Section MonoidMorphisms.
-Context {C : Cat} `{MC : HasMonoidal C}.
+Context {C : Cat} `{MC : !HasMonoidal C}.
 
 (** A homomorphism preserves the unit and multiplication. The commuting
     diagrams are Type-valued evidence, not an equality of structure records. *)
@@ -165,7 +166,7 @@ End MonoidMorphisms.
 
 (** ** 幺半群对象范畴
 
-    固定范畴 [C] 及其选定的幺半结构，将其幺半群对象组装为范畴，并定义忠实的忘却函子。 *)
+    固定范畴 [C] 及其幺半结构，构造幺半群对象范畴和忠实忘却函子。 *)
 
 Section MonoidCategories.
 
@@ -205,10 +206,10 @@ Program Definition MonoidForgetF
   {|fobj A := A
   ; fmap A B f := f.1
   ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
   |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. reflexivity. Qed.

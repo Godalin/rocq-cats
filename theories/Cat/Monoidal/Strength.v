@@ -16,7 +16,7 @@ Local Open Scope ob_scope.
     不同于 lax tensorator，也不同于幺半比较的可逆性。 *)
 
 Minks.Mixin HasStrength {C : Cat}
-  `{MC : HasMonoidal C} (F : Fct C C)
+    `{MC : !HasMonoidal C} (F : Fct C C)
   :=
   (** The two-variable natural map retains an ordinary left context. *)
 
@@ -47,16 +47,16 @@ Arguments strength_assoc {_ _ _} _ _ _ _.
 
 Notation "'st[' X ';' Y ']'"
   := (strengthN (X, Y))
-  (at level 0)
+  (at level 0, format "st[ X ;  Y ]")
   : monoidal_scope.
 
 (** Naturality substitutes ordinary maps in the context and effectful input. *)
 
 (** 自然性在上下文及带效应输入中代入通常映射。 *)
 
-Lemma strength_natural {C : Cat} `{MC : HasMonoidal C}
+Lemma strength_natural {C : Cat} `{MC : !HasMonoidal C}
     {F : Fct C C} `{S : !HasStrength F}
     {X X' Y Y' : C} (f : Hom X X') (g : Hom Y Y')
   : st[X'; Y'] ∘ (f ⊗ fmap F g)
-    ≈ fmap F (f ⊗ g)%hom ∘ st[X; Y].
+    ≈ fmap F (f ⊗ g) ∘ st[X; Y].
 Proof. exact (nat_naturality strengthN (f, g)). Qed.

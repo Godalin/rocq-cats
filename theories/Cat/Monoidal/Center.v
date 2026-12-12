@@ -32,7 +32,7 @@ Definition is_central
 
 (** ** 中心态射与中心
 
-    固定双侧张量范畴，导出中心态射的闭包与取逆定律，再构造具有继承作用的中心范畴。 *)
+    固定双侧张量范畴，推导中心态射的闭包与取逆定律，再构造中心范畴。 *)
 
 (** Centrality is invariant under specified hom equality. *)
 
@@ -143,8 +143,8 @@ Proof. exact (snd (Hg X Y f)). Qed.
 
 Lemma tensor_context_eq {Z W : C} (p : Z = W)
     {X Y : C} (f : Hom X Y)
-  : eq_to_hom (f_equal (λ Q, Q ⊗ Y) p) ∘ (Z ⊲ f) ≈
-      (W ⊲ f) ∘ eq_to_hom (f_equal (λ Q, Q ⊗ X) p).
+  : eq_to_hom (f_equal (λ Q, Q ⊗ Y) p) ∘ (Z ⊲ f)
+    ≈ (W ⊲ f) ∘ eq_to_hom (f_equal (λ Q, Q ⊗ X) p).
 Proof.
   pose proof (fst (eq_to_hom_central p X Y f)) as H.
   rewrite !tensor_r_eq_to_hom in H. exact H.

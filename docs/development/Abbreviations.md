@@ -1729,7 +1729,7 @@ view recovers ordinary functors. Existing `Fct` fields are unchanged.
 | `BinoidalCat C` | `HasBinoidal C`; the complete `BinoidalCat` owns `C` |
 | `BinoidalC` | Stored `BinoidalCatToCat` |
 | `PremonoidalB` | `PremonoidalCatToBinoidalCat` on the complete record |
-| Fixed-category `BifunctorBinoidal` | `BifctHasBinoidal`; `BifctBinoidal` is the complete bundle |
+| Fixed-category `BifunctorBinoidal` | `Bifct_HasBinoidal`; `BifctBinoidalCat` is the complete bundle |
 | Fixed-category `ArrowBinoidal` | `ArrowHasBinoidal`; `ArrowBinoidal` is the complete bundle |
 
 `MakeBinoidalCat` is the direct constructor. `hasBinoidal` selects the
@@ -1877,7 +1877,7 @@ and ancestor views. The bundled interchange field is `Magmoidal.isMagmoidal`.
 | --- | --- |
 | `MonoidalCat C` | `HasMonoidal C` |
 | `MonoidalToHasPremonoidal`, `monoidal_hasPremonoidal`, `HasMonoidalToHasPremonoidal` | `HasMonoidal_associator`, `HasMonoidal_unitors`, `HasMonoidal_isPremonoidal` |
-| `BifunctorMonoidal` on a fixed category | `BifctHasMonoidal` |
+| `BifunctorMonoidal` on a fixed category | `Bifct_HasMonoidal` |
 | `CartMonoidal` on a fixed category, `CartHasMonoidal` | `CartCat_HasMonoidal` |
 | `binoidal_scope`, `premonoidal_scope` | `monoidal_scope` (`%monoidal`) |
 | `⊗m` | `⊗` in `hom_scope` |
@@ -1885,7 +1885,7 @@ and ancestor views. The bundled interchange field is `Magmoidal.isMagmoidal`.
 | `HasAssociator`, `HasAssoc` | `HasTensorAssoc` |
 | `hasAssociator`, `hasAssoc` | The generated `associator` projection of the enclosing structure |
 | `HasUnitors`, `IsUnitors`, `isUnitors` | `HasTensorUnitors`, `IsTensorUnitors`, `isTensorUnitors` |
-| `BifunctorHasAssociator` | `BifctHasAssoc` |
+| `BifunctorHasAssociator` | `Bifct_HasTensorAssoc` |
 | `binoidal_tensor`, `binoidal_l`, `binoidal_r` | `tensor`, `tensor_l`, `tensor_r` |
 | `binoidal_l_*`, `binoidal_r_*`, `binoidal_context_eq` | `tensor_l_*`, `tensor_r_*`, `tensor_context_eq` |
 | `BinoidalLF`, `BinoidalRF` | `TensorAtLF`, `TensorAtRF` |
@@ -1907,7 +1907,7 @@ and ancestor views. The bundled interchange field is `Magmoidal.isMagmoidal`.
 | `monoidalCat_hasInterchange`, `monoidalCat_isMagmoidal` | `MonoidalCat_interchange` |
 | `monoidal_associator`, `monoidal_left_unitor`, `monoidal_right_unitor` | `TensorAssocIsoN`, `TensorUnitorLIsoN`, `TensorUnitorRIsoN` |
 | `monoidal_pentagon`, `monoidal_triangle` | `tensor_pentagon`, `tensor_map_triangle` |
-| `bifunctor_monoidal_iso` | `bifct_tensor_iso` |
+| `bifunctor_monoidal_iso` | `BifctTensorIso` |
 | `tensorF MC` for a fixed monoidal structure | `tensorF (isMagmoidal MC)` |
 
 Use `Bifct` and `bifct_` for the reviewed Monoidal tensor family. This
@@ -1915,19 +1915,20 @@ includes the assembly module `Bifct.v` under [Cat/Monoidal](../../theories/Cat/M
 
 | Previous identifier | Current identifier |
 | --- | --- |
-| `BifunctorBinoidal` | `BifctBinoidal` |
-| `BifunctorHasAssoc` | `BifctHasAssoc` |
-| `BifunctorHasBinoidal` | `BifctHasBinoidal` |
-| `BifunctorHasMonoidal` | `BifctHasMonoidal` |
-| `BifunctorHasPremonoidal`, `BifctHasPremonoidal` | `BifctHasAssoc`, `BifctHasUnitors` |
-| `BifctIsPremonoidal` | Triangle supplied directly in `BifctMonoidal` |
-| `BifunctorHasUnitors` | `BifctHasUnitors` |
-| `BifunctorMonoidal` | `BifctMonoidal` |
-| `BifunctorTensorInterchange` | `BifctTensorInterchange` |
+| `BifunctorBinoidal`, `BifctBinoidal` | `BifctBinoidalCat` |
+| `BifunctorHasAssoc`, `BifctHasAssoc` | `Bifct_HasTensorAssoc` |
+| `BifunctorHasBinoidal`, `BifctHasBinoidal` | `Bifct_HasBinoidal` |
+| `BifunctorHasMonoidal`, `BifctHasMonoidal` | `Bifct_HasMonoidal` |
+| `BifunctorHasPremonoidal`, `BifctHasPremonoidal` | `Bifct_HasTensorAssoc`, `Bifct_HasTensorUnitors` |
+| `BifctIsPremonoidal` | `Bifct_IsPremonoidal` supplies the triangle locally |
+| `BifctMagmoidal`, `BifctSemigroupal` | Use `MakeMagmoidalCat` or `MakeSemigroupalCat` with the selected components |
+| `BifunctorHasUnitors`, `BifctHasUnitors` | `Bifct_HasTensorUnitors` |
+| `BifunctorMonoidal`, `BifctMonoidal` | `BifctMonoidalCat` |
+| `BifunctorTensorInterchange`, `BifctTensorInterchange` | `Bifct_IsMagmoidal` |
 | `BifunctorTensorN` | `BifctTensorN` |
-| `bifunctor_arrow_central` | `bifct_arrow_central` |
+| `bifunctor_arrow_central`, `bifct_arrow_central` | `tensor_arrow_central` via `Bifct_IsMagmoidal` |
 | `bifunctor_sequence` | `bifct_sequence` |
-| `bifunctor_tensor_iso` | `bifct_tensor_iso` |
+| `bifunctor_tensor_iso`, `bifct_tensor_iso` | `BifctTensorIso` |
 
 The triple tensor functors `Tensor3LF` and `Tensor3RF` share the source
 `(C ×C C) ×C C`. In `monoidal_scope`, applying them to an explicit triple
@@ -1942,9 +1943,11 @@ as `tensor_sequence f g`. The component notation `α`, `λ`, and
 `ρ` reads the forward arrows of the selected isomorphisms. Their inverse
 witnesses are the second projections of the same isomorphisms.
 
-`BifctMonoidal` and `CartMonoidalCat` now return complete `MonoidalCat`
-values. Fixed-category clients such as strength and monoid objects take
-`HasMonoidal` on their supplied categories.
+`Bifct_HasMonoidal` and `BifctMonoidalCat` use the same selected components
+without constructing intermediate named bundles. Likewise, `CartMonoidalCat`
+returns a complete `MonoidalCat` from the cartesian components.
+Fixed-category clients such as strength and monoid objects take `HasMonoidal`
+on their supplied categories.
 
 ## Wedge and coend constructors
 
