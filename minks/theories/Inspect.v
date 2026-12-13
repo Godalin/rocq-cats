@@ -43,8 +43,6 @@ Elpi Accumulate lp:{{
   input-text _ T L :- (@ppall! => coq.term->string T S), L is "(" ^ S ^ ")".
 
   pred projection-app i:term, o:constant, o:list term.
-  projection-app (app [primitive (proj P _) | Args]) C Args :- !,
-    coq.env.primitive-projection? P C _.
   projection-app T C Args :-
     coq.safe-dest-app T Head Args, Args = [_ | _], head-ref Head (const C),
     coq.env.projection? C _.

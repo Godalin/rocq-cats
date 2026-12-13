@@ -334,8 +334,10 @@ without adding a constructor argument or dropping the view.
   a record literal (`{| ... |}`) is rejected when the record contains an
   anonymous definition, even if the literal supplies every stored field.
 - **Coercions.** The first whole value in the final layout is primary.
-  Its projection is `NameToHead` (or `Name_key` for `Type`). Only this
-  base projection is a coercion. Further bases use `Name_key` explicitly.
+  Its projection is `NameToHead` (or `Name_key` for `Type`). A primitive
+  projection counts as a head. For example, `over element : Sorted_carrier S`
+  in `Element` generates `ElementToSorted_carrier`. Only the primary base
+  projection is a coercion. Further bases use `Name_key` explicitly.
   A relative interface retains the same choice even when the primary
   base is fixed. A direct parent view is a coercion only if it has no
   primary base or its primary key maps to the child's primary key.

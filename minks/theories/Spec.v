@@ -233,7 +233,11 @@ Elpi File minks.spec lp:{{
 
   % The global head of a type, read without checking its universe instance.
   pred head-ref i:term, o:gref.
-  head-ref T Ref :- coq.safe-dest-app T H _, (H = global R ; H = pglobal R _), !, Ref = R.
+  head-ref T Ref :-
+    coq.safe-dest-app T H _,
+    (H = global R ; H = pglobal R _ ;
+     H = primitive (proj P _), coq.env.primitive-projection? P C _, R = const C),
+    !, Ref = R.
 
   % The mixin head of a field type, when it is a registered mixin.
   pred mixin-head i:term, o:option gref.
