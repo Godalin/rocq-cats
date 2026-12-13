@@ -45,6 +45,17 @@ Example base_coercion (S : Sorted)
   : (S : Type) = Sorted_carrier S
   := eq_refl.
 
+(** A whole base can itself be a primitive projection. *)
+
+Minks.Struct Element (S : Sorted)
+  over element : Sorted_carrier S.
+Minks.Inspect Element.
+Check ElementToSorted_carrier : ∀ S : Sorted, Element S → S.
+
+Example element_coercion (S : Sorted) (x : S)
+  : (MakeElement S x : S) = x
+  := eq_refl.
+
 (** Inheritance and inspection must reject incomplete field identities.
     The synthetic signature exists only within its query. *)
 

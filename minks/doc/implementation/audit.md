@@ -16,6 +16,9 @@ The syntax bridge passes base applications to Rocq alongside parent
 applications. Elpi introduces them through the same component telescope
 and key registry as `with` entries. A whole base has the same module-scoped key identity as any
 other component. An unregistered type after `extends` is rejected.
+[NativeParents.v](../../tests/NativeParents.v) also checks that a primitive
+projection used as a base has the same head for naming and inspection, and
+that the generated coercion reduces to the supplied value.
 
 ## Parent order and witness sharing
 
