@@ -17,7 +17,7 @@ and explains where the abstract constructions meet their concrete models.
 ## Development standards
 
 - [Mathematical interfaces](development/HierarchyDevelopment.md) covers declaring components with Minks, shared choices, implicit arguments and instance search.
-- [Minks migration workflow](development/MinksMigration.md) collects Monoid, Monoidal and later migration experience, with a consumer pilot and checks for layout, binders, Sections, transport, proofs, modules and actual clients. Its [whole-library plan](development/MinksMigration.md#library-completion-plan) orders complete application modules before general constructions and foundations.
+- [Minks migration workflow](development/MinksMigration.md) covers declarations, proofs and consumers. The [final inventory](development/MinksMigration.md#wave-e-final-closure) accounts for migrated interfaces and retained native records.
 - [Rocq source layout](development/CodeStyle.md) covers declarations, line breaks and proofs, including the [notation precedence table](development/CodeStyle.md#notation-precedence). The [abbreviation map](development/Abbreviations.md) records public names.
 - [Development checks](development/Testing.md) and [parallel development](development/ParallelDevelopment.md) describe validation and worktree integration.
 - [Building the reading editions](development/Documentation.md) gives the commands. [Export requirements](development/ExportRequirements.md) defines the presentation of source coqdoc in those editions.

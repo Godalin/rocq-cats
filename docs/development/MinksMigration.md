@@ -23,9 +23,10 @@ architecture. The [source layout guide](CodeStyle.md),
 apply to the hand-written declarations and clients too. Use their current
 rules rather than copying a historical declaration wholesale.
 
-For the concrete order and remaining modules, use the
-[library completion plan](#library-completion-plan) and its
-[complete handwritten-declaration inventory](#handwritten-declaration-inventory).
+See [Wave E](#wave-e-final-closure) for the completed inventory and
+[the migration plan](#library-completion-plan) for the order of work.
+The [original declaration list](#handwritten-declaration-inventory) records
+the starting point and the reasons for keeping native data records.
 
 ## Lessons from the Monoid migration
 
@@ -147,8 +148,8 @@ for a separate commit or integration request.
   a dual through the original theory on opposite categories, with ordinary
   wrappers for its operations and laws. Keep the Type-valued data and the
   specified equality, without equating functions or law records.
-- Decide which supplied data should remain native: a functor, category,
-  object, arrow or commuting square can be stored with `over`. An ordinary
+- Decide which supplied data to keep whole. A functor, category, object,
+  arrow or commuting square can be stored with `over`. An ordinary
   input is not necessarily a hierarchy component. Reuse general arrow,
   transport or inverse theory when it already supplies the construction.
   Do not migrate plain dependent data such as an interval into a chosen
@@ -638,23 +639,47 @@ computation needs the witness chosen by `f`.
 
 ### Wave E: final closure
 
-Re-scan the final source and include newly introduced interfaces. Check all
-application and already-Minks families for outstanding handwritten work and
-retired names/paths. Review selected components, ordinary and explicit public
-calls, section discharge, layout, coqdoc and proof transparency. Run the final
-exact library/full Cats boundary and change-driven independent checks under
-[Testing.md](Testing.md). No Minks development or full export claim is implied.
+At [`c6540c96`](https://github.com/Godalin/rocq-cats/commit/c6540c96766cd9b898570f47ac69fe702a63dc77),
+all 56 targets from the original inventory are Minks declarations.
+Of these, 27 are mixins and 29 are structures.
+The 11 remaining handwritten records match the [retention list](#handwritten-declaration-inventory).
+
+| Declarations in `theories/` | Original snapshot | Wave E |
+| --- | ---: | ---: |
+| Rocq source modules | 632 | 847 |
+| Handwritten `Class` | 33 | 0 |
+| Handwritten `Record` | 34 | 11 |
+| `Minks.Mixin` | 56 | 132 |
+| `Minks.Struct` | 34 | 70 |
+| Relative exports | 4 | 7 |
+
+The counts exclude comments and generated Rocq declarations. Relative
+exports include the new `HasCart`, `HasCC` and `IsRegular` interfaces.
+The original `ProfunctorTripleCowedge` now appears as `ProfTripleCowedge`.
+
+A one-off check loaded the declaring modules with `Require` and ran
+`Minks.Inspect` on all 209 qualified names. It found 70 structures and
+139 mixins, including the seven relative exports. This checks that their
+metadata survives module loading. The tests below check the resulting
+Rocq interfaces.
+
+Use `@check-library` and `@check-tests` together for the final boundary.
+Representative checks cover [selected structures and rewriting](../../tests/category/StructureUniverses.v),
+[monad operations with competing instances](../../tests/category/MonadPacking.v),
+[shared monoidal components](../../tests/category/MonoidalExports.v),
+[explicit regular-category choices](../../tests/category/Regular.v)
+and [transport in a nonconstant family](../../tests/dtt/UnitModel.v).
 
 ### Handwritten-declaration inventory
 
-This inventory is source-pinned to the snapshot above, not a live session
-registry. Each name appears once. A migration entry includes its actual
-clients; a retained entry still requires adaptation if a parent changes.
+This inventory covers the 67 handwritten declarations at `9bff4f98`.
+Each name appears once. A migration includes its actual clients.
+Review retained records whenever a parent changes.
 Plain `Definition is_*` predicates, relation inductives and aliases such as
 cones keep their mathematical roles; they are not missing Minks components
 merely because they are ordinary Rocq definitions.
 
-| Unit | Handwritten declarations to migrate |
+| Unit | Handwritten declarations migrated |
 | --- | --- |
 | A1 | `Monad`, `StrongMonad` |
 | A2 | `Arrow`, `ArrowApply` |
@@ -679,23 +704,21 @@ merely because they are ordinary Rocq definitions.
 | D3 | `Cat` |
 | D4 | `SetC`, `FunS_resp` |
 
-The name `Clos` here denotes the current closure **operator with laws** in
-`Set/Closure/Core.v`; it is a migration target. This does not convert raw
-generated closure relations into Minks structures. Follow the approved naming
-map when resolving the operator's public name, rather than inferring its
-role from its old abbreviation alone.
+`Clos` denotes the closure operator in [Set/Closure/Core.v](../../theories/Set/Closure/Core.v).
+It stores a map and its `IsClos` laws. Raw generated closure relations
+remain inductive relations.
 
 | Retained handwritten declaration | Reason and review obligation |
 | --- | --- |
 | `LiftT` in [Set/Core.v](../../theories/Set/Core.v) | A single-field universe-raising wrapper. Preserve `Lift`/`lower` computation. |
 | `is_unique` in [Meta.v](../../theories/Meta.v) | Generic logical/computational witness for a predicate on a supplied value, not a selected hierarchy interface. Preserve the witness projections. |
-| `ArrowOb` in [Arrow/Core.v](../../theories/Cat/Arrow/Core.v) | Native dependent endpoint-and-arrow data; its commuting morphisms migrate in C1. |
-| `SliceOb` in [Slice/Core.v](../../theories/Cat/Slice/Core.v) | Native domain and arrow into a fixed base; its law-bearing morphisms migrate in C1. |
-| `CommaOb` in [Comma/Core.v](../../theories/Cat/Comma/Core.v) | Native two-endpoint and connecting-arrow data; its law-bearing morphisms migrate in C1. |
+| `ArrowOb` in [Arrow/Core.v](../../theories/Cat/Arrow/Core.v) | Native dependent endpoint-and-arrow data. C1 covers the commuting morphisms. |
+| `SliceOb` in [Slice/Core.v](../../theories/Cat/Slice/Core.v) | Native domain and arrow into a fixed base. C1 covers the morphisms and their laws. |
+| `CommaOb` in [Comma/Core.v](../../theories/Cat/Comma/Core.v) | Native two-endpoint and connecting-arrow data. C1 covers the morphisms and their laws. |
 | `Chain` in [Chain.v](../../theories/Cat/Chain.v) | Finite vertices and adjacent arrows, with no independent operations or laws. Preserve path evaluation. |
 | `Interval` in [Homotopy/Core.v](../../theories/Cat/Homotopy/Core.v) | Native object and two selected endpoints relative to supplied terminal data; no extra laws or global interval choice. |
-| `Cocone` in [Diagram/Dual.v](../../theories/Cat/Diagram/Dual.v) | A single wrapper around the opposite cone; do not independently regenerate the dual construction. Adapt its underlying transformation when Nat changes. |
-| `Cowedge` in [Coend/Wedge.v](../../theories/Cat/Coend/Wedge.v) | A single wrapper around the opposite wedge. Adapt to the migrated Wedge while retaining the same opposite data. |
+| `Cocone` in [Diagram/Dual.v](../../theories/Cat/Diagram/Dual.v) | A single wrapper around the opposite cone keeps its chosen transformation. |
+| `Cowedge` in [Coend/Wedge.v](../../theories/Cat/Coend/Wedge.v) | A single wrapper around the opposite wedge. Keep the same opposite data. |
 | `HeadBetaStep` in [STLC/HeadReduction.v](../../theories/STLC/HeadReduction.v) | An observation certificate for a specified reduction edge, not an operational structure to select. Preserve its small universe and reconstruction. |
 | `HeadResult` in [STLC/HeadNormalization.v](../../theories/STLC/HeadNormalization.v) | An algorithm result retaining endpoint, path and terminal observation. Preserve computational witnesses; do not turn it into model selection. |
 
