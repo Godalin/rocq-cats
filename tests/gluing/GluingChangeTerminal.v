@@ -63,8 +63,8 @@ Context (HT1 : is_terminal (H (@Term C TC)))
 (** Explicit preservation retains the named source gluing choices. *)
 
 Definition independent_changed_cartesian
-  : IsCartF (GluingChangeF H K α) (@Gluing_HasTerminal C D F TC)
-      (Gluing_HasProduct F source)
+  : @IsCartF _ _ (@Gluing_HasTerminal C D F TC)
+      (Gluing_HasProduct F source) (GluingChangeF H K α)
   := GluingChange_IsCartF H K α source base target image HT1 Hα1.
 
 End IndependentTerminalChange.
@@ -113,8 +113,8 @@ Context (HT1 : is_terminal (H (@Term C TC)))
 (** Explicit preservation retains the named source gluing choices. *)
 
 Definition reversed_changed_cartesian
-  : IsCartF (GluingChangeF H K α) (@Gluing_HasTerminal C D F TC)
-      (Gluing_HasProduct F source)
+  : @IsCartF _ _ (@Gluing_HasTerminal C D F TC)
+      (Gluing_HasProduct F source) (GluingChangeF H K α)
   := GluingChange_IsCartF H K α source base target image HT1 Hα1.
 
 End ReversedTerminalChange.
@@ -285,10 +285,10 @@ Definition empty_stable_boundary_iso
 Definition empty_stable_cartesian
   : @IsCartF (Gluing (ConstF SetCat EmptyS))
       (Gluing (ConstF SetCat EmptyS))
-      (GluingChangeF IdF (ConstF SetCat EmptyS) EmptyStableBoundaryN)
       (Gluing_HasTerminal (ConstF SetCat EmptyS))
       (Gluing_HasProduct (ConstF SetCat EmptyS)
         empty_constant_preserves_products)
+      (GluingChangeF IdF (ConstF SetCat EmptyS) EmptyStableBoundaryN)
   := GluingChange_IsCartF IdF (ConstF SetCat EmptyS) EmptyStableBoundaryN
       empty_constant_preserves_products (λ A B, product_universal)
       empty_constant_preserves_products empty_constant_preserves_products
@@ -303,7 +303,8 @@ Definition empty_stable_target_not_terminal
 (** The stored finite-product preservation value retains its base mediator. *)
 
 Example empty_stable_terminal_base_computes
-  : comma_right (@fct_terminal _ _ _ _ _ empty_stable_cartesian
+  : comma_right (fct_terminal (PreservesTerminal :=
+      IsCartF_preservesTerminal empty_stable_cartesian)
       (GluingTerminal (ConstF SetCat EmptyS) UnitS)).1 tt = tt.
 Proof. reflexivity. Defined.
 

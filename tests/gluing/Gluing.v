@@ -170,8 +170,8 @@ Defined.
 (** The right projection's finite-product preservation is explicitly enabled. *)
 
 Definition identity_gluing_right_cartesian
-  : IsCartF (GluingRightF (@IdF SetCat)) (Gluing_HasTerminal IdF)
-      identity_gluing_products
+  : @IsCartF _ _ (Gluing_HasTerminal IdF) identity_gluing_products
+      (GluingRightF (@IdF SetCat))
   := GluingRight_IsCartF IdF (λ X Y, product_universal).
 
 (** ** Terminality without Preservation by the Gluing Functor

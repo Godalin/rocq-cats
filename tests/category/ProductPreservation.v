@@ -79,8 +79,8 @@ End SmallEquality.
 (** ** Explicit Setoid Choices and Native Computation
 
     Use standard products and enable exponentials locally. Identity comparisons compute
-    without evaluating universal-property proofs. The old cartesian API
-    continues to use the very same product mediator. *)
+    without evaluating universal-property proofs. The mixin interface
+    uses the same product mediator. *)
 
 Section SetoidComparisons.
 Local Existing Instance SetCat_HasExponential.
@@ -102,9 +102,9 @@ Proof. reflexivity. Defined.
 (** The existing API keeps native computation after the proof extraction. *)
 
 Example cartesian_product_computes
-  : @fct_product_inv SetCat SetCat IdF SetCat_HasTerminal
+  : @fct_product_inv SetCat SetCat IdF
       SetCat_HasProduct SetCat_HasProduct
-      (IdF_IsCartF SetCat SetCat_HasTerminal SetCat_HasProduct)
+      (IdF_PreservesProduct SetCat)
       BoolS BoolS (false, true) = (false, true).
 Proof. reflexivity. Defined.
 
@@ -112,9 +112,9 @@ Proof. reflexivity. Defined.
 
 Example cartesian_exp_computes
   : @fct_exp_cmp SetCat SetCat IdF
-      SetCat_HasTerminal SetCat_HasProduct SetCat_HasExponential
       SetCat_HasProduct SetCat_HasExponential
-      (IdF_IsCartF SetCat SetCat_HasTerminal SetCat_HasProduct)
+      SetCat_HasProduct SetCat_HasExponential
+      (IdF_PreservesProduct SetCat)
       BoolS BoolS id_resp false = false.
 Proof. reflexivity. Defined.
 
@@ -142,12 +142,22 @@ Definition empty_constant_not_terminal (H : is_terminal EmptyS)
   : Empty_set
   := (H UnitS).1 tt.
 
+(** Only binary products are preserved. No terminal witness is available
+    to assemble a cartesian functor. *)
+
+Local Instance empty_PreservesProduct : PreservesProduct (ConstF SetCat EmptyS)
+  := {|fct_product := empty_constant_preserves_products|}.
+
+Fail Definition empty_terminal : PreservesTerminal (ConstF SetCat EmptyS)
+  := ltac:(typeclasses eauto).
+Fail Definition empty_cartesian : IsCartF (ConstF SetCat EmptyS)
+  := ltac:(typeclasses eauto).
+
 (** The weak exponential comparison is available for this functor. *)
 
 Definition empty_constant_exp_cmp
   : EmptyS →r (EmptyS →S EmptyS)
-  := exp_cmp (ConstF SetCat EmptyS)
-      empty_constant_preserves_products BoolS BoolS.
+  := fct_exp_cmp (ConstF SetCat EmptyS) BoolS BoolS.
 
 (** Its inverse would send the identity function to an empty element. *)
 

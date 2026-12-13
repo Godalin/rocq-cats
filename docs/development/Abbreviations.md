@@ -86,6 +86,23 @@ the implemented batch have migrated; the remaining families are tracked below.
 | Groupoid | `Gpd` | No change to `IsGroupoid C` in this batch |
 | Monoid, monoidal, monad | `Monoid`, `Monoidal`, `Monad` | Keep complete stems |
 
+## Cartesian functor components
+
+`CartFct` now exports `IsCartF` over its underlying functor. Use
+`IsCartF F` for inferred choices or `@IsCartF C D TC PC F` for named ones.
+The relative interface splits into `PreservesTerminal` and `PreservesProduct`.
+
+| Previous use | Current use | Source |
+| --- | --- | --- |
+| `isCartF F` on a cartesian functor | `CartFctToIsCartF F` | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
+| `MakeCartFct F H` | `CartFctOfIsCartF F H` or `MakeCartFct F HT HP` for separate witnesses | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
+| `IsCCCF_isCartF H` | `IsCCCF_preservesTerminal H` and `IsCCCF_preservesProduct H`, or infer `IsCartF` from both | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
+| `TermSyntaxIsCartF` | `TermSyntax_IsCartF` | [STLC/TermCartesianEmbedding.v](../../theories/STLC/TermCartesianEmbedding.v) |
+
+The library and tests passed `@check-library @check-tests`, including
+[reassembly](../../tests/Interfaces.v), [product-only comparison](../../tests/category/ProductPreservation.v)
+and [independent universe bounds](../../tests/category/CCCCategory.v).
+
 ## Equivalence transport
 
 Name a witness for a fixed subject `<subject>_<Class>`, including a relative
@@ -158,7 +175,7 @@ renamed bundles and adjunctions have consistent direct clients.
 | `FreeFunctor` | `FreeFct` | [Cat/FreeObject/Adjunction.v](../../theories/Cat/FreeObject/Adjunction.v) |
 | `FreeFunctorChoiceN` | `FreeFctChoiceN` | [Cat/FreeObject/Adjunction.v](../../theories/Cat/FreeObject/Adjunction.v) |
 | `CartesianFunctor` | `CartFct` | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
-| `CartesianFunctorFromPreservation` | `MakeCartFct` | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
+| `CartesianFunctorFromPreservation` | `CartFctOfIsCartF` | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
 | `CCCFunctor` | `CCCFct` | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
 | `CCCFunctorFromPreservation` | `CCCFctOfIsCCCF` | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
 | `CCCFunctor_IsCCCF` | `CCCFctToIsCCCF` | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
@@ -189,8 +206,8 @@ renamed bundles and adjunctions have consistent direct clients.
 | `CartesianF` | `CartFctToFct` | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
 | `IdCartesianF` | `IdCartF` | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
 | `CompCartesianF` | `CompCartF` | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
-| `cartesian_isCartesianF` | `isCartF` | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
-| `isCartesianF` | `IsCCCF_isCartF` | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
+| `cartesian_isCartesianF` | `CartFctToIsCartF` | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
+| `isCartesianF` | `IsCCCF_preservesTerminal`, `IsCCCF_preservesProduct` | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
 | `TypeInterpretF_IsCartesianF` | `TypeInterpretF_IsCartF` | [STLC/TypeInterpretation.v](../../theories/STLC/TypeInterpretation.v) |
 | `VertexNerveF_IsCartesianF` | `VtxNerveF_IsCartF` | [Instance/Set/Simplicial/Vertex/Cartesian.v](../../theories/Instance/Set/Simplicial/Vertex/Cartesian.v) |
 | `ExponentialF_IsCartesianF` | `ExpF_IsCartF` | [Cat/Limit/Exponential.v](../../theories/Cat/Limit/Exponential.v) |
@@ -1435,20 +1452,21 @@ maps, `F` for concrete functor
 suffixes, `HasExponential` and `hasExponential` for the existing choice
 interface/field, and all module paths. Ordinary English prose and unreviewed
 compound families such as `bifunctor_*` remain unchanged. No compatibility
-aliases are introduced. The `isCartF` old-name row refers to the projection
-in `Cat.CCC.Functor`; the new `isCartF` field belongs to `CartFct` instead.
+aliases are introduced. The `isCartF` row below refers to the former
+projection in `Cat.CCC.Functor`. The later `CartFct` field is covered by
+the [component split](#cartesian-functor-components).
 
 | Previous identifier | Current identifier | Source |
 | --- | --- | --- |
 | `CartF` | `CartFctToFct` | [theories/Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
 | `CCCF` | `CCCFctToCartFct` | [theories/Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
-| `cartesian_isCartF` | `isCartF` | [theories/Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
-| `isCartF` | `IsCCCF_isCartF` | [theories/Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
-| `CartFctOfFct` | `MakeCartFct` | [theories/Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
-| `CartFctFromPreservation` | `MakeCartFct` | [theories/Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
+| `cartesian_isCartF` | `CartFctToIsCartF` | [theories/Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
+| `isCartF` | `IsCCCF_preservesTerminal`, `IsCCCF_preservesProduct` | [theories/Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
+| `CartFctOfFct` | `CartFctOfIsCartF` | [theories/Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
+| `CartFctFromPreservation` | `CartFctOfIsCartF` | [theories/Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
 | `CCCFctOfFct` | `CCCFctOfIsCCCF` | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
 | `CCCFct_IsCCCF` | `CCCFctToIsCCCF` | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
-| `ccc_isCartF` | `IsCCCF_isCartF` | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
+| `ccc_isCartF` | `IsCCCF_preservesTerminal`, `IsCCCF_preservesProduct` | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
 | `ccc_fct_exp` | `fct_exp` | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
 | `CCCFctFromPreservation` | `CCCFctOfIsCCCF` | [theories/Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
 | `boolean_vertex_functor_round_trip` | `boolean_vertex_fct_round_trip` | [theories/Instance/Bool/Nerve.v](../../theories/Instance/Bool/Nerve.v) |

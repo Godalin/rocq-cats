@@ -87,10 +87,10 @@ Local Instance source_HasExponential
 Local Instance target_HasExponential
   : HasExponential (hasProduct C)
   := hasExponential C.
-Local Instance source_IsCartF
-  : IsCartF F source_HasTerminal source_HasProduct
-  := IsCCCF_isCartF HF.
-
+Local Instance source_PreservesTerminal : PreservesTerminal F
+  := IsCCCF_preservesTerminal HF.
+Local Instance source_PreservesProduct : PreservesProduct F
+  := IsCCCF_preservesProduct HF.
 
 (** Naturality at both projections determines a transformation on products. *)
 
@@ -99,9 +99,8 @@ Local Instance source_IsCartF
 Lemma type_natural_product (α : TypeInterpretF I ⇒ F) (X Y : Ty B)
   : α (ty_prod X Y) ≈ fct_product_inv F X Y ∘ (α X × α Y).
 Proof.
-  apply (product_cone_ext (@fct_product (TyCat@{b e l} B) C F
-    (TyCat_HasTerminal B) (TyCat_HasProduct B)
-    (IsCCCF_isCartF HF) X Y)).
+  apply (product_cone_ext
+    (fct_product (F := F) (PC := TyCat_HasProduct B) X Y)).
   - rewrite <- (nat_naturality α (@Cats.Cat.Product.Core.π1
       (TyCat@{b e l} B) (TyCat_HasProduct B) X Y)).
     rewrite <- comp_assoc, (fst (fct_product_inv_β F X Y)),
@@ -147,10 +146,7 @@ Lemma type_fct_exp_ext {A U : Ty B} {Z : @Ob C}
       (g × (type_compare F I β A).1))
   : f ≈ g.
 Proof.
-  pose proof (@fct_eval (TyCat@{b e l} B) C F
-    (TyCat_HasTerminal B) (TyCat_HasProduct B) (TyCat_HasExponential B)
-    (hasProduct C) (hasExponential C)
-    (IsCCCF_isCartF HF) A U) as Ev.
+  pose proof (fct_eval F (EC := TyCat_HasExponential B) A U) as Ev.
   apply (iso_mono (fct_exp_cmp F A U)
     (fct_exp (PreservesExp := IsCCCF_preservesExp HF) A U)).
   apply (exp_ext_iso (type_compare F I β A)).
@@ -199,9 +195,8 @@ Theorem type_comparison_unique (α : TypeInterpretF I ⇒ F)
 Proof.
   intros A. induction A as [b0 | | A IH1 U IH2 | A IH1 U IH2].
   - exact (Hbase b0).
-  - destruct (@fct_terminal (TyCat@{b e l} B) C F
-      (TyCat_HasTerminal B) (TyCat_HasProduct B)
-      (IsCCCF_isCartF HF) (TyI I ty_unit)) as [h [_ Hu]].
+  - destruct (fct_terminal (F := F) (TC := TyCat_HasTerminal B)
+      (TyI I ty_unit)) as [h [_ Hu]].
     transitivity h; [apply Hu | symmetry; apply Hu]; constructor.
   - change (α (ty_prod A U) ≈ (type_compare F I β (ty_prod A U)).1).
     rewrite type_natural_product, type_compare_product.

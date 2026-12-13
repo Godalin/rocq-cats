@@ -688,11 +688,12 @@ transport or full C claim follows; the model pause boundary is unchanged.
 ### Explicit finite-product preservation of the term representation
 
 [TermCartesianEmbedding](../../theories/STLC/TermCartesianEmbedding.v) equips
-the existing term representation with an explicit `IsCartF` value for the
-original `TyCat` choices. It transports the existing pointwise terminal and
-product cones through the accepted unit and product comparisons, using general
-terminal/apex isomorphism transport. It does not repeat universal-property
-proofs or register preservation as a global default.
+the existing term representation with `TermSyntax_PreservesTerminal` and
+`TermSyntax_PreservesProduct` for the original `TyCat` choices.
+`TermSyntax_IsCartF` packages both witnesses. The product comparison and
+its naturality use only `TermSyntax_PreservesProduct`. Both witnesses reuse
+the pointwise universal properties through the unit and product comparisons.
+Clients enable them locally.
 
 The resulting canonical product comparison agrees with the original splitter
 and pairing inverse in specified natural equality. Its full preservation

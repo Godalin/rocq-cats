@@ -105,11 +105,13 @@ Program Definition Gluing_CartCat
 (** 基投影保持两个选定结构。 *)
 
 Program Definition GluingRight_IsCartF
-  : IsCartF (GluingRightF F) (Gluing_HasTerminal F)
-      (Gluing_HasProduct F preserves)
+  : @IsCartF _ _ (Gluing_HasTerminal F) (Gluing_HasProduct F preserves)
+      (GluingRightF F)
   :=
-  {|fct_terminal := terminal_universal
-  ; fct_product := gluing_right_product F preserves
+  {|IsCartF_preservesTerminal :=
+      {|fct_terminal := terminal_universal|}
+  ; IsCartF_preservesProduct :=
+      {|fct_product := gluing_right_product F preserves|}
   |}.
 
 (** Left preservation requires the image terminal to be terminal in [D].
@@ -118,11 +120,13 @@ Program Definition GluingRight_IsCartF
 (** 左侧保持性要求终对象的像在 [D] 中为终；不需要 [D] 中有特定选定终对象。 *)
 
 Program Definition GluingLeft_IsCartF (image_terminal : is_terminal (F 1))
-  : IsCartF (GluingLeftF F) (Gluing_HasTerminal F)
-      (Gluing_HasProduct F preserves)
+  : @IsCartF _ _ (Gluing_HasTerminal F) (Gluing_HasProduct F preserves)
+      (GluingLeftF F)
   :=
-  {|fct_terminal := image_terminal
-  ; fct_product := gluing_left_product F preserves
+  {|IsCartF_preservesTerminal :=
+      {|fct_terminal := image_terminal|}
+  ; IsCartF_preservesProduct :=
+      {|fct_product := gluing_left_product F preserves|}
   |}.
 
 End GluingCartesian.

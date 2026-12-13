@@ -143,8 +143,10 @@ Let target_CCC := Gluing_CCC F' interpretation pullbacks'.
 Program Definition GluingChange_IsCCCF
   : @IsCCCF source_CCC target_CCC (GluingChangeF H K α)
   :=
-  {|IsCCCF_isCartF := GluingChange_IsCartF H K α source base target
-      (λ A B, preserved_product_cone F' interpretation (base A B)) HT Hα
+  let cart := GluingChange_IsCartF H K α source base target
+      (λ A B, preserved_product_cone F' interpretation (base A B)) HT Hα in
+  {|IsCCCF_preservesTerminal := IsCartF_preservesTerminal cart
+  ; IsCCCF_preservesProduct := IsCartF_preservesProduct cart
   ; IsCCCF_preservesExp := {|fct_exp := _|}
   |}.
 Next Obligation.

@@ -42,12 +42,12 @@ Let T := TyCat@{b e l} B.
 Let N := FctCat (C^op) SetCat@{b e _ l}.
 Let P (A : Ty B) : Fct (C^op) SetCat@{b e _ l} := TmSubstitutionPsh A.
 Let F : Fct T N := TermSyntaxF.
-Local Instance syntax_terminal : HasTerminal T := TyCat_HasTerminal B.
 Local Instance syntax_products : HasProduct T := TyCat_HasProduct B.
 Local Instance syntax_exponentials : HasExponential syntax_products := TyCat_HasExponential B.
 Local Instance set_products : HasProduct SetCat@{b e _ l} := SetCat_HasProduct.
 Local Instance diagram_products : HasProduct N := FctCat_HasProduct (C^op) SetCat@{b e _ l}.
-Local Instance syntax_cart : IsCartF F syntax_terminal syntax_products := TermSyntaxIsCartF.
+Local Instance syntax_PreservesProduct : PreservesProduct F
+  := TermSyntax_PreservesProduct.
 
 (** The image evaluation uses the canonical inverse product comparison. *)
 
@@ -90,8 +90,7 @@ Proof.
   change (fmap F eval ∘ (fct_product_inv F (ty_arr A U) A ∘
       (fmap F (curry σ) × id[P A])) ≈
     fmap F σ ∘ fct_product_inv F Z A).
-  pose proof (@fct_product_inv_natural T N F syntax_terminal syntax_products
-    diagram_products syntax_cart Z A (ty_arr A U) A (curry σ) id) as K.
+  pose proof (fct_product_inv_natural F (curry σ) (@id T A)) as K.
   rewrite fmap_id in K.
   transitivity (fmap F eval ∘ (fmap F (@cross T syntax_products Z A (ty_arr A U) A (curry σ) (@id T A)) ∘ fct_product_inv F Z A)).
   - apply comp_proper; [reflexivity | symmetry; exact K].

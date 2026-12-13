@@ -72,14 +72,29 @@ Proof.
   - intros Γ [a u]. change (TmEq@{b e _} (tm_snd (tm_pair a u)) u). apply tm_eq_product_β2.
 Defined.
 
-(** Assemble the existing Minks preservation interface without global registration. *)
+(** The unit comparison supplies terminal preservation. *)
 
-(** 组装已有 Minks 保持接口，不进行全局注册。 *)
+(** 单位比较给出终对象保持性。 *)
 
-Program Definition TermSyntaxIsCartF : IsCartF F syntax_terminal syntax_products
-  := {|fct_terminal := _; fct_product := _|}.
-Next Obligation. exact term_syntax_terminal. Defined.
-Next Obligation. exact (term_syntax_product X Y). Defined.
+Program Definition TermSyntax_PreservesTerminal : PreservesTerminal F
+  := {|fct_terminal := term_syntax_terminal|}.
+
+(** The pairing inverse supplies binary-product preservation. *)
+
+(** 配对逆给出二元积保持性。 *)
+
+Program Definition TermSyntax_PreservesProduct : PreservesProduct F
+  := {|fct_product := term_syntax_product|}.
+
+(** Assemble both witnesses without a global registration. *)
+
+(** 组装两份见证，不进行全局注册。 *)
+
+Program Definition TermSyntax_IsCartF : IsCartF F
+  :=
+  {|IsCartF_preservesTerminal := TermSyntax_PreservesTerminal
+  ; IsCartF_preservesProduct := TermSyntax_PreservesProduct
+  |}.
 
 (** Canonical product comparison of this explicitly enabled preservation. *)
 
@@ -87,8 +102,7 @@ Next Obligation. exact (term_syntax_product X Y). Defined.
 
 Definition TermSyntaxProductIso (A U : Ty B)
   : @iso N (P (ty_prod A U)) (@Prod N diagram_products (P A) (P U))
-  := @fct_product_iso T N F syntax_terminal syntax_products
-      diagram_products TermSyntaxIsCartF A U.
+  := fct_product_iso F (HF := TermSyntax_PreservesProduct) A U.
 
 (** Its forward map is the original term splitter in specified equality. *)
 

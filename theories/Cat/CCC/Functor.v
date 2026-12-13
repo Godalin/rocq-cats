@@ -28,32 +28,38 @@ Local Open Scope cat_scope.
 Local Open Scope ob_scope.
 
 (** Invertibility of the exponential comparison uses the specified
-    finite-product preservation witness. *)
+    binary-product preservation witness. *)
 
-(** 指数比较的可逆性使用给定的有限积保持性见证。 *)
+(** 指数比较的可逆性使用给定的二元积保持性见证。 *)
 
-Minks.Mixin PreservesExp {C D : CCC} (F : Fct C D)
-  extends @IsCartF C D F _ _
+Minks.Mixin PreservesExp@{l t l' t' +}
+    {C : CCC@{_ _ _ l t}} {D : CCC@{_ _ _ l' t'}} (F : Fct C D)
+  extends @PreservesProduct C D F _
   :=
   { fct_exp (X Y : C)
     : is_iso (fct_exp_cmp F (PD := hasProduct D) X Y)
   }.
 
-(** Pack the functor with its two preservation witnesses. Fixing the
-    underlying functor gives the relative interface [IsCCCF]. *)
+(** Pack the functor with its three preservation witnesses. Fixing the
+    underlying functor gives the relative interface [IsCCCF]. Keep the
+    terminal witness bounds [t] and [t'] independent of the category laws
+    [l] and [l']. *)
 
-(** 打包函子及其两份保持性见证。固定底层函子即得相对接口 [IsCCCF]。 *)
+(** 打包函子及其三份保持性见证。固定底层函子即得相对接口 [IsCCCF]。
+    终对象见证的宇宙界 [t]、[t'] 与范畴定律的宇宙界 [l]、[l'] 保持独立。 *)
 
-Minks.Struct CCCFct (C D : CCC)
+Minks.Struct CCCFct@{l t l' t' +}
+    (C : CCC@{_ _ _ l t}) (D : CCC@{_ _ _ l' t'})
   extends @CartFct C D _ _
   with  preservesExp
-        : PreservesExp [C, D, cartFunctor, isCartF]
+        : PreservesExp [C, D, cartFunctor, preservesProduct]
   exports IsCCCF [cartFunctor].
 
 Arguments IsCCCF {_ _} _.
-Arguments IsCCCF_isCartF {_ _ _} _.
+Arguments IsCCCF_preservesTerminal {_ _ _} _.
+Arguments IsCCCF_preservesProduct {_ _ _} _.
 Arguments IsCCCF_preservesExp {_ _ _} _.
-Arguments MakeCCCFct {_ _} _ _ _.
+Arguments MakeCCCFct {_ _} _ _ _ _.
 Arguments CCCFctOfCartFct {_ _} _ _.
 Arguments CCCFctToCartFct {_ _} _.
 Arguments CCCFct_preservesExp {_ _} _.
@@ -67,13 +73,14 @@ Arguments CCCFctOfIsCCCF {_ _} _ _.
 Program Definition IdF_IsCCCF (C : CCC)
   : @IsCCCF C C (@IdF C)
   :=
-  {|IsCCCF_isCartF := IdF_IsCartF C _ _
+  {|IsCCCF_preservesTerminal := IdF_PreservesTerminal C
+  ; IsCCCF_preservesProduct := IdF_PreservesProduct C
   ; IsCCCF_preservesExp := {|fct_exp := _|}
   |}.
 Next Obligation.
   refine (is_iso_equiv (f := id) _ iso_refl.2).
   symmetry. unfold fct_exp_cmp, exp_cmp.
-  pose proof (id_fct_product_inv C _ _ (Y ^ X) X) as HP.
+  pose proof (id_fct_product_inv C (Y ^ X) X) as HP.
   unfold fct_product_inv in HP.
   rewrite HP, comp_id_r. apply exp_curry_eval.
 Defined.
@@ -91,9 +98,9 @@ Context {C D E : CCC} (F : Fct C D) (G : Fct D E)
 
 (** 复合函子的规范比较在指定 Hom 相等下为规范比较的复合。 *)
 
-Lemma fct_exp_cmp_comp (X Y : @Ob C)
+Lemma fct_exp_cmp_comp (X Y : C)
   : fct_exp_cmp (G ∘F F)
-      (HF := CompF_IsCartF F G) X Y ≈
+      (HF := CompF_PreservesProduct F G) X Y ≈
       fct_exp_cmp G (F X) (F Y) ∘
         fmap G (fct_exp_cmp F X Y).
 Proof. apply exp_cmp_comp. Qed.
@@ -105,7 +112,8 @@ Proof. apply exp_cmp_comp. Qed.
 Program Definition CompF_IsCCCF
   : @IsCCCF C E (G ∘F F)
   :=
-  {|IsCCCF_isCartF := CompF_IsCartF F G
+  {|IsCCCF_preservesTerminal := CompF_PreservesTerminal F G
+  ; IsCCCF_preservesProduct := CompF_PreservesProduct F G
   ; IsCCCF_preservesExp := {|fct_exp := _|}
   |}.
 Next Obligation.

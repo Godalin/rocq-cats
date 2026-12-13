@@ -60,8 +60,9 @@ Example larger_semantics_same_carrier
   : (larger_semantics_model : Cat) = InducedCat (Ty B) O
   := eq_refl.
 Definition larger_semantics_inclusion
-  : IsCartF (InducedInclusionF (Ty B) O)
-      (hasTerminal larger_semantics_model) (hasProduct larger_semantics_model)
+  : @IsCartF _ _ (hasTerminal larger_semantics_model)
+      (hasProduct larger_semantics_model)
+      (InducedInclusionF (Ty B) O)
   := RealizationInclusion_IsCartF.
 
 (** Both sides' saved inverse operations retain their explicit syntax. *)
@@ -179,8 +180,9 @@ Example larger_equations_same_carrier
   : (larger_equations_model : Cat) = InducedCat (Ty B) O
   := eq_refl.
 Definition larger_equations_inclusion
-  : IsCartF (InducedInclusionF (Ty B) O)
-      (hasTerminal larger_equations_model) (hasProduct larger_equations_model)
+  : @IsCartF _ _ (hasTerminal larger_equations_model)
+      (hasProduct larger_equations_model)
+      (InducedInclusionF (Ty B) O)
   := RealizationInclusion_IsCartF.
 
 (** Both sides' saved inverse operations retain their explicit syntax. *)

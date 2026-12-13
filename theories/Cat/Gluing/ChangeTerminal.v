@@ -153,11 +153,13 @@ Context (image : ∀ A B : C,
 Program Definition GluingChange_IsCartF
     (HT : is_terminal (H (@Term C TC)))
     (Hα : is_iso (α (@Term C TC)))
-  : IsCartF (GluingChangeF H K α) (Gluing_HasTerminal F)
-      (Gluing_HasProduct F source)
+  : @IsCartF _ _ (Gluing_HasTerminal F) (Gluing_HasProduct F source)
+      (GluingChangeF H K α)
   :=
-  {|fct_terminal := gluing_change_terminal H K α (@Term C TC) HT Hα
-  ; fct_product := gluing_change_product H K α source base target image
+  {|IsCartF_preservesTerminal :=
+      {|fct_terminal := gluing_change_terminal H K α (@Term C TC) HT Hα|}
+  ; IsCartF_preservesProduct :=
+      {|fct_product := gluing_change_product H K α source base target image|}
   |}.
 
 End GluingChangeCartesian.

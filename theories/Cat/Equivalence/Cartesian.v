@@ -91,12 +91,14 @@ Definition QuasiInv_HasCart
 (** 对任意指定来源选择，终对象和积的保持性都来自构造得到的右伴随。 *)
 
 Program Definition QuasiInv_IsCartF
-  : IsCartF F _ _
+  : IsCartF F
   :=
-  {|fct_terminal := right_adjoint_preserves_terminal
-      (QuasiInvAdj v u) terminal_universal
-  ; fct_product X Y := right_adjoint_preserves_product
-      (QuasiInvAdj v u) product_universal
+  {|IsCartF_preservesTerminal :=
+      {|fct_terminal := right_adjoint_preserves_terminal
+          (QuasiInvAdj v u) terminal_universal|}
+  ; IsCartF_preservesProduct :=
+      {|fct_product X Y := right_adjoint_preserves_product
+          (QuasiInvAdj v u) product_universal|}
   |}.
 
 (** The bundled view keeps the original functor and preservation witnesses. *)
@@ -105,7 +107,7 @@ Program Definition QuasiInv_IsCartF
 
 Definition QuasiInvCartF
   : @CartFct C D _ _
-  := MakeCartFct F QuasiInv_IsCartF.
+  := CartFctOfIsCartF F QuasiInv_IsCartF.
 
 End QuasiInvCartesian.
 
