@@ -53,8 +53,8 @@ Arguments transpS_comp {_ _} _ {_ _ _} _ _ _ _.
     单独用于运输的保相等律。 *)
 
 Minks.Struct FamS@{u p l v q} (X : SetC@{u p})
-  extends Fibers@{u p v q} X
-  with  hasTransport as hasTransport : HasTransport@{u p l v q} [X, carrier].
+  over fibers : Fibers@{u p v q} X
+  with  hasTransport as hasTransport : HasTransport@{u p l v q} [X, fibers].
 
 Arguments MakeFamS {_} _ _.
 Arguments FamSToFibers {_} _.

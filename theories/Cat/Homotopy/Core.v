@@ -128,8 +128,8 @@ Arguments homotopy_endpoint {X Y f g h} _ _.
     [HomotopyToHom]；[isHomotopy] 恢复给定的端点见证。 *)
 
 Minks.Struct Homotopy {X Y : @Ob C} (f g : Hom X Y)
-  extends @Hom C (CylinderF X) Y
-  with  isHomotopy as isHomotopy : IsHomotopy [X, Y, f, g, carrier].
+  over homotopyMap : @Hom C (CylinderF X) Y
+  with  isHomotopy as isHomotopy : IsHomotopy [X, Y, f, g, homotopyMap].
 
 Arguments MakeHomotopy {X Y f g} _ _.
 Arguments HomotopyToHom {X Y f g} _.

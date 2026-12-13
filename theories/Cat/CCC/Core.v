@@ -20,4 +20,4 @@ From Cats Require Import
 Minks.Struct CCC@{o h p l t}
   extends CartCat@{t o h p l}
   with  hasExponential as hasExponential : HasExponential
-  exports HasCC [carrier].
+  exports HasCC [category].

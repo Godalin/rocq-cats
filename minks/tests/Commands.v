@@ -43,7 +43,7 @@ Check @HasCentralElement
       @IsSemigroup A E M → ∀ P : HasPoint A, @IsUnitAt A E M P → Type.
 
 Minks.Struct MonoidByComponents
-  extends Type
+  over carrier : Type
   with  [chosenEquiv, chosenMagma, chosenAssoc, chosenPoint, chosenUnitLaw] : HasMonoid,
         central : HasCentralElement.
 
@@ -331,7 +331,7 @@ Minks.Mixin FlagPair (P Q : HasFlag)
   { flag_pair : bool * bool := (@flag P, @flag Q) }.
 
 Minks.Struct OneFlag
-  extends Type
+  over carrier : Type
   with  hasFlag : HasFlag,
         hasPair : FlagPair.
 
@@ -339,7 +339,7 @@ Check OneFlag_hasPair
   : ∀ F : OneFlag, FlagPair (OneFlag_hasFlag F) (OneFlag_hasFlag F).
 
 Minks.Struct TwoFlags
-  extends Type
+  over carrier : Type
   with  leftFlag : HasFlag,
         rightFlag : HasFlag
   exports HasTwoFlags,
@@ -415,8 +415,8 @@ Elpi Query minks.inspect lp:{{
   coq.locate "ReorderedPair_flagComparison" Projection,
   key-descriptor Projection (triple Owner (quadruple Key [] Direct Context) Ty),
   coq.locate "PairedFlags" (indt Owner), coq.locate "PairedFlags_flagComparison" Origin,
-  Key = pr Origin (pr tt "flagComparison"),
-  Direct = [pr _ (pr tt "leftFlag"), pr _ (pr tt "rightFlag")], Context = Direct,
+  Key = pr Origin "flagComparison",
+  Direct = [pr _ "leftFlag", pr _ "rightFlag"], Context = Direct,
   Ty = prod _ _ (left\ prod _ _ (right\ app [Head,left,right])),
   coq.locate "FlagPair" Ref, coq.env.global Ref Head.
 }}.
@@ -431,14 +431,14 @@ Fail Minks.Struct ReversedPair
 Fail Check HasPairedFlagsToHasRightFlag.
 
 Minks.Struct LeftFlag
-  extends Type
+  over carrier : Type
   with  leftFlag : HasFlag
   exports HasLeftFlag.
 
 Fail Check HasPairedFlagsToHasLeftFlag.
 
 Minks.Struct SelectedFlag
-  extends Type
+  over carrier : Type
   with  selectedFlag : HasFlag
   exports HasSelectedFlag.
 
@@ -457,7 +457,7 @@ Minks.Mixin HasFlagComparison (A : Type)
 Check @HasFlagComparison : ∀ (A : Type) (L R : HasFlag), Type.
 
 Minks.Struct TwoFlagsByExport
-  extends Type
+  over carrier : Type
   with  as [left_choice, right_choice] : HasTwoFlags.
 
 Example exported_flags_remain_distinct
@@ -466,7 +466,7 @@ Example exported_flags_remain_distinct
   := conj eq_refl eq_refl.
 
 Minks.Struct OtherTwoFlags
-  extends Type
+  over carrier : Type
   with  firstFlag : HasFlag,
         secondFlag : HasFlag.
 
@@ -478,10 +478,10 @@ Fail Minks.Struct DuplicateFlagBinding
   extends OtherTwoFlags
   with  [firstFlag, thirdFlag] : HasTwoFlags.
 Fail Minks.Struct ShortFlagBinding
-  extends Type
+  over carrier : Type
   with  [onlyFlag] : HasTwoFlags.
 Fail Minks.Struct ShortFlagAliases
-  extends Type
+  over carrier : Type
   with  [a, b] as [only_projection] : HasTwoFlags.
 
 (** Omitted fixed inputs see the public keys at the entry. A later
@@ -511,12 +511,12 @@ Minks.Inspect RightFlagByExport.
 (** Discover a proper structural view once both records exist. *)
 
 Minks.Struct EarlierPointed
-  extends Type
+  over carrier : Type
   with  chosenPoint : HasPoint,
         chosenEquiv : HasEquiv.
 
 Minks.Struct LaterPoint
-  extends Type
+  over carrier : Type
   with  chosenPoint : HasPoint.
 
 Example earlier_view_preserves_point (S : EarlierPointed)
@@ -525,7 +525,7 @@ Example earlier_view_preserves_point (S : EarlierPointed)
   := eq_refl.
 
 Minks.Struct LaterPointed
-  extends Type
+  over carrier : Type
   with  chosenPoint : HasPoint,
         secondEquiv : HasEquiv
   exports EquivOnLaterPoint [LaterPoint].
@@ -612,7 +612,7 @@ Minks.Mixin FromParent (A : Type) (P : Indexed A)
   extends @FromClass A P
   := { observed_again : observed = @index_value A P }.
 Minks.Struct FromClassStruct `{!Indexed X}
-  extends Type.
+  over indexedType : Type.
 Minks.Struct FromClassChild (A : Type) (P : Indexed A)
   extends @FromClassStruct A P.
 Check @FromClassChildToFromClassStruct
@@ -622,7 +622,7 @@ Fail Minks.Struct MissingClassArgument (A : Type)
 
 Definition Box {A : Type} (x : A) := A.
 Minks.Struct PackedBox {A : Type} (x : A)
-  extends @Box A x
+  over box : @Box A x
   exports BoxContents [].
 Check @MakePackedBox : ∀ A (x : A), Box x → @PackedBox A x.
 End ClassParameters.

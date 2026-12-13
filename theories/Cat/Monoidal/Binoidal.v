@@ -90,7 +90,7 @@ Notation "f '⊳' Z" := (tensor_r Z f)
     保存的选择。 *)
 
 Minks.Struct BinoidalCat
-  extends Cat
+  over category : Cat
   with  hasBinoidal as hasBinoidal : HasBinoidal.
 
 (** ** Laws of the Chosen Actions

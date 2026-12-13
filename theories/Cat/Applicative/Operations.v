@@ -169,9 +169,9 @@ Minks.Mixin HasApplicativeOps {C : Cat}
 
 Minks.Struct ApplicativeOps (C : Cat)
     `{HC : !HasCart C}
-  extends Fct C C
+  over applicativeFunctor : Fct C C
   with  hasApplicativeOps as hasApplicativeOps
-    : HasApplicativeOps [C, HC, carrier].
+    : HasApplicativeOps [C, HC, applicativeFunctor].
 
 Arguments MakeApplicativeOps {_ _} _ _.
 Arguments hasApplicativeOps {_ _} _.

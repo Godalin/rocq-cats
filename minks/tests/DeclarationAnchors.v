@@ -18,7 +18,7 @@ Record NativeInput
   { run_input : nat -> nat }.
 
 Minks.Struct MarkedInput
-  extends NativeInput
+  over input : NativeInput
   with  inputMarker as selected_marker : HasMarker.
 
 Minks.Struct FlaggedInput

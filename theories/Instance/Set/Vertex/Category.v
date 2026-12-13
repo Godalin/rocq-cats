@@ -44,7 +44,7 @@ Arguments vertex_action {_} _.
     环境范畴保持显式，避免引入第二条相互竞争的对象类型视图。 *)
 
 Minks.Struct VtxPresentation@{x e o h p l a b}
-  extends SetC@{x e}
+  over baseSet : SetC@{x e}
   with  hasVtxAction as hasVtxAction : HasVtxAction@{x e o h p l a b}.
 
 Coercion hasVtxAction : VtxPresentation >-> HasVtxAction.

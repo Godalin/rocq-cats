@@ -47,23 +47,14 @@ Elpi Accumulate lp:{{
 
   % The command passes the whole application so Rocq elaborates dependent
   % arguments, implicit conversions and holes at their expected types.
-  pred resolve-parent i:argument, o:struct-parent.
-  resolve-parent (trm (sort (typ _))) (native-parent sort-head []) :- !.
-  resolve-parent (trm T) Parent :-
-    coq.safe-dest-app T Head Args, coq.env.global Ref Head,
-    std.map Args argument-label Labels,
-    if (Ref = indt I, struct-spec I _ _) (Parent = named-parent I Labels)
-      (check-base T, Parent = native-parent (ref-head Ref) Labels).
-
-  % The wrapper's single field must have exactly the written native type.
-  pred parent-type i:struct-parent, i:argument, o:(pair inductive term).
-  parent-type (named-parent I _) (trm T) (pr I T) :-
-    coq.safe-dest-app T Head _, (Head = pglobal (indt I) _ ; Head = global (indt I)), !.
-  parent-type (named-parent I _) (trm T) (pr I Ty) :-
-    coq.safe-dest-app T _ Args, coq.env.indt I tt _ _ _ [K] _,
-    coq.env.global (indc K) Make, coq.mk-app Make Args Applied,
-    coq.typecheck Applied (prod _ Native Result) ok, coq.unify-eq Native T ok,
-    pi x\ Ty = Result x.
+  pred resolve-parents i:list argument, o:list struct-parent, o:list (pair inductive term).
+  resolve-parents [] [] [].
+  resolve-parents [trm T | Ts] [named-parent I Labels | Ps] [pr I T | Named] :-
+    if (head-ref T (indt I), struct-spec I _ _) true
+      (check-base T, coq.error "Expected a Minks structure after extends. Use over key :"
+         {coq.term->string T} "to store a whole base."),
+    coq.safe-dest-app T _ Args, std.map Args argument-label Labels,
+    resolve-parents Ts Ps Named.
 
   pred ancestor-type i:inductive, i:term, i:list term, i:inductive, o:(pair inductive term).
   ancestor-type I Ty Args Parent (pr Parent Result) :-
@@ -86,13 +77,6 @@ Elpi Accumulate lp:{{
   % ---------------------------------------------------------------------
   % Merge: the fields of the direct parents, in order.
 
-  % Components with meeting identity classes are one component. Unrenamed
-  % native fields with the same key may also share, as for aliased heads.
-  pred can-share i:comp, i:list identity, i:id, i:list id, i:option gref.
-  can-share (comp K _ _ _ _ _) Class _ _ _ :- meets K Class, !.
-  can-share (comp [origin P | _] Key [] none _ _) [origin Q | _] Key [] none :-
-    projection-identity P (pr _ (pr ff _)), projection-identity Q (pr _ (pr ff _)).
-
   % An explicitly renamed spelling wins over its original; among renamed
   % spellings the first parent wins. Every other spelling is retired.
   pred share-names i:id, i:list id, i:id, i:list id, o:id, o:list id.
@@ -105,8 +89,8 @@ Elpi Accumulate lp:{{
       i:(list comp -> list term -> prop).
   merge-rows _ [] Cs Xs K :- K Cs {std.rev Xs}.
   merge-rows (prod _ Ty Body) [R | Rows] Cs Xs K :-
-    R = pr _ (field-names Key History _), field-class R Class, mixin-head Ty Head,
-    if (std.mem Cs C, can-share C Class Key History Head)
+    R = pr _ (field-names Key History), field-class R Class, mixin-head Ty Head,
+    if (std.mem Cs C, C = comp Keys _ _ _ _ _, meets Keys Class)
       (merge-comp C Class Key History Ty Cs Shared, comp-var C X,
        merge-rows (Body X) Rows Shared [X | Xs] K)
       (coq.id->name Key Name,
@@ -376,12 +360,6 @@ Elpi Accumulate lp:{{
 
   main [str "#discharged", str Name] :- !,
     coq.locate Name (indt I), coq.env.current-path Here,
-    % Generated native bases have no standalone vernacular command to
-    % replay at End. Refresh their generalized headers before the child.
-    struct-spec I Parents _,
-    std.forall Parents (p\ sigma base n\ p = named-parent base _,
-      if (registered-header base _ _, coq.env.indt base tt n _ _ _ _,
-          not (registered-header base n _)) (refresh-key-header base) true),
     refresh-key-header I,
     flat-structure Here I, find-views I [] Views, std.forall Views save-view.
   main [upoly-const-decl ID none Arity UD, int Count] :- !,
@@ -389,30 +367,9 @@ Elpi Accumulate lp:{{
   pred declare-struct i:id, i:int, i:list argument.
   declare-struct Name Count Args :-
     if (std.split-at Count Args ParentArgs Rest,
-        std.map ParentArgs resolve-parent Applications,
+        resolve-parents ParentArgs Applications Named,
         minks.struct-syntax (pr Fields Exports), field-terms Fields Rest Slots) true usage,
-    resolve-bases Applications (parents\
-      std.assert! (std.map2 parents ParentArgs parent-type Named) "could not align parent types",
-      scope-parents Named (build Name parents Slots Exports)).
-
-  pred resolve-bases i:list struct-parent, i:(list struct-parent -> prop).
-  resolve-bases [] K :- K [].
-  resolve-bases [named-parent I Args | Ps] K :-
-    resolve-bases Ps (rest\ K [named-parent I Args | rest]).
-  resolve-bases [native-parent Head Args | Ps] K :-
-    std.findall (native-base Head _) Known,
-    Continue = (i\ resolve-bases Ps (rest\ K [named-parent i Args | rest])),
-    if (Known = [native-base _ I]) (Continue I)
-      (if (Known = []) (
-         generate-base Head I,
-         minks.stored-projections I [Field],
-         Registration = native-base Head I,
-         Signature = declared (indt I) (packed [] [field-names "carrier" [] []] [] []),
-         record-fact Registration,
-         record-fact Signature,
-         Registration => Signature =>
-           register-layout I [Field] [pr (pr "carrier" Field) []] (Continue I))
-       (coq.error "Several visible bases for native parent; name the intended structure:" Head)).
+    scope-parents Named (build Name Applications Slots Exports).
 
   % A bare export fixes the components common to all direct parents.
   pred export-keys i:list (list term), i:list comp, i:option (list id), o:list id.
@@ -436,12 +393,10 @@ Elpi Accumulate lp:{{
   with-origins [] [] K :- K.
   with-origins [P | Ps] [pr (pr Key Source) Local | Rows] K :-
     if (P = Source)
-      (if (Local = [Key])
-         (Decl = some Key, coq.gref->path P Path,
-          if (recorded-origin Q (some Key) Prior, coq.gref->path Q Path)
-             (resolve-identity P Prior Id)
-             (Id = pr P (pr tt Key)))
-         (Decl = none, Id = pr P (pr ff Key)))
+      (Local = [Key], Decl = some Key, coq.gref->path P Path,
+       if (recorded-origin Q (some Key) Prior, coq.gref->path Q Path)
+         (resolve-identity P Prior Id)
+         (Id = pr P Key))
       (Decl = none,
        std.assert! (projection-identity Source Id) "Missing source component identity"),
     Row = registered-origin P Decl Id,
@@ -528,8 +483,7 @@ Elpi Accumulate lp:{{
         finish Name Applications Branches FlatParents {std.rev All} Cs Exports I).
 
   pred field-row i:comp, o:field-names.
-  field-row (comp Class Key History _ _ _) (field-names Key History Extra) :-
-    if (Class = [_ | Rest]) (class-origins Rest Extra) (Extra = []).
+  field-row (comp _ Key History _ _ _) (field-names Key History).
 
   pred finish i:id, i:list struct-parent, i:list (list term), i:list inductive,
       i:list inductive, i:list comp, i:list (pair id (option (list id))), i:inductive.

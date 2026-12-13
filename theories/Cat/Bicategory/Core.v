@@ -145,7 +145,7 @@ Minks.Mixin IsBicat (O : Type)
 (** 半双范畴的水平复合在相干同构意义下结合，无需恒等一胞。 *)
 
 Minks.Struct Semibicat
-  extends Type
+  over carrier : Type
   with  hasHomCat : HasHomCat,
         hasHorizontal : HasHorizontal,
         hasBicatAssoc : HasBicatAssoc.

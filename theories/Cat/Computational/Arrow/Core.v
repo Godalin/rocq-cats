@@ -107,9 +107,9 @@ Arguments arrow_context_assoc {_ _ _} _ {_ _ _ _ _} _.
     打包结构的上下文记号也使用所存作用。 *)
 
 Minks.Struct Arrow (C K : Cat) `{MC : !HasMonoidal C}
-  extends Fct C K
+  over pureFunctor : Fct C K
   with  hasArrow as hasArrow
-        : HasArrow [C, K, MC, carrier].
+        : HasArrow [C, K, MC, pureFunctor].
 
 Arguments MakeArrow {_ _ _} _ _.
 Arguments ArrowToFct {_ _ _} _.

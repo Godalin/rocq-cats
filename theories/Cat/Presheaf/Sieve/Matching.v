@@ -46,9 +46,9 @@ Minks.Mixin IsSieveMatching {C : Cat} {A : C} {I : Type} {D : I → C}
 
 Minks.Struct SieveMatching {C : Cat} {A : C} {I : Type} {D : I → C}
     (g : ∀ i, Hom (D i) A) (P : Fct (C^op) SetCat)
-  extends @MatchingValues C I D P
+  over matchingValues : @MatchingValues C I D P
   with  isSieveMatching as isSieveMatching
-          : IsSieveMatching [C, A, I, D, g, P, carrier].
+          : IsSieveMatching [C, A, I, D, g, P, matchingValues].
 
 Arguments MakeSieveMatching {_ _ _ _ _ _} _ _.
 Arguments isSieveMatching {_ _ _ _ _ _} _.

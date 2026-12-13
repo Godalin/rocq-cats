@@ -221,7 +221,7 @@ from a bundle. On a fixed endofunctor `T`, `monad_fct_scope` reads the
 | `ArrowApplyA`, `Build_ArrowApply` | [`ArrowApplyToArrow`, `ArrowApplyOfArrow`](../../theories/Cat/Computational/Arrow/Apply.v) |
 | `FreydF`, `Build_FreydCat` | Former `FreydCatToFct`, `MakeFreydCat`; now use the [cartesian Arrow specialization](../../theories/Cat/Computational/Freyd.v) and its existing Arrow constructor and view. |
 
-The pure functor is the native parent. The context action and its laws
+The `pureFunctor` key stores the whole functor. The context action and its laws
 are read from `hasArrow`; dynamic application and its laws are read from
 `hasArrowApply` on that very action. The bundled notations select these
 stored components.

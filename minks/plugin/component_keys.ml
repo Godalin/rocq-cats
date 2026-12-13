@@ -2,16 +2,6 @@
    for conversion and printing, including its discharged parameters. *)
 open Names
 
-type identity = Named of KerName.t | Native of GlobRef.t * string
-module Identity = struct
-  type t = identity
-  let compare a b = match a, b with
-    | Named x, Named y -> KerName.compare x y
-    | Native (x, _), Native (y, _) -> GlobRef.UserOrd.compare x y
-    | Named _, Native _ -> -1
-    | Native _, Named _ -> 1
-end
-
 let header_kinds ind =
   let count = (Global.lookup_mind (fst ind)).mind_nparams in
   let statuses = Impargs.select_stronger_impargs
@@ -24,11 +14,9 @@ let header_kinds ind =
 
 (* Decode the first declaration supplied by Elpi without consulting a
    second registry. Module aliases keep the canonical origin's identity. *)
-let identity env (projection, (named, name)) =
+let identity env (projection, name) =
   match Environ.QGlobRef.canonize env projection with
-  | GlobRef.ConstRef c as origin ->
-    if named then Named (KerName.make (Constant.modpath c) (Id.of_string name))
-    else Native (origin, name)
+  | GlobRef.ConstRef c -> KerName.make (Constant.modpath c) (Id.of_string name)
   | _ -> CErrors.user_err (Pp.str "Expected a component origin projection.")
 
 (* Close the selected field over the complete ordinary telescope and its
@@ -48,7 +36,7 @@ let descriptor env sigma (ind, (index, (header_kinds, origins))) =
   let dependencies i =
     Termops.free_rels sigma (EConstr.of_constr (snd fields.(i)))
     |> Int.Set.elements |> List.filter_map (fun r -> if r <= i then Some (i - r) else None)
-    |> List.sort (fun a b -> Identity.compare keys.(a) keys.(b)) in
+    |> List.sort (fun a b -> KerName.compare keys.(a) keys.(b)) in
   let rec visit done_ i =
     if List.mem i done_ then done_
     else i :: List.fold_left visit done_ (dependencies i) in
@@ -83,7 +71,7 @@ let descriptor env sigma (ind, (index, (header_kinds, origins))) =
 (* Present the same closed telescope that Key-Reuse compares. Give its
    field binders the registered key names so dependencies remain readable
    even when their originating projections were renamed. *)
-let key_name = function Named k -> Id.to_string (KerName.label k) | Native (_, k) -> k
+let key_name key = Id.to_string (KerName.label key)
 
 let describe env sigma title (owner, (_, kinds, direct, deps), ty) =
   let direct = List.map (identity env) direct and deps = List.map (identity env) deps in
@@ -118,7 +106,7 @@ let describe env sigma title (owner, (_, kinds, direct, deps), ty) =
       (List.map (fun k -> None, k) kinds) in
   let env, result, ids, fields = bind_all env ty (List.map (fun k -> Some k, None) deps) in
   let direct_ids = List.filter_map (fun (dep, id) ->
-    if List.exists (fun k -> Identity.compare dep k = 0) direct then Some id else None
+    if List.exists (fun k -> KerName.compare dep k = 0) direct then Some id else None
   ) (List.combine deps ids) in
   let open Pp in
   let first = Nametab.path_of_global (GlobRef.IndRef owner) in
@@ -146,16 +134,15 @@ let print_reports name qualify groups =
     let projection_line p =
       str "Projection " ++ path p ++ str " selects " ++ str (key_name key) in
     let lines f ps = List.map f (List.sort_uniq GlobRef.UserOrd.compare ps) in
-    let title = match key with
-      | Named kn when qualify ->
+    let title = if qualify then
         let owner = Nametab.path_of_global (GlobRef.IndRef owner) in
         let dir, _ = Libnames.repr_path owner in
-        Libnames.string_of_path (Libnames.make_path dir (KerName.label kn))
-      | _ -> key_name key in
+        Libnames.string_of_path (Libnames.make_path dir (KerName.label key))
+      else key_name key in
     key, v 0 (prlist_with_sep fnl Fun.id
       (lines alias_line aliases @ lines projection_line references @ [describe env sigma title desc])) in
   List.map report groups
-  |> List.sort (fun (a, _) (b, _) -> Identity.compare a b)
+  |> List.sort (fun (a, _) (b, _) -> KerName.compare a b)
   |> List.iter (fun (_, msg) -> Feedback.msg_notice msg)
 
 let check key first candidate =
@@ -165,7 +152,7 @@ let check key first candidate =
   let reject reason = CErrors.user_err Pp.(str "Incompatible component key " ++ str key
     ++ str " in " ++ Printer.pr_inductive env current ++ str " ("
     ++ str reason ++ str "). First declared in " ++ Printer.pr_inductive env old) in
-  let same_keys = List.equal (fun d e -> Identity.compare (identity env d) (identity env e) = 0) in
+  let same_keys = List.equal (fun d e -> KerName.compare (identity env d) (identity env e) = 0) in
   if not (List.equal (fun a b -> a = None || b = None || a = b) ks ls) then
     reject "different ordinary parameter count or binding kinds";
   if not (same_keys direct other && same_keys ds es) then

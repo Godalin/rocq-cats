@@ -57,10 +57,9 @@ For example, `Arguments hasMonoidObj {_ _} _.` leaves the bundle explicit.
 
 ## Minks declarations
 
-Start the `extends` clause of `Minks.Mixin` and `Minks.Struct` on a
-new line, indented two spaces from the declaration. Keep the first parent
-on that line. If the parent list wraps, break after a comma and align the
-continuation with the first parent.
+Start each `over` or `extends` clause on a new line, indented two spaces
+from the declaration. Keep the first base or parent on that line. If the
+list wraps, break after a comma and align with the first entry.
 
 Leave two spaces after `with` and align subsequent components with the first. Start
 `exports` on its own line and align continued exports with the first name.
@@ -68,16 +67,20 @@ Keep a short field application together; a long application can start on
 the following indented line with its `:`.
 
 ```coq
+Minks.Struct BinoidalCat
+  over category : Cat
+  with  hasBinoidal as hasBinoidal : HasBinoidal.
+
 Minks.Struct SymPremonoidalCat
   extends PremonoidalCat
   with  hasTensorSym : HasTensorSym,
         isSymHexagon : IsSymHexagon,
         isSymUnit : IsSymUnit
-  exports HasSymPremonoidal [carrier].
+  exports HasSymPremonoidal [category].
 
 Minks.Struct MonoidalCat
   extends SemigroupalCat, PremonoidalCat
-  exports HasMonoidal [carrier].
+  exports HasMonoidal [category].
 ```
 
 ## Types and terms

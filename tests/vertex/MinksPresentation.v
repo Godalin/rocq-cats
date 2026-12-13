@@ -48,7 +48,7 @@ Definition TruePresentation
   : VtxPresentation@{Set Set Set Set Set Set Set Set}
   := MakeVtxPresentation UnitS TrueAction.
 
-(** The native label parent and the action remain different, coherent
+(** The label base and the action remain different, coherent
     views of the same stored data. No category-to-type coercion is added. *)
 
 Definition original_label
@@ -59,8 +59,8 @@ Example labels_kept
   : VtxPresentationToSetC FalsePresentation = UnitS@{Set Set}
   := eq_refl.
 
-Example native_label_parent_agrees
-  : (VtxPresentationToSetCCarrier FalsePresentation : SetC) =
+Example implicit_label_agrees
+  : (FalsePresentation : SetC) =
       VtxPresentationToSetC FalsePresentation
   := eq_refl.
 

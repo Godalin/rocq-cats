@@ -19,7 +19,7 @@ From Cats Require Import
     [HasCart C] 将固定范畴 [C] 上的这些选择打包。 *)
 
 Minks.Struct CartCat
-  extends Cat
+  over category : Cat
   with  hasTerminal as hasTerminal : HasTerminal,
         hasProduct as hasProduct : HasProduct
-  exports HasCart [carrier].
+  exports HasCart [category].

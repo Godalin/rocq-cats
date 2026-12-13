@@ -32,8 +32,8 @@ Minks.Mixin HasEdgeMap {G H : Graph} (f : VtxMap G H)
 (** 图映射通过函数应用作用于顶点，通过 [edge_map] 作用于边。 *)
 
 Minks.Struct GraphMap (G H : Graph)
-  extends VtxMap G H
-  with  hasEdgeMap as hasEdgeMap : HasEdgeMap [G, H, carrier].
+  over vertexMap : VtxMap G H
+  with  hasEdgeMap as hasEdgeMap : HasEdgeMap [G, H, vertexMap].
 
 Arguments MakeGraphMap {_ _} _ _.
 Arguments GraphMapToVtxMap {_ _} _.

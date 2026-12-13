@@ -23,12 +23,12 @@ From Cats Require Import
     正规分解与稳定性仍为已经定义的运算。 *)
 
 Minks.Struct RegularCat
-  extends Cat
+  over category : Cat
   with  hasTerminal as hasTerminal : HasTerminal,
         hasPullback as hasPullback : HasPullback,
         hasRegularFactorization as hasRegularFactorization : HasRegularFactorization,
         isRegularEpiPullbackStable as isRegularEpiPullbackStable : IsRegularEpiPullbackStable
-  exports IsRegular [carrier].
+  exports IsRegular [category].
 
 (** ** Explicit Finite-Limit Views
 

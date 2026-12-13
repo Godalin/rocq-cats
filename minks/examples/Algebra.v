@@ -67,7 +67,7 @@ Minks.Mixin IsUnitAt (A : Type)
     Build the pointed and multiplicative branches from the same setoid. *)
 
 Minks.Struct SetC
-  extends Type
+  over carrier : Type
   with  hasEquiv : HasEquiv.
 
 Minks.Struct Magma
@@ -176,7 +176,7 @@ Check GroupOfMonoid.
 (** Expand the carrier-relative group interface in constructor order. *)
 
 Minks.Struct GroupFromExport
-  extends Type
+  over carrier : Type
   with  : HasGroup.
 
 (** ** Rings on one setoid

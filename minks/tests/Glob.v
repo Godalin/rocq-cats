@@ -16,7 +16,7 @@ Minks.Mixin HasGlobFlag
     their names do not occur as field identifiers in the source. *)
 
 Minks.Struct GlobParent
-  extends Type
+  over carrier : Type
   with  globPoint as chosenGlobPoint : HasGlobValue.
 
 Minks.Struct GlobChild
@@ -32,14 +32,14 @@ Example relative_glob_choice (P : GlobChild)
   : GlobOn_childPoint (GlobChildToGlobOn P) = GlobChild_childPoint P
   := eq_refl.
 
-(** A native parent adds a generated base and a generated carrier projection. *)
+(** A whole base adds just its projection to the structure. *)
 
 Record NativeGlob
   :=
   { run_glob : nat -> nat }.
 
 Minks.Struct GlobNative
-  extends NativeGlob
+  over nativeValue : NativeGlob
   with  globTag : HasGlobFlag.
 
 Example native_glob_choice (P : NativeGlob) (F : HasGlobFlag)

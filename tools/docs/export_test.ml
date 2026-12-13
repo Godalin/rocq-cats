@@ -178,7 +178,7 @@ let () =
       ["Minks"; "Mixin"; "Struct"; "exports";
        "id=\"HasExportPoint\""; "id=\"export_point\"";
        "id=\"ExportPointed\""; "id=\"MakeExportPointed\"";
-       "id=\"ExportPointedToTypeCarrier\""; "id=\"ExportPointOn\"";
+       "id=\"ExportPointed_carrier\""; "id=\"ExportPointOn\"";
        "href=\"CatsTests.documentation.MinksExport.html#ExportPointed\"";
        "href=\"CatsTests.documentation.MinksExport.html#MakeExportPointed\"";
        "href=\"CatsTests.documentation.MinksExport.html#export_point\"";

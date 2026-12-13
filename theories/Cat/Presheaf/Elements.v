@@ -42,8 +42,8 @@ Minks.Mixin IsElementMap {C : Cat} (P : Fct (C^op) SetCat)
 
 Minks.Struct ElementMap {C : Cat} (P : Fct (C^op) SetCat)
     (X Y : PshElement P)
-  extends @Hom C X.1 Y.1
-  with  isElementMap as isElementMap : IsElementMap [C, P, X, Y, carrier].
+  over elementMap : @Hom C X.1 Y.1
+  with  isElementMap as isElementMap : IsElementMap [C, P, X, Y, elementMap].
 
 Arguments MakeElementMap {_ _ _ _} _ _.
 Arguments ElementMapToHom {_ _ _ _} _.

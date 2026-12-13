@@ -4,9 +4,9 @@
 
 - Use the selected components, their dependencies and ordinary parameters.
   Apply the specified layout and ordering rules for any number of parents.
-  An `over` entry stores one value. A native `extends` parent first
-  becomes a single-field base, then follows ordinary inheritance. Only
-  the primary base can supply implicit paths through the parent views.
+  An `over` entry stores one keyed value. In a structure, `extends`
+  flattens only registered structures. A parent view may provide an
+  implicit path only to the primary base.
 - A rule must apply to every signature with the same distinguishing feature.
   If a group or ring example exposes a bug, fix the common rule.
 - Preserve component identity through renaming and export expansion. Two

@@ -42,7 +42,7 @@ Minks.Mixin HasSecondPoint (A : Type)
   { second_point : A }.
 
 Minks.Struct Pointed
-  extends Type
+  over carrier : Type
   with  hasPoint : HasPoint [carrier].
 
 Minks.Struct TwoPoints
@@ -63,7 +63,7 @@ the carrier, while `HasSecondPointOn` fixes the carrier and the first point.
 ### Module scope
 
 - `Require A` makes qualified declarations and keys available to
-  `extends`, `with`, and `Minks.Inspect`. A qualified parent contributes
+  `over`, `extends`, `with`, and `Minks.Inspect`. A qualified parent contributes
   its flattened fields and ancestor views. Looking it up preserves the
   caller's imports.
 - `Import A` opens short names in the current scope. If `B` exports
@@ -195,21 +195,17 @@ missing field structure. See [Linear.v](examples/Linear.v).
   Key identity, freshness and renaming follow the ordinary rules below.
   Use `with` for a registered primitive or exported mixin.
 - **Parent arguments.** Use `extends @Parent A x` to pass all parameters
-  of a packed or native parent positionally, including implicit ones.
+  of a registered structure positionally, including implicit ones.
   For example, `@CartFct C D TC PC` supplies both categories followed by
   the chosen terminal object and binary products of the source.
-- **Parent layout.** A registered Minks parent contributes its instantiated
-  fields. The first use of a native head `B` generates a Minks record
-  `BCarrier` in the current module and registers it by Rocq identity.
-  `extends B args` applies that base to the given arguments. Its sole
-  field, `carrier`, contains a native value directly. `extends Type` uses
-  `TypeCarrier`. Later declarations reuse the visible base, which is available
-  to `Minks.Inspect` and explicit parent applications. Two independently
-  imported bases for one native head require a qualified parent choice.
-  Rocq rolls back the generated base if the declaration fails.
-  Every registered structure, including a generated base, records one
-  identity entry per field. Inheritance and inspection reject missing or
-  inconsistent entries. An empty structure records an empty table.
+- **Parent layout.** Only a registered Minks structure can follow
+  `extends`. It contributes its instantiated fields. To store a type or
+  record directly, write `over carrier : Type` or `over category : Cat`.
+  No auxiliary structure is generated. To share a base, reuse its key
+  at a compatible type in the same parameter context, or inherit it
+  from a common structure.
+  Every registered structure records one identity entry per field.
+  Inheritance and inspection reject missing or inconsistent entries. An empty structure records an empty table.
   An empty parent list contributes zero fields.
 - **Component identity.** A named key belongs to its declaring Rocq module.
   A bare binding first reuses a key declared in the current module, then
@@ -285,8 +281,8 @@ missing field structure. See [Linear.v](examples/Linear.v).
 
 #### Ordinary parameters in headers and sections
 
-Minks requests primitive projections for mixins, packed structures, generated
-native bases and relative interfaces. On Rocq 9.3, native record and class
+Minks requests primitive projections for mixins, packed structures and
+relative interfaces. On Rocq 9.3, native record and class
 declarations inside a Section use
 ordinary projections if their parameter list contains a local definition
 (including a generated parent view). This avoids incorrect projection types
@@ -314,7 +310,7 @@ without adding a constructor argument or dropping the view.
   parent at the visible input `D`. Pass explicit parameters by position
   and implicit ones by name, as in `extends HeaderMap T x (A := X)`.
   Each argument can be a Rocq term, as in `extends Chosen (values L)`.
-  This convention also applies to native parents. Rocq elaborates the
+  The same argument syntax applies after `over`. Rocq elaborates the
   application with the expected argument types and available coercions.
   Direct and transitive parent views use the same substitution. Two paths
   to the same declared ancestor must agree on its inputs.
@@ -331,8 +327,7 @@ without adding a constructor argument or dropping the view.
   components. The record also computes each distinct direct parent in an
   anonymous definition at its declared arguments. This preserves Section
   dependencies even for an empty parent layout. Only stored components
-  contribute keys and constructor arguments. The native carrier projection
-  supplies the view to the native base. A public ancestor function can use
+  contribute keys and constructor arguments. A public ancestor function can use
   a fresh target universe instance whenever its components typecheck there.
 - **Constructing values.** Use the generated constructor or a direct-parent
   packing function, such as `MakeMagma` or `SemigroupOfMagma`. In Rocq 9.3,
@@ -365,8 +360,7 @@ without adding a constructor argument or dropping the view.
   Their types refer to the specific fields of the supplied parent. Pack
   from distant ancestors by composing these functions. Minks generates
   the packers in ancestor traversal order, filtered to direct parents.
-  For a native base,
-  `MakeName` already takes the base followed by the required components.
+  Whole bases are direct arguments of `MakeName`.
 - **Universe arguments.** Generated conversion and packing functions are
   universe-polymorphic. Rocq infers their universe parameters and constraints
   from the function types and bodies. A parent conversion can therefore
@@ -410,7 +404,7 @@ without adding a constructor argument or dropping the view.
      is the first of that class head in the original packed order. If the
      first key is fixed, the other keys stay explicit. These projections
      supply class arguments. Coercions to mixin classes require an explicit
-     registration. Native carrier projections retain their coercion.
+     registration. Only a remaining primary base retains its coercion.
 - **Universes.** In a relative interface, the explicit header levels come
   first, followed by the local levels of its fixed base in their original
   order, with shared levels counted once. Rocq infers the remaining levels, their order, and constraints.
@@ -434,7 +428,7 @@ without adding a constructor argument or dropping the view.
   For example, an available `HasABC X` can supply the two components of
   `HasAB X`. A projection immediately followed by its own interface
   constructor is cut from search. An export with a nondefault key or a
-  native remaining field uses its explicit constructor.
+  remaining whole base uses its explicit constructor.
 - **Composition metadata.** Every export also registers a virtual mixin.
   With a packed base, its first fixed input is the record itself, followed
   by any separately fixed components. Both `extends IsMonoid M` and
@@ -501,7 +495,7 @@ without adding a constructor argument or dropping the view.
   ```
 
   For a field-key export, the fixed components are shown as components.
-- **Structure output.** The summary lists the resolved parents, including generated native bases.
+- **Structure output.** The summary lists the declared parents and marks each whole base as implicit or explicit.
   It reports fields in packed order, selected dependency keys, inherited sources,
   and instance status. It also lists conversions and
   their registrations, packing functions, and relative interfaces.

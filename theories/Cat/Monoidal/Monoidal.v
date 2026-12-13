@@ -20,7 +20,7 @@ Local Open Scope ob_scope.
 
 Minks.Struct MonoidalCat
   extends SemigroupalCat, PremonoidalCat
-  exports HasMonoidal [carrier].
+  exports HasMonoidal [category].
 
 (** Fix the tensor interchange and the unitors. Their joint bifunctor
     views retain the same component maps and inverses. *)

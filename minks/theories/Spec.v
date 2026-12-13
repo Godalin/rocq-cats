@@ -9,20 +9,13 @@ From elpi Require Import elpi.
 Declare ML Module "rocq-minks.plugin".
 
 Elpi Db minks.flat.db lp:{{
-  kind native-head type.
-  type sort-head native-head.
-  type ref-head gref -> native-head.
-
   % A relative interface: its packed base, fixed component keys, and the
   % remaining keys with the projections of the exporting structure.
   kind minks-export type.
   type relative-interface option inductive -> list id -> list (pair id constant) -> minks-export.
 
   kind struct-parent type.
-  type native-parent native-head -> list id -> struct-parent.
   type named-parent inductive -> list id -> struct-parent.
-  pred native-base i:native-head, o:inductive.
-
   kind view-registration type.
   type explicit-view, coercion-view, canonical-view,
     coercion-canonical-view view-registration.
@@ -30,10 +23,9 @@ Elpi Db minks.flat.db lp:{{
   type conversion inductive -> inductive -> constant -> view-registration
     -> struct-conversion.
 
-  % The names of a stored field: its key, retired spellings (newest first)
-  % and the further origins merged into it by the native sharing rule.
+  % The current key and retired spellings, newest first.
   kind field-names type.
-  type field-names id -> list id -> list gref -> field-names.
+  type field-names id -> list id -> field-names.
 
   kind declaration type.
   type relative minks-export -> declaration.
@@ -46,9 +38,7 @@ Elpi Db minks.flat.db lp:{{
   pred recorded-view i:inductive, o:inductive, o:constant, o:view-registration.
   % Projection to canonical origin. The optional declaration name also
   % allows local registrations of the same module key to find its first field.
-  % A field identity carries its canonical origin, whether it is named,
-  % and the original spelling (also available for native slots).
-  typeabbrev key-identity (pair gref (pair bool id)).
+  typeabbrev key-identity (pair gref id).
   :index (1 2)
   pred registered-origin o:gref, o:option id, o:key-identity.
   typeabbrev key-entry (pair inductive (pair int (pair (list implicit_kind) (list key-identity)))).
@@ -188,7 +178,7 @@ Elpi File minks.spec lp:{{
 
   pred struct-ancestors i:list struct-parent, o:list inductive.
   struct-ancestors Ps Is :-
-    std.map-filter Ps (p\i\ p = named-parent i _, struct-spec i _ _) Is.
+    std.map Ps (p\i\ p = named-parent i _) Is.
 
   pred ancestors i:list inductive, i:list inductive, o:list inductive.
   ancestors [] Seen Seen.
@@ -327,14 +317,7 @@ Elpi File minks.spec lp:{{
       ("Inconsistent field metadata in " ^ {coq.gref->id (indt I)}).
 
   pred field-class i:pair gref field-names, o:list identity.
-  field-class (pr P (field-names _ _ Extra)) [origin Origin | Classes] :-
-    projection-origin P Origin, std.map Extra (o\i\ i = origin o) Classes.
-
-  % The stored part of an identity class.
-  pred class-origins i:list identity, o:list gref.
-  class-origins Class Origins :-
-    std.map Class (i\o\ std.assert! (i = origin o)
-      "A declaration-local witness requirement cannot be stored") Origins.
+  field-class (pr P _) [origin Origin] :- projection-origin P Origin.
 
   pred meets i:list identity, i:list identity.
   meets A B :- std.exists A (x\ std.mem B x).
@@ -384,7 +367,7 @@ Elpi File minks.spec lp:{{
   pred open-rows i:term, i:list (pair gref field-names), i:list comp, i:(list comp -> prop).
   open-rows _ [] Acc K :- K {std.rev Acc}.
   open-rows (prod _ Ty Body) [R | Rows] Acc K :-
-    R = pr _ (field-names Key History _), field-class R Class,
+    R = pr _ (field-names Key History), field-class R Class,
     mixin-head Ty Head, coq.id->name Key Name,
     @pi-decl Name Ty x\ open-rows (Body x) Rows [comp Class Key History Head x Ty | Acc] K.
 
@@ -454,9 +437,6 @@ Elpi File minks.spec lp:{{
   bracketed Xs S :- S is "[" ^ {std.string.concat ", " Xs} ^ "]".
 
   pred parent-label i:struct-parent, o:id.
-  parent-label (native-parent sort-head []) "Type".
-  parent-label (native-parent (ref-head Ref) Args) Label :-
-    coq.gref->id Ref Head, std.string.concat " " [Head | Args] Label.
   parent-label (named-parent I Args) Label :-
     coq.gref->id (indt I) Head, std.string.concat " " [Head | Args] Label.
 }}.

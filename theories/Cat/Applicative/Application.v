@@ -133,9 +133,9 @@ Minks.Mixin HasApplicativeAp {C : Cat}
 
 Minks.Struct ApplicativeAp (C : Cat)
     `{CC : !HasCC C}
-  extends Fct C C
+  over apFunctor : Fct C C
   with  hasApplicativeAp as hasApplicativeAp
-    : HasApplicativeAp [C, CC, carrier].
+    : HasApplicativeAp [C, CC, apFunctor].
 
 Arguments MakeApplicativeAp {_ _} _ _.
 Arguments hasApplicativeAp {_ _} _.

@@ -14,8 +14,8 @@ Section discharge and key conflicts. It checks that neither a parent
 conversion nor fixing the primary key promotes a secondary value.
 The syntax bridge passes base applications to Rocq alongside parent
 applications. Elpi introduces them through the same component telescope
-and key registry as `with` entries. The compatibility rule for anonymous
-native carriers never merges independently declared named keys.
+and key registry as `with` entries. A whole base has the same module-scoped key identity as any
+other component. An unregistered type after `extends` is rejected.
 
 ## Parent order and witness sharing
 
@@ -46,8 +46,7 @@ binder's type converts to. Finding the component of the same identity is a
 separate step from sharing it. Struct parents and Mixin requirements share
 through one operation in [Spec.v](../../theories/Spec.v): it checks dependency
 identities, then Rocq conversion, and adds the new identities to the class.
-Each command keeps its own lookup (Struct also applies the native sharing
-rule) and its own naming; a failed check rejects the Mixin plan, so the
+Each command keeps its own lookup and naming. A failed check rejects the Mixin plan, so the
 generated class needs no separate check binders. Struct and Mixin
 choose through one selection step with a policy: Struct inputs need the unique
 legal candidate, a Mixin the unique inclusion-maximal sharing. The selected
@@ -64,15 +63,14 @@ levels, so neither command declares levels on its behalf.
 
 ## Component identity: what is stored where
 
-A key identifies a component, not its value or its position in a record. For a
-named component the identity is the declaring module and original name; a native
-component is identified by its original projection. Reuse checks its descriptor,
-rather than creating an overload for a different type.
+A key is identified by its declaring module and original name. Reuse checks
+its descriptor. The projection and position of a field can vary between
+structures without changing its key.
 
 | Question | Current source of the answer |
 | --- | --- |
 | Which declaration does a spelling select? | [Elpi name lookup](../../theories/Spec.v) uses visible keys and qualified module lookup. An alias names a projection, not a new key. |
-| Which components supply a field's arguments, and in what order? | [Spec.v](../../theories/Spec.v) opens the actual constructor telescope at the parent instance as a checked context: one variable per stored field, annotated with its identity class (canonical origins), current key, retired spellings and mixin head. A field's dependencies are the earlier variables occurring in its Rocq type; no separate dependency description is stored. Each packed field records only its key, spelling history and further origins merged by the native sharing rule. Reading the current constructor after Section discharge therefore includes every generalized parameter. |
+| Which components supply a field's arguments, and in what order? | [Spec.v](../../theories/Spec.v) opens the actual constructor telescope at the parent instance as a checked context: one variable per stored field, annotated with its canonical origin, current key, retired spellings and mixin head. A field's dependencies are the earlier variables occurring in its Rocq type; no separate dependency description is stored. Each packed field records its key and spelling history. Reading the current constructor after Section discharge therefore includes every generalized parameter. |
 | Do two different projections denote the same component? | At [registration](../../theories/Struct.v), Elpi records each stored projection and its canonical origin. Inheritance, structural views and Mixin sharing use this relation, not the visible-name index or an OCaml identity comparison. |
 | Is a later declaration compatible with the first? | Rocq identifies the origin projection’s owner; its position among stored projections gives the field index. Elpi retains the declared binder kinds and derives the identity list in stored-projection order. The check aligns ordinary binders and dependency identities and asks Rocq to compare the closed types by conversion. A set of input keys alone cannot distinguish swapped arguments. The host check ([component_keys.ml](../../plugin/component_keys.ml)) and the Elpi `compatible` in [Spec.v](../../theories/Spec.v) apply the same judgment in different scopes: components of one identity are compatible when their dependencies have the same identities, in the same positions, and their types convert. `compatible` compares two uses inside one checked context; Key-Reuse compares a field of a new structure with the first declaration, closed over its own header and dependencies. Neither derives identity from types or names. |
 
@@ -109,7 +107,7 @@ without sending them through Elpi.
 The first declaration is recorded once, not replaced by a compatible reuse.
 Later `Arguments` commands do not change its registered binder kinds.
 Section discharge extends the header snapshot with the new prefix and rechecks
-uses, including fields of a generated native parent. When a module functor
+uses, including whole bases. When a module functor
 is applied, Rocq's substitution hook carries only the structure reference;
 Elpi checks the substituted layout against the actual argument's origins.
 This matters even when the Rocq module signature matches: the actual record
@@ -162,13 +160,13 @@ need a second stored dependency graph.
 | Input-Name, Args-Check, WF-With, Args-Infer, WF-Omit | [Struct.v](../../theories/Struct.v), [Sections.v](../../tests/Sections.v) | Explicit arguments distinguish ambient inputs from field keys. Omitted tuples are enumerated over fields and checked by Rocq. The completed declaration is checked again. |
 | Univ-Inst, Struct-Univ, Univ-Assemble | [native record declaration](../../plugin/packed_record.ml), [Mixin planner](../../theories/Mixin.v), [Universes.v](../../tests/Universes.v) | Tests exercise open and closed mixin universe binders, shared levels and conflicting instances. Handwritten and generated records agree on an inferred field bound, an incompatible field instance, and a strict constraint supplied only by the header. |
 | Witness-Share, Binder-Order | [Mixin planner and binder ordering](../../theories/Mixin.v), [Sharing.v](../../tests/Sharing.v), [Commands.v](../../tests/Commands.v) | The examples cover keyed and unkeyed sharing, repeated direct parents, and inherited exports indexed by convertible functions. Incompatible indices fail even when the body ignores the witnesses. Among ready witnesses the implementation prioritizes shared entries. All declared header binders precede the inherited entries. |
-| Key-New, Key-Reuse, Parent-Inst | [Registry](../../plugin/component_keys.ml), [NativeParents.v](../../tests/NativeParents.v), [Sharing.v](../../tests/Sharing.v) | Named keys include their declaring module. [Commands.v](../../tests/Commands.v) exercises qualified lookup, reuse, and independent same-name witnesses. Key reuse checks the whole ordinary telescope and the selected dependency identities. Independent views preserve renamed fields by conversion. Repeating a parent argument keeps both selected points and the path based at the first. |
-| Parent-Union, Ancestor-Agree, Struct-Pack | [Spec.v](../../theories/Spec.v), [Struct.v](../../theories/Struct.v), [Sections.v](../../tests/Sections.v) | Parent applications specialize inherited components. Rocq conversion checks the elaborated inputs of a shared ancestor. Merging the parent contexts identifies fields only by meeting identity classes; fields of different identity stay distinct even with equal types. A merged field must agree on its dependency identities and be convertible. The native rule (same key, neither renamed) is kept separately; the merged class keeps every origin, with the first parent's origin first. Packing puts components shared by several direct parents first. Native parents contribute ordinary layout entries. Empty parents contribute zero fields. [NativeParents.v](../../tests/NativeParents.v) checks that a native type and its transparent alias share one field, including for a polymorphic family at the same index. Distinct variable indices are rejected. |
+| Whole-Base, Key-New, Key-Reuse, Parent-Inst | [Registry](../../plugin/component_keys.ml), [NativeParents.v](../../tests/NativeParents.v), [Sharing.v](../../tests/Sharing.v) | Named keys include their declaring module. [Commands.v](../../tests/Commands.v) exercises qualified lookup, reuse, and independent same-name witnesses. Key reuse checks the whole ordinary telescope and the selected dependency identities. Independent views preserve renamed fields by conversion. Repeating a parent argument keeps both selected points and the path based at the first. |
+| Parent-Union, Ancestor-Agree, Struct-Pack | [Spec.v](../../theories/Spec.v), [Struct.v](../../theories/Struct.v), [Sections.v](../../tests/Sections.v) | Parent applications specialize inherited components. Rocq conversion checks the elaborated inputs of a shared ancestor. Merging the parent contexts identifies fields only by meeting identity classes; fields of different identity stay distinct even with equal types. A merged field must agree on its dependency identities and be convertible. After local bases, packing puts components shared by several direct parents first. Empty parents contribute zero fields. [NativeParents.v](../../tests/NativeParents.v) checks that branches using the same key for a native type and its transparent alias share one field, including for a polymorphic family at the same index. Distinct variable indices are rejected. |
 | Expand-Field, With-Assembly | [Struct.v](../../theories/Struct.v), [Spec.v](../../theories/Spec.v), [Sharing.v](../../tests/Sharing.v) | Entries are processed in order. One resolution procedure serves mixin arguments and the fixed inputs of an export: a written list is checked by Rocq; an omitted list enumerates components with the required mixin head and dependency identities, and Rocq selects the unique well-typed assignment. Both export forms bind the remaining fields in order, substitute earlier selections and check the constructor application. Tests cover key and projection arity and duplicate keys. |
 | Export-Fix, Export-Common, Export-Form, Export-To, Export-Of | [Relative.v](../../theories/Relative.v), [Algebra.v](../../examples/Algebra.v), [Sharing.v](../../tests/Sharing.v) | Selection closure and transparent extraction and packing work in the examples above. Packed-base exports register the same virtual mixin interface as field-key exports. The regressions extend and assemble `IsMonoid M`, check its selected point, and reject duplicate batch keys. [Sections.v](../../tests/Sections.v) also exercises projections of a parameterized packed base. [ViewMatch.v](../../tests/ViewMatch.v) checks an independent packed base with permuted indices and a renamed field. [Commands.v](../../tests/Commands.v) rejects distinct module keys with identical names and types. |
 | Parent-To, Parent-Of, Projection-Name | [Flat.v](../../theories/Flat.v), [Struct.v](../../theories/Struct.v), [Algebra.v](../../examples/Algebra.v) | Declared ancestor maps rebuild selected fields. Direct-parent packers take missing components. [Commands.v](../../tests/Commands.v) rejects repeated and inherited keys even with a projection alias, and checks that a fresh key stores a second witness of the same class. |
 | WF-Compare, View-Match, View-Explicit | [Flat.v](../../theories/Flat.v), [Relative.v](../../theories/Relative.v), [Commands.v](../../tests/Commands.v) | Discovery checks strict component inclusion and checks the candidate term with Rocq. Export declarations generate no inter-interface views. Target fields are aligned with source components by identity class; target indices are then inferred from the aligned field types. [ViewMatch.v](../../tests/ViewMatch.v) checks both declaration orders for an independent three-key layout, reordered indices after parent instantiation, and a missing target index. A packed export and its view also mix a section assumption with a header parameter and drop the unused section assumption at discharge. The resulting views reduce to the original projections. The same test checks discovery after nested discharge, preservation of an occupied view name, and retry after a later export rejects the command. |
-| Coerce-Parent, Inst-Field, Inst-Export, Inst-Assemble, Canon-View | [Flat.v](../../theories/Flat.v), [Relative.v](../../theories/Relative.v), [Commands.v](../../tests/Commands.v) | Direct declared parents request coercions. Field registration selects the first key for each class head. Canonical views preserve those keys. Packed fields and anchored exports try a determined source before ordinary extraction; relative projections and assembly retain their priorities. [NativeParents.v](../../tests/NativeParents.v) checks the dependent witness selected through explicit headers and discharged Sections. [ComponentInference.v](../../tests/ComponentInference.v) checks assembly from default component keys and cuts on the reverse projection path. Global inference coherence remains open. |
+| Coerce-Parent, Inst-Field, Inst-Export, Inst-Assemble, Canon-View | [Flat.v](../../theories/Flat.v), [Relative.v](../../theories/Relative.v), [Commands.v](../../tests/Commands.v) | Direct parent views request coercions when they preserve the primary base. Field registration selects the first key for each class head. Canonical views preserve those keys. Packed fields and anchored exports try a determined source before ordinary extraction; relative projections and assembly retain their priorities. [NativeParents.v](../../tests/NativeParents.v) checks the dependent witness selected through explicit headers and discharged Sections. [ComponentInference.v](../../tests/ComponentInference.v) checks assembly from default component keys and cuts on the reverse projection path. Global inference coherence remains open. |
 | Section-End | [mixin parameter roles](../../theories/Spec.v), [Sections.v](../../tests/Sections.v), [Commands.v](../../tests/Commands.v) | Nested discharge, import, applied parent views and relative reassembly have executable cases. Preservation for every input used only by hierarchy metadata still needs an argument. |
 
 The `RenamedKeys` module checks both orders of the ring diamond, competing
@@ -183,7 +181,7 @@ and Rocq's generalization of a free index in an anonymous instance binder.
 
 Native generated projections and range-bearing declarations have separate glob
 entries. Authored names retain their ranges. Generated constructors, views,
-packers, relative interfaces and native bases use the originating structure
+packers and relative interfaces use the originating structure
 name, including views inferred at Section discharge. Rocq-Elpi emits record
 and projection entries for auxiliary records; Minks supplies their constructor
 entries from the registered inductives.

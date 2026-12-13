@@ -67,7 +67,7 @@ Minks.Struct Applicative (C : Cat)
     `{HC : !HasCart C}
   extends @LaxMonoidalFct C C _ _
   with  hasApplicative as hasApplicative
-    : HasApplicative [C, HC, carrier, hasLaxMonoidalF].
+    : HasApplicative [C, HC, tensorFunctor, hasLaxMonoidalF].
 
 Arguments ApplicativeOfLaxMonoidalFct {_ _} _ _.
 Arguments ApplicativeToLaxMonoidalFct {_ _} _.

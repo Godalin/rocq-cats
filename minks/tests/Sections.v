@@ -6,11 +6,15 @@ From MinksExamples Require Import Algebra.
 
     Extend a law over a section carrier before and after a nested [End]. *)
 
-(** The sort parent from the imported algebra hierarchy is the resolved base. *)
+(** The imported algebra hierarchy supplies the origin of the carrier key. *)
 
 Minks.Struct ImportedSort
-  extends Type.
-Check ImportedSortToTypeCarrier : ImportedSort → Algebra.TypeCarrier.
+  over carrier : Type.
+Check ImportedSort_carrier : ImportedSort → Type.
+Elpi Query minks.inspect lp:{{
+  coq.locate "ImportedSort_carrier" P, coq.locate "Algebra.SetC_carrier" Q,
+  minks.same-key P Q.
+}}.
 
 Section Carrier.
 Context {A : Type}.
@@ -235,12 +239,12 @@ Module NativeFirstDeclaration.
 Section NativeSection.
 Variable B : Type.
 Record Base := { element : B }.
-Minks.Struct Pack extends Base.
+Minks.Struct Pack over sectionBase : Base.
 End NativeSection.
 
 Elpi Query minks.inspect lp:{{
   coq.locate "PackToBase" P, projection-origin P Origin,
-  coq.locate "BaseCarrier" (indt I),
+  coq.locate "Pack" (indt I),
   first-entry Origin (pr I (pr 0 (pr [explicit] _))).
 }}.
 End NativeFirstDeclaration.

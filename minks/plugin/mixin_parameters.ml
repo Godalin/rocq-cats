@@ -232,7 +232,7 @@ let () =
   let open BuiltInPredicate in
   let module Rocq = Elpi_plugin.Rocq_elpi_HOAS in
   let pair = Elpi.Builtin.pair and list = BuiltInData.list in
-  let key_id = pair Rocq.gref (pair Elpi.Builtin.bool BuiltInData.string) in
+  let key_id = pair Rocq.gref BuiltInData.string in
   let entry = pair Rocq.inductive (pair BuiltInData.int (pair (list Rocq.implicit_kind) (list key_id))) in
   let open ContextualConversion in
   let metadata = Elpi.Builtin.quadruple key_id (list (Elpi.Builtin.option Rocq.implicit_kind))

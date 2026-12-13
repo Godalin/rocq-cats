@@ -229,8 +229,8 @@ Qed.
 
 Minks.Struct CartFct {C D : Cat}
     `(TC : !HasTerminal C) `(PC : !HasProduct C)
-  extends Fct C D
-  with  isCartF as isCartF : IsCartF [C, D, carrier, TC, PC].
+  over cartFunctor : Fct C D
+  with  isCartF as isCartF : IsCartF [C, D, cartFunctor, TC, PC].
 
 Arguments CartFctToFct {_ _ _ _} _.
 Arguments isCartF {_ _ _ _} _.

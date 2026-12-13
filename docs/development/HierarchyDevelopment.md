@@ -24,12 +24,16 @@ until their own migration.
   laws of given operations and `Has*` selects data over a fixed base. Keep
   computational witnesses in `Type`. Use `Minks.Struct` for a first-class
   bundle, possibly with ordinary parameters such as source and target.
-  Use `extends` for parents and `with key : Mixin` for a new component.
+  Use `over key : T` to store a whole object, `extends` to share the fields
+  of registered structures and `with key : Mixin` for a new component.
+  Only the first base supplies an implicit view. A native type such as
+  `Fct C C` must use `over`. This also keeps the same boundary if the type
+  later becomes a Minks structure. [Monad](../../theories/Cat/Monad/Core.v)
   Define each operation once at the layer that introduces it. [Applicative](../../theories/Cat/Applicative/Core.v)
 - Share a choice by inheriting the same component key with the same
   dependencies. In `MonoidalCat` the pentagon and triangle refer to the
   same tensor and associator. A merge can consist entirely of parents.
-  Use a relative export such as `exports HasMonoidal [carrier]` when clients
+  Use a relative export such as `exports HasMonoidal [category]` when clients
   need the combined structure on a fixed base. It provides a class for
   clients and represents the component combination for later declarations. [MonoidalCat](../../theories/Cat/Monoidal/Monoidal.v) · [Minks command rules](../../minks/README.md)
 - `CartCat` similarly exports `HasCart`. Consumers with separately
@@ -164,7 +168,7 @@ End PackedUse.
 Ordinary `Prof C D` remains the existing mixed-variance `Fct`; it adds no
 second functor record or laws. `HasProfStrength P` is a Minks mixin on the
 supplied functor `P`. It and `ProfContext P Z` infer the monoidal structure
-and accept `(MC := MC)` to select it explicitly. `StrongProf` extends that native
+and accept `(MC := MC)` to select it explicitly. `StrongProf` stores the whole
 functor with this same strength component. `StrongProf C` infers the monoidal
 structure, and `StrongProf C (MC := MC)` selects a particular witness.
 `MakeStrongProf P S` stores `P` and `S`. Its generated `StrongProfToFct` view

@@ -38,8 +38,8 @@ Minks.Mixin IsClos {X : Type} (R : crelation X) (c : ClosMap X)
 (** 闭包可直接作用于元素，并保留选定的比较见证。 *)
 
 Minks.Struct Clos {X : Type} (R : crelation X)
-  extends ClosMap X
-  with  isClos as isClos : IsClos [X, R, carrier].
+  over closureMap : ClosMap X
+  with  isClos as isClos : IsClos [X, R, closureMap].
 
 Arguments MakeClos {_ _} _ _.
 Arguments ClosToClosMap {_ _} _.

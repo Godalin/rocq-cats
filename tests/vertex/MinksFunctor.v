@@ -46,9 +46,8 @@ Example same_underlying_functor
   : VtxFctToFct FalsePackage = VtxFctToFct TruePackage
   := eq_refl.
 
-Example native_parent_path_agrees
-  : (@VtxFctToFctCarrier _ _ _ _ WitnessAction WitnessAction FalsePackage
-      : Fct (VtxCat WitnessAction) (VtxCat WitnessAction)) =
+Example implicit_functor_agrees
+  : (FalsePackage : Fct (VtxCat WitnessAction) (VtxCat WitnessAction)) =
       VtxFctToFct FalsePackage
   := eq_refl.
 

@@ -77,9 +77,9 @@ Arguments lax_assoc {_ _ _ _ _} _ _ _ _.
 
 Minks.Struct LaxMonoidalFct (C D : Cat)
     `{MC : !HasMonoidal C} `{MD : !HasMonoidal D}
-  extends Fct C D
+  over tensorFunctor : Fct C D
   with  hasLaxMonoidalF as hasLaxMonoidalF
-    : HasLaxMonoidalF [C, D, MC, MD, carrier].
+    : HasLaxMonoidalF [C, D, MC, MD, tensorFunctor].
 
 Arguments MakeLaxMonoidalFct {_ _ _ _} _ _.
 Arguments LaxMonoidalFctToFct {_ _ _ _} _.
@@ -200,7 +200,7 @@ Minks.Struct MonoidalFct (C D : Cat)
     `{MC : !HasMonoidal C} `{MD : !HasMonoidal D}
   extends @LaxMonoidalFct C D MC MD
   with  isStrongMonoidalF
-    : IsStrongMonoidalF [C, D, MC, MD, carrier, hasLaxMonoidalF].
+    : IsStrongMonoidalF [C, D, MC, MD, tensorFunctor, hasLaxMonoidalF].
 
 Arguments MonoidalFctOfLaxMonoidalFct {_ _ _ _} _ _.
 Arguments MonoidalFctToLaxMonoidalFct {_ _ _ _} _.

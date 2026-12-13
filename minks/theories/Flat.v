@@ -273,47 +273,9 @@ Elpi File minks.flat lp:{{
     std.rev Reversed Levels.
   head-levels _ [].
 
-  % Abstract the native head's own telescope, independently of the first use.
-  pred unused-binder i:id, i:list id, o:id.
-  unused-binder Name Used Key :-
-    if (std.mem Used Name)
-      (Next is Name ^ "'", unused-binder Next Used Key) (Key = Name).
-
-  pred base-record i:id, i:term, i:term, i:list id, o:indt-decl.
-  base-record N T (prod Binder Ty Rest) Rev (parameter Key explicit Ty Tail) :- !,
-    coq.name->id Binder Hint,
-    if (Hint = "_") (Stem = "arg") (Stem = Hint), unused-binder Stem Rev Key,
-    pi x\ @pi-parameter Key Ty x\ sigma app\
-      coq.mk-app T [x] app,
-      base-record N app (Rest x) [Key | Rev] (Tail x).
-  base-record N T (sort _) _ (record N (sort S) Ctor Body) :- !,
-    std.assert-ok! (coq.typecheck-ty T S) "Expected a native type",
-    C = comp [] "carrier" [] none T T, projection-id N [C] C Projection,
-    Ctor is "Make" ^ N, Body = field [] Projection T (_\ end-record).
-  base-record N T Arity Rev Decl :-
-    coq.reduction.lazy.whd Arity Telescope,
-    (Telescope = prod _ _ _ ; Telescope = sort _),
-    base-record N T Telescope Rev Decl.
-
   pred add-generated-record i:indt-decl, o:inductive.
   add-generated-record Decl I :-
     (@primitive! => coq.env.add-indt Decl I), minks.glob-record-constructor I.
-
-  pred native-type i:native-head, o:term.
-  native-type sort-head (sort (typ U)) :- coq.univ.new U.
-  native-type (ref-head Ref) T :- coq.env.global Ref T.
-
-  pred generate-base i:native-head, o:inductive.
-  generate-base Head I :- @keep-alg-univs! ==>
-    parent-label (native-parent Head []) Label, Name is Label ^ "Carrier",
-    native-type Head T,
-    std.assert-ok! (coq.typecheck T Arity) "Ill-typed native parent",
-    base-record Name T Arity [] Decl,
-    std.assert-ok! (coq.typecheck-indt-decl Decl) ("Ill-typed native base " ^ Name),
-    head-levels T Levels, (@udecl! Levels tt [] tt => add-generated-record Decl I),
-    if (Head = ref-head Ref, coq.arguments.implicit Ref Imps, Imps = [_ | _])
-      (@global! => coq.arguments.set-implicit (indt I) Imps) true,
-    coq.env.projections I [some P], register-base P.
 
   pred struct-universes o:upoly-decl.
   pred bind-header i:list header-binder, i:indt-decl, o:indt-decl.

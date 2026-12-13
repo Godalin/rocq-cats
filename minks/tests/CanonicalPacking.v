@@ -186,11 +186,15 @@ Definition known_field : Choice p := _.
 Example from_known : known_group = PackToChoices p := eq_refl.
 Example from_known_field : known_field = Pack_choice p := eq_refl.
 End Known.
-Definition parent_group (p : Pack)
-  : Choices (TypeCarrier_carrier (PackToTypeCarrier p))
+
+(** An explicit parent view also gives a known source after reduction. *)
+Minks.Struct SelectedPack
+  extends Pack.
+Definition through_parent (p : SelectedPack)
+  : Choices (Pack_carrier (SelectedPackToPack p))
   := _.
-Example from_parent (p : Pack)
-  : parent_group p = PackToChoices p
+Example from_parent (p : SelectedPack)
+  : through_parent p = PackToChoices (SelectedPackToPack p)
   := eq_refl.
 Timeout 3 Fail Definition unknown : {X : Type & Choices X}
   := existT Choices _ _.
