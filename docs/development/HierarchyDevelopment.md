@@ -26,9 +26,10 @@ until their own migration.
   bundle, possibly with ordinary parameters such as source and target.
   Use `over key : T` to store a whole object, `extends` to share the fields
   of registered structures and `with key : Mixin` for a new component.
-  Only the first base supplies an implicit view. A native type such as
-  `Fct C C` must use `over`. This also keeps the same boundary if the type
-  later becomes a Minks structure. [Monad](../../theories/Cat/Monad/Core.v)
+  Only the first `over` base supplies an implicit view. [Monad](../../theories/Cat/Monad/Core.v)
+  stores an entire `Fct C C` even though `Fct` is a Minks structure.
+  [StrongMonad](../../theories/Cat/Monad/Strength.v) uses `extends Monad C`
+  to share the selected endofunctor and monad operations.
   Define each operation once at the layer that introduces it. [Applicative](../../theories/Cat/Applicative/Core.v)
 - Share a choice by inheriting the same component key with the same
   dependencies. In `MonoidalCat` the pentagon and triangle refer to the
@@ -40,11 +41,14 @@ until their own migration.
   chosen terminal and product structures can infer the relative interface.
   Use `MakeHasCart C HT HP` to pin competing choices explicitly. The
   projections of either construction retain the chosen witnesses. [CartCat](../../theories/Cat/Cartesian/Core.v)
-- Use the generated constructor, direct-parent packers and ancestor views.
-  Use `Minks.Inspect` to check component keys, sharing and available views.
-  Derive multiple views from shared components. Add a manual conversion only for a
-  meaningful path missing from the constructor and projection chains. Use
-  `SourceToTarget` for a parent view and `TargetOfParent` for packing.
+- Use `MakeTarget` to supply the stored fields directly. For example,
+  `MakeMonad T H` stores an endofunctor and its operations. Use
+  `TargetOfParent` to extend a packed direct parent, as in
+  `StrongMonadOfMonad M S K`. Read the parent with `StrongMonadToMonad`
+  and the underlying functor with `MonadToFct`. Use `Minks.Inspect` to
+  check keys and sharing. Add a manual conversion only when the generated
+  views and existing coercions leave a useful mathematical path missing.
+  [Competing choices](../../tests/category/MonadPacking.v)
 
 ## Build models and derived structures component first
 

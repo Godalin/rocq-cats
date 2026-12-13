@@ -150,13 +150,14 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   laws and fields. Retain fixed-data `HasExponential`; module paths and
   existing notation stay unchanged.
 - Use the direct natural-transformation constructions `IdN`, `CompN`,
-  `InvN`, `WhiskerLN`, `WhiskerRN`, `HCompN` and `OpN`, with
-  `NatOfComponents` as the record constructor. Use `nat_*` for reviewed
-  laws and `NatPrism*` for the prism family; keep the component view `nt`.
+  `InvN`, `WhiskerLN`, `WhiskerRN`, `HCompN` and `OpN`. Use `MakeNat` for
+  the components and their naturality witness, or `NatOfComponents` when
+  the family is already packed as `Components`. Keep `nt` for evaluation,
+  `nat_*` for reviewed laws and `NatPrism*` for the prism family.
   Use `CartCat`, `CCC`, `Topos` and `ETCS` for complete records, with the
   single parent chain `ETCS → Topos → CCC → CartCat → Cat`. Name their
-  projections `ETCSToTopos`, `ToposToCCC`, `CCCToCartCat`, `CartCatToCat`,
-  and constructors `TargetOfParent`. Keep fixed-category choices as `Has*`;
+  views `ETCSToTopos`, `ToposToCCC`, `CCCToCartCat` and `CartCatToCat`.
+  Use `MakeCartCat` over a category. Keep fixed-category choices as `Has*`.
   Freyd values select `hasValueTerminal` and `hasValueProduct` on their
   named category rather than storing another category bundle.
 - Use `Comm` for reviewed `Commutative` names and `Ext` / `ext` for
@@ -164,11 +165,11 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   in names for constructing one presentation from supplied data, as in
   `MonoidOfSemigroup`. Migrate existing families in bounded steps; module paths,
   descriptive prose and Rocq's `From ... Require` command are unaffected.
-- Name the reviewed complete algebra/groupoid constructors `TargetOfParent`,
-  matching their `TargetToParent` projections: `MagmaOfSetC`,
-  `SemigroupOfMagma`, `MonoidOfSemigroup`, `GroupOfMonoid` and `GpdOfCat`.
-  Constructors take the parent and its extension/property witness directly;
-  do not add a separate definition that only repacks those fields.
+- Use the generated `MakeTarget` constructor for stored components, including
+  whole bases introduced by `over` as in `MakeMagma` and `MakeGpd`.
+  For a direct `extends` parent, use the generated `TargetOfParent` packer
+  such as `SemigroupOfMagma`, `MonoidOfSemigroup` or `GroupOfMonoid`.
+  Use the corresponding `TargetToParent` view. Avoid repacking wrappers.
 - Use `Gpd`, `IsGpd`, `isGpd` and `gpd_*` for the reviewed groupoid
   interface, laws and operations; use `_IsGpd` in related instance names.
   Keep one inverse operation on the fixed-category property interface;
