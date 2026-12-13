@@ -53,7 +53,7 @@ Program Definition ArrowOfPromonadOps
       {|arrow_context X Y Z f := (prof_strength (S := SP) Z) f
       |}.
 Next Obligation.
-  intros f g E. exact (@func_proper _ _ ((prof_strength (S := SP) Z)) f g E).
+  intros f g E. exact (func_proper ((prof_strength (S := SP) Z)) f g E).
 Qed.
 Next Obligation.
   transitivity pureᵖ[H; Z ⊲ f].

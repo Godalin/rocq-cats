@@ -17,7 +17,7 @@ From Cats Require Import
 Program Definition DiscreteGraphMap {C : Cat} {V : Type} (D : V → C)
   : DiscreteGraph V →G UnderlyingGraph C
   := MakeGraphMap D
-    {|edge_map x y := {|func e := match e with end|}|}.
+    {|edge_map x y := MakeFunS_resp {|resp_func e := match e with end|}|}.
 Next Obligation. intros []. Qed.
 
 (** Extend an object family to a discrete diagram. *)

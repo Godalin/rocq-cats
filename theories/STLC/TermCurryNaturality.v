@@ -96,7 +96,7 @@ Proof.
   intros Γ [f a].
   exact (tm_eq_trans
     (term_codomain_map_β A V W h (TermCodomainMapN A U V g Γ f) a)
-    (@func_proper _ _ (h Γ) _ _ (term_codomain_map_β A U V g f a))).
+    (func_proper (h Γ) _ _ (term_codomain_map_β A U V g f a))).
 Qed.
 
 (** Curry commutes with arbitrary natural changes of its term parameter. *)
@@ -157,7 +157,7 @@ Proof.
   intros Γ [z a].
   exact (tm_eq_trans
     (term_codomain_map_β A U V g (TermRepresentableCurryN Z A U α Γ z) a)
-    (@func_proper _ _ (g Γ) _ _ (term_representable_curry_β Z A U α z a))).
+    (func_proper (g Γ) _ _ (term_representable_curry_β Z A U α z a))).
 Qed.
 
 (** The mixed square retains the displayed vertical association. Parameter

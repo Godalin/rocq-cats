@@ -36,7 +36,7 @@ Let HZ := CocycleHomotopyMapS (M := M) Z.
 Program Definition cocycle_precompose_resp
     {X Y : Fct (Δ^op) SetCat@{u p _ _}} (a : X ⇒ Y)
   : Nat_SetS Y Z →r CocycleHomotopyMapS (M := M) X
-  := {|func f := f ∘Nv a|}.
+  := MakeFunS_resp {|resp_func f := f ∘Nv a|}.
 Next Obligation.
   intros f g E. apply cocycle_homotopy_map_eq. rewrite E. reflexivity.
 Qed.
@@ -51,7 +51,7 @@ Definition cocycle_homotopy_precomp_resp
 Proof.
   refine (generated_resp (cocycle_precompose_resp a) _).
   intros f g [E | H].
-  - exact (@func_proper _ _ (cocycle_precompose_resp a) _ _ E).
+  - exact (func_proper (cocycle_precompose_resp a) _ _ E).
   - apply cocycle_homotopy_map_step. exact (SimplicialPreHomotopy H a).
 Defined.
 
@@ -62,7 +62,7 @@ Defined.
 Program Definition cocycle_postcompose_resp
     {X : Fct (Δ^op) SetCat@{u p _ _}} (a : Z ⇒ Z)
   : Nat_SetS X Z →r CocycleHomotopyMapS (M := M) X
-  := {|func f := a ∘Nv f|}.
+  := MakeFunS_resp {|resp_func f := a ∘Nv f|}.
 Next Obligation.
   intros f g E. apply cocycle_homotopy_map_eq. rewrite E. reflexivity.
 Qed.
@@ -77,7 +77,7 @@ Definition cocycle_homotopy_postcomp_resp
 Proof.
   refine (generated_resp (cocycle_postcompose_resp a) _).
   intros f g [E | H].
-  - exact (@func_proper _ _ (cocycle_postcompose_resp a) _ _ E).
+  - exact (func_proper (cocycle_postcompose_resp a) _ _ E).
   - apply cocycle_homotopy_map_step. exact (SimplicialPostHomotopy a H).
 Defined.
 
@@ -90,8 +90,8 @@ Lemma cocycle_homotopy_comp_proper
       (λ g f : HZ, g ∘Nv f).
 Proof.
   intros g g' Eg f f' Ef. transitivity (g ∘Nv f' : HZ).
-  - exact (@func_proper _ _ (cocycle_homotopy_postcomp_resp g) _ _ Ef).
-  - exact (@func_proper _ _ (cocycle_homotopy_precomp_resp f') _ _ Eg).
+  - exact (func_proper (cocycle_homotopy_postcomp_resp g) _ _ Ef).
+  - exact (func_proper (cocycle_homotopy_precomp_resp f') _ _ Eg).
 Qed.
 
 End CompositionDescent.

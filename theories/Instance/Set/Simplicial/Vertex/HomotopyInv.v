@@ -176,7 +176,7 @@ Proof.
   transitivity (lower (nerve_homotopy_product_map n ⟨Q⟩ᵥ)).
   - exact (lower (vertex_nerve_β nerve_homotopy_product_map n ⟨Q⟩ᵥ)).
   - apply (λ e, lower e).
-    apply (@func_proper _ _ (HomotopyToHom H n)).
+    apply (func_proper (HomotopyToHom H n)).
     split.
     + refine {|lower := _
               |}.
@@ -405,10 +405,10 @@ Proof.
   intros n [[P] [θ]]. refine {|lower := _
                              |}.
   transitivity (NerveHomotopyAlignedF ∘F PairF P θ).
-  - exact (@func_proper _ _ (vertex_diagram_precomp_resp U (PairF P θ))
+  - exact (func_proper (vertex_diagram_precomp_resp U (PairF P θ))
       _ _ nerve_homotopy_comparison).
   - transitivity (NerveHomotopyPrismF ∘F PairF P θ).
-    + exact (@func_proper _ _ (vertex_diagram_precomp_resp U (PairF P θ))
+    + exact (func_proper (vertex_diagram_precomp_resp U (PairF P θ))
         _ _ (vertex_relabel_eq U NerveHomotopyPrismF
           nerve_homotopy_label nerve_homotopy_label_eq)).
     + apply nerve_homotopy_prism_β.

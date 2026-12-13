@@ -629,6 +629,13 @@ same projection head. Keep pointwise equality directly usable through
 `SetCat`. Check both orders of the carrier and witness universes, selected
 law reduction and actual rewriting in [Universes.v](../../tests/Universes.v).
 
+`HasResp X Y` stores the function and its preservation witness.
+`MakeFunS_resp` packs that component. Coerce the bundle directly to a
+function through `func` so that `func_apply_proper` covers the whole
+application. A chain of two coercions would introduce a separate rewrite
+goal for the intermediate component. Use `func_proper f x y e` when a
+computation needs the witness chosen by `f`.
+
 ### Wave E: final closure
 
 Re-scan the final source and include newly introduced interfaces. Check all

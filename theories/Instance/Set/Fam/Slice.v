@@ -65,9 +65,7 @@ Next Obligation. intros [x a]. reflexivity. Qed.
 Program Definition slice_fiber_map_resp {X : SetC} {A B : SliceOb SetCat X}
     (f : SliceHom A B) (x : X)
   : FiberS (slice_arrow A) x →r FiberS (slice_arrow B) x
-  :=
-  {|func a := (SliceHomToHom f a.1; _)
-  |}.
+  := MakeFunS_resp {|resp_func a := (SliceHomToHom f a.1; _)|}.
 Next Obligation.
   transitivity (slice_arrow A a.1); [exact (slice_comm f a.1) | exact a.2].
 Defined.
@@ -170,9 +168,7 @@ Definition fam_fiber_total_nat_iso@{u p +} (X : SetC@{u p})
 
 Program Definition total_fiber_elim_resp {X : SetC} (A : FamS X) (x : X)
   : FiberS (sig_base_resp A) x →r A x
-  :=
-  {|func a := transpS A a.2 a.1.2
-  |}.
+  := MakeFunS_resp {|resp_func a := transpS A a.2 a.1.2|}.
 Next Obligation.
   intros [[y a] p] [[z b] q] [r H]. cbn in *.
   transitivity (transpS A q (transpS A r a)).
@@ -197,9 +193,7 @@ Next Obligation. apply transpS_comp. Qed.
 
 Program Definition total_fiber_intro_resp {X : SetC} (A : FamS X) (x : X)
   : A x →r FiberS (sig_base_resp A) x
-  :=
-  {|func a := ((x; a); reflS (x := x))
-  |}.
+  := MakeFunS_resp {|resp_func a := ((x; a); reflS (x := x))|}.
 Next Obligation.
   intros a b H. exists (reflS (x := x)).
   transitivity a; [apply transpS_id | exact H].

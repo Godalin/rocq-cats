@@ -292,7 +292,7 @@ Proof.
     (two_sphere_kan_mul X ((α ^-1N A) 0 (α 0 b)) K
       (two_sphere_class_map_resp (α ^-1N A) (α 0 b) x)
       (two_sphere_class_map_resp (α ^-1N A) (α 0 b) y))).
-  - exact (@func_proper _ _
+  - exact (func_proper
       (two_sphere_class_change_base_resp X (fst (A 0).2 b)) _ _
       (two_sphere_class_map_mul (α ^-1N A) (α 0 b) H K x y)).
   - exact (two_sphere_class_change_base_mul X (fst (A 0).2 b) K K _ _).

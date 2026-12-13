@@ -66,7 +66,8 @@ Lemma bool_obstructed_boundary_values (j : Ordinal 3)
 Proof.
   transitivity (two_cocycle_triangle_value_resp (M := BoolS_Monoid)
     (bool_obstructed_face j)).
-  - apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := BoolS_Monoid))). apply boundary_faces_β.
+  - apply (func_proper (two_cocycle_triangle_value_resp (M := BoolS_Monoid))).
+    apply boundary_faces_β.
   - destruct j as [[] | j]; reflexivity.
 Qed.
 
@@ -84,7 +85,8 @@ Proof.
       match j with inl _ => true | inr _ => false end).
   { intro j. transitivity (two_cocycle_triangle_value_resp (M := BoolS_Monoid)
       (face∂[j] BoolObstructedBoundary)).
-    - apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := BoolS_Monoid))). exact (fst (boundary_filler_faces_iff _ _) H j).
+    - apply (func_proper (two_cocycle_triangle_value_resp (M := BoolS_Monoid))).
+      exact (fst (boundary_filler_faces_iff _ _) H j).
     - apply bool_obstructed_boundary_values. }
   pose proof (two_cocycle_face_equation x) as Q.
   change (xorb

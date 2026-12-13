@@ -120,9 +120,7 @@ Defined.
 Program Definition vertex_ordinal_diagram_resp (m n : nat)
   : VtxDiagramS (OrdinalObjF n) [Ord m] →r
       FctS [Ord m] [Ord n]
-  :=
-  {|func P := OrdinalVtxF n ∘F P
-  |}.
+  := MakeFunS_resp {|resp_func P := OrdinalVtxF n ∘F P|}.
 Next Obligation.
   intros P Q H. apply (snd (ordinal_fct_iso_iff _ _)).
   exact (fst (vertex_ordinal_diagram_eq_iff n P Q) H).
@@ -135,9 +133,7 @@ Defined.
 Program Definition vertex_ordinal_diagram_inv_resp (m n : nat)
   : FctS [Ord m] [Ord n] →r
       VtxDiagramS (OrdinalObjF n) [Ord m]
-  :=
-  {|func P := OrdinalVtxInvF n ∘F P
-  |}.
+  := MakeFunS_resp {|resp_func P := OrdinalVtxInvF n ∘F P|}.
 Next Obligation.
   intros P Q H. apply (snd (vertex_ordinal_diagram_eq_iff n _ _)).
   exact (fst (ordinal_fct_iso_iff P Q) H).

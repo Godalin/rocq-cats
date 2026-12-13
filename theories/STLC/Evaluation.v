@@ -226,9 +226,8 @@ Program Definition SemanticCurryN
     (α : PointwiseProductF H (SemF A) ⇒ SemF U)
   : H ⇒ SemF (A ⇒ U)
   := MakeNat
-    {|nt Δ :=
-      {|func h := kripke_curry_at (SemF A) (SemF U) H α Δ h
-      |}
+    {|nt Δ := MakeFunS_resp
+        {|resp_func h := kripke_curry_at (SemF A) (SemF U) H α Δ h|}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -243,9 +242,8 @@ Defined.
 Program Definition SemanticApplyN (A U : Ty B)
   : PointwiseProductF (SemF (A ⇒ U)) (SemF A) ⇒ SemF U
   := MakeNat
-    {|nt Δ :=
-      {|func p := kripke_eval (SemF A) (SemF U) (fst p) (snd p)
-      |}
+    {|nt Δ := MakeFunS_resp
+        {|resp_func p := kripke_eval (SemF A) (SemF U) (fst p) (snd p)|}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -311,7 +309,7 @@ Definition eval {Γ : Ctx B} {A : Ty B}
 Global Instance eval_proper {Γ : Ctx B} {A : Ty B}
     (t : Tm Γ A) (Δ : Ctx B)
   : Proper ([≈S] ==> [≈S]) (eval t Δ).
-Proof. exact (@func_proper _ _ (EvalN t Δ)). Defined.
+Proof. exact (func_proper (EvalN t Δ)). Defined.
 
 (** Evaluation commutes with reindexing all entries of its environment. *)
 
@@ -362,9 +360,9 @@ Proof.
   - symmetry. exact (env_renaming_lookup Γ Δ Θ ρ γ A x).
   - exact tt.
   - split; [apply IHt | apply IHu].
-  - exact (@func_proper _ _
+  - exact (func_proper
       (PointwiseFstN _ _ (SemF A) (SemF U) Θ) _ _ (IH Δ Θ ρ γ)).
-  - exact (@func_proper _ _
+  - exact (func_proper
       (PointwiseSndN _ _ (SemF A) (SemF U) Θ) _ _ (IH Δ Θ ρ γ)).
   - intros Ξ τ a.
     change (eval t⟨ρ^↑Ren⟩ Ξ (fmap (EnvF Δ) τ γ, a) ≈S

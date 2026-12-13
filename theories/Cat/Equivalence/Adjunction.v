@@ -48,9 +48,7 @@ Proof. exact (fst HF X (G Y) ((v.2 Y).1 ∘ f)).2. Qed.
 
 Program Definition ff_adjunct_resp (X : @Ob C) (Y : @Ob D)
   : HomSet (F X) Y →r HomSet X (G Y)
-  :=
-  {|func := ff_adjunct
-  |}.
+  := MakeFunS_resp {|resp_func := ff_adjunct|}.
 Next Obligation.
   intros f g H. apply (snd HF).
   rewrite !ff_adjunct_image, H. reflexivity.
@@ -62,9 +60,7 @@ Defined.
 
 Program Definition ff_unadjunct_resp (X : @Ob C) (Y : @Ob D)
   : HomSet X (G Y) →r HomSet (F X) Y
-  :=
-  {|func g := v.1 Y ∘ fmap F g
-  |}.
+  := MakeFunS_resp {|resp_func g := v.1 Y ∘ fmap F g|}.
 Next Obligation.
   intros f g H. rewrite H. reflexivity.
 Defined.

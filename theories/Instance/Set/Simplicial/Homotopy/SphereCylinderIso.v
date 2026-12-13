@@ -118,7 +118,7 @@ Lemma two_sphere_cylinder_inverse_l (x : TwoSphereS X b)
       (two_sphere_cylinder_inverse_resp
         (two_sphere_cylinder_map_resp α b KRX KCX KRY KCY x)) x.
 Proof.
-  exact (@func_proper _ _ (two_sphere_cylinder_of_class_resp X b KRX KCX)
+  exact (func_proper (two_sphere_cylinder_of_class_resp X b KRX KCX)
     _ _ (two_sphere_class_inverse_l α A b x)).
 Defined.
 
@@ -131,7 +131,7 @@ Lemma two_sphere_cylinder_inverse_r (y : TwoSphereS Y (α 0 b))
       (two_sphere_cylinder_map_resp α b KRX KCX KRY KCY
         (two_sphere_cylinder_inverse_resp y)) y.
 Proof.
-  exact (@func_proper _ _
+  exact (func_proper
     (two_sphere_cylinder_of_class_resp Y (α 0 b) KRY KCY)
     _ _ (two_sphere_class_inverse_r α A b y)).
 Defined.
@@ -151,7 +151,7 @@ Proof.
     two_sphere_base X b).
   transitivity (two_sphere_cylinder_change_base_resp X KRX KCX KRX KCX
     (fst (A 0).2 b) (two_sphere_base X ((α ^-1N A) 0 (α 0 b)))).
-  - exact (@func_proper _ _
+  - exact (func_proper
       (two_sphere_cylinder_change_base_resp X KRX KCX KRX KCX
         (fst (A 0).2 b)) _ _
       (two_sphere_cylinder_map_unit (α ^-1N A) (α 0 b) KRY KCY KRX KCX)).
@@ -173,7 +173,7 @@ Lemma two_sphere_cylinder_inverse_mul
       (two_sphere_kan_mul X b K (two_sphere_cylinder_inverse_resp x)
         (two_sphere_cylinder_inverse_resp y)).
 Proof.
-  exact (@func_proper _ _ (two_sphere_cylinder_of_class_resp X b KRX KCX)
+  exact (func_proper (two_sphere_cylinder_of_class_resp X b KRX KCX)
     _ _ (two_sphere_class_inverse_mul α A b H K x y)).
 Defined.
 
@@ -206,13 +206,13 @@ Proof.
     transitivity (two_sphere_class_change_base_resp X (fst (A 0).2 b)
       (@inv _ _ _ (hasInverse (TwoSphereClassGroup X ((α ^-1N A) 0 (α 0 b)) H K L))
         (two_sphere_class_map_resp (α ^-1N A) (α 0 b) x))).
-    - exact (@func_proper _ _
+    - exact (func_proper
         (two_sphere_class_change_base_resp X (fst (A 0).2 b)) _ _
         (two_sphere_class_map_left_inverse (α ^-1N A) (α 0 b) I H K L x)).
     - exact (two_sphere_class_change_base_left_inverse X
         (fst (A 0).2 b) K H K L
         (two_sphere_class_map_resp (α ^-1N A) (α 0 b) x)). }
-  exact (@func_proper _ _ (two_sphere_cylinder_of_class_resp X b KRX KCX)
+  exact (func_proper (two_sphere_cylinder_of_class_resp X b KRX KCX)
     _ _ E).
 Defined.
 

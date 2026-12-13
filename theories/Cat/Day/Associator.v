@@ -112,7 +112,7 @@ Proof.
   transitivity (DayAssociatorInvN (Tensor3LF T q)
     (fmap (DayF T F (DayF T G H)) ((A.2 q).1)
       (DayTripleRightGenN T F G H q xyz))).
-  - exact (@func_proper _ _ (DayAssociatorInvN (Tensor3LF T q))
+  - exact (func_proper (DayAssociatorInvN (Tensor3LF T q))
       _ _ (day_associator_gen q xyz)).
   - transitivity (fmap (DayF T (DayF T F G) H) ((A.2 q).1)
       (DayAssociatorInvN (Tensor3RF T q)
@@ -122,7 +122,7 @@ Proof.
     + transitivity (fmap (DayF T (DayF T F G) H) ((A.2 q).1)
         (fmap (DayF T (DayF T F G) H) (A.1 q)
           (DayTripleLeftGenN T F G H q xyz))).
-      * exact (@func_proper _ _ (fmap (DayF T (DayF T F G) H) ((A.2 q).1))
+      * exact (func_proper (fmap (DayF T (DayF T F G) H) ((A.2 q).1))
           _ _ (day_associator_inv_gen q xyz)).
       * transitivity (fmap (DayF T (DayF T F G) H)
           ((A.2 q).1 ∘ A.1 q) (DayTripleLeftGenN T F G H q xyz)).
@@ -145,7 +145,7 @@ Proof.
   transitivity (DayAssociatorN (Tensor3RF T q)
     (fmap (DayF T (DayF T F G) H) (A.1 q)
       (DayTripleLeftGenN T F G H q xyz))).
-  - exact (@func_proper _ _ (DayAssociatorN (Tensor3RF T q))
+  - exact (func_proper (DayAssociatorN (Tensor3RF T q))
       _ _ (day_associator_inv_gen q xyz)).
   - transitivity (fmap (DayF T F (DayF T G H)) (A.1 q)
       (DayAssociatorN (Tensor3LF T q)
@@ -155,7 +155,7 @@ Proof.
     + transitivity (fmap (DayF T F (DayF T G H)) (A.1 q)
         (fmap (DayF T F (DayF T G H)) ((A.2 q).1)
           (DayTripleRightGenN T F G H q xyz))).
-      * exact (@func_proper _ _ (fmap (DayF T F (DayF T G H)) (A.1 q))
+      * exact (func_proper (fmap (DayF T F (DayF T G H)) (A.1 q))
           _ _ (day_associator_gen q xyz)).
       * transitivity (fmap (DayF T F (DayF T G H))
           (A.1 q ∘ (A.2 q).1) (DayTripleRightGenN T F G H q xyz)).
@@ -241,7 +241,7 @@ Proof.
   transitivity (DayAssociatorN T A F' G' H' (T (T (a,b),d))
     (DayTripleLeftGenN T F' G' H' ((a,b),d)
       ((α a x,β b y),γ d z))).
-  - exact (@func_proper _ _ (DayAssociatorN T A F' G' H' (T (T (a,b),d)))
+  - exact (func_proper (DayAssociatorN T A F' G' H' (T (T (a,b),d)))
       (DayTripleLeftMapN T α β γ (T (T (a,b),d))
         (DayTripleLeftGenN T F G H ((a,b),d) ((x,y),z)))
       (DayTripleLeftGenN T F' G' H' ((a,b),d) ((α a x,β b y),γ d z)) HmapL).
@@ -253,7 +253,7 @@ Proof.
     + transitivity (fmap (DayF T F' (DayF T G' H')) ((A.2 ((a,b),d)).1)
         (DayTripleRightMapN T α β γ (T (a,T (b,d)))
           (DayTripleRightGenN T F G H ((a,b),d) ((x,y),z)))).
-      * apply (@func_proper _ _
+      * apply (func_proper
           (fmap (DayF T F' (DayF T G' H')) ((A.2 ((a,b),d)).1))).
         symmetry. exact HmapR.
       * transitivity (DayTripleRightMapN T α β γ (T (T (a,b),d))
@@ -262,7 +262,7 @@ Proof.
         -- symmetry. exact (nat_naturality (DayTripleRightMapN T α β γ)
              ((A.2 ((a,b),d)).1)
              (DayTripleRightGenN T F G H ((a,b),d) ((x,y),z))).
-        -- exact (@func_proper _ _
+        -- exact (func_proper
              (DayTripleRightMapN T α β γ (T (T (a,b),d)))
              (fmap (DayF T F (DayF T G H)) ((A.2 ((a,b),d)).1)
                (DayTripleRightGenN T F G H ((a,b),d) ((x,y),z)))

@@ -83,7 +83,7 @@ Definition actual_class_chain
       actual_cylinder.
 
 Definition decoded_class_chain
-  := @func_proper _ _ (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid)) _ _
+  := func_proper (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid)) _ _
       actual_class_chain.
 
 (** The generic theorem alone transfers the existing non-null class result
@@ -138,9 +138,9 @@ Definition sample_position (n : nat)
 Program Definition TimeN
   : SimplicialCylinderF (Δ[2]) ⇒ WitnessX
   := MakeNat
-    {|nt n :=
-      {|func z := Nat.eqb (fin_rank (lower (snd z) (sample_position n))) 0
-      |}
+    {|nt n := MakeFunS_resp
+        {|resp_func z := Nat.eqb (fin_rank (lower (snd z) (sample_position n))) 0
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros z z' E. exact true. Defined.

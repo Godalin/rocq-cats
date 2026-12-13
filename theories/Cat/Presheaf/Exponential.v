@@ -61,7 +61,7 @@ Context (C : Cat@{o h e l l}) (A B : Fct (C^op) SetCat@{u u _ _}).
 
 Program Definition psh_eval_resp (X : C)
   : KripkeFunctionS A B X ×S A X →r B X
-  := {|func p := kripke_eval A B (fst p) (snd p)|}.
+  := MakeFunS_resp {|resp_func p := kripke_eval A B (fst p) (snd p)|}.
 Next Obligation.
   intros [k a] [j b] [Hk Ha]. apply kripke_eval_proper; assumption.
 Qed.
@@ -99,7 +99,7 @@ Context {Z : Fct (C^op) SetCat@{u u _ _}}.
 Program Definition psh_curry_resp (t : PointwiseProductF Z A ⇒ B)
     (X : C)
   : Z X →r KripkeFunctionS A B X
-  := {|func := kripke_curry_at A B Z t X|}.
+  := MakeFunS_resp {|resp_func := kripke_curry_at A B Z t X|}.
 
 (** Existing restriction compatibility assembles the native transpose. *)
 
@@ -131,10 +131,10 @@ Qed.
 Program Definition PshLiftedContextN (k : Z ⇒ B ^K A)
   : (LiftF ∘F Z) ⇒ B ^K A
   := MakeNat
-    {|nt X := {|func z := k X (lower z)|}|}
+    {|nt X := MakeFunS_resp {|resp_func z := k X (lower z)|}|}
     {|nat_naturality := _|}.
 Next Obligation.
-  intros [z] [w] [Hzw]. exact (@func_proper _ _ (k X) z w Hzw).
+  intros [z] [w] [Hzw]. exact (func_proper (k X) z w Hzw).
 Qed.
 Next Obligation. intros [z]. exact (nat_naturality k f z). Qed.
 

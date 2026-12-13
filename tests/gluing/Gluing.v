@@ -95,9 +95,7 @@ Defined.
 
 Program Definition gluing_toggle
   : TaggedGluingS →r TaggedGluingS
-  :=
-  {|func x := (fst x, negb (snd x))
-  |}.
+  := MakeFunS_resp {|resp_func x := (fst x, negb (snd x))|}.
 Next Obligation. intros x y [h token]. exact (h, token). Defined.
 
 (** ** Explicit Chosen Structures in the Concrete Model
@@ -186,9 +184,7 @@ Definition identity_gluing_right_cartesian
 
 Program Definition tagged_gluing_point (n : nat)
   : UnitS →r TaggedGluingS
-  :=
-  {|func _ := (n, false)
-  |}.
+  := MakeFunS_resp {|resp_func _ := (n, false)|}.
 Next Obligation. intros x y h. exact (eq_refl, true). Defined.
 
 (** Its points zero and one are inequivalent in the specified equality. *)

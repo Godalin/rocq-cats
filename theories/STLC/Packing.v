@@ -198,9 +198,7 @@ Defined.
 
 Program Definition ctx_pack_resp@{b e +} {B : Type@{b}} (Γ Δ : Ctx B)
   : SubS@{b e} Δ Γ →r TmS@{b e} Δ ⟦Γ⟧Ty
-  :=
-  {|func := ctx_pack
-  |}.
+  := MakeFunS_resp {|resp_func := ctx_pack|}.
 
 (** Unpacking as the inverse respectful map. *)
 
@@ -208,9 +206,7 @@ Program Definition ctx_pack_resp@{b e +} {B : Type@{b}} (Γ Δ : Ctx B)
 
 Program Definition ctx_unpack_resp@{b e +} {B : Type@{b}} (Γ Δ : Ctx B)
   : TmS@{b e} Δ ⟦Γ⟧Ty →r SubS@{b e} Δ Γ
-  :=
-  {|func := ctx_unpack Γ
-  |}.
+  := MakeFunS_resp {|resp_func := ctx_unpack Γ|}.
 
 (** Pack the identity environment into the single variable of its product type. *)
 

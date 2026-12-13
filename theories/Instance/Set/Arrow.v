@@ -41,9 +41,7 @@ Context (K : Cat@{o u p _ _})
 
 Program Definition arrow_value_pure (X : SetC@{u p})
   : X →r ArrowGlobalF A X
-  :=
-  {|func x := arr[A; const_resp UnitS x]
-  |}.
+  := MakeFunS_resp {|resp_func x := arr[A; const_resp UnitS x]|}.
 Next Obligation.
   intros x y H. apply fmap_proper. intros z. exact H.
 Defined.

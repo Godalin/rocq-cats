@@ -143,7 +143,7 @@ Lemma bool_pair_nilpotent_factors_not_mutual
   : ¬ ((BoolPairRankOneProjectionN BoolPairNilpotentCode ∘Nv
       BoolPairRankOneInclusionN BoolPairNilpotentCode) ≈N (IdN : BoolCocycleModel ⇒ BoolCocycleModel)).
 Proof.
-  intro E. pose proof (@func_proper _ _ (two_cocycle_triangle_value_resp (M := BoolS_Monoid)) _ _
+  intro E. pose proof (func_proper (two_cocycle_triangle_value_resp (M := BoolS_Monoid)) _ _
     (E 2 (two_cocycle_triangle_resp (M := BoolS_Monoid) true))) as K.
   discriminate K.
 Qed.

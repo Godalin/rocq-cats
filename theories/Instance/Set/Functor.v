@@ -29,9 +29,7 @@ Program Definition FctS (C D : Cat)
 
 Program Definition fct_precomp_resp {A B C : Cat} (F : Fct A B)
   : FctS B C →r FctS A C
-  :=
-  {|func G := G ∘F F
-  |}.
+  := MakeFunS_resp {|resp_func G := G ∘F F|}.
 Next Obligation.
   intros G H E. exact (CompF_proper G H E F F (reflexivity F)).
 Defined.
@@ -42,9 +40,7 @@ Defined.
 
 Program Definition fct_postcomp_resp {A B C : Cat} (G : Fct B C)
   : FctS A B →r FctS A C
-  :=
-  {|func F := G ∘F F
-  |}.
+  := MakeFunS_resp {|resp_func F := G ∘F F|}.
 Next Obligation.
   intros F H E. exact (CompF_proper G G (reflexivity G) F H E).
 Defined.

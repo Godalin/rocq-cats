@@ -67,7 +67,7 @@ Proof. intros n c. refine {|lower := _|}. intros x y z f g. split; reflexivity. 
 Lemma bool_cocycle_coordinate_collapses_distinct
   : ¬ BoolCocycleCollapseFirstN ≈N BoolCocycleCollapseSecondN.
 Proof.
-  intro E. pose proof (@func_proper _ _
+  intro E. pose proof (func_proper
     (two_cocycle_triangle_value_resp (M := BoolPairMonoid)) _ _
     (E 2 (two_cocycle_triangle_resp (M := BoolPairMonoid) (true, true)))) as K.
   change (((false, true) : BoolPairMonoid) ≈S (true, false)) in K.

@@ -35,9 +35,7 @@ Definition WitnessX
 
 Program Definition flip_resp
   : WitnessS →r WitnessS
-  :=
-  {|func := negb
-  |}.
+  := MakeFunS_resp {|resp_func := negb|}.
 Next Obligation. intros x y E. exact E. Defined.
 
 (** The same negation in each degree is a natural transformation. *)

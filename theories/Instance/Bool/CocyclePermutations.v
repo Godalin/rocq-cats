@@ -146,7 +146,7 @@ Lemma bool_triple_swaps_not_commute
   : ¬ ((BoolTripleSwap23N ∘Nv BoolTripleSwap12N) ≈N
       (BoolTripleSwap12N ∘Nv BoolTripleSwap23N)).
 Proof.
-  intro E. pose proof (@func_proper _ _
+  intro E. pose proof (func_proper
     (two_cocycle_triangle_value_resp (M := BoolTripleMonoid)) _ _
     (E 2 (two_cocycle_triangle_resp (M := BoolTripleMonoid) ((true, false), false)))) as K.
   change ((((false, false), true) : BoolTripleMonoid) ≈S ((false, true), false)) in K.

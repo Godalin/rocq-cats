@@ -109,7 +109,7 @@ Lemma two_sphere_cylinder_change_base_witness {b c : X 0}
       (two_sphere_cylinder_change_base_resp E x)
       (two_sphere_cylinder_change_base_resp F x).
 Proof.
-  exact (@func_proper _ _ (two_sphere_cylinder_of_class_resp X c KR' KC')
+  exact (func_proper (two_sphere_cylinder_of_class_resp X c KR' KC')
     _ _ (two_sphere_class_change_base_witness X E F x)).
 Defined.
 
@@ -123,7 +123,7 @@ Lemma two_sphere_cylinder_change_base_unit {b c : X 0} (E : b ≈S c)
       (two_sphere_cylinder_change_base_resp E (two_sphere_base X b))
       (two_sphere_base X c).
 Proof.
-  exact (@func_proper _ _ (two_sphere_cylinder_of_class_resp X c KR' KC')
+  exact (func_proper (two_sphere_cylinder_of_class_resp X c KR' KC')
     _ _ (two_sphere_class_change_base_unit X E)).
 Defined.
 
@@ -141,7 +141,7 @@ Lemma two_sphere_cylinder_change_base_mul
         (two_sphere_cylinder_change_base_resp E x)
         (two_sphere_cylinder_change_base_resp E y)).
 Proof.
-  exact (@func_proper _ _ (two_sphere_cylinder_of_class_resp X c KR' KC')
+  exact (func_proper (two_sphere_cylinder_of_class_resp X c KR' KC')
     _ _ (two_sphere_class_change_base_mul X E H K x y)).
 Defined.
 
@@ -165,7 +165,7 @@ Lemma two_sphere_cylinder_change_base_left_inverse
       (@inv _ _ _ (hasInverse (TwoSphereCylinderGroup X c KR' KC' H K L))
         (two_sphere_cylinder_change_base_resp E x)).
 Proof.
-  exact (@func_proper _ _ (two_sphere_cylinder_of_class_resp X c KR' KC')
+  exact (func_proper (two_sphere_cylinder_of_class_resp X c KR' KC')
     _ _ (two_sphere_class_change_base_left_inverse X E I H K L x)).
 Defined.
 
@@ -215,7 +215,7 @@ Lemma two_sphere_cylinder_change_base_id (b : X 0) (x : TwoSphereS X b)
       (two_sphere_cylinder_change_base_resp X KR KC KR KC (reflexivity b) x)
       x.
 Proof.
-  exact (@func_proper _ _ (two_sphere_cylinder_of_class_resp X b KR KC)
+  exact (func_proper (two_sphere_cylinder_of_class_resp X b KR KC)
     _ _ (two_sphere_class_change_base_id X b x)).
 Defined.
 
@@ -243,7 +243,7 @@ Lemma two_sphere_cylinder_change_base_comp
       (two_sphere_cylinder_change_base_resp X KR KC KR'' KC''
         (transitivity E F) x).
 Proof.
-  exact (@func_proper _ _ (two_sphere_cylinder_of_class_resp X d KR'' KC'')
+  exact (func_proper (two_sphere_cylinder_of_class_resp X d KR'' KC'')
     _ _ (two_sphere_class_change_base_comp X E F x)).
 Defined.
 

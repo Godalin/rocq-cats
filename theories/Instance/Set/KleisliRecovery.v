@@ -53,8 +53,7 @@ Definition KleisliRecoveredM
 Program Definition KleisliRecoveryN
   : KleisliRecoveredM ⇒ M
   := MakeNat
-    {|nt X := {|func m := m tt
-      |}
+    {|nt X := MakeFunS_resp {|resp_func m := m tt|}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros m n E. exact (E tt). Defined.
@@ -71,8 +70,7 @@ Qed.
 Program Definition KleisliRecoveryInvN
   : M ⇒ KleisliRecoveredM
   := MakeNat
-    {|nt X := {|func m := const_resp UnitS m
-      |}
+    {|nt X := MakeFunS_resp {|resp_func m := const_resp UnitS m|}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros m n E t. exact E. Defined.

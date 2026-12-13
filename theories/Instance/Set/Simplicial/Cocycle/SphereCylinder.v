@@ -153,7 +153,7 @@ Definition CocycleTwoSphereCylinder (x y : Q) (H : x ≈S y)
 Proof.
   apply TwoSphereConstantCylinder.
   change (x.1 ≈S y.1). apply cocycle_triangle_eq_of_value.
-  exact (@func_proper _ _ cocycle_two_sphere_class_value_resp _ _ H).
+  exact (func_proper cocycle_two_sphere_class_value_resp _ _ H).
 Defined.
 
 (** Two transparent transformations identify the cylinder presentation

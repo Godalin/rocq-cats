@@ -61,7 +61,7 @@ Program Definition sieve_filler_map (α : P ⇒ Q) {h : SievePsh S ⇒ P}
 Next Obligation.
   intros B a. transitivity (α B (F.1↾Sv[P; S] B a)).
   - exact (sieve_restrict_natural α F.1 B a).
-  - exact (@func_proper _ _ (α B) _ _ (F.2 B a)).
+  - exact (func_proper (α B) _ _ (F.2 B a)).
 Qed.
 
 End MapFillers.
@@ -116,7 +116,7 @@ Qed.
 Next Obligation.
   transitivity (r A (s A y)).
   - symmetry. exact (R A y).
-  - apply (@func_proper _ _ (r A)). apply (that (U (s ∘Nv h)).2).
+  - apply (func_proper (r A)). apply (that (U (s ∘Nv h)).2).
     exact ((sieve_filler_map S s (y; X)).2).
 Qed.
 
@@ -186,10 +186,10 @@ Next Obligation.
   destruct y as [x y]. split.
   - apply (that (U (PointwiseFstN (C^op) SetCat P Q ∘Nv h)).2).
     intros B a.
-    exact (@func_proper _ _ (PointwiseFstN (C^op) SetCat P Q B) _ _ (X B a)).
+    exact (func_proper (PointwiseFstN (C^op) SetCat P Q B) _ _ (X B a)).
   - apply (that (V (PointwiseSndN (C^op) SetCat P Q ∘Nv h)).2).
     intros B a.
-    exact (@func_proper _ _ (PointwiseSndN (C^op) SetCat P Q B) _ _ (X B a)).
+    exact (func_proper (PointwiseSndN (C^op) SetCat P Q B) _ _ (X B a)).
 Qed.
 
 End Products.

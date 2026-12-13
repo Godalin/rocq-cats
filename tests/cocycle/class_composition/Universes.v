@@ -40,11 +40,11 @@ Context (f g : Y ⇒ (Z²(N) : Fct (Δ^op) SetCat@{u p _ _}))
 
 Definition precompose_whole_homotopy
   : ((f ∘Nv a) : CocycleHomotopyMapS (M := N) X) ≈S (g ∘Nv a)
-  := @func_proper _ _ precomposition_action _ _ (cocycle_homotopy_map_step H).
+  := func_proper precomposition_action _ _ (cocycle_homotopy_map_step H).
 
 Definition postcompose_whole_homotopy
   : ((b ∘Nv f) : CocycleHomotopyMapS (M := N) Y) ≈S (b ∘Nv g)
-  := @func_proper _ _ postcomposition_action _ _ (cocycle_homotopy_map_step H).
+  := func_proper postcomposition_action _ _ (cocycle_homotopy_map_step H).
 
 End IndependentSizes.
 

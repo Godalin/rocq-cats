@@ -62,7 +62,7 @@ Proof.
     ((TermFunctionMapN A D U V q r ∘Nv TermRepresentableCurryN Z A U α) ∘Nv p) _).
   intros Γ [y d]. exact (tm_eq_trans
     (term_function_map_β A D U V q r (TermRepresentableCurryN Z A U α Γ (p Γ y)) d)
-    (@func_proper _ _ (r Γ) _ _ (term_representable_curry_β Z A U α (p Γ y) (q Γ d)))).
+    (func_proper (r Γ) _ _ (term_representable_curry_β Z A U α (p Γ y) (q Γ d)))).
 Qed.
 
 (** The actual source transpose satisfies the same square using its

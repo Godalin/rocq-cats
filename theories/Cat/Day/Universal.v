@@ -22,9 +22,7 @@ Program Definition day_weight@{u p +} {C : Cat} (T : Fct (C ×C C) C)
     (F G : Fct C (SetCat@{u p _ _})) {Z : C}
     (p q : C ×C C) (h : Hom (T p) Z)
   : DayValuesF F G q →r DayKernel T F G Z (p, q)
-  :=
-  {|func xy := ({|lower := h|}, xy)
-  |}.
+  := MakeFunS_resp {|resp_func xy := ({|lower := h|}, xy)|}.
 Next Obligation.
   intros xy xy' H. split; [exact {|lower := reflexivity h|} | exact H].
 Qed.
@@ -107,7 +105,7 @@ Global Instance day_inject_proper (p : C ×C C) (Z : C)
       (@day_inject p Z).
 Proof.
   intros h k H xy.
-  apply (@func_proper _ _ (ιcoend[DayKernel T F G Z] p)).
+  apply (func_proper (ιcoend[DayKernel T F G Z] p)).
   split; [exact {|lower := H|} | reflexivity].
 Defined.
 
@@ -211,9 +209,7 @@ Context (β : DayValuesF F G ⇒ (H ∘F T)).
 
 Program Definition day_ext_leg (Z : C) (p : C ×C C)
   : DayKernel T F G Z (p,p) →r H Z
-  :=
-  {|func w := fmap H (lower (fst w)) (β p (snd w))
-  |}.
+  := MakeFunS_resp {|resp_func w := fmap H (lower (fst w)) (β p (snd w))|}.
 Next Obligation.
   intros [h xy] [h' xy'] [Hh Hxy].
   transitivity (fmap H (lower h') (β p xy)).
@@ -234,7 +230,7 @@ Next Obligation.
   intros [[h] xy].
   transitivity (day_ext_leg Z X
     (day_weight T F G X X (h ∘ fmap T f) xy)).
-  - exact (@func_proper _ _ (day_ext_leg Z X) _ _
+  - exact (func_proper (day_ext_leg Z X) _ _
       (day_weight_pre T F G X f h xy)).
   - transitivity (day_ext_leg Z Y
       (day_weight T F G Y Y h (fmap (DayValuesF F G) f xy))).
@@ -243,7 +239,7 @@ Next Obligation.
       transitivity (fmap H h (fmap H (fmap T f) (β X xy))).
       * exact (@fmap_comp _ _ _ _ (@isFct C SetCat H) _ _ _ h (fmap T f) (β X xy)).
       * apply func_proper. symmetry. exact (nat_naturality β f xy).
-    + symmetry. exact (@func_proper _ _ (day_ext_leg Z Y) _ _
+    + symmetry. exact (func_proper (day_ext_leg Z Y) _ _
         (day_weight_post T F G Y f h xy)).
 Qed.
 
@@ -342,7 +338,7 @@ Proof.
   intros β γ K Z.
   apply (@coend_desc_proper (C ×C C) SetCat).
   intros q [[h] xy].
-  exact (@func_proper _ _ (fmap H h) _ _ (K q xy)).
+  exact (func_proper (fmap H h) _ _ (K q xy)).
 Defined.
 
 (** Extending and then restricting recovers the input binary operation. *)

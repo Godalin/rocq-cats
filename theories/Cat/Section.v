@@ -55,9 +55,7 @@ Program Definition section_of_map_resp@{s l +} {C : Cat@{_ _ _ l l}}
     {E F Γ : @Ob C}
     {p : Hom E Γ} {q : Hom F Γ} (f : Hom E F) (H : q ∘ f ≈ p)
   : SectionOfS@{s l _ _ _} p →r SectionOfS@{s l _ _ _} q
-  :=
-  {|func s := (f ∘ s.1; _)
-  |}.
+  := MakeFunS_resp {|resp_func s := (f ∘ s.1; _)|}.
 Next Obligation. rewrite <- comp_assoc, H. exact s.2. Defined.
 Next Obligation. intros s t Hst. cbn. apply comp_l. exact Hst. Defined.
 
@@ -176,9 +174,7 @@ Definition section_of_pullback_β (s : Sec(p))
 
 Program Definition section_of_pullback_resp@{s +}
   : SectionOfS@{s _ _ _ _} p →r SectionOfS@{s _ _ _ _} q
-  :=
-  {|func := section_of_pullback
-  |}.
+  := MakeFunS_resp {|resp_func := section_of_pullback|}.
 Next Obligation.
   intros s t Hst. apply (pullback_hom_ext HP).
   - transitivity (id[Δ]); [exact (section_of_pullback s).2 |

@@ -30,9 +30,7 @@ Defined.
 
 Program Definition pb1_resp {X Y Z : SetC} (f : X →r Z) (g : Y →r Z)
   : PbS f g →r X
-  :=
-  {|func u := u.1
-  |}.
+  := MakeFunS_resp {|resp_func u := u.1|}.
 Next Obligation.
   intros u v [H1 H2]. exact H1.
 Defined.
@@ -43,9 +41,7 @@ Defined.
 
 Program Definition pb2_resp {X Y Z : SetC} (f : X →r Z) (g : Y →r Z)
   : PbS f g →r Y
-  :=
-  {|func u := u.2.1
-  |}.
+  := MakeFunS_resp {|resp_func u := u.2.1|}.
 Next Obligation.
   intros u v [H1 H2]. exact H2.
 Defined.
@@ -57,9 +53,7 @@ Defined.
 Program Definition pb_resp {X Y Z P : SetC} {f : X →r Z} {g : Y →r Z}
     (p1 : P →r X) (p2 : P →r Y) (HP : (f ∘r p1) ≈f (g ∘r p2))
   : P →r PbS f g
-  :=
-  {|func u := (p1 u; (p2 u; HP u))
-  |}.
+  := MakeFunS_resp {|resp_func u := (p1 u; (p2 u; HP u))|}.
 Next Obligation.
   intros u v Huv. split; apply func_proper; exact Huv.
 Defined.

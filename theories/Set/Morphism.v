@@ -46,24 +46,47 @@ Next Obligation. intros f g h H1 H2 x. transitivity (g x); auto. Defined.
 
 (** A function together with preservation of specified equality. The
     coercion [func] lets a bundled map be applied directly to an element.
-    Its [func_proper] field sends [x ≈S x'] to [func x ≈S func x'].
+    Its law [func_proper] sends [x ≈S x'] to [func x ≈S func x'].
     Constructing a map requires supplying this proof; it is not assumed.
 
     [X →r Y] denotes the type of these bundled maps. Later, [X →S Y] will
     denote the set whose carrier is that type and whose equality is [FunEq]. *)
 
 (** 函数及其保持指定相等的见证。强制转换 [func] 使打包后的映射可以直接作用于
-    元素；字段 [func_proper] 将 [x ≈S x'] 送到 [func x ≈S func x']。构造映射
+    元素；定律 [func_proper] 将 [x ≈S x'] 送到 [func x ≈S func x']。构造映射
     时必须提供这个证明，不能将它视为假定。
 
     [X →r Y] 表示这些打包映射的类型；后面的 [X →S Y] 则表示以该类型为载体、
     以 [FunEq] 为相等的广集。 *)
 
-Record FunS_resp (X Y : SetC)
+Minks.Mixin HasResp@{s l u p v q} (X : SetC@{u p}) (Y : SetC@{v q})
+  : Type@{max(l,v)}
   :=
-  { func :> carrier X → carrier Y
-  ; func_proper :: Proper (carrier_equiv X ==> carrier_equiv Y) func
+  { resp_func : X → Y
+  ; resp_proper : Proper@{s l} (carrier_equiv X ==> carrier_equiv Y) resp_func
   }.
+
+(** Pack one choice of function and witness. The application coercion
+    reads this choice directly, so rewriting can vary the bundled map
+    and its argument together. *)
+
+(** 把函数及其保相等见证打包。函数强制转换直接读取这份选择，
+    使重写可以同时替换打包映射及其参数。 *)
+
+Minks.Struct FunS_resp@{s l u p v q} (X : SetC@{u p}) (Y : SetC@{v q})
+  with  hasResp as hasResp : HasResp@{s l u p v q} [X, Y].
+
+Arguments MakeFunS_resp {_ _} _.
+Arguments hasResp {_ _} _.
+
+Definition func {X Y : SetC} (f : FunS_resp X Y) : X → Y
+  := @resp_func X Y (hasResp f).
+
+Coercion func : FunS_resp >-> Funclass.
+
+Global Instance func_proper {X Y : SetC} (f : FunS_resp X Y)
+  : Proper (carrier_equiv X ==> carrier_equiv Y) f
+  := @resp_proper X Y (hasResp f).
 
 Infix "→r" := FunS_resp
   (at level 99)
@@ -85,11 +108,9 @@ Infix "→r" := FunS_resp
 Program Definition lift_resp@{v q s +} {X Y : SetC}
     (f : FunS_resp@{s _ _ _ _ _} X Y)
   : LiftS@{_ _ v q} X →r LiftS@{_ _ v q} Y
-  :=
-  {|func x := Lift (f (lower x))
-  |}.
+  := MakeFunS_resp {|resp_func x := Lift (f (lower x))|}.
 Next Obligation.
-  intros [x] [y] [H]. exact (Lift (@func_proper _ _ f x y H)).
+  intros [x] [y] [H]. exact (Lift (func_proper f x y H)).
 Defined.
 
 Notation "f '^↑S'" := (lift_resp f)
@@ -108,12 +129,10 @@ Notation "f '^↑S'" := (lift_resp f)
 Program Definition unlift_resp@{v q w r s +} {X : SetC} {Y : SetC}
     (f : LiftS@{_ _ v q} X →r LiftS@{_ _ w r} Y)
   : FunS_resp@{s _ _ _ _ _} X Y
-  :=
-  {|func x := lower (f (Lift x))
-  |}.
+  := MakeFunS_resp {|resp_func x := lower (f (Lift x))|}.
 Next Obligation.
   intros x y H.
-  exact (lower (@func_proper _ _ f (Lift x) (Lift y) (Lift H))).
+  exact (lower (func_proper f (Lift x) (Lift y) (Lift H))).
 Defined.
 
 Notation "f '^↓S'" := (unlift_resp f)
@@ -142,14 +161,14 @@ Proof. intro x. reflexivity. Qed.
 
 (** The set of respectful maps, with pointwise equality. Equal maps need
     not be native-equal records: equality examines their values, without
-    comparing their [func_proper] fields. This does not assert proof
+    comparing their preservation witnesses. This does not assert proof
     irrelevance; those fields remain stored data.
 
     Reflexivity, symmetry and transitivity are inherited pointwise from the
     target set. Thus the function set needs no function-extensionality axiom. *)
 
 (** 以逐点相等比较保相等映射的集合。相等映射不必是原生相等的记录：这里比较
-    各点的值，不比较 [func_proper] 字段。这没有断言证明无关性，这些字段仍是
+    各点的值，不比较保相等见证。这没有断言证明无关性，这些字段仍是
     保存的数据。
 
     自反、对称及传递律逐点继承自目标集合，因此构造函数集合不需要函数外延性
@@ -210,9 +229,7 @@ Proof. intros f g H x. exact (lower (H (Lift x))). Defined.
 
 Program Definition id_resp {X}
   : X →r X
-  :=
-  {|func (x : X) := x
-  |}.
+  := MakeFunS_resp {|resp_func (x : X) := x|}.
 Next Obligation. intros x x' Hx. exact Hx. Defined.
 
 (** Composition applies the right map first: [(f ∘r g) x] computes to
@@ -226,12 +243,10 @@ Next Obligation. intros x x' Hx. exact Hx. Defined.
 
 Program Definition comp_resp {X Y Z} (f : Y →r Z) (g : X →r Y)
   : X →r Z
-  :=
-  {|func (x : X) := f (g x)
-  |}.
+  := MakeFunS_resp {|resp_func (x : X) := f (g x)|}.
 Next Obligation.
   intros x x' Hx.
-  exact (@func_proper _ _ f _ _ (@func_proper _ _ g _ _ Hx)).
+  exact (func_proper f _ _ (func_proper g _ _ Hx)).
 Defined.
 
 Infix "∘r" := comp_resp

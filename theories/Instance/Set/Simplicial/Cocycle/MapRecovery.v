@@ -72,12 +72,14 @@ Context {M N : Monoid}
 (** 读取标记三角形之像的系数。 *)
 
 Program Definition cocycle_recovered_coefficient_resp : M →r N
-  := {|func x := two_cocycle_triangle_value_resp (a 2 (two_cocycle_triangle_resp x))|}.
+  := MakeFunS_resp
+    {|resp_func x :=
+        two_cocycle_triangle_value_resp (a 2 (two_cocycle_triangle_resp x))|}.
 Next Obligation.
   intros x y E.
-  apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := N))).
-  apply (@func_proper _ _ (a 2)).
-  exact (@func_proper _ _ (two_cocycle_triangle_resp (M := M)) _ _ E).
+  apply (func_proper (two_cocycle_triangle_value_resp (M := N))).
+  apply (func_proper (a 2)).
+  exact (func_proper (two_cocycle_triangle_resp (M := M)) _ _ E).
 Qed.
 
 (** Naturality identifies every image label with its recovered coefficient. *)
@@ -93,16 +95,16 @@ Proof.
   pose (t := ⟦⟨f, g⟩Ch⟧Ch).
   transitivity (two_cocycle_triangle_value_resp
     (a 2 (Z²(M)[t]Δ c))).
-  - apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := N))).
-    apply (@func_proper _ _ (a 2)).
+  - apply (func_proper (two_cocycle_triangle_value_resp (M := N))).
+    apply (func_proper (a 2)).
     transitivity (two_cocycle_triangle_resp
       (two_cocycle_triangle_value_resp (Z²(M)[t]Δ c))).
-    + apply (@func_proper _ _ (two_cocycle_triangle_resp (M := M))).
+    + apply (func_proper (two_cocycle_triangle_resp (M := M))).
       symmetry. apply cocycle_triangle_restrict_value.
     + apply two_cocycle_triangle_η.
   - transitivity (two_cocycle_triangle_value_resp
       (Z²(N)[t]Δ (a n c))).
-    + apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := N))).
+    + apply (func_proper (two_cocycle_triangle_value_resp (M := N))).
       exact (nat_naturality a t c).
     + cbn. apply two_cocycle_triangle_proper; exact tt.
 Qed.
@@ -115,20 +117,20 @@ Lemma cocycle_recovered_unit : cocycle_recovered_coefficient_resp 1 ≈S (1 : N)
 Proof.
   transitivity (two_cocycle_triangle_value_resp
     (a 2 (two_cocycle_simplex_unit (M := M) 2))).
-  - apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := N))).
-    apply (@func_proper _ _ (a 2)).
+  - apply (func_proper (two_cocycle_triangle_value_resp (M := N))).
+    apply (func_proper (a 2)).
     exact (two_cocycle_triangle_η (two_cocycle_simplex_unit (M := M) 2)).
   - transitivity (two_cocycle_triangle_value_resp
       (a 2 (s[Z²(M); 1; fin_first] (two_cocycle_simplex_unit 1%nat)))).
-    + apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := N))).
-      apply (@func_proper _ _ (a 2)). symmetry. apply two_cocycle_degenerate_one.
+    + apply (func_proper (two_cocycle_triangle_value_resp (M := N))).
+      apply (func_proper (a 2)). symmetry. apply two_cocycle_degenerate_one.
     + transitivity (two_cocycle_triangle_value_resp
         (s[Z²(N); 1; fin_first] (a 1%nat (two_cocycle_simplex_unit 1%nat)))).
-      * apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := N))).
+      * apply (func_proper (two_cocycle_triangle_value_resp (M := N))).
         exact (nat_naturality a σ[1; fin_first] (two_cocycle_simplex_unit 1%nat)).
       * transitivity (two_cocycle_triangle_value_resp
           (two_cocycle_simplex_unit (M := N) 2)).
-        -- apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := N))).
+        -- apply (func_proper (two_cocycle_triangle_value_resp (M := N))).
            apply two_cocycle_degenerate_one.
         -- reflexivity.
 Qed.
@@ -145,9 +147,9 @@ Lemma cocycle_recovered_restriction {n : nat} (t : (@Hom Δ) 2 n)
     two_cocycle_triangle_value_resp (Z²(N)[t]Δ (a n c)).
 Proof.
   transitivity (two_cocycle_triangle_value_resp (a 2 (Z²(M)[t]Δ c))).
-  - apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := N))).
-    apply (@func_proper _ _ (a 2)). apply two_cocycle_triangle_η.
-  - apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := N))).
+  - apply (func_proper (two_cocycle_triangle_value_resp (M := N))).
+    apply (func_proper (a 2)). apply two_cocycle_triangle_η.
+  - apply (func_proper (two_cocycle_triangle_value_resp (M := N))).
     exact (nat_naturality a t c).
 Qed.
 
@@ -184,7 +186,7 @@ Program Definition CocycleRecoveredF : Fct B(M) B(N)
     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
     |}.
 Next Obligation.
-  intros f g E. exact (@func_proper _ _ cocycle_recovered_coefficient_resp _ _ E).
+  intros f g E. exact (func_proper cocycle_recovered_coefficient_resp _ _ E).
 Qed.
 Next Obligation. apply cocycle_recovered_unit. Qed.
 Next Obligation. apply cocycle_recovered_mul. Qed.
@@ -275,7 +277,7 @@ Proof.
     + symmetry. apply cocycle_map_recovery_η.
     + transitivity (CocycleCoefficientN (CocycleRecoveredF b)).
       * apply (snd (cocycle_coefficient_eq_iff _ _)). intro x.
-        exact (@func_proper _ _
+        exact (func_proper
           (cocycle_homotopy_evaluation_resp (M := N)
             (two_cocycle_simplex_unit (M := M) 0)
             (cocycle_two_sphere_resp (M := M) x)) _ _ E).

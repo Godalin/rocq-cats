@@ -113,7 +113,7 @@ Proof.
   transitivity (H.1 (@fmap _ _ (CocycleAutActionF BoolPairMonoid) tt tt f x)).
   - symmetry. exact (fst H.2 x).
   - transitivity (H.1 (@fmap _ _ (CocycleAutActionF BoolPairMonoid) tt tt f y)).
-    + apply (@func_proper _ _ H.1). exact E.
+    + apply (func_proper H.1). exact E.
     + exact (fst H.2 y).
 Qed.
 

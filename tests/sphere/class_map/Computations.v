@@ -51,9 +51,7 @@ Proof. reflexivity. Defined.
 
 Program Definition flip_resp
   : WitnessS →r WitnessS
-  :=
-  {|func := negb
-  |}.
+  := MakeFunS_resp {|resp_func := negb|}.
 Next Obligation. intros x y E. exact E. Defined.
 
 (** The same negation in each degree is a natural transformation. *)
@@ -119,5 +117,5 @@ Definition witness_homotopy
 Definition mapped_generator
   : two_sphere_class_map_resp FlipN false witness_sphere ≈S
       two_sphere_class_map_resp FlipN false (two_sphere_base WitnessX false)
-  := @func_proper _ _ (two_sphere_class_map_resp FlipN false) _ _
+  := func_proper (two_sphere_class_map_resp FlipN false) _ _
       (two_sphere_class_step WitnessX false witness_homotopy).

@@ -65,7 +65,7 @@ Qed.
 
 Program Definition two_cocycle_map_resp
   : TwoCocycleS (J := J) (M := M) →r TwoCocycleS (J := J) (M := N)
-  := {|func := TwoCocycleMap|}.
+  := MakeFunS_resp {|resp_func := TwoCocycleMap|}.
 Next Obligation. intros c d E x y z f g. apply (@fmap_proper _ _ _ _ (isFct F) tt tt). apply E. Qed.
 
 End CoefficientAction.

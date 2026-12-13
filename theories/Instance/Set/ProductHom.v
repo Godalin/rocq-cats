@@ -18,9 +18,7 @@ Context {C : Cat} `{HP : !HasProduct C}.
 
 Program Definition product_hom_split_resp {X Y Z : @Ob C}
   : HomSet Z (X × Y) →r (HomSet Z X ×S HomSet Z Y)
-  :=
-  {|func f := (π1 ∘ f, π2 ∘ f)
-  |}.
+  := MakeFunS_resp {|resp_func f := (π1 ∘ f, π2 ∘ f)|}.
 Next Obligation. intros f g H. split; rewrite H; reflexivity. Defined.
 
 (** Pair two hom-setoid elements. *)
@@ -29,9 +27,7 @@ Next Obligation. intros f g H. split; rewrite H; reflexivity. Defined.
 
 Program Definition product_hom_pair_resp {X Y Z : @Ob C}
   : (HomSet Z X ×S HomSet Z Y) →r HomSet Z (X × Y)
-  :=
-  {|func fg := ⟨fst fg, snd fg⟩
-  |}.
+  := MakeFunS_resp {|resp_func fg := ⟨fst fg, snd fg⟩|}.
 Next Obligation.
   intros [f g] [f' g'] [H K]. apply product_pair_proper; assumption.
 Defined.

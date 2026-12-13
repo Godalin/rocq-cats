@@ -46,8 +46,9 @@ Definition L := @StrongProfComp C MC A (@StrongProfComp C MC A A HPQ) HL.
 Definition R := @StrongProfComp C MC (@StrongProfComp C MC A A HQR) A HR.
 Definition I := @StrongProfAssociator C MC A A A HPQ HQR HL HR.
 
-Program Definition flip : BoolS →r BoolS := {|func := negb|}.
-Program Definition zero : BoolS →r BoolS := {|func _ := false|}.
+Program Definition flip : BoolS →r BoolS := MakeFunS_resp {|resp_func := negb|}.
+Program Definition zero : BoolS →r BoolS := MakeFunS_resp
+  {|resp_func _ := false|}.
 
 Definition input : L (BoolS,BoolS)
   := @coend_cowedge C SetCat (ProfCompKernel H QP BoolS BoolS)

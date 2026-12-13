@@ -60,9 +60,7 @@ Qed.
 Program Definition universal_element_inverse_resp {X : @Ob C} {u : F X}
     (Hu : u ⦂ Univ(F)) (Y : @Ob C)
   : F Y →r HomSet X Y
-  :=
-  {|func y := (Hu Y y).1
-  |}.
+  := MakeFunS_resp {|resp_func y := (Hu Y y).1|}.
 Next Obligation.
   intros y z H. apply (that (Hu Y z).2).
   transitivity y; [exact (this (Hu Y y).2) | exact H].
@@ -411,14 +409,14 @@ Qed.
 Program Definition universal_element_lifted_inverse_resp
     {X : @Ob C} {x : F X} (Hx : x ⦂ Univ(F)) (Y : @Ob C)
   : F Y →r LiftS@{_ _ u p} (HomSet X Y)
-  :=
-  {|func y := {|lower := (Hx Y y).1
-               |}
-  |}.
+  := MakeFunS_resp
+    {|resp_func y := {|lower := (Hx Y y).1
+                 |}
+    |}.
 Next Obligation.
   intros y z E. refine {|lower := _
                        |}.
-  exact (@func_proper _ _ (universal_element_inverse_resp F Hx Y) y z E).
+  exact (func_proper (universal_element_inverse_resp F Hx Y) y z E).
 Defined.
 
 (** Assemble the lifted representation from its two respectful maps. *)
@@ -485,7 +483,7 @@ Proof.
     transitivity (lower ((R.2 Y).1 (R.1 Y {|lower := f
                                           |}))).
     + exact (symmetry (lower E)).
-    + apply (λ E, lower (@func_proper _ _ ((R.2 Y).1) _ _ E)).
+    + apply (λ E, lower (func_proper ((R.2 Y).1) _ _ E)).
       transitivity (fmap F f (lifted_representation_generic R)).
       * apply lifted_representation_at.
       * exact Hf.

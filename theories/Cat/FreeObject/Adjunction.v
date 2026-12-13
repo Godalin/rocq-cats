@@ -70,9 +70,7 @@ Next Obligation. symmetry. apply free_fct_unit. Qed.
 
 Program Definition free_adjunct_resp (X : @Ob C) (A : @Ob D)
   : HomSet (FreeFct X) A →r HomSet X (U A)
-  :=
-  {|func g := fmap U g ∘ free_unit U X
-  |}.
+  := MakeFunS_resp {|resp_func g := fmap U g ∘ free_unit U X|}.
 Next Obligation.
   intros f g E. rewrite E. reflexivity.
 Defined.
@@ -83,10 +81,10 @@ Defined.
 
 Program Definition free_unadjunct_resp (X : @Ob C) (A : @Ob D)
   : HomSet X (U A) →r HomSet (FreeFct X) A
-  :=
-  {|func := free_object_extend U
-  ; func_proper := free_object_extend_proper U
-  |}.
+  := MakeFunS_resp
+    {|resp_func := free_object_extend U
+    ; resp_proper := free_object_extend_proper U
+    |}.
 
 (** Native hom maps and their inverse laws assemble the existing adjunction
     interface. Forward naturality suffices; inverse naturality is derived. *)

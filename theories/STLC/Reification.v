@@ -143,9 +143,7 @@ Program Definition ReflectN@{b r u p l +} {B : Type@{b}} {A : Ty B}
       SetCat@{u p _ _}} (R : HasReification A S)
   : LiftF ∘F NePsh A ⇒ S
   := MakeNat
-    {|nt Γ :=
-      {|func n := reflect_ne R Γ (lower n)
-      |}
+    {|nt Γ := MakeFunS_resp {|resp_func n := reflect_ne R Γ (lower n)|}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -170,10 +168,10 @@ Program Definition ReifyN@{b r u p l q +} {B : Type@{b}} {A : Ty B}
   : S ⇒ LiftF ∘F (NfPsh A : Fct
       ((RenamingCat B)^op) SetCat@{b q _ _})
   := MakeNat
-    {|nt Γ :=
-      {|func v := {|lower := reify_sem R Γ v
-                  |}
-      |}
+    {|nt Γ := MakeFunS_resp
+        {|resp_func v := {|lower := reify_sem R Γ v
+                    |}
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.

@@ -254,9 +254,7 @@ Next Obligation. destruct p, q, r. reflexivity. Qed.
 
 Program Definition A
   : UnitS →r Codes
-  :=
-  {|func _ := tt
-  |}.
+  := MakeFunS_resp {|resp_func _ := tt|}.
 Next Obligation. intros x y p. exact tt. Defined.
 Program Definition t
   : SectionS Decode[A]S

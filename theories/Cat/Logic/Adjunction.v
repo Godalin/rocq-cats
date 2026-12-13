@@ -48,9 +48,7 @@ Context (H : ∀ x y, S (F x) y ↔ R x (G y)).
 
 Program Definition preorder_adjunct_resp (x : X) (y : Y)
   : @HomSet D (F x) y →r @HomSet C x (G y)
-  :=
-  {|func h := fst (H x y) h
-  |}.
+  := MakeFunS_resp {|resp_func h := fst (H x y) h|}.
 Next Obligation. repeat intro; exact tt. Defined.
 
 (** The reverse comparison map retains the other supplied transformation. *)
@@ -59,9 +57,7 @@ Next Obligation. repeat intro; exact tt. Defined.
 
 Program Definition preorder_unadjunct_resp (x : X) (y : Y)
   : @HomSet C x (G y) →r @HomSet D (F x) y
-  :=
-  {|func h := snd (H x y) h
-  |}.
+  := MakeFunS_resp {|resp_func h := snd (H x y) h|}.
 Next Obligation. repeat intro; exact tt. Defined.
 
 (** Assemble the existing adjunction from the two native hom maps.

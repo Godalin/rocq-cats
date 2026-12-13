@@ -70,9 +70,7 @@ Proof. apply func_proper. exact E. Defined.
 
 Program Definition two_sphere_change_base_resp {b c : X 0} (E : b ≈S c)
   : TwoSphereS X b →r TwoSphereS X c
-  :=
-  {|func x := (x.1; _)
-  |}.
+  := MakeFunS_resp {|resp_func x := (x.1; _)|}.
 Next Obligation.
   intros i. transitivity (simplex_constant X b 1).
   - exact (x.2 i).
@@ -291,7 +289,7 @@ Defined.
 
 Lemma two_sphere_class_map_change_base (α : X ⇒ Y) {b c : X 0}
     (E : b ≈S c) (x : TwoSphereClassS X b)
-  : two_sphere_class_change_base_resp Y (@func_proper _ _ (α 0) _ _ E)
+  : two_sphere_class_change_base_resp Y (func_proper (α 0) _ _ E)
       (two_sphere_class_map_resp α b x) ≈S
       two_sphere_class_map_resp α c (two_sphere_class_change_base_resp X E x).
 Proof.

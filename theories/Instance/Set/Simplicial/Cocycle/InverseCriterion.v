@@ -28,7 +28,7 @@ Proof.
   split.
   - intros E x. transitivity (two_cocycle_triangle_value_resp
       (two_cocycle_triangle_resp (M := M) x)).
-    + apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := M))).
+    + apply (func_proper (two_cocycle_triangle_value_resp (M := M))).
       exact (E 2 (two_cocycle_triangle_resp x)).
     + exact (two_cocycle_triangle_β (M := M) x).
   - intro E. transitivity (CocycleCoefficientN (CocycleRecoveredF a)).

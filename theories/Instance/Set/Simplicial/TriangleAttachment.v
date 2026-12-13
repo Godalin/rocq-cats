@@ -88,14 +88,15 @@ Program Definition TriangleHornOverlapN
       (Λ[S (simplex_triangle_horn_face_dim s); simplex_triangle_horn_missing r s]
         : Fct (Δ^op) SetCat@{u p _ _})
   := MakeNat
-    {|nt n :=
-      {|func x := {|lower := ((snd x.2).1; triangle_horn_overlap_member n x)|}
-      |}
+    {|nt n := MakeFunS_resp
+        {|resp_func x :=
+            {|lower := ((snd x.2).1; triangle_horn_overlap_member n x)|}
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
   intros x y E.
-  exact (@func_proper _ _ (TriangleHornCellInverseN r s n)
+  exact (func_proper (TriangleHornCellInverseN r s n)
     (RegionInterRightN O N n x) (RegionInterRightN O N n y) E).
 Defined.
 Next Obligation.
@@ -148,21 +149,21 @@ Proof.
   intros n [x G].
   destruct (triangle_horn_next_union r s n x G) as [J | [h [A B]]].
   - transitivity (k n (TriangleHornStageInclusionN r s n (x; J))).
-    + apply (@func_proper _ _ (k n)).
+    + apply (func_proper (k n)).
       exact (@reflexivity (TriangleHornAmbient n)
         (carrier_equiv (TriangleHornAmbient n)) _ x).
     + transitivity (l n (TriangleHornStageInclusionN r s n (x; J))).
       * exact (E n (x; J)).
-      * apply (@func_proper _ _ (l n)).
+      * apply (func_proper (l n)).
         exact (@reflexivity (TriangleHornAmbient n)
           (carrier_equiv (TriangleHornAmbient n)) _ x).
   - destruct x as [[a0] [b0]].
     transitivity (k n (TriangleHornStageCellN r s n {|lower := h|})).
-    + apply (@func_proper _ _ (k n)).
+    + apply (func_proper (k n)).
       split; refine {|lower := _|}; assumption.
     + transitivity (l n (TriangleHornStageCellN r s n {|lower := h|})).
       * exact (F n {|lower := h|}).
-      * apply (@func_proper _ _ (l n)).
+      * apply (func_proper (l n)).
         split; refine {|lower := _|}; symmetry; assumption.
 Defined.
 
@@ -198,12 +199,12 @@ Definition triangle_horn_union_agreement
 Proof.
   intros n x.
   transitivity (a n (TriangleHornAttachingN r s n (TriangleHornOverlapN n x))).
-  - apply (@func_proper _ _ (a n)).
+  - apply (func_proper (a n)).
     exact (symmetry (triangle_horn_overlap_left n x)).
   - transitivity (b n (ιΛ[S (simplex_triangle_horn_face_dim s);
       simplex_triangle_horn_missing r s] n (TriangleHornOverlapN n x))).
     + exact (H n (TriangleHornOverlapN n x)).
-    + exact (@func_proper _ _ (b n) _ _ (triangle_horn_overlap_factor n x)).
+    + exact (func_proper (b n) _ _ (triangle_horn_overlap_factor n x)).
 Defined.
 
 (** Keep the original union mediator and both recovery equations together,
@@ -246,7 +247,7 @@ Definition triangle_horn_attachment_β1
 Proof.
   intros n x.
   transitivity (TriangleHornUnionGluingN n (RegionUnionLeftN O N n x)).
-  - apply (@func_proper _ _ (TriangleHornUnionGluingN n)).
+  - apply (func_proper (TriangleHornUnionGluingN n)).
     exact (@reflexivity (TriangleHornAmbient n)
       (carrier_equiv (TriangleHornAmbient n)) _ x.1).
   - exact ((fst TriangleHornUnionExtension.2) n x).
@@ -263,14 +264,14 @@ Proof.
   intros n h.
   transitivity (TriangleHornUnionGluingN n
     (RegionUnionRightN O N n (TriangleHornCellImageN r s n h))).
-  - apply (@func_proper _ _ (TriangleHornUnionGluingN n)).
+  - apply (func_proper (TriangleHornUnionGluingN n)).
     exact (@reflexivity (TriangleHornAmbient n)
       (carrier_equiv (TriangleHornAmbient n)) _ (TriangleHornCellN r s n h)).
   - transitivity (b n (TriangleHornCellInverseN r s n
       (TriangleHornCellImageN r s n h))).
     + exact ((snd TriangleHornUnionExtension.2) n
         (TriangleHornCellImageN r s n h)).
-    + exact (@func_proper _ _ (b n) _ _
+    + exact (func_proper (b n) _ _
         ((fst (triangle_horn_cell_image_iso r s n).2) h)).
 Defined.
 

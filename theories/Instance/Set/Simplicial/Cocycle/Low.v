@@ -201,11 +201,11 @@ Defined.
 
 Program Definition two_cocycle_triangle_resp
   : M →r (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) 2
-  :=
-  {|func a :=
-      {|lower := TriangleTwoCocycle a
-      |}
-  |}.
+  := MakeFunS_resp
+    {|resp_func a :=
+        {|lower := TriangleTwoCocycle a
+        |}
+    |}.
 Next Obligation.
   intros a b H. refine {|lower := _
                        |}.
@@ -220,9 +220,7 @@ Defined.
 
 Program Definition two_cocycle_triangle_value_resp
   : (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) 2 →r M
-  :=
-  {|func c := ordinal_cocycle_triangle_value (lower c)
-  |}.
+  := MakeFunS_resp {|resp_func c := ordinal_cocycle_triangle_value (lower c)|}.
 Next Obligation. intros c d [H]. apply H. Defined.
 
 (** Construction followed by evaluation recovers the coefficient. *)

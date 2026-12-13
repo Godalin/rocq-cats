@@ -85,9 +85,7 @@ Context (Y : Fct (Δ^op) SetCat@{u p _ _}) (c : Y 0)
 
 Program Definition one_reduced_sphere_resp
   : Y 2 →r TwoSphereS Y c
-  :=
-  {|func z := (z; λ i, E1 (d[Y; 1; i] z))
-  |}.
+  := MakeFunS_resp {|resp_func z := (z; λ i, E1 (d[Y; 1; i] z))|}.
 Next Obligation. intros x y H. exact H. Defined.
 
 (** Naturality along time expresses every basepoint trajectory simplex

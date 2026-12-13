@@ -223,10 +223,11 @@ Definition composition_readers_exp_law (X Y : SetC)
 
 Program Definition composition_reader_functions
   : BoolS →r (BoolS →S (TaggedGluingS →S TaggedGluingS))
-  :=
-  {|func outer := {|func inner :=
-      {|func x := (fst x, xorb outer (xorb inner (snd x)))|}|}
-  |}.
+  := MakeFunS_resp
+    {|resp_func outer := MakeFunS_resp
+        {|resp_func inner := MakeFunS_resp
+          {|resp_func x := (fst x, xorb outer (xorb inner (snd x)))|}|}
+    |}.
 Next Obligation. intros [n b] [m c] [H t]. exact (H, negb t). Defined.
 Next Obligation. intros b c H [n t]. exact (eq_refl, true). Defined.
 Next Obligation. intros b c H inner [n t]. exact (eq_refl, false). Defined.
@@ -235,13 +236,13 @@ Next Obligation. intros b c H inner [n t]. exact (eq_refl, false). Defined.
 
 Program Definition composition_reader_argument
   : BoolS →r (BoolS →S TaggedGluingS)
-  :=
-  {|func outer :=
-      {|func inner := (3%nat, xorb outer inner)
-      ; func_proper b c H := (eq_refl, false)
-      |}
-  ; func_proper b c H inner := (eq_refl, true)
-  |}.
+  := MakeFunS_resp
+    {|resp_func outer := MakeFunS_resp
+        {|resp_func inner := (3%nat, xorb outer inner)
+        ; resp_proper b c H := (eq_refl, false)
+        |}
+    ; resp_proper b c H inner := (eq_refl, true)
+    |}.
 
 (** The direct comparison retains both environment positions. *)
 
@@ -268,13 +269,13 @@ Proof. reflexivity. Defined.
 
 Program Definition composition_reader_constant_argument
   : BoolS →r (BoolS →S TaggedGluingS)
-  :=
-  {|func outer :=
-      {|func inner := (3%nat, false)
-      ; func_proper b c H := (eq_refl, true)
-      |}
-  ; func_proper b c H inner := (eq_refl, false)
-  |}.
+  := MakeFunS_resp
+    {|resp_func outer := MakeFunS_resp
+        {|resp_func inner := (3%nat, false)
+        ; resp_proper b c H := (eq_refl, true)
+        |}
+    ; resp_proper b c H inner := (eq_refl, false)
+    |}.
 
 (** Changing the argument exposes the two environment effects. *)
 
@@ -311,13 +312,13 @@ Proof. reflexivity. Defined.
 
 Program Definition composition_reader_identity_functions
   : BoolS →r (BoolS →S (TaggedGluingS →S TaggedGluingS))
-  :=
-  {|func outer :=
-      {|func inner := id_resp
-      ; func_proper b c H x := (eq_refl, false)
-      |}
-  ; func_proper b c H inner x := (eq_refl, true)
-  |}.
+  := MakeFunS_resp
+    {|resp_func outer := MakeFunS_resp
+        {|resp_func inner := id_resp
+        ; resp_proper b c H x := (eq_refl, false)
+        |}
+    ; resp_proper b c H inner x := (eq_refl, true)
+    |}.
 
 (** The composite comparison respects Type-valued function equality,
     without identifying its function or law records. *)

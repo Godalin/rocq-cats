@@ -27,9 +27,7 @@ Program Definition SuccessorChain (n : nat)
 
 Program Definition prepend_value (v : nat) (a : NatS →r NatS)
   : NatS →r NatS
-  :=
-  {|func x := match x with O => v | S k => a k end
-  |}.
+  := MakeFunS_resp {|resp_func x := match x with O => v | S k => a k end|}.
 
 Definition successor_extension (v : nat)
   : is_extension_target (C := SetCat) succ_resp NatS.
@@ -43,9 +41,7 @@ Definition edge_extensions (n b : nat)
 
 Program Definition initial_map
   : NatS →r NatS
-  :=
-  {|func k := 1000 + k
-  |}.
+  := MakeFunS_resp {|resp_func k := 1000 + k|}.
 
 Definition last_position
   : Ordinal 9
@@ -104,9 +100,7 @@ Fail Definition choices_are_native_equal
 
 Program Definition collapse_resp
   : NatS →r NatS
-  :=
-  {|func _ := 0
-  |}.
+  := MakeFunS_resp {|resp_func _ := 0|}.
 
 Definition collapse_not_extension_target
   : ¬ is_extension_target (C := SetCat) collapse_resp NatS.

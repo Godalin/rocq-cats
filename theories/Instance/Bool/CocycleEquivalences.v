@@ -23,7 +23,7 @@ Lemma bool_cocycle_iso_value (a : BoolCocycleModel ⇒ BoolCocycleModel)
     (H : @is_iso (FctCat (Δ^op) SetCat@{Set Set _ _}) _ _ a)
   : bool_cocycle_all_map_value_resp a = true.
 Proof.
-  pose proof (@func_proper _ _ bool_cocycle_all_map_value_resp _ _
+  pose proof (func_proper bool_cocycle_all_map_value_resp _ _
     (cocycle_homotopy_map_eq (M := BoolS_Monoid) (fst H.2))) as E.
   change (bool_cocycle_all_map_value_resp
     ((H.1 : CocycleHomotopyMonoid BoolS_Monoid) ⋅
@@ -46,7 +46,7 @@ Proof.
   { apply (fst (cocycle_all_map_homotopy_iff a IdN)).
     transitivity (bool_cocycle_all_map_repr_resp (bool_cocycle_all_map_value_resp a)).
     - symmetry. apply bool_cocycle_all_map_η.
-    - exact (@func_proper _ _ bool_cocycle_all_map_repr_resp _ _ E). }
+    - exact (func_proper bool_cocycle_all_map_repr_resp _ _ E). }
   exists (IdN : BoolCocycleModel ⇒ BoolCocycleModel). split.
   - change ((IdN ∘Nv a) ≈N IdN).
     transitivity a; [intros n; apply comp_id_l | exact N].

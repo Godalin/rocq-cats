@@ -74,9 +74,10 @@ Definition bool_nerve_product_vertex
 Program Definition BoolCocycleSectionN
   : BoolCocycleModel ⇒ BoolCocycleNerveProduct
   := MakeNat
-    {|nt n :=
-      {|func x := (x, simplex_constant BoolVtxNerve bool_nerve_product_vertex n)
-      |}
+    {|nt n := MakeFunS_resp
+        {|resp_func x :=
+            (x, simplex_constant BoolVtxNerve bool_nerve_product_vertex n)
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -122,7 +123,7 @@ Lemma bool_cocycle_nerve_sphere_not_null
       two_sphere_base BoolCocycleNerveProduct bool_cocycle_nerve_base).
 Proof.
   intros H. apply bool_cocycle_sphere_not_null.
-  pose proof (@func_proper _ _
+  pose proof (func_proper
     (two_sphere_class_map_resp BoolCocycleProjectionN bool_cocycle_nerve_base)
     _ _ H) as E.
   transitivity (two_sphere_class_map_resp BoolCocycleProjectionN
@@ -163,7 +164,7 @@ Lemma bool_cocycle_nerve_loop_not_id
   : ¬ (bool_cocycle_nerve_loop ≈S bool_cocycle_nerve_id).
 Proof.
   intros H. apply bool_vertex_loop_not_id.
-  exact (@func_proper _ _ (BoolNerveProjectionN 1) _ _ H).
+  exact (func_proper (BoolNerveProjectionN 1) _ _ H).
 Qed.
 
 (** The reverse composite forgets the nontrivial nerve loop. Thus the
@@ -176,7 +177,7 @@ Lemma bool_cocycle_product_section_not_inverse
 Proof.
   intros H.
   destruct (H 1 bool_cocycle_nerve_loop) as [HC HN].
-  pose proof (@func_proper _ _ (VtxMonoidN 1) _ _ HN) as E.
+  pose proof (func_proper (VtxMonoidN 1) _ _ HN) as E.
   pose proof (lower E fin_first) as K.
   change (false = true) in K. discriminate K.
 Qed.

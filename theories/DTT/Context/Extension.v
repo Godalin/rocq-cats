@@ -22,9 +22,7 @@ Context {C : Cat} (T : Fct (C^op) FamCat).
 
 Program Definition ty_sub_at_resp {Γ Δ : @Ob C} (A : Ty T Γ)
   : HomSet Δ Γ →r Ty T Δ
-  :=
-  {|func σ := A[σ]Ty[T]
-  |}.
+  := MakeFunS_resp {|resp_func σ := A[σ]Ty[T]|}.
 Next Obligation. intros σ σ' H. exact (ty_sub_equiv T H A). Defined.
 
 (** Terms over the family of types obtained by varying a base substitution. *)
@@ -52,9 +50,9 @@ Definition ContextPairS {Γ : @Ob C} (A : Ty T Γ) (Δ : @Ob C)
 Program Definition context_pair_sub_resp {Γ Δ Θ : @Ob C} (A : Ty T Γ)
     (τ : Hom Θ Δ)
   : ContextPairS A Δ →r ContextPairS A Θ
-  :=
-  {|func x := (x.1 ∘ τ; ty_sub_comp T x.1 τ A ▸[T] x.2[τ]Tm[T])
-  |}.
+  := MakeFunS_resp
+    {|resp_func x := (x.1 ∘ τ; ty_sub_comp T x.1 τ A ▸[T] x.2[τ]Tm[T])
+    |}.
 Next Obligation.
   intros [σ t] [σ' u] [H Ht].
   pose (Hτ := @comp_proper C _ _ _ σ σ' H τ τ (reflexivity τ)).
@@ -63,7 +61,7 @@ Next Obligation.
     (ty_sub_comp T σ τ A ▸[T] t[τ]Tm[T]) ≈S
     ty_sub_comp T σ' τ A ▸[T] u[τ]Tm[T]).
   transitivity (ty_sub_comp T σ' τ A ▸[T]
-    (@func_proper _ _ (ty_sub T τ) _ _ (ty_sub_equiv T H A) ▸[T] t[τ]Tm[T])).
+    (func_proper (ty_sub T τ) _ _ (ty_sub_equiv T H A) ▸[T] t[τ]Tm[T])).
   - transitivity (transitivity (ty_sub_comp T σ τ A) (ty_sub_equiv T Hτ A)
       ▸[T] t[τ]Tm[T]).
     + symmetry. apply tm_conv_comp.
@@ -158,7 +156,7 @@ Proof.
       * apply func_proper. symmetry. apply tm_conv_comp.
       * symmetry. apply tm_conv_comp.
     + transitivity (ty_sub_comp T (σ ∘ τ) υ A ▸[T]
-        (@func_proper _ _ (ty_sub T υ) _ _ (ty_sub_comp T σ τ A)
+        (func_proper (ty_sub T υ) _ _ (ty_sub_comp T σ τ A)
           ▸[T] t[τ]Tm[T][υ]Tm[T])).
       * apply tm_conv_comp.
       * apply func_proper. symmetry. apply tm_sub_conv.
@@ -204,10 +202,10 @@ Context {C : Cat} (T : Fct (C^op) FamCat) `{HC : !HasContextExtension T}.
 
 Program Definition context_pair_resp {Γ : @Ob C} (A : Ty T Γ) (Δ : @Ob C)
   : ContextPairS T A Δ →r HomSet Δ (Γ ▹[T] A)
-  :=
-  {|func x := ⟨x.1
-  ; x.2⟩[T, A]
-  |}.
+  := MakeFunS_resp
+    {|resp_func x := ⟨x.1
+    ; x.2⟩[T, A]
+    |}.
 Next Obligation.
   intros [σ t] [σ' u] [H Ht]. apply (context_pair_equiv T A H). exact Ht.
 Defined.
@@ -218,9 +216,8 @@ Defined.
 
 Program Definition context_unpair_resp {Γ : @Ob C} (A : Ty T Γ) (Δ : @Ob C)
   : HomSet Δ (Γ ▹[T] A) →r ContextPairS T A Δ
-  :=
-  {|func h := (context_proj T A; context_var T A)[h]Pair[T, A]
-  |}.
+  := MakeFunS_resp
+    {|resp_func h := (context_proj T A; context_var T A)[h]Pair[T, A]|}.
 Next Obligation.
   intros h h' H. exact (context_pair_sub_proper T A h h' H
     (context_proj T A; context_var T A)).

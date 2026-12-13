@@ -54,7 +54,7 @@ Theorem sigma_compare_comp {S R Q : Ty T Γ}
     (HQ : is_sigma_type T A Q B) (t : Tm T Γ S)
   : sigma_compare_resp HR HQ (sigma_compare_resp HS HR t) ≈S sigma_compare_resp HS HQ t.
 Proof.
-  apply (@func_proper _ _ (sigma_join_resp T HQ)).
+  apply (func_proper (sigma_join_resp T HQ)).
   apply sigma_compare_split.
 Qed.
 
@@ -80,7 +80,7 @@ Theorem sigma_compare_pair {S R : Ty T Γ}
     (a : Tm T Γ A) (b : Tm T Γ B[(a^Sec[T, A]).1]Ty[T])
   : sigma_compare_resp HS HR (sigma_pair T HS a b) ≈S sigma_pair T HR a b.
 Proof.
-  apply (@func_proper _ _ (sigma_join_resp T HR)). apply sigma_β.
+  apply (func_proper (sigma_join_resp T HR)). apply sigma_β.
 Qed.
 
 (** The native first terms agree; no equality of their section witnesses is needed. *)
@@ -91,7 +91,7 @@ Theorem sigma_compare_fst {S R : Ty T Γ}
     (HS : is_sigma_type T A S B) (HR : is_sigma_type T A R B) (t : Tm T Γ S)
   : sigma_fst T HR (sigma_compare_resp HS HR t) ≈S sigma_fst T HS t.
 Proof.
-  apply (@func_proper _ _ (section_to_term_resp T A)).
+  apply (func_proper (section_to_term_resp T A)).
   apply comp_l. exact (sigma_compare_split HS HR t).
 Qed.
 

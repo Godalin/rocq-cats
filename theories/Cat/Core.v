@@ -511,12 +511,10 @@ Arguments comp_post {_ _ _ _} _ _ /.
     [HomSet X Y →r HomSet X Z]。其保相等证明来自 [comp_proper]。这在构造以
     集合范畴为目标的 Hom 函子之前，就给出了任意范畴复合的集合层作用。 *)
 
-Program Canonical comp_l_resp {C : Cat} {X Y Z : C}
+Program Definition comp_l_resp {C : Cat} {X Y Z : C}
     {f : Hom Y Z}
   : HomSet X Y →r HomSet X Z
-  :=
-  {|func := comp_post f
-  |}.
+  := MakeFunS_resp {|resp_func := comp_post f|}.
 
 (** Precomposition by a fixed [f : Hom X Y], as a respectful map
     [HomSet Y Z →r HomSet X Z]. The direction reverses the varying source
@@ -526,12 +524,10 @@ Program Canonical comp_l_resp {C : Cat} {X Y Z : C}
     [HomSet Y Z →r HomSet X Z]。它反转变动来源对象的方向，为反变 Hom 构造
     提供所需作用。 *)
 
-Program Canonical comp_r_resp {C : Cat} {X Y Z : C}
+Program Definition comp_r_resp {C : Cat} {X Y Z : C}
     {f : Hom X Y}
   : HomSet Y Z →r HomSet X Z
-  :=
-  {|func := comp_pre f
-  |}.
+  := MakeFunS_resp {|resp_func := comp_pre f|}.
 Next Obligation.
   intros g1 g2 Hg. unfold comp_pre. rewrite Hg. reflexivity.
 Qed.

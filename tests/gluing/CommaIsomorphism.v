@@ -164,7 +164,7 @@ Proof. reflexivity. Qed.
 
 Program Definition comma_empty_to_unit
   : EmptyS →r UnitS
-  := {|func x := match x with end|}.
+  := MakeFunS_resp {|resp_func x := match x with end|}.
 Next Obligation. intros x. destruct x. Qed.
 
 Program Definition EmptyCommaOb

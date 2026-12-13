@@ -21,8 +21,7 @@ Program Definition SetCat_HasInitial
   |}.
 Next Obligation.
   intros X. assert (h : EmptyS →r X).
-  { unshelve notypeclasses refine {|func := _
-                                  |}.
+  { unshelve notypeclasses refine (MakeFunS_resp {|resp_func := _|}).
     - exact (λ x, match x with end).
     - intros x. destruct x. }
   exists h.

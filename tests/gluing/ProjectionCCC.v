@@ -23,7 +23,7 @@ Example reader_projection_inverse_computes
   := eq_refl.
 
 Example reader_projection_inverse_token
-  : snd (@func_proper _ _
+  : snd (func_proper
       (fct_exp (PreservesExp := CCCFct_preservesExp ReaderProjectionCCCF)
         ExpChangeProbe ExpChangeProbe).1
       gluing_toggle gluing_toggle (λ x, (eq_refl, true)) (3%nat, false)) = true

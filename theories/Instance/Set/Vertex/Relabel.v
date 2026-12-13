@@ -15,9 +15,7 @@ Context {X : SetC} {C : Cat} (T : Fct (EqGpd X) C).
 Program Definition vertex_rebase_resp {A B A' B' : X}
     (p : A ≈S A') (q : B ≈S B')
   : (@HomSet (VtxCat T) A' B') →r (@HomSet (VtxCat T) A B)
-  :=
-  {|func f := T⟦symmetry q⟧Ob ∘ f ∘ T⟦p⟧Ob
-  |}.
+  := MakeFunS_resp {|resp_func f := T⟦symmetry q⟧Ob ∘ f ∘ T⟦p⟧Ob|}.
 Next Obligation. intros f g H. rewrite H. reflexivity. Defined.
 
 (** The rebased arrow forms the required transport square. *)
@@ -127,7 +125,7 @@ Next Obligation.
 Qed.
 Next Obligation.
   transitivity (vertex_rebase_resp (e X0) (e Z) (fmap F f ∘ fmap F g)).
-  - exact (@func_proper _ _ (vertex_rebase_resp (e X0) (e Z)) _ _
+  - exact (func_proper (vertex_rebase_resp (e X0) (e Z)) _ _
       (@fmap_comp _ _ _ _ (isFct F) X0 Y Z f g)).
   - exact (vertex_rebase_comp (e X0) (e Y) (e Z) (fmap F g) (fmap F f)).
 Qed.

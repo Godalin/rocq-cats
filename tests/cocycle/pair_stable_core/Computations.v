@@ -21,12 +21,12 @@ Proof. reflexivity. Qed.
 Example core_map_need_not_be_idempotent : ¬ ((BoolPairStableCoreN R ∘Nv BoolPairStableCoreN R) ≈N BoolPairStableCoreN R).
 Proof.
  rewrite cycle_core. intro E.
- pose proof (@func_proper _ _ (two_cocycle_triangle_value_resp (M := BoolPairMonoid))
+ pose proof (func_proper (two_cocycle_triangle_value_resp (M := BoolPairMonoid))
  _ _ (E 2 Generator)) as [Q _]. discriminate Q.
 Qed.
 Example nilpotent_not_fixed : ¬ (BoolPairStableCoreN N ≈N N).
 Proof.
- intro E. pose proof (@func_proper _ _ (two_cocycle_triangle_value_resp (M := BoolPairMonoid))
+ intro E. pose proof (func_proper (two_cocycle_triangle_value_resp (M := BoolPairMonoid))
  _ _ (E 2 Triangle)) as [Q _]. discriminate Q.
 Qed.
 Section Unknown.

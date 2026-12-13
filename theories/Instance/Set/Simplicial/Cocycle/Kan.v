@@ -222,13 +222,13 @@ Proof.
     destruct j as [[] | [[] | [[] | [[] | []]]]];
       try solve [destruct (Hj eq_refl)];
       apply cocycle_triangle_eq_of_value;
-      first [exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+      first [exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H0 Hj h)) |
-        exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+        exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H1 Hj h)) |
-        exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+        exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H2 Hj h)) |
-        exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+        exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H3 Hj h))].
   - assert (H0 : ¬ (fin_first : Ordinal 3) = fin_first⁺)
       by discriminate.
@@ -252,13 +252,13 @@ Proof.
     destruct j as [[] | [[] | [[] | [[] | []]]]];
       try solve [destruct (Hj eq_refl)];
       apply cocycle_triangle_eq_of_value;
-      first [exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+      first [exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H0 Hj h)) |
-        exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+        exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H1 Hj h)) |
-        exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+        exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H2 Hj h)) |
-        exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+        exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H3 Hj h))].
   - assert (H0 : ¬ (fin_first : Ordinal 3) = fin_first⁺⁺)
       by discriminate.
@@ -282,13 +282,13 @@ Proof.
     destruct j as [[] | [[] | [[] | [[] | []]]]];
       try solve [destruct (Hj eq_refl)];
       apply cocycle_triangle_eq_of_value;
-      first [exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+      first [exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H0 Hj h)) |
-        exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+        exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H1 Hj h)) |
-        exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+        exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H2 Hj h)) |
-        exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+        exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H3 Hj h))].
   - assert (H0 : ¬ (fin_first : Ordinal 3) = fin_first⁺⁺⁺)
       by discriminate.
@@ -312,13 +312,13 @@ Proof.
     destruct j as [[] | [[] | [[] | [[] | []]]]];
       try solve [destruct (Hj eq_refl)];
       apply cocycle_triangle_eq_of_value;
-      first [exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+      first [exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H0 Hj h)) |
-        exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+        exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H1 Hj h)) |
-        exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+        exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H2 Hj h)) |
-        exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _
+        exact (func_proper two_cocycle_triangle_value_resp _ _
           (horn_face_witness_independent H3 Hj h))].
 Defined.
 

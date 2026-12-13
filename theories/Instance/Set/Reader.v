@@ -34,7 +34,7 @@ Program Definition ReaderF@{r e u p +} (R : SetC@{r e})
   : Fct (SetCat@{u p _ _}) (SetCat@{u p _ _})
   := MakeFct
     {|fobj X := R →S X
-    ; fmap X Y f := {|func g := f ∘r g|}
+    ; fmap X Y f := MakeFunS_resp {|resp_func g := f ∘r g|}
     ; isFct :=
         {|fmap_proper := _
         ; fmap_id := _
@@ -55,9 +55,7 @@ Next Obligation. intros k. apply comp_resp_assoc. Defined.
 Program Definition reader_pure@{r e u p +}
     (R : SetC@{r e}) (X : SetC@{u p})
   : X →r (R →S X)
-  :=
-  {|func x := {|func _ := x|}
-  |}.
+  := MakeFunS_resp {|resp_func x := MakeFunS_resp {|resp_func _ := x|}|}.
 Next Obligation. intros r r' H. reflexivity. Defined.
 Next Obligation. intros x x' H r. exact H. Defined.
 
@@ -68,9 +66,9 @@ Next Obligation. intros x x' H r. exact H. Defined.
 Program Definition reader_pair@{r e u p +}
     (R : SetC@{r e}) (X Y : SetC@{u p})
   : ((R →S X) ×S (R →S Y)) →r (R →S (X ×S Y))
-  :=
-  {|func p := {|func r := (fst p r, snd p r)|}
-  |}.
+  := MakeFunS_resp
+    {|resp_func p := MakeFunS_resp {|resp_func r := (fst p r, snd p r)|}
+    |}.
 Next Obligation.
   intros r r' H. split; apply func_proper; exact H.
 Defined.

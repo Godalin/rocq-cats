@@ -101,7 +101,7 @@ Theorem sigma_identity_term (t : Tm T Γ S[id]Ty[T])
   : sigma_compare_resp T (sigma_type_sub T id HS) sigma_identity_candidate t ≈S t.
 Proof.
   transitivity ((t^Sec[T, S[id]Ty[T]])^Tm[T, S[id]Ty[T]]).
-  - apply (@func_proper _ _ (section_to_term_resp T S[id]Ty[T])).
+  - apply (func_proper (section_to_term_resp T S[id]Ty[T])).
     change (sigma_identity_candidate.1.2.1 ∘
       ((sigma_type_sub T id HS).1.1 ∘ (t^Sec[T, S[id]Ty[T]]).1)
       ≈ (t^Sec[T, S[id]Ty[T]]).1).

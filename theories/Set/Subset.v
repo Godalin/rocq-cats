@@ -33,9 +33,7 @@ Defined.
 
 Program Definition subset_inclusion_resp {X : SetC} {P : X → Type}
   : SubsetS X P →r X
-  :=
-  {|func x := x.1
-  |}.
+  := MakeFunS_resp {|resp_func x := x.1|}.
 Next Obligation. intros x y H. exact H. Defined.
 
 (** A respectful map whose values have chosen membership lifts to the
@@ -46,7 +44,5 @@ Next Obligation. intros x y H. exact H. Defined.
 Program Definition subset_pair_resp {X Y : SetC} {P : Y → Type}
     (f : X →r Y) (H : ∀ x, P (f x))
   : X →r SubsetS Y P
-  :=
-  {|func x := (f x; H x)
-  |}.
-Next Obligation. intros x y E. exact (@func_proper _ _ f x y E). Defined.
+  := MakeFunS_resp {|resp_func x := (f x; H x)|}.
+Next Obligation. intros x y E. exact (func_proper f x y E). Defined.

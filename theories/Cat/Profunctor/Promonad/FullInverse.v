@@ -31,7 +31,7 @@ Context (H : is_fully_faithful F).
 (** 保留完全相同的 Type 值满性原像；尊重性由此导出。 *)
 
 Program Definition PromonadFullPreimage (X Y : C) : Q (X,Y) →r P (X,Y)
-  := {|func y := @fully_faithful_preimage CP CQ F H X Y y|}.
+  := MakeFunS_resp {|resp_func y := @fully_faithful_preimage CP CQ F H X Y y|}.
 Next Obligation.
   exact (@fully_faithful_preimage_proper CP CQ F H X Y).
 Qed.

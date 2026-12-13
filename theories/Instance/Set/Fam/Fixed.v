@@ -285,7 +285,7 @@ Program Definition fam_map_reindex_equiv {X Y : SetC} {f g : X →r Y}
   : A[f]S →Fam A[g]S
   := MakeFamMap (λ x, transpS A (H x)) {|fam_map_naturality := _|}.
 Next Obligation.
-  transitivity (transpS A (transitivity (@func_proper _ _ f x y p) (H y)) a).
+  transitivity (transpS A (transitivity (func_proper f x y p) (H y)) a).
   - symmetry. apply transpS_comp.
   - apply transpS_comp.
 Qed.

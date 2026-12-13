@@ -152,9 +152,7 @@ Section MonicBoundary.
 
 Program Definition unit_bool (b : bool)
   : UnitS →r BoolS
-  :=
-  {|func x := b
-  |}.
+  := MakeFunS_resp {|resp_func x := b|}.
 Next Obligation. intros x y H. reflexivity. Defined.
 
 (** Every such map is monic because maps into unit are specified-equal. *)
@@ -270,9 +268,7 @@ Section MissingIncomingInverse.
 
 Program Definition bool_unit
   : BoolS →r UnitS
-  :=
-  {|func x := tt
-  |}.
+  := MakeFunS_resp {|resp_func x := tt|}.
 
 (** The alternative model sends the walking step from Boolean to unit. *)
 

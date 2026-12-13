@@ -474,9 +474,7 @@ Defined.
 Program Definition two_sphere_kan_composite_second_resp
     (H : HasHornFillers X 3 fin_first⁺⁺) (x : TwoSphereS X b)
   : TwoSphereClassS X b →r TwoSphereClassS X b
-  :=
-  {|func y := (@SphereKanComposite X b H x y).1
-  |}.
+  := MakeFunS_resp {|resp_func y := (@SphereKanComposite X b H x y).1|}.
 Next Obligation.
   intros y y' E. exact (two_sphere_kan_composite_second_class_eq H H E x).
 Defined.

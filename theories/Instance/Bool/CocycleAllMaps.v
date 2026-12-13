@@ -24,9 +24,10 @@ Local Open Scope algebra_scope.
 
 Program Definition bool_cocycle_as_coefficient_class_resp
   : CocycleHomotopyMapS (M := BoolS_Monoid) BoolCocycleModel →r BoolCoefficientMapClassS
-  :=
-  {|func f := (f; (CocycleRecoveredF (M := BoolS_Monoid) (N := BoolS_Monoid) f; _))
-  |}.
+  := MakeFunS_resp
+    {|resp_func f :=
+        (f; (CocycleRecoveredF (M := BoolS_Monoid) (N := BoolS_Monoid) f; _))
+    |}.
 Next Obligation. apply cocycle_homotopy_map_eq. apply cocycle_map_recovery_η. Qed.
 Next Obligation. intros f g E. exact E. Qed.
 

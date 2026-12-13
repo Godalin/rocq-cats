@@ -80,8 +80,8 @@ Program Definition RegionPsh (R : PresheafRegion Q)
   : Fct (C^op) SetCat@{u p _ _}
   := MakeFct
     {|fobj X := SubsetS (Q X) (region_member R)
-    ; fmap X Y f :=
-      {|func x := (fmap Q f x.1; region_precomp R f x.1 x.2)|}
+    ; fmap X Y f := MakeFunS_resp
+        {|resp_func x := (fmap Q f x.1; region_precomp R f x.1 x.2)|}
     ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
@@ -112,8 +112,7 @@ Program Definition RegionMapN {R S : PresheafRegion Q}
     (H : ∀ (X : C) (x : Q X), region_member R x → region_member S x)
   : RegionPsh R ⇒ RegionPsh S
   := MakeNat
-    {|nt X :=
-      {|func x := (x.1; H X x.1 x.2)|}
+    {|nt X := MakeFunS_resp {|resp_func x := (x.1; H X x.1 x.2)|}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros x y E. exact E. Qed.

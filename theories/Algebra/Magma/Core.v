@@ -53,9 +53,7 @@ Local Open Scope algebra_scope.
 
 Program Definition mul_l_resp {M : Magma} (x : M)
   : M →r M
-  :=
-  {|func y := x ⋅ y
-  |}.
+  := MakeFunS_resp {|resp_func y := x ⋅ y|}.
 Next Obligation.
   intros y z H. rewrite H. reflexivity.
 Defined.
@@ -66,9 +64,7 @@ Defined.
 
 Program Definition mul_r_resp {M : Magma} (y : M)
   : M →r M
-  :=
-  {|func x := x ⋅ y
-  |}.
+  := MakeFunS_resp {|resp_func x := x ⋅ y|}.
 Next Obligation.
   intros x z H. rewrite H. reflexivity.
 Defined.

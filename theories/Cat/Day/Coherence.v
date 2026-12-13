@@ -153,7 +153,7 @@ Proof.
     (fmap F f x,fmap G id y)).
   - exact (day_inject_gluing T F G (p := (X,Y)) (q := (X',Y))
       (f,id) h (x,y)).
-  - exact (@func_proper _ _ (day_inject T F G (X',Y) h)
+  - exact (func_proper (day_inject T F G (X',Y) h)
       (fmap F f x,fmap G id y) (fmap F f x,y)
       (reflexivity _,@fmap_id _ _ _ _ (@isFct C SetCat G) Y y)).
 Defined.
@@ -172,7 +172,7 @@ Proof.
     (fmap F id x,fmap G g y)).
   - exact (day_inject_gluing T F G (p := (X,Y)) (q := (X,Y'))
       (id,g) h (x,y)).
-  - exact (@func_proper _ _ (day_inject T F G (X,Y') h)
+  - exact (func_proper (day_inject T F G (X,Y') h)
       (fmap F id x,fmap G g y) (x,fmap G g y)
       (@fmap_id _ _ _ _ (@isFct C SetCat F) X x,reflexivity _)).
 Defined.
@@ -238,7 +238,7 @@ Proof.
       (fmap (DayF T F (DayF T (DayUnitF I) G)) ((A.2 ((X,Y),Z)).1)
         (DayTripleRightGenN T F (DayUnitF I) G ((X,Y),Z)
           ((x,{|lower := j|}),y)))).
-    + exact (@func_proper _ _
+    + exact (func_proper
         (DayMapN T (IdN (F := F)) (DayUnitorLN T L G) (T (T (X,Y),Z)))
         (DayAssociatorN T A F (DayUnitF I) G (T (T (X,Y),Z))
           (DayTripleLeftGenN T F (DayUnitF I) G ((X,Y),Z)
@@ -258,7 +258,7 @@ Proof.
             ((x,{|lower := j|}),y))).
       * transitivity (fmap (DayF T F G) ((A.2 ((X,Y),Z)).1)
           (day_inject T F G (X,T (Y,Z)) id (x,fmap G l y))).
-        -- apply (@func_proper _ _
+        -- apply (func_proper
              (fmap (DayF T F G) ((A.2 ((X,Y),Z)).1))).
            transitivity (day_inject T F G (X,T (Y,Z)) id
              (x,DayUnitorLN T L G (T (Y,Z))
@@ -267,13 +267,13 @@ Proof.
            ++ exact (day_map_inject T (IdN (F := F)) (DayUnitorLN T L G)
                 (X,T (Y,Z)) id x
                 (day_inject T (DayUnitF I) G (Y,Z) id ({|lower := j|},y))).
-           ++ exact (@func_proper _ _ (day_inject T F G (X,T (Y,Z)) id)
+           ++ exact (func_proper (day_inject T F G (X,T (Y,Z)) id)
                 (x,_) (x,_) (reflexivity _,Hleft)).
         -- transitivity (fmap (DayF T F G) ((A.2 ((X,Y),Z)).1)
              (day_inject T F G (X,Z)
                (id ∘ fmap T (X := (X,Z)) (Y := (X,T (Y,Z))) (id,l))
                (x,y))).
-           ++ exact (@func_proper _ _
+           ++ exact (func_proper
                 (fmap (DayF T F G) ((A.2 ((X,Y),Z)).1)) _ _
                 (day_inject_second T F G l id x y)).
            ++ transitivity (day_inject T F G (X,Z)
@@ -292,7 +292,7 @@ Proof.
         (T (X,Y),Z) id
         (day_inject T F (DayUnitF I) (X,Y) id (x,{|lower := j|})) y).
     + transitivity (day_inject T F G (T (X,Y),Z) id (fmap F r x,y)).
-      * exact (@func_proper _ _ (day_inject T F G (T (X,Y),Z) id)
+      * exact (func_proper (day_inject T F G (T (X,Y),Z) id)
           (_,y) (_,y) (Hright,reflexivity _)).
       * transitivity (day_inject T F G (X,Z)
           (id ∘ fmap T (X := (X,Z)) (Y := (T (X,Y),Z)) (r,id)) (x,y)).
@@ -387,14 +387,16 @@ Lemma day_quad_left_nat_ext
 Proof.
   apply (day_triple_left_nat_ext T (DayF T F G) H K).
   intros [[U c] d] [[v z] w].
-  unshelve epose (f := ({|func t :=
+  unshelve epose (f := (MakeFunS_resp
+    {|resp_func t :=
     α (T (T (U,c),d))
       (DayTripleLeftGenN T (DayF T F G) H K ((U,c),d)
         ((fst t,fst (snd t)),snd (snd t)))|}
       : (DayF T F G U ×S (H c ×S K d)) →r E (T (T (U,c),d)))).
   { intros [v0 [z0 w0]] [v1 [z1 w1]] [Hv [Hz Hw]].
     apply func_proper. apply func_proper. exact ((Hv,Hz),Hw). }
-  unshelve epose (g := ({|func t :=
+  unshelve epose (g := (MakeFunS_resp
+    {|resp_func t :=
     β (T (T (U,c),d))
       (DayTripleLeftGenN T (DayF T F G) H K ((U,c),d)
         ((fst t,fst (snd t)),snd (snd t)))|}
@@ -416,7 +418,7 @@ Proof.
         fmap (DayF T (DayF T (DayF T F G) H) K) k s).
     { transitivity (DayTripleLeftGenN T (DayF T F G) H K ((U,c),d)
         ((fmap (DayF T F G) h v0,fmap H id z0),fmap K id w0)).
-      - apply (@func_proper _ _
+      - apply (func_proper
           (DayTripleLeftGenN T (DayF T F G) H K ((U,c),d))).
         split; [split |].
         + symmetry. exact (day_gen_post T F G (a,b) h (x,y)).
@@ -434,14 +436,14 @@ Proof.
     transitivity (fmap E k (α (T (T (T (a,b),c),d)) s)).
     - transitivity (α (T (T (U,c),d))
         (fmap (DayF T (DayF T (DayF T F G) H) K) k s)).
-      + exact (@func_proper _ _ (α (T (T (U,c),d))) _ _ J).
+      + exact (func_proper (α (T (T (U,c),d))) _ _ J).
       + exact (nat_naturality α k s).
     - transitivity (fmap E k (β (T (T (T (a,b),c),d)) s)).
-      + exact (@func_proper _ _ (fmap E k) _ _ (P a b c d x y z0 w0)).
+      + exact (func_proper (fmap E k) _ _ (P a b c d x y z0 w0)).
       + transitivity (β (T (T (U,c),d))
           (fmap (DayF T (DayF T (DayF T F G) H) K) k s)).
         * symmetry. exact (nat_naturality β k s).
-        * exact (@func_proper _ _ (β (T (T (U,c),d))) _ _ (symmetry J)). }
+        * exact (func_proper (β (T (T (U,c),d))) _ _ (symmetry J)). }
   exact (Q (v,(z,w))).
 Defined.
 
@@ -654,7 +656,7 @@ Proof.
       (T (T (T (a,b),c),d))
       (day_inject T (DayF T F G) (DayF T H K) (T (a,b),T (c,d))
         (id ∘ s) (vFG,vHK))).
-    + apply (@func_proper _ _
+    + apply (func_proper
         (DayAssociatorN T A F G (DayF T H K) (T (T (T (a,b),c),d)))).
       exact (day_associator_outer T A (DayF T F G) H K id vFG z w).
     + transitivity (day_inject T F (DayF T G (DayF T H K))
@@ -682,7 +684,7 @@ Proof.
           (DayAssociatorN T A F G H) (IdN (F := K)) B
         (day_inject T (DayF T (DayF T F G) H) K
           (T (T (a,b),c),d) id (vL,w))).
-      - apply (@func_proper _ _
+      - apply (func_proper
           (DayMapN T (HD := H0) (HD' := H3)
           (DayAssociatorN T A F G H) (IdN (F := K)) B)).
         reflexivity.
@@ -690,7 +692,7 @@ Proof.
           (T (T (a,b),c),d) id (DayAssociatorN T A F G H (T (T (a,b),c)) vL,w)).
         + exact (day_map_inject T (DayAssociatorN T A F G H)
             (IdN (F := K)) (T (T (a,b),c),d) id vL w).
-        + apply (@func_proper _ _
+        + apply (func_proper
             (day_inject T (DayF T F (DayF T G H)) K (T (T (a,b),c),d) id)).
           split; [exact (day_associator_outer T A F G H id x y z) | reflexivity]. }
     transitivity (DayMapN T (HD := H4) (HD' := H2) (IdN (F := F))
@@ -698,15 +700,15 @@ Proof.
       (DayAssociatorN T A F (DayF T G H) K B
         (day_inject T (DayF T F (DayF T G H)) K
           (T (T (a,b),c),d) id (u,w)))).
-    + apply (@func_proper _ _
+    + apply (func_proper
         (DayMapN T (HD := H4) (HD' := H2) (IdN (F := F))
         (DayAssociatorN T A G H K) B)).
-      exact (@func_proper _ _ (DayAssociatorN T A F (DayF T G H) K B) _ _ M).
+      exact (func_proper (DayAssociatorN T A F (DayF T G H) K B) _ _ M).
     + transitivity (DayMapN T (HD := H4) (HD' := H2) (IdN (F := F))
         (DayAssociatorN T A G H K) B
         (day_inject T F (DayF T (DayF T G H) K)
           (a,T (T (b,c),d)) j (x,v))).
-      * apply (@func_proper _ _
+      * apply (func_proper
           (DayMapN T (HD := H4) (HD' := H2) (IdN (F := F))
         (DayAssociatorN T A G H K) B)).
         exact (day_associator_inject T A F (DayF T G H) K id i x vGH w).
@@ -719,7 +721,7 @@ Proof.
              (a,T (T (b,c),d)) j
              (x,day_inject T G (DayF T H K) (b,T (c,d))
                (id ∘ (A.2 ((b,c),d)).1) (y,vHK))).
-           ++ apply (@func_proper _ _ (day_inject T F (DayF T G (DayF T H K))
+           ++ apply (func_proper (day_inject T F (DayF T G (DayF T H K))
                 (a,T (T (b,c),d)) j)).
               split; [reflexivity |].
               exact (day_associator_outer T A G H K id y z w).
@@ -727,7 +729,7 @@ Proof.
                 (a,T (T (b,c),d)) j
                 (x,fmap (DayF T G (DayF T H K))
                   (id ∘ (A.2 ((b,c),d)).1) vR)).
-              ** apply (@func_proper _ _
+              ** apply (func_proper
                    (day_inject T F (DayF T G (DayF T H K))
                      (a,T (T (b,c),d)) j)).
                  split; [reflexivity |]. symmetry.

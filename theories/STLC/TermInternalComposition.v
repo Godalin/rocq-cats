@@ -88,7 +88,7 @@ Global Instance term_compose_proper (Z A U V : Ty B)
   : Proper (NatEq ==> NatEq ==> NatEq) (TermComposeN Z A U V).
 Proof.
   intros g g' H f f' K Γ z.
-  apply (@func_proper _ _ (TermInternalCompN A U V Γ) (g Γ z,f Γ z) (g' Γ z,f' Γ z)).
+  apply (func_proper (TermInternalCompN A U V Γ) (g Γ z,f Γ z) (g' Γ z,f' Γ z)).
   split; [exact (H Γ z) | exact (K Γ z)].
 Qed.
 
@@ -106,7 +106,7 @@ Proof.
   unfold app. rewrite fmap_comp.
   transitivity (TermSyntaxEvalN A U ∘Nv PointwisePairN (C^op) SetCat@{b e _ l} (fmap F f) (fmap F a)).
   - intros Γ z.
-    exact (@func_proper _ _ (fmap F eval Γ) _ _ (K Γ z)).
+    exact (func_proper (fmap F eval Γ) _ _ (K Γ z)).
   - unfold TermApplyN. rewrite (term_syntax_eval A U). reflexivity.
 Qed.
 
@@ -122,7 +122,7 @@ Proof.
   pose proof (@preserved_pair T N F syntax_products diagram_products
     term_syntax_product (ty_arr U V) (ty_arr A U) Z g f) as K.
   unfold exp_comp. rewrite fmap_comp. intros Γ z.
-  exact (@func_proper _ _ (fmap F (internal_comp A U V) Γ) _ _ (K Γ z)).
+  exact (func_proper (fmap F (internal_comp A U V) Γ) _ _ (K Γ z)).
 Qed.
 
 (** Fullness supplies source representatives of arbitrary natural function maps. *)

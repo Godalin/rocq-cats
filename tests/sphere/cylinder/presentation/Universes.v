@@ -97,7 +97,7 @@ Definition lower_map_cylinder (x y : TwoSphereS X b)
   : (two_sphere_cylinder_map_resp α b KR KC LR LC x
       : TwoSphereCylinderS Y (α 0 b) LR LC) ≈S
       two_sphere_cylinder_map_resp α b KR KC LR LC y
-  := @func_proper _ _ lower_map x y H.
+  := func_proper lower_map x y H.
 
 Fail Definition lower_no_automatic_equivalence
   : Equivalence (TwoSphereCylinderHomotopy X b)
@@ -193,7 +193,7 @@ Definition higher_map_cylinder (x y : TwoSphereS X b)
   : (two_sphere_cylinder_map_resp α b KR KC LR LC x
       : TwoSphereCylinderS Y (α 0 b) LR LC) ≈S
       two_sphere_cylinder_map_resp α b KR KC LR LC y
-  := @func_proper _ _ higher_map x y H.
+  := func_proper higher_map x y H.
 
 Fail Definition higher_no_automatic_equivalence
   : Equivalence (TwoSphereCylinderHomotopy X b)

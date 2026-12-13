@@ -96,9 +96,7 @@ Program Definition vertex_nerve_resp@{u p +} {X Y : SetC} {C D : Cat}
     (T : Fct (EqGpd X) C) (U : Fct (EqGpd Y) D)
   : VtxFctS T U →r Nat_SetS
       (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) (Nᵥ(U))
-  :=
-  {|func := VtxNerveN
-  |}.
+  := MakeFunS_resp {|resp_func := VtxNerveN|}.
 
 (** Identity functors induce identity simplicial maps. *)
 

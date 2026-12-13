@@ -161,7 +161,7 @@ Definition geometric_nonzero_not_null
       two_sphere_base Z b).
 Proof.
   intros H. apply bool_cocycle_sphere_not_null.
-  exact (@func_proper _ _
+  exact (func_proper
     (two_sphere_class_of_cylinder_resp Z b (cocycle_choices fin_first)
       (cocycle_choices fin_first⁺)) _ _ H).
 Defined.

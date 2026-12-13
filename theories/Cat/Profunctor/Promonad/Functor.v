@@ -33,7 +33,8 @@ Let P : Fct ((C^op) ×C C) (SetCat@{u p _ _}) := FctHomProf F F.
 
 Program Definition fct_promonad_seq {X Y Z : C}
   : (P (X,Y) ×S P (Y,Z)) →r P (X,Z)
-  := {|func xy := {|lower := lower (snd xy) ∘ lower (fst xy)|}|}.
+  := MakeFunS_resp
+    {|resp_func xy := {|lower := lower (snd xy) ∘ lower (fst xy)|}|}.
 Next Obligation.
   intros [x y] [x' y'] [Ex Ey]. refine {|lower := _|}.
   exact (comp_proper _ _ (lower Ey) _ _ (lower Ex)).

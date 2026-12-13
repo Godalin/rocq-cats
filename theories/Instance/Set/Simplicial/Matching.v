@@ -68,10 +68,10 @@ Program Definition boundary_face_resp@{u p +}
     {X : Fct (Δ^op) SetCat@{u p _ _}}
     {n : nat} (j : Ordinal (S n))
   : BoundaryS X (S n) →r X n
-  :=
-  {|func b := b n {|lower := (δ[n; j]; boundary_face_member j)
-                  |}
-  |}.
+  := MakeFunS_resp
+    {|resp_func b := b n {|lower := (δ[n; j]; boundary_face_member j)
+                    |}
+    |}.
 Next Obligation. intros b c E. apply E. Defined.
 
 Notation "'face∂[' j ']'" := (boundary_face_resp j) : hom_scope.
@@ -143,10 +143,10 @@ Program Definition horn_face_resp@{u p +}
     {X : Fct (Δ^op) SetCat@{u p _ _}}
     {n : nat} (i j : Ordinal (S n)) (H : ¬ j = i)
   : HornS X (S n) i →r X n
-  :=
-  {|func h := h n {|lower := (δ[n; j]; horn_face_member i j H)
-                  |}
-  |}.
+  := MakeFunS_resp
+    {|resp_func h := h n {|lower := (δ[n; j]; horn_face_member i j H)
+                    |}
+    |}.
 Next Obligation. intros h k E. apply E. Defined.
 
 Notation "'face[' i ';' j ';' H ']'" := (horn_face_resp i j H) : hom_scope.
@@ -161,7 +161,7 @@ Lemma boundary_horn_face@{u p +}
     (b : BoundaryS X (S n))
   : face[i; j; H] (boundary_horn_resp (S n) i b) ≈S face∂[j] b.
 Proof.
-  apply (@func_proper _ _ (b n)).
+  apply (func_proper (b n)).
   exact {|lower := reflexivity δ[n; j]
          |}.
 Defined.
@@ -177,7 +177,7 @@ Lemma horn_face_witness_independent@{u p +}
     (h : HornS X (S n) i)
   : face[i; j; H] h ≈S face[i; j; K] h.
 Proof.
-  apply (@func_proper _ _ (h n)).
+  apply (func_proper (h n)).
   exact {|lower := reflexivity δ[n; j]
          |}.
 Defined.

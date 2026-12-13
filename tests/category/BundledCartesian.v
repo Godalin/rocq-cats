@@ -93,8 +93,7 @@ Program Definition TokenTerminal (b : bool)
   |}.
 Next Obligation.
   intro X. assert (h : X →r TokenS).
-  { unshelve notypeclasses refine {|func := _
-                                  |}.
+  { unshelve notypeclasses refine (MakeFunS_resp {|resp_func := _|}).
     - exact (λ _, b).
     - intros x y p. exact tt. }
   exists h. split; [exact I |]. intros f _ x. exact tt.

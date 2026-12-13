@@ -10,9 +10,11 @@ Definition M := EndMonoid ((SetCat@{Set Set _ _})^op) State.
 Definition P := ConstPromonadOps S.C M.
 Definition H := hasPromonadOps P.
 Definition K := PromonadCompCat P H.
-Program Definition flip1 : State →r State := {|func xy := (negb (fst xy),snd xy)|}.
+Program Definition flip1 : State →r State := MakeFunS_resp
+  {|resp_func xy := (negb (fst xy),snd xy)|}.
 Next Obligation. intros [x y] [x' y'] [Ex Ey]. cbn in *. subst. split; reflexivity. Qed.
-Program Definition swap : State →r State := {|func xy := (snd xy,fst xy)|}.
+Program Definition swap : State →r State := MakeFunS_resp
+  {|resp_func xy := (snd xy,fst xy)|}.
 Next Obligation. intros [x y] [x' y'] [Ex Ey]. cbn in *. subst. split; reflexivity. Qed.
 Program Definition flipN : PromonadPureF P H ⇒ PromonadPureF P H := MakeNat
   {|nt X := flip1|}
@@ -39,7 +41,8 @@ Definition direct := PromonadConjugateN P P H H IdN pure sequencing combined.
 Definition compare := PromonadConjugateCompositionIso P P H H IdN pure sequencing E D.
 Definition coherence := promonad_conjugate_comp P P H H IdN pure sequencing E D.
 Definition paste := promonad_conjugate_boundary_paste P P H H IdN pure sequencing E D.
-Definition reset : State →r State := {|func (_ : State) := ((false,false) : State); func_proper := λ _ _ _, (eq_refl,eq_refl)|}.
+Definition reset : State →r State := MakeFunS_resp
+  {|resp_func (_ : State) := ((false,false) : State); resp_proper := λ _ _ _, (eq_refl,eq_refl)|}.
 Example twice_reset : twice (tt,tt) reset (false,false) = (false,true) := eq_refl.
 Example direct_reset : direct (tt,tt) reset (false,false) = (false,true) := eq_refl.
 Definition reversed := PromonadBoundaryComp P H D E.

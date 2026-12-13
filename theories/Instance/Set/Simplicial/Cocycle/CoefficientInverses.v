@@ -32,8 +32,8 @@ Lemma cocycle_recovered_comp (x : M)
       @fmap _ _ (CocycleRecoveredF b) tt tt
         (@fmap _ _ (CocycleRecoveredF a) tt tt x).
 Proof.
-  symmetry. apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := P))).
-  apply (@func_proper _ _ (b 2)). apply two_cocycle_triangle_η.
+  symmetry. apply (func_proper (two_cocycle_triangle_value_resp (M := P))).
+  apply (func_proper (b 2)). apply two_cocycle_triangle_η.
 Qed.
 
 End RecoveryLaws.
@@ -73,7 +73,7 @@ Proof.
   - symmetry. apply cocycle_recovered_comp.
   - transitivity (two_cocycle_triangle_value_resp
       ((IdN : Z²(M) ⇒ Z²(M)) 2 (two_cocycle_triangle_resp x))).
-    + apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := M))).
+    + apply (func_proper (two_cocycle_triangle_value_resp (M := M))).
       exact (fst (cocycle_all_map_homotopy_iff _ _) (cocycle_homotopy_map_step L) 2
         (two_cocycle_triangle_resp x)).
     + change (two_cocycle_triangle_value_resp (two_cocycle_triangle_resp x) ≈S x).
@@ -93,7 +93,7 @@ Proof.
   - symmetry. apply cocycle_recovered_comp.
   - transitivity (two_cocycle_triangle_value_resp
       ((IdN : Z²(N) ⇒ Z²(N)) 2 (two_cocycle_triangle_resp x))).
-    + apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := N))).
+    + apply (func_proper (two_cocycle_triangle_value_resp (M := N))).
       exact (fst (cocycle_all_map_homotopy_iff _ _) (cocycle_homotopy_map_step R) 2
         (two_cocycle_triangle_resp x)).
     + change (two_cocycle_triangle_value_resp (two_cocycle_triangle_resp x) ≈S x).

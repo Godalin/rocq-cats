@@ -65,7 +65,7 @@ Definition bool_pair_swap_equivalence : is_cocycle_homotopy_equiv BoolPairSwapN
 
 Lemma bool_pair_swap_not_identity : ¬ BoolPairSwapN ≈N IdN.
 Proof.
-  intro E. pose proof (@func_proper _ _
+  intro E. pose proof (func_proper
     (two_cocycle_triangle_value_resp (M := BoolPairMonoid)) _ _
     (E 2 (two_cocycle_triangle_resp (M := BoolPairMonoid) (true, false)))) as K.
   change (((false, true) : BoolPairMonoid) ≈S (true, false)) in K.

@@ -31,7 +31,7 @@ Example reader_boundary_unit_value
   := eq_refl.
 
 Example reader_boundary_unit_inverse_token
-  : snd (@func_proper _ _
+  : snd (func_proper
       (comma_left ((ReaderBoundaryUnit.2 ExpChangeProbe).1))
       (3%nat, false) (3%nat, true) (eq_refl, true)) = true
   := eq_refl.

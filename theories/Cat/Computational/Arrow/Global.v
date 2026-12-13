@@ -54,7 +54,7 @@ Context {C K : Cat} `{HC : !HasCart C}
 
 Program Definition arrow_global_pair (X Y : C)
   : (ArrowGlobalF A X ×S ArrowGlobalF A Y) →r ArrowGlobalF A (X × Y)%ob
-  := {|func fg := fst fg &&&[A] snd fg|}.
+  := MakeFunS_resp {|resp_func fg := fst fg &&&[A] snd fg|}.
 Next Obligation.
   intros [f g] [f' g'] [Hf Hg].
   apply arrow_fanout_proper; assumption.
@@ -77,7 +77,7 @@ Next Obligation.
   pose proof (@cartesian_tensor_map SetCat _ _ _ _ _ (fmap (ArrowGlobalF A) f)
     (fmap (ArrowGlobalF A) g) (u,v)) as Ht.
   etransitivity.
-  - exact (@func_proper _ _ (arrow_global_pair Y1 Y2) _ _ Ht).
+  - exact (func_proper (arrow_global_pair Y1 Y2) _ _ Ht).
   - change ((arr[A; f] ∘ u) &&&[A] (arr[A; g] ∘ v)
       ≈ arr[A; f ⊗ g]
         ∘ (u &&&[A] v)).
@@ -92,7 +92,7 @@ Qed.
 
 Program Definition arrow_global_unit
   : UnitS →r ArrowGlobalF A 1
-  := {|func _ := id[A 1]|}.
+  := MakeFunS_resp {|resp_func _ := id[A 1]|}.
 Next Obligation. intros x y H. reflexivity. Qed.
 
 (** The terminal-input Hom functor is lax monoidal from values to setoids.

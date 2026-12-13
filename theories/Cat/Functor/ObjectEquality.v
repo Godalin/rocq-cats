@@ -54,10 +54,10 @@ Context {C D : Cat}
 
 Program Definition fobj_resp
   : ObSet C →r ObSet D
-  :=
-  {|func := F
-  ; func_proper := fobj_proper
-  |}.
+  := MakeFunS_resp
+    {|resp_func := F
+    ; resp_proper := fobj_proper
+    |}.
 
 (** The comparison law extends to any parallel target witness. *)
 

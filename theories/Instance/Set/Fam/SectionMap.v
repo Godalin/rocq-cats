@@ -18,9 +18,9 @@ From Cats Require Import
 Program Definition section_fam_map_resp {X : SetC} {A B : FamS X}
     (φ : A →Fam B)
   : SectionS A →r SectionS B
-  :=
-  {|func s := MakeSectionS_resp (λ x, φ x (s x)) {|section_proper := _|}
-  |}.
+  := MakeFunS_resp
+    {|resp_func s := MakeSectionS_resp (λ x, φ x (s x)) {|section_proper := _|}
+    |}.
 Next Obligation.
   transitivity (φ y (transpS A p (s x))).
   - symmetry. apply (fam_map_naturality φ).

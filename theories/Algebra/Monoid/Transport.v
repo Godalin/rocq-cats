@@ -47,14 +47,14 @@ Program Definition HasMonoidTransport (Hfg : (f ∘r g) ≈f id_resp)
   |}.
 Next Obligation.
   change (g (f (g 1) ⋅ f x) ≈S x).
-  transitivity (g (f x)); [apply (@func_proper _ _ g) | apply Hgf].
+  transitivity (g (f x)); [apply (func_proper g) | apply Hgf].
   transitivity (1 ⋅ f x).
   - apply mul_proper; [apply Hfg | reflexivity].
   - exact (mul_unit_l (f x)).
 Defined.
 Next Obligation.
   change (g (f x ⋅ f (g 1)) ≈S x).
-  transitivity (g (f x)); [apply (@func_proper _ _ g) | apply Hgf].
+  transitivity (g (f x)); [apply (func_proper g) | apply Hgf].
   transitivity (f x ⋅ 1).
   - apply mul_proper; [reflexivity | apply Hfg].
   - exact (mul_unit_r (f x)).

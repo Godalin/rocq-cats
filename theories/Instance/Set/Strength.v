@@ -95,9 +95,7 @@ Context (F : Fct (SetCat@{u p _ _})
 
 Program Definition set_strength_map (X Y : SetC)
   : (X ×S F Y) →r F (X ×S Y)
-  :=
-  {|func p := fmap F ⟨const[Y] (fst p), id⟩ (snd p)
-  |}.
+  := MakeFunS_resp {|resp_func p := fmap F ⟨const[Y] (fst p), id⟩ (snd p)|}.
 Next Obligation.
   intros [x v] [y w] [E H].
   transitivity (fmap F ⟨const[Y] y, id⟩ v).

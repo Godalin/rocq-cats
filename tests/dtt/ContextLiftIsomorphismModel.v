@@ -36,8 +36,8 @@ Proof.
 Qed.
 
 (* A second consumer has a nonconstant code and an ordinary Boolean base. *)
-Program Definition V : Ty E BoolS :=
-  {|func x := if x then first_code else second_code|}.
+Program Definition V : Ty E BoolS := MakeFunS_resp
+  {|resp_func x := if x then first_code else second_code|}.
 Definition neg_inverse : is_iso (C := SetCat) Neg.
 Proof. exists Neg. split; intros x; destruct x; exact eq_refl. Defined.
 Definition varying_inverse := context_lift_inv E Neg neg_inverse V.

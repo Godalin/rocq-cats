@@ -31,7 +31,7 @@ Local Open Scope ob_scope.
 
 Local Program Definition const_promonad_seq_resp (M : Monoid)
   : (M ×S M) →r M
-  := {|func xy := fst xy ⋅ snd xy|}.
+  := MakeFunS_resp {|resp_func xy := fst xy ⋅ snd xy|}.
 Next Obligation.
   intros [x y] [x' y'] [Ex Ey]. exact (mul_proper x x' Ex y y' Ey).
 Qed.

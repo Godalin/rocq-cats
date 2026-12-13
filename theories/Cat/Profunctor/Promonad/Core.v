@@ -207,7 +207,7 @@ Global Instance promonad_seq_proper {X Y Z : C}
       carrier_equiv (P (X,Z))) (@promonad_seq C P H X Y Z).
 Proof.
   intros x x' Ex y y' Ey.
-  exact (@func_proper _ _ (promonad_seq_resp H) (x,y) (x',y') (Ex,Ey)).
+  exact (func_proper (promonad_seq_resp H) (x,y) (x',y') (Ex,Ey)).
 Qed.
 
 (** Pure lifting's derived instance uses only the two unit equations. *)

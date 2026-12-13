@@ -139,7 +139,7 @@ Next Obligation. reflexivity. Qed.
 Program Definition ReindexFamS {X Y : SetC} (A : FamS Y) (f : X →r Y)
   : FamS X
   := MakeFamS (λ x, A (f x))
-    {|transpS x y p := transpS A (func_proper _ _ f x y p)|}.
+    {|transpS x y p := transpS A (func_proper f x y p)|}.
 Next Obligation. apply transpS_id. Qed.
 Next Obligation. apply transpS_comp. Qed.
 
@@ -210,9 +210,7 @@ Canonical SigS (X : SetC) (Y : FamS X)
 
 Program Definition sig_base_resp {X} (Y : FamS X)
   : SigS X Y →r X
-  :=
-  {|func a := a.1
-  |}.
+  := MakeFunS_resp {|resp_func a := a.1|}.
 Next Obligation.
   intros a b [p Hp]. exact p.
 Defined.
@@ -246,9 +244,7 @@ Qed.
 Program Definition fiber_transp_resp {E X : SetC} (f : E →r X)
     {x y : X} (p : x ≈S y)
   : FiberS f x →r FiberS f y
-  :=
-  {|func a := (a.1; _)
-  |}.
+  := MakeFunS_resp {|resp_func a := (a.1; _)|}.
 Next Obligation. transitivity x; [exact a.2 | exact p]. Defined.
 Next Obligation. intros a b H. exact H. Qed.
 
@@ -272,9 +268,7 @@ Next Obligation. reflexivity. Qed.
 
 Program Definition fiber_total_proj_resp {E X : SetC} (f : E →r X)
   : SigS X (FiberFamS f) →r E
-  :=
-  {|func a := a.2.1
-  |}.
+  := MakeFunS_resp {|resp_func a := a.2.1|}.
 Next Obligation.
   intros a b [p Hp]. exact Hp.
 Qed.
@@ -285,9 +279,7 @@ Qed.
 
 Program Definition fiber_total_intro_resp {E X : SetC} (f : E →r X)
   : E →r SigS X (FiberFamS f)
-  :=
-  {|func e := (f e; (e; reflS (x := f e)))
-  |}.
+  := MakeFunS_resp {|resp_func e := (f e; (e; reflS (x := f e)))|}.
 Next Obligation.
   intros e e' H.
   assert (p : f e ≈S f e') by (apply func_proper; exact H).

@@ -51,9 +51,7 @@ Definition Horn2S (C : Cat) (A B D : @Ob C) (i : Ordinal 2)
 
 Program Definition triangle_op_resp {C : Cat} {A B D : @Ob C}
   : TriangleS C A B D →r TriangleS (C^op) D B A
-  :=
-  {|func p := (snd p, fst p)
-  |}.
+  := MakeFunS_resp {|resp_func p := (snd p, fst p)|}.
 Next Obligation.
   intros [f g] [f' g'] [H K]. split; assumption.
 Defined.
@@ -75,9 +73,7 @@ Defined.
 
 Program Definition horn2_0_resp {C : Cat} {A B D : @Ob C}
   : TriangleS C A B D →r Horn2S C A B D fin_first
-  :=
-  {|func p := (fst p, snd p ∘ fst p)
-  |}.
+  := MakeFunS_resp {|resp_func p := (fst p, snd p ∘ fst p)|}.
 Next Obligation.
   intros [f g] [f' g'] [H K].
   split; [exact H | apply comp_proper; assumption].
@@ -168,7 +164,8 @@ Definition horn2_0_iso {C : Cat} `{HC : !IsGpd C}
     {A B D : @Ob C}
   : TriangleS C A B D ≅[SetCat] Horn2S C A B D fin_first.
 Proof.
-  unshelve refine (horn2_0_resp; ({|func p :=
+  unshelve refine (horn2_0_resp; (MakeFunS_resp
+    {|resp_func p :=
       (fst p, snd p ∘ (@gpd_inv C HC A B (fst p)))
     |}; _)).
   - intros [f a] [f' a'] [H K]. split; [exact H |].
@@ -301,10 +298,10 @@ Program Definition triangle_simplex_resp@{u p +} {X : SetC} {C : Cat}
     (T : Fct (EqGpd X) C) (A B D : X)
   : TriangleS (VtxCat T) A B D →r
       (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2
-  :=
-  {|func p := ⟦{|lower := @PairChain (VtxCat T) A B D (fst p) (snd p)
-                |}⟧Sp[T; 2]
-  |}.
+  := MakeFunS_resp
+    {|resp_func p := ⟦{|lower := @PairChain (VtxCat T) A B D (fst p) (snd p)
+                  |}⟧Sp[T; 2]
+    |}.
 Next Obligation.
   intros [f g] [f' g'] [H K].
   apply (snd (vertex_simplex_eq_steps _ _)).
@@ -335,7 +332,7 @@ Lemma triangle_simplex_eq_iff@{u p +} {X : SetC} {C : Cat}
       △₂[T; A; B; D] q.
 Proof.
   split.
-  - intros H. exact (@func_proper _ _ △₂[T; A; B; D] _ _ H).
+  - intros H. exact (func_proper △₂[T; A; B; D] _ _ H).
   - destruct p as [f g], q as [f' g']. intros H.
     destruct (fst (vertex_simplex_eq_steps _ _) H) as [e E].
     assert (K : ∀ i, chain_edge (@PairChain (VtxCat T) A B D f g) i ≈

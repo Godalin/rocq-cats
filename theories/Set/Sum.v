@@ -60,9 +60,7 @@ Infix "+S" := SumS (at level 50, left associativity) : set_scope.
 
 Program Definition inl_resp {X Y : SetC}
   : X →r X +S Y
-  :=
-  {|func := inl
-  |}.
+  := MakeFunS_resp {|resp_func := inl|}.
 Next Obligation. intros x y H. exact H. Defined.
 
 (** Inject into the second summand. *)
@@ -71,9 +69,7 @@ Next Obligation. intros x y H. exact H. Defined.
 
 Program Definition inr_resp {X Y : SetC}
   : Y →r X +S Y
-  :=
-  {|func := inr
-  |}.
+  := MakeFunS_resp {|resp_func := inr|}.
 Next Obligation. intros x y H. exact H. Defined.
 
 (** Eliminate a disjoint sum by a respectful map on each summand. *)
@@ -83,9 +79,8 @@ Next Obligation. intros x y H. exact H. Defined.
 Program Definition sum_case_resp {X Y Z : SetC}
     (f : X →r Z) (g : Y →r Z)
   : X +S Y →r Z
-  :=
-  {|func a := match a with inl x => f x | inr y => g y end
-  |}.
+  := MakeFunS_resp
+    {|resp_func a := match a with inl x => f x | inr y => g y end|}.
 Next Obligation.
   intros [x | x] [y | y] H; cbn in H |- *;
     try destruct H; apply func_proper; assumption.

@@ -72,9 +72,10 @@ Local Instance gluing_terminal : HasTerminal G := Gluing_HasTerminal IdF.
 Program Definition RealizationSyntaxProductN (A U : Ty B)
   : S (ty_prod A U) ⇒ PointwiseProductF (S A) (S U)
   := MakeNat
-    {|nt Γ :=
-      {|func t := ({|lower := tm_fst (lower t)|}, {|lower := tm_snd (lower t)|})
-      |}
+    {|nt Γ := MakeFunS_resp
+        {|resp_func t :=
+            ({|lower := tm_fst (lower t)|}, {|lower := tm_snd (lower t)|})
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -91,9 +92,9 @@ Next Obligation. intros [t]. split; refine {|lower := _|}; reflexivity. Qed.
 Program Definition RealizationSyntaxProductInvN (A U : Ty B)
   : PointwiseProductF (S A) (S U) ⇒ S (ty_prod A U)
   := MakeNat
-    {|nt Γ :=
-      {|func t := {|lower := tm_pair (lower (fst t)) (lower (snd t))|}
-      |}
+    {|nt Γ := MakeFunS_resp
+        {|resp_func t := {|lower := tm_pair (lower (fst t)) (lower (snd t))|}
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -176,7 +177,7 @@ Definition RealizationSyntaxUnitN : S ty_unit ⇒ ConstF (W^op) UnitS
 
 Program Definition RealizationSyntaxUnitInvN : ConstF (W^op) UnitS ⇒ S ty_unit
   := MakeNat
-    {|nt Γ := {|func _ := {|lower := tm_unit|}|}|}
+    {|nt Γ := MakeFunS_resp {|resp_func _ := {|lower := tm_unit|}|}|}
     {|nat_naturality := _|}.
 Next Obligation. intros x y H. refine {|lower := _|}. apply tm_eq_refl. Qed.
 Next Obligation. intros x. refine {|lower := _|}. apply tm_eq_refl. Qed.

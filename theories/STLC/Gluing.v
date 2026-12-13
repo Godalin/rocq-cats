@@ -148,10 +148,10 @@ Definition GluingValuesN (A : Ty B)
 Program Definition OpenEvaluationN (A : Ty B)
   : GluingSyntaxF A ⇒ GluingValuesF A
   := MakeNat
-    {|nt Γ :=
-      {|func t := {|lower := EvalN (lower t) Γ (initial_env Γ)
-                  |}
-      |}
+    {|nt Γ := MakeFunS_resp
+        {|resp_func t := {|lower := EvalN (lower t) Γ (initial_env Γ)
+                    |}
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.

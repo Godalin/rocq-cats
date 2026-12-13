@@ -13,7 +13,7 @@ Module Model.
 Module B := PromonadMonoid.Model.
 Program Definition conjugateN : B.Q ⇒ B.Q
   := MakeNat
-    {|nt XY := {|func f := B.M.E.flip ∘r f ∘r B.M.E.flip|}|}
+    {|nt XY := MakeFunS_resp {|resp_func f := B.M.E.flip ∘r f ∘r B.M.E.flip|}|}
     {|nat_naturality := _|}.
 Next Obligation. intros f g E b. cbn. rewrite (E (negb b)). reflexivity. Qed.
 Next Obligation. intros x b. reflexivity. Qed.

@@ -109,12 +109,11 @@ Program Definition prof_comp_left_parameter_desc
     (κ : V → Cowedge (ProfCompKernel Q P X Z) W)
     (Hκ : Proper ([≈S] ==> CowedgeEq) κ)
   : (V ×S coend[ProfCompKernel Q P X Z]) →r W
-  :=
-  {|func vz := prof_comp_parameter_desc κ Hκ (snd vz,fst vz)
-  |}.
+  := MakeFunS_resp
+    {|resp_func vz := prof_comp_parameter_desc κ Hκ (snd vz,fst vz)|}.
 Next Obligation.
   intros [v z] [v' z'] [Hv Hz].
-  exact (@func_proper _ _ (prof_comp_parameter_desc κ Hκ)
+  exact (func_proper (prof_comp_parameter_desc κ Hκ)
     (z,v) (z',v') (Hz,Hv)).
 Defined.
 
@@ -140,10 +139,10 @@ Lemma prof_comp_left_parameter_hom_ext
       f (v,ιPr[Q; P; Y] xy) ≈S g (v,ιPr[Q; P; Y] xy))
   : f ≈f g.
 Proof.
-  unshelve epose (f' := ({|func zv := f (snd zv,fst zv)|}
+  unshelve epose (f' := (MakeFunS_resp {|resp_func zv := f (snd zv,fst zv)|}
     : (coend[ProfCompKernel Q P X Z] ×S V) →r W)).
   { intros [z v] [z' v'] [Hz Hv]. apply func_proper. exact (Hv,Hz). }
-  unshelve epose (g' := ({|func zv := g (snd zv,fst zv)|}
+  unshelve epose (g' := (MakeFunS_resp {|resp_func zv := g (snd zv,fst zv)|}
     : (coend[ProfCompKernel Q P X Z] ×S V) →r W)).
   { intros [z v] [z' v'] [Hz Hv]. apply func_proper. exact (Hv,Hz). }
   intros [v z]. exact (prof_comp_parameter_hom_ext f' g' H (z,v)).
@@ -209,20 +208,21 @@ Lemma prof_comp_parameter_map
       ≈S ψ (prof_comp_parameter_desc Q P κ Hκ (z,v)).
 Proof.
   pose (m := @coend_map D SetCat _ _ HF HG δ).
-  unshelve epose (f := ({|func zv :=
+  unshelve epose (f := (MakeFunS_resp
+    {|resp_func zv :=
     prof_comp_parameter_desc Q' P' μ Hμ (m (fst zv),k (snd zv))|}
     : (coend[ProfCompKernel Q P X Z] ×S V) →r W')).
   { intros [a b] [a' b'] [Ha Hb].
-    exact (@func_proper _ _
+    exact (func_proper
       (prof_comp_parameter_desc Q' P' μ Hμ)
       (m a,k b) (m a',k b')
-      (@func_proper _ _ m a a' Ha,@func_proper _ _ k b b' Hb)). }
+      (func_proper m a a' Ha,func_proper k b b' Hb)). }
   pose (g := ψ ∘r prof_comp_parameter_desc Q P κ Hκ).
   assert (HE : f ≈f g).
   { apply (prof_comp_parameter_hom_ext Q P). intros Y xy w.
     transitivity (prof_comp_parameter_desc Q' P' μ Hμ
       (ιPr[Q'; P'; Y] (δ (Y,Y) xy),k w)).
-    - exact (@func_proper _ _
+    - exact (func_proper
         (prof_comp_parameter_desc Q' P' μ Hμ)
         (m (ιPr[Q; P; Y] xy),k w)
         (ιPr[Q'; P'; Y] (δ (Y,Y) xy),k w)
@@ -230,7 +230,7 @@ Proof.
     - transitivity (μ (k w) Y (δ (Y,Y) xy)).
       + apply prof_comp_parameter_β.
       + transitivity (ψ (κ w Y xy)); [apply H |].
-        exact (@func_proper _ _ ψ _ _
+        exact (func_proper ψ _ _
           (symmetry (prof_comp_parameter_β Q P κ Hκ Y xy w))). }
   exact (HE (z,v)).
 Defined.

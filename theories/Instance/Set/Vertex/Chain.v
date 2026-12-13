@@ -88,9 +88,7 @@ Program Definition VtxChainS (n : nat)
 
 Program Definition vertex_chain_resp (n : nat)
   : VtxDiagramS T [Ord n] →r VtxChainS n
-  :=
-  {|func F := ⌊F⌋Ch
-  |}.
+  := MakeFunS_resp {|resp_func F := ⌊F⌋Ch|}.
 Next Obligation.
   intros F G [e H]. exists e. intros i. exact (H _ _ (ordinal_step i)).
 Defined.
@@ -101,9 +99,7 @@ Defined.
 
 Program Definition vertex_chain_diagram_resp (n : nat)
   : VtxChainS n →r VtxDiagramS T [Ord n]
-  :=
-  {|func c := ⟦c⟧Ch
-  |}.
+  := MakeFunS_resp {|resp_func c := ⟦c⟧Ch|}.
 Next Obligation.
   intros c d H. exact (fst (vertex_chain_diagram_eq_iff c d) H).
 Defined.
@@ -149,7 +145,7 @@ Proof.
   - exact (vertex_chain_β c).
   - intros F H. transitivity ⟦⌊F⌋Ch⟧Ch.
     + symmetry. exact (vertex_chain_η F).
-    + exact (@func_proper _ _ (vertex_chain_diagram_resp n) _ _ H).
+    + exact (func_proper (vertex_chain_diagram_resp n) _ _ H).
 Defined.
 
 (** Reindex chains by composing image intervals. Respectfulness follows

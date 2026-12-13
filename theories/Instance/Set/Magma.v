@@ -17,9 +17,7 @@ Local Open Scope algebra_scope.
 
 Program Definition set_magma_mul_resp (M : Magma)
   : M ×S M →r M
-  :=
-  {|func p := fst p ⋅ snd p
-  |}.
+  := MakeFunS_resp {|resp_func p := fst p ⋅ snd p|}.
 Next Obligation.
   intros [x y] [x' y'] [Hx Hy].
   exact (@mul_proper _ (hasMagma M) x x' Hx y y' Hy).

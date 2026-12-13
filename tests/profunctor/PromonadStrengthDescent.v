@@ -9,7 +9,7 @@ Definition Q := ConstPromonadOps B.S.C M.
 Definition HQ := hasPromonadOps Q.
 Definition SQ := ConstPromonadStrength B.S.MC M.
 Program Definition a : B.Q ⇒ Q := MakeNat
-  {|nt XY := {|func _ := @id_resp UnitS|}|}
+  {|nt XY := MakeFunS_resp {|resp_func _ := @id_resp UnitS|}|}
   {|nat_naturality := _|}.
 Next Obligation. intros f g E v. exact tt. Qed.
 Next Obligation. intros x v. exact tt. Qed.

@@ -82,9 +82,9 @@ Program Definition VtxNerveHomotopyN (α : F ⇒ G)
   : SimplicialCylinderF
       (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Nᵥ(U)
   := MakeNat
-    {|nt n :=
-      {|func z := ⟨PrismDiagramF α (lower (fst z)) (lower (snd z))⟩ᵥ
-      |}
+    {|nt n := MakeFunS_resp
+        {|resp_func z := ⟨PrismDiagramF α (lower (fst z)) (lower (snd z))⟩ᵥ
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.

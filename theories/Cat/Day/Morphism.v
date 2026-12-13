@@ -46,12 +46,12 @@ Proof.
   - exact (H I {|lower := id|}).
   - intros X [j].
     transitivity (α X (fmap F j (day_unit_value η))).
-    + apply (@func_proper _ _ (α X)). symmetry.
+    + apply (func_proper (α X)). symmetry.
       exact (day_unit_ext_value η X {|lower := j|}).
     + transitivity (fmap G j (α I (day_unit_value η))).
       * exact (nat_naturality α j (day_unit_value η)).
       * transitivity (fmap G j (day_unit_value θ)).
-        -- exact (@func_proper _ _ (fmap G j) _ _ H).
+        -- exact (func_proper (fmap G j) _ _ H).
         -- exact (day_unit_ext_value θ X {|lower := j|}).
 Defined.
 
@@ -84,7 +84,7 @@ Lemma day_mul_hom_restrict (a b : C) (x : F a) (y : F b)
   : DayRestrictN T (ν ∘Nv DayMapN T α α) (a,b) (x,y) ≈S
       DayRestrictN T ν (a,b) (α a x,α b y).
 Proof.
-  exact (@func_proper _ _ (ν (T (a,b))) _ _
+  exact (func_proper (ν (T (a,b))) _ _
     (day_map_inject T α α (a,b) id x y)).
 Defined.
 

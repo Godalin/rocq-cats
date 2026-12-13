@@ -37,8 +37,8 @@ Definition EC := CodeExtensions El.
 Local Existing Instance EC.
 Definition A : Ty E BoolS := @const_resp BoolS Codes first_code.
 Definition S : Ty E BoolS := @const_resp BoolS Codes sum_code.
-Program Definition B : Ty E (BoolS ▹[E] A) :=
-  {|func x := if x.2 then first_code else second_code|}.
+Program Definition B : Ty E (BoolS ▹[E] A) := MakeFunS_resp
+  {|resp_func x := if x.2 then first_code else second_code|}.
 (* B's code-equality witness must reduce: the dependent decoder consumes it. *)
 Next Obligation.
   intros x y H. destruct x as [x a], y as [y b], H as [p q]. cbn in *.
@@ -53,7 +53,7 @@ Proof.
   - exact ((x; false); b).
 Defined.
 Program Definition split_map : (BoolS ▹[E] S) →r ((BoolS ▹[E] A) ▹[E] B)
-  := {|func := split_data|}.
+  := MakeFunS_resp {|resp_func := split_data|}.
 Next Obligation.
   intros x y H. destruct x as [x [a b]], y as [y [a' b']], H as [p q].
   cbn in p. destruct p. cbn in q. destruct q as [r t].
@@ -68,7 +68,7 @@ Proof.
   - exact (x; (false; b)).
 Defined.
 Program Definition join_map : ((BoolS ▹[E] A) ▹[E] B) →r (BoolS ▹[E] S)
-  := {|func := join_data|}.
+  := MakeFunS_resp {|resp_func := join_data|}.
 Next Obligation.
   intros x y H. destruct x as [[x a] b], y as [[y a'] b'], H as [[p q] r].
   cbn in p. destruct p. cbn in q. destruct q.
@@ -148,7 +148,7 @@ Proof.
   - exact (x; (false; negb b)).
 Defined.
 Program Definition join_alt : ((BoolS ▹[E] A) ▹[E] B) →r (BoolS ▹[E] S)
-  := {|func := join_alt_data|}.
+  := MakeFunS_resp {|resp_func := join_alt_data|}.
 Next Obligation.
   intros [[x a] b] [[y a'] b'] [[p q] r].
   cbn in p. destruct p. cbn in q. destruct q. destruct a.

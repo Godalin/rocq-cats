@@ -85,13 +85,13 @@ Qed.
 
 Program Definition bool_coefficient_class_value_resp
   : BoolCoefficientMapClassS →r BoolS
-  :=
-  {|func x := cocycle_homotopy_evaluation_resp (M := BoolS_Monoid)
-      (two_cocycle_simplex_unit 0) bool_cocycle_sphere x.1
-  |}.
+  := MakeFunS_resp
+    {|resp_func x := cocycle_homotopy_evaluation_resp (M := BoolS_Monoid)
+        (two_cocycle_simplex_unit 0) bool_cocycle_sphere x.1
+    |}.
 Next Obligation.
   intros x y E.
-  exact (@func_proper _ _
+  exact (func_proper
     (cocycle_homotopy_evaluation_resp (M := BoolS_Monoid)
       (two_cocycle_simplex_unit 0) bool_cocycle_sphere) _ _ E).
 Qed.
@@ -103,9 +103,10 @@ Qed.
 
 Program Definition bool_coefficient_class_resp
   : BoolS →r BoolCoefficientMapClassS
-  :=
-  {|func b := (BoolCoefficientRepresentativeN b; (BoolCoefficientChoiceF b; _))
-  |}.
+  := MakeFunS_resp
+    {|resp_func b :=
+        (BoolCoefficientRepresentativeN b; (BoolCoefficientChoiceF b; _))
+    |}.
 Next Obligation.
   destruct b; apply cocycle_homotopy_map_eq;
     [apply cocycle_coefficient_id | reflexivity].
@@ -130,11 +131,11 @@ Proof.
   destruct x as [f [F E]].
   assert (V : bool_coefficient_class_value_resp (f; (F; E)) =
       @fmap _ _ F tt tt true).
-  { symmetry. exact (@func_proper _ _
+  { symmetry. exact (func_proper
       (cocycle_homotopy_evaluation_resp (M := BoolS_Monoid)
         (two_cocycle_simplex_unit 0) bool_cocycle_sphere) _ _ E). }
   transitivity (bool_coefficient_class_resp (@fmap _ _ F tt tt true)).
-  - exact (@func_proper _ _ bool_coefficient_class_resp _ _ V).
+  - exact (func_proper bool_coefficient_class_resp _ _ V).
   - change ((BoolCoefficientRepresentativeN (@fmap _ _ F tt tt true) :
       CocycleHomotopyMapS (M := BoolS_Monoid) BoolCocycleModel) ≈S f).
     transitivity (CocycleCoefficientN F).

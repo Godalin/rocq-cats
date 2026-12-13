@@ -37,7 +37,7 @@ Program Definition ℎ1F {C : Cat} (X : C)
         ; fmap_comp := _
         |}
     |}.
-Next Obligation. intros f f' Hf g. simpl. rewrite Hf. cato. Qed.
+Next Obligation. intros f f' Hf g. cbn. rewrite Hf. cato. Qed.
 Next Obligation. intros f. exact (@comp_id_l C _ _ f). Qed.
 Next Obligation. intros x. exact (@comp_assoc C _ _ _ _ f g x). Qed.
 
@@ -60,7 +60,7 @@ Program Definition ℎ2F {C : Cat} (X : C)
         ; fmap_comp := _
         |}
     |}.
-Next Obligation. intros f f' Hf g. simpl. rewrite Hf. cato. Qed.
+Next Obligation. intros f f' Hf g. cbn. rewrite Hf. cato. Qed.
 Next Obligation. intros f. exact (@comp_id_r C _ _ f). Qed.
 Next Obligation. intros x. symmetry. exact (@comp_assoc C _ _ _ _ x g f). Qed.
 
@@ -87,7 +87,7 @@ Next Obligation. intros Y. exists id_resp. split; intros h; reflexivity. Defined
 Program Definition nt_comp_pre {C : Cat} {X Y : @Ob C} (f : Hom X Y)
   : Hom(Y,-) ⇒ Hom(X,-)
   := MakeNat {|nt Z := f ^*|} {|nat_naturality := _|}.
-Next Obligation. intros h. simpl. apply comp_assoc. Qed.
+Next Obligation. intros h. cbn. apply comp_assoc. Qed.
 
 Notation "f ^*N" := (nt_comp_pre f)
   (at level 1)
@@ -99,7 +99,7 @@ Notation "f ^*N" := (nt_comp_pre f)
 
 Global Instance nt_comp_pre_proper {C : Cat} {X Y : @Ob C}
   : Proper (≈[X, Y] ==> NatEq) (@nt_comp_pre C X Y).
-Proof. intros f g Hfg Z h. simpl. rewrite Hfg. reflexivity. Qed.
+Proof. intros f g Hfg Z h. cbn. rewrite Hfg. reflexivity. Qed.
 
 (** Compatibility with identities for [nt_comp_pre]. *)
 
@@ -107,7 +107,7 @@ Proof. intros f g Hfg Z h. simpl. rewrite Hfg. reflexivity. Qed.
 
 Theorem nt_comp_pre_id {C : Cat} {X : @Ob C}
   : (id[X]) ^*N ≈N IdN.
-Proof. intros Z h. simpl. apply comp_id_r. Qed.
+Proof. intros Z h. cbn. apply comp_id_r. Qed.
 
 (** Compatibility with composition for [nt_comp_pre]. *)
 
@@ -116,7 +116,7 @@ Proof. intros Z h. simpl. apply comp_id_r. Qed.
 Theorem nt_comp_pre_comp {C : Cat} {X Y Z : @Ob C}
     (g : Hom Y Z) (f : Hom X Y)
   : (g ∘ f) ^*N ≈N (f ^*N ∘Nv g ^*N).
-Proof. intros W h. simpl. symmetry. apply comp_assoc. Qed.
+Proof. intros W h. cbn. symmetry. apply comp_assoc. Qed.
 
 (** Postcomposition varies the target of the contravariant Hom-functor
     covariantly. *)
@@ -126,7 +126,7 @@ Proof. intros W h. simpl. symmetry. apply comp_assoc. Qed.
 Program Definition nt_comp_post {C : Cat} {X Y : @Ob C} (f : Hom X Y)
   : Hom(-,X) ⇒ Hom(-,Y)
   := MakeNat {|nt Z := f _*|} {|nat_naturality := _|}.
-Next Obligation. intros h. simpl. symmetry. apply comp_assoc. Qed.
+Next Obligation. intros h. cbn. symmetry. apply comp_assoc. Qed.
 
 Notation "f _*N" := (nt_comp_post f)
   (at level 1)
@@ -138,7 +138,7 @@ Notation "f _*N" := (nt_comp_post f)
 
 Global Instance nt_comp_post_proper {C : Cat} {X Y : @Ob C}
   : Proper (≈[X, Y] ==> NatEq) (@nt_comp_post C X Y).
-Proof. intros f g Hfg Z h. simpl. rewrite Hfg. reflexivity. Qed.
+Proof. intros f g Hfg Z h. cbn. rewrite Hfg. reflexivity. Qed.
 
 (** Compatibility with identities for [nt_comp_post]. *)
 
@@ -146,7 +146,7 @@ Proof. intros f g Hfg Z h. simpl. rewrite Hfg. reflexivity. Qed.
 
 Theorem nt_comp_post_id {C : Cat} {X : @Ob C}
   : (id[X]) _*N ≈N IdN.
-Proof. intros Z h. simpl. apply comp_id_l. Qed.
+Proof. intros Z h. cbn. apply comp_id_l. Qed.
 
 (** Compatibility with composition for [nt_comp_post]. *)
 
@@ -155,18 +155,16 @@ Proof. intros Z h. simpl. apply comp_id_l. Qed.
 Theorem nt_comp_post_comp {C : Cat} {X Y Z : @Ob C}
     (g : Hom Y Z) (f : Hom X Y)
   : (g ∘ f) _*N ≈N (g _*N ∘Nv f _*N).
-Proof. intros W h. simpl. apply comp_assoc. Qed.
+Proof. intros W h. cbn. apply comp_assoc. Qed.
 
 (** Precompose and postcompose a hom-setoid element by the two given arrows. *)
 
 (** 将 Hom 广集元素分别与给定的两条箭头预合成及后合成。 *)
 
-Program Canonical bi_comp {C : Cat} {X' X Y Y' : @Ob C}
+Program Definition bi_comp {C : Cat} {X' X Y Y' : @Ob C}
     (f : Hom[C^op] X X') (g : Hom Y Y')
   : HomSet X Y →r HomSet X' Y'
-  :=
-  {|func := λ h, g ∘ h ∘ f
-  |}.
+  := MakeFunS_resp {|resp_func := λ h, g ∘ h ∘ f|}.
 Next Obligation. intros h h' Hh. rewrite Hh. cato. Qed.
 
 (** The two-variable hom functor, contravariant in source and covariant in
@@ -185,12 +183,12 @@ Program Definition HomF {C : Cat}
         ; fmap_comp := _
         |}
     |}.
-Next Obligation. simpl. intros [f g] [f' g'] [Hf Hg].
-  simpl. intros h. simpl.
+Next Obligation. cbn. intros [f g] [f' g'] [Hf Hg].
+  cbn. intros h. cbn.
   rewrite Hf, Hg. reflexivity.
 Qed.
-Next Obligation. simpl. intros h. simpl; carw. Qed.
-Next Obligation. destruct f as [f1 f2], g as [g1 g2]. intros k. simpl. repeat cacr. Qed.
+Next Obligation. cbn. intros h. cbn; carw. Qed.
+Next Obligation. destruct f as [f1 f2], g as [g1 g2]. intros k. cbn. repeat cacr. Qed.
 
 (** Hom on either side of a pair of functors. A common ambient set category
     raises carrier and equality universes independently. Functoriality is
@@ -219,11 +217,9 @@ Definition RightHomF@{u p +} {C D : Cat} (G : Fct D C)
 
     全忠实性使此指定映射成为广集同构。 *)
 
-Program Canonical fmap_resp {C D : Cat} (F : Fct C D) {X Y : @Ob C}
+Program Definition fmap_resp {C D : Cat} (F : Fct C D) {X Y : @Ob C}
   : HomSet X Y →r HomSet (F X) (F Y)
-  :=
-  {|func := fmap F (X := X) (Y := Y)
-  |}.
+  := MakeFunS_resp {|resp_func := fmap F (X := X) (Y := Y)|}.
 
 (** A functor is fully faithful exactly when its specific hom maps are
     invertible. *)
@@ -236,8 +232,7 @@ Theorem fct_fully_faithful_iff_hom_iso {C D : Cat} (F : Fct C D)
 Proof. split.
   - intros HF X Y.
     pose (Hfull := fst HF). pose (Hfaith := snd HF).
-    unshelve notypeclasses refine (({|func := _
-                                    |}); _).
+    unshelve notypeclasses refine ((MakeFunS_resp {|resp_func := _|}); _).
     + exact (λ g, (Hfull X Y g).1).
     + intros g h Hgh. apply (Hfaith X Y).
       transitivity g. exact (Hfull X Y g).2.

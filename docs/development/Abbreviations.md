@@ -1785,6 +1785,8 @@ and the `hasFct` coercion exposes it on an ordinary functor.
 | --- | --- |
 | `Build_SetC` | `MakeSetC A E` with `E : HasEquiv A` |
 | Setoid fields `carrier`, `carrier_equiv`, `carrier_setoid` | `SetC_carrier` (written `carrier`) and the packed views of `set_equiv` and `set_equivalence` |
+| `Build_FunS_resp` | `MakeFunS_resp M` with `M : HasResp X Y` |
+| Map fields `func`, `func_proper` | Construct with `resp_func` and `resp_proper`. Use `f x` and `func_proper f x y e` on packed maps. |
 | `Build_Cat` | `MakeCat O A` with `A : HasCat O` |
 | Object field `Ob` | `Cat_objects`, written `Ob` or supplied by coercion |
 | `SubToOb`, `MonoidObjToOb` | `SubToCat_objects`, `MonoidObjToCat_objects` or the coercion to the object type |

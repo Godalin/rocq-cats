@@ -60,7 +60,7 @@ Definition tm_sub {Δ Γ : @Ob C} (σ : Hom Δ Γ) {A : Ty Γ}
 
 Definition ty_eq_sub {Δ Γ : @Ob C} (σ : Hom Δ Γ) {A B : Ty Γ} (e : A ≈S B)
   : ty_sub σ A ≈S ty_sub σ B
-  := @func_proper _ _ (ty_sub σ) _ _ e.
+  := func_proper (ty_sub σ) _ _ e.
 
 (** Convert terms along the coherent transport of designated type equality. *)
 

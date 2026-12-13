@@ -84,7 +84,7 @@ Lemma bool_pair_image_direction_fixed_iff
     BoolPairImageDirection (BoolPairEndEncode a) = BoolPairImageDirection (BoolPairEndEncode b).
 Proof.
   split; intro E.
-  - pose proof (@func_proper _ _ (two_cocycle_triangle_value_resp (M := BoolPairMonoid)) _ _
+  - pose proof (func_proper (two_cocycle_triangle_value_resp (M := BoolPairMonoid)) _ _
       (E 2 (two_cocycle_triangle_resp (M := BoolS_Monoid) true))) as Q.
     destruct Q as [Q R].
     remember (BoolPairEndEncode a) as c in *.

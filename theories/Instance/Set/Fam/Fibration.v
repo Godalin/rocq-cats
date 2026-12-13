@@ -44,7 +44,7 @@ Proof.
   - intros h [Hbase [p Hp]]. exists Hbase. intros x a.
     etransitivity.
     + apply (transpS_comp U (p x) (symmetry (H x))).
-    + exact (func_proper _ _ (transpS U (symmetry (H x))) _ _ (Hp x a)).
+    + exact (func_proper (transpS U (symmetry (H x))) _ _ (Hp x a)).
 Defined.
 
 (** This chosen structure is enabled explicitly by clients. Its base-object

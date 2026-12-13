@@ -53,8 +53,9 @@ Definition K := PromonadCompCat O H.
 Definition A := ConstPromonadArrow MC M.
 Definition context_fct := @ContextF C K MC A BoolS.
 
-Program Definition flip : BoolS →r BoolS := {|func := negb|}.
-Program Definition reset : BoolS →r BoolS := {|func _ := false|}.
+Program Definition flip : BoolS →r BoolS := MakeFunS_resp {|resp_func := negb|}.
+Program Definition reset : BoolS →r BoolS := MakeFunS_resp
+  {|resp_func _ := false|}.
 
 Example selected_pure (f : Hom[C] BoolS BoolS)
   : @fmap C K A BoolS BoolS f = @promonad_pure C O H BoolS BoolS f

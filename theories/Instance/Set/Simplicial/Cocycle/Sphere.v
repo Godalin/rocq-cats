@@ -69,16 +69,14 @@ Let Z
 
 Program Definition cocycle_two_sphere_resp
   : M →r TwoSphereS Z (two_cocycle_simplex_unit 0)
-  :=
-  {|func a := (two_cocycle_triangle_resp a; _)
-  |}.
+  := MakeFunS_resp {|resp_func a := (two_cocycle_triangle_resp a; _)|}.
 Next Obligation.
   intros i. exact (@two_cocycle_one_unique M
     (d[Z; 1; i] (two_cocycle_triangle_resp a))
     (simplex_constant Z (two_cocycle_simplex_unit 0) 1)).
 Defined.
 Next Obligation.
-  intros a b H. exact (@func_proper _ _ two_cocycle_triangle_resp a b H).
+  intros a b H. exact (func_proper two_cocycle_triangle_resp a b H).
 Defined.
 
 (** Decode the underlying triangle, ignoring boundary witnesses. *)
@@ -87,11 +85,9 @@ Defined.
 
 Program Definition cocycle_two_sphere_value_resp
   : TwoSphereS Z (two_cocycle_simplex_unit 0) →r M
-  :=
-  {|func x := two_cocycle_triangle_value_resp x.1
-  |}.
+  := MakeFunS_resp {|resp_func x := two_cocycle_triangle_value_resp x.1|}.
 Next Obligation.
-  intros x y H. exact (@func_proper _ _ two_cocycle_triangle_value_resp _ _ H).
+  intros x y H. exact (func_proper two_cocycle_triangle_value_resp _ _ H).
 Defined.
 
 (** The four oriented face coefficients satisfy the tetrahedron equation. *)
@@ -238,13 +234,11 @@ Defined.
 
 Program Definition cocycle_two_sphere_class_resp
   : M →r TwoSphereClassS Z (two_cocycle_simplex_unit 0)
-  :=
-  {|func a := cocycle_two_sphere_resp a
-  |}.
+  := MakeFunS_resp {|resp_func a := cocycle_two_sphere_resp a|}.
 Next Obligation.
   intros a b H.
   exact (two_sphere_class_eq Z (two_cocycle_simplex_unit 0)
-    (@func_proper _ _ cocycle_two_sphere_resp a b H)).
+    (func_proper cocycle_two_sphere_resp a b H)).
 Defined.
 
 (** Evaluation after class construction recovers the coefficient. *)

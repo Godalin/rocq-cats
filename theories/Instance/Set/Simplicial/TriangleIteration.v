@@ -271,7 +271,7 @@ Definition triangle_horn_product_recovery
 Proof.
   intros n x.
   transitivity (b n (total_segment n x)).
-  - exact (@func_proper _ _ (b n) _ _ (triangle_horn_initial_segment n x)).
+  - exact (func_proper (b n) _ _ (triangle_horn_initial_segment n x)).
   - exact (E n x).
 Defined.
 

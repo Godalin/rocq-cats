@@ -169,9 +169,7 @@ Qed.
 
 Program Definition kripke_reindex_resp {X Y : C} (f : Hom Y X)
   : KripkeFunctionS X →r KripkeFunctionS Y
-  :=
-  {|func := kripke_reindex f
-  |}.
+  := MakeFunS_resp {|resp_func := kripke_reindex f|}.
 
 (** Coherent function values form a presheaf on the same worlds. *)
 
@@ -323,7 +321,7 @@ Qed.
 Program Definition KripkeCurryN (α : PointwiseProductF H F ⇒ G)
   : LiftF ∘F H ⇒ G ^K F
   := MakeNat
-    {|nt X := {|func h := kripke_curry_at α X (lower h)|}|}
+    {|nt X := MakeFunS_resp {|resp_func h := kripke_curry_at α X (lower h)|}|}
     {|nat_naturality := _|}.
 Next Obligation.
   intros [h] [j] [p]. apply kripke_curry_at_proper. exact p.
@@ -341,11 +339,12 @@ Program Definition KripkeUncurryN
     (β : LiftF ∘F H ⇒ G ^K F)
   : PointwiseProductF H F ⇒ G
   := MakeNat
-    {|nt X := {|func p := kripke_eval F G (β X (Lift (fst p))) (snd p)|}|}
+    {|nt X := MakeFunS_resp
+        {|resp_func p := kripke_eval F G (β X (Lift (fst p))) (snd p)|}|}
     {|nat_naturality := _|}.
 Next Obligation.
   intros [h x] [j y] [p q]. apply kripke_eval_proper.
-  - exact (@func_proper _ _ (β X) (Lift h) (Lift j) (Lift p)).
+  - exact (func_proper (β X) (Lift h) (Lift j) (Lift p)).
   - exact q.
 Qed.
 Next Obligation.

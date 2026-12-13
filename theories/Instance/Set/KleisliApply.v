@@ -40,9 +40,7 @@ Context (M : StrongMonad (SetCat@{u u _ _})).
 
 Program Definition kleisli_apply (X Y : SetC@{u u})
   : (HomSet (C := KleisliCat M) X Y ×S X) →r M Y
-  :=
-  {|func p := fst p (snd p)
-  |}.
+  := MakeFunS_resp {|resp_func p := fst p (snd p)|}.
 Next Obligation.
   intros [f x] [g y] [Hf Hx].
   transitivity (g x); [exact (Hf x) | apply func_proper; exact Hx].

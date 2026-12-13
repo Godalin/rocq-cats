@@ -74,7 +74,7 @@ Context (X : Fct (Δ^op) SetCat@{u p _ _}) (b : X 0).
 Program Definition SphereTriangleBoundaryN
   : SimplicialParameterF (∂Δ[2]) 2 ⇒ X
   := MakeNat
-    {|nt n := {|func z := simplex_constant X b n|}|}
+    {|nt n := MakeFunS_resp {|resp_func z := simplex_constant X b n|}|}
     {|nat_naturality := _|}.
 Next Obligation. intros x y E. reflexivity. Defined.
 Next Obligation. intros x. symmetry. apply simplex_constant_restrict. Defined.

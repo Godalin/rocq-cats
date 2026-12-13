@@ -105,7 +105,7 @@ Proof.
   transitivity (bool_coefficient_class_resp (bool_coefficient_class_value_resp x)).
   - symmetry. apply bool_coefficient_class_η.
   - transitivity (bool_coefficient_class_resp (bool_coefficient_class_value_resp y)).
-    + exact (@func_proper _ _ bool_coefficient_class_resp _ _ E).
+    + exact (func_proper bool_coefficient_class_resp _ _ E).
     + apply bool_coefficient_class_η.
 Qed.
 
@@ -121,7 +121,7 @@ Proof.
     (@mul BoolCoefficientMapClassS bool_coefficient_class_HasMagma
       (bool_coefficient_class_resp (bool_coefficient_class_value_resp g))
       (bool_coefficient_class_resp (bool_coefficient_class_value_resp f)))).
-  - apply (@func_proper _ _ bool_coefficient_class_value_resp).
+  - apply (func_proper bool_coefficient_class_value_resp).
     apply (@mul_proper _ bool_coefficient_class_HasMagma);
       symmetry; apply bool_coefficient_class_η.
   - destruct (bool_coefficient_class_value_resp g),

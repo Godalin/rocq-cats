@@ -48,9 +48,7 @@ Program Canonical SubF
   : Fct (op C) SetCat
   := MakeFct
     {|fobj Z := SubObjS Z
-    ; fmap Y X (f : (@Hom C) X Y) :=
-        {|func := Sub_fmap f
-        |}
+    ; fmap Y X (f : (@Hom C) X Y) := MakeFunS_resp {|resp_func := Sub_fmap f|}
     ; isFct :=
         {|fmap_proper := _
         ; fmap_id := _

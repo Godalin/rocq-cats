@@ -215,10 +215,10 @@ Local Existing Instance SetCat_HasExponential.
 
 Program Definition image_base_inverse_map
   : (TaggedGluingS →S TaggedGluingS) →r (TaggedGluingS →S TaggedGluingS)
-  :=
-  {|func f := gluing_toggle ∘r f
-  ; func_proper f g H x := H x
-  |}.
+  := MakeFunS_resp
+    {|resp_func f := gluing_toggle ∘r f
+    ; resp_proper f g H x := H x
+    |}.
 
 Definition image_base_inverse
   : @is_iso SetCat _ _ (exp_cmp (@IdF SetCat)
@@ -290,7 +290,7 @@ Example image_forward_boundary_computes
 Proof. reflexivity. Qed.
 
 Example image_inverse_proper_token_computes
-  : snd (@func_proper _ _ (comma_right reader_image_iso.1)
+  : snd (func_proper (comma_right reader_image_iso.1)
       id_resp id_resp (λ x, (eq_refl, false)) (3, false)) = false.
 Proof. reflexivity. Qed.
 

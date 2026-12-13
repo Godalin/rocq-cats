@@ -97,7 +97,7 @@ Definition ArrowCone {C : Cat} {X Y P : C} (f : Hom X Y) (p : Hom P X)
 Program Definition ParallelGraphMap {C : Cat} {X Y : C} (f g : Hom X Y)
   : ParallelGraph →G UnderlyingGraph C
   := MakeGraphMap (λ b : bool, if b then Y else X)
-    {|edge_map x y := {|func e := _|}|}.
+    {|edge_map x y := MakeFunS_resp {|resp_func e := _|}|}.
 Next Obligation.
   destruct x, y; cbn in *; try solve [destruct e].
   exact (if e then g else f).

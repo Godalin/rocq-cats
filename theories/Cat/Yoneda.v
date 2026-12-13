@@ -79,9 +79,9 @@ Context {C : Cat} {F : Fct C SetCat}.
 
 (** 在恒等处求值从可表函子出发的自然变换。 *)
 
-Program Canonical yoneda_func {X}
+Program Definition yoneda_func {X}
   : (Hom(X,-) ⇒ F) →r F X
-  := {|func α := α X id|}.
+  := MakeFunS_resp {|resp_func α := α X id|}.
 Next Obligation. intros α β H. exact (H X id). Qed.
 
 (** Send an element to the transformation obtained by applying the functor to
@@ -89,12 +89,14 @@ Next Obligation. intros α β H. exact (H X id). Qed.
 
 (** 将元素送到通过函子作用于箭头得到的自然变换。 *)
 
-Program Canonical yoneda_func_inv {X}
+Program Definition yoneda_func_inv {X}
   : F X →r (Hom(X,-) ⇒ F)
-  :=
-  {|func (x : F X) :=
-    MakeNat {|nt Y := {|func f := fmap F f x|}|} {|nat_naturality := _|}
-  |}.
+  := MakeFunS_resp
+    {|resp_func (x : F X) :=
+      MakeNat
+        {|nt Y := MakeFunS_resp {|resp_func f := fmap F f x|}|}
+        {|nat_naturality := _|}
+    |}.
 Next Obligation.
   intros f g H. exact (fmap_proper (IsFct := isFct F) f g H x).
 Qed.
@@ -102,7 +104,7 @@ Next Obligation.
   intros g. exact (fmap_comp (IsFct := isFct F) f g x).
 Qed.
 Next Obligation.
-  intros x y H Y f. exact (@func_proper _ _ (fmap F f) x y H).
+  intros x y H Y f. exact (func_proper (fmap F f) x y H).
 Qed.
 
 (** Reconstruction from identity evaluation recovers the natural
@@ -187,7 +189,7 @@ Context {C : Cat} {P : Fct (C^op) SetCat@{u p _ _}}.
 
 Program Definition presheaf_yoneda_resp {X : C}
   : Nat_SetS (LiftF ∘F Hom(-,X)) P →r P X
-  := {|func α := α X (Lift id)|}.
+  := MakeFunS_resp {|resp_func α := α X (Lift id)|}.
 Next Obligation. intros α β H. apply H. Qed.
 
 (** The inverse applies P to the underlying arrow. This is the opposite
@@ -197,12 +199,12 @@ Next Obligation. intros α β H. apply H. Qed.
 
 Program Definition presheaf_yoneda_inv_resp {X : C}
   : P X →r Nat_SetS (LiftF ∘F Hom(-,X)) P
-  :=
-  {|func x :=
-    MakeNat
-      {|nt Y := {|func f := fmap P (lower f) x|}|}
-      {|nat_naturality := _|}
-  |}.
+  := MakeFunS_resp
+    {|resp_func x :=
+      MakeNat
+        {|nt Y := MakeFunS_resp {|resp_func f := fmap P (lower f) x|}|}
+        {|nat_naturality := _|}
+    |}.
 Next Obligation.
   intros [f] [g] [H]. exact (fmap_proper (IsFct := isFct P) _ _ H x).
 Qed.
@@ -210,7 +212,7 @@ Next Obligation.
   intros [g]. exact (fmap_comp (IsFct := isFct P) f g x).
 Qed.
 Next Obligation.
-  intros x y H Y [f]. exact (@func_proper _ _ (fmap P f) x y H).
+  intros x y H Y [f]. exact (func_proper (fmap P f) x y H).
 Qed.
 
 (** Reconstruction after evaluation recovers every transformation. *)

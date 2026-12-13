@@ -129,10 +129,10 @@ Proof.
   intros g g' [q Hq] f f' [p Hp].
   assert (r : (g ∘r f) ≈f (g' ∘r f')).
   { intros x. transitivity (g (f' x)).
-    - exact (func_proper _ _ g _ _ (p x)).
+    - exact (func_proper g _ _ (p x)).
     - exact (q (f' x)). }
   exists r. intros x a.
-  pose (s := func_proper _ _ g (f x) (f' x) (p x)).
+  pose (s := func_proper g (f x) (f' x) (p x)).
   transitivity (transpS W (q (f' x))
     (transpS W s (fiber_map g (f x) (fiber_map f x a)))).
   - apply transpS_comp.
@@ -142,7 +142,7 @@ Proof.
     + transitivity (fiber_map g' (f' x)
         (transpS V (p x) (fiber_map f x a))).
       * exact (Hq (f' x) (transpS V (p x) (fiber_map f x a))).
-      * exact (func_proper _ _ (fiber_map g' (f' x)) _ _ (Hp x a)).
+      * exact (func_proper (fiber_map g' (f' x)) _ _ (Hp x a)).
 Qed.
 
 (** Right identity law for [fam_comp]. *)
@@ -242,12 +242,10 @@ Next Obligation. intros x. reflexivity. Qed.
 
 Program Definition fam_total_resp {U V : FamC} (f : FamF U V)
   : SigS U U →r SigS V V
-  :=
-  {|func a := (f a.1; fiber_map f a.1 a.2)
-  |}.
+  := MakeFunS_resp {|resp_func a := (f a.1; fiber_map f a.1 a.2)|}.
 Next Obligation.
   intros [x a] [y b] [p Hp].
-  exists (func_proper _ _ f x y p).
+  exists (func_proper f x y p).
   transitivity (fiber_map f y (transpS U p a)).
   - symmetry. apply (fam_map_naturality (fiber_map f)).
   - apply func_proper. exact Hp.

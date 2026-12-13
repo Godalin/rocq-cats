@@ -34,8 +34,8 @@ Program Definition SievePsh@{u p +} (S : Sieve C A)
   : Fct (C^op) SetCat@{u p _ _}
   := MakeFct
     {|fobj X := LiftS (SubsetS (@HomSet C X A) (sieve_member S))
-    ; fmap X Y f :=
-        {|func x := Lift ((lower x).1 ∘ f;
+    ; fmap X Y f := MakeFunS_resp
+        {|resp_func x := Lift ((lower x).1 ∘ f;
             sieve_precomp S (lower x).1 f (lower x).2)|}
     ; isFct :=
         {|fmap_proper := _
@@ -63,7 +63,7 @@ Qed.
 Program Definition SieveInclusionN@{u p +} (S : Sieve C A)
   : (SievePsh S : Fct (C^op) SetCat@{u p _ _}) ⇒ RaisedEmbedding A
   := MakeNat
-    {|nt X := {|func x := Lift (lower x).1|}|}
+    {|nt X := MakeFunS_resp {|resp_func x := Lift (lower x).1|}|}
     {|nat_naturality := _|}.
 Next Obligation. intros x y H. exact H. Qed.
 Next Obligation. intros x. reflexivity. Qed.
@@ -102,8 +102,8 @@ Program Definition SieveMapN@{u p +}
     (H : ∀ X (f : Hom X A), f ∈Sv S → f ∈Sv R)
   : (SievePsh S : Fct (C^op) SetCat@{u p _ _}) ⇒ SievePsh R
   := MakeNat
-    {|nt X :=
-        {|func x := Lift ((lower x).1; H X (lower x).1 (lower x).2)|}
+    {|nt X := MakeFunS_resp
+        {|resp_func x := Lift ((lower x).1; H X (lower x).1 (lower x).2)|}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros x y E. exact E. Qed.
@@ -132,8 +132,8 @@ Program Definition SieveFactorN@{u p +} {B : C}
     {S : Sieve C A} (f : Hom B A) (H : f ∈Sv S)
   : (RaisedEmbedding B : Fct (C^op) SetCat@{u p _ _}) ⇒ SievePsh S
   := MakeNat
-    {|nt X :=
-        {|func x := Lift (f ∘ lower x; sieve_precomp S f (lower x) H)|}
+    {|nt X := MakeFunS_resp
+        {|resp_func x := Lift (f ∘ lower x; sieve_precomp S f (lower x) H)|}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -162,12 +162,11 @@ Proof. intros X x. reflexivity. Qed.
 Program Definition sieve_restrict_resp@{u p +} (S : Sieve C A)
     {P : Fct (C^op) SetCat@{u p _ _}}
   : P A →r Nat_SetS (SievePsh S) P
-  :=
-  {|func x := presheaf_yoneda_inv_resp (X := A) x ∘Nv ιSv[S]
-  |}.
+  := MakeFunS_resp
+    {|resp_func x := presheaf_yoneda_inv_resp (X := A) x ∘Nv ιSv[S]|}.
 Next Obligation.
   intros x y H X a.
-  exact (@func_proper _ _ (fmap P (lower a).1) x y H).
+  exact (func_proper (fmap P (lower a).1) x y H).
 Qed.
 
 End SieveMaps.

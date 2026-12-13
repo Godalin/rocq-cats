@@ -54,7 +54,7 @@ Definition CodeFamily (Γ : SetC)
 
 Program Definition code_sub {Δ Γ : SetC} (σ : Δ →r Γ)
   : FamF (CodeFamily Γ) (CodeFamily Δ)
-  := MakeFamF {|func A := A ∘r σ|}
+  := MakeFamF (MakeFunS_resp {|resp_func A := A ∘r σ|})
     {|fiber_map :=
         MakeFamMap (λ A, section_fam_map_resp El⟨A, σ⟩Fam
           ∘r section_reindex_resp El[A]S σ)
@@ -85,7 +85,7 @@ Program Definition CodeTyTmF
         |}
     |}.
 Next Obligation.
-  intros σ τ H. exists (λ A δ, @func_proper _ _ A _ _ (H δ)).
+  intros σ τ H. exists (λ A δ, func_proper A _ _ (H δ)).
   intros A s δ. cbn. exact (section_proper s (H δ)).
 Defined.
 Next Obligation.

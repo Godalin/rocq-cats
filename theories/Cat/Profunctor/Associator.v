@@ -49,8 +49,8 @@ Program Definition ProfTripleLeftInjection
   : ProfTripleCowedge R Q P X W
       (coend[ProfCompKernel R (Q ∘Pr P) X W])
   :=
-  {|triple_cowedge_leg Y Z :=
-      {|func xyz := ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
+  {|triple_cowedge_leg Y Z := MakeFunS_resp
+      {|resp_func xyz := ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
           (ιPr[Q; P; Y] (fst xyz),snd xyz)
       |}
   |}.
@@ -104,8 +104,8 @@ Program Definition ProfTripleRightInjection
   : ProfTripleCowedge R Q P X W
       (coend[ProfCompKernel (R ∘Pr Q) P X W])
   :=
-  {|triple_cowedge_leg Y Z :=
-      {|func xyz := ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
+  {|triple_cowedge_leg Y Z := MakeFunS_resp
+      {|resp_func xyz := ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
           (fst (fst xyz),ιPr[R; Q; Z] (snd (fst xyz),snd xyz))
       |}
   |}.
@@ -216,7 +216,7 @@ Proof.
   transitivity (prof_associator_inv
     (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
       (x,ιPr[R; Q; Z] (y,z)))).
-  - exact (@func_proper _ _ prof_associator_inv _ _
+  - exact (func_proper prof_associator_inv _ _
       (prof_associator_β Y Z x y z)).
   - exact (prof_associator_inv_β Y Z x y z).
 Defined.
@@ -232,7 +232,7 @@ Proof.
   transitivity (prof_associator
     (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z
       (ιPr[Q; P; Y] (x,y),z))).
-  - exact (@func_proper _ _ prof_associator _ _
+  - exact (func_proper prof_associator _ _
       (prof_associator_inv_β Y Z x y z)).
   - exact (prof_associator_β Y Z x y z).
 Defined.
@@ -349,7 +349,7 @@ Next Obligation.
     (@hasProfCompCoend C D B (R ∘Pr Q) P HR X' W')
     (ιcoend[ProfCompKernel R (Q ∘Pr P) X' W'] Z
       (ιPr[Q; P; Y] (lmap[P; f] x,y),rmap[R; g] z))).
-  - exact (@func_proper _ _
+  - exact (func_proper
       (@prof_associator C D E B R Q P HPQ HQR X' W'
         (@hasProfCompCoend C E B R (Q ∘Pr P) HL X' W')
         (@hasProfCompCoend C D B (R ∘Pr Q) P HR X' W')) _ _
@@ -362,7 +362,7 @@ Next Obligation.
         (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
           (x,ιPr[R; Q; Z] (y,z)))).
       * symmetry. exact (prof_triple_right_boundary f g Y Z x y z).
-      * exact (@func_proper _ _ (dimap[(R ∘Pr Q) ∘Pr P; f; g]) _ _
+      * exact (func_proper (dimap[(R ∘Pr Q) ∘Pr P; f; g]) _ _
           (symmetry (prof_associator_β R Q P Y Z x y z))).
 Defined.
 
@@ -489,7 +489,7 @@ Proof.
   transitivity (a' (X,W)
     (ιcoend[ProfCompKernel R' (Q' ∘Pr P') X W] Z
       (ιPr[Q'; P'; Y] (α (X,Y) x,β (Y,Z) y),γ (Z,W) z))).
-  - exact (@func_proper _ _ (a' (X,W)) _ _
+  - exact (func_proper (a' (X,W)) _ _
       (prof_triple_left_input X W Y Z x y z)).
   - transitivity (ιcoend[ProfCompKernel (R' ∘Pr Q') P' X W] Y
       (α (X,Y) x,ιPr[R'; Q'; Z] (β (Y,Z) y,γ (Z,W) z))).
@@ -499,7 +499,7 @@ Proof.
         (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
           (x,ιPr[R; Q; Z] (y,z)))).
       * symmetry. exact (prof_triple_right_input X W Y Z x y z).
-      * exact (@func_proper _ _ (αR (X,W)) _ _
+      * exact (func_proper (αR (X,W)) _ _
           (symmetry (prof_associator_β R Q P Y Z x y z))).
 Defined.
 

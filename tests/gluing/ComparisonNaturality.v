@@ -143,10 +143,10 @@ Local Instance naturality_exponentials
 
 Program Definition comparison_argument
   : BoolS →r TaggedGluingS
-  :=
-  {|func b := (3, b)
-  ; func_proper x y h := (eq_refl, true)
-  |}.
+  := MakeFunS_resp
+    {|resp_func b := (3, b)
+    ; resp_proper x y h := (eq_refl, true)
+    |}.
 
 (** The ordinary natural unit collapse needs no inverse components. *)
 

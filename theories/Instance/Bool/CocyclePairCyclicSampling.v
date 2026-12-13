@@ -68,7 +68,7 @@ Lemma bool_pair_cyclic_sample_code a h
 Proof.
   pose proof (bool_pair_end_decode_encode h 2
     (two_cocycle_triangle_resp (M := BoolPairMonoid) (BoolPairCyclicVector (BoolPairEndEncode a)))) as E.
-  pose proof (@func_proper _ _ (two_cocycle_triangle_value_resp (M := BoolPairMonoid)) _ _ E) as K.
+  pose proof (func_proper (two_cocycle_triangle_value_resp (M := BoolPairMonoid)) _ _ E) as K.
   change (BoolPairEndApply (BoolPairEndEncode h) (BoolPairCyclicVector (BoolPairEndEncode a)) ≈S
     BoolPairCyclicSample a h) in K.
   destruct (BoolPairCyclicSample a h) as [u v],

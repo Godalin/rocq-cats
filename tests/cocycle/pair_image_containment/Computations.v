@@ -31,7 +31,7 @@ Example original_hits : two_cocycle_triangle_value_resp (M := BoolPairMonoid)
 Proof. reflexivity. Qed.
 Example equal_rank_different_images : ¬ ((BoolPairImageProjector D ∘Nv A) ≈N A).
 Proof.
- intro E. pose proof (@func_proper _ _ (two_cocycle_triangle_value_resp (M := BoolPairMonoid))
+ intro E. pose proof (func_proper (two_cocycle_triangle_value_resp (M := BoolPairMonoid))
  _ _ (E 2 Triangle)) as Q. destruct Q as [Q _]. discriminate Q.
 Qed.
 Example section_rewrite : (A ∘Nv BoolPairRankOneSectionN (BoolPairEndEncode A)) ≈N

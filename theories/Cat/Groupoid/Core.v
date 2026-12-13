@@ -148,9 +148,7 @@ Qed.
 
 Program Definition gpd_inv_resp (X Y : C)
   : HomSet X Y →r HomSet Y X
-  :=
-  {|func f := f⁻¹
-  |}.
+  := MakeFunS_resp {|resp_func f := f⁻¹|}.
 
 (** Each arrow gives an isomorphism of its endpoints. *)
 

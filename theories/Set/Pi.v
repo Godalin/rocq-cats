@@ -58,9 +58,7 @@ Notation "'∏S[' D ']'" := (PiS _ D) : set_scope.
 
 Program Definition pi_proj_resp {I : Type} (D : I → SetC) (i : I)
   : ∏S[D] →r D i
-  :=
-  {|func f := f i
-  |}.
+  := MakeFunS_resp {|resp_func f := f i|}.
 Next Obligation. intros f g H. exact (H i). Defined.
 
 (** Assemble a family of respectful component maps pointwise. *)
@@ -70,7 +68,5 @@ Next Obligation. intros f g H. exact (H i). Defined.
 Program Definition pi_pair_resp {I : Type} {D : I → SetC} {X : SetC}
     (κ : ∀ i, X →r D i)
   : X →r ∏S[D]
-  :=
-  {|func x i := κ i x
-  |}.
+  := MakeFunS_resp {|resp_func x i := κ i x|}.
 Next Obligation. intros x y H i. apply func_proper. exact H. Defined.

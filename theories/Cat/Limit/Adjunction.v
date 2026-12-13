@@ -25,9 +25,7 @@ Context {J C : Cat} `{HL : !HasLimitsOfShape C J}.
 
 Program Definition limit_lift_resp {X : @Ob C} {D : Fct J C}
   : @HomSet (FctCat J C) (ConstF J X) D →r HomSet X (lim D)
-  :=
-  {|func := limit_lift
-  |}.
+  := MakeFunS_resp {|resp_func := limit_lift|}.
 
 (** The inverse hom correspondence sends an arrow to the precomposed limiting
     cone. *)
@@ -36,9 +34,7 @@ Program Definition limit_lift_resp {X : @Ob C} {D : Fct J C}
 
 Program Definition limit_cone_resp {X : @Ob C} {D : Fct J C}
   : HomSet X (lim D) →r @HomSet (FctCat J C) (ConstF J X) D
-  :=
-  {|func f := πlim[D] ∘Cone f
-  |}.
+  := MakeFunS_resp {|resp_func f := πlim[D] ∘Cone f|}.
 Next Obligation. intros f g H j. cbn. rewrite H. reflexivity. Defined.
 
 (** The diagonal functor is left adjoint to the selected-limit functor. *)

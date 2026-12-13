@@ -51,13 +51,17 @@ Defined.
 
 Program Definition left_map
   : RegionPsh LeftRegion ⇒ Q
-  := MakeNat {|nt X := {|func x := (fst x.1, false)|}|} {|nat_naturality := _|}.
+  := MakeNat
+    {|nt X := MakeFunS_resp {|resp_func x := (fst x.1, false)|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros x y E. exact E. Defined.
 Next Obligation. intros x. reflexivity. Defined.
 
 Program Definition right_map
   : RegionPsh RightRegion ⇒ Q
-  := MakeNat {|nt X := {|func x := (fst x.1, true)|}|} {|nat_naturality := _|}.
+  := MakeNat
+    {|nt X := MakeFunS_resp {|resp_func x := (fst x.1, true)|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros x y E. exact E. Defined.
 Next Obligation. intros x. reflexivity. Defined.
 
@@ -140,13 +144,17 @@ Definition B
 
 Program Definition false_map
   : RegionPsh LeftRegion ⇒ B
-  := MakeNat {|nt X := {|func x := false|}|} {|nat_naturality := _|}.
+  := MakeNat
+    {|nt X := MakeFunS_resp {|resp_func x := false|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros x y E. reflexivity. Defined.
 Next Obligation. intros x. reflexivity. Defined.
 
 Program Definition true_map
   : RegionPsh RightRegion ⇒ B
-  := MakeNat {|nt X := {|func x := true|}|} {|nat_naturality := _|}.
+  := MakeNat
+    {|nt X := MakeFunS_resp {|resp_func x := true|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros x y E. reflexivity. Defined.
 Next Obligation. intros x. reflexivity. Defined.
 
@@ -158,7 +166,7 @@ Definition incompatible_maps_do_not_glue
 Proof.
   pose (x := ((1, false); (le_n 1, false)) : RegionPsh LeftRegion 0).
   pose (y := ((1, true); (le_n 1, true)) : RegionPsh RightRegion 0).
-  pose proof (@func_proper _ _ (h 0)
+  pose proof (func_proper (h 0)
     (RegionUnionLeftN LeftRegion RightRegion 0 x)
     (RegionUnionRightN LeftRegion RightRegion 0 y) eq_refl) as E.
   pose proof (L 0 x) as EL. pose proof (R 0 y) as ER.

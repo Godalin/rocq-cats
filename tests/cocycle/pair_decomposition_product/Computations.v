@@ -27,7 +27,7 @@ Proof. reflexivity. Qed.
 Example core_not_additive_even_for_commuting_maps : ¬
  (BoolPairStableCoreN (BoolPairSumN S I) ≈N BoolPairSumN (BoolPairStableCoreN S) (BoolPairStableCoreN I)).
 Proof.
- intro E. pose proof (@func_proper _ _ (two_cocycle_triangle_value_resp (M := BoolPairMonoid))
+ intro E. pose proof (func_proper (two_cocycle_triangle_value_resp (M := BoolPairMonoid))
  _ _ (E 2 Triangle)) as [Q _]. discriminate Q.
 Qed.
 Section GivenMaps.

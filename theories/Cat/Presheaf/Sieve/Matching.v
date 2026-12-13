@@ -132,17 +132,17 @@ Proof. intros X i j f h [E]. exact (matching_overlap a X i j f h E). Qed.
 Program Definition SieveMatchingN (a : SieveMatching g P)
   : SievePsh (GeneratedSieve D g) ⇒ P
   := MakeNat
-    {|nt X :=
-      {|func x :=
-        match (lower x).2 with
-        | (i; (h; _)) => fmap P h (a i)
-        end
-      |}
+    {|nt X := MakeFunS_resp
+        {|resp_func x :=
+          match (lower x).2 with
+          | (i; (h; _)) => fmap P h (a i)
+          end
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
   intros [[f [i [h E]]]] [[f' [j [k F]]]] [H].
-  exact (@func_proper _ _
+  exact (func_proper
     (PresheafDescendN _ (generated_sieve_cover g) (λ i, a i)
       (sieve_matching_compatible a) X)
     (Lift (f; (i; (h; E))))
@@ -197,7 +197,7 @@ Qed.
 
 Program Definition matching_descend_resp
   : SieveMatchingS →r Nat_SetS (SievePsh (GeneratedSieve D g)) P
-  := {|func := SieveMatchingN|}.
+  := MakeFunS_resp {|resp_func := SieveMatchingN|}.
 Next Obligation.
   intros a b H X [[f [i [h E]]]].
   exact (presheaf_descend_proper _ (generated_sieve_cover g)
@@ -212,7 +212,7 @@ Qed.
 
 Program Definition matching_extract_resp
   : Nat_SetS (SievePsh (GeneratedSieve D g)) P →r SieveMatchingS
-  := {|func := SieveMatchingOfN|}.
+  := MakeFunS_resp {|resp_func := SieveMatchingOfN|}.
 Next Obligation. intros α β H i. exact (H _ _). Qed.
 
 (** Extracting the descended values recovers the original matching data. *)

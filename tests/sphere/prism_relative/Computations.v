@@ -203,7 +203,9 @@ Definition base_vertex
 
 Program Definition time_projection
   : SimplicialCylinderF (Δ[2]) ⇒ I
-  := MakeNat {|nt n := {|func z := snd z|}|} {|nat_naturality := _|}.
+  := MakeNat
+    {|nt n := MakeFunS_resp {|resp_func z := snd z|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros [a t] [a' t'] [E F]. exact F. Defined.
 Next Obligation. reflexivity. Defined.
 

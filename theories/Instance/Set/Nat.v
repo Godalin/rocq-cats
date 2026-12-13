@@ -26,9 +26,7 @@ Program Definition NatS@{u r}
 
 Program Definition zero_resp@{u r +}
   : UnitS@{u r} →r NatS@{u r}
-  :=
-  {|func _ := O
-  |}.
+  := MakeFunS_resp {|resp_func _ := O|}.
 Next Obligation. intros x y p. reflexivity. Defined.
 
 (** Successor as a respectful natural-number map. *)
@@ -37,9 +35,7 @@ Next Obligation. intros x y p. reflexivity. Defined.
 
 Program Definition succ_resp@{u r +}
   : NatS@{u r} →r NatS@{u r}
-  :=
-  {|func := S
-  |}.
+  := MakeFunS_resp {|resp_func := S|}.
 Next Obligation. intros n m p. destruct p. reflexivity. Defined.
 
 (** The respectful map defined by natural-number recursion. *)
@@ -49,10 +45,10 @@ Next Obligation. intros n m p. destruct p. reflexivity. Defined.
 Program Definition nat_rec_resp@{u r +} {X : SetC@{u r}}
     (z : UnitS@{u r} →r X) (s : X →r X)
   : NatS@{u r} →r X
-  :=
-  {|func := fix iter (n : nat) : X :=
-     match n with O => z tt | S m => s (iter m) end
-  |}.
+  := MakeFunS_resp
+    {|resp_func := fix iter (n : nat) : X :=
+       match n with O => z tt | S m => s (iter m) end
+    |}.
 Next Obligation.
   intros n m p. destruct p. reflexivity.
 Defined.

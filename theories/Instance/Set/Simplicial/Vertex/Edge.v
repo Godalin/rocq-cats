@@ -83,9 +83,7 @@ Program Definition edge_simplex_resp@{u p +} {X : SetC} {C : Cat}
     (T : Fct (EqGpd X) C) (A B : X)
   : (@HomSet (VtxCat T) A B) →r
       (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 1
-  :=
-  {|func f := ⟨⟦ArrowChain f⟧Ch⟩ᵥ
-  |}.
+  := MakeFunS_resp {|resp_func f := ⟨⟦ArrowChain f⟧Ch⟩ᵥ|}.
 Next Obligation.
   intros f g H. apply (vertex_edge_comparison _ _
     (reflexivity (A : X)) (reflexivity (B : X))).

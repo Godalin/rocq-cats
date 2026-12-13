@@ -199,7 +199,7 @@ Proof.
   - intros H. transitivity ⟦simplex_element_resp α⟧Δ[X; n].
     + symmetry. apply simplex_element_η.
     + transitivity ⟦simplex_element_resp β⟧Δ[X; n].
-      * exact (@func_proper _ _ simplex_map_resp _ _ H).
+      * exact (func_proper simplex_map_resp _ _ H).
       * apply simplex_element_η.
 Qed.
 
