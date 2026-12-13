@@ -10,18 +10,22 @@ let any_attribute = Attributes.make_attribute (fun atts -> [], atts)
 let mixin_declaration = Procq.Entry.make "minks_declaration"
 
 let struct_declaration = Procq.Entry.make "minks_struct_declaration"
-(* The clause word "exports" remains available as a Rocq identifier. *)
+(* Read clause words contextually so they remain usable as Rocq identifiers. *)
 let parent_input = Procq.Entry.of_parser "minks_parent_input"
   { parser_fun = fun kw stream ->
     match Gramlib.LStream.peek_nth kw 0 stream with
-    | Some (Tok.IDENT "exports" | Tok.KEYWORD ("exports" | "with" | "," | ".")) -> Error ()
+    | Some (Tok.IDENT "exports" | Tok.KEYWORD ("extends" | "exports" | "with" | "," | ".")) -> Error ()
     | _ -> Ok () }
 
-let exports_word = Procq.Entry.of_parser "minks_exports_word"
+let clause_word word = Procq.Entry.of_parser ("minks_" ^ word ^ "_word")
   { parser_fun = fun kw stream ->
     match Gramlib.LStream.peek_nth kw 0 stream with
-    | Some (Tok.IDENT "exports" | Tok.KEYWORD "exports") -> Gramlib.LStream.junk kw stream; Ok ()
+    | Some (Tok.IDENT s | Tok.KEYWORD s) when String.equal word s ->
+        Gramlib.LStream.junk kw stream; Ok ()
     | _ -> Error () }
+
+let over_word = clause_word "over"
+let exports_word = clause_word "exports"
 
 module Cmd = Elpi_plugin.Rocq_elpi_arg_HOAS.Cmd
 
@@ -72,7 +76,7 @@ let prop = CAst.make (Constrexpr.CSort (None, Glob_term.UNamed [Constrexpr.CProp
 let polymorphic = CAst.make ("universes", Attributes.VernacFlagList
     [CAst.make ("polymorphic", Attributes.VernacFlagEmpty)])
 
-let declare_struct ~atts ((name, universes), binders, parents, slots, exports) =
+let declare_struct ~atts ((name, universes), binders, bases, parents, slots, exports) =
   let record_id = record_name (name, universes) in
   let header = record_id, binders in
   let loc = name.CAst.loc in
@@ -82,7 +86,10 @@ let declare_struct ~atts ((name, universes), binders, parents, slots, exports) =
     | Some [] -> CErrors.user_err (Pp.str "Expected a parent after extends.")
     | Some ps -> List.map parent_argument ps
   in
-  let fields, heads = List.split (Option.default [] slots) in
+  let bases = List.map (fun (key, ty) ->
+    (Struct_syntax.Base (key_name key), None), Some (parent_argument ty)
+  ) (Option.default [] bases) in
+  let fields, heads = List.split (bases @ Option.default [] slots) in
   let count = Cmd.Int (List.length parents) in
   let terms = parents @ List.filter_map Fun.id heads in
   let section_names = Environ.ids_of_named_context_val
@@ -128,15 +135,18 @@ GRAMMAR EXTEND Gram
   GLOBAL: mixin_declaration struct_declaration;
   struct_declaration:
     [ [ name = ident_decl; bs = LIST0 closed_binder;
+        bases = OPT [ over_word; xs = LIST1 struct_base SEP "," -> { xs } ];
         ps = OPT [ "extends"; ps = LIST0 struct_parent SEP "," -> { ps } ];
         slots = OPT [ "with"; cs = LIST1 struct_slot SEP "," -> { cs } ];
         exports = OPT [ exports_word; es = LIST1 struct_export SEP "," -> { es } ] ->
-          { name, List.concat bs, ps, slots, Option.default [] exports } ] ];
+          { name, List.concat bs, bases, ps, slots, Option.default [] exports } ] ];
   struct_export:
     [ [ name = export_atom; keys = OPT [ "["; ks = LIST0 export_atom SEP ","; "]" -> { ks } ] ->
           { name, keys } ] ];
   export_atom:
     [ [ q = qualid -> { key_name q } | s = string -> { field_name s } ] ];
+  struct_base:
+    [ [ key = qualid; ":"; ty = struct_parent -> { key, ty } ] ];
   struct_parent:
     [ [ "@"; head = term LEVEL "0";
         args = LIST0 [ parent_input; a = term LEVEL "9" -> { a } ] ->

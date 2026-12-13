@@ -18,7 +18,8 @@ Elpi Accumulate File minks.relative.
 Elpi Accumulate lp:{{
   pred usage.
   usage :-
-    coq.error "Usage: Minks.Struct Name [extends Parent arg ..., ...]"
+    coq.error "Usage: Minks.Struct Name [over key : TypeHead arg ..., ...]"
+      "[extends Parent arg ..., ...]"
       "[with key : Mixin | old as new | [keys] : Export, ...]"
       "[exports Interface [key, ...], ...].".
 
@@ -39,6 +40,11 @@ Elpi Accumulate lp:{{
     if (coq.env.global _ T ; T = sort _) (Label = Text)
       (Label is "(" ^ Text ^ ")").
 
+  % A registered mixin contributes its recorded dependencies through with.
+  pred check-base i:term.
+  check-base Ty :-
+    if (mixin-head Ty (some Ref)) (coq.error "Use with for a registered mixin:" Ref) true.
+
   % The command passes the whole application so Rocq elaborates dependent
   % arguments, implicit conversions and holes at their expected types.
   pred resolve-parent i:argument, o:struct-parent.
@@ -47,7 +53,7 @@ Elpi Accumulate lp:{{
     coq.safe-dest-app T Head Args, coq.env.global Ref Head,
     std.map Args argument-label Labels,
     if (Ref = indt I, struct-spec I _ _) (Parent = named-parent I Labels)
-      (Parent = native-parent (ref-head Ref) Labels).
+      (check-base T, Parent = native-parent (ref-head Ref) Labels).
 
   % The wrapper's single field must have exactly the written native type.
   pred parent-type i:struct-parent, i:argument, o:(pair inductive term).
@@ -84,7 +90,8 @@ Elpi Accumulate lp:{{
   % native fields with the same key may also share, as for aliased heads.
   pred can-share i:comp, i:list identity, i:id, i:list id, i:option gref.
   can-share (comp K _ _ _ _ _) Class _ _ _ :- meets K Class, !.
-  can-share (comp _ Key [] none _ _) _ Key [] none.
+  can-share (comp [origin P | _] Key [] none _ _) [origin Q | _] Key [] none :-
+    projection-identity P (pr _ (pr ff _)), projection-identity Q (pr _ (pr ff _)).
 
   % An explicitly renamed spelling wins over its original; among renamed
   % spellings the first parent wins. Every other spelling is retired.
@@ -120,7 +127,7 @@ Elpi Accumulate lp:{{
   merge-parents [] Cs Rev K :-
     std.rev Rev Branches,
     std.partition Cs (c\ sigma x\ comp-var c x, shared-var x Branches) Shared Rest,
-    std.append Shared Rest Ordered, distinct-spellings Ordered, K Ordered Branches.
+    std.append Shared Rest Ordered, K Ordered Branches.
   merge-parents [P | Ps] Cs Rev K :-
     parent-instance P Ty, constructor-fields P Ty Fields, field-classes P Rows,
     merge-rows Fields Rows Cs [] (cs\xs\ merge-parents Ps cs [xs | Rev] K).
@@ -328,6 +335,12 @@ Elpi Accumulate lp:{{
     C = comp A _ H M X T,
     std.map Cs (c\d\ if (c = C) (d = comp A New [Old | H] M X T) (d = c)) Renamed,
     add-entries Slots Renamed Ls [New | Rs] K.
+  add-entries [pending (base-key Raw) Ty none | Slots] Cs Ls Rs K :- !,
+    binding-key Raw Key Source, require-fresh Cs Key,
+    check-base Ty,
+    Bindings = [pr Key Source],
+    add-batch (prod `_` Ty _\ sort prop) Bindings Cs
+      (cs\ added-entry Slots Cs cs Bindings [] Ls Rs K).
   add-entries [pending Binder Head Selection | Slots] Cs Ls Rs K :-
     entry-names Binder Head Bindings Projections,
     std.fold Bindings [] (b\seen\out\ sigma k\ b = pr k _,
@@ -486,9 +499,17 @@ Elpi Accumulate lp:{{
   build Name Applications Slots Exports :-
     struct-ancestors Applications FlatParents,
     std.assert! (ancestors FlatParents [] All) "Could not read the ancestors",
-    merge-parents FlatParents [] [] (inherited\branches\
-      add-entries Slots inherited [] [] (cs\locals\renames\
-        complete Name Applications FlatParents All branches cs locals renames Exports)).
+    std.partition Slots (s\ s = pending (base-key _) _ _) Bases Entries,
+    add-entries Bases [] [] [] (bases\rows\_\
+      merge-parents FlatParents [] [] (inherited\branches\
+        sigma initial fixed scopes\
+        std.append bases inherited initial, distinct-spellings initial,
+        % A bare export fixes the base tuple and the shared inherited fields.
+        std.map bases comp-var fixed,
+        if (branches = []) (scopes = [fixed])
+          (std.map branches (b\s\ std.append fixed b s) scopes),
+        add-entries Entries initial rows [] (cs\locals\renames\
+          complete Name Applications FlatParents All scopes cs locals renames Exports))).
 
   pred complete i:id, i:list struct-parent, i:list inductive, i:list inductive,
       i:list (list term), i:list comp, i:list local-row, i:list id,
@@ -498,6 +519,8 @@ Elpi Accumulate lp:{{
       if (e = pr _ (some ks)) (std.forall ks (k\ if (keyed Cs k _) true (require-fresh Cs k))) true),
     add-distinct FlatParents [] ParentsRev, std.rev ParentsRev Parents,
     std.map-filter Locals (l\p\ sigma x f\ l = local-row x _ _ (some f), p = pr x f) Projections,
+    if (primary-base Cs C, head-ref {comp-type C} (indt B), std.mem All B)
+      (coq.error "The primary base is also a flattened ancestor:" B) true,
     declare-packed Name Parents Cs Projections I Args,
     register-keys I Cs Locals (
       register-aliases I Cs Renames,

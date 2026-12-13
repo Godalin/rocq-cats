@@ -153,6 +153,7 @@ Minks.Mixin Name binders
 
 ```text
 Minks.Struct Name binders
+  [over key : TypeHead ordinaryArg ..., ...]
   [extends Parent ordinaryArg ..., ...]
   [with entry, ...]
   [exports Interface [parameterKeyOrStructure, ...], ...].
@@ -163,8 +164,36 @@ appear in the order shown. The brackets around a clause above indicate
 optional syntax. The key lists inside `with` and `exports` use literal
 square brackets.
 
+#### Whole bases and flattened parents
+
+Use `over` to keep a value intact. Use `extends` to inherit the components
+of a registered structure. A native type and a Minks structure have the
+same meaning after `over`. Each entry binds one ordinary component key.
+It creates no extra wrapper, parent edge or packing function.
+
+```coq
+Minks.Struct LeftModule
+  over vectors : AbGroup, scalars : Ring
+  with  hasScalarAction : HasScalarAction [scalars, vectors]
+  exports ModuleOn.
+
+Minks.Struct VectorSpace
+  extends LeftModule
+  with  [scalarComm, scalarInverse] : IsField [scalars].
+```
+
+Here `M : LeftModule` can be used as an `AbGroup`. Write
+`LeftModule_scalars M` to select its ring. The two values can have different
+carriers. `VectorSpace` keeps the same ring and action and adds just the
+missing field structure. See [Linear.v](examples/Linear.v).
+
 #### Fields and dependencies
 
+- **Base arguments.** Each `over` type is a global type application or
+  `Type`, elaborated under the header with the argument syntax of `extends`.
+  Separate entries may use the same head and even the same arguments.
+  Key identity, freshness and renaming follow the ordinary rules below.
+  Use `with` for a registered primitive or exported mixin.
 - **Parent arguments.** Use `extends @Parent A x` to pass all parameters
   of a packed or native parent positionally, including implicit ones.
   For example, `@CartFct C D TC PC` supplies both categories followed by
@@ -219,14 +248,15 @@ square brackets.
   competing renamed spellings the first parent wins. All other spellings
   remain reserved. Unrelated fields cannot claim a renamed or retired key.
 - **Field and constructor order.**
-  1. Visit direct parents from left to right. Traverse each parent's
+  1. Store each local `over` base once in source order.
+  2. Visit direct parents from left to right. Traverse each parent's
      flattened fields in order and merge matching keys. Place components
      common to two or more direct parents before the other inherited
      components, keeping their first-encounter order within each group.
-  2. Append any new `with` components in declaration order. `MakeName` takes
+  3. Append any new `with` components in declaration order. `MakeName` takes
      these fields in the resulting order.
 - **Argument resolution.** At a `with` entry, the available fields are
-  the inherited fields, and the preceding entries in `with`.
+  the `over` bases, inherited fields and preceding entries in `with`.
   A bracketed argument list can also name a declaration parameter or a
   visible section assumption.
   A name shared by an assumption and a field is ambiguous. Omitted lists
@@ -308,12 +338,17 @@ without adding a constructor argument or dropping the view.
   packing function, such as `MakeMagma` or `SemigroupOfMagma`. In Rocq 9.3,
   a record literal (`{| ... |}`) is rejected when the record contains an
   anonymous definition, even if the literal supplies every stored field.
-- **Coercions.** Among the generated ancestor functions, Minks registers
-  those to directly listed Minks parents. Rocq can follow the resulting
-  coercion paths to more distant ancestors.
+- **Coercions.** The first whole value in the final layout is primary.
+  Its projection is `NameToHead` (or `Name_key` for `Type`). Only this
+  base projection is a coercion. Further bases use `Name_key` explicitly.
+  A relative interface retains the same choice even when the primary
+  base is fixed. A direct parent view is a coercion only if it has no
+  primary base or its primary key maps to the child's primary key.
+  Otherwise its `To` and `Of` maps remain explicit, preventing a second
+  implicit path. A primary base cannot also be a flattened ancestor.
 - **Canonical Structures.** A generated view to a declared Minks ancestor
-  is also canonical when every automatically registered component instance
-  of that ancestor keeps the same default key in the new structure. This lets
+  is also canonical when it preserves the primary base and every default instance
+  of that ancestor keeps the same key in the new structure. This lets
   Rocq infer the ancestor from a known projection while preserving
   explicit choices such as two selected points.
 - **Views inferred from fields.** The command also compares the new
@@ -340,10 +375,11 @@ without adding a constructor argument or dropping the view.
 #### Relative interfaces with `exports`
 
 - **Selection.** Each listed interface is generated from the same packed
-  field list, in `exports` declaration order. A bare export fixes the keys shared by
-  all direct parents. With one parent it fixes that parent's entire layout;
-  with zero parents it fixes zero keys. Brackets select the given keys and
-  their transitive dependencies. An explicit `[]` fixes zero fields.
+  field list, in `exports` declaration order. A bare export fixes the local
+  `over` bases plus the keys shared by all direct parents. With one parent
+  this includes its entire layout. With no parents only `over` is fixed.
+  Brackets select the given keys and their transitive dependencies.
+  An explicit `[]` fixes zero fields.
   At least one component must remain after dependency closure. An invalid
   export rejects the whole `Minks.Struct` command, including earlier
   exports in the same list.

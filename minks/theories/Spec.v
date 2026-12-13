@@ -343,6 +343,11 @@ Elpi File minks.spec lp:{{
   pred class-comp i:list comp, i:list identity, o:comp.
   class-comp Cs Class C :- std.mem Cs C, C = comp K _ _ _ _ _, meets Class K, !.
 
+  % Whole bases are values. Only the first is an implicit view.
+  pred primary-base i:list comp, o:comp.
+  primary-base [C | Cs] Base :-
+    if (C = comp _ _ _ none _ _) (Base = C) (primary-base Cs Base).
+
   % The first component of each class head in the packed order is the
   % default instance of that class.
   pred auto-instance i:list comp, i:comp.
