@@ -18,8 +18,9 @@ Module M := PromonadCoend.Model.
 Module S := SmallModel.
 Definition Q : @StrongProf _ S.MC := MakeStrongProf M.P M.SP.
 Definition O := StrongPromonadMonoidObj S.MC S.HC Q M.H M.HS.
-Example selected_carrier : MonoidObjToOb O = Q := eq_refl.
-Example selected_strength : hasProfStrength (MonoidObjToOb O) = M.SP := eq_refl.
+Example selected_carrier : (O : @Ob (@StrongProfCat _ S.MC)) = Q := eq_refl.
+Example selected_strength
+  : hasProfStrength (O : @Ob (@StrongProfCat _ S.MC)) = M.SP := eq_refl.
 Example selected_multiplication
   : (m[O]).1 = @PromonadCompN S.C M.P M.H (S.HC Q Q) := eq_refl.
 Definition left_law := monoid_obj_unit_l (@isMonoidObj _ _ _ (hasMonoidObj O)).

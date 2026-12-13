@@ -17,12 +17,11 @@ From Cats Require Import
 
 Program Definition FreeCat (G : Graph)
   : Cat
-  :=
-  {|Ob := G
-  ; HomSet := PathS G
-  ; id x := εG x
-  ; comp x y z g f := g ∘P f
-  |}.
+  := MakeCat G
+    {|CatHomSet := PathS G
+    ; cat_id x := εG x
+    ; cat_comp x y z g f := g ∘P f
+    |}.
 Next Obligation. apply path_id_r. Qed.
 Next Obligation. apply path_id_l. Qed.
 Next Obligation. apply path_assoc. Qed.

@@ -15,15 +15,14 @@ From Cats Require Import Cat.Core.
 
     [SetCat] 承担普通数学中集合范畴的作用；[SetC] 也用于 Yoneda 引理。 *)
 
-Program Canonical SetCat@{u p +}
+Canonical SetCat@{u p +}
   : Cat
-  :=
-  {|Ob := SetC@{u p}
-  ; HomSet := FunS
-  ; id _ := id_resp
-  ; comp _ _ _ := comp_resp
-  ; comp_proper _ _ _ := comp_resp_proper
-  ; comp_id_r _ _ := comp_resp_id_r
-  ; comp_id_l _ _ := comp_resp_id_l
-  ; comp_assoc _ _ _ _ := comp_resp_assoc
-  |}.
+  := MakeCat SetC@{u p}
+    {|CatHomSet := FunS
+    ; cat_id _ := id_resp
+    ; cat_comp _ _ _ := comp_resp
+    ; cat_comp_proper _ _ _ := comp_resp_proper
+    ; cat_comp_id_r _ _ := comp_resp_id_r
+    ; cat_comp_id_l _ _ := comp_resp_id_l
+    ; cat_comp_assoc _ _ _ _ := comp_resp_assoc
+    |}.

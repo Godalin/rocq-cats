@@ -24,12 +24,11 @@ From Cats Require Import
 
 Program Definition CoreCat (C : Cat)
   : Cat
-  :=
-  {|Ob := @Ob C
-  ; HomSet X Y := SubsetS (HomSet X Y) (@is_iso C X Y)
-  ; id X := @iso_refl C X
-  ; comp X Y Z g f := iso_trans f g
-  |}.
+  := MakeCat (@Ob C)
+    {|CatHomSet X Y := SubsetS (HomSet X Y) (@is_iso C X Y)
+    ; cat_id X := @iso_refl C X
+    ; cat_comp X Y Z g f := iso_trans f g
+    |}.
 Next Obligation.
   intros f f' Hf g g' Hg.
   exact (@comp_proper C _ _ _ f.1 f'.1 Hf g.1 g'.1 Hg).

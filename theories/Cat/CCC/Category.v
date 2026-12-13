@@ -59,13 +59,12 @@ Canonical CCCFctS (C D : CCC)
 
 (** 范畴律复用已有函子单位及结合比较，不要求对象映射或证明字段相等。 *)
 
-Program Canonical CCCCat
-  : Cat
+Program Definition CCC_HasCat
+  : HasCat CCC
   :=
-  {|Ob := CCC
-  ; HomSet := CCCFctS
-  ; id := IdCCCF
-  ; comp _ _ _ := CompCCCF
+  {|CatHomSet := CCCFctS
+  ; cat_id := IdCCCF
+  ; cat_comp _ _ _ := CompCCCF
   |}.
 Next Obligation.
   intros F F' HF G G' HG.
@@ -74,6 +73,14 @@ Defined.
 Next Obligation. exact (CompF_id_r f). Defined.
 Next Obligation. exact (CompF_id_l f). Defined.
 Next Obligation. exact (CompF_assoc f g h). Defined.
+
+(** Pack the category of cartesian closed categories with the chosen structure. *)
+
+(** 用选定的结构打包笛卡尔闭范畴的范畴。 *)
+
+Canonical CCCCat
+  : Cat
+  := MakeCat CCC CCC_HasCat.
 
 (** This category of CCCs is an object of a larger [CatCat], itself an
     object of a still larger [CatCat]. Each right-associated annotation

@@ -22,16 +22,15 @@ Local Open Scope nat_scope.
 
 Program Definition NatHomCat
   : Cat
-  :=
-  {|Ob := unit
-  ; HomSet _ _ :=
-    {|carrier := nat
-    ; carrier_equiv := eq
-    ; carrier_setoid := eq_equivalence
-    |}
-  ; id _ := 0
-  ; comp _ _ _ m n := m + n
-  |}.
+  := MakeCat unit
+    {|CatHomSet _ _ :=
+      {|carrier := nat
+      ; carrier_equiv := eq
+      ; carrier_setoid := eq_equivalence
+      |}
+    ; cat_id _ := 0
+    ; cat_comp _ _ _ m n := m + n
+    |}.
 Next Obligation. lia. Defined.
 Next Obligation. reflexivity. Defined.
 Next Obligation. lia. Defined.

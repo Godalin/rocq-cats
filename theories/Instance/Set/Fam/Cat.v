@@ -189,22 +189,29 @@ Qed.
 (** 相干广集族及族态射组成的范畴。基底层级 [u e] 与纤维层级 [v q] 相互独立。
     [s] 限制纤维传输的大小，[r] 限制基底映射保相等性的大小。 *)
 
-Canonical Structure FamCat@{o h p l r u e s v q}
-  : Cat@{o h p l l}
+Definition FamC_HasCat@{o h p l r u e s v q}
+  : HasCat@{o h p l l} FamC@{u e s v q}
   :=
-  {|Ob := FamC@{u e s v q}
-  ; HomSet U V :=
+  {|CatHomSet U V :=
       {|carrier := FamF U V
       ; carrier_equiv := FamFEq
       ; carrier_setoid := FamFEq_Equivalence
       |}
-  ; id _ := fam_id@{v s u r q e}
-  ; comp _ _ _ := fam_comp
-  ; comp_proper _ _ _ := fam_comp_proper
-  ; comp_id_r _ _ := fam_comp_id_r
-  ; comp_id_l _ _ := fam_comp_id_l
-  ; comp_assoc _ _ _ _ := fam_comp_assoc
+  ; cat_id _ := fam_id@{v s u r q e}
+  ; cat_comp _ _ _ := fam_comp
+  ; cat_comp_proper _ _ _ := fam_comp_proper
+  ; cat_comp_id_r _ _ := fam_comp_id_r
+  ; cat_comp_id_l _ _ := fam_comp_id_l
+  ; cat_comp_assoc _ _ _ _ := fam_comp_assoc
   |}.
+
+(** Pack the category of coherent families with the chosen structure. *)
+
+(** 用选定的结构打包相干族范畴。 *)
+
+Canonical FamCat@{o h p l r u e s v q}
+  : Cat@{o h p l l}
+  := MakeCat FamC@{u e s v q} FamC_HasCat@{o h p l r u e s v q}.
 
 (** ** Base and Total-Space Functors *)
 

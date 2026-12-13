@@ -62,11 +62,11 @@ Arguments isMonoidObj {_ _} _ {_}.
 
 Minks.Struct MonoidObj (C : Cat)
     `{MC : !HasMonoidal C}
-  over monoidObject : @Ob C
+  over monoidObject : Cat_objects C
   with  hasMonoidObj as hasMonoidObj
     : HasMonoidObj [C, MC, monoidObject].
 
-Arguments MonoidObjToOb {_ _} _.
+Arguments MonoidObjToCat_objects {_ _} _.
 Arguments MakeMonoidObj {_ _} _ _.
 Arguments hasMonoidObj {_ _} _.
 
@@ -180,12 +180,11 @@ Section MonoidCategories.
 Program Definition MonoidCat@{s o +} (C : Cat)
     `{MC : !HasMonoidal@{_ _ _ _ s _ _ _} C}
   : Cat@{o _ _ _ _}
-  :=
-  {|Ob := MonoidObj C
-  ; HomSet := MonoidHomS
-  ; id := monoid_hom_id
-  ; comp _ _ _ := monoid_hom_comp
-  |}.
+  := MakeCat (MonoidObj C)
+    {|CatHomSet := MonoidHomS
+    ; cat_id := monoid_hom_id
+    ; cat_comp _ _ _ := monoid_hom_comp
+    |}.
 Next Obligation.
   intros [g Hg] [g' Hg'] Eg [f Hf] [f' Hf'] Ef.
   exact (comp_proper g g' Eg f f' Ef).

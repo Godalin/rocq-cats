@@ -255,7 +255,7 @@ Proof.
     + exact tt.
   - rewrite arrow_apply_pair_post. unfold k.
     rewrite comp_assoc, <- fmap_comp.
-    transitivity (f ∘ arr[AA; id_resp (X := X)]).
+    transitivity (f ∘ arr[AA; id[X]]).
     + apply comp_proper; [reflexivity |]. apply fmap_proper.
       intros x. reflexivity.
     + rewrite fmap_id, comp_id_r. reflexivity.

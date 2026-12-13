@@ -1205,7 +1205,7 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 | `mor m` | `MonoToHom m`, or `m` at the expected Hom type | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
 | `Build_Mono X Y f H` | `MakeMono f {\|mor_mono := H\|}` | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
 | `object_of_Sub m` for `m : X ↣ Y` | Use the domain `X` directly. A subobject coerces to its own domain. | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
-| `sub s` | `SubToOb s`, or `s` at the expected object type | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
+| `sub s` | `SubToCat_objects s`, or `s` at the expected object type | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
 | `sub_mono _ s` | `sub_mono s`, or `s` at the expected Mono or Hom type | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
 | `Build_Sub X A m` | `MakeSub A {\|sub_mono := m\|}` | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
 | `SubFactorPreorder X` | The inferred `Sub_le_PreOrder` instance for `Sub_le X` | [Cat/Morphism.v](../../theories/Cat/Morphism.v) |
@@ -1783,6 +1783,9 @@ and the `hasFct` coercion exposes it on an ordinary functor.
 
 | Earlier presentation | Current presentation |
 | --- | --- |
+| `Build_Cat` | `MakeCat O A` with `A : HasCat O` |
+| Object field `Ob` | `Cat_objects`, written `Ob` or supplied by coercion |
+| `SubToOb`, `MonoidObjToOb` | `SubToCat_objects`, `MonoidObjToCat_objects` or the coercion to the object type |
 | `BinoidalCat C` | `HasBinoidal C`; the complete `BinoidalCat` owns `C` |
 | `BinoidalC` | Stored `BinoidalCatToCat` |
 | `PremonoidalB` | `PremonoidalCatToBinoidalCat` on the complete record |

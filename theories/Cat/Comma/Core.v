@@ -158,12 +158,11 @@ Arguments comma_comp {_ _ _ _ _ _ _ _} _ _.
 
 Program Definition Comma {A B C : Cat} (F : Fct A C) (G : Fct B C)
   : Cat
-  :=
-  {|Ob := CommaOb F G
-  ; HomSet := CommaHomS
-  ; id := comma_id
-  ; comp _ _ _ := comma_comp
-  |}.
+  := MakeCat (CommaOb F G)
+    {|CatHomSet := CommaHomS
+    ; cat_id := comma_id
+    ; cat_comp _ _ _ := comma_comp
+    |}.
 Next Obligation.
   intros g g' [Hl Hr] f f' [Kl Kr]. split; apply comp_proper; assumption.
 Qed.

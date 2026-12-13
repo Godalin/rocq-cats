@@ -47,15 +47,15 @@ Let S (Z : Ty B) := @ExpContextCat T syntax_products syntax_exponentials Z.
 (** 显式组装原自然 Hom、恒等与复合。 *)
 
 Program Definition TermFunctionCat (Z : Ty B) : Cat@{b l l l l}
-  := {|Ob := Ty B
-      ; HomSet A U := @HomSet N (P Z) (P (ty_arr A U))
-      ; Cats.Cat.Core.id A := TermIdentityN Z A
-      ; Cats.Cat.Core.comp A U V := TermComposeN Z A U V
-      ; comp_proper A U V := term_compose_proper Z A U V
-      ; comp_id_r A U := term_compose_id_r Z A U
-      ; comp_id_l A U := term_compose_id_l Z A U
-      ; comp_assoc A U V W := term_compose_assoc Z A U V W
-      |}.
+  := MakeCat (Ty B)
+    {|CatHomSet A U := @HomSet N (P Z) (P (ty_arr A U))
+    ; cat_id A := TermIdentityN Z A
+    ; cat_comp A U V := TermComposeN Z A U V
+    ; cat_comp_proper A U V := term_compose_proper Z A U V
+    ; cat_comp_id_r A U := term_compose_id_r Z A U
+    ; cat_comp_id_l A U := term_compose_id_l Z A U
+    ; cat_comp_assoc A U V W := term_compose_assoc Z A U V W
+    |}.
 
 (** The original representation acts on fixed-context source arrows. *)
 

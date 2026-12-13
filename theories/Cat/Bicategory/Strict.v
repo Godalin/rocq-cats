@@ -209,16 +209,15 @@ Context (K : StrictTwoCat).
 
 Definition StrictCellCat
   : Cat
-  :=
-  {|Ob := K
-  ; HomSet X Y := ObSet (StrictHomEqCat X Y)
-  ; id X := 𝟙₁ X
-  ; comp X Y Z g f := g ∘₁ f
-  ; comp_proper := comp1_proper
-  ; comp_id_r := comp1_id_r
-  ; comp_id_l := comp1_id_l
-  ; comp_assoc := comp1_assoc
-  |}.
+  := MakeCat K
+    {|CatHomSet X Y := ObSet (StrictHomEqCat X Y)
+    ; cat_id X := 𝟙₁ X
+    ; cat_comp X Y Z g f := g ∘₁ f
+    ; cat_comp_proper := comp1_proper
+    ; cat_comp_id_r := comp1_id_r
+    ; cat_comp_id_l := comp1_id_l
+    ; cat_comp_assoc := comp1_assoc
+    |}.
 
 (** Compatibility with horizontal composition for [cell2_transport]. *)
 

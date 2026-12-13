@@ -19,16 +19,15 @@ Local Open Scope algebra_scope.
 
 Program Definition MonoidCat (M : Monoid)
   : Cat
-  :=
-  {|Ob := unit
-  ; HomSet _ _ := M
-  ; id _ := 1
-  ; comp _ _ _ g f := g ⋅ f
-  ; comp_proper _ _ _ := mul_proper
-  ; comp_id_r _ _ := mul_unit_r
-  ; comp_id_l _ _ := mul_unit_l
-  ; comp_assoc _ _ _ _ := mul_assoc
-  |}.
+  := MakeCat unit
+    {|CatHomSet _ _ := M
+    ; cat_id _ := 1
+    ; cat_comp _ _ _ g f := g ⋅ f
+    ; cat_comp_proper _ _ _ := mul_proper
+    ; cat_comp_id_r _ _ := mul_unit_r
+    ; cat_comp_id_l _ _ := mul_unit_l
+    ; cat_comp_assoc _ _ _ _ := mul_assoc
+    |}.
 
 Notation "'B(' M ')'" := (MonoidCat M) : cat_scope.
 

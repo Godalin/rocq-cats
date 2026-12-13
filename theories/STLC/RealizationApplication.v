@@ -172,7 +172,7 @@ Definition RealizationArrowComparisonM (A U : Ty B)
 
 Lemma realization_arrow_comparison_eval (A U : Ty B)
   : eval ∘ (RealizationArrowComparisonM A U × id) ≈ RealizationGluingAppM A U.
-Proof. apply exp_β. Qed.
+Proof. exact (exp_β (RealizationGluingAppM A U)). Qed.
 
 (** This is the unique map into the supplied exponential with that
     evaluation equation; it is not an inverse or a closure theorem. *)

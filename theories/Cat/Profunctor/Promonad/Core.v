@@ -303,12 +303,11 @@ Qed.
 
 Program Definition PromonadCompCat
   : Cat
-  :=
-  {|Ob := C
-  ; HomSet X Y := P (X,Y)
-  ; id X := pureᵖ[H; id[X]]
-  ; comp X Y Z g f := f ⋙ᵖ[H] g
-  |}.
+  := MakeCat C
+    {|CatHomSet X Y := P (X,Y)
+    ; cat_id X := pureᵖ[H; id[X]]
+    ; cat_comp X Y Z g f := f ⋙ᵖ[H] g
+    |}.
 Next Obligation.
   intros g g' Eg f f' Ef. apply func_proper. exact (Ef,Eg).
 Qed.

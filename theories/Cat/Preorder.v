@@ -18,15 +18,14 @@ From Cats Require Import Cat.Functor.Core.
 Program Definition PreorderCatAt@{x r p l} {X : Type@{x}}
     (R : crelation@{x r} X) `{HR : !PreOrder R}
   : Cat@{x r p l l}
-  :=
-  {|Ob := X
-  ; HomSet x y :=
-      {|carrier := R x y
-      ; carrier_equiv _ _ := unit
-      |}
-  ; id x := reflexivity x
-  ; comp x y z g f := transitivity f g
-  |}.
+  := MakeCat X
+    {|CatHomSet x y :=
+        {|carrier := R x y
+        ; carrier_equiv _ _ := unit
+        |}
+    ; cat_id x := reflexivity x
+    ; cat_comp x y z g f := transitivity f g
+    |}.
 Next Obligation. split; repeat intro; exact tt. Defined.
 Next Obligation. repeat intro; exact tt. Defined.
 Next Obligation. exact tt. Defined.

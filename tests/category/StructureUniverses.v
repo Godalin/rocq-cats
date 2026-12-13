@@ -21,6 +21,34 @@ From Cats Require Import
     Exercise categorical clients and computation of selected product and
     inverse witnesses here. *)
 
+(** ** Categories on a Shared Object Type
+
+    The packed operations must use the selected structure even when a
+    second instance is available at the same object type. *)
+
+Section SelectedCategory.
+Universes o h p l r.
+Constraint h < p, p < r, r < l, l < o.
+Context {O : Type@{o}} (A : HasCat@{o h p l r} O)
+  `{B : !HasCat@{o h p l r} O}.
+
+Let C := MakeCat O A.
+
+Example category_selected_homs (X Y : O)
+  : @HomSet C X Y = @CatHomSet O A X Y
+  := eq_refl.
+
+Example category_selected_id (X : O)
+  : @id C X = @cat_id O A X
+  := eq_refl.
+
+Example category_selected_rewrite {X Y Z : C}
+    (f g : Hom Y Z) (h : Hom X Y) (e : f ≈ g)
+  : f ∘ h ≈ g ∘ h.
+Proof. rewrite e. reflexivity. Qed.
+
+End SelectedCategory.
+
 (** ** Functors on Fixed Maps
 
     A second choice between the same categories must not change the

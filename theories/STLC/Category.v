@@ -44,14 +44,13 @@ From Cats Require Import Cat.Terminal.
 
 Program Definition CtxCat@{b e l +} (B : Type@{b})
   : Cat@{b b e l l}
-  :=
-  {|Ob := Ctx B
-  ; HomSet := SubS@{b e}
-  ; id _ := sub_id
-  ; comp _ _ _ := sub_comp
-  ; comp_proper _ _ _ σ σ' H τ τ' K A x
-      := sub_comp_tm_proper@{b e l} σ σ' H τ τ' K A x
-  |}.
+  := MakeCat (Ctx B)
+    {|CatHomSet := SubS@{b e}
+    ; cat_id _ := sub_id
+    ; cat_comp _ _ _ := sub_comp
+    ; cat_comp_proper _ _ _ σ σ' H τ τ' K A x
+        := sub_comp_tm_proper@{b e l} σ σ' H τ τ' K A x
+    |}.
 Next Obligation.
   apply sub_tm_eq_of_eq@{b e b b}. apply sub_comp_id_r.
 Defined.

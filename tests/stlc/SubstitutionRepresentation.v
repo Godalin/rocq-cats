@@ -25,7 +25,7 @@ Let C := CtxCat@{b e l} B.
 Local Instance products : HasProduct C := CtxCat_HasProduct B.
 
 Definition application_substitution_map
-  : SubstitutionSyntaxN@{b e l _ _ _ _ _ _ _} (Γ ▻ A) U
+  : SubstitutionSyntaxN@{b e l _ _ _ _} (Γ ▻ A) U
   := SubstitutionSyntaxOfTerm (singleton_eval A U).
 
 Example application_term_native
@@ -49,7 +49,7 @@ Example application_restricts_actual_inclusion {Δ Θ : Ctx B}
   : SubTmEq@{b e _}
       (application_substitution_map Δ (σ ∘Sub RenSub ρ))
       ((application_substitution_map Θ σ) ∘Sub RenSub ρ).
-Proof. exact (substitution_syntax_rename@{b e l r _ _ _ _ _ _ _ _ _ _ _}
+Proof. exact (substitution_syntax_rename@{b e l r _ _ _ _ _ _ _ _ _}
   application_substitution_map σ ρ). Qed.
 
 Example application_η
@@ -66,7 +66,7 @@ Proof.
 Qed.
 
 Example transpose_actual_rewrite
-    (α β : SubstitutionSyntaxN@{b e l _ _ _ _ _ _ _} (Γ ▻ A) U)
+    (α β : SubstitutionSyntaxN@{b e l _ _ _ _} (Γ ▻ A) U)
     (H : α ≈N β)
   : SubTmEq@{b e _} (substitution_syntax_transpose α)
       (substitution_syntax_transpose β).
@@ -76,19 +76,19 @@ Example generation_actual_rewrite (t u : Sub (Γ ▻ A) (∅ ▻ U))
     (H : SubTmEq@{b e _} t u)
   : SubTmEq@{b e _}
       (substitution_syntax_term
-        (SubstitutionSyntaxOfTerm t : SubstitutionSyntaxN@{b e l _ _ _ _ _ _ _} (Γ ▻ A) U))
+        (SubstitutionSyntaxOfTerm t : SubstitutionSyntaxN@{b e l _ _ _ _} (Γ ▻ A) U))
       (substitution_syntax_term
-        (SubstitutionSyntaxOfTerm u : SubstitutionSyntaxN@{b e l _ _ _ _ _ _ _} (Γ ▻ A) U)).
+        (SubstitutionSyntaxOfTerm u : SubstitutionSyntaxN@{b e l _ _ _ _} (Γ ▻ A) U)).
 Proof.
   assert (K :
-    (SubstitutionSyntaxOfTerm t : SubstitutionSyntaxN@{b e l _ _ _ _ _ _ _} (Γ ▻ A) U) ≈N
-    (SubstitutionSyntaxOfTerm u : SubstitutionSyntaxN@{b e l _ _ _ _ _ _ _} (Γ ▻ A) U)).
+    (SubstitutionSyntaxOfTerm t : SubstitutionSyntaxN@{b e l _ _ _ _} (Γ ▻ A) U) ≈N
+    (SubstitutionSyntaxOfTerm u : SubstitutionSyntaxN@{b e l _ _ _ _} (Γ ▻ A) U)).
   { apply substitution_syntax_of_term_proper. exact H. }
   rewrite K. reflexivity.
 Qed.
 
 Context (label : B).
-Context (probe_map : SubstitutionSyntaxN@{b e l _ _ _ _ _ _ _}
+Context (probe_map : SubstitutionSyntaxN@{b e l _ _ _ _}
   (ProbeCtx label) (ty_base label)).
 Check (probe_assignment_no_substitution_map label probe_map).
 
@@ -116,15 +116,15 @@ Section renaming_above.
 Universes b r e l.
 Constraint b < e, e < r, r < l.
 Context {B : Type@{b}} (Γ Δ Θ : Ctx B) (A U : Ty B).
-Context (α : SubstitutionSyntaxN@{b e l _ _ _ _ _ _ _} (Γ ▻ A) U).
+Context (α : SubstitutionSyntaxN@{b e l _ _ _ _} (Γ ▻ A) U).
 Context (σ : Sub Θ (Γ ▻ A)) (ρ : Ren Δ Θ).
 
 Check (substitution_syntax_transpose_β α).
 Check (substitution_syntax_transpose_component α σ).
 Check (substitution_syntax_transpose_unique α).
-Check (substitution_syntax_rename@{b e l r _ _ _ _ _ _ _ _ _ _ _} α σ ρ).
+Check (substitution_syntax_rename@{b e l r _ _ _ _ _ _ _ _ _} α σ ρ).
 Context (label : B).
-Context (probe_map : SubstitutionSyntaxN@{b e l _ _ _ _ _ _ _}
+Context (probe_map : SubstitutionSyntaxN@{b e l _ _ _ _}
   (ProbeCtx label) (ty_base label)).
 Check (probe_assignment_no_substitution_map label probe_map).
 

@@ -64,7 +64,7 @@ Definition probe_assignment {Δ : Ctx B} (σ : Sub Δ ProbeCtx) : Tm Δ T
     它将迫使不同的正规树 [f (f x)] 与 [f x] 相等。 *)
 
 Lemma probe_assignment_no_substitution_map
-    (α : SubstitutionSyntaxN@{b e l _ _ _ _ _ _ _} ProbeCtx T)
+    (α : SubstitutionSyntaxN@{b e l _ _ _ _} ProbeCtx T)
     (H : ∀ (Δ : Ctx B) (σ : Sub Δ ProbeCtx),
       TmEq@{b e _} (α Δ σ T 𝟘) (probe_assignment σ)) : False.
 Proof.

@@ -115,16 +115,15 @@ Qed.
 
 Program Definition ElementsCat
   : Cat
-  :=
-  {|Ob := PshElement P
-  ; HomSet X Y :=
-    {|carrier := ElementMap P X Y
-    ; carrier_equiv := ElementMapEq
-    ; carrier_setoid := ElementMapEq_Equivalence
-    |}
-  ; id := element_map_id
-  ; comp X Y Z := element_map_comp
-  |}.
+  := MakeCat (PshElement P)
+    {|CatHomSet X Y :=
+      {|carrier := ElementMap P X Y
+      ; carrier_equiv := ElementMapEq
+      ; carrier_setoid := ElementMapEq_Equivalence
+      |}
+    ; cat_id := element_map_id
+    ; cat_comp X Y Z := element_map_comp
+    |}.
 Next Obligation.
   intros g g' H f f' K. apply comp_proper; assumption.
 Qed.

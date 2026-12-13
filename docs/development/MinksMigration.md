@@ -588,6 +588,12 @@ foundation at a time and adapt all actual importers in its candidate.
 
 #### Packed inputs for D2 and D3
 
+`HasCat O` selects hom-sets, identities, composition and their laws on the
+object type `O`. Pack a choice with `MakeCat O A`. The public operations
+of `C : Cat` select `hasCat C` even when a different category structure on
+the same object type is in scope. Check reduction and setoid rewriting at
+distinct universe levels in [StructureUniverses.v](../../tests/category/StructureUniverses.v).
+
 `IsFct` states the laws on two supplied maps. The left and right tensor
 actions use it directly. `HasFct C D` chooses both maps and those laws
 together, and `MakeFct` packs one such choice. Keep the functor explicit

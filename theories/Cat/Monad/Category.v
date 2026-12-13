@@ -104,12 +104,11 @@ End MonadMorphisms.
 
 Program Definition MonadCat (C : Cat)
   : Cat
-  :=
-  {|Ob := Monad C
-  ; HomSet := MonadHomS
-  ; id := monad_hom_id
-  ; comp _ _ _ := monad_hom_comp
-  |}.
+  := MakeCat (Monad C)
+    {|CatHomSet := MonadHomS
+    ; cat_id := monad_hom_id
+    ; cat_comp _ _ _ := monad_hom_comp
+    |}.
 Next Obligation.
   intros [β Hβ] [β' Hβ'] Eβ [α Hα] [α' Hα'] Eα.
   exact (comp_proper (c := FctCat C C) β β' Eβ α α' Eα).

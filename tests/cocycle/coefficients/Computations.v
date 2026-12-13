@@ -62,15 +62,15 @@ Definition TokenS : SetC
      |}.
 
 Definition TokenCat : Cat
-  := {|Ob := unit
-     ; HomSet _ _ := TokenS
-     ; Cat.Core.id _ := tt
-     ; Cat.Core.comp _ _ _ _ _ := tt
-     ; comp_proper _ _ _ _ _ _ _ _ _ := false
-     ; comp_id_r _ _ _ := false
-     ; comp_id_l _ _ _ := false
-     ; comp_assoc _ _ _ _ _ _ _ := false
-     |}.
+  := MakeCat unit
+    {|CatHomSet _ _ := TokenS
+    ; cat_id _ := tt
+    ; cat_comp _ _ _ _ _ := tt
+    ; cat_comp_proper _ _ _ _ _ _ _ _ _ := false
+    ; cat_comp_id_r _ _ _ := false
+    ; cat_comp_id_l _ _ _ := false
+    ; cat_comp_assoc _ _ _ _ _ _ _ := false
+    |}.
 
 Definition TokenM := EndMonoid TokenCat tt.
 
