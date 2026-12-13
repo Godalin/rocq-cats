@@ -24,15 +24,15 @@ Context {C D : Cat} (U : Fct D C) `{HF : !HasFreeObj U}.
 
 Program Definition FreeFct
   : Fct C D
-  :=
-  {|fobj := FreeOb U
-  ; fmap X Y f := free_object_extend U (free_unit U Y ∘ f)
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := FreeOb U
+    ; fmap X Y f := free_object_extend U (free_unit U Y ∘ f)
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros f g E. apply free_object_extend_proper.
   rewrite E. reflexivity.
@@ -44,7 +44,7 @@ Defined.
 Next Obligation.
   symmetry. apply free_object_extend_unique.
   rewrite fmap_comp, comp_assoc, (free_object_extend_β U).
-  rewrite <- comp_assoc, (free_object_extend_β U), comp_assoc. reflexivity.
+  rewrite <- !comp_assoc, (free_object_extend_β U). reflexivity.
 Defined.
 
 (** The defining factorization is naturality of the unit. *)
@@ -104,7 +104,7 @@ Proof.
   - intros X X' A g f.
     change (fmap U (g ∘ fmap FreeFct f) ∘ free_unit U X' ≈
       (fmap U g ∘ free_unit U X) ∘ f).
-    rewrite fmap_comp, comp_assoc, free_fct_unit, comp_assoc.
+    rewrite fmap_comp, !comp_assoc, free_fct_unit.
     reflexivity.
   - intros X A B k g. cbn.
     rewrite fmap_comp, comp_assoc. reflexivity.

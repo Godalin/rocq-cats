@@ -32,17 +32,17 @@ Context {C : Cat} {A : C}.
 
 Program Definition SievePsh@{u p +} (S : Sieve C A)
   : Fct (C^op) SetCat@{u p _ _}
-  :=
-  {|fobj X := LiftS (SubsetS (@HomSet C X A) (sieve_member S))
-  ; fmap X Y f :=
-      {|func x := Lift ((lower x).1 ∘ f;
-          sieve_precomp S (lower x).1 f (lower x).2)|}
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := LiftS (SubsetS (@HomSet C X A) (sieve_member S))
+    ; fmap X Y f :=
+        {|func x := Lift ((lower x).1 ∘ f;
+            sieve_precomp S (lower x).1 f (lower x).2)|}
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros [x] [y] [H]. exact (Lift (comp_proper _ _ H _ _ (reflexivity f))).
 Qed.

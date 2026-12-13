@@ -89,15 +89,15 @@ Qed.
 
 Program Definition CommaChangeF
   : Fct (F ↓C G) (F' ↓C G')
-  :=
-  {|fobj := CommaChangeOb
-  ; fmap X Y := comma_change_map
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := CommaChangeOb
+    ; fmap X Y := comma_change_map
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros h k [Hl Hr]. split.
   - exact (fmap_proper (IsFct := isFct L) _ _ Hl).

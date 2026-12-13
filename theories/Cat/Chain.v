@@ -152,15 +152,15 @@ Defined.
 
 Program Definition ChainF {C : Cat} {n : nat} (c : Chain C n)
   : Fct [Ord n] C
-  :=
-  {|fobj := c
-  ; fmap i j f := chain_segment c i j f
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := c
+    ; fmap i j f := chain_segment c i j f
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros f g H. apply chain_segment_witness_independent.
 Qed.

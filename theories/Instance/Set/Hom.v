@@ -28,15 +28,15 @@ Definition ℎ2 {C : Cat} (X : C)
 
 Program Definition ℎ1F {C : Cat} (X : C)
   : Fct C SetCat
-  :=
-  {|fobj := ℎ1 X
-  ; fmap Y Y' f := f _*
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := ℎ1 X
+    ; fmap Y Y' f := f _*
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f f' Hf g. simpl. rewrite Hf. cato. Qed.
 Next Obligation. intros f. exact (@comp_id_l C _ _ f). Qed.
 Next Obligation. intros x. exact (@comp_assoc C _ _ _ _ f g x). Qed.
@@ -51,15 +51,15 @@ Notation "'Hom(' X  ',-)'" := (ℎ1F X)
 
 Program Definition ℎ2F {C : Cat} (X : C)
   : Fct (op C) SetCat
-  :=
-  {|fobj := ℎ2 X
-  ; fmap Y Y' (f : Hom[C] Y' Y) := f ^*
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := ℎ2 X
+    ; fmap Y Y' (f : Hom[C] Y' Y) := f ^*
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f f' Hf g. simpl. rewrite Hf. cato. Qed.
 Next Obligation. intros f. exact (@comp_id_r C _ _ f). Qed.
 Next Obligation. intros x. symmetry. exact (@comp_assoc C _ _ _ _ x g f). Qed.
@@ -176,15 +176,15 @@ Next Obligation. intros h h' Hh. rewrite Hh. cato. Qed.
 
 Program Definition HomF {C : Cat}
   : Fct (op C ×C C) SetCat
-  :=
-  {|fobj X := (@HomSet C) (fst X) (snd X)
-  ; fmap _ _ f := bi_comp (fst f) (snd f)
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := (@HomSet C) (fst X) (snd X)
+    ; fmap _ _ f := bi_comp (fst f) (snd f)
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. simpl. intros [f g] [f' g'] [Hf Hg].
   simpl. intros h. simpl.
   rewrite Hf, Hg. reflexivity.

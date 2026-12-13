@@ -93,15 +93,15 @@ Defined.
 
 Program Definition OrdinalCocycleF
   : Fct (Δ^op) SetCat
-  :=
-  {|fobj n := @TwoCocycleS [Ord n] M
-  ; fmap n m θ := two_cocycle_pullback_resp θ
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj n := @TwoCocycleS [Ord n] M
+    ; fmap n m θ := two_cocycle_pullback_resp θ
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros θ φ H c x y z f g.
   change (c⟦fmap θ f, fmap θ g⟧₂ ≈S c⟦fmap φ f, fmap φ g⟧₂).

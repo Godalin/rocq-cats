@@ -62,15 +62,15 @@ Definition CoreGpd (C : Cat)
 
 Program Definition CoreInclusionF (C : Cat)
   : Fct (CoreCat C) C
-  :=
-  {|fobj X := X
-  ; fmap X Y f := f.1
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := f.1
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

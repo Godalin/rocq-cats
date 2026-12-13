@@ -63,15 +63,15 @@ Qed.
 
 Program Definition FamLiftF@{v q +}
   : Fct FamCat FamCat@{_ _ _ _ _ _ _ _ v q}
-  :=
-  {|fobj := LiftFamC
-  ; fmap U V f := lift_fam_map f
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := LiftFamC
+    ; fmap U V f := lift_fam_map f
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros f g [p Hp]. exists p. intros x [a].
   constructor. exact (Hp x a).

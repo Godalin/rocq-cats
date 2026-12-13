@@ -16,15 +16,15 @@ From Cats Require Import
 
 Program Definition ArrowDiagram {C : Cat} {X Y : C} (f : Hom X Y)
   : Fct ArrowShape C
-  :=
-  {|fobj b := if b then Y else X
-  ; fmap x y e := _
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj b := if b then Y else X
+    ; fmap x y e := _
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   destruct x, y; cbn in *; destruct e.
   - exact id.
@@ -182,15 +182,15 @@ Qed.
 
 Program Definition IsoDiagram {C : Cat} {X Y : C} (i : X ≅[C] Y)
   : Fct IsoShape C
-  :=
-  {|fobj b := if b then Y else X
-  ; fmap x y e := _
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj b := if b then Y else X
+    ; fmap x y e := _
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   destruct x, y.
   - exact id.

@@ -171,15 +171,15 @@ Proof. apply fmap_comp. Qed.
 
 Program Definition ContextF (Z : C)
   : Fct ComputationCat ComputationCat
-  :=
-  {|fobj X := Z ⊗ X
-  ; fmap X Y f := context[A; Z; f]
-  ; isFct :=
-      {|fmap_proper X Y := arrow_context_proper A Z
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := Z ⊗ X
+    ; fmap X Y f := context[A; Z; f]
+    ; isFct :=
+        {|fmap_proper X Y := arrow_context_proper A Z
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   change (context[A; Z; id[A X]] ≈ id).
   rewrite <- (arrow_arr_id X), arrow_context_arr,

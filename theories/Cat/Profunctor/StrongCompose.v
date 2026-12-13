@@ -226,19 +226,19 @@ Context (HC : ∀ Q P : @StrongProf _ MC, HasProfComp C C C Q P).
 
 Program Definition StrongProfCompF
   : Fct (@StrongProfCat _ MC ×C @StrongProfCat _ MC) (@StrongProfCat _ MC)
-  :=
-  {|fobj QP := @StrongProfComp C MC (fst QP) (snd QP)
-      (HC (fst QP) (snd QP))
-  ; fmap QP QP' βα := @StrongProfCompMap C MC
-      (fst QP) (fst QP') (snd QP) (snd QP')
-      (HC (fst QP) (snd QP)) (HC (fst QP') (snd QP'))
-      (fst βα) (snd βα)
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj QP := @StrongProfComp C MC (fst QP) (snd QP)
+        (HC (fst QP) (snd QP))
+    ; fmap QP QP' βα := @StrongProfCompMap C MC
+        (fst QP) (fst QP') (snd QP) (snd QP')
+        (HC (fst QP) (snd QP)) (HC (fst QP') (snd QP'))
+        (fst βα) (snd βα)
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros [β α] [β' α'] [H K].
   exact (@prof_comp_map_proper C C C _ _ _ _ _ _

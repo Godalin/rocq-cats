@@ -226,15 +226,15 @@ Defined.
 
 Program Definition VtxSieveF
   : Fct [Ord n] (VtxCat T)
-  :=
-  {|fobj := vertex_sieve_label
-  ; fmap i j h := vertex_sieve_arrow i j h
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := vertex_sieve_label
+    ; fmap i j h := vertex_sieve_arrow i j h
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros f g H. exact (vertex_sieve_arrow_proper X0 Y f g).
 Qed.

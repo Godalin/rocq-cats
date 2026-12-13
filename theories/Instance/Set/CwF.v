@@ -75,15 +75,15 @@ Next Obligation. intros δ. cbn. apply transpS_witness_independent. Qed.
 
 Program Definition CodeTyTmF
   : Fct (SetCat^op) FamCat
-  :=
-  {|fobj := CodeFamily
-  ; fmap Γ Δ σ := code_sub σ
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := CodeFamily
+    ; fmap Γ Δ σ := code_sub σ
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros σ τ H. exists (λ A δ, @func_proper _ _ A _ _ (H δ)).
   intros A s δ. cbn. exact (section_proper s (H δ)).

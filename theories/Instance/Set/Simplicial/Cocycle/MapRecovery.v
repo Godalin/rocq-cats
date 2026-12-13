@@ -178,11 +178,11 @@ Qed.
 (** 使用已有单对象范畴包装原生恢复映射，其运算保持透明。 *)
 
 Program Definition CocycleRecoveredF : Fct B(M) B(N)
-  :=
-  {|fobj _ := tt
-  ; fmap _ _ f := cocycle_recovered_coefficient_resp f
-  ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
-  |}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := cocycle_recovered_coefficient_resp f
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation.
   intros f g E. exact (@func_proper _ _ cocycle_recovered_coefficient_resp _ _ E).
 Qed.

@@ -180,15 +180,15 @@ Program Definition kripke_reindex_resp {X Y : C} (f : Hom Y X)
 
 Program Definition KripkeFunctionF
   : Fct (C^op) SetCat
-  :=
-  {|fobj := KripkeFunctionS
-  ; fmap _ _ f := kripke_reindex_resp f
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := KripkeFunctionS
+    ; fmap _ _ f := kripke_reindex_resp f
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros f g p k. apply kripke_reindex_proper; [exact p | reflexivity].
 Qed.

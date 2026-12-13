@@ -107,15 +107,15 @@ Notation "C '/C' X" := (Slice C X)
 
 Program Definition SliceDomF (C : Cat) (X : C)
   : Fct (C /C X) C
-  :=
-  {|fobj := slice_dom
-  ; fmap A B := SliceHomToHom
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := slice_dom
+    ; fmap A B := SliceHomToHom
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

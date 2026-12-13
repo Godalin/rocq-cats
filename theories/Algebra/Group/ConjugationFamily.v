@@ -26,9 +26,11 @@ Section Family.
 
 Program Definition GpdEndMonoidFamilyF (C : Cat) (HC : IsGpd C)
   : Fct C CatCat
-  := {|fobj X := B(EndMonoid C X)
-     ; fmap X Y f := EndMonoidConjugationF (f; @gpd_iso C HC X Y f)
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
+  := MakeFct
+    {|fobj X := B(EndMonoid C X)
+    ; fmap X Y f := EndMonoidConjugationF (f; @gpd_iso C HC X Y f)
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation.
   intros f g E.
   exact (end_monoid_conjugation_eq_iso (f; @gpd_iso C HC X Y f)

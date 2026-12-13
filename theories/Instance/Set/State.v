@@ -84,15 +84,15 @@ Proof. intros k r. split; reflexivity. Defined.
 
 Program Definition StateF@{r e u p +} (R : SetC@{r e})
   : Fct (SetCat@{u p _ _}) (SetCat@{u p _ _})
-  :=
-  {|fobj X := R →S (X ×S R)
-  ; fmap X Y f := state_map f
-  ; isFct :=
-      {|fmap_proper X Y := state_map_proper
-      ; fmap_id X := state_map_id
-      ; fmap_comp X Y Z f g := state_map_comp f g
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := R →S (X ×S R)
+    ; fmap X Y f := state_map f
+    ; isFct :=
+        {|fmap_proper X Y := state_map_proper
+        ; fmap_id X := state_map_id
+        ; fmap_comp X Y Z f g := state_map_comp f g
+        |}
+    |}.
 
 (** Return a value without changing the state. *)
 

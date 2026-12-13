@@ -219,15 +219,15 @@ Next Obligation. apply comp_assoc. Qed.
 Program Definition WedgeApexF {C D : Cat}
     (F : Fct ((C^op) ×C C) D)
   : Fct (WedgeCat F) D
-  :=
-  {|fobj κ := κ.1
-  ; fmap κ μ f := f.1
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj κ := κ.1
+    ; fmap κ μ f := f.1
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

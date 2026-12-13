@@ -80,15 +80,15 @@ Defined.
 
 Program Definition ObEqF (C : Cat) `{E : !HasObEq C}
   : Fct (EqGpd (ObSet C)) C
-  :=
-  {|fobj X := X
-  ; fmap X Y p := ob_eq_hom p
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y p := ob_eq_hom p
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros p q _. apply ob_eq_hom_unique. Qed.
 Next Obligation. apply ob_eq_hom_id. Qed.
 Next Obligation. apply ob_eq_hom_comp. Qed.

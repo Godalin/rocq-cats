@@ -138,15 +138,15 @@ Next Obligation. apply comp_assoc. Qed.
 
 Program Definition ElementsBaseF
   : Fct ElementsCat C
-  :=
-  {|fobj X := X.1
-  ; fmap X Y := ElementMapToHom
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj X := X.1
+    ; fmap X Y := ElementMapToHom
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

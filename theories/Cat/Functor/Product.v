@@ -23,15 +23,15 @@ From Cats Require Import
 
 Program Definition π1F (C : Cat) (D : Cat)
   : Fct (C ×C D) C
-  :=
-  {|fobj := fst
-  ; fmap X Y := fst
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := fst
+    ; fmap X Y := fst
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros [f g] [h k] [H K]. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -42,15 +42,15 @@ Next Obligation. reflexivity. Qed.
 
 Program Definition π2F (C : Cat) (D : Cat)
   : Fct (C ×C D) D
-  :=
-  {|fobj := snd
-  ; fmap X Y := snd
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := snd
+    ; fmap X Y := snd
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros [f g] [h k] [H K]. exact K. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -62,15 +62,15 @@ Next Obligation. reflexivity. Qed.
 Program Definition PairF {J : Cat} {C : Cat} {D : Cat}
     (F : Fct J C) (G : Fct J D)
   : Fct J (C ×C D)
-  :=
-  {|fobj i := (F i, G i)
-  ; fmap i j f := (fmap F f, fmap G f)
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj i := (F i, G i)
+    ; fmap i j f := (fmap F f, fmap G f)
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros f g H. split; apply fmap_proper; exact H.
 Qed.
@@ -226,15 +226,15 @@ Program Definition InducedProductF
   : Fct (InducedCat (C := C ×C D) (X * Y)
         (λ xy, (j (fst xy), k (snd xy))))
       (InducedCat X j ×C InducedCat Y k)
-  :=
-  {|fobj xy := xy
-  ; fmap x y f := f
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj xy := xy
+    ; fmap x y f := f
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. split; reflexivity. Qed.
 Next Obligation. split; reflexivity. Qed.
@@ -249,15 +249,15 @@ Program Definition InducedProductInvF
   : Fct (InducedCat X j ×C InducedCat Y k)
       (InducedCat (C := C ×C D) (X * Y)
         (λ xy, (j (fst xy), k (snd xy))))
-  :=
-  {|fobj xy := xy
-  ; fmap x y f := f
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj xy := xy
+    ; fmap x y f := f
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. split; reflexivity. Qed.
 Next Obligation. split; reflexivity. Qed.
@@ -449,11 +449,11 @@ Lemma preserved_product_inv_natural {X Y X' Y' : C}
 Proof.
   apply (product_cone_ext (preserves X' Y')).
   - rewrite <- !comp_assoc, <- fmap_comp, cross_η, product_β1,
-      fmap_comp, comp_assoc, (fst (preserved_product_inv_β X Y)),
+      fmap_comp, (comp_assoc (fmap F f)), (fst (preserved_product_inv_β X Y)),
       (fst (preserved_product_inv_β X' Y')), cross_η, product_β1.
     reflexivity.
   - rewrite <- !comp_assoc, <- fmap_comp, cross_η, product_β2,
-      fmap_comp, comp_assoc, (snd (preserved_product_inv_β X Y)),
+      fmap_comp, (comp_assoc (fmap F g)), (snd (preserved_product_inv_β X Y)),
       (snd (preserved_product_inv_β X' Y')), cross_η, product_β2.
     reflexivity.
 Qed.

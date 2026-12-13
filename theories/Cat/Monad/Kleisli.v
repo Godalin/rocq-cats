@@ -140,15 +140,15 @@ Qed.
 
 Program Definition KleisliPureF
   : Fct C KleisliCat
-  :=
-  {|fobj X := X
-  ; fmap X Y f := return[M; f]
-  ; isFct :=
-      {|fmap_proper X Y := @monad_return_proper C M X Y
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := return[M; f]
+    ; isFct :=
+        {|fmap_proper X Y := @monad_return_proper C M X Y
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. exact (monad_return_id M X). Qed.
 Next Obligation.
   change (return[M; f ∘ g] ≈ return[M; f] ∘K[M] return[M; g]).
@@ -162,15 +162,15 @@ Qed.
 
 Program Definition KleisliExtendF
   : Fct KleisliCat C
-  :=
-  {|fobj X := M X
-  ; fmap X Y f := kleisli_extend M f
-  ; isFct :=
-      {|fmap_proper X Y := @kleisli_extend_proper C M X Y
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := M X
+    ; fmap X Y f := kleisli_extend M f
+    ; isFct :=
+        {|fmap_proper X Y := @kleisli_extend_proper C M X Y
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. exact (kleisli_extend_unit M X). Qed.
 Next Obligation. exact (kleisli_extend_assoc M g f). Qed.
 
@@ -406,15 +406,15 @@ Qed.
 
 Program Definition AdjKleisliF
   : Fct (KleisliCat (AdjMonad A)) D
-  :=
-  {|fobj := F
-  ; fmap X Y f := f^♭[A]
-  ; isFct :=
-      {|fmap_proper X Y := unadjunct_proper A
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := F
+    ; fmap X Y f := f^♭[A]
+    ; isFct :=
+        {|fmap_proper X Y := unadjunct_proper A
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. exact (adj_β A id[F X]). Qed.
 
 Next Obligation. exact (adj_kleisli_unadjunct_comp f g). Qed.

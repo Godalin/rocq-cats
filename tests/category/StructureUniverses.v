@@ -21,6 +21,32 @@ From Cats Require Import
     Exercise categorical clients and computation of selected product and
     inverse witnesses here. *)
 
+(** ** Functors on Fixed Maps
+
+    A second choice between the same categories must not change the
+    laws selected by the object and arrow maps of the packed functor. *)
+
+Section SelectedFunctor.
+Universes o h p l m n.
+Constraint h < p, p < l, l < m, m < n, n < o.
+Context {C : Cat@{o h p l l}} {D : Cat@{o p h l l}}
+  (F : Fct@{o h p l m n o p h l} C D)
+  `{G : !HasFct C D}.
+
+Example functor_selected_laws
+  : (ltac:(typeclasses eauto) : IsFct (fobj F) (@fmap C D F)) = isFct F
+  := eq_refl.
+
+Example functor_packed_laws
+  : isFct (MakeFct G) = isFct G
+  := eq_refl.
+
+Example functor_selected_rewrite {X Y : C} (f g : Hom X Y) (e : f ≈ g)
+  : fmap F f ≈ fmap F g.
+Proof. rewrite e. reflexivity. Qed.
+
+End SelectedFunctor.
+
 (** ** Stored Cartesian Preservation
 
     Packing retains the supplied witness, and instance search on an
@@ -144,15 +170,15 @@ Definition Two
 
 Program Definition Swap
   : Fct Two Two
-  :=
-  {|fobj := negb
-  ; fmap X Y f := tt
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := negb
+    ; fmap X Y f := tt
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. exact tt. Qed.
 Next Obligation. exact tt. Qed.
 Next Obligation. exact tt. Qed.

@@ -72,15 +72,15 @@ Definition closed_inclusion_fully_faithful
 
 Program Definition ClosF
   : Fct (PreorderCat R) ClosedCat
-  :=
-  {|fobj x := (c x; closure_closed c x)
-  ; fmap x y h := closure_monotone c h
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj x := (c x; closure_closed c x)
+    ; fmap x y h := closure_monotone c h
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. repeat intro; exact tt. Qed.
 Next Obligation. exact tt. Qed.
 Next Obligation. exact tt. Qed.

@@ -129,15 +129,15 @@ Defined.
 Program Definition VtxNerve@{u p +} {X : SetC} {C : Cat}
     (T : Fct (EqGpd X) C)
   : Fct (Δ^op) SetCat@{u p _ _}
-  :=
-  {|fobj n := LiftS (VtxDiagramS T [Ord n])
-  ; fmap n m θ := (vertex_diagram_precomp_resp T θ)^↑S
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj n := LiftS (VtxDiagramS T [Ord n])
+    ; fmap n m θ := (vertex_diagram_precomp_resp T θ)^↑S
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros θ φ H [F]. refine {|lower := _
                            |}.

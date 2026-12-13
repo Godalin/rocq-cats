@@ -182,15 +182,15 @@ Infix "↓C" := Comma
 Program Definition CommaLeftF {A B C : Cat}
     (F : Fct A C) (G : Fct B C)
   : Fct (F ↓C G) A
-  :=
-  {|fobj := comma_left_ob
-  ; fmap X Y := comma_left
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := comma_left_ob
+    ; fmap X Y := comma_left
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g H. exact (fst H). Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -202,15 +202,15 @@ Next Obligation. reflexivity. Qed.
 Program Definition CommaRightF {A B C : Cat}
     (F : Fct A C) (G : Fct B C)
   : Fct (F ↓C G) B
-  :=
-  {|fobj := comma_right_ob
-  ; fmap X Y := comma_right
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := comma_right_ob
+    ; fmap X Y := comma_right
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g H. exact (snd H). Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

@@ -24,15 +24,15 @@ Context {C D : Cat} (F : Fct C D) (j : C → D)
 
 Program Definition TransportF
   : Fct C D
-  :=
-  {|fobj := j
-  ; fmap X Y f := (e Y).2.1 ∘ fmap F f ∘ (e X).1
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := j
+    ; fmap X Y f := (e Y).2.1 ∘ fmap F f ∘ (e X).1
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. rewrite H. reflexivity. Qed.
 Next Obligation.
   rewrite fmap_id, comp_id_r. exact (fst (e X).2.2).

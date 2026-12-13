@@ -17,19 +17,19 @@ From Cats Require Import
 
 Program Definition SliceCommaF (C : Cat) (X : C)
   : Fct (C /C X) ((X ↓[(@IdF (C^op))])^op)
-  :=
-  {|fobj A := @StructuredOb (C^op) (C^op) IdF X (slice_dom A)
-      (slice_arrow A)
-  ; fmap A B f :=
-    {|commaSides := {|comma_left := tt; comma_right := f|}
-    ; isCommaHom := {|comma_comm := _|}
-    |}
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj A := @StructuredOb (C^op) (C^op) IdF X (slice_dom A)
+        (slice_arrow A)
+    ; fmap A B f :=
+      {|commaSides := {|comma_left := tt; comma_right := f|}
+      ; isCommaHom := {|comma_comm := _|}
+      |}
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. rewrite comp_id_l. exact (slice_comm f). Qed.
 Next Obligation. intros f g E. split; [exact tt | exact E]. Qed.
 Next Obligation. split; [exact tt | reflexivity]. Qed.
@@ -41,17 +41,17 @@ Next Obligation. split; [exact tt | reflexivity]. Qed.
 
 Program Definition CommaSliceF (C : Cat) (X : C)
   : Fct ((X ↓[(@IdF (C^op))])^op) (C /C X)
-  :=
-  {|fobj A := {|slice_dom := comma_right_ob A
-             ; slice_arrow := comma_arrow A
-             |}
-  ; fmap A B f := MakeSliceHom (comma_right f) {|slice_comm := _|}
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj A := {|slice_dom := comma_right_ob A
+               ; slice_arrow := comma_arrow A
+               |}
+    ; fmap A B f := MakeSliceHom (comma_right f) {|slice_comm := _|}
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   pose proof (comma_comm f) as E. cbn in E.
   rewrite comp_id_l in E. exact E.

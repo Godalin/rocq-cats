@@ -39,15 +39,15 @@ Context {C : Cat} `{MC : !HasMonoidal C}
 Program Definition LaxDayMonoidF
   : Fct (LaxMonoidalFctCat C (SetCat@{u p _ _}))
       (MonoidCat (FctCat C (SetCat@{u p _ _})))
-  :=
-  {|fobj := LaxDayMonoid
-  ; fmap L K α := (α.1; fst (lax_day_monoid_hom L K α.1) α.2)
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := LaxDayMonoid
+    ; fmap L K α := (α.1; fst (lax_day_monoid_hom L K α.1) α.2)
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros α β E. exact E. Qed.
 Next Obligation. intros Q x. reflexivity. Qed.
 Next Obligation. intros Q x. reflexivity. Qed.
@@ -59,15 +59,15 @@ Next Obligation. intros Q x. reflexivity. Qed.
 Program Definition DayMonoidLaxF
   : Fct (MonoidCat (FctCat C (SetCat@{u p _ _})))
       (LaxMonoidalFctCat C (SetCat@{u p _ _}))
-  :=
-  {|fobj := DayMonoidLax
-  ; fmap M N α := (α.1; fst (day_monoid_hom_laws M N α.1) α.2)
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := DayMonoidLax
+    ; fmap M N α := (α.1; fst (day_monoid_hom_laws M N α.1) α.2)
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros α β E. exact E. Qed.
 Next Obligation. intros Q x. reflexivity. Qed.
 Next Obligation. intros Q x. reflexivity. Qed.

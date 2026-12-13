@@ -35,8 +35,11 @@ Definition BoolPairEndApply (c : BoolPairEndCode) (x : BoolPairMonoid) : BoolPai
 
 Program Definition BoolPairEndCoefficientF (c : BoolPairEndCode)
   : Fct B(BoolPairMonoid) B(BoolPairMonoid)
-  := {|fobj _ := tt; fmap _ _ f := BoolPairEndApply c f
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := BoolPairEndApply c f
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation.
   intros [a b] [d e] [H K]. cbn in H, K. subst. split; reflexivity.
 Qed.

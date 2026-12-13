@@ -53,15 +53,15 @@ Program Definition RelationSumF@{i a r +}
       (RelationFamilyCat@{i a r _ _ _} A ×C
         RelationFamilyCat@{i a r _ _ _} A)
       (RelationFamilyCat@{i a r _ _ _} A)
-  :=
-  {|fobj p := fst p ⊕ᵢ snd p
-  ; fmap R S h := family_relation_sum_map (fst h) (snd h)
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj p := fst p ⊕ᵢ snd p
+    ; fmap R S h := family_relation_sum_map (fst h) (snd h)
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. repeat intro; exact tt. Qed.
 Next Obligation. exact tt. Qed.
 Next Obligation. exact tt. Qed.

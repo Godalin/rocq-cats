@@ -32,15 +32,15 @@ Local Open Scope monoidal_scope.
 
 Program Definition ReaderF@{r e u p +} (R : SetC@{r e})
   : Fct (SetCat@{u p _ _}) (SetCat@{u p _ _})
-  :=
-  {|fobj X := R →S X
-  ; fmap X Y f := {|func g := f ∘r g|}
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := R →S X
+    ; fmap X Y f := {|func g := f ∘r g|}
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros g g' H. apply comp_resp_proper; [reflexivity | exact H].
 Defined.

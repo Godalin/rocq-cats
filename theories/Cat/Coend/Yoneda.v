@@ -29,19 +29,19 @@ Program Definition CoyonedaKernel@{u p a b +} {C : Cat}
     (F : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _}))
     (Z : @Ob C)
   : Fct ((C^op) ×C C) (SetCat@{u p _ _})
-  :=
-  {|fobj AB :=
-    F (snd AB) ×S LiftS (@HomSet C (fst AB) Z)
-  ; fmap AB AB' fg :=
-    {|func w := (fmap F (snd fg) (fst w),
-      {|lower := lower (snd w) ∘ fst fg|})
-    |}
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj AB :=
+      F (snd AB) ×S LiftS (@HomSet C (fst AB) Z)
+    ; fmap AB AB' fg :=
+      {|func w := (fmap F (snd fg) (fst w),
+        {|lower := lower (snd w) ∘ fst fg|})
+      |}
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros [x h] [y k] [Hx Hh]. split.
   - exact (@func_proper _ _ (fmap F (snd fg)) x y Hx).

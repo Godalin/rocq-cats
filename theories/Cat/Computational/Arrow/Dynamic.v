@@ -515,19 +515,18 @@ Definition dynamic_evaluation_fully_faithful
 
 Program Definition DynamicNamingF
   : Fct (ComputationCat AA) (KleisliCat (ArrowMonad AA))
-  :=
-  {|fobj X := X
-  ; fmap X Y f := arrow_dynamic_name AA f
-  ; isFct :=
-      {|fmap_proper X Y := arrow_dynamic_name_proper AA
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
-Next Obligation.
-  exact (fmap_id (obj := FullyFaithfulInverseF DynamicEvaluationF
-    dynamic_evaluation_fully_faithful)).
-Qed.
+  := let inverse := FullyFaithfulInverseF DynamicEvaluationF
+       dynamic_evaluation_fully_faithful in
+     MakeFct
+       {|fobj X := X
+       ; fmap X Y f := arrow_dynamic_name AA f
+       ; isFct :=
+           {|fmap_proper X Y := arrow_dynamic_name_proper AA
+           ; fmap_id X := fmap_id (IsFct := isFct inverse) (X := X)
+           ; fmap_comp X Y Z f g :=
+               fmap_comp (IsFct := isFct inverse) (X := X) (Y := Y) (Z := Z) f g
+           |}
+       |}.
 
 Next Obligation.
   exact (fmap_comp (obj := FullyFaithfulInverseF DynamicEvaluationF

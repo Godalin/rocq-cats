@@ -144,16 +144,16 @@ Context `{HC : !HasProfComp C D E Q P}.
 
 Program Definition ProfComp
   : Fct ((C^op) ×C E) (SetCat@{u p _ _})
-  :=
-  {|fobj XZ := coend[ProfCompKernel Q P (fst XZ) (snd XZ)]
-  ; fmap XZ XZ' fg := coend_map (ProfCompBoundaryN Q P
-      (fst fg) (snd fg))
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj XZ := coend[ProfCompKernel Q P (fst XZ) (snd XZ)]
+    ; fmap XZ XZ' fg := coend_map (ProfCompBoundaryN Q P
+        (fst fg) (snd fg))
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros [f g] [f' g'] [H K].
   apply (@coend_map_proper D SetCat).
@@ -663,19 +663,19 @@ Program Definition ProfCompF@{u p +} (C D E : Cat)
       (P : Fct ((C^op) ×C D) (SetCat@{u p _ _})),
       HasProfComp C D E Q P)
   : Fct (ProfCat D E ×C ProfCat C D) (ProfCat C E)
-  :=
-  {|fobj QP := @ProfComp C D E (fst QP) (snd QP)
-      (HC (fst QP) (snd QP))
-  ; fmap QP QP' βα := @ProfCompMapN C D E
-      (fst QP) (fst QP') (snd QP) (snd QP')
-      (HC (fst QP) (snd QP)) (HC (fst QP') (snd QP'))
-      (fst βα) (snd βα)
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj QP := @ProfComp C D E (fst QP) (snd QP)
+        (HC (fst QP) (snd QP))
+    ; fmap QP QP' βα := @ProfCompMapN C D E
+        (fst QP) (fst QP') (snd QP) (snd QP')
+        (HC (fst QP) (snd QP)) (HC (fst QP') (snd QP'))
+        (fst βα) (snd βα)
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros [β α] [β' α'] [H K].
   exact (@prof_comp_map_proper C D E _ _ _ _ _ _ β β' H α α' K).

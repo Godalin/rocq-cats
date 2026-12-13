@@ -47,10 +47,11 @@ Program Definition ExpContextCat (W : @Ob C) : Cat@{o h p l l}
 
 Program Definition ExpContextF {V W : @Ob C} (s : Hom V W)
   : Fct (ExpContextCat W) (ExpContextCat V)
-  := {|fobj X := X
-      ; fmap X Y f := @comp C V W (@exp C HP HE Y X) f s
-      ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
-      |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := @comp C V W (@exp C HP HE Y X) f s
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros f g H. rewrite H. reflexivity. Qed.
 Next Obligation. exact (@exp_id_comp C HP HE W V _ s). Qed.
 Next Obligation. exact (@exp_comp_sub C HP HE W V _ _ _ _ _ s). Qed.

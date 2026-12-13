@@ -27,15 +27,15 @@ From Cats Require Import
 
 Program Definition OrdinalObjF (n : nat)
   : Fct (EqGpd (FinS@{Set Set Set} (S n))) [Ord n]
-  :=
-  {|fobj i := i
-  ; fmap i j p := _
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj i := i
+    ; fmap i j p := _
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   destruct p. exact (@Cats.Cat.Core.id [Ord n] i).
 Defined.
@@ -66,15 +66,15 @@ Next Obligation. exact tt. Defined.
 
 Program Definition OrdinalVtxF (n : nat)
   : Fct (VtxCat (OrdinalObjF n)) [Ord n]
-  :=
-  {|fobj i := i
-  ; fmap i j f := f
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj i := i
+    ; fmap i j f := f
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. exact tt. Qed.
 Next Obligation. exact tt. Qed.
 Next Obligation. exact tt. Qed.
@@ -85,15 +85,15 @@ Next Obligation. exact tt. Qed.
 
 Program Definition OrdinalVtxInvF (n : nat)
   : Fct [Ord n] (VtxCat (OrdinalObjF n))
-  :=
-  {|fobj i := i
-  ; fmap i j f := f
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj i := i
+    ; fmap i j f := f
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. exact tt. Qed.
 Next Obligation. exact tt. Qed.
 Next Obligation. exact tt. Qed.

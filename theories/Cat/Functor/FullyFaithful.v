@@ -65,15 +65,15 @@ Proof. exact (fst H X Y f).2. Qed.
 
 Program Definition FullyFaithfulInverseF
   : Fct (InducedCat C F) C
-  :=
-  {|fobj X := X
-  ; fmap X Y f := fully_faithful_preimage f
-  ; isFct :=
-      {|fmap_proper X Y := fully_faithful_preimage_proper
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := fully_faithful_preimage f
+    ; isFct :=
+        {|fmap_proper X Y := fully_faithful_preimage_proper
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   change (fully_faithful_preimage (id[F X]) ≈ id[X]).
   apply (snd H X X). rewrite fully_faithful_image_preimage.

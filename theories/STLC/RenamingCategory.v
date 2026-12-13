@@ -76,15 +76,15 @@ Next Obligation. apply ren_comp_assoc. Defined.
 
 Program Definition RenamingToContextF@{b r e l +} (B : Type@{b})
   : Fct (RenamingCat B : Cat@{b b r l l}) (CtxCat@{b e l} B)
-  :=
-  {|fobj Γ := Γ
-  ; fmap _ _ ρ := RenSub ρ
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj Γ := Γ
+    ; fmap _ _ ρ := RenSub ρ
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros ρ τ h A x. apply tm_eq_of_eq.
   change (tm_var (ρ A x) = tm_var (τ A x)). now rewrite (h A x).

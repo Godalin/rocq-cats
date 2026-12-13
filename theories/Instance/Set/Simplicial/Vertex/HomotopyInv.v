@@ -189,6 +189,13 @@ Proof.
       apply (snd (simplex_eq_iff _ _)). intros i. reflexivity.
 Defined.
 
+(** Select the same endpoint functor for both object and arrow maps. *)
+
+(** 对象映射和态射映射共用同一个端点函子。 *)
+
+Let EndpointF (t : bool) : Fct (VtxCat T) (VtxCat U)
+  := if t then G else F.
+
 (** At constant time, the original endpoint equation identifies the
     reconstructed boundary with the chosen endpoint functor on any diagram. *)
 
@@ -200,7 +207,7 @@ Definition nerve_homotopy_boundary {n : nat}
       (NerveHomotopyPrismF ∘F
         PairF P (ConstF [Ord n] (C := [Ord 1])
           (simplex_interval_position b)))
-      ((if b then G else F) ∘F P).
+      (EndpointF b ∘F P).
 Proof.
   transitivity (lower (HomotopyToHom H n (⟨P⟩ᵥ,
     {|lower := ConstF [Ord n] (C := [Ord 1])
@@ -250,14 +257,14 @@ Definition NerveHomotopyAlignedF
 
 Lemma nerve_homotopy_boundary_arrow (t : bool) {x y : X}
     (f : (@Hom (VtxCat T)) x y)
-    (a : ((if t then (G : Fct (VtxCat T) (VtxCat U)) else F) x : Y) ≈S
+    (a : (EndpointF t x : Y) ≈S
       NerveHomotopyPrismF (x, simplex_interval_position t))
-    (b : ((if t then (G : Fct (VtxCat T) (VtxCat U)) else F) y : Y) ≈S
+    (b : (EndpointF t y : Y) ≈S
       NerveHomotopyPrismF (y, simplex_interval_position t))
   : U⟦a; fmap NerveHomotopyPrismF
       (X := (x, simplex_interval_position t))
       (Y := (y, simplex_interval_position t)) (f, id); b⟧Ar ≈
-      fmap (if t then G else F) f.
+      fmap (EndpointF t) f.
 Proof.
   pose (e := △₁[T; x; y] f :
     (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 1).
@@ -269,12 +276,10 @@ Proof.
   - apply func_proper. apply fmap_proper. split.
     + symmetry. apply edge_simplex_arrow.
     + exact tt.
-  - transitivity (U⟦reflexivity
-      ((if t then (G : Fct (VtxCat T) (VtxCat U)) else F) x : Y);
-      fmap (if t then G else F)
+  - transitivity (U⟦reflexivity (EndpointF t x : Y);
+      fmap (EndpointF t)
         (fmap (lower e) (ordinal_step fin_first));
-      reflexivity
-        ((if t then (G : Fct (VtxCat T) (VtxCat U)) else F) y : Y)⟧Ar).
+      reflexivity (EndpointF t y : Y)⟧Ar).
     + exact (vertex_rebase_eq U a b _ _ (E.1 fin_first)
         (E.1 (fin_next fin_first)) _ _ (E.2 _ _ (ordinal_step fin_first))).
     + etransitivity; [apply vertex_rebase_id |].
@@ -442,11 +447,8 @@ Proof.
       (X := (x, fin_first)) (Y := (x, fin_next fin_first))
       (id, ordinal_step fin_first) ∘ U⟦reflexivity (F x : Y)⟧Ob) in S.
   rewrite !vertex_transport_id, comp_id_l, comp_id_r in S.
-  transitivity (fmap (NatPrismF α)
-    (X := (x, fin_first)) (Y := (x, fin_next fin_first))
-    (id, ordinal_step fin_first)).
-  - symmetry. apply natural_prism_step.
-  - etransitivity; [exact S | apply natural_prism_step].
+  rewrite <- (natural_prism_step α x), <- (natural_prism_step β x).
+  exact S.
 Defined.
 
 (** Extracting the forward homotopy returns the original transformation,

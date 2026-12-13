@@ -13,15 +13,15 @@ From Cats Require Import
 
 Program Definition ConstF (J : Cat) {C : Cat} (X : @Ob C)
   : Fct J C
-  :=
-  {|fobj j := X
-  ; fmap j k f := id
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj j := X
+    ; fmap j k f := id
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. symmetry. apply comp_id_l. Qed.
@@ -32,15 +32,15 @@ Next Obligation. symmetry. apply comp_id_l. Qed.
 
 Program Definition DiagF (J C : Cat)
   : Fct C (FctCat J C)
-  :=
-  {|fobj X := ConstF J X
-  ; fmap X Y f := MakeNat {|nt j := f|} {|nat_naturality := _|}
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := ConstF J X
+    ; fmap X Y f := MakeNat {|nt j := f|} {|nat_naturality := _|}
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. carw. Qed.
 Next Obligation. intros f g H j. exact H. Qed.
 Next Obligation. intros j. reflexivity. Qed.
@@ -170,15 +170,15 @@ Next Obligation. apply comp_assoc. Qed.
 
 Program Definition ConeApexF {J C : Cat} (D : Fct J C)
   : Fct (ConeCat D) C
-  :=
-  {|fobj κ := κ.1
-  ; fmap κ μ f := f.1
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj κ := κ.1
+    ; fmap κ μ f := f.1
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

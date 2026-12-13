@@ -30,15 +30,15 @@ Definition MonoidObjF@{v q +} (M : Monoid@{v q _})
 
 Program Definition MonoidVtxF@{v q +} (M : Monoid@{v q _})
   : Fct B(M) (VtxCat (MonoidObjF M))
-  :=
-  {|fobj x := x
-  ; fmap x y f := f
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj x := x
+    ; fmap x y f := f
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

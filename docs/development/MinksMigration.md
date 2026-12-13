@@ -588,6 +588,12 @@ foundation at a time and adapt all actual importers in its candidate.
 
 #### Packed inputs for D2 and D3
 
+`IsFct` states the laws on two supplied maps. The left and right tensor
+actions use it directly. `HasFct C D` chooses both maps and those laws
+together, and `MakeFct` packs one such choice. Keep the functor explicit
+in `F X`, `fmap F f` and `isFct F`. The endpoints alone do not select a
+functor when several choices share the same source and target.
+
 `Nat` extends `Components`. Its naturality witness depends directly on the
 inherited `hasComponents` key. Use the same projection to evaluate `α X` and
 to state naturality so that rewriting sees the same term on both paths.
@@ -596,7 +602,7 @@ it back preserves both the family and the supplied witness by reduction.
 
 Use `over` when a theory equips a whole mathematical object with new
 structure. For example, `over endofunctor : Fct C C` gives `HasMonad` a
-single value even after `Fct` becomes a Minks structure. Use `extends`
+single value with its selected maps and laws. Use `extends`
 to share the components of a parent such as `Monad` in `StrongMonad`.
 The same distinction applies to a category carrying a terminal object
 and products. Keep a common base key across branches that share it.

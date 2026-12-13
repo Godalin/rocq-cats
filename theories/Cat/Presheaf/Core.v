@@ -36,15 +36,15 @@ Context {C : Cat}.
 
 Program Canonical Embedding
   : Fct C (Psh C)
-  :=
-  {|fobj := ℎ2F
-  ; fmap X Y f := f _*N
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := ℎ2F
+    ; fmap X Y f := f _*N
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. apply nt_comp_post_id. Qed.
 Next Obligation. apply nt_comp_post_comp. Qed.
 
@@ -92,15 +92,15 @@ End YonedaEmbedding.
 
 Program Definition RaisedEmbedding@{u p +} {C : Cat}
   : Fct C (FctCat (C^op) SetCat@{u p _ _})
-  :=
-  {|fobj X := LiftF ∘F Hom(-,X)
-  ; fmap X Y f := LiftF ∘Nl f _*N
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := LiftF ∘F Hom(-,X)
+    ; fmap X Y f := LiftF ∘Nl f _*N
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros f g H Z [h].
   exact (Lift (comp_proper f g H h h (reflexivity h))).

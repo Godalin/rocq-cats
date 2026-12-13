@@ -40,28 +40,40 @@ Minks.Mixin IsFct {C D : Cat} (obj : C → D)
 
 (** ** 打包函子 *)
 
-(** A functor stores its object map, its dependent arrow map and one
-    witness of the laws on those maps. The object coercion writes [F X]. *)
+(** Choose both maps and the laws on those exact maps. The object map
+    gives the function view [F X]. *)
 
-(** 函子保存对象映射、依赖于对象映射的态射映射及一份函子律见证。
-    对象强制转换可直接写作 [F X]。 *)
+(** 选取对象映射、态射映射以及关于这两者的函子律。对象映射给出函数视图
+    [F X]。 *)
 
-Record Fct@{o h p l hm lm o' h' p' l'}
+Minks.Mixin HasFct@{o h p l hm lm o' h' p' l'}
     (C : Cat@{o h p l l}) (D : Cat@{o' h' p' l' l'})
   : Type@{max(o,h,lm,o',h',p')}
-  := MakeFct
+  :=
   { fobj :> C → D
   ; fmap {X Y : C} : Hom X Y → Hom (fobj X) (fobj Y)
   ; isFct
     :: @IsFct@{hm lm o h p l o' h' p' l'} C D fobj (@fmap)
   }.
 
-Arguments MakeFct {_ _} _ _ _.
 Arguments isFct {_ _} _.
-
 Arguments fobj {_ _} _ _.
 Arguments fmap {_ _} _ {_ _} _.
 Arguments fmap_id {_ _ _ _ _ X}.
+
+(** Pack one choice of functor from [C] to [D]. Additional structure
+    such as a monad can now select this functor as a whole. *)
+
+(** 打包一份从 [C] 到 [D] 的函子。Monad 等附加结构可以整体选取这个函子。 *)
+
+Minks.Struct Fct@{o h p l hm lm o' h' p' l'}
+    (C : Cat@{o h p l l}) (D : Cat@{o' h' p' l' l'})
+  with  hasFct as hasFct
+        : HasFct@{o h p l hm lm o' h' p' l'} [C, D].
+
+Arguments MakeFct {_ _} _.
+Arguments hasFct {_ _} _.
+Coercion hasFct : Fct >-> HasFct.
 
 (** ** Faithful and Full Functors
 
@@ -141,11 +153,11 @@ Defined.
 
 Program Definition IdF {C : Cat}
   : Fct C C
-  :=
-  {|fobj X := X
-  ; fmap _ _ f := f
-  ; isFct := _
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap _ _ f := f
+    ; isFct := _
+    |}.
 Next Obligation.
   refine {|fmap_proper := _; fmap_id := _; fmap_comp := _|}.
   - intros X Y f g H. exact H.
@@ -159,11 +171,11 @@ Qed.
 
 Program Definition CompF {C D E : Cat}
     (G : Fct D E) (F : Fct C D)
-  :=
-  {|fobj X := G (F X)
-  ; fmap _ _ f := fmap G (fmap F f)
-  ; isFct := _
-  |}.
+  := MakeFct
+    {|fobj X := G (F X)
+    ; fmap _ _ f := fmap G (fmap F f)
+    ; isFct := _
+    |}.
 Next Obligation.
   refine {|fmap_proper := _; fmap_id := _; fmap_comp := _|}.
   - intros X Y f g H. cbn.
@@ -186,15 +198,15 @@ Context {C D E : Cat}.
 Program Definition AtRF
     (F : Fct (C ×C D) E) (d : D)
   : Fct C E
-  :=
-  {|fobj c := F (c, d)
-  ; fmap X Y f := fmap F ((f, id[d]) : _)
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj c := F (c, d)
+    ; fmap X Y f := fmap F ((f, id[d]) : _)
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros u v Huv.
   apply fmap_proper. split; cato.
@@ -213,15 +225,15 @@ Qed.
 Program Definition AtLF
     (F : Fct (C ×C D) E) (c : C)
   : Fct D E
-  :=
-  {|fobj d := F (c, d)
-  ; fmap X Y f := fmap F ((id[c], f) : _)
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj d := F (c, d)
+    ; fmap X Y f := fmap F ((id[c], f) : _)
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros u v Huv. apply fmap_proper. split; cato.
 Qed.
@@ -245,15 +257,15 @@ Infix "∘F" := CompF
 Program Definition ProdF {C D E K : Cat}
     (F : Fct C D) (G : Fct E K)
   : Fct (C ×C E) (D ×C K)
-  :=
-  {|fobj p := (F (fst p), G (snd p))
-  ; fmap X Y f := (fmap F (fst f), fmap G (snd f))
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj p := (F (fst p), G (snd p))
+    ; fmap X Y f := (fmap F (fst f), fmap G (snd f))
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros [f g] [f' g'] [Hf Hg]. split; cbn.
   - exact (fmap_proper (IsFct := isFct F) f f' Hf).
@@ -287,15 +299,15 @@ Proof. destruct p. simpl. apply fmap_id. Qed.
 
 Program Definition OpF {C D : Cat} (F : Fct C D)
   : Fct (C^op) (D^op)
-  :=
-  {|fobj X := F X
-  ; fmap X Y f := fmap F f
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj X := F X
+    ; fmap X Y f := fmap F f
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros u v Huv.
   exact (fmap_proper (IsFct := isFct F) u v Huv).
@@ -342,15 +354,15 @@ Defined.
 Program Definition UnopF {C D : Cat}
     (F : Fct (C^op) (D^op))
   : Fct C D
-  :=
-  {|fobj X := F X
-  ; fmap X Y f := fmap F f
-  ; isFct :=
-    {|fmap_proper _ _ f g H := fmap_proper (IsFct := isFct F) f g H
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj X := F X
+    ; fmap X Y f := fmap F f
+    ; isFct :=
+      {|fmap_proper _ _ f g H := fmap_proper (IsFct := isFct F) f g H
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   exact (fmap_id (IsFct := isFct F) (X := X)).
 Qed.
@@ -368,15 +380,15 @@ Notation "F '^unopF'" := (UnopF F)
 
 Program Definition ToDoubleOpF {C : Cat}
   : Fct C ((C^op)^op)
-  :=
-  {|fobj X := X
-  ; fmap X Y f := f
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := f
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g Hfg. exact Hfg. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -387,15 +399,15 @@ Next Obligation. reflexivity. Qed.
 
 Program Definition FromDoubleOpF {C : Cat}
   : Fct ((C^op)^op) C
-  :=
-  {|fobj X := X
-  ; fmap X Y f := f
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := f
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g Hfg. exact Hfg. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

@@ -41,16 +41,19 @@ Let C := CtxCat@{b e l} B.
 
 Program Definition TmSubstitutionPsh@{k +} (A : Ty B)
   : Fct (C^op) SetCat@{b e _ k}
-  := {|fobj Γ := TmS@{b e} Γ A
-      ; fmap _ _ σ :=
-          {|func := tm_subst_resp@{b e l} σ
-          ; func_proper t u H := tm_eq_subst@{b e l} H _ σ
-          |}
-      ; isFct :=
-          {|fmap_proper _ _ σ τ H t := subst_tm_ext@{b e l} t _ σ τ H
-          ; fmap_id _ t := tm_eq_of_eq@{b e b} (subst_id t)
-          ; fmap_comp _ _ _ σ τ t := tm_eq_of_eq@{b e b} (eq_sym (subst_comp t _ _ τ σ))
-          |}|}.
+  := MakeFct
+    {|fobj Γ := TmS@{b e} Γ A
+    ; fmap _ _ σ :=
+        {|func := tm_subst_resp@{b e l} σ
+        ; func_proper t u H := tm_eq_subst@{b e l} H _ σ
+        |}
+    ; isFct :=
+        {|fmap_proper _ _ σ τ H t := subst_tm_ext@{b e l} t _ σ τ H
+        ; fmap_id _ t := tm_eq_of_eq@{b e b} (subst_id t)
+        ; fmap_comp _ _ _ σ τ t :=
+            tm_eq_of_eq@{b e b} (eq_sym (subst_comp t _ _ τ σ))
+        |}
+    |}.
 
 (** Read the newest component of a singleton assignment. *)
 

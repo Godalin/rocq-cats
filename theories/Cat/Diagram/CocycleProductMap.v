@@ -27,9 +27,11 @@ Context {M N M' N' : Monoid} (F : Fct B(M) B(M')) (G : Fct B(N) B(N')).
 
 Program Definition CocycleProductMapF
   : Fct B(CocycleProductMonoid M N) B(CocycleProductMonoid M' N')
-  := {|fobj _ := tt
-     ; fmap _ _ f := @fmap _ _ (F ×F G) (tt, tt) (tt, tt) f
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := @fmap _ _ (F ×F G) (tt, tt) (tt, tt) f
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation.
   intros f g H. exact (@fmap_proper _ _ _ _ (isFct (F ×F G))
     (tt, tt) (tt, tt) f g H).

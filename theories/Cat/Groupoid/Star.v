@@ -25,15 +25,15 @@ Context {C : Cat} `{HC : !IsGpd C}.
 Program Definition StarF (J : Cat) (A : @Ob C)
     (v : @Ob J → @Ob C) (s : ∀ j, Hom A (v j))
   : Fct J C
-  :=
-  {|fobj := v
-  ; fmap i j f := s j ∘ (s i)⁻¹
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := v
+    ; fmap i j f := s j ∘ (s i)⁻¹
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. reflexivity. Qed.
 Next Obligation. apply gpd_inv_r. Qed.
 Next Obligation.

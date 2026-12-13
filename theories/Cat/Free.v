@@ -83,15 +83,15 @@ Qed.
 
 Program Definition FreeF
   : Fct (FreeCat G) C
-  :=
-  {|fobj := D
-  ; fmap x y := path_eval
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := D
+    ; fmap x y := path_eval
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
 
@@ -180,15 +180,15 @@ Defined.
 
 Program Definition OpFreeF (G : Graph)
   : Fct (FreeCat (G^opG)) ((FreeCat G)^op)
-  :=
-  {|fobj x := x
-  ; fmap x y := path_unop
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj x := x
+    ; fmap x y := path_unop
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
 
@@ -214,15 +214,15 @@ Proof. intros x. exists x, id, id. split; apply comp_id_l. Defined.
 
 Program Definition UnopFreeF (G : Graph)
   : Fct ((FreeCat G)^op) (FreeCat (G^opG))
-  :=
-  {|fobj x := x
-  ; fmap x y := path_op
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj x := x
+    ; fmap x y := path_op
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
 

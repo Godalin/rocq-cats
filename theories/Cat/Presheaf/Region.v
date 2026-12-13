@@ -78,16 +78,16 @@ Context {C : Cat} {Q : Fct (C^op) SetCat@{u p _ _}}.
 
 Program Definition RegionPsh (R : PresheafRegion Q)
   : Fct (C^op) SetCat@{u p _ _}
-  :=
-  {|fobj X := SubsetS (Q X) (region_member R)
-  ; fmap X Y f :=
-    {|func x := (fmap Q f x.1; region_precomp R f x.1 x.2)|}
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj X := SubsetS (Q X) (region_member R)
+    ; fmap X Y f :=
+      {|func x := (fmap Q f x.1; region_precomp R f x.1 x.2)|}
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros x y E. apply func_proper. exact E. Qed.
 Next Obligation.
   intros f g E x. exact (fmap_proper (IsFct := isFct Q) f g E x.1).

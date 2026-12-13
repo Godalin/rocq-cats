@@ -51,15 +51,15 @@ Next Obligation. rewrite comp_id_l. exact (slice_comm h). Qed.
 
 Program Definition SliceArrowF (C : Cat) (X : C)
   : Fct (C /C X) (Arr C)
-  :=
-  {|fobj := SliceArrowOb
-  ; fmap A B := slice_to_square
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := SliceArrowOb
+    ; fmap A B := slice_to_square
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros h k H. split; [exact H | reflexivity]. Qed.
 Next Obligation. split; reflexivity. Qed.
 Next Obligation. split; [reflexivity | symmetry; apply comp_id_l]. Qed.

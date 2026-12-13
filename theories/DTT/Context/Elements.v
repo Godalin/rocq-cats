@@ -51,22 +51,22 @@ Local Existing Instance HD.
 
 Program Definition ContextElementsF
   : Fct (ElementsCat P) (ContextTypeCat T)
-  :=
-  {|fobj X := X
-  ; fmap X Y f :=
-      ContextMapOfArrowHom T X Y
-        {|arrowSides :=
-          {|arrow_bottom := f
-          ; arrow_top := display_element_map P f
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f :=
+        ContextMapOfArrowHom T X Y
+          {|arrowSides :=
+            {|arrow_bottom := f
+            ; arrow_top := display_element_map P f
+            |}
+          ; isArrowHom := {|arrow_comm := display_element_map_proj P f|}
           |}
-        ; isArrowHom := {|arrow_comm := display_element_map_proj P f|}
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
         |}
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+    |}.
 Next Obligation.
   intros f g H. split; [exact H |].
   exact (display_element_map_proper P f g H).

@@ -148,15 +148,15 @@ Next Obligation. split; apply comp_assoc. Defined.
 
 Program Definition CwFBaseF
   : Fct ContextTypeCat C
-  :=
-  {|fobj X := X.1
-  ; fmap X Y := arrow_bottom
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := X.1
+    ; fmap X Y := arrow_bottom
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. exact (fst H). Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -167,15 +167,15 @@ Next Obligation. reflexivity. Qed.
 
 Program Definition CwFExtF
   : Fct ContextTypeCat C
-  :=
-  {|fobj X := X.1 ▹[T] X.2
-  ; fmap X Y := arrow_top
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := X.1 ▹[T] X.2
+    ; fmap X Y := arrow_top
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. exact (snd H). Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

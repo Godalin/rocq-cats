@@ -108,15 +108,15 @@ Program Definition VtxRelabelF {J : Cat}
     (F : Fct J (VtxCat T)) (v : @Ob J → X)
     (e : ∀ j, v j ≈S F j)
   : Fct J (VtxCat T)
-  :=
-  {|fobj := v
-  ; fmap i j f := vertex_rebase_resp (e i) (e j) (fmap F f)
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := v
+    ; fmap i j f := vertex_rebase_resp (e i) (e j) (fmap F f)
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros f g H. rewrite (@fmap_proper _ _ _ _ (isFct F) X0 Y f g H).
   reflexivity.

@@ -31,10 +31,11 @@ Definition BoolTripleCocycleModel : Fct (Δ^op) SetCat@{Set Set _ _}
 (** 交换前两个坐标。 *)
 
 Program Definition BoolTripleSwap12F : Fct B(BoolTripleMonoid) B(BoolTripleMonoid)
-  := {|fobj _ := tt
-     ; fmap _ _ f := ((snd (fst f), fst (fst f)), snd f)
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
-     |}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := ((snd (fst f), fst (fst f)), snd f)
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros [[a b] c] [[d e] f] [[H K] L]. repeat split; assumption. Qed.
 Next Obligation. repeat split; reflexivity. Qed.
 Next Obligation. repeat split; reflexivity. Qed.
@@ -44,10 +45,11 @@ Next Obligation. repeat split; reflexivity. Qed.
 (** 交换后两个坐标。 *)
 
 Program Definition BoolTripleSwap23F : Fct B(BoolTripleMonoid) B(BoolTripleMonoid)
-  := {|fobj _ := tt
-     ; fmap _ _ f := ((fst (fst f), snd f), snd (fst f))
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
-     |}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := ((fst (fst f), snd f), snd (fst f))
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros [[a b] c] [[d e] f] [[H K] L]. repeat split; assumption. Qed.
 Next Obligation. repeat split; reflexivity. Qed.
 Next Obligation. repeat split; reflexivity. Qed.

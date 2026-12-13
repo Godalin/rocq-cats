@@ -117,15 +117,15 @@ End JointFunctoriality.
 Program Definition tensorF {C : Cat}
     `{BC : !HasBinoidal C} `{IM : !@IsMagmoidal C BC}
   : Fct (C ×C C) C
-  :=
-  {|fobj p := fst p ⊗ snd p
-  ; fmap p q f := (fst f ⊗ snd f)%hom
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj p := fst p ⊗ snd p
+    ; fmap p q f := (fst f ⊗ snd f)%hom
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros [f1 f2] [g1 g2] [H1 H2].
   apply tensor_map_proper; assumption.

@@ -193,15 +193,15 @@ Defined.
 
 Program Definition DisplayElementsF
   : Fct (ElementsCat P) C
-  :=
-  {|fobj X := Display P X.2
-  ; fmap X Y := display_element_map
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := Display P X.2
+    ; fmap X Y := display_element_map
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros f g H. exact (display_element_map_proper f g H).
 Qed.

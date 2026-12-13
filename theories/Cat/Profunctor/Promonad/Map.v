@@ -35,14 +35,14 @@ Let CQ := PromonadCompCat Q HQ.
 (** 态射映射为原分量，保留其原保相等数据。 *)
 
 Program Definition PromonadMapF : Fct CP CQ
-  :=
-  {|fobj X := X
-  ; fmap X Y f := a (X,Y) f
-  ; isFct :=
-      {|fmap_proper X Y := @func_proper _ _ (a (X,Y))
-      ; fmap_id := _; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := a (X,Y) f
+    ; isFct :=
+        {|fmap_proper X Y := @func_proper _ _ (a (X,Y))
+        ; fmap_id := _; fmap_comp := _
+        |}
+    |}.
 Next Obligation. exact (Hu X X (id[X])). Qed.
 Next Obligation. exact (Hm X Y Z g f). Qed.
 

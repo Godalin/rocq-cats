@@ -82,15 +82,15 @@ Defined.
 
 Program Definition GluingFiberInclusionF
   : Fct (GluingFiber F A) (Gluing F)
-  :=
-  {|fobj := GluingFiberInclusionOb
-  ; fmap R S := gluing_fiber_inclusion_map
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := GluingFiberInclusionOb
+    ; fmap R S := gluing_fiber_inclusion_map
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros h k H. exact (H, reflexivity _). Qed.
 Next Obligation. split; reflexivity. Qed.
 Next Obligation. split; [reflexivity | symmetry; apply comp_id_l]. Qed.

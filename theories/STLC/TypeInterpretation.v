@@ -108,15 +108,15 @@ Qed.
 
 Program Definition TypeInterpretF
   : Fct (TyCat@{b e l} B) C
-  :=
-  {|fobj := TyI I
-  ; fmap A U h := type_interp h
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := TyI I
+    ; fmap A U h := type_interp h
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros f g H. apply tm_eval_sound. exact (H _ var_zero).
 Qed.

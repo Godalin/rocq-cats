@@ -530,15 +530,15 @@ Qed.
 
 Program Definition CompNF (C D E : Cat)
   : Fct (FctCat D E ×C FctCat C D) (FctCat C E)
-  :=
-  {|fobj p := fst p ∘F snd p
-  ; fmap p q α := fst α ∘Nh snd α
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj p := fst p ∘F snd p
+    ; fmap p q α := fst α ∘Nh snd α
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros [β α] [β' α'] [Hβ Hα].
   exact (nat_hcomp_proper β β' Hβ α α' Hα).
@@ -696,15 +696,15 @@ Proof. intros X. reflexivity. Qed.
 
 Program Definition OpFctCatF {C D : Cat}
   : Fct ((FctCat C D)^op) (FctCat (C^op) (D^op))
-  :=
-  {|fobj F := F^opF
-  ; fmap F G α := α^opN
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj F := F^opF
+    ; fmap F G α := α^opN
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. apply nat_op_id. Qed.
 Next Obligation. apply nat_op_comp. Qed.
 
