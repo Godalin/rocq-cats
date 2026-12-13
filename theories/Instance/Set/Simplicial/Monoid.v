@@ -26,9 +26,9 @@ Program Definition MonoidNerve@{u p +} (M : Monoid@{u p _})
   : Fct (Δ^op) SetCat@{u p _ _}
   := MakeFct
     {|fobj n := M ^S n
-    ; fmap n m θ :=
-        {|func xs := xs[θ]M
-        ; func_proper := monoid_chain_sub_proper θ
+    ; fmap n m θ := MakeFunS_resp
+        {|resp_func xs := xs[θ]M
+        ; resp_proper := monoid_chain_sub_proper θ
         |}
     ; isFct :=
         {|fmap_proper := _
@@ -168,9 +168,7 @@ Program Definition MonoidDiagramN@{u p v q +} {M : Monoid@{v q _}}
   : (LiftF ∘F Nₘ(M) : Fct (Δ^op) SetCat@{u p _ _}) ⇒
       N≅(B(M))
   := MakeNat
-    {|nt n :=
-      {|func xs := ⟨MonoidChainF (lower xs)⟩N
-      |}
+    {|nt n := MakeFunS_resp {|resp_func xs := ⟨MonoidChainF (lower xs)⟩N|}
     |}
     {|nat_naturality := _|}.
 Next Obligation.

@@ -170,8 +170,7 @@ Program Definition NoninvertLeftN
       (CompF (C := BoolGpd) (@IdF SetCat)
         (ConstF BoolGpd TaggedGluingS))
   := MakeNat
-    {|nt X := {|func b := (0, false)
-      |}
+    {|nt X := MakeFunS_resp {|resp_func b := (0, false)|}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros b. exact (eq_refl, false). Defined.
@@ -184,8 +183,7 @@ Program Definition NoninvertRightN
       (@CompF BoolGpd BoolGpd SetCat
         (ConstF BoolGpd UnitS) (@IdF BoolGpd))
   := MakeNat
-    {|nt X := {|func x := tt
-      |}
+    {|nt X := MakeFunS_resp {|resp_func x := tt|}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros x y H. exact tt. Defined.
@@ -262,8 +260,7 @@ Program Definition TaggedAlternativeN
       (CompF (C := BoolGpd) (@IdF SetCat)
         (ConstF BoolGpd TaggedGluingS))
   := MakeNat
-    {|nt X := {|func b := (0, true)
-      |}
+    {|nt X := MakeFunS_resp {|resp_func b := (0, true)|}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros b. exact (eq_refl, true). Defined.
@@ -306,8 +303,7 @@ Program Definition SecondLeftN
       (CompF (C := BoolGpd) (@IdF SetCat)
         (ConstF BoolGpd BoolS))
   := MakeNat
-    {|nt X := {|func x := false
-      |}
+    {|nt X := MakeFunS_resp {|resp_func x := false|}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros x y H. reflexivity. Defined.
@@ -321,8 +317,7 @@ Program Definition SecondRightN
       (@CompF BoolGpd BoolGpd SetCat
         (ConstF BoolGpd BoolS) (@IdF BoolGpd))
   := MakeNat
-    {|nt X := {|func x := true
-      |}
+    {|nt X := MakeFunS_resp {|resp_func x := true|}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros x y H. reflexivity. Defined.

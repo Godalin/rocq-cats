@@ -100,11 +100,11 @@ Next Obligation. exact tt. Qed.
 Program Definition RealizationUnitArrowN (A : Ty B)
   : ConstF (W^op) UnitS ⇒ R (ty_arr A ty_unit)
   := MakeNat
-    {|nt Γ :=
-      {|func _ :=
-        ((Lift (tm_lam tm_unit), Lift (realization_unit_function A Γ));
-          λ Δ ρ a v h, tt)
-      |}
+    {|nt Γ := MakeFunS_resp
+        {|resp_func _ :=
+          ((Lift (tm_lam tm_unit), Lift (realization_unit_function A Γ));
+            λ Δ ρ a v h, tt)
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -128,7 +128,7 @@ Program Definition RealizationUnitArrowM (A : Ty B)
   {|commaSides :=
     {|comma_left := RealizationUnitArrowN A
     ; comma_right := MakeNat
-      {|nt Γ := {|func _ := Lift (tm_lam tm_unit)|}|}
+      {|nt Γ := MakeFunS_resp {|resp_func _ := Lift (tm_lam tm_unit)|}|}
       {|nat_naturality := _|}
     |}
   ; isCommaHom := {|comma_comm := _|}

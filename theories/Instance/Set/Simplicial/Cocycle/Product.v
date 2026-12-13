@@ -45,7 +45,8 @@ Definition CocycleProductSplitN : P ⇒ Q
 
 Program Definition CocycleProductJoinN : Q ⇒ P
   := MakeNat
-    {|nt n := {|func c := Lift (TwoCocyclePair (lower (fst c)) (lower (snd c)))|}|}
+    {|nt n := MakeFunS_resp
+        {|resp_func c := Lift (TwoCocyclePair (lower (fst c)) (lower (snd c)))|}|}
     {|nat_naturality := _|}.
 Next Obligation.
   intros [c d] [c' d'] [H K]. refine {|lower := _|}.

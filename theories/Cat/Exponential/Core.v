@@ -128,9 +128,7 @@ Proof. symmetry. apply (exp_curry_unique (uncurry g)). reflexivity. Qed.
 
 Program Definition exp_curry_resp {X Y Z : C}
   : HomSet (Z × X) Y →r HomSet Z (Y ^ X)
-  :=
-  {|func := curry
-  |}.
+  := MakeFunS_resp {|resp_func := curry|}.
 
 (** Uncurrying as a respectful map between hom-setoids. *)
 
@@ -138,9 +136,7 @@ Program Definition exp_curry_resp {X Y Z : C}
 
 Program Definition exp_uncurry_resp {X Y Z : C}
   : HomSet Z (Y ^ X) →r HomSet (Z × X) Y
-  :=
-  {|func := uncurry
-  |}.
+  := MakeFunS_resp {|resp_func := uncurry|}.
 
 (** Uncurrying commutes with precomposition in the context. *)
 

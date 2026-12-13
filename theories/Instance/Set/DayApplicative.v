@@ -112,11 +112,11 @@ Proof.
     exact (E X {|lower := const_resp UnitS x|}).
   - intros E. apply (snd H).
     transitivity (α UnitS (φ₀[A] tt)).
-    + apply (@func_proper _ _ (α UnitS)).
+    + apply (func_proper (α UnitS)).
       exact (day_unit_value_ext (φ₀[A] tt)).
     + transitivity (φ₀[B] tt).
       * transitivity (α UnitS (pure[A] UnitS tt)).
-        -- apply (@func_proper _ _ (α UnitS)). symmetry.
+        -- apply (func_proper (α UnitS)). symmetry.
            exact (applicative_pure_unit (hasApplicative A) tt).
         -- transitivity (pure[B] UnitS tt).
            ++ exact (E UnitS tt).
@@ -146,7 +146,7 @@ Proof.
     pose proof (fst H E X Y x y) as K.
     transitivity (α (X ×S Y)
       (DayRestrictN tensorF (ApplicativeDayMulN A) (X,Y) (x,y))).
-    + apply (@func_proper _ _ (α (X ×S Y))). symmetry.
+    + apply (func_proper (α (X ×S Y))). symmetry.
       exact (day_restrict_ext tensorF
         (LaxDayTensorN A) (X,Y) (x,y)).
     + transitivity (DayRestrictN tensorF (ApplicativeDayMulN B)
@@ -156,7 +156,7 @@ Proof.
           (X,Y) (α X x,α Y y)).
   - intros E. apply (snd H). intros X Y x y.
     transitivity (α (X ×S Y) (φ₂[A; X; Y] (x,y))).
-    + apply (@func_proper _ _ (α (X ×S Y))).
+    + apply (func_proper (α (X ×S Y))).
       exact (day_restrict_ext tensorF
         (LaxDayTensorN A) (X,Y) (x,y)).
     + transitivity (φ₂[B; X; Y] (α X x,α Y y)).

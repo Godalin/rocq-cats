@@ -85,7 +85,7 @@ Definition bundled_gluing_proper
       ≈N simplex_prism_gluing_resp
         (supplied; simplex_triangle_prism_values_compatible supplied true false).
 Proof.
-  apply (@func_proper _ _ simplex_prism_gluing_resp).
+  apply (func_proper simplex_prism_gluing_resp).
   intros i. exact true.
 Defined.
 

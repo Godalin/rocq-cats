@@ -96,10 +96,10 @@ Program Definition VtxEqF
 
 Program Definition vertex_fct_ob_resp
   : X →r Y
-  :=
-  {|func := F
-  ; func_proper := fobj_proper (F := VtxEqF)
-  |}.
+  := MakeFunS_resp
+    {|resp_func := F
+    ; resp_proper := fobj_proper (F := VtxEqF)
+    |}.
 
 (** The transport equation holds for every parallel target witness. *)
 
@@ -222,9 +222,7 @@ Program Definition vertex_diagram_postcomp_resp {X Y : SetC} {C D : Cat}
     {T : Fct (EqGpd X) C} {U : Fct (EqGpd Y) D}
     {J : Cat} (F : T →ᵥ U)
   : VtxDiagramS T J →r VtxDiagramS U J
-  :=
-  {|func P := F ∘F P
-  |}.
+  := MakeFunS_resp {|resp_func P := F ∘F P|}.
 Next Obligation.
   intros P Q [e H].
   exists (λ j, vertex_fct_ob_proper (isVtxFct F) _ _ (e j)).
@@ -246,7 +244,7 @@ Global Instance vertex_diagram_postcomp_proper {X Y : SetC} {C D : Cat}
       (@vertex_diagram_postcomp_resp X Y C D T U J).
 Proof.
   intros F G H P.
-  exact (@func_proper _ _ (vertex_diagram_precomp_resp U P) F G H).
+  exact (func_proper (vertex_diagram_precomp_resp U P) F G H).
 Defined.
 
 (** Composition respects comparisons in both arguments, using restriction
@@ -262,8 +260,8 @@ Global Instance vertex_comp_proper {X Y Z : SetC} {C D E : Cat}
 Proof.
   intros G G' H F F' K. unfold VtxFctEq.
   transitivity (G' ∘F F).
-  - exact (@func_proper _ _ (vertex_diagram_precomp_resp V F) G G' H).
-  - exact (@func_proper _ _ (vertex_diagram_postcomp_resp G') F F' K).
+  - exact (func_proper (vertex_diagram_precomp_resp V F) G G' H).
+  - exact (func_proper (vertex_diagram_postcomp_resp G') F F' K).
 Defined.
 
 (** The left unit law uses identity transports, without record equality. *)

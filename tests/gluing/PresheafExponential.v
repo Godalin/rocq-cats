@@ -105,9 +105,7 @@ Definition TaggedPsh
 
 Program Definition tagged_advance_resp
   : TaggedGluingS →r TaggedGluingS
-  :=
-  {|func x := (S (fst x), snd x)
-  |}.
+  := MakeFunS_resp {|resp_func x := (S (fst x), snd x)|}.
 Next Obligation.
   intros [n b] [m c] [Hnm token]. exact (f_equal S Hnm, token).
 Defined.
@@ -175,7 +173,7 @@ Example presheaf_curry_context_equal
   : TaggedCurryN false (3%nat, false) ≈S
       TaggedCurryN false (3%nat, true).
 Proof.
-  exact (@func_proper _ _ (TaggedCurryN false)
+  exact (func_proper (TaggedCurryN false)
     (3%nat, false) (3%nat, true) (eq_refl, true)).
 Defined.
 

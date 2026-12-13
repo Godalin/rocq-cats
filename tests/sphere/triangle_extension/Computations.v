@@ -95,9 +95,9 @@ Definition sample_position (n : nat)
 Program Definition triangle
   : SimplicialParameterF (Δ[2]) 2 ⇒ W
   := MakeNat
-    {|nt n :=
-      {|func z := Nat.eqb (fin_rank (lower (snd z) (sample_position n))) 1
-      |}
+    {|nt n := MakeFunS_resp
+        {|resp_func z := Nat.eqb (fin_rank (lower (snd z) (sample_position n))) 1
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros z z' E. exact true. Defined.
@@ -210,9 +210,9 @@ Definition interval_first
 Program Definition interval_zero
   : SimplicialCylinderF P ⇒ Δ[1]
   := MakeNat
-    {|nt n :=
-      {|func z := {|lower := ConstF [Ord n] (C := [Ord 1]) fin_first|}
-      |}
+    {|nt n := MakeFunS_resp
+        {|resp_func z := {|lower := ConstF [Ord n] (C := [Ord 1]) fin_first|}
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros z z' E. refine {|lower := _|}. reflexivity. Defined.
@@ -233,12 +233,12 @@ Proof.
     simplicial_triangle_edge T i 1 (point 1, simplex_generic 1) ≈S
       (Δ[1])[δ[1; i]]Δ (T 2 z)).
   { intros i. transitivity (T 1 ((SimplicialParameterF P 2)[δ[1; i]]Δ z)).
-    - apply (@func_proper _ _ (T 1)). split; refine {|lower := _|}.
+    - apply (func_proper (T 1)). split; refine {|lower := _|}.
       + apply (snd (simplex_eq_iff _ _)). intros [[] | [[] | []]]; reflexivity.
       + change (δ[1; i] ∘ (@Cat.Core.id Δ 1%nat) ≈
           (@Cat.Core.id Δ 2) ∘ δ[1; i]).
         rewrite comp_id_r, comp_id_l. reflexivity.
-    - apply simplex_restrict_natural. }
+    - exact (simplex_restrict_natural T δ[1; i] z). }
   assert (G1 : v fin_first⁺ = fin_first⁺).
   { pose (E := transitivity (symmetry (F fin_first⁺⁺))
       (E01 1 (point 1, simplex_generic 1))).

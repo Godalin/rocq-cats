@@ -43,9 +43,9 @@ Program Definition TmSubstitutionPsh@{k +} (A : Ty B)
   : Fct (C^op) SetCat@{b e _ k}
   := MakeFct
     {|fobj Γ := TmS@{b e} Γ A
-    ; fmap _ _ σ :=
-        {|func := tm_subst_resp@{b e l} σ
-        ; func_proper t u H := tm_eq_subst@{b e l} H _ σ
+    ; fmap _ _ σ := MakeFunS_resp
+        {|resp_func := tm_subst_resp@{b e l} σ
+        ; resp_proper t u H := tm_eq_subst@{b e l} H _ σ
         |}
     ; isFct :=
         {|fmap_proper _ _ σ τ H t := subst_tm_ext@{b e l} t _ σ τ H
@@ -61,7 +61,9 @@ Program Definition TmSubstitutionPsh@{k +} (A : Ty B)
 
 Program Definition SingletonTermN (A : Ty B)
   : @ℎ2F C (∅ ▻ A) ⇒ TmSubstitutionPsh A
-  := MakeNat {|nt Γ := {|func σ := σ A 𝟘|}|} {|nat_naturality := _|}.
+  := MakeNat
+    {|nt Γ := MakeFunS_resp {|resp_func σ := σ A 𝟘|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros σ τ H. exact (H A 𝟘). Qed.
 Next Obligation. intros σ. reflexivity. Qed.
 
@@ -72,7 +74,9 @@ Next Obligation. intros σ. reflexivity. Qed.
 
 Program Definition TermSingletonN (A : Ty B)
   : TmSubstitutionPsh A ⇒ @ℎ2F C (∅ ▻ A)
-  := MakeNat {|nt Γ := {|func t := sub_empty ▻Sub t|}|} {|nat_naturality := _|}.
+  := MakeNat
+    {|nt Γ := MakeFunS_resp {|resp_func t := sub_empty ▻Sub t|}|}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros t u H V [x | x]; [destruct x | destruct x]. exact H.
 Qed.

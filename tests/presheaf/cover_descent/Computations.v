@@ -125,7 +125,7 @@ Proof. vm_compute. reflexivity. Defined.
 
 Definition input_component_proper
   : input_descended 0 false ≈S input_descended 0 true
-  := @func_proper _ _ (input_descended 0) false true false.
+  := func_proper (input_descended 0) false true false.
 
 (** The bundled respectful map ignores compatibility proof differences. *)
 
@@ -134,7 +134,7 @@ Definition bundled_descend_proper
       ≈N presheaf_descend_resp generator degree_cover
         (values; other_compatibility).
 Proof.
-  apply (@func_proper _ _ (presheaf_descend_resp generator degree_cover)).
+  apply (func_proper (presheaf_descend_resp generator degree_cover)).
   intros i. exact true.
 Defined.
 

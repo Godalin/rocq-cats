@@ -22,7 +22,7 @@ Proof. discriminate. Qed.
 
 (** Erasure can hide failure of pure preservation: faithfulness is essential. *)
 Program Definition bad : A.B.Q ⇒ A.B.Q := MakeNat
-  {|nt XY := {|func _ := A.B.M.E.reset|}|}
+  {|nt XY := MakeFunS_resp {|resp_func _ := A.B.M.E.reset|}|}
   {|nat_naturality := _|}.
 Next Obligation. intros f g Eq z. reflexivity. Qed.
 Next Obligation. intros x z. reflexivity. Qed.

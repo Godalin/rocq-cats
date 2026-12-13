@@ -45,15 +45,13 @@ Context {C : Cat} {F : Fct ((C^op) ×C C)
 Program Definition coend_parameter_desc {W E : SetC@{u p}}
     (κ : W → Cowedge F E) (Hκ : Proper ([≈S] ==> CowedgeEq) κ)
   : (coend[F] ×S W) →r E
-  :=
-  {|func zw := coend⟨κ (snd zw)⟩ (fst zw)
-  |}.
+  := MakeFunS_resp {|resp_func zw := coend⟨κ (snd zw)⟩ (fst zw)|}.
 Next Obligation.
   intros [z w] [z' w'] [Hz Hw]. cbn.
   transitivity (coend⟨κ w'⟩ z).
   - exact (@coend_desc_proper C SetCat F HC E
       (κ w) (κ w') (Hκ w w' Hw) z).
-  - exact (@func_proper _ _ (coend⟨κ w'⟩) z z' Hz).
+  - exact (func_proper (coend⟨κ w'⟩) z z' Hz).
 Defined.
 
 (** Parameterized descent computes on every original injection. *)
@@ -77,9 +75,9 @@ Lemma coend_parameter_hom_ext {W E : SetC@{u p}}
   : f ≈f g.
 Proof.
   intros [z w].
-  unshelve epose (fw := ({|func a := f (a, w)|} : coend[F] →r E)).
+  unshelve epose (fw := (MakeFunS_resp {|resp_func a := f (a, w)|} : coend[F] →r E)).
   { intros a b Hab. apply func_proper. split; [exact Hab | reflexivity]. }
-  unshelve epose (gw := ({|func a := g (a, w)|} : coend[F] →r E)).
+  unshelve epose (gw := (MakeFunS_resp {|resp_func a := g (a, w)|} : coend[F] →r E)).
   { intros a b Hab. apply func_proper. split; [exact Hab | reflexivity]. }
   exact (@coend_hom_ext C SetCat F HC E fw gw (λ X x, H X x w) z).
 Defined.
@@ -150,7 +148,7 @@ Program Definition coend_product_slice {E : SetC@{u p}}
     (κ : Cowedge CoendProductRightF E) (w : W)
   : Cowedge F E
   := CowedgeOf (D := SetCat) (F := F) (W := E)
-      (λ X, {|func x := κ X (x, w)|}) _.
+      (λ X, MakeFunS_resp {|resp_func x := κ X (x, w)|}) _.
 Next Obligation.
   intros x y H. apply func_proper. split; [exact H | reflexivity].
 Defined.
@@ -168,7 +166,7 @@ Global Instance coend_product_slice_proper {E : SetC@{u p}}
   : Proper ([≈S] ==> CowedgeEq) (coend_product_slice κ).
 Proof.
   intros w w' H X x.
-  exact (@func_proper _ _ (κ X) (x, w) (x, w')
+  exact (func_proper (κ X) (x, w) (x, w')
     (reflexivity x, H)).
 Defined.
 
@@ -182,7 +180,7 @@ Program Definition coend_product_right_cowedge
   : Cowedge CoendProductRightF (coend[F] ×S W)
   := CowedgeOf (D := SetCat) (F := CoendProductRightF)
       (W := coend[F] ×S W)
-      (λ X, {|func xw := (ιcoend[F] X (fst xw), snd xw)|}) _.
+      (λ X, MakeFunS_resp {|resp_func xw := (ιcoend[F] X (fst xw), snd xw)|}) _.
 Next Obligation.
   intros [x w] [x' w'] [H K]. split; [apply func_proper |]; assumption.
 Defined.
@@ -280,7 +278,7 @@ Definition CoendProductLeftF
 Program Definition CoendProductSwapN
   : CoendProductRightF F W ⇒ CoendProductLeftF
   := MakeNat
-    {|nt X := {|func xw := (snd xw, fst xw)|}|}
+    {|nt X := MakeFunS_resp {|resp_func xw := (snd xw, fst xw)|}|}
     {|nat_naturality := _|}.
 Next Obligation. intros [x w] [x' w'] [H K]. split; assumption. Defined.
 Next Obligation. intros [x w]. split; reflexivity. Defined.
@@ -295,7 +293,7 @@ Program Definition coend_product_left_cowedge
   : Cowedge CoendProductLeftF (W ×S coend[F])
   := CowedgeOf (D := SetCat) (F := CoendProductLeftF)
       (W := W ×S coend[F])
-      (λ X, {|func wx := (fst wx, ιcoend[F] X (snd wx))|}) _.
+      (λ X, MakeFunS_resp {|resp_func wx := (fst wx, ιcoend[F] X (snd wx))|}) _.
 Next Obligation.
   intros [w x] [w' x'] [H K]. split; [exact H | apply func_proper; exact K].
 Defined.
@@ -311,13 +309,13 @@ Defined.
 Program Definition coend_product_left_desc {E : SetC@{u p}}
     (κ : Cowedge CoendProductLeftF E)
   : (W ×S coend[F]) →r E
-  :=
-  {|func wz := coend_product_right_desc F W
-      (cowedge_precompose κ CoendProductSwapN) (snd wz, fst wz)
-  |}.
+  := MakeFunS_resp
+    {|resp_func wz := coend_product_right_desc F W
+        (cowedge_precompose κ CoendProductSwapN) (snd wz, fst wz)
+    |}.
 Next Obligation.
   intros [w z] [w' z'] [H K].
-  exact (@func_proper _ _ (coend_product_right_desc F W
+  exact (func_proper (coend_product_right_desc F W
     (cowedge_precompose κ CoendProductSwapN)) (z, w) (z', w') (K, H)).
 Defined.
 
@@ -345,7 +343,7 @@ Proof.
   intros E κ. exists (coend_product_left_desc κ). split.
   - intros X. exact (coend_product_left_β κ X).
   - intros f H [w z].
-    unshelve epose (fw := ({|func zw := f (snd zw, fst zw)|}
+    unshelve epose (fw := (MakeFunS_resp {|resp_func zw := f (snd zw, fst zw)|}
       : (coend[F] ×S W) →r E)).
     { intros [a b] [a' b'] [Ha Hb]. apply func_proper. split; assumption. }
     exact (@coend_parameter_unique C F HC W E
@@ -447,7 +445,7 @@ Proof.
   intros xw.
   transitivity (CoendProductRightIso.2.1
     (CoendProductRightIso.1 (ιcoend[CoendProductRightF F W] X xw))).
-  - exact (@func_proper _ _ CoendProductRightIso.2.1
+  - exact (func_proper CoendProductRightIso.2.1
       (coend_product_right_cowedge F W X xw)
       (CoendProductRightIso.1 (ιcoend[CoendProductRightF F W] X xw))
       (symmetry (coend_product_right_iso_β X xw))).
@@ -467,7 +465,7 @@ Proof.
   intros wx.
   transitivity (CoendProductLeftIso.2.1
     (CoendProductLeftIso.1 (ιcoend[CoendProductLeftF F W] X wx))).
-  - exact (@func_proper _ _ CoendProductLeftIso.2.1
+  - exact (func_proper CoendProductLeftIso.2.1
       (coend_product_left_cowedge F W X wx)
       (CoendProductLeftIso.1 (ιcoend[CoendProductLeftF F W] X wx))
       (symmetry (coend_product_left_iso_β X wx))).

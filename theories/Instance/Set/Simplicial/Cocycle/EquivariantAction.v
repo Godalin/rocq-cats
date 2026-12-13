@@ -55,7 +55,7 @@ Next Obligation.
           (@fmap _ _ (CocycleRecoveredF a) tt tt x))) ≈S
       @fmap _ _ (CocycleRecoveredF a) tt tt (@fmap _ _ F tt tt f x)).
     apply (@fmap_proper _ _ _ _ (isFct (CocycleRecoveredF a)) tt tt).
-    apply (@func_proper _ _ (@fmap _ _ F tt tt f)).
+    apply (func_proper (@fmap _ _ F tt tt f)).
     exact (cocycle_inverse_coefficient_l a H x).
 Qed.
 

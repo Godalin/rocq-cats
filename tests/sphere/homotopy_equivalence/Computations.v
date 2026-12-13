@@ -33,9 +33,7 @@ Definition WitnessX
 
 Program Definition flip_resp
   : WitnessS →r WitnessS
-  :=
-  {|func := negb
-  |}.
+  := MakeFunS_resp {|resp_func := negb|}.
 Next Obligation. intros x y E. exact E. Defined.
 
 Program Definition FlipN
@@ -46,10 +44,10 @@ Next Obligation. intros x. exact true. Defined.
 Program Definition MovingN
   : SimplicialCylinderF WitnessX ⇒ WitnessX
   := MakeNat
-    {|nt n :=
-      {|func z := if Nat.eqb (fin_rank (lower (snd z) fin_first)) 0
-          then negb (fst z) else fst z
-      |}
+    {|nt n := MakeFunS_resp
+        {|resp_func z := if Nat.eqb (fin_rank (lower (snd z) fin_first)) 0
+            then negb (fst z) else fst z
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros z z' E. exact true. Defined.

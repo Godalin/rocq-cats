@@ -842,7 +842,7 @@ Context {C K : Cat} `{CC : !HasCC C}
 
 Program Definition arrow_static_eval_resp (X Y : C)
   : HomSet (A 1) (A (Y ^ X)%ob) →r HomSet (A X) (A Y)
-  := {|func := arrow_static_eval A|}.
+  := MakeFunS_resp {|resp_func := arrow_static_eval A|}.
 
 (** Staticness means invertibility of these specific evaluation maps,
     retaining inverse witnesses in Type. It is a property of the supplied
@@ -1064,7 +1064,8 @@ Definition static_arrow_is_static
   : is_static_arrow (StaticArrow B).
 Proof.
   intros X Y.
-  unshelve notypeclasses refine (({|func := static_function B|}); _).
+  unshelve notypeclasses refine ((MakeFunS_resp
+    {|resp_func := static_function B|}); _).
   - exact (@static_function_proper C CC B 1 (Y ^ X)%ob).
   - split.
     + intros f.

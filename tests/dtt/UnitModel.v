@@ -74,7 +74,8 @@ Example chosen_terms_equivalent
 Proof. intros x. exact true. Qed.
 
 Program Definition Neg : BoolS →r BoolS
-  := {|func := negb; func_proper := λ x y H, f_equal negb H|}.
+  := MakeFunS_resp
+    {|resp_func := negb; resp_proper := λ x y H, f_equal negb H|}.
 Example substitution_intro
   : unit_ty_sub T Neg ▸[T] (unit_intro T BoolS)[Neg]Tm[T] ≈S unit_intro T BoolS.
 Proof. apply unit_intro_sub. Qed.

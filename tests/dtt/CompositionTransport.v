@@ -80,27 +80,27 @@ Program Definition Tokens : SetC
 Next Obligation. split; red; intros; exact false. Defined.
 
 Program Definition Flip : Tokens →r Tokens
-  := {|func x := x; func_proper := λ x y h, negb h|}.
+  := MakeFunS_resp {|resp_func x := x; resp_proper := λ x y h, negb h|}.
 Program Definition Keep : Tokens →r Tokens
-  := {|func x := x; func_proper := λ x y h, h|}.
+  := MakeFunS_resp {|resp_func x := x; resp_proper := λ x y h, h|}.
 Program Definition Select (b : bool) : Tokens →r Tokens
-  := {|func x := x; func_proper := λ x y h, b|}.
+  := MakeFunS_resp {|resp_func x := x; resp_proper := λ x y h, b|}.
 
 Example double_flip_false
-  : @func_proper _ _ (Flip ∘r Flip) tt tt false = false.
+  : func_proper (Flip ∘r Flip) tt tt false = false.
 Proof. reflexivity. Qed.
 Example double_flip_true
-  : @func_proper _ _ (Flip ∘r Flip) tt tt true = true.
+  : func_proper (Flip ∘r Flip) tt tt true = true.
 Proof. reflexivity. Qed.
 Example selected_false
-  : @func_proper _ _ (Select false ∘r Keep) tt tt true = false.
+  : func_proper (Select false ∘r Keep) tt tt true = false.
 Proof. reflexivity. Qed.
 Example selected_true
-  : @func_proper _ _ (Select true ∘r Keep) tt tt true = true.
+  : func_proper (Select true ∘r Keep) tt tt true = true.
 Proof. reflexivity. Qed.
 Example selected_witnesses_differ
-  : @func_proper _ _ (Select false ∘r Keep) tt tt true
-      <> @func_proper _ _ (Select true ∘r Keep) tt tt true.
+  : func_proper (Select false ∘r Keep) tt tt true
+      <> func_proper (Select true ∘r Keep) tt tt true.
 Proof. discriminate. Qed.
 Example same_underlying_maps
   : (Select false ∘r Keep) ≈f (Select true ∘r Keep).
@@ -118,7 +118,7 @@ Definition ConstantCode := @const_resp BoolS BoolS true.
 Lemma opaque_source_eq : false = false.
 Proof. reflexivity. Qed.
 Definition composition_boundary
-  := @func_proper _ _ (ConstantCode ∘r Neg) false false opaque_source_eq.
+  := func_proper (ConstantCode ∘r Neg) false false opaque_source_eq.
 
 Example composite_transport_native
   : transpS Decode composition_boundary false = false.
@@ -146,7 +146,7 @@ End SetCategoryLevels.
 (* Total-map sections use coherence without equating selected base witnesses. *)
 Definition TokenFamily := ConstFamS Tokens BoolS.
 Program Definition token_total (choice : bool) : Tokens →r SigS Tokens TokenFamily
-  := {|func x := (x; true)|}.
+  := MakeFunS_resp {|resp_func x := (x; true)|}.
 Next Obligation. exists choice. reflexivity. Defined.
 
 Example section_total_native (choice : bool)
@@ -161,6 +161,6 @@ Proof.
     (x := tt) (y := tt) witness).
 Qed.
 Example total_base_witnesses_differ
-  : (@func_proper _ _ (token_total false) tt tt true).1
-      <> (@func_proper _ _ (token_total true) tt tt true).1.
+  : (func_proper (token_total false) tt tt true).1
+      <> (func_proper (token_total true) tt tt true).1.
 Proof. discriminate. Qed.

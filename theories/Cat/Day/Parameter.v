@@ -57,10 +57,12 @@ Context {W : SetC@{u p}}
 
 Program Definition DayParamSliceN (w : W)
   : DayValuesF F G ⇒ (K ∘F T)
-  := MakeNat {|nt q := {|func xy := β q (xy,w)|}|} {|nat_naturality := _|}.
+  := MakeNat
+    {|nt q := MakeFunS_resp {|resp_func xy := β q (xy,w)|}|}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros xy xy' H.
-  exact (@func_proper _ _ (β q) (xy,w) (xy',w) (H, reflexivity w)).
+  exact (func_proper (β q) (xy,w) (xy',w) (H, reflexivity w)).
 Defined.
 Next Obligation.
   intros xy. exact (nat_naturality β f (xy,w)).
@@ -75,8 +77,8 @@ Global Instance day_param_cowedge_proper (Z : C)
       (λ w, DayExtCowedge T (DayParamSliceN w) Z).
 Proof.
   intros w w' H q [[h] xy].
-  apply (@func_proper _ _ (fmap K h)).
-  exact (@func_proper _ _ (β q) (xy,w) (xy,w') (reflexivity xy, H)).
+  apply (func_proper (fmap K h)).
+  exact (func_proper (β q) (xy,w) (xy,w') (reflexivity xy, H)).
 Defined.
 
 Context `{HD : !HasDay T F G}.
@@ -186,14 +188,14 @@ Proof.
   transitivity (fmap K h (α (T q) (day_inject T F G q id xy,w))).
   - transitivity (α Z
       (fmap (DayF T F G) h (day_inject T F G q id xy),w)).
-    + apply (@func_proper _ _ (α Z)). split; [| reflexivity].
+    + apply (func_proper (α Z)). split; [| reflexivity].
       transitivity (day_inject T F G q (h ∘ id) xy).
       * apply (@day_inject_proper C T F G HD q Z).
         symmetry. apply comp_id_r.
       * symmetry. exact (day_inject_post T F G q h id xy).
     + exact (nat_naturality α h (day_inject T F G q id xy,w)).
   - transitivity (fmap K h (β q (xy,w))).
-    + exact (@func_proper _ _ (fmap K h) _ _ (H q xy w)).
+    + exact (func_proper (fmap K h) _ _ (H q xy w)).
     + symmetry. exact (day_param_ext_β T β q h xy w).
 Defined.
 
@@ -211,7 +213,7 @@ Proof.
   transitivity (fmap K h (β q (xy,w))).
   - exact (day_param_ext_β T β q h xy w).
   - transitivity (fmap K h (γ q (xy,w))).
-    + exact (@func_proper _ _ (fmap K h) _ _ (H q (xy,w))).
+    + exact (func_proper (fmap K h) _ _ (H q (xy,w))).
     + symmetry. exact (day_param_ext_β T γ q h xy w).
 Defined.
 
@@ -254,7 +256,7 @@ Proof.
   { apply (day_ext_unique T (DayParamSliceN T γ (k w)) α).
     intros q xy.
     transitivity (ψ (T q) (β q (xy,w))).
-    - exact (@func_proper _ _ (ψ (T q)) _ _
+    - exact (func_proper (ψ (T q)) _ _
         (day_restrict_ext T (DayParamSliceN T β w) q xy)).
     - symmetry. exact (H q xy w). }
   symmetry. exact (HE Z z).

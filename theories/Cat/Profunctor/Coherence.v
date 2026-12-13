@@ -76,7 +76,7 @@ Proof.
   - transitivity (left_route (X,W)
       (ιcoend[ProfCompKernel (Q ∘Pr HomProf D) P X W] Y
         (x,ιPr[Q; HomProf D; Z] ({|lower := h|},y)))).
-    + exact (@func_proper _ _ (left_route (X,W)) _ _
+    + exact (func_proper (left_route (X,W)) _ _
         (prof_associator_β
           Q (HomProf D) P Y Z x {|lower := h|} y)).
     + transitivity (ιcoend[ProfCompKernel Q P X W] Y
@@ -149,13 +149,15 @@ Proof.
   apply (@prof_triple_left_hom_ext C E B A S R (Q ∘Pr P)
     HPQR X V HO T f g).
   intros Z W xy z w.
-  unshelve epose (fz := ({|func v :=
+  unshelve epose (fz := (MakeFunS_resp
+    {|resp_func v :=
     f (ιcoend[ProfCompKernel S (R ∘Pr (Q ∘Pr P)) X V] W
       (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z (v,z),w))|}
     : (Q ∘Pr P) (X,Z) →r T)).
   { intros v v' Hv. apply func_proper. apply func_proper.
     split; [| reflexivity]. apply func_proper. exact (Hv,reflexivity z). }
-  unshelve epose (gz := ({|func v :=
+  unshelve epose (gz := (MakeFunS_resp
+    {|resp_func v :=
     g (ιcoend[ProfCompKernel S (R ∘Pr (Q ∘Pr P)) X V] W
       (ιcoend[ProfCompKernel R (Q ∘Pr P) X W] Z (v,z),w))|}
     : (Q ∘Pr P) (X,Z) →r T)).
@@ -250,7 +252,7 @@ Proof.
   transitivity (short_last (X,V)
     (ιcoend[ProfCompKernel (S ∘Pr R) (Q ∘Pr P) X V] Z
       (ιPr[Q; P; Y] (x,y),ιPr[S; R; W] (z,w)))).
-  - exact (@func_proper _ _ (short_last (X,V)) _ _
+  - exact (func_proper (short_last (X,V)) _ _
       (@prof_associator_β C E B A S R (Q ∘Pr P)
         HPQR HRS X V
         (@hasProfCompCoend C B A S (R ∘Pr (Q ∘Pr P)) H0 X V)
@@ -306,12 +308,12 @@ Proof.
   transitivity (long_last (X,V)
     (ιcoend[ProfCompKernel (S ∘Pr (R ∘Pr Q)) P X V] Y
       (x,ιPr[S; R ∘Pr Q; W] (ιPr[R; Q; Z] (y,z),w)))).
-  - apply (@func_proper _ _ (long_last (X,V))).
+  - apply (func_proper (long_last (X,V))).
     transitivity (long_middle (X,V)
       (ιcoend[ProfCompKernel S ((R ∘Pr Q) ∘Pr P) X V] W
         (ιcoend[ProfCompKernel (R ∘Pr Q) P X W] Y
           (x,ιPr[R; Q; Z] (y,z)),w))).
-    + exact (@func_proper _ _ (long_middle (X,V)) _ _ Hfirst).
+    + exact (func_proper (long_middle (X,V)) _ _ Hfirst).
     + exact (@prof_associator_β C D B A S (R ∘Pr Q) P
         HRQP HSRQ X V
         (@hasProfCompCoend C B A S ((R ∘Pr Q) ∘Pr P) H2 X V)

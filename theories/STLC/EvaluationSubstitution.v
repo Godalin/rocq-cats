@@ -167,9 +167,9 @@ Proof.
   - symmetry. apply eval_sub_lookup.
   - exact tt.
   - split; [apply IHt | apply IHu].
-  - exact (@func_proper _ _
+  - exact (func_proper
       (PointwiseFstN _ _ (SemF A) (SemF U) Θ) _ _ (IH Δ Θ σ γ)).
-  - exact (@func_proper _ _
+  - exact (func_proper
       (PointwiseSndN _ _ (SemF A) (SemF U) Θ) _ _ (IH Δ Θ σ γ)).
   - intros Ξ τ a.
     change (eval t[σ^↑Sub] Ξ (fmap (EnvF Δ) τ γ, a) ≈S

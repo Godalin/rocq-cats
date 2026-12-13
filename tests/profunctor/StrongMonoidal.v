@@ -46,7 +46,7 @@ Example selected_associator_inverse
         (M.HC A A) (M.HC A A) (M.HC A AA) (M.HC AA A)).1.1
   := eq_refl.
 
-Program Definition flip : BoolS →r BoolS := {|func := negb|}.
+Program Definition flip : BoolS →r BoolS := MakeFunS_resp {|resp_func := negb|}.
 Program Definition flipN : A ⇒ A := MakeNat
   {|nt _ := flip|}
   {|nat_naturality := _|}.
@@ -59,7 +59,7 @@ Definition input (x y : bool) : AA (tt,tt)
       (@hasProfCompCoend M.C M.C M.C A A (M.HC A A) tt tt) tt (x,y).
 Program Definition pair_leg (Y : M.C)
   : (A (tt,Y) ×S A (Y,tt)) →r (BoolS ×S BoolS)
-  := {|func xy := xy|}.
+  := MakeFunS_resp {|resp_func xy := xy|}.
 Next Obligation. intros [x y] [x' y'] E. exact E. Qed.
 Definition pair_cowedge
   : Cowedge (ProfCompKernel A A tt tt) (BoolS ×S BoolS)

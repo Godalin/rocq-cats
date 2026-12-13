@@ -122,8 +122,8 @@ Definition TwoSphereCylinderChangeEndpoints
   : TwoSphereCylinderHomotopy x' y'.
 Proof.
   exists (HomotopyChangeEndpoints H.1
-    (@func_proper _ _ (@simplex_map_resp X 2) _ _ E)
-    (@func_proper _ _ (@simplex_map_resp X 2) _ _ F)).
+    (func_proper (@simplex_map_resp X 2) _ _ E)
+    (func_proper (@simplex_map_resp X 2) _ _ F)).
   exact H.2.
 Defined.
 
@@ -171,7 +171,7 @@ Proof.
   exists (HomotopyChangeEndpoints
     (SimplicialConstantHomotopy ⟦x.1⟧Δ[X; 2])
     (reflexivity ⟦x.1⟧Δ[X; 2])
-    (@func_proper _ _ (@simplex_map_resp X 2) _ _ E)).
+    (func_proper (@simplex_map_resp X 2) _ _ E)).
   intros n a t. exact (two_sphere_boundary_constant x n a).
 Defined.
 
@@ -200,7 +200,7 @@ Lemma two_sphere_cylinder_eval_proper {x y : TwoSphereS X b}
     (E : a ≈ a') (F : t ≈ t')
   : two_sphere_cylinder_eval H a t ≈S two_sphere_cylinder_eval H a' t'.
 Proof.
-  apply (@func_proper _ _ (HomotopyToHom H.1 n)).
+  apply (func_proper (HomotopyToHom H.1 n)).
   split.
   - exact {|lower := E
            |}.
@@ -409,7 +409,7 @@ Proof.
     (simplex_prism_eval (HomotopyToHom H.1) (simplex_prism_pivot a t))).
   - exact (simplex_prism_eval_factor (HomotopyToHom H.1) a t).
   - apply func_proper.
-    apply (@func_proper _ _ (HomotopyToHom H.1 3)). split;
+    apply (func_proper (HomotopyToHom H.1 3)). split;
       refine {|lower := _|}.
     + reflexivity.
     + apply two_sphere_prism_time_eq.

@@ -181,7 +181,7 @@ Proof.
   pose (i := context_iso_of_universal_element T S H.1 (fst H.2)).
   change (context_unpair_resp T S _ i.2.1 ≈S H.1).
   transitivity H.1[i.1]Pair[T, S][i.2.1]Pair[T, S].
-  - apply (@func_proper _ _ (context_pair_sub_resp T S i.2.1)).
+  - apply (func_proper (context_pair_sub_resp T S i.2.1)).
     symmetry. apply context_universal_element_square.
   - transitivity H.1[i.1 ∘ i.2.1]Pair[T, S].
     + symmetry. apply context_pair_sub_comp.

@@ -88,9 +88,10 @@ Qed.
 Program Definition TermCurryResp (Z A U : Ty B)
   : @HomSet N (PointwiseProductF (P Z) (P A)) (P U) →r
       @HomSet N (P Z) (P (ty_arr A U))
-  := {|func := TermRepresentableCurryN Z A U
-      ; func_proper := term_representable_curry_proper Z A U
-      |}.
+  := MakeFunS_resp
+    {|resp_func := TermRepresentableCurryN Z A U
+    ; resp_proper := term_representable_curry_proper Z A U
+    |}.
 
 (** Package the actual application-based inverse, without changing its data. *)
 
@@ -99,9 +100,10 @@ Program Definition TermCurryResp (Z A U : Ty B)
 Program Definition TermUncurryResp (Z A U : Ty B)
   : @HomSet N (P Z) (P (ty_arr A U)) →r
       @HomSet N (PointwiseProductF (P Z) (P A)) (P U)
-  := {|func := TermUncurryN Z A U
-      ; func_proper := term_uncurry_proper Z A U
-      |}.
+  := MakeFunS_resp
+    {|resp_func := TermUncurryN Z A U
+    ; resp_proper := term_uncurry_proper Z A U
+    |}.
 
 (** The native natural-Hom comparison stores precisely these two operations. *)
 

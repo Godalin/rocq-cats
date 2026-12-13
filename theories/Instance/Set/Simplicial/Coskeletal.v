@@ -97,9 +97,7 @@ Context {X : Fct (Δ^op) SetCat@{u p _ _}} {k : nat}
 
 Program Definition coskeletal_fill_resp (n : nat)
   : BoundaryS X (S (k + n)) →r X (S (k + n))
-  :=
-  {|func b := (coskeletal_boundary_universal n b).1
-  |}.
+  := MakeFunS_resp {|resp_func b := (coskeletal_boundary_universal n b).1|}.
 Next Obligation.
   intros b c E.
   apply (that (coskeletal_boundary_universal n c).2).
@@ -227,7 +225,7 @@ Proof.
       transitivity (d[X; n; fin_first] (d[X; S n; j⁺] x)).
       + exact (simplex_face_comp fin_first j Hj x).
       + transitivity (d[X; n; fin_first] (face∂[j⁺] b)).
-        * exact (@func_proper _ _ (d[X; n; fin_first]) _ _ (R j)).
+        * exact (func_proper (d[X; n; fin_first]) _ _ (R j)).
         * symmetry. exact (boundary_face_comp b fin_first j Hj).
     - exact (R j). }
   exists x. refine

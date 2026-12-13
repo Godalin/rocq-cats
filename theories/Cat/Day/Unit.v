@@ -227,14 +227,15 @@ Program Definition DayLeftOperationN
 Next Obligation.
   destruct q as [X Y].
   unshelve notypeclasses refine
-    {|func (w : DayValuesF (DayUnitF I) F (X,Y)) :=
-        fmap F (day_left_arrow T L Y (lower (fst w))) (snd w)
-    |}.
+    (MakeFunS_resp
+      {|resp_func (w : DayValuesF (DayUnitF I) F (X,Y)) :=
+          fmap F (day_left_arrow T L Y (lower (fst w))) (snd w)
+      |}).
   intros [j x] [k y] [Hj Hx].
   transitivity (fmap F (day_left_arrow T L Y (lower k)) x).
   - exact (@fmap_proper _ _ _ _ (@isFct C SetCat F) _ _ _ _
       (@day_left_arrow_proper C T I L X Y _ _ (lower Hj)) x).
-  - exact (@func_proper _ _ (fmap F (day_left_arrow T L Y (lower k)))
+  - exact (func_proper (fmap F (day_left_arrow T L Y (lower k)))
       x y Hx).
 Defined.
 Next Obligation.
@@ -281,14 +282,15 @@ Program Definition DayRightOperationN
 Next Obligation.
   destruct q as [X Y].
   unshelve notypeclasses refine
-    {|func (w : DayValuesF F (DayUnitF I) (X,Y)) :=
-        fmap F (day_right_arrow T R X (lower (snd w))) (fst w)
-    |}.
+    (MakeFunS_resp
+      {|resp_func (w : DayValuesF F (DayUnitF I) (X,Y)) :=
+          fmap F (day_right_arrow T R X (lower (snd w))) (fst w)
+      |}).
   intros [x j] [y k] [Hx Hj].
   transitivity (fmap F (day_right_arrow T R X (lower k)) x).
   - exact (@fmap_proper _ _ _ _ (@isFct C SetCat F) _ _ _ _
       (@day_right_arrow_proper C T I R X Y _ _ (lower Hj)) x).
-  - exact (@func_proper _ _ (fmap F (day_right_arrow T R X (lower k)))
+  - exact (func_proper (fmap F (day_right_arrow T R X (lower k)))
       x y Hx).
 Defined.
 Next Obligation.
@@ -342,9 +344,7 @@ Definition DayUnitorLN
 
 Program Definition day_left_seed (Z : C)
   : F Z →r DayValuesF (DayUnitF I) F (I,Z)
-  :=
-  {|func x := ({|lower := id[I]|}, x)
-  |}.
+  := MakeFunS_resp {|resp_func x := ({|lower := id[I]|}, x)|}.
 Next Obligation.
   intros x y H. split; [exact {|lower := reflexivity (id[I])|} | exact H].
 Qed.
@@ -388,7 +388,7 @@ Proof.
   transitivity (day_inject T (DayUnitF I) F (I,Z) (L.1 Z)
     (fmap (DayValuesF (DayUnitF I) F) (X := (I,Y)) (Y := (I,Z))
       (id,f) ({|lower := id[I]|}, y))).
-  - apply (@func_proper _ _
+  - apply (func_proper
       (day_inject T (DayUnitF I) F (I,Z) (L.1 Z))).
     split; [| reflexivity]. refine {|lower := _|}.
     symmetry. apply comp_id_l.
@@ -430,7 +430,7 @@ Proof.
   intros [X Y] h [[j] y].
   transitivity (day_left_unitor_inv Z
     (fmap F (h ∘ day_left_arrow T L Y j) y)).
-  - exact (@func_proper _ _ (day_left_unitor_inv Z) _ _
+  - exact (func_proper (day_left_unitor_inv Z) _ _
       (day_left_unitor_β h j y)).
   - transitivity (day_inject T (DayUnitF I) F (I,Y)
       ((h ∘ day_left_arrow T L Y j) ∘ L.1 Y)
@@ -450,7 +450,7 @@ Proof.
         -- exact (day_inject_gluing T (DayUnitF I) F
             (p := (I,Y)) (q := (X,Y)) (j,id) h
               ({|lower := id[I]|}, y)).
-        -- apply (@func_proper _ _
+        -- apply (func_proper
             (day_inject T (DayUnitF I) F (X,Y) h)).
            split.
            ++ refine {|lower := _|}. apply comp_id_r.
@@ -500,9 +500,7 @@ Definition DayUnitorRN
 
 Program Definition day_right_seed (Z : C)
   : F Z →r DayValuesF F (DayUnitF I) (Z,I)
-  :=
-  {|func x := (x, {|lower := id[I]|})
-  |}.
+  := MakeFunS_resp {|resp_func x := (x, {|lower := id[I]|})|}.
 Next Obligation.
   intros x y H. split; [exact H | exact {|lower := reflexivity (id[I])|}].
 Qed.
@@ -544,7 +542,7 @@ Proof.
   transitivity (day_inject T F (DayUnitF I) (Z,I) (R.1 Z)
     (fmap (DayValuesF F (DayUnitF I)) (X := (X,I)) (Y := (Z,I))
       (f,id) (x, {|lower := id[I]|}))).
-  - apply (@func_proper _ _
+  - apply (func_proper
       (day_inject T F (DayUnitF I) (Z,I) (R.1 Z))).
     split; [reflexivity |]. refine {|lower := _|}.
     symmetry. apply comp_id_l.
@@ -585,7 +583,7 @@ Proof.
   intros [X Y] h [x [j]].
   transitivity (day_right_unitor_inv Z
     (fmap F (h ∘ day_right_arrow T R X j) x)).
-  - exact (@func_proper _ _ (day_right_unitor_inv Z) _ _
+  - exact (func_proper (day_right_unitor_inv Z) _ _
       (day_right_unitor_β h x j)).
   - transitivity (day_inject T F (DayUnitF I) (X,I)
       ((h ∘ day_right_arrow T R X j) ∘ R.1 X)
@@ -605,7 +603,7 @@ Proof.
         -- exact (day_inject_gluing T F (DayUnitF I)
             (p := (X,I)) (q := (X,Y)) (id,j) h
               (x, {|lower := id[I]|})).
-        -- apply (@func_proper _ _
+        -- apply (func_proper
             (day_inject T F (DayUnitF I) (X,Y) h)).
            split.
            ++ exact (@fmap_id _ _ _ _ (@isFct C SetCat F) X x).

@@ -38,13 +38,13 @@ Context {M N : Monoid} (F : Fct B(M) B(N)).
 Program Definition CocycleCoefficientN
   : (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Z²(N)
   := MakeNat
-    {|nt n :=
-      {|func c := {|lower := TwoCocycleMap F (lower c)|}|}
+    {|nt n := MakeFunS_resp
+        {|resp_func c := {|lower := TwoCocycleMap F (lower c)|}|}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
   intros x y E. refine {|lower := _|}.
-  exact (@func_proper _ _ (two_cocycle_map_resp F) _ _ (lower E)).
+  exact (func_proper (two_cocycle_map_resp F) _ _ (lower E)).
 Qed.
 Next Obligation.
   intros c. refine {|lower := _|}.
@@ -135,7 +135,7 @@ Lemma cocycle_coefficient_eq_iff@{u p +} {M N : Monoid}
 Proof.
   split.
   - intros E a.
-    exact (@func_proper _ _ (two_cocycle_triangle_value_resp (M := N))
+    exact (func_proper (two_cocycle_triangle_value_resp (M := N))
       _ _ (E 2 (two_cocycle_triangle_resp a))).
   - intros E n c. refine {|lower := _|}.
     intros x y z f g. apply E.

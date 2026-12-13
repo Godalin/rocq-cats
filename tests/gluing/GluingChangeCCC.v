@@ -47,11 +47,11 @@ Next Obligation.
 Defined.
 
 Program Definition exp_choice_forget (S : SetC) : ExpChoiceS S →r S
-  := {|func x := fst x|}.
+  := MakeFunS_resp {|resp_func x := fst x|}.
 Next Obligation. intros x y H. exact H. Defined.
 
 Program Definition exp_choice_include (S : SetC) : S →r ExpChoiceS S
-  := {|func x := (x, true)|}.
+  := MakeFunS_resp {|resp_func x := (x, true)|}.
 Next Obligation. intros x y H. exact H. Defined.
 
 Definition exp_choice_iso (S : SetC)
@@ -281,11 +281,11 @@ Fail Example reader_closed_target_is_original_tag
     transport witness; both Boolean choices remain observable. *)
 
 Example reader_closed_inverse_false_token
-  : snd (@func_proper _ _ (comma_right reader_closed_inverse)
+  : snd (func_proper (comma_right reader_closed_inverse)
       id_resp id_resp (λ x, (eq_refl, false)) (3%nat, false)) = false
   := eq_refl.
 Example reader_closed_inverse_true_token
-  : snd (@func_proper _ _ (comma_right reader_closed_inverse)
+  : snd (func_proper (comma_right reader_closed_inverse)
       id_resp id_resp (λ x, (eq_refl, true)) (3%nat, false)) = true
   := eq_refl.
 

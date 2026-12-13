@@ -110,9 +110,9 @@ Proof.
   - symmetry. apply IH.
   - transitivity (eval u Θ γ); [apply IH | apply IK].
   - split; [apply IH | apply IK].
-  - exact (@func_proper _ _
+  - exact (func_proper
       (PointwiseFstN _ _ (SemF A) (SemF U) Θ) _ _ (IH Θ γ)).
-  - exact (@func_proper _ _
+  - exact (func_proper
       (PointwiseSndN _ _ (SemF A) (SemF U) Θ) _ _ (IH Θ γ)).
   - intros Ξ ρ a. apply IH.
   - apply kripke_eval_proper; [apply IH | apply IK].

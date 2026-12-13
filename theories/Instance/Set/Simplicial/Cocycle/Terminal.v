@@ -38,7 +38,7 @@ Let T : Fct (Δ^op) SetCat@{u p _ _} := Z²(CocycleUnitMonoid@{h e l}).
 
 Program Definition CocycleUnitN (A : Fct (Δ^op) SetCat@{u p _ _}) : A ⇒ T
   := MakeNat
-    {|nt n := {|func _ := {|lower := UnitTwoCocycle|}|}|}
+    {|nt n := MakeFunS_resp {|resp_func _ := {|lower := UnitTwoCocycle|}|}|}
     {|nat_naturality := _|}.
 Next Obligation. intros a b H. refine {|lower := _|}. intros x y z v w. exact tt. Qed.
 Next Obligation. intros a. refine {|lower := _|}. intros x y z v w. exact tt. Qed.

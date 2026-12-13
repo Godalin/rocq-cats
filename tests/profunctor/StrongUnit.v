@@ -46,7 +46,7 @@ Definition HR : HasProfComp C C C H H := ProfLeftUnitComp H.
 Definition L := @StrongProfLeftUnitor C MC A HL.
 Definition R := @StrongProfRightUnitor C MC A HR.
 
-Program Definition flip : BoolS →r BoolS := {|func := negb|}.
+Program Definition flip : BoolS →r BoolS := MakeFunS_resp {|resp_func := negb|}.
 
 Definition input : H (BoolS,BoolS) := Lift flip.
 

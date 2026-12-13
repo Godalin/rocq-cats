@@ -19,23 +19,23 @@ Program Definition TokenInterval
   : Interval SetCat
   :=
   {|interval_object := BoolS
-  ; interval_point b := {|func _ := b|}
+  ; interval_point b := MakeFunS_resp {|resp_func _ := b|}
   |}.
 Next Obligation. intros x y H. reflexivity. Qed.
 
 Program Definition ZeroMap
   : UnitS →r TokenS
-  :=
-  {|func _ := false
-  ; func_proper _ _ _ := true
-  |}.
+  := MakeFunS_resp
+    {|resp_func _ := false
+    ; resp_proper _ _ _ := true
+    |}.
 
 Program Definition VaryingMap (e : bool)
   : CylinderF TokenInterval UnitS →r TokenS
-  :=
-  {|func p := xorb e (snd p)
-  ; func_proper _ _ _ := true
-  |}.
+  := MakeFunS_resp
+    {|resp_func p := xorb e (snd p)
+    ; resp_proper _ _ _ := true
+    |}.
 
 Program Definition TokenEndpoints (e t : bool)
   : IsHomotopy TokenInterval ZeroMap ZeroMap (VaryingMap e)

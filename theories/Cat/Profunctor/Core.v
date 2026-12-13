@@ -307,7 +307,7 @@ Proof.
   change (α (F X,G Y) (fmap P
     (@Cat.Core.id ((C^op) ×C D) (F X,G Y)) h)
       ≈S α (F X,G Y) h).
-  apply (@func_proper _ _ (α (F X,G Y))).
+  apply (func_proper (α (F X,G Y))).
   exact (@fmap_id _ _ _ _ (isFct P) (F X,G Y) h).
 Defined.
 

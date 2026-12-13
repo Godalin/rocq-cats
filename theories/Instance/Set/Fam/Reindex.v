@@ -97,15 +97,14 @@ Program Definition fam_reindex_pair_resp {X Q : SetC} (U : FamC)
     (f : X →r U) (q1 : Q →r X) (q2 : Q →r SigS U U)
     (Hq : (f ∘r q1) ≈f (sig_base_resp U ∘r q2))
   : Q →r SigS X U[f]S
-  :=
-  {|func z := (q1 z; transpS U (symmetry (Hq z)) (q2 z).2)
-  |}.
+  := MakeFunS_resp
+    {|resp_func z := (q1 z; transpS U (symmetry (Hq z)) (q2 z).2)|}.
 Next Obligation.
   pose (q := λ z, symmetry (Hq z)).
   intros z z' p.
-  destruct (@func_proper _ _ q2 z z' p) as [r Hr].
-  exists (@func_proper _ _ q1 z z' p).
-  change (transpS U (@func_proper _ _ f _ _ (@func_proper _ _ q1 z z' p))
+  destruct (func_proper q2 z z' p) as [r Hr].
+  exists (func_proper q1 z z' p).
+  change (transpS U (func_proper f _ _ (func_proper q1 z z' p))
     (transpS U (q z) (q2 z).2) ≈S transpS U (q z') (q2 z').2).
   assert (t : (q2 z).1 ≈S f (q1 z')).
   { transitivity (q2 z').1; [exact r | exact (q z')]. }

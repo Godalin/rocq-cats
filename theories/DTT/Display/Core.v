@@ -32,7 +32,7 @@ Definition type_sub {Γ Δ : @Ob C} (σ : Hom Δ Γ)
 
 Definition type_eq_sub {Γ Δ : @Ob C} (σ : Hom Δ Γ) {A B : P Γ} (e : A ≈S B)
   : type_sub σ A ≈S type_sub σ B
-  := @func_proper _ _ (type_sub σ) _ _ e.
+  := func_proper (type_sub σ) _ _ e.
 
 (** Compatibility with identities for [type_sub]. *)
 

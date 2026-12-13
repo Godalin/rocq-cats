@@ -107,9 +107,7 @@ Program Definition TwoSphereCylinderS
 
 Program Definition two_sphere_cylinder_of_class_resp
   : TwoSphereClassS X b →r TwoSphereCylinderS
-  :=
-  {|func x := x
-  |}.
+  := MakeFunS_resp {|resp_func x := x|}.
 Next Obligation.
   intros x y H. exact (TwoSphereClassCylinder X b KR KC H).
 Defined.
@@ -120,9 +118,7 @@ Defined.
 
 Program Definition two_sphere_class_of_cylinder_resp
   : TwoSphereCylinderS →r TwoSphereClassS X b
-  :=
-  {|func x := x
-  |}.
+  := MakeFunS_resp {|resp_func x := x|}.
 Next Obligation.
   intros x y H. exact (fst (two_sphere_cylinder_class_iff X b KR KC x y) H).
 Defined.

@@ -59,7 +59,7 @@ Next Obligation.
   intros [xy w].
   transitivity (β (Y,Z)
     (fmap (DayValuesF F G) f xy, fmap H (id[Z]) w)).
-  - exact (@func_proper _ _ (β (Y,Z))
+  - exact (func_proper (β (Y,Z))
       (fmap (DayValuesF F G) f xy,w)
       (fmap (DayValuesF F G) f xy,fmap H (id[Z]) w)
       (reflexivity _, symmetry (@fmap_id _ _ _ _ (@isFct C SetCat H) Z w))).
@@ -78,7 +78,7 @@ Lemma day_triple_left_slice_change {Z Z' : C} (g : Hom Z Z')
 Proof.
   transitivity (β (q,Z')
     (fmap (DayValuesF F G) (id[q]) xy, fmap H g w)).
-  - exact (@func_proper _ _ (β (q,Z'))
+  - exact (func_proper (β (q,Z'))
       (xy,fmap H g w)
       (fmap (DayValuesF F G) (id[q]) xy,fmap H g w)
       (symmetry (@fmap_id _ _ _ _ (@isFct (C ×C C) SetCat (DayValuesF F G)) q xy),
@@ -115,7 +115,7 @@ Next Obligation.
   - transitivity (fmap K (fmap T (X := (a,b')) (Y := (a',b')) (f,id))
       (fmap K (fmap T (X := (a,b)) (Y := (a,b')) (id,g))
         (DayParamExtN T (DayTripleLeftSliceN b) a (z,w)))).
-    + apply (@func_proper _ _
+    + apply (func_proper
         (fmap K (fmap T (X := (a,b')) (Y := (a',b')) (f,id)))).
       exact (day_param_ext_change T (DayTripleLeftSliceN b)
         (DayTripleLeftSliceN b') (fmap H g) (K ∘Nl ProductAtN T g)
@@ -170,7 +170,7 @@ Proof.
   - transitivity (fmap K h
       (fmap K (fmap T (X := (T (A,B),D)) (Y := (U,D)) (k,id))
         (β ((A,B),D) ((x,y),z)))).
-    + apply (@func_proper _ _ (fmap K h)).
+    + apply (func_proper (fmap K h)).
       exact (day_param_ext_β T (DayTripleLeftSliceN D)
         (A,B) k (x,y) z).
     + symmetry. apply (@fmap_comp _ _ _ _ (@isFct C SetCat K)).
@@ -205,17 +205,18 @@ Program Definition DayTripleRightSliceN (X : C)
 Next Obligation.
   destruct q as [a b].
   unshelve notypeclasses refine
-    {|func yzx := β ((X,a),b)
-        ((snd yzx,fst (fst yzx)),snd (fst yzx))
-    |}.
+    (MakeFunS_resp
+      {|resp_func yzx := β ((X,a),b)
+          ((snd yzx,fst (fst yzx)),snd (fst yzx))
+      |}).
   intros [[y z] x] [[y' z'] x'] [[Hy Hz] Hx].
-  exact (@func_proper _ _ (β ((X,a),b))
+  exact (func_proper (β ((X,a),b))
     ((x,y),z) ((x',y'),z') ((Hx,Hy),Hz)).
 Defined.
 Next Obligation.
   destruct X0 as [a b], Y as [a' b'], f as [f g]. intros [[y z] x].
   transitivity (β ((X,a'),b') ((fmap F (id[X]) x,fmap G f y),fmap H g z)).
-  - exact (@func_proper _ _ (β ((X,a'),b'))
+  - exact (func_proper (β ((X,a'),b'))
       ((x,fmap G f y),fmap H g z)
       ((fmap F (id[X]) x,fmap G f y),fmap H g z)
       ((symmetry (@fmap_id _ _ _ _ (@isFct C SetCat F) X x),reflexivity _),reflexivity _)).
@@ -236,7 +237,7 @@ Proof.
   destruct q as [Y Z], yz as [y z].
   transitivity (β ((X',Y),Z)
     ((fmap F f x,fmap G (id[Y]) y),fmap H (id[Z]) z)).
-  - exact (@func_proper _ _ (β ((X',Y),Z))
+  - exact (func_proper (β ((X',Y),Z))
       ((fmap F f x,y),z)
       ((fmap F f x,fmap G (id[Y]) y),fmap H (id[Z]) z)
       ((reflexivity _,symmetry (@fmap_id _ _ _ _ (@isFct C SetCat G) Y y)),
@@ -263,10 +264,11 @@ Program Definition DayTripleRightOperationN
 Next Obligation.
   destruct q as [a b].
   unshelve notypeclasses refine
-    {|func xz := DayParamExtN T (DayTripleRightSliceN a) b (snd xz,fst xz)
-    |}.
+    (MakeFunS_resp
+      {|resp_func xz := DayParamExtN T (DayTripleRightSliceN a) b (snd xz,fst xz)
+      |}).
   intros [x z] [x' z'] [Hx Hz].
-  exact (@func_proper _ _
+  exact (func_proper
     (DayParamExtN T (DayTripleRightSliceN a) b)
     (z,x) (z',x') (Hz,Hx)).
 Defined.
@@ -280,7 +282,7 @@ Next Obligation.
   - transitivity (fmap K (fmap T (X := (a',b)) (Y := (a',b')) (id,g))
       (fmap K (fmap T (X := (a,b)) (Y := (a',b)) (f,id))
         (DayParamExtN T (DayTripleRightSliceN a) b (z,x)))).
-    + apply (@func_proper _ _
+    + apply (func_proper
         (fmap K (fmap T (X := (a',b)) (Y := (a',b')) (id,g)))).
       exact (day_param_ext_change T (DayTripleRightSliceN a)
         (DayTripleRightSliceN a') (fmap F f) (K ∘Nl ProductFirstAtN T f)
@@ -325,7 +327,7 @@ Proof.
   - transitivity (fmap K h
       (fmap K (fmap T (X := (A,T (B,D))) (Y := (A,U)) (id,k))
         (β ((A,B),D) ((x,y),z)))).
-    + apply (@func_proper _ _ (fmap K h)).
+    + apply (func_proper (fmap K h)).
       exact (day_param_ext_β T (DayTripleRightSliceN A)
         (B,D) k (y,z) x).
     + symmetry. apply (@fmap_comp _ _ _ _ (@isFct C SetCat K)).
@@ -360,11 +362,12 @@ Program Definition DayTripleLeftGenN
 Next Obligation.
   destruct q as [[a b] d].
   unshelve notypeclasses refine
-    {|func xyz := day_inject T (DayF T F G) H (T (a,b),d) id
-        (day_inject T F G (a,b) id (fst xyz),snd xyz)
-    |}.
+    (MakeFunS_resp
+      {|resp_func xyz := day_inject T (DayF T F G) H (T (a,b),d) id
+          (day_inject T F G (a,b) id (fst xyz),snd xyz)
+      |}).
   intros [xy z] [xy' z'] [Hxy Hz].
-  apply (@func_proper _ _ (day_inject T (DayF T F G) H (T (a,b),d) id)).
+  apply (func_proper (day_inject T (DayF T F G) H (T (a,b),d) id)).
   split; [apply func_proper; exact Hxy | exact Hz].
 Defined.
 Next Obligation.
@@ -373,7 +376,7 @@ Next Obligation.
   transitivity (day_inject T (DayF T F G) H (T (a',b'),d') id
     (fmap (DayF T F G) (fmap T (X := (a,b)) (Y := (a',b')) (f,g))
       (day_inject T F G (a,b) id (x,y)),fmap H h z)).
-  - exact (@func_proper _ _
+  - exact (func_proper
       (day_inject T (DayF T F G) H (T (a',b'),d') id)
       (day_inject T F G (a',b') id (fmap F f x,fmap G g y),fmap H h z)
       (fmap (DayF T F G) (fmap T (X := (a,b)) (Y := (a',b')) (f,g))
@@ -415,7 +418,7 @@ Proof.
   - exact (day_inject_gluing T (DayF T F G) H
       (p := (T (A,B),D)) (q := (U,D)) (k,id) h
       (day_inject T F G (A,B) id (x,y),z)).
-  - apply (@func_proper _ _ (day_inject T (DayF T F G) H (U,D) h)).
+  - apply (func_proper (day_inject T (DayF T F G) H (U,D) h)).
     split; [| exact (@fmap_id _ _ _ _ (@isFct C SetCat H) D z)].
     transitivity (day_inject T F G (A,B) (k ∘ id) (x,y)).
     + exact (day_inject_post T F G (A,B) k id (x,y)).
@@ -458,19 +461,19 @@ Proof.
   pose (w := h ∘ fmap T (X := (T (A,B),D)) (Y := (U,D)) (k,id)).
   transitivity (α Z (fmap (DayF T (DayF T F G) H) w
     (DayTripleLeftGenN ((A,B),D) ((x,y),z)))).
-  - apply (@func_proper _ _ (α Z)). symmetry.
+  - apply (func_proper (α Z)). symmetry.
     exact (day_triple_left_inject h k x y z).
   - transitivity (fmap K w
       (α (T (T (A,B),D)) (DayTripleLeftGenN ((A,B),D) ((x,y),z)))).
     + exact (nat_naturality α w (DayTripleLeftGenN ((A,B),D) ((x,y),z))).
     + transitivity (fmap K w
         (γ (T (T (A,B),D)) (DayTripleLeftGenN ((A,B),D) ((x,y),z)))).
-      * exact (@func_proper _ _ (fmap K w) _ _ (P ((A,B),D) ((x,y),z))).
+      * exact (func_proper (fmap K w) _ _ (P ((A,B),D) ((x,y),z))).
       * transitivity (γ Z (fmap (DayF T (DayF T F G) H) w
           (DayTripleLeftGenN ((A,B),D) ((x,y),z)))).
         -- symmetry. exact (nat_naturality γ w
              (DayTripleLeftGenN ((A,B),D) ((x,y),z))).
-        -- apply (@func_proper _ _ (γ Z)).
+        -- apply (func_proper (γ Z)).
            exact (day_triple_left_inject h k x y z).
 Defined.
 
@@ -503,11 +506,12 @@ Program Definition DayTripleRightGenN
 Next Obligation.
   destruct q as [[a b] d].
   unshelve notypeclasses refine
-    {|func xyz := day_inject T F (DayF T G H) (a,T (b,d)) id
-        (fst (fst xyz),day_inject T G H (b,d) id (snd (fst xyz),snd xyz))
-    |}.
+    (MakeFunS_resp
+      {|resp_func xyz := day_inject T F (DayF T G H) (a,T (b,d)) id
+          (fst (fst xyz),day_inject T G H (b,d) id (snd (fst xyz),snd xyz))
+      |}).
   intros [[x y] z] [[x' y'] z'] [[Hx Hy] Hz].
-  apply (@func_proper _ _ (day_inject T F (DayF T G H) (a,T (b,d)) id)).
+  apply (func_proper (day_inject T F (DayF T G H) (a,T (b,d)) id)).
   split; [exact Hx | apply func_proper; split; assumption].
 Defined.
 Next Obligation.
@@ -517,7 +521,7 @@ Next Obligation.
     (fmap F f x,fmap (DayF T G H)
       (fmap T (X := (b,d)) (Y := (b',d')) (g,h))
       (day_inject T G H (b,d) id (y,z)))).
-  - exact (@func_proper _ _
+  - exact (func_proper
       (day_inject T F (DayF T G H) (a',T (b',d')) id)
       (fmap F f x,day_inject T G H (b',d') id (fmap G g y,fmap H h z))
       (fmap F f x,fmap (DayF T G H)
@@ -560,7 +564,7 @@ Proof.
   - exact (day_inject_gluing T F (DayF T G H)
       (p := (A,T (B,D))) (q := (A,U)) (id,k) h
       (x,day_inject T G H (B,D) id (y,z))).
-  - apply (@func_proper _ _ (day_inject T F (DayF T G H) (A,U) h)).
+  - apply (func_proper (day_inject T F (DayF T G H) (A,U) h)).
     split; [exact (@fmap_id _ _ _ _ (@isFct C SetCat F) A x) |].
     transitivity (day_inject T G H (B,D) (k ∘ id) (y,z)).
     + exact (day_inject_post T G H (B,D) k id (y,z)).
@@ -583,11 +587,13 @@ Lemma day_triple_right_hom_ext {Z : C} {E : SetC@{u p}}
   : f ≈f g.
 Proof.
   apply (day_hom_ext T F (DayF T G H)). intros [A U] h.
-  unshelve epose (f' := ({|func zy := f (day_inject T F (DayF T G H)
+  unshelve epose (f' := (MakeFunS_resp
+    {|resp_func zy := f (day_inject T F (DayF T G H)
     (A,U) h (snd zy,fst zy))|} : (DayF T G H U ×S F A) →r E)).
   { intros [z x] [z' x'] [Hz Hx]. apply func_proper.
     apply func_proper. split; assumption. }
-  unshelve epose (g' := ({|func zy := g (day_inject T F (DayF T G H)
+  unshelve epose (g' := (MakeFunS_resp
+    {|resp_func zy := g (day_inject T F (DayF T G H)
     (A,U) h (snd zy,fst zy))|} : (DayF T G H U ×S F A) →r E)).
   { intros [z x] [z' x'] [Hz Hx]. apply func_proper.
     apply func_proper. split; assumption. }
@@ -613,19 +619,19 @@ Proof.
   pose (w := h ∘ fmap T (X := (A,T (B,D))) (Y := (A,U)) (id,k)).
   transitivity (α Z (fmap (DayF T F (DayF T G H)) w
     (DayTripleRightGenN ((A,B),D) ((x,y),z)))).
-  - apply (@func_proper _ _ (α Z)). symmetry.
+  - apply (func_proper (α Z)). symmetry.
     exact (day_triple_right_inject h k x y z).
   - transitivity (fmap K w
       (α (T (A,T (B,D))) (DayTripleRightGenN ((A,B),D) ((x,y),z)))).
     + exact (nat_naturality α w (DayTripleRightGenN ((A,B),D) ((x,y),z))).
     + transitivity (fmap K w
         (γ (T (A,T (B,D))) (DayTripleRightGenN ((A,B),D) ((x,y),z)))).
-      * exact (@func_proper _ _ (fmap K w) _ _ (P ((A,B),D) ((x,y),z))).
+      * exact (func_proper (fmap K w) _ _ (P ((A,B),D) ((x,y),z))).
       * transitivity (γ Z (fmap (DayF T F (DayF T G H)) w
           (DayTripleRightGenN ((A,B),D) ((x,y),z)))).
         -- symmetry. exact (nat_naturality γ w
              (DayTripleRightGenN ((A,B),D) ((x,y),z))).
-        -- apply (@func_proper _ _ (γ Z)).
+        -- apply (func_proper (γ Z)).
            exact (day_triple_right_inject h k x y z).
 Defined.
 
@@ -788,7 +794,7 @@ Proof.
     (DayMapN T α β (T (A,B)) (day_inject T F G (A,B) id (x,y)),γ D z)).
   - exact (day_map_inject T (DayMapN T α β) γ (T (A,B),D) id
       (day_inject T F G (A,B) id (x,y)) z).
-  - exact (@func_proper _ _
+  - exact (func_proper
       (day_inject T (DayF T F' G') H' (T (A,B),D) id)
       (DayMapN T α β (T (A,B)) (day_inject T F G (A,B) id (x,y)),γ D z)
       (day_inject T F' G' (A,B) id (α A x,β B y),γ D z)
@@ -813,7 +819,7 @@ Proof.
     (α A x,DayMapN T β γ (T (B,D)) (day_inject T G H (B,D) id (y,z)))).
   - exact (day_map_inject T α (DayMapN T β γ) (A,T (B,D)) id
       x (day_inject T G H (B,D) id (y,z))).
-  - exact (@func_proper _ _
+  - exact (func_proper
       (day_inject T F' (DayF T G' H') (A,T (B,D)) id)
       (α A x,DayMapN T β γ (T (B,D)) (day_inject T G H (B,D) id (y,z)))
       (α A x,day_inject T G' H' (B,D) id (β B y,γ D z))

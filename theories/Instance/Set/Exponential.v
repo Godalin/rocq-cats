@@ -16,9 +16,7 @@ From Cats Require Import
 
 Program Definition eval_resp {X Y : SetC}
   : (X →S Y) ×S X →r Y
-  :=
-  {|func p := (fst p) (snd p)
-  |}.
+  := MakeFunS_resp {|resp_func p := (fst p) (snd p)|}.
 Next Obligation.
   intros [f x] [g y] [Hfg Hxy].
   transitivity (g x). exact (Hfg x). apply func_proper. exact Hxy.
@@ -30,11 +28,8 @@ Defined.
 
 Program Definition curry_resp {X Y Z : SetC} (f : Z ×S X →r Y)
   : Z →r (X →S Y)
-  :=
-  {|func z :=
-     {|func x := f (z, x)
-     |}
-  |}.
+  := MakeFunS_resp
+    {|resp_func z := MakeFunS_resp {|resp_func x := f (z, x)|}|}.
 Next Obligation.
   intros x x' Hx. apply func_proper. split; [reflexivity | exact Hx].
 Defined.

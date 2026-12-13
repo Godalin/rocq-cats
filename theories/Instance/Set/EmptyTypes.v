@@ -34,8 +34,9 @@ Definition code_empty_type (Γ : SetC)
 Proof.
   intros X.
   assert (h : (Γ ▹[CodeTyTmF El] (@const_resp Γ Code u)) →r X).
-  { unshelve refine {|func (x : Γ ▹[CodeTyTmF El] (@const_resp Γ Code u)) :=
-        match Hu x.2 with end|}.
+  { unshelve refine (MakeFunS_resp
+    {|resp_func (x : Γ ▹[CodeTyTmF El] (@const_resp Γ Code u)) :=
+        match Hu x.2 with end|}).
     intros x y p. destruct (Hu x.2). }
   exists h. split; [exact I |].
   intros f _ x. destruct (Hu x.2).

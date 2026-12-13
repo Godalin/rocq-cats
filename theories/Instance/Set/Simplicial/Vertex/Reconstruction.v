@@ -70,7 +70,7 @@ Proof.
   { transitivity (α 0 (Nᵥ(T)[Q]Δ x)).
     - apply func_proper. exact (vertex_zero_η (Nᵥ(T)[Q]Δ x)).
     - exact (nat_naturality α Q x). }
-  exact (@func_proper _ _ (vertex_zero_resp U) _ _ H).
+  exact (func_proper (vertex_zero_resp U) _ _ H).
 Defined.
 
 (** Rebase the image edge to the objects chosen in degree zero. *)
@@ -109,8 +109,8 @@ Lemma nerve_map_arrow_square {A B A' B' : X}
     (a : A ≈S A') (b : B ≈S B')
     (f : (@Hom (VtxCat T)) A B) (g : (@Hom (VtxCat T)) A' B')
     (H : T⟦b⟧Ob ∘ f ≈ g ∘ T⟦a⟧Ob)
-  : U⟦@func_proper _ _ nerve_map_ob_resp B B' b⟧Ob ∘ nerve_map_arrow f ≈
-      nerve_map_arrow g ∘ U⟦@func_proper _ _ nerve_map_ob_resp A A' a⟧Ob.
+  : U⟦func_proper nerve_map_ob_resp B B' b⟧Ob ∘ nerve_map_arrow f ≈
+      nerve_map_arrow g ∘ U⟦func_proper nerve_map_ob_resp A A' a⟧Ob.
 Proof.
   assert (K : △₁[T; A; B] f ≈S △₁[T; A'; B'] g).
   { apply (vertex_edge_comparison
@@ -126,8 +126,8 @@ Proof.
   pose (E := vertex_edge_square
     (△₁[U; nerve_map_ob_resp A; nerve_map_ob_resp B] (nerve_map_arrow f))
     (△₁[U; nerve_map_ob_resp A'; nerve_map_ob_resp B'] (nerve_map_arrow g))
-    (@func_proper _ _ nerve_map_ob_resp A A' a)
-    (@func_proper _ _ nerve_map_ob_resp B B' b) L).
+    (func_proper nerve_map_ob_resp A A' a)
+    (func_proper nerve_map_ob_resp B B' b) L).
   rewrite !edge_simplex_arrow in E. exact E.
 Defined.
 
@@ -245,7 +245,7 @@ Defined.
 
 Lemma nerve_map_transport {A B : X} (p : A ≈S B)
   : nerve_map_arrow T⟦p⟧Ob ≈
-      U⟦@func_proper _ _ nerve_map_ob_resp A B p⟧Ob.
+      U⟦func_proper nerve_map_ob_resp A B p⟧Ob.
 Proof.
   assert (H : T⟦p⟧Ob ∘ id ≈ T⟦p⟧Ob ∘ T⟦reflexivity A⟧Ob).
   { rewrite vertex_transport_id. reflexivity. }
@@ -280,7 +280,7 @@ Next Obligation. exact (nerve_map_arrow_comp g f). Defined.
 Program Definition VtxNerveInvF
   : T →ᵥ U
   := MakeVtxFct NerveMapF
-    {|vertex_fct_ob_proper := @func_proper _ _ nerve_map_ob_resp
+    {|vertex_fct_ob_proper := func_proper nerve_map_ob_resp
     ; vertex_fct_transport := _
     |}.
 Next Obligation. exact (nerve_map_transport p). Defined.
@@ -342,9 +342,7 @@ Program Definition vertex_nerve_inv_resp@{u p +}
     (T : Fct (EqGpd X) C) (U : Fct (EqGpd Y) D)
   : Nat_SetS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) (Nᵥ(U)) →r
       VtxFctS T U
-  :=
-  {|func := VtxNerveInvF
-  |}.
+  := MakeFunS_resp {|resp_func := VtxNerveInvF|}.
 
 (** Reconstructing the nerve of a vertex functor recovers it up to its
     specified transport comparison, without equality of functor records. *)

@@ -38,19 +38,14 @@ Global Program Instance SetCat_HasProduct
   : HasProduct SetCat
   :=
   {|Prod := ProdS
-  ; π1 X Y :=
-      {|func := fst
-      |}
-  ; π2 X Y :=
-      {|func := snd
-      |}
+  ; π1 X Y := MakeFunS_resp {|resp_func := fst|}
+  ; π2 X Y := MakeFunS_resp {|resp_func := snd|}
   |}.
 Next Obligation. intros [x y] [x' y'] [H1 H2]. exact H1. Defined.
 Next Obligation. intros [x y] [x' y'] [H1 H2]. exact H2. Defined.
 Next Obligation.
   intros Z f g.
-  unshelve notypeclasses refine (({|func := _
-                                  |}); _).
+  unshelve notypeclasses refine ((MakeFunS_resp {|resp_func := _|}); _).
   - exact (λ z, (f z, g z)).
   - intros z z' Hz. split; apply func_proper; exact Hz.
   - split.

@@ -145,12 +145,12 @@ Program Definition PresheafDescendN (cover : is_presheaf_cover)
     (a : ∀ i, P (D i)) (H : presheaf_values_compatible a)
   : Q ⇒ P
   := MakeNat
-    {|nt X :=
-      {|func x :=
-        match cover X x with
-        | (i; (h; _)) => fmap P h (a i)
-        end
-      |}
+    {|nt X := MakeFunS_resp
+        {|resp_func x :=
+          match cover X x with
+          | (i; (h; _)) => fmap P h (a i)
+          end
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -253,9 +253,7 @@ Qed.
 Program Definition presheaf_descend_resp (cover : is_presheaf_cover)
   : SubsetS (PiS I (λ i, P (D i))) presheaf_values_compatible →r
       Nat_SetS Q P
-  :=
-  {|func a := PresheafDescendN cover a.1 a.2
-  |}.
+  := MakeFunS_resp {|resp_func a := PresheafDescendN cover a.1 a.2|}.
 Next Obligation.
   intros [a H] [b K] E. exact (presheaf_descend_proper cover cover a b H K E).
 Qed.

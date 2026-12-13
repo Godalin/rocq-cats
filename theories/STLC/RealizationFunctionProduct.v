@@ -350,10 +350,10 @@ Defined.
 Program Definition FunctionProductSyntaxN (A U V : Ty B)
   : S (ty_arr A (ty_prod U V)) ⇒ PointwiseProductF (S (ty_arr A U)) (S (ty_arr A V))
   := MakeNat
-    {|nt Γ :=
-      {|func t :=
-        (Lift (function_fst_tm (lower t)), Lift (function_snd_tm (lower t)))
-      |}
+    {|nt Γ := MakeFunS_resp
+        {|resp_func t :=
+          (Lift (function_fst_tm (lower t)), Lift (function_snd_tm (lower t)))
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -373,10 +373,10 @@ Qed.
 Program Definition FunctionProductSyntaxInvN (A U V : Ty B)
   : PointwiseProductF (S (ty_arr A U)) (S (ty_arr A V)) ⇒ S (ty_arr A (ty_prod U V))
   := MakeNat
-    {|nt Γ :=
-      {|func z :=
-        Lift (function_pair_tm (lower (fst z)) (lower (snd z)))
-      |}
+    {|nt Γ := MakeFunS_resp
+        {|resp_func z :=
+          Lift (function_pair_tm (lower (fst z)) (lower (snd z)))
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -396,13 +396,13 @@ Qed.
 Program Definition FunctionProductN (A U V : Ty B)
   : R (ty_arr A (ty_prod U V)) ⇒ PointwiseProductF (R (ty_arr A U)) (R (ty_arr A V))
   := MakeNat
-    {|nt Γ :=
-      {|func z :=
-        (((Lift (function_fst_tm (lower (fst z.1))),
-            Lift (function_fst_value (lower (snd z.1)))); _),
-         ((Lift (function_snd_tm (lower (fst z.1))),
-            Lift (function_snd_value (lower (snd z.1)))); _))
-      |}
+    {|nt Γ := MakeFunS_resp
+        {|resp_func z :=
+          (((Lift (function_fst_tm (lower (fst z.1))),
+              Lift (function_fst_value (lower (snd z.1)))); _),
+           ((Lift (function_snd_tm (lower (fst z.1))),
+              Lift (function_snd_value (lower (snd z.1)))); _))
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -433,11 +433,11 @@ Qed.
 Program Definition FunctionProductInvN (A U V : Ty B)
   : PointwiseProductF (R (ty_arr A U)) (R (ty_arr A V)) ⇒ R (ty_arr A (ty_prod U V))
   := MakeNat
-    {|nt Γ :=
-      {|func z :=
-        ((Lift (function_pair_tm (lower (fst (fst z).1)) (lower (fst (snd z).1))),
-          Lift (function_pair_value (lower (snd (fst z).1)) (lower (snd (snd z).1)))); _)
-      |}
+    {|nt Γ := MakeFunS_resp
+        {|resp_func z :=
+          ((Lift (function_pair_tm (lower (fst (fst z).1)) (lower (fst (snd z).1))),
+            Lift (function_pair_value (lower (snd (fst z).1)) (lower (snd (snd z).1)))); _)
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.

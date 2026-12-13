@@ -54,7 +54,7 @@ Definition bool_pair_shear_equivalence : is_cocycle_homotopy_equiv BoolPairShear
 
 Lemma bool_pair_shear_not_identity : ¬ (BoolPairShearN ≈N IdN).
 Proof.
-  intro E. pose proof (@func_proper _ _
+  intro E. pose proof (func_proper
     (two_cocycle_triangle_value_resp (M := BoolPairMonoid)) _ _
     (E 2 (two_cocycle_triangle_resp (M := BoolPairMonoid) (true, true)))) as K.
   destruct K as [K _]. discriminate K.
@@ -66,7 +66,7 @@ Qed.
 
 Lemma bool_pair_shear_not_swap : ¬ (BoolPairShearN ≈N BoolPairSwapN).
 Proof.
-  intro E. pose proof (@func_proper _ _
+  intro E. pose proof (func_proper
     (two_cocycle_triangle_value_resp (M := BoolPairMonoid)) _ _
     (E 2 (two_cocycle_triangle_resp (M := BoolPairMonoid) (true, true)))) as K.
   destruct K as [K _]. discriminate K.

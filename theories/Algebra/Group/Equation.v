@@ -150,9 +150,7 @@ Defined.
 
 Program Definition mul_l_solve_resp (a : G)
   : G →r G
-  :=
-  {|func b := (GroupMulLSolution a b).1
-  |}.
+  := MakeFunS_resp {|resp_func b := (GroupMulLSolution a b).1|}.
 Next Obligation.
   intros b c H. cbn. rewrite H. reflexivity.
 Defined.
@@ -163,9 +161,7 @@ Defined.
 
 Program Definition mul_r_solve_resp (a : G)
   : G →r G
-  :=
-  {|func b := (GroupMulRSolution a b).1
-  |}.
+  := MakeFunS_resp {|resp_func b := (GroupMulRSolution a b).1|}.
 Next Obligation.
   intros b c H. cbn. rewrite H. reflexivity.
 Defined.

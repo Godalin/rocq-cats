@@ -334,7 +334,7 @@ Definition geometric_nonzero_not_unit
   : ¬ ((bool_cocycle_sphere : CZ) ≈S @mul_unit _ _ (hasUnit GZ)).
 Proof.
   intros H. apply bool_cocycle_sphere_not_null.
-  exact (@func_proper _ _
+  exact (func_proper
     (two_sphere_class_of_cylinder_resp Z b (cocycle_choices fin_first)
       (cocycle_choices fin_first⁺)) _ _ H).
 Defined.

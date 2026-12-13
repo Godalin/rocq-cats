@@ -54,14 +54,14 @@ Program Definition HasGroupTransport
   |}.
 Next Obligation.
   change (g (f (g ((f x)⁻¹)) ⋅ f x) ≈S g 1).
-  apply (@func_proper _ _ g).
+  apply (func_proper g).
   transitivity ((f x)⁻¹ ⋅ f x).
   - apply mul_proper; [apply Hfg | reflexivity].
   - exact (mul_inv_l (f x)).
 Defined.
 Next Obligation.
   change (g (f x ⋅ f (g ((f x)⁻¹))) ≈S g 1).
-  apply (@func_proper _ _ g).
+  apply (func_proper g).
   transitivity (f x ⋅ (f x)⁻¹).
   - apply mul_proper; [reflexivity | apply Hfg].
   - exact (mul_inv_r (f x)).

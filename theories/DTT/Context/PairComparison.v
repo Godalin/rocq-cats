@@ -35,8 +35,8 @@ Let R := @DisplayTyTmF C P HD.
 Program Definition context_elements_pair_resp {Γ : @Ob C}
     (A : Ty T Γ) (Δ : @Ob C)
   : ContextPairS T A Δ →r ContextPairS R A Δ
-  :=
-  {|func x := (x.1; context_elements_term_resp T _ x.2)|}.
+  := MakeFunS_resp
+    {|resp_func x := (x.1; context_elements_term_resp T _ x.2)|}.
 Next Obligation.
   intros [σ t] [τ u] [H Ht]. exists H.
   transitivity (ty_sub_equiv T H A ▸[R]
@@ -46,7 +46,7 @@ Next Obligation.
       (ty_sub_equiv T H A ▸[T] t)).
     + symmetry. exact (@context_elements_term_conv C T HC Δ
         A[σ]Ty[T] A[τ]Ty[T] (ty_sub_equiv T H A) t).
-    + exact (@func_proper _ _ (context_elements_term_resp T A[τ]Ty[T])
+    + exact (func_proper (context_elements_term_resp T A[τ]Ty[T])
         _ _ Ht).
 Defined.
 
@@ -57,8 +57,8 @@ Defined.
 Program Definition context_elements_pair_inv_resp {Γ : @Ob C}
     (A : Ty T Γ) (Δ : @Ob C)
   : ContextPairS R A Δ →r ContextPairS T A Δ
-  :=
-  {|func x := (x.1; context_elements_term_inv_resp T _ x.2)|}.
+  := MakeFunS_resp
+    {|resp_func x := (x.1; context_elements_term_inv_resp T _ x.2)|}.
 Next Obligation.
   intros [σ t] [τ u] [H Ht]. exists H.
   transitivity (ty_sub_equiv R H A ▸[T]
@@ -68,7 +68,7 @@ Next Obligation.
       (ty_sub_equiv R H A ▸[R] t)).
     + symmetry. exact (@context_elements_term_inv_conv C T HC Δ
         A[σ]Ty[T] A[τ]Ty[T] (ty_sub_equiv R H A) t).
-    + exact (@func_proper _ _ (context_elements_term_inv_resp T A[τ]Ty[T])
+    + exact (func_proper (context_elements_term_inv_resp T A[τ]Ty[T])
         _ _ Ht).
 Defined.
 

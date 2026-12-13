@@ -98,7 +98,7 @@ Lemma two_sphere_cylinder_map_unit
       (two_sphere_cylinder_map_resp α b KRX KCX KRY KCY
         (two_sphere_base X b)) (two_sphere_base Y (α 0 b)).
 Proof.
-  exact (@func_proper _ _
+  exact (func_proper
     (two_sphere_cylinder_of_class_resp Y (α 0 b) KRY KCY) _ _
     (two_sphere_class_map_base α b)).
 Defined.
@@ -120,7 +120,7 @@ Lemma two_sphere_cylinder_map_mul
         (two_sphere_cylinder_map_resp α b KRX KCX KRY KCY x)
         (two_sphere_cylinder_map_resp α b KRX KCX KRY KCY y)).
 Proof.
-  exact (@func_proper _ _
+  exact (func_proper
     (two_sphere_cylinder_of_class_resp Y (α 0 b) KRY KCY) _ _
     (two_sphere_class_map_mul α b H K x y)).
 Defined.
@@ -147,7 +147,7 @@ Lemma two_sphere_cylinder_map_left_inverse
       (@inv _ _ _ (hasInverse (TwoSphereCylinderGroup Y (α 0 b) KRY KCY H K L))
         (two_sphere_cylinder_map_resp α b KRX KCX KRY KCY x)).
 Proof.
-  exact (@func_proper _ _
+  exact (func_proper
     (two_sphere_cylinder_of_class_resp Y (α 0 b) KRY KCY) _ _
     (two_sphere_class_map_left_inverse α b I H K L x)).
 Defined.
@@ -183,7 +183,7 @@ Lemma two_sphere_cylinder_map_id (x : TwoSphereS X b)
   : TwoSphereCylinderHomotopy X b
       (two_sphere_cylinder_map_resp IdN b KR KC KR KC x) x.
 Proof.
-  exact (@func_proper _ _ (two_sphere_cylinder_of_class_resp X b KR KC) _ _
+  exact (func_proper (two_sphere_cylinder_of_class_resp X b KR KC) _ _
     (two_sphere_class_map_id b x)).
 Defined.
 
@@ -234,7 +234,7 @@ Lemma two_sphere_cylinder_map_comp (α : X ⇒ Y) (β : Y ⇒ Z) (b : X 0)
       (two_sphere_cylinder_map_resp β (α 0 b) KRY KCY KRZ KCZ
         (two_sphere_cylinder_map_resp α b KRX KCX KRY KCY x)).
 Proof.
-  exact (@func_proper _ _
+  exact (func_proper
     (two_sphere_cylinder_of_class_resp Z (β 0 (α 0 b)) KRZ KCZ) _ _
     (two_sphere_class_map_comp α β b x)).
 Defined.

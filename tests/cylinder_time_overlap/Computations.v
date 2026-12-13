@@ -44,7 +44,8 @@ Proof. vm_compute. reflexivity. Defined.
 Program Definition face_time (j : Ordinal 2)
   : SimplicialCylinderF (Δ[2]) ⇒ (Δ[2])
   := MakeNat
-    {|nt n := {|func x := {|lower := δ[1; j] ∘ lower (snd x)|}|}|}
+    {|nt n := MakeFunS_resp
+        {|resp_func x := {|lower := δ[1; j] ∘ lower (snd x)|}|}|}
     {|nat_naturality := _|}.
 Next Obligation.
   intros [a t] [a' t'] [E F]. refine {|lower := _|}.
@@ -122,7 +123,7 @@ Definition W
 Program Definition face_value (j : Ordinal 2)
   : SimplicialCylinderF (Δ[2]) ⇒ W
   := MakeNat
-    {|nt n := {|func x := negb (Nat.eqb (fin_rank j) 0)|}|}
+    {|nt n := MakeFunS_resp {|resp_func x := negb (Nat.eqb (fin_rank j) 0)|}|}
     {|nat_naturality := _|}.
 Next Obligation. intros a b E. exact false. Defined.
 Next Obligation. intros a. exact true. Defined.
@@ -174,7 +175,8 @@ Fail Definition automatic_kan
 Program Definition bad_time (j : Ordinal 2)
   : SimplicialCylinderF (Δ[2]) ⇒ (Δ[2])
   := MakeNat
-    {|nt n := {|func x := {|lower := ConstF [Ord n] (C := [Ord 2]) j|}|}|}
+    {|nt n := MakeFunS_resp
+        {|resp_func x := {|lower := ConstF [Ord n] (C := [Ord 2]) j|}|}|}
     {|nat_naturality := _|}.
 Next Obligation. intros x y E. refine {|lower := _|}. reflexivity. Defined.
 Next Obligation.

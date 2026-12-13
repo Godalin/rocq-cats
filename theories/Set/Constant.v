@@ -18,9 +18,7 @@ From Cats.Set Require Export
 
 Program Definition const_resp (X : SetC) {Y : SetC} (y : Y)
   : X →r Y
-  :=
-  {|func _ := y
-  |}.
+  := MakeFunS_resp {|resp_func _ := y|}.
 Next Obligation. intros x x' H. reflexivity. Defined.
 
 (** [const[X] y] is the map on [X] with constant value [y]. *)

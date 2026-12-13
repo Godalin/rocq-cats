@@ -89,9 +89,7 @@ Definition G (b r c v : bool)
 
 Program Definition flip_resp
   : WitnessS →r WitnessS
-  :=
-  {|func := negb
-  |}.
+  := MakeFunS_resp {|resp_func := negb|}.
 Next Obligation. intros a c E. exact E. Defined.
 
 (** A constant component is natural for the constant simplicial object. *)
@@ -107,10 +105,10 @@ Next Obligation. intros a. exact true. Defined.
 Program Definition MovingN
   : SimplicialCylinderF W ⇒ W
   := MakeNat
-    {|nt n :=
-      {|func z := if Nat.eqb (fin_rank (lower (snd z) fin_first)) 0
-          then negb (fst z) else fst z
-      |}
+    {|nt n := MakeFunS_resp
+        {|resp_func z := if Nat.eqb (fin_rank (lower (snd z) fin_first)) 0
+            then negb (fst z) else fst z
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros z z' E. exact true. Defined.
@@ -217,7 +215,7 @@ Definition right_cylinder
 (** The respectful inverse consumes an actual input cylinder. *)
 
 Definition mapped_input_cylinder
-  := @func_proper _ _ backward z (two_sphere_base W true)
+  := func_proper backward z (two_sphere_base W true)
       (TwoSphereConstantCylinder W true z (two_sphere_base W true) true).
 
 (** Reflection consumes an actual image cylinder, without a right homotopy. *)

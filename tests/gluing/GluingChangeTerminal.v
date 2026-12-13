@@ -227,7 +227,7 @@ Proof. reflexivity. Defined.
 (** The inverse's respectful action keeps the input Type-valued token. *)
 
 Example tagged_terminal_inverse_token_computes
-  : snd (@func_proper _ _ (comma_left TaggedTerminalComparison.2.1)
+  : snd (func_proper (comma_left TaggedTerminalComparison.2.1)
       (3, false) (3, true) (eq_refl, true)) = true.
 Proof. reflexivity. Defined.
 

@@ -189,7 +189,7 @@ Program Definition context_elements_section_resp {Γ : @Ob C}
     (A : Ty T Γ)
   : @DisplayTerms C P ContextElements_HasDisplay Γ A →r
       Sec(context_proj T A)
-  := {|func s := (s.1; _)|}.
+  := MakeFunS_resp {|resp_func s := (s.1; _)|}.
 Next Obligation.
   transitivity (@display_proj C P ContextElements_HasDisplay Γ A ∘ s.1).
   - apply comp_r. symmetry. apply context_elements_proj.
@@ -204,14 +204,14 @@ Next Obligation. intros s t H. exact H. Defined.
 
 Program Definition context_elements_term_resp {Γ : @Ob C} (A : Ty T Γ)
   : Tm T Γ A →r @DisplayTerms C P ContextElements_HasDisplay Γ A
-  := {|func t := ((term_to_section_resp T A t).1; _)|}.
+  := MakeFunS_resp {|resp_func t := ((term_to_section_resp T A t).1; _)|}.
 Next Obligation.
   transitivity (context_proj T A ∘ (term_to_section_resp T A t).1).
   - apply comp_r. apply context_elements_proj.
   - exact (term_to_section_resp T A t).2.
 Defined.
 Next Obligation.
-  intros t u H. exact (@func_proper _ _ (term_to_section_resp T A) t u H).
+  intros t u H. exact (func_proper (term_to_section_resp T A) t u H).
 Defined.
 
 (** Recover an original term from a recovered section, using the existing

@@ -273,6 +273,33 @@ Definition low_eq_finite_cover (n : nat)
   := FinitePositionsCover n.
 End SetLevels.
 
+(** Application preserves the selected map and law even with a second
+    choice at the same endpoints. Rewrite both the map and its input. *)
+
+Section SelectedMap.
+Universes u p s l.
+Constraint Set < u, u < p, p < s, s < l.
+Context {X : SetC@{u p}} {Y : SetC@{p u}}
+    (M : HasResp@{s l u p p u} X Y)
+    `{other : !HasResp@{s l u p p u} X Y}.
+
+Let f := MakeFunS_resp M.
+
+Example selected_function (x : X)
+  : f x = @resp_func X Y M x
+  := eq_refl.
+
+Example selected_preservation (x y : X) (e : x ≈S y)
+  : func_proper f x y e = @resp_proper X Y M x y e
+  := eq_refl.
+
+Example selected_application_rewrite (g : X →r Y)
+    (x y : X) (e : x ≈S y) (H : carrier_equiv (X →S Y) f g)
+  : f x ≈S g y.
+Proof. rewrite H, e. reflexivity. Qed.
+
+End SelectedMap.
+
 (** Guard against identifying morphism and equivalence-witness universes
     when a construction instantiates a bare [Cat]. Test both orderings. *)
 

@@ -47,7 +47,7 @@ Local Open Scope stlc_sub_scope.
 Program Definition TermApplicationN (A U : Ty B)
   : PointwiseProductF (P (ty_arr A U)) (P A) ⇒ P U
   := MakeNat
-    {|nt Γ := {|func z := tm_app (fst z) (snd z)|}|}
+    {|nt Γ := MakeFunS_resp {|resp_func z := tm_app (fst z) (snd z)|}|}
     {|nat_naturality := _|}.
 Next Obligation. intros [f a] [g v] [H K]. apply tm_eq_app; assumption. Qed.
 Next Obligation. intros [g v]. reflexivity. Qed.
@@ -74,11 +74,12 @@ Definition term_binary_sub {Δ : Ctx B} (z : Tm Δ Z) (a : Tm Δ A) : Sub Δ ΓZ
 Program Definition TermBinaryAssignmentsN (α : Q ⇒ P U)
   : SubstitutionSyntaxN@{b e l _ _ _ _} ΓZA U
   := MakeNat
-    {|nt Δ := {|func σ := sub_empty ▻Sub (α Δ (σ Z z0, σ A a0))|}|}
+    {|nt Δ := MakeFunS_resp
+        {|resp_func σ := sub_empty ▻Sub (α Δ (σ Z z0, σ A a0))|}|}
     {|nat_naturality := _|}.
 Next Obligation.
   intros σ τ H V [x | x]; [destruct x | destruct x].
-  apply (@func_proper _ _ (α Δ)); split; apply H.
+  apply (func_proper (α Δ)); split; apply H.
 Qed.
 Next Obligation.
   intros σ V [x | x]; [destruct x | destruct x].

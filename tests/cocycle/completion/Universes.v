@@ -45,9 +45,7 @@ Definition high_last_solution (p q r : N)
 
 Program Definition low_solution_map (p q : M)
   : M →r M
-  :=
-  {|func r := (Cocycle013Solution p q r).1
-  |}.
+  := MakeFunS_resp {|resp_func r := (Cocycle013Solution p q r).1|}.
 Next Obligation.
   intros r s H. apply cocycle013_solution_proper;
     [reflexivity | reflexivity | exact H].
@@ -57,9 +55,7 @@ Defined.
 
 Program Definition high_solution_map (r s : N)
   : N →r N
-  :=
-  {|func q := (Cocycle012Solution q r s).1
-  |}.
+  := MakeFunS_resp {|resp_func q := (Cocycle012Solution q r s).1|}.
 Next Obligation.
   intros q q' H. apply cocycle012_solution_proper;
     [exact H | reflexivity | reflexivity].

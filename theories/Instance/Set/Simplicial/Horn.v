@@ -168,9 +168,7 @@ Definition horn_extension_iff@{u p +}
 Program Definition boundary_horn_resp@{u p +}
     {X : Fct (Δ^op) SetCat@{u p _ _}} (n : nat) (i : Ordinal n)
   : BoundaryS X n →r HornS X n i
-  :=
-  {|func h := h ∘Nv HornBoundaryN n i
-  |}.
+  := MakeFunS_resp {|resp_func h := h ∘Nv HornBoundaryN n i|}.
 Next Obligation. intros h k H m a. exact (H m (HornBoundaryN n i m a)). Defined.
 
 (** Restriction to the boundary and then to a horn is direct restriction. *)

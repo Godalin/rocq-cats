@@ -38,9 +38,7 @@ Definition CoeqS@{u p +} {X Y : SetC@{u p}} (f g : X →r Y)
 
 Program Definition coeq_proj_resp {X Y : SetC} (f g : X →r Y)
   : Y →r CoeqS f g
-  :=
-  {|func y := y
-  |}.
+  := MakeFunS_resp {|resp_func y := y|}.
 Next Obligation.
   intros y y' H. exact (closure_step (coeq_rel_equiv H)).
 Defined.

@@ -199,9 +199,7 @@ Defined.
 Program Definition vertex_diagram_precomp_resp {I J : Cat}
     (Q : Fct I J)
   : VtxDiagramS J →r VtxDiagramS I
-  :=
-  {|func F := F ∘F Q
-  |}.
+  := MakeFunS_resp {|resp_func F := F ∘F Q|}.
 Next Obligation.
   intros F G [e H]. exists (λ i, e (Q i)).
   intros i j f. exact (H (Q i) (Q j) (fmap Q f)).
@@ -213,9 +211,7 @@ Defined.
 
 Program Definition vertex_diagram_forget_resp {J : Cat}
   : VtxDiagramS J →r FctS J C
-  :=
-  {|func F := InducedInclusionF X T ∘F F
-  |}.
+  := MakeFunS_resp {|resp_func F := InducedInclusionF X T ∘F F|}.
 Next Obligation.
   intros F G e. apply CompF_proper; [reflexivity |].
   exact (vertex_diagram_iso e).

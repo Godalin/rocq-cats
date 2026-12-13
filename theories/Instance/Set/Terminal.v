@@ -31,8 +31,7 @@ Global Program Instance SetCat_HasTerminal
   |}.
 Next Obligation.
   intros X. assert (h : X →r UnitS).
-  { unshelve notypeclasses refine {|func := _
-                                  |}.
+  { unshelve notypeclasses refine (MakeFunS_resp {|resp_func := _|}).
     - exact (λ _, tt).
     - intros x y p. exact tt. }
   exists h.

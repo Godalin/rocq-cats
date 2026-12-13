@@ -126,7 +126,7 @@ Theorem sigma_η {Γ : C} {A S : Ty T Γ}
   : sigma_join_resp HS (sigma_split_resp HS t) ≈S t.
 Proof.
   transitivity ((t^Sec[T, S])^Tm[T, S]); [|apply term_section_β].
-  apply (@func_proper _ _ (section_to_term_resp T S)). change (HS.1.2.1 ∘ (HS.1.1 ∘ (t^Sec[T, S]).1)
+  apply (func_proper (section_to_term_resp T S)). change (HS.1.2.1 ∘ (HS.1.1 ∘ (t^Sec[T, S]).1)
     ≈ (t^Sec[T, S]).1).
   rewrite <- comp_assoc, (fst HS.1.2.2), comp_id_l. reflexivity.
 Qed.
@@ -196,7 +196,7 @@ Global Instance sigma_pair_proper {Γ : C} {A S : Ty T Γ}
   : Proper (carrier_equiv (Tm T Γ B[(a^Sec[T, A]).1]Ty[T]) ==>
       carrier_equiv (Tm T Γ S)) (sigma_pair HS a).
 Proof.
-  intros b c H. apply (@func_proper _ _ (sigma_join_resp HS)).
+  intros b c H. apply (func_proper (sigma_join_resp HS)).
   apply context_pair_proper. exact H.
 Qed.
 
@@ -221,7 +221,7 @@ Global Instance sigma_first_section_proper {Γ : C} {A S : Ty T Γ}
       carrier_equiv Sec(context_proj T A)) (sigma_first_section HS).
 Proof.
   intros t u H. apply comp_l.
-  exact (@func_proper _ _ (sigma_split_resp HS) t u H).
+  exact (func_proper (sigma_split_resp HS) t u H).
 Qed.
 
 (** First term projection uses the existing section-to-term map. *)
@@ -241,7 +241,7 @@ Global Instance sigma_fst_proper {Γ : C} {A S : Ty T Γ}
   : Proper (carrier_equiv (Tm T Γ S) ==> carrier_equiv (Tm T Γ A))
       (sigma_fst HS).
 Proof.
-  intros t u H. apply (@func_proper _ _ (section_to_term_resp T A)).
+  intros t u H. apply (func_proper (section_to_term_resp T A)).
   exact (sigma_first_section_proper HS t u H).
 Qed.
 
@@ -265,7 +265,7 @@ Theorem sigma_fst_β {Γ : C} {A S : Ty T Γ}
   : sigma_fst HS (sigma_pair HS a b) ≈S a.
 Proof.
   transitivity ((a^Sec[T, A])^Tm[T, A]); [|apply term_section_β].
-  apply (@func_proper _ _ (section_to_term_resp T A)). change (context_proj T B ∘
+  apply (func_proper (section_to_term_resp T A)). change (context_proj T B ∘
     (sigma_split_resp HS (sigma_pair HS a b)).1 ≈ (a^Sec[T, A]).1).
   transitivity (context_proj T B ∘ (sigma_pair_section B (a^Sec[T, A]) b).1).
   - apply comp_l. exact (sigma_β HS (sigma_pair_section B (a^Sec[T, A]) b)).
@@ -285,7 +285,7 @@ Theorem sigma_coordinates_β {Γ : C} {A S : Ty T Γ}
 Proof.
   transitivity (context_unpair_resp T B Γ
     (sigma_pair_section B (a^Sec[T, A]) b).1).
-  - apply (@func_proper _ _ (context_unpair_resp T B Γ)).
+  - apply (func_proper (context_unpair_resp T B Γ)).
     exact (sigma_β HS (sigma_pair_section B (a^Sec[T, A]) b)).
   - exact (snd (context_pair_data_iff T B (context_proj T B)
       (context_var T B) (a^Sec[T, A]).1 b ⟨(a^Sec[T, A]).1; b⟩[T, B])
@@ -315,7 +315,7 @@ Theorem sigma_reconstruct {Γ : C} {A S : Ty T Γ}
       (sigma_snd HS t)) ≈S t.
 Proof.
   transitivity (sigma_join_resp HS (sigma_split_resp HS t)); [|apply sigma_η].
-  apply (@func_proper _ _ (sigma_join_resp HS)).
+  apply (func_proper (sigma_join_resp HS)).
   symmetry. exact (context_pair_η T B (sigma_split_resp HS t).1).
 Qed.
 
@@ -332,7 +332,7 @@ Theorem sigma_pair_η {Γ : C} {A S : Ty T Γ}
 Proof.
   transitivity (sigma_join_resp HS (sigma_pair_section B
     (sigma_first_section HS t) (sigma_snd HS t))); [|apply sigma_reconstruct].
-  apply (@func_proper _ _ (sigma_join_resp HS)).
+  apply (func_proper (sigma_join_resp HS)).
   apply (context_pair_equiv T B (term_section_η T A (sigma_first_section HS t))).
   apply transpS_inv.
 Qed.

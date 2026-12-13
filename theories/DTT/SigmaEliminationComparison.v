@@ -66,7 +66,7 @@ Proof.
     (symmetry d ▸[T] b[id]Tm[T])).
   - exact (tm_sub_retract_square T HS.1.2.1 HS.1.1 (fst HS.1.2.2) (snd HS.1.2.2)
       HR.1.2.1 HR.1.1 (fst HR.1.2.2) (snd HR.1.2.2) k id Q P d b).
-  - apply (@func_proper _ _ (sigma_elim_resp T HR P[k]Ty[T])).
+  - apply (func_proper (sigma_elim_resp T HR P[k]Ty[T])).
     transitivity (symmetry e ▸[T] (ty_sub_id T P[HS.1.2.1]Ty[T] ▸[T] b[id]Tm[T])).
     + apply tm_conv_comp.
     + apply func_proper. apply tm_sub_id.

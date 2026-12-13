@@ -166,7 +166,7 @@ Proof.
   intros x.
   transitivity (StaticRecoveryInvN X
     (StaticRecoveryN X (pure[StaticRecoveredA] X x))).
-  - apply (@func_proper _ _ (StaticRecoveryInvN X)).
+  - apply (func_proper (StaticRecoveryInvN X)).
     symmetry. exact (static_recovery_pure X x).
   - exact (static_recovery_inv_l X (pure[StaticRecoveredA] X x)).
 Qed.
@@ -186,11 +186,11 @@ Proof.
     (StaticRecoveryN (X × Y)%ob
       (φ₂[StaticRecoveredA; X; Y] (StaticRecoveryInvN X f,
         StaticRecoveryInvN Y g)))).
-  - apply (@func_proper _ _ (StaticRecoveryInvN (X × Y)%ob)).
+  - apply (func_proper (StaticRecoveryInvN (X × Y)%ob)).
     symmetry. etransitivity.
     + exact (static_recovery_pair X Y
         (StaticRecoveryInvN X f, StaticRecoveryInvN Y g)).
-    + apply (@func_proper _ _ φ₂[B; X; Y]). split;
+    + apply (func_proper φ₂[B; X; Y]). split;
         [exact (static_recovery_inv_r X f) |
          exact (static_recovery_inv_r Y g)].
   - exact (static_recovery_inv_l (X × Y)%ob
@@ -212,11 +212,11 @@ Proof.
     (StaticRecoveryN Z
       (lift₂[StaticRecoveredA; h] (StaticRecoveryInvN X f,
         StaticRecoveryInvN Y g)))).
-  - apply (@func_proper _ _ (StaticRecoveryInvN Z)).
+  - apply (func_proper (StaticRecoveryInvN Z)).
     symmetry. etransitivity.
     + exact (static_recovery_lift2 h
         (StaticRecoveryInvN X f, StaticRecoveryInvN Y g)).
-    + apply (@func_proper _ _ lift₂[B; h]). split;
+    + apply (func_proper lift₂[B; h]). split;
         [exact (static_recovery_inv_r X f) |
          exact (static_recovery_inv_r Y g)].
   - exact (static_recovery_inv_l Z

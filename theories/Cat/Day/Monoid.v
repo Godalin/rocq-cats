@@ -153,9 +153,7 @@ Qed.
 Program Definition DayLaxUnit
     {F : Fct C (SetCat@{u p _ _})} (e : F 𝐈)
   : Hom[SetCat] 1 (F 𝐈)
-  :=
-  {|func _ := e
-  |}.
+  := MakeFunS_resp {|resp_func _ := e|}.
 Next Obligation. intros x y H. reflexivity. Qed.
 
 End NativeTensorator.
@@ -339,7 +337,7 @@ Proof.
   transitivity (μ (T (T (a,b),c))
     (day_inject T F F (T (a,b),c) id
       (μ (T (a,b)) (DayGenN T F F (a,b) (x,y)),z))).
-  - apply (@func_proper _ _ (μ (T (T (a,b),c)))).
+  - apply (func_proper (μ (T (T (a,b),c)))).
     exact (day_map_inject T μ IdN (T (a,b),c) id
       (DayGenN T F F (a,b) (x,y)) z).
   - transitivity (β (T (a,b),c)
@@ -362,7 +360,7 @@ Proof.
   transitivity (μ (T (a,T (b,c)))
     (day_inject T F F (a,T (b,c)) id
       (x,μ (T (b,c)) (DayGenN T F F (b,c) (y,z))))).
-  - apply (@func_proper _ _ (μ (T (a,T (b,c))))).
+  - apply (func_proper (μ (T (a,T (b,c))))).
     exact (day_map_inject T IdN μ (a,T (b,c)) id
       x (DayGenN T F F (b,c) (y,z))).
   - transitivity (β (a,T (b,c))

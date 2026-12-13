@@ -26,11 +26,11 @@ Local Open Scope monad_scope.
 
 Program Definition state_map {R X Y : SetC} (f : X →r Y)
   : (R →S (X ×S R)) →r (R →S (Y ×S R))
-  :=
-  {|func k := {|func r := (f (fst (k r)), snd (k r))|}
-  |}.
+  := MakeFunS_resp
+    {|resp_func k := MakeFunS_resp {|resp_func r := (f (fst (k r)), snd (k r))|}
+    |}.
 Next Obligation.
-  intros r r' H. cbn in *. pose proof (@func_proper _ _ k r r' H) as K.
+  intros r r' H. cbn in *. pose proof (func_proper k r r' H) as K.
   destruct (k r) as [x s], (k r') as [x' s']. cbn in K |-.
   destruct K as [Hx Hs].
   split; [apply func_proper; exact Hx | exact Hs].
@@ -96,9 +96,7 @@ Program Definition StateF@{r e u p +} (R : SetC@{r e})
 
 Program Definition state_pure (R X : SetC)
   : X →r (R →S (X ×S R))
-  :=
-  {|func x := {|func r := (x, r)|}
-  |}.
+  := MakeFunS_resp {|resp_func x := MakeFunS_resp {|resp_func r := (x, r)|}|}.
 Next Obligation. intros r r' H. split; [reflexivity | exact H]. Defined.
 Next Obligation. intros x x' H r. split; [exact H | reflexivity]. Defined.
 
@@ -108,22 +106,22 @@ Next Obligation. intros x x' H r. split; [exact H | reflexivity]. Defined.
 
 Program Definition state_join (R X : SetC)
   : (R →S ((R →S (X ×S R)) ×S R)) →r (R →S (X ×S R))
-  :=
-  {|func k := {|func r := fst (k r) (snd (k r))|}
-  |}.
+  := MakeFunS_resp
+    {|resp_func k := MakeFunS_resp {|resp_func r := fst (k r) (snd (k r))|}
+    |}.
 Next Obligation.
-  intros r r' H. cbn in *. pose proof (@func_proper _ _ k r r' H) as K.
+  intros r r' H. cbn in *. pose proof (func_proper k r r' H) as K.
   destruct (k r) as [v s], (k r') as [v' s']. cbn in K |-.
   destruct K as [Hv Hs]. transitivity (v' s).
   - exact (Hv s).
-  - exact (@func_proper _ _ v' s s' Hs).
+  - exact (func_proper v' s s' Hs).
 Defined.
 Next Obligation.
   intros k k' H r. cbn in *. specialize (H r).
   destruct (k r) as [v s], (k' r) as [v' s']. cbn in H |-.
   destruct H as [Hv Hs]. transitivity (v' s).
   - exact (Hv s).
-  - exact (@func_proper _ _ v' s s' Hs).
+  - exact (func_proper v' s s' Hs).
 Defined.
 
 (** Stateful return is natural in its ordinary result type. *)
@@ -174,11 +172,12 @@ Next Obligation. intros k r. reflexivity. Qed.
 
 Program Definition state_strength (R X Y : SetC)
   : (X ×S (R →S (Y ×S R))) →r (R →S ((X ×S Y) ×S R))
-  :=
-  {|func p := {|func r := ((fst p, fst (snd p r)), snd (snd p r))|}
-  |}.
+  := MakeFunS_resp
+    {|resp_func p := MakeFunS_resp
+        {|resp_func r := ((fst p, fst (snd p r)), snd (snd p r))|}
+    |}.
 Next Obligation.
-  intros r r' H. cbn in *. pose proof (@func_proper _ _ (snd p) r r' H) as K.
+  intros r r' H. cbn in *. pose proof (func_proper (snd p) r r' H) as K.
   destruct (snd p r) as [y s], (snd p r') as [y' s']. cbn in K |-.
   destruct K as [Hy Hs].
   split; [split; [reflexivity | exact Hy] | exact Hs].

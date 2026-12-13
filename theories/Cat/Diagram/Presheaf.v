@@ -43,10 +43,10 @@ Notation "'Cone(-,' D ')'" := (ConeF D) : cat_scope.
 Program Definition cone_restrict_resp {I J C : Cat} (Q : Fct I J)
     {D : Fct J C} {X}
   : ConeS D X →r ConeS (D ∘F Q) X
-  :=
-  {|func κ := κ ∘Δ Q
-  ; func_proper := @cone_restrict_proper I J C Q D X
-  |}.
+  := MakeFunS_resp
+    {|resp_func κ := κ ∘Δ Q
+    ; resp_proper := @cone_restrict_proper I J C Q D X
+    |}.
 
 (** Extension reuses the original representative-based cone extension. *)
 
@@ -56,10 +56,10 @@ Program Definition cone_extend_resp {I J C : Cat} {Q : Fct I J}
     (HF : is_full Q) (HQ : is_essentially_surjective Q)
     {D : Fct J C} {X}
   : ConeS (D ∘F Q) X →r ConeS D X
-  :=
-  {|func := ExtendCone HF HQ
-  ; func_proper := @cone_extend_proper I J C Q HF HQ D X
-  |}.
+  := MakeFunS_resp
+    {|resp_func := ExtendCone HF HQ
+    ; resp_proper := @cone_extend_proper I J C Q HF HQ D X
+    |}.
 
 (** Apex naturality is exactly the existing restriction/precomposition law;
     restriction itself requires no fullness or essential surjectivity. *)

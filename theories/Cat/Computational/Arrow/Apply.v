@@ -38,9 +38,7 @@ Context {K : Cat@{o u p _ _}}
 
 Program Definition arrow_apply_pair (X Y : SetC@{u p})
   : X →r HomSet (F Y) (F (X ×S Y))
-  :=
-  {|func x := arr[F; ⟨const[Y] x, id⟩]
-  |}.
+  := MakeFunS_resp {|resp_func x := arr[F; ⟨const[Y] x, id⟩]|}.
 Next Obligation.
   intros x x' H. apply fmap_proper. intros y.
   split; [exact H | reflexivity].

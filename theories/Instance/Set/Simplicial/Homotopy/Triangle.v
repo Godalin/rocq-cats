@@ -84,9 +84,9 @@ Definition SimplicialParameterMapN {m n : nat} (θ : (@Hom Δ) m n)
 Program Definition SimplicialParameterPointN {m : nat} (j : Ordinal m)
   : A ⇒ SimplicialParameterF m
   := MakeNat
-    {|nt n :=
-      {|func a := (a, {|lower := ConstF [Ord n] (C := [Ord m]) j|})
-      |}
+    {|nt n := MakeFunS_resp
+        {|resp_func a := (a, {|lower := ConstF [Ord n] (C := [Ord m]) j|})
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -146,7 +146,7 @@ Lemma simplicial_triangle_edge_endpoint (i : Ordinal 2) (t : bool)
       (T ∘Nv SimplicialParameterPointN A (m := 2)
         (δ[1; i] (simplex_interval_position t))).
 Proof.
-  intros n a. exact (@func_proper _ _ (T n) _ _
+  intros n a. exact (func_proper (T n) _ _
     (simplicial_parameter_endpoint A δ[1; i] t n a)).
 Defined.
 

@@ -114,7 +114,7 @@ Lemma two_sphere_cylinder_homotopy_inverse_l (x : TwoSphereS X b)
       (two_sphere_cylinder_homotopy_inverse_resp
         (two_sphere_cylinder_map_resp f b KRX KCX KRY KCY x)) x.
 Proof.
-  exact (@func_proper _ _ (two_sphere_cylinder_of_class_resp X b KRX KCX)
+  exact (func_proper (two_sphere_cylinder_of_class_resp X b KRX KCX)
     _ _ (@two_sphere_class_homotopy_inverse_l X Y f g b T E
       (KRX fin_first⁺⁺⁺⁺) (KRX fin_first⁺⁺⁺⁺⁺⁺) x)).
 Defined.
@@ -133,7 +133,7 @@ Lemma two_sphere_cylinder_homotopy_inverse_r
       (two_sphere_cylinder_map_resp f b KRX KCX KRY KCY
         (two_sphere_cylinder_homotopy_inverse_resp y)) y.
 Proof.
-  exact (@func_proper _ _
+  exact (func_proper
     (two_sphere_cylinder_of_class_resp Y (f 0 b) KRY KCY)
     _ _ (@two_sphere_class_homotopy_inverse_r X Y f g b T E U F
       (KRY fin_first⁺⁺⁺⁺) (KRY fin_first⁺⁺⁺⁺⁺⁺) y)).
@@ -150,10 +150,10 @@ Lemma two_sphere_cylinder_homotopy_reflect (x y : TwoSphereS X b)
       (two_sphere_cylinder_map_resp f b KRX KCX KRY KCY y))
   : TwoSphereCylinderHomotopy X b x y.
 Proof.
-  exact (@func_proper _ _ (two_sphere_cylinder_of_class_resp X b KRX KCX)
+  exact (func_proper (two_sphere_cylinder_of_class_resp X b KRX KCX)
     _ _ (@two_sphere_class_map_homotopy_reflect X Y f g b T E
       (KRX fin_first⁺⁺⁺⁺) (KRX fin_first⁺⁺⁺⁺⁺⁺) x y
-      (@func_proper _ _
+      (func_proper
         (two_sphere_class_of_cylinder_resp Y (f 0 b) KRY KCY) _ _ W))).
 Defined.
 
@@ -172,7 +172,7 @@ Proof.
     two_sphere_base X b).
   transitivity (two_sphere_cylinder_change_base_resp X KRX KCX KRX KCX
     (sphere_homotopy_base T b b E false) (two_sphere_base X (g 0 (f 0 b)))).
-  - exact (@func_proper _ _
+  - exact (func_proper
       (two_sphere_cylinder_change_base_resp X KRX KCX KRX KCX
         (sphere_homotopy_base T b b E false)) _ _
       (two_sphere_cylinder_map_unit g (f 0 b) KRY KCY KRX KCX)).
@@ -208,12 +208,12 @@ Proof.
       (two_sphere_kan_mul X (g 0 (f 0 b)) K
         (two_sphere_class_map_resp g (f 0 b) x)
         (two_sphere_class_map_resp g (f 0 b) y))).
-    - exact (@func_proper _ _ (two_sphere_class_change_base_resp X
+    - exact (func_proper (two_sphere_class_change_base_resp X
         (sphere_homotopy_base T b b E false)) _ _
         (two_sphere_class_map_mul g (f 0 b) H K x y)).
     - exact (two_sphere_class_change_base_mul X
         (sphere_homotopy_base T b b E false) K K _ _). }
-  exact (@func_proper _ _ (two_sphere_cylinder_of_class_resp X b KRX KCX)
+  exact (func_proper (two_sphere_cylinder_of_class_resp X b KRX KCX)
     _ _ G).
 Defined.
 
@@ -246,14 +246,14 @@ Proof.
     transitivity (two_sphere_class_change_base_resp X (sphere_homotopy_base T b b E false)
       (@inv _ _ _ (hasInverse (TwoSphereClassGroup X (g 0 (f 0 b)) H K L))
         (two_sphere_class_map_resp g (f 0 b) x))).
-    - exact (@func_proper _ _
+    - exact (func_proper
         (two_sphere_class_change_base_resp X
           (sphere_homotopy_base T b b E false)) _ _
         (two_sphere_class_map_left_inverse g (f 0 b) I H K L x)).
     - exact (two_sphere_class_change_base_left_inverse X
         (sphere_homotopy_base T b b E false) K H K L
         (two_sphere_class_map_resp g (f 0 b) x)). }
-  exact (@func_proper _ _ (two_sphere_cylinder_of_class_resp X b KRX KCX)
+  exact (func_proper (two_sphere_cylinder_of_class_resp X b KRX KCX)
     _ _ G).
 Defined.
 

@@ -78,13 +78,13 @@ Let R (A : Ty B) : Ob P := target (evaluation A).
 Program Definition RealizationProductN (A U : Ty B)
   : R (ty_prod A U) ⇒ PointwiseProductF (R A) (R U)
   := MakeNat
-    {|nt Γ :=
-      {|func z :=
-          ((({|lower := tm_fst (lower (fst z.1))|},
-              {|lower := fst (lower (snd z.1))|}); fst z.2),
-           (({|lower := tm_snd (lower (fst z.1))|},
-              {|lower := snd (lower (snd z.1))|}); snd z.2))
-      |}
+    {|nt Γ := MakeFunS_resp
+        {|resp_func z :=
+            ((({|lower := tm_fst (lower (fst z.1))|},
+                {|lower := fst (lower (snd z.1))|}); fst z.2),
+             (({|lower := tm_snd (lower (fst z.1))|},
+                {|lower := snd (lower (snd z.1))|}); snd z.2))
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -108,12 +108,12 @@ Qed.
 Program Definition RealizationProductInvN (A U : Ty B)
   : PointwiseProductF (R A) (R U) ⇒ R (ty_prod A U)
   := MakeNat
-    {|nt Γ :=
-      {|func z :=
-          (({|lower := tm_pair (lower (fst (fst z).1))
-                (lower (fst (snd z).1))|},
-            {|lower := (lower (snd (fst z).1), lower (snd (snd z).1))|}); _)
-      |}
+    {|nt Γ := MakeFunS_resp
+        {|resp_func z :=
+            (({|lower := tm_pair (lower (fst (fst z).1))
+                  (lower (fst (snd z).1))|},
+              {|lower := (lower (snd (fst z).1), lower (snd (snd z).1))|}); _)
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -191,9 +191,8 @@ Definition RealizationUnitN : R ty_unit ⇒ ConstF (W^op) UnitS
 
 Program Definition RealizationUnitInvN : ConstF (W^op) UnitS ⇒ R ty_unit
   := MakeNat
-    {|nt Γ :=
-      {|func _ := (({|lower := tm_unit|}, {|lower := tt|}); tt)
-      |}
+    {|nt Γ := MakeFunS_resp
+        {|resp_func _ := (({|lower := tm_unit|}, {|lower := tt|}); tt)|}
     |}
     {|nat_naturality := _|}.
 Next Obligation.

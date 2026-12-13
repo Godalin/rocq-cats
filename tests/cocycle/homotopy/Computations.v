@@ -59,7 +59,7 @@ Proof. reflexivity. Defined.
 
 Definition chain_evaluation_equality (a : bool)
   : a = a
-  := @func_proper _ _
+  := func_proper
       (@cocycle_homotopy_evaluation_resp BoolS_Monoid BoolCocycleModel
         (two_cocycle_simplex_unit (M := BoolS_Monoid) 0) (cocycle_two_sphere_resp (M := BoolS_Monoid) a))
       _ _ identity_chain.

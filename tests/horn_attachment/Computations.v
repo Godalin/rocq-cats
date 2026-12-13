@@ -19,28 +19,20 @@ Local Open Scope ordinal_scope.
 
 Program Definition flip
   : BoolS →r BoolS
-  :=
-  {|func := negb
-  |}.
+  := MakeFunS_resp {|resp_func := negb|}.
 
 Program Definition diagonal
   : BoolS →r ProdS BoolS BoolS
-  :=
-  {|func x := (x, x)
-  |}.
+  := MakeFunS_resp {|resp_func x := (x, x)|}.
 
 Program Definition first
   : ProdS BoolS BoolS →r BoolS
-  :=
-  {|func := fst
-  |}.
+  := MakeFunS_resp {|resp_func := fst|}.
 Next Obligation. intros [x y] [x' y'] [E F]. exact E. Defined.
 
 Program Definition second
   : ProdS BoolS BoolS →r BoolS
-  :=
-  {|func := snd
-  |}.
+  := MakeFunS_resp {|resp_func := snd|}.
 Next Obligation. intros [x y] [x' y'] [E F]. exact F. Defined.
 
 Definition diagonal_target (p : ProdS BoolS BoolS →r BoolS)
@@ -48,7 +40,7 @@ Definition diagonal_target (p : ProdS BoolS BoolS →r BoolS)
   : is_extension_target (C := SetCat) diagonal BoolS.
 Proof.
   intros a. exists (a ∘r p). intros x.
-  exact (@func_proper _ _ a _ _ (E x)).
+  exact (func_proper a _ _ (E x)).
 Defined.
 
 Definition first_target
@@ -126,7 +118,9 @@ Definition W
 
 Program Definition old_horn
   : HornS W 3 fin_first⁺⁺
-  := MakeNat {|nt n := {|func z := true|}|} {|nat_naturality := _|}.
+  := MakeNat
+    {|nt n := MakeFunS_resp {|resp_func z := true|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros x y E. exact true. Defined.
 Next Obligation. intros z. exact false. Defined.
 

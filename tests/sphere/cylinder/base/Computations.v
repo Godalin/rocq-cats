@@ -156,7 +156,7 @@ Definition composition_cylinder
 (** Map an actual input cylinder using the new respectful map. *)
 
 Definition mapped_input_cylinder
-  := @func_proper _ _ (moved false) x y
+  := func_proper (moved false) x y
       (TwoSphereConstantCylinder W false x y true).
 
 (** The old generic composite isomorphism supplies both directions. *)

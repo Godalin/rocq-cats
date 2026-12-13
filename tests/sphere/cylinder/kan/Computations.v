@@ -39,8 +39,9 @@ Definition sample_position (n : nat)
 Program Definition actual_map (q : nat)
   : SimplicialCylinderF (Δ[2]) ⇒ W
   := MakeNat
-    {|nt n := {|func z := Nat.eqb
-      (fin_rank (lower (snd z) (sample_position n))) q|}
+    {|nt n := MakeFunS_resp
+        {|resp_func z := Nat.eqb
+        (fin_rank (lower (snd z) (sample_position n))) q|}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros a a' E. exact true. Defined.

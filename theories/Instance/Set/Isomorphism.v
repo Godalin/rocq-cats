@@ -21,7 +21,7 @@ Proof.
   - exact (snd i.2.2 b).
   - intros a H. transitivity (i.2.1 (i.1 a)).
     + symmetry. exact (fst i.2.2 a).
-    + exact (@func_proper _ _ i.2.1 _ _ H).
+    + exact (func_proper i.2.1 _ _ H).
 Defined.
 
 (** Mapping a unique fiber into any setoid gives a unique image. The
@@ -57,7 +57,7 @@ Definition is_iso_of_unique_fibers {A B : SetC} (f : A →r B)
       is_unique (R := carrier_equiv A) (λ a, f a ≈S b) a)
   : @is_iso SetCat A B f.
 Proof.
-  unshelve notypeclasses refine (({|func b := (H b).1|}); _).
+  unshelve notypeclasses refine ((MakeFunS_resp {|resp_func b := (H b).1|}); _).
   - intros b b' Hb. symmetry. apply (H b).2.
     transitivity b'; [exact (this (H b').2) | symmetry; exact Hb].
   - split.

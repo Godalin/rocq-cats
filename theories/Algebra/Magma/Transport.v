@@ -43,8 +43,8 @@ Program Definition MagmaTransport
     ; mul_proper := _
     |}.
 Next Obligation.
-  intros x x' Hx y y' Hy. apply (@func_proper _ _ g).
-  apply mul_proper; apply (@func_proper _ _ f); assumption.
+  intros x x' Hx y y' Hy. apply (func_proper g).
+  apply mul_proper; apply (func_proper f); assumption.
 Defined.
 
 (** If [f] recovers elements returned by [g], it preserves the transported

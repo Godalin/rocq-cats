@@ -50,8 +50,7 @@ Definition KleisliRecoveredM
 Program Definition KleisliRecoveryN
   : KleisliRecoveredM ⇒ M
   := MakeNat
-    {|nt X := {|func m := m tt
-      |}
+    {|nt X := MakeFunS_resp {|resp_func m := m tt|}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros m n E. exact (E tt). Defined.
@@ -70,8 +69,7 @@ Defined.
 Program Definition KleisliRecoveryInvN
   : M ⇒ KleisliRecoveredM
   := MakeNat
-    {|nt X := {|func m := const_resp UnitS m
-      |}
+    {|nt X := MakeFunS_resp {|resp_func m := const_resp UnitS m|}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros m n E t. exact E. Defined.
@@ -158,7 +156,7 @@ Proof.
       (kleisli_recovery_counit Y) _).
   - transitivity (kleisli_extend M (KleisliRecoveryN Y)
       (fmap M f (m tt))).
-    + apply (@func_proper _ _ (kleisli_extend M (KleisliRecoveryN Y))).
+    + apply (func_proper (kleisli_extend M (KleisliRecoveryN Y))).
       exact (kleisli_comp_pure_l M f m tt).
     + symmetry. exact (kleisli_extend_pre M (KleisliRecoveryN Y) f (m tt)).
 Qed.
@@ -189,7 +187,7 @@ Proof.
   transitivity (kleisli_extend M (KleisliRecoveryN X) (m tt)).
   - exact (@kleisli_extend_proper SetCat M _ _ _ _
       (kleisli_recovery_counit X) (m tt)).
-  - symmetry. apply (@func_proper _ _ (μ[M] X)).
+  - symmetry. apply (func_proper (μ[M] X)).
     exact (kleisli_comp_pure_l M (KleisliRecoveryN X) m tt).
 Qed.
 
@@ -235,7 +233,7 @@ Proof.
       (kleisli_recovery_counit X) _).
   - change (μ[M] X (fmap M (KleisliRecoveryN X)
       (fmap M (KleisliRecoveryInvN X) m)) ≈S μ[M] X m).
-    apply (@func_proper _ _ (μ[M] X)).
+    apply (func_proper (μ[M] X)).
     transitivity (fmap M (KleisliRecoveryN X ∘ KleisliRecoveryInvN X) m).
     + symmetry. exact (@fmap_comp _ _ _ _ (@isFct SetCat SetCat M) _ _ _
         (KleisliRecoveryN X) (KleisliRecoveryInvN X) m).

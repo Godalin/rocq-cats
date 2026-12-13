@@ -256,8 +256,7 @@ Program Definition EmptyIncomingN
         (ConstF SetCat EmptyS) (@IdF SetCat)) ⇒
       (@CompF SetCat SetCat SetCat (@IdF SetCat) (@IdF SetCat))
   := MakeNat
-    {|nt X := {|func x := match x with end
-      |}
+    {|nt X := MakeFunS_resp {|resp_func x := match x with end|}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros x. destruct x. Defined.

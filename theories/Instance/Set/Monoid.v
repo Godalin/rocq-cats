@@ -40,9 +40,7 @@ Context (M : Monoid).
 
 Program Definition set_monoid_unit_resp
   : UnitS →r M
-  :=
-  {|func _ := 1
-  |}.
+  := MakeFunS_resp {|resp_func _ := 1|}.
 Next Obligation. intros x y H. reflexivity. Defined.
 
 (** The existing algebra laws verify the internal diagrams. This does not

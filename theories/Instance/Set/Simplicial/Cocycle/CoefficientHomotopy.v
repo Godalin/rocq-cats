@@ -29,7 +29,7 @@ Lemma cocycle_coefficient_homotopy_iff@{u p +} {M N : Monoid}
 Proof.
   split.
   - intros E a.
-    exact (@func_proper _ _
+    exact (func_proper
       (cocycle_homotopy_evaluation_resp (M := N)
         (two_cocycle_simplex_unit (M := M) 0)
         (cocycle_two_sphere_resp (M := M) a)) _ _ E).

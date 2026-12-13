@@ -39,9 +39,7 @@ Context (F : Fct (SetCat@{u p _ _})
 
 Program Definition set_pure_map (X : SetC@{u p})
   : X →r F X
-  :=
-  {|func x := fmap F (const_resp UnitS x) e
-  |}.
+  := MakeFunS_resp {|resp_func x := fmap F (const_resp UnitS x) e|}.
 Next Obligation.
   intros x y E. apply (@fmap_proper _ _ _ _ (@isFct SetCat SetCat F) _ _).
   intros []. exact E.
@@ -275,7 +273,7 @@ Proof.
   - intros H. apply (fst (set_lax_applicative_hom A B α)). split.
     + intros X x.
       transitivity (α X (pure[A] X x)).
-      * apply (@func_proper _ _ (α X)). symmetry.
+      * apply (func_proper (α X)). symmetry.
         exact (set_applicative_pure_roundtrip A X x).
       * transitivity (pure[B] X x).
         -- exact (fst H X x).
@@ -285,7 +283,7 @@ Proof.
     split.
     + intros X x.
       transitivity (α X (pure[SetLaxA A] X x)).
-      * apply (@func_proper _ _ (α X)).
+      * apply (func_proper (α X)).
         exact (set_applicative_pure_roundtrip A X x).
       * transitivity (pure[SetLaxA B] X x).
         -- exact (fst K X x).

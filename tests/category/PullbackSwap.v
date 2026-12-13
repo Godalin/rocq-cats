@@ -35,7 +35,8 @@ Proof.
   split; [intros x; exact true |].
   intros Q a b H.
   assert (m : Q →r N).
-  { refine {|func := (λ x : Q, (if H x then 17 else 29) : N); func_proper := _|}.
+  { refine (MakeFunS_resp
+    {|resp_func := (λ x : Q, (if H x then 17 else 29) : N); resp_proper := _|}).
     intros x y p. exact true. }
   exists m.
   refine {|this := (λ x, false, λ x, true)

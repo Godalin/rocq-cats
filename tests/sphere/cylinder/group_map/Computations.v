@@ -31,9 +31,7 @@ Definition W
 
 Program Definition flip_resp
   : WitnessS →r WitnessS
-  :=
-  {|func := negb
-  |}.
+  := MakeFunS_resp {|resp_func := negb|}.
 Next Obligation. intros a c E. exact E. Defined.
 
 (** The same map is natural in every degree. *)

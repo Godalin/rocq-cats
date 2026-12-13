@@ -414,7 +414,8 @@ Program Definition nonproduct_cone_leg (b : bool)
   :=
   {|commaSides :=
     {|comma_left := tagged_gluing_point 0%nat
-    ; comma_right := {|func x := b; func_proper x y h := eq_refl|}
+    ; comma_right := MakeFunS_resp
+        {|resp_func x := b; resp_proper x y h := eq_refl|}
     |}
   ; isCommaHom := {|comma_comm x := tt|}
   |}.

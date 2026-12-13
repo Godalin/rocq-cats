@@ -45,7 +45,7 @@ Example projection_equiv (k : (BoolS ▹[E] A) →r (BoolS ▹[E] A))
 Proof.
   intros x.
   transitivity (context_proj E A (empty_context_map E Neg x)).
-  - exact (@func_proper _ _ (context_proj E A) (k x)
+  - exact (func_proper (context_proj E A) (k x)
       (empty_context_map E Neg x) (symmetry (H x))).
   - exact (empty_context_map_proj E (Γ := BoolS) (Δ := BoolS) Neg x).
 Qed.

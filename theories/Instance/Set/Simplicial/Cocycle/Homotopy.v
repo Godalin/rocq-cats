@@ -136,12 +136,11 @@ Program Definition cocycle_sphere_evaluation_resp
     {X : Fct (Δ^op) SetCat@{u p _ _}}
     (b : X 0) (x : TwoSphereS X b)
   : Nat_SetS X Z →r M
-  :=
-  {|func f := two_cocycle_triangle_value_resp (f 2 x.1)
-  |}.
+  := MakeFunS_resp
+    {|resp_func f := two_cocycle_triangle_value_resp (f 2 x.1)|}.
 Next Obligation.
   intros f g E.
-  exact (@func_proper _ _ (two_cocycle_triangle_value_resp : Z 2 →r M)
+  exact (func_proper (two_cocycle_triangle_value_resp : Z 2 →r M)
     _ _ (E 2 x.1)).
 Defined.
 
@@ -159,7 +158,7 @@ Definition cocycle_homotopy_evaluation_resp
 Proof.
   refine (generated_resp (cocycle_sphere_evaluation_resp b x) _).
   intros f g [E | H].
-  - exact (@func_proper _ _ (cocycle_sphere_evaluation_resp b x) _ _ E).
+  - exact (func_proper (cocycle_sphere_evaluation_resp b x) _ _ E).
   - exact (cocycle_homotopy_sphere_value H b x).
 Defined.
 

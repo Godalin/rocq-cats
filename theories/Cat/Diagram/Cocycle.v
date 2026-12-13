@@ -228,9 +228,7 @@ Defined.
 
 Program Definition two_cocycle_pullback_resp (F : Fct I J)
   : @TwoCocycleS J M →r @TwoCocycleS I M
-  :=
-  {|func c := TwoCocyclePullback F c
-  |}.
+  := MakeFunS_resp {|resp_func c := TwoCocyclePullback F c|}.
 Next Obligation. intros c d H x y z f g. apply H. Defined.
 
 (** Pulling back constant labels still gives constant labels. *)

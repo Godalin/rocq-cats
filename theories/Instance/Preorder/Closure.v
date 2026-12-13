@@ -93,9 +93,7 @@ Next Obligation. exact tt. Qed.
 Program Definition closure_adjunct_resp (x : X) (y : ClosedCat)
   : @HomSet ClosedCat (ClosF x) y →r
       @HomSet (PreorderCat R) x (ClosedInclusionF y)
-  :=
-  {|func h := closure_restrict c h
-  |}.
+  := MakeFunS_resp {|resp_func h := closure_restrict c h|}.
 Next Obligation. repeat intro; exact tt. Qed.
 
 (** The reverse hom map extends to a closed target using its stored witness.
@@ -106,9 +104,7 @@ Next Obligation. repeat intro; exact tt. Qed.
 Program Definition closure_unadjunct_resp (x : X) (y : ClosedCat)
   : @HomSet (PreorderCat R) x (ClosedInclusionF y) →r
       @HomSet ClosedCat (ClosF x) y
-  :=
-  {|func h := closure_extend c y.2 h
-  |}.
+  := MakeFunS_resp {|resp_func h := closure_extend c y.2 h|}.
 Next Obligation. repeat intro; exact tt. Qed.
 
 (** The least-extension correspondence assembles the existing adjunction

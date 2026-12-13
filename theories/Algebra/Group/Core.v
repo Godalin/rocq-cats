@@ -157,10 +157,10 @@ Qed.
 
 Program Definition inv_resp
   : G →r G
-  :=
-  {|func x := x⁻¹
-  ; func_proper :=
-    @inv_proper (GroupToMonoid G) _ (@isInverse _ _ _ (hasInverse G))
-  |}.
+  := MakeFunS_resp
+    {|resp_func x := x⁻¹
+    ; resp_proper :=
+      @inv_proper (GroupToMonoid G) _ (@isInverse _ _ _ (hasInverse G))
+    |}.
 
 End Group.

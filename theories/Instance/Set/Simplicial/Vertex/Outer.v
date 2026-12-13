@@ -159,7 +159,7 @@ Proof.
     + pose (c := fmap (lower x) (fmap δ[1; fin_next fin_first]
         (ordinal_step fin_first))).
       transitivity T⟦p0; c; p2⟧Ar.
-      * apply (@func_proper _ _ (vertex_rebase_resp T p0 p2)).
+      * apply (func_proper (vertex_rebase_resp T p0 p2)).
         unfold a, b, c. rewrite <- fmap_comp.
         exact (@fmap_proper _ _ _ _ (@isFct [Ord 2] (VtxCat T) (lower x))
           fin_first (fin_next (fin_next fin_first)) _ _ tt).

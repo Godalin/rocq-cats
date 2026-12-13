@@ -52,9 +52,8 @@ Program Definition ProfRightUnitKernelN
   : BifctIndexOpF (ProfCompKernel P (HomProf C) X Z) ⇒
       CoyonedaKernel (AtRF P Z) X
   := MakeNat
-    {|nt AB :=
-      {|func w := (snd w,{|lower := lower (fst w)|})
-      |}
+    {|nt AB := MakeFunS_resp
+        {|resp_func w := (snd w,{|lower := lower (fst w)|})|}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -75,7 +74,7 @@ Program Definition prof_right_unit_kernel_iso
       BifctIndexOpF (ProfCompKernel P (HomProf C) X Z) ≅N
       CoyonedaKernel (AtRF P Z) X
   := λ AB,
-      ({|func w := ({|lower := lower (snd w)|},fst w)|}; _).
+      (MakeFunS_resp {|resp_func w := ({|lower := lower (snd w)|},fst w)|}; _).
 Next Obligation.
   intros [x h] [y k] [Hx Hh]. split;
     [exact {|lower := lower Hh|} | exact Hx].
@@ -240,7 +239,7 @@ Proof.
     (coend[ProfCompKernel P (HomProf C) X Z])).
   intros Y [[h] x].
   transitivity (prof_right_unit_in (lmap[P; h] x)).
-  - exact (@func_proper _ _ prof_right_unit_in _ _
+  - exact (func_proper prof_right_unit_in _ _
       (prof_right_unit_β Y h x)).
   - exact (prof_right_unit_factor P X Z
       ιcoend[ProfCompKernel P (HomProf C) X Z] Y h x).
@@ -292,7 +291,7 @@ Proof.
   - transitivity (lmap[P; f] (lmap[P; h] (rmap[P; g] x))).
     + exact (prof_lmap_comp P Z' h f (rmap[P; g] x)).
     + transitivity (lmap[P; f] (rmap[P; g] (lmap[P; h] x))).
-      * apply (@func_proper _ _ (lmap[P; f])).
+      * apply (func_proper (lmap[P; f])).
         exact (prof_interchange P h g x).
       * symmetry. exact (prof_dimap_l_r P f g (lmap[P; h] x)).
 Defined.
@@ -317,7 +316,7 @@ Next Obligation.
   transitivity (prof_right_unit_out P X' Z'
     (ιcoend[ProfCompKernel P (HomProf C) X' Z'] Y0
       (ProfCompBoundaryN P (HomProf C) f g (Y0,Y0) v))).
-  - apply (@func_proper _ _ (prof_right_unit_out P X' Z')).
+  - apply (func_proper (prof_right_unit_out P X' Z')).
     exact (coend_map_β
       (ProfCompBoundaryN P (HomProf C) f g) Y0 v).
   - transitivity (ProfRightUnitCowedge P X' Z' Y0
@@ -326,7 +325,7 @@ Next Obligation.
     + transitivity (dimap[P; f; g]
         (ProfRightUnitCowedge P X Z Y0 v)).
       * exact (prof_right_unit_eval_boundary f g Y0 v).
-      * symmetry. apply (@func_proper _ _ (dimap[P; f; g])).
+      * symmetry. apply (func_proper (dimap[P; f; g])).
         exact (coend_β (ProfRightUnitCowedge P X Z) Y0 v).
 Defined.
 
@@ -390,14 +389,14 @@ Proof.
   transitivity (prof_right_unit_out Q X Z
     (ιcoend[ProfCompKernel Q (HomProf C) X Z] Y
       ({|lower := h|},α (Y,Z) x))).
-  - apply (@func_proper _ _ (prof_right_unit_out Q X Z)).
+  - apply (func_proper (prof_right_unit_out Q X Z)).
     exact (coend_map_β (ProfCompInputN α (IdN (F := HomProf C)) X Z)
       Y ({|lower := h|},x)).
   - transitivity (lmap[Q; h] (α (Y,Z) x)).
     + exact (prof_right_unit_β Q X Z Y h (α (Y,Z) x)).
     + transitivity (α (X,Z) (lmap[P; h] x)).
       * symmetry. exact (prof_natural α h (id[Z]) x).
-      * symmetry. exact (@func_proper _ _ (α (X,Z)) _ _
+      * symmetry. exact (func_proper (α (X,Z)) _ _
           (prof_right_unit_β P X Z Y h x)).
 Defined.
 

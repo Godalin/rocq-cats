@@ -19,13 +19,13 @@ Proof. reflexivity. Qed.
 Example commutation_required : ¬ (BoolPairStableInverseN (N ∘Nv M) ≈N
  (BoolPairStableInverseN M ∘Nv BoolPairStableInverseN N)).
 Proof.
- intro E. pose proof (@func_proper _ _ (two_cocycle_triangle_value_resp (M := BoolPairMonoid))
+ intro E. pose proof (func_proper (two_cocycle_triangle_value_resp (M := BoolPairMonoid))
  _ _ (E 2 Triangle)) as [Q _]. discriminate Q.
 Qed.
 Example projector_commutation_required : ¬ (BoolPairStableProjectorN (N ∘Nv M) ≈N
  (BoolPairStableProjectorN N ∘Nv BoolPairStableProjectorN M)).
 Proof.
- intro E. pose proof (@func_proper _ _ (two_cocycle_triangle_value_resp (M := BoolPairMonoid))
+ intro E. pose proof (func_proper (two_cocycle_triangle_value_resp (M := BoolPairMonoid))
  _ _ (E 2 Triangle)) as [Q _]. discriminate Q.
 Qed.
 Example actual_rewrite : BoolPairStableInverseN (A ∘Nv B) ≈N

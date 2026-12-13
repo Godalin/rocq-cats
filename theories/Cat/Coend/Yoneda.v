@@ -32,10 +32,10 @@ Program Definition CoyonedaKernel@{u p a b +} {C : Cat}
   := MakeFct
     {|fobj AB :=
       F (snd AB) ×S LiftS (@HomSet C (fst AB) Z)
-    ; fmap AB AB' fg :=
-      {|func w := (fmap F (snd fg) (fst w),
-        {|lower := lower (snd w) ∘ fst fg|})
-      |}
+    ; fmap AB AB' fg := MakeFunS_resp
+        {|resp_func w := (fmap F (snd fg) (fst w),
+          {|lower := lower (snd w) ∘ fst fg|})
+        |}
     ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
@@ -44,7 +44,7 @@ Program Definition CoyonedaKernel@{u p a b +} {C : Cat}
     |}.
 Next Obligation.
   intros [x h] [y k] [Hx Hh]. split.
-  - exact (@func_proper _ _ (fmap F (snd fg)) x y Hx).
+  - exact (func_proper (fmap F (snd fg)) x y Hx).
   - refine {|lower := _|}.
     apply comp_proper; [exact (lower Hh) | reflexivity].
 Defined.
@@ -88,14 +88,12 @@ Context (F : Fct@{_ _ _ _ a b _ _ _ _} C (SetCat@{u p _ _}))
 
 Program Definition coyoneda_eval (Y : @Ob C)
   : CoyonedaKernel F Z (Y,Y) →r F Z
-  :=
-  {|func w := fmap F (lower (snd w)) (fst w)
-  |}.
+  := MakeFunS_resp {|resp_func w := fmap F (lower (snd w)) (fst w)|}.
 Next Obligation.
   intros [x h] [y k] [Hx Hh].
   transitivity (fmap F (lower k) x).
   - exact (@fmap_proper _ _ _ _ (@isFct C SetCat F) _ _ _ _ (lower Hh) x).
-  - exact (@func_proper _ _ (fmap F (lower k)) x y Hx).
+  - exact (func_proper (fmap F (lower k)) x y Hx).
 Defined.
 
 (** Evaluation balances arrow substitution in the two coordinates. *)
@@ -110,7 +108,7 @@ Next Obligation.
   change (fmap F (h ∘ f) (fmap F (id[X]) x) ≈S
     fmap F (h ∘ (id[Y])) (fmap F f x)).
   transitivity (fmap F (h ∘ f) x).
-  - exact (@func_proper _ _ (fmap F (h ∘ f)) _ _
+  - exact (func_proper (fmap F (h ∘ f)) _ _
       (@fmap_id _ _ _ _ (@isFct C SetCat F) X x)).
   - transitivity (fmap F h (fmap F f x)).
     + exact (@fmap_comp _ _ _ _ (@isFct C SetCat F) X Y Z h f x).
@@ -124,9 +122,7 @@ Defined.
 
 Program Definition coyoneda_seed
   : F Z →r CoyonedaKernel F Z (Z,Z)
-  :=
-  {|func x := (x,{|lower := id[Z]|})
-  |}.
+  := MakeFunS_resp {|resp_func x := (x,{|lower := id[Z]|})|}.
 Next Obligation.
   intros x y H. split; [exact H | exact {|lower := reflexivity (id[Z])|}].
 Defined.
@@ -141,11 +137,11 @@ Lemma coyoneda_cowedge_factor {W : SetC}
   : κ Z (coyoneda_seed (fmap F h x)) ≈S κ Y (x,{|lower := h|}).
 Proof.
   transitivity (κ Z (fmap F h x,{|lower := (id[Z]) ∘ (id[Z])|})).
-  - apply (@func_proper _ _ (κ Z)). split; [reflexivity |].
+  - apply (func_proper (κ Z)). split; [reflexivity |].
     refine {|lower := _|}. symmetry. apply comp_id_l.
   - transitivity (κ Y (fmap F (id[Y]) x,{|lower := (id[Z]) ∘ h|})).
     + symmetry. exact (cowedge_comm κ h (x,{|lower := id[Z]|})).
-    + apply (@func_proper _ _ (κ Y)). split.
+    + apply (func_proper (κ Y)). split.
       * exact (@fmap_id _ _ _ _ (@isFct C SetCat F) Y x).
       * exact {|lower := comp_id_l h|}.
 Defined.
@@ -178,7 +174,7 @@ Proof.
   refine {|this := coyoneda_desc_β κ; that := _|}.
   intros f H x.
   transitivity (f (fmap F (id[Z]) x)).
-  - apply (@func_proper _ _ f). symmetry. exact (@fmap_id _ _ _ _ (@isFct C SetCat F) Z x).
+  - apply (func_proper f). symmetry. exact (@fmap_id _ _ _ _ (@isFct C SetCat F) Z x).
   - exact (H Z (coyoneda_seed x)).
 Defined.
 
@@ -277,7 +273,7 @@ Proof.
   apply (@coend_hom_ext C SetCat (CoyonedaKernel F Z) HC).
   intros Y [x [h]].
   transitivity (coyoneda_in (fmap F h x)).
-  - exact (@func_proper _ _ coyoneda_in _ _ (coyoneda_out_β Y x h)).
+  - exact (func_proper coyoneda_in _ _ (coyoneda_out_β Y x h)).
   - exact (coyoneda_cowedge_factor F Z ιcoend[CoyonedaKernel F Z] Y x h).
 Defined.
 
@@ -314,14 +310,12 @@ Program Definition CoyonedaInputN
     (α : F ⇒ G) (Z : @Ob C)
   : CoyonedaKernel F Z ⇒ CoyonedaKernel G Z
   := MakeNat
-    {|nt AB :=
-      {|func w := (α (snd AB) (fst w),snd w)
-      |}
+    {|nt AB := MakeFunS_resp {|resp_func w := (α (snd AB) (fst w),snd w)|}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
   intros [x h] [y k] [Hx Hh]. split.
-  - exact (@func_proper _ _ (α (snd AB)) x y Hx).
+  - exact (func_proper (α (snd AB)) x y Hx).
   - exact Hh.
 Defined.
 Next Obligation.
@@ -337,9 +331,8 @@ Program Definition CoyonedaPostN
     {Z Z' : @Ob C} (f : Hom Z Z')
   : CoyonedaKernel F Z ⇒ CoyonedaKernel F Z'
   := MakeNat
-    {|nt AB :=
-      {|func w := (fst w,{|lower := f ∘ lower (snd w)|})
-      |}
+    {|nt AB := MakeFunS_resp
+        {|resp_func w := (fst w,{|lower := f ∘ lower (snd w)|})|}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
@@ -407,13 +400,13 @@ Proof.
   apply (@coend_hom_ext C SetCat (CoyonedaKernel F Z) HF).
   intros Y [x [h]].
   transitivity (α Z (fmap F h x)).
-  - exact (@func_proper _ _ (α Z) _ _ (coyoneda_out_β F Z Y x h)).
+  - exact (func_proper (α Z) _ _ (coyoneda_out_β F Z Y x h)).
   - transitivity (fmap G h (α Y x)).
     + exact (coyoneda_eval_input α Z Y (x,{|lower := h|})).
     + transitivity (coyoneda_out G Z
         (ιcoend[CoyonedaKernel G Z] Y (α Y x,{|lower := h|}))).
       * symmetry. exact (coyoneda_out_β G Z Y (α Y x) h).
-      * symmetry. exact (@func_proper _ _ (coyoneda_out G Z) _ _
+      * symmetry. exact (func_proper (coyoneda_out G Z) _ _
           (coend_map_β (CoyonedaInputN α Z) Y (x,{|lower := h|}))).
 Defined.
 
@@ -432,13 +425,13 @@ Proof.
   apply (@coend_hom_ext C SetCat (CoyonedaKernel F Z) HF).
   intros Y [x [h]].
   transitivity (fmap F f (fmap F h x)).
-  - exact (@func_proper _ _ (fmap F f) _ _ (coyoneda_out_β F Z Y x h)).
+  - exact (func_proper (fmap F f) _ _ (coyoneda_out_β F Z Y x h)).
   - transitivity (fmap F (f ∘ h) x).
     + exact (coyoneda_eval_post F f Y (x,{|lower := h|})).
     + transitivity (coyoneda_out F Z'
         (ιcoend[CoyonedaKernel F Z'] Y (x,{|lower := f ∘ h|}))).
       * symmetry. exact (coyoneda_out_β F Z' Y x (f ∘ h)).
-      * symmetry. exact (@func_proper _ _ (coyoneda_out F Z') _ _
+      * symmetry. exact (func_proper (coyoneda_out F Z') _ _
           (coend_map_β (CoyonedaPostN F f) Y (x,{|lower := h|}))).
 Defined.
 

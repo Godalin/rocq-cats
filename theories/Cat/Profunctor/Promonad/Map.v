@@ -39,7 +39,7 @@ Program Definition PromonadMapF : Fct CP CQ
     {|fobj X := X
     ; fmap X Y f := a (X,Y) f
     ; isFct :=
-        {|fmap_proper X Y := @func_proper _ _ (a (X,Y))
+        {|fmap_proper X Y := func_proper (a (X,Y))
         ; fmap_id := _; fmap_comp := _
         |}
     |}.

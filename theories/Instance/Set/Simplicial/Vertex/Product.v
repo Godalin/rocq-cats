@@ -86,16 +86,16 @@ Program Definition VtxNerveProductN
   : (Nᵥ(VtxProductObjF T U) :
       Fct (Δ^op) SetCat@{u p _ _}) ⇒ VtxNerveProduct
   := MakeNat
-    {|nt n :=
-      {|func x :=
-          (⟨fst (vertex_diagram_product_split_resp T U [Ord n] (lower x))⟩ᵥ,
-           ⟨snd (vertex_diagram_product_split_resp T U [Ord n] (lower x))⟩ᵥ)
-      |}
+    {|nt n := MakeFunS_resp
+        {|resp_func x :=
+            (⟨fst (vertex_diagram_product_split_resp T U [Ord n] (lower x))⟩ᵥ,
+             ⟨snd (vertex_diagram_product_split_resp T U [Ord n] (lower x))⟩ᵥ)
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
   intros [F] [G] [H].
-  destruct (@func_proper _ _ (vertex_diagram_product_split_resp T U [Ord n])
+  destruct (func_proper (vertex_diagram_product_split_resp T U [Ord n])
     F G H) as [H1 H2].
   split.
   - exact {|lower := H1
@@ -124,16 +124,16 @@ Program Definition VtxNerveProductInvN
       (Nᵥ(VtxProductObjF T U) :
         Fct (Δ^op) SetCat@{u p _ _})
   := MakeNat
-    {|nt n :=
-      {|func xy := ⟨vertex_diagram_product_pair_resp T U [Ord n]
-          (lower (fst xy), lower (snd xy))⟩ᵥ
-      |}
+    {|nt n := MakeFunS_resp
+        {|resp_func xy := ⟨vertex_diagram_product_pair_resp T U [Ord n]
+            (lower (fst xy), lower (snd xy))⟩ᵥ
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation.
   intros [[F] [G]] [[F'] [G']] [[H] [K]]. refine {|lower := _
                                                |}.
-  exact (@func_proper _ _ (vertex_diagram_product_pair_resp T U [Ord n])
+  exact (func_proper (vertex_diagram_product_pair_resp T U [Ord n])
     (F, G) (F', G') (H, K)).
 Defined.
 Next Obligation.

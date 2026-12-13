@@ -25,9 +25,7 @@ Let A
 
 Program Definition colimit_cocone_resp {D : Fct J C} {X : @Ob C}
   : HomSet (colim D) X →r @HomSet (FctCat J C) D (ConstF J X)
-  :=
-  {|func f := CoconeN {|op_cone := unadjunct A f|}
-  |}.
+  := MakeFunS_resp {|resp_func f := CoconeN {|op_cone := unadjunct A f|}|}.
 Next Obligation.
   intros f g H j. exact (unadjunct_proper A f g H j).
 Defined.
@@ -38,9 +36,7 @@ Defined.
 
 Program Definition colimit_desc_resp {D : Fct J C} {X : @Ob C}
   : @HomSet (FctCat J C) D (ConstF J X) →r HomSet (colim D) X
-  :=
-  {|func κ := adjunct A (op_cone (CoconeOfN κ))
-  |}.
+  := MakeFunS_resp {|resp_func κ := adjunct A (op_cone (CoconeOfN κ))|}.
 Next Obligation.
   intros κ μ H.
   exact (adjunct_proper A (op_cone (CoconeOfN κ))

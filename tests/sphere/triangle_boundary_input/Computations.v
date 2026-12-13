@@ -45,8 +45,9 @@ Definition sample_position (n : nat)
 Program Definition actual_map (q : nat)
   : SimplicialCylinderF (Δ[2]) ⇒ W
   := MakeNat
-    {|nt n := {|func z := Nat.eqb
-      (fin_rank (lower (snd z) (sample_position n))) q|}
+    {|nt n := MakeFunS_resp
+        {|resp_func z := Nat.eqb
+        (fin_rank (lower (snd z) (sample_position n))) q|}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros a a' E. exact true. Defined.
@@ -151,7 +152,7 @@ Proof. split; refine {|lower := _|}; reflexivity. Defined.
 
 Definition actual_overlap_respectful
   : composite_input 5 boundary_overlap ≈S composite_input 5 retained_overlap
-  := @func_proper _ _ (composite_input 5) _ _ actual_overlap_is_equal.
+  := func_proper (composite_input 5) _ _ actual_overlap_is_equal.
 
 Example specified_overlap_can_keep_native_distinct_values
   : (composite_input 5 boundary_overlap,

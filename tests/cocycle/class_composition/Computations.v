@@ -66,7 +66,7 @@ Example full_endomorphism_monoid_is_not_commutative
   : ¬ (SwapMap ⋅ ProjectMap ≈S ProjectMap ⋅ SwapMap).
 Proof.
   intro E.
-  pose proof (@func_proper _ _
+  pose proof (func_proper
     (cocycle_homotopy_evaluation_resp (M := PairMonoid)
       (two_cocycle_simplex_unit 0) (cocycle_two_sphere_resp (M := PairMonoid) (true, false))) _ _ E) as H.
   change (((false, true) : PairMonoid) ≈S (false, false)) in H.

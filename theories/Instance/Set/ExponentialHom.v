@@ -58,9 +58,7 @@ Program Definition exp_flatten_resp {C : Cat}
     `{HP : !HasProduct C} `{HE : !HasExponential HP}
     {A B Y Z : @Ob C}
   : HomSet Z ((Y ^ A) ^ B) →r HomSet Z (Y ^ (A × B))
-  :=
-  {|func := exp_flatten
-  |}.
+  := MakeFunS_resp {|resp_func := exp_flatten|}.
 
 (** Expanding as a respectful map of native hom-setoids. *)
 
@@ -70,9 +68,7 @@ Program Definition exp_expand_resp {C : Cat}
     `{HP : !HasProduct C} `{HE : !HasExponential HP}
     {A B Y Z : @Ob C}
   : HomSet Z (Y ^ (A × B)) →r HomSet Z ((Y ^ A) ^ B)
-  :=
-  {|func := exp_expand
-  |}.
+  := MakeFunS_resp {|resp_func := exp_expand|}.
 
 (** The iterated exponential identity acts as an isomorphism on each
     native hom-setoid. Its context naturality is [exp_flatten_comp]. *)

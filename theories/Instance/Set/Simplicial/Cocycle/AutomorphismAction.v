@@ -38,7 +38,7 @@ Lemma cocycle_recovered_action_eq_iff
         @fmap _ _ (CocycleRecoveredF b) tt tt x).
 Proof.
   split.
-  - intros H x. apply (@func_proper _ _ (two_cocycle_triangle_value_resp (M := N))).
+  - intros H x. apply (func_proper (two_cocycle_triangle_value_resp (M := N))).
     exact (H 2 (two_cocycle_triangle_resp x)).
   - intro H. transitivity (CocycleCoefficientN (CocycleRecoveredF a)).
     + symmetry. apply cocycle_map_recovery_η.
@@ -70,7 +70,8 @@ Let G := CocycleAutGroup@{h e l u p _ _ _ _ _ _ _ _ _ _ _ _ _ _} M.
 Program Definition CocycleAutActionF : Fct B(G) SetCat@{h e _ _}
   := MakeFct
     {|fobj _ := M
-    ; fmap _ _ f := {|func x := @fmap _ _ (CocycleRecoveredF f.1) tt tt x|}
+    ; fmap _ _ f := MakeFunS_resp
+        {|resp_func x := @fmap _ _ (CocycleRecoveredF f.1) tt tt x|}
     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
     |}.
 Next Obligation.

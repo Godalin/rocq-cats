@@ -84,7 +84,7 @@ Proof.
     by exact (term_syntax_image_preimage (α ∘Nv TermProductSplitN Z A)).
   unfold TermBinaryImageN.
   rewrite K. intros Γ [z a].
-  exact (@func_proper _ _ (α Γ) _ _ (term_product_pair_split Z A Γ (z,a))).
+  exact (func_proper (α Γ) _ _ (term_product_pair_split Z A Γ (z,a))).
 Qed.
 
 (** Recovery after imaging returns the original substitution by specified
@@ -99,7 +99,7 @@ Proof.
   transitivity (term_syntax_preimage (fmap F σ)).
   - refine (@term_syntax_preimage_proper B (ty_prod Z A) U _ _ _).
     unfold TermBinaryImageN. intros Γ t.
-    exact (@func_proper _ _ (fmap F σ Γ) _ _ (term_product_split_pair Z A Γ t)).
+    exact (func_proper (fmap F σ Γ) _ _ (term_product_split_pair Z A Γ t)).
   - exact (term_syntax_preimage_image σ).
 Qed.
 

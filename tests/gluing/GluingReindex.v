@@ -229,9 +229,7 @@ Local Instance distinct_pullbacks
 
 Program Definition tagged_to_unit
   : TaggedGluingS →r UnitS
-  :=
-  {|func _ := tt
-  |}.
+  := MakeFunS_resp {|resp_func _ := tt|}.
 Next Obligation. intros x y H. exact tt. Defined.
 
 (** Use the original identity arrow in the unit slice. *)

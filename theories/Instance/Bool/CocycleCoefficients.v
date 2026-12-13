@@ -47,7 +47,7 @@ Lemma bool_cocycle_identity_not_collapse
   : ¬ ((IdN : CocycleHomotopyMapS BoolCocycleModel) ≈S BoolCocycleCollapseN).
 Proof.
   intro H.
-  pose proof (@func_proper _ _
+  pose proof (func_proper
     (cocycle_homotopy_evaluation_resp (M := BoolS_Monoid)
       (two_cocycle_simplex_unit 0) bool_cocycle_sphere) _ _ H) as E.
   change (true = false) in E. discriminate E.

@@ -126,11 +126,11 @@ Lemma spine_eq_iff@{u p +} {X : SetC} {C : Cat}
   : x ≈S y ↔ ⌊x⌋Sp[T; n] ≈S ⌊y⌋Sp[T; n].
 Proof.
   split.
-  - intros H. exact (@func_proper _ _ spine_resp x y H).
+  - intros H. exact (func_proper spine_resp x y H).
   - intros H. transitivity ⟦⌊x⌋Sp[T; n]⟧Sp[T; n].
     + symmetry. apply spine_η.
     + transitivity ⟦⌊y⌋Sp[T; n]⟧Sp[T; n].
-      * exact (@func_proper _ _ spine_inv_resp _ _ H).
+      * exact (func_proper spine_inv_resp _ _ H).
       * apply spine_η.
 Defined.
 
@@ -147,7 +147,7 @@ Lemma spine_restrict@{u p +} {X : SetC} {C : Cat}
 Proof.
   destruct x as [F]. refine {|lower := _
                             |}.
-  apply (@func_proper _ _ (vertex_chain_resp T m)).
-  apply (@func_proper _ _ (vertex_diagram_precomp_resp T θ)).
+  apply (func_proper (vertex_chain_resp T m)).
+  apply (func_proper (vertex_diagram_precomp_resp T θ)).
   symmetry. exact (vertex_chain_η T F).
 Defined.

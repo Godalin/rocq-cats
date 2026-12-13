@@ -56,7 +56,7 @@ Example actual_classes_remain_distinct
   : ¬ (bool_coefficient_class_resp true ≈S bool_coefficient_class_resp false).
 Proof.
   intro E.
-  pose proof (@func_proper _ _ bool_coefficient_class_value_resp _ _ E) as H.
+  pose proof (func_proper bool_coefficient_class_value_resp _ _ E) as H.
   change (true = false) in H. discriminate H.
 Qed.
 

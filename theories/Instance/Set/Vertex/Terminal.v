@@ -84,9 +84,7 @@ Proof. apply vertex_diagram_terminal_eq. Defined.
 
 Program Definition vertex_diagram_terminal_resp (J : Cat)
   : VtxDiagramS VtxTerminalObjF@{x e o h p l a b} J →r UnitS
-  :=
-  {|func F := tt
-  |}.
+  := MakeFunS_resp {|resp_func F := tt|}.
 Next Obligation. intros F G H. exact tt. Defined.
 
 (** The constant singleton diagram is a transparent inverse. *)
@@ -95,10 +93,10 @@ Next Obligation. intros F G H. exact tt. Defined.
 
 Program Definition vertex_diagram_terminal_inv_resp (J : Cat)
   : UnitS →r VtxDiagramS VtxTerminalObjF@{x e o h p l a b} J
-  :=
-  {|func x := ConstF J
-      (C := VtxCat VtxTerminalObjF@{x e o h p l a b}) tt
-  |}.
+  := MakeFunS_resp
+    {|resp_func x := ConstF J
+        (C := VtxCat VtxTerminalObjF@{x e o h p l a b}) tt
+    |}.
 Next Obligation. intros x y H. apply vertex_diagram_terminal_eq. Defined.
 
 (** Terminal-presentation diagrams recover the terminal setoid at native

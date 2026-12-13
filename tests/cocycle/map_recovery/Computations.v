@@ -60,6 +60,6 @@ Example old_distinct_classes_still_distinct
   : ¬ ((IdN : CocycleHomotopyMapS (M := BoolS_Monoid) BoolCocycleModel) ≈S PresentedCollapse).
 Proof.
   intro E.
-  pose proof (@func_proper _ _ bool_cocycle_all_map_value_resp _ _ E) as H.
+  pose proof (func_proper bool_cocycle_all_map_value_resp _ _ E) as H.
   change (true = false) in H. discriminate H.
 Qed.

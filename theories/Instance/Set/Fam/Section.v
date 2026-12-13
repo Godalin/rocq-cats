@@ -102,7 +102,7 @@ Program Definition section_reindex {X Y : SetC} {A : FamS Y}
     (s : SectionS_resp A) (f : X →r Y)
   : SectionS_resp A[f]S
   := MakeSectionS_resp (λ x, s (f x)) {|section_proper := _|}.
-Next Obligation. exact (section_proper s (func_proper _ _ f x y p)). Qed.
+Next Obligation. exact (section_proper s (func_proper f x y p)). Qed.
 
 (** Section reindexing as a respectful map between section setoids. *)
 
@@ -110,9 +110,7 @@ Next Obligation. exact (section_proper s (func_proper _ _ f x y p)). Qed.
 
 Program Definition section_reindex_resp {X Y : SetC} (A : FamS Y) (f : X →r Y)
   : SectionS A →r SectionS A[f]S
-  :=
-  {|func s := section_reindex s f
-  |}.
+  := MakeFunS_resp {|resp_func s := section_reindex s f|}.
 Next Obligation.
   intros s t H x. exact (H (f x)).
 Qed.
@@ -158,7 +156,7 @@ Program Definition section_of_total {X Y : SetC} (A : FamS Y)
   : SectionS_resp A[sig_base_resp A ∘r h]S
   := MakeSectionS_resp (λ x, (h x).2) {|section_proper := _|}.
 Next Obligation.
-  pose (Hh := func_proper _ _ h x y p).
+  pose (Hh := func_proper h x y p).
   transitivity (transpS A Hh.1 (h x).2).
   - apply transpS_witness_independent.
   - exact Hh.2.
@@ -197,8 +195,8 @@ Definition section_pair_universal (s : SectionS_resp A[f]S)
         ∀ x, transpS A (p x) (h x).2 ≈S s x) h.
 Proof.
   unshelve notypeclasses refine
-    ({|func x := (f x; s x); func_proper := _|}; _).
-  - intros x y p. exists (func_proper _ _ f x y p). exact (section_proper s p).
+    (MakeFunS_resp {|resp_func x := (f x; s x); resp_proper := _|}; _).
+  - intros x y p. exists (func_proper f x y p). exact (section_proper s p).
   - split.
     + exists (λ x, reflS (x := f x)). intros x. apply transpS_id.
     + intros h [p Hp] x. exists (p x). exact (Hp x).
@@ -269,10 +267,11 @@ Context {X : SetC} (A : FamS X).
 
 Program Definition section_to_projection_resp
   : SectionS A →r SectionOfS (C := SetCat) (sig_base_resp A)
-  :=
-  {|func s := (section_pair_resp A (id_resp (X := X)) (section_reindex s id_resp);
-     section_pair_β1 A id_resp (section_reindex s id_resp))
-  |}.
+  := MakeFunS_resp
+    {|resp_func s :=
+        (section_pair_resp A (id_resp (X := X)) (section_reindex s id_resp);
+         section_pair_β1 A id_resp (section_reindex s id_resp))
+    |}.
 Next Obligation.
   intros s t H x. exists (reflS (x := x)).
   transitivity (s x); [apply transpS_id | exact (H x)].
@@ -290,7 +289,7 @@ Program Definition section_from_projection
   := MakeSectionS_resp (λ x, transpS A (s.2 x) (s.1 x).2)
     {|section_proper := _|}.
 Next Obligation.
-  destruct (func_proper _ _ s.1 x y p) as [q Hq].
+  destruct (func_proper s.1 x y p) as [q Hq].
   assert (r : (s.1 x).1 ≈S y).
   { transitivity x; [exact (s.2 x) | exact p]. }
   transitivity (transpS A r (s.1 x).2).
@@ -307,9 +306,7 @@ Qed.
 
 Program Definition section_from_projection_resp
   : SectionOfS (C := SetCat) (sig_base_resp A) →r SectionS A
-  :=
-  {|func := section_from_projection
-  |}.
+  := MakeFunS_resp {|resp_func := section_from_projection|}.
 Next Obligation.
   intros s t H x. destruct (H x) as [p Hp].
   change (transpS A (s.2 x) (s.1 x).2 ≈S transpS A (t.2 x) (t.1 x).2).

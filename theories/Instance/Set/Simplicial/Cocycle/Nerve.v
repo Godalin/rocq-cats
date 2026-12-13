@@ -125,9 +125,9 @@ Proof.
   pose (b := (two_cocycle_simplex_unit 0 : Z 0)).
   pose (x := (cocycle_two_sphere_resp a : TwoSphereS Z b)).
   pose (y := two_sphere_base Z b).
-  pose proof (@func_proper _ _
+  pose proof (func_proper
     (@cocycle_homotopy_evaluation_resp M Z b x) _ _ H) as Ex.
-  pose proof (@func_proper _ _
+  pose proof (func_proper
     (@cocycle_homotopy_evaluation_resp M Z b y) _ _ H) as Ey.
   change (two_cocycle_triangle_value_resp (g 2 (f 2 x.1)) ≈S
     two_cocycle_triangle_value_resp x.1) in Ex.

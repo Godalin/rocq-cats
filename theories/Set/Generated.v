@@ -90,9 +90,7 @@ Program Definition GeneratedS (A : Type) (R : crelation A)
 Program Definition generated_resp {A : Type} {R : crelation A} {Z : SetC}
     (f : A → Z) (Hf : ∀ x y, R x y → f x ≈S f y)
   : GeneratedS A R →r Z
-  :=
-  {|func := f
-  |}.
+  := MakeFunS_resp {|resp_func := f|}.
 Next Obligation.
   intros x y H. exact (equiv_closure_preserves f Hf H).
 Defined.

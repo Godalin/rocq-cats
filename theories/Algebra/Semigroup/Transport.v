@@ -46,7 +46,7 @@ Program Definition SemigroupTransport (Hfg : (f ∘r g) ≈f id_resp)
 Next Obligation.
   change (g (f (g (f x ⋅ f y)) ⋅ f z) ≈S
     g (f x ⋅ f (g (f y ⋅ f z)))).
-  apply (@func_proper _ _ g).
+  apply (func_proper g).
   transitivity ((f x ⋅ f y) ⋅ f z).
   - apply mul_proper; [apply Hfg | reflexivity].
   - transitivity (f x ⋅ (f y ⋅ f z)).

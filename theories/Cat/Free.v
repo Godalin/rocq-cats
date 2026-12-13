@@ -114,7 +114,7 @@ Program Definition RestrictGraph {G : Graph} {C : Cat}
     (F : Fct (FreeCat G) C)
   : G →G UnderlyingGraph C
   := MakeGraphMap F
-    {|edge_map x y := {|func e := fmap F (ιG e)|}|}.
+    {|edge_map x y := MakeFunS_resp {|resp_func e := fmap F (ιG e)|}|}.
 Next Obligation.
   intros e f H. apply fmap_proper. apply path_edge_equiv. exact H.
 Qed.

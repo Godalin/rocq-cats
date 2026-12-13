@@ -160,7 +160,7 @@ Program Definition TriangleHornCellInverseN
       (Δ[S (simplex_triangle_horn_face_dim s)] :
         Fct (Δ^op) SetCat@{u p _ _})
   := MakeNat
-    {|nt n := {|func x := {|lower := x.2.1|}|}|}
+    {|nt n := MakeFunS_resp {|resp_func x := {|lower := x.2.1|}|}|}
     {|nat_naturality := _|}.
 Next Obligation.
   intros [[[a] [b]] [h [A B]]] [[[a'] [b']] [h' [A' B']]] [[E] [F]].

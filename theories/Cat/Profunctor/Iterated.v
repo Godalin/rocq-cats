@@ -84,9 +84,9 @@ Context (κ : ProfTripleCowedge R Q P X W V).
 Program Definition ProfTripleLeftSlice (Z : E) (z : R (Z,W))
   : Cowedge (ProfCompKernel Q P X Z) V
   := ProfCompCowedge Q P
-      (λ Y, {|func xy := κ Y Z (xy,z)|}) _.
+      (λ Y, MakeFunS_resp {|resp_func xy := κ Y Z (xy,z)|}) _.
 Next Obligation.
-  intros xy xy' H. exact (@func_proper _ _ (κ Y Z)
+  intros xy xy' H. exact (func_proper (κ Y Z)
     (xy,z) (xy',z) (H,reflexivity z)).
 Defined.
 Next Obligation.
@@ -101,7 +101,7 @@ Global Instance prof_triple_left_slice_proper (Z : E)
   : Proper ([≈S] ==> CowedgeEq) (ProfTripleLeftSlice Z).
 Proof.
   intros z z' H Y xy.
-  exact (@func_proper _ _ (κ Y Z) (xy,z) (xy,z') (reflexivity xy,H)).
+  exact (func_proper (κ Y Z) (xy,z) (xy,z') (reflexivity xy,H)).
 Defined.
 
 Context `{HI : !HasProfComp C D E Q P}.
@@ -128,7 +128,7 @@ Proof.
   pose (μ := λ v : R (Z',W), ProfTripleLeftSlice Z (lmap[R; h] v)).
   assert (Hμ : Proper ([≈S] ==> CowedgeEq) μ).
   { intros v v' Hv. apply prof_triple_left_slice_proper.
-    exact (@func_proper _ _ (lmap[R; h]) v v' Hv). }
+    exact (func_proper (lmap[R; h]) v v' Hv). }
   symmetry.
   refine (prof_comp_parameter_boundary Q P μ
     (ProfTripleLeftSlice Z') Hμ
@@ -136,7 +136,7 @@ Proof.
     id_resp id_resp _ t z).
   intros Y x y v.
   transitivity (κ Y Z' ((x,rmap[Q; h] y),v)).
-  - exact (@func_proper _ _ (κ Y Z')
+  - exact (func_proper (κ Y Z')
       ((lmap[P; id[X]] x,rmap[Q; h] y),v)
       ((x,rmap[Q; h] y),v)
       ((prof_lmap_id P X Y x,reflexivity _),reflexivity v)).
@@ -271,10 +271,10 @@ Context (κ : ProfTripleCowedge R Q P X W V).
 Program Definition ProfTripleRightSlice (Y : D) (x : P (X,Y))
   : Cowedge (ProfCompKernel R Q Y W) V
   := ProfCompCowedge R Q
-      (λ Z, {|func yz := κ Y Z ((x,fst yz),snd yz)|}) _.
+      (λ Z, MakeFunS_resp {|resp_func yz := κ Y Z ((x,fst yz),snd yz)|}) _.
 Next Obligation.
   intros [y z] [y' z'] [Hy Hz].
-  exact (@func_proper _ _ (κ Y Z) ((x,y),z) ((x,y'),z')
+  exact (func_proper (κ Y Z) ((x,y),z) ((x,y'),z')
     ((reflexivity x,Hy),Hz)).
 Defined.
 Next Obligation.
@@ -289,7 +289,7 @@ Global Instance prof_triple_right_slice_proper (Y : D)
   : Proper ([≈S] ==> CowedgeEq) (ProfTripleRightSlice Y).
 Proof.
   intros x x' H Z [y z].
-  exact (@func_proper _ _ (κ Y Z) ((x,y),z) ((x',y),z)
+  exact (func_proper (κ Y Z) ((x,y),z) ((x',y),z)
     ((H,reflexivity y),reflexivity z)).
 Defined.
 
@@ -317,14 +317,14 @@ Proof.
   pose (μ := λ v : P (X,Y), ProfTripleRightSlice Y' (rmap[P; h] v)).
   assert (Hμ : Proper ([≈S] ==> CowedgeEq) μ).
   { intros v v' Hv. apply prof_triple_right_slice_proper.
-    exact (@func_proper _ _ (rmap[P; h]) v v' Hv). }
+    exact (func_proper (rmap[P; h]) v v' Hv). }
   refine (prof_comp_parameter_boundary R Q μ
     (ProfTripleRightSlice Y) Hμ
     (prof_triple_right_slice_proper Y) h id[W]
     id_resp id_resp _ t x).
   intros Z y z v.
   transitivity (κ Y Z ((v,lmap[Q; h] y),z)).
-  - exact (@func_proper _ _ (κ Y Z)
+  - exact (func_proper (κ Y Z)
       ((v,lmap[Q; h] y),rmap[R; id[W]] z)
       ((v,lmap[Q; h] y),z)
       (reflexivity _,prof_rmap_id R Z W z)).

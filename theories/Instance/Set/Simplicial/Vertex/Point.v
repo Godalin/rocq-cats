@@ -23,9 +23,7 @@ Local Open Scope nat_scope.
 Program Definition point_simplex_resp@{u p +} {X : SetC} {C : Cat}
     (T : Fct (EqGpd X) C)
   : X →r (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 0
-  :=
-  {|func x := ⟨ConstF [Ord 0] (C := VtxCat T) x⟩ᵥ
-  |}.
+  := MakeFunS_resp {|resp_func x := ⟨ConstF [Ord 0] (C := VtxCat T) x⟩ᵥ|}.
 Next Obligation.
   intros x y H. apply (snd (vertex_nerve_zero_eq_iff _ _)). exact H.
 Defined.
@@ -39,9 +37,7 @@ Notation "'△₀[' T ']'" := (point_simplex_resp T) : hom_scope.
 Program Definition vertex_zero_resp@{u p +} {X : SetC} {C : Cat}
     (T : Fct (EqGpd X) C)
   : (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 0 →r X
-  :=
-  {|func x := lower x fin_first
-  |}.
+  := MakeFunS_resp {|resp_func x := lower x fin_first|}.
 Next Obligation.
   intros x y H. exact (fst (vertex_nerve_zero_eq_iff x y) H).
 Defined.

@@ -24,10 +24,10 @@ Context {C : Cat} (T : Fct (C^op) FamCat) `{HC : !HasContextExtension T}.
 
 Program Definition term_to_section_resp {Γ : @Ob C} (A : Ty T Γ)
   : Tm T Γ A →r Sec(context_proj T A)
-  :=
-  {|func t := (⟨id; symmetry (ty_sub_id T A) ▸[T] t⟩[T, A];
-     context_pair_β1 T A id (symmetry (ty_sub_id T A) ▸[T] t))
-  |}.
+  := MakeFunS_resp
+    {|resp_func t := (⟨id; symmetry (ty_sub_id T A) ▸[T] t⟩[T, A];
+       context_pair_β1 T A id (symmetry (ty_sub_id T A) ▸[T] t))
+    |}.
 Next Obligation.
   intros t u H. apply context_pair_proper. apply func_proper. exact H.
 Defined.
@@ -38,10 +38,10 @@ Defined.
 
 Program Definition section_to_term_resp {Γ : @Ob C} (A : Ty T Γ)
   : Sec(context_proj T A) →r Tm T Γ A
-  :=
-  {|func s := transitivity (ty_sub_comm T A (context_proj T A) s.1 s.2)
-     (ty_sub_id T A) ▸[T] (context_var T A)[s.1]Tm[T]
-  |}.
+  := MakeFunS_resp
+    {|resp_func s := transitivity (ty_sub_comm T A (context_proj T A) s.1 s.2)
+       (ty_sub_id T A) ▸[T] (context_var T A)[s.1]Tm[T]
+    |}.
 Next Obligation.
   intros s t H.
   transitivity (transitivity (ty_sub_comm T A (context_proj T A) t.1 t.2)

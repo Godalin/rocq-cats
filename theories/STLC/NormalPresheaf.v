@@ -71,9 +71,7 @@ Program Definition ne_rename_resp@{b q +} {B : Type@{b}}
     {Γ Δ : Ctx B} {A : Ty B}
     (ρ : Ren Δ Γ)
   : NeS@{b q} Γ A →r NeS@{b q} Δ A
-  :=
-  {|func n := n⟨ρ⟩ne
-  |}.
+  := MakeFunS_resp {|resp_func n := n⟨ρ⟩ne|}.
 Next Obligation. intros n m h. destruct h. reflexivity. Defined.
 
 (** Reindex normal syntax; its action preserves the long-form invariant. *)
@@ -84,9 +82,7 @@ Program Definition nf_rename_resp@{b q +} {B : Type@{b}}
     {Γ Δ : Ctx B} {A : Ty B}
     (ρ : Ren Δ Γ)
   : NfS@{b q} Γ A →r NfS@{b q} Δ A
-  :=
-  {|func v := v⟨ρ⟩nf
-  |}.
+  := MakeFunS_resp {|resp_func v := v⟨ρ⟩nf|}.
 Next Obligation. intros v w h. destruct h. reflexivity. Defined.
 
 (** ** Syntax Presheaves for a Fixed Signature
@@ -180,9 +176,7 @@ Qed.
 Program Definition embed_ne_resp
     (Γ : Ctx B) (A : Ty B)
   : NeS@{b q} Γ A →r TmS@{b q} Γ A
-  :=
-  {|func := embed_ne
-  |}.
+  := MakeFunS_resp {|resp_func := embed_ne|}.
 Next Obligation. intros n m h. destruct h. apply tm_eq_refl. Defined.
 
 (** Embed normal syntax into the term setoid. *)
@@ -192,9 +186,7 @@ Next Obligation. intros n m h. destruct h. apply tm_eq_refl. Defined.
 Program Definition embed_nf_resp
     (Γ : Ctx B) (A : Ty B)
   : NfS@{b q} Γ A →r TmS@{b q} Γ A
-  :=
-  {|func := embed_nf
-  |}.
+  := MakeFunS_resp {|resp_func := embed_nf|}.
 Next Obligation. intros v w h. destruct h. apply tm_eq_refl. Defined.
 
 (** Eta expansion is respectful for structural equality. *)
@@ -204,9 +196,7 @@ Next Obligation. intros v w h. destruct h. apply tm_eq_refl. Defined.
 Program Definition eta_expand_ne_resp
     (Γ : Ctx B) (A : Ty B)
   : NeS@{b q} Γ A →r NfS@{b q} Γ A
-  :=
-  {|func := eta_expand_ne
-  |}.
+  := MakeFunS_resp {|resp_func := eta_expand_ne|}.
 Next Obligation. intros n m h. destruct h. reflexivity. Defined.
 
 (** The neutral embedding is natural by strict embedding/renaming

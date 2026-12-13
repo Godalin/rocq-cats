@@ -36,19 +36,17 @@ Defined.
 
 Program Definition to_bool
   : TaggedS →r BoolS
-  :=
-  {|func x := negb (fst x)
-  |}.
+  := MakeFunS_resp {|resp_func x := negb (fst x)|}.
 Next Obligation. intros x y [H flag]. now rewrite H. Defined.
 
 (** Returning chooses tag zero, so it cannot be a native inverse. *)
 
 Program Definition from_bool
   : BoolS →r TaggedS
-  :=
-  {|func b := (negb b, 0)
-  ; func_proper x y H := (f_equal negb H, false)
-  |}.
+  := MakeFunS_resp
+    {|resp_func b := (negb b, 0)
+    ; resp_proper x y H := (f_equal negb H, false)
+    |}.
 
 (** Source recovery is native Boolean involution. *)
 
@@ -185,17 +183,13 @@ Program Definition NativeTaggedS
 
 Program Definition native_to_bool
   : NativeTaggedS →r BoolS
-  :=
-  {|func x := negb (fst x)
-  |}.
+  := MakeFunS_resp {|resp_func x := negb (fst x)|}.
 
 (** The native return still chooses zero. *)
 
 Program Definition native_from_bool
   : BoolS →r NativeTaggedS
-  :=
-  {|func b := (negb b, 0)
-  |}.
+  := MakeFunS_resp {|resp_func b := (negb b, 0)|}.
 
 (** Only source recovery is available. *)
 

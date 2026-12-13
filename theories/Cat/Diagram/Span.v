@@ -29,9 +29,7 @@ Definition CospanOb {C : Cat} (X Y Z : C) (v : CospanVtx)
 Program Definition cospan_edge_resp {C : Cat} {X Y Z : C}
     (f : Hom X Z) (g : Hom Y Z) (x y : CospanGraph)
   : EdgeSet x y →r HomSet (CospanOb X Y Z x) (CospanOb X Y Z y)
-  :=
-  {|func e := _
-  |}.
+  := MakeFunS_resp {|resp_func e := _|}.
 Next Obligation.
   destruct x, y; cbn in *; destruct e; assumption.
 Defined.

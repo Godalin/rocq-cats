@@ -26,10 +26,8 @@ Program Definition VtxProductObjF
     {X : SetC} {Y : SetC} {C : Cat} {D : Cat}
     (T : Fct (EqGpd X) C) (U : Fct (EqGpd Y) D)
   : Fct (EqGpd (X ×S Y)) (C ×C D)
-  := PairF (T ∘F EqGpdF ({|func := fst
-                          |} : (X ×S Y) →r X))
-      (U ∘F EqGpdF ({|func := snd
-                    |} : (X ×S Y) →r Y)).
+  := PairF (T ∘F EqGpdF (MakeFunS_resp {|resp_func := fst|} : (X ×S Y) →r X))
+      (U ∘F EqGpdF (MakeFunS_resp {|resp_func := snd|} : (X ×S Y) →r Y)).
 Next Obligation. intros [x y] [x' y'] [p q]. exact p. Defined.
 Next Obligation. intros [x y] [x' y'] [p q]. exact q. Defined.
 
@@ -100,14 +98,14 @@ Next Obligation. split; apply vertex_fct_transport_witness. Defined.
 Program Definition vertex_diagram_product_split_resp (J : Cat)
   : VtxDiagramS (VtxProductObjF T U) J →r
       (VtxDiagramS T J ×S VtxDiagramS U J)
-  :=
-  {|func F := (vertex_diagram_postcomp_resp VtxFstF F,
-      vertex_diagram_postcomp_resp VtxSndF F)
-  |}.
+  := MakeFunS_resp
+    {|resp_func F := (vertex_diagram_postcomp_resp VtxFstF F,
+        vertex_diagram_postcomp_resp VtxSndF F)
+    |}.
 Next Obligation.
   intros F G H. split.
-  - exact (@func_proper _ _ (vertex_diagram_postcomp_resp VtxFstF) F G H).
-  - exact (@func_proper _ _ (vertex_diagram_postcomp_resp VtxSndF) F G H).
+  - exact (func_proper (vertex_diagram_postcomp_resp VtxFstF) F G H).
+  - exact (func_proper (vertex_diagram_postcomp_resp VtxSndF) F G H).
 Defined.
 
 (** Pair arbitrary labelled diagrams, with paired equality witnesses. *)
@@ -117,9 +115,9 @@ Defined.
 Program Definition vertex_diagram_product_pair_resp (J : Cat)
   : (VtxDiagramS T J ×S VtxDiagramS U J) →r
       VtxDiagramS (VtxProductObjF T U) J
-  :=
-  {|func FG := InducedProductInvF X Y T U ∘F PairF (fst FG) (snd FG)
-  |}.
+  := MakeFunS_resp
+    {|resp_func FG := InducedProductInvF X Y T U ∘F PairF (fst FG) (snd FG)
+    |}.
 Next Obligation.
   intros [F G] [F' G'] [[e H] [d K]].
   exists (λ i, (e i, d i)). intros i j f.
@@ -170,7 +168,7 @@ Global Instance vertex_pair_proper {Z : SetC} {E : Cat}
       (VtxPairF (V := V)).
 Proof.
   intros F F' H G G' K.
-  exact (@func_proper _ _
+  exact (func_proper
     (vertex_diagram_product_pair_resp (VtxCat V))
     ((F : Fct (VtxCat V) (VtxCat T)),
      (G : Fct (VtxCat V) (VtxCat U)))

@@ -64,12 +64,12 @@ Example composition_functor_view
   := eq_refl.
 
 Example composition_false_witness
-  : @func_proper _ _
+  : func_proper
       (vertex_fct_ob_resp (FalsePackage ∘Fᵥ TruePackage)) tt tt true = false
   := eq_refl.
 
 Example composition_true_witness
-  : @func_proper _ _
+  : func_proper
       (vertex_fct_ob_resp (TruePackage ∘Fᵥ FalsePackage)) tt tt false = true
   := eq_refl.
 
@@ -80,16 +80,16 @@ Section CompetingWitness.
 Local Existing Instance TrueWitness.
 
 Example false_choice_still_stored
-  : @func_proper _ _ (vertex_fct_ob_resp FalsePackage) tt tt true = false
+  : func_proper (vertex_fct_ob_resp FalsePackage) tt tt true = false
   := eq_refl.
 
 Example true_choice_still_stored
-  : @func_proper _ _ (vertex_fct_ob_resp TruePackage) tt tt false = true
+  : func_proper (vertex_fct_ob_resp TruePackage) tt tt false = true
   := eq_refl.
 
 Fail Definition choices_not_identified
-  : @func_proper _ _ (vertex_fct_ob_resp FalsePackage) tt tt true =
-      @func_proper _ _ (vertex_fct_ob_resp TruePackage) tt tt true
+  : func_proper (vertex_fct_ob_resp FalsePackage) tt tt true =
+      func_proper (vertex_fct_ob_resp TruePackage) tt tt true
   := eq_refl.
 
 End CompetingWitness.

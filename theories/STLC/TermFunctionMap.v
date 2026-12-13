@@ -122,7 +122,7 @@ Proof.
       (TermCodomainMapN D U V g ∘Nv TermDomainMapN A D U d) _).
     intros Γ [f a]. exact (tm_eq_trans
       (term_codomain_map_β D U V g (TermDomainMapN A D U d Γ f) a)
-      (@func_proper _ _ (g Γ) _ _ (term_domain_map_β A D U d f a))).
+      (func_proper (g Γ) _ _ (term_domain_map_β A D U d f a))).
 Qed.
 
 (** Keep the result-after-argument route as the two-sided operation. *)
@@ -142,7 +142,7 @@ Lemma term_function_map_β (A D U V : Ty B) (d : P D ⇒ P A) (g : P U ⇒ P V)
   : TmEq@{b e _} (tm_app (TermFunctionMapN A D U V d g Γ f) a) (g Γ (tm_app f (d Γ a))).
 Proof. exact (tm_eq_trans
   (term_codomain_map_β D U V g (TermDomainMapN A D U d Γ f) a)
-  (@func_proper _ _ (g Γ) _ _ (term_domain_map_β A D U d f a))). Qed.
+  (func_proper (g Γ) _ _ (term_domain_map_β A D U d f a))). Qed.
 
 (** Congruence inherits the already derived congruences of both factors. *)
 
@@ -202,7 +202,7 @@ Proof.
       (TermFunctionMapN D E V W j h ∘Nv TermFunctionMapN A D U V d g) _).
     intros Γ [f a]. exact (tm_eq_trans
       (term_function_map_β D E V W j h (TermFunctionMapN A D U V d g Γ f) a)
-      (@func_proper _ _ (h Γ) _ _ (term_function_map_β A D U V d g f (j Γ a)))).
+      (func_proper (h Γ) _ _ (term_function_map_β A D U V d g f (j Γ a)))).
 Qed.
 
 End TermFunctionMap.

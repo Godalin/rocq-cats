@@ -220,9 +220,7 @@ Definition two_sphere_class_step {x y : TwoSphereS}
 
 Program Definition two_sphere_class_resp
   : TwoSphereS →r TwoSphereClassS
-  :=
-  {|func x := x
-  |}.
+  := MakeFunS_resp {|resp_func x := x|}.
 Next Obligation. intros x y H. exact (two_sphere_class_eq H). Defined.
 
 (** Any respectful invariant of elementary homotopies descends to the
@@ -235,7 +233,7 @@ Definition two_sphere_class_desc {A : SetC} (f : TwoSphereS →r A)
   : TwoSphereClassS →r A.
 Proof.
   refine (generated_resp f _). intros x y [E | E].
-  - exact (@func_proper _ _ f x y E).
+  - exact (func_proper f x y E).
   - exact (H x y E).
 Defined.
 
@@ -269,9 +267,7 @@ Context {X Y : Fct (Δ^op) SetCat@{u p _ _}}
 
 Program Definition two_sphere_map_resp
   : TwoSphereS X b →r TwoSphereS Y (α 0 b)
-  :=
-  {|func x := (α 2 x.1; _)
-  |}.
+  := MakeFunS_resp {|resp_func x := (α 2 x.1; _)|}.
 Next Obligation.
   intros i.
   transitivity (α 1 (d[X; 1; i] x.1)).
@@ -280,7 +276,7 @@ Next Obligation.
     + apply func_proper. exact (x.2 i).
     + apply simplex_constant_natural.
 Defined.
-Next Obligation. intros x y H. exact (@func_proper _ _ (α 2) _ _ H). Defined.
+Next Obligation. intros x y H. exact (func_proper (α 2) _ _ H). Defined.
 
 (** The image of an elementary homotopy is its image tetrahedron. *)
 

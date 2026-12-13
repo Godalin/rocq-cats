@@ -69,7 +69,7 @@ Lemma bool_cocycle_sphere_not_null
       two_sphere_base BoolCocycleModel (two_cocycle_simplex_unit (M := BoolS_Monoid) 0)).
 Proof.
   intros H.
-  pose proof (@func_proper _ _ (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid)) _ _ H) as E.
+  pose proof (func_proper (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid)) _ _ H) as E.
   change (true = false) in E. discriminate E.
 Defined.
 
@@ -110,9 +110,9 @@ Proof.
   { transitivity ((Hα 2).1 (α 2 x.1)).
     - symmetry. exact (fst (Hα 2).2 x.1).
     - transitivity ((Hα 2).1 (α 2 y.1)).
-      + exact (@func_proper _ _ (Hα 2).1 _ _ E).
+      + exact (func_proper (Hα 2).1 _ _ E).
       + exact (fst (Hα 2).2 y.1). }
-  pose proof (@func_proper _ _ (two_cocycle_triangle_value_resp (M := BoolS_Monoid)) _ _ Q) as K.
+  pose proof (func_proper (two_cocycle_triangle_value_resp (M := BoolS_Monoid)) _ _ Q) as K.
   change (true = false) in K. discriminate K.
 Defined.
 

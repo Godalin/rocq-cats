@@ -34,9 +34,7 @@ Notation "'∐S[' D ']'" := (IndexedSumS D) : set_scope.
 
 Program Definition indexed_sum_inj_resp {I : Type} (D : I → SetC) (i : I)
   : D i →r ∐S[D]
-  :=
-  {|func x := (i; x)
-  |}.
+  := MakeFunS_resp {|resp_func x := (i; x)|}.
 Next Obligation.
   intros x y H. exact (closure_step (indexed_sum_rel i H)).
 Defined.

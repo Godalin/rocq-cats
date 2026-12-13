@@ -109,9 +109,8 @@ Program Definition slice_fiber_reindex_resp@{u +} {X Y : SetC@{u _}}
     (f : X →r Y) (A : SliceOb SetCat Y) (x : X)
   : (FiberFamS (slice_arrow A))[f]S x →r
       FiberS (slice_arrow (C := SetCat) A[f]C) x
-  :=
-  {|func a := ((x; (a.1; symmetry a.2)); reflS (x := x))
-  |}.
+  := MakeFunS_resp
+    {|resp_func a := ((x; (a.1; symmetry a.2)); reflS (x := x))|}.
 Next Obligation. intros a b H. split; [reflexivity | exact H]. Defined.
 
 (** Map a reindexed fiber family to the fibers of the pulled-back slice
@@ -135,9 +134,7 @@ Program Definition slice_fiber_reindex_inv_resp@{u +} {X Y : SetC@{u _}}
     (f : X →r Y) (A : SliceOb SetCat Y) (x : X)
   : FiberS (slice_arrow (C := SetCat) A[f]C) x →r
       (FiberFamS (slice_arrow A))[f]S x
-  :=
-  {|func a := (a.1.2.1; _)
-  |}.
+  := MakeFunS_resp {|resp_func a := (a.1.2.1; _)|}.
 Next Obligation.
   transitivity (f a.1.1).
   - symmetry. exact a.1.2.2.

@@ -395,14 +395,14 @@ Program Definition ExpChangeSwapN
   : (@CompF SetCat SetCat SetCat IdF ExpChangeReaderF) ⇒
       (@CompF SetCat SetCat SetCat ExpChangeReaderF IdF)
   := MakeNat
-    {|nt X :=
-      {|func f :=
-          {|func b := f (negb b)
-          ; func_proper b c H :=
-              @func_proper BoolS X f (negb b) (negb c) (f_equal negb H)
-          |}
-      ; func_proper f g H b := H (negb b)
-      |}
+    {|nt X := MakeFunS_resp
+        {|resp_func f := MakeFunS_resp
+            {|resp_func b := f (negb b)
+            ; resp_proper b c H :=
+                @func_proper BoolS X f (negb b) (negb c) (f_equal negb H)
+            |}
+        ; resp_proper f g H b := H (negb b)
+        |}
     |}
     {|nat_naturality := _|}.
 Next Obligation. intros g b. reflexivity. Defined.
@@ -428,13 +428,13 @@ Proof. exists id. split; intros f a; reflexivity. Defined.
 
 Program Definition exp_change_reader_structure
   : TaggedGluingS →r ExpChangeReaderF TaggedGluingS
-  :=
-  {|func x :=
-      {|func b := (fst x, xorb (snd x) b)
-      ; func_proper b c H := (eq_refl, false)
-      |}
-  ; func_proper x y H b := H
-  |}.
+  := MakeFunS_resp
+    {|resp_func x := MakeFunS_resp
+        {|resp_func b := (fst x, xorb (snd x) b)
+        ; resp_proper b c H := (eq_refl, false)
+        |}
+    ; resp_proper x y H b := H
+    |}.
 
 (** Keep the original tagged object and the actual structure map. *)
 
@@ -528,22 +528,22 @@ Definition exp_change_transported_pullback
 
 Program Definition exp_change_function_family
   : ExpChangeReaderF (TaggedGluingS →S TaggedGluingS)
-  :=
-  {|func b :=
-      {|func x := (fst x, xorb (snd x) b)
-      ; func_proper x y H := H
-      |}
-  ; func_proper b c H x := (eq_refl, false)
-  |}.
+  := MakeFunS_resp
+    {|resp_func b := MakeFunS_resp
+        {|resp_func x := (fst x, xorb (snd x) b)
+        ; resp_proper x y H := H
+        |}
+    ; resp_proper b c H x := (eq_refl, false)
+    |}.
 
 (** Constant identity functions give a point of the old pullback. *)
 
 Program Definition exp_change_identity_family
   : ExpChangeReaderF (TaggedGluingS →S TaggedGluingS)
-  :=
-  {|func b := id_resp
-  ; func_proper b c H x := (eq_refl, true)
-  |}.
+  := MakeFunS_resp
+    {|resp_func b := id_resp
+    ; resp_proper b c H x := (eq_refl, true)
+    |}.
 
 (** The point stores a genuine Type-valued commuting witness. *)
 
@@ -555,9 +555,7 @@ Definition ExpChangePoint
 
 Program Definition exp_change_point_map
   : UnitS →r ExpChangeSourcePb
-  :=
-  {|func _ := ExpChangePoint
-  |}.
+  := MakeFunS_resp {|resp_func _ := ExpChangePoint|}.
 Next Obligation. intros x y H. split; reflexivity. Defined.
 
 (** The transported cone's commutativity comes from its supplied pullback,
@@ -655,7 +653,7 @@ Proof. reflexivity. Defined.
 (** The boundary's respectful map transports an actual Boolean witness. *)
 
 Example exp_change_boundary_token_computes
-  : snd (@func_proper _ _ (ExpChangeSwapN TaggedGluingS)
+  : snd (func_proper (ExpChangeSwapN TaggedGluingS)
       (exp_change_reader_structure (3%nat, false))
       (exp_change_reader_structure (3%nat, true))
       (λ b, (eq_refl, b)) true) = false.

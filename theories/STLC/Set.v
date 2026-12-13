@@ -68,9 +68,7 @@ Program Definition tm_rename_resp@{b e +} {B : Type@{b}}
     {Γ Δ : Ctx B} {A : Ty B}
     (ρ : Ren Δ Γ)
   : TmS@{b e} Γ A →r TmS@{b e} Δ A
-  :=
-  {|func t := t⟨ρ⟩
-  |}.
+  := MakeFunS_resp {|resp_func t := t⟨ρ⟩|}.
 Next Obligation. intros t u H. apply tm_eq_rename. exact H. Defined.
 
 (** A fixed substitution acts respectfully on the term set. *)
@@ -81,9 +79,7 @@ Program Definition tm_subst_resp@{b e +} {B : Type@{b}}
     {Γ Δ : Ctx B} {A : Ty B}
     (σ : Sub Δ Γ)
   : TmS@{b e} Γ A →r TmS@{b e} Δ A
-  :=
-  {|func t := t[σ]
-  |}.
+  := MakeFunS_resp {|resp_func t := t[σ]|}.
 Next Obligation. intros t u H. apply tm_eq_subst. exact H. Defined.
 
 (** A fixed term also acts respectfully on the set of assignments. *)
@@ -93,7 +89,5 @@ Next Obligation. intros t u H. apply tm_eq_subst. exact H. Defined.
 Program Definition tm_subst_assignment_resp@{b e +} {B : Type@{b}}
     {Γ Δ : Ctx B} {A : Ty B} (t : Tm Γ A)
   : SubS@{b e} Δ Γ →r TmS@{b e} Δ A
-  :=
-  {|func σ := t[σ]
-  |}.
+  := MakeFunS_resp {|resp_func σ := t[σ]|}.
 Next Obligation. intros σ τ H. now apply subst_tm_ext. Defined.

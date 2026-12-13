@@ -89,7 +89,7 @@ Proof.
   transitivity (two_sphere_class_change_base_resp X
     (sphere_homotopy_base H b b E false)
     (two_sphere_class_map_resp (g ∘Nv f) b x)).
-  - apply (@func_proper _ _ (two_sphere_class_change_base_resp X
+  - apply (func_proper (two_sphere_class_change_base_resp X
       (sphere_homotopy_base H b b E false))).
     symmetry. apply two_sphere_class_map_comp.
   - transitivity (two_sphere_class_change_base_resp X
@@ -121,7 +121,7 @@ Proof.
   - symmetry. apply two_sphere_class_homotopy_inverse_l.
   - transitivity (two_sphere_class_homotopy_inverse_resp
       (two_sphere_class_map_resp f b y)).
-    + apply (@func_proper _ _ two_sphere_class_homotopy_inverse_resp).
+    + apply (func_proper two_sphere_class_homotopy_inverse_resp).
       exact F.
     + apply two_sphere_class_homotopy_inverse_l.
 Defined.
@@ -146,15 +146,15 @@ Lemma two_sphere_class_homotopy_inverse_r
       (two_sphere_class_homotopy_inverse_resp y) ≈S y.
 Proof.
   transitivity (two_sphere_class_change_base_resp Y
-    (@func_proper _ _ (f 0) _ _ (sphere_homotopy_base H b b E false))
+    (func_proper (f 0) _ _ (sphere_homotopy_base H b b E false))
     (two_sphere_class_map_resp f (g 0 (f 0 b))
       (two_sphere_class_map_resp g (f 0 b) y))).
   - symmetry. apply two_sphere_class_map_change_base.
   - transitivity (two_sphere_class_change_base_resp Y
-      (@func_proper _ _ (f 0) _ _ (sphere_homotopy_base H b b E false))
+      (func_proper (f 0) _ _ (sphere_homotopy_base H b b E false))
       (two_sphere_class_map_resp (f ∘Nv g) (f 0 b) y)).
-    + apply (@func_proper _ _ (two_sphere_class_change_base_resp Y
-        (@func_proper _ _ (f 0) _ _
+    + apply (func_proper (two_sphere_class_change_base_resp Y
+        (func_proper (f 0) _ _
           (sphere_homotopy_base H b b E false)))).
       symmetry. exact (two_sphere_class_map_comp g f (f 0 b) y).
     + transitivity (two_sphere_class_change_base_resp Y

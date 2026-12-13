@@ -143,7 +143,7 @@ Definition contraction_long_step {Γ : Ctx B} {t u : Tm Γ A}
     (h : BetaEtaContractStep@{b e _} t u)
   : ContractionLongN Γ t = ContractionLongN Γ u.
 Proof.
-  exact (@func_proper _ _ (ContractionLongN Γ) t u
+  exact (func_proper (ContractionLongN Γ) t u
     (beta_eta_contract_to_tm_eq h)).
 Defined.
 
@@ -247,7 +247,7 @@ Definition unit_short_long_equal
         SetCat@{b e _ _}) ⇒ NfPsh ⊤)
   : Q (∅ ▻ ⊤) UnitVariableShort.1 = Q (∅ ▻ ⊤) UnitConstantShort.1.
 Proof.
-  exact (@func_proper _ _ (Q (∅ ▻ ⊤)) _ _ (tm_eq_unit_η _)).
+  exact (func_proper (Q (∅ ▻ ⊤)) _ _ (tm_eq_unit_η _)).
 Defined.
 
 (** Even injectivity on the underlying short terms is impossible. The

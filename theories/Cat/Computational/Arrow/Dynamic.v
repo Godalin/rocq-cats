@@ -60,9 +60,7 @@ Context {K : Cat@{o u p _ _}}
 Program Definition arrow_dynamic_name {X Y : SetC@{u p}}
     (f : Hom (A X) (A Y))
   : X →r ArrowGlobalF A Y
-  :=
-  {|func x := f ∘ arr[A; const_resp UnitS x]
-  |}.
+  := MakeFunS_resp {|resp_func x := f ∘ arr[A; const_resp UnitS x]|}.
 Next Obligation.
   intros x x' H. apply comp_proper; [reflexivity |].
   apply fmap_proper. intros z. exact H.
@@ -110,9 +108,7 @@ Proof. intros x. apply comp_assoc. Qed.
 
 Program Definition arrow_dynamic_name_resp (X Y : SetC@{u p})
   : HomSet (A X) (A Y) →r (X →S ArrowGlobalF A Y)
-  :=
-  {|func := arrow_dynamic_name
-  |}.
+  := MakeFunS_resp {|resp_func := arrow_dynamic_name|}.
 
 (** Naming a terminal-input computation and evaluating its name at the
     singleton leaves that computation unchanged. Only an ordinary Arrow
@@ -269,7 +265,7 @@ Lemma arrow_dynamic_name_eval {X Y : SetC@{u p}}
     (f : X →r ArrowGlobalF AA Y)
   : arrow_dynamic_name AA (arrow_dynamic_eval f) ≈f f.
 Proof.
-  intros x. unfold arrow_dynamic_name, arrow_dynamic_eval. cbn [func].
+  intros x. unfold arrow_dynamic_name, arrow_dynamic_eval. cbn [func resp_func hasResp].
   rewrite comp_assoc, <- fmap_comp.
   transitivity (arrow_apply_const AA (f x)).
   - unfold arrow_apply_const. apply comp_proper; [reflexivity |].
@@ -284,9 +280,7 @@ Qed.
 
 Program Definition arrow_dynamic_eval_resp (X Y : SetC@{u p})
   : (X →S ArrowGlobalF AA Y) →r HomSet (AA X) (AA Y)
-  :=
-  {|func := arrow_dynamic_eval
-  |}.
+  := MakeFunS_resp {|resp_func := arrow_dynamic_eval|}.
 
 End Evaluation.
 

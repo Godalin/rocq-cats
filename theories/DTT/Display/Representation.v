@@ -39,9 +39,7 @@ Context {C : Cat} (P : Fct (C^op) SetCat) `{HD : !HasDisplay C P}.
 
 Program Definition display_pair_resp {Γ : @Ob C} (A : P Γ) (Δ : @Ob C)
   : ContextPairS (DisplayTyTmF P) A Δ →r HomSet Δ (Γ ▹D[P] A)
-  :=
-  {|func x := x.1^D[P, A] ∘ x.2.1
-  |}.
+  := MakeFunS_resp {|resp_func x := x.1^D[P, A] ∘ x.2.1|}.
 Next Obligation.
   intros [σ s] [τ t] [H Hs].
   change (σ^D[P, A] ∘ s.1 ≈ τ^D[P, A] ∘ t.1).
@@ -122,9 +120,7 @@ Proof. apply display_pair_injective. apply display_pair_unpair. Defined.
 
 Program Definition display_unpair_resp {Γ : @Ob C} (A : P Γ) (Δ : @Ob C)
   : HomSet Δ (Γ ▹D[P] A) →r ContextPairS (DisplayTyTmF P) A Δ
-  :=
-  {|func := display_unpair A
-  |}.
+  := MakeFunS_resp {|resp_func := display_unpair A|}.
 Next Obligation.
   intros h k H. apply display_pair_injective.
   rewrite !display_pair_unpair. exact H.
@@ -185,7 +181,7 @@ Theorem display_unpair_at {Γ Δ : @Ob C} (A : P Γ)
       ≈S (display_generic_pair A)[h]Pair[DisplayTyTmF P, A].
 Proof.
   transitivity (display_unpair A (id ∘ h)).
-  - exact (@func_proper _ _ (display_unpair_resp A Δ) _ _
+  - exact (func_proper (display_unpair_resp A Δ) _ _
       (symmetry (comp_id_l h))).
   - apply display_unpair_sub.
 Defined.
@@ -208,7 +204,7 @@ Proof.
   - intros h Hh.
     transitivity (display_pair_resp A Δ (display_unpair A h)).
     + exact (symmetry (display_pair_unpair A h)).
-    + apply (@func_proper _ _ (display_pair_resp A Δ)).
+    + apply (func_proper (display_pair_resp A Δ)).
       transitivity ((display_generic_pair A)[h]Pair[DisplayTyTmF P, A]).
       * apply display_unpair_at.
       * exact Hh.

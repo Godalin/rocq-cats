@@ -234,13 +234,13 @@ Lemma prof_comp_gluing {Y Y' : D} (h : Hom Y Y')
 Proof.
   transitivity (ιPr[Q; P; Y]
     (dimap[P; id[X]; id[Y]] x,lmap[Q; h] y)).
-  - apply (@func_proper _ _ (ιPr[Q; P; Y])). split.
+  - apply (func_proper (ιPr[Q; P; Y])). split.
     + symmetry. exact (prof_dimap_id P X Y x).
     + reflexivity.
   - transitivity (ιPr[Q; P; Y']
       (rmap[P; h] x,dimap[Q; id[Y']; id[Z]] y)).
     + exact (cowedge_comm ιcoend[ProfCompKernel Q P X Z] h (x,y)).
-    + apply (@func_proper _ _ (ιPr[Q; P; Y'])). split.
+    + apply (func_proper (ιPr[Q; P; Y'])). split.
       * reflexivity.
       * exact (prof_dimap_id Q Y' Z y).
 Defined.
@@ -862,10 +862,10 @@ Context `{HT : !HasCoend SetCat (ProfCompKernel Q P (Z ⊗ X) (Z ⊗ Y))}.
 
 Program Definition ProfCompStrengthLeg (B : C)
   : (P (X,B) ×S Q (B,Y)) →r coend[ProfCompKernel Q P (Z ⊗ X) (Z ⊗ Y)]
-  :=
-  {|func xy := ιPr[Q; P; Z ⊗ B]
-      ((prof_strength (S := SP) Z) (fst xy),(prof_strength (S := SQ) Z) (snd xy))
-  |}.
+  := MakeFunS_resp
+    {|resp_func xy := ιPr[Q; P; Z ⊗ B]
+        ((prof_strength (S := SP) Z) (fst xy),(prof_strength (S := SQ) Z) (snd xy))
+    |}.
 Next Obligation.
   intros [x y] [x' y'] [Hx Hy]. apply func_proper. split;
     apply func_proper; assumption.

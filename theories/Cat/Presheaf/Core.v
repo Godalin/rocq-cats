@@ -56,7 +56,7 @@ Next Obligation. apply nt_comp_post_comp. Qed.
 Theorem embedding_hom_iso {X Y : C}
   : @is_iso SetCat _ _ (fmap_resp Embedding (X := X) (Y := Y)).
 Proof.
-  unshelve notypeclasses refine ({|func := _|}; _).
+  unshelve notypeclasses refine (MakeFunS_resp {|resp_func := _|}; _).
   - exact (λ α, α X id).
   - intros α β H. exact (H X id).
   - split.

@@ -36,9 +36,9 @@ Next Obligation.
   - intros x y z [p b] [q c]. exact (eq_trans p q, xorb b c).
 Defined.
 Program Definition forget : AliasCodes →r Codes
-  := {|func := snd; func_proper := λ x y H, fst H|}.
+  := MakeFunS_resp {|resp_func := snd; resp_proper := λ x y H, fst H|}.
 Program Definition tag (b : bool) : Codes →r AliasCodes
-  := {|func c := (b, c); func_proper := λ x y H, (H, b)|}.
+  := MakeFunS_resp {|resp_func c := (b, c); resp_proper := λ x y H, (H, b)|}.
 Definition AliasEl := El[forget]S.
 Definition F := CodeTyTmF AliasEl.
 Definition FC := CodeExtensions AliasEl.
@@ -48,15 +48,19 @@ Definition A1 : Ty F BoolS := tag true ∘r A.
 Definition S0 : Ty F BoolS := tag false ∘r S.
 Definition S1 : Ty F BoolS := tag true ∘r S.
 Program Definition B0 : Ty F (BoolS ▹[F] A0)
-  := {|func x := (false, B x)
-      ; func_proper x y H := (@func_proper _ _ B x y H, false)|}.
+  := MakeFunS_resp
+    {|resp_func x := (false, B x)
+     ; resp_proper x y H := (func_proper B x y H, false)|}.
 Program Definition B1 : Ty F (BoolS ▹[F] A1)
-  := {|func x := (true, B x)
-      ; func_proper x y H := (@func_proper _ _ B x y H, true)|}.
+  := MakeFunS_resp
+    {|resp_func x := (true, B x)
+     ; resp_proper x y H := (func_proper B x y H, true)|}.
 Program Definition alias_split : (BoolS ▹[F] S0) →r (BoolS ▹[F] A0 ▹[F] B0)
-  := {|func x := split_map x; func_proper := @func_proper _ _ split_map|}.
+  := MakeFunS_resp
+    {|resp_func x := split_map x; resp_proper := func_proper split_map|}.
 Program Definition alias_join : (BoolS ▹[F] A0 ▹[F] B0) →r (BoolS ▹[F] S0)
-  := {|func x := join_map x; func_proper := @func_proper _ _ join_map|}.
+  := MakeFunS_resp
+    {|resp_func x := join_map x; resp_proper := func_proper join_map|}.
 Definition alias_candidate : is_sigma_type F A0 S0 B0.
 Proof.
   unshelve refine ((alias_split; (alias_join; _)); _).
