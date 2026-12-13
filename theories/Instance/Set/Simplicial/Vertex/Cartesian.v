@@ -77,14 +77,15 @@ Defined.
 (** 保持性使用通用笛卡尔函子性质类，显式具名源终对象及积结构。 *)
 
 Program Definition VtxNerveF_IsCartF
-  : IsCartF
+  : @IsCartF _ _ VtxPresentationCat_HasTerminal VtxPresentationCat_HasProduct
       (VtxNerveF : Fct
         VtxPresentationCat@{x e o h p l a b _ _ _ _ _ _ _ _ _ _}
         (FctCat (Δ^op) SetCat@{u r _ _}))
-      VtxPresentationCat_HasTerminal VtxPresentationCat_HasProduct
   :=
-  {|fct_terminal := vertex_nerve_terminal_universal
-  ; fct_product := vertex_nerve_product_universal
+  {|IsCartF_preservesTerminal :=
+      {|fct_terminal := vertex_nerve_terminal_universal|}
+  ; IsCartF_preservesProduct :=
+      {|fct_product := vertex_nerve_product_universal|}
   |}.
 
 (** Bundle exactly the existing nerve and its preservation evidence. *)
@@ -96,6 +97,6 @@ Definition VtxNerveCartF
       VtxPresentationCat@{x e o h p l a b _ _ _ _ _ _ _ _ _ _}
       (FctCat (Δ^op) SetCat@{u r _ _})
       VtxPresentationCat_HasTerminal VtxPresentationCat_HasProduct
-  := MakeCartFct VtxNerveF VtxNerveF_IsCartF.
+  := CartFctOfIsCartF VtxNerveF VtxNerveF_IsCartF.
 
 End Cartesian.

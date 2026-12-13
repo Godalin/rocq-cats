@@ -77,8 +77,8 @@ Proof. reflexivity. Qed.
 Example stored_product_inverse_computes
   : let P := BooleanPresentation in
     let inverse := @fct_product_inv _ _ SmallNerve
-      SmallTerminal SmallProducts SmallPointwiseProducts
-      (isCartF SmallNerve) P P in
+      SmallProducts SmallPointwiseProducts
+      (CartFct_preservesProduct SmallNerve) P P in
     fmap (lower (inverse 1 (△₁[P; tt; tt] true, △₁[P; tt; tt] false)))
       (ordinal_step fin_first) = (true, false).
 Proof. reflexivity. Qed.
@@ -88,6 +88,6 @@ Proof. reflexivity. Qed.
 Example stored_terminal_arrow_computes
   : let P := BooleanPresentation in
     let terminal := @fct_terminal _ _ SmallNerve
-      SmallTerminal SmallProducts (isCartF SmallNerve) in
+      SmallTerminal (CartFct_preservesTerminal SmallNerve) in
     lower ((terminal (SmallNerve P)).1 1 (△₁[P; tt; tt] true)) fin_first = tt.
 Proof. reflexivity. Qed.

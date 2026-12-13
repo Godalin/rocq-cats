@@ -287,21 +287,18 @@ End ExponentialComposition.
 
 (** ** Comparing Exponentials along a Functor
 
-    Fix source terminal and product structures, products in the target, and
-    exponentials in both categories. For a cartesian functor [F], construct
-    the exponential comparison and its evaluation and currying equations. *)
+    Fix products and exponentials on both sides. Product preservation
+    suffices for the comparison and its evaluation and currying equations. *)
 
 (** ** 沿函子比较指数对象
 
-    固定来源的终对象与积、目标的积以及两侧的指数结构，为笛卡尔函子 [F]
-    构造指数比较，并给出求值和柯里化方程。 *)
+    固定两侧的积与指数。积保持性足以构造指数比较并给出求值和柯里化方程。 *)
 
 Section CartesianComparison.
 Context {C D : Cat} (F : Fct C D)
-  `{TC : !HasTerminal C} `{PC : !HasProduct C}
-  `{EC : !HasExponential PC}
+  `{PC : !HasProduct C} `{EC : !HasExponential PC}
   `{PD : !HasProduct D} `{ED : !HasExponential PD}
-  `{HF : !IsCartF F TC PC}.
+  `{HF : !PreservesProduct F}.
 
 (** Transpose the image evaluation after the inverse product comparison. *)
 
@@ -309,7 +306,7 @@ Context {C D : Cat} (F : Fct C D)
 
 Definition fct_exp_cmp (X Y : C)
   : Hom (F (Y ^ X)) (F Y ^ F X)
-  := exp_cmp F (fct_product (F := F)) X Y.
+  := exp_cmp F fct_product X Y.
 
 (** Currying is preserved through the canonical comparisons. *)
 

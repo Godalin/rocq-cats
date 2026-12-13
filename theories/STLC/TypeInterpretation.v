@@ -171,9 +171,10 @@ Qed.
 (** 此解释保持终对象与积的泛性质。 *)
 
 Program Definition TypeInterpretF_IsCartF
-  : IsCartF TypeInterpretF (TyCat_HasTerminal B) (TyCat_HasProduct B)
+  : @IsCartF _ _ (TyCat_HasTerminal B) (TyCat_HasProduct B) TypeInterpretF
   :=
-  {|fct_terminal := @terminal_universal C (hasTerminal C)
+  {|IsCartF_preservesTerminal := {|fct_terminal := terminal_universal|}
+  ; IsCartF_preservesProduct := {|fct_product X Y := _|}
   |}.
 Next Obligation.
   refine (product_cone_equiv _ _ (@product_universal C
@@ -208,11 +209,11 @@ Local Existing Instance TypeInterpretF_IsCartF.
 
 Lemma type_interp_product_inv (X Y : Ty B)
   : fct_product_inv F
-      (TC := TyCat_HasTerminal B) (PC := TyCat_HasProduct B)
+      (PC := TyCat_HasProduct B)
       (PD := hasProduct C) X Y ≈ id.
 Proof.
   pose proof (fct_product_inv_β F
-    (TC := TyCat_HasTerminal B) (PC := TyCat_HasProduct B)
+    (PC := TyCat_HasProduct B)
     (PD := hasProduct C)
     X Y) as [H1 H2].
   assert (P1 : fmap F (@Cats.Cat.Product.Core.π1
@@ -235,7 +236,7 @@ Qed.
 
 Lemma type_interp_exp_cmp (X Y : Ty B)
   : fct_exp_cmp F
-      (TC := TyCat_HasTerminal B) (PC := TyCat_HasProduct B)
+      (PC := TyCat_HasProduct B)
       (EC := TyCat_HasExponential B)
       (PD := hasProduct C) (ED := hasExponential C) X Y ≈ id.
 Proof.
@@ -264,7 +265,9 @@ Qed.
 Program Definition TypeInterpretF_IsCCCF
   : @IsCCCF (TyCat_CCC B) C F
   :=
-  {|IsCCCF_isCartF := TypeInterpretF_IsCartF I
+  let cart := TypeInterpretF_IsCartF I in
+  {|IsCCCF_preservesTerminal := IsCartF_preservesTerminal cart
+  ; IsCCCF_preservesProduct := IsCartF_preservesProduct cart
   ; IsCCCF_preservesExp := {|fct_exp := _|}
   |}.
 Next Obligation.

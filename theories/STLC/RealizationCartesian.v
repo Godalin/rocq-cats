@@ -309,11 +309,13 @@ Definition RealizationCartCat : CartCat
 (** 原 Hom 上恒等嵌入显式保持运输后的终锥与积锥；导入不启用选择。 *)
 
 Program Definition RealizationInclusion_IsCartF
-  : IsCartF (InducedInclusionF (Ty B) O)
-      RealizationCat_HasTerminal RealizationCat_HasProduct
+  : @IsCartF _ _ RealizationCat_HasTerminal RealizationCat_HasProduct
+      (InducedInclusionF (Ty B) O)
   :=
-  {|fct_terminal := realization_gluing_unit_terminal
-  ; fct_product := realization_gluing_product_universal
+  {|IsCartF_preservesTerminal :=
+      {|fct_terminal := realization_gluing_unit_terminal|}
+  ; IsCartF_preservesProduct :=
+      {|fct_product := realization_gluing_product_universal|}
   |}.
 
 End RealizationCartesian.

@@ -43,11 +43,11 @@ Let T := TyCat@{b e l} B.
 Let N := FctCat (C^op) SetCat@{b e _ l}.
 Let P (K : Ty B) : Fct (C^op) SetCat@{b e _ l} := TmSubstitutionPsh K.
 Let F : Fct T N := TermSyntaxF.
-Local Instance syntax_terminal : HasTerminal T := TyCat_HasTerminal B.
 Local Instance syntax_products : HasProduct T := TyCat_HasProduct B.
 Local Instance set_products : HasProduct SetCat@{b e _ l} := SetCat_HasProduct.
 Local Instance diagram_products : HasProduct N := FctCat_HasProduct (C^op) SetCat@{b e _ l}.
-Local Instance syntax_cart : IsCartF F syntax_terminal syntax_products := TermSyntaxIsCartF.
+Local Instance syntax_PreservesProduct : PreservesProduct F
+  := TermSyntax_PreservesProduct.
 
 (** Retain the actual maps in the ordinary product-category action. *)
 
@@ -104,8 +104,7 @@ Lemma term_binary_image_change (Z A U Y D V : Ty B)
       TermBinaryChangeN Z A U Y D V (TermBinaryImageN Z A U σ)
         (fmap F p) (fmap F q) (fmap F r).
 Proof.
-  pose proof (@fct_product_inv_natural T N F syntax_terminal syntax_products
-    diagram_products syntax_cart Y D Z A p q) as K.
+  pose proof (fct_product_inv_natural F p q) as K.
   unfold TermBinaryImageN, TermBinaryChangeN.
   change (fmap F (r ∘ σ ∘ (p × q)) ∘ fct_product_inv F Y D ≈
     fmap F r ∘ (fmap F σ ∘ fct_product_inv F Z A) ∘ (fmap F p × fmap F q)).

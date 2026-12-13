@@ -237,10 +237,12 @@ Definition unit_changed_product (X Y : Gluing (@IdF SetCat))
 (** The optional stronger input explicitly names its source choices. *)
 
 Program Definition unit_interpretation_cartesian
-  : IsCartF (ConstF SetCat UnitS) SetCat_HasTerminal SetCat_HasProduct
+  : IsCartF (ConstF SetCat UnitS)
   :=
-  {|fct_terminal := @terminal_universal SetCat SetCat_HasTerminal
-  ; fct_product := unit_model_product
+  {|IsCartF_preservesTerminal :=
+      {|fct_terminal := @terminal_universal SetCat SetCat_HasTerminal|}
+  ; IsCartF_preservesProduct :=
+      {|fct_product := unit_model_product|}
   |}.
 
 (** The stronger wrapper supplies only the missing image-product input. *)
@@ -251,7 +253,7 @@ Definition unit_changed_product_strong (X Y : Gluing (@IdF SetCat))
       (UnitProductChangeF ((X × Y)%ob))
       (fmap UnitProductChangeF π1) (fmap UnitProductChangeF π2)
   := gluing_change_product_from_cartesian IdF IdF ProductUnitBoundaryN
-      (HF' := unit_interpretation_cartesian)
+      (HF' := IsCartF_preservesProduct unit_interpretation_cartesian)
       (λ A B, product_universal) (λ A B, product_universal)
       (λ A B, product_universal) X Y.
 

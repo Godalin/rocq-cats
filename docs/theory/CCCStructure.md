@@ -14,11 +14,11 @@ exponentials in `CCC`. The exponential mixin depends on the stored products.
 `CCCToCartCat` recovers the cartesian parent from the same selections.
 
 `CCCFct` extends `CartFct` with `PreservesExp`, the invertibility of the
-exponential comparison for the stored cartesian witness. Fixing its functor
+exponential comparison for the stored product witness. Fixing its functor
 exports `IsCCCF`. The generated `CCCFctToIsCCCF` and `CCCFctOfIsCCCF`
 extract and reassemble that interface.
 `exp_cmp` names the general exponential comparison, and `fct_exp_cmp`
-is its cartesian-functor adapter. Other lowercase
+uses the `PreservesProduct` instance. Other lowercase
 functor/exponential identifier segments use `fct`/`exp`; module paths and
 `HasExponential` stay unchanged.
 
@@ -173,20 +173,31 @@ proofs remain explicitly enabled.
 
 ## Bundled preservation
 
-[CartFct](../../theories/Cat/Functor/Cartesian.v) stores one underlying
-`Fct` and its `IsCartF` evidence for named source terminal and product
-structures. No chosen target products are needed until an operation uses them.
-[CCCFct](../../theories/Cat/CCC/Functor.v) adds invertibility of the canonical
-exponential comparison to that same cartesian bundle. Its unique coercion chain
-is `CCCFct → CartFct → Fct`; the derived `CCCFctToIsCCCF`
-instance reuses the stored cartesian witnesses.
+[CartFct](../../theories/Cat/Functor/Cartesian.v) packs one functor with two
+independent witnesses for the selected source structures. Fixing the
+functor exports `IsCartF F`. Neither witness requires a target choice.
 
-`MakeCartFct` and `CCCFctOfIsCCCF` package
-existing evidence transparently. `IdCartF`, `CompCartF`, `IdCCCF`
-and `CompCCCF` reuse the identity and composition theorems above. Clients can
-write `F X`, `fmap F f` and apply the existing comparison/curry laws directly.
-The fixed-functor interfaces remain available to general theorems and STLC
-clients; constructors do not register chosen model functors globally.
+| Available evidence | What it supplies |
+| --- | --- |
+| `PreservesTerminal F` | `fct_terminal` and preservation of any terminal object |
+| `PreservesProduct F` | `fct_product` and preservation of any binary product |
+| Both components | Instance search assembles `IsCartF F` |
+| `IsCartF F` | Instance search recovers each component separately |
+
+Use `MakeCartFct F HT HP` with separate witnesses or `CartFctOfIsCartF F HF`
+with a relative interface. Use `CartFctToIsCartF` to recover the latter.
+For multiple choices, specify `@IsCartF C D TC PC F` explicitly.
+
+[CCCFct](../../theories/Cat/CCC/Functor.v) adds `PreservesExp` to the same
+two components. Its comparison uses exactly the inherited product witness.
+The coercion chain is `CCCFct → CartFct → Fct`. Instance search can recover
+`IsCartF F` from `IsCCCF F` through the two shared components.
+No chosen model functor is registered globally.
+
+The [empty constant functor](../../tests/category/ProductPreservation.v)
+illustrates the boundary. It preserves binary products, so `fct_exp_cmp`
+is available for chosen exponentials, even though the functor does not
+preserve the terminal object and its comparison has no inverse.
 
 ## Transport across specified equivalences
 

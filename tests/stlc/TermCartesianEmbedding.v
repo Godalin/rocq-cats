@@ -22,7 +22,7 @@ Local Instance below_st : HasTerminal T := TyCat_HasTerminal B.
 Local Instance below_sp : HasProduct T := TyCat_HasProduct B.
 Local Instance below_setp : HasProduct SetCat@{b e _ l} := SetCat_HasProduct.
 Local Instance below_np : HasProduct N := FctCat_HasProduct (C^op) SetCat@{b e _ l}.
-Local Instance below_cart : IsCartF F below_st below_sp := TermSyntaxIsCartF.
+Local Instance below_cart : IsCartF F := TermSyntax_IsCartF.
 Context (Γ : Ctx B) (a : Tm Γ A) (u : Tm Γ U).
 Example below_inverse_native
  : (TermSyntaxProductIso A U).2.1 Γ (a,u) = tm_pair a u := eq_refl.
@@ -36,7 +36,7 @@ Example below_pairing (σ : @Hom T Z A) (τ : @Hom T Z U)
  : fmap F (@pair T below_sp A U Z σ τ) ≈N
    ((TermSyntaxProductIso A U).2.1 ∘Nv
     PointwisePairN (C^op) SetCat@{b e _ l} (fmap F σ) (fmap F τ)).
-Proof. exact (@fct_pair T N F below_st below_sp below_np below_cart A U Z σ τ). Qed.
+Proof. exact (fct_pair F σ τ). Qed.
 Example below_rewrite
  : ((TermSyntaxProductIso A U).1 ∘Nv IdN) ≈N (TermProductSplitN A U ∘Nv IdN).
 Proof. rewrite (term_syntax_product_forward A U). reflexivity. Qed.
@@ -72,7 +72,7 @@ Local Instance above_st : HasTerminal T := TyCat_HasTerminal B.
 Local Instance above_sp : HasProduct T := TyCat_HasProduct B.
 Local Instance above_setp : HasProduct SetCat@{b e _ l} := SetCat_HasProduct.
 Local Instance above_np : HasProduct N := FctCat_HasProduct (C^op) SetCat@{b e _ l}.
-Local Instance above_cart : IsCartF F above_st above_sp := TermSyntaxIsCartF.
+Local Instance above_cart : IsCartF F := TermSyntax_IsCartF.
 Context (Γ : Ctx B) (a : Tm Γ A) (u : Tm Γ U).
 Example above_inverse_native
  : (TermSyntaxProductIso A U).2.1 Γ (a,u) = tm_pair a u := eq_refl.
@@ -86,7 +86,7 @@ Example above_pairing (σ : @Hom T Z A) (τ : @Hom T Z U)
  : fmap F (@pair T above_sp A U Z σ τ) ≈N
    ((TermSyntaxProductIso A U).2.1 ∘Nv
     PointwisePairN (C^op) SetCat@{b e _ l} (fmap F σ) (fmap F τ)).
-Proof. exact (@fct_pair T N F above_st above_sp above_np above_cart A U Z σ τ). Qed.
+Proof. exact (fct_pair F σ τ). Qed.
 Example above_rewrite
  : ((TermSyntaxProductIso A U).1 ∘Nv IdN) ≈N (TermProductSplitN A U ∘Nv IdN).
 Proof. rewrite (term_syntax_product_forward A U). reflexivity. Qed.

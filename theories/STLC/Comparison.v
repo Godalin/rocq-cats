@@ -110,12 +110,10 @@ Local Instance source_HasExponential
 Local Instance target_HasExponential
   : HasExponential (hasProduct C)
   := hasExponential C.
-Local Instance source_IsCartF
-  : IsCartF F source_HasTerminal source_HasProduct
-  := IsCCCF_isCartF HF.
-
-
-
+Local Instance source_PreservesTerminal : PreservesTerminal F
+  := IsCCCF_preservesTerminal HF.
+Local Instance source_PreservesProduct : PreservesProduct F
+  := IsCCCF_preservesProduct HF.
 
 (** Recursive comparison at types, obtained solely from preservation of
     terminal objects, products and exponentials. *)
@@ -127,8 +125,7 @@ Fixpoint type_compare (A : Ty B)
   := match A as A return TyI I A ≅ F A with
   | ty_base b => β b
   | ty_unit => terminal_unique (@terminal_universal C (hasTerminal C))
-      (@fct_terminal (TyCat@{b e l} B) C F (TyCat_HasTerminal B)
-        (TyCat_HasProduct B) (IsCCCF_isCartF HF))
+      (fct_terminal (F := F))
   | ty_prod A U => iso_trans (product_iso (type_compare A) (type_compare U))
       (iso_symm (fct_product_iso F A U))
   | ty_arr A U => iso_trans
@@ -202,10 +199,8 @@ Lemma type_compare_eval (A U : Ty B)
       ((type_compare (ty_arr A U)).1 × (type_compare A).1) ≈
       (type_compare U).1 ∘ eval.
 Proof.
-  rewrite <- (@fct_eval (TyCat@{b e l} B) C F
-    (TyCat_HasTerminal B) (TyCat_HasProduct B) (TyCat_HasExponential B)
-    (hasProduct C) (hasExponential C)
-    (IsCCCF_isCartF HF) A U), comp_assoc, <- cross_comp,
+  rewrite <- (fct_eval F (EC := TyCat_HasExponential B) A U),
+    comp_assoc, <- cross_comp,
     type_compare_function, comp_id_l.
   apply exp_iso_eval.
 Qed.
@@ -281,8 +276,7 @@ Theorem type_compare_eval_term {Γ A} (t : Tm Γ A)
 Proof.
   induction t; intros Z X η ρ z H; cbn [tm_eval syntax_eval].
   - apply H.
-  - destruct (@fct_terminal (TyCat@{b e l} B) C F (TyCat_HasTerminal B)
-      (TyCat_HasProduct B) (IsCCCF_isCartF HF) X)
+  - destruct (fct_terminal (F := F) X)
       as [h [_ Hu]].
     transitivity h; [apply Hu | symmetry; apply Hu]; constructor.
   - rewrite type_compare_product, comp_assoc.
@@ -292,9 +286,7 @@ Proof.
     rewrite (IHt1 Z X η ρ z H), (IHt2 Z X η ρ z H).
     rewrite <- (product_comp_r (fmap F (syntax_eval t1 η))
       (fmap F (syntax_eval t2 η)) z), <- comp_assoc.
-    rewrite <- (@fct_pair (TyCat@{b e l} B) C F
-      (TyCat_HasTerminal B) (TyCat_HasProduct B) (hasProduct C)
-      (IsCCCF_isCartF HF) A U Z
+    rewrite <- (fct_pair F (PC := TyCat_HasProduct B)
       (syntax_eval t1 η) (syntax_eval t2 η)).
     reflexivity.
   - rewrite <- comp_assoc, <- type_compare_π1, comp_assoc,
@@ -317,9 +309,7 @@ Proof.
         (TyCat_HasProduct B) (TyCat_HasExponential B) A U)
       (@pair (TyCat@{b e l} B) (TyCat_HasProduct B)
         (ty_arr A U) A Z (syntax_eval t1 η) (syntax_eval t2 η))).
-    rewrite (@fct_pair (TyCat@{b e l} B) C F
-      (TyCat_HasTerminal B) (TyCat_HasProduct B) (hasProduct C)
-      (IsCCCF_isCartF HF) (ty_arr A U) A Z
+    rewrite (fct_pair F (PC := TyCat_HasProduct B)
       (syntax_eval t1 η) (syntax_eval t2 η)).
     rewrite !comp_assoc.
     reflexivity.

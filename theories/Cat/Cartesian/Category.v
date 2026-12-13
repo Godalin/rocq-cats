@@ -91,8 +91,8 @@ Program Definition TerminalCartF@{o h p l +} (C : CartCat@{l o h p l})
   : CartFctS C TerminalCart@{o h p l}
   := MakeCartFct (ConstF C (C := TerminalCart@{o h p l}) tt)
     {|fct_terminal := @terminal_universal TerminalCart@{o h p l}
-        (hasTerminal TerminalCart@{o h p l})
-    ; fct_product X Y := @product_universal TerminalCart@{o h p l}
+        (hasTerminal TerminalCart@{o h p l})|}
+    {|fct_product X Y := @product_universal TerminalCart@{o h p l}
         (hasProduct TerminalCart@{o h p l}) tt tt
     |}.
 
@@ -103,8 +103,8 @@ Program Definition TerminalCartF@{o h p l +} (C : CartCat@{l o h p l})
 Program Definition FstCartF (C D : CartCat)
   : CartFctS (ProdCart C D) C
   := MakeCartFct (π1F C D)
-    {|fct_terminal := @terminal_universal C (hasTerminal C)
-    ; fct_product X Y := @product_universal C (hasProduct C)
+    {|fct_terminal := @terminal_universal C (hasTerminal C)|}
+    {|fct_product X Y := @product_universal C (hasProduct C)
         (fst X) (fst Y)
     |}.
 
@@ -115,8 +115,8 @@ Program Definition FstCartF (C D : CartCat)
 Program Definition SndCartF (C D : CartCat)
   : CartFctS (ProdCart C D) D
   := MakeCartFct (π2F C D)
-    {|fct_terminal := @terminal_universal D (hasTerminal D)
-    ; fct_product X Y := @product_universal D (hasProduct D)
+    {|fct_terminal := @terminal_universal D (hasTerminal D)|}
+    {|fct_product X Y := @product_universal D (hasProduct D)
         (snd X) (snd Y)
     |}.
 
@@ -129,16 +129,9 @@ Program Definition PairCartF {S C D : CartCat}
   : CartFctS S (ProdCart C D)
   := MakeCartFct (PairF F G)
     {|fct_terminal := prod_is_terminal
-        (@fct_terminal S C F (hasTerminal S) (hasProduct S)
-          (isCartF F))
-        (@fct_terminal S D G (hasTerminal S) (hasProduct S)
-          (isCartF G))
-    ; fct_product X Y := prod_is_product
-        (@fct_product S C F (hasTerminal S) (hasProduct S)
-          (isCartF F) X Y)
-        (@fct_product S D G (hasTerminal S) (hasProduct S)
-          (isCartF G) X Y)
-    |}.
+        (fct_terminal (F := F)) (fct_terminal (F := G))|}
+    {|fct_product X Y := prod_is_product
+        (fct_product (F := F) X Y) (fct_product (F := G) X Y)|}.
 
 (** The single-point category is terminal up to natural isomorphism. *)
 

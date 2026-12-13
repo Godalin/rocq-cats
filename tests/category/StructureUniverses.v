@@ -83,13 +83,22 @@ End SelectedFunctor.
 Section StoredPreservation.
 Context {C D : Cat} (TC : HasTerminal C) (PC : HasProduct C).
 
-Example cart_fct_stored_witness (F : Fct C D) (H : IsCartF F TC PC)
-  : isCartF (MakeCartFct F H) = H
+Example cart_fct_stored_witness (F : Fct C D) (H : IsCartF F)
+  : CartFctToIsCartF (CartFctOfIsCartF F H) = H
   := eq_refl.
 
 Example cart_fct_inferred_witness (G : @CartFct C D TC PC)
-  : (ltac:(typeclasses eauto) : IsCartF G TC PC) = isCartF G
+  : (ltac:(typeclasses eauto) : IsCartF G) = CartFctToIsCartF G
   := eq_refl.
+
+(** Assembly from independent witnesses must keep both supplied choices. *)
+
+Context (F : Fct C D) `{HT : !PreservesTerminal F} `{HP : !PreservesProduct F}.
+
+Let combined : IsCartF F := ltac:(typeclasses eauto).
+
+Example assembled_terminal : IsCartF_preservesTerminal combined = HT := eq_refl.
+Example assembled_product : IsCartF_preservesProduct combined = HP := eq_refl.
 
 End StoredPreservation.
 
@@ -144,9 +153,8 @@ Definition Right
 Program Definition Change
   : CartFctS Left Right
   := MakeCartFct (@IdF Left)
-    {|fct_terminal := _
-    ; fct_product X Y := _
-    |}.
+    {|fct_terminal := _|}
+    {|fct_product X Y := _|}.
 Next Obligation.
   intro X. exists tt. split; [exact I |]. intros f _. exact tt.
 Defined.

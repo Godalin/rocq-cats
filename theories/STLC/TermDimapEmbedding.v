@@ -47,12 +47,12 @@ Let T := TyCat@{b e l} B.
 Let N := FctCat (C^op) SetCat@{b e _ l}.
 Let P (A : Ty B) : Fct (C^op) SetCat@{b e _ l} := TmSubstitutionPsh A.
 Let F : Fct T N := TermSyntaxF.
-Local Instance syntax_terminal : HasTerminal T := TyCat_HasTerminal B.
 Local Instance syntax_products : HasProduct T := TyCat_HasProduct B.
 Local Instance syntax_exponentials : HasExponential syntax_products := TyCat_HasExponential B.
 Local Instance set_products : HasProduct SetCat@{b e _ l} := SetCat_HasProduct.
 Local Instance diagram_products : HasProduct N := FctCat_HasProduct (C^op) SetCat@{b e _ l}.
-Local Instance syntax_cart : IsCartF F syntax_terminal syntax_products := TermSyntaxIsCartF.
+Local Instance syntax_PreservesProduct : PreservesProduct F
+  := TermSyntax_PreservesProduct.
 (** ** Two arbitrary source arrows and their recovered action *)
 
 (** ** 两个任意源箭头及其恢复作用 *)
@@ -69,8 +69,7 @@ Lemma term_dimap_body
   : (fmap F (g ∘ eval ∘ (id × d)) ∘ (TermSyntaxProductIso (ty_arr A U) D).2.1) ≈
       (fmap F g ∘ (TermApplicationN A U ∘Nv PointwiseProductN IdN (fmap F d))).
 Proof.
-  pose proof (@fct_product_inv_natural T N F syntax_terminal syntax_products
-    diagram_products syntax_cart (ty_arr A U) D (ty_arr A U) A id d) as K.
+  pose proof (fct_product_inv_natural F (@id T (ty_arr A U)) d) as K.
   rewrite fmap_id in K.
   transitivity (fmap F g ∘ (TermSyntaxEvalN A U ∘Nv PointwiseProductN IdN (fmap F d))).
   - change (fmap F (g ∘ eval ∘ (id × d)) ∘ fct_product_inv F (ty_arr A U) D ≈

@@ -49,8 +49,8 @@ Import SeparateChoices.
 Program Definition ChoiceChangePreservation
   : @IsCCCF (TokenCCC false) (TokenCCC true) IdF
   :=
-  {|IsCCCF_isCartF := @IsCCCF_isCartF (TokenCCC false) (TokenCCC false) IdF
-      (IdF_IsCCCF (TokenCCC false))
+  {|IsCCCF_preservesTerminal := IdF_PreservesTerminal (TokenCCC false)
+  ; IsCCCF_preservesProduct := IdF_PreservesProduct (TokenCCC false)
   ; IsCCCF_preservesExp :=
       {|fct_exp := fct_exp
           (PreservesExp := IsCCCF_preservesExp (IdF_IsCCCF (TokenCCC false)))|}
@@ -87,8 +87,8 @@ Constraint p < l.
 Constraint l < m.
 Constraint m < n.
 Constraint n < o.
-Context (C : CCC@{o h p l l}) (D : CCC@{o h p l m})
-    (F : CCCFct@{m m n o h p l o h p l l} C D).
+Context (C : CCC@{o h p l n}) (D : CCC@{o h p l m})
+    (F : CCCFct@{l n l m m m n o h p o h p} C D).
 
 Definition larger_proof_underlying
   : Fct@{o h p l m n o h p l} C D

@@ -84,7 +84,9 @@ Qed.
 
 Program Definition GluingRight_IsCCCF : @IsCCCF GC C (GluingRightF F)
   :=
-  {|IsCCCF_isCartF := GluingRight_IsCartF F preserves
+  let cart := GluingRight_IsCartF F preserves in
+  {|IsCCCF_preservesTerminal := IsCartF_preservesTerminal cart
+  ; IsCCCF_preservesProduct := IsCartF_preservesProduct cart
   ; IsCCCF_preservesExp := {|fct_exp := _|}
   |}.
 Next Obligation.

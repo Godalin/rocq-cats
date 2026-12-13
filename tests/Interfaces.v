@@ -203,7 +203,7 @@ Context {C D : Cat} {TC : HasTerminal C} {PC : HasProduct C}
     (F : @CartFct C D TC PC).
 
 Definition inferred_cartesian_preservation
-  : IsCartF F TC PC
+  : IsCartF F
   := ltac:(typeclasses eauto).
 End BundledCartesianInference.
 
@@ -213,11 +213,17 @@ End BundledCartesianInference.
 Section BundledCCCInference.
 Context {C D : CCC} (F : CCCFct C D).
 
-(** Packing a fixed functor preserves both of the supplied witnesses
-    by conversion, including the dependency between them. *)
+(** Packing preserves each component and the exponential comparison
+    depends on exactly the supplied product preservation witness. *)
 
-Example packed_ccc_cart_witness (G : Fct C D) (H : @IsCCCF C D G)
-  : isCartF (CCCFctToCartFct (CCCFctOfIsCCCF G H)) = IsCCCF_isCartF H
+Example packed_ccc_terminal_witness (G : Fct C D) (H : IsCCCF G)
+  : CartFct_preservesTerminal (CCCFctToCartFct (CCCFctOfIsCCCF G H))
+    = IsCCCF_preservesTerminal H
+  := eq_refl.
+
+Example packed_ccc_product_witness (G : Fct C D) (H : IsCCCF G)
+  : CartFct_preservesProduct (CCCFctToCartFct (CCCFctOfIsCCCF G H))
+    = IsCCCF_preservesProduct H
   := eq_refl.
 
 Example packed_ccc_exp_witness (G : Fct C D) (H : @IsCCCF C D G)
@@ -228,10 +234,28 @@ Definition inferred_ccc_preservation
   : @IsCCCF C D F
   := ltac:(typeclasses eauto).
 Definition inferred_ccc_cartesian_preservation
-  : IsCartF F (hasTerminal C) (hasProduct C)
+  : IsCartF F
   := ltac:(typeclasses eauto).
 Definition bundled_fct_curry {X Y Z : @Ob C} (f : Hom (Z × X) Y)
   : fct_exp_cmp F X Y ∘ fmap F (ƛ f) ≈
       ƛ (fmap F f ∘ fct_product_inv F Z X)
   := fct_curry F f.
 End BundledCCCInference.
+
+(** A relative CCC interface also supplies the cartesian interface without a
+    bundled functor. Reassembly must preserve the product used by [fct_exp]. *)
+
+Section RelativeCCCInference.
+Context {C D : CCC} (F : Fct C D) `{HF : !IsCCCF F}.
+
+Let cart : IsCartF F := ltac:(typeclasses eauto).
+
+Example recovered_product
+  : IsCartF_preservesProduct cart = IsCCCF_preservesProduct HF
+  := eq_refl.
+
+Example recovered_terminal
+  : IsCartF_preservesTerminal cart = IsCCCF_preservesTerminal HF
+  := eq_refl.
+
+End RelativeCCCInference.

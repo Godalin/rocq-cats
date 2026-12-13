@@ -79,10 +79,12 @@ Definition exp_preserves_pullback (A : @Ob C)
 
 Program Definition ExpF_IsCartF `{HT : !HasTerminal C}
     (A : @Ob C)
-  : IsCartF (-^ A) HT HP
+  : IsCartF (-^ A)
   :=
-  {|fct_terminal := exp_preserves_terminal A terminal_universal
-  ; fct_product X Y := exp_preserves_product A product_universal
+  {|IsCartF_preservesTerminal :=
+      {|fct_terminal := exp_preserves_terminal A terminal_universal|}
+  ; IsCartF_preservesProduct :=
+      {|fct_product X Y := exp_preserves_product A product_universal|}
   |}.
 
 End ExponentialLimits.

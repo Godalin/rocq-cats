@@ -181,19 +181,14 @@ Definition gluing_change_pair {X Y Z : Gluing F}
 End GluingChangeProductComparisons.
 End GluingChangeProducts.
 
-(** ** A Sufficient Cartesian Interpretation
+(** ** Product Preservation by the Interpretation
 
-    Keep the weak source and endpoint binary-product hypotheses. If [F']
-    is supplied as a cartesian functor for named source choices in [C'],
-    its existing candidate-product preservation theorem supplies the last
-    image cone. This optional stronger input is not needed above, and
-    still asserts only binary-product preservation by the gluing change. *)
+    Preservation of chosen binary products by [F'] supplies the last image
+    cone. No terminal choice on [C'] is needed. *)
 
-(** ** 足够的笛卡尔解释
+(** ** 解释函子的积保持性
 
-    保留弱的来源及端点二元积假设。若对 [C'] 中具名来源选择给出 [F'] 的
-    笛卡尔函子性质，则其既有候选积保持定理提供最后一个像锥。以上接口不
-    要求此较强可选输入；此处仍只断言粘合变化保持二元积。 *)
+    只需 [F'] 保持选定二元积即可得到最后一个像锥，无需在 [C'] 中选择终对象。 *)
 
 Section CartesianInterpretation.
 Context {C D C' D' : Cat}.
@@ -201,8 +196,7 @@ Context {F : Fct C D} {F' : Fct C' D'}.
 Context (H : Fct C C') (K : Fct D D').
 Context (α : (K ∘F F) ⇒ (F' ∘F H)).
 Context `{PC : !HasProduct C} `{PD : !HasProduct D}.
-Context `{TC' : !HasTerminal C'} `{PC' : !HasProduct C'}.
-Context `{HF' : !IsCartF F' TC' PC'}.
+Context `{PC' : !HasProduct C'} `{HF' : !PreservesProduct F'}.
 Context (source : ∀ A B : C,
     is_product (F A) (F B) (F ((A × B)%ob)) (fmap F π1) (fmap F π2)).
 Context (base : ∀ A B : C,

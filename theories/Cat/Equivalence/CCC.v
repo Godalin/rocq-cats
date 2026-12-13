@@ -187,10 +187,11 @@ Definition EquivalenceCCC {C D : Cat} (e : C ≃C D)
 
 Program Definition FullyFaithful_IsCCCF {C D : CCC} {F : Fct C D}
     (HF : is_fully_faithful F) (HS : is_essentially_surjective F)
-    `{HP : !IsCartF F _ _}
+    `{HP : !IsCartF F}
   : IsCCCF F
   :=
-  {|IsCCCF_isCartF := HP
+  {|IsCCCF_preservesTerminal := IsCartF_preservesTerminal HP
+  ; IsCCCF_preservesProduct := IsCartF_preservesProduct HP
   ; IsCCCF_preservesExp := {|fct_exp := _|}
   |}.
 Next Obligation.
