@@ -7,6 +7,8 @@ From Cats Require Import
   Cat.Product.Transport
   Cat.Exponential.Core.
 
+Local Open Scope hom_scope.
+
 (** * Exponentials and Fully Faithful Functors
 
     Only chosen products and preservation of their cones are required.
@@ -15,8 +17,6 @@ From Cats Require Import
 (** * 指数与全忠实函子
 
     仅要求选定积及其锥的保持性；保持指数需要本质满性，反映指数则不需要。 *)
-
-Local Open Scope hom_scope.
 
 Section ExponentialImages.
 Context {C D : Cat} (F : Fct C D)

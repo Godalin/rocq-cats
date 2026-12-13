@@ -131,6 +131,11 @@ Minks.Mixin HasApplicativeAp {C : Cat}
       (@application_lift C _ _ F (@application_ap))
   }.
 
+(** Bundle the endofunctor with its pure map and application. The laws
+    use the lifting recovered from this application by currying. *)
+
+(** 将自函子与其纯值映射和应用运算打包。定律使用由该应用经柯里化恢复的提升。 *)
+
 Minks.Struct ApplicativeAp (C : Cat)
     `{CC : !HasCC C}
   over apFunctor : Fct C C

@@ -9,13 +9,13 @@ From Cats Require Import
 (** * Chosen Regular Factorizations on a Fixed Category
 
     One Type-valued choice retains the object, both factors, their equation
-    and the regularity of that same source factor. The native category is
-    the only component key; no coherence or respectfulness field is added. *)
+    and the regularity of that same source factor. The choice depends only
+    on [C] and requires no additional coherence or respectfulness laws. *)
 
 (** * 固定范畴上的选定正规分解
 
     一个 Type 值选择保留对象、两个因子、分解方程及同一源因子的正规性。
-    原生范畴是唯一成分键，不增加相干或保相等字段。 *)
+    选择只依赖于范畴 [C]，无需额外的相干律或保相等律。 *)
 
 Minks.Mixin HasRegularFactorization (C : Cat)
   :=

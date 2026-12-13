@@ -13,6 +13,9 @@ From Cats Require Import
   Cat.Limit.Product
   Cat.Limit.Equivalence.
 
+Local Open Scope cat_scope.
+Local Open Scope hom_scope.
+
 (** * Cartesian Structure along Specified Equivalences
 
     Empty and pair-shaped limits select the transported terminal and product
@@ -22,9 +25,6 @@ From Cats Require Import
 
     空形状与对象对形状的极限选择运输后的终对象和积结构；泛性质证明即为
     一般极限证明。 *)
-
-Local Open Scope cat_scope.
-Local Open Scope hom_scope.
 
 Section QuasiInverseCartesian.
 Context {C D : Cat} (F : Fct C D) (G : Fct D C)

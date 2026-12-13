@@ -842,7 +842,7 @@ a forward square alone does not assert invertibility. The optional
 [Topos action](../../theories/Topos/RegularImageMap.v) keeps the old image
 factors and inclusions, with no new choice or global functor.
 The optional [regular factorization choice layer](../../theories/Cat/RegularFactorization.v)
-is a Minks mixin keyed only by the native category. One transparent Type-valued
+takes a category as its only parameter. One transparent Type-valued
 field stores each middle object, source factor, mono, equation and regularity
 of that same factor. Public views merely project these pieces; candidate
 images, comparisons and square maps reuse the general theory, without new
@@ -851,7 +851,7 @@ respectfulness or coherence fields. The explicit
 image and all its stored data and witnesses. It is not a default instance.
 This layer does not package regularity, exactness or pullback stability.
 The optional [regular-epi pullback stability layer](../../theories/Cat/RegularEpiPullback.v)
-is a Minks mixin keyed only by the native category. A single Type-valued
+takes a category as its only parameter. A single Type-valued
 field takes a given pullback and regularity of its original arrow and
 returns regularity of the actual leg. It requires no chosen pullbacks,
 terminal object or factorization choices. Candidate images and comparison
@@ -860,9 +860,9 @@ inverses of that leg reuse the general theory. The explicit non-default
 pullbacks only to select the actual leg's kernel, retaining the supplied
 vertex and both legs and the existing transparent coequalizer data.
 This weak layer does not assemble regularity or exactness.
-The [regular category assembly](../../theories/Cat/Regular.v) stores one native
-category and its four same-category components: terminal object, pullbacks,
-regular factorizations and given-pullback regular-epi stability. Its relative
+The [regular category assembly](../../theories/Cat/Regular.v) stores a category
+with a terminal object, pullbacks, regular factorizations and stability of
+regular epimorphisms under given pullbacks. Its relative
 interface [IsRegular](../../theories/Cat/Regular.v) exposes exactly those
 components, with no extra laws or choices. Products, equalizers and finite-shape limits are explicit views
 of the terminal/pullback basis, not new default instances. The explicit

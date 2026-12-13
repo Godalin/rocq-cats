@@ -7,6 +7,9 @@ From Cats Require Import
   Cat.CatCat
   Cat.Adjunction.
 
+Local Open Scope cat_scope.
+Local Open Scope hom_scope.
+
 (** * Adjunctions from Specified Equivalences
 
     Full faithfulness and a chosen right quasi-inverse suffice. The hom
@@ -17,9 +20,6 @@ From Cats Require Import
 
     全忠实性及选定右拟逆已足够；Hom 对应由实际的满性原像构造，不要求最初
     给定的两个同构之间满足三角方程。 *)
-
-Local Open Scope cat_scope.
-Local Open Scope hom_scope.
 
 Section FullyFaithfulAdj.
 Context {C D : Cat} (F : Fct C D) (G : Fct D C)

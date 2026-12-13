@@ -13,21 +13,23 @@ From Cats Require Import
 
 (** * Regular Categories with Shared Choices
 
-    Store one native category and four components on that same category.
+    Fix a category and choose four components on it.
     Terminal objects and pullbacks form the finite-limit basis; regular
     factorization and stability remain the already defined operations. *)
 
 (** * 共享选择的正规范畴
 
-    保存一个原生范畴及同一范畴上的四个成分。终对象与拉回构成有限极限基础；
+    固定一个范畴并在其上选取四个成分。终对象与拉回构成有限极限基础；
     正规分解与稳定性仍为已经定义的运算。 *)
 
 Minks.Struct RegularCat
   over category : Cat
   with  hasTerminal as hasTerminal : HasTerminal,
         hasPullback as hasPullback : HasPullback,
-        hasRegularFactorization as hasRegularFactorization : HasRegularFactorization,
-        isRegularEpiPullbackStable as isRegularEpiPullbackStable : IsRegularEpiPullbackStable
+        hasRegularFactorization as hasRegularFactorization
+          : HasRegularFactorization,
+        isRegularEpiPullbackStable as isRegularEpiPullbackStable
+          : IsRegularEpiPullbackStable
   exports IsRegular [category].
 
 (** ** Explicit Finite-Limit Views
