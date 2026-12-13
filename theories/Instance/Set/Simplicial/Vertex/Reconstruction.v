@@ -260,15 +260,15 @@ Defined.
 
 Program Definition NerveMapF
   : Fct (VtxCat T) (VtxCat U)
-  :=
-  {|fobj := nerve_map_ob_resp
-  ; fmap A B f := nerve_map_arrow f
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := nerve_map_ob_resp
+    ; fmap A B f := nerve_map_arrow f
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. exact (nerve_map_arrow_id X0). Defined.
 Next Obligation. exact (nerve_map_arrow_comp g f). Defined.
 

@@ -160,15 +160,15 @@ Context (F G : Fct C (SetCat@{u p _ _})) `{HD : !HasDay T F G}.
 
 Program Definition DayF
   : Fct C (SetCat@{u p _ _})
-  :=
-  {|fobj Z := coend[DayKernel T F G Z]
-  ; fmap Z Z' f := coend_map (DayPostN T f)
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj Z := coend[DayKernel T F G Z]
+    ; fmap Z Z' f := coend_map (DayPostN T f)
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros f g H x. rewrite H. reflexivity.
 Qed.

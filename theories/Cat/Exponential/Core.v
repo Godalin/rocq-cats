@@ -296,15 +296,15 @@ End Exponential.
 Program Definition ExpF {C : Cat}
     `{HP : !HasProduct C} `{HE : !HasExponential HP} (X : @Ob C)
   : Fct C C
-  :=
-  {|fobj Y := Y ^ X
-  ; fmap Y Y' f := exp_map f
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj Y := Y ^ X
+    ; fmap Y Y' f := exp_map f
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. apply exp_map_id. Qed.
 Next Obligation. apply exp_map_comp. Qed.
 

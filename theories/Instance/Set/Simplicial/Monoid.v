@@ -24,18 +24,18 @@ Local Open Scope algebra_scope.
 
 Program Definition MonoidNerve@{u p +} (M : Monoid@{u p _})
   : Fct (Δ^op) SetCat@{u p _ _}
-  :=
-  {|fobj n := M ^S n
-  ; fmap n m θ :=
-      {|func xs := xs[θ]M
-      ; func_proper := monoid_chain_sub_proper θ
-      |}
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj n := M ^S n
+    ; fmap n m θ :=
+        {|func xs := xs[θ]M
+        ; func_proper := monoid_chain_sub_proper θ
+        |}
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros θ φ H xs. apply monoid_chain_sub_map.
   exact (fst (simplex_eq_iff θ φ) H).

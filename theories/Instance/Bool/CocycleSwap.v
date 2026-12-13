@@ -27,10 +27,11 @@ Definition BoolPairCocycleModel : Fct (Δ^op) SetCat@{Set Set _ _} := Z²(BoolPa
 (** 交换两个选定系数坐标。 *)
 
 Program Definition BoolPairSwapF : Fct B(BoolPairMonoid) B(BoolPairMonoid)
-  := {|fobj _ := tt
-     ; fmap _ _ f := (snd f, fst f)
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
-     |}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := (snd f, fst f)
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros [a b] [c d] [H K]. split; [exact K | exact H]. Qed.
 Next Obligation. split; reflexivity. Qed.
 Next Obligation. split; reflexivity. Qed.

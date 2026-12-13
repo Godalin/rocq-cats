@@ -376,15 +376,15 @@ Defined.
 
 Program Definition StrongProfForgetF
   : Fct StrongProfCat (ProfCat C C)
-  :=
-  {|fobj := StrongProfToFct
-  ; fmap P Q α := α.1
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := StrongProfToFct
+    ; fmap P Q α := α.1
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros α β E. exact E. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

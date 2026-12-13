@@ -31,9 +31,11 @@ Let I := FullyFaithfulInverseF F H.
 (** 单对象源视图保留一般逆的原生作用。 *)
 
 Program Definition CocycleFullInverseF : Fct B(N) B(M)
-  := {|fobj _ := tt
-     ; fmap _ _ f := @fmap _ _ I tt tt f
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := @fmap _ _ I tt tt f
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros f g E. exact (@fmap_proper _ _ _ _ (isFct I) tt tt f g E). Qed.
 Next Obligation. exact (@fmap_id _ _ _ _ (isFct I) tt). Qed.
 Next Obligation. exact (@fmap_comp _ _ _ _ (isFct I) tt tt tt f g). Qed.

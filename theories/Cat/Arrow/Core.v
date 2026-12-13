@@ -181,15 +181,15 @@ Next Obligation. split; apply comp_assoc. Qed.
 
 Program Definition ArrowDomF (C : Cat)
   : Fct (Arr C) C
-  :=
-  {|fobj := arrow_dom
-  ; fmap A B := arrow_top
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := arrow_dom
+    ; fmap A B := arrow_top
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g H. exact (fst H). Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -200,15 +200,15 @@ Next Obligation. reflexivity. Qed.
 
 Program Definition ArrowCodF (C : Cat)
   : Fct (Arr C) C
-  :=
-  {|fobj := arrow_cod
-  ; fmap A B := arrow_bottom
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := arrow_cod
+    ; fmap A B := arrow_bottom
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g H. exact (snd H). Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -219,22 +219,22 @@ Next Obligation. reflexivity. Qed.
 
 Program Definition NatArrowF {C D : Cat} {F G : Fct C D} (α : F ⇒ G)
   : Fct C (Arr D)
-  :=
-  {|fobj X :=
-    {|arrow_dom := F X
-    ; arrow_cod := G X
-    ; arrow_map := α X
-    |}
-  ; fmap X Y f :=
-    {|arrowSides := {|arrow_top := fmap F f; arrow_bottom := fmap G f|}
-    ; isArrowHom := {|arrow_comm := nat_naturality α f|}
-    |}
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj X :=
+      {|arrow_dom := F X
+      ; arrow_cod := G X
+      ; arrow_map := α X
+      |}
+    ; fmap X Y f :=
+      {|arrowSides := {|arrow_top := fmap F f; arrow_bottom := fmap G f|}
+      ; isArrowHom := {|arrow_comm := nat_naturality α f|}
+      |}
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros f g H. split.
   - exact (fmap_proper (IsFct := isFct F) f g H).

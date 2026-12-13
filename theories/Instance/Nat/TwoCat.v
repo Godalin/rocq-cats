@@ -42,15 +42,15 @@ Next Obligation. lia. Defined.
 
 Program Definition nat_horizontalF
   : Fct (NatHomCat ×C NatHomCat) NatHomCat
-  :=
-  {|fobj _ := tt
-  ; fmap _ _ p := fst p + snd p
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ p := fst p + snd p
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros [a b] [a' b'] [Ha Hb]. cbn in *. now subst.
 Qed.

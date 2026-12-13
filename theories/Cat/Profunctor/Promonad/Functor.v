@@ -74,11 +74,11 @@ Definition FctPromonadOps : PromonadOps C
 
 Program Definition FctPromonadLowerF
   : Fct (PromonadCompCat P FctHasPromonadOps) (InducedCat (@Ob C) F)
-  :=
-  {|fobj X := X
-  ; fmap X Y f := lower f
-  ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := lower f
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros f g E. exact (lower E). Qed.
 Next Obligation. exact (@fmap_id _ _ _ _ (@isFct C K F) X). Qed.
 Next Obligation. reflexivity. Qed.
@@ -90,11 +90,11 @@ Next Obligation. reflexivity. Qed.
 
 Program Definition FctPromonadRaiseF
   : Fct (InducedCat (@Ob C) F) (PromonadCompCat P FctHasPromonadOps)
-  :=
-  {|fobj X := X
-  ; fmap X Y f := {|lower := f|}
-  ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := {|lower := f|}
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros f g E. exact {|lower := E|}. Qed.
 Next Obligation. refine {|lower := _|}. symmetry. exact (@fmap_id _ _ _ _ (@isFct C K F) X). Qed.
 Next Obligation. refine {|lower := _|}. reflexivity. Qed.

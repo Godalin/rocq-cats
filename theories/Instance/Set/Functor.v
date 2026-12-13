@@ -91,15 +91,15 @@ Defined.
 Program Definition FctPsh@{u p +} {S : Cat}
     (J : Fct S CatCat) (C : Cat)
   : Fct (S^op) SetCat@{u p _ _}
-  :=
-  {|fobj s := LiftS (FctS (J s) C)
-  ; fmap s t θ := (fct_precomp_resp (fmap J θ))^↑S
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj s := LiftS (FctS (J s) C)
+    ; fmap s t θ := (fct_precomp_resp (fmap J θ))^↑S
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros θ φ H [F]. refine {|lower := _
                            |}.
@@ -142,15 +142,15 @@ Defined.
 Program Definition FctPshF@{u p +} {S : Cat}
     (J : Fct S CatCat)
   : Fct CatCat (FctCat (S^op) SetCat@{u p _ _})
-  :=
-  {|fobj C := FctPsh J C
-  ; fmap C D F := FctPshN J F
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj C := FctPsh J C
+    ; fmap C D F := FctPshN J F
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros F G H s [K]. refine {|lower := _
                              |}.

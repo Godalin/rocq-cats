@@ -168,8 +168,11 @@ Proof. exact (fmap_comp g f). Qed.
 
 Definition TensorAtLF (Z : C)
   : Fct C C
-  := MakeFct (tensor Z)
-    (λ X Y, @tensor_l C BC X Y Z) (isBinoidalL Z).
+  := MakeFct
+    {|fobj := tensor Z
+    ; fmap X Y := @tensor_l C BC X Y Z
+    ; isFct := isBinoidalL Z
+    |}.
 
 (** Tensor with a fixed object on the right. *)
 
@@ -177,8 +180,11 @@ Definition TensorAtLF (Z : C)
 
 Definition TensorAtRF (Z : C)
   : Fct C C
-  := MakeFct (λ X, X ⊗ Z)
-    (λ X Y, @tensor_r C BC X Y Z) (isBinoidalR Z).
+  := MakeFct
+    {|fobj := λ X, X ⊗ Z
+    ; fmap X Y := @tensor_r C BC X Y Z
+    ; isFct := isBinoidalR Z
+    |}.
 
 (** Each context functor preserves transported identities. *)
 

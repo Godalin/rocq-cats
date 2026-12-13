@@ -36,8 +36,11 @@ Context (M N : Monoid).
 (** 单对象系数范畴上的第一坐标。 *)
 
 Program Definition CocycleProductFstF : Fct B(CocycleProductMonoid M N) B(M)
-  := {|fobj _ := tt; fmap _ _ f := fst f
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := fst f
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros [x y] [z w] [H K]. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -47,8 +50,11 @@ Next Obligation. reflexivity. Qed.
 (** 同一系数范畴上的第二坐标。 *)
 
 Program Definition CocycleProductSndF : Fct B(CocycleProductMonoid M N) B(N)
-  := {|fobj _ := tt; fmap _ _ f := snd f
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := snd f
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros [x y] [z w] [H K]. exact K. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

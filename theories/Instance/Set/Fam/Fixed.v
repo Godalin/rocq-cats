@@ -161,15 +161,15 @@ Next Obligation. apply (fam_map_naturality φ). Qed.
 
 Program Definition FamReindexF {X Y : SetC} (f : X →r Y)
   : Fct (FamSCat Y) (FamSCat X)
-  :=
-  {|fobj A := A[f]S
-  ; fmap A B := fam_map_reindex f
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj A := A[f]S
+    ; fmap A B := fam_map_reindex f
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros φ ψ H x a. exact (H (f x) a). Qed.
 Next Obligation. intros x a. reflexivity. Qed.
 Next Obligation. intros x a. reflexivity. Qed.

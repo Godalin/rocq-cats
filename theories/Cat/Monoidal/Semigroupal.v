@@ -36,15 +36,15 @@ Definition Tensor3LF {C : Cat} (T : Fct (C ×C C) C)
 
 Program Definition Tensor3RF {C : Cat} (T : Fct (C ×C C) C)
   : Fct ((C ×C C) ×C C) C
-  :=
-  {|fobj p := T (fst (fst p), T (snd (fst p), snd p))
-  ; fmap p q f := fmap T ((fst (fst f), fmap T ((snd (fst f), snd f) : _)) : _)
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj p := T (fst (fst p), T (snd (fst p), snd p))
+    ; fmap p q f := fmap T ((fst (fst f), fmap T ((snd (fst f), snd f) : _)) : _)
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros [[f g] h] [[f' g'] h'] [[Hf Hg] Hh]. cbn.
   apply fmap_proper. split; [exact Hf |].

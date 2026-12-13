@@ -32,8 +32,11 @@ Let P := EndMonoid (B(M) ×C B(M)) (tt,tt).
 (** 相乘原两个坐标。箭头数据保持透明，全部函子律复用给定幺半群的已有规律。 *)
 
 Program Definition MonoidSquareMulF : Fct B(P) B(M)
-  := {|fobj _ := tt; fmap _ _ f := fst f ⋅ snd f
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := fst f ⋅ snd f
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros [a b] [c d] [H K]. apply mul_proper; assumption. Qed.
 Next Obligation. apply mul_unit_l. Qed.
 Next Obligation.

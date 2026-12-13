@@ -19,15 +19,15 @@ From Cats Require Export
 (** 箭头映射恒取乘法单位 false。 *)
 
 Program Definition BoolCollapseF : Fct B(BoolS_Monoid) B(BoolS_Monoid)
-  :=
-  {|fobj _ := tt
-  ; fmap _ _ _ := false
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ _ := false
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
 

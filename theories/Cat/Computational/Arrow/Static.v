@@ -187,15 +187,15 @@ Next Obligation. apply static_comp_assoc. Qed.
 
 Program Definition StaticPureF
   : Fct C StaticCat
-  :=
-  {|fobj X := X
-  ; fmap X Y f := static_arr A f
-  ; isFct :=
-      {|fmap_proper X Y := @static_arr_proper X Y
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := static_arr A f
+    ; isFct :=
+        {|fmap_proper X Y := @static_arr_proper X Y
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. reflexivity. Qed.
 Next Obligation. exact (static_arr_comp f g). Qed.
 

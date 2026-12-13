@@ -470,15 +470,16 @@ Program Definition DynamicNamingF
   : Fct (ComputationCat AA) (KleisliCat (ArrowMonad AA))
   := let inverse := FullyFaithfulInverseF DynamicEvaluationF
        dynamic_evaluation_fully_faithful in
-     {|fobj X := X
-     ; fmap X Y f := arrow_dynamic_name AA f
-     ; isFct :=
-         {|fmap_proper X Y := arrow_dynamic_name_proper AA
-         ; fmap_id X := fmap_id (IsFct := isFct inverse) (X := X)
-         ; fmap_comp X Y Z f g :=
-             fmap_comp (IsFct := isFct inverse) (X := X) (Y := Y) (Z := Z) f g
-         |}
-     |}.
+     MakeFct
+       {|fobj X := X
+       ; fmap X Y f := arrow_dynamic_name AA f
+       ; isFct :=
+           {|fmap_proper X Y := arrow_dynamic_name_proper AA
+           ; fmap_id X := fmap_id (IsFct := isFct inverse) (X := X)
+           ; fmap_comp X Y Z f g :=
+               fmap_comp (IsFct := isFct inverse) (X := X) (Y := Y) (Z := Z) f g
+           |}
+       |}.
 
 (** Evaluation after naming is naturally isomorphic to the original
     indexed computation category identity, with transparent identity maps. *)

@@ -133,15 +133,15 @@ Qed.
 
 Program Definition MonadMonoidF (C : Cat)
   : Fct (MonadCat C) (MonoidCat (FctCat C C))
-  :=
-  {|fobj := MonadMonoid
-  ; fmap M N α := (α.1; fst (monad_monoid_hom M N α.1) α.2)
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := MonadMonoid
+    ; fmap M N α := (α.1; fst (monad_monoid_hom M N α.1) α.2)
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros α β E. exact E. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -152,16 +152,16 @@ Next Obligation. reflexivity. Qed.
 
 Program Definition MonoidMonadF (C : Cat)
   : Fct (MonoidCat (FctCat C C)) (MonadCat C)
-  :=
-  {|fobj := MonoidMonad
-  ; fmap A B α := (α.1; snd (monad_monoid_hom
-    (MonoidMonad A) (MonoidMonad B) α.1) α.2)
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := MonoidMonad
+    ; fmap A B α := (α.1; snd (monad_monoid_hom
+      (MonoidMonad A) (MonoidMonad B) α.1) α.2)
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros α β E. exact E. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

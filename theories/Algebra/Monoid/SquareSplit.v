@@ -20,8 +20,11 @@ Let P := EndMonoid (B(M) ×C B(M)) (tt,tt).
 (** 投影原第一系数。 *)
 
 Program Definition MonoidSquareFstF : Fct B(P) B(M)
-  := {|fobj _ := tt; fmap _ _ f := fst f
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := fst f
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros [a b] [c d] [H K]. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -31,8 +34,11 @@ Next Obligation. reflexivity. Qed.
 (** 在第二坐标使用同一所选单位来包含系数。 *)
 
 Program Definition MonoidSquareInlF : Fct B(M) B(P)
-  := {|fobj _ := tt; fmap _ _ f := (f, (1 : M))
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := (f, (1 : M))
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros a b H. split; [exact H | reflexivity]. Qed.
 Next Obligation. split; reflexivity. Qed.
 Next Obligation. split; [reflexivity |]. symmetry. apply mul_unit_l. Qed.

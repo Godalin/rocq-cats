@@ -131,11 +131,11 @@ Qed.
 
 Definition StaticInterpretF
   : Fct (StaticCat (ArrowA K A)) K
-  :=
-  {|fobj := λ X : StaticCat (ArrowA K A), A X
-  ; fmap := @static_interpret
-  ; isFct := static_interpret_is_fct
-  |}.
+  := MakeFct
+    {|fobj := λ X : StaticCat (ArrowA K A), A X
+    ; fmap := @static_interpret
+    ; isFct := static_interpret_is_fct
+    |}.
 
 (** The identity components are natural by preservation of pure arrows. *)
 

@@ -62,10 +62,11 @@ Program Definition TermFunctionCat (Z : Ty B) : Cat@{b l l l l}
 (** 原表示作用在固定上下文源箭头上。 *)
 
 Program Definition TermContextSyntaxF (Z : Ty B) : Fct (S Z) (TermFunctionCat Z)
-  := {|fobj A := A
-      ; fmap A U σ := @fmap T N F Z (ty_arr A U) σ
-      ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
-      |}.
+  := MakeFct
+    {|fobj A := A
+    ; fmap A U σ := @fmap T N F Z (ty_arr A U) σ
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation.
   intros f g H. exact (@fmap_proper T N F (@fmap _ _ F) (isFct F) _ _ f g H).
 Qed.
@@ -105,10 +106,12 @@ Definition term_context_syntax_fully_faithful (Z : Ty B)
 
 Program Definition TermFunctionReindexF {Y Z : Ty B} (p : P Y ⇒ P Z)
   : Fct (TermFunctionCat Z) (TermFunctionCat Y)
-  := {|fobj A := A
-      ; fmap A U α := @CompN (C^op) SetCat@{b e _ l} (P Y) (P Z) (P (ty_arr A U)) α p
-      ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
-      |}.
+  := MakeFct
+    {|fobj A := A
+    ; fmap A U α :=
+      @CompN (C^op) SetCat@{b e _ l} (P Y) (P Z) (P (ty_arr A U)) α p
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros f g H. apply nat_comp_proper; [exact H | reflexivity]. Qed.
 Next Obligation. exact (term_identity_parameter Y Z _ p). Qed.
 Next Obligation. exact (term_compose_parameter Y Z _ _ _ _ _ p). Qed.

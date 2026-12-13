@@ -117,15 +117,15 @@ Definition relation_gluing_map {X Y : J} (f : Hom X Y)
 
 Program Definition RelationGluingF
   : Fct J SetCat@{u q _ _}
-  :=
-  {|fobj := RelationGluingS
-  ; fmap X Y := relation_gluing_map
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := RelationGluingS
+    ; fmap X Y := relation_gluing_map
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros f g h p. exact (fmap_proper (obj := FG) f g h p.1).
 Qed.

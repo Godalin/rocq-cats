@@ -116,15 +116,15 @@ Context {B : Type@{b}}.
 Program Definition NePsh (A : Ty B)
   : Fct ((RenamingCat B : Cat@{b b r l l})^op)
       SetCat@{b q _ _}
-  :=
-  {|fobj Γ := NeS Γ A
-  ; fmap _ _ ρ := ne_rename_resp ρ
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj Γ := NeS Γ A
+    ; fmap _ _ ρ := ne_rename_resp ρ
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros ρ τ h n. apply rename_ne_ext. exact h. Qed.
 Next Obligation. intros n. apply rename_ne_id. Qed.
 Next Obligation. intros n. symmetry. apply rename_ne_comp. Qed.
@@ -136,15 +136,15 @@ Next Obligation. intros n. symmetry. apply rename_ne_comp. Qed.
 Program Definition NfPsh (A : Ty B)
   : Fct ((RenamingCat B : Cat@{b b r l l})^op)
       SetCat@{b q _ _}
-  :=
-  {|fobj Γ := NfS Γ A
-  ; fmap _ _ ρ := nf_rename_resp ρ
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj Γ := NfS Γ A
+    ; fmap _ _ ρ := nf_rename_resp ρ
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros ρ τ h v. apply rename_nf_ext. exact h. Qed.
 Next Obligation. intros v. apply rename_nf_id. Qed.
 Next Obligation. intros v. symmetry. apply rename_nf_comp. Qed.
@@ -158,15 +158,15 @@ Next Obligation. intros v. symmetry. apply rename_nf_comp. Qed.
 Program Definition TmRenamingPsh (A : Ty B)
   : Fct ((RenamingCat B : Cat@{b b r l l})^op)
       SetCat
-  :=
-  {|fobj Γ := TmS@{b q} Γ A
-  ; fmap _ _ ρ := tm_rename_resp ρ
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj Γ := TmS@{b q} Γ A
+    ; fmap _ _ ρ := tm_rename_resp ρ
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros ρ τ h t. apply tm_eq_of_eq. apply rename_ext. exact h.
 Qed.

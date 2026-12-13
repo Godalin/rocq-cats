@@ -305,7 +305,7 @@ Proof.
     + intros Γ v.
       exact (nf_lam (reify_sem RU (Γ ▻ A)
         (v (Γ ▻ A) wkRen (reflect_ne RA (Γ ▻ A) (ne_var var_zero))))).
-    + intros Γ v w h. f_equal. apply reify_sem_proper. apply h.
+    + intros Γ v w h. f_equal. apply reify_sem_proper. exact (h _ _ _).
     + intros Γ Δ ρ n Θ τ x. cbn. apply reflect_ne_proper.
       rewrite rename_ne_comp. reflexivity.
     + intros Γ Δ ρ v. cbn. f_equal.

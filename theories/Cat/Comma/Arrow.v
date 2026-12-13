@@ -17,22 +17,23 @@ From Cats Require Import
 
 Program Definition CommaArrowF (C : Cat)
   : Fct ((@IdF C) ↓C IdF) (Arr C)
-  :=
-  {|fobj X :=
-    {|arrow_dom := comma_left_ob X
-    ; arrow_cod := comma_right_ob X
-    ; arrow_map := comma_arrow X
-    |}
-  ; fmap X Y f :=
-    {|arrowSides := {|arrow_top := comma_left f; arrow_bottom := comma_right f|}
-    ; isArrowHom := {|arrow_comm := symmetry (comma_comm f)|}
-    |}
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj X :=
+      {|arrow_dom := comma_left_ob X
+      ; arrow_cod := comma_right_ob X
+      ; arrow_map := comma_arrow X
+      |}
+    ; fmap X Y f :=
+      {|arrowSides :=
+        {|arrow_top := comma_left f; arrow_bottom := comma_right f|}
+      ; isArrowHom := {|arrow_comm := symmetry (comma_comm f)|}
+      |}
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. split; reflexivity. Qed.
 Next Obligation. split; reflexivity. Qed.
@@ -43,22 +44,23 @@ Next Obligation. split; reflexivity. Qed.
 
 Program Definition ArrowCommaF (C : Cat)
   : Fct (Arr C) ((@IdF C) ↓C IdF)
-  :=
-  {|fobj X :=
-    {|comma_left_ob := arrow_dom X
-    ; comma_right_ob := arrow_cod X
-    ; comma_arrow := arrow_map X
-    |}
-  ; fmap X Y f :=
-    {|commaSides := {|comma_left := arrow_top f; comma_right := arrow_bottom f|}
-    ; isCommaHom := {|comma_comm := symmetry (arrow_comm f)|}
-    |}
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj X :=
+      {|comma_left_ob := arrow_dom X
+      ; comma_right_ob := arrow_cod X
+      ; comma_arrow := arrow_map X
+      |}
+    ; fmap X Y f :=
+      {|commaSides :=
+        {|comma_left := arrow_top f; comma_right := arrow_bottom f|}
+      ; isCommaHom := {|comma_comm := symmetry (arrow_comm f)|}
+      |}
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. split; reflexivity. Qed.
 Next Obligation. split; reflexivity. Qed.

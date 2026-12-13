@@ -174,15 +174,15 @@ Next Obligation. apply display_term_sub_conv. Qed.
 
 Program Definition DisplayTyTmF
   : Fct (C^op) FamCat
-  :=
-  {|fobj := DisplayTyTm P
-  ; fmap Γ Δ σ := display_sub_fam σ
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := DisplayTyTm P
+    ; fmap Γ Δ σ := display_sub_fam σ
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros σ σ' H. exists (λ A, type_sub_equiv P H A).
   intros A s. apply display_term_sub_equiv.

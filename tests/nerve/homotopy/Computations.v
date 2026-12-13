@@ -18,15 +18,15 @@ Local Open Scope nat_scope.
 
 Program Definition ArrowObjectsF
   : Fct (EqGpd BoolS) ArrowShape
-  :=
-  {|fobj b := b
-  ; fmap x y p := _
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj b := b
+    ; fmap x y p := _
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. destruct p. destruct x; exact tt. Defined.
 Next Obligation. intros p q H. exact tt. Defined.
 Next Obligation. exact tt. Defined.

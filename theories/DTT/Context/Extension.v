@@ -170,15 +170,15 @@ Defined.
 
 Program Definition ContextPairF {Γ : @Ob C} (A : Ty T Γ)
   : Fct (C^op) SetCat
-  :=
-  {|fobj := ContextPairS T A
-  ; fmap Δ Θ τ := context_pair_sub_resp T A τ
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := ContextPairS T A
+    ; fmap Δ Θ τ := context_pair_sub_resp T A τ
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros τ τ' H x. exact (context_pair_sub_proper A τ τ' H x). Qed.
 Next Obligation. intros x. apply context_pair_sub_id. Qed.
 Next Obligation. intros x. apply context_pair_sub_comp. Qed.

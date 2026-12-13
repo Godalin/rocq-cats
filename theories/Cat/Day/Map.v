@@ -191,16 +191,16 @@ Program Definition DayTensorF@{u p +} {C : Cat}
     `{HD : !HasDayFamily T}
   : Fct (FctCat C (SetCat@{u p _ _}) ×C FctCat C (SetCat@{u p _ _}))
       (FctCat C (SetCat@{u p _ _}))
-  :=
-  {|fobj q := @DayF C T (fst q) (snd q) (hasDay (fst q) (snd q))
-  ; fmap q q' α := @DayMapN C T (fst q) (fst q') (snd q) (snd q')
-      (hasDay (fst q) (snd q)) (hasDay (fst q') (snd q')) (fst α) (snd α)
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj q := @DayF C T (fst q) (snd q) (hasDay (fst q) (snd q))
+    ; fmap q q' α := @DayMapN C T (fst q) (fst q') (snd q) (snd q')
+        (hasDay (fst q) (snd q)) (hasDay (fst q') (snd q')) (fst α) (snd α)
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros [α β] [α' β'] [H K].
   exact (@day_map_proper C T _ _ _ _ _ _ α α' H β β' K).

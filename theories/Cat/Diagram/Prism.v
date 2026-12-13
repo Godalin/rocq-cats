@@ -31,15 +31,15 @@ Definition ordinal_interval_side (i : Ordinal 1)
 
 Program Definition OrdinalArrowF
   : Fct [Ord 1] ArrowShape
-  :=
-  {|fobj := ordinal_interval_side
-  ; fmap i j a := _
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := ordinal_interval_side
+    ; fmap i j a := _
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   destruct i as [[] | [[] | []]], j as [[] | [[] | []]];
     cbn in *; try exact tt; destruct a.

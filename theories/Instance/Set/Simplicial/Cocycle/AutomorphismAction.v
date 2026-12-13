@@ -68,9 +68,11 @@ Let G := CocycleAutGroup@{h e l u p _ _ _ _ _ _ _ _ _ _ _ _ _ _} M.
 (** 使用系数上的恢复作用及其原有保相等性。 *)
 
 Program Definition CocycleAutActionF : Fct B(G) SetCat@{h e _ _}
-  := {|fobj _ := M
-     ; fmap _ _ f := {|func x := @fmap _ _ (CocycleRecoveredF f.1) tt tt x|}
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
+  := MakeFct
+    {|fobj _ := M
+    ; fmap _ _ f := {|func x := @fmap _ _ (CocycleRecoveredF f.1) tt tt x|}
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation.
   intros x y H. exact (@fmap_proper _ _ _ _ (isFct (CocycleRecoveredF f.1)) tt tt x y H).
 Qed.

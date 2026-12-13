@@ -218,14 +218,15 @@ Proof. apply empty_elim_sub. Qed.
 (** 同一组映射组成显式上下文自函子。 *)
 
 Program Definition EmptyContextF : Fct C C
-  := {|fobj Γ := Γ ▹[T] EmptyTy Γ
-      ; fmap Γ Δ σ := empty_context_map σ
-      ; isFct :=
-          {|fmap_proper Γ Δ := empty_context_map_proper
-          ; fmap_id := _
-          ; fmap_comp := _
-          |}
-      |}.
+  := MakeFct
+    {|fobj Γ := Γ ▹[T] EmptyTy Γ
+    ; fmap Γ Δ σ := empty_context_map σ
+    ; isFct :=
+        {|fmap_proper Γ Δ := empty_context_map_proper
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. apply empty_context_map_id. Qed.
 Next Obligation. apply empty_context_map_comp. Qed.
 

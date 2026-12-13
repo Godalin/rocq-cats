@@ -202,15 +202,15 @@ Context (C : Cat) `{MC : !HasMonoidal C}.
 
 Program Definition MonoidForgetF
   : Fct (MonoidCat C) C
-  :=
-  {|fobj A := A
-  ; fmap A B f := f.1
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj A := A
+    ; fmap A B f := f.1
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

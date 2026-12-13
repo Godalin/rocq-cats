@@ -88,7 +88,11 @@ Qed.
 (** 保留原固定数据函子律，包括其保相等见证。 *)
 
 Definition PromonadGivenF : Fct CP CQ
-  := @MakeFct CP CQ (λ X, X) (λ X Y, m X Y) HF.
+  := MakeFct
+    {|fobj (X : CP) := (X : CQ)
+    ; fmap X Y f := m X Y f
+    ; isFct := HF
+    |}.
 
 (** The recovered lifting compares with the original functor by identities. *)
 

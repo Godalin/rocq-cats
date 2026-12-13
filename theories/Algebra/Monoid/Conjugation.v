@@ -18,8 +18,11 @@ From Cats Require Import Cat.Functor.Transport.
 
 Program Definition EndMonoidInclusionF (C : Cat) (X : @Ob C)
   : Fct B(EndMonoid C X) C
-  := {|fobj _ := X; fmap _ _ f := f
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
+  := MakeFct
+    {|fobj _ := X
+    ; fmap _ _ f := f
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -42,8 +45,11 @@ Let T := TransportF (EndMonoidInclusionF C X) (λ _, Y) (λ _, iso_symm i).
 (** 将运输作用限制到其目标自态射幺半群。 *)
 
 Program Definition EndMonoidConjugationF : Fct B(EndMonoid C X) B(EndMonoid C Y)
-  := {|fobj _ := tt; fmap _ _ f := @fmap _ _ T tt tt f
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := @fmap _ _ T tt tt f
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros f g H. exact (@fmap_proper _ _ _ _ (isFct T) tt tt f g H). Qed.
 Next Obligation. exact (@fmap_id _ _ _ _ (isFct T) tt). Qed.
 Next Obligation. exact (@fmap_comp _ _ _ _ (isFct T) tt tt tt f g). Qed.

@@ -20,16 +20,16 @@ From Cats Require Import
 Program Definition UncurryF {A B C : Cat}
     (F : Fct A (FctCat B C))
   : Fct (A ×C B) C
-  :=
-  {|fobj p := F (fst p) (snd p)
-  ; fmap X Y f :=
-    fmap (F (fst Y)) (snd f) ∘ (fmap F (fst f)) (snd X)
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj p := F (fst p) (snd p)
+    ; fmap X Y f :=
+      fmap (F (fst Y)) (snd f) ∘ (fmap F (fst f)) (snd X)
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros [u v] [u' v'] [Hu Hv]. cbn in *.
   apply comp_proper.
@@ -114,15 +114,15 @@ Defined.
 
 Program Definition ProductOpF (C D : Cat)
   : Fct ((C^op) ×C (D^op)) ((C ×C D)^op)
-  :=
-  {|fobj X := X
-  ; fmap X Y f := f
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := f
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. split; reflexivity. Qed.
 Next Obligation. split; reflexivity. Qed.

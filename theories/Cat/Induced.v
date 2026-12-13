@@ -34,15 +34,15 @@ Next Obligation. apply comp_assoc. Qed.
 
 Program Definition InducedF {C D : Cat} (F : Fct C D)
   : Fct C (InducedCat (@Ob C) F)
-  :=
-  {|fobj X := X
-  ; fmap X Y f := fmap F f
-  ; isFct :=
-      {|fmap_proper X Y := @fmap_proper _ _ _ _ (@isFct C D F) X Y
-      ; fmap_id X := @fmap_id _ _ _ _ (@isFct C D F) X
-      ; fmap_comp X Y Z g f := @fmap_comp _ _ _ _ (@isFct C D F) X Y Z g f
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := fmap F f
+    ; isFct :=
+        {|fmap_proper X Y := @fmap_proper _ _ _ _ (@isFct C D F) X Y
+        ; fmap_id X := @fmap_id _ _ _ _ (@isFct C D F) X
+        ; fmap_comp X Y Z g f := @fmap_comp _ _ _ _ (@isFct C D F) X Y Z g f
+        |}
+    |}.
 
 (** The inclusion acts identically on every hom-set. Its laws remain
     transparent when equality contains computational inverse data. *)
@@ -51,15 +51,15 @@ Program Definition InducedF {C D : Cat} (F : Fct C D)
 
 Program Definition InducedInclusionF {C : Cat} (O : Type) (j : O → @Ob C)
   : Fct (InducedCat O j) C
-  :=
-  {|fobj := j
-  ; fmap X Y f := f
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := j
+    ; fmap X Y f := f
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. exact H. Defined.
 Next Obligation. reflexivity. Defined.
 Next Obligation. reflexivity. Defined.
@@ -98,15 +98,15 @@ Context {C : Cat} (O : Type) (j : O → @Ob C)
 
 Program Definition InducedRepresentativesF
   : Fct C (InducedCat O j)
-  :=
-  {|fobj := r
-  ; fmap X Y f := ((ε Y).2.1 ∘ f ∘ (ε X).1)%hom
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := r
+    ; fmap X Y f := ((ε Y).2.1 ∘ f ∘ (ε X).1)%hom
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. rewrite H. reflexivity. Qed.
 Next Obligation. rewrite comp_id_r. exact (fst (ε X).2.2). Qed.
 Next Obligation.

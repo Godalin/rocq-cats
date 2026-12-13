@@ -62,15 +62,16 @@ Program Definition VtxPresentationOf@{x e o h p l a b q c d}
   := MakeVtxPresentation X
     {|vertex_ambient := C
     ; vertex_action :=
-        {|fobj i := T i
-        ; fmap i j f := fmap T f
-        ; isFct :=
-            {|fmap_proper i j f g H :=
-                @fmap_proper _ _ _ _ (isFct T) i j f g H
-            ; fmap_id := _
-            ; fmap_comp := _
-            |}
-        |}
+        MakeFct
+          {|fobj i := T i
+          ; fmap i j f := fmap T f
+          ; isFct :=
+              {|fmap_proper i j f g H :=
+                  @fmap_proper _ _ _ _ (isFct T) i j f g H
+              ; fmap_id := _
+              ; fmap_comp := _
+              |}
+          |}
     |}.
 Next Obligation. exact (@fmap_id _ _ _ _ (isFct T) X0). Qed.
 Next Obligation. exact (@fmap_comp _ _ _ _ (isFct T) X0 Y Z f g). Qed.
@@ -95,12 +96,10 @@ Next Obligation. exact (vertex_comp_id_r f). Defined.
 Next Obligation. exact (vertex_comp_id_l f). Defined.
 Next Obligation. exact (vertex_comp_assoc f g h). Defined.
 
-(** Repackage an existing presentation morphism between bundled actions.
-    Maps are retained; pointwise laws avoid equating input proof universes
-    with the category's common bounds. *)
+(** Repackage a presentation morphism between the bundled actions.
+    Keep its maps, functor laws and transport witnesses. *)
 
-(** 将已有呈现态射重新包装为捆绑作用之间的态射。保留映射，并逐点证明定律，
-    避免将输入证明宇宙与范畴的共同界识别。 *)
+(** 在打包后的作用之间重新包装呈现态射，保留其映射、函子律与运输见证。 *)
 
 Program Definition VtxPresentationMap@{x e o h p l a b +}
     {X Y : SetC@{x e}} {C D : Cat@{o h p l l}}
@@ -108,20 +107,14 @@ Program Definition VtxPresentationMap@{x e o h p l a b +}
   : VtxPresentationOf@{x e o h p l a b _ _ _} T →ᵥ
       VtxPresentationOf@{x e o h p l a b _ _ _} U
   := MakeVtxFct
-    {|fobj i := F i
-    ; fmap i j f := fmap F f
-    ; isFct :=
-        {|fmap_proper i j f g H :=
-            @fmap_proper _ _ _ _ (isFct F) i j f g H
-        ; fmap_id := _
-        ; fmap_comp := _
-        |}
-    |}
+    (MakeFct
+      {|fobj i := F i
+      ; fmap i j f := fmap F f
+      ; isFct := isFct F
+      |})
     {|vertex_fct_ob_proper := vertex_fct_ob_proper (isVtxFct F)
     ; vertex_fct_transport := _
     |}.
-Next Obligation. exact (@fmap_id _ _ _ _ (isFct F) X0). Defined.
-Next Obligation. exact (@fmap_comp _ _ _ _ (isFct F) X0 Y0 Z f g). Defined.
 Next Obligation. exact (vertex_fct_transport (isVtxFct F) p). Defined.
 
 (** Repackaging preserves prescribed-component comparisons, including

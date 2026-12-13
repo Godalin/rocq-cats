@@ -173,15 +173,15 @@ Qed.
 
 Program Definition BooleanLabels
   : Fct (EqGpd BoolS) (CodiscreteCat bool)
-  :=
-  {|fobj b := b
-  ; fmap x y p := tt
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj b := b
+    ; fmap x y p := tt
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros p q H. exact tt. Qed.
 Next Obligation. exact tt. Qed.
 Next Obligation. exact tt. Qed.

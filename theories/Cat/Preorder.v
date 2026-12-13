@@ -50,15 +50,15 @@ Program Definition PreorderF {X Y : Type} {R : crelation X} {S : crelation Y}
     `{HR : !PreOrder R} `{HS : !PreOrder S}
     (f : X → Y) (Hf : ∀ x y, R x y → S (f x) (f y))
   : Fct (PreorderCat R) (PreorderCat S)
-  :=
-  {|fobj := f
-  ; fmap x y := Hf x y
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := f
+    ; fmap x y := Hf x y
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. repeat intro; exact tt. Qed.
 Next Obligation. exact tt. Qed.
 Next Obligation. exact tt. Qed.

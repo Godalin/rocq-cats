@@ -32,9 +32,11 @@ Let P := EndMonoid (B(M) ×C B(M)) (tt, tt).
 (** 将第一坐标乘以第二坐标，并保留第二坐标。 *)
 
 Program Definition CommMonoidShearF : Fct B(P) B(P)
-  := {|fobj _ := tt
-     ; fmap _ _ f := (fst f ⋅ snd f, snd f)
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := (fst f ⋅ snd f, snd f)
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation.
   intros [a b] [c d] [E F]. split; cbn.
   - apply mul_proper; assumption.
@@ -66,9 +68,11 @@ Let P := EndMonoid (B(G) ×C B(G)) (tt, tt).
 (** 用第二坐标的所存逆消去它。 *)
 
 Program Definition CommGroupShearInvF : Fct B(P) B(P)
-  := {|fobj _ := tt
-     ; fmap _ _ f := (fst f ⋅ (snd f)⁻¹, snd f)
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := (fst f ⋅ (snd f)⁻¹, snd f)
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation.
   intros [a b] [c d] [E F]. split; cbn.
   - apply mul_proper; [exact E | exact (@inv_proper (GroupToMonoid G) _ (@isInverse _ _ _ (hasInverse G)) b d F)].

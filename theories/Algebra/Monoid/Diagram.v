@@ -48,15 +48,15 @@ Program Definition MonoidChainF@{u p +}
     {M : Monoid@{u p _}}
     {n : nat} (xs : M ^S n)
   : Fct [Ord n] B(M)
-  :=
-  {|fobj i := tt
-  ; fmap i j f := xs⟦i, j⟧⋅
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj i := tt
+    ; fmap i j f := xs⟦i, j⟧⋅
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros f g H. reflexivity.
 Qed.

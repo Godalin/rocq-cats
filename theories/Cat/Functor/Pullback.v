@@ -156,15 +156,15 @@ Qed.
 
 Program Definition PointwisePullbackF
   : Fct J C
-  :=
-  {|fobj i := Pb (α i) (β i)
-  ; fmap i j f := pointwise_pullback_map f
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj i := Pb (α i) (β i)
+    ; fmap i j f := pointwise_pullback_map f
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros f g Hfg. apply (pullback_hom_ext pullback_universal).
   - rewrite !pointwise_pullback_map_β1, Hfg. reflexivity.

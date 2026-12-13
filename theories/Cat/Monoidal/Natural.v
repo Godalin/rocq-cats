@@ -192,15 +192,15 @@ Qed.
 Program Definition LaxMonoidalForgetF {C D : Cat}
     `{MC : !HasMonoidal C} `{MD : !HasMonoidal D}
   : Fct (LaxMonoidalFctCat C D) (FctCat C D)
-  :=
-  {|fobj := LaxMonoidalFctToFct
-  ; fmap L K α := α.1
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := LaxMonoidalFctToFct
+    ; fmap L K α := α.1
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros α β E. exact E. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

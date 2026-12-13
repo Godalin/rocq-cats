@@ -330,15 +330,15 @@ Next Obligation. symmetry. exact (promonad_assoc (isPromonadOps H) h g f). Qed.
 
 Program Definition PromonadPureF
   : Fct C PromonadCompCat
-  :=
-  {|fobj X := X
-  ; fmap X Y f := pureᵖ[H; f]
-  ; isFct :=
-      {|fmap_proper X Y := promonad_pure_proper
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := pureᵖ[H; f]
+    ; isFct :=
+        {|fmap_proper X Y := promonad_pure_proper
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. reflexivity. Qed.
 Next Obligation. symmetry. exact (promonad_pure_comp f g). Qed.
 

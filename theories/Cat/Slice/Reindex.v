@@ -95,15 +95,15 @@ Proof. apply slice_reindex_lift_β2. Qed.
 
 Program Definition SliceReindexF {X Y : C} (f : Hom X Y)
   : Fct (C /C Y) (C /C X)
-  :=
-  {|fobj := SliceReindexOb f
-  ; fmap A B := slice_reindex_map f
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := SliceReindexOb f
+    ; fmap A B := slice_reindex_map f
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros h k H. unfold slice_reindex_map. cbn.
   apply pb_proper; [reflexivity | rewrite H; reflexivity].

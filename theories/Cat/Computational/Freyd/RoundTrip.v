@@ -129,15 +129,15 @@ Definition FreydRoundTripToF
 
 Program Definition FreydRoundTripFromF
   : Fct D (FreydComputations FreydRoundTrip)
-  :=
-  {|fobj X := X
-  ; fmap X Y f := f
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := f
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

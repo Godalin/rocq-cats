@@ -1777,8 +1777,9 @@ selection. No full-library build, export, commit or push is included.
 `BinoidalCat` now names the complete record owning one category and one
 `HasBinoidal` choice. `HasBinoidal C` retains the named-category extension.
 The reusable `IsFct` property on fixed maps groups each context action's
-respectfulness, identity and composition laws; the transparent `MakeFct`
-view recovers ordinary functors. Existing `Fct` fields are unchanged.
+respectfulness, identity and composition laws. `HasFct` stores `fobj`,
+`fmap` and `isFct`. The generated `MakeFct` constructor packs that choice
+and the `hasFct` coercion exposes it on an ordinary functor.
 
 | Earlier presentation | Current presentation |
 | --- | --- |

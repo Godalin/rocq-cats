@@ -49,15 +49,15 @@ Defined.
 
 Program Definition thin_horizontalF (X Y Z : C)
   : Fct (ThinHomCat Y Z ×C ThinHomCat X Y) (ThinHomCat X Z)
-  :=
-  {|fobj p := fst p ∘ snd p
-  ; fmap u v α := comp_proper _ _ (fst α) _ _ (snd α)
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj p := fst p ∘ snd p
+    ; fmap u v α := comp_proper _ _ (fst α) _ _ (snd α)
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros α β H. exact tt. Qed.
 Next Obligation. exact tt. Qed.
 Next Obligation. exact tt. Qed.
@@ -122,15 +122,15 @@ Next Obligation. exact tt. Qed.
 
 Program Definition FromThinHomotopyF
   : Fct (BicatHomotopyCat ThinBicat) C
-  :=
-  {|fobj X := X
-  ; fmap X Y f := f
-  ; isFct :=
-    {|fmap_proper X Y f g := fst (thin_hom_iso_eq f g)
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := f
+    ; isFct :=
+      {|fmap_proper X Y f g := fst (thin_hom_iso_eq f g)
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
 
@@ -140,15 +140,15 @@ Next Obligation. reflexivity. Qed.
 
 Program Definition ToThinHomotopyF
   : Fct C (BicatHomotopyCat ThinBicat)
-  :=
-  {|fobj X := X
-  ; fmap X Y f := f
-  ; isFct :=
-    {|fmap_proper X Y f g := snd (thin_hom_iso_eq f g)
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := f
+    ; isFct :=
+      {|fmap_proper X Y f g := snd (thin_hom_iso_eq f g)
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
 

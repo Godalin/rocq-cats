@@ -42,15 +42,15 @@ Next Obligation. intros [x a]. reflexivity. Defined.
 
 Program Definition FamSumF (X : SetC)
   : Fct (FamSCat X) (SetCat /C X)
-  :=
-  {|fobj := FamSumOb
-  ; fmap A B := fam_sum_map
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := FamSumOb
+    ; fmap A B := fam_sum_map
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros f g H [x a]. exists (reflS (x := x)).
   transitivity (f x a); [apply transpS_id | exact (H x a)].
@@ -89,15 +89,15 @@ Next Obligation. reflexivity. Qed.
 
 Program Definition SliceFamF (X : SetC)
   : Fct (SetCat /C X) (FamSCat X)
-  :=
-  {|fobj A := FiberFamS (slice_arrow A)
-  ; fmap A B := slice_fiber_map
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj A := FiberFamS (slice_arrow A)
+    ; fmap A B := slice_fiber_map
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H x a. exact (H a.1). Qed.
 Next Obligation. intros x a. cbn. reflexivity. Qed.
 Next Obligation. intros x a. cbn. reflexivity. Qed.

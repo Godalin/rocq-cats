@@ -216,15 +216,15 @@ Canonical Structure FamCat@{o h p l r u e s v q}
 
 Program Definition FamBaseF
   : Fct FamCat SetCat
-  :=
-  {|fobj := FamCToSetC
-  ; fmap U V f := f
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := FamCToSetC
+    ; fmap U V f := f
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g [p Hp]. exact p. Qed.
 Next Obligation. intros x. reflexivity. Qed.
 Next Obligation. intros x. reflexivity. Qed.
@@ -263,15 +263,15 @@ Qed.
 
 Program Definition FamTotalF
   : Fct FamCat SetCat
-  :=
-  {|fobj U := SigS U U
-  ; fmap U V f := fam_total_resp f
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj U := SigS U U
+    ; fmap U V f := fam_total_resp f
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g Hfg. exact (fam_total_resp_proper f g Hfg). Qed.
 Next Obligation. intros [x a]. reflexivity. Qed.
 Next Obligation. intros [x a]. reflexivity. Qed.
@@ -307,15 +307,15 @@ Program Definition fam_map_to_fam {X : SetC} {A B : FamS X} (f : A →Fam B)
 
 Program Definition FamFixedF (X : SetC)
   : Fct (FamSCat X) FamCat
-  :=
-  {|fobj := FixedFamC
-  ; fmap A B := fam_map_to_fam
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := FixedFamC
+    ; fmap A B := fam_map_to_fam
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros f g H. exists (λ x, reflS (x := x)). intros x a.
   transitivity (f x a); [apply transpS_id | exact (H x a)].

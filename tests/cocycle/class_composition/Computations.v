@@ -29,10 +29,11 @@ Definition PairMonoid := EndMonoid (B(BoolS_Monoid) ×C B(BoolS_Monoid)) (tt, tt
 Definition PairModel : Fct (Δ^op) SetCat@{Set Set _ _} := Z²(PairMonoid).
 
 Program Definition PairProjectionF : Fct B(PairMonoid) B(PairMonoid)
-  := {|fobj _ := tt
-     ; fmap _ _ f := (fst f, false)
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
-     |}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := (fst f, false)
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation.
   intros [a b] [c d] [H K]. split; [exact H | reflexivity].
 Qed.
@@ -40,10 +41,11 @@ Next Obligation. split; reflexivity. Qed.
 Next Obligation. split; reflexivity. Qed.
 
 Program Definition PairSwapF : Fct B(PairMonoid) B(PairMonoid)
-  := {|fobj _ := tt
-     ; fmap _ _ f := (snd f, fst f)
-     ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
-     |}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := (snd f, fst f)
+    ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation. intros [a b] [c d] [H K]. split; [exact K | exact H]. Qed.
 Next Obligation. split; reflexivity. Qed.
 Next Obligation. split; reflexivity. Qed.

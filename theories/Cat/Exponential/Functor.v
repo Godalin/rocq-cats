@@ -138,15 +138,15 @@ Qed.
 
 Program Definition ExpBiF
   : Fct ((C^op) ×C C) C
-  :=
-  {|fobj p := (snd p ^ fst p)%ob
-  ; fmap X Y f := (snd f ^ fst f)%hom
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj p := (snd p ^ fst p)%ob
+    ; fmap X Y f := (snd f ^ fst f)%hom
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros [u v] [u' v'] [Hu Hv]. apply exp_dimap_proper; assumption.
 Qed.

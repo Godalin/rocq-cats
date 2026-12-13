@@ -275,15 +275,15 @@ Qed.
 
 Program Definition LimF
   : Fct (FctCat J C) C
-  :=
-  {|fobj D := lim D
-  ; fmap D E α := limit_map α
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj D := lim D
+    ; fmap D E α := limit_map α
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. apply limit_map_id. Qed.
 Next Obligation. apply limit_map_comp. Qed.
 

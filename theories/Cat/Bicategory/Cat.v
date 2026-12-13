@@ -108,15 +108,15 @@ Defined.
 
 Program Definition ToCatCatF
   : Fct (BicatHomotopyCat CatBicat) CatCat
-  :=
-  {|fobj C := C
-  ; fmap C D F := F
-  ; isFct :=
-    {|fmap_proper C D F G H := fst (cat_bicat_homotopy_eq F G) H
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj C := C
+    ; fmap C D F := F
+    ; isFct :=
+      {|fmap_proper C D F G H := fst (cat_bicat_homotopy_eq F G) H
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. reflexivity. Defined.
 Next Obligation. reflexivity. Defined.
 
@@ -126,15 +126,15 @@ Next Obligation. reflexivity. Defined.
 
 Program Definition FromCatCatF
   : Fct CatCat (BicatHomotopyCat CatBicat)
-  :=
-  {|fobj C := C
-  ; fmap C D F := F
-  ; isFct :=
-    {|fmap_proper C D F G H := snd (cat_bicat_homotopy_eq F G) H
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj C := C
+    ; fmap C D F := F
+    ; isFct :=
+      {|fmap_proper C D F G H := snd (cat_bicat_homotopy_eq F G) H
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. reflexivity. Defined.
 Next Obligation. reflexivity. Defined.
 

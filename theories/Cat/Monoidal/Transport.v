@@ -122,15 +122,15 @@ Qed.
 
 Program Definition LaxMonoidF
   : Fct (MonoidCat C) (MonoidCat D)
-  :=
-  {|fobj := LaxMonoidObj
-  ; fmap A B f := (fmap L f.1; lax_monoid_hom f.1 f.2)
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := LaxMonoidObj
+    ; fmap A B f := (fmap L f.1; lax_monoid_hom f.1 f.2)
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros [f Hf] [g Hg] E.
   cbn in *. apply fmap_proper. exact E.
@@ -240,15 +240,15 @@ Qed.
 Program Definition LaxMonoidTransportF
   : Fct (LaxMonoidalFctCat C D)
       (FctCat (MonoidCat C) (MonoidCat D))
-  :=
-  {|fobj := LaxMonoidF
-  ; fmap L K α := LaxMonoidN α.1 α.2
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := LaxMonoidF
+    ; fmap L K α := LaxMonoidN α.1 α.2
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros [α Hα] [β Hβ] E.
   exact (lax_monoid_nt_proper α β Hα Hβ E).

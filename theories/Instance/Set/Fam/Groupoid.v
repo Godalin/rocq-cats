@@ -27,15 +27,15 @@ From Cats Require Import
 
 Program Definition FamActionF {X : SetC} (A : FamS X)
   : Fct (EqGpd X) SetCat
-  :=
-  {|fobj x := A x
-  ; fmap x y p := transpS A p
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj x := A x
+    ; fmap x y p := transpS A p
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros p q H. apply transpS_witness_independent.
 Qed.
@@ -90,15 +90,15 @@ Next Obligation. exact (nat_naturality α p a). Qed.
 
 Program Definition FamActionCatF (X : SetC)
   : Fct (FamSCat X) (FctCat (EqGpd X) SetCat)
-  :=
-  {|fobj := FamActionF
-  ; fmap A B := FamMapActionN
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := FamActionF
+    ; fmap A B := FamMapActionN
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros φ ψ H x a. exact (H x a). Qed.
 Next Obligation. intros x a. reflexivity. Qed.
 Next Obligation. intros x a. reflexivity. Qed.
@@ -109,15 +109,15 @@ Next Obligation. intros x a. reflexivity. Qed.
 
 Program Definition ActionFamCatF (X : SetC)
   : Fct (FctCat (EqGpd X) SetCat) (FamSCat X)
-  :=
-  {|fobj := ActionFamS
-  ; fmap F G := action_nat_fam_map
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj := ActionFamS
+    ; fmap F G := action_nat_fam_map
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros α β H x a. exact (H x a). Qed.
 Next Obligation. intros x a. reflexivity. Qed.
 Next Obligation. intros x a. reflexivity. Qed.

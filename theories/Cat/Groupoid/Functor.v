@@ -42,15 +42,15 @@ Qed.
 
 Program Definition InvF (C : Cat) `{HC : !IsGpd C}
   : Fct (C^op) C
-  :=
-  {|fobj X := X
-  ; fmap X Y f := @gpd_inv C HC Y X f
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := @gpd_inv C HC Y X f
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation.
   intros f g H.
   exact (@gpd_inv_proper C HC Y X f g H).
