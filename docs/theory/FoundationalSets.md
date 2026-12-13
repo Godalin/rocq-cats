@@ -34,13 +34,25 @@ The prefix form avoids using the vernacular keyword `Set` as the first
 component after `Require Import`. Set equality notation belongs to
 `set_scope` (`%set`); category notation retains its existing scopes.
 
+## Selected sets and maps
+
+`MakeSetC A E` stores a type `A` and an equivalence `E : HasEquiv A`.
+The relation `carrier_equiv X` and its laws `carrier_setoid X` use the
+choice stored in `X`, even when another equivalence on `A` is available.
+
+For `X Y : SetC`, `MakeFunS_resp` packs a component of type `HasResp X Y`.
+Supply the function in `resp_func` and its preservation witness in
+`resp_proper`. Apply the packed map as `f x`. Use `func_proper f x y e`
+to compute with its chosen witness for `e : x ≈S y`.
+
 ## The category interface
 
-The primitive field is `HomSet : Ob → Ob → SetC`. `Hom` and `HomEq` are
-computed record fields: they extract the carrier and equality of that set.
-They add no constructor arguments and make no additional choices. This keeps
-the existing named coercion targets used by bundled arrows and preserves
-`≈`, `id` and `∘`. Write `Hom[C] X Y` to specify the ambient category
+`MakeCat O A` equips an object type `O` with `A : HasCat O`. Its field
+`CatHomSet : O → O → SetC` selects each hom-set. The component computes
+`CatHom` and `CatHomEq` from its carrier and equality. For a packed category
+`C`, the public views `HomSet`, `Hom` and `HomEq` use exactly `hasCat C`.
+
+Write `Hom[C] X Y` to specify the ambient category
 and `id[X]` to specify the object of an identity. In relation arguments
 such as `Proper (≈[X,Y] ==> ≈[X,Y])`, `≈[X,Y]` denotes the fixed-endpoint
 `HomEq` relation. Arrow equations can be written `f ≈ g` and print with
@@ -57,7 +69,7 @@ longer supply a separate equivalence-law field.
 | `Instance.Set.Core.SetC` and carrier projections | `Set.Core.SetC` and its projections |
 | Respectful/function-set API in `Instance.Set.Core` | The same names in `Set.Morphism` |
 | Separate `Hom` and `HomEq` choices | One `HomSet` choice |
-| Reconstructed `Hom_SetC` | Transparent alias of `HomSet`, in `Cat.Core` |
+| `@Hom_SetC C X Y` | `HomSet X Y` or `@HomSet C X Y` |
 | `comp_l_resp`, `comp_r_resp` in `Instance.Set.Core` | The same general constructions in `Cat.Core` |
 
 The migrated constructions include opposites, products, slices, functor
@@ -75,10 +87,10 @@ underlying arrows; they do not introduce new equality assumptions.
 `SetC@{u p}` has type `Type@{max(u+1,p+1)}` with no required inequality
 between `u` and `p`. The extraction preserves this signature.
 
-On Rocq 9.0.1 the category signature is still `Cat@{o h p l q}`, with
-`h <= q`, `p <= q`, `q <= l` and their redundant consequences. In particular,
-`HomSet X Y : SetC@{h p}` imposes neither `h <= p` nor `p <= h`.
-The carrier, equality and category universes match the previous interface.
+In Rocq 9.3.0, `Cat@{o h p l r}` has the constraints `h <= r`, `p <= r`
+and `r <= l` up to transitivity. In particular, the carrier and equality
+levels of `HomSet X Y : SetC@{h p}` can occur in either order. The two
+auxiliary bounds `r` and `l` may be distinct.
 
 `SetCat@{u p +}` explicitly names the carrier and equality sizes of its
 objects first. Its complete application is `SetCat@{u p o h}`, with
@@ -95,13 +107,14 @@ The local `p <= u` bound of the fixed-size family–slice equivalence remains:
 its fiber representation stores equality witnesses in the carrier. It is
 not a constraint on basic sets, general categories or bicategories.
 
-## Future dependent-type interfaces
+## Dependent types
 
-The intended common vocabulary is `Ty Γ : SetC` and `Tm Γ A : SetC`.
-A temporary interface check also uses `Tm Γ : FamS (Ty Γ)`, giving coherent
-conversion along designated type equalities and witness-independent actions.
-It checks distinct type-carrier, type-equality, term-carrier and term-equality
-levels in both directions, without implementing a full CwF.
+The [CwF interface](CwFDesign.md) uses a presheaf `T : Fct (C^op) FamCat`.
+In a context `Γ`, it supplies `Ty T Γ : SetC` and a coherent family
+`Tm T Γ : FamS (Ty T Γ)`. Each fiber `Tm T Γ A` is a setoid. A witness of
+type equality transports terms, and the transport respects substitution.
+[The interface tests](../../tests/dtt/MinksInterfaces.v) exercise both
+orders of the carrier and equality levels.
 
 Choosing arbitrary type isomorphisms as type equality is not automatic:
 nontrivial automorphisms may act differently on terms. A model must specify
@@ -115,6 +128,12 @@ isomorphisms remain separate mathematical obligations in
 for basic sets, `SetCat`, hom-sets, functor categories and thin bicategories;
 it checks distinct bicategory cell levels in both 2-cell/equality orderings,
 and the fixed-size family–slice equivalence with `p < u`.
+
+[StructureUniverses.v](../../tests/category/StructureUniverses.v) also
+checks that packed categories and functors retain the selected operations
+and laws when a competing instance is available.
+
+### Original set migration
 
 Temporary checks verify that importing `Set.Morphism` does not load `Cat`,
 retain distinct Boolean equality witnesses, and check computational maps.

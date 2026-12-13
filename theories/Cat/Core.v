@@ -251,17 +251,6 @@ Global Instance HomEq_Equivalence {C : Cat} {X Y : C}
   : Equivalence (@HomEq C X Y)
   := carrier_setoid (HomSet X Y).
 
-(** Read the specified set between two fixed objects. This transparent
-    alias preserves both its carrier and its equality. Merely viewing homs
-    as sets needs no additional category of sets or choice of equality. *)
-
-(** 读取两个固定对象之间的指定集合。这个透明别名保留其载体及相等，将 Hom
-    视为集合不需要额外的集合范畴，也无须重新选择相等。 *)
-
-Definition Hom_SetC {C : Cat} {X Y : C}
-  : SetC
-  := HomSet X Y.
-
 Arguments HomEq {_ _%_ob _%_ob} _%_hom _%_hom.
 Arguments comp_id_l {_ _ _} _.
 Arguments comp_id_r {_ _ _} _.
