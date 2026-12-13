@@ -167,10 +167,10 @@ Notation "x '⋙ᵖ[' H ']' y" := (promonad_seq H x y)
   : promonad_scope.
 Local Open Scope promonad_scope.
 
-(** A complete operational presentation has one native functor view and
-    one selected operations component. Minks keeps their choices aligned. *)
+(** The bundle stores the whole profunctor. Its operations use the actions
+    of that same functor. *)
 
-(** 完整运算呈现具有唯一原生函子视图及一个选定运算组件，Minks 保持其选择一致。 *)
+(** 完整呈现保存整个 profunctor，所选运算使用同一函子的作用。 *)
 
 Minks.Struct PromonadOps@{u p +} (C : Cat)
   over promonadProf : Fct ((C^op) ×C C) (SetCat@{u p _ _})

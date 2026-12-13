@@ -8,13 +8,13 @@ From Cats Require Import
 
 (** * Regular Epimorphisms Stable under Given Pullbacks
 
-    The native category is the only key. Given a pullback and regularity
-    of its original arrow, retain regularity data for the actual leg [v].
+    Fix a category [C]. Given a pullback of a regular epimorphism [e],
+    retain regularity data for the pullback leg [v].
     No chosen pullbacks, terminal object or factorizations are required. *)
 
 (** * 关于给定拉回稳定的正规满态射
 
-    原生范畴是唯一键。给定拉回及原箭头的正规性，保留实际腿 [v] 的正规性数据。
+    固定范畴 [C]。给定正规满态射 [e] 的拉回，保留拉回腿 [v] 的正规性数据。
     不要求选定拉回、终对象或分解。 *)
 
 Minks.Mixin IsRegularEpiPullbackStable (C : Cat)

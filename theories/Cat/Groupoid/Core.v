@@ -27,14 +27,13 @@ Minks.Mixin IsGpd (C : Cat)
     : is_iso f
   }.
 
-(** A complete groupoid owns one native category and the component on
-    precisely that category. Its inverse witnesses use the stored hom
-    equality and remain computational data in [Type]. The unique underlying
-    chain is [Gpd] to [Cat] to the object type. *)
+(** A groupoid stores a category and inverse witnesses for its arrows.
+    These witnesses use the stored hom equality and remain computational
+    data in [Type]. The only coercion path to the object type goes through
+    the underlying [Cat]. *)
 
-(** 完整群胚保存一个原生范畴及恰好该范畴上的组件。逆见证使用保存的 Hom
-    相等，并保持为 [Type] 中的计算数据。唯一底层转换链由 [Gpd] 经 [Cat]
-    到对象类型。 *)
+(** 群胚保存一个范畴及其中箭头的逆见证。这些见证使用所存的 Hom 相等，
+    并保持为 [Type] 中的计算数据。到对象类型的唯一转换路径经过底层 [Cat]。 *)
 
 Minks.Struct Gpd
   over category : Cat

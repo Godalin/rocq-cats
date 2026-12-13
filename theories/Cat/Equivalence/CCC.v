@@ -16,6 +16,9 @@ From Cats Require Import
   Cat.Exponential.Preservation
   Cat.Functor.Exponential.
 
+Local Open Scope cat_scope.
+Local Open Scope hom_scope.
+
 (** * Cartesian Closed Structure along Specified Equivalences
 
     Exponentials are lifted through the fully faithful inverse functor.
@@ -26,9 +29,6 @@ From Cats Require Import
 
     指数通过全忠实逆函子提升；仅使用其积保持性、来源指数及给定对象同构，
     不引入新的选择或相干公理。 *)
-
-Local Open Scope cat_scope.
-Local Open Scope hom_scope.
 
 Section QuasiInverseExponentials.
 Context {C D : Cat} (F : Fct C D) (G : Fct D C)

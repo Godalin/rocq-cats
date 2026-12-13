@@ -25,6 +25,13 @@ Lemma regular_image_factored_square {C : Cat} {A B I X Y J : C}
   : b ∘ (m ∘ e) ≈ (n ∘ d) ∘ a.
 Proof. rewrite F, G. exact H. Qed.
 
+(** Fix a commuting square between two factorizations. The regular
+    epimorphism [e] and the monomorphism [n] determine a unique map
+    between the intermediate objects [I] and [J]. *)
+
+(** 固定两个分解之间的交换方形。正规满态射 [e] 和单态射 [n] 唯一确定
+    中间对象 [I] 到 [J] 的映射。 *)
+
 Section RegularImageMap.
 Context {C : Cat} {A B I A' B' J : C}
   (e : Hom A I) (E : is_regular_epi e) (m : I ↣ B)

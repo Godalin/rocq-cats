@@ -167,6 +167,11 @@ Minks.Mixin HasApplicativeOps {C : Cat}
     :: IsApplicativeOps F operations_pure (@operations_lift)
   }.
 
+(** Pair an endofunctor with its pure map, binary lifting and their laws
+    for the chosen cartesian structure. *)
+
+(** 在选定的笛卡尔结构上，将自函子与其纯值映射、二元提升及相应定律打包。 *)
+
 Minks.Struct ApplicativeOps (C : Cat)
     `{HC : !HasCart C}
   over applicativeFunctor : Fct C C
