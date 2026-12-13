@@ -52,18 +52,18 @@ Elpi File minks.relative lp:{{
     std.partition Cs (c\ sigma x\ comp-var c x, std.mem Closure x) AllFixed Remaining,
     std.filter AllFixed (c\ sigma x\ comp-var c x, not (std.mem Covered x)) Fixed.
 
-  pred relative-fields i:id, i:list comp, i:list (pair term term), i:sort, o:sort, o:record-decl.
-  relative-fields _ [] _ Sort Sort end-record.
-  relative-fields N [C | Cs] Env Current Sort (field [] F Ty Tail) :-
-    projection-id N C F, comp-var C X, subst Env {comp-type C} Ty,
+  pred relative-fields i:list (pair comp id), i:list (pair term term), i:sort, o:sort, o:record-decl.
+  relative-fields [] _ Sort Sort end-record.
+  relative-fields [pr C F | Cs] Env Current Sort (field [] F Ty Tail) :-
+    comp-var C X, subst Env {comp-type C} Ty,
     std.assert-ok! (coq.typecheck-ty Ty FieldSort) ("Ill-typed field " ^ F),
     packed-sort Current FieldSort Next, coq.id->name F Name,
-    pi x\ @pi-decl Name Ty x\ relative-fields N Cs [pr X x | Env] Next Sort (Tail x).
+    pi x\ @pi-decl Name Ty x\ relative-fields Cs [pr X x | Env] Next Sort (Tail x).
 
-  pred relative-record i:id, i:list comp, i:list comp, i:list (pair term term), o:indt-decl.
+  pred relative-record i:id, i:list comp, i:list (pair comp id), i:list (pair term term), o:indt-decl.
   relative-record Name [] Remaining Env (record Name (sort Sort) Ctor Body) :-
     Ctor is "Make" ^ Name,
-    relative-fields Name Remaining Env prop Sort Body.
+    relative-fields Remaining Env prop Sort Body.
   relative-record Name [C | Fixed] Remaining Env (parameter Key explicit Ty Tail) :-
     comp-key C Key, comp-var C X, subst Env {comp-type C} Ty,
     pi x\ @pi-parameter Key Ty x\
@@ -74,7 +74,7 @@ Elpi File minks.relative lp:{{
     field-values Base X Vs, std.map2 Covered Vs (x\v\p\ p = pr x v) Env.
 
   pred relative-declaration i:id, i:option inductive, i:list term, i:list comp,
-      i:list comp, o:indt-decl.
+      i:list (pair comp id), o:indt-decl.
   relative-declaration Name none _ Fixed Remaining Decl :-
     relative-record Name Fixed Remaining [] Decl.
   relative-declaration Name (some Base) Covered Fixed Remaining
@@ -99,7 +99,8 @@ Elpi File minks.relative lp:{{
   pred declare-relative i:id, i:option inductive, i:list term, i:list comp,
       i:list comp, i:list comp, o:inductive, o:list term.
   declare-relative Name Base Covered Cs Fixed Remaining Export Args :-
-    relative-declaration Name Base Covered Fixed Remaining Open,
+    std.map Remaining (c\p\ sigma f\ projection-id Name Cs c f, p = pr c f) Named,
+    relative-declaration Name Base Covered Fixed Named Open,
     local-header H, used-header H Open Needed, bind-header Needed Open Decl,
     header-args Needed Args,
     std.assert-ok! (coq.typecheck-indt-decl Decl)

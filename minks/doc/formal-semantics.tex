@@ -55,14 +55,14 @@ Sections~\ref{sec:properties} and~\ref{sec:examples} give proof obligations
 and worked examples.
 
 \paragraph{Rule index.}
-{\small\raggedright
+{\footnotesize\raggedright
 \textit{Checking.} \ruse{WF-Decl}, \ruse{WF-Extends}, \ruse{Args-Check},
 \ruse{Input-Name}, \ruse{WF-With}, \ruse{Args-Infer}, \ruse{WF-Omit}, \ruse{Univ-Inst},
 \ruse{Struct-Univ}, \ruse{Univ-Assemble}.\par
 \textit{Mixin signatures.} \ruse{Mixin-Ext}, \ruse{Parent-Scan},
 \ruse{Witness-Share}, \ruse{Binder-Order}, \ruse{Expand-Field}.\par
 \textit{Structure signatures.} \ruse{Key-New}, \ruse{Key-Reuse},
-\ruse{Parent-Inst}, \ruse{Parent-Union}, \ruse{Key-Rename}, \ruse{Ancestor-Agree},
+\ruse{Whole-Base}, \ruse{Native-Base}, \ruse{Parent-Inst}, \ruse{Parent-Union}, \ruse{Key-Rename}, \ruse{Ancestor-Agree},
 \ruse{Struct-Pack}, \ruse{With-Assembly}, \ruse{Export-Fix},
 \ruse{Export-Common}.\par
 \textit{Generation.} \ruse{Projection-Name}, \ruse{Parent-To}, \ruse{Parent-Of}, \ruse{Export-Form},
@@ -76,7 +76,7 @@ and worked examples.
 
 \subsection{Grammar at a glance}
 Angle brackets enclose optional syntax and an overbar denotes a sequence.
-Parent arguments are juxtaposed. Lists after \ttt{extends}, \ttt{with}
+Parent arguments are juxtaposed. Lists after \ttt{over}, \ttt{extends}, \ttt{with}
 and \ttt{exports}, and lists inside literal brackets, are comma-separated.
 $\Delta$ stands for Rocq parameter binders, $U$ for a universe declaration
 and $\iota$ for a universe instance. The sort and field body use Rocq syntax.
@@ -94,9 +94,12 @@ and $\iota$ for a universe instance. The sort and field body use Rocq syntax.
 \newcommand{\grammarStructDecl}{%
   \mathit{structDecl} &::=&
  \ttt{Minks.Struct}\ \mathit{struct}\langle U\rangle\ \Delta\
- \langle\ttt{extends}\ \overline{\mathit{structParent}}\rangle\\
+ \langle\ttt{over}\ \overline{\mathit{base}}\rangle\\
+ &&\quad \langle\ttt{extends}\ \overline{\mathit{structParent}}\rangle\\
  &&\quad \langle\ttt{with}\ \overline{\mathit{component}}\rangle\
  \langle\ttt{exports}\ \overline{\mathit{export}}\rangle\ \ttt{.}}
+\newcommand{\grammarBase}{%
+  \mathit{base} &::=& \mathit{key}\ \ttt{:}\ \mathit{structParent}}
 \newcommand{\grammarStructParent}{%
   \mathit{structParent} &::=& \mathit{head}\langle\iota\rangle\ \overline{\mathit{arg}}
  \mid \ttt{@}\mathit{ref}\langle\iota\rangle\ \overline{\mathit{term}}}
@@ -125,6 +128,7 @@ and $\iota$ for a universe instance. The sort and field body use Rocq syntax.
 \grammarTrans\\
 \grammarArg\\
 \grammarMixinParent\\
+\grammarBase\\
 \grammarStructParent\\
 \grammarComponent\\
 \grammarInput\\
@@ -188,20 +192,23 @@ binder in order with its Rocq binding kind, including an index unused by
 the fields. For example, if no field mentions $A$, declaring
 \ttt{Tagged (A : Type)} still yields \ttt{Tagged : Type} $\to$ \ttt{Type}
 (up to universes). Enclosing section assumptions follow \ruse{Section-End}. The clauses list
-its parents, its local components and its relative interfaces, in that order.
+whole bases, flattened parents, local mixins and relative interfaces in order.
 
-\paragraph{Parents (\texttt{extends}).}
+\paragraph{Bases and parents (\texttt{over}, \texttt{extends}).}
 
 \[
 \begin{array}{@{}rcl@{}}
+\grammarBase\\
 \grammarStructParent
 \end{array}
 \]
 
 The head is a registered structure or a native type; the explicit form
-requires a named reference. A registered structure supplies its fields at
-the given ordinary arguments. A native Rocq type supplies the one-field parent described
-by \ruse{Native-Base}.
+requires a named reference. Both clauses elaborate applications in the
+header context. With \ttt{over}, each application supplies one value at
+the given key, even for a registered structure. With \ttt{extends},
+a registered structure supplies its fields and a native type supplies
+the one-field parent of \ruse{Native-Base}. Registered mixins use \ttt{with}.
 
 \paragraph{Components (\texttt{with}).}
 
@@ -244,7 +251,8 @@ record $\eta$ by conversion; this does not equate different field choices.
 
 Each entry names an interface. A bracketed list selects field keys and
 at most one packed structure to fix. A written \ttt{[]} fixes no fields.
-Omitting the brackets selects the common fields of the direct parents
+Omitting the brackets selects the local bases and the common fields
+of the direct parents
 (\ruse{Export-Common}).
 
 \paragraph{Conversions between exports.}
@@ -577,14 +585,23 @@ in parameter context $\Gamma_P$ at an admissible result sort $s$ is:
       {\Gamma_P\vdash_\Phi (A,k:T)\ \wf}.
 \]
 
+\paragraph{Whole bases.}
+\rdefn{Whole-Base}. For each entry $k:T$ in \ttt{over}, check
+$\Gamma_P\vdash T:s$ and apply \ruse{Key-New} or \ruse{Key-Reuse}.
+The ordered tuple $B$ of these fields has distinct keys, fresh with
+respect to all inherited spellings. Each contributes one vertex with
+no field dependencies, even if $T$ has a layout of its own. A mixin
+using that value depends on $k$. Its dependencies do not reach inside
+$T$. Thus the same down-set model applies at either choice of boundary.
+
 \paragraph{Parents.}
 \rdefn{Native-Base}. Resolve a registered structure directly. For a
 native type head $B$, reuse the visible base registered for its Rocq
 identity. On first use, generate $B\ttt{Carrier}$ in the current module
 and register it as a Minks structure with no structure parents. Its
 parameter telescope is that of $B$. At parameters $\bar x$ it has one
-ordinary field $\ttt{carrier}:B\,\bar x$. Its key belongs to this
-generated base, so distinct native bases can expose the same field spelling. The sort \ttt{Type} uses
+whole base $\ttt{carrier}:B\,\bar x$ as in \ruse{Whole-Base}.
+Its anonymous key belongs to this generated record. The sort \ttt{Type} uses
 the same rule with an empty telescope and a fresh universe.
 Register the base's projection to the native target as a coercion.
 Base creation and child generation belong to one declaration transaction.
@@ -606,13 +623,14 @@ the ordinary \ttt{To} and \ttt{Of} maps for its direct parent.
 An empty parent list contributes an empty layout.
 
 Identify images of the same field of a common instantiated ancestor.
-Compatible fields with the same unrenamed key also merge as before.
-An explicit rename alone never identifies two independent fields.
+For anonymous native bases alone, the same unrenamed spelling also
+selects a shared field if the types convert, as for a transparent alias.
+Named bases share by key identity alone. Equal types or spellings in
+different modules never identify independent named keys.
 The map from each parent layout into the union must be injective.
 A shared field must have the same kind of
 descriptor, convertible field types and, for mixin fields, the same mixin
-and ordered references after substitution. Retain the requested coercions
-on the merged projection, subject to Rocq's checks.
+and ordered references after substitution. Choose the implicit base only after packing.
 \rdefn{Ancestor-Agree}. Along all declared paths to the same qualified
 ancestor, the instantiated ancestor types must convert and each ancestor
 key must select the same child field. Compose the direct parent maps and
@@ -657,7 +675,8 @@ An input may repeat at ordinary positions. At a witness position the
 mixin and the ordered arguments must also match. An \ttt{as} alias names
 the projection. Dependencies and exports continue to use the original key.
 
-\rdefn{Struct-Pack}. Among inherited fields whose dependencies are ready,
+\rdefn{Struct-Pack}. Emit $B$ in written order.
+Among inherited fields whose dependencies are ready,
 prefer keys shared by several direct parents, then first occurrence in
 parent and field order. Process local entries in source order, appending
 one fresh field for each direct mixin. Assembly of
@@ -726,14 +745,14 @@ external parameters remain in scope.
 
 \rdefn{Export-Common}. Let $P_1,\ldots,P_n$ be the key sets of the direct
 parent layouts after substitution and identification by \ruse{Parent-Union}.
-A bare \ttt{exports E} fixes
-\[
+A bare \ttt{exports E} fixes the local bases and shared parent fields:
+$$
  K_{\rm default} =
  \begin{cases}
-   \varnothing & n=0,\\
-   \bigcap_{j=1}^{n}P_j & n>0 .
+   \keys(B) & n=0,\\
+   \keys(B)\cup\bigcap_{j=1}^{n}P_j & n>0 .
  \end{cases}
-\]
+$$
 Each parent contains the dependencies of its fields, so their intersection
 is already closed. A single parent contributes its entire layout.
 Supply these keys individually in child layout order. A packed base
@@ -766,8 +785,10 @@ bindings, and each binder's role.
 \item A structure $S$ produces a Rocq \ttt{Record}. Its constructor
 $\ttt{Make}S$ takes the fields in layout order. Generate a projection
 for each key and register the layout, projection names, dependencies
-and ancestor key maps. For a named native base $B$ the projection is
-$S\ttt{To}B$; for \ttt{Type} it is $S\ttt{\_carrier}$.
+and ancestor key maps. The first whole value in layout order is primary.
+For a primary base with named head $H$ its projection is $S\ttt{To}H$.
+For \ttt{Type} and secondary bases use $S\ttt{\_}k$. Reject a primary
+head that is also a flattened ancestor.
 \item \rdefn{Parent-To}. Generate $S\mathbin{\ttt{To}}H$ for every distinct
 declared Minks ancestor $H$, copying its fields in $H$'s constructor
 order. With the recorded field map $\mu:H\to S$, a view of $s:S$ has value
@@ -887,15 +908,14 @@ definition. It adds no hierarchy edge or automatic registration.
 The following rules determine eligibility. Rocq checks each requested
 registration in the visible environment.
 \begin{itemize}
-\item \rdefn{Coerce-Parent}. Register the projections marked \ttt{:>}
-  and the declared direct Minks parent views as coercions where Rocq
-  accepts them. For a native parent, first generate and typecheck the
-  concrete projection, then register it with its actual source and target
-  (\ttt{Sortclass} for \ttt{Type}). Existing coercions out of the
-  native target compose with this edge. Distant declared ancestors have
-  named views and the
-  direct edges supply the implicit path. A field name or position alone
-  requests no registration.
+\item \rdefn{Coerce-Parent}. Register the primary base projection as a
+  coercion, subject to Rocq's checks. A relative interface inherits this
+  choice from the full layout. Fixing the primary base leaves no implicit
+  base in the remaining fields. A parent map $\mu:H\to S$ preserves the
+  base if $H$ has none or $\mu$ sends its primary key to the primary key
+  of $S$. Register only base-preserving direct parent views as coercions.
+  This prevents an implicit path through a parent to a secondary base.
+  All declared views remain available explicitly.
 
 \item \rdefn{Inst-Field}. For each mixin class head, select the first
   key in the complete packed layout. Register its structure projection
@@ -922,8 +942,9 @@ reassembly $S\ttt{Of}E$ stays explicit.
   remaining projection $p$, cut any search path ending in $p,\make_E$.
   An available interface can thus supply components of another export
   without a registration between the two classes.
-\item \rdefn{Canon-View}. A declared ancestor view is eligible for \ttt{Canonical} when every
-  default component key in the ancestor remains the default for its
+\item \rdefn{Canon-View}. A declared ancestor view is eligible for \ttt{Canonical} when
+  it preserves the base and every default component key in the ancestor
+  remains the default for its
   class head in the child. The rule applies independently of
   direct-parent coercion eligibility.
 \end{itemize}
@@ -1457,11 +1478,36 @@ Minks.Struct SymMonoidalCat
   exports HasSymMonoidal [carrier].
 \end{verbatim}
 Fixing the underlying category exports all the tensor choices and laws
-as one relative interface. For a category with chosen finite products,
+as one interface. For a category with chosen finite products,
 \ttt{CartSymMonoidalCat} uses the product tensor and the exchange
 $\langle\pi_2,\pi_1\rangle$. Forgetting interchange recovers its
 symmetric premonoidal view.
 \clearpage
+
+\subsection{Two bases for a left module}
+A module combines an abelian group of vectors with a scalar ring.
+In the algebra hierarchy these structures share ancestors, but here
+their underlying sets and operations are independent.
+\begin{verbatim}
+Minks.Struct LeftModule
+  over vectors : AbGroup, scalars : Ring
+  with hasScalarAction : HasScalarAction [scalars, vectors]
+  exports ModuleOn.
+
+Minks.Struct VectorSpace
+  extends LeftModule
+  with [scalarComm, scalarInverse] : IsField [scalars].
+\end{verbatim}
+Write $V$ and $R$ for the two base keys. The action has dependencies
+$\{R,V\}$. The bare export fixes both keys and leaves the action.
+Only $V$ supplies an implicit conversion. The projection
+\ttt{LeftModule\_scalars} selects $R$ explicitly.
+
+The field hierarchy exports \ttt{IsField [Ring]}. Expanding it here
+adds commutativity and the reciprocal structure for the same $R$.
+The vector space has five keys. Its projection to a module retains both
+bases and the action. For a field $K$ acting on itself by multiplication,
+reconstructing the scalar field gives $K$ by reduction.
 
 \subsection{A cartesian functor with fixed endpoints}
 Fix cartesian categories $C,D$. A functor $F:C\to D$ preserves finite
@@ -1472,14 +1518,14 @@ are ordinary parameters. Its body holds just the preservation evidence.
 
 \begin{verbatim}
 Minks.Struct FctBase (C D : CartCat)
-  extends Fct C D.
+  over carrier : Fct C D.
 Minks.Struct Packed (C D : CartCat)
   extends FctBase C D
   with law : CartLaw [C, D, carrier]
   exports CartOn [FctBase].
 \end{verbatim}
-The generated parent \ttt{FctCarrier C D} gives \ttt{FctBase} one field at key
-\ttt{carrier}. Both structures have $\Delta=(C,D:\ttt{CartCat})$.
+By \ruse{Whole-Base}, the key \ttt{carrier} stores the entire functor
+even when \ttt{Fct} itself is a registered structure. Both structures have $\Delta=(C,D:\ttt{CartCat})$.
 Writing $F$ for the value at that key, their layouts at $C,D$ are
 \[
 \begin{aligned}

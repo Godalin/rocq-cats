@@ -4,6 +4,19 @@ The audit began with [the formal specification](../formal-semantics.pdf) at
 `7b93e6e` and includes subsequent Section and module changes on
 `minks-development-48`. The examples check individual declarations on Rocq 9.3.
 
+## Whole bases
+
+[Linear.v](../../examples/Linear.v) keeps the vector group and scalar ring
+as two keys and reuses the ring in a field-relative export.
+[Bases.v](../../tests/Bases.v) checks reduction of the regular action,
+reconstruction of the scalar field, repeated heads, dependency selection,
+Section discharge and key conflicts. It checks that neither a parent
+conversion nor fixing the primary key promotes a secondary value.
+The syntax bridge passes base applications to Rocq alongside parent
+applications. Elpi introduces them through the same component telescope
+and key registry as `with` entries. The compatibility rule for anonymous
+native carriers never merges independently declared named keys.
+
 ## Parent order and witness sharing
 
 An ordinary parent supplies an unkeyed `HasFlag`. A virtual parent supplies

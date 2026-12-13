@@ -328,7 +328,8 @@ Minks.Struct Field
   extends CommRing
   with  hasFieldInverse
           : HasFieldInverse
-            [carrier, hasZero, hasOne, hasEquiv, hasMul].
+            [carrier, hasZero, hasOne, hasEquiv, hasMul]
+  exports IsField [Ring].
 
 Check RngToSemigroup : Rng → Semigroup.
 (** *** The field with two elements

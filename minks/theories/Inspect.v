@@ -177,7 +177,9 @@ Elpi Accumulate lp:{{
   field-mode Ty P Mode :- mixin-head Ty (some Ref), !,
     if (coq.TC.db-for Ref Db, std.mem Db (tc-instance (const P) _))
       (Mode = " [instance]") (Mode = " [explicit]").
-  field-mode _ _ " [Coercion]".
+  field-mode _ P Mode :-
+    if (coq.coercion.db Db, std.mem Db (coercion (const P) _ _ _))
+      (Mode = " [Coercion]") (Mode = " [explicit]").
 
   % ---------------------------------------------------------------------
   % Structures.
@@ -185,7 +187,7 @@ Elpi Accumulate lp:{{
   pred field-lines i:labels, i:list inductive, i:list comp, i:comp, o:list string.
   field-lines Env Parents Cs C [Line | Retired] :-
     C = comp _ Key History Head _ Ty,
-    if (Head = none) (Mode = " [Coercion]")
+    if (Head = none) (if (primary-base Cs C) (Mode = " [Coercion]") (Mode = " [explicit]"))
       (if (auto-instance Cs C) (Mode = " [instance]") (Mode = " [explicit]")),
     type-text Env Parents Mode Key Ty Line,
     if (History = [_ | _]) (Retired = ["    Retired keys: " ^ {bracketed History}]) (Retired = []).

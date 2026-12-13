@@ -12,11 +12,12 @@ Elpi File minks.flat lp:{{
   pred field-name i:id, i:id, o:id.
   field-name N Key F :- F is N ^ "_" ^ Key.
 
-  % A native field with a global head is a view to that head.
-  pred projection-id i:id, i:comp, o:id.
-  projection-id N (comp _ _ _ none _ Ty) F :-
+  % Secondary bases keep key names even when they have the same type.
+  pred projection-id i:id, i:list comp, i:comp, o:id.
+  projection-id N Cs C F :-
+    C = comp _ _ _ none _ Ty, primary-base Cs C,
     head-ref Ty Ref, !, coq.gref->id Ref Name, F is N ^ "To" ^ Name.
-  projection-id N C F :- comp-key C K, field-name N K F.
+  projection-id N _ C F :- comp-key C K, field-name N K F.
 
   % Declarations generated together share the universe prefix of their header.
   pred header-universes o:list univ.variable.
@@ -103,13 +104,24 @@ Elpi File minks.flat lp:{{
     view-name Child Ancestor Name,
     declare-map Name (fun `child` ChildTy Body) View.
 
+  % A parent with a different primary base would give an implicit path
+  % to a secondary value, even if the two values have the same type.
+  pred preserves-base i:list comp, i:list comp.
+  preserves-base Cs Ps :-
+    if (primary-base Ps (comp Keys _ _ _ _ _))
+      (primary-base Cs (comp Child _ _ _ _ _), meets Keys Child)
+      true.
+
   % Canonical inference must preserve the child's explicit mixin choices.
-  pred canonical-parent i:list comp, i:inductive.
-  canonical-parent Cs P :-
-    parent-instance P Ty,
-    open-fields P Ty (ps\ std.forall ps (p\
-      if (auto-instance ps p) (sigma class c\ p = comp class _ _ _ _ _,
-        class-comp Cs class c, auto-instance Cs c) true)).
+  pred parent-mode i:list comp, i:list inductive, i:inductive, i:list comp, o:view-registration.
+  parent-mode Cs Parents P Ps Mode :-
+    if (preserves-base Cs Ps)
+      (if (Ps = [_ | _], std.forall Ps (p\
+        if (auto-instance Ps p) (sigma class c\ p = comp class _ _ _ _ _,
+          class-comp Cs class c, auto-instance Cs c) true))
+        (if (std.mem Parents P) (Mode = coercion-canonical-view) (Mode = canonical-view))
+        (if (std.mem Parents P) (Mode = coercion-view) (Mode = explicit-view)))
+      (Mode = explicit-view).
 
   pred ancestor-view i:inductive, i:term, i:list comp, i:list inductive, i:inductive,
       o:struct-conversion.
@@ -117,10 +129,8 @@ Elpi File minks.flat lp:{{
     coq.gref->id (indt I) Child,
     (pi x\ sigma env\ self-env I Cs x env, assemble P Cs env (Body x)),
     declare-view Child ChildTy P Body View,
-    field-classes P Rows,
-    if (Rows = [_ | _], canonical-parent Cs P)
-      (if (std.mem Parents P) (Mode = coercion-canonical-view) (Mode = canonical-view))
-      (if (std.mem Parents P) (Mode = coercion-view) (Mode = explicit-view)).
+    parent-instance P Ty,
+    open-fields P Ty (ps\ parent-mode Cs Parents P ps Mode).
 
   pred register-parent-view i:struct-conversion.
   register-parent-view (conversion _ _ View Mode) :-
@@ -146,13 +156,17 @@ Elpi File minks.flat lp:{{
     minks.projection-hint (const C) Target,
     coq.TC.declare-instance (const C) 4.
 
+  pred register-base i:constant.
+  register-base P :-
+    @global! => @reversible! => coq.coercion.declare (coercion (const P) _ _ _).
+
   % Mixin fields are instances when they are the default of their class;
-  % native fields are coercions.
+  % the first base is a coercion.
   pred register-field i:(pred i:constant, i:gref), i:list comp, i:pair comp constant.
   register-field Register Cs (pr C P) :-
     if (C = comp _ _ _ (some Ref) _ _)
       (if (auto-instance Cs C) (Register P Ref) true)
-      (@global! => @reversible! => coq.coercion.declare (coercion (const P) _ _ _)).
+      (if (primary-base Cs C) (register-base P) true).
 
   % ---------------------------------------------------------------------
   % Views inferred from fields.
@@ -274,7 +288,7 @@ Elpi File minks.flat lp:{{
       base-record N app (Rest x) [Key | Rev] (Tail x).
   base-record N T (sort _) _ (record N (sort S) Ctor Body) :- !,
     std.assert-ok! (coq.typecheck-ty T S) "Expected a native type",
-    projection-id N (comp [] "carrier" [] none T T) Projection,
+    C = comp [] "carrier" [] none T T, projection-id N [C] C Projection,
     Ctor is "Make" ^ N, Body = field [] Projection T (_\ end-record).
   base-record N T Arity Rev Decl :-
     coq.reduction.lazy.whd Arity Telescope,
@@ -299,8 +313,7 @@ Elpi File minks.flat lp:{{
     head-levels T Levels, (@udecl! Levels tt [] tt => add-generated-record Decl I),
     if (Head = ref-head Ref, coq.arguments.implicit Ref Imps, Imps = [_ | _])
       (@global! => coq.arguments.set-implicit (indt I) Imps) true,
-    coq.env.projections I [some P],
-    @global! => @reversible! => coq.coercion.declare (coercion (const P) _ _ _).
+    coq.env.projections I [some P], register-base P.
 
   pred struct-universes o:upoly-decl.
   pred bind-header i:list header-binder, i:indt-decl, o:indt-decl.
@@ -354,17 +367,17 @@ Elpi File minks.flat lp:{{
     parent-fields Ps Cs Tail.
 
   % A field is named by its written projection alias, otherwise by its key.
-  pred packed-name i:id, i:list (pair term id), i:comp, o:name.
-  packed-name N Projections C Name :-
+  pred packed-name i:id, i:list comp, i:list (pair term id), i:comp, o:name.
+  packed-name N Cs Projections C Name :-
     comp-var C X,
-    if (std.mem Projections (pr X F)) true (projection-id N C F), coq.id->name F Name.
+    if (std.mem Projections (pr X F)) true (projection-id N Cs C F), coq.id->name F Name.
 
   pred declare-packed i:id, i:list inductive, i:list comp, i:list (pair term id),
       o:inductive, o:list term.
   declare-packed N Parents Cs Projections I Args :- @keep-alg-univs! ==>
     local-header H, header-args H Args,
     parent-fields Parents Cs Tail,
-    close-comps Cs (packed-name N Projections) Tail Telescope,
+    close-comps Cs (packed-name N Cs Projections) Tail Telescope,
     abstract-term H Telescope Bound,
     minks.add-record N Bound I,
     if (H = []) true (
@@ -383,8 +396,8 @@ Elpi File minks.flat lp:{{
     std.map Ancestors
       (p\v\ std.assert! (ancestor-view I ChildTy Cs Parents p v)
         "Could not generate an ancestor view") ParentViews,
-    std.map-filter Fields (f\v\ sigma ty head base proj\
-      f = pr (comp _ _ _ none _ ty) proj,
+    std.map-filter Fields (f\v\ sigma ty head base proj c\
+      f = pr c proj, c = comp _ _ _ none _ ty, primary-base Cs c,
       coq.safe-dest-app ty head _, coq.env.global (indt base) head,
       v = conversion I base proj coercion-view) BaseViews,
     std.append ParentViews BaseViews Declared,

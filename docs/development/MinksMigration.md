@@ -594,18 +594,17 @@ to state naturality so that rewriting sees the same term on both paths.
 Check that packing a chosen family with `NatOfComponents` and projecting
 it back preserves both the family and the supplied witness by reduction.
 
-`Fct` and `Cat` still serve as native parents. Moving these two bundles
-requires a separate Minks capability. For example, `HasMonad` takes the
-whole endofunctor. Once a generated functor parent is flattened, the
-object map alone cannot fill that slot. Similarly, `HasTerminal` needs
-the whole category in `CartCat`. A `with` input currently names a field
-or parameter, so neither the parent name nor one of its fields suffices.
+Use `over` when a theory equips a whole mathematical object with new
+structure. For example, `over endofunctor : Fct C C` gives `HasMonad` a
+single value even after `Fct` becomes a Minks structure. Use `extends`
+to share the components of a parent such as `Monad` in `StrongMonad`.
+The same distinction applies to a category carrying a terminal object
+and products. Keep a common base key across branches that share it.
 
-Before migrating either bundle, check that a child can use the instantiated
-parent reconstructed from its inherited keys as a mixin argument. The
-reconstruction must preserve the selected maps and laws by reduction,
-without storing a second parent or searching for a replacement. Check both
-the child and its relative exports at independent universe levels.
+Before changing either bundle, check that the packed input, its selected
+maps and its laws survive projection and relative export by reduction at
+independent universe levels. Keep existing native-parent applications
+only where the generated one-field parent is intended.
 
 ### Wave E: final closure
 
