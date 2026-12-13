@@ -83,13 +83,20 @@ Qed.
 (** 固定基底族映射的典范广集采用逐点相等；载体投影使 Rocq 可从 [FamMap]
     类型推断这个广集。 *)
 
-Program Canonical FamMapS {X : SetC} (A B : FamS X)
-  : SetC
+Program Definition FamMapS_HasEquiv {X : SetC} (A B : FamS X)
+  : HasEquiv (A →Fam B)
   :=
-  {|carrier := A →Fam B
-  ; carrier_equiv := FamMapEq
-  ; carrier_setoid := FamMapEq_Equivalence
+  {|set_equiv := FamMapEq
+  ; set_equivalence := FamMapEq_Equivalence
   |}.
+
+(** Pack the selected equality as [FamMapS]. *)
+
+(** 用选定的相等关系打包广集 [FamMapS]。 *)
+
+Canonical FamMapS {X : SetC} (A B : FamS X)
+  : SetC
+  := MakeSetC (A →Fam B) (FamMapS_HasEquiv A B).
 
 Infix "→FamS" := FamMapS
   (at level 99)

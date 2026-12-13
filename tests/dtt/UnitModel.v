@@ -16,9 +16,9 @@ From Cats Require Import
   DTT.Unit.
 
 Program Definition BoolS : SetC
-  := {|carrier := bool; carrier_equiv := eq|}.
+  := MakeSetC bool {|set_equiv := eq|}.
 Program Definition UnitFiber : SetC
-  := {|carrier := bool; carrier_equiv _ _ := bool|}.
+  := MakeSetC bool {|set_equiv _ _ := bool|}.
 Next Obligation. split; red; intros; exact true. Defined.
 
 Definition Fiber (b : bool) : SetC := if b then BoolS else UnitFiber.

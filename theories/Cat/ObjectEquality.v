@@ -52,11 +52,10 @@ Minks.Struct EqCat
 
 Definition ObSet (C : Cat) `{E : !HasObEq C}
   : SetC
-  :=
-  {|carrier := C
-  ; carrier_equiv := ObEq
-  ; carrier_setoid := ObEq_Equivalence
-  |}.
+  := MakeSetC C
+    {|set_equiv := ObEq
+    ; set_equivalence := ObEq_Equivalence
+    |}.
 
 (** ** Transport for Fixed Comparison Arrows
 

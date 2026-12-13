@@ -32,9 +32,8 @@ Definition CospanEdge (x y : CospanVtx)
 Program Definition CospanGraph
   : Graph
   := MakeGraph CospanVtx
-    {|EdgeSet x y :=
-        {|carrier := CospanEdge x y
-        ; carrier_equiv _ _ := unit
+    {|EdgeSet x y := MakeSetC (CospanEdge x y)
+        {|set_equiv _ _ := unit
         |}
     |}.
 Next Obligation. split; repeat intro; exact tt. Qed.
@@ -75,10 +74,10 @@ Definition LabelledArrowGraph (S : SetC) : Graph
 Definition ParallelGraph
   : Graph
   := LabelledArrowGraph
-    {|carrier := bool
-    ; carrier_equiv := eq
-    ; carrier_setoid := eq_equivalence
-    |}.
+    (MakeSetC bool
+      {|set_equiv := eq
+      ; set_equivalence := eq_equivalence
+      |}).
 
 (** The first parallel generator. *)
 

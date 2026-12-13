@@ -38,12 +38,19 @@ Defined.
 
 (** 基础不交和保持载体与相等宇宙独立。 *)
 
-Program Canonical SumS (X Y : SetC)
-  : SetC
+Program Definition SumS_HasEquiv (X Y : SetC)
+  : HasEquiv (X + Y)
   :=
-  {|carrier := X + Y
-  ; carrier_equiv := SumEq
+  {|set_equiv := SumEq
   |}.
+
+(** Pack the selected equality as [SumS]. *)
+
+(** 用选定的相等关系打包广集 [SumS]。 *)
+
+Canonical SumS (X Y : SetC)
+  : SetC
+  := MakeSetC (X + Y) (SumS_HasEquiv X Y).
 
 Infix "+S" := SumS (at level 50, left associativity) : set_scope.
 

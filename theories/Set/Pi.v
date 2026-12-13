@@ -36,12 +36,19 @@ Defined.
 
 (** 指标积逐点比较函数，不使用原生函数相等或函数外延性。 *)
 
-Program Canonical PiS (I : Type) (D : I → SetC)
-  : SetC
+Program Definition PiS_HasEquiv (I : Type) (D : I → SetC)
+  : HasEquiv (∀ i, D i)
   :=
-  {|carrier := ∀ i, D i
-  ; carrier_equiv := PiEq
+  {|set_equiv := PiEq
   |}.
+
+(** Pack the selected equality as [PiS]. *)
+
+(** 用选定的相等关系打包广集 [PiS]。 *)
+
+Canonical PiS (I : Type) (D : I → SetC)
+  : SetC
+  := MakeSetC (∀ i, D i) (PiS_HasEquiv I D).
 
 Notation "'∏S[' D ']'" := (PiS _ D) : set_scope.
 

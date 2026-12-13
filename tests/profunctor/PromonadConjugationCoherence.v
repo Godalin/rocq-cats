@@ -26,8 +26,10 @@ Definition E : PromonadPureF P H ≅N PromonadPureF P H.
 Proof. exists flipN. intro X. exists flip1. split; intros [x y]; destruct x,y; split; reflexivity. Defined.
 Definition D : PromonadPureF P H ≅N PromonadPureF P H.
 Proof. exists swapN. intro X. exists swap. split; intros [x y]; destruct x,y; split; reflexivity. Defined.
-Definition pure (X Y : S.C) (f : Hom X Y) := reflexivity (promonad_pure H f).
-Definition sequencing (X Y Z : S.C) (x : P (X,Y)) (y : P (Y,Z)) := reflexivity (promonad_seq H x y).
+Definition pure (X Y : S.C) (f : Hom X Y)
+  := reflexivity (R := carrier_equiv (P (X,Y))) (promonad_pure H f).
+Definition sequencing (X Y Z : S.C) (x : P (X,Y)) (y : P (Y,Z))
+  := reflexivity (R := carrier_equiv (P (X,Z))) (promonad_seq H x y).
 Definition aE := PromonadConjugateN P P H H IdN pure sequencing E.
 Definition HuE := promonad_conjugate_pure P P H H IdN pure sequencing E.
 Definition HmE := promonad_conjugate_seq P P H H IdN pure sequencing E.

@@ -35,7 +35,7 @@ Declare Scope set_scope.
 Delimit Scope set_scope with set.
 Open Scope set_scope.
 
-(** The three fields make the equality policy explicit:
+(** The packed set exposes three operations:
     - [carrier] is the type of representatives, also exposed by coercion
       so that [x : X] can mean [x : carrier X].
     - [carrier_equiv] is the specified equality between representatives.
@@ -50,7 +50,7 @@ Open Scope set_scope.
     independent is important when later constructions store equality evidence
     as data or use hom-sets at a different size. *)
 
-(** 三个字段显式给出集合的相等约定：
+(** 打包广集提供三个接口：
     - [carrier] 是代表的类型，并通过强制转换使 [x : X] 可以表示
       [x : carrier X]。
     - [carrier_equiv] 是代表之间指定的相等。
@@ -63,12 +63,37 @@ Open Scope set_scope.
     [u <= p]，也不要求 [p <= u]。后续构造可能把相等证据存为数据，或使用其他
     大小的 Hom 广集，因此须保留两者的独立性。 *)
 
-Record SetC
+Minks.Mixin HasEquiv@{u p} (A : Type@{u})
   :=
-  { carrier :> Type
-  ; carrier_equiv : crelation carrier
-  ; carrier_setoid :: Equivalence carrier_equiv
+  { set_equiv : crelation@{u p} A
+  ; set_equivalence : Equivalence set_equiv
   }.
+
+(** Package a carrier with its chosen equivalence. *)
+
+(** 将载体与选定的等价关系打包成广集。 *)
+
+Minks.Struct SetC@{u p}
+  over carrier : Type@{u}
+  with  hasEquiv as hasEquiv : HasEquiv@{u p} [carrier].
+
+Abbreviation carrier := SetC_carrier.
+
+(** Use the equivalence stored in [X] even when another structure is
+    available on the same carrier. *)
+
+(** 即使同一载体上另有其他结构，也使用 [X] 保存的等价关系。 *)
+
+Definition carrier_equiv (X : SetC) : crelation X
+  := @set_equiv X (hasEquiv X).
+
+(** Register the laws on the packed relation. Searching from the raw
+    carrier alone would leave the choice of equality undetermined. *)
+
+(** 在打包广集的指定相等上注册等价律。仅由裸载体无法确定所选的相等关系。 *)
+
+Global Instance carrier_setoid (X : SetC) : Equivalence (carrier_equiv X)
+  := @set_equivalence X (hasEquiv X).
 
 (** [x ≈S y] reads the equality from the ambient set, and [[≈S]] exposes
     the relation itself when an operation such as [Proper] needs it.
@@ -122,10 +147,9 @@ Arguments lower {_} _.
 
 Program Definition LiftS@{u p v q +} (X : SetC@{u p})
   : SetC@{v q}
-  :=
-  {|carrier := LiftT@{u v} X
-  ; carrier_equiv x y := LiftT@{p q} (lower x ≈S lower y)
-  |}.
+  := MakeSetC (LiftT@{u v} X)
+    {|set_equiv x y := LiftT@{p q} (lower x ≈S lower y)
+    |}.
 Next Obligation.
   split.
   - intros [x]. exact (Lift (reflexivity x)).

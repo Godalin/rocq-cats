@@ -232,17 +232,15 @@ Module CodeConversion.
 
 Program Definition Codes
   : SetC
-  :=
-  {|carrier := unit
-  ; carrier_equiv _ _ := unit
-  |}.
+  := MakeSetC unit
+    {|set_equiv _ _ := unit
+    |}.
 Next Obligation. split; red; intros; exact tt. Defined.
 Program Definition Values
   : SetC
-  :=
-  {|carrier := bool
-  ; carrier_equiv := eq
-  |}.
+  := MakeSetC bool
+    {|set_equiv := eq
+    |}.
 
 (** Conversion examines its equality witness, so opacity in the family or
     function equivalence operations would prevent this computation. *)

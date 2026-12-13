@@ -132,13 +132,20 @@ Defined.
 
 (** cocycle 广集采用此相等，不需要函数外延性。 *)
 
-Program Canonical TwoCocycleS
-  : SetC
+Program Definition TwoCocycleS_HasEquiv
+  : HasEquiv (TwoCocycle J M)
   :=
-  {|carrier := TwoCocycle J M
-  ; carrier_equiv := TwoCocycleEq
-  ; carrier_setoid := TwoCocycleEq_Equivalence
+  {|set_equiv := TwoCocycleEq
+  ; set_equivalence := TwoCocycleEq_Equivalence
   |}.
+
+(** Pack the selected equality as [TwoCocycleS]. *)
+
+(** 用选定的相等关系打包广集 [TwoCocycleS]。 *)
+
+Canonical TwoCocycleS
+  : SetC
+  := MakeSetC (TwoCocycle J M) TwoCocycleS_HasEquiv.
 
 (** Label every triangle by the unit. This selected cocycle is transparent. *)
 

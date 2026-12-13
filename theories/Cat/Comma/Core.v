@@ -95,13 +95,20 @@ Defined.
 
 (** 典范 Hom 广集保留方形，并比较两条侧边。 *)
 
-Program Canonical CommaHomS (X Y : CommaOb)
-  : SetC
+Program Definition CommaHomS_HasEquiv (X Y : CommaOb)
+  : HasEquiv (CommaHom X Y)
   :=
-  {|carrier := CommaHom X Y
-  ; carrier_equiv := CommaHomEq
-  ; carrier_setoid := CommaHomEq_Equivalence
+  {|set_equiv := CommaHomEq
+  ; set_equivalence := CommaHomEq_Equivalence
   |}.
+
+(** Pack the selected equality as [CommaHomS]. *)
+
+(** 用选定的相等关系打包广集 [CommaHomS]。 *)
+
+Canonical CommaHomS (X Y : CommaOb)
+  : SetC
+  := MakeSetC (CommaHom X Y) (CommaHomS_HasEquiv X Y).
 
 (** Identity side maps form a commuting square by the functor identity laws. *)
 

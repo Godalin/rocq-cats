@@ -123,10 +123,9 @@ Qed.
 
 Program Definition KripkeFunctionS (X : C)
   : SetC
-  :=
-  {|carrier := KripkeFunction F G X
-  ; carrier_equiv := KripkeFunctionEq
-  |}.
+  := MakeSetC (KripkeFunction F G X)
+    {|set_equiv := KripkeFunctionEq
+    |}.
 
 (** Restrict a function value along a world arrow by precomposing the
     supplied future arrow. The action on arguments is already at that
@@ -398,7 +397,7 @@ Proof. intros α β p X [h] Y f x. apply p. Qed.
 
 Global Instance KripkeUncurryN_proper
   : Proper (NatEq ==> NatEq) KripkeUncurryN.
-Proof. intros α β p X [h x]. apply p. Qed.
+Proof. intros α β p X [h x]. exact (p X (Lift h) X id x). Qed.
 
 (** A transpose is uniquely determined by its uncurried map. *)
 

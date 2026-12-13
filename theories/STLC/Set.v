@@ -46,10 +46,9 @@ Local Open Scope stlc_sub_scope.
 
 Program Definition TmS@{b e +} {B : Type@{b}} (Γ : Ctx B) (A : Ty B)
   : SetC@{b e}
-  :=
-  {|carrier := Tm Γ A
-  ; carrier_equiv := @TmEq@{b e _} B Γ A
-  |}.
+  := MakeSetC (Tm Γ A)
+    {|set_equiv := @TmEq@{b e _} B Γ A
+    |}.
 
 (** Substitutions with pointwise beta/eta equality, not raw [SubEq]. *)
 
@@ -57,10 +56,9 @@ Program Definition TmS@{b e +} {B : Type@{b}} (Γ : Ctx B) (A : Ty B)
 
 Program Definition SubS@{b e +} {B : Type@{b}} (Δ Γ : Ctx B)
   : SetC@{b e}
-  :=
-  {|carrier := Sub Δ Γ
-  ; carrier_equiv := @SubTmEq@{b e _} B Δ Γ
-  |}.
+  := MakeSetC (Sub Δ Γ)
+    {|set_equiv := @SubTmEq@{b e _} B Δ Γ
+    |}.
 
 (** A renaming induces a respectful map between the term sets. *)
 

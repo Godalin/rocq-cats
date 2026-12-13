@@ -15,9 +15,15 @@ From Cats Require Import Cat.Core.
 
     [SetCat] 承担普通数学中集合范畴的作用；[SetC] 也用于 Yoneda 引理。 *)
 
+(** Unfold [FunS] once so that [apply] sees the pointwise argument of
+    hom equality through the packed category and setoid projections. *)
+
+(** 在打包时展开一次 [FunS]，使 [apply] 能透过范畴和广集的投影
+    识别态射相等的逐点参数。 *)
+
 Canonical SetCat@{u p +}
   : Cat
-  := MakeCat SetC@{u p}
+  := Eval unfold FunS in MakeCat SetC@{u p}
     {|CatHomSet := FunS
     ; cat_id _ := id_resp
     ; cat_comp _ _ _ := comp_resp

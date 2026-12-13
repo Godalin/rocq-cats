@@ -15,9 +15,10 @@ Proof.
   exists flipN. intro X. exists A.B.M.E.flip.
   split; intro b; apply Bool.negb_involutive.
 Defined.
-Definition pure (X Y : A.B.S.C) (f : Hom X Y) := reflexivity (promonad_pure H f).
+Definition pure (X Y : A.B.S.C) (f : Hom X Y)
+  := reflexivity (R := carrier_equiv (P (X,Y))) (promonad_pure H f).
 Definition sequencing (X Y Z : A.B.S.C) (x : P (X,Y)) (y : P (Y,Z))
-  := reflexivity (promonad_seq H x y).
+  := reflexivity (R := carrier_equiv (P (X,Z))) (promonad_seq H x y).
 Definition N := PromonadConjugateN P P H H IdN pure sequencing E.
 Definition F := PromonadConjugateF P P H H IdN pure sequencing E.
 Definition compare := PromonadConjugateIso P P H H IdN pure sequencing E.

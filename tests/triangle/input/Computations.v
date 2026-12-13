@@ -137,10 +137,9 @@ Defined.
 
 Program Definition WitnessS
   : SetC
-  :=
-  {|carrier := bool
-  ; carrier_equiv x y := bool
-  |}.
+  := MakeSetC bool
+    {|set_equiv x y := bool
+    |}.
 Next Obligation. split; red; intros; exact true. Defined.
 
 Definition W
@@ -231,11 +230,10 @@ Fail Definition automatic_pushout
 
 Program Definition DiscreteS
   : SetC
-  :=
-  {|carrier := bool
-  ; carrier_equiv := eq
-  ; carrier_setoid := eq_equivalence
-  |}.
+  := MakeSetC bool
+    {|set_equiv := eq
+    ; set_equivalence := eq_equivalence
+    |}.
 
 Definition DiscreteF
   : Fct (Δ^op) SetCat

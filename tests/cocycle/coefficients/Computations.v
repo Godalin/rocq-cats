@@ -52,14 +52,14 @@ Qed.
     a claim about a new mathematical model. *)
 
 Definition TokenS : SetC
-  := {|carrier := unit
-     ; carrier_equiv _ _ := bool
-     ; carrier_setoid :=
-         {|Equivalence_Reflexive _ := false
-         ; Equivalence_Symmetric _ _ w := w
-         ; Equivalence_Transitive _ _ _ w _ := w
-         |}
-     |}.
+  := MakeSetC unit
+    {|set_equiv _ _ := bool
+    ; set_equivalence :=
+      {|Equivalence_Reflexive _ := false
+      ; Equivalence_Symmetric _ _ w := w
+      ; Equivalence_Transitive _ _ _ w _ := w
+      |}
+    |}.
 
 Definition TokenCat : Cat
   := MakeCat unit

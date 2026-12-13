@@ -22,10 +22,9 @@ Definition tagged_equiv (x y : bool * nat)
 
 Program Definition TaggedS
   : SetC
-  :=
-  {|carrier := (bool * nat)%type
-  ; carrier_equiv := tagged_equiv
-  |}.
+  := MakeSetC (bool * nat)%type
+    {|set_equiv := tagged_equiv
+    |}.
 Next Obligation.
   split.
   - intros x. exact (eq_refl, false).
@@ -177,11 +176,10 @@ Fail Definition no_implicit_model : @HasInverse BoolS_Monoid (Monoid_hasMagma Bo
 
 Program Definition NativeTaggedS
   : SetC
-  :=
-  {|carrier := (bool * nat)%type
-  ; carrier_equiv := eq
-  ; carrier_setoid := eq_equivalence
-  |}.
+  := MakeSetC (bool * nat)%type
+    {|set_equiv := eq
+    ; set_equivalence := eq_equivalence
+    |}.
 
 (** Both maps preserve native equality, independently of any inverse law. *)
 

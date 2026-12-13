@@ -99,12 +99,19 @@ Qed.
 
 (** 典范匹配广集在载体中保留全部交叠数据，其投影支持从匹配数据类型反推广集。 *)
 
-Program Canonical SieveMatchingS
-  : SetC
+Program Definition SieveMatchingS_HasEquiv
+  : HasEquiv (SieveMatching g P)
   :=
-  {|carrier := SieveMatching g P
-  ; carrier_equiv := MatchingEq
+  {|set_equiv := MatchingEq
   |}.
+
+(** Pack the selected equality as [SieveMatchingS]. *)
+
+(** 用选定的相等关系打包广集 [SieveMatchingS]。 *)
+
+Canonical SieveMatchingS
+  : SetC
+  := MakeSetC (SieveMatching g P) SieveMatchingS_HasEquiv.
 
 (** A sieve overlap is exactly an equality of the generator restrictions
     in its presheaf. Membership witnesses need not agree. *)

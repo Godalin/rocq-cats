@@ -44,10 +44,9 @@ End CandidateRespectfulness.
 
 Program Definition TokenS
   : SetC
-  :=
-  {|carrier := bool
-  ; carrier_equiv _ _ := bool
-  |}.
+  := MakeSetC bool
+    {|set_equiv _ _ := bool
+    |}.
 Next Obligation. split; repeat intro; exact true. Defined.
 
 Program Definition TokenMagma

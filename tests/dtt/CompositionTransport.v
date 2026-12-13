@@ -76,7 +76,7 @@ From Stdlib Require Import Bool.
 
 (* Relation witnesses are data; composition uses the selected maps on them. *)
 Program Definition Tokens : SetC
-  := {|carrier := unit; carrier_equiv _ _ := bool|}.
+  := MakeSetC unit {|set_equiv _ _ := bool|}.
 Next Obligation. split; red; intros; exact false. Defined.
 
 Program Definition Flip : Tokens →r Tokens

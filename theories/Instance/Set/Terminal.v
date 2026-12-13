@@ -13,10 +13,9 @@ From Cats Require Import
 
 Program Definition UnitS@{u r}
   : SetC@{u r}
-  :=
-  {|carrier := unit
-  ; carrier_equiv := λ _ _, unit
-  |}.
+  := MakeSetC unit
+    {|set_equiv := λ _ _, unit
+    |}.
 Next Obligation.
   split; red; intros; exact tt.
 Defined.

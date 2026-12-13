@@ -10,8 +10,7 @@ From Cats.Set Require Import Core.
 
 Program Definition EmptyS@{u r}
   : SetC@{u r}
-  :=
-  {|carrier := Empty_set
-  ; carrier_equiv _ _ := unit
-  |}.
+  := MakeSetC Empty_set
+    {|set_equiv _ _ := unit
+    |}.
 Next Obligation. split; repeat intro; exact tt. Qed.

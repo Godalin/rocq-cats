@@ -192,10 +192,9 @@ Qed.
 Definition FamC_HasCat@{o h p l r u e s v q}
   : HasCat@{o h p l l} FamC@{u e s v q}
   :=
-  {|CatHomSet U V :=
-      {|carrier := FamF U V
-      ; carrier_equiv := FamFEq
-      ; carrier_setoid := FamFEq_Equivalence
+  {|CatHomSet U V := MakeSetC (FamF U V)
+      {|set_equiv := FamFEq
+      ; set_equivalence := FamFEq_Equivalence
       |}
   ; cat_id _ := fam_id@{v s u r q e}
   ; cat_comp _ _ _ := fam_comp

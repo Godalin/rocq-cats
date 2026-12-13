@@ -234,11 +234,10 @@ Program Definition Fct_HasCat (C D : Cat)
 
   (** Hom 广集以自然变换为载体，以逐点相等 [NatEq] 为指定关系。 *)
 
-  {|CatHomSet F G :=
-    {|carrier := F ⇒ G
-    ; carrier_equiv := NatEq
-    ; carrier_setoid := NatEq_Equivalence
-    |}
+  {|CatHomSet F G := MakeSetC (F ⇒ G)
+      {|set_equiv := NatEq
+      ; set_equivalence := NatEq_Equivalence
+      |}
 
   (** The identity transformation has an identity arrow at each object. *)
 

@@ -36,10 +36,9 @@ Fail Definition automatic_change_ccc_pullbacks : HasPullback SetCat
     the original pullback universal property along that isomorphism. *)
 
 Program Definition ExpChoiceS (S : SetC) : SetC
-  :=
-  {|carrier := (S * bool)%type
-  ; carrier_equiv x y := fst x ≈S fst y
-  |}.
+  := MakeSetC (S * bool)%type
+    {|set_equiv x y := fst x ≈S fst y
+    |}.
 Next Obligation.
   split.
   - intros x. reflexivity.

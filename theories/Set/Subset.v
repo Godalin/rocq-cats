@@ -17,10 +17,9 @@ From Cats.Set Require Export
 
 Program Definition SubsetS (X : SetC) (P : X → Type)
   : SetC
-  :=
-  {|carrier := ∃ x : X, P x
-  ; carrier_equiv x y := x.1 ≈S y.1
-  |}.
+  := MakeSetC (∃ x : X, P x)
+    {|set_equiv x y := x.1 ≈S y.1
+    |}.
 Next Obligation.
   split.
   - intros [x H]. reflexivity.

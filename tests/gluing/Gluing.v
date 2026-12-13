@@ -81,10 +81,9 @@ End SmallEquality.
 
 Program Definition TaggedGluingS
   : SetC
-  :=
-  {|carrier := (nat * bool)%type
-  ; carrier_equiv x y := ((fst x = fst y) * bool)%type
-  |}.
+  := MakeSetC (nat * bool)%type
+    {|set_equiv x y := ((fst x = fst y) * bool)%type
+    |}.
 Next Obligation.
   split.
   - intros x. exact (eq_refl, false).

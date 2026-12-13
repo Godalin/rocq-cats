@@ -77,11 +77,10 @@ Defined.
 
 Program Definition VtxChainS (n : nat)
   : SetC
-  :=
-  {|carrier := Chain (VtxCat T) n
-  ; carrier_equiv := VtxChainEq
-  ; carrier_setoid := VtxChainEq_Equivalence
-  |}.
+  := MakeSetC (Chain (VtxCat T) n)
+    {|set_equiv := VtxChainEq
+    ; set_equivalence := VtxChainEq_Equivalence
+    |}.
 
 (** Consecutive-arrow extraction preserves labelled diagram equality. *)
 

@@ -141,9 +141,8 @@ Definition ConeMap {J C : Cat} {D : Fct J C} (κ μ : ConeOb D)
 Program Definition ConeCat {J C : Cat} (D : Fct J C)
   : Cat
   := MakeCat (ConeOb D)
-    {|CatHomSet κ μ :=
-        {|carrier := ConeMap κ μ
-        ; carrier_equiv f g := f.1 ≈ g.1
+    {|CatHomSet κ μ := MakeSetC (ConeMap κ μ)
+        {|set_equiv f g := f.1 ≈ g.1
         |}
     ; cat_id κ := (id; _)
     ; cat_comp κ μ ν g f := (g.1 ∘ f.1; _)

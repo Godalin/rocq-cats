@@ -27,7 +27,7 @@ Proof. exact (fst vertical_consumer). Qed.
 End Vertical.
 
 (* Mediators inspect Type-valued cone witnesses. *)
-Program Definition N : SetC := {|carrier := nat; carrier_equiv _ _ := bool|}.
+Program Definition N : SetC := MakeSetC nat {|set_equiv _ _ := bool|}.
 Next Obligation. split; red; intros; exact false. Defined.
 Definition I : N →r N := id_resp.
 Definition candidate : is_pullback (C := SetCat) I I N I I.

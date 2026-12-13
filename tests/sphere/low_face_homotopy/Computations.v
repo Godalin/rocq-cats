@@ -113,10 +113,9 @@ Proof. vm_compute. reflexivity. Defined.
 
 Program Definition WitnessS
   : SetC
-  :=
-  {|carrier := bool
-  ; carrier_equiv x y := bool
-  |}.
+  := MakeSetC bool
+    {|set_equiv x y := bool
+    |}.
 Next Obligation.
   split.
   - intros x. exact true.

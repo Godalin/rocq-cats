@@ -81,10 +81,9 @@ Module SeparateChoices.
 
 Program Definition TokenS
   : SetC
-  :=
-  {|carrier := bool
-  ; carrier_equiv _ _ := unit
-  |}.
+  := MakeSetC bool
+    {|set_equiv _ _ := unit
+    |}.
 Next Obligation. split; red; intros; exact tt. Defined.
 
 Program Definition TokenTerminal (b : bool)

@@ -18,10 +18,9 @@ Local Open Scope nat_scope.
 
 Program Definition TaggedS
   : SetC
-  :=
-  {|carrier := (nat * bool)%type
-  ; carrier_equiv x y := fst x = fst y
-  |}.
+  := MakeSetC (nat * bool)%type
+    {|set_equiv x y := fst x = fst y
+    |}.
 Next Obligation. split; red; intros; congruence. Defined.
 
 Definition Q

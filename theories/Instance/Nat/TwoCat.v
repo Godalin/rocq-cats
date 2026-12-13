@@ -23,11 +23,10 @@ Local Open Scope nat_scope.
 Program Definition NatHomCat
   : Cat
   := MakeCat unit
-    {|CatHomSet _ _ :=
-      {|carrier := nat
-      ; carrier_equiv := eq
-      ; carrier_setoid := eq_equivalence
-      |}
+    {|CatHomSet _ _ := MakeSetC nat
+        {|set_equiv := eq
+        ; set_equivalence := eq_equivalence
+        |}
     ; cat_id _ := 0
     ; cat_comp _ _ _ m n := m + n
     |}.

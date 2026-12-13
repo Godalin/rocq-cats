@@ -14,10 +14,9 @@ From Cats Require Import
 
 Program Definition PbS {X Y Z : SetC} (f : X →r Z) (g : Y →r Z)
   : SetC
-  :=
-  {|carrier := ∃ x : X, ∃ y : Y, f x ≈S g y
-  ; carrier_equiv u v := u.1 ≈S v.1 ∧ u.2.1 ≈S v.2.1
-  |}.
+  := MakeSetC (∃ x : X, ∃ y : Y, f x ≈S g y)
+    {|set_equiv u v := u.1 ≈S v.1 ∧ u.2.1 ≈S v.2.1
+    |}.
 Next Obligation.
   split.
   - intros u. split; reflexivity.

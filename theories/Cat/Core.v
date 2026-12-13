@@ -620,10 +620,9 @@ Proof. destruct p. reflexivity. Qed.
 Program Definition ProdCat (C D : Cat)
   : Cat
   := MakeCat (@Ob C * @Ob D)
-    {|CatHomSet X Y :=
-        {|carrier := Hom (fst X) (fst Y) * Hom (snd X) (snd Y)
-        ; carrier_equiv := ProdEq HomEq HomEq
-        ; carrier_setoid := ProdEq_Equivalence _ _
+    {|CatHomSet X Y := MakeSetC (Hom (fst X) (fst Y) * Hom (snd X) (snd Y))
+        {|set_equiv := ProdEq HomEq HomEq
+        ; set_equivalence := ProdEq_Equivalence _ _
         |}
     ; cat_id _ := (id, id)
     ; cat_comp _ _ _ f g := (fst f ∘ fst g, snd f ∘ snd g)

@@ -78,10 +78,9 @@ Defined.
 
 Program Definition GeneratedS (A : Type) (R : crelation A)
   : SetC
-  :=
-  {|carrier := A
-  ; carrier_equiv := R^≈
-  |}.
+  := MakeSetC A
+    {|set_equiv := R^≈
+    |}.
 
 (** A generator-preserving function descends transparently to the generated
     setoid; only its respectfulness proof changes. *)

@@ -22,10 +22,9 @@ Local Open Scope nat_scope.
 
 Program Definition TupleS@{u p +} (X : SetC@{u p}) (n : nat)
   : SetC@{u p}
-  :=
-  {|carrier := Fin@{Set} n → X
-  ; carrier_equiv x y := ∀ i, x i ≈S y i
-  |}.
+  := MakeSetC (Fin@{Set} n → X)
+    {|set_equiv x y := ∀ i, x i ≈S y i
+    |}.
 Next Obligation.
   split.
   - intros x i. reflexivity.

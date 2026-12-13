@@ -19,9 +19,9 @@ Definition pure := promonad_map_comp_pure A.B.Q A.B.Q A.B.Q A.B.M.H A.B.M.H A.B.
 Definition sequencing := promonad_map_comp_seq A.B.Q A.B.Q A.B.Q A.B.M.H A.B.M.H A.B.M.H
   A.I.1 A.I.1 A.sequencing A.sequencing.
 Definition id_pure (X Y : A.B.S.C) (f : Hom X Y)
-  := reflexivity (promonad_pure A.B.M.H f).
+  := reflexivity (R := carrier_equiv (A.B.Q (X,Y))) (promonad_pure A.B.M.H f).
 Definition id_seq (X Y Z : A.B.S.C) (x : A.B.Q (X,Y)) (y : A.B.Q (Y,Z))
-  := reflexivity (promonad_seq A.B.M.H x y).
+  := reflexivity (R := carrier_equiv (A.B.Q (X,Z))) (promonad_seq A.B.M.H x y).
 Lemma double_eq : double ≈N IdN.
 Proof. intros XY f. exact (A.involutive XY f). Qed.
 Definition F := PromonadMapF A.B.Q A.B.Q A.B.M.H A.B.M.H double pure sequencing.
