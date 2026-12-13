@@ -112,7 +112,7 @@ Program Definition Sub_fmap {X Y : C}
 
 Proposition Sub_fmap_Ob {X Y : C}
     {f : Hom X Y} {r : Sub Y}
-  : SubToOb (Sub_fmap f r) = X ×[f,r] r.
+  : (Sub_fmap f r : C) = X ×[f,r] r.
 Proof. reflexivity. Qed.
 
 (** A factor through an inverse image is exactly a factor of the composite

@@ -72,7 +72,7 @@ Definition term_binary_sub {Δ : Ctx B} (z : Tm Δ Z) (a : Tm Δ A) : Sub Δ ΓZ
 (** 在到通用上下文的全部赋值处读取二元自然映射，目标单变量视图使用已接收赋值接口。 *)
 
 Program Definition TermBinaryAssignmentsN (α : Q ⇒ P U)
-  : SubstitutionSyntaxN@{b e l _ _ _ _ _ _ _} ΓZA U
+  : SubstitutionSyntaxN@{b e l _ _ _ _} ΓZA U
   := MakeNat
     {|nt Δ := {|func σ := sub_empty ▻Sub (α Δ (σ Z z0, σ A a0))|}|}
     {|nat_naturality := _|}.

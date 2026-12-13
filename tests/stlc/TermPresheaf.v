@@ -78,7 +78,7 @@ Fail Definition equality_above_no_beta_conversion
 (** Consume Yoneda on raw terms, then the accepted original transpose. *)
 Context (α : @ℎ1F (C^op) (Γ ▻ A) ⇒ P U).
 Definition equality_above_assignments
-  : SubstitutionSyntaxN@{b e l _ _ _ _ _ _ _} (Γ ▻ A) U
+  : SubstitutionSyntaxN@{b e l _ _ _ _} (Γ ▻ A) U
   := TermSingletonN U ∘Nv α.
 Example equality_above_yoneda_reconstruct (ζ : Sub Δ (Γ ▻ A))
   : TmEq@{b e _} ((α (Γ ▻ A) sub_id)[ζ]) (α Δ ζ).
@@ -98,7 +98,7 @@ Definition equality_above_application
   : @ℎ1F (C^op) ((∅ ▻ (ty_arr A U)) ▻ A) ⇒ P U
   := SingletonTermN U ∘Nv SubstitutionSyntaxOfTerm (singleton_eval A U).
 Definition equality_above_application_assignments
-  : SubstitutionSyntaxN@{b e l _ _ _ _ _ _ _} ((∅ ▻ (ty_arr A U)) ▻ A) U
+  : SubstitutionSyntaxN@{b e l _ _ _ _} ((∅ ▻ (ty_arr A U)) ▻ A) U
   := TermSingletonN U ∘Nv equality_above_application.
 Example equality_above_application_native
   : substitution_syntax_transpose equality_above_application_assignments (ty_arr A U) 𝟘 =
@@ -163,7 +163,7 @@ Fail Definition renaming_above_no_beta_conversion
 (** Consume Yoneda on raw terms, then the accepted original transpose. *)
 Context (α : @ℎ1F (C^op) (Γ ▻ A) ⇒ P U).
 Definition renaming_above_assignments
-  : SubstitutionSyntaxN@{b e l _ _ _ _ _ _ _} (Γ ▻ A) U
+  : SubstitutionSyntaxN@{b e l _ _ _ _} (Γ ▻ A) U
   := TermSingletonN U ∘Nv α.
 Example renaming_above_yoneda_reconstruct (ζ : Sub Δ (Γ ▻ A))
   : TmEq@{b e _} ((α (Γ ▻ A) sub_id)[ζ]) (α Δ ζ).
@@ -183,7 +183,7 @@ Definition renaming_above_application
   : @ℎ1F (C^op) ((∅ ▻ (ty_arr A U)) ▻ A) ⇒ P U
   := SingletonTermN U ∘Nv SubstitutionSyntaxOfTerm (singleton_eval A U).
 Definition renaming_above_application_assignments
-  : SubstitutionSyntaxN@{b e l _ _ _ _ _ _ _} ((∅ ▻ (ty_arr A U)) ▻ A) U
+  : SubstitutionSyntaxN@{b e l _ _ _ _} ((∅ ▻ (ty_arr A U)) ▻ A) U
   := TermSingletonN U ∘Nv renaming_above_application.
 Example renaming_above_application_native
   : substitution_syntax_transpose renaming_above_application_assignments (ty_arr A U) 𝟘 =

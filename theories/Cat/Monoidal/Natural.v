@@ -168,12 +168,11 @@ End MonoidalTransformations.
 Program Definition LaxMonoidalFctCat (C D : Cat)
     `{MC : !HasMonoidal C} `{MD : !HasMonoidal D}
   : Cat
-  :=
-  {|Ob := LaxMonoidalFct C D
-  ; HomSet := LaxMonoidalHomS
-  ; id := lax_monoidal_id
-  ; comp _ _ _ := lax_monoidal_comp
-  |}.
+  := MakeCat (LaxMonoidalFct C D)
+    {|CatHomSet := LaxMonoidalHomS
+    ; cat_id := lax_monoidal_id
+    ; cat_comp _ _ _ := lax_monoidal_comp
+    |}.
 Next Obligation.
   intros [β Hβ] [β' Hβ'] Eβ [α Hα] [α' Hα'] Eα O.
   exact (comp_proper (β O) (β' O) (Eβ O) (α O) (α' O) (Eα O)).

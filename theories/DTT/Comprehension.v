@@ -125,16 +125,15 @@ Context {C : Cat} (T : Fct (C^op) FamCat) `{HC : !HasContextExtension T}.
 
 Program Definition ContextTypeCat
   : Cat
-  :=
-  {|Ob := ContextType T
-  ; HomSet X Y :=
-      {|carrier := ContextMap T X Y
-      ; carrier_equiv := ContextMapEq T
-      ; carrier_setoid := ContextMapEq_Equivalence T
-      |}
-  ; id := context_map_id T
-  ; comp X Y Z := context_map_comp T
-  |}.
+  := MakeCat (ContextType T)
+    {|CatHomSet X Y :=
+        {|carrier := ContextMap T X Y
+        ; carrier_equiv := ContextMapEq T
+        ; carrier_setoid := ContextMapEq_Equivalence T
+        |}
+    ; cat_id := context_map_id T
+    ; cat_comp X Y Z := context_map_comp T
+    |}.
 Next Obligation.
   intros g g' [Hb He] f f' [Kb Ke]. split; apply comp_proper; assumption.
 Defined.

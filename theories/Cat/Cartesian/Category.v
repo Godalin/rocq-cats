@@ -45,13 +45,12 @@ Defined.
 
 (** 复用笛卡尔恒等与复合，以及普通函子定律。 *)
 
-Program Canonical CartCatCat@{o h p l +}
-  : Cat
+Program Definition CartCat_HasCat@{o h p l +}
+  : HasCat CartCat@{l o h p l}
   :=
-  {|Ob := CartCat@{l o h p l}
-  ; HomSet := CartFctS
-  ; id C := IdCartF C (hasTerminal C) (hasProduct C)
-  ; comp C D E G F := CompCartF G F
+  {|CatHomSet := CartFctS
+  ; cat_id C := IdCartF C (hasTerminal C) (hasProduct C)
+  ; cat_comp C D E G F := CompCartF G F
   |}.
 Next Obligation.
   intros F F' HF G G' HG. exact (CompF_proper F F' HF G G' HG).
@@ -59,6 +58,14 @@ Defined.
 Next Obligation. exact (CompF_id_r f). Defined.
 Next Obligation. exact (CompF_id_l f). Defined.
 Next Obligation. exact (CompF_assoc f g h). Defined.
+
+(** Pack the category of cartesian categories with the chosen structure. *)
+
+(** 用选定的结构打包笛卡尔范畴的范畴。 *)
+
+Canonical CartCatCat@{o h p l +}
+  : Cat
+  := MakeCat CartCat@{l o h p l} CartCat_HasCat.
 
 (** The one-point cartesian category inhabits each chosen universe profile. *)
 

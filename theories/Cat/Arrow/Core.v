@@ -158,16 +158,15 @@ Infix "∘Arr" := arrow_comp
 
 Program Definition Arr (C : Cat)
   : Cat
-  :=
-  {|Ob := ArrowOb C
-  ; HomSet A B :=
-    {|carrier := ArrowHom A B
-    ; carrier_equiv := ArrowHomEq
-    ; carrier_setoid := ArrowHomEq_Equivalence
-    |}
-  ; id := arrow_id
-  ; comp A B D := arrow_comp
-  |}.
+  := MakeCat (ArrowOb C)
+    {|CatHomSet A B :=
+      {|carrier := ArrowHom A B
+      ; carrier_equiv := ArrowHomEq
+      ; carrier_setoid := ArrowHomEq_Equivalence
+      |}
+    ; cat_id := arrow_id
+    ; cat_comp A B D := arrow_comp
+    |}.
 Next Obligation.
   intros g g' [Ht Hb] f f' [Kt Kb]. split; apply comp_proper; assumption.
 Qed.

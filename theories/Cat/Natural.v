@@ -226,21 +226,15 @@ Infix "∘Nv" := CompN
     [D] 的对应定律得到。这里的箭头相等比较自然变换，对象同构则比较函子。
     下文证明它与逐分量定义的自然同构等价，从而连接这两种描述。 *)
 
-Program Canonical FctCat (C D : Cat)
-  : Cat
+Program Definition Fct_HasCat (C D : Cat)
+  : HasCat (Fct C D)
   :=
-  (** Objects are functors from [C] to [D]. *)
-
-  (** 对象是从 [C] 到 [D] 的函子。 *)
-
-  {|Ob := Fct C D
-
   (** The hom-set has natural transformations as its carrier and pointwise
       equality [NatEq] as its specified relation. *)
 
   (** Hom 广集以自然变换为载体，以逐点相等 [NatEq] 为指定关系。 *)
 
-  ; HomSet F G :=
+  {|CatHomSet F G :=
     {|carrier := F ⇒ G
     ; carrier_equiv := NatEq
     ; carrier_setoid := NatEq_Equivalence
@@ -250,13 +244,13 @@ Program Canonical FctCat (C D : Cat)
 
   (** 恒等自然变换在每个对象处的分量都是恒等箭头。 *)
 
-  ; id _ := IdN
+  ; cat_id _ := IdN
 
   (** Composition is vertical composition, performed at each object. *)
 
   (** 复合是垂直复合，在每个对象处逐分量进行。 *)
 
-  ; comp _ _ _ := CompN
+  ; cat_comp _ _ _ := CompN
   |}.
 Next Obligation.
   intros a a' Ha b b' Hb O.
@@ -267,6 +261,14 @@ Next Obligation. intros O. simpl. cato. Qed.
 Next Obligation. intros O; simpl.
   rewrite comp_assoc. cato.
 Qed.
+
+(** Pack the functor category with the chosen structure. *)
+
+(** 用选定的结构打包函子范畴。 *)
+
+Canonical FctCat (C D : Cat)
+  : Cat
+  := MakeCat (Fct C D) (Fct_HasCat C D).
 
 (** Vertical composition preserves equality of natural transformations. *)
 

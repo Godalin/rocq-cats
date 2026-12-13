@@ -53,7 +53,7 @@ Open Scope cat_scope.
     identity uses one of the unit laws. The equivalence laws needed to join
     such steps already belong to [HomSet].
 
-    In [Cat@{o h p}], [o] is the object level, [h] the hom carrier level,
+    In [Cat@{o h p l r}], [o] is the object level, [h] the hom carrier level,
     and [p] the hom-equality witness level. Morphisms and their equality
     witnesses have independent sizes. Equivalence and properness laws may
     inhabit larger auxiliary universes, without forcing these levels equal.
@@ -69,7 +69,7 @@ Open Scope cat_scope.
     公理。例如，替换复合中的因子使用 [comp_proper]，去掉恒等箭头使用相应的
     单位律；串接这些推理步骤所需的等价律已由 [HomSet] 提供。
 
-    在 [Cat@{o h p}] 中，[o] 是对象层级，[h] 是 Hom 载体层级，[p] 是 Hom 相等
+    在 [Cat@{o h p l r}] 中，[o] 是对象层级，[h] 是 Hom 载体层级，[p] 是 Hom 相等
     见证层级。态射与其相等见证的大小独立，等价律及保相等定律可位于更大的
     辅助宇宙，不迫使这些层级相等。
 
@@ -77,95 +77,149 @@ Open Scope cat_scope.
     它的箭头是保相等映射，方程就是逐点集合相等。此处的一般理论已能直接操作
     Hom 广集，不必导入这个具体模型。 *)
 
-Record Cat@{o h p +}
+(** A category structure on a fixed object type chooses the hom-sets,
+    identities and composition together with their laws. *)
+
+(** 在固定对象类型上，范畴结构选取 Hom 广集、恒等态射、复合及其定律。 *)
+
+Minks.Mixin HasCat@{o h p +} (Ob : Type@{o})
   :=
-  (** [Ob] is the type of objects and the category's unique sort view.
-      A term [X : C] is an object of [C], also written [X : @Ob C]. *)
+  (** The chosen hom-set includes its specified equality and its laws. *)
 
-  (** [Ob] 是对象类型，也是范畴的唯一类型视图。
-      [X : C] 表示 [C] 的一个对象，也可写成 [X : @Ob C]。 *)
+  (** 选定的 Hom 广集包含指定相等及其定律。 *)
 
-  { Ob :> Type@{o}
+  { CatHomSet : Ob → Ob → SetC@{h p}
 
-  (** [HomSet X Y] is the set of arrows from [X] to [Y], including its
-      specified equivalence relation and equivalence laws. *)
+  (** [CatHom X Y] is the carrier of the hom-set: the type of individual arrows.
+      It is computed from [CatHomSet], rather than supplied separately. *)
 
-  (** [HomSet X Y] 是从 [X] 到 [Y] 的箭头广集，包含指定等价关系及其等价律。 *)
-
-  ; #[canonical=no] HomSet : Ob → Ob → SetC@{h p}
-
-  (** [Hom X Y] is the carrier of the hom-set: the type of individual arrows.
-      It is computed from [HomSet], rather than supplied separately. *)
-
-  (** [Hom X Y] 是 Hom 广集的载体，即单条箭头所属的类型。它由 [HomSet]
+  (** [CatHom X Y] 是 Hom 广集的载体，即单条箭头所属的类型。它由 [CatHomSet]
       计算得到，无须单独提供。 *)
 
-  ; Hom (X Y : Ob) : Type@{h}
-      := carrier (HomSet X Y)
+  ; CatHom (X Y : Ob) : Type@{h}
+    := carrier (CatHomSet X Y)
 
-  (** [HomEq f g] is the specified equality of parallel arrows, written
-      [f ≈ g] below. It is computed from [HomSet]. Its witnesses live in
+  (** [CatHomEq f g] is the specified equality of parallel arrows, written
+      [f ≈ g] below. It is computed from [CatHomSet]. Its witnesses live in
       [Type], so the interface retains their data. *)
 
-  (** [HomEq f g] 是平行箭头的指定相等，下文记为 [f ≈ g]。它由 [HomSet]
+  (** [CatHomEq f g] 是平行箭头的指定相等，下文记为 [f ≈ g]。它由 [CatHomSet]
       计算得到；相等见证位于 [Type]，接口保留其数据。 *)
 
-  ; HomEq {X Y} : Hom X Y → Hom X Y → Type@{p}
-  := carrier_equiv (HomSet X Y)
+  ; CatHomEq {X Y} : CatHom X Y → CatHom X Y → Type@{p}
+    := carrier_equiv (CatHomSet X Y)
 
-  (** [id] selects an identity arrow for each object. The object argument
+  (** [cat_id] selects an identity arrow for each object. The object argument
       is implicit; [id[X]] below makes the intended object explicit. *)
 
-  (** [id] 为每个对象选定恒等箭头。对象参数隐含传入；下文的 [id[X]]
+  (** [cat_id] 为每个对象选定恒等箭头。对象参数隐含传入；下文的 [id[X]]
       显式指定这个对象。 *)
 
-  ; id {X} : Hom X X
+  ; cat_id {X} : CatHom X X
 
-  (** [comp] composes [g : Hom X Y] with [f : Hom Y Z], producing
-      [f ∘ g : Hom X Z]. The right-hand arrow acts first. *)
+  (** [cat_comp] composes [g : CatHom X Y] with [f : CatHom Y Z], producing
+      [f ∘ g : CatHom X Z]. The right-hand arrow acts first. *)
 
-  (** [comp] 将 [g : Hom X Y] 与 [f : Hom Y Z] 复合，得到
-      [f ∘ g : Hom X Z]，右侧箭头先作用。 *)
+  (** [cat_comp] 将 [g : CatHom X Y] 与 [f : CatHom Y Z] 复合，得到
+      [f ∘ g : CatHom X Z]，右侧箭头先作用。 *)
 
-  ; comp {X Y Z} : Hom Y Z → Hom X Y → Hom X Z
+  ; cat_comp {X Y Z} : CatHom Y Z → CatHom X Y → CatHom X Z
 
-  (** [comp_proper] makes composition respectful in both arguments:
+  (** [cat_comp_proper] makes composition respectful in both arguments:
       [f ≈ f'] and [g ≈ g'] imply [f ∘ g ≈ f' ∘ g']. The [::] registers
       this field as an inherited instance for setoid rewriting. *)
 
-  (** [comp_proper] 要求复合对两个参数都保相等：由 [f ≈ f'] 和 [g ≈ g']
+  (** [cat_comp_proper] 要求复合对两个参数都保相等：由 [f ≈ f'] 和 [g ≈ g']
       得到 [f ∘ g ≈ f' ∘ g']。[::] 将此字段注册为继承实例，供广集重写使用。 *)
 
-  ; comp_proper {X Y Z}
-    :: Proper (@HomEq Y Z
-          ==> @HomEq X Y
-          ==> @HomEq X Z)
-        comp
+  ; cat_comp_proper {X Y Z}
+    :: Proper (@CatHomEq Y Z
+          ==> @CatHomEq X Y
+          ==> @CatHomEq X Z)
+        cat_comp
 
-  (** [comp_id_r] states [f ∘ id ≈ f], using the identity at the source. *)
+  (** [cat_comp_id_r] states [f ∘ cat_id ≈ f], using the identity at the source. *)
 
-  (** [comp_id_r] 给出 [f ∘ id ≈ f]，其中恒等箭头位于源对象。 *)
+  (** [cat_comp_id_r] 给出 [f ∘ cat_id ≈ f]，其中恒等箭头位于源对象。 *)
 
-  ; comp_id_r {X Y : Ob} (f : Hom X Y)
-    : HomEq (comp f id) f
+  ; cat_comp_id_r {X Y : Ob} (f : CatHom X Y)
+    : CatHomEq (cat_comp f cat_id) f
 
-  (** [comp_id_l] states [id ∘ f ≈ f], using the identity at the target. *)
+  (** [cat_comp_id_l] states [cat_id ∘ f ≈ f], using the identity at the target. *)
 
-  (** [comp_id_l] 给出 [id ∘ f ≈ f]，其中恒等箭头位于目标对象。 *)
+  (** [cat_comp_id_l] 给出 [cat_id ∘ f ≈ f]，其中恒等箭头位于目标对象。 *)
 
-  ; comp_id_l {X Y : Ob} (f : Hom X Y)
-    : HomEq (comp id f) f
+  ; cat_comp_id_l {X Y : Ob} (f : CatHom X Y)
+    : CatHomEq (cat_comp cat_id f) f
 
-  (** [comp_assoc] states [(f ∘ g) ∘ h ≈ f ∘ (g ∘ h)]. It permits
+  (** [cat_comp_assoc] states [(f ∘ g) ∘ h ≈ f ∘ (g ∘ h)]. It permits
       regrouping a composable chain without changing its order. *)
 
-  (** [comp_assoc] 给出 [(f ∘ g) ∘ h ≈ f ∘ (g ∘ h)]，允许改变可复合箭头链
+  (** [cat_comp_assoc] 给出 [(f ∘ g) ∘ h ≈ f ∘ (g ∘ h)]，允许改变可复合箭头链
       的括号，而不改变箭头顺序。 *)
 
-  ; comp_assoc {X Y Z W}
-      (f : Hom Z W) (g : Hom Y Z) (h : Hom X Y)
-    : HomEq (comp (comp f g) h) (comp f (comp g h))
+  ; cat_comp_assoc {X Y Z W}
+      (f : CatHom Z W) (g : CatHom Y Z) (h : CatHom X Y)
+    : CatHomEq (cat_comp (cat_comp f g) h) (cat_comp f (cat_comp g h))
   }.
+
+(** The object type is the primary view of a category. It determines the
+    domain of the chosen structure, so [X : C] means [X : @Ob C]. *)
+
+(** 对象类型是范畴的主要视图，决定选定结构的定义域。
+    [X : C] 即 [X : @Ob C]。 *)
+
+Minks.Struct Cat@{o h p l r}
+  over objects : Type@{o}
+  with  hasCat as hasCat : HasCat@{o h p l r} [objects].
+
+Abbreviation Ob := Cat_objects.
+
+(** ** Operations of a Packed Category
+
+    Several category structures may share an object type, as [C] and its
+    opposite do. Select the structure stored in [c] for every operation
+    and law. The two auxiliary universe bounds need not coincide. *)
+
+(** ** 打包范畴上的运算
+
+    同一对象类型可以承载不同的范畴结构，例如原范畴及其反范畴。
+    各运算和定律统一取自 [c] 保存的结构，两个辅助宇宙界不必相同。 *)
+
+Section PackedCategory.
+Universes o h p l r.
+Context {c : Cat@{o h p l r}}.
+
+Definition HomSet : c → c → SetC@{h p} := @CatHomSet c (hasCat c).
+
+Definition Hom (X Y : c) : Type@{h} := @CatHom c (hasCat c) X Y.
+
+Definition HomEq {X Y : c} : Hom X Y → Hom X Y → Type@{p}
+  := @CatHomEq c (hasCat c) X Y.
+
+Definition id {X : c} : Hom X X := @cat_id c (hasCat c) X.
+
+Definition comp {X Y Z : c} : Hom Y Z → Hom X Y → Hom X Z
+  := @cat_comp c (hasCat c) X Y Z.
+
+Global Instance comp_proper {X Y Z : c}
+  : Proper (@HomEq Y Z ==> @HomEq X Y ==> @HomEq X Z) comp
+  := @cat_comp_proper c (hasCat c) X Y Z.
+
+Definition comp_id_r {X Y : c} (f : Hom X Y)
+  : HomEq (comp f id) f
+  := @cat_comp_id_r c (hasCat c) X Y f.
+
+Definition comp_id_l {X Y : c} (f : Hom X Y)
+  : HomEq (comp id f) f
+  := @cat_comp_id_l c (hasCat c) X Y f.
+
+Definition comp_assoc {X Y Z W : c}
+    (f : Hom Z W) (g : Hom Y Z) (h : Hom X Y)
+  : HomEq (comp (comp f g) h) (comp f (comp g h))
+  := @cat_comp_assoc c (hasCat c) X Y Z W f g h.
+
+End PackedCategory.
 
 (** Category parameters of arrow operations remain implicit and are
     inferred from their objects; the category itself is explicit data.
@@ -213,7 +267,7 @@ Arguments comp_id_l {_ _ _} _.
 Arguments comp_id_r {_ _ _} _.
 Arguments comp_assoc {_ _ _ _ _} _ _ _.
 
-Bind Scope ob_scope with Ob.
+Bind Scope ob_scope with Cat_objects.
 Bind Scope hom_scope with Hom.
 
 Notation "'Hom[' C ']'" := (@Hom C)
@@ -511,12 +565,11 @@ Notation "f _*" := (comp_l_resp (f := f))
 
 Program Definition op (C : Cat)
   : Cat
-  :=
-  {|Ob := C
-  ; HomSet X Y := HomSet Y X
-  ; id _ := id
-  ; comp _ _ _ f g := comp g f
-  |}.
+  := MakeCat C
+    {|CatHomSet X Y := HomSet Y X
+    ; cat_id _ := id
+    ; cat_comp _ _ _ f g := comp g f
+    |}.
 Next Obligation.
   intros x x' Hx y y' Hy.
   rewrite Hx, Hy.
@@ -566,16 +619,15 @@ Proof. destruct p. reflexivity. Qed.
 
 Program Definition ProdCat (C D : Cat)
   : Cat
-  :=
-  {|Ob := @Ob C * @Ob D
-  ; HomSet X Y :=
-      {|carrier := Hom (fst X) (fst Y) * Hom (snd X) (snd Y)
-      ; carrier_equiv := ProdEq HomEq HomEq
-      ; carrier_setoid := ProdEq_Equivalence _ _
-      |}
-  ; id _ := (id, id)
-  ; comp _ _ _ f g := (fst f ∘ fst g, snd f ∘ snd g)
-  |}.
+  := MakeCat (@Ob C * @Ob D)
+    {|CatHomSet X Y :=
+        {|carrier := Hom (fst X) (fst Y) * Hom (snd X) (snd Y)
+        ; carrier_equiv := ProdEq HomEq HomEq
+        ; carrier_setoid := ProdEq_Equivalence _ _
+        |}
+    ; cat_id _ := (id, id)
+    ; cat_comp _ _ _ f g := (fst f ∘ fst g, snd f ∘ snd g)
+    |}.
 Next Obligation. intros [fc fd] [gc gd] [H1c H1d].
   intros [hc hd] [jc jd] [H2c H2d]. split; simpl.
   rewrite H1c, H2c. reflexivity. rewrite H2d, H1d. reflexivity.

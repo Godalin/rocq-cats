@@ -193,8 +193,8 @@ Lemma gluing_exp_image_eval
           (GluingExp F X Y E q) X.
 Proof.
   split.
-  - cbn [comma_left commaSides fmap Gluing Comma comp comma_comp gluing_eval
-      GluingChangeF CommaChangeF comma_change_map].
+  - cbn [comma_left commaSides fmap Gluing Comma comp cat_comp hasCat
+      comma_comp gluing_eval GluingChangeF CommaChangeF comma_change_map].
     rewrite gluing_cross_left.
     etransitivity; [| apply comp_proper; [reflexivity | symmetry;
       exact (gluing_change_product_inv_left (GluingExp F X Y E q) X)]].
@@ -213,8 +213,8 @@ Proof.
     rewrite N.
     rewrite <- !comp_assoc, <- exp_cmp_eval, comp_assoc,
       <- cross_comp, comp_id_l. reflexivity.
-  - cbn [comma_right commaSides fmap Gluing Comma comp comma_comp gluing_eval
-      GluingChangeF CommaChangeF comma_change_map].
+  - cbn [comma_right commaSides fmap Gluing Comma comp cat_comp hasCat
+      comma_comp gluing_eval GluingChangeF CommaChangeF comma_change_map].
     rewrite gluing_cross_right.
     etransitivity; [| apply comp_proper; [reflexivity | symmetry;
       exact (gluing_change_product_inv_right (GluingExp F X Y E q) X)]].

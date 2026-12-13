@@ -57,10 +57,10 @@ Example renaming_below_target_forward : round_nat.1 ≈N α.1.
 Proof. exact (term_iso_image_forward A U α). Qed.
 Example renaming_below_target_inverse : InvN round_nat.1 round_nat.2 ≈N InvN α.1 α.2.
 Proof. exact (term_iso_image_inverse A U α). Qed.
-Definition renaming_below_source_forward :=
-  @term_iso_reflect_forward@{b e l _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} B A U q.
-Definition renaming_below_source_inverse :=
-  @term_iso_reflect_inverse@{b e l _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} B A U q.
+Example renaming_below_source_forward : round_src.1 ≈ q.1.
+Proof. exact (term_iso_reflect_forward A U q). Qed.
+Example renaming_below_source_inverse : round_src.2.1 ≈ q.2.1.
+Proof. exact (term_iso_reflect_inverse A U q). Qed.
 Example renaming_below_forward_actual_rewrite
   : (round_nat.1 ∘Nv IdN) ≈N (α.1 ∘Nv IdN).
 Proof. unfold round_nat, lifted. rewrite (term_iso_image_forward A U α). reflexivity. Qed.
@@ -146,10 +146,10 @@ Example renaming_above_target_forward : round_nat.1 ≈N α.1.
 Proof. exact (term_iso_image_forward A U α). Qed.
 Example renaming_above_target_inverse : InvN round_nat.1 round_nat.2 ≈N InvN α.1 α.2.
 Proof. exact (term_iso_image_inverse A U α). Qed.
-Definition renaming_above_source_forward :=
-  @term_iso_reflect_forward@{b e l _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} B A U q.
-Definition renaming_above_source_inverse :=
-  @term_iso_reflect_inverse@{b e l _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} B A U q.
+Example renaming_above_source_forward : round_src.1 ≈ q.1.
+Proof. exact (term_iso_reflect_forward A U q). Qed.
+Example renaming_above_source_inverse : round_src.2.1 ≈ q.2.1.
+Proof. exact (term_iso_reflect_inverse A U q). Qed.
 Example renaming_above_forward_actual_rewrite
   : (round_nat.1 ∘Nv IdN) ≈N (α.1 ∘Nv IdN).
 Proof. unfold round_nat, lifted. rewrite (term_iso_image_forward A U α). reflexivity. Qed.

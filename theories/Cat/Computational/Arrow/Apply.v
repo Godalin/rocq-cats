@@ -204,7 +204,7 @@ Proof.
       split; reflexivity.
     - rewrite arrow_apply_pair_id, comp_id_l. reflexivity. }
   assert (Hqj : arr[AA; q] ∘ arr[AA; j] ≈ id[AA X]).
-  { rewrite <- fmap_comp. transitivity (arr[AA; id_resp (X := X)]).
+  { rewrite <- fmap_comp. transitivity (arr[AA; id[X]]).
     - apply fmap_proper. intros x. reflexivity.
     - apply fmap_id. }
   transitivity (arrow_apply_const (arr[AA; q] ∘ arr[AA; j])).

@@ -57,14 +57,13 @@ Program Definition RenS@{b r +} {B : Type@{b}} (Δ Γ : Ctx B)
 
 Program Definition RenamingCat@{b r l +} (B : Type@{b})
   : Cat@{b b r l l}
-  :=
-  {|Ob := Ctx B
-  ; HomSet := RenS@{b r}
-  ; id _ := ren_id
-  ; comp _ _ _ := ren_comp
-  ; comp_proper _ _ _ ρ ρ' h τ τ' k A x
-      := ren_comp_proper ρ ρ' h τ τ' k A x
-  |}.
+  := MakeCat (Ctx B)
+    {|CatHomSet := RenS@{b r}
+    ; cat_id _ := ren_id
+    ; cat_comp _ _ _ := ren_comp
+    ; cat_comp_proper _ _ _ ρ ρ' h τ τ' k A x
+        := ren_comp_proper ρ ρ' h τ τ' k A x
+    |}.
 Next Obligation. apply ren_comp_id_r. Defined.
 Next Obligation. apply ren_comp_id_l. Defined.
 Next Obligation. apply ren_comp_assoc. Defined.

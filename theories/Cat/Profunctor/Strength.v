@@ -353,12 +353,11 @@ Definition strong_prof_comp {P Q R : @StrongProf _ MC}
 
 Program Definition StrongProfCat
   : Cat
-  :=
-  {|Ob := @StrongProf _ MC
-  ; HomSet := StrongProfHomS
-  ; id := strong_prof_id
-  ; comp _ _ _ := strong_prof_comp
-  |}.
+  := MakeCat (@StrongProf _ MC)
+    {|CatHomSet := StrongProfHomS
+    ; cat_id := strong_prof_id
+    ; cat_comp _ _ _ := strong_prof_comp
+    |}.
 Next Obligation.
   intros [β Hβ] [β' Hβ'] Eβ [α Hα] [α' Hα'] Eα O.
   exact (comp_proper (β O) (β' O) (Eβ O) (α O) (α' O) (Eα O)).

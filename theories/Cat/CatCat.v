@@ -16,22 +16,29 @@ From Cats Require Import
     态射相等保留自然同构数据，因而此范畴中的同构是带拟逆函子及两个复合自然同构
     的范畴等价。这是一维影子；全部自然变换另由 [CatBicat] 的 Hom 范畴保留。 *)
 
-Canonical Structure CatCat
-  : Cat
+Definition Cat_HasCat
+  : HasCat Cat
   :=
-  {|Ob := Cat
-  ; HomSet C D :=
+  {|CatHomSet C D :=
       {|carrier := Fct C D
       ; carrier_equiv := NatIso
       ; carrier_setoid := NatIso_Equivalence
       |}
-  ; id _ := IdF
-  ; comp _ _ _ := CompF
-  ; comp_proper _ _ _ := CompF_proper
-  ; comp_id_r _ _ := CompF_id_r
-  ; comp_id_l _ _ := CompF_id_l
-  ; comp_assoc _ _ _ _ := CompF_assoc
+  ; cat_id _ := IdF
+  ; cat_comp _ _ _ := CompF
+  ; cat_comp_proper _ _ _ := CompF_proper
+  ; cat_comp_id_r _ _ := CompF_id_r
+  ; cat_comp_id_l _ _ := CompF_id_l
+  ; cat_comp_assoc _ _ _ _ := CompF_assoc
   |}.
+
+(** Pack the category of categories with the chosen structure. *)
+
+(** 用选定的结构打包范畴的范畴。 *)
+
+Canonical CatCat
+  : Cat
+  := MakeCat Cat Cat_HasCat.
 
 (** Successively larger categories of categories contain smaller ones.
     Right-associated annotations use fresh universe instances and the

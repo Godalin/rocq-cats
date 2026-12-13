@@ -23,7 +23,9 @@ Local Instance below_pc : HasProduct T := TyCat_HasProduct B.
 Local Instance below_ec : HasExponential below_pc := TyCat_HasExponential B.
 Local Instance below_setp : HasProduct SetCat@{b e _ l} := SetCat_HasProduct.
 (** Pin semantic b/e/l from About; remaining independent auxiliary bounds are inferred. *)
-Let K : Cat@{b l l l l} := TermFunctionCat@{b e l _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} Z.
+Let K : Cat@{b l l l l}
+  := TermFunctionCat@{b e l
+       _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} Z.
 Let S := @ExpContextCat T below_pc below_ec Z.
 Let R : Fct S K := TermContextSyntaxF Z.
 Let H : is_fully_faithful R := term_context_syntax_fully_faithful Z.
@@ -88,7 +90,9 @@ Local Instance above_pc : HasProduct T := TyCat_HasProduct B.
 Local Instance above_ec : HasExponential above_pc := TyCat_HasExponential B.
 Local Instance above_setp : HasProduct SetCat@{b e _ l} := SetCat_HasProduct.
 (** Pin semantic b/e/l from About; remaining independent auxiliary bounds are inferred. *)
-Let K : Cat@{b l l l l} := TermFunctionCat@{b e l _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} Z.
+Let K : Cat@{b l l l l}
+  := TermFunctionCat@{b e l
+       _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} Z.
 Let S := @ExpContextCat T above_pc above_ec Z.
 Let R : Fct S K := TermContextSyntaxF Z.
 Let H : is_fully_faithful R := term_context_syntax_fully_faithful Z.

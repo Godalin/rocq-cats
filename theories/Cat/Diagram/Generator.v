@@ -117,12 +117,11 @@ Defined.
 
 Program Definition GenDiagramCat (G : Graph) (C : Cat)
   : Cat
-  :=
-  {|Ob := G →G UnderlyingGraph C
-  ; HomSet := GenNatS
-  ; id := GenId
-  ; comp D E H := GenComp
-  |}.
+  := MakeCat (G →G UnderlyingGraph C)
+    {|CatHomSet := GenNatS
+    ; cat_id := GenId
+    ; cat_comp D E H := GenComp
+    |}.
 Next Obligation.
   intros α α' Hα β β' Hβ x. apply comp_proper; auto.
 Defined.

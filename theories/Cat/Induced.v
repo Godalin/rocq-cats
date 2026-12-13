@@ -16,13 +16,12 @@ From Cats Require Export
 
 Program Definition InducedCat {C : Cat} (O : Type) (j : O → @Ob C)
   : Cat
-  :=
-  {|Ob := O
-  ; HomSet X Y := HomSet (j X) (j Y)
-  ; id X := id
-  ; comp X Y Z := comp
-  ; comp_proper X Y Z := comp_proper
-  |}.
+  := MakeCat O
+    {|CatHomSet X Y := HomSet (j X) (j Y)
+    ; cat_id X := id
+    ; cat_comp X Y Z := comp
+    ; cat_comp_proper X Y Z := comp_proper
+    |}.
 Next Obligation. apply comp_id_r. Qed.
 Next Obligation. apply comp_id_l. Qed.
 Next Obligation. apply comp_assoc. Qed.

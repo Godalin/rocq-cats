@@ -31,15 +31,15 @@ Context (C : Cat@{o h p l l}) `{HP : !HasProduct C} `{HE : !HasExponential HP}.
 (** 显式将已有上下文运算打包为范畴。 *)
 
 Program Definition ExpContextCat (W : @Ob C) : Cat@{o h p l l}
-  := {|Ob := @Ob C
-      ; HomSet X Y := @HomSet C W (@exp C HP HE Y X)
-      ; id X := @exp_id C HP HE X W
-      ; comp X Y Z := @exp_comp C HP HE W X Y Z
-      ; comp_proper X Y Z := @exp_comp_proper C HP HE W X Y Z
-      ; comp_id_r X Y := @exp_comp_id_r C HP HE W X Y
-      ; comp_id_l X Y := @exp_comp_id_l C HP HE W X Y
-      ; comp_assoc X Y Z T := @exp_comp_assoc C HP HE W X Y Z T
-      |}.
+  := MakeCat (@Ob C)
+    {|CatHomSet X Y := @HomSet C W (@exp C HP HE Y X)
+    ; cat_id X := @exp_id C HP HE X W
+    ; cat_comp X Y Z := @exp_comp C HP HE W X Y Z
+    ; cat_comp_proper X Y Z := @exp_comp_proper C HP HE W X Y Z
+    ; cat_comp_id_r X Y := @exp_comp_id_r C HP HE W X Y
+    ; cat_comp_id_l X Y := @exp_comp_id_l C HP HE W X Y
+    ; cat_comp_assoc X Y Z T := @exp_comp_assoc C HP HE W X Y Z T
+    |}.
 
 (** Precompose with the given context arrow; objects are unchanged. *)
 

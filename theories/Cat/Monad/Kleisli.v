@@ -97,13 +97,12 @@ Qed.
 
 Program Definition KleisliCat
   : Cat
-  :=
-  {|Ob := C
-  ; HomSet X Y := @HomSet C X (M Y)
-  ; id X := η[M] X
-  ; comp _ _ _ g f := g ∘K[M] f
-  ; comp_proper X Y Z := @kleisli_comp_proper X Y Z
-  |}.
+  := MakeCat C
+    {|CatHomSet X Y := @HomSet C X (M Y)
+    ; cat_id X := η[M] X
+    ; cat_comp _ _ _ g f := g ∘K[M] f
+    ; cat_comp_proper X Y Z := @kleisli_comp_proper X Y Z
+    |}.
 Next Obligation. apply kleisli_comp_id_r. Qed.
 Next Obligation. apply kleisli_comp_id_l. Qed.
 Next Obligation. apply kleisli_comp_assoc. Qed.

@@ -244,11 +244,11 @@ Minks.Mixin HasInclusion {C : Cat} (X A : C)
 (** 子对象的定义域就是所选包含映射的定义域。 *)
 
 Minks.Struct Sub {C : Cat} (X : C)
-  over subObject : @Ob C
+  over subObject : Cat_objects C
   with  hasInclusion as hasInclusion : HasInclusion [C, X, subObject].
 
 Arguments MakeSub {_ _} _ _.
-Arguments SubToOb {_ _} _.
+Arguments SubToCat_objects {_ _} _.
 Arguments hasInclusion {_ _} _.
 Arguments sub_mono {_ _ _} _.
 

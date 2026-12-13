@@ -83,18 +83,25 @@ Next Obligation. exact (@fmap_comp _ _ _ _ (isFct T) X0 Y Z f g). Qed.
 (** 呈现及其已有态射构成范畴。原生 Hom 广集和全部范畴定律复用顶点函子理论，
     不要求呈现、函数或证明字段的相等。 *)
 
-Program Canonical VtxPresentationCat@{x e o h p l a b +}
-  : Cat
+Program Definition VtxPresentation_HasCat@{x e o h p l a b +}
+  : HasCat VtxPresentation@{x e o h p l a b}
   :=
-  {|Ob := VtxPresentation@{x e o h p l a b}
-  ; HomSet P Q := VtxFctS P Q
-  ; id P := VtxIdF P
-  ; comp P Q R G F := G ∘Fᵥ F
-  ; comp_proper P Q R := vertex_comp_proper
+  {|CatHomSet P Q := VtxFctS P Q
+  ; cat_id P := VtxIdF P
+  ; cat_comp P Q R G F := G ∘Fᵥ F
+  ; cat_comp_proper P Q R := vertex_comp_proper
   |}.
 Next Obligation. exact (vertex_comp_id_r f). Defined.
 Next Obligation. exact (vertex_comp_id_l f). Defined.
 Next Obligation. exact (vertex_comp_assoc f g h). Defined.
+
+(** Pack the category of vertex presentations with the chosen structure. *)
+
+(** 用选定的结构打包顶点呈现的范畴。 *)
+
+Canonical VtxPresentationCat@{x e o h p l a b +}
+  : Cat
+  := MakeCat VtxPresentation@{x e o h p l a b} VtxPresentation_HasCat.
 
 (** Repackage a presentation morphism between the bundled actions.
     Keep its maps, functor laws and transport witnesses. *)

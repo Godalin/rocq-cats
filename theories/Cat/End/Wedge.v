@@ -185,15 +185,14 @@ Definition WedgeMap {C D : Cat}
 Program Definition WedgeCat {C D : Cat}
     (F : Fct ((C^op) ×C C) D)
   : Cat
-  :=
-  {|Ob := WedgeOb F
-  ; HomSet κ μ :=
-      {|carrier := WedgeMap κ μ
-      ; carrier_equiv f g := f.1 ≈ g.1
-      |}
-  ; id κ := (id; _)
-  ; comp κ μ ν g f := (g.1 ∘ f.1; _)
-  |}.
+  := MakeCat (WedgeOb F)
+    {|CatHomSet κ μ :=
+        {|carrier := WedgeMap κ μ
+        ; carrier_equiv f g := f.1 ≈ g.1
+        |}
+    ; cat_id κ := (id; _)
+    ; cat_comp κ μ ν g f := (g.1 ∘ f.1; _)
+    |}.
 Next Obligation.
   split.
   - intros f. reflexivity.

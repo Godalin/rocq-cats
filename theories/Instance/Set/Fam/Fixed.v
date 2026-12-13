@@ -128,12 +128,11 @@ Infix "∘Fam" := fam_map_comp
 
 Program Definition FamSCat (X : SetC)
   : Cat
-  :=
-  {|Ob := FamS X
-  ; HomSet A B := A →FamS B
-  ; id := fam_map_id
-  ; comp A B D := fam_map_comp
-  |}.
+  := MakeCat (FamS X)
+    {|CatHomSet A B := A →FamS B
+    ; cat_id := fam_map_id
+    ; cat_comp A B D := fam_map_comp
+    |}.
 Next Obligation.
   intros g g' Hg f f' Hf x a. cbn.
   transitivity (g x (f' x a)).

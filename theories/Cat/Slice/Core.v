@@ -76,15 +76,14 @@ Infix "∘/C" := slice_comp
 
 Program Definition Slice (C : Cat) (X : C)
   : Cat
-  :=
-  {|Ob := SliceOb C X
-  ; HomSet A B :=
-    {|carrier := SliceHom A B
-    ; carrier_equiv f g := SliceHomToHom f ≈ SliceHomToHom g
-    |}
-  ; id := slice_id
-  ; comp A B D := slice_comp
-  |}.
+  := MakeCat (SliceOb C X)
+    {|CatHomSet A B :=
+      {|carrier := SliceHom A B
+      ; carrier_equiv f g := SliceHomToHom f ≈ SliceHomToHom g
+      |}
+    ; cat_id := slice_id
+    ; cat_comp A B D := slice_comp
+    |}.
 Next Obligation.
   split.
   - intros f. reflexivity.
