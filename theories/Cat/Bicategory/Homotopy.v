@@ -17,11 +17,10 @@ Local Open Scope bicat_scope.
 Program Definition BicatHomotopyCat (K : Bicat)
   : Cat
   := MakeCat K
-    {|CatHomSet X Y :=
-      {|carrier := X →₁ Y
-      ; carrier_equiv := @iso (HomCat X Y)
-      ; carrier_setoid := iso_Equivalence
-      |}
+    {|CatHomSet X Y := MakeSetC (X →₁ Y)
+        {|set_equiv := @iso (HomCat X Y)
+        ; set_equivalence := iso_Equivalence
+        |}
     ; cat_id X := 𝟙₁ X
     ; cat_comp X Y Z g f := g ∘₁ f
     |}.

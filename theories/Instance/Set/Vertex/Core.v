@@ -172,11 +172,10 @@ Defined.
 
 Program Definition VtxDiagramS (J : Cat)
   : SetC
-  :=
-  {|carrier := Fct J (VtxCat T)
-  ; carrier_equiv := VtxDiagramEq
-  ; carrier_setoid := VtxDiagramEq_Equivalence
-  |}.
+  := MakeSetC (Fct J (VtxCat T))
+    {|set_equiv := VtxDiagramEq
+    ; set_equivalence := VtxDiagramEq_Equivalence
+    |}.
 
 (** Forgetting vertex labels yields an ordinary natural isomorphism. *)
 

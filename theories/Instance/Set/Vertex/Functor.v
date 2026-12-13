@@ -185,14 +185,22 @@ Defined.
 
 (** 原生态射广集保留相互独立的载体及相等大小。 *)
 
-Program Canonical VtxFctS {X Y : SetC} {C D : Cat}
+Program Definition VtxFctS_HasEquiv {X Y : SetC} {C D : Cat}
+    (T : Fct (EqGpd X) C) (U : Fct (EqGpd Y) D)
+  : HasEquiv (T →ᵥ U)
+  :=
+  {|set_equiv := VtxFctEq
+  ; set_equivalence := VtxFctEq_Equivalence
+  |}.
+
+(** Pack the selected equality as [VtxFctS]. *)
+
+(** 用选定的相等关系打包广集 [VtxFctS]。 *)
+
+Canonical VtxFctS {X Y : SetC} {C D : Cat}
     (T : Fct (EqGpd X) C) (U : Fct (EqGpd Y) D)
   : SetC
-  :=
-  {|carrier := T →ᵥ U
-  ; carrier_equiv := VtxFctEq
-  ; carrier_setoid := VtxFctEq_Equivalence
-  |}.
+  := MakeSetC (T →ᵥ U) (VtxFctS_HasEquiv T U).
 
 (** Forgetting the prescribed components gives an ordinary natural
     isomorphism of the underlying functors. *)

@@ -190,11 +190,19 @@ Qed.
 
 (** 在运输后比较第二坐标的依赖和广集。 *)
 
-Program Canonical SigS (X : SetC) (Y : FamS X)
+Program Definition SigS_HasEquiv (X : SetC) (Y : FamS X)
+  : HasEquiv (∃ x : X, Y x)
   :=
-  {|carrier := ∃ x : X, Y x
-  ; carrier_equiv := SigEq
+  {|set_equiv := SigEq
   |}.
+
+(** Pack the selected equality as [SigS]. *)
+
+(** 用选定的相等关系打包广集 [SigS]。 *)
+
+Canonical SigS (X : SetC) (Y : FamS X)
+  : SetC
+  := MakeSetC (∃ x : X, Y x) (SigS_HasEquiv X Y).
 
 (** The respectful first projection from a dependent-sum setoid. *)
 
@@ -221,10 +229,9 @@ Defined.
 
 Program Definition FiberS {E X : SetC} (f : E →r X) (x : X)
   : SetC
-  :=
-  {|carrier := ∃ u : E, f u ≈S x
-  ; carrier_equiv a b := a.1 ≈S b.1
-  |}.
+  := MakeSetC (∃ u : E, f u ≈S x)
+    {|set_equiv a b := a.1 ≈S b.1
+    |}.
 Next Obligation.
   split.
   - intros a. reflexivity.

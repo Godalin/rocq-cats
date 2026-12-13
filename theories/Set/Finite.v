@@ -47,10 +47,9 @@ Fixpoint fin_rank {n : nat}
 
 Program Definition FinS@{u p +} (n : nat)
   : SetC@{u p}
-  :=
-  {|carrier := Fin n
-  ; carrier_equiv x y := (x = y : Type@{p})
-  |}.
+  := MakeSetC (Fin n)
+    {|set_equiv x y := (x = y : Type@{p})
+    |}.
 Next Obligation.
   split.
   - intros x. reflexivity.

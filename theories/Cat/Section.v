@@ -36,11 +36,10 @@ Defined.
 Definition SectionOfS@{s l +} {C : Cat@{_ _ _ l l}}
     {X Y : @Ob C} (p : Hom X Y)
   : SetC@{s _}
-  :=
-  {|carrier := ∃ s : Hom Y X, p ∘ s ≈ id
-  ; carrier_equiv := SectionOfEq p
-  ; carrier_setoid := SectionOfEq_Equivalence p
-  |}.
+  := MakeSetC (∃ s : Hom Y X, p ∘ s ≈ id)
+    {|set_equiv := SectionOfEq p
+    ; set_equivalence := SectionOfEq_Equivalence p
+    |}.
 
 Notation "'Sec(' p ')'" := (SectionOfS p) (format "Sec( p )") : cat_scope.
 

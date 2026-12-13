@@ -47,11 +47,10 @@ Local Open Scope stlc_tm_scope.
 
 Program Definition NeS@{b q +} {B : Type@{b}} (Γ : Ctx B) (A : Ty B)
   : SetC@{b q}
-  :=
-  {|carrier := Ne Γ A
-  ; carrier_equiv := @eq (Ne Γ A)
-  ; carrier_setoid := ltac:(split; red; intros; congruence)
-  |}.
+  := MakeSetC (Ne Γ A)
+    {|set_equiv := @eq (Ne Γ A)
+    ; set_equivalence := ltac:(split; red; intros; congruence)
+    |}.
 
 (** Long normal syntax with its native structural equality. *)
 
@@ -59,11 +58,10 @@ Program Definition NeS@{b q +} {B : Type@{b}} (Γ : Ctx B) (A : Ty B)
 
 Program Definition NfS@{b q +} {B : Type@{b}} (Γ : Ctx B) (A : Ty B)
   : SetC@{b q}
-  :=
-  {|carrier := Nf Γ A
-  ; carrier_equiv := @eq (Nf Γ A)
-  ; carrier_setoid := ltac:(split; red; intros; congruence)
-  |}.
+  := MakeSetC (Nf Γ A)
+    {|set_equiv := @eq (Nf Γ A)
+    ; set_equivalence := ltac:(split; red; intros; congruence)
+    |}.
 
 (** Reindex neutral syntax along one world arrow. *)
 

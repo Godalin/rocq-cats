@@ -159,11 +159,10 @@ Infix "∘Arr" := arrow_comp
 Program Definition Arr (C : Cat)
   : Cat
   := MakeCat (ArrowOb C)
-    {|CatHomSet A B :=
-      {|carrier := ArrowHom A B
-      ; carrier_equiv := ArrowHomEq
-      ; carrier_setoid := ArrowHomEq_Equivalence
-      |}
+    {|CatHomSet A B := MakeSetC (ArrowHom A B)
+        {|set_equiv := ArrowHomEq
+        ; set_equivalence := ArrowHomEq_Equivalence
+        |}
     ; cat_id := arrow_id
     ; cat_comp A B D := arrow_comp
     |}.

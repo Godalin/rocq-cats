@@ -92,7 +92,6 @@ Proof. intros g g' H f f' K. exact (path_comp_equiv H K). Qed.
 
 Program Definition PathS (G : Graph) (x y : G)
   : SetC
-  :=
-  {|carrier := x →*[G] y
-  ; carrier_equiv := PathEq
-  |}.
+  := MakeSetC (x →*[G] y)
+    {|set_equiv := PathEq
+    |}.

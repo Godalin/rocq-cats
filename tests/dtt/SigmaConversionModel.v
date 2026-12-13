@@ -27,8 +27,8 @@ Proof. reflexivity. Qed.
    Decoding reuses the original family through a respectful forgetful map. *)
 From Cats Require Import Instance.Set.CwF.
 Program Definition AliasCodes : SetC
-  := {|carrier := (bool * Code)%type
-      ; carrier_equiv x y := ((snd x = snd y) * bool)%type|}.
+  := MakeSetC (bool * Code)%type
+    {|set_equiv x y := ((snd x = snd y) * bool)%type|}.
 Next Obligation.
   split.
   - intros x. exact (eq_refl, false).

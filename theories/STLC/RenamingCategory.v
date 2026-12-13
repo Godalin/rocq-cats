@@ -45,10 +45,9 @@ Local Open Scope stlc_ren_scope.
 
 Program Definition RenS@{b r +} {B : Type@{b}} (Δ Γ : Ctx B)
   : SetC@{b r}
-  :=
-  {|carrier := Ren Δ Γ
-  ; carrier_equiv := @RenEq B Δ Γ
-  |}.
+  := MakeSetC (Ren Δ Γ)
+    {|set_equiv := @RenEq B Δ Γ
+    |}.
 
 (** The category laws are precisely the existing renaming laws. Auxiliary
     law bounds do not identify hom-equality evidence with the carrier. *)

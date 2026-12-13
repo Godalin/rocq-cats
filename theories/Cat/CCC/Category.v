@@ -46,13 +46,20 @@ Defined.
 
 (** Hom 广集保留完整函子及其选定证据。 *)
 
+Definition CCCFctS_HasEquiv (C D : CCC)
+  : HasEquiv (CCCFct C D)
+  :=
+  {|set_equiv := CCCFctEq
+  ; set_equivalence := CCCFctEq_Equivalence
+  |}.
+
+(** Pack the selected equality as [CCCFctS]. *)
+
+(** 用选定的相等关系打包广集 [CCCFctS]。 *)
+
 Canonical CCCFctS (C D : CCC)
   : SetC
-  :=
-  {|carrier := CCCFct C D
-  ; carrier_equiv := CCCFctEq
-  ; carrier_setoid := CCCFctEq_Equivalence
-  |}.
+  := MakeSetC (CCCFct C D) (CCCFctS_HasEquiv C D).
 
 (** The category laws are the existing functor unit and associativity
     comparisons; they require no equality of object maps or proof fields. *)

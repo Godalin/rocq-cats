@@ -10,7 +10,7 @@ From CatsTests.dtt Require Import UnitModel.
 Inductive Code := first_code | second_code | sum_code.
 Definition code_dec (x y : Code) : {x = y} + {x <> y}.
 Proof. decide equality. Defined.
-Program Definition Codes : SetC := {|carrier := Code; carrier_equiv := eq|}.
+Program Definition Codes : SetC := MakeSetC Code {|set_equiv := eq|}.
 Definition Values (c : Code) : SetC :=
   match c with
   | first_code => BoolS

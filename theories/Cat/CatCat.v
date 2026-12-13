@@ -19,10 +19,9 @@ From Cats Require Import
 Definition Cat_HasCat
   : HasCat Cat
   :=
-  {|CatHomSet C D :=
-      {|carrier := Fct C D
-      ; carrier_equiv := NatIso
-      ; carrier_setoid := NatIso_Equivalence
+  {|CatHomSet C D := MakeSetC (Fct C D)
+      {|set_equiv := NatIso
+      ; set_equivalence := NatIso_Equivalence
       |}
   ; cat_id _ := IdF
   ; cat_comp _ _ _ := CompF

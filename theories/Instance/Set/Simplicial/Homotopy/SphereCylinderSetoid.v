@@ -96,11 +96,10 @@ Context (KC : ∀ s, HasHornFillers X
 
 Program Definition TwoSphereCylinderS
   : SetC
-  :=
-  {|carrier := TwoSphereS X b
-  ; carrier_equiv := TwoSphereCylinderHomotopy X b
-  ; carrier_setoid := TwoSphereCylinderEquivalence X b KR KC
-  |}.
+  := MakeSetC (TwoSphereS X b)
+    {|set_equiv := TwoSphereCylinderHomotopy X b
+    ; set_equivalence := TwoSphereCylinderEquivalence X b KR KC
+    |}.
 
 (** Keep the triangle and fold a generated equality into an actual cylinder. *)
 

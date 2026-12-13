@@ -18,11 +18,10 @@ From Cats Require Import
 
 Program Definition FctS (C D : Cat)
   : SetC
-  :=
-  {|carrier := Fct C D
-  ; carrier_equiv := NatIso
-  ; carrier_setoid := NatIso_Equivalence
-  |}.
+  := MakeSetC (Fct C D)
+    {|set_equiv := NatIso
+    ; set_equivalence := NatIso_Equivalence
+    |}.
 
 (** Precomposition is a respectful map of functor setoids. *)
 

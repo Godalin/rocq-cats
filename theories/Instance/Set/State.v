@@ -116,14 +116,14 @@ Next Obligation.
   destruct (k r) as [v s], (k r') as [v' s']. cbn in K |-.
   destruct K as [Hv Hs]. transitivity (v' s).
   - exact (Hv s).
-  - apply func_proper. exact Hs.
+  - exact (@func_proper _ _ v' s s' Hs).
 Defined.
 Next Obligation.
   intros k k' H r. cbn in *. specialize (H r).
   destruct (k r) as [v s], (k' r) as [v' s']. cbn in H |-.
   destruct H as [Hv Hs]. transitivity (v' s).
   - exact (Hv s).
-  - apply func_proper. exact Hs.
+  - exact (@func_proper _ _ v' s s' Hs).
 Defined.
 
 (** Stateful return is natural in its ordinary result type. *)

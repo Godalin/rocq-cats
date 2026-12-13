@@ -11,11 +11,19 @@ From Cats Require Import
 
 (** 具有逐分量相等的乘积广集。 *)
 
-Program Canonical ProdS (X Y : SetC)
+Program Definition ProdS_HasEquiv (X Y : SetC)
+  : HasEquiv (X * Y)
   :=
-  {|carrier := X * Y
-  ; carrier_equiv := ProdEq [≈S] [≈S]
+  {|set_equiv := ProdEq [≈S] [≈S]
   |}.
+
+(** Pack the selected equality as [ProdS]. *)
+
+(** 用选定的相等关系打包广集 [ProdS]。 *)
+
+Canonical ProdS (X Y : SetC)
+  : SetC
+  := MakeSetC (X * Y) (ProdS_HasEquiv X Y).
 
 Infix "×S" := ProdS
   (at level 40)

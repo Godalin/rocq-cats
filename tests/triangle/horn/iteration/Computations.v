@@ -18,10 +18,9 @@ Local Open Scope ordinal_scope.
 
 Program Definition WitnessS
   : SetC
-  :=
-  {|carrier := bool
-  ; carrier_equiv x y := bool
-  |}.
+  := MakeSetC bool
+    {|set_equiv x y := bool
+    |}.
 Next Obligation. split; red; intros; exact true. Defined.
 
 Definition W

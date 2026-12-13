@@ -17,11 +17,10 @@ Local Open Scope algebra_scope.
 
 Program Definition BoolS
   : SetC
-  :=
-  {|carrier := bool
-  ; carrier_equiv := eq
-  ; carrier_setoid := eq_equivalence
-  |}.
+  := MakeSetC bool
+    {|set_equiv := eq
+    ; set_equivalence := eq_equivalence
+    |}.
 
 (** The xor magma, explicitly selected rather than globally registered. *)
 

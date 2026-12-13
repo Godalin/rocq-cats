@@ -157,10 +157,8 @@ Proof. intro x. reflexivity. Qed.
 
 Program Canonical FunS (X Y : SetC)
   : SetC
-  :=
-  {|carrier := X →r Y
-  ; carrier_equiv := FunEq
-  |}.
+  := MakeSetC (X →r Y)
+    {|set_equiv := FunEq|}.
 Next Obligation. split.
   - intros f x. reflexivity.
   - intros f g H x. symmetry. apply H.

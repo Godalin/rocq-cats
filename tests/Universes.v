@@ -227,6 +227,28 @@ Constraint Set < u.
 Constraint u < p.
 Context (X : SetC@{u p}) (Y : SetC@{p u}).
 
+(** Repacking selects the given equality even with a competing instance. *)
+
+Context (E : HasEquiv@{u p} X) `{other : !HasEquiv@{u p} X}.
+
+Example selected_equivalence
+  : carrier_equiv (MakeSetC X E) = @set_equiv X E
+  := eq_refl.
+
+Example selected_equivalence_laws
+  : carrier_setoid (MakeSetC X E) = @set_equivalence X E
+  := eq_refl.
+
+Example pointwise_hom_equality (f g : X →r X) (x : X)
+    (H : @HomEq SetCat X X f g)
+  : f x ≈S g x.
+Proof. apply H. Qed.
+
+Example selected_set_rewrite (f : MakeSetC X E →r Y)
+    (x y : MakeSetC X E) (H : x ≈S y)
+  : f x ≈S f y.
+Proof. rewrite H. reflexivity. Qed.
+
 Definition high_eq_set_id
   : X →r X
   := id_resp.

@@ -76,12 +76,19 @@ Qed.
 
 (** 以逐点相等比较相干截面的广集。 *)
 
-Program Canonical SectionS {X : SetC} (A : FamS X)
-  : SetC
+Program Definition SectionS_HasEquiv {X : SetC} (A : FamS X)
+  : HasEquiv (SectionS_resp A)
   :=
-  {|carrier := SectionS_resp A
-  ; carrier_equiv := SectionEq
+  {|set_equiv := SectionEq
   |}.
+
+(** Pack the selected equality as [SectionS]. *)
+
+(** 用选定的相等关系打包广集 [SectionS]。 *)
+
+Canonical SectionS {X : SetC} (A : FamS X)
+  : SetC
+  := MakeSetC (SectionS_resp A) (SectionS_HasEquiv A).
 
 (** ** Reindexing Sections *)
 

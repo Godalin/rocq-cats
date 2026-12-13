@@ -619,6 +619,16 @@ independent universe levels. Use `extends` only for registered structures.
 If several clients need a shared one-field parent, declare that structure
 explicitly with `over`.
 
+#### Specified equality in D4
+
+`MakeSetC A E` pairs a carrier with a chosen `HasEquiv A`. Use
+`carrier_equiv X` or `≈S` to read the relation selected by `X`, even if
+another equivalence on the same carrier is in scope. Name the equivalence
+component of a canonical model when several models would register the
+same projection head. Keep pointwise equality directly usable through
+`SetCat`. Check both orders of the carrier and witness universes, selected
+law reduction and actual rewriting in [Universes.v](../../tests/Universes.v).
+
 ### Wave E: final closure
 
 Re-scan the final source and include newly introduced interfaces. Check all

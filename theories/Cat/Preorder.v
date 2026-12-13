@@ -19,9 +19,8 @@ Program Definition PreorderCatAt@{x r p l} {X : Type@{x}}
     (R : crelation@{x r} X) `{HR : !PreOrder R}
   : Cat@{x r p l l}
   := MakeCat X
-    {|CatHomSet x y :=
-        {|carrier := R x y
-        ; carrier_equiv _ _ := unit
+    {|CatHomSet x y := MakeSetC (R x y)
+        {|set_equiv _ _ := unit
         |}
     ; cat_id x := reflexivity x
     ; cat_comp x y z g f := transitivity f g

@@ -15,11 +15,10 @@ From Cats Require Import
 
 Program Definition NatS@{u r}
   : SetC@{u r}
-  :=
-  {|carrier := nat
-  ; carrier_equiv := @eq nat
-  ; carrier_setoid := ltac:(split; red; intros; congruence)
-  |}.
+  := MakeSetC nat
+    {|set_equiv := @eq nat
+    ; set_equivalence := ltac:(split; red; intros; congruence)
+    |}.
 
 (** Zero as a respectful map from the terminal setoid. *)
 

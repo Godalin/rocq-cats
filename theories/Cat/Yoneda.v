@@ -48,11 +48,19 @@ Proof. exists IdN. intros Y. exists id. cato. Defined.
 
 (** 以逐点分量相等比较自然变换的广集。 *)
 
-Program Canonical Nat_SetS {C D : Cat} (F G : Fct C D)
+Program Definition Nat_SetS_HasEquiv {C D : Cat} (F G : Fct C D)
+  : HasEquiv (F ⇒ G)
   :=
-  {|carrier := F ⇒ G
-  ; carrier_equiv := NatEq
+  {|set_equiv := NatEq
   |}.
+
+(** Pack the selected equality as [Nat_SetS]. *)
+
+(** 用选定的相等关系打包广集 [Nat_SetS]。 *)
+
+Canonical Nat_SetS {C D : Cat} (F G : Fct C D)
+  : SetC
+  := MakeSetC (F ⇒ G) (Nat_SetS_HasEquiv F G).
 
 (** ** The Covariant Yoneda Correspondence
 

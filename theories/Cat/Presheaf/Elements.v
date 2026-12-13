@@ -116,11 +116,10 @@ Qed.
 Program Definition ElementsCat
   : Cat
   := MakeCat (PshElement P)
-    {|CatHomSet X Y :=
-      {|carrier := ElementMap P X Y
-      ; carrier_equiv := ElementMapEq
-      ; carrier_setoid := ElementMapEq_Equivalence
-      |}
+    {|CatHomSet X Y := MakeSetC (ElementMap P X Y)
+        {|set_equiv := ElementMapEq
+        ; set_equivalence := ElementMapEq_Equivalence
+        |}
     ; cat_id := element_map_id
     ; cat_comp X Y Z := element_map_comp
     |}.

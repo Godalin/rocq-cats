@@ -28,11 +28,10 @@ From Cats Require Import
 
 (** 保留原保结构函子，比较其底层函子。 *)
 
-Program Canonical CartFctS (C D : CartCat)
-  : SetC
+Program Definition CartFctS_HasEquiv (C D : CartCat)
+  : HasEquiv (@CartFct C D (hasTerminal C) (hasProduct C))
   :=
-  {|carrier := @CartFct C D (hasTerminal C) (hasProduct C)
-  ; carrier_equiv F G := (F : Fct C D) ≅N (G : Fct C D)
+  {|set_equiv F G := (F : Fct C D) ≅N (G : Fct C D)
   |}.
 Next Obligation.
   split.
@@ -40,6 +39,15 @@ Next Obligation.
   - intros F G H. symmetry. exact H.
   - intros F G H E K. transitivity (G : Fct C D); assumption.
 Defined.
+
+(** Pack the selected equality as [CartFctS]. *)
+
+(** 用选定的相等关系打包广集 [CartFctS]。 *)
+
+Canonical CartFctS (C D : CartCat)
+  : SetC
+  := MakeSetC (@CartFct C D (hasTerminal C) (hasProduct C))
+    (CartFctS_HasEquiv C D).
 
 (** Reuse cartesian identity and composition and the ordinary functor laws. *)
 

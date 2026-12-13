@@ -186,9 +186,8 @@ Program Definition WedgeCat {C D : Cat}
     (F : Fct ((C^op) ×C C) D)
   : Cat
   := MakeCat (WedgeOb F)
-    {|CatHomSet κ μ :=
-        {|carrier := WedgeMap κ μ
-        ; carrier_equiv f g := f.1 ≈ g.1
+    {|CatHomSet κ μ := MakeSetC (WedgeMap κ μ)
+        {|set_equiv f g := f.1 ≈ g.1
         |}
     ; cat_id κ := (id; _)
     ; cat_comp κ μ ν g f := (g.1 ∘ f.1; _)

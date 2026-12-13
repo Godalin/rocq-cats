@@ -75,14 +75,22 @@ Defined.
 
 (** 典范 Hom 广集保留全部分量箭头及其方形定律。 *)
 
-Program Canonical GenNatS {G : Graph} {C : Cat}
+Program Definition GenNatS_HasEquiv {G : Graph} {C : Cat}
+    (D E : G →G UnderlyingGraph C)
+  : HasEquiv (D ⇒G E)
+  :=
+  {|set_equiv := GenNatEq
+  ; set_equivalence := GenNatEq_Equivalence
+  |}.
+
+(** Pack the selected equality as [GenNatS]. *)
+
+(** 用选定的相等关系打包广集 [GenNatS]。 *)
+
+Canonical GenNatS {G : Graph} {C : Cat}
     (D E : G →G UnderlyingGraph C)
   : SetC
-  :=
-  {|carrier := D ⇒G E
-  ; carrier_equiv := GenNatEq
-  ; carrier_setoid := GenNatEq_Equivalence
-  |}.
+  := MakeSetC (D ⇒G E) (GenNatS_HasEquiv D E).
 
 (** Identity vertex arrows are natural on every generator. *)
 

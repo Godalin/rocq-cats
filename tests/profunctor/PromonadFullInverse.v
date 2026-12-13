@@ -9,10 +9,10 @@ Lemma faithful : is_faithful A.F.
 Proof.
   intros X Y f g H.
   transitivity (A.conjugateN (X,Y) (A.conjugateN (X,Y) f)).
-  - symmetry. apply A.involutive.
+  - symmetry. exact (A.involutive (X,Y) f).
   - transitivity (A.conjugateN (X,Y) (A.conjugateN (X,Y) g)).
     + apply func_proper. exact H.
-    + apply A.involutive.
+    + exact (A.involutive (X,Y) g).
 Qed.
 Definition H : is_fully_faithful A.F := (full,faithful).
 Definition I := PromonadFullIso A.B.Q A.B.Q A.B.M.H A.B.M.H A.I.1 A.pure A.sequencing H.

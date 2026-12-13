@@ -15,10 +15,9 @@ Local Open Scope nat_scope.
 
 Program Definition WitnessS
   : SetC
-  :=
-  {|carrier := bool
-  ; carrier_equiv x y := bool
-  |}.
+  := MakeSetC bool
+    {|set_equiv x y := bool
+    |}.
 Next Obligation.
   split.
   - intros x. exact true.

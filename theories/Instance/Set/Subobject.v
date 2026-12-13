@@ -26,11 +26,19 @@ Context {C : Cat} `{H : !HasPullback C}.
 
 (** 以相互分解为相等的子对象广集。 *)
 
-Program Canonical SubObjS (Z : C)
-  : SetC
+Program Definition SubObjS_HasEquiv (Z : C)
+  : HasEquiv (Sub Z)
   :=
-  {|carrier := Sub Z
+  {|set_equiv := Sub_eq Z
   |}.
+
+(** Pack the selected equality as [SubObjS]. *)
+
+(** 用选定的相等关系打包广集 [SubObjS]。 *)
+
+Canonical SubObjS (Z : C)
+  : SetC
+  := MakeSetC (Sub Z) (SubObjS_HasEquiv Z).
 
 (** Subobject inverse image is a contravariant setoid-valued functor. *)
 
