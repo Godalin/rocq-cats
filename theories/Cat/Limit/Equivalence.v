@@ -29,22 +29,23 @@ Local Open Scope hom_scope.
 (** 全忠实性反映候选极限锥；满性提升目标中介，忠实性反映其方程。 *)
 
 Definition fully_faithful_reflects_limit {J C D : Cat}
-    (F : Fct C D) (HF : is_fully_faithful F)
-    {K : Fct J C} {L : @Ob C} {κ : L ⇒Δ K}
+    {F : Fct C D} (HF : is_fully_faithful F)
+    {K : Fct J C} {L : C} {κ : L ⇒Δ K}
     (Hκ : is_limit (MapCone F κ))
   : is_limit κ.
 Proof.
   intros X μ.
   destruct (Hκ (F X) (MapCone F μ)) as [h Hh].
   destruct (fst HF X L h) as [f Hf].
-  exists f. refine {|this := _
-                   ; that := _
-                   |}.
+  exists f.
+  refine {|this := _
+         ; that := _
+         |}.
   - intros j. apply (snd HF).
     change (fmap F (κ j ∘ f) ≈ fmap F (μ j)).
-    rewrite fmap_comp, Hf. exact (@this _ _ _ _ _ Hh j).
+    rewrite fmap_comp, Hf. exact (this Hh j).
   - intros g Hg. apply (snd HF). transitivity h; [| symmetry; exact Hf].
-    apply (@that _ _ _ _ _ Hh). intros j.
+    apply (that Hh). intros j.
     change (fmap F (κ j) ∘ fmap F g ≈ fmap F (μ j)).
     rewrite <- fmap_comp. apply fmap_proper. exact (Hg j).
 Defined.
@@ -58,26 +59,26 @@ Defined.
 
     固定两个拟逆函子及其同构，将逆像图式的选定极限运输回原图式。 *)
 
-Section QuasiInverseLimits.
-Context {C D : Cat} (F : Fct C D) (G : Fct D C)
-    (u : (G ∘F F) ≅N IdF) (v : (F ∘F G) ≅N IdF).
+Section QuasiInvLimits.
+Context {C D : Cat} {F : Fct C D} {G : Fct D C}
+  (u : G ∘F F ≅N IdF) (v : F ∘F G ≅N IdF).
 
 (** A quasi-inverse functor preserves every candidate limit, by its
     constructed right-adjoint structure. *)
 
 (** 拟逆函子通过构造得到的右伴随结构保持任意候选极限。 *)
 
-Definition quasi_inverse_preserves_limit {J : Cat} {K : Fct J C}
-    {L : @Ob C} {κ : L ⇒Δ K} (Hκ : is_limit κ)
+Definition quasi_inv_preserves_limit {J : Cat} {K : Fct J C}
+    {L : C} {κ : L ⇒Δ K} (Hκ : is_limit κ)
   : is_limit (MapCone F κ)
-  := right_adjoint_preserves_limit (QuasiInverseAdj G F v u) Hκ.
+  := right_adjoint_preserves_limit (QuasiInvAdj v u) Hκ.
 
 (** Evaluate the target isomorphism on a diagram, without identifying
     the two parenthesizations of functor composition as records. *)
 
 (** 在图式上求值目标同构，不将函子复合的两种括号视为记录原生相等。 *)
 
-Program Definition QuasiInverseDiagramN {J : Cat} (K : Fct J D)
+Program Definition QuasiInvDiagramN {J : Cat} (K : Fct J D)
   : (F ∘F (G ∘F K)) ⇒ K
   := MakeNat {|nt j := v.1 (K j)|} {|nat_naturality := _|}.
 Next Obligation. exact (nat_naturality v.1 (fmap K f)). Qed.
@@ -86,8 +87,8 @@ Next Obligation. exact (nat_naturality v.1 (fmap K f)). Qed.
 
 (** 每个图式比较分量保留给定的逆。 *)
 
-Definition quasi_inverse_diagram_iso {J : Cat} (K : Fct J D)
-  : QuasiInverseDiagramN K ⦂ (F ∘F (G ∘F K)) ≅N K
+Definition quasi_inv_diagram_iso {J : Cat} (K : Fct J D)
+  : QuasiInvDiagramN K ⦂ (F ∘F (G ∘F K)) ≅N K
   := λ j, v.2 (K j).
 
 (** Choose a limit of a target diagram from a chosen limit of its inverse
@@ -95,18 +96,17 @@ Definition quasi_inverse_diagram_iso {J : Cat} (K : Fct J D)
 
 (** 由目标图式逆像的选定极限选择其极限；证明复用保持性及图式同构运输。 *)
 
-Program Definition QuasiInverseLimit {J : Cat} (K : Fct J D)
+Program Definition QuasiInv_HasLimit {J : Cat} (K : Fct J D)
     `{HL : !HasLimit C (G ∘F K)}
   : HasLimit D K
   :=
   {|Lim := F (lim (G ∘F K))
-  ; limit_cone := QuasiInverseDiagramN K ∘Nv
-      MapCone F (πlim[G ∘F K])
+  ; limit_cone := QuasiInvDiagramN K ∘Nv MapCone F (πlim[G ∘F K])
   |}.
 Next Obligation.
-  exact (limit_transport (QuasiInverseDiagramN K)
-    (quasi_inverse_diagram_iso K)
-    (quasi_inverse_preserves_limit (limit_universal (G ∘F K)))).
+  exact (limit_transport (QuasiInvDiagramN K)
+    (quasi_inv_diagram_iso K)
+    (quasi_inv_preserves_limit (limit_universal (G ∘F K)))).
 Defined.
 
 (** Transfer all selected limits of a shape, without choosing a global
@@ -114,20 +114,20 @@ Defined.
 
 (** 运输某形状的全部选定极限，不全局选择模型，也不对形状施加大小界。 *)
 
-Program Definition QuasiInverseLimits (J : Cat)
+Program Definition QuasiInv_HasLimitsOfShape (J : Cat)
     `{HL : !HasLimitsOfShape C J}
   : HasLimitsOfShape D J
   :=
-  {|hasLimit K := QuasiInverseLimit K
+  {|hasLimit K := QuasiInv_HasLimit K
   |}.
 
-End QuasiInverseLimits.
+End QuasiInvLimits.
 
 (** Transfer chosen limits along the ordinary category-equivalence view. *)
 
 (** 沿通常的范畴等价视图运输选定极限。 *)
 
-Definition EquivalenceLimits {C D : Cat} (e : C ≃C D) (J : Cat)
+Definition Equivalence_HasLimitsOfShape {C D : Cat} (e : C ≃C D) (J : Cat)
     `{HL : !HasLimitsOfShape C J}
   : HasLimitsOfShape D J
-  := QuasiInverseLimits e.1 e.2.1 (fst e.2.2) (snd e.2.2) J.
+  := QuasiInv_HasLimitsOfShape (fst e.2.2) (snd e.2.2) J.

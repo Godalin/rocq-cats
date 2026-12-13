@@ -69,6 +69,7 @@ the implemented batch have migrated; the remaining families are tracked below.
 | Natural transformation and isomorphism | `Nat`, `NatIso` | Retain suffix `N` |
 | Comparison | `cmp` | Reviewed exponential-comparison identifiers; module paths and prose stay unchanged |
 | Universe | `Univ` | Generic term; complete structure names specify object and result kinds |
+| Inverse | `Inv`, `inv` | Use `QuasiInv` and `quasi_inv` for quasi-inverses. Keep mathematical prose and module paths unchanged. |
 | Adjunction | `Adj` | Retain notation `⊣` |
 | Cartesian | `Cart` | Retain the complete `CartesianCat` hierarchy |
 | Diagonal | `Diag` | Keep the existing diagonal notation |
@@ -84,6 +85,57 @@ the implemented batch have migrated; the remaining families are tracked below.
 | Subobject | `SubObj` | A setoid of subobjects needs `S` |
 | Groupoid | `Gpd` | No change to `IsGroupoid C` in this batch |
 | Monoid, monoidal, monad | `Monoid`, `Monoidal`, `Monad` | Keep complete stems |
+
+## Equivalence transport
+
+Name a witness for a fixed subject `<subject>_<Class>`, including a relative
+interface assembled by a `Definition`. Keep the class name intact, as in
+`QuasiInv_HasLimitsOfShape`. A packed result uses the construction name
+`QuasiInvCCC`. See [the interface guide](HierarchyDevelopment.md#build-models-and-derived-structures-component-first)
+for the distinction between naming and registration.
+
+The new relative views are `QuasiInv_HasCart`, `Equivalence_HasCart`,
+`QuasiInv_HasCC` and `Equivalence_HasCC`. The following table maps the
+existing declarations.
+
+| Previous identifier | Current identifier | Source |
+| --- | --- | --- |
+| `quasi_inverse_faithful` | `quasi_inv_faithful` | [Cat/Equivalence/Core.v](../../theories/Cat/Equivalence/Core.v) |
+| `quasi_inverse_full` | `quasi_inv_full` | [Cat/Equivalence/Core.v](../../theories/Cat/Equivalence/Core.v) |
+| `quasi_inverse_fully_faithful` | `quasi_inv_fully_faithful` | [Cat/Equivalence/Core.v](../../theories/Cat/Equivalence/Core.v) |
+| `quasi_inverse_essentially_surjective` | `quasi_inv_essentially_surjective` | [Cat/Equivalence/Core.v](../../theories/Cat/Equivalence/Core.v) |
+| `equivalence_inverse_fully_faithful` | `equivalence_inv_fully_faithful` | [Cat/Equivalence/Core.v](../../theories/Cat/Equivalence/Core.v) |
+| `QuasiInverseAdj` | `QuasiInvAdj` | [Cat/Equivalence/Adjunction.v](../../theories/Cat/Equivalence/Adjunction.v) |
+| `EquivalenceInverseAdj` | `EquivalenceInvAdj` | [Cat/Equivalence/Adjunction.v](../../theories/Cat/Equivalence/Adjunction.v) |
+| `quasi_inverse_preserves_limit` | `quasi_inv_preserves_limit` | [Cat/Limit/Equivalence.v](../../theories/Cat/Limit/Equivalence.v) |
+| `QuasiInverseDiagramN` | `QuasiInvDiagramN` | [Cat/Limit/Equivalence.v](../../theories/Cat/Limit/Equivalence.v) |
+| `quasi_inverse_diagram_iso` | `quasi_inv_diagram_iso` | [Cat/Limit/Equivalence.v](../../theories/Cat/Limit/Equivalence.v) |
+| `QuasiInverseLimit` | `QuasiInv_HasLimit` | [Cat/Limit/Equivalence.v](../../theories/Cat/Limit/Equivalence.v) |
+| `QuasiInverseLimits` | `QuasiInv_HasLimitsOfShape` | [Cat/Limit/Equivalence.v](../../theories/Cat/Limit/Equivalence.v) |
+| `EquivalenceLimits` | `Equivalence_HasLimitsOfShape` | [Cat/Limit/Equivalence.v](../../theories/Cat/Limit/Equivalence.v) |
+| `QuasiInverseHasTerminal` | `QuasiInv_HasTerminal` | [Cat/Equivalence/Cartesian.v](../../theories/Cat/Equivalence/Cartesian.v) |
+| `QuasiInverseHasProduct` | `QuasiInv_HasProduct` | [Cat/Equivalence/Cartesian.v](../../theories/Cat/Equivalence/Cartesian.v) |
+| `quasi_inverse_product_π1` | `quasi_inv_product_π1` | [Cat/Equivalence/Cartesian.v](../../theories/Cat/Equivalence/Cartesian.v) |
+| `quasi_inverse_product_π2` | `quasi_inv_product_π2` | [Cat/Equivalence/Cartesian.v](../../theories/Cat/Equivalence/Cartesian.v) |
+| `QuasiInverseIsCartF` | `QuasiInv_IsCartF` | [Cat/Equivalence/Cartesian.v](../../theories/Cat/Equivalence/Cartesian.v) |
+| `QuasiInverseCartF` | `QuasiInvCartF` | [Cat/Equivalence/Cartesian.v](../../theories/Cat/Equivalence/Cartesian.v) |
+| `EquivalenceHasTerminal` | `Equivalence_HasTerminal` | [Cat/Equivalence/Cartesian.v](../../theories/Cat/Equivalence/Cartesian.v) |
+| `EquivalenceHasProduct` | `Equivalence_HasProduct` | [Cat/Equivalence/Cartesian.v](../../theories/Cat/Equivalence/Cartesian.v) |
+| `QuasiInverseExp` | `QuasiInvExp` | [Cat/Equivalence/CCC.v](../../theories/Cat/Equivalence/CCC.v) |
+| `quasi_inverse_eval` | `quasi_inv_eval` | [Cat/Equivalence/CCC.v](../../theories/Cat/Equivalence/CCC.v) |
+| `quasi_inverse_eval_fmap` | `quasi_inv_eval_fmap` | [Cat/Equivalence/CCC.v](../../theories/Cat/Equivalence/CCC.v) |
+| `quasi_inverse_eval_image` | `quasi_inv_eval_image` | [Cat/Equivalence/CCC.v](../../theories/Cat/Equivalence/CCC.v) |
+| `quasi_inverse_exponential_universal` | `quasi_inv_exponential_universal` | [Cat/Equivalence/CCC.v](../../theories/Cat/Equivalence/CCC.v) |
+| `QuasiInverseHasExponential` | `QuasiInv_HasExponential` | [Cat/Equivalence/CCC.v](../../theories/Cat/Equivalence/CCC.v) |
+| `QuasiInverseCCC` | `QuasiInvCCC` | [Cat/Equivalence/CCC.v](../../theories/Cat/Equivalence/CCC.v) |
+| `FullyFaithfulIsCCCF` | `FullyFaithful_IsCCCF` | [Cat/Equivalence/CCC.v](../../theories/Cat/Equivalence/CCC.v) |
+| `QuasiInverseIsCCCF` | `QuasiInv_IsCCCF` | [Cat/Equivalence/CCC.v](../../theories/Cat/Equivalence/CCC.v) |
+| `QuasiInverseCCCF` | `QuasiInvCCCF` | [Cat/Equivalence/CCC.v](../../theories/Cat/Equivalence/CCC.v) |
+| `EquivalenceInverseCCCF` | `EquivalenceInvCCCF` | [Cat/Equivalence/CCC.v](../../theories/Cat/Equivalence/CCC.v) |
+
+The library and regression suite passed `@check-library @check-tests`.
+[CCCTransport](../../tests/category/CCCTransport.v) checks selected
+witnesses, independent universes and computation through the new interfaces.
 
 ## Batch 1: implemented locally
 

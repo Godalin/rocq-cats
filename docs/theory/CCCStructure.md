@@ -190,25 +190,33 @@ clients; constructors do not register chosen model functors globally.
 
 ## Transport across specified equivalences
 
-## 沿指定等价运输
+For a specified equivalence `e : C ≃C D`, choose the smallest source
+interface that supplies the desired structure. Each construction returns
+a value on `D`. None registers a default model.
 
-[Equivalence.CCC](../../theories/Cat/Equivalence/CCC.v) explicitly constructs
-`EquivalenceCCC (C := HC) e` for a specified `e : C ≃C D` and a source bundle `HC : CCC`.
-It also exposes the general `QuasiInverseCCC (C := HC) F G u v`, where
-`u : G ∘F F ≅N IdF` and `v : F ∘F G ≅N IdF`. The latter preserves
-independent native hom/equality universes of the two categories. The supplied
-isomorphisms need not satisfy triangle equations; no additional choice,
-function equality or proof-field equality is assumed.
+| Source choice | Transport along `e` | Result |
+| --- | --- | --- |
+| `HasTerminal C` | `Equivalence_HasTerminal e` | `HasTerminal D` |
+| `HasProduct C` | `Equivalence_HasProduct e` | `HasProduct D` |
+| `HasCart C` | `Equivalence_HasCart e` | `HasCart D` |
+| `HasCC C` | `Equivalence_HasCC e` | `HasCC D` |
+| `HasCC C` | `EquivalenceCCC e` | `CCC` with underlying category `D` |
 
-[Equivalence.CCC](../../theories/Cat/Equivalence/CCC.v) 对指定的
-`e : C ≃C D` 及来源结构包 `HC : CCC` 显式构造 `EquivalenceCCC (C := HC) e`，并提供一般
-版本 `QuasiInverseCCC (C := HC) F G u v`，其中 `u : G ∘F F ≅N IdF`、
-`v : F ∘F G ≅N IdF`。一般版本保持两侧原生 Hom／相等宇宙独立。
-给定同构无须满足三角方程，也不假设额外选择、函数相等或证明字段相等。
+If two closed structures are available on `C`, use
+`Equivalence_HasCC e (HC := chosen)`. The packed form
+`EquivalenceCCC e (HC := chosen)` retains exactly the same choices.
+[The transport tests](../../tests/category/CCCTransport.v) check this by
+reduction and compute pairing, evaluation and currying on setoids.
 
-The construction has reusable prerequisites rather than model-specific proofs:
+[Equivalence.CCC](../../theories/Cat/Equivalence/CCC.v) infers the functors
+`F : Fct C D` and `G : Fct D C` from `u : G ∘F F ≅N IdF` and `v : F ∘F G ≅N IdF`.
+Use `QuasiInv_HasCC u v` for the relative interface or `QuasiInvCCC u v`
+for the bundle. With a source structure on `D`, swap the witnesses to
+transport in the other direction. These forms allow independent
+hom and equality universes on the two sides. They require no triangle
+identities or additional choice axioms.
 
-构造通过可复用前置理论完成，不依赖具体模型证明：
+The construction combines three general results.
 
 1. [Equivalence.Core](../../theories/Cat/Equivalence/Core.v) derives full
    faithfulness and specified object representatives from the quasi-inverse
@@ -216,32 +224,18 @@ The construction has reusable prerequisites rather than model-specific proofs:
    builds both adjunction directions from actual full preimages.
 2. [Limit.Equivalence](../../theories/Cat/Limit/Equivalence.v) reuses right-adjoint
    limit preservation and diagram-isomorphism transport for every specified
-   shape; fully faithful reflection needs no essential surjectivity.
+   shape. Fully faithful reflection needs no essential surjectivity.
    [Equivalence.Cartesian](../../theories/Cat/Equivalence/Cartesian.v) specializes
    this to empty and pair-shaped limits, choosing terminal objects and products
    independently.
 3. [Functor.Product](../../theories/Cat/Functor/Product.v) extracts product
-   comparison maps and naturality without terminal assumptions; the existing
+   comparison maps and naturality without terminal assumptions. The
    cartesian-functor interface delegates to it.
    [Exponential.Preservation](../../theories/Cat/Exponential/Preservation.v)
    reflects exponential candidates under fully faithful product-preserving
    functors, and preserves them when essential surjectivity is also specified.
 
-1. [Equivalence.Core](../../theories/Cat/Equivalence/Core.v) 从拟逆同构导出全忠实性
-   及指定对象代表；[Equivalence.Adjunction](../../theories/Cat/Equivalence/Adjunction.v)
-   由实际满性原像构造两个方向的伴随。
-2. [Limit.Equivalence](../../theories/Cat/Limit/Equivalence.v) 对任意指定形状复用
-   右伴随极限保持性及图式同构运输；全忠实反映不要求本质满性。
-   [Equivalence.Cartesian](../../theories/Cat/Equivalence/Cartesian.v) 将其特化为
-   空形状及对象对形状的极限，分别选择终对象及积。
-3. [Functor.Product](../../theories/Cat/Functor/Product.v) 抽取不要求终对象的积比较
-   及自然性，原笛卡尔函子接口委托它实现。
-   [Exponential.Preservation](../../theories/Cat/Exponential/Preservation.v) 在
-   全忠实且保持积的函子下反映指数候选；加入指定本质满性后也保持指数。
-
-The transported choices have these underlying objects:
-
-运输选择具有以下底层对象：
+The transported operations act on objects as follows.
 
 ```text
 T_D       := F T_C
@@ -253,18 +247,12 @@ For `E := G Y ^ G X`, evaluation is lifted through the fully faithful `G`.
 Its image is source evaluation after `u E` and the forward product comparison.
 The exponential universal property follows by changing its representing object
 along `u E`, then reflecting it through `G`. All mediators remain transparent.
-`EquivalenceCCCF (C := HC) e` and `EquivalenceInverseCCCF (C := HC) e` bundle the two
-preserving functors. More generally `QuasiInverseIsCCCF` preserves any specified
-CCC choices on both sides: exponential candidate uniqueness makes the usual
-canonical comparison invertible. Existing product-comparison, evaluation and
-curry laws apply directly to these bundles.
-
-令 `E := G Y ^ G X`，求值通过全忠实 `G` 提升；其像为来源求值与 `u E` 及正向
-积比较的复合。指数泛性质先沿 `u E` 更换表示对象，再经 `G` 反映得到；所有
-中介保持透明。`EquivalenceCCCF (C := HC) e` 及 `EquivalenceInverseCCCF (C := HC) e` 打包
-两个保持函子。更一般的 `QuasiInverseIsCCCF` 保持两侧任意指定 CCC 选择：
-指数候选唯一性使通常的规范比较可逆。已有积比较、求值及柯里化定律可直接用于
-这些函子包。
+For a packed source `S : CCC` and `e : (S : Cat) ≃C D`, use
+`EquivalenceCCCF (C := S) e` and `EquivalenceInvCCCF (C := S) e`
+for the two preserving functors. More generally, `QuasiInv_IsCCCF` works
+with arbitrary CCC choices on both sides. Exponential candidate uniqueness
+makes the canonical comparison invertible. Existing product-comparison,
+evaluation and curry laws apply directly.
 
 ## Internal hom equations
 

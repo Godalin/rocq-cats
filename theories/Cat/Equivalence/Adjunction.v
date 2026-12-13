@@ -22,14 +22,14 @@ Local Open Scope hom_scope.
     给定的两个同构之间满足三角方程。 *)
 
 Section FullyFaithfulAdj.
-Context {C D : Cat} (F : Fct C D) (G : Fct D C)
-    (HF : is_fully_faithful F) (v : (F ∘F G) ≅N IdF).
+Context {C D : Cat} {F : Fct C D} {G : Fct D C}
+  (HF : is_fully_faithful F) (v : F ∘F G ≅N IdF).
 
 (** Lift an arrow after composing with the inverse target component. *)
 
 (** 与目标分量的逆复合后提升箭头。 *)
 
-Definition ff_adjunct {X : @Ob C} {Y : @Ob D} (f : Hom (F X) Y)
+Definition ff_adjunct {X : C} {Y : D} (f : Hom (F X) Y)
   : Hom X (G Y)
   := (fst HF X (G Y) ((v.2 Y).1 ∘ f)).1.
 
@@ -38,7 +38,7 @@ Definition ff_adjunct {X : @Ob C} {Y : @Ob D} (f : Hom (F X) Y)
 
 (** 提升箭头在全忠实函子下具有指定的像；此方程控制全部 Hom 对应定律。 *)
 
-Lemma ff_adjunct_image {X : @Ob C} {Y : @Ob D} (f : Hom (F X) Y)
+Lemma ff_adjunct_image {X : C} {Y : D} (f : Hom (F X) Y)
   : fmap F (ff_adjunct f) ≈ (v.2 Y).1 ∘ f.
 Proof. exact (fst HF X (G Y) ((v.2 Y).1 ∘ f)).2. Qed.
 
@@ -46,24 +46,24 @@ Proof. exact (fst HF X (G Y) ((v.2 Y).1 ∘ f)).2. Qed.
 
 (** 正向 Hom 映射保持指定 Hom 相等。 *)
 
-Program Definition ff_adjunct_resp (X : @Ob C) (Y : @Ob D)
+Program Definition ff_adjunct_resp (X : C) (Y : D)
   : HomSet (F X) Y →r HomSet X (G Y)
   := MakeFunS_resp {|resp_func := ff_adjunct|}.
 Next Obligation.
   intros f g H. apply (snd HF).
   rewrite !ff_adjunct_image, H. reflexivity.
-Defined.
+Qed.
 
 (** The inverse hom map applies the functor and the supplied component. *)
 
 (** 逆向 Hom 映射先应用函子，再应用给定分量。 *)
 
-Program Definition ff_unadjunct_resp (X : @Ob C) (Y : @Ob D)
+Program Definition ff_unadjunct_resp (X : C) (Y : D)
   : HomSet X (G Y) →r HomSet (F X) Y
   := MakeFunS_resp {|resp_func g := v.1 Y ∘ fmap F g|}.
 Next Obligation.
   intros f g H. rewrite H. reflexivity.
-Defined.
+Qed.
 
 (** The inverse laws and naturality build an adjunction. Only the target
     natural isomorphism is used once full faithfulness is supplied. *)
@@ -73,8 +73,7 @@ Defined.
 Definition FullyFaithfulAdj
   : F ⊣ G.
 Proof.
-  refine (AdjOfHom F G ff_adjunct_resp ff_unadjunct_resp
-    _ _ _ _).
+  refine (AdjOfHom F G ff_adjunct_resp ff_unadjunct_resp _ _ _ _).
   - intros X Y f.
     change (v.1 Y ∘ fmap F (ff_adjunct f) ≈ f).
     rewrite ff_adjunct_image, <- comp_assoc,
@@ -84,12 +83,12 @@ Proof.
     rewrite ff_adjunct_image, <- comp_assoc,
       (fst (v.2 Y).2), comp_id_l. reflexivity.
   - intros X X' Y f h. apply (snd HF).
-    change (fmap F (ff_adjunct (f ∘ fmap F h)) ≈
-      fmap F (ff_adjunct f ∘ h)).
+    change (fmap F (ff_adjunct (f ∘ fmap F h))
+      ≈ fmap F (ff_adjunct f ∘ h)).
     rewrite fmap_comp, !ff_adjunct_image, comp_assoc. reflexivity.
   - intros X Y Y' k f. apply (snd HF).
-    change (fmap F (ff_adjunct (k ∘ f)) ≈
-      fmap F (fmap G k ∘ ff_adjunct f)).
+    change (fmap F (ff_adjunct (k ∘ f))
+      ≈ fmap F (fmap G k ∘ ff_adjunct f)).
     rewrite fmap_comp, !ff_adjunct_image, <- !comp_assoc.
     apply comp_proper; [| reflexivity].
     exact (nat_naturality (v.1 ^-1N v.2) k).
@@ -102,11 +101,11 @@ End FullyFaithfulAdj.
 
 (** 拟逆对的两个方向都可作为伴随，使用全忠实性定理而非额外相干假设。 *)
 
-Definition QuasiInverseAdj {C D : Cat}
-    (F : Fct C D) (G : Fct D C)
-    (u : (G ∘F F) ≅N IdF) (v : (F ∘F G) ≅N IdF)
+Definition QuasiInvAdj {C D : Cat}
+    {F : Fct C D} {G : Fct D C}
+    (u : G ∘F F ≅N IdF) (v : F ∘F G ≅N IdF)
   : F ⊣ G
-  := FullyFaithfulAdj F G (quasi_inverse_fully_faithful F G u v) v.
+  := FullyFaithfulAdj (quasi_inv_fully_faithful u v) v.
 
 (** The forward functor of a specified category equivalence is left adjoint
     to its specified inverse. *)
@@ -115,12 +114,12 @@ Definition QuasiInverseAdj {C D : Cat}
 
 Definition EquivalenceAdj {C D : Cat} (e : C ≃C D)
   : e.1 ⊣ e.2.1
-  := QuasiInverseAdj e.1 e.2.1 (fst e.2.2) (snd e.2.2).
+  := QuasiInvAdj (fst e.2.2) (snd e.2.2).
 
 (** Swapping the same data gives the opposite adjunction direction. *)
 
 (** 交换同一份数据给出反向伴随。 *)
 
-Definition EquivalenceInverseAdj {C D : Cat} (e : C ≃C D)
+Definition EquivalenceInvAdj {C D : Cat} (e : C ≃C D)
   : e.2.1 ⊣ e.1
-  := QuasiInverseAdj e.2.1 e.1 (snd e.2.2) (fst e.2.2).
+  := QuasiInvAdj (snd e.2.2) (fst e.2.2).

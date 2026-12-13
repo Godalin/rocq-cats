@@ -130,7 +130,12 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   Make any additional assumptions explicit.
 - Structures/constructions use capitalized names; helpers use `snake_case`.
   Use `is_*` for predicates, `Is*` for property classes, `Has*` for chosen
-  structures, `*Eq` for equivalences, and `<subject>_<Class>` for instances.
+  structures and `*Eq` for equivalences. Name witnesses of a class on a
+  subject `<subject>_<Class>` (e.g. `QuasiInv_HasTerminal`) for both
+  `Definition` and `Instance`. Decide registration separately. Keep packed
+  construction names such as `QuasiInvCCC` together.
+- Use `Inv` / `inv` for inverse in identifiers, including `QuasiInv` /
+  `quasi_inv`. Check both the stem and the class suffix during migrations.
 - Preserve abbreviations: `S` = setoid, `C` = category, `F` = functor,
   `N` = natural transformation, `r`/`resp` = respectful, `v` = vertical.
   `_resp` names respectful maps; `_proper` names preservation laws.

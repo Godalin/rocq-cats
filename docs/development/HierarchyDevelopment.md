@@ -56,6 +56,13 @@ Use the same construction order for a concrete model (such as `SetCat`) and
 for a structure derived on an existing category (such as the product tensor
 on a cartesian category).
 
+Name a class witness `<subject>_<Class>` whether it is a `Definition` or
+an `Instance`. For example, `QuasiInv_HasCC` supplies a choice on a fixed
+category, while `QuasiInvCCC` packs that choice with the category. Decide
+separately whether search should find the witness. When migrating a family,
+check its [stems and class names](Abbreviations.md#equivalence-transport)
+in declarations, proofs and clients.
+
 1. **Take interfaces, not a new bundle, as premises.** Work over the given
    `C : Cat`. Use `HasProduct C` for product reassociation alone and
    `HasCart C` when both the products and the terminal object are needed.
