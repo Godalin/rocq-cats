@@ -62,9 +62,9 @@ Arguments isMonoidObj {_ _} _ {_}.
 
 Minks.Struct MonoidObj (C : Cat)
     `{MC : !HasMonoidal C}
-  extends @Ob C
+  over monoidObject : @Ob C
   with  hasMonoidObj as hasMonoidObj
-    : HasMonoidObj [C, MC, carrier].
+    : HasMonoidObj [C, MC, monoidObject].
 
 Arguments MonoidObjToOb {_ _} _.
 Arguments MakeMonoidObj {_ _} _ _.

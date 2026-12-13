@@ -116,7 +116,7 @@ Minks.Struct ArrowApply (K : Cat@{o u p _ _})
   extends @Arrow (SetCat@{u p _ _}) K
     (CartCat_HasMonoidal (C := SetCat))
   with  hasArrowApply as hasArrowApply
-        : HasArrowApply [K, carrier, hasArrow].
+        : HasArrowApply [K, pureFunctor, hasArrow].
 
 End DynamicApplication.
 

@@ -76,9 +76,9 @@ Notation "'μ[' T ']'" := (monad_mul T)
 (** 将自函子与其选定的 Monad 结构打包。 *)
 
 Minks.Struct Monad (C : Cat)
-  extends Fct C C
+  over endofunctor : Fct C C
   with  hasMonad as hasMonad
-        : HasMonad [C, carrier].
+        : HasMonad [C, endofunctor].
 
 Arguments MakeMonad {_} _ _.
 Arguments MonadToFct {_} _.

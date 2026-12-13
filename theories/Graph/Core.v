@@ -21,7 +21,7 @@ Minks.Mixin HasEdge@{o e p} (V : Type@{o})
 (** 图将顶点类型与选定的边广集打包。 *)
 
 Minks.Struct Graph@{o e p}
-  extends Type@{o}
+  over carrier : Type@{o}
   with  hasEdge as hasEdge : HasEdge@{o e p}.
 
 Declare Scope graph_scope.

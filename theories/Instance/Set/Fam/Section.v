@@ -38,8 +38,8 @@ Minks.Mixin IsSection {X : SetC} {A : FamS X} (s : SectionValues A)
 (** 相干截面可直接作用于指标。 *)
 
 Minks.Struct SectionS_resp {X : SetC} (A : FamS X)
-  extends @SectionValues X A
-  with  isSection as isSection : IsSection [X, A, carrier].
+  over sectionValues : @SectionValues X A
+  with  isSection as isSection : IsSection [X, A, sectionValues].
 
 Arguments MakeSectionS_resp {_ _} _ _.
 Arguments SectionS_respToSectionValues {_ _} _.

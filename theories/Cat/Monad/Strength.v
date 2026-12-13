@@ -47,10 +47,10 @@ Minks.Struct StrongMonad (C : Cat)
     `{MC : !HasMonoidal C}
   extends Monad C
   with  hasStrength as hasStrength
-        : HasStrength [C, MC, carrier],
+        : HasStrength [C, MC, endofunctor],
         isStrongMonad
         : IsStrongMonad
-          [C, MC, carrier, hasMonad, hasStrength].
+          [C, MC, endofunctor, hasMonad, hasStrength].
 
 Arguments StrongMonadOfMonad {_ _} _ _ _.
 Arguments StrongMonadToMonad {_ _} _.

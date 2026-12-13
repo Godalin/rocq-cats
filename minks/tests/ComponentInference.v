@@ -12,11 +12,11 @@ Minks.Mixin HasC (X : Type)
   extends HasB X
   := { c : b = b }.
 Minks.Struct AB
-  extends Type
+  over carrier : Type
   with  first : HasA, middle : HasB
   exports HasAB [carrier].
 Minks.Struct BC
-  extends Type
+  over carrier : Type
   with  middle : HasB, last : HasC
   exports HasBC [carrier].
 Minks.Struct ABC
@@ -109,7 +109,7 @@ Minks.Mixin HasE (X : Type)
   := { e : c = b }.
 
 Minks.Struct BC
-  extends Type
+  over carrier : Type
   with  left : HasB, right : HasC.
 Minks.Struct BCD
   extends BC
@@ -162,7 +162,7 @@ End JointDependency.
 Module Repeated.
 Import Overlap.
 Minks.Struct Two
-  extends Type
+  over carrier : Type
   with  leftPoint : HasA, rightPoint : HasA
   exports TwoChoices [carrier].
 
@@ -178,7 +178,7 @@ End Repeated.
 Module RecursiveAssembly.
 Minks.Mixin Choice (A : Type) := { chosen : A }.
 Minks.Struct Pack
-  extends Type
+  over carrier : Type
   with  choice : Choice
   exports Choices [carrier].
 Timeout 3 Fail Definition bare : Choices unit := _.

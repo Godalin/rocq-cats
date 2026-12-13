@@ -27,8 +27,8 @@ Minks.Mixin IsEqF {C D : Cat}
 
 Minks.Struct EqFct (C D : Cat)
     `{EC : !HasObEq C} `{ED : !HasObEq D}
-  extends Fct C D
-  with  isEqF as isEqF : IsEqF [C, D, EC, ED, carrier].
+  over eqFunctor : Fct C D
+  with  isEqF as isEqF : IsEqF [C, D, EC, ED, eqFunctor].
 
 Arguments MakeEqFct {_ _ _ _} _ _.
 Arguments EqFctToFct {_ _ _ _} _.

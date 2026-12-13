@@ -48,8 +48,8 @@ Arguments vertex_fct_transport {_ _ _ _ _ _ _} _ {_ _} _.
 
 Minks.Struct VtxFct {X Y : SetC} {C D : Cat}
     (T : Fct (EqGpd X) C) (U : Fct (EqGpd Y) D)
-  extends Fct (VtxCat T) (VtxCat U)
-  with  isVtxFct as isVtxFct : IsVtxFct [X, Y, C, D, T, U, carrier].
+  over vertexFunctor : Fct (VtxCat T) (VtxCat U)
+  with  isVtxFct as isVtxFct : IsVtxFct [X, Y, C, D, T, U, vertexFunctor].
 
 Arguments VtxFctToFct {_ _ _ _ _ _} _.
 Arguments isVtxFct {_ _ _ _ _ _} _.

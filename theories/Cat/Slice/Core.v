@@ -35,8 +35,8 @@ Minks.Mixin IsSliceHom {C : Cat} {X : C} (A B : SliceOb C X)
 (** 切片态射可强制转换为原来的定义域映射。 *)
 
 Minks.Struct SliceHom {C : Cat} {X : C} (A B : SliceOb C X)
-  extends @Hom C (slice_dom A) (slice_dom B)
-  with  isSliceHom as isSliceHom : IsSliceHom [C, X, A, B, carrier].
+  over sliceMap : @Hom C (slice_dom A) (slice_dom B)
+  with  isSliceHom as isSliceHom : IsSliceHom [C, X, A, B, sliceMap].
 
 Arguments MakeSliceHom {_ _ _ _} _ _.
 Arguments SliceHomToHom {_ _ _ _} _.

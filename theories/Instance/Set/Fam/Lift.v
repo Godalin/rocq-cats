@@ -46,7 +46,7 @@ Definition LiftFamC@{v q +} (U : FamC)
     输入映射的辅助载体上界 [s] 与 [v] 独立。 *)
 
 Program Definition lift_fam_map@{v q s +} {U V : FamC}
-    (f : FamF@{s _ _ _ _ _ _ _ _ _ _ _ _ _} U V)
+    (f : FamF@{_ _ s _ _ _ _ _ _ _ _ _ _ _} U V)
   : FamF (LiftFamC U : FamC@{_ _ _ v q})
       (LiftFamC V : FamC@{_ _ _ v q})
   := MakeFamF f

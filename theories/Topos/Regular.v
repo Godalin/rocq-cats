@@ -17,7 +17,7 @@ From Cats Require Import
     此视图既不改变拓扑斯继承关系，也不启用默认的相对正规接口。 *)
 
 Definition ToposToRegularCat (C : Topos) : RegularCat
-  := RegularCatOfCatCarrier {|Cat.Regular.CatCarrierToCat := (C : Cat)|}
+  := MakeRegularCat C
        (Cat.Cartesian.Core.hasTerminal (CCCToCartCat (ToposToCCC C)))
        (Topos.Core.hasPullback C)
        (@ToposRegularFactorization C _ _ (Topos.Core.hasPullback C) _ _)

@@ -16,7 +16,7 @@ Minks.Mixin Marked (A : Type)
   := { mark : A }.
 
 Minks.Struct Packed
-  extends Type
+  over carrier : Type
   with  : HasMonoid.
 End ViaExport.
 
@@ -26,7 +26,7 @@ Minks.Mixin Marked (A : Type)
   := { mark : A }.
 
 Minks.Struct Packed
-  extends Type
+  over carrier : Type
   with  hasEquiv : HasEquiv,
         hasMagma : HasMagma,
         isSemigroup : IsSemigroup,

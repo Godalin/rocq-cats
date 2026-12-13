@@ -23,7 +23,7 @@ Minks.Mixin HasFamily (X : SetC)
 (** 打包后的族可用作基底类型，也可作用于指标以取得纤维。 *)
 
 Minks.Struct FamC@{u p l v q}
-  extends SetC@{u p}
+  over baseSet : SetC@{u p}
   with  hasFamily as hasFamily : HasFamily@{u p l v q}.
 
 Coercion hasFamily : FamC >-> HasFamily.
@@ -41,8 +41,8 @@ Minks.Mixin HasFiberMap (U V : FamC) (f : U →r V)
 (** 态射通过函数应用作用于基底，通过 [fiber_map] 作用于纤维。 *)
 
 Minks.Struct FamF (U V : FamC)
-  extends FunS_resp U V
-  with  hasFiberMap as hasFiberMap : HasFiberMap [U, V, carrier].
+  over baseMap : FunS_resp U V
+  with  hasFiberMap as hasFiberMap : HasFiberMap [U, V, baseMap].
 
 Arguments MakeFamF {_ _} _ _.
 Arguments FamFToFunS_resp {_ _} _.
@@ -182,20 +182,23 @@ Qed.
 
 (** ** 范畴结构 *)
 
-(** The category of coherent setoid families and family morphisms. *)
+(** The category of coherent setoid families and family morphisms.
+    Keep the base levels [u e] and fiber levels [v q] independent.
+    [s] bounds fiber transport and [r] bounds respectfulness of base maps. *)
 
-(** 相干广集族及族态射组成的范畴。 *)
+(** 相干广集族及族态射组成的范畴。基底层级 [u e] 与纤维层级 [v q] 相互独立。
+    [s] 限制纤维传输的大小，[r] 限制基底映射保相等性的大小。 *)
 
-Canonical Structure FamCat
-  : Cat
+Canonical Structure FamCat@{o h p l r u e s v q}
+  : Cat@{o h p l l}
   :=
-  {|Ob := FamC
+  {|Ob := FamC@{u e s v q}
   ; HomSet U V :=
       {|carrier := FamF U V
       ; carrier_equiv := FamFEq
       ; carrier_setoid := FamFEq_Equivalence
       |}
-  ; id _ := fam_id
+  ; id _ := fam_id@{v s u r q e}
   ; comp _ _ _ := fam_comp
   ; comp_proper _ _ _ := fam_comp_proper
   ; comp_id_r _ _ := fam_comp_id_r

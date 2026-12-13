@@ -14,8 +14,8 @@ These hold for every step. A step that cannot meet them stops for a decision.
 - Identity, compatibility (Rocq conversion) and binding stay separate.
   Components of different identity and equal type are not merged; components
   of the same identity must pass the compatibility check.
-- The native sharing rule (`canShare`: same key, neither renamed) stays a
-  separate lookup rule. `NativeFamilyAlias` behavior does not change.
+- Whole bases follow ordinary key identity. In `NativeFamilyAlias`, the
+  two branches explicitly select one key at convertible types.
 - Identity atoms are typed: `origin P` for a registered projection and
   `bare H` for a requirement local to one declaration. A `bare` atom is never
   registered or stored. It joins an origin only through a sharing decision of
@@ -71,7 +71,7 @@ inference already go through shared helpers (`self-env`, `field-env`,
 `assemble`, `pack-missing`, `match-layout`). Records are declared in two
 ways on purpose: a packed structure through the host, because its fields
 include local definitions for parent views and it reuses the written
-header; a generated native base or relative interface through Elpi
+header; a relative interface through Elpi
 `add-indt`, from a declaration Elpi builds. The remaining overlaps
 (`bind-header`/`abstract-term`, the projection reads in `inferred-body`)
 are a few lines each.

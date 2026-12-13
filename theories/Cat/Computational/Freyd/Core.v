@@ -138,8 +138,8 @@ Minks.Mixin HasFreyd {C K : Cat} (F : Fct C K)
 (** 完整 Freyd 范畴保留原生纯函子及恰好该函子上的结构。 *)
 
 Minks.Struct FreydCat (C K : Cat)
-  extends Fct C K
-  with  hasFreyd as hasFreyd : HasFreyd [C, K, carrier].
+  over freydFunctor : Fct C K
+  with  hasFreyd as hasFreyd : HasFreyd [C, K, freydFunctor].
 
 Arguments MakeFreydCat {_ _} _ _.
 Arguments FreydCatToFct {_ _} _.

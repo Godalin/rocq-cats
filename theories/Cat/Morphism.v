@@ -143,8 +143,8 @@ Minks.Mixin IsMono {C : Cat} {X Y : C} (f : Hom X Y)
 (** 将箭头与其消去律打包。 *)
 
 Minks.Struct Mono {C : Cat} (X Y : C)
-  extends @Hom C X Y
-  with  isMono as isMono : IsMono [C, X, Y, carrier].
+  over monoMap : @Hom C X Y
+  with  isMono as isMono : IsMono [C, X, Y, monoMap].
 
 Arguments MakeMono {_ _ _} _ _.
 Arguments MonoToHom {_ _ _} _.
@@ -244,8 +244,8 @@ Minks.Mixin HasInclusion {C : Cat} (X A : C)
 (** 子对象的定义域就是所选包含映射的定义域。 *)
 
 Minks.Struct Sub {C : Cat} (X : C)
-  extends @Ob C
-  with  hasInclusion as hasInclusion : HasInclusion [C, X, carrier].
+  over subObject : @Ob C
+  with  hasInclusion as hasInclusion : HasInclusion [C, X, subObject].
 
 Arguments MakeSub {_ _} _ _.
 Arguments SubToOb {_ _} _.

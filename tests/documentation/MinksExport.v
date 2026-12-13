@@ -13,7 +13,7 @@ Minks.Mixin HasExportPoint (A : Type)
     The relative interface retains the same selected point. *)
 
 Minks.Struct ExportPointed
-  extends Type
+  over carrier : Type
   with hasExportPoint : HasExportPoint
   exports ExportPointOn [carrier].
 

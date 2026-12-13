@@ -122,21 +122,24 @@ Record FixedCarrier@{u e}
   ; fixed_equiv : fixed_carrier → fixed_carrier → Type@{e}
   }.
 
-(** A sort parent and a native record request different concrete coercions.
-    Neither ordering can merge the two types under the same field key. *)
+(** Unlike whole bases can coexist under distinct keys. The first key
+    determines the path to a type in both orders. *)
 
-Fail Minks.Struct ConflictingNativeCarrier
-  extends Type, FixedCarrier.
-
-Fail Minks.Struct ConflictingSortCarrier
-  extends FixedCarrier, Type.
+Minks.Struct SortFirst
+  over sortBase : Type, fixedBase : FixedCarrier.
+Minks.Struct RecordFirst
+  over fixedBase : FixedCarrier, sortBase : Type.
+Example sort_first (A : Type) (B : FixedCarrier)
+  : (MakeSortFirst A B : Type) = A := eq_refl.
+Example record_first (A : Type) (B : FixedCarrier)
+  : (MakeRecordFirst B A : Type) = fixed_carrier B := eq_refl.
 
 Record NativeMap
   :=
   { run_native_map :> bool → bool }.
 
 Minks.Struct PackedMap
-  extends NativeMap.
+  over nativeMap : NativeMap.
 
 Example packed_map_computes (f : NativeMap) (x : bool)
   : (MakePackedMap f) x = f x
@@ -151,11 +154,11 @@ Minks.Mixin HasFixedFamily@{u e i} (S : FixedCarrier@{u e})
   { fixed_family : S → Type@{i} }.
 
 Minks.Struct FixedPointed
-  extends FixedCarrier
+  over fixedBase : FixedCarrier
   with  hasFixedPoint : HasFixedPoint.
 
 Minks.Struct FixedPointFamily
-  extends FixedCarrier, FixedPointed
+  extends FixedPointed
   with  hasFixedFamily : HasFixedFamily
   exports HasFixedFamilyChoice [hasFixedPoint],
           HasFixedFamilyOnPointed [FixedPointed].
@@ -211,7 +214,7 @@ Minks.Mixin HasSameLevelPoint@{u} (S : FixedCarrier@{u u})
   { same_level_point : S }.
 
 Minks.Struct FixedSameLevel
-  extends FixedCarrier
+  over fixedBase : FixedCarrier
   with  hasSameLevelPoint : HasSameLevelPoint.
 
 Definition fixed_shared_level@{u} (S : FixedSameLevel@{u})
@@ -234,7 +237,7 @@ Minks.Mixin HasChoice@{h p l t | h <= l, p <= l, h <= t, p <= t, Set <= t}
   := { choice : index A -> Type@{t} }.
 
 Minks.Struct ChosenFamily
-  extends Family
+  over family : Family
   with  chosen : HasChoice.
 
 Definition underlying (F : ChosenFamily)
@@ -250,12 +253,11 @@ Example larger_choice_bound@{h p l t | h < p, p < l, l < t}
 
 Record NativeChosenFamily :=
   { native_base : Family
-  ; native_choice : HasChoice native_base
-  ; _ := MakeFamilyCarrier native_base }.
+  ; native_choice : HasChoice native_base }.
 
-Definition compare_inferred_bounds@{t h p l | h < p, p < l, l < t}
-    (F : ChosenFamily@{t h p l})
-  : NativeChosenFamily@{t h p l}
+Definition compare_inferred_bounds@{h p l t | h < p, p < l, l < t}
+    (F : ChosenFamily@{h p l t})
+  : NativeChosenFamily@{h p l t}
   := Build_NativeChosenFamily (ChosenFamilyToFamily F) (ChosenFamily_chosen F).
 
 Fail Record ConflictingNative@{h p l t | l < h} :=
@@ -263,14 +265,14 @@ Fail Record ConflictingNative@{h p l t | l < h} :=
   ; rejected_choice : HasChoice@{h p l t} rejected_base }.
 
 Fail Minks.Struct Conflicting@{h p l t | l < h}
-  extends Family@{h p l}
+  over family : Family@{h p l}
   with  rejectedChoice : HasChoice@{h p l t}.
 
 (** A closed constraint list is used as written. Omitting [Set <= t]
     lets Rocq minimize the two bounds in this unannotated client. *)
 
 Minks.Struct ClosedFamily@{h p l t | h <= l, p <= l, h <= t, p <= t}
-  extends Family@{h p l}
+  over family : Family@{h p l}
   with  closedChoice : HasChoice@{h p l t}.
 
 Definition closed_underlying (F : ClosedFamily)
@@ -311,7 +313,7 @@ Fail Check NativeOrdered@{Set Set}.
 Fail Check Ordered@{Set Set}.
 
 Minks.Struct NamedCarrier@{u}
-  extends Type@{u}.
+  over carrier : Type@{u}.
 
 Minks.Struct NamedEquiv@{e u}
   extends NamedCarrier@{u}

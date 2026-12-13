@@ -125,7 +125,7 @@ Definition SelectedGpd
       (TokenDivision false false) (TokenDivision true true).
 
 Example generated_native_view
-  : (GpdToCatCarrier FalseGpd : Cat) = TokenCategory
+  : (FalseGpd : Cat) = TokenCategory
   := eq_refl.
 
 Example generated_parent_view

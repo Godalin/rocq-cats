@@ -41,15 +41,13 @@ let () =
     List.iter (fun (tag, name) ->
       if require tag name <> position then
         failwith ("Wrong generating command for " ^ name)) members)
-    ["GlobParent", ["rec", "TypeCarrier"; "constr", "MakeTypeCarrier";
-       "proj", "TypeCarrier_carrier"; "constr", "MakeGlobParent";
+    ["GlobParent", ["constr", "MakeGlobParent";
        "proj", "GlobParent_carrier"; "proj", "chosenGlobPoint"];
      "GlobChild", ["constr", "MakeGlobChild"; "proj", "GlobChild_carrier";
        "proj", "GlobChild_globPoint"; "proj", "GlobChild_childPoint";
        "def", "GlobChildToGlobParent"; "def", "GlobChildOfGlobParent";
        "rec", "GlobOn"; "constr", "MakeGlobOn"; "proj", "GlobOn_childPoint";
        "def", "GlobChildToGlobOn"; "def", "GlobChildOfGlobOn"];
-     "GlobNative", ["rec", "NativeGlobCarrier"; "constr", "MakeNativeGlobCarrier";
-       "proj", "NativeGlobCarrierToNativeGlob"; "proj", "GlobNativeToNativeGlob";
+     "GlobNative", ["constr", "MakeGlobNative"; "proj", "GlobNativeToNativeGlob";
        "proj", "GlobNative_globTag"]];
   print_endline "Minks raw glob declarations and source locations passed."

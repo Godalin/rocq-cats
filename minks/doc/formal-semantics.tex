@@ -62,7 +62,7 @@ and worked examples.
 \textit{Mixin signatures.} \ruse{Mixin-Ext}, \ruse{Parent-Scan},
 \ruse{Witness-Share}, \ruse{Binder-Order}, \ruse{Expand-Field}.\par
 \textit{Structure signatures.} \ruse{Key-New}, \ruse{Key-Reuse},
-\ruse{Whole-Base}, \ruse{Native-Base}, \ruse{Parent-Inst}, \ruse{Parent-Union}, \ruse{Key-Rename}, \ruse{Ancestor-Agree},
+\ruse{Whole-Base}, \ruse{Parent-Inst}, \ruse{Parent-Union}, \ruse{Key-Rename}, \ruse{Ancestor-Agree},
 \ruse{Struct-Pack}, \ruse{With-Assembly}, \ruse{Export-Fix},
 \ruse{Export-Common}.\par
 \textit{Generation.} \ruse{Projection-Name}, \ruse{Parent-To}, \ruse{Parent-Of}, \ruse{Export-Form},
@@ -99,10 +99,13 @@ and $\iota$ for a universe instance. The sort and field body use Rocq syntax.
  &&\quad \langle\ttt{with}\ \overline{\mathit{component}}\rangle\
  \langle\ttt{exports}\ \overline{\mathit{export}}\rangle\ \ttt{.}}
 \newcommand{\grammarBase}{%
-  \mathit{base} &::=& \mathit{key}\ \ttt{:}\ \mathit{structParent}}
+  \mathit{base} &::=& \mathit{key}\ \ttt{:}\ \mathit{baseType}\\
+  \mathit{baseType} &::=& \ttt{Type}\langle\iota\rangle
+    \mid \mathit{ref}\langle\iota\rangle\ \overline{\mathit{arg}}
+    \mid \ttt{@}\mathit{ref}\langle\iota\rangle\ \overline{\mathit{term}}}
 \newcommand{\grammarStructParent}{%
-  \mathit{structParent} &::=& \mathit{head}\langle\iota\rangle\ \overline{\mathit{arg}}
- \mid \ttt{@}\mathit{ref}\langle\iota\rangle\ \overline{\mathit{term}}}
+  \mathit{structParent} &::=& \mathit{struct}\langle\iota\rangle\ \overline{\mathit{arg}}
+ \mid \ttt{@}\mathit{struct}\langle\iota\rangle\ \overline{\mathit{term}}}
 \newcommand{\grammarComponent}{%
   \mathit{component} &::=& \mathit{key}\ \langle\ttt{as}\ \mathit{proj}\rangle\
  \ttt{:}\ \mathit{mixin}\langle\iota\rangle\
@@ -203,12 +206,12 @@ whole bases, flattened parents, local mixins and relative interfaces in order.
 \end{array}
 \]
 
-The head is a registered structure or a native type; the explicit form
-requires a named reference. Both clauses elaborate applications in the
-header context. With \ttt{over}, each application supplies one value at
-the given key, even for a registered structure. With \ttt{extends},
-a registered structure supplies its fields and a native type supplies
-the one-field parent of \ruse{Native-Base}. Registered mixins use \ttt{with}.
+Both clauses elaborate applications in the header context. With
+\ttt{over}, a sort, a native type application or a registered structure
+contributes one value at the written key. With \ttt{extends}, only a
+registered structure can supply its fields. For example,
+\ttt{over endofunctor : Fct C C} stores a whole functor even when
+\ttt{Fct} has a layout. Registered mixins use \ttt{with}.
 
 \paragraph{Components (\texttt{with}).}
 
@@ -230,8 +233,8 @@ lists to the left of the colon give their new keys and projection names in
 export order. Omitting the key list keeps the exported keys. The input list
 on the right selects the fixed part (\ruse{With-Assembly}).
 
-Minks requests primitive projections for mixins, packed records and generated
-native bases as well. On Rocq 9.3, a native declaration inside a Section
+Minks requests primitive projections for mixins, packed records and relative
+interfaces. On Rocq 9.3, a native declaration inside a Section
 whose parameter telescope contains a local definition uses ordinary projections
 instead, to preserve the projection type after discharge
 (\href{https://github.com/rocq-prover/rocq/issues/22761}{Rocq issue 22761}).
@@ -297,7 +300,9 @@ forms of $\Sigma$.
 
 \subsection{Parent and component arguments}
 
-\rdefn{WF-Extends}. For a parent $H$ with ordinary telescope $\Delta_H$,
+\rdefn{WF-Extends}. Require a registered mixin for a mixin parent
+and a registered structure for a structure parent.
+For a parent $H$ with ordinary telescope $\Delta_H$,
 elaborate each ordinary argument in the child context at the type determined
 by the preceding arguments. An argument may be any Rocq term at that type,
 including an application, a projection or a lambda. Rocq resolves its names,
@@ -587,7 +592,7 @@ in parameter context $\Gamma_P$ at an admissible result sort $s$ is:
 
 \paragraph{Whole bases.}
 \rdefn{Whole-Base}. For each entry $k:T$ in \ttt{over}, check
-$\Gamma_P\vdash T:s$ and apply \ruse{Key-New} or \ruse{Key-Reuse}.
+$\Gamma_P\vdash T:s$, reject a registered mixin head and apply \ruse{Key-New} or \ruse{Key-Reuse}.
 The ordered tuple $B$ of these fields has distinct keys, fresh with
 respect to all inherited spellings. Each contributes one vertex with
 no field dependencies, even if $T$ has a layout of its own. A mixin
@@ -595,19 +600,6 @@ using that value depends on $k$. Its dependencies do not reach inside
 $T$. Thus the same down-set model applies at either choice of boundary.
 
 \paragraph{Parents.}
-\rdefn{Native-Base}. Resolve a registered structure directly. For a
-native type head $B$, reuse the visible base registered for its Rocq
-identity. On first use, generate $B\ttt{Carrier}$ in the current module
-and register it as a Minks structure with no structure parents. Its
-parameter telescope is that of $B$. At parameters $\bar x$ it has one
-whole base $\ttt{carrier}:B\,\bar x$ as in \ruse{Whole-Base}.
-Its anonymous key belongs to this generated record. The sort \ttt{Type} uses
-the same rule with an empty telescope and a fresh universe.
-Register the base's projection to the native target as a coercion.
-Base creation and child generation belong to one declaration transaction.
-An occupied generated name or competing visible bases for one head
-require an explicit resolution; a name alone cannot identify a base.
-
 \rdefn{Parent-Inst}. Let $H$ have checked layout $A_H$ over ordinary
 parameters $\Delta_H$. Given $\Gamma\vdash_\Phi\sigma:\Delta_H$, form
 $A_H[\sigma]$ by substituting the actuals into field types and argument
@@ -617,16 +609,10 @@ parameters have the same image. The global key registry is unchanged.
 
 \rdefn{Parent-Union}. Use each parent's layout from \ruse{Parent-Inst}
 in the child's context.
-Generation constructs the base record and this application directly.
-A child takes the flattened field values in its constructor and obtains
-the ordinary \ttt{To} and \ttt{Of} maps for its direct parent.
-An empty parent list contributes an empty layout.
-
-Identify images of the same field of a common instantiated ancestor.
-For anonymous native bases alone, the same unrenamed spelling also
-selects a shared field if the types convert, as for a transparent alias.
-Named bases share by key identity alone. Equal types or spellings in
-different modules never identify independent named keys.
+An empty parent list contributes an empty layout. Identify fields
+exactly when they have the same registered key, including fields
+inherited along different paths and whole bases introduced by \ttt{over}.
+Equal types or spellings in different modules never identify independent keys.
 The map from each parent layout into the union must be injective.
 A shared field must have the same kind of
 descriptor, convertible field types and, for mixin fields, the same mixin
@@ -710,7 +696,7 @@ implicitly. Repeated ordinary keys share a binder when their substituted
 descriptors agree under \ruse{Parent-Union}, and conflict otherwise.
 Witnesses follow \ruse{Witness-Share}. For \ttt{Struct with}, store $x_k$ as a field of the same kind by \ruse{With-Assembly}. Continue
 with $\rho'$. A later witness reads the value through its argument
-reference, including when $k$ is the native parent's \ttt{carrier} key.
+reference, including when $k$ names a whole base.
 
 \rdefn{With-Assembly}. Select the fixed inputs in telescope order.
 A packed base occupies one input position. Use the same explicit and
@@ -1081,7 +1067,9 @@ independently of $\ell$. The last row uses the monoid export.
 
 \paragraph{Packing a magma.}
 \begin{verbatim}
-Minks.Struct SetC extends Type with hasEquiv : HasEquiv.
+Minks.Struct SetC
+  over carrier : Type
+  with  hasEquiv : HasEquiv.
 Minks.Struct Magma extends SetC
   with hasMagma : HasMagma [carrier, hasEquiv].
 \end{verbatim}
@@ -1091,7 +1079,7 @@ respectively. The resulting layout is
 \[
 \begin{array}{llll}
  &\text{field key}&\text{type}&\text{source}\\ \hline
- c&\ttt{carrier} &\mathsf{Type}_{\ell}&\ttt{TypeCarrier}\\
+ c&\ttt{carrier} &\mathsf{Type}_{\ell}&\ttt{SetC}\\
  e&\ttt{hasEquiv}&\ttt{HasEquiv}\;c&\ttt{SetC}\\
  m&\ttt{hasMagma}&\ttt{@HasMagma}\;c\;e&\ttt{Magma}
 \end{array}
@@ -1146,7 +1134,7 @@ The keys $p,a,u,i$ stand for \ttt{hasPoint}, \ttt{isSemigroup},
   }
   \newcommand{\packednode}[4]{%
     \node[bundle] (#1) at #2 {#3\\[-1pt]{\footnotesize $#4$}};}
-  \packednode{base}{(3.25,0)}{TypeCarrier}{(c)}
+  \node[bundle] (base) at (3.25,0) {carrier\\[-1pt]{\footnotesize $c:\mathsf{Type}$}};
   \packednode{set}{(3.25,1.45)}{SetC}{(c,e)}
   \packednode{assembled}{(9.18,1.45)}{GroupFromExport}{(c,e,m,a,p,u,i)}
   \packednode{magma}{(3.25,2.90)}{Magma}{(c,e,m)}
@@ -1163,21 +1151,22 @@ The keys $p,a,u,i$ stand for \ttt{hasPoint}, \ttt{isSemigroup},
     \node[bundle] (\name) at (\x,\y) {\name};
   % Arrows run upwards from each declared parent to its child.
   \foreach \ancestor/\child in {
-    base/set,base/assembled,set/magma,set/pset,magma/semigroup,magma/pointed,
+    set/magma,set/pset,magma/semigroup,magma/pointed,
     pset/pointed,pset/two,pointed/unital,semigroup/monoid,unital/monoid,
     monoid/group,magma/CommMagma,semigroup/Rng,monoid/Ring,Rng/Ring,
     Rng/CommRng,CommMagma/CommRng,group/AbGroup,Ring/CommRing,
     CommRng/CommRing,CommRing/Field}
     \draw[extends] (\ancestor) -- (\child);
+  \foreach \child in {set,assembled}
+    \draw[extends,dashed] (base) -- (\child);
   \draw[extends,preaction={draw=white,line width=3pt,-}]
     (CommMagma) -- (AbGroup);
   \draw[extends,densely dotted,thick] (AbGroup) --
     node[right,font=\footnotesize\ttfamily,inner sep=2pt] {HasAbGroup} (Rng);
 \end{tikzpicture}
-\caption{Read upwards. Solid arrows show declared parents. The dotted
-arrow supplies the additive group of \ttt{Rng} via \ttt{HasAbGroup};
-the view \ttt{RngAddGroup} recovers it. Tuples give constructor order.
-Dashed outlines enclose the structures fixed by the exports on their borders.}
+\caption{Read upwards. Solid arrows flatten parents and dashed arrows
+store a whole base. The dotted arrow adds \ttt{HasAbGroup} to \ttt{Rng}.
+Tuples give constructor order. Dashed boxes mark the keys fixed by each export.}
 \label{fig:magma}
 \end{figure}
 \paragraph{Constructors and projections.}
@@ -1282,17 +1271,17 @@ Minks.Struct Group
   exports HasGroup [carrier], IsGroup [Monoid].
 
 Minks.Struct GroupFromExport
-  extends Type
+  over carrier : Type
   with  : HasGroup.
 \end{verbatim}
 The first adds an inverse witness $i(c,e,m,a,p,u)$ and exports the resulting
 layout. In the second, \ruse{With-Assembly} binds $e,m,a,p,u,i$ at the
-inherited carrier $c$. Both layouts have the constructor order
+selected carrier $c$. Both layouts have the constructor order
 $(c,e,m,a,p,u,i)$. The final projection reduces to the supplied inverse.
 
 \paragraph{All parent maps.}
-Consider the eleven structures with key tuples in Figure~\ref{fig:magma}.
-Let $D$ contain $(S,H)$ for each arrow from $H$ to $S$ between them,
+Consider the ten structures with key tuples in Figure~\ref{fig:magma}.
+Let $D$ contain $(S,H)$ for each solid arrow from $H$ to $S$ between them,
 and $D^+$ their nonempty transitive closure. For an ordered key list
 $L$, write $s|_L=(\pi^S_k(s))_{k\in L}$. The complete families of
 declared parent maps for these structures are indexed by
@@ -1378,7 +1367,7 @@ the second fixes the point $\proj_p(h)$ and retains both law witnesses.
 The two group layouts are equal, so neither qualifies as a strict
 substructure of the other under \ruse{View-Match}.
 
-\ruse{Coerce-Parent} requests the direct edges and the marked carrier
+\ruse{Coerce-Parent} requests the direct edges and the primary base
 projections. For each structure row, \ruse{Inst-Field} selects every
 first witness key of each class head for selected-source extraction. Thus \ttt{TwoPoints}
 registers $e,p$ and leaves $q$ explicit. The default point agrees with
@@ -1459,12 +1448,13 @@ and gives a symmetric monoidal category.
   \node[bundle] (mon) at (-1.85,4.9) {MonoidalCat};
   \node[bundle] (sympre) at (1.85,4.9) {SymPremonoidalCat};
   \node[bundle] (sym) at (0,6.2) {SymMonoidalCat};
-  \foreach \a/\b in {cat/bi,bi/mag,mag/sg,bi/pre,sg/mon,pre/mon,
+  \draw[edge,dashed] (cat) -- (bi);
+  \foreach \a/\b in {bi/mag,mag/sg,bi/pre,sg/mon,pre/mon,
                        pre/sympre,mon/sym,sympre/sym}
     \draw[edge] (\a) -- (\b);
 \end{tikzpicture}
 
-\small Arrows run from each declared parent to its extension.
+\small The dashed arrow stores \ttt{category : Cat}. Solid arrows flatten parents.
 \end{center}
 
 The two joins illustrate component sharing at different depths.
@@ -1475,7 +1465,7 @@ declaration introduces no further component:
 \begin{verbatim}
 Minks.Struct SymMonoidalCat
   extends MonoidalCat, SymPremonoidalCat
-  exports HasSymMonoidal [carrier].
+  exports HasSymMonoidal [category].
 \end{verbatim}
 Fixing the underlying category exports all the tensor choices and laws
 as one interface. For a category with chosen finite products,

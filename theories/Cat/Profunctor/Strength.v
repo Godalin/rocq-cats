@@ -294,9 +294,9 @@ End Preservation.
     选取强度。 *)
 
 Minks.Struct StrongProf@{u p +} (C : Cat) `{MC : !HasMonoidal C}
-  extends Fct ((C^op) ×C C) (SetCat@{u p _ _})
+  over strongProf : Fct ((C^op) ×C C) (SetCat@{u p _ _})
   with hasProfStrength as hasProfStrength
-    : HasProfStrength [C, MC, carrier].
+    : HasProfStrength [C, MC, strongProf].
 
 Arguments MakeStrongProf {_ _} _ _.
 Arguments StrongProfToFct {_ _} _.

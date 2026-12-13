@@ -14,7 +14,7 @@ Local Open Scope promonad_scope.
 Local Open Scope computation_scope.
 Local Open Scope ob_scope.
 
-(** The native parent and selected operations are independent of a competing
+(** The stored functor and selected operations are independent of a competing
     presentation on the same functor. No law-record equality is requested. *)
 
 Section Choices.
@@ -22,7 +22,7 @@ Context {C : Cat} (P : Fct ((C^op) ×C C) SetCat).
 Context (first second : HasPromonadOps P).
 Definition first_ops : PromonadOps C := MakePromonadOps P first.
 Definition second_ops : PromonadOps C := MakePromonadOps P second.
-Example native_parent : PromonadOpsToFct first_ops = P := eq_refl.
+Example stored_functor : PromonadOpsToFct first_ops = P := eq_refl.
 Example first_choice : hasPromonadOps first_ops = first := eq_refl.
 Example second_choice : hasPromonadOps second_ops = second := eq_refl.
 Fail Check (eq_refl : hasPromonadOps first_ops = second).

@@ -45,8 +45,8 @@ Minks.Mixin IsWedge {C D : Cat}
 
 Minks.Struct Wedge {C D : Cat}
     (F : Fct ((C^op) ×C C) D) (W : D)
-  extends @WedgeLegs C D F W
-  with  isWedge as isWedge : IsWedge [C, D, F, W, carrier].
+  over legs : @WedgeLegs C D F W
+  with  isWedge as isWedge : IsWedge [C, D, F, W, legs].
 
 Arguments MakeWedge {_ _ _ _} _ _.
 Arguments WedgeToWedgeLegs {_ _ _ _} _ _.

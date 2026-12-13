@@ -14,7 +14,7 @@ Minks.Mixin HasTag
 
 Minks.Struct Tagged
   extends Empty
-  with  carrier : HasTag
+  with  tagValue : HasTag
   exports TagInterface.
 
 Check MakeTagged : HasTag → Tagged.
@@ -22,25 +22,27 @@ Check MakeTagInterface : HasTag → TagInterface.
 Check TaggedOfEmpty : Empty → HasTag → Tagged.
 
 Example tag_round_trip (t : HasTag)
-  : Tagged_carrier (TaggedOfTagInterface (TaggedToTagInterface (MakeTagged t))) = t
+  : Tagged_tagValue (TaggedOfTagInterface (TaggedToTagInterface (MakeTagged t))) = t
   := eq_refl.
 
+Fail Minks.Struct UnregisteredSort extends Type.
 Minks.Struct Sorted
-  extends Type.
+  over carrier : Type.
 
-Minks.Inspect TypeCarrier.
 Minks.Inspect Sorted.
-Check SortedOfTypeCarrier : TypeCarrier → Sorted.
-
+Fail Check TypeCarrier.
 Minks.Struct AnotherSort
-  extends Type.
+  over carrier : Type.
+Minks.Struct SharedSort
+  extends Sorted, AnotherSort.
+Check MakeSharedSort : Type → SharedSort.
 
 Example shared_base (A : Type)
-  : SortedToTypeCarrier (MakeSorted A) = AnotherSortToTypeCarrier (MakeAnotherSort A)
+  : SharedSortToAnotherSort (SharedSortOfSorted (MakeSorted A)) = MakeAnotherSort A
   := eq_refl.
 
 Example base_coercion (S : Sorted)
-  : ((S : TypeCarrier) : Type) = Sorted_carrier S
+  : (S : Type) = Sorted_carrier S
   := eq_refl.
 
 (** Inheritance and inspection must reject incomplete field identities.
@@ -51,37 +53,42 @@ Record Raw := PackRaw { raw : Type }.
 
 Fail Elpi Query minks.struct lp:{{
   coq.locate "Raw" (indt I), coq.env.global (indt I) Ty,
-  declared (indt I) (packed [] [field-names "raw" [] []] [] []) =>
+  declared (indt I) (packed [] [field-names "raw" []] [] []) =>
     parent-instance I Ty => merge-parents [I] [] [] (_\_\ true).
 }}.
 
 Fail Elpi Query minks.inspect lp:{{
   coq.locate "Raw" (indt I),
-  declared (indt I) (packed [] [field-names "raw" [] []] [] []) =>
+  declared (indt I) (packed [] [field-names "raw" []] [] []) =>
     inspect "Raw" (indt I).
 }}.
 End IncompleteMetadata.
 
-(** A failed declaration rolls back its newly generated base. *)
+(** Only registered parents can be flattened. A rejected declaration
+    cannot reserve a key, and whole bases need no auxiliary record. *)
 
 Record Fresh := MakeFresh {}.
 Fail Minks.Struct BadChild
-  extends Fresh
+  over fresh : Fresh
   with  tag : HasTag [missing].
-Fail Check FreshCarrier.
+Fail Minks.Inspect fresh.
+Fail Minks.Struct NativeParent extends Fresh.
 Minks.Struct GoodChild
-  extends Fresh.
-Check GoodChildToFreshCarrier : GoodChild → FreshCarrier.
+  over fresh : Fresh.
+Check GoodChildToFresh : GoodChild → Fresh.
+Fail Check FreshCarrier.
 
 Module OccupiedName.
 Record Native := MakeNative {}.
 Definition NativeCarrier := bool.
-Fail Minks.Struct BadName
-  extends Native.
+Minks.Struct GoodName
+  over value : Native.
+Check GoodNameToNative : GoodName → Native.
 End OccupiedName.
 
 Fail Minks.Struct TaggedSort
-  extends Tagged, Sorted.
+  extends Sorted
+  with  carrier : HasTag.
 
 (** The sort field occupies its inherited position in the constructor. *)
 
@@ -149,35 +156,33 @@ Section NativeFamily.
 Context (A B : Type).
 
 Minks.Struct EndoMap
-  extends MapBetween A A.
+  over endomap : MapBetween A A.
 
 Minks.Struct PackedMap
-  extends MapBetween A B
+  over mapping : MapBetween A B
   exports AnyMap [].
 
 Minks.Mixin TracksMap
   extends AnyMap
   :=
   { map_input : A
-  ; map_output : B := carrier map_input
+  ; map_output : B := mapping map_input
   }.
 
 End NativeFamily.
 
 Check MakeEndoMap : ∀ A, MapBetween A A → EndoMap A.
-Minks.Inspect MapBetweenCarrier.
-Check MapBetweenCarrier : Type → Type → Type.
-Check @PackedMapToMapBetweenCarrier
-  : ∀ A B, PackedMap A B → MapBetweenCarrier A B.
+Fail Check MapBetweenCarrier.
+Check @PackedMapToMapBetween : ∀ A B, PackedMap A B → MapBetween A B.
 
 Section InheritedFamily.
 Context (X Y : Type).
 
 Minks.Struct ChildMap
-  extends PackedMap X Y, MapBetween X Y.
+  extends PackedMap X Y.
 
 Fail Minks.Struct WrongMap
-  extends PackedMap X Y, MapBetween Y X.
+  extends PackedMap X Y, PackedMap Y X.
 
 Example child_map_computes (f : MapBetween X Y) (x : X)
   : (MakeChildMap f) x = f x
@@ -203,13 +208,13 @@ Context {A : Type} (B : Type) (a : A).
 
 Minks.Struct SectionMap
   extends PackedMap A B
-  with  law : MapsPoint [A, B, a, carrier]
+  with  law : MapsPoint [A, B, a, mapping]
   exports SectionLaw [PackedMap].
 End PointedMaps.
 
 Minks.Struct HeaderMap {A : Type} (B : Type) (a : A)
   extends PackedMap A B
-  with  law : MapsPoint [A, B, a, carrier]
+  with  law : MapsPoint [A, B, a, mapping]
   exports HeaderLaw [PackedMap].
 
 (** The implicit source type is inferred in constructors, views, packers
@@ -301,7 +306,7 @@ Definition labelled_values (L : Label)
 Coercion labelled_values : Label >-> Sortclass.
 
 Minks.Struct LabelMap (P Q : Label)
-  extends MapBetween P Q.
+  over labelledMap : MapBetween P Q.
 Minks.Struct LabelEndo (P : Label)
   extends LabelMap P P.
 Check LabelEndoToMapBetween : ∀ P, LabelEndo P → MapBetween P P.
@@ -395,14 +400,14 @@ Minks.Struct IndependentMaps (X Y : Type)
 Fail Check RenamedMapsToIndependentMaps.
 End IndexedViews.
 
-(** Both native parents expose the same type by conversion. The child stores
+(** Both bases choose the same key at convertible types. The child stores
     one field, including when a packer starts from the other spelling. *)
 
 Module NativeAliases.
 Record Object := MkObject {}.
 Definition ObjectAlias := Object.
-Minks.Struct Objects extends Object.
-Minks.Struct Aliases extends ObjectAlias.
+Minks.Struct Objects over object : Object.
+Minks.Struct Aliases over object : ObjectAlias.
 Minks.Struct Together extends Objects, Aliases.
 Check MakeTogether : Object → Together.
 Example from_alias (x : Aliases)
@@ -417,8 +422,17 @@ Module NativeFamilyAlias.
 Record Box (A : Type) := MakeBox { value : A }.
 Definition BoxAlias (A : Type) := Box A.
 
-Minks.Struct Boxes (A : Type) extends Box A.
-Minks.Struct Aliases (A : Type) extends BoxAlias A.
+Minks.Struct Boxes (A : Type) over box : Box A.
+Minks.Struct Aliases (A : Type) over box : BoxAlias A.
+Fail Minks.Struct Swapped (A B : Type) over box : BoxAlias B.
+Minks.Struct Independent (A : Type) over otherBox : BoxAlias A.
+Minks.Struct Separate (A : Type)
+  extends Boxes A, Independent A.
+Check MakeSeparate : ∀ A : Type, Box A → BoxAlias A → Separate A.
+Example separate_boxes (A : Type) (x y : Box A)
+  : Separate_otherBox A (MakeSeparate A x y) = y
+  := eq_refl.
+
 Minks.Struct Together (A : Type) extends Boxes A, Aliases A.
 
 Check MakeTogether : ∀ A : Type, Box A → Together A.
@@ -429,8 +443,8 @@ Example from_alias (A : Type) (x : Aliases A)
   := eq_refl.
 
 (** Renaming the merged field must preserve both native ancestor paths.
-    The two parent slots have convertible types but distinct origins. *)
-Minks.Struct NamedTogether (A : Type) extends Together A with carrier as chosen.
+    The two parent slots have a single origin. *)
+Minks.Struct NamedTogether (A : Type) extends Together A with box as chosen.
 
 Example both_native_paths (A : Type) (x : NamedTogether A)
   : BoxesToBox A (NamedTogetherToBoxes A x)

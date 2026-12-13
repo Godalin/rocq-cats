@@ -47,8 +47,8 @@ Minks.Mixin PreservesExp {C D : CCC} (F : Fct C D)
 Minks.Struct CCCFct (C D : CCC)
   extends @CartFct C D _ _
   with  preservesExp
-        : PreservesExp [C, D, carrier, isCartF]
-  exports IsCCCF [carrier].
+        : PreservesExp [C, D, cartFunctor, isCartF]
+  exports IsCCCF [cartFunctor].
 
 Arguments IsCCCF {_ _} _.
 Arguments IsCCCF_isCartF {_ _ _} _.

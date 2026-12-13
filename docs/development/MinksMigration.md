@@ -148,7 +148,7 @@ for a separate commit or integration request.
   wrappers for its operations and laws. Keep the Type-valued data and the
   specified equality, without equating functions or law records.
 - Decide which supplied data should remain native: a functor, category,
-  object, arrow or commuting square can be a native parent. An ordinary
+  object, arrow or commuting square can be stored with `over`. An ordinary
   input is not necessarily a hierarchy component. Reuse general arrow,
   transport or inverse theory when it already supplies the construction.
   Do not migrate plain dependent data such as an interval into a chosen
@@ -169,7 +169,7 @@ reformat unrelated mathematics or copy an isolated old inconsistency.
 | Declaration binders | Keep ambient structures near the name. Group related endpoints, maps and witnesses; indent continued binders four spaces. |
 | `Context` | Indent continued binder groups two spaces. Keep shared hypotheses together without strengthening weaker constructions. |
 | Results and bodies | Start `:` and `:=` on separate lines at two spaces. Keep a short application together; wrap at complete mathematical boundaries. |
-| Minks parents | Start `extends` on a new line at two spaces, with its first parent on that line. Wrap after commas and align with that first parent. |
+| Minks bases and parents | Start each `over` or `extends` clause on a new line at two spaces, with its first entry on that line. Wrap after commas and align with that first entry. |
 | Minks components | Leave two spaces after `with`; align later components with the first. Start `exports` on its own line, aligning continued exported names. |
 | Fields and record literals | Keep named fields. Align field separators and the closing delimiter; put a multiline literal's closing delimiter on its own line. Separate a field from following documentation with a blank line. |
 | Equations and proofs | Break long equations before their equality symbol, and compositions before `∘`. Use two-space proof nesting; wrap long rewrite lists at commas. Keep short steps of one proof phase together. |
@@ -427,7 +427,7 @@ historical audit for each patch.
 | Registration or canonical inference | Exercise inference through the real view/projection, selected witness recovery and relevant negative/termination cases. Separate component assembly from packed-object construction. |
 | Reconstructed tensor, comparison maps or inverse paths | Apply the comparison in a real naturality/coherence proof, with its actual endpoints; verify selected forward/inverse components and specified equality. |
 | Proof opacity or dependent transport | Check the relevant data projection or lifted term in a nonconstant consumer, including an abstract equality witness when it matters. Print Assumptions for affected declarations as appropriate. |
-| Component extraction or native-parent packaging | Construct and consume the new bundle, retain different native data/law tokens where meaningful, and check that equality still compares the intended data only. |
+| Component extraction or whole-base packaging | Construct and consume the new bundle, retain different native data/law tokens where meaningful, and check that equality still compares the intended data only. |
 | Public rename, module merge or moved notation | Check actual importers and unparenthesized syntax; search the scoped source/docs/tests for retired names and paths, allowing only explicitly historical mentions. |
 | Shared foundation or candidate rebased over new theory | Include newly integrated consumers and preserve their fixes; renew affected checks at the resulting SHA rather than reusing the old consumer list. |
 | A generator or metadata defect blocks a client | Report a separate prerequisite and preserve the migration checkpoint. After the prerequisite is accepted, validate the affected client; generator and export checks belong to that separate task. |
@@ -464,7 +464,7 @@ include its Minks experiments.
 ### Scheduling rules and preflight
 
 - **Keep lower interfaces usable.** A module may consume an existing native
-  category, functor, map or family. Minks accepts native parents; a migration
+  category, functor, map or family. Minks stores these with `over`; a migration
   does not need to recursively convert every imported structure first. Keep
   the actual lower choice and mathematical contract, without introducing
   compatibility-only copies of its operations or laws.
@@ -474,7 +474,7 @@ include its Minks experiments.
   module needs review only for remaining manual work or changed dependencies;
   do not manufacture a new patch just to mark it visited.
 - **Revisit consumers when the boundary changes.** After a lower interface
-  migrates, adapt its actual importers and generated native-parent views in
+  migrates, adapt its actual importers and generated base projections in
   that same candidate. Earlier application work supplies model and regression
   evidence; it does not eliminate later necessary adaptation. Avoid changing
   an application's mathematics again merely because its parent was repacked.
@@ -504,7 +504,7 @@ gap or a changed dependency calls for work.
 
 | Unit | Complete module scope | Boundary and actual consumer evidence |
 | --- | --- | --- |
-| A0. Existing structured hierarchies | Review the already-Minks [Algebra/](../../theories/Algebra/), [Monoidal/](../../theories/Cat/Monoidal/), [Applicative/](../../theories/Cat/Applicative/), [Cartesian/](../../theories/Cat/Cartesian/) and [CCC/](../../theories/Cat/CCC/) interfaces against the handwritten workflow. Preserve their existing components and hierarchy. | Finish only identified layout, binder, Section, proof, module or model gaps. Keep the selected tensor/product choices and present lower native parents. Monoidal's whole-module treatment is the model for subsequent units. |
+| A0. Existing structured hierarchies | Review the already-Minks [Algebra/](../../theories/Algebra/), [Monoidal/](../../theories/Cat/Monoidal/), [Applicative/](../../theories/Cat/Applicative/), [Cartesian/](../../theories/Cat/Cartesian/) and [CCC/](../../theories/Cat/CCC/) interfaces against the handwritten workflow. Preserve their existing components and hierarchy. | Finish only identified layout, binder, Section, proof, module or model gaps. Keep the selected tensor/product choices and current whole bases. Monoidal's whole-module treatment is the model for subsequent units. |
 | A1. Monad | [Monad/](../../theories/Cat/Monad/), including StrongMonad, Kleisli, Applicative comparison, monoid view, laws and actual setoid models. Adapt relevant Cats work from the frozen range. | Preserve one supplied endofunctor and the selected unit/multiplication. Use existing Fct/Nat, strength and adjunction interfaces. Include Reader/State/Kleisli clients. |
 | A2. Computational Arrow | [Computational/Arrow/](../../theories/Cat/Computational/Arrow/), including ArrowApply, contexts, static/dynamic constructions and reconstruction, plus [setoid interpretation](../../theories/Instance/Set/StaticInterpret.v) and actual models. | Use existing Monad, tensor, product/exponential and category interfaces. Include the known named-record/opaque-law StaticInterpret repair and the full actual StaticRepresentation consumer. Keep selected context actions and independent computation-category levels. |
 | A3. Freyd | [Computational/Freyd/](../../theories/Cat/Computational/Freyd/), including its fixed pure functor, selected value/computation structure, context action and Arrow round trips. | Keep strict object-boundary equality witnesses and their transports; do not store another category bundle. The entire Arrow/Freyd comparison must continue to use the supplied choices. |
@@ -582,7 +582,7 @@ foundation at a time and adapt all actual importers in its candidate.
 | Unit | Complete module scope | Completion evidence |
 | --- | --- | --- |
 | D1. Set-level operational theories | [Set/Closure/](../../theories/Set/Closure/), [Set/Relation/](../../theories/Set/Relation/) and [Set/Finite.v](../../theories/Set/Finite.v), in their separate closure/context, reducibility and finite-cover units. | Migrate Clos, ContextSystem, IsReducibilityCandidate and HasFiniteCover with actual STLC, closure and finite-shape consumers. Keep raw generated relations, normalization trees and computation certificates native. |
-| D2. Functors and transformations | [Functor/Core.v](../../theories/Cat/Functor/Core.v), [Natural.v](../../theories/Cat/Natural.v), [NaturalLaws.v](../../theories/Cat/NaturalLaws.v), with their direct operations and all affected clients. | Preserve fixed-map laws and primary function/component views. Adapt every earlier structured-functor/native-parent use, whiskering, selected inverse and actual model; do not reimplement their mathematics. Keep the current Cat and SetC foundations. |
+| D2. Functors and transformations | [Functor/Core.v](../../theories/Cat/Functor/Core.v), [Natural.v](../../theories/Cat/Natural.v), [NaturalLaws.v](../../theories/Cat/NaturalLaws.v), with their direct operations and all affected clients. | Preserve fixed-map laws and primary function/component views. Adapt every earlier structured functor and whole-base use, whiskering, selected inverse and actual model; do not reimplement their mathematics. Keep the current Cat and SetC foundations. |
 | D3. Categories | [Cat/Core.v](../../theories/Cat/Core.v), ordinary category constructions/models and every affected generated category-parent view. | Preserve selected HomSet, derived Hom/HomEq and independent object/Hom/equality/law levels. Keep the current setoid and respectful-map foundation. Include the full library/full Cats boundary because the impact is global. |
 | D4. Setoids and respectful maps | [Set/Core.v](../../theories/Set/Core.v), [Set/Morphism.v](../../theories/Set/Morphism.v), foundational set operations and every actual downstream construction. | Migrate SetC/FunS_resp, preserving carrier/equality independence, selected equality laws, function coercion, Proper rewriting and accepted primitive composition/transport computations. Keep Set free of category dependencies. This is the final broad foundational gate. |
 
@@ -603,8 +603,9 @@ and products. Keep a common base key across branches that share it.
 
 Before changing either bundle, check that the packed input, its selected
 maps and its laws survive projection and relative export by reduction at
-independent universe levels. Keep existing native-parent applications
-only where the generated one-field parent is intended.
+independent universe levels. Use `extends` only for registered structures.
+If several clients need a shared one-field parent, declare that structure
+explicitly with `over`.
 
 ### Wave E: final closure
 

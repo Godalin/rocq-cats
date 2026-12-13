@@ -53,7 +53,7 @@ Elpi Accumulate lp:{{
   pred base-labels i:inductive, i:term, o:labels.
   base-labels Base X Env :-
     field-classes Base Rows,
-    std.map-filter Rows (r\l\ sigma c key t p n\ r = pr (const c) (field-names key _ _),
+    std.map-filter Rows (r\l\ sigma c key t p n\ r = pr (const c) (field-names key _),
       coq.env.primitive-projection? p c n, t = app [primitive (proj p n), X],
       l = pr t key) Env.
 

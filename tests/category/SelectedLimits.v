@@ -16,7 +16,7 @@ From Cats Require Import
     Their inherited views must keep the supplied witnesses by conversion. *)
 
 Minks.Struct PullbackChoice
-  extends Cat
+  over category : Cat
   with selectedPullback : HasPullback.
 
 Minks.Struct InitialPullbackChoice
@@ -73,7 +73,7 @@ End Choices.
     precisely the opposite equalizer carried by the second component. *)
 
 Minks.Struct EqualizerChoices
-  extends Cat
+  over category : Cat
   with  selectedEqualizer : HasEqualizer,
         selectedCoequalizer : HasCoequalizer.
 
@@ -106,7 +106,7 @@ End SetoidMediators.
     the copairing Proper instance for the selected opposite product. *)
 
 Minks.Struct CoproductPushoutChoices
-  extends Cat
+  over category : Cat
   with  selectedCoproduct : HasCoproduct,
         selectedPushout : HasPushout.
 

@@ -84,7 +84,7 @@ Minks.Struct SymPremonoidalCat
   with  hasTensorSym : HasTensorSym,
         isSymHexagon : IsSymHexagon,
         isSymUnit : IsSymUnit
-  exports HasSymPremonoidal [carrier].
+  exports HasSymPremonoidal [category].
 
 (** Interchange makes the common tensor bifunctorial. The symmetric
     premonoidal parent supplies the exchange and its coherence laws. *)
@@ -93,7 +93,7 @@ Minks.Struct SymPremonoidalCat
 
 Minks.Struct SymMonoidalCat
   extends MonoidalCat, SymPremonoidalCat
-  exports HasSymMonoidal [carrier].
+  exports HasSymMonoidal [category].
 
 (** ** Derived Symmetry Laws
 

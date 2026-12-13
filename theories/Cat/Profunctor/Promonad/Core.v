@@ -173,8 +173,8 @@ Local Open Scope promonad_scope.
 (** 完整运算呈现具有唯一原生函子视图及一个选定运算组件，Minks 保持其选择一致。 *)
 
 Minks.Struct PromonadOps@{u p +} (C : Cat)
-  extends Fct ((C^op) ×C C) (SetCat@{u p _ _})
-  with  hasPromonadOps as hasPromonadOps : HasPromonadOps [C, carrier].
+  over promonadProf : Fct ((C^op) ×C C) (SetCat@{u p _ _})
+  with  hasPromonadOps as hasPromonadOps : HasPromonadOps [C, promonadProf].
 
 Arguments MakePromonadOps {_} _ _.
 Arguments PromonadOpsToFct {_} _.
