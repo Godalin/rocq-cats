@@ -175,12 +175,12 @@ reformat unrelated mathematics or copy an isolated old inconsistency.
 | Equations and proofs | Break long equations before their equality symbol, and compositions before `∘`. Use two-space proof nesting; wrap long rewrite lists at commas. Keep short steps of one proof phase together. |
 | Documentation | Under `theories/`, use separate English-first and Chinese-second coqdoc blocks, with blank lines after comments. Update the mathematical description and assumptions when the interface changes. |
 
-Use about 80 columns as a readability guide. Avoid large keyword-dependent
-padding, one-argument-per-line mechanical reflow, or extra parentheses that
-obscure the public notation. Preserve coherent groups of objects, maps and
-proof steps. For a multiline field body, keep the equation and its dependent
-arguments readable; nesting a generated bundle around a named component does
-not justify retaining the old record's indentation unchanged.
+Follow the [source layout guide](CodeStyle.md) for code and comments.
+Aim for 72 display columns with a soft limit of 76. Keep related
+objects, maps and proof steps together. Avoid padding based on keyword
+length and extra parentheses that obscure the public notation. When a
+generated bundle wraps a named component, adjust the indentation to keep
+each equation and its dependent arguments readable.
 
 For example, the unit component and complete monoid have different roles:
 

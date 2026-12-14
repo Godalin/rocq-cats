@@ -4,10 +4,14 @@ These conventions capture repeated reviewed formatting in
 [Cat/Natural.v](../../theories/Cat/Natural.v),
 [Cat/Adjunction.v](../../theories/Cat/Adjunction.v) and
 [Cat/ProductPullback.v](../../theories/Cat/ProductPullback.v).
-Group code by its mathematical and proof structure. About 80 columns is
-a readability guide, not a reason to pack every short declaration or to
-split every argument onto a separate line. Preserve the reviewed local
-layout; do not turn isolated inconsistencies into general rules.
+Group code by its mathematical and proof structure. Preserve the
+reviewed local layout and keep related arguments together.
+
+Aim for **72 display columns** in Rocq code and comments, with a
+**soft limit of 76** when a few extra columns keep a mathematical
+expression or phrase together. Count indentation and comment delimiters
+in the width. Chinese characters and full-width punctuation occupy two
+columns each. Wrap prose at natural phrase boundaries in each language.
 
 For the choice of parameters and components, see the
 [mathematical interface guide](HierarchyDevelopment.md).
