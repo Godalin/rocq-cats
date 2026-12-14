@@ -97,6 +97,20 @@ Proof.
   rewrite H, exp_β. reflexivity.
 Qed.
 
+(** Pairing internal functions commutes with swapping their results. *)
+
+(** 内部函数的配对与交换结果相容。 *)
+
+Lemma exp_product_exchange (A X Y : C)
+  : exp_map (⟨π2, π1⟩ : Hom (X × Y) (Y × X)) ∘ (exp_product_iso A X Y).2.1
+    ≈ (exp_product_iso A Y X).2.1 ∘ ⟨π2, π1⟩.
+Proof.
+  apply exp_ext.
+  rewrite exp_uncurry_comp_l, exp_product_eval, product_comp_r,
+    product_β1, product_β2, exp_product_inv_curry, exp_β.
+  reflexivity.
+Qed.
+
 (** The inverse product-exponential comparison evaluates both internal
     functions at the same contextual argument, with the original chosen
     products and exponentials. *)

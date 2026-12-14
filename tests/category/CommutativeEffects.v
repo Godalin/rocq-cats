@@ -1,12 +1,15 @@
 From Cats Require Import
   Cat.Computational.Arrow.Commutative
+  Cat.Computational.Arrow.Static
   Instance.Bool.Group
+  Instance.Set.Arrow
+  Instance.Set.CCC
   Instance.Set.Core
   Instance.Set.Monoid
   Instance.Set.Product
   Instance.Set.Reader
   Instance.Set.State
-  Instance.Set.Terminal.
+  Instance.Set.WellPointed.
 From Cats.Set Require Import
   Constant.
 
@@ -79,3 +82,30 @@ Example state_no_interchange
     (H : @IsMagmoidal _ (ArrowHasBinoidal (StateArrow BoolS)))
   : False
   := state_not_comm (KleisliArrow_IsCommMonad (StateStrongM BoolS) (H := H)).
+
+(** Static interchange transports the original Reader pairing, with no
+    need to choose a monad. Taking global computations preserves it. *)
+
+Definition ReaderStatic := StaticArrow (CC := SetCat_HasCC) (ReaderA BoolS).
+
+Local Definition reader_interchange
+  : @IsMagmoidal _ (ArrowHasBinoidal ReaderStatic)
+  := StaticArrow_IsMagmoidal (CC := SetCat_HasCC) (ReaderA BoolS)
+       (H := ReaderA_IsCommApplicative BoolS).
+
+Example static_reader_symmetric : SymMonoidalCat
+  := ArrowSymMonoidal ReaderStatic (H := reader_interchange).
+
+Example recovered_reader_comm : IsCommApplicative (ArrowA _ ReaderStatic)
+  := ArrowA_IsCommApplicative _ ReaderStatic (H := reader_interchange).
+
+(** On setoids the converse detects the same two conflicting writes even
+    though a static computation selects its effects before seeing its input. *)
+
+Example static_state_no_interchange
+    (H : @IsMagmoidal _
+      (ArrowHasBinoidal (StaticArrow (CC := SetCat_HasCC) (StateA BoolS))))
+  : False
+  := state_applicative_not_comm
+       (StaticArrow_IsCommApplicative (CC := SetCat_HasCC) (StateA BoolS)
+         (H := H) (P := SetCat_IsWellPointed)).

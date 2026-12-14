@@ -1,5 +1,6 @@
 From Cats Require Export
-  Cat.Applicative.Core
+  Cat.Applicative.Commutative
+  Cat.Computational.Arrow.Interchange
   Cat.Computational.Arrow.Global.
 From Cats Require Import
   Instance.Set.Core
@@ -102,5 +103,20 @@ Lemma arrow_a_lift2 {X Y Z : SetC@{u p}} (h : X ×S Y →r Z)
     (f : ArrowGlobalF A X) (g : ArrowGlobalF A Y)
   : lift₂[ArrowA; h] (f,g) ≈S arr[A; h] ∘ (f &&&[A] g).
 Proof. reflexivity. Qed.
+
+(** Interchange makes the Applicative of global computations commutative.
+    Its two inputs are actual arrows out of the terminal object. *)
+
+(** 张量交换律使全局计算的 Applicative 可交换。它的两个输入就是从终对象
+    出发的态射。 *)
+
+Program Definition ArrowA_IsCommApplicative
+    `{H : !@IsMagmoidal _ (ArrowHasBinoidal (HC := SetCat_HasCart) A)}
+  : IsCommApplicative ArrowA
+  := {|applicative_pair_comm := _|}.
+Next Obligation.
+  intros [f g].
+  exact (arrow_fanout_comm (HC := SetCat_HasCart) A f g).
+Qed.
 
 End SetBase.

@@ -8,6 +8,7 @@ Global.v
 Binoidal.v
 Premonoidal.v
 Symmetric.v
+Interchange.v
 Applicative.v
 Commutative.v
 Dynamic.v

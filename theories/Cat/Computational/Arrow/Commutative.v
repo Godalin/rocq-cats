@@ -1,6 +1,6 @@
 From Cats Require Export
   Cat.Computational.Arrow.Applicative
-  Cat.Computational.Arrow.Symmetric
+  Cat.Computational.Arrow.Interchange
   Cat.Monad.Commutative.
 
 Local Open Scope computation_scope.
@@ -83,7 +83,6 @@ Qed.
 
 Definition KleisliSymMonoidalCat `{H : !IsCommMonad M}
   : SymMonoidalCat
-  := SymMonoidalCatOfSymPremonoidalCat
-       (ArrowSymPremonoidal (KleisliArrow M)) KleisliArrow_IsMagmoidal.
+  := ArrowSymMonoidal (KleisliArrow M) (H := KleisliArrow_IsMagmoidal).
 
 End KleisliInterchange.

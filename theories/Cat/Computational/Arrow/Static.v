@@ -1,15 +1,16 @@
 From Cats Require Export
   Cat.Computational.Arrow.Core
   Cat.CCC.Core
-  Cat.Applicative.Lifting
+  Cat.Applicative.Commutative
   Cat.Exponential.Context
-  Cat.Computational.Arrow.Cartesian
+  Cat.Computational.Arrow.Interchange
   Cat.Computational.Arrow.Global
   Cat.Exponential.Laws
   Instance.Set.Isomorphism.
 From Cats Require Import
   Cat.Product.Transport
-  Cat.Monoidal.Cartesian.
+  Cat.Monoidal.Cartesian
+  Cat.WellPointed.
 
 Local Open Scope applicative_scope.
 Local Open Scope computation_scope.
@@ -463,6 +464,18 @@ Proof.
   rewrite H. reflexivity.
 Qed.
 
+(** Equality of constant-input static functions detects equality of values. *)
+
+(** 终输入静态函数的相等检测其对应值的相等。 *)
+
+Lemma static_function_reflects {W Y : C}
+    (u v : Hom W (A Y)) (H : static_function u ≈ static_function v)
+  : u ≈ v.
+Proof.
+  rewrite <- (static_value_function u), <- (static_value_function v).
+  rewrite H. reflexivity.
+Qed.
+
 (** The inverse comparison sends pure values back to pure static arrows. *)
 
 (** 逆比较将纯值送回纯静态箭头。 *)
@@ -688,6 +701,65 @@ Proof.
   etransitivity; [exact (static_value_fanout_map h
     (static_function A u) (static_function A v)) |].
   rewrite !static_value_function. reflexivity.
+Qed.
+
+(** ** Commutativity of Static Computations
+
+    Exchanging two effectful internal functions is sufficient for static
+    interchange. Conversely, terminal-input computations test exchange at
+    every pair of global points. *)
+
+(** ** 静态计算的交换性
+
+    两个带效应内部函数可交换就足以推出静态张量交换律。反过来，终输入计算
+    可以在每一对全局点上检验交换性。 *)
+
+Local Open Scope monoidal_scope.
+
+(** Lift the exchange equation for pairing internal functions. *)
+
+(** 提升内部函数配对的交换方程。 *)
+
+Definition StaticArrow_IsMagmoidal `{H : !IsCommApplicative A}
+  : @IsMagmoidal _ (ArrowHasBinoidal (StaticArrow A)).
+Proof.
+  apply Arrow_IsMagmoidal. intros W X Y f g.
+  change (static_arr A σₚ[X; Y] ∘ˢ[A] (f &&&[StaticArrow A] g)
+    ≈ g &&&[StaticArrow A] f).
+  rewrite static_comp_pure_l, !static_fanout, applicative_combine_post.
+  etransitivity; [| exact (applicative_combine_comm A
+    (exp_product_iso W Y X).2.1 f g)].
+  apply applicative_combine_proper;
+    [apply exp_product_exchange | reflexivity | reflexivity].
+Qed.
+
+(** Restrict interchange to functions on the terminal object. *)
+
+(** 将交换律限制到定义在终对象上的函数。 *)
+
+Lemma static_pair_comm
+    `{H : !@IsMagmoidal _ (ArrowHasBinoidal (StaticArrow A))}
+    {X Y : C} (u : Hom 1 (A X)) (v : Hom 1 (A Y))
+  : lift₂[A; σₚ[X; Y]; u; v] ≈ lift₂[A; id; v; u].
+Proof.
+  apply (static_function_reflects A).
+  rewrite static_function_fanout_map, static_function_fanout.
+  exact (arrow_fanout_comm (StaticArrow A) (static_function A u)
+    (static_function A v)).
+Qed.
+
+(** If global points detect equality, static interchange recovers the
+    full Applicative symmetry square. *)
+
+(** 若全局点能检测相等，静态张量交换律便能恢复完整的 Applicative 对称方块。 *)
+
+Definition StaticArrow_IsCommApplicative
+    `{H : !@IsMagmoidal _ (ArrowHasBinoidal (StaticArrow A))}
+    `{P : !IsWellPointed (HasCC_hasTerminal CC)}
+  : IsCommApplicative A.
+Proof.
+  refine (GlobalPair_IsCommApplicative A _).
+  intros. exact (static_pair_comm _ _).
 Qed.
 
 End StaticCartesian.

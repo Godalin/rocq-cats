@@ -1,7 +1,7 @@
 Core.v
-Commutative.v
 Operations.v
 Lifting.v
+Commutative.v
 Closed.v
 Morphism.v
 Application.v

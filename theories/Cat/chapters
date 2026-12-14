@@ -3,6 +3,7 @@ Isomorphism.v
 Functor/Core.v
 Natural.v
 Terminal.v
+WellPointed.v
 Product/Core.v
 Homotopy/Core.v
 Exponential/Core.v
