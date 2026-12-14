@@ -9,7 +9,7 @@ and dependent type theory.
 | --- | --- | --- |
 | Equality and universal properties | [Sets](FoundationalSets.md) and [categories](../../theories/Cat/Core.v) | [Limits](Limits.md) and [concrete models](SetModels.md) |
 | Shared algebraic structure | [Magma](../../theories/Algebra/Magma/Core.v) | [Groups](../../theories/Algebra/Group/Core.v) and [symmetric monoidal categories](../../theories/Cat/Monoidal/Symmetric.v) |
-| Independent effects | [Sequencing](../../theories/Cat/Monad/Applicative.v) | [Commutativity and interchange](#commutativity-and-interchange) |
+| Computational effects | [Choosing a structure](ComputationalEffects.md) | [Recovery](ComputationalEffects.md#what-recovery-preserves) and [interchange](#commutativity-and-interchange) |
 | Syntax and interpretation | [Cartesian closed structure](CCCStructure.md) | [The free CCC and STLC](CCCAndSTLC.md) |
 | Categorical logic | [Elementary toposes](../../theories/Topos/Core.v) | [ETCS](../../theories/Topos/ETCS.v) |
 | Substitution and comprehension | [Families and slices](FamiliesAndSlices.md) | [CwFs](CwFDesign.md) and [representation](CwFRecovery.md) |
@@ -615,24 +615,10 @@ results in the same positions. Three conditions are equivalent.
   tensor actions satisfy interchange. `KleisliSymMonoidalCat` reuses the
   associator, unitors and symmetry of the premonoidal category.
 
-For any [cartesian Arrow](../../theories/Cat/Computational/Arrow/Interchange.v),
-interchange is equivalent to swapping the results of fanout and running
-its branches in the opposite order. The two recovery constructions use
-different ways to test this equation.
-
-- [Static arrows](../../theories/Cat/Computational/Arrow/Static.v) inherit
-  interchange from a commutative Applicative. The converse holds when
-  [global points detect equality](../../theories/Cat/WellPointed.v).
-- For [dynamic arrows on setoids](../../theories/Cat/Computational/Arrow/Dynamic.v),
-  evaluating a computation's name recovers the computation. Hence interchange,
-  commutativity of the global Applicative `ArrowA` and commutativity of the
-  recovered strong monad `ArrowStrongM` are equivalent.
-
-[Applicative isomorphisms](../../theories/Cat/Applicative/Morphism.v)
-preserve and reflect commutativity. Both the
-[static](../../theories/Instance/Set/StaticArrow.v) and
-[Kleisli](../../theories/Instance/Set/KleisliRecovery.v) round trips
-therefore retain the distinction between commuting and ordered effects.
+The [computational effects guide](ComputationalEffects.md) follows the
+same question through Freyd categories, static Arrows and dynamic
+application. It explains [which operations survive recovery](ComputationalEffects.md#what-recovery-preserves)
+and [when global computations detect interchange](ComputationalEffects.md#when-order-is-irrelevant).
 
 [Reader](../../theories/Instance/Set/Reader.v) reads the same environment
 in both orders. For [State](../../theories/Instance/Set/State.v), the last

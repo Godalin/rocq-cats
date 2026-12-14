@@ -10,6 +10,7 @@ and explains where the abstract constructions meet their concrete models.
 | Foundations and diagrams | [Sets and equality](theory/FoundationalSets.md), [small categories](theory/SmallCategories.md), [graphs and free categories](theory/Graphs.md) |
 | Universal properties | [Limits](theory/Limits.md), [duality](theory/Duality.md), [models in sets](theory/SetModels.md) |
 | Structured categories | [CCC equations](theory/CCCStructure.md), [universes](theory/StructureUniverses.md), [two-dimensional structure](theory/TwoCategories.md) |
+| Computational effects | [Monad, Applicative, Arrow and Freyd categories](theory/ComputationalEffects.md), [recovery](theory/ComputationalEffects.md#what-recovery-preserves) and [exchange](theory/ComputationalEffects.md#when-order-is-irrelevant) |
 | Syntax and semantics | [CCC and STLC](theory/CCCAndSTLC.md), [families and slices](theory/FamiliesAndSlices.md), [categories with families](theory/CwFDesign.md), [recovering context extension](theory/CwFRecovery.md) |
 
 ## Development standards
