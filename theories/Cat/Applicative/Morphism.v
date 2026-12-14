@@ -1,7 +1,9 @@
 From Cats Require Export
-  Cat.Applicative.Closed.
+  Cat.Applicative.Closed
+  Cat.Applicative.Commutative.
 From Cats Require Import
   Cat.Isomorphism
+  Cat.Morphism
   Cat.Product.Transport.
 
 Local Open Scope monoidal_scope.
@@ -9,24 +11,26 @@ Local Open Scope applicative_scope.
 
 (** * Operation-Preserving Applicative Comparisons
 
-    Fix selected finite products on one category. A natural transformation
-    between Applicatives preserves pure values and ordered pairing. These
-    Type-valued laws imply preservation of all binary liftings, the lax
-    unit and, when exponentials are selected, application. Invertible
+    Fix selected finite products on one category.
+    A natural transformation between Applicatives preserves
+    pure values and ordered pairing. These Type-valued laws
+    imply preservation of all binary liftings, the lax unit and,
+    when exponentials are selected, application. Invertible
     comparisons transfer the same laws to their chosen inverses. *)
 
 (** * 保持运算的 Applicative 比较
 
-    固定同一范畴上的选定有限积。Applicative 间的自然变换保持纯值与有序配对。
-    这些 Type 值定律推出全部二元提升、lax 单位，以及选定指数时的应用保持性。
-    可逆比较将同样的定律传递给其选定逆。 *)
+    固定同一范畴上的选定有限积。
+    Applicative 间的自然变换保持纯值与有序配对。
+    这些 Type 值定律推出全部二元提升、lax 单位，
+    以及选定指数时的应用保持性。可逆比较将同样的定律传递给其选定逆。 *)
 
 Section Comparisons.
-Context {C : Cat}
-  `{HT : !HasTerminal C} `{HP : !HasProduct C}.
+Context {C : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}.
 
-(** Laws on a supplied natural transformation; no new underlying functor
-    or equality of law records is selected. Pairing retains its order. *)
+(** Laws on a supplied natural transformation; no
+    new underlying functor or equality of law records
+    is selected. Pairing retains its order. *)
 
 (** 所给自然变换上的定律；不另选底层函子，也不比较定律记录相等。
     配对保留原顺序。 *)
@@ -79,11 +83,11 @@ Proof.
   - intros X. change ((β X ∘ α X) ∘ pure[A] X ≈ pure[D] X).
     rewrite comp_assoc, Hαu. exact (Hβu X).
   - intros X Y.
-    change ((β (X × Y)%ob ∘ α (X × Y)%ob) ∘ φ₂[A; X; Y] ≈
-      φ₂[D; X; Y] ∘ ((β X ∘ α X) × (β Y ∘ α Y))).
+    change ((β (X × Y)%ob ∘ α (X × Y)%ob) ∘ φ₂[A; X; Y]
+      ≈ φ₂[D; X; Y] ∘ ((β X ∘ α X) × (β Y ∘ α Y))).
     rewrite comp_assoc, Hαp, <- comp_assoc, Hβp, comp_assoc.
-    apply comp_proper; [reflexivity|]. symmetry.
-    exact (@cross_comp C HP _ _ _ _ _ _ (β X) (β Y) (α X) (α Y)).
+    apply comp_proper; [reflexivity |].
+    symmetry. apply cross_comp.
 Qed.
 
 (** Pure preservation already includes the lax unit comparison. *)
@@ -133,12 +137,12 @@ Lemma applicative_hom_lift2_context (A B : Applicative C)
   : α Z ∘ (lift₂[A; h] ∘ ⟨f, g⟩) ≈ lift₂[B; h] ∘ ⟨α X ∘ f, α Y ∘ g⟩.
 Proof.
   rewrite <- comp_assoc, (applicative_hom_lift2 A B α Hα h), comp_assoc.
-  apply comp_proper; [reflexivity|].
-  exact (@product_comp_l C HP _ _ _ _ _ f g (α X) (α Y)).
+  apply comp_proper; [reflexivity |]. apply product_comp_l.
 Qed.
 
-(** The chosen inverse of an operation-preserving natural isomorphism
-    preserves the operations, by cancellation and the same inverse laws. *)
+(** The chosen inverse of an operation-preserving
+    natural isomorphism preserves the operations,
+    by cancellation and the same inverse laws. *)
 
 (** 保持运算的自然同构的选定逆，通过消去及同样的互逆律也保持运算。 *)
 
@@ -150,22 +154,61 @@ Proof.
   - intros X. apply (iso_cancel_l (α X; I X)).
     change (α X ∘ ((I X).1 ∘ pure[B] X) ≈ α X ∘ pure[A] X).
     rewrite <- comp_assoc, (snd (I X).2), comp_id_l, Hu. reflexivity.
-  - intros X Y. apply (iso_cancel_l (α (X × Y)%ob; I (X × Y)%ob)).
-    change (α (X × Y)%ob ∘ ((I (X × Y)%ob).1 ∘ φ₂[B; X; Y]) ≈
-      α (X × Y)%ob ∘ (φ₂[A; X; Y] ∘ ((I X).1 × (I Y).1))).
-    rewrite <- !comp_assoc, (snd (I (X × Y)%ob).2), comp_id_l,
-      Hp, comp_assoc,
-      <- (@cross_comp C HP _ _ _ _ _ _ (α X) (α Y) (I X).1 (I Y).1),
-      (snd (I X).2), (snd (I Y).2), (@cross_id C HP), comp_id_r.
-    reflexivity.
+  - intros X Y.
+    exact (iso_square_inv
+      (product_iso (α X; I X) (α Y; I Y))
+      (α (X × Y)%ob; I (X × Y)%ob) φ₂[A; X; Y] φ₂[B; X; Y] (Hp X Y)).
+Qed.
+
+(** A componentwise monic comparison reflects commutativity. Cancel
+    the comparison on the paired results after using naturality and
+    preservation of the tensorator. *)
+
+(** 逐分量为单态射的比较反映交换性。使用自然性与配对保持律后，
+    在配对结果上消去比较态射。 *)
+
+Program Definition ApplicativeMono_IsCommApplicative
+    (A B : Applicative C) (α : A ⇒ B)
+    (Hα : is_applicative_hom A B α) (M : ∀ X, is_mono (α X))
+    `{H : !IsCommApplicative B}
+  : IsCommApplicative A
+  := {|applicative_pair_comm := _|}.
+Next Obligation.
+  apply (M (Y × X)%ob).
+  rewrite <- !comp_assoc, (nat_naturality α), comp_assoc,
+    (snd Hα X Y), (snd Hα Y X), <- comp_assoc,
+    applicative_pair_comm, !comp_assoc.
+  apply comp_proper; [reflexivity |].
+  change (⟨π2, π1⟩ ∘ (α X × α Y) ≈ (α Y × α X) ∘ ⟨π2, π1⟩).
+  rewrite product_comp_r, product_comp_l, cross_η,
+    product_β1, product_β2.
+  reflexivity.
+Qed.
+
+(** An Applicative isomorphism transports
+    commutativity in both directions. *)
+
+(** Applicative 同构双向传递交换性。 *)
+
+Lemma applicative_iso_comm (A B : Applicative C) (i : A ≅N B)
+    (H : is_applicative_hom A B i.1)
+  : IsCommApplicative A ↔ IsCommApplicative B.
+Proof.
+  split; intro E.
+  - exact (ApplicativeMono_IsCommApplicative B A (i.1 ^-1N i.2)
+      (applicative_hom_inverse A B i.1 H i.2)
+      (λ X, iso_mono _ (nat_inv_iso i.1 i.2 X))).
+  - exact (ApplicativeMono_IsCommApplicative A B i.1 H
+      (λ X, iso_mono _ (i.2 X))).
 Qed.
 
 End Comparisons.
 
 (** * Application Preservation in a Closed Base
 
-    Add selected exponentials to the same finite products. Application is
-    lifted evaluation, so the preceding binary law supplies its comparison. *)
+    Add selected exponentials to the same finite products.
+    Application is lifted evaluation, so the preceding
+    binary law supplies its comparison. *)
 
 (** * 闭基底中的应用保持性
 
@@ -173,11 +216,11 @@ End Comparisons.
     给出其比较。 *)
 
 Section Application.
-Context {C : Cat}
-  `{HT : !HasTerminal C} `{HP : !HasProduct C}
+Context {C : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
   `{HE : !HasExponential HP}.
 
-(** Preserve effectful application without additional strength assumptions. *)
+(** Preserve effectful application without
+    additional strength assumptions. *)
 
 (** 保持带效应应用，不另加强度假设。 *)
 
@@ -186,7 +229,8 @@ Lemma applicative_hom_ap (A B : Applicative C) (α : A ⇒ B)
   : α Y ∘ ap[A] ≈ ap[B] ∘ (α (Y ^ X)%ob × α X).
 Proof. exact (applicative_hom_lift2 A B α Hα eval). Qed.
 
-(** Preserve application of two computations in an arbitrary shared context. *)
+(** Preserve application of two computations
+    in an arbitrary shared context. *)
 
 (** 保持任意共同上下文中两个计算的应用。 *)
 

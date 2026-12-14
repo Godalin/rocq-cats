@@ -615,6 +615,25 @@ results in the same positions. Three conditions are equivalent.
   tensor actions satisfy interchange. `KleisliSymMonoidalCat` reuses the
   associator, unitors and symmetry of the premonoidal category.
 
+For any [cartesian Arrow](../../theories/Cat/Computational/Arrow/Interchange.v),
+interchange is equivalent to swapping the results of fanout and running
+its branches in the opposite order. The two recovery constructions use
+different ways to test this equation.
+
+- [Static arrows](../../theories/Cat/Computational/Arrow/Static.v) inherit
+  interchange from a commutative Applicative. The converse holds when
+  [global points detect equality](../../theories/Cat/WellPointed.v).
+- For [dynamic arrows on setoids](../../theories/Cat/Computational/Arrow/Dynamic.v),
+  evaluating a computation's name recovers the computation. Hence interchange,
+  commutativity of the global Applicative `ArrowA` and commutativity of the
+  recovered strong monad `ArrowStrongM` are equivalent.
+
+[Applicative isomorphisms](../../theories/Cat/Applicative/Morphism.v)
+preserve and reflect commutativity. Both the
+[static](../../theories/Instance/Set/StaticArrow.v) and
+[Kleisli](../../theories/Instance/Set/KleisliRecovery.v) round trips
+therefore retain the distinction between commuting and ordered effects.
+
 [Reader](../../theories/Instance/Set/Reader.v) reads the same environment
 in both orders. For [State](../../theories/Instance/Set/State.v), the last
 write wins, so the orders agree for all computations exactly when all
