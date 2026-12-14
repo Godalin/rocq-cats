@@ -9,5 +9,6 @@ Binoidal.v
 Premonoidal.v
 Symmetric.v
 Applicative.v
+Commutative.v
 Dynamic.v
 Static.v

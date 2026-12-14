@@ -1,10 +1,12 @@
 From Cats Require Import
-  Cat.Monad.Applicative
+  Cat.Monad.Commutative
   Instance.Set.KleisliApply
   Instance.Set.Core
   Instance.Set.Terminal
   Instance.Set.Product
   Instance.Set.Monoid.
+From Cats.Set Require Import
+  Constant.
 
 Local Open Scope monoidal_scope.
 Local Open Scope monad_scope.
@@ -275,3 +277,54 @@ Definition StateArrow@{r e u p +} (R : SetC@{r e})
 Definition StateArrowApply@{r e u +} (R : SetC@{r e})
   : ArrowApply (KleisliCat (StateM@{r e u u _ _ _} R))
   := KleisliArrowApply (StateStrongM R).
+
+(** ** When Do State Updates Commute?
+
+    Two constant writes observe the last state. Conversely, if all states
+    are equivalent, respectfulness makes each result independent of which
+    state it receives. *)
+
+(** ** 状态更新何时交换？
+
+    连续两次写入常值只留下最后的状态。反过来，若所有状态等价，保相等性
+    保证每个计算的结果与传入的状态无关。 *)
+
+(** Replace the state and return the unique ordinary value. *)
+
+(** 替换状态并返回唯一的普通值。 *)
+
+Definition state_put {R : SetC} (s : R)
+  : R →r (UnitS ×S R)
+  := const_resp R (Y := UnitS ×S R) (tt, s).
+
+(** Reversing two writes leaves the first state instead of the second. *)
+
+(** 反转两次写入的次序，最终留下第一次写入的状态。 *)
+
+Lemma state_comm_eq@{r e u p +} {R : SetC@{r e}}
+    `{H : !IsCommMonad (C := SetCat@{u p _ _}) (StateStrongM R)}
+    (s t : R)
+  : s ≈S t.
+Proof.
+  pose proof (monad_pair_comm (M := StateStrongM R) UnitS UnitS
+    (state_put s, state_put t) s) as E.
+  exact (snd E).
+Qed.
+
+(** This direction requires no chosen initial state. *)
+
+(** 这一方向不要求选定初始状态。 *)
+
+Program Definition StateStrongM_IsCommMonad@{r e u p +} (R : SetC@{r e})
+    (H : ∀ s t : R, s ≈S t)
+  : IsCommMonad (C := SetCat@{u p _ _}) (StateStrongM R)
+  := {|monad_pair_comm := _|}.
+Next Obligation.
+  intros [f g] s. split; [split | apply H].
+  - change (fst (f (snd (g s))) ≈S fst (f s)).
+    pose proof (@func_proper _ _ f (snd (g s)) s (H _ _)) as E.
+    destruct (f (snd (g s))), (f s). exact (fst E).
+  - change (fst (g s) ≈S fst (g (snd (f s)))).
+    pose proof (@func_proper _ _ g s (snd (f s)) (H _ _)) as E.
+    destruct (g s), (g (snd (f s))). exact (fst E).
+Qed.

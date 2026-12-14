@@ -1,17 +1,18 @@
 From Cats Require Import
-  Cat.Applicative.Core
+  Cat.Monad.Commutative
+  Instance.Set.Strength
   Instance.Set.Core
   Instance.Set.Terminal
   Instance.Set.Product
   Instance.Set.Monoid.
 
-(** * The Reader Applicative on Setoids
+(** * Reader on Setoids
 
     Postcomposition of respectful maps reads one shared environment.
     Pure values ignore it, and binary combination uses it in both inputs.
     All structures are explicitly selected and all maps remain transparent. *)
 
-(** * 广集上的 Reader Applicative
+(** * 广集上的 Reader
 
     保相等映射的后合成读取同一个环境。纯值忽略环境，二元组合将同一环境用于
     两个输入。所有结构均须显式选择，全部映射保持透明。 *)
@@ -135,3 +136,85 @@ Program Definition ReaderA@{r e u p +} (R : SetC@{r e})
     |}.
 Next Obligation. intros [] r. reflexivity. Defined.
 Next Obligation. intros [x y] r. split; reflexivity. Defined.
+
+(** ** Reading the Same Environment Twice *)
+
+(** ** 两次读取同一环境 *)
+
+(** Flatten a nested reader by using the same environment at both levels. *)
+
+(** 用同一环境执行两层读取，压平嵌套的 Reader。 *)
+
+Program Definition reader_join@{r e u p +}
+    (R : SetC@{r e}) (X : SetC@{u p})
+  : (R →S (R →S X)) →r (R →S X)
+  := {|func k := {|func r := k r r|}|}.
+Next Obligation.
+  intros r r' H. transitivity (k r' r).
+  - exact (@func_proper _ _ k r r' H r).
+  - apply func_proper. exact H.
+Qed.
+Next Obligation. intros k k' H r. exact (H r r). Qed.
+
+(** Diagonal evaluation commutes with maps on results. *)
+
+(** 对角求值与结果上的映射交换。 *)
+
+Program Definition ReaderJoinN@{r e u p +} (R : SetC@{r e})
+  : (ReaderF@{r e u p _ _ _ _} R ∘F ReaderF R) ⇒ ReaderF R
+  := {|nt X := reader_join R X|}.
+Next Obligation. intros k r. reflexivity. Qed.
+
+(** Constant readers and diagonal evaluation form the reader monad. *)
+
+(** 常值读取与对角求值构成 Reader Monad。 *)
+
+Program Definition ReaderM@{r e u p +} (R : SetC@{r e})
+  : Monad (SetCat@{u p _ _})
+  := MakeMonad (ReaderF R)
+    {|monad_unit := ReaderPureN R
+    ; monad_mul := ReaderJoinN R
+    ; isMonad :=
+        {|monad_unit_l_component := _
+        ; monad_unit_r_component := _
+        ; monad_assoc_component := _
+        |}
+    |}.
+Next Obligation. intros k r. reflexivity. Qed.
+Next Obligation. intros k r. reflexivity. Qed.
+Next Obligation. intros k r. reflexivity. Qed.
+
+(** Equip the reader with the canonical strength on setoids. *)
+
+(** 为 Reader 配备广集上的规范强度。 *)
+
+Definition ReaderStrongM@{r e u p +} (R : SetC@{r e})
+  : StrongMonad (SetCat@{u p _ _})
+  := SetStrongM (ReaderM R).
+
+(** Sequencing readers recovers the original pointwise pairing. *)
+
+(** Reader 的顺序组合恢复原有的逐点配对。 *)
+
+Lemma reader_monad_pair@{r e u p +} (R : SetC@{r e}) (X Y : SetC@{u p})
+  : monad_pair (ReaderStrongM R) (X := X) (Y := Y)
+    ≈ φ₂[ReaderA R; X; Y].
+Proof. intros [f g] r. split; reflexivity. Qed.
+
+(** Both orders read the same environment, independently of the results. *)
+
+(** 两种次序都读取同一个环境，不依赖计算结果。 *)
+
+Program Definition ReaderStrongM_IsCommMonad@{r e u p +} (R : SetC@{r e})
+  : IsCommMonad (C := SetCat@{u p _ _}) (ReaderStrongM R)
+  := {|monad_pair_comm := _|}.
+Next Obligation. intros [f g] r. split; reflexivity. Qed.
+
+(** The original pointwise Applicative satisfies the same exchange square. *)
+
+(** 原有的逐点 Applicative 满足同一个交换方块。 *)
+
+Program Definition ReaderA_IsCommApplicative@{r e u p +} (R : SetC@{r e})
+  : IsCommApplicative (C := SetCat@{u p _ _}) (ReaderA R)
+  := {|applicative_pair_comm := _|}.
+Next Obligation. intros [f g] r. split; reflexivity. Qed.

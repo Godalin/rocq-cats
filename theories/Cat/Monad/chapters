@@ -3,6 +3,7 @@ Extension.v
 Strength.v
 Context.v
 Applicative.v
+Commutative.v
 Category.v
 Monoid.v
 Adjunction.v

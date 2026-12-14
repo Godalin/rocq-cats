@@ -9,6 +9,7 @@ and dependent type theory.
 | --- | --- | --- |
 | Equality and universal properties | [Sets](FoundationalSets.md) and [categories](../../theories/Cat/Core.v) | [Limits](Limits.md) and [concrete models](SetModels.md) |
 | Shared algebraic structure | [Magma](../../theories/Algebra/Magma/Core.v) | [Groups](../../theories/Algebra/Group/Core.v) and [symmetric monoidal categories](../../theories/Cat/Monoidal/Symmetric.v) |
+| Independent effects | [Sequencing](../../theories/Cat/Monad/Applicative.v) | [Commutativity and interchange](#commutativity-and-interchange) |
 | Syntax and interpretation | [Cartesian closed structure](CCCStructure.md) | [The free CCC and STLC](CCCAndSTLC.md) |
 | Categorical logic | [Elementary toposes](../../theories/Topos/Core.v) | [ETCS](../../theories/Topos/ETCS.v) |
 | Substitution and comprehension | [Families and slices](FamiliesAndSlices.md) | [CwFs](CwFDesign.md) and [representation](CwFRecovery.md) |
@@ -599,6 +600,26 @@ separates its [complete bundle](../../theories/Cat/CCC/Core.v),
 [category of CCCs](../../theories/Cat/CCC/Category.v). `CCCCat` has CCC bundles
 as objects, preserving functors as arrows and natural-isomorphism equality;
 `CCCForgetF` is its faithful forgetful functor to `CatCat`.
+
+### Commutativity and interchange
+
+For a [strong monad](../../theories/Cat/Monad/Strength.v) on a cartesian
+category, run two independent computations in either order and keep the
+results in the same positions. Three conditions are equivalent.
+
+- [Monad](../../theories/Cat/Monad/Commutative.v) — `monad_pair_rev` and
+  `monad_pair` agree in the chosen Hom equality.
+- [Applicative](../../theories/Cat/Applicative/Commutative.v) — pairing
+  with `MonadA` respects the product swap.
+- [Kleisli](../../theories/Cat/Computational/Arrow/Commutative.v) — the two
+  tensor actions satisfy interchange. `KleisliSymMonoidalCat` reuses the
+  associator, unitors and symmetry of the premonoidal category.
+
+[Reader](../../theories/Instance/Set/Reader.v) reads the same environment
+in both orders. For [State](../../theories/Instance/Set/State.v), the last
+write wins, so the orders agree for all computations exactly when all
+states are equivalent. The [regression examples](../../tests/category/CommutativeEffects.v)
+compute both orders on Boolean state.
 
 ### Topos and ETCS
 
