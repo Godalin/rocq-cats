@@ -23,7 +23,8 @@ Local Open Scope ob_scope.
 (** Choose the left context action on a fixed pure functor. Pure lifting
     uses the functor's own identity and composition laws. *)
 
-(** 在固定的纯函子上选取左上下文作用。纯提升使用函子自身的恒等与复合定律。 *)
+(** 在固定的纯函子上选取左上下文作用。
+    纯提升使用函子自身的恒等与复合定律。 *)
 
 Minks.Mixin HasArrow {C K : Cat}
     `{MC : !HasMonoidal C} (F : Fct C K)
@@ -102,7 +103,8 @@ Arguments arrow_context_assoc {_ _ _} _ {_ _ _ _ _} _.
     the stored action, even when other actions on the same functor exist. *)
 
 (** 将纯函子及其上下文作用打包为计算 Arrow。[Arrow C K] 使用 [C] 上的
-    隐式幺半选择。即便同一函子上还有其他作用，打包结构的上下文记号也使用所存作用。 *)
+    隐式幺半选择。即便同一函子上还有其他作用，
+    打包结构的上下文记号也使用所存作用。 *)
 
 Minks.Struct Arrow (C K : Cat) `{MC : !HasMonoidal C}
   extends Fct C K
@@ -126,12 +128,14 @@ Local Open Scope computation_scope.
 
 (** ** The Induced Computation Category
 
-    Fix a computational Arrow over a named monoidal category. Reindex its
-    computations by value objects and derive pure and fixed-context functors. *)
+    Fix a computational Arrow over a named monoidal category.
+    Reindex its computations by value objects and derive
+    pure and fixed-context functors. *)
 
 (** ** 诱导计算范畴
 
-    固定具名幺半范畴上的计算 Arrow，按值对象重索引计算，并导出纯态射及固定上下文函子。 *)
+    固定具名幺半范畴上的计算 Arrow，按值对象重索引计算，
+    并导出纯态射及固定上下文函子。 *)
 
 Section Derived.
 Context {C K : Cat} `{MC : !HasMonoidal C} (A : @Arrow C K MC).

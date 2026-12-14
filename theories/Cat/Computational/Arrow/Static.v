@@ -56,12 +56,14 @@ Notation "g '∘ˢ[' A ']' f" := (static_comp A g f)
 
 (** ** The Static Computation Category and Arrow
 
-    Fix an Applicative and the selected finite products and exponentials of
-    its base. Prove sequential composition laws, then construct the static Arrow. *)
+    Fix an Applicative and the selected finite products
+    and exponentials of its base. Prove sequential composition
+    laws, then construct the static Arrow. *)
 
 (** ** 静态计算范畴与 Arrow
 
-    固定 Applicative 及其基底的选定有限积与指数，证明顺序复合定律，再构造静态 Arrow。 *)
+    固定 Applicative 及其基底的选定有限积与指数，
+    证明顺序复合定律，再构造静态 Arrow。 *)
 
 Section Static.
 Context {C : Cat} `{CC : !HasCC C} (A : Applicative C).
@@ -81,7 +83,10 @@ Proof. intros f g H. unfold static_arr. rewrite H. reflexivity. Qed.
 
 Global Instance static_comp_proper {X Y Z : C}
   : Proper (HomEq ==> HomEq ==> HomEq) (@static_comp C CC A X Y Z).
-Proof. intros g g' H f f' K. unfold static_comp. rewrite H, K. reflexivity. Qed.
+Proof.
+  intros g g' H f f' K.
+  unfold static_comp. rewrite H, K. reflexivity.
+Qed.
 
 (** A pure first computation substitutes its ordinary input map. *)
 
@@ -135,7 +140,8 @@ Proof.
   reflexivity.
 Qed.
 
-(** Associativity is the existing lax preservation of the internal diagram. *)
+(** Associativity is the existing lax preservation
+    of the internal diagram. *)
 
 (** 结合律就是已有 lax 提升对内部结合图的保持性。 *)
 
@@ -201,7 +207,8 @@ Next Obligation. exact (static_arr_comp f g). Qed.
 (** Context extension maps the ordinary internal context function. It
     neither runs another effect nor supplies a functor strength. *)
 
-(** 上下文扩展映射通常内部上下文函数，不运行另一个效应，也不提供函子强度。 *)
+(** 上下文扩展映射通常内部上下文函数，
+    不运行另一个效应，也不提供函子强度。 *)
 
 Definition static_context {X Y : C} (Z : C)
     (f : Hom 1 (A (Y ^ X)%ob))
@@ -260,18 +267,24 @@ Program Definition StaticArrow
     |}.
 Next Obligation.
   change (static_context Z (static_arr A f) ≈ static_arr A
-    (tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal) id[Z] f)).
+    (tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal)
+      id[Z] f)).
   transitivity (static_arr A (id[Z] × f)).
   - exact (static_context_arr Z f).
-  - apply (static_arr_proper _ _). symmetry. exact (cartesian_tensor_map (HP := HasCart_hasProduct HC) id[Z] f).
+  - apply (static_arr_proper _ _). symmetry.
+    exact (cartesian_tensor_map (HP := HasCart_hasProduct HC) id[Z] f).
 Qed.
 Next Obligation.
   pose (MC := CartCat_HasMonoidal (C := C)).
-  change (static_arr A (tensor_map (IM := HasMonoidal_interchange MC) h id[Y])
-    ∘ˢ[A] static_context Z f ≈ static_context W f ∘ˢ[A]
-      static_arr A (tensor_map (IM := HasMonoidal_interchange MC) h id[X])).
-  assert (E : ∀ B : C, tensor_map (IM := HasMonoidal_interchange MC) h id[B]
-    ≈ h × id[B]) by (intro B; exact (cartesian_tensor_map (HP := HasCart_hasProduct HC) h id[B])).
+  change (static_arr A
+      (tensor_map (IM := HasMonoidal_interchange MC) h id[Y])
+      ∘ˢ[A] static_context Z f
+    ≈ static_context W f ∘ˢ[A] static_arr A
+      (tensor_map (IM := HasMonoidal_interchange MC) h id[X])).
+  assert (E : ∀ B : C,
+    tensor_map (IM := HasMonoidal_interchange MC) h id[B] ≈ h × id[B])
+    by (intro B; exact (cartesian_tensor_map
+      (HP := HasCart_hasProduct HC) h id[B])).
   rewrite (E Y), (E X).
   change (static_arr A (h × id[Y]) ∘ˢ[A] static_context Z f ≈
     static_context W f ∘ˢ[A] static_arr A (h × id[X])).
@@ -308,11 +321,12 @@ Local Open Scope computation_scope.
 
 (** * Values of Static Computations
 
-    Fix an Applicative on a category with selected finite products and
-    exponentials. Evaluating an internal function on the terminal argument
-    identifies static computations with terminal input and global Applicative
-    values. The maps also act in any shared external context. All comparisons
-    use the specified hom equality; no well-pointedness is assumed. *)
+    Fix an Applicative on a category with selected finite
+    products and exponentials. Evaluating an internal function
+    on the terminal argument identifies static computations
+    with terminal input and global Applicative values. The maps
+    also act in any shared external context. All comparisons use
+    the specified hom equality; no well-pointedness is assumed. *)
 
 (** * 静态计算的值
 
@@ -339,7 +353,8 @@ Definition static_function {W Y : C} (v : Hom W (A Y))
   : Hom W (A (Y ^ 1)%ob)
   := fmap A (exp_unit_iso Y).2.1 ∘ v.
 
-(** Evaluation respects the specified equality, including in external contexts. *)
+(** Evaluation respects the specified equality,
+    including in external contexts. *)
 
 (** 求值保持指定相等，也适用于外部上下文。 *)
 
@@ -350,7 +365,8 @@ Proof.
   rewrite H. reflexivity.
 Qed.
 
-(** Abstraction respects the same equality without comparing function records. *)
+(** Abstraction respects the same equality without
+    comparing function records. *)
 
 (** 抽象保持同一相等，不比较函数记录。 *)
 
@@ -403,7 +419,8 @@ Lemma static_function_sub {W V Y : C}
   : static_function (v ∘ σ) ≈ static_function v ∘ σ.
 Proof. unfold static_function. symmetry. apply comp_assoc. Qed.
 
-(** A pure terminal-input computation evaluates to the ordinary pure value. *)
+(** A pure terminal-input computation evaluates
+    to the ordinary pure value. *)
 
 (** 纯终输入计算求值得到通常纯值。 *)
 
@@ -451,7 +468,8 @@ Proof.
   - rewrite <- applicative_combine_pre, fmap_id, comp_id_l. reflexivity.
 Qed.
 
-(** Equality of evaluated values reflects equality of the static functions. *)
+(** Equality of evaluated values reflects
+    equality of the static functions. *)
 
 (** 求值后值相等，反映原静态函数相等。 *)
 
@@ -464,7 +482,8 @@ Proof.
   rewrite H. reflexivity.
 Qed.
 
-(** Equality of constant-input static functions detects equality of values. *)
+(** Equality of constant-input static functions
+    detects equality of values. *)
 
 (** 终输入静态函数的相等检测其对应值的相等。 *)
 
@@ -516,9 +535,10 @@ Proof.
   reflexivity.
 Qed.
 
-(** Every binary Applicative lifting is represented by static composition:
-    first abstract the left value; then produce the right value's partially
-    applied ordinary function. The left computation's effects remain first. *)
+(** Every binary Applicative lifting is represented by static
+    composition: first abstract the left value; then produce
+    the right value's partially applied ordinary function.
+    The left computation's effects remain first. *)
 
 (** 每个二元 Applicative 提升均可由静态复合表示：先抽象左值，再产生由右值
     部分应用得到的通常函数。左计算的效应仍先执行。 *)
@@ -569,10 +589,12 @@ Local Open Scope computation_scope.
 Section StaticCartesian.
 Context {C : Cat} `{CC : !HasCC C} (A : Applicative C).
 
-(** The derived static first operation maps the ordinary right-context
-    extension. Its conjugating exchanges are pure, so no effects are reordered. *)
+(** The derived static first operation maps the ordinary
+    right-context extension. Its conjugating exchanges
+    are pure, so no effects are reordered. *)
 
-(** 导出的静态 first 映射通常右上下文扩展。共轭的交换为纯态射，不重排效应。 *)
+(** 导出的静态 first 映射通常右上下文扩展。
+    共轭的交换为纯态射，不重排效应。 *)
 
 Lemma static_first {X Y : C} (Z : C)
     (f : Hom 1 (A (Y ^ X)%ob))
@@ -612,8 +634,9 @@ Proof.
     [apply internal_context_split | reflexivity | reflexivity].
 Qed.
 
-(** The actual Arrow fanout is the Applicative lifting of the existing
-    inverse product-exponential comparison, for every ordinary input object. *)
+(** The actual Arrow fanout is the Applicative lifting
+    of the existing inverse product-exponential comparison,
+    for every ordinary input object. *)
 
 (** 实际 Arrow fanout 就是已有积指数比较之逆的 Applicative 提升，适用于每个
     通常输入对象。 *)
@@ -638,7 +661,8 @@ Proof.
   rewrite <- comp_assoc. apply internal_context_fanout.
 Qed.
 
-(** At terminal input, evaluating fanout gives ordered Applicative pairing. *)
+(** At terminal input, evaluating fanout gives
+    ordered Applicative pairing. *)
 
 (** 在终输入处求值 fanout，得到有序 Applicative 配对。 *)
 
@@ -656,7 +680,8 @@ Qed.
 (** The inverse value comparison turns Applicative pairing back into the
     same derived fanout, using only the specified hom equality. *)
 
-(** 值比较的逆将 Applicative 配对转回同一个导出 fanout，只使用指定 Hom 相等。 *)
+(** 值比较的逆将 Applicative 配对转回同一个导出 fanout，
+    只使用指定 Hom 相等。 *)
 
 Lemma static_function_fanout {Y Z : C}
     (u : Hom 1 (A Y)) (v : Hom 1 (A Z))
@@ -666,14 +691,16 @@ Proof.
   apply (static_value_reflects A).
   rewrite static_value_function. symmetry.
   etransitivity;
-    [exact (static_value_fanout (static_function A u) (static_function A v)) |].
+    [exact (static_value_fanout
+      (static_function A u) (static_function A v)) |].
   rewrite !static_value_function. reflexivity.
 Qed.
 
 (** Pure postcomposition of fanout recovers any ordinary binary operation
     lifted by the Applicative, with the same execution order. *)
 
-(** fanout 的纯后合成恢复 Applicative 对任意通常二元运算的提升，保持执行次序。 *)
+(** fanout 的纯后合成恢复 Applicative 对任意通常二元运算的提升，
+    保持执行次序。 *)
 
 Lemma static_value_fanout_map {X Y Z : C} (h : Hom (X × Y) Z)
     (f : Hom 1 (A (X ^ 1)%ob)) (g : Hom 1 (A (Y ^ 1)%ob))
@@ -751,7 +778,8 @@ Qed.
 (** If global points detect equality, static interchange recovers the
     full Applicative symmetry square. *)
 
-(** 若全局点能检测相等，静态张量交换律便能恢复完整的 Applicative 对称方块。 *)
+(** 若全局点能检测相等，
+    静态张量交换律便能恢复完整的 Applicative 对称方块。 *)
 
 Definition StaticArrow_IsCommApplicative
     `{H : !@IsMagmoidal _ (ArrowHasBinoidal (StaticArrow A))}
@@ -919,7 +947,10 @@ Local Open Scope applicative_scope.
 
 (** * 全局函数的静态表示
 
-    固定具有选定指数的笛卡尔 Arrow。当其指定全局函数求值的每个 Hom 映射具有显式逆时，称该表示为静态。两个范畴大小保持独立；以下恢复与唯一表示定律使用此性质。 *)
+    固定具有选定指数的笛卡尔 Arrow。
+    当其指定全局函数求值的每个 Hom 映射具有显式逆时，
+    称该表示为静态。两个范畴大小保持独立；
+    以下恢复与唯一表示定律使用此性质。 *)
 
 Section General.
 Context {C K : Cat} `{CC : !HasCC C}
@@ -938,7 +969,8 @@ Program Definition arrow_static_eval_resp (X Y : C)
     retaining inverse witnesses in Type. It is a property of the supplied
     Arrow and choices. *)
 
-(** 静态性表示这些指定求值映射可逆，在 Type 中保留逆见证；它是所给 Arrow 及选择的性质。 *)
+(** 静态性表示这些指定求值映射可逆，在 Type 中保留逆见证；
+    它是所给 Arrow 及选择的性质。 *)
 
 Definition is_static_arrow
   : Type
@@ -992,13 +1024,15 @@ End General.
 
 (** * Unique Representations and Structural Recovery
 
-    Fix the same finite-product and exponential data. Characterize
-    staticness by Type-valued unique fibers, then prove that its inverse
-    preserves pure names, execution-order composition and ordinary context. *)
+    Fix the same finite-product and exponential data.
+    Characterize staticness by Type-valued unique fibers,
+    then prove that its inverse preserves pure names,
+    execution-order composition and ordinary context. *)
 
 (** * 唯一表示与结构恢复
 
-    固定同样的有限积与指数数据，以 Type 值唯一纤维刻画静态性，再证明其逆保持纯命名、执行次序复合及通常上下文。 *)
+    固定同样的有限积与指数数据，以 Type 值唯一纤维刻画静态性，
+    再证明其逆保持纯命名、执行次序复合及通常上下文。 *)
 
 Section UniversalCriterion.
 Context {C K : Cat} `{CC : !HasCC C}
@@ -1062,7 +1096,8 @@ Proof.
   rewrite arrow_eval_reify, arrow_static_eval_pure. reflexivity.
 Qed.
 
-(** Recovery preserves sequential execution through ordered global pairing. *)
+(** Recovery preserves sequential execution
+    through ordered global pairing. *)
 
 (** 恢复通过有序全局配对保持顺序执行。 *)
 
@@ -1105,7 +1140,9 @@ End UniversalCriterion.
 
 (** * 由 Applicative 生成的静态 Arrow 满足条件
 
-    固定选定有限积与指数上的任意 Applicative，比较实际全局函数解释与已有终输入值映射，并复用其透明逆。此处不要求广集基底或良点性。 *)
+    固定选定有限积与指数上的任意 Applicative，
+    比较实际全局函数解释与已有终输入值映射，
+    并复用其透明逆。此处不要求广集基底或良点性。 *)
 
 Section StaticModel.
 Context {C : Cat}
@@ -1143,7 +1180,8 @@ Qed.
 (** Every Applicative-generated static Arrow has the transparent inverse
     already supplied by [static_function]. *)
 
-(** 每个由 Applicative 生成的静态 Arrow 都具有 [static_function] 已提供的透明逆。 *)
+(** 每个由 Applicative 生成的静态 Arrow 都具有
+    [static_function] 已提供的透明逆。 *)
 
 Definition static_arrow_is_static
   : is_static_arrow (StaticArrow B).

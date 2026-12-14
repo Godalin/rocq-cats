@@ -24,15 +24,17 @@ Definition FreydCat (C K : Cat) `{HC : !HasCart C}
   : Type
   := @Arrow C K (@CartCat_HasMonoidal C HC).
 
-(** The classical view uses the value products and terminal object as its
-    tensor and unit. The pure inclusion [ArrowPureF] is identity on objects
-    and has central image. Right action and structural isomorphisms are
-    derived from the Arrow and the selected cartesian structure. This does
-    not give computation products or unrestricted effect interchange. *)
+(** The classical view uses the chosen value products and terminal
+    object as tensor and unit. The pure inclusion [ArrowPureF] is
+    identity on objects. By [arrow_pure_central], its image commutes
+    with computations acting on the other factor. [ArrowSymPremonoidal]
+    supplies the right action and structural isomorphisms without
+    requiring products or unrestricted interchange of computations. *)
 
-(** 经典视图直接将值积及终对象用作计算张量及单位。[ArrowPureF] 在对象上恒等，
-    纯像是中心态射。右作用与结构同构由 Arrow 和选定笛卡尔结构导出；这并不
-    提供计算侧的积或任意效应的交换律。 *)
+(** 经典视图以选定的值积和终对象为张量和单位。[ArrowPureF] 在对象上恒等。
+    由 [arrow_pure_central]，纯态射的像与作用在另一因子上的计算可交换。
+    [ArrowSymPremonoidal] 给出右作用与结构同构，无需计算侧具有积或
+    任意计算满足交换律。 *)
 
 Definition FreydPremonoidal {C K : Cat}
     `{HC : !HasCart C} (A : FreydCat C K)

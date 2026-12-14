@@ -48,7 +48,8 @@ Arguments monad_pair_comm {_ _ _ _} _ _.
 
 (** ** 交换输入与结果
 
-    对固定的强 Monad，建立反向顺序组合与诱导 Applicative 的对称方块之间的联系。 *)
+    对固定的强 Monad，
+    建立反向顺序组合与诱导 Applicative 的对称方块之间的联系。 *)
 
 Section Exchange.
 Context {C : Cat} `{HC : !HasCart C}

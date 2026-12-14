@@ -14,7 +14,8 @@ Local Open Scope applicative_scope.
 
 (** * 共同上下文中的二元提升
 
-    固定选定有限积上的 Applicative。配对输入特化一般 lax 定律并保持输入次序，
+    固定选定有限积上的 Applicative。
+    配对输入特化一般 lax 定律并保持输入次序，
     不要求指数或强度。 *)
 
 Section Lifting.
@@ -22,7 +23,8 @@ Context {C : Cat}
   `{HT : !HasTerminal C} `{HP : !HasProduct C}
   (A : Applicative C).
 
-(** Combine two contextual computations with an ordinary binary operation. *)
+(** Combine two contextual computations
+    with an ordinary binary operation. *)
 
 (** 用通常二元运算组合两个上下文计算。 *)
 
@@ -40,12 +42,14 @@ Notation "'lift₂[' A ';' h ';' u ';' v ']'"
 
 (** ** Contextual Lifting Laws
 
-    Keep an Applicative and its chosen finite products fixed. Derive shared-
-    context substitution, pure-input and associativity laws from lax lifting. *)
+    Keep an Applicative and its chosen finite products fixed.
+    Derive shared- context substitution, pure-input
+    and associativity laws from lax lifting. *)
 
 (** ** 上下文提升定律
 
-    固定 Applicative 及其选定有限积，从 lax 提升导出共同上下文替换、纯输入及结合律。 *)
+    固定 Applicative 及其选定有限积，
+    从 lax 提升导出共同上下文替换、纯输入及结合律。 *)
 
 Section Laws.
 Context {C : Cat}
@@ -75,7 +79,8 @@ Lemma applicative_combine_sub {W V X Y Z : C}
     (σ : Hom V W)
   : lift₂[A; h; u; v] ∘ σ ≈ lift₂[A; h; u ∘ σ; v ∘ σ].
 Proof.
-  unfold applicative_combine. rewrite comp_assoc, product_comp_r. reflexivity.
+  unfold applicative_combine.
+  rewrite comp_assoc, product_comp_r. reflexivity.
 Qed.
 
 (** An ordinary result map can be absorbed into the binary operation. *)
@@ -105,7 +110,8 @@ Proof.
   apply comp_proper; [exact (cartesian_lift2_pre A h f g) | reflexivity].
 Qed.
 
-(** Combining pure inputs gives the pure result of the original operation. *)
+(** Combining pure inputs gives the pure result
+    of the original operation. *)
 
 (** 组合纯输入，得到原运算结果的纯值。 *)
 
@@ -154,7 +160,8 @@ Proof.
     reflexivity.
 Qed.
 
-(** Every ordinary associativity diagram lifts to contextual computations. *)
+(** Every ordinary associativity diagram lifts
+    to contextual computations. *)
 
 (** 每个通常结合图均提升为上下文计算的结合图。 *)
 

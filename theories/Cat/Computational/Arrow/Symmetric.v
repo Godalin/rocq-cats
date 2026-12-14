@@ -82,6 +82,7 @@ Defined.
 Definition ArrowSymPremonoidal
   : SymPremonoidalCat
   := SymPremonoidalCatOfPremonoidalCat
-       (ArrowPremonoidal A) ArrowHasTensorSym ArrowIsSymHexagon ArrowIsSymUnit.
+       (ArrowPremonoidal A) ArrowHasTensorSym
+       ArrowIsSymHexagon ArrowIsSymUnit.
 
 End Cartesian.

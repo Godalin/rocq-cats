@@ -9,10 +9,11 @@ Local Open Scope applicative_scope.
 
 (** * Applicative Application in a Closed Base
 
-    Lifting evaluation defines application. Pure values and the four
-    classical laws use designated hom equality. A shared context is
-    allowed; fixed ordinary functions and arguments are global values
-    pulled into that context. No strength of an arbitrary functor is assumed. *)
+    Lifting evaluation defines application. Pure values
+    and the four classical laws use designated hom equality.
+    A shared context is allowed; fixed ordinary functions
+    and arguments are global values pulled into that context.
+    No strength of an arbitrary functor is assumed. *)
 
 (** * 闭基底中的 Applicative 应用
 
@@ -55,12 +56,14 @@ Notation "u '⋆[' A ']' v" := (applicative_apply A u v)
 
 (** ** Application Laws
 
-    Fix an Applicative on the chosen finite products and exponentials. Derive
-    the classical application equations in arbitrary shared contexts. *)
+    Fix an Applicative on the chosen finite products
+    and exponentials. Derive the classical application
+    equations in arbitrary shared contexts. *)
 
 (** ** 应用定律
 
-    固定选定有限积与指数上的 Applicative，在任意共同上下文中导出经典应用方程。 *)
+    固定选定有限积与指数上的 Applicative，
+    在任意共同上下文中导出经典应用方程。 *)
 
 Section Laws.
 Context {C : Cat}
@@ -74,7 +77,10 @@ Context {C : Cat}
 Global Instance applicative_apply_proper {W X Y : C}
   : Proper (HomEq ==> HomEq ==> HomEq)
       (@applicative_apply C HT HP HE A W X Y).
-Proof. intros u u' H v v' K. unfold applicative_apply. rewrite H, K. reflexivity. Qed.
+Proof.
+  intros u u' H v v' K.
+  unfold applicative_apply. rewrite H, K. reflexivity.
+Qed.
 
 (** Application commutes with changing the shared context. *)
 
@@ -83,9 +89,13 @@ Proof. intros u u' H v v' K. unfold applicative_apply. rewrite H, K. reflexivity
 Lemma applicative_apply_comp {W V X Y : C}
     (u : Hom W (A (Y ^ X))) (v : Hom W (A X)) (σ : Hom V W)
   : (u ⋆[A] v) ∘ σ ≈ (u ∘ σ) ⋆[A] (v ∘ σ).
-Proof. unfold applicative_apply. rewrite comp_assoc, product_comp_r. reflexivity. Qed.
+Proof.
+  unfold applicative_apply.
+  rewrite comp_assoc, product_comp_r. reflexivity.
+Qed.
 
-(** Homomorphism: application of two pure values is pure ordinary application. *)
+(** Homomorphism: application of two pure values
+    is pure ordinary application. *)
 
 (** 同态律：两个纯值的应用，就是通常应用的纯值。 *)
 
@@ -104,7 +114,8 @@ Proof.
     unfold app. apply comp_assoc.
 Qed.
 
-(** Applying a fixed pure function agrees with the ordinary functor action. *)
+(** Applying a fixed pure function agrees
+    with the ordinary functor action. *)
 
 (** 应用固定纯函数，与通常函子作用相同。 *)
 
@@ -125,7 +136,8 @@ Proof.
     rewrite comp_assoc, product_β2. reflexivity.
 Qed.
 
-(** Identity: the pure internal identity leaves every effectful value alone. *)
+(** Identity: the pure internal identity leaves
+    every effectful value alone. *)
 
 (** 恒等律：纯内部恒等函数保持每个带效应值。 *)
 

@@ -10,12 +10,12 @@ Local Open Scope monoidal_scope.
 (** * Interchange in the Kleisli Category
 
     Fix a strong monad on a cartesian category. Its Kleisli tensor actions
-    commute exactly when its two sequencing maps agree. *)
+    commute exactly when [monad_pair] and [monad_pair_rev] agree. *)
 
 (** * Kleisli 范畴中的交换律
 
     固定笛卡尔范畴上的强 Monad。其 Kleisli 张量作用满足交换律当且仅当
-    两种顺序组合映射一致。 *)
+    [monad_pair] 与 [monad_pair_rev] 一致。 *)
 
 Section KleisliInterchange.
 Context {C : Cat} `{HC : !HasCart C}
@@ -60,7 +60,8 @@ Qed.
 (** Conversely, take the two identity maps on computation objects as
     Kleisli arrows to recover the two sequencing maps themselves. *)
 
-(** 反过来，取计算对象的两个恒等映射作为 Kleisli 态射，恢复两种顺序组合映射。 *)
+(** 反过来，取计算对象的两个恒等映射作为 Kleisli 态射，
+    恢复两种顺序组合映射。 *)
 
 Program Definition KleisliArrow_IsCommMonad
     `{H : !@IsMagmoidal _ (ArrowHasBinoidal (KleisliArrow M))}

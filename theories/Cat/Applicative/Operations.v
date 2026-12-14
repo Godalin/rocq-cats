@@ -8,9 +8,10 @@ Local Open Scope applicative_scope.
 
 (** * Coherent Binary-Lifting Operations
 
-    This presentation supplies operations independently of a lax monoidal
-    structure. Its equations are equations of arrows, so they hold after
-    every context substitution. No exponential or well-pointedness is used. *)
+    This presentation supplies operations independently of a lax
+    monoidal structure. Its equations are equations of arrows,
+    so they hold after every context substitution.
+    No exponential or well-pointedness is used. *)
 
 (** * 相干二元提升运算
 
@@ -140,13 +141,15 @@ Defined.
 (** An endofunctor and its coherent pure/binary operations. The single
     underlying view is the functor; no tensorator is stored here. *)
 
-(** 自函子及其相干纯值／二元运算。唯一底层视图为函子，此处不存储 tensorator。 *)
+(** 自函子及其相干纯值／二元运算。唯一底层视图为函子，
+    此处不存储 tensorator。 *)
 
 Minks.Mixin HasApplicativeOps {C : Cat}
     `{HT : !HasTerminal C} `{HP : !HasProduct C}
     (F : Fct C C)
   :=
-  (** Pure embedding is natural, including for non-global contextual values. *)
+  (** Pure embedding is natural, including
+      for non-global contextual values. *)
 
   (** 纯值嵌入自然，也适用于非全局的上下文值。 *)
 
@@ -182,7 +185,8 @@ Arguments operations_laws {_ _ _ _} _.
 Notation "'pureᵒ[' O ']'" := (operations_pure (hasApplicativeOps O))
   (at level 0)
   : applicative_scope.
-Notation "'lift₂ᵒ[' O ';' f ']'" := (operations_lift (hasApplicativeOps O) f)
+Notation "'lift₂ᵒ[' O ';' f ']'"
+  := (operations_lift (hasApplicativeOps O) f)
   (at level 0)
   : applicative_scope.
 
@@ -194,8 +198,12 @@ Notation "'lift₂ᵒ[' O ';' f ']'" := (operations_lift (hasApplicativeOps O) f
 Global Instance operations_lift_proper {C : Cat}
     `{HT : !HasTerminal C} `{HP : !HasProduct C}
     (O : ApplicativeOps C) {X Y Z : C}
-  : Proper (HomEq ==> HomEq) (@operations_lift C HT HP O (hasApplicativeOps O) X Y Z).
-Proof. exact (ops_proper (IsApplicativeOps := operations_laws (hasApplicativeOps O))). Qed.
+  : Proper (HomEq ==> HomEq)
+      (@operations_lift C HT HP O (hasApplicativeOps O) X Y Z).
+Proof.
+  exact (ops_proper
+    (IsApplicativeOps := operations_laws (hasApplicativeOps O))).
+Qed.
 
 (** ** Binary lifting from a fixed structural Applicative *)
 
@@ -221,7 +229,8 @@ Program Definition applicative_operations_laws
   ; ops_assoc X Y Z U V T f g h k H := cartesian_lift2_assoc A f g h k H
   |}.
 
-(** Forget the structural packaging while keeping its functor and operations. *)
+(** Forget the structural packaging while keeping
+    its functor and operations. *)
 
 (** 忘却结构包装，保持其函子及运算。 *)
 
@@ -242,7 +251,8 @@ End BinaryOperations.
 
 (** ** 重建结构式 Applicative
 
-    固定选定有限积上的相干纯值与二元运算，重建 tensorator、lax 结构及 Applicative 包。 *)
+    固定选定有限积上的相干纯值与二元运算，
+    重建 tensorator、lax 结构及 Applicative 包。 *)
 
 Section Reconstruction.
 Context {C : Cat}
@@ -252,12 +262,15 @@ Context {C : Cat}
 (** Result naturality determines every lifting from the lifted pairing
     operation, the identity on the chosen product. *)
 
-(** 结果自然性使每个提升都由配对运算的提升确定；配对运算即选定积上的恒等。 *)
+(** 结果自然性使每个提升都由配对运算的提升确定；
+    配对运算即选定积上的恒等。 *)
 
 Lemma operations_lift_pair {X Y Z : C} (f : Hom (X × Y) Z)
   : lift₂ᵒ[O; f] ≈ fmap O f ∘ lift₂ᵒ[O; (id[X × Y])].
 Proof.
-  pose proof (ops_post (IsApplicativeOps := operations_laws (hasApplicativeOps O)) id f) as H.
+  pose proof (ops_post
+    (IsApplicativeOps := operations_laws (hasApplicativeOps O))
+    id f) as H.
   rewrite comp_id_r in H. symmetry. exact H.
 Qed.
 
@@ -275,13 +288,15 @@ Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
   rewrite (@cartesian_tensor_map C HP _ _ _ _ (fmap O f) (fmap O g)),
     (@cartesian_tensor_map C HP _ _ _ _ f g).
-  pose proof (ops_pre (IsApplicativeOps := operations_laws (hasApplicativeOps O))
+  pose proof (ops_pre
+    (IsApplicativeOps := operations_laws (hasApplicativeOps O))
     (id[Y1 × Y2]) f g) as H.
   cbn in H. rewrite comp_id_l in H.
   rewrite H, <- operations_lift_pair. reflexivity.
 Qed.
 
-(** Reconstruct the lax structure from pure terminal value and lifted pairing. *)
+(** Reconstruct the lax structure from pure
+    terminal value and lifted pairing. *)
 
 (** 从纯终值及提升后的配对恢复 lax 结构。 *)
 
@@ -297,7 +312,8 @@ Next Obligation.
       (pureᵒ[O] 1) (id[O X])) ≈ π2).
   rewrite (cartesian_tensor_map (HP := HP)).
   rewrite <- operations_lift_pair.
-  exact (ops_unit_l (IsApplicativeOps := operations_laws (hasApplicativeOps O)) X).
+  exact (ops_unit_l
+    (IsApplicativeOps := operations_laws (hasApplicativeOps O)) X).
 Defined.
 Next Obligation.
   change (fmap O (π1 : Hom (X × 1) X) ∘ lift₂ᵒ[O; (id[X × 1])] ∘
@@ -305,7 +321,8 @@ Next Obligation.
       (id[O X]) (pureᵒ[O] 1)) ≈ π1).
   rewrite (cartesian_tensor_map (HP := HP)).
   rewrite <- operations_lift_pair.
-  exact (ops_unit_r (IsApplicativeOps := operations_laws (hasApplicativeOps O)) X).
+  exact (ops_unit_r
+    (IsApplicativeOps := operations_laws (hasApplicativeOps O)) X).
 Defined.
 Next Obligation.
   change (fmap O (product_assoc (X := X) (Y := Y) (Z := Z)).1 ∘
@@ -318,12 +335,14 @@ Next Obligation.
       (@product_assoc C HP (O X) (O Y) (O Z)).1).
   rewrite !(cartesian_tensor_map (HP := HP)).
   rewrite <- operations_lift_pair.
-  apply (ops_assoc (IsApplicativeOps := operations_laws (hasApplicativeOps O)) id
+  apply (ops_assoc
+    (IsApplicativeOps := operations_laws (hasApplicativeOps O)) id
     (product_assoc (X := X) (Y := Y) (Z := Z)).1 id id).
   rewrite !cross_id, !comp_id_l, !comp_id_r. reflexivity.
 Defined.
 
-(** Restore the structural Applicative without changing its pure operation. *)
+(** Restore the structural Applicative without
+    changing its pure operation. *)
 
 (** 恢复结构式 Applicative，不改变其纯值运算。 *)
 
@@ -334,7 +353,9 @@ Program Definition OperationsA
     |}.
 Next Obligation. reflexivity. Defined.
 Next Obligation.
-  symmetry. pose proof (ops_pure (IsApplicativeOps := operations_laws (hasApplicativeOps O))
+  symmetry.
+  pose proof (ops_pure
+    (IsApplicativeOps := operations_laws (hasApplicativeOps O))
     (id[X × Y])) as H.
   rewrite comp_id_r in H. exact H.
 Defined.
@@ -364,7 +385,8 @@ End Reconstruction.
 
 (** ** 结构式往返
 
-    固定使用同一终对象与积选择的结构式 Applicative，比较恢复的 tensorator、单位及纯值分量。 *)
+    固定使用同一终对象与积选择的结构式 Applicative，
+    比较恢复的 tensorator、单位及纯值分量。 *)
 
 Section StructuralRoundtrip.
 Context {C : Cat}

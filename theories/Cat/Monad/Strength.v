@@ -8,12 +8,14 @@ Local Open Scope ob_scope.
 
 (** * Strong Monads
 
-    The underlying ordinary monad is unchanged. Chosen tensorial strength
-    must preserve its unit and multiplication; no commutativity is imposed. *)
+    The underlying ordinary monad is unchanged.
+    Chosen tensorial strength must preserve its unit
+    and multiplication; no commutativity is imposed. *)
 
 (** * 强 Monad
 
-    底层普通 Monad 保持不变。选定张量强度必须保持其单位和乘法，不要求交换性。 *)
+    底层普通 Monad 保持不变。选定张量强度必须保持其单位和乘法，
+    不要求交换性。 *)
 
 Minks.Mixin IsStrongMonad {C : Cat}
     `{MC : !HasMonoidal C} (T : Fct C C)
@@ -27,7 +29,8 @@ Minks.Mixin IsStrongMonad {C : Cat}
     : st[X; Y] ∘ (id ⊗ η[T] Y)
       ≈ η[T] (X ⊗ Y)
 
-  (** Passing through multiplication agrees with passing through both layers. *)
+  (** Passing through multiplication agrees
+      with passing through both layers. *)
 
   (** 穿过乘法，等于依次穿过两层。 *)
 
@@ -60,12 +63,14 @@ Arguments strongmonad_mul {_ _} _ {_ _ _} _ _.
 
 (** ** Extending with Tensorial Strength
 
-    Fix a StrongMonad over the selected monoidal structure. Derive contextual
-    extension and sequencing laws from its strength and multiplication. *)
+    Fix a StrongMonad over the selected monoidal structure.
+    Derive contextual extension and sequencing laws
+    from its strength and multiplication. *)
 
 (** ** 通过张量强度扩张
 
-    固定选定幺半结构上的 StrongMonad，从其强度与乘法导出上下文扩张及顺序组合定律。 *)
+    固定选定幺半结构上的 StrongMonad，
+    从其强度与乘法导出上下文扩张及顺序组合定律。 *)
 
 Section Extension.
 Context {C : Cat} `{MC : !HasMonoidal C} (M : @StrongMonad C MC).
@@ -162,12 +167,14 @@ Proof.
   unfold kleisli_extend.
   transitivity ((st[X; Z] ∘ (id ⊗ μ[M] Z)) ∘ (id ⊗ fmap M f)).
   - rewrite comp_assoc,
-      <- (@tensor_map_comp C _ (HasMonoidal_interchange MC) X X X (M Y) (M (M Z)) (M Z)
+      <- (@tensor_map_comp C _ (HasMonoidal_interchange MC)
+        X X X (M Y) (M (M Z)) (M Z)
         id id (μ[M] Z) (fmap M f)), comp_id_l. reflexivity.
   - rewrite (strongmonad_mul M X Z), !comp_assoc,
       (strength_natural id[X] f),
       (@fmap_comp _ _ _ _ (@isFct C C M) _ _ _ st[X; Z]
-        (tensor_map (IM := HasMonoidal_interchange MC) id f)), <- !comp_assoc. reflexivity.
+        (tensor_map (IM := HasMonoidal_interchange MC) id f)),
+      <- !comp_assoc. reflexivity.
 Qed.
 
 (** Nested contexts compose by the chosen associator. Effects keep their

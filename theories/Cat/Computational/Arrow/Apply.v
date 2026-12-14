@@ -14,10 +14,11 @@ Local Open Scope computation_scope.
 
 (** * Pure Names for Dynamic Application
 
-    Fix a pure functor from setoids to a computation category whose
-    native hom carrier/equality levels fit the same ambient setoids.
-    Computation objects retain their own size. Package pure pairing as a
-    value before introducing dynamic application; no exponential is needed. *)
+    Fix a pure functor from setoids to a computation category
+    whose native hom carrier/equality levels fit the same
+    ambient setoids. Computation objects retain their own size.
+    Package pure pairing as a value before introducing
+    dynamic application; no exponential is needed. *)
 
 (** * 动态应用的纯命名
 
@@ -77,7 +78,8 @@ Minks.Mixin HasArrowApply {K : Cat@{o u p _ _}}
   { arrow_apply {X Y : SetC@{u p}}
     : Hom (F (HomSet (F X) (F Y) ×S X)) (F Y)
 
-  (** Applying a dynamically named pure pairing leaves both inputs intact. *)
+  (** Applying a dynamically named pure pairing
+      leaves both inputs intact. *)
 
   (** 应用动态命名的纯配对，保留两个输入。 *)
 
@@ -139,7 +141,8 @@ Notation "'apply[' A ';' X ';' Y ']'"
 (** * 应用固定计算
 
     固定同样原生广集界上的 ArrowApply，导出将固定计算作为值应用时返回原计算
-    的定律。仅使用所给三条定律及通常 Arrow 方程，不将计算相等化为逐点测试。 *)
+    的定律。仅使用所给三条定律及通常 Arrow 方程，
+    不将计算相等化为逐点测试。 *)
 
 Section Fixed.
 Universes o u p.
@@ -209,7 +212,8 @@ Proof.
   - rewrite arrow_apply_const_post, Hj. exact Hqj.
 Qed.
 
-(** Dynamic application of a fixed arrow is that arrow in native Hom equality. *)
+(** Dynamic application of a fixed arrow is that
+    arrow in native Hom equality. *)
 
 (** 动态应用固定箭头，在原生 Hom 相等下就是该箭头。 *)
 

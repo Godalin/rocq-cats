@@ -40,7 +40,8 @@ Section Exchange.
 Context {C : Cat} `{HT : !HasTerminal C} `{HP : !HasProduct C}
   (A : Applicative C).
 
-(** Transpose the ordinary operation when exchanging its two computations. *)
+(** Transpose the ordinary operation when
+    exchanging its two computations. *)
 
 (** 交换两个计算时，将普通运算的输入次序也反转。 *)
 

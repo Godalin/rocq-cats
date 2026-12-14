@@ -18,7 +18,8 @@ Local Open Scope ob_scope.
 (** Reserve both pure forms. The pure field locally binds its notation
     for subsequent laws; public interpretations follow the declarations. *)
 
-(** 预留两种纯值语法。纯值字段为后续定律局部绑定记号；公共解释仍在声明后绑定。 *)
+(** 预留两种纯值语法。纯值字段为后续定律局部绑定记号；
+    公共解释仍在声明后绑定。 *)
 
 Declare Scope applicative_scope.
 Delimit Scope applicative_scope with applicative.
@@ -103,7 +104,8 @@ Notation "'pure[' A ';' x ']'" := (applicative_pure_value A x)
 
 (** ** 纯值与二元提升
 
-    固定选定有限积上的 Applicative，导出自然性、单位及部分求值方程，不假设闭性。 *)
+    固定选定有限积上的 Applicative，
+    导出自然性、单位及部分求值方程，不假设闭性。 *)
 
 Section Laws.
 Context {C : Cat}

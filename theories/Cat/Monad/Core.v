@@ -5,11 +5,12 @@ From Cats Require Export
 
 (** * Ordinary Monads
 
-    A monad is an endofunctor with natural unit and multiplication satisfying
-    three componentwise equations. The specified hom-set equality is the
-    strict equality used by these laws. Naturality is already part of the
-    transformations; no equality of functor records is requested. Coercion
-    exposes the underlying endofunctor, allowing [M X] and [fmap M f].
+    A monad is an endofunctor with natural unit and multiplication
+    satisfying three componentwise equations. The specified
+    hom-set equality is the strict equality used by these laws.
+    Naturality is already part of the transformations; no
+    equality of functor records is requested. Coercion exposes
+    the underlying endofunctor, allowing [M X] and [fmap M f].
 
     The monoid characterization is proved in [monad_monoid_laws]. *)
 
@@ -102,7 +103,8 @@ Local Open Scope monad_scope.
 (** The canonical left unitor aligns the source functors. Its components
     are identity arrows, so this is precisely the first component law. *)
 
-(** 规范左单位子对齐来源函子，其分量是恒等箭头，因此恰好恢复第一条分量律。 *)
+(** 规范左单位子对齐来源函子，其分量是恒等箭头，
+    因此恰好恢复第一条分量律。 *)
 
 Lemma monad_unit_l {C : Cat} (M : Monad C)
   : (μ[M] ∘Nv (η[M] ∘Nr T[M])) ≈N (CompF_id_l T[M]).1.
@@ -119,7 +121,8 @@ Proof. exact (monad_unit_r_component M). Qed.
 (** The canonical associator aligns differently bracketed composites.
     This comparison uses [NatEq], not native equality of functors. *)
 
-(** 规范结合子对齐不同加括号方式的复合；比较使用 [NatEq]，不用函子原生相等。 *)
+(** 规范结合子对齐不同加括号方式的复合；
+    比较使用 [NatEq]，不用函子原生相等。 *)
 
 Lemma monad_assoc {C : Cat} (M : Monad C)
   : (μ[M] ∘Nv (μ[M] ∘Nr T[M]))

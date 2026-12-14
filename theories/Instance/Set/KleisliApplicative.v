@@ -20,20 +20,20 @@ Local Open Scope applicative_scope.
 
 (** * Direct and Kleisli-Derived Applicatives
 
-    Fix a strong Monad on the existing native Kleisli recovery model, at
-    its common carrier/equality bound. Keep its supplied strength. The
-    evaluation/constant natural isomorphism already used for Monad recovery
-    compares direct Monad Applicative values with the Kleisli Arrow's
-    terminal-input computations. Both directions preserve the operations.
-    The resulting comparison triangle commutes in natural-transformation
-    equality; no equality of Applicative or strength records is needed. *)
+    Fix a strong Monad at the common carrier and equality bound of
+    the native Kleisli model. [KleisliRecoveryNatIso] compares global
+    Kleisli computations with the direct Monad Applicative using the
+    original strength. Both directions preserve the operations.
+    The triangle with [DynamicApplicativeIso] commutes in equality
+    of natural transformations, without equating strength records. *)
 
 (** * 直接与 Kleisli 导出的 Applicative
 
-    固定已有原生 Kleisli 回收模型上的强 Monad，使用其共同载体／相等界，保留
-    所给强度。Monad 回收中已有的求值／常值自然同构，将直接 Monad Applicative
-    值与 Kleisli Arrow 的终输入计算比较。双向均保持运算。所得比较三角在自然
-    变换相等下交换，不要求 Applicative 或强度记录相等。 *)
+    固定原生 Kleisli 模型共同载体与相等界上的强 Monad。
+    [KleisliRecoveryNatIso] 将全局 Kleisli 计算与使用原选定强度
+    直接构造的 Monad Applicative 比较。双向均保持运算。
+    与 [DynamicApplicativeIso] 构成的三角在自然变换相等下交换，
+    无需强度记录相等。 *)
 
 Section Comparison.
 Universe u.
@@ -53,7 +53,8 @@ Program Definition KleisliApplicativeN
   |}.
 Next Obligation. exact (nat_naturality (KleisliRecoveryN M) f). Defined.
 
-(** Keep the exact evaluation/constant inverse components of Monad recovery. *)
+(** Keep the exact evaluation/constant inverse
+    components of Monad recovery. *)
 
 (** 保留 Monad 回收中恰好相同的求值／常值逆分量。 *)
 
@@ -70,10 +71,12 @@ Definition KleisliApplicativeInvN
   : MonadA M ⇒ ArrowA (KleisliCat M) (KleisliArrow M)
   := KleisliApplicativeN ^-1N KleisliApplicativeIso.2.
 
-(** Terminal-input evaluation preserves pure values and ordered pairing
-    by the general Kleisli fanout law, using the original chosen strength. *)
+(** Terminal-input evaluation preserves pure values
+    and ordered pairing by the general Kleisli fanout law,
+    using the original chosen strength. *)
 
-(** 终输入求值由一般 Kleisli fanout 律保持纯值与有序配对，使用原选定强度。 *)
+(** 终输入求值由一般 Kleisli fanout 律保持纯值与有序配对，
+    使用原选定强度。 *)
 
 Lemma kleisli_applicative_hom
   : is_applicative_hom (ArrowA (KleisliCat M) (KleisliArrow M))
@@ -82,8 +85,9 @@ Proof.
   split.
   - intros X x. reflexivity.
   - intros X Y [f g].
-    change (@arrow_fanout SetCat (KleisliCat M) SetCat_HasCart (KleisliArrow M) UnitS X Y f g tt ≈S
-      @monad_pair SetCat SetCat_HasCart M X Y
+    change (@arrow_fanout SetCat (KleisliCat M) SetCat_HasCart
+      (KleisliArrow M) UnitS X Y f g tt
+      ≈S @monad_pair SetCat SetCat_HasCart M X Y
         (f tt,g tt)).
     exact (@kleisli_arrow_fanout SetCat SetCat_HasCart M UnitS X Y f g tt).
 Qed.
@@ -125,7 +129,8 @@ Proof. intros X m. reflexivity. Qed.
 (** Recovering the Monad also preserves its derived Applicative. Compose
     the two comparisons rather than reproving contextual sequencing laws. *)
 
-(** 回收 Monad 也保持其导出 Applicative；复合两个比较，无需重证上下文组合律。 *)
+(** 回收 Monad 也保持其导出 Applicative；
+    复合两个比较，无需重证上下文组合律。 *)
 
 Lemma kleisli_recovered_applicative_hom
   : is_applicative_hom

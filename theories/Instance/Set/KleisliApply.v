@@ -17,10 +17,11 @@ Local Open Scope monad_scope.
 (** * Dynamic Evaluation of Kleisli Computations
 
     Fix a strong Monad on setoids at a common carrier/equality bound.
-    Its native Kleisli Hom setoids can then be ordinary input values.
-    Evaluation needs no new structure on the Monad: apply the respectful
-    computation to its input. The three ArrowApply laws reuse ordinary
-    Kleisli extension and the pointwise formula for any supplied strength. *)
+    Its native Kleisli Hom setoids can then be ordinary input
+    values. Evaluation needs no new structure on the Monad:
+    apply the respectful computation to its input.
+    The three ArrowApply laws reuse ordinary Kleisli extension
+    and the pointwise formula for any supplied strength. *)
 
 (** * Kleisli 计算的动态求值
 
@@ -50,7 +51,8 @@ Defined.
 (** Dynamic application extends the exact existing Kleisli Arrow. The
     chosen strength is not replaced by a particular model implementation. *)
 
-(** 动态应用扩充恰好已有的 Kleisli Arrow；不将选定强度替换为某个具体模型实现。 *)
+(** 动态应用扩充恰好已有的 Kleisli Arrow；
+    不将选定强度替换为某个具体模型实现。 *)
 
 Program Definition KleisliArrowApply
   : ArrowApply (KleisliCat M)

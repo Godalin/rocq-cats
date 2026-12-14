@@ -41,8 +41,9 @@ Proof.
   rewrite H. reflexivity.
 Qed.
 
-(** Strength compatibility gives a lawful Arrow over the monoidal base,
-    keeping the existing ordinary Kleisli category and pure-arrow functor. *)
+(** Strength compatibility gives a lawful Arrow over
+    the monoidal base, keeping the existing ordinary
+    Kleisli category and pure-arrow functor. *)
 
 (** 强度相容性给出幺半基底上的带定律 Arrow，保留已有普通 Kleisli 范畴及纯
     箭头函子。 *)
@@ -60,7 +61,8 @@ Next Obligation.
   transitivity ((st[Z; Y] ∘ (id ⊗ η[M] Y)) ∘
     (id ⊗ f)).
   - rewrite comp_assoc. apply comp_proper; [reflexivity |].
-    pose proof (@tensor_map_comp C _ (HasMonoidal_interchange MC) Z Z Z X Y (M Y)
+    pose proof (@tensor_map_comp C _ (HasMonoidal_interchange MC)
+      Z Z Z X Y (M Y)
       id id (η[M] Y) f) as H.
     rewrite comp_id_l in H. exact H.
   - rewrite (strongmonad_unit M Z Y). reflexivity.
@@ -74,7 +76,8 @@ Next Obligation.
   transitivity ((st[Z; W] ∘
     (id ⊗ kleisli_extend M g)) ∘ (id ⊗ f)).
   - rewrite comp_assoc. apply comp_proper; [reflexivity |].
-    pose proof (@tensor_map_comp C _ (HasMonoidal_interchange MC) Z Z Z X (M Y) (M W)
+    pose proof (@tensor_map_comp C _ (HasMonoidal_interchange MC)
+      Z Z Z X (M Y) (M W)
       id id (kleisli_extend M g) f) as H.
     rewrite comp_id_l in H. exact H.
   - rewrite (strength_kleisli M g), !comp_assoc. reflexivity.
@@ -89,10 +92,12 @@ Next Obligation.
     fmap_id, !comp_assoc.
   apply comp_proper; [reflexivity |].
   transitivity ((h ⊗ f)%hom).
-  - pose proof (@tensor_map_comp C _ (HasMonoidal_interchange MC) Z Z W X (M Y) (M Y)
+  - pose proof (@tensor_map_comp C _ (HasMonoidal_interchange MC)
+      Z Z W X (M Y) (M Y)
       h id id f) as H.
     rewrite comp_id_l, comp_id_r in H. symmetry. exact H.
-  - pose proof (@tensor_map_comp C _ (HasMonoidal_interchange MC) Z W W X X (M Y)
+  - pose proof (@tensor_map_comp C _ (HasMonoidal_interchange MC)
+      Z W W X X (M Y)
       id h f id) as H.
     rewrite comp_id_l, comp_id_r in H. exact H.
 Qed.

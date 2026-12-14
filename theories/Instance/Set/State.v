@@ -22,7 +22,8 @@ Local Open Scope monad_scope.
     计算返回一个值及新状态。所有映射均保持指定相等。选定强度及诱导的
     Applicative 都是显式值，导入本模块不自动选择模型实例。 *)
 
-(** Map the value returned by a stateful computation, preserving its state. *)
+(** Map the value returned by a stateful computation,
+    preserving its state. *)
 
 (** 映射状态计算返回的值，保持其状态。 *)
 
@@ -104,7 +105,8 @@ Program Definition state_pure (R X : SetC)
 Next Obligation. intros r r' H. split; [reflexivity | exact H]. Defined.
 Next Obligation. intros x x' H r. split; [exact H | reflexivity]. Defined.
 
-(** Flatten two stateful layers, passing the outer state to the inner one. *)
+(** Flatten two stateful layers, passing
+    the outer state to the inner one. *)
 
 (** 压平两层状态计算，将外层状态传入内层。 *)
 
@@ -184,7 +186,8 @@ Program Definition state_strength (R X Y : SetC)
   {|func p := {|func r := ((fst p, fst (snd p r)), snd (snd p r))|}
   |}.
 Next Obligation.
-  intros r r' H. cbn in *. pose proof (@func_proper _ _ (snd p) r r' H) as K.
+  intros r r' H. cbn in *.
+  pose proof (@func_proper _ _ (snd p) r r' H) as K.
   destruct (snd p r) as [y s], (snd p r') as [y' s']. cbn in K |-.
   destruct K as [Hy Hs].
   split; [split; [reflexivity | exact Hy] | exact Hs].
@@ -226,7 +229,9 @@ Next Obligation.
   intros [[] k] r. cbn. destruct (k r). split; reflexivity.
 Defined.
 Next Obligation.
-  intros [[x y] k] r. cbn. split; [split; [reflexivity | split; reflexivity] |
+  intros [[x y] k] r. cbn.
+  split;
+    [split; [reflexivity | split; reflexivity] |
     reflexivity].
 Defined.
 
@@ -250,7 +255,8 @@ Qed.
 (** Derive the lawful state Applicative using the general conversion.
     This sequences the left state transition before the right. *)
 
-(** 通过一般转换导出带定律的状态 Applicative；先运行左状态转移，再运行右侧。 *)
+(** 通过一般转换导出带定律的状态 Applicative；
+    先运行左状态转移，再运行右侧。 *)
 
 Definition StateA@{r e u p +} (R : SetC@{r e})
   : @Applicative (SetCat@{u p _ _})
@@ -265,7 +271,6 @@ Definition StateA@{r e u p +} (R : SetC@{r e})
 Definition StateArrow@{r e u p +} (R : SetC@{r e})
   : Arrow (SetCat@{u p _ _}) (KleisliCat (StateM R))
   := KleisliArrow (StateStrongM R).
-
 
 (** Extend the same state Arrow by dynamic application, at the common
     native Hom carrier/equality bound. This is an explicit model value;

@@ -38,7 +38,8 @@ Definition ArrowGlobalF {C K : Cat}
 
 (** ** Lax Monoidal Structure on Global Computations
 
-    Use the Arrow and its selected finite products to pair global computations. *)
+    Use the Arrow and its selected finite products
+    to pair global computations. *)
 
 (** ** 全局计算的 lax 幺半结构
 
@@ -48,7 +49,8 @@ Section Global.
 Context {C K : Cat} `{HC : !HasCart C}
   (A : @Arrow C K CartCat_HasMonoidal).
 
-(** Ordered fanout is a respectful pairing of terminal-input computations. *)
+(** Ordered fanout is a respectful pairing
+    of terminal-input computations. *)
 
 (** 有序 fanout 给出终输入计算的保相等配对。 *)
 
@@ -60,26 +62,31 @@ Next Obligation.
   apply arrow_fanout_proper; assumption.
 Defined.
 
-(** Pure result naturality supplies the tensorator. Derived tensor maps
-    are compared with the chosen product maps before applying pairing laws. *)
+(** Pure result naturality supplies the tensorator.
+    Derived tensor maps are compared with the chosen
+    product maps before applying pairing laws. *)
 
 (** 纯结果自然性给出 tensorator；先比较派生张量映射与选定积映射，再应用
     配对定律。 *)
 
 Program Definition ArrowGlobalTensorN
-  : (tensorF (IM := HasMonoidal_interchange (CartCat_HasMonoidal (C := SetCat)))
-      ∘F (ArrowGlobalF A ×F ArrowGlobalF A)) ⇒
-      (ArrowGlobalF A ∘F tensorF (IM := HasMonoidal_interchange CartCat_HasMonoidal))
+  : (tensorF
+      (IM := HasMonoidal_interchange (CartCat_HasMonoidal (C := SetCat)))
+      ∘F (ArrowGlobalF A ×F ArrowGlobalF A))
+    ⇒ (ArrowGlobalF A
+      ∘F tensorF (IM := HasMonoidal_interchange CartCat_HasMonoidal))
   := {|nt XY := arrow_global_pair (fst XY) (snd XY)|}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g]. intros [u v].
-  pose proof (@cartesian_tensor_map SetCat _ _ _ _ _ (fmap (ArrowGlobalF A) f)
+  pose proof (@cartesian_tensor_map SetCat _ _ _ _ _
+    (fmap (ArrowGlobalF A) f)
     (fmap (ArrowGlobalF A) g) (u,v)) as Ht.
   etransitivity.
   - exact (@func_proper _ _ (arrow_global_pair Y1 Y2) _ _ Ht).
-  - change ((arr[A; f] ∘ u) &&&[A] (arr[A; g] ∘ v) ≈
-      arr[A; tensor_map (IM := HasMonoidal_interchange CartCat_HasMonoidal) f g] ∘
-        (u &&&[A] v)).
+  - change ((arr[A; f] ∘ u) &&&[A] (arr[A; g] ∘ v)
+      ≈ arr[A; tensor_map
+          (IM := HasMonoidal_interchange CartCat_HasMonoidal) f g]
+        ∘ (u &&&[A] v)).
     etransitivity; [symmetry; apply arrow_fanout_post |].
     apply comp_proper; [| reflexivity]. apply fmap_proper.
     symmetry. apply cartesian_tensor_map.
@@ -141,7 +148,8 @@ Local Open Scope computation_scope.
 (** * 普通输入携带全局计算
 
     固定选定有限积上的 Arrow，将终输入计算附在普通输入旁，并保留其上下文。
-    不要求指数、Monad 结构或效应交换，证明纯替换、有序配对及嵌套上下文律。 *)
+    不要求指数、Monad 结构或效应交换，
+    证明纯替换、有序配对及嵌套上下文律。 *)
 
 Section GlobalContext.
 Context {C K : Cat} `{HC : !HasCart C}
@@ -245,7 +253,8 @@ Lemma arrow_global_context_pair {P Q : C} (X : C)
       arr[A; (@product_assoc C _ X P Q).1] ∘
         arrow_global_context (X × P)%ob g ∘ arrow_global_context X f.
 Proof.
-  rewrite comp_assoc, arrow_global_context_post, !arrow_global_context_fanout,
+  rewrite comp_assoc, arrow_global_context_post,
+    !arrow_global_context_fanout,
     arrow_fanout_pre, arrow_fanout_assoc. reflexivity.
 Qed.
 
@@ -282,7 +291,8 @@ Proof.
   rewrite <- !fmap_comp. apply fmap_proper.
   repeat first [rewrite cross_η | rewrite product_comp_r |
     rewrite comp_assoc | rewrite product_β1 | rewrite product_β2 |
-    rewrite comp_id_l | rewrite comp_id_r | rewrite term_comp_l]. reflexivity.
+    rewrite comp_id_l | rewrite comp_id_r | rewrite term_comp_l].
+  reflexivity.
 Qed.
 
 (** Attaching a pure global value is ordinary pairing with that value. *)

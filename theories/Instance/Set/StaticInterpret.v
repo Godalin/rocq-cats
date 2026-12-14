@@ -13,12 +13,13 @@ Local Open Scope computation_scope.
 
 (** * Static Computations Interpreted in the Original Arrow
 
-    Work in the existing closed setoid model at a common carrier/equality
-    level. Fix any cartesian Arrow with a computation category of independent
-    object size. Extract its Applicative, form the static computation category,
+    Work in the existing closed setoid model at a common
+    carrier/equality level. Fix any cartesian Arrow
+    with a computation category of independent object size.
+    Extract its Applicative, form the static computation category,
     and interpret it back through the generic evaluation construction.
-    Pure arrows, sequencing and ordinary context are preserved. No inverse,
-    faithfulness or reconstruction claim is made. *)
+    Pure arrows, sequencing and ordinary context are preserved.
+    No inverse, faithfulness or reconstruction claim is made. *)
 
 (** * 在原 Arrow 中解释静态计算
 
@@ -66,7 +67,8 @@ Qed.
 Lemma static_interpret_arr {X Y : C} (f : Hom X Y)
   : static_interpret (static_arr (ArrowA K A) f) ≈ arr[A; f].
 Proof.
-  unfold static_interpret. etransitivity; [| exact (arrow_static_eval_pure A f)].
+  unfold static_interpret.
+  etransitivity; [| exact (arrow_static_eval_pure A f)].
   unfold arrow_static_eval, arrow_global_context.
   apply comp_proper; [reflexivity |]. apply comp_proper; [| reflexivity].
   apply arrow_second_proper.
@@ -165,7 +167,8 @@ Proof.
   - exact static_interpret_pure_naturality.
 Defined.
 
-(** Identity inverse components give the pure-inclusion natural isomorphism. *)
+(** Identity inverse components give
+    the pure-inclusion natural isomorphism. *)
 
 (** 恒等逆分量给出纯嵌入的自然同构。 *)
 

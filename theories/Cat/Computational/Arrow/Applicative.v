@@ -41,7 +41,8 @@ Proof. reflexivity. Qed.
 (** Acting on the second factor binds its computation and returns the
     retained ordinary first factor with the computed value. *)
 
-(** 对第二个因子的作用绑定其计算，再将保留的通常第一因子与计算值一同返回。 *)
+(** 对第二个因子的作用绑定其计算，
+    再将保留的通常第一因子与计算值一同返回。 *)
 
 Lemma kleisli_arrow_second {X Y : C}
     (f : Hom X (M Y)) (Z : C)
@@ -50,7 +51,8 @@ Lemma kleisli_arrow_second {X Y : C}
 Proof.
   change (st[Z; Y] ∘ tensor_map id[Z] f
     ≈ bind[M; f ∘ π2; return[M; ⟨π1 ∘ π1, π2⟩]]).
-  rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)), context_bind_pair, cross_η, comp_id_l.
+  rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)),
+    context_bind_pair, cross_η, comp_id_l.
   reflexivity.
 Qed.
 
@@ -90,7 +92,8 @@ Proof.
   monad_context_simpl M. reflexivity.
 Qed.
 
-(** Fanout and Applicative pairing agree in every shared ordinary context. *)
+(** Fanout and Applicative pairing agree in every
+    shared ordinary context. *)
 
 (** 在任意共同通常上下文中，扇出与 Applicative 配对一致。 *)
 
@@ -110,7 +113,8 @@ Qed.
 (** Specializing splitting to two computation-valued inputs recovers the
     tensorator of the existing lawful Applicative. *)
 
-(** 将分开组合特化到两个计算值输入，恢复已有带定律 Applicative 的 tensorator。 *)
+(** 将分开组合特化到两个计算值输入，
+    恢复已有带定律 Applicative 的 tensorator。 *)
 
 Lemma kleisli_arrow_applicative_pair (X Y : C)
   : id[M X] ***[KleisliArrow M] id[M Y]

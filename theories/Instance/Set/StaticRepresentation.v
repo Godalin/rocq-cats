@@ -86,7 +86,8 @@ Defined.
 
 Definition static_interpret_static_iff
   : is_static_arrow A ↔ is_fully_faithful (StaticInterpretF K A)
-  := (static_interpret_fully_faithful, static_interpret_static_of_fully_faithful).
+  := (static_interpret_fully_faithful,
+      static_interpret_static_of_fully_faithful).
 Context (H : is_static_arrow A).
 
 (** Factor the interpreter through the existing value-indexed computation
@@ -98,7 +99,8 @@ Definition StaticRepresentationF
   : Fct (StaticCat (ArrowA K A)) (ComputationCat A)
   := InducedF (StaticInterpretF K A).
 
-(** Reuse the general fully faithful inverse on the indexed image objects. *)
+(** Reuse the general fully faithful inverse
+    on the indexed image objects. *)
 
 (** 在索引像对象上复用一般完全忠实逆函子。 *)
 
@@ -113,7 +115,8 @@ Definition StaticReifyF
 (** 解释后恢复，在自然同构意义下返回静态范畴。 *)
 
 Definition StaticRepresentationUnitIso
-  : (StaticReifyF ∘F StaticRepresentationF) ≅N (@IdF (StaticCat (ArrowA K A)))
+  : (StaticReifyF ∘F StaticRepresentationF)
+    ≅N (@IdF (StaticCat (ArrowA K A)))
   := FullyFaithfulUnitIso (StaticInterpretF K A)
       (static_interpret_fully_faithful H).
 
@@ -176,7 +179,8 @@ Qed.
 (** The recovered global component is exactly the general reification map.
     Keep it abstract before applying it to structured computations. *)
 
-(** 恢复的全局分量恰为一般恢复映射；将其用于结构化计算之前保持此抽象边界。 *)
+(** 恢复的全局分量恰为一般恢复映射；
+    将其用于结构化计算之前保持此抽象边界。 *)
 
 Lemma static_reify_value {X Y : C} (f : Hom (A X) (A Y))
   : (fmap StaticReifyF (X := X) (Y := Y) f) tt ≈ arrow_reify A H f.

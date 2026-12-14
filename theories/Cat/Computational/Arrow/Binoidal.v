@@ -70,7 +70,8 @@ Definition ArrowPureF
 (** Pure maps commute with arbitrary computations in both tensor positions.
     The proof reuses the two existing context-naturality laws. *)
 
-(** 纯映射在两个张量位置都与任意计算交换，证明复用已有两种上下文自然性律。 *)
+(** 纯映射在两个张量位置都与任意计算交换，
+    证明复用已有两种上下文自然性律。 *)
 
 Definition arrow_pure_central {X Y : C} (f : Hom X Y)
   : @is_central (ComputationCat A) ArrowHasBinoidal X Y (arr[A; f]).

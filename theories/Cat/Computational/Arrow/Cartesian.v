@@ -32,7 +32,8 @@ Notation "'second[' A ';' f ';' Z ']'" := (arrow_second A Z f)
   (at level 0, format "second[ A ;  f ;  Z ]")
   : computation_scope.
 
-(** Exchange the ordinary factors before and after the left-context action. *)
+(** Exchange the ordinary factors before
+    and after the left-context action. *)
 
 (** 在左上下文作用前后交换通常因子。 *)
 
@@ -71,12 +72,14 @@ Proof. intros f g H. unfold arrow_first. rewrite H. reflexivity. Qed.
 
 (** ** Cartesian Arrow Laws
 
-    Fix a computational Arrow over the selected finite products. Derive the
-    first, second, parallel and fanout laws using ordinary exchange and copying. *)
+    Fix a computational Arrow over the selected finite products.
+    Derive the first, second, parallel and fanout laws
+    using ordinary exchange and copying. *)
 
 (** ** 笛卡尔 Arrow 定律
 
-    固定选定有限积上的计算 Arrow，利用通常交换与复制导出 first、second、并行及扇出定律。 *)
+    固定选定有限积上的计算 Arrow，
+    利用通常交换与复制导出 first、second、并行及扇出定律。 *)
 
 Section Cartesian.
 Context {C K : Cat} `{HC : !HasCart C}
@@ -102,7 +105,8 @@ Lemma arrow_second_arr {X Y : C} (f : Hom X Y) (Z : C)
   : second[A; arr[A; f]; Z] ≈ arr[A; id[Z] × f].
 Proof.
   pose proof (arrow_context_arr A (HasArrow := hasArrow A) Z f) as H.
-  rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
+  rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H.
+  exact H.
 Qed.
 
 (** Left-context action preserves sequencing. *)
@@ -124,7 +128,8 @@ Lemma arrow_second_natural {X Y Z W : C}
     ≈ second[A; f; W] ∘ arr[A; h × id[X]].
 Proof.
   pose proof (arrow_context_natural A (HasArrow := hasArrow A) f h) as H.
-  rewrite !(cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
+  rewrite !(cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H.
+  exact H.
 Qed.
 
 (** Pure right-context extension is an ordinary product map. *)
@@ -223,7 +228,8 @@ Proof.
     arrow_second_natural, !comp_assoc, Hi. reflexivity.
 Qed.
 
-(** Expand two left contexts using the selected associator and its inverse. *)
+(** Expand two left contexts using the selected
+    associator and its inverse. *)
 
 (** 用选定结合子及其逆展开两个左上下文。 *)
 
@@ -234,7 +240,8 @@ Lemma arrow_second_nested {X Y : C}
       second[A; f; (Z × W)%ob] ∘
       arr[A; (@product_assoc C _ Z W X).2.1].
 Proof.
-  pose proof (arrow_context_assoc A (HasArrow := hasArrow A) (Z := Z) (W := W) f) as H.
+  pose proof (arrow_context_assoc A (HasArrow := hasArrow A)
+    (Z := Z) (W := W) f) as H.
   change (arr[A; (@product_assoc C _ Z W Y).1] ∘
     second[A; f; (Z × W)%ob] ≈ second[A; second[A; f; W]; Z] ∘
       arr[A; (@product_assoc C _ Z W X).1]) in H.
@@ -361,7 +368,8 @@ End Cartesian.
 (** Run the left computation before the right on separate inputs.
     This operation is not assumed jointly functorial. *)
 
-(** 在分开的输入上先运行左计算，再运行右计算；不假定此运算联合具有函子性。 *)
+(** 在分开的输入上先运行左计算，再运行右计算；
+    不假定此运算联合具有函子性。 *)
 
 Definition arrow_split {C K : Cat}
     `{HC : !HasCart C}

@@ -41,7 +41,8 @@ Proof.
       (first[A; f; X'])), arrow_second_natural, !comp_assoc. reflexivity.
 Qed.
 
-(** Pure maps of the two inputs can be substituted before ordered splitting. *)
+(** Pure maps of the two inputs can be substituted
+    before ordered splitting. *)
 
 (** 两个输入的纯映射可在有序 split 之前代入。 *)
 
@@ -62,8 +63,9 @@ Proof.
       arr[A; id × q]), <- arrow_first_natural, <- !comp_assoc. reflexivity.
 Qed.
 
-(** Three ordered computations reassociate along the selected product
-    associator. The three context naturality squares compose by [comp_square]. *)
+(** Three ordered computations reassociate along
+    the selected product associator. The three context
+    naturality squares compose by [comp_square]. *)
 
 (** 三个有序计算沿选定积结合子重排括号；三个上下文自然性方块通过
     [comp_square] 复合。 *)
@@ -82,7 +84,8 @@ Proof.
     second[A; second[A; h; Y']; X'] ∘
       arr[A; (@product_assoc C _ X' Y' Z).1]).
   { exact (arrow_context_assoc A (HasArrow := hasArrow A) h). }
-  pose proof (comp_square _ _ _ _ _ _ _ (arrow_first_assoc A (Z := Y) (W := Z) f)
+  pose proof (comp_square _ _ _ _ _ _ _
+    (arrow_first_assoc A (Z := Y) (W := Z) f)
     (arrow_middle_assoc A (X := X') (Z := Z) g)) as Hfg.
   pose proof (comp_square _ _ _ _ _ _ _ Hfg Hh) as H.
   rewrite !comp_assoc in *. exact H.
@@ -163,7 +166,8 @@ Proof.
     rewrite comp_id_l | rewrite comp_id_r]. reflexivity.
 Qed.
 
-(** For terminal-input computations, pure identity is the left pairing unit. *)
+(** For terminal-input computations,
+    pure identity is the left pairing unit. *)
 
 (** 对于终输入计算，纯恒等为配对的左单位。 *)
 
@@ -176,7 +180,8 @@ Proof.
     <- fmap_comp, product_β2, arrow_arr_id, comp_id_r. reflexivity.
 Qed.
 
-(** For terminal-input computations, pure identity is also the right unit. *)
+(** For terminal-input computations,
+    pure identity is also the right unit. *)
 
 (** 对于终输入计算，纯恒等也为配对的右单位。 *)
 

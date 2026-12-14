@@ -17,10 +17,12 @@ Local Open Scope applicative_scope.
     应用通过柯里化唯一确定二元提升。以下定律要求恢复的提升作为态射运算相干。
     在任意闭范畴中，不将四条经典全局值方程单独作为这些条件的替代。 *)
 
-(** First fix binary products, exponentials, an endofunctor and an application
-    operation. Recover binary lifting without assuming a pure map or terminal. *)
+(** First fix binary products, exponentials, an endofunctor
+    and an application operation. Recover binary lifting
+    without assuming a pure map or terminal. *)
 
-(** 首先固定二元积、指数、自函子及应用运算，恢复二元提升；此处不假设纯值映射或终对象。 *)
+(** 首先固定二元积、指数、自函子及应用运算，
+    恢复二元提升；此处不假设纯值映射或终对象。 *)
 
 Section RawApplication.
 Context {C : Cat}
@@ -44,7 +46,8 @@ Global Instance application_lift_proper {X Y Z : C}
   : Proper (HomEq ==> HomEq) (@application_lift X Y Z).
 Proof. intros f g H. unfold application_lift. rewrite H. reflexivity. Qed.
 
-(** Reconstructing evaluation recovers application, without any law on [a]. *)
+(** Reconstructing evaluation recovers application,
+    without any law on [a]. *)
 
 (** 恢复求值的提升即恢复应用，无须对 [a] 作任何定律假设。 *)
 
@@ -60,8 +63,9 @@ End RawApplication.
 
 (** ** Application from Coherent Operations
 
-    Fix chosen finite products and exponentials and a coherent binary-operation
-    presentation. Construct application and recover its original lifting. *)
+    Fix chosen finite products and exponentials
+    and a coherent binary-operation presentation. Construct
+    application and recover its original lifting. *)
 
 (** ** 从相干运算得到应用
 
@@ -80,8 +84,9 @@ Definition operations_ap {X Y : C}
   : Hom (O (Y ^ X) × O X) (O Y)
   := lift₂ᵒ[O; (eval (X := X) (Y := Y))].
 
-(** Input substitution and the exponential beta law recover every binary
-    lifting from application. No well-pointedness or strength is required. *)
+(** Input substitution and the exponential beta law
+    recover every binary lifting from application.
+    No well-pointedness or strength is required. *)
 
 (** 输入代入及指数 β 律从应用恢复每个二元提升，不要求良点性或强度。 *)
 
@@ -89,7 +94,8 @@ Lemma operations_lift_from_ap {X Y Z : C} (f : Hom (X × Y) Z)
   : lift₂ᵒ[O; f] ≈ application_lift O (@operations_ap) f.
 Proof.
   unfold application_lift, operations_ap.
-  pose proof (ops_pre (IsApplicativeOps := operations_laws (hasApplicativeOps O))
+  pose proof (ops_pre
+    (IsApplicativeOps := operations_laws (hasApplicativeOps O))
     (eval (X := Y) (Y := Z)) (ƛ f) id) as H.
   change (lift₂ᵒ[O; (eval (X := Y) (Y := Z))] ∘
     (fmap O (ƛ f) × fmap O (id[Y])) ≈ lift₂ᵒ[O; uncurry (ƛ f)]) in H.
@@ -98,9 +104,10 @@ Qed.
 
 End OperationApplication.
 
-(** Pure and application data with coherent reconstructed lifting. There is
-    one underlying functor, and neither a tensorator nor a binary lifting
-    is stored. The conditions are exactly those named in [IsApplicativeOps]. *)
+(** Pure and application data with coherent reconstructed lifting.
+    There is one underlying functor, and neither a tensorator
+    nor a binary lifting is stored. The conditions are
+    exactly those named in [IsApplicativeOps]. *)
 
 (** 纯值与应用数据，附带恢复后提升的相干性。唯一底层视图为函子，不存储
     tensorator 或二元提升；条件恰为 [IsApplicativeOps] 中列出的定律。 *)
@@ -150,7 +157,7 @@ Notation "'apᵃ[' P ']'" := (application_ap (hasApplicativeAp P))
   (at level 0)
   : applicative_scope.
 
-(** ** Conversions and round trips over fixed finite products and exponentials *)
+(** ** Round trips with fixed finite products and exponentials *)
 
 (** ** 固定有限积和指数上的呈现转换及往返 *)
 
@@ -186,7 +193,8 @@ Program Definition OperationsApplication (O : ApplicativeOps C)
         (fun X Y Z f => operations_lift_from_ap O f)
     |}.
 
-(** Construct a structural Applicative from coherent pure/application data. *)
+(** Construct a structural Applicative
+    from coherent pure/application data. *)
 
 (** 从相干纯值／应用数据构造结构式 Applicative。 *)
 
@@ -194,7 +202,8 @@ Definition ApplicationA (P : ApplicativeAp C)
   : Applicative C
   := OperationsA (ApplicationOperations P).
 
-(** Expose a structural Applicative as coherent pure/application operations. *)
+(** Expose a structural Applicative as coherent
+    pure/application operations. *)
 
 (** 将结构式 Applicative 暴露为相干纯值／应用运算。 *)
 
@@ -204,8 +213,9 @@ Definition ApplicativeApplication (A : Applicative C)
 
 (** ** Application Round Trips
 
-    Fix the same finite-product and exponential choices. Compare application
-    and structural Applicative presentations in their specified hom equality. *)
+    Fix the same finite-product and exponential choices.
+    Compare application and structural Applicative
+    presentations in their specified hom equality. *)
 
 (** ** 应用的往返
 
@@ -229,13 +239,15 @@ Lemma application_roundtrip_pure (P : ApplicativeAp C)
   : pureᵃ[OperationsApplication (ApplicationOperations P)] X ≈ pureᵃ[P] X.
 Proof. reflexivity. Qed.
 
-(** Binary operations to application and back preserves every binary arrow. *)
+(** Binary operations to application and back
+    preserves every binary arrow. *)
 
 (** 二元运算转为应用再返回，保持每个二元箭头。 *)
 
 Lemma application_roundtrip_lift (O : ApplicativeOps C)
     {X Y Z : C} (f : Hom (X × Y) Z)
-  : lift₂ᵒ[ApplicationOperations (OperationsApplication O); f] ≈ lift₂ᵒ[O; f].
+  : lift₂ᵒ[ApplicationOperations (OperationsApplication O); f]
+    ≈ lift₂ᵒ[O; f].
 Proof. symmetry. exact (operations_lift_from_ap O f). Qed.
 
 (** The structural reconstruction preserves the supplied application. *)
@@ -276,7 +288,8 @@ Lemma application_reconstruction_pure (P : ApplicativeAp C)
   : pure[ApplicationA P] X ≈ pureᵃ[P] X.
 Proof. reflexivity. Qed.
 
-(** Every reconstructed structural binary operation agrees with the original. *)
+(** Every reconstructed structural binary
+    operation agrees with the original. *)
 
 (** 每个重建后的结构式二元运算均与原运算一致。 *)
 
@@ -284,7 +297,8 @@ Lemma applicative_application_roundtrip_lift (A : Applicative C)
     {X Y Z : C} (f : Hom (X × Y) Z)
   : lift₂[ApplicationA (ApplicativeApplication A); f] ≈ lift₂[A; f].
 Proof.
-  transitivity (lift₂ᵒ[ApplicationOperations (ApplicativeApplication A); f]).
+  transitivity (lift₂ᵒ[ApplicationOperations
+    (ApplicativeApplication A); f]).
   - exact (operations_roundtrip_lift
       (ApplicationOperations (ApplicativeApplication A)) f).
   - exact (application_roundtrip_lift (ApplicativeOperations A) f).
@@ -303,7 +317,8 @@ Proof.
     (eval (X := X) (Y := Y))).
 Qed.
 
-(** Pure components are retained by the structural/application round trip. *)
+(** Pure components are retained by the
+    structural/application round trip. *)
 
 (** 结构／应用往返保留纯值分量。 *)
 
@@ -312,7 +327,8 @@ Lemma applicative_application_roundtrip_pure (A : Applicative C)
   : pure[ApplicationA (ApplicativeApplication A)] X ≈ pure[A] X.
 Proof. reflexivity. Qed.
 
-(** The tensorator is recovered using equality of arrows, not of functors. *)
+(** The tensorator is recovered using equality
+    of arrows, not of functors. *)
 
 (** tensorator 通过态射相等恢复，不要求函子原生相等。 *)
 

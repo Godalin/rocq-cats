@@ -8,9 +8,10 @@ From Cats Require Import
 
 (** * Reader on Setoids
 
-    Postcomposition of respectful maps reads one shared environment.
-    Pure values ignore it, and binary combination uses it in both inputs.
-    All structures are explicitly selected and all maps remain transparent. *)
+    Postcomposition of respectful maps reads one shared
+    environment. Pure values ignore it, and binary combination
+    uses it in both inputs. All structures are explicitly
+    selected and all maps remain transparent. *)
 
 (** * 广集上的 Reader
 
@@ -210,7 +211,8 @@ Program Definition ReaderStrongM_IsCommMonad@{r e u p +} (R : SetC@{r e})
   := {|monad_pair_comm := _|}.
 Next Obligation. intros [f g] r. split; reflexivity. Qed.
 
-(** The original pointwise Applicative satisfies the same exchange square. *)
+(** The original pointwise Applicative satisfies
+    the same exchange square. *)
 
 (** 原有的逐点 Applicative 满足同一个交换方块。 *)
 

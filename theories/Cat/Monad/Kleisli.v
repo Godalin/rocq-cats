@@ -33,12 +33,14 @@ Notation "g '∘K[' M ']' f" := (kleisli_comp M g f)
 
 (** ** The Kleisli Category and Its Functors
 
-    Fix an ordinary Monad on a category. Prove the sequential composition
-    laws and construct the Kleisli category, pure inclusion and extension functor. *)
+    Fix an ordinary Monad on a category. Prove the sequential
+    composition laws and construct the Kleisli category,
+    pure inclusion and extension functor. *)
 
 (** ** Kleisli 范畴及其函子
 
-    固定范畴上的普通 Monad，证明顺序复合定律，构造 Kleisli 范畴、纯嵌入及扩张函子。 *)
+    固定范畴上的普通 Monad，证明顺序复合定律，
+    构造 Kleisli 范畴、纯嵌入及扩张函子。 *)
 
 Section Kleisli.
 Context {C : Cat} (M : Monad C).
@@ -92,7 +94,8 @@ Qed.
 (** Reuse the base hom-sets, including their Type-valued equality witnesses.
     Composition and identity retain their transparent computational data. *)
 
-(** 直接复用基底 Hom 广集及其 Type 值相等见证；复合及恒等保留透明计算数据。 *)
+(** 直接复用基底 Hom 广集及其 Type 值相等见证；
+    复合及恒等保留透明计算数据。 *)
 
 Program Definition KleisliCat
   : Cat
@@ -157,7 +160,8 @@ Qed.
 (** Extend computations back into the base category. On objects this is
     the original Monad functor; on arrows it is Kleisli extension. *)
 
-(** 将计算扩张回基底范畴；对象上使用原 Monad 函子，箭头上使用 Kleisli 扩张。 *)
+(** 将计算扩张回基底范畴；对象上使用原 Monad 函子，
+    箭头上使用 Kleisli 扩张。 *)
 
 Program Definition KleisliExtendF
   : Fct KleisliCat C
@@ -248,7 +252,8 @@ Lemma kleisli_unadjunct {X Y : C} (f : Hom X (M Y))
   : (f^♭[KleisliAdj] : Hom X (M Y)) ≈ f.
 Proof. reflexivity. Qed.
 
-(** The unit is the original Monad unit, by transposing a Kleisli identity. *)
+(** The unit is the original Monad unit,
+    by transposing a Kleisli identity. *)
 
 (** 单位是原 Monad 单位，由转置 Kleisli 恒等得到。 *)
 
@@ -259,7 +264,8 @@ Proof. reflexivity. Qed.
 (** The counit at [X] is the base identity on [M X], viewed as a Kleisli
     arrow from [M X] to [X]. *)
 
-(** [X] 处的余单位是 [M X] 上的基底恒等，视为从 [M X] 到 [X] 的 Kleisli 箭头。 *)
+(** [X] 处的余单位是 [M X] 上的基底恒等，
+    视为从 [M X] 到 [X] 的 Kleisli 箭头。 *)
 
 Lemma kleisli_adj_counit (X : C)
   : (adj_counit KleisliAdj X : Hom (M X) (M X)) ≈ id.
@@ -303,7 +309,8 @@ Lemma kleisli_monad_unit (X : C)
   : η[KleisliMonad] X ≈ η[M] X.
 Proof. exact (kleisli_adj_unit X). Qed.
 
-(** Extending the identity computation recovers the original multiplication. *)
+(** Extending the identity computation recovers
+    the original multiplication. *)
 
 (** 扩张恒等计算，恢复原乘法。 *)
 
@@ -317,7 +324,8 @@ Qed.
 (** The existing comparison of underlying functors preserves both Monad
     operations, so it is an actual fixed-base Monad morphism. *)
 
-(** 已有底层函子比较保持两个 Monad 运算，因此是实际的固定基底 Monad 态射。 *)
+(** 已有底层函子比较保持两个 Monad 运算，
+    因此是实际的固定基底 Monad 态射。 *)
 
 Program Definition KleisliMonadTo
   : MonadHomS KleisliMonad M
@@ -331,7 +339,8 @@ Next Obligation.
     rewrite fmap_id, !comp_id_l, comp_id_r. apply kleisli_monad_mul.
 Defined.
 
-(** The inverse natural comparison also preserves unit and multiplication. *)
+(** The inverse natural comparison also preserves
+    unit and multiplication. *)
 
 (** 逆向自然比较也保持单位及乘法。 *)
 
@@ -383,7 +392,8 @@ Context {C D : Cat} {F : Fct C D} {U : Fct D C} (A : F ⊣ U).
 (** Inverse transposition turns Kleisli composition into target composition.
     Multiplication is the image of the counit; reuse inverse naturality. *)
 
-(** 逆转置将 Kleisli 复合变为目标复合。乘法为余单位的像，证明复用逆转置自然性。 *)
+(** 逆转置将 Kleisli 复合变为目标复合。
+    乘法为余单位的像，证明复用逆转置自然性。 *)
 
 Lemma adj_kleisli_unadjunct_comp {X Y Z : C}
     (f : Hom Y (U (F Z))) (g : Hom X (U (F Y)))
