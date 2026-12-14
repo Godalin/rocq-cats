@@ -9,11 +9,11 @@ From Cats Require Import
 Local Open Scope computation_scope.
 
 (** Two Arrows on the same pure functor may choose different context
-    actions. Bundle notation must use the action selected by that bundle. *)
+    actions. Each bundle must use its own selected action. *)
 
 Section SelectedAction.
 Context {C K : Cat} `{MC : !HasMonoidal C} (F : Fct C K)
-    (chosen : HasArrow F) `{other : !HasArrow F}.
+  (chosen : HasArrow F) `{other : !HasArrow F}.
 Context {X Y : C} (Z : C) (f : Hom (F X) (F Y)).
 
 Let A : Arrow C K := MakeArrow F chosen.
@@ -21,7 +21,8 @@ Let A : Arrow C K := MakeArrow F chosen.
 Example selected_functor : ArrowToFct A = F := eq_refl.
 
 Example selected_action
-  : context[A; Z; f] = @arrow_context C K MC F chosen X Y Z f := eq_refl.
+  : context[A; Z; f] = @arrow_context C K MC F chosen X Y Z f
+  := eq_refl.
 
 Example inferred_action_on_functor
   : arrow_context F Z f = @arrow_context C K MC F other X Y Z f
@@ -36,24 +37,35 @@ Proof. rewrite H. reflexivity. Qed.
 
 End SelectedAction.
 
-(** Packed application uses the chosen extension even when another application
-    instance is in scope. The parent and its hom-set universe bounds survive packing. *)
+(** Packing preserves the parent and its Hom universe bounds.
+    Application must use the chosen extension even when a competing
+    instance is in scope. *)
 
 Section SelectedApplication.
 Universes o u p.
 Constraint p < u, u < o.
-Context {K : Cat@{o u p _ _}} (A : @Arrow (SetCat@{u p _ _}) K
-      (CartCat_HasMonoidal (C := SetCat)))
-  (chosen other : @HasArrowApply K A (hasArrow A)).
+Context {K : Cat@{o u p _ _}} (A : Arrow (SetCat@{u p _ _}) K)
+  (chosen : @HasArrowApply K A (hasArrow A))
+  `{other : !@HasArrowApply K A (hasArrow A)}.
 
 Let AA := ArrowApplyOfArrow A chosen.
 
-Example selected_parent_functor : ArrowToFct (ArrowApplyToArrow AA) = ArrowToFct A
+Example selected_parent_functor
+  : ArrowToFct (ArrowApplyToArrow AA) = ArrowToFct A
   := eq_refl.
-Example selected_parent_action : hasArrow (ArrowApplyToArrow AA) = hasArrow A
+
+Example selected_parent_action
+  : hasArrow (ArrowApplyToArrow AA) = hasArrow A
   := eq_refl.
+
 Example selected_application (X Y : SetC@{u p})
   : apply[AA; X; Y] = @arrow_apply _ _ _ chosen X Y := eq_refl.
+
+Example inferred_application (X Y : SetC@{u p})
+  : arrow_apply (F := A) (X := X) (Y := Y)
+    = @arrow_apply _ _ _ other X Y
+  := eq_refl.
+
 Fail Definition confused_applications (X Y : SetC@{u p})
   : apply[AA; X; Y] = @arrow_apply _ _ _ other X Y := eq_refl.
 
@@ -63,6 +75,6 @@ End SelectedApplication.
 
 Example state_application_computes
     (f : BoolS →r StateF BoolS BoolS) (input state : bool)
-  : apply[StateArrowApply BoolS; BoolS; BoolS] (f,input) state
+  : apply[StateArrowApply BoolS; BoolS; BoolS] (f, input) state
     = f input state
   := eq_refl.
