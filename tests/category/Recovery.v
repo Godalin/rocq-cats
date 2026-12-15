@@ -45,7 +45,7 @@ End StaticReader.
 Section StaticLevels.
 Universes u o a b.
 Constraint u < o, o < a, a < b.
-Context (B : Applicative@{a a o u u u o o u} (SetCat@{u u o u}))
+Context (B : Applicative@{u a a o o u u o u} (SetCat@{u u o u}))
   (X Y Z : SetC@{u u}) (h : X ×S Y →r Z).
 
 Definition forward_pair := static_recovery_pair@{u o a b} B X Y.
@@ -123,11 +123,11 @@ Section ContextLevels.
 Universes o u p a b.
 Constraint p < u, u < o, o < a, a < b.
 Context {K : Cat@{o u p u u}}
-  (A : ArrowApply@{o u p u u a o u a} K)
+  (A : ArrowApply@{o u p u u a o a u} K)
   (X Y Z : SetC@{u p}).
 
 Definition independent_contexts
-  := dynamic_evaluation_context@{o u p u u a o u a b u a b u u u}
+  := dynamic_evaluation_context@{o u p u u a o a u b a b u u u}
        A (X := X) (Y := Y) Z.
 
 End ContextLevels.
