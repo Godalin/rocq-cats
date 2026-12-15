@@ -28,4 +28,5 @@ theories/DTT
 theories/Topos
 theories/Graph
 theories/Algebra
+theories/Order
 theories/Instance
