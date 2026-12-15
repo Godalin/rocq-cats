@@ -1,5 +1,5 @@
 From Cats Require Export
-  Cat.Monoidal.Center.
+  Cat.Monoidal.Binoidal.
 
 Local Open Scope monoidal_scope.
 Local Open Scope ob_scope.

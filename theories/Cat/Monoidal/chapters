@@ -1,5 +1,4 @@
 Binoidal.v
-Center.v
 Magmoidal.v
 Associator.v
 Semigroupal.v
@@ -15,5 +14,6 @@ Lifting.v
 Constant.v
 Transport.v
 Symmetric.v
+Center.v
 Cartesian.v
 Endomorphism.v

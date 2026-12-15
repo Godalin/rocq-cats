@@ -31,6 +31,7 @@ flowchart TD
   B -->|StaticArrow on a closed base| A
   A -.->|cartesian values| F["FreydCat"]
   F -->|FreydPremonoidal| P["Symmetric premonoidal category"]
+  P -->|restrict to central arrows| Z["Symmetric monoidal center"]
   F -->|ArrowSymMonoidal with interchange| T["Symmetric monoidal category"]
   A -->|ArrowA on setoids| B
   S -->|KleisliArrowApply on setoids| D["ArrowApply"]
@@ -76,6 +77,14 @@ so they can pass a computation acting on the other factor.
 [`FreydPremonoidal`](../../theories/Cat/Computational/Freyd.v) uses
 the selected products of $C$ for both actions. This construction
 requires neither products in $K$ nor exchange between arbitrary effects.
+
+The [center](../../theories/Cat/Monoidal/Center.v) keeps every object
+and just the computations that commute with every other computation
+in both tensor positions. `CenterF` forgets the exchange witnesses.
+[`CenterSymMonoidalCat`](../../theories/Cat/Monoidal/Center.v)
+gives this subcategory a symmetric monoidal structure even when two
+computations outside it can interfere. For example, the center still
+has a symmetric tensor when the ambient computations can write state.
 
 ## What recovery preserves
 
@@ -185,6 +194,8 @@ More generally, `state_comm_eq` forces every two states to be equivalent.
   operations from competing local instances.
 - [Freyd views](../../tests/category/FreydPacking.v) compute the two
   context actions and both orders of state updates.
+- [The center](../../tests/category/Center.v) excludes a
+  noncentral write and computes the restricted symmetry on state.
 - [Recovery](../../tests/category/Recovery.v) projects through the
   isomorphisms and checks the independent universe levels.
 - [Exchange](../../tests/category/CommutativeEffects.v) exercises the

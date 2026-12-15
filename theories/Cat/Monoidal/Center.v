@@ -1,173 +1,377 @@
+From Cats.Set Require Import
+  Subset.
 From Cats Require Export
-  Cat.Monoidal.Binoidal.
+  Cat.Monoidal.Symmetric.
 From Cats Require Import
   Cat.Isomorphism.
 
 Local Open Scope monoidal_scope.
+Local Open Scope ob_scope.
 
-(** * Central Arrows
+(** * The Center of a Binoidal Category
 
-    A central arrow may exchange execution order with any other arrow
-    on either side of the tensor. This is extra evidence for a specified
-    arrow, not an interchange law for arbitrary computations. *)
+    Keep all objects and restrict each Hom setoid to central arrows.
+    Equality compares the underlying maps alone. *)
 
-(** * 中心态射
+(** * 双侧张量范畴的中心
 
-    中心态射可在张量的任意一侧与另一任意态射交换执行次序。这是指定态射的
-    额外证据，不是任意计算之间的交换律。 *)
+    保留所有对象，将每个 Hom 广集限制到中心态射。相等只比较底层映射。 *)
 
-Section CentralLaws.
-Context {C : Cat} `{BC : !HasBinoidal C}.
+Section CenterCategory.
+Context (C : Cat) `{BC : !HasBinoidal C}.
 
-Definition is_central
-    {X Y : C} (f : Hom X Y)
-  := ∀ Z W (g : Hom Z W),
-    (f ⊳ W) ∘ (X ⊲ g) ≈ (Y ⊲ g) ∘ (f ⊳ Z) ∧
-    (W ⊲ f) ∘ (g ⊳ X) ≈ (g ⊳ Y) ∘ (Z ⊲ f).
+(** Identities and composition retain both exchange witnesses. *)
 
-(** ** Central Morphisms and the Center
+(** 恒等与复合均保留两个方向的交换见证。 *)
 
-    Fix a binoidal category. Derive closure and inverse laws for central
-    morphisms, then form their category with the inherited actions. *)
+Program Definition CenterCat
+  : Cat
+  :=
+  {|Ob := C
+  ; HomSet X Y := SubsetS (HomSet X Y) (@is_central C BC X Y)
+  ; id X := (id[X]; central_id X)
+  ; comp X Y Z g f := (g.1 ∘ f.1; central_comp g.1 f.1 g.2 f.2)
+  |}.
+Next Obligation.
+  intros g g' Hg f f' Hf.
+  exact (@comp_proper C _ _ _ g.1 g'.1 Hg f.1 f'.1 Hf).
+Qed.
+Next Obligation. exact (comp_id_r f.1). Qed.
+Next Obligation. exact (comp_id_l f.1). Qed.
+Next Obligation. exact (comp_assoc f.1 g.1 h.1). Qed.
 
-(** ** 中心态射与中心
+(** The inclusion is identity on objects and forgets centrality. *)
 
-    固定双侧张量范畴，导出中心态射的闭包与取逆定律，再构造具有继承作用的中心范畴。 *)
+(** 包含函子在对象上恒等，在态射上忘掉中心性见证。 *)
 
-(** Centrality is invariant under specified hom equality. *)
+Program Definition CenterF
+  : Fct CenterCat C
+  :=
+  {|fobj X := X
+  ; fmap X Y f := f.1
+  ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+  |}.
+Next Obligation. intros f g H. exact H. Qed.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
 
-(** 中心性在指定 Hom 相等下不变。 *)
+(** The inclusion reflects the specified Hom equality. *)
 
-Definition central_equiv {X Y : C} {f g : Hom X Y}
-    (H : f ≈ g) (Hf : is_central f)
-  : is_central g.
+(** 包含函子反映指定的 Hom 相等。 *)
+
+Lemma center_faithful : is_faithful CenterF.
+Proof. intros X Y f g H. exact H. Qed.
+
+(** A central isomorphism lifts with its original inverse. *)
+
+(** 中心同构连同原来的逆一起提升到中心。 *)
+
+Definition center_iso {X Y : C} (i : X ≅ Y) (H : is_central i.1)
+  : X ≅[CenterCat] Y
+  := ((i.1; H); ((i.2.1; central_inv i H); i.2.2)).
+
+End CenterCategory.
+
+(** ** Stability under Tensor Contexts
+
+    An associator suffices to transport each exchange square through
+    a fixed context. Interchange then holds inside the center, even
+    when the ambient tensor is only separately functorial. *)
+
+(** ** 中心态射在张量上下文中的稳定性
+
+    只需结合子即可将每个交换方块移入固定上下文。即使环境张量只分别
+    具有函子性，中心内部仍满足交换律。 *)
+
+Section Contexts.
+Context {C : Cat} `{BC : !HasBinoidal C}
+  `{AC : !@HasTensorAssoc C BC}.
+
+(** In the first square, factor out the common left context.
+    In the second, let the other arrow act on the larger input. *)
+
+(** 第一个方块提出公共左上下文，第二个方块扩大另一态射的输入。 *)
+
+Lemma tensor_l_central {X Y : C} (Z : C) (f : Hom X Y)
+    (H : is_central f)
+  : is_central (Z ⊲ f).
 Proof.
-  intros Z W h. destruct (Hf Z W h) as [H1 H2].
-  split; rewrite <- H; assumption.
+  intros U V g. split.
+  - apply (iso_cancel_l (tensor_assoc Z Y V)).
+    rewrite <- !comp_assoc, tensor_assoc_natural_m,
+      tensor_assoc_natural_r, !comp_assoc, tensor_assoc_natural_r,
+      tensor_assoc_natural_m, <- !comp_assoc, <- !tensor_l_comp.
+    rewrite (fst (H U V g)). reflexivity.
+  - apply (iso_cancel_r (tensor_assoc U Z X)).
+    rewrite !comp_assoc, <- tensor_assoc_natural_l,
+      <- tensor_assoc_natural_r, <- !comp_assoc,
+      <- tensor_assoc_natural_r, <- tensor_assoc_natural_l, !comp_assoc.
+    rewrite (snd (H _ _ (g ⊳ Z))). reflexivity.
 Qed.
 
-(** The same transport gives respectfulness in both directions. *)
+(** A fixed right context is handled by the same two reassociations,
+    in the opposite order. *)
 
-(** 同一运输给出双向保相等性。 *)
+(** 固定右上下文时以相反次序使用这两种重结合。 *)
 
-Global Instance is_central_proper {X Y : C}
-  : Proper (HomEq ==> iffT) (@is_central X Y).
+Lemma tensor_r_central {X Y : C} (Z : C) (f : Hom X Y)
+    (H : is_central f)
+  : is_central (f ⊳ Z).
 Proof.
-  intros f g H. split; intros Hf.
-  - exact (central_equiv H Hf).
-  - symmetry in H. exact (central_equiv H Hf).
+  intros U V g. split.
+  - apply (iso_cancel_l (tensor_assoc Y Z V)).
+    rewrite <- !comp_assoc, tensor_assoc_natural_l,
+      tensor_assoc_natural_r, !comp_assoc, tensor_assoc_natural_r,
+      tensor_assoc_natural_l, <- !comp_assoc.
+    rewrite (fst (H _ _ (Z ⊲ g))). reflexivity.
+  - apply (iso_cancel_r (tensor_assoc U X Z)).
+    rewrite !comp_assoc, <- tensor_assoc_natural_l,
+      <- tensor_assoc_natural_m, <- !comp_assoc,
+      <- tensor_assoc_natural_m, <- tensor_assoc_natural_l, !comp_assoc,
+      <- !tensor_r_comp.
+    rewrite (snd (H U V g)). reflexivity.
 Qed.
 
-(** Identities commute with every computation in either position. *)
+(** Each context preserves centrality and inherits its functor laws. *)
 
-(** 恒等态射在两个位置都与任意计算交换。 *)
+(** 每种上下文保持中心性，并继承原来的函子律。 *)
 
-Definition central_id (X : C)
-  : is_central (id[X]).
-Proof.
-  intros Z W g. split;
-    rewrite ?tensor_l_id, ?tensor_r_id,
-      comp_id_l, comp_id_r; reflexivity.
+Program Definition CenterCat_HasBinoidal
+  : HasBinoidal (CenterCat C)
+  :=
+  {|tensor X Y := @tensor C BC X Y
+  ; tensor_l X Y Z f :=
+      (tensor_l (C := C) Z f.1; tensor_l_central Z f.1 f.2)
+  ; tensor_r X Y Z f :=
+      (tensor_r (C := C) Z f.1; tensor_r_central Z f.1 f.2)
+  ; isBinoidalL Z :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+  ; isBinoidalR Z :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+  |}.
+Next Obligation.
+  intros f g H. exact (tensor_l_proper (C := C) Z f.1 g.1 H).
 Qed.
-
-(** An identity transported along native object equality remains central.
-    Equality elimination introduces no uniqueness assumption on paths. *)
-
-(** 沿对象原生相等运输的恒等仍为中心态射；相等消去不引入路径唯一性假设。 *)
-
-Definition eq_to_hom_central {X Y : C} (p : X = Y)
-  : is_central (eq_to_hom p).
-Proof. destruct p. apply central_id. Qed.
-
-(** Composing central arrows retains both exchange witnesses. *)
-
-(** 复合中心态射保留两种交换见证。 *)
-
-Definition central_comp {X Y U : C}
-    (g : Hom Y U) (f : Hom X Y)
-    (Hg : is_central g) (Hf : is_central f)
-  : is_central (g ∘ f).
-Proof.
-  intros Z W h. destruct (Hg Z W h) as [Hg1 Hg2].
-  destruct (Hf Z W h) as [Hf1 Hf2]. split.
-  - rewrite !tensor_r_comp, comp_assoc, Hf1,
-      <- comp_assoc, Hg1, comp_assoc. reflexivity.
-  - rewrite !tensor_l_comp, comp_assoc, Hf2,
-      <- comp_assoc, Hg2, comp_assoc. reflexivity.
+Next Obligation. exact (tensor_l_id (C := C) Z X). Qed.
+Next Obligation. exact (tensor_l_comp (C := C) Z f.1 g.1). Qed.
+Next Obligation.
+  intros f g H. exact (tensor_r_proper (C := C) Z f.1 g.1 H).
 Qed.
+Next Obligation. exact (tensor_r_id (C := C) Z X). Qed.
+Next Obligation. exact (tensor_r_comp (C := C) Z f.1 g.1). Qed.
 
-(** The inverse of a central isomorphism is central. Each exchange square
-    is inverted using functoriality of the corresponding context action. *)
+End Contexts.
 
-(** 中心同构的逆仍为中心态射。借助相应上下文作用的函子性，分别反转两个
-    交换方块。 *)
+(** Wait for a known category. Otherwise search for [HasBinoidal]
+    can keep inventing a new center around an unknown category. *)
 
-Definition central_inv {X Y : C} (i : X ≅ Y)
-    (Hi : is_central i.1)
-  : is_central i.2.1.
-Proof.
-  intros Z W g. destruct (Hi Z W g) as [H1 H2]. split.
-  - exact (iso_square_inv
-      (i.1 ⊳ Z; fct_is_iso (-⊗ Z) i.1 i.2)
-      (i.1 ⊳ W; fct_is_iso (-⊗ W) i.1 i.2)
-      (X ⊲ g) (Y ⊲ g) H1).
-  - exact (iso_square_inv
-      (Z ⊲ i.1; fct_is_iso (Z ⊗-) i.1 i.2)
-      (W ⊲ i.1; fct_is_iso (W ⊗-) i.1 i.2)
-      (g ⊳ X) (g ⊳ Y) H2).
-Qed.
+(** 等到范畴已知再使用此构造，否则搜索 [HasBinoidal] 时可能在未知范畴
+    外无限嵌套中心。 *)
 
-(** Centrality equates the two execution orders with the central arrow
-    in the first tensor position. *)
+#[export] Hint Extern 1 (HasBinoidal ?D) =>
+  not_evar D; eapply CenterCat_HasBinoidal : typeclass_instances.
 
-(** 当中心态射位于张量第一位置时，中心性给出两种执行次序相等。 *)
+(** ** Interchange in the Center
 
-Lemma central_sequence {X Y Z W : C}
-    (f : Hom X Y) (g : Hom Z W) (Hf : is_central f)
-  : tensor_sequence f g ≈ (f ⊳ W) ∘ (X ⊲ g).
-Proof. symmetry. exact (fst (Hf Z W g)). Qed.
+    Fix an associator on the ambient actions. The restricted tensor
+    keeps their object map and computes on the underlying arrows. *)
 
-(** Centrality of the other factor also suffices to exchange the order. *)
+(** ** 中心的交换律
 
-(** 另一因子的中心性也足以交换执行次序。 *)
+    固定环境作用的结合子。限制后的张量沿用对象映射，在底层态射上计算。 *)
 
-Lemma central_sequence_r {X Y Z W : C}
-    (f : Hom X Y) (g : Hom Z W) (Hg : is_central g)
-  : tensor_sequence f g ≈ (f ⊳ W) ∘ (X ⊲ g).
-Proof. exact (snd (Hg X Y f)). Qed.
+Section RestrictedTensor.
+Context {C : Cat} `{BC : !HasBinoidal C}
+  `{AC : !@HasTensorAssoc C BC}.
 
-(** Changing the fixed context along an equality is natural in an arbitrary
-    computation, by centrality of the transported identity. *)
+(** The first arrow already carries the required exchange square. *)
 
-(** 沿相等改变固定上下文时，对任意计算自然；这来自运输恒等的中心性。 *)
+(** 第一条态射已携带所需的交换方块。 *)
 
-Lemma tensor_context_eq {Z W : C} (p : Z = W)
-    {X Y : C} (f : Hom X Y)
-  : eq_to_hom (f_equal (λ Q, Q ⊗ Y) p) ∘ (Z ⊲ f) ≈
-      (W ⊲ f) ∘ eq_to_hom (f_equal (λ Q, Q ⊗ X) p).
-Proof.
-  pose proof (fst (eq_to_hom_central p X Y f)) as H.
-  rewrite !tensor_r_eq_to_hom in H. exact H.
-Qed.
+Global Program Instance CenterCat_IsMagmoidal
+  : IsMagmoidal (CenterCat C)
+  := {|tensor_interchange := _|}.
+Next Obligation. exact (fst (f.2 Y Y' g.1)). Qed.
 
-(** Ordered tensoring preserves composition when the later left arrow
-    exchanges with the earlier right arrow. No other centrality is needed. *)
+(** Inclusion computes the joint tensor in the original order. *)
 
-(** 后执行的左态射可与先执行的右态射交换时，有序张量保持复合；不需其他
-    中心性条件。 *)
+(** 包含函子按原来的执行次序计算联合张量。 *)
 
-Lemma central_sequence_comp
-    {X X' X'' Y Y' Y'' : C}
-    (f' : Hom X' X'') (f : Hom X X')
-    (g' : Hom Y' Y'') (g : Hom Y Y')
-    (Hf' : is_central f')
-  : tensor_sequence (f' ∘ f) (g' ∘ g)
-    ≈ tensor_sequence f' g' ∘ tensor_sequence f g.
-Proof.
-  unfold tensor_sequence.
-  rewrite tensor_l_comp, tensor_r_comp, !comp_assoc.
-  rewrite <- (comp_assoc (X'' ⊲ g) (f' ⊳ Y) (f ⊳ Y)),
-    <- (fst (Hf' Y Y' g)), comp_assoc. reflexivity.
-Qed.
+Lemma center_tensor {X X' Y Y' : CenterCat C}
+    (f : Hom X X') (g : Hom Y Y')
+  : fmap (CenterF C) (f ⊗ g) ≈ tensor_sequence f.1 g.1.
+Proof. reflexivity. Qed.
 
-End CentralLaws.
+End RestrictedTensor.
+
+(** ** Coherence in the Center
+
+    Lift the selected isomorphisms together with their inverses.
+    Naturality and coherence reduce to equations in the ambient Hom
+    setoids. *)
+
+(** ** 中心的相干性
+
+    一同提升选定同构及其逆。自然性与相干性归结为原 Hom 广集中的方程。 *)
+
+Section Coherence.
+Context (C : Cat) `{BC : !HasBinoidal C}
+  `{AC : !@HasTensorAssoc C BC}.
+
+Let assoc (X Y Z : C)
+  := center_iso C (tensor_assoc X Y Z) (tensor_assoc_central X Y Z).
+
+(** The same central components give all three naturality squares. *)
+
+(** 同一组中心分量给出三个方向上的自然性方块。 *)
+
+Global Program Instance CenterCat_HasTensorAssoc
+  : HasTensorAssoc (CenterCat C)
+  :=
+  {|TensorAssocRIso X Y :=
+      ({|nt Z := (assoc X Y Z).1
+        ; nat_naturality Z Z' h :=
+            tensor_assoc_natural_r (C := C) X Y h.1
+        |}; λ Z, (assoc X Y Z).2)
+  ; isTensorAssoc :=
+      {|assoc_natural_l Y Z :=
+          {|nat_iso_naturality X X' f :=
+              tensor_assoc_natural_l (C := C) Y Z f.1|}
+      ; assoc_natural_m X Z :=
+          {|nat_iso_naturality Y Y' g :=
+              tensor_assoc_natural_m (C := C) X Z g.1|}
+      ; assoc_central X Y Z := tensor_arrow_central _
+      ; assoc_pentagon W X Y Z := tensor_assoc_pentagon (C := C) W X Y Z
+      |}
+  |}.
+
+(** The restricted associator already yields a semigroupal category. *)
+
+(** 限制后的结合子已给出半群张量范畴。 *)
+
+Definition CenterSemigroupalCat
+  : SemigroupalCat
+  := MakeSemigroupalCat (CenterCat C) _ _ _.
+
+Context `{UC : !@HasTensorUnitors C BC}.
+
+Let unit_l (X : C)
+  := center_iso C (tensor_unitor_l X) (tensor_unitor_l_central X).
+Let unit_r (X : C)
+  := center_iso C (tensor_unitor_r X) (tensor_unitor_r_central X).
+
+(** Both unitors use the original unit and the chosen inverses. *)
+
+(** 两个单位子沿用原来的单位对象和选定逆。 *)
+
+Global Program Instance CenterCat_HasTensorUnitors
+  : HasTensorUnitors (CenterCat C)
+  :=
+  {|tensor_unit := (𝐈 : C)
+  ; TensorUnitorLIso :=
+      ({|nt X := (unit_l X).1
+        ; nat_naturality X Y f := tensor_unitor_l_natural f.1
+        |}; λ X, (unit_l X).2)
+  ; TensorUnitorRIso :=
+      ({|nt X := (unit_r X).1
+        ; nat_naturality X Y f := tensor_unitor_r_natural f.1
+        |}; λ X, (unit_r X).2)
+  ; isTensorUnitors :=
+      {|unitor_l_central X := tensor_arrow_central _
+      ; unitor_r_central X := tensor_arrow_central _
+      |}
+  |}.
+
+Context `{PC : !@IsPremonoidal C BC AC UC}.
+
+(** The ambient triangle holds for the lifted components. *)
+
+(** 环境中的三角形等式对提升后的分量仍成立。 *)
+
+Global Program Instance CenterCat_IsPremonoidal
+  : IsPremonoidal (CenterCat C)
+  := {|tensor_triangle := _|}.
+Next Obligation. exact (tensor_triangle (C := C) X Y). Qed.
+
+(** A premonoidal category has a monoidal center. *)
+
+(** 预幺半范畴的中心是幺半范畴。 *)
+
+Definition CenterMonoidalCat
+  : MonoidalCat
+  := MakeMonoidalCat (CenterCat C) _ _ _ _ _.
+
+End Coherence.
+
+(** ** Symmetric Exchange
+
+    Restrict the chosen central symmetry. Its compatibility with the
+    associator and with the unitors can be lifted independently. *)
+
+(** ** 对称交换
+
+    限制选定的中心对称子。它与结合子、单位子的相容性可以分别提升。 *)
+
+Section Exchange.
+Context (C : Cat) `{BC : !HasBinoidal C}
+  `{AC : !@HasTensorAssoc C BC} `{SC : !@HasTensorSym C BC}.
+
+(** Exchange is already central in the ambient category. *)
+
+(** 对称子在环境范畴中已经是中心态射。 *)
+
+Global Program Instance CenterCat_HasTensorSym
+  : HasTensorSym (CenterCat C)
+  :=
+  {|tensor_sym X Y :=
+      (tensor_sym (C := C) X Y; tensor_sym_central (C := C) X Y)
+  ; tensor_sym_central X Y := tensor_arrow_central _
+  ; tensor_sym_involutive X Y := tensor_sym_involutive (C := C) X Y
+  ; tensor_sym_natural_l X X' Y f :=
+      tensor_sym_natural_l (C := C) Y f.1
+  |}.
+
+(** The hexagon requires no unit. *)
+
+(** 六边形不需要单位对象。 *)
+
+Global Program Instance CenterCat_IsSymHexagon
+    `{H : !@IsSymHexagon C BC SC AC}
+  : IsSymHexagon (CenterCat C)
+  := {|tensor_sym_hexagon := _|}.
+Next Obligation. exact (tensor_sym_hexagon (C := C) X Y Z). Qed.
+
+Context `{UC : !@HasTensorUnitors C BC}.
+
+(** The same exchange relates the lifted left and right unitors. *)
+
+(** 同一个对称子联系提升后的左右单位子。 *)
+
+Global Program Instance CenterCat_IsSymUnit
+    `{H : !@IsSymUnit C BC SC UC}
+  : IsSymUnit (CenterCat C)
+  := {|tensor_sym_unit := _|}.
+Next Obligation. exact (tensor_sym_unit (C := C) X). Qed.
+
+(** A symmetric premonoidal category has a symmetric monoidal center. *)
+
+(** 对称预幺半范畴的中心是对称幺半范畴。 *)
+
+Definition CenterSymMonoidalCat
+    `{PC : !@IsPremonoidal C BC AC UC}
+    `{H : !@IsSymHexagon C BC SC AC}
+    `{U : !@IsSymUnit C BC SC UC}
+  : SymMonoidalCat
+  := MakeSymMonoidalCat (CenterCat C) _ _ _ _ _ _ _ _.
+
+End Exchange.

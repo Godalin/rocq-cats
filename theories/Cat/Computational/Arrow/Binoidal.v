@@ -1,7 +1,7 @@
 From Cats Require Export
   Cat.Cartesian.Core
   Cat.Computational.Arrow.Cartesian
-  Cat.Monoidal.Center.
+  Cat.Monoidal.Binoidal.
 
 Local Open Scope computation_scope.
 

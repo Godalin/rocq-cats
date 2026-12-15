@@ -16,6 +16,16 @@ columns each. Wrap prose at natural phrase boundaries in each language.
 For the choice of parameters and components, see the
 [mathematical interface guide](HierarchyDevelopment.md).
 
+## Module organization
+
+Prefer one file per mathematical topic. Use sections for successive
+layers of the same construction and avoid sibling files that repeat
+the topic name as a prefix. When a dependency would create a cycle,
+place the shared definitions with the weaker structure that supports
+them. For example, [Binoidal.v](../../theories/Cat/Monoidal/Binoidal.v)
+defines centrality, and [Center.v](../../theories/Cat/Monoidal/Center.v)
+constructs the center and its monoidal structure.
+
 ## Declaration groups
 
 List the modules of a grouped `Require Import` or `Require Export` below the

@@ -1,5 +1,5 @@
 From Cats Require Export
-  Cat.Monoidal.Center
+  Cat.Monoidal.Binoidal
   Cat.NaturalLaws.
 From Cats Require Import
   Cat.Isomorphism.
