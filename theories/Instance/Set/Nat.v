@@ -1,7 +1,10 @@
+From Stdlib Require Import Arith.PeanoNat.
 From Cats Require Import
   Cat.Core
+  Order.Core
   Topos.Nat.
 From Cats Require Import
+  Instance.Nat.Order
   Instance.Set.Core
   Instance.Set.Terminal.
 
@@ -81,3 +84,32 @@ Next Obligation.
     + change (f (S n) ≈S s (nat_rec_resp z s n)).
       transitivity (s (f n)). exact (Hsucc n). apply func_proper. exact (IH n).
 Defined.
+
+(** ** The Natural Number Poset
+
+    Keep the equality of [NatS] and the computational comparisons of
+    [NatLe]. Arithmetic antisymmetry identifies mutually comparable
+    representatives. *)
+
+(** ** 自然数偏序
+
+    保留 [NatS] 的相等和 [NatLe] 的可计算比较。算术的反对称性将双向
+    可比的代表识别为相等。 *)
+
+Program Definition NatPoset : Poset
+  := MakePoset NatS {|leq := NatLe|}
+       {|leq_of_equiv _ _ := _
+       ; leq_trans _ _ _ := nat_le_trans
+       |}
+       {|leq_antisym _ _ := _|}.
+Next Obligation. subst. apply nat_le_refl. Defined.
+Next Obligation.
+  apply Nat.le_antisymm; apply nat_le_to_le; assumption.
+Qed.
+
+(** Successor carries the supplied comparison unchanged. *)
+
+(** 后继映射原样传递给定的比较见证。 *)
+
+Definition succ_monotone : is_monotone NatPoset NatPoset S
+  := λ x y h, h.

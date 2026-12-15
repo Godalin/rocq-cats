@@ -48,6 +48,15 @@ and dependent type theory.
   isomorphisms and their naturality, limit preservation, cartesian closed functor
   composition, internal hom equations and native hom-setoid correspondences.
 
+- [Preorders and posets](../../theories/Order/Core.v) keep setoid equality
+  and order witnesses separate. Open `order_scope` locally for `≤`.
+  [OrderCat](../../theories/Order/Category.v) sends a preorder to its thin
+  category. In a poset, isomorphic objects are equal in the specified
+  setoid. This gives a fully faithful functor `PosetCatF` from `Posets` to
+  `CatCat`. For [natural numbers](../../theories/Instance/Set/Nat.v),
+  `MonotoneF succ_monotone` acts on `NatOrderCat` and preserves each
+  computational comparison witness unchanged.
+
 - [Three views of a monoid](Monoids.md) compares setoid monoids, cartesian
   monoid objects and strict one-object categories. The comparison explains
   which natural isomorphisms express equality of homomorphisms.
