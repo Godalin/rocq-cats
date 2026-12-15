@@ -3,6 +3,7 @@ Magma/Transport.v
 Semigroup/Core.v
 Semigroup/Transport.v
 Monoid/Core.v
+Monoid/Morphism.v
 Monoid/Commutative.v
 Monoid/Transport.v
 Group/Core.v
@@ -13,6 +14,7 @@ Semigroup/Category.v
 Monoid/Category.v
 Group/Category.v
 Monoid/Conjugation.v
+Monoid/Presentation.v
 Monoid/ConjugationComposition.v
 Monoid/ConjugationChange.v
 Group/Conjugation.v

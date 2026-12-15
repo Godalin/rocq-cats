@@ -8,17 +8,17 @@ Local Open Scope algebra_scope.
 
 (** * Monoids and Single-Object Categories
 
-    Multiplication [g ⋅ f] is categorical composition [g ∘ f]. The sole
-    object is literally [unit], so no equality between arbitrary isomorphic
-    objects is needed. Equality of arrows is the original setoid equality. *)
+    Multiplication [g ⋅ f] is categorical composition [g ∘ f]. The object
+    type is literally [unit], viewed at any object level [o]. The arrow
+    and equality levels are those of the original setoid. *)
 
 (** * 幺半群与单对象范畴
 
-    乘法 [g ⋅ f] 解释为范畴复合 [g ∘ f]。对象类型确为 [unit]，无需等同任意
-    同构对象；箭头相等直接使用原广集的相等。 *)
+    乘法 [g ⋅ f] 解释为范畴复合 [g ∘ f]。对象类型确为 [unit]，可置于任意
+    对象宇宙 [o]。态射及其相等沿用原广集的宇宙。 *)
 
-Program Definition MonoidCat (M : Monoid)
-  : Cat
+Program Definition MonoidCat@{u p l o} (M : Monoid@{u p l})
+  : Cat@{o u p l l}
   :=
   {|Ob := unit
   ; HomSet _ _ := M
@@ -30,7 +30,14 @@ Program Definition MonoidCat (M : Monoid)
   ; comp_assoc _ _ _ _ := mul_assoc
   |}.
 
-Notation "'B(' M ')'" := (MonoidCat M) : cat_scope.
+(** Use the smallest object universe by default. Repeated occurrences
+    of [B(M)] then share the native universe of [unit]. *)
+
+(** 简写默认选最小对象宇宙，使各处 [B(M)] 共用 [unit] 的原生宇宙。 *)
+
+Notation "'B(' M ')'" := (MonoidCat@{_ _ _ Set} M)
+  (at level 0, format "B( M )")
+  : cat_scope.
 
 (** Identities extend the existing endomorphism semigroup to a monoid.
     This provides the reverse construction in particular for a specified

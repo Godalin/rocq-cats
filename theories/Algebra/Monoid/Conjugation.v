@@ -16,8 +16,8 @@ From Cats Require Import Cat.Functor.Transport.
 
 (** 单对象嵌入保留同一原生自态射。 *)
 
-Program Definition EndMonoidInclusionF (C : Cat) (X : @Ob C)
-  : Fct B(EndMonoid C X) C
+Program Definition EndMonoidInclusionF (C : Cat) (X : C)
+  : Fct (MonoidCat (EndMonoid C X)) C
   := {|fobj _ := X; fmap _ _ f := f
      ; isFct := {|fmap_proper := _; fmap_id := _; fmap_comp := _|}|}.
 Next Obligation. intros f g H. exact H. Qed.
@@ -35,7 +35,8 @@ Next Obligation. reflexivity. Qed.
 
 Section Conjugation.
 Context {C : Cat} {X Y : @Ob C} (i : X ≅ Y).
-Let T := TransportF (EndMonoidInclusionF C X) (λ _, Y) (λ _, iso_symm i).
+Let T := TransportF (EndMonoidInclusionF C X : Fct B(EndMonoid C X) C)
+  (λ _, Y) (λ _, iso_symm i).
 
 (** Restrict the transported action to its target endomorphism monoid. *)
 

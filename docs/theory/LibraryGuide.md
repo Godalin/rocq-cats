@@ -48,6 +48,10 @@ and dependent type theory.
   isomorphisms and their naturality, limit preservation, cartesian closed functor
   composition, internal hom equations and native hom-setoid correspondences.
 
+- [Three views of a monoid](Monoids.md) compares setoid monoids, cartesian
+  monoid objects and strict one-object categories. The comparison explains
+  which natural isomorphisms express equality of homomorphisms.
+
 - [Groupoids](../../theories/Cat/Groupoid/Core.v) extend existing categories by
   invertibility of every arrow. Inverse coherence is derived from uniqueness;
   [functor and equivalence laws](../../theories/Cat/Groupoid/Functor.v) and the
