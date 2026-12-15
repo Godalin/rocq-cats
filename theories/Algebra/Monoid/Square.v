@@ -28,29 +28,29 @@ Let P := EndMonoid (B(M) ×C B(M)) (tt,tt).
 (** ** 投影与嵌入 *)
 
 Program Definition MonoidSquareFstF : Fct B(P) B(M)
-  :=
-  {|fobj _ := tt
-  ; fmap _ _ f := fst f
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := fst f
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros [a b] [c d] [H K]. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
 
 Program Definition MonoidSquareInlF : Fct B(M) B(P)
-  :=
-  {|fobj _ := tt
-  ; fmap _ _ f := (f, (1 : M))
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := (f, (1 : M))
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros a b H. split; [exact H | reflexivity]. Qed.
 Next Obligation. split; reflexivity. Qed.
 Next Obligation. split; [reflexivity |]. symmetry. apply mul_unit_l. Qed.
@@ -72,15 +72,15 @@ Proof. reflexivity. Qed.
 Context `{HC : !IsCommMagma M}.
 
 Program Definition MonoidSquareMulF : Fct B(P) B(M)
-  :=
-  {|fobj _ := tt
-  ; fmap _ _ f := fst f ⋅ snd f
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := fst f ⋅ snd f
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros [a b] [c d] [H K]. apply mul_proper; assumption. Qed.
 Next Obligation. apply mul_unit_l. Qed.
 Next Obligation.

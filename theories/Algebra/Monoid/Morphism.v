@@ -57,12 +57,11 @@ Qed.
 (** 对象保留乘法及单位元的见证，各 Hom 广集保留同态的保持性证据。 *)
 
 Program Definition Monoids : Cat
-  :=
-  {|Ob := Monoid
-  ; HomSet := MonoidMapS
-  ; Cat.Core.id := monoid_map_id
-  ; comp _ _ _ := monoid_map_comp
-  |}.
+  := MakeCat Monoid
+    {|CatHomSet := MonoidMapS
+    ; cat_id := monoid_map_id
+    ; cat_comp _ _ _ := monoid_map_comp
+    |}.
 Next Obligation.
   intros [g Hg] [g' Hg'] Eg [f Hf] [f' Hf'] Ef x.
   transitivity (g (f' x)).

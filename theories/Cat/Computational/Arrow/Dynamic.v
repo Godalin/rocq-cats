@@ -59,7 +59,7 @@ Context {K : Cat@{o u p _ _}} (A : Arrow (SetCat@{u p _ _}) K).
 Program Definition arrow_dynamic_name {X Y : SetC@{u p}}
     (f : Hom (A X) (A Y))
   : X →r ArrowGlobalF A Y
-  := {|func x := f ∘ arr[A; const[UnitS] x]|}.
+  := MakeFunS_resp {|resp_func x := f ∘ arr[A; const[UnitS] x]|}.
 Next Obligation.
   intros x x' H. apply comp_proper; [reflexivity |].
   apply fmap_proper. intros z. exact H.
@@ -110,7 +110,7 @@ Proof. intros x. apply comp_assoc. Qed.
 
 Program Definition arrow_dynamic_name_resp (X Y : SetC@{u p})
   : HomSet (A X) (A Y) →r (X →S ArrowGlobalF A Y)
-  := {|func := arrow_dynamic_name|}.
+  := MakeFunS_resp {|resp_func := arrow_dynamic_name|}.
 
 (** Naming a terminal-input computation and evaluating its name at the
     singleton leaves that computation unchanged. Only an ordinary Arrow
@@ -183,7 +183,8 @@ Proof.
   change ((arr[A; σₚ[X; Y]] ∘ (f &&&[A] g))
       ∘ arr[A; const[UnitS] w]
     ≈ (g &&&[A] f) ∘ arr[A; const[UnitS] w]).
-  rewrite comp_assoc, !arrow_fanout_pre.
+  rewrite comp_assoc, (arrow_fanout_pre A f g (const[UnitS] w)),
+    (arrow_fanout_pre A g f (const[UnitS] w)).
   exact (applicative_pair_comm X Y
     (arrow_dynamic_name f w, arrow_dynamic_name g w)).
 Qed.
@@ -279,7 +280,10 @@ Proof.
     transitivity (f ∘ arr[AA; id_resp]).
     + apply comp_proper; [reflexivity |]. apply fmap_proper.
       intros x. reflexivity.
-    + rewrite fmap_id, comp_id_r. reflexivity.
+    + transitivity (f ∘ id).
+      * apply comp_proper; [reflexivity |].
+        exact (fmap_id (IsFct := isFct AA) (X := X)).
+      * apply comp_id_r.
 Qed.
 
 (** Naming the evaluated computation returns the supplied name pointwise. *)
@@ -305,7 +309,7 @@ Qed.
 
 Program Definition arrow_dynamic_eval_resp (X Y : SetC@{u p})
   : (X →S ArrowGlobalF AA Y) →r HomSet (AA X) (AA Y)
-  := {|func := arrow_dynamic_eval|}.
+  := MakeFunS_resp {|resp_func := arrow_dynamic_eval|}.
 
 (** For dynamic arrows, equality of names
     detects equality of computations. *)
@@ -527,11 +531,6 @@ Program Definition DynamicNamingF
                fmap_comp (IsFct := isFct inverse) (X := X) (Y := Y) (Z := Z) f g
            |}
        |}.
-
-Next Obligation.
-  exact (fmap_comp (obj := FullyFaithfulInverseF DynamicEvaluationF
-    dynamic_evaluation_fully_faithful) f g).
-Qed.
 
 (** Evaluation after naming is naturally isomorphic
     to the original indexed computation category identity,

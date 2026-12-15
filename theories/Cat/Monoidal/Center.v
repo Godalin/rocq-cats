@@ -26,12 +26,11 @@ Context (C : Cat) `{BC : !HasBinoidal C}.
 
 Program Definition CenterCat
   : Cat
-  :=
-  {|Ob := C
-  ; HomSet X Y := SubsetS (HomSet X Y) (@is_central C BC X Y)
-  ; id X := (id[X]; central_id X)
-  ; comp X Y Z g f := (g.1 ∘ f.1; central_comp g.1 f.1 g.2 f.2)
-  |}.
+  := MakeCat C
+    {|CatHomSet X Y := SubsetS (HomSet X Y) (@is_central C BC X Y)
+    ; cat_id X := (id[X]; central_id X)
+    ; cat_comp X Y Z g f := (g.1 ∘ f.1; central_comp g.1 f.1 g.2 f.2)
+    |}.
 Next Obligation.
   intros g g' Hg f f' Hf.
   exact (@comp_proper C _ _ _ g.1 g'.1 Hg f.1 f'.1 Hf).
@@ -46,15 +45,15 @@ Next Obligation. exact (comp_assoc f.1 g.1 h.1). Qed.
 
 Program Definition CenterF
   : Fct CenterCat C
-  :=
-  {|fobj X := X
-  ; fmap X Y f := f.1
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := X
+    ; fmap X Y f := f.1
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -104,15 +103,15 @@ Context (H : is_central_fct).
 
 Program Definition CenterLiftF
   : Fct D (CenterCat C)
-  :=
-  {|fobj X := F X
-  ; fmap X Y f := (fmap F f; H X Y f)
-  ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-  |}.
+  := MakeFct
+    {|fobj X := F X
+    ; fmap X Y f := (fmap F f; H X Y f)
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
 Next Obligation. intros f g E. exact (fmap_proper f g E). Qed.
 Next Obligation. exact (fmap_id (obj := F) (X := X)). Qed.
 Next Obligation. exact (fmap_comp (obj := F) f g). Qed.
@@ -123,7 +122,8 @@ Next Obligation. exact (fmap_comp (obj := F) f g). Qed.
 
 Program Definition CenterLiftIso
   : CenterF C ∘F CenterLiftF ≅N F
-  := ({|nt X := id[F X]|}; λ X, (@iso_refl C (F X)).2).
+  := (MakeNat {|nt X := id[F X]|}
+      {|nat_naturality := _|}; λ X, (@iso_refl C (F X)).2).
 Next Obligation.
   change (id ∘ fmap F f ≈ fmap F f ∘ id).
   rewrite comp_id_l, comp_id_r. reflexivity.
@@ -141,7 +141,7 @@ Context (G : Fct D (CenterCat C)) (i : CenterF C ∘F G ≅N F)
 
 Program Definition CenterLiftComparison
   : G ≅N CenterLiftF
-  := ({|nt X := (i.1 X; Hi X)|}; λ X,
+  := (MakeNat {|nt X := (i.1 X; Hi X)|} {|nat_naturality := _|}; λ X,
        (center_iso C (i.1 X; i.2 X) (Hi X)).2).
 Next Obligation. exact (nat_naturality i.1 f). Qed.
 
@@ -330,8 +330,7 @@ Global Program Instance CenterCat_HasTensorAssoc
   : HasTensorAssoc (CenterCat C)
   :=
   {|TensorAssocRIso X Y :=
-      ({|nt Z := (assoc X Y Z).1
-        ; nat_naturality Z Z' h :=
+      (MakeNat {|nt Z := (assoc X Y Z).1|} {|nat_naturality Z Z' h :=
             tensor_assoc_natural_r (C := C) X Y h.1
         |}; λ Z, (assoc X Y Z).2)
   ; isTensorAssoc :=
@@ -370,12 +369,12 @@ Global Program Instance CenterCat_HasTensorUnitors
   :=
   {|tensor_unit := (𝐈 : C)
   ; TensorUnitorLIso :=
-      ({|nt X := (unit_l X).1
-        ; nat_naturality X Y f := tensor_unitor_l_natural f.1
+      (MakeNat {|nt X := (unit_l X).1|}
+        {|nat_naturality X Y f := tensor_unitor_l_natural f.1
         |}; λ X, (unit_l X).2)
   ; TensorUnitorRIso :=
-      ({|nt X := (unit_r X).1
-        ; nat_naturality X Y f := tensor_unitor_r_natural f.1
+      (MakeNat {|nt X := (unit_r X).1|}
+        {|nat_naturality X Y f := tensor_unitor_r_natural f.1
         |}; λ X, (unit_r X).2)
   ; isTensorUnitors :=
       {|unitor_l_central X := tensor_arrow_central _

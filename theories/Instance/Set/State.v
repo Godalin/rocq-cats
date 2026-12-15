@@ -361,7 +361,7 @@ Qed.
 
 Program Definition state_value (s : R) {X Y : SetC@{u p}}
     (f : Hom[D] X Y) : X →r Y
-  := {|func x := fst (f x s)|}.
+  := MakeFunS_resp {|resp_func x := fst (f x s)|}.
 Next Obligation.
   intros x y E. pose proof (@func_proper _ _ f x y E s) as H.
   destruct (f x s), (f y s). exact (fst H).

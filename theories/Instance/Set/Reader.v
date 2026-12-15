@@ -84,7 +84,8 @@ Program Definition ReaderTensorN@{r e u p +} (R : SetC@{r e})
   : (tensorF (C := SetCat@{u p _ _}) ∘F
       (ReaderF@{r e u p _ _ _ _} R ×F ReaderF R)) ⇒
       (ReaderF R ∘F tensorF (C := SetCat@{u p _ _}))
-  := MakeNat {|nt p := reader_pair R (fst p) (snd p)|} {|nat_naturality := _|}.
+  := MakeNat {|nt p := reader_pair R (fst p) (snd p)|}
+      {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [P Q], Y as [P' Q'], f as [f g].
   intros [a b] r. split; reflexivity.
@@ -145,7 +146,7 @@ Next Obligation. intros [x y] r. split; reflexivity. Defined.
 Program Definition reader_join@{r e u p +}
     (R : SetC@{r e}) (X : SetC@{u p})
   : (R →S (R →S X)) →r (R →S X)
-  := {|func k := {|func r := k r r|}|}.
+  := MakeFunS_resp {|resp_func k := MakeFunS_resp {|resp_func r := k r r|}|}.
 Next Obligation.
   intros r r' H. transitivity (k r' r).
   - exact (@func_proper _ _ k r r' H r).
@@ -159,7 +160,7 @@ Next Obligation. intros k k' H r. exact (H r r). Qed.
 
 Program Definition ReaderJoinN@{r e u p +} (R : SetC@{r e})
   : (ReaderF@{r e u p _ _ _ _} R ∘F ReaderF R) ⇒ ReaderF R
-  := {|nt X := reader_join R X|}.
+  := MakeNat {|nt X := reader_join R X|} {|nat_naturality := _|}.
 Next Obligation. intros k r. reflexivity. Qed.
 
 (** Constant readers and diagonal evaluation form the reader monad. *)

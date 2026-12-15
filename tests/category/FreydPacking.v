@@ -133,8 +133,9 @@ Example state_right_context (f : BoolS →r StateF BoolS BoolS)
 
 Definition put_state (s : BoolS) : BoolS →r StateF BoolS BoolS.
 Proof.
-  refine {|func := λ x : BoolS, (_ : BoolS →r (BoolS ×S BoolS))|}.
-  exact {|func _ := (x, s)|}.
+  refine (MakeFunS_resp
+    {|resp_func := λ x : BoolS, (_ : BoolS →r (BoolS ×S BoolS))|}).
+  exact (MakeFunS_resp {|resp_func _ := (x, s)|}).
 Defined.
 
 Example state_left_then_right

@@ -32,7 +32,7 @@ Proof.
     (k X).1 ∘ fmap W (X := (Y,X)) (Y := (X,X)) (g,id)
       ≈ (k Y).1 ∘ fmap W (X := (Y,X)) (Y := (Y,Y)) (id,g)).
   { intros X Y g. apply (sum_ext (S (Y,X))). intro n.
-    rewrite !comp_assoc, <- !nat_naturality, <- !comp_assoc, !E,
+    rewrite !comp_assoc, <- !(nat_naturality (i n)), <- !comp_assoc, !E,
       !comp_assoc. apply comp_proper; [reflexivity |].
     exact (cowedge_comm ιcoend[P n] g). }
   pose (K := CowedgeOf (F := W) (λ X, (k X).1) H).

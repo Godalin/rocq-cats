@@ -98,7 +98,7 @@ Proof. reflexivity. Qed.
 Definition two := SetGroupObj BoolS_Group.
 
 Program Definition collapse : MonoidHomS two two
-  := ({|func _ := false|}; _).
+  := (MakeFunS_resp {|resp_func _ := false|}; _).
 Next Obligation. split; [intros [] | intros [x y]]; reflexivity. Qed.
 
 Definition collapsed

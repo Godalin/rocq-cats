@@ -41,7 +41,7 @@ Context (M : Monoid).
 Program Definition set_monoid_unit_resp
   : UnitS →r M
   :=
-  {|func _ := 1
+  MakeFunS_resp {|resp_func _ := 1
   |}.
 Next Obligation. intros x y H. reflexivity. Qed.
 
@@ -146,29 +146,29 @@ Qed.
 (** 两个方向均打包为函子，对底层保相等映射的作用都是恒等。 *)
 
 Program Definition SetMonoidObjF : Fct Monoids (MonoidCat SetCat)
-  :=
-  {|fobj := SetMonoidObj
-  ; fmap M N f := (f.1; fst (set_monoid_obj_hom M N f.1) f.2)
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := SetMonoidObj
+    ; fmap M N f := (f.1; fst (set_monoid_obj_hom M N f.1) f.2)
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g E. exact E. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
 Program Definition SetObjMonoidF : Fct (MonoidCat SetCat) Monoids
-  :=
-  {|fobj := SetObjMonoid
-  ; fmap A B f := (f.1; fst (set_obj_monoid_hom A B f.1) f.2)
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := SetObjMonoid
+    ; fmap A B f := (f.1; fst (set_obj_monoid_hom A B f.1) f.2)
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g E. exact E. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
@@ -186,7 +186,7 @@ Next Obligation. intro x. reflexivity. Qed.
 
 Program Definition SetMonoidRoundtripN
   : SetObjMonoidF ∘F SetMonoidObjF ⇒ @IdF Monoids
-  := {|nt M := monoid_map_id M|}.
+  := MakeNat {|nt M := monoid_map_id M|} {|nat_naturality := _|}.
 Next Obligation. intro x. reflexivity. Qed.
 
 Definition set_monoid_roundtrip_iso
@@ -212,7 +212,7 @@ Defined.
 
 Program Definition SetObjRoundtripN
   : SetMonoidObjF ∘F SetObjMonoidF ⇒ @IdF (MonoidCat SetCat)
-  := {|nt := SetObjComparison|}.
+  := MakeNat {|nt := SetObjComparison|} {|nat_naturality := _|}.
 Next Obligation. intro x. reflexivity. Qed.
 
 Definition set_obj_roundtrip_iso

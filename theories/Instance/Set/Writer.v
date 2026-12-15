@@ -36,9 +36,9 @@ Definition WriterF : Fct C C := ProductLF W.
 Program Definition WriterTensorN
   : tensorF ∘F (WriterF ×F WriterF) ⇒ WriterF ∘F tensorF
   :=
-  {|nt '(X,Y) :=
-      {|func '((w,x),(v,y)) := (m[W] (w,v),(x,y))|}
-  |}.
+  MakeNat {|nt '(X,Y) :=
+      MakeFunS_resp {|resp_func '((w,x),(v,y)) := (m[W] (w,v),(x,y))|}
+  |} {|nat_naturality := _|}.
 Next Obligation.
   intros [[w x] [v y]] [[w' x'] [v' y']] [[H E] [K D]].
   split; [apply func_proper |]; now split.
@@ -49,7 +49,7 @@ Qed.
 
 Program Definition WriterLax : LaxMonoidalFct C C
   := MakeLaxMonoidalFct WriterF
-    {|lax_unit := {|func x := (e[W] x, x)|}
+    {|lax_unit := MakeFunS_resp {|resp_func x := (e[W] x, x)|}
     ; lax_tensorN := WriterTensorN
     |}.
 Next Obligation. intros [] [] _. split; [reflexivity | exact tt]. Qed.
@@ -89,13 +89,16 @@ Definition LogMonoid := LaxMonoidObj B (UnitMonoidObj C).
 Context {G : C}.
 
 Program Definition log_value (f : ProductLF G ⇒ B) : G →r B UnitS
-  := {|func w := f UnitS (w,tt)|}.
+  := MakeFunS_resp {|resp_func w := f UnitS (w,tt)|}.
 Next Obligation.
   intros x y E. apply func_proper. split; [exact E | exact tt].
 Qed.
 
 Program Definition LogN (g : G →r B UnitS) : ProductLF G ⇒ B
-  := {|nt X := {|func '(w,x) := set_pure_map B (g w) X x|}|}.
+  := MakeNat
+    {|nt X := MakeFunS_resp
+      {|resp_func '(w,x) := set_pure_map B (g w) X x|}|}
+    {|nat_naturality := _|}.
 Next Obligation.
   intros [w x] [v y] [E H].
   transitivity (set_pure_map B (g w) X y).
@@ -130,7 +133,7 @@ Let C := SetCat@{u p _ _}.
 Context (W : MonoidObj C) (B : Applicative C).
 
 Program Definition LogInclusion : MonoidHomS W (LogMonoid (WriterA W))
-  := ({|func w := (w,tt)|}; _).
+  := (MakeFunS_resp {|resp_func w := (w,tt)|}; _).
 Next Obligation. intros x y E. split; [exact E | exact tt]. Qed.
 Next Obligation.
   split.
@@ -164,7 +167,7 @@ Proof.
     + transitivity (fmap B (const[UnitS] (x,y) ∘r k) z).
       * symmetry. exact (@fmap_comp _ _ _ _ (@isFct C C B) _ _ _ _ _ z).
       * transitivity (fmap B (const[UnitS] x × const[UnitS] y) z).
-        -- apply (@fmap_proper _ _ _ _ (@isFct C C B) _ _).
+        -- refine (@fmap_proper _ _ _ _ (@isFct C C B) _ _ _ _ _ z).
            intros [[] []]. split; reflexivity.
         -- symmetry. exact (lax_tensor_natural B (const[UnitS] x)
              (const[UnitS] y) (g w,g v)).
@@ -201,8 +204,8 @@ Local Existing Instance LogWords.
 Definition FreeWriterA : Applicative C := WriterA (FreeMonoidObj G).
 
 Program Definition free_writer_inj : ProductLF G ⇒ FreeWriterA
-  := {|nt X := word_single G × id[X]|}.
-Next Obligation. intros [w x]. reflexivity. Qed.
+  := MakeNat {|nt X := word_single G × id[X]|} {|nat_naturality := _|}.
+Next Obligation. intros [w x]. split; [apply closure_refl | reflexivity]. Qed.
 
 Context (B : Applicative C) (f : ProductLF G ⇒ B).
 

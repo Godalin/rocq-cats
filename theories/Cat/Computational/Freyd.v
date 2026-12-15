@@ -108,7 +108,7 @@ Qed.
 Program Definition FreydCenterTensorN
   : (tensorF ∘F (FreydCenterF ×F FreydCenterF))
     ⇒ (FreydCenterF ∘F tensorF)
-  := {|nt p := id|}.
+  := MakeNat {|nt p := id|} {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [x y], Y as [x' y'], f as [f g].
   rewrite comp_id_l, comp_id_r.

@@ -2,6 +2,7 @@ From Cats Require Export
   Cat.Monad.Monoid
   Cat.Monoidal.Free.
 From Cats Require Import
+  Cat.Bicategory.Core
   Cat.Bicategory.Cat
   Cat.CatCat
   Cat.Monoidal.Endomorphism.

@@ -72,15 +72,15 @@ Definition EndMonoid (C : Cat) (X : C)
 
 Program Definition EndMonoidInclusionF (C : Cat) (X : C)
   : Fct (MonoidCat (EndMonoid C X)) C
-  :=
-  {|fobj _ := X
-  ; fmap _ _ f := f
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj _ := X
+    ; fmap _ _ f := f
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g H. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

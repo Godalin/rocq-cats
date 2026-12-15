@@ -32,7 +32,11 @@ Definition ticks : Monad C := FreeM F.
 Definition M : Monad C := StateM BoolS.
 
 Program Definition flip : F ⇒ M
-  := {|nt X := {|func x := {|func s := (x, negb s)|}|}|}.
+  := MakeNat
+    {|nt X := MakeFunS_resp
+      {|resp_func x :=
+        MakeFunS_resp {|resp_func s := (x, negb s)|}|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros s t E. split; [reflexivity | now destruct E]. Qed.
 Next Obligation. intros x y E s. split; [exact E | reflexivity]. Qed.
 Next Obligation. intros x s. split; reflexivity. Qed.
@@ -65,7 +69,11 @@ Definition W : Applicative C := FreeWriterA BoolS.
 Definition A : Applicative C := StateA BoolS.
 
 Program Definition write : ProductLF BoolS ⇒ A
-  := {|nt X := {|func '(b,x) := {|func _ := (x,b)|}|}|}.
+  := MakeNat
+    {|nt X := MakeFunS_resp
+      {|resp_func '(b,x) :=
+        MakeFunS_resp {|resp_func _ := (x,b)|}|}|}
+    {|nat_naturality := _|}.
 Next Obligation. intros s t E. reflexivity. Qed.
 Next Obligation. intros [b x] [c y] [H E] s. split; assumption. Qed.
 Next Obligation. intros [b x] s. reflexivity. Qed.

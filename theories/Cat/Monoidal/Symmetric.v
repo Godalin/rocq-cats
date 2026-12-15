@@ -175,7 +175,7 @@ Minks.Struct SymMonoidalFct (C D : Cat)
     `{MC : HasSymMonoidal C} `{MD : HasSymMonoidal D}
   extends @MonoidalFct C D _ _
   with  preservesTensorSym
-        : PreservesTensorSym [C, D, MC, MD, carrier, hasLaxMonoidalF].
+        : PreservesTensorSym [C, D, MC, MD, tensorFunctor, hasLaxMonoidalF].
 
 Arguments SymMonoidalFctOfMonoidalFct {_ _ _ _} _ _.
 Arguments SymMonoidalFctToMonoidalFct {_ _ _ _} _.

@@ -23,7 +23,7 @@ Local Open Scope algebra_scope.
 
 Program Definition SetGroupObj (G : Group) : GroupObj SetCat
   := GroupObjOfMonoidObj (SetMonoidObj G)
-    {|group_obj_inv := {|func x := (x : G)⁻¹|}
+    {|group_obj_inv := MakeFunS_resp {|resp_func x := (x : G)⁻¹|}
     ; isGroupObj :=
       {|group_obj_inv_l := _
       ; group_obj_inv_r := _
@@ -65,30 +65,30 @@ Program Definition SetObjGroup (A : GroupObj SetCat) : Group
     两个方向均保留底层保相等映射。同态律恰好是幺半群比较中的同态律。 *)
 
 Program Definition SetGroupObjF : Fct Groups (GroupCat SetCat)
-  :=
-  {|fobj := SetGroupObj
-  ; fmap G H := @fmap _ _ SetMonoidObjF G H
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := SetGroupObj
+    ; fmap G H := @fmap _ _ SetMonoidObjF G H
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g E. exact E. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
 Program Definition SetObjGroupF : Fct (GroupCat SetCat) Groups
-  :=
-  {|fobj := SetObjGroup
-  ; fmap A B := @fmap _ _ SetObjMonoidF
-      (GroupObjToMonoidObj A) (GroupObjToMonoidObj B)
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := SetObjGroup
+    ; fmap A B := @fmap _ _ SetObjMonoidF
+        (GroupObjToMonoidObj A) (GroupObjToMonoidObj B)
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g E. exact E. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
@@ -99,7 +99,8 @@ Next Obligation. intro x. reflexivity. Qed.
 
 Program Definition set_group_roundtrip_iso
   : SetObjGroupF ∘F SetGroupObjF ≅N @IdF Groups
-  := ({|nt G := set_monoid_roundtrip_iso.1 G|};
+  := (MakeNat {|nt G := set_monoid_roundtrip_iso.1 G|}
+      {|nat_naturality := _|};
       λ G, set_monoid_roundtrip_iso.2 G).
 Next Obligation.
   exact (nat_naturality set_monoid_roundtrip_iso.1 f).
@@ -107,7 +108,8 @@ Qed.
 
 Program Definition set_group_obj_roundtrip_iso
   : SetGroupObjF ∘F SetObjGroupF ≅N @IdF (GroupCat SetCat)
-  := ({|nt A := set_obj_roundtrip_iso.1 (GroupObjToMonoidObj A)|};
+  := (MakeNat {|nt A := set_obj_roundtrip_iso.1 (GroupObjToMonoidObj A)|}
+      {|nat_naturality := _|};
       λ A, set_obj_roundtrip_iso.2 (GroupObjToMonoidObj A)).
 Next Obligation. exact (nat_naturality set_obj_roundtrip_iso.1 f). Qed.
 

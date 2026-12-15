@@ -272,7 +272,7 @@ Next Obligation.
   transitivity (static_arr A (id[Z] × f)).
   - exact (static_context_arr Z f).
   - apply (static_arr_proper _ _). symmetry.
-    exact (cartesian_tensor_map (HP := HasCart_hasProduct HC) id[Z] f).
+    exact (cartesian_tensor_map id[Z] f).
 Qed.
 Next Obligation.
   pose (MC := CartCat_HasMonoidal (C := C)).
@@ -284,7 +284,7 @@ Next Obligation.
   assert (E : ∀ B : C,
     tensor_map (IM := HasMonoidal_interchange MC) h id[B] ≈ h × id[B])
     by (intro B; exact (cartesian_tensor_map
-      (HP := HasCart_hasProduct HC) h id[B])).
+      h id[B])).
   rewrite (E Y), (E X).
   change (static_arr A (h × id[Y]) ∘ˢ[A] static_context Z f ≈
     static_context W f ∘ˢ[A] static_arr A (h × id[X])).

@@ -30,10 +30,10 @@ Let i := SetSumInjN B.
 
 Program Definition SumContextN (Z : C) : W ⇒ ProfContext (MC := MC) W Z
   :=
-  {|nt '(a,b) := indexed_sum_case_resp (D := λ n, P n (a,b))
+  MakeNat {|nt '(a,b) := indexed_sum_case_resp (D := λ n, P n (a,b))
       (λ n, i n (Z ⊗ a, Z ⊗ b) ∘r
         prof_strength (S := hasProfStrength (P n)) Z)
-  |}.
+  |} {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [a b], Y as [c d], f as [f g].
   intros [n x].

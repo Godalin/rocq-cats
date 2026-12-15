@@ -73,10 +73,10 @@ Proof.
   assert (E : ∀ X n, (h X).1 ∘ i n X ≈ f n X).
   { intros X n. exact (this (h X).2 n). }
   unshelve eexists.
-  - refine {|nt X := (h X).1; nat_naturality := _|}.
+  - refine (MakeNat {|nt X := (h X).1|} {|nat_naturality := _|}).
     intros X Y g. apply (sum_ext (S X)). intro n.
-    rewrite !comp_assoc, <- nat_naturality, <- comp_assoc, !E.
-    apply nat_naturality.
+    rewrite !comp_assoc, <- (nat_naturality (i n)), <- comp_assoc, !E.
+    exact (nat_naturality (f n) g).
   - refine {|this := _; that := _|}.
     + intros n X. exact (E X n).
     + intros g H X. apply (that (h X).2). intro n. exact (H n X).
@@ -112,12 +112,12 @@ Proof.
 Qed.
 
 Program Definition SumF : Fct C D
-  :=
-  {|fobj X := ∐[B X]
-  ; fmap X Y f := sum_fct_map f
-  ; isFct :=
-      {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
-  |}.
+  := MakeFct
+    {|fobj X := ∐[B X]
+    ; fmap X Y f := sum_fct_map f
+    ; isFct :=
+        {|fmap_proper := _; fmap_id := _; fmap_comp := _|}
+    |}.
 Next Obligation.
   intros f g E. apply indexed_copair_proper. intro n.
   rewrite E. reflexivity.
@@ -135,7 +135,7 @@ Next Obligation.
 Qed.
 
 Program Definition SumInjN (n : I) : P n ⇒ SumF
-  := {|nt X := ι∐[B X] n|}.
+  := MakeNat {|nt X := ι∐[B X] n|} {|nat_naturality := _|}.
 Next Obligation. symmetry. apply sum_fct_map_β. Qed.
 
 Definition sum_fct_components (X : C)

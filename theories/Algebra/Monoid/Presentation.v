@@ -41,29 +41,29 @@ Defined.
 
 Program Definition MonoidMapF {M N : Monoid} (f : MonoidMapS M N)
   : Fct (MonoidCat M) (MonoidCat N)
-  :=
-  {|fobj _ := tt
-  ; fmap _ _ x := f.1 x
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
-Next Obligation. exact (func_proper _ _ f.1). Qed.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ x := f.1 x
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
+Next Obligation. exact (func_proper f.1). Qed.
 Next Obligation. exact (fst f.2). Qed.
 Next Obligation. apply (snd f.2). Qed.
 
 Program Definition MonoidOneObjF : Fct Monoids OneObjCat
-  :=
-  {|fobj := MonoidOneObj
-  ; fmap _ _ := MonoidMapF
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := MonoidOneObj
+    ; fmap _ _ := MonoidMapF
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g E x. exact (E x). Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
@@ -81,7 +81,7 @@ Definition OneObjMonoid (C : OneObj) := EndMonoid C (sole C).
 
 Program Definition one_monoid_map {C D : OneObj} (F : Fct C D)
   : MonoidMapS (OneObjMonoid C) (OneObjMonoid D)
-  := ({|func := one_map F|}; _).
+  := (MakeFunS_resp {|resp_func := one_map F|}; _).
 Next Obligation.
   split.
   - change (sole_arrow (fmap F id[sole C]) ≈ id[sole D]).
@@ -93,15 +93,15 @@ Next Obligation.
 Qed.
 
 Program Definition OneObjMonoidF : Fct OneObjCat Monoids
-  :=
-  {|fobj := OneObjMonoid
-  ; fmap _ _ := one_monoid_map
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := OneObjMonoid
+    ; fmap _ _ := one_monoid_map
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros F G E x. exact (E x). Qed.
 Next Obligation. intro x. apply sole_arrow_end. Qed.
 Next Obligation. intro x. apply one_map_comp. Qed.
@@ -119,22 +119,21 @@ Next Obligation. intro x. apply one_map_comp. Qed.
 
 Program Definition SoleEndF (C : OneObj)
   : Fct C (MonoidCat (OneObjMonoid C))
-  :=
-  {|fobj _ := tt
-  ; fmap _ _ := sole_arrow
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
-Next Obligation. intros f g E. exact (sole_arrow_proper f g E). Qed.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ := sole_arrow
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. exact (sole_arrow_id X). Qed.
 Next Obligation. exact (sole_arrow_comp f g). Qed.
 
 Program Definition MonoidOneObjRoundtripN
   : OneObjMonoidF ∘F MonoidOneObjF ⇒ @IdF Monoids
-  := {|nt M := monoid_map_id M|}.
+  := MakeNat {|nt M := monoid_map_id M|} {|nat_naturality := _|}.
 Next Obligation. intro x. reflexivity. Qed.
 
 Definition monoid_one_obj_roundtrip_iso
@@ -146,7 +145,8 @@ Defined.
 
 Program Definition OneObjMonoidRoundtripN
   : MonoidOneObjF ∘F OneObjMonoidF ⇒ @IdF OneObjCat
-  := {|nt C := EndMonoidInclusionF C (sole C)|}.
+  := MakeNat {|nt C := EndMonoidInclusionF C (sole C)|}
+      {|nat_naturality := _|}.
 Next Obligation.
   intro x. apply sole_arrow_end.
 Qed.

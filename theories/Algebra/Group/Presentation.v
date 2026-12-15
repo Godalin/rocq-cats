@@ -26,29 +26,29 @@ Definition OneObjGpdGroup (C : OneObjGpd) : Group
 (** 幺半群比较的态射作用已经保持逆。两个函子均沿用原映射和函子律。 *)
 
 Program Definition GroupOneObjGpdF : Fct Groups OneObjGpdCat
-  :=
-  {|fobj := GroupOneObjGpd
-  ; fmap _ _ := MonoidMapF
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := GroupOneObjGpd
+    ; fmap _ _ := MonoidMapF
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros f g E x. exact (E x). Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
 Program Definition OneObjGpdGroupF : Fct OneObjGpdCat Groups
-  :=
-  {|fobj := OneObjGpdGroup
-  ; fmap _ _ := one_monoid_map
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj := OneObjGpdGroup
+    ; fmap _ _ := one_monoid_map
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros F G E x. exact (E x). Qed.
 Next Obligation. intro x. apply sole_arrow_end. Qed.
 Next Obligation. intro x. exact (@one_map_comp X Y Z f g x). Qed.
@@ -60,7 +60,8 @@ Next Obligation. intro x. exact (@one_map_comp X Y Z f g x). Qed.
 
 Program Definition group_one_obj_roundtrip_iso
   : OneObjGpdGroupF ∘F GroupOneObjGpdF ≅N @IdF Groups
-  := ({|nt G := monoid_one_obj_roundtrip_iso.1 G|};
+  := (MakeNat {|nt G := monoid_one_obj_roundtrip_iso.1 G|}
+      {|nat_naturality := _|};
       λ G, monoid_one_obj_roundtrip_iso.2 G).
 Next Obligation.
   exact (nat_naturality monoid_one_obj_roundtrip_iso.1 f).
@@ -68,7 +69,8 @@ Qed.
 
 Program Definition one_obj_group_roundtrip_iso
   : GroupOneObjGpdF ∘F OneObjGpdGroupF ≅N @IdF OneObjGpdCat
-  := ({|nt C := one_obj_monoid_roundtrip_iso.1 C|};
+  := (MakeNat {|nt C := one_obj_monoid_roundtrip_iso.1 C|}
+      {|nat_naturality := _|};
       λ C, one_obj_monoid_roundtrip_iso.2 C).
 Next Obligation.
   exact (nat_naturality one_obj_monoid_roundtrip_iso.1 f).

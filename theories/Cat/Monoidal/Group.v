@@ -43,7 +43,7 @@ Arguments isGroupObj {_ _ _ _} _.
 Minks.Struct GroupObj (C : Cat) `{HC : !HasCart C}
   extends @MonoidObj C _
   with  hasGroupObj as hasGroupObj
-    : HasGroupObj [C, HC, carrier, hasMonoidObj].
+    : HasGroupObj [C, HC, monoidObject, hasMonoidObj].
 
 Arguments GroupObjToMonoidObj {_ _} _.
 Arguments GroupObjOfMonoidObj {_ _} _ _.
@@ -166,7 +166,7 @@ Qed.
 Program Definition element_monoid_map {A B : CartMonoid}
     (f : MonoidHomS A B)
   : MonoidMapS (ElementMonoid X A) (ElementMonoid X B)
-  := ({|func x := f.1 ∘ x|}; _).
+  := (MakeFunS_resp {|resp_func x := f.1 ∘ x|}; _).
 Next Obligation.
   intros x y E. apply comp_proper; [reflexivity | exact E].
 Qed.

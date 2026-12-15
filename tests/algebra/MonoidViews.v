@@ -47,7 +47,8 @@ Proof. exact true. Qed.
 (** The endomorphism monoid of a two-element set detects reversal
     of composition and nontrivial conjugation. *)
 
-Program Definition flip : BoolS →r BoolS := {|func := negb|}.
+Program Definition flip : BoolS →r BoolS
+  := MakeFunS_resp {|resp_func := negb|}.
 
 Definition zero : BoolS →r BoolS := const[BoolS] (false : BoolS).
 
@@ -58,7 +59,7 @@ Definition E := EndMonoid SetCat BoolS.
 Definition conjugate := EndMonoidConjugationF flip_iso.
 
 Program Definition conjugate_iso : @IdF B(E) ≅N conjugate
-  := ({|nt _ := flip|}; _).
+  := (MakeNat {|nt _ := flip|} {|nat_naturality := _|}; _).
 Next Obligation. intros []; reflexivity. Qed.
 Next Obligation.
   intro X. exists flip. split; intros []; reflexivity.

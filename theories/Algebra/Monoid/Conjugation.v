@@ -36,15 +36,15 @@ Let T := TransportF (EndMonoidInclusionF C X : Fct B(EndMonoid C X) C)
 
 Program Definition EndMonoidConjugationF
   : Fct B(EndMonoid C X) B(EndMonoid C Y)
-  :=
-  {|fobj _ := tt
-  ; fmap _ _ f := @fmap _ _ T tt tt f
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj _ := tt
+    ; fmap _ _ f := @fmap _ _ T tt tt f
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation.
   intros f g H. exact (@fmap_proper _ _ _ _ (isFct T) tt tt f g H).
 Qed.
@@ -298,7 +298,7 @@ Context {X Y : C}.
 
 Program Definition EndMonoidConjugationChangeN (i j : X ≅ Y)
   : EndMonoidConjugationF i ⇒ EndMonoidConjugationF j
-  := {|nt _ := j.1 ∘ i.2.1|}.
+  := MakeNat {|nt _ := j.1 ∘ i.2.1|} {|nat_naturality := _|}.
 Next Obligation.
   change ((j.1 ∘ i.2.1) ∘ (i.1 ∘ f ∘ i.2.1)
     ≈ (j.1 ∘ f ∘ j.2.1) ∘ (j.1 ∘ i.2.1)).

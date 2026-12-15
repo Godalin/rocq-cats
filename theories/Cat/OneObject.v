@@ -25,7 +25,7 @@ Minks.Mixin HasSoleObj (C : Cat)
   }.
 
 Minks.Struct OneObj
-  extends Cat
+  over category : Cat
   with  hasSoleObj as hasSoleObj : HasSoleObj.
 
 Arguments sole _ {_}.
@@ -146,7 +146,7 @@ Qed.
 
 Program Definition OneFctIso {F G : Fct C D} (H : one_fct_eq F G)
   : F ≅N G
-  := ({|nt X := sole_cmp (F X) (G X)|}; _).
+  := (MakeNat {|nt X := sole_cmp (F X) (G X)|} {|nat_naturality := _|}; _).
 Next Obligation.
   apply (fst (sole_cmp_square _ _)).
   rewrite <- !one_map_fmap. apply H.
@@ -165,7 +165,7 @@ Proof.
   split.
   - intro H. exists (OneFctIso H). reflexivity.
   - intros [i E] f. apply (snd (sole_cmp_square _ _)).
-    rewrite <- E. apply nat_naturality.
+    rewrite <- E. exact (nat_naturality i.1 f).
 Qed.
 
 End Comparison.
@@ -180,10 +180,7 @@ End Comparison.
     态射是普通函子。相等保留规范比较，复合沿用原有函子复合。 *)
 
 Program Definition OneObjFctS (C D : OneObj) : SetC
-  :=
-  {|carrier := Fct C D
-  ; carrier_equiv := one_fct_eq
-  |}.
+  := MakeSetC (Fct C D) {|set_equiv := one_fct_eq|}.
 Next Obligation.
   split.
   - intros F f. reflexivity.
@@ -197,12 +194,11 @@ Lemma one_map_comp {C D E : OneObj} (G : Fct D E) (F : Fct C D)
 Proof. symmetry. exact (one_map_fmap G (fmap F f)). Qed.
 
 Program Definition OneObjCat : Cat
-  :=
-  {|Ob := OneObj
-  ; HomSet := OneObjFctS
-  ; id _ := IdF
-  ; comp _ _ _ := CompF
-  |}.
+  := MakeCat OneObj
+    {|CatHomSet := OneObjFctS
+    ; cat_id _ := IdF
+    ; cat_comp _ _ _ := CompF
+    |}.
 Next Obligation.
   intros G G' EG F F' EF f. rewrite !one_map_comp.
   transitivity (one_map G (one_map F' f)).
@@ -221,15 +217,15 @@ Next Obligation. intro x. reflexivity. Qed.
     自然同构。 *)
 
 Program Definition OneObjForgetF : Fct OneObjCat CatCat
-  :=
-  {|fobj C := (C : Cat)
-  ; fmap _ _ F := F
-  ; isFct :=
-    {|fmap_proper := _
-    ; fmap_id := _
-    ; fmap_comp := _
-    |}
-  |}.
+  := MakeFct
+    {|fobj C := (C : Cat)
+    ; fmap _ _ F := F
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
 Next Obligation. intros F G E. exact (OneFctIso E). Defined.
 Next Obligation. reflexivity. Defined.
 Next Obligation. reflexivity. Defined.
