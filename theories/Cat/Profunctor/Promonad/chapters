@@ -9,6 +9,7 @@ Unit.v
 Monoid.v
 OfMonoid.v
 Morphism.v
+Free.v
 Map.v
 Inverse.v
 MapComposition.v
