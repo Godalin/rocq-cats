@@ -115,7 +115,7 @@ Example true_terminal_computes
 Proof. reflexivity. Qed.
 
 Example explicit_product_pair_computes
-  : @pair (TokenCCC true) (hasProduct (TokenCCC true))
+  : @Product.Core.pair (TokenCCC true) (hasProduct (TokenCCC true))
       TokenS TokenS TokenS id_resp id_resp false = (false, false).
 Proof. reflexivity. Qed.
 
