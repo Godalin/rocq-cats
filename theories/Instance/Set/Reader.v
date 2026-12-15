@@ -1,10 +1,13 @@
 From Cats Require Import
-  Cat.Monad.Commutative
+  Cat.Computational.Arrow.Commutative
+  Cat.Computational.Freyd
   Instance.Set.Strength
   Instance.Set.Core
   Instance.Set.Terminal
   Instance.Set.Product
   Instance.Set.Monoid.
+From Cats.Set Require Import
+  Constant.
 
 (** * Reader on Setoids
 
@@ -220,3 +223,32 @@ Program Definition ReaderA_IsCommApplicative@{r e u p +} (R : SetC@{r e})
   : IsCommApplicative (C := SetCat@{u p _ _}) (ReaderA R)
   := {|applicative_pair_comm := _|}.
 Next Obligation. intros [f g] r. split; reflexivity. Qed.
+
+(** Every Reader computation is central. Reading the environment
+    distinguishes centrality from purity whenever two inputs differ. *)
+
+(** 每个 Reader 计算都是中心态射。若有两个可区分的环境，读取环境即可区分
+    中心性与纯性。 *)
+
+Definition reader_central@{r e u p +} {R : SetC@{r e}}
+    {X Y : SetC@{u p}}
+    (f : Hom[FreydPremonoidal (KleisliArrow (ReaderStrongM R))] X Y)
+  : is_central f
+  := @tensor_arrow_central _ _
+       (KleisliArrow_IsMagmoidal (ReaderStrongM R)
+         (H := ReaderStrongM_IsCommMonad R)) _ _ f.
+
+(** Fullness would represent the environment lookup by a constant. *)
+
+(** 满性将迫使环境读取可由常值表示。 *)
+
+Lemma reader_center_full_eq (R : SetC)
+    (H : is_full (FreydCenterF (KleisliArrow (ReaderStrongM R))))
+    (s t : R) : s ≈S t.
+Proof.
+  pose (read := (const[UnitS] id_resp : UnitS →r (R →S R))).
+  destruct (H UnitS R (read; reader_central (R := R) read)) as [f E].
+  transitivity (f tt).
+  - symmetry. exact (E tt s).
+  - exact (E tt t).
+Qed.

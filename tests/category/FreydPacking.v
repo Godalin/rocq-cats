@@ -50,7 +50,48 @@ Example pure_symmetry (X Y : C)
   : @HomEq D _ _ (tensor_sym (C := D) X Y)
       (fmap J (⟨π2, π1⟩ : Hom (X × Y) (Y × X))).
 Proof. reflexivity. Qed.
+
+(** The packed functor factors the same pure inclusion. All comparison
+    maps and their inverses compute in the center. *)
+
+Let L := FreydCenterSymMonoidalF A.
+
+Example pure_factorization
+  : CenterF D ∘F L ≅N J := FreydCenterIso A.
+
+Example pure_map {X Y : C} (f : Hom X Y)
+  : fmap (CenterF D) (fmap L f) = fmap J f := eq_refl.
+
+Example pure_unit : φ₀[L] = id := eq_refl.
+Example pure_tensor (X Y : C) : φ₂[L; X; Y] = id := eq_refl.
+
+Example pure_unit_inverse
+  : (MonoidalUnitIso L).2.1 = id := eq_refl.
+
+Example pure_tensor_inverse (X Y : C)
+  : ((MonoidalTensorIso L).2 (X, Y)).1 = id := eq_refl.
+
+Example pure_exchange_square (X Y : C)
+  : fmap L σₚ[X; Y] ∘ φ₂[L; X; Y]
+    ≈ φ₂[L; Y; X] ∘ σₚ[L X; L Y]
+  := fct_tensor_sym L X Y.
+
 End ClassicalView.
+
+(** Packaging must not identify the object, arrow or equality
+    universes of values and computations. *)
+
+Section FreydLevels.
+Universes p u o q v k.
+Constraint p < u, u < o, o < q, q < v, v < k.
+Context {C : Cat@{o u p _ _}} {K : Cat@{k v q _ _}}
+  `{HC : !HasCart C} (A : FreydCat C K).
+
+Definition independent_levels
+  : SymMonoidalFct C (CenterCat (FreydPremonoidal A))
+  := FreydCenterSymMonoidalF A.
+
+End FreydLevels.
 
 (** Compare the pure, static Reader and state interpretations. *)
 

@@ -76,6 +76,97 @@ Definition center_iso {X Y : C} (i : X ≅ Y) (H : is_central i.1)
 
 End CenterCategory.
 
+(** ** Functors with Central Image
+
+    Fix a functor into a binoidal category. Centrality of its image
+    suffices to retain each map with an exchange witness. *)
+
+(** ** 像在中心内的函子
+
+    固定一个到双侧张量范畴的函子。只要像中的态射都具有中心性，就能
+    为每条映射附上交换见证。 *)
+
+Section Factorization.
+Context {D C : Cat} `{BC : !HasBinoidal C} (F : Fct D C).
+
+(** Centrality is tested against all ambient arrows. *)
+
+(** 中心性要求与环境中的全部态射交换。 *)
+
+Definition is_central_fct
+  := ∀ (X Y : D) (f : Hom X Y), is_central (fmap F f).
+
+Context (H : is_central_fct).
+
+(** Factor through the center without changing the object map. *)
+
+(** 保持对象映射不变，经由中心分解。 *)
+
+Program Definition CenterLiftF
+  : Fct D (CenterCat C)
+  :=
+  {|fobj X := F X
+  ; fmap X Y f := (fmap F f; H X Y f)
+  ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+  |}.
+Next Obligation. intros f g E. exact (fmap_proper f g E). Qed.
+Next Obligation. exact (fmap_id (obj := F) (X := X)). Qed.
+Next Obligation. exact (fmap_comp (obj := F) f g). Qed.
+
+(** Inclusion recovers the original functor by identity components. *)
+
+(** 经包含函子回到原函子，比较同构的分量都是恒等态射。 *)
+
+Program Definition CenterLiftIso
+  : CenterF C ∘F CenterLiftF ≅N F
+  := ({|nt X := id[F X]|}; λ X, (@iso_refl C (F X)).2).
+Next Obligation.
+  change (id ∘ fmap F f ≈ fmap F f ∘ id).
+  rewrite comp_id_l, comp_id_r. reflexivity.
+Qed.
+
+(** Any other factorization with a central comparison is naturally
+    isomorphic to the lift. Centrality of the inverse follows from
+    centrality of the forward components. *)
+
+(** 若另一分解的比较同构具有中心分量，则该分解与此提升自然同构。
+    逆分量的中心性由正向分量的中心性推出。 *)
+
+Context (G : Fct D (CenterCat C)) (i : CenterF C ∘F G ≅N F)
+  (Hi : ∀ X, is_central (i.1 X)).
+
+Program Definition CenterLiftComparison
+  : G ≅N CenterLiftF
+  := ({|nt X := (i.1 X; Hi X)|}; λ X,
+       (center_iso C (i.1 X; i.2 X) (Hi X)).2).
+Next Obligation. exact (nat_naturality i.1 f). Qed.
+
+(** The comparison commutes with the two given factorizations. *)
+
+(** 比较映射与给定的两个分解组成交换三角形。 *)
+
+Lemma center_lift_triangle
+  : CenterLiftIso.1 ∘Nv (CenterF C ∘Nl CenterLiftComparison.1) ≈N i.1.
+Proof. intros X. exact (comp_id_l (i.1 X)). Qed.
+
+(** The triangle determines the comparison up to componentwise equality. *)
+
+(** 交换三角形在逐分量相等的意义下唯一确定比较映射。 *)
+
+Lemma center_lift_unique (a : G ⇒ CenterLiftF)
+    (Ha : CenterLiftIso.1 ∘Nv (CenterF C ∘Nl a) ≈N i.1)
+  : a ≈N CenterLiftComparison.1.
+Proof.
+  intros X. apply (center_faithful C).
+  etransitivity; [symmetry; apply comp_id_l | exact (Ha X)].
+Qed.
+
+End Factorization.
+
 (** ** Stability under Tensor Contexts
 
     An associator suffices to transport each exchange square through

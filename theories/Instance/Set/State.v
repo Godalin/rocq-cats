@@ -1,5 +1,6 @@
 From Cats Require Import
-  Cat.Monad.Commutative
+  Cat.Computational.Arrow.Commutative
+  Cat.Computational.Freyd
   Instance.Set.KleisliApply
   Instance.Set.Core
   Instance.Set.Terminal
@@ -333,3 +334,59 @@ Next Obligation.
     pose proof (@func_proper _ _ g s (snd (f s)) (H _ _)) as E.
     destruct (g s), (g (snd (f s))). exact (fst E).
 Qed.
+
+(** ** Central State Computations
+
+    Test a computation against constant writes. The result cannot depend
+    on the incoming state and the computation must leave it unchanged.
+    A chosen state then lets us extract a pure representative. *)
+
+(** ** 中心状态计算
+
+    用常值写入检验计算。结果不能依赖初态，计算也必须保持状态。
+    选定一个状态后即可提取纯映射代表。 *)
+
+Section StateCenter.
+Universes r e u p.
+Context {R : SetC@{r e}}.
+Let A := StateArrow@{r e u p _ _ _ _} R.
+Let D := FreydPremonoidal A.
+
+Lemma state_central_run {X Y : SetC@{u p}}
+    (f : Hom[D] X Y) (H : is_central f) (x : X) (s t : R)
+  : fst (f x t) ≈S fst (f x s) ∧ snd (f x t) ≈S t.
+Proof.
+  pose (put := (const[UnitS] (state_put t) : Hom[D] UnitS UnitS)).
+  pose proof (fst (H UnitS UnitS put) (x, tt) s) as E.
+  exact (fst (fst E), snd E).
+Qed.
+
+(** Run the computation at the chosen state and forget its final state. *)
+
+(** 在选定状态运行计算并忘掉终态。 *)
+
+Program Definition state_value (s : R) {X Y : SetC@{u p}}
+    (f : Hom[D] X Y) : X →r Y
+  := {|func x := fst (f x s)|}.
+Next Obligation.
+  intros x y E. pose proof (@func_proper _ _ f x y E s) as H.
+  destruct (f x s), (f y s). exact (fst H).
+Defined.
+
+(** On an inhabited state space, the pure functor is fully faithful
+    into the center. Its selected preimage computes by evaluation. *)
+
+(** 状态空间有选定元素时，纯函子到中心完全忠实。选定原像通过求值计算。 *)
+
+Definition state_center_fully_faithful (s : R)
+  : is_fully_faithful (FreydCenterF A).
+Proof.
+  split.
+  - intros X Y g. exists (state_value s g.1).
+    intros x t. symmetry. pose proof (state_central_run g.1 g.2 x s t) as E.
+    change (g.1 x t ≈S ((fst (g.1 x s), t) : Y ×S R)).
+    destruct (g.1 x t). exact E.
+  - intros X Y f g E x. exact (fst (E x s)).
+Defined.
+
+End StateCenter.

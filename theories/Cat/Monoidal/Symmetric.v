@@ -1,5 +1,5 @@
 From Cats Require Export
-  Cat.Monoidal.Monoidal.
+  Cat.Monoidal.Functor.
 From Cats Require Import
   Cat.Isomorphism.
 
@@ -16,7 +16,7 @@ Local Open Scope ob_scope.
 (** * 对称预幺半范畴
 
     中心交换相干地互换通常张量位置。其自然性每次只使用一个计算，不主张
-    两个效应的交换律。对合性提供逆，并导出另一变量的自然性，均不重复保存。 *)
+    两个效应的交换律。对合性给出逆并导出另一变量的自然性。 *)
 
 Minks.Mixin HasTensorSym (C : Cat)
   extends HasBinoidal C
@@ -26,8 +26,7 @@ Minks.Mixin HasTensorSym (C : Cat)
   ; tensor_sym_central (X Y : C)
     : is_central (tensor_sym X Y)
   ; tensor_sym_involutive (X Y : C)
-    : tensor_sym Y X
-      ∘ tensor_sym X Y ≈ id
+    : tensor_sym Y X ∘ tensor_sym X Y ≈ id
 
   (** Store naturality in the left position; right naturality is derived. *)
 
@@ -35,8 +34,8 @@ Minks.Mixin HasTensorSym (C : Cat)
 
   ; tensor_sym_natural_l {X X' : C}
       (Y : C) (f : Hom X X')
-    : tensor_sym X' Y ∘ (f ⊳ Y) ≈
-        (Y ⊲ f) ∘ tensor_sym X Y
+    : tensor_sym X' Y ∘ (f ⊳ Y)
+      ≈ (Y ⊲ f) ∘ tensor_sym X Y
   }.
 
 Arguments tensor_sym {_ _ _} _ _.
@@ -49,10 +48,8 @@ Minks.Mixin IsSymHexagon (C : Cat)
   extends HasTensorSym C, HasTensorAssoc C
   :=
   { tensor_sym_hexagon (X Y Z : C)
-    : α[Y; Z; X] ∘
-        (tensor_sym X (Y ⊗ Z) ∘ α[X; Y; Z]) ≈
-        (Y ⊲ tensor_sym X Z) ∘
-          (α[Y; X; Z] ∘ (tensor_sym X Y ⊳ Z))
+    : α[Y; Z; X] ∘ (tensor_sym X (Y ⊗ Z) ∘ α[X; Y; Z])
+      ≈ (Y ⊲ tensor_sym X Z) ∘ (α[Y; X; Z] ∘ (tensor_sym X Y ⊳ Z))
   }.
 
 Arguments tensor_sym_hexagon {_ _ _ _ _} _ _ _.
@@ -84,7 +81,7 @@ Minks.Struct SymPremonoidalCat
 (** Interchange makes the common tensor bifunctorial. The symmetric
     premonoidal parent supplies the exchange and its coherence laws. *)
 
-(** 交换律使两条分支共享的张量成为双函子；对称预幺半父结构提供对称子及其相干律。 *)
+(** 交换律使共享的张量成为双函子。对称预幺半父结构提供对称子及其相干律。 *)
 
 Minks.Struct SymMonoidalCat
   extends MonoidalCat, SymPremonoidalCat
@@ -92,6 +89,7 @@ Minks.Struct SymMonoidalCat
 
 Notation "'σₚ[' X ';' Y ']'"
   := (tensor_sym X Y)
+  (at level 0, format "'σₚ[' X ;  Y ]")
   : monoidal_scope.
 
 (** ** Derived Symmetry Laws
@@ -101,7 +99,7 @@ Notation "'σₚ[' X ';' Y ']'"
 
 (** ** 导出的对称定律
 
-    固定选定张量上的对称交换，导出取逆及另一变量的自然性，再用对称性恢复右作用。 *)
+    固定张量及其对称子，导出逆和另一变量的自然性，再恢复右作用。 *)
 
 Section Derived.
 Context {C : Cat} `{BC : !HasBinoidal C}
@@ -145,3 +143,36 @@ Proof.
 Qed.
 
 End Derived.
+
+(** ** Symmetric Monoidal Functors
+
+    The symmetry square only uses the lax tensorator. Invertibility
+    of the comparisons is supplied separately by the strong parent. *)
+
+(** ** 对称幺半函子
+
+    对称性方块只使用 lax 张量子。比较映射的可逆性由强幺半函子提供。 *)
+
+Minks.Mixin PreservesTensorSym {C D : Cat}
+    `{MC : HasSymMonoidal C} `{MD : HasSymMonoidal D}
+    (F : Fct C D)
+  extends @HasLaxMonoidalF C D _ _ F
+  :=
+  { fct_tensor_sym (X Y : C)
+    : fmap F σₚ[X; Y] ∘ lax_tensorN hasLaxMonoidalF (X, Y)
+      ≈ lax_tensorN hasLaxMonoidalF (Y, X) ∘ σₚ[F X; F Y]
+  }.
+
+(** The same tensorator participates in both coherence and symmetry. *)
+
+(** 相干律和对称性使用同一个张量子。 *)
+
+Minks.Struct SymMonoidalFct (C D : Cat)
+    `{MC : HasSymMonoidal C} `{MD : HasSymMonoidal D}
+  extends @MonoidalFct C D _ _
+  with  preservesTensorSym
+        : PreservesTensorSym [C, D, MC, MD, carrier, hasLaxMonoidalF].
+
+Arguments SymMonoidalFctOfMonoidalFct {_ _ _ _} _ _.
+Arguments SymMonoidalFctToMonoidalFct {_ _ _ _} _.
+Arguments fct_tensor_sym {_ _ _ _} _ {_ _} _ _.
