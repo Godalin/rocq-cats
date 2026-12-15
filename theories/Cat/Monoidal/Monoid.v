@@ -1,7 +1,7 @@
 From Cats.Set Require Import
   Subset.
 From Cats Require Export
-  Cat.Monoidal.Monoidal.
+  Cat.Monoidal.Coherence.
 
 Local Open Scope monoidal_scope.
 Local Open Scope ob_scope.
@@ -78,6 +78,33 @@ Notation "'m[' A ']'"
   := (@monoid_obj_mul _ _ _ (hasMonoidObj A))
   (at level 0)
   : monoidal_scope.
+
+(** The tensor unit is a monoid. The two unitors agree at the unit,
+    and the middle triangle supplies associativity. *)
+
+(** 张量单位是幺半群。两个单位子在单位处相合，中间三角形给出结合律。 *)
+
+Program Definition UnitMonoidObj (C : Cat) `{MC : !HasMonoidal C}
+  : MonoidObj C
+  := MakeMonoidObj 𝐈
+    {|monoid_obj_unit := id
+    ; monoid_obj_mul := λ[𝐈]
+    ; isMonoidObj :=
+      {|monoid_obj_unit_l := _
+      ; monoid_obj_unit_r := _
+      ; monoid_obj_assoc := _
+      |}
+    |}.
+Next Obligation. rewrite tensor_map_id. apply comp_id_r. Qed.
+Next Obligation.
+  rewrite tensor_map_id, comp_id_r. apply tensor_unit_coincide.
+Qed.
+Next Obligation.
+  rewrite comp_assoc. apply comp_proper; [reflexivity |].
+  transitivity (ρ[𝐈] ⊗ id[𝐈])%hom.
+  - apply tensor_map_proper; [apply tensor_unit_coincide | reflexivity].
+  - symmetry. apply tensor_map_triangle.
+Qed.
 
 (** ** Homomorphisms of Monoid Objects
 

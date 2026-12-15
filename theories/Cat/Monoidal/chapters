@@ -5,9 +5,11 @@ Semigroupal.v
 Unitor.v
 Premonoidal.v
 Monoidal.v
+Coherence.v
 Bifct.v
 Strength.v
 Monoid.v
+Free.v
 Functor.v
 Natural.v
 Lifting.v
