@@ -10,3 +10,4 @@ Monoidal.v
 Monoid.v
 Morphism.v
 Comparison.v
+Free.v

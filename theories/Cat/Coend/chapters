@@ -1,5 +1,6 @@
 Wedge.v
 Core.v
+Coproduct.v
 IndexReversal.v
 Construction.v
 Yoneda.v
