@@ -13,6 +13,7 @@ Exponential/Core.v
 CCC
 ObjectEquality.v
 Functor/ObjectEquality.v
+Thin.v
 Bicategory
 Monoidal
 Applicative

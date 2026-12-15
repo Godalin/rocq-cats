@@ -1,7 +1,6 @@
 From Cats Require Import
-  Order.Category
+  Order.Presentation
   Cat.CatCat
-  Cat.Induced
   Instance.Nat.Order
   Instance.Set.Nat.
 
@@ -76,4 +75,50 @@ Example equality_fails
         (λ x : coarse, x).
 Proof.
   intro H. pose proof (H 0 1 (tt,tt)) as E. discriminate E.
+Qed.
+
+(** The two parent paths select exactly the same category. *)
+
+Section Skeletal.
+Universes e o h p l.
+Constraint e < o, o < h, h < p, p < l.
+Context (C : SkeletalThinCat@{e o h p l}).
+
+Example shared_parent
+  : (SkeletalThinCatToThinCat C : Cat)
+  = (SkeletalThinCatToSkeletalCat C : Cat)
+  := eq_refl.
+
+Example selected_equality (x y : C)
+  : carrier_equiv (ThinPoset C) x y = (x ≈₀ y)
+  := eq_refl.
+
+Example selected_transport (x y : C) (u : x ≈₀ y)
+  : @leq_of_equiv (ThinPoset C) _ _ x y u = ob_eq_hom u
+  := eq_refl.
+
+Example arrow_roundtrip (x y : C) (f : Hom x y)
+  : fmap (ThinRecoveryF C) (fmap (ThinComparisonF C) f) = f
+  := eq_refl.
+
+Definition separated_equivalence
+  : Posets@{_ _ _ _ o e h}
+    ≃C SkeletalThinCats@{_ _ _ _ _ _ _ _ e o h p l}
+  := poset_thin_equiv.
+
+End Skeletal.
+
+(** The same two unequal representatives are equal in the coarse
+    poset. Skeletality uses exactly this selected equality. *)
+
+Example distinct_representatives
+  : @ObEq (PosetThinCat coarse) _ 0 1
+  := (tt,tt).
+
+Example fine_not_skeletal
+  : ¬ @IsSkeletal (PreorderCatAt (@leq fine _))
+        (OrderCatAt_HasObEq fine).
+Proof.
+  intro H. pose proof (@ob_eq_of_iso _ _ H _ _ unequal_isomorphic) as E.
+  discriminate E.
 Qed.

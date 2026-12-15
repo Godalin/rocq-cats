@@ -57,7 +57,13 @@ and dependent type theory.
   [OrderCat](../../theories/Order/Category.v) sends a preorder to its thin
   category. In a poset, isomorphic objects are equal in the specified
   setoid. This gives a fully faithful functor `PosetCatF` from `Posets` to
-  `CatCat`. For [natural numbers](../../theories/Instance/Set/Nat.v),
+  `CatCat`. With [specified object equality](../../theories/Cat/ObjectEquality.v),
+  this comparison restricts to an [equivalence of categories](../../theories/Order/Presentation.v)
+  between posets and [skeletal thin categories](../../theories/Cat/Thin.v).
+  In the reverse direction the hom types are the comparisons. Thinness
+  makes opposite arrows inverse and skeletality recovers the chosen
+  equality of their endpoints.
+  For [natural numbers](../../theories/Instance/Set/Nat.v),
   `MonotoneF succ_monotone` acts on `NatOrderCat` and preserves each
   computational comparison witness unchanged.
 
