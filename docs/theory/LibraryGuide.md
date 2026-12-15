@@ -619,6 +619,9 @@ The [computational effects guide](ComputationalEffects.md) follows the
 same question through Freyd categories, static Arrows and dynamic
 application. It explains [which operations survive recovery](ComputationalEffects.md#what-recovery-preserves)
 and [when global computations detect interchange](ComputationalEffects.md#when-order-is-irrelevant).
+The [three monoid presentations](ComputationalEffects.md#three-monoid-presentations)
+use different tensors. Their [free constructions](ComputationalEffects.md#free-constructions)
+share one proof of extension and uniqueness for finite words.
 
 [Reader](../../theories/Instance/Set/Reader.v) reads the same environment
 in both orders. For [State](../../theories/Instance/Set/State.v), the last

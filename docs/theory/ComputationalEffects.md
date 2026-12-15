@@ -32,6 +32,7 @@ flowchart TD
   A -.->|cartesian values| F["FreydCat"]
   F -->|FreydPremonoidal| P["Symmetric premonoidal category"]
   P -->|restrict to central arrows| Z["Symmetric monoidal center"]
+  F -->|FreydCenterSymMonoidalF| J["Pure functor into the center"]
   F -->|ArrowSymMonoidal with interchange| T["Symmetric monoidal category"]
   A -->|ArrowA on setoids| B
   S -->|KleisliArrowApply on setoids| D["ArrowApply"]
@@ -85,6 +86,40 @@ in both tensor positions. `CenterF` forgets the exchange witnesses.
 gives this subcategory a symmetric monoidal structure even when two
 computations outside it can interfere. For example, the center still
 has a symmetric tensor when the ambient computations can write state.
+
+### Factoring the pure functor
+
+Write $D$ for the indexed computation category and $Z(D)$ for its
+center. The pure functor factors as
+
+$$
+C \xrightarrow{\overline{J}} Z(D) \xrightarrow{\iota} D.
+$$
+
+For any functor with central image, [`CenterLiftF`](../../theories/Cat/Monoidal/Center.v)
+adds the exchange witnesses to its arrows. Composing with inclusion
+recovers the original functor by an isomorphism with identity components.
+Given another factorization, `CenterLiftComparison` lifts its comparison
+isomorphism when the components are central. An ambient isomorphism
+need not belong to the center. The commuting triangle determines the
+lifted comparison up to componentwise equality by `center_lift_unique`.
+
+For [`FreydCenterF`](../../theories/Cat/Computational/Freyd.v), the
+witnesses come from `arrow_pure_central`. The value category and the
+center use the same object tensor and unit, so both comparison maps
+and their inverses are identities. `FreydCenterSymMonoidalF` packages
+this lift as a [symmetric strong monoidal functor](../../theories/Cat/Monoidal/Symmetric.v).
+The converse depends on the effect.
+
+- For [Reader](../../theories/Instance/Set/Reader.v), every arrow is
+  central. Reading the environment distinguishes two inequivalent
+  inputs, whereas a pure map from the singleton is constant.
+  `reader_center_full_eq` shows that fullness would identify them.
+- For [State](../../theories/Instance/Set/State.v), commuting with every
+  constant write already forces a central computation to return a value
+  independent of the input state and to leave the state unchanged.
+  Given a state $s$, `state_center_fully_faithful` computes a pure
+  representative by running the computation at $s$.
 
 ## What recovery preserves
 
@@ -187,6 +222,101 @@ are pairs of units, but the final states are `true` and `false`.
 More generally, `state_comm_eq` forces every two states to be equivalent.
 `StateStrongM_IsCommMonad` proves the converse for the given setoid equality.
 
+## Three monoid presentations
+
+The ambient tensor determines the meaning of multiplication. Composition
+of endofunctors gives substitution, Day convolution gives ordered pairing,
+and composition of strong profunctors gives sequencing with context.
+
+```mermaid
+flowchart LR
+  M["Monad"] <-->|equivalence on C| E["Monoid in endofunctors"]
+  A["Applicative on setoids"] <-->|operation round trips at a common bound| L["Lax endofunctor"]
+  L <-->|equivalence given Day coends| D["Day monoid"]
+  R["Arrow"] <-->|indexed Hom and context comparisons| P["Strong promonad"]
+  P <-->|operation round trips given composition coends| S["Strong profunctor monoid"]
+  R -.->|cartesian values| F["Freyd presentation"]
+```
+
+| Presentation | Construction and comparison |
+| --- | --- |
+| [Monad](../../theories/Cat/Monad/Monoid.v) | `monad_monoid_equiv` compares categories. The tensor is composition, the unit is the identity functor and `monad_monoid_hom` identifies the two morphism conditions. Strength plays no role here. |
+| [Day convolution](../../theories/Cat/Day/Comparison.v) | For a monoidal source and setoid values with the selected convolution family, `day_lax_monoid_equiv` compares lax monoidal functors and Day monoids. On [native setoids](../../theories/Instance/Set/DayApplicative.v), given a common bound and a native Day family, the two directions recover pure, pairing, lifting and application, and recover the Day unit and multiplication. |
+| [Strong profunctors](../../theories/Cat/Profunctor/Promonad/OfMonoid.v) | With the selected composition coends, evaluate multiplication on paths $X \to Y \to Z$. Reassembly recovers the monoid operations. [`strong_promonad_hom_iff`](../../theories/Cat/Profunctor/Promonad/Morphism.v) identifies the laws on a strength-preserving map. |
+
+An [Arrow](../../theories/Cat/Profunctor/Promonad/OfArrow.v) supplies
+the profunctor $P(X,Y)=K(AX,AY)$. The reverse construction uses indexed
+objects. [`PromonadReturnIso`](../../theories/Cat/Profunctor/Promonad/RoundTrip.v)
+compares the underlying profunctors, with separate laws for pure,
+sequencing and strength in both directions. This compares computations
+at the chosen objects without asserting an equivalence with all of $K$.
+
+### What the same translations do to value monoids
+
+For a value monoid $(V,e,m)$, [`LaxMonoidF`](../../theories/Cat/Monoidal/Transport.v)
+uses $F(e) \circ \phi_0$ and $F(m) \circ \phi_2$ on $F(V)$.
+`LaxMonoidIso` lifts a monoidal natural isomorphism using its original
+components. The [effect comparisons](../../theories/Instance/Set/Effect.v)
+apply this operation to the direct Applicative comparisons above.
+
+- `StaticMonoidIso` and `KleisliMonoidIso` recover the actions of the
+  original Applicative and the strong monad's ordered Applicative at a
+  common setoid bound.
+- `DynamicMonoidIso` compares recovered bind with global fanout for
+  `ArrowApply`, allowing distinct Hom and equality levels.
+  `kleisli_monoid_triangle` identifies the composite with direct recovery.
+- `DayActionIso` recovers the same action through the native Day monoid
+  when that convolution family is given.
+
+These are natural isomorphisms on the category of value monoids. They
+make no claim that a single lax functor connects all three ambient
+monoidal categories.
+
+## Free constructions
+
+For $X$ in a monoidal category, form the finite tensor powers and their
+chosen coproduct
+
+$$
+X^0=I, \qquad X^{n+1}=X\otimes X^n, \qquad
+W=\coprod_{n\in\mathbb N} X^n.
+$$
+
+[`HasWordSum`](../../theories/Cat/Monoidal/Free.v) specifies this sum
+and just the tensor images used by concatenation and its laws. A
+sufficient condition in `WordsOfCoproduct` is preservation of countable
+sums by $X\otimes-$ and $-\otimes W$. The
+[unit coherence lemmas](../../theories/Cat/Monoidal/Coherence.v) keep
+the unitors and associator explicit.
+
+The empty word is the unit. `word_single` inserts one letter using the
+inverse right unitor. For a map $f:X\to A$ into a monoid, `word_fold`
+interprets letters in order. [`free_monoid_universal`](../../theories/Cat/Monoidal/Free.v)
+proves that this is the unique homomorphism extending $f$ in the
+specified Hom equality. The same interpreter works for each presentation
+via `word_extension`.
+
+| Generator and assumptions | Free structure | Insertion and unique extension |
+| --- | --- | --- |
+| [Endofunctor](../../theories/Cat/Monad/Free.v) preserving countable sums on a category with chosen countable sums | `IterateWords` supplies the input to `FreeM`. Precomposition preserves the pointwise sums automatically. | `free_monad_inj` and `free_monad_extend` with unit and multiplication laws. |
+| [Setoid-valued functor](../../theories/Cat/Day/Free.v) on a monoidal category with a Day family at a common value bound | `DayWords` gives `FreeLax`. | `free_lax_inj` and `free_lax_extend` with lax unit and pairing laws. |
+| [Setoid endofunctor](../../theories/Instance/Set/FreeApplicative.v) with that family on the native base | `FreeA` | `free_applicative_inj` and `free_applicative_extend` with pure and ordered pairing laws. |
+| [Product generator](../../theories/Instance/Set/Writer.v) $G\times-$ on setoids at a common bound | `FreeWriterA` uses the free monoid on $G$ without a Day assumption. | `free_writer_inj`, `free_writer_extend` interpret the letters in the target Applicative at the singleton. |
+| [Strong profunctor](../../theories/Cat/Profunctor/Promonad/Free.v) with composition coends at a common value bound | [`StrongProfWords`](../../theories/Cat/Profunctor/Coproduct.v) gives `PathArrow`. | `free_arrow_inj`, `free_arrow_extend` use strong maps preserving pure and sequencing. `free_arrow_handler` targets the indexed Hom of a supplied Arrow. |
+
+Here the extension preserves the listed operations. The insertion is a
+map of generators. Uniqueness compares underlying maps, without comparing
+the proofs of their laws.
+
+Both convolutions use [distribution of setoid products](../../theories/Instance/Set/Distribution.v)
+and [preservation of pointwise sums by coends](../../theories/Cat/Coend/Coproduct.v).
+For small domains [`SetCat_DayFamily`](../../theories/Instance/Set/Day.v)
+constructs the coends when the value bound contains the object, Hom and
+equality levels. The entire category of setoids at that bound does not
+meet the same size condition. The Writer construction avoids this issue
+by transporting the tensor unit monoid along the target Applicative
+and folding the log into that monoid.
+
 ## Executable examples
 
 - [Monad packing](../../tests/category/MonadPacking.v) and
@@ -195,8 +325,12 @@ More generally, `state_comm_eq` forces every two states to be equivalent.
 - [Freyd views](../../tests/category/FreydPacking.v) compute the two
   context actions and both orders of state updates.
 - [The center](../../tests/category/Center.v) excludes a
-  noncentral write and computes the restricted symmetry on state.
+  noncentral write, distinguishes central Reader lookup from pure maps
+  and extracts a pure representative of a central State computation.
 - [Recovery](../../tests/category/Recovery.v) projects through the
   isomorphisms and checks the independent universe levels.
 - [Exchange](../../tests/category/CommutativeEffects.v) exercises the
   positive Reader case and the State counterexamples through both routes.
+- [Free effects](../../tests/category/FreeEffects.v) count ticks, run
+  them as state flips, interpret ordered Writer logs as state writes and
+  compute one-step interpretations for both small convolution models.
