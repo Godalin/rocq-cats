@@ -51,6 +51,9 @@ and dependent type theory.
 - [Three views of a monoid](Monoids.md) compares setoid monoids, cartesian
   monoid objects and strict one-object categories. The comparison explains
   which natural isomorphisms express equality of homomorphisms.
+  [Restricting the comparisons to groups](Monoids.md#restricting-the-comparisons-to-groups)
+  recovers internal groups and strict one-object groupoids. The same
+  homomorphisms automatically preserve inverses.
 
 - [Groupoids](../../theories/Cat/Groupoid/Core.v) extend existing categories by
   invertibility of every arrow. Inverse coherence is derived from uniqueness;

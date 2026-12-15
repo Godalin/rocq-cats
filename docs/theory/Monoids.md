@@ -64,3 +64,53 @@ below the equality-witness universe. The shorthand `B(M)` uses the
 smallest object universe, `Set`. The comparison uses the underlying
 [`Algebra.Monoid.Category.MonoidCat`](../../theories/Algebra/Monoid/Category.v)
 at an independent object level, still with object type `unit`.
+
+## Restricting the comparisons to groups
+
+Adding chosen inverses changes the objects in each presentation. All
+three forgetful functors are fully faithful, so each group category
+uses the hom-setoids and composition of its monoid category.
+
+| Category | Additional data | Forgetful functor |
+| --- | --- | --- |
+| [`Groups`](../../theories/Algebra/Group/Morphism.v) | An inverse operation with the two inverse laws | `GroupForgetF` |
+| [`GroupCat C`](../../theories/Cat/Monoidal/Group.v) | An inverse arrow satisfying two diagrams for the chosen finite products | `GroupObjForgetF C` |
+| [`OneObjGpdCat`](../../theories/Cat/OneObject.v) | An inverse for every arrow of the same strict one-object category | `OneObjGpdForgetF` |
+
+```coq
+From Cats Require Import Instance.Set.Core Instance.Set.Group.
+
+Check set_group_equiv : Groups ≃C GroupCat SetCat.
+Check group_one_obj_equiv : Groups ≃C OneObjGpdCat.
+Check group_obj_one_obj_equiv : GroupCat SetCat ≃C OneObjGpdCat.
+```
+
+For an internal group $A$, multiplication $m$, unit $e$ and inverse $i$
+satisfy
+
+$$
+m \circ \langle i, \mathrm{id} \rangle
+\approx e \circ {!}
+\approx m \circ \langle \mathrm{id}, i \rangle.
+$$
+
+Why does every internal monoid homomorphism preserve $i$? At any
+object $X$, the generalized elements $X \to A$ form a group
+(`ElementGroup X A`). Postcomposition by a homomorphism gives a monoid
+map between these groups. By uniqueness of inverses, this map preserves
+inversion. Taking $X=A$ and evaluating at the identity arrow proves
+`group_obj_hom_inv`. This works even when global elements do not
+distinguish arrows.
+
+The [one-object comparison](../../theories/Algebra/Group/Presentation.v)
+and the [setoid comparison](../../theories/Instance/Set/Group.v) reuse
+the monoid round trips and triangle laws. The [regressions](../../tests/algebra/GroupViews.v)
+follow two different choices of inverse on the same monoid, including
+their Type-valued law witnesses. They also compute the round trip of a
+nonidentity homomorphism and check both strict universe orders.
+
+The two functors and their round-trip isomorphisms allow the groupoid
+object level to exceed the bound on group laws. The functor hom-setoids
+then need a larger carrier level. Packaging the comparison as `≃C`
+in `CatCat` requires a common ambient size for the two categories.
+Choose that bound large enough to contain the functors.

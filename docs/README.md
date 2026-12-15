@@ -8,7 +8,7 @@ and explains where the abstract constructions meet their concrete models.
 | Topic | Guides |
 | --- | --- |
 | Foundations and diagrams | [Sets and equality](theory/FoundationalSets.md), [small categories](theory/SmallCategories.md), [graphs and free categories](theory/Graphs.md) |
-| Algebra | [Three views of a monoid](theory/Monoids.md) |
+| Algebra | [Three views of a monoid](theory/Monoids.md), [restricting the comparisons to groups](theory/Monoids.md#restricting-the-comparisons-to-groups) |
 | Universal properties | [Limits](theory/Limits.md), [duality](theory/Duality.md), [models in sets](theory/SetModels.md) |
 | Structured categories | [CCC equations](theory/CCCStructure.md), [universes](theory/StructureUniverses.md), [two-dimensional structure](theory/TwoCategories.md) |
 | Computational effects | [Monad, Applicative, Arrow and Freyd categories](theory/ComputationalEffects.md), [recovery](theory/ComputationalEffects.md#what-recovery-preserves), [exchange](theory/ComputationalEffects.md#when-order-is-irrelevant) and [free constructions](theory/ComputationalEffects.md#free-constructions) |

@@ -2,7 +2,10 @@ From Cats Require Export
   Cat.Core
   Cat.Functor.Core
   Cat.Natural
-  Cat.CatCat.
+  Cat.CatCat
+  Cat.Groupoid.Core.
+From Cats Require Import
+  Cat.Induced.
 
 (** * Strict One-Object Categories
 
@@ -230,3 +233,28 @@ Program Definition OneObjForgetF : Fct OneObjCat CatCat
 Next Obligation. intros F G E. exact (OneFctIso E). Defined.
 Next Obligation. reflexivity. Defined.
 Next Obligation. reflexivity. Defined.
+
+(** ** Strict One-Object Groupoids
+
+    The chosen point and arrow inverses belong to the same category.
+    Functors preserve inverses by uniqueness. Equality of functors uses
+    the canonical comparison at the chosen point as in [OneObjCat]. *)
+
+(** ** 严格单对象群胚
+
+    指定点和态射的逆属于同一个范畴。逆的唯一性保证函子保持逆。
+    函子相等沿用 [OneObjCat] 在指定点处的规范比较。 *)
+
+Minks.Struct OneObjGpd
+  extends OneObj, Gpd.
+
+Definition OneObjGpdCat : Cat
+  := @InducedCat OneObjCat OneObjGpd OneObjGpdToOneObj.
+
+Definition OneObjGpdForgetF : Fct OneObjGpdCat OneObjCat
+  := @InducedInclusionF OneObjCat OneObjGpd OneObjGpdToOneObj.
+
+Definition one_obj_gpd_forget_fully_faithful
+  : is_fully_faithful OneObjGpdForgetF
+  := @induced_inclusion_fully_faithful OneObjCat
+       OneObjGpd OneObjGpdToOneObj.
