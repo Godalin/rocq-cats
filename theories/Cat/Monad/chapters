@@ -6,5 +6,6 @@ Applicative.v
 Commutative.v
 Category.v
 Monoid.v
+Free.v
 Adjunction.v
 Kleisli.v
