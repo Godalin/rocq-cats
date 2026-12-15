@@ -259,4 +259,19 @@ Next Obligation.
   symmetry. exact (lax_monoid_nt_comp f.1 g.1 f.2 g.2).
 Qed.
 
+(** A monoidal natural isomorphism acts on monoid objects by its
+    original components. Only the forward map needs a monoidality proof. *)
+
+(** 幺半自然同构由原分量作用于幺半群对象。仅需证明正向映射的幺半性。 *)
+
+Definition LaxMonoidIso {L K : LaxMonoidalFct C D}
+    (i : L ≅N K) (H : is_lax_monoidal_hom L K i.1)
+  : LaxMonoidF L ≅N LaxMonoidF K.
+Proof.
+  exists (LaxMonoidN i.1 H). intro X.
+  exists (LaxMonoidN (i.1 ^-1N i.2)
+    (lax_monoidal_hom_inverse L K i.1 H i.2) X).
+  split; [exact (fst (i.2 X).2) | exact (snd (i.2 X).2)].
+Defined.
+
 End LaxMonoidTransformations.

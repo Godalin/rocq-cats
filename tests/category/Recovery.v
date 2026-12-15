@@ -1,6 +1,9 @@
 From Cats Require Import
   Cat.Computational.Arrow.Dynamic
+  Cat.Monoidal.Transport
   Instance.Bool.Group
+  Instance.Set.Effect
+  Instance.Set.Cartesian
   Instance.Set.Core
   Instance.Set.KleisliApplicative
   Instance.Set.Product
@@ -78,6 +81,10 @@ Example kleisli_applicative_round_trip (m : M X)
     = m
   := eq_refl.
 
+Example kleisli_monoid_computes (V : MonoidObj (SetCat@{u u _ _}))
+    (f : KleisliRecoveredM M V)
+  : ((RecoveredMonoidIso M).1 V).1 f = f tt := eq_refl.
+
 End Kleisli.
 
 (** Naming and evaluation already compute at distinct object, Hom
@@ -101,6 +108,10 @@ Example evaluation_computes (g : X →r ArrowGlobalF A Y)
 
 Example comparison_computes
   : (DynamicEvaluationNamingIso A).1 X = id[A X] := eq_refl.
+
+Example dynamic_monoid_computes (V : MonoidObj (SetCat@{u p _ _}))
+    (f : ArrowGlobalF A V)
+  : ((DynamicMonoidIso A).1 V).1 f = f := eq_refl.
 
 End DynamicLevels.
 
