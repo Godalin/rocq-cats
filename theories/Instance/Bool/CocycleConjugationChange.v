@@ -1,5 +1,5 @@
 From Cats Require Export Instance.Bool.CocycleAutomorphismTransport
-  Algebra.Monoid.ConjugationChange.
+  Algebra.Monoid.Conjugation.
 From Cats Require Import Cat.Core Cat.Groupoid.CoreGpd Cat.Functor.Core Cat.Natural.
 
 Local Open Scope algebra_scope.

@@ -1,4 +1,4 @@
-From Cats Require Import Algebra.Monoid.ConjugationChange Cat.Core Cat.Functor.Core Cat.Natural.
+From Cats Require Import Algebra.Monoid.Conjugation Cat.Core Cat.Functor.Core Cat.Natural.
 
 Section IndependentSizes.
 Universes e h o l.

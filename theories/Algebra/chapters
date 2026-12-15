@@ -13,10 +13,8 @@ Magma/Category.v
 Semigroup/Category.v
 Monoid/Category.v
 Group/Category.v
-Monoid/Conjugation.v
 Monoid/Presentation.v
-Monoid/ConjugationComposition.v
-Monoid/ConjugationChange.v
+Monoid/Conjugation.v
 Group/Conjugation.v
 Group/ConjugationFamily.v
 Group/Shear.v

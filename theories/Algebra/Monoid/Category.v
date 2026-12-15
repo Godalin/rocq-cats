@@ -2,7 +2,8 @@ From Cats Require Export
   Algebra.Monoid.Core
   Algebra.Semigroup.Category.
 From Cats Require Import
-  Cat.Core.
+  Cat.Core
+  Cat.Functor.Core.
 
 Local Open Scope algebra_scope.
 
@@ -46,7 +47,7 @@ Notation "'B(' M ')'" := (MonoidCat@{_ _ _ Set} M)
 (** 恒等箭头将已有自态射半群扩展为幺半群；特别地，这给出指定单对象范畴的
     反向构造，不重复保存复合。 *)
 
-Program Definition EndHasUnit (C : Cat) (X : @Ob C)
+Program Definition EndHasUnit (C : Cat) (X : C)
   : @HasUnit (HomSet X X) (hasMagma (EndMagma C X))
   :=
   {|mul_unit := id[X]
@@ -61,6 +62,26 @@ Program Definition EndHasUnit (C : Cat) (X : @Ob C)
 
 (** 现有幺半群呈现复用选定自态射半群及恒等扩充，不重建复合。 *)
 
-Definition EndMonoid (C : Cat) (X : @Ob C)
+Definition EndMonoid (C : Cat) (X : C)
   : Monoid
   := MonoidOfSemigroup (EndSemigroup C X) (EndHasUnit C X).
+
+(** The inclusion of the endomorphism monoid sends its sole object
+    to [X] and keeps each arrow unchanged. *)
+
+(** 自态射幺半群的嵌入把唯一对象送到 [X]，保持各个态射不变。 *)
+
+Program Definition EndMonoidInclusionF (C : Cat) (X : C)
+  : Fct (MonoidCat (EndMonoid C X)) C
+  :=
+  {|fobj _ := X
+  ; fmap _ _ f := f
+  ; isFct :=
+    {|fmap_proper := _
+    ; fmap_id := _
+    ; fmap_comp := _
+    |}
+  |}.
+Next Obligation. intros f g H. exact H. Qed.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.

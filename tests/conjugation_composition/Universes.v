@@ -1,4 +1,4 @@
-From Cats Require Import Algebra.Monoid.ConjugationComposition
+From Cats Require Import Algebra.Monoid.Conjugation
   Cat.Core Cat.Functor.Core Cat.Natural.
 
 Section IndependentSizes.

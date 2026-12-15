@@ -1,4 +1,4 @@
-From Cats Require Export Algebra.Monoid.ConjugationComposition.
+From Cats Require Export Algebra.Monoid.Conjugation.
 From Cats Require Import Cat.Core Cat.Groupoid.Core Cat.CatCat
   Cat.Functor.Core Cat.Natural.
 

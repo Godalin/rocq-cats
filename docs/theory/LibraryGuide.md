@@ -60,22 +60,14 @@ and dependent type theory.
   [Setoid groups](../../theories/Algebra/Group/Core.v) give
   [single-object groupoids](../../theories/Algebra/Group/Category.v).
   [Conjugation of endomorphism monoids](../../theories/Algebra/Monoid/Conjugation.v)
-  reuses functor transport along a specified object isomorphism, retaining
-  its supplied inverse. Reverse conjugation gives natural inverse
-  comparisons with unit components; equality of forward maps suffices
-  without comparing the selected inverse records.
-  [Identity and composition comparisons](../../theories/Algebra/Monoid/ConjugationComposition.v)
-  retain unit comparison components and their selected unit inverses.
-  The three-stage paths agree by specified natural-transformation equality,
-  including base associativity and the functor associator; both unit paths
-  include the corresponding functor unitors. No equality of functor or
-  inverse-witness records is needed. Actual cocycle permutations test the
-  reverse order of the selected composite inverse.
-  [Changing the specified conjugating isomorphism](../../theories/Algebra/Monoid/ConjugationChange.v)
-  gives a natural isomorphism between any two parallel conjugations, with
-  component the new forward map after the old selected reverse. Its explicit
-  inverse, identity/composition coherence and agreement with the earlier
-  identity-component comparison use only specified equality.
+  transports arrows along a specified object isomorphism using its stored
+  inverse. The inverse, identity, composition and equal-arrow comparisons
+  all use [`monoid_fct_iso`](../../theories/Algebra/Monoid/Presentation.v).
+  Their components and inverses are units. The coherence laws account for
+  the base associativity, functor associator and both functor unitors.
+  Changing from $i$ to a parallel isomorphism $j$ gives a comparison with
+  component $j \circ i^{-1}$. It composes coherently and agrees with the
+  unit comparison when the forward arrows agree.
   [The actual Boolean comparison](../../theories/Instance/Bool/CocycleConjugationChange.v)
   exhibits inner transport naturally isomorphic to the identity while its
   comparison is not a unit and its native action is not identity transport.
@@ -313,10 +305,10 @@ and dependent type theory.
   classification. Specified-equality transport keeps the given left/right
   maps and their same inverse witnesses. This adds no code bundle or global action.
 
-  [Optional square multiplication](../../theories/Algebra/Monoid/Square.v)
-  uses the original product category and endomorphism monoid. Given the
-  monoid's commutativity witness, its native multiplication is a functor
-  from that square, with no new structure, default or product choice.
+  [The square of a monoid](../../theories/Algebra/Monoid/Square.v)
+  is the endomorphism monoid in the product category. The first projection
+  retracts the inclusion $x \mapsto (x,1)$ for every monoid. Commutativity
+  makes multiplication a functor out of the same square.
 
   [Cocycle pointwise multiplication](../../theories/Instance/Set/Simplicial/Cocycle/Pointwise.v)
   combines the original pair/join with that coefficient functor for maps
@@ -328,9 +320,7 @@ and dependent type theory.
   the postcomposition law uses their original multiplication-preservation
   witness, not equality of the commutativity evidence.
 
-  [Square-coordinate splittings](../../theories/Algebra/Monoid/Square.v)
-  require only the original monoid and its unit, without commutativity or
-  inverses. [Coefficient retractions](../../theories/Instance/Set/Simplicial/Cocycle/Split.v)
+  [Coefficient retractions](../../theories/Instance/Set/Simplicial/Cocycle/Split.v)
   induce actual retractions under a single pointwise equation, with independent
   source/target coefficient sizes.
   [Rank-one factorization](../../theories/Instance/Bool/CocyclePairRankOne.v)

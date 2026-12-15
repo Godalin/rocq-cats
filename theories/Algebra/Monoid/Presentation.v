@@ -2,8 +2,6 @@ From Cats Require Export
   Algebra.Monoid.Morphism
   Algebra.Monoid.Category
   Cat.OneObject.
-From Cats Require Import
-  Algebra.Monoid.Conjugation.
 
 Local Open Scope algebra_scope.
 
@@ -26,6 +24,20 @@ Program Definition MonoidOneObj (M : Monoid) : OneObj
 (** 从 [tt] 到 [tt] 运输态射时需要这条路径可计算。 *)
 
 Next Obligation. destruct X. reflexivity. Defined.
+
+(** Pointwise equality on the arrows of [B(M)] gives a natural
+    isomorphism with unit components and unit inverses. *)
+
+(** [B(M)] 上的态射作用逐点相等给出自然同构，各分量及其逆都是单位元。 *)
+
+Definition monoid_fct_iso {M N : Monoid} (F G : Fct B(M) B(N))
+    (E : ∀ x : M, @fmap _ _ F tt tt x ≈S @fmap _ _ G tt tt x)
+  : F ≅N G.
+Proof.
+  refine (@OneFctIso (MonoidOneObj M) (MonoidOneObj N) F G _).
+  intro x. unfold one_map, sole_arrow. cbn.
+  destruct (F tt), (G tt). exact (E x).
+Defined.
 
 Program Definition MonoidMapF {M N : Monoid} (f : MonoidMapS M N)
   : Fct (MonoidCat M) (MonoidCat N)
