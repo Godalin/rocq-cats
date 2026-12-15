@@ -1,5 +1,5 @@
 From Cats Require Export Instance.Set.Simplicial.Cocycle.Product.
-From Cats Require Import Algebra.Monoid.SquareMultiplication
+From Cats Require Import Algebra.Monoid.Square
  Cat.Core Cat.Functor.Core Cat.Functor.FiniteProducts Cat.Natural Instance.Set.Product.
 Local Open Scope algebra_scope.
 

@@ -1,5 +1,5 @@
 From Cats Require Export Instance.Bool.CocyclePairNormalForm
-  Algebra.Monoid.SquareSplit Instance.Set.Simplicial.Cocycle.Split.
+  Algebra.Monoid.Square Instance.Set.Simplicial.Cocycle.Split.
 From Cats Require Import Instance.Bool.CocycleModel Cat.Core Cat.Functor.Core Cat.Natural.
 
 (** * Rank-One Factorization through the Single Boolean Model

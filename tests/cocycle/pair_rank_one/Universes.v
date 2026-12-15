@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Set.Simplicial.Cocycle.Split Algebra.Monoid.SquareSplit
+From Cats Require Import Instance.Set.Simplicial.Cocycle.Split Algebra.Monoid.Square
   Cat.Core Cat.Functor.Core Cat.Natural.
 Section IndependentSizes.
 Universes h e l k q m u p.

@@ -313,7 +313,7 @@ and dependent type theory.
   classification. Specified-equality transport keeps the given left/right
   maps and their same inverse witnesses. This adds no code bundle or global action.
 
-  [Optional square multiplication](../../theories/Algebra/Monoid/SquareMultiplication.v)
+  [Optional square multiplication](../../theories/Algebra/Monoid/Square.v)
   uses the original product category and endomorphism monoid. Given the
   monoid's commutativity witness, its native multiplication is a functor
   from that square, with no new structure, default or product choice.
@@ -328,7 +328,7 @@ and dependent type theory.
   the postcomposition law uses their original multiplication-preservation
   witness, not equality of the commutativity evidence.
 
-  [Square-coordinate splittings](../../theories/Algebra/Monoid/SquareSplit.v)
+  [Square-coordinate splittings](../../theories/Algebra/Monoid/Square.v)
   require only the original monoid and its unit, without commutativity or
   inverses. [Coefficient retractions](../../theories/Instance/Set/Simplicial/Cocycle/Split.v)
   induce actual retractions under a single pointwise equation, with independent

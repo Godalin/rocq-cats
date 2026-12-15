@@ -1,4 +1,4 @@
-From Cats Require Import Algebra.Monoid.SquareMultiplication
+From Cats Require Import Algebra.Monoid.Square
  Cat.Core Cat.Product.Core Cat.Functor.Core.
 Local Open Scope algebra_scope.
 Section GivenMonoid.
