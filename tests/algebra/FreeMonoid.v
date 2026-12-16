@@ -1,8 +1,10 @@
 From Cats Require Import
   Cat.Functor.Core
   Cat.Adjunction
+  Cat.Natural
   Instance.Set.Core
-  Instance.Set.Word
+  Instance.Bool.Group
+  Instance.Set.Automaton
   Instance.Set.Writer.
 
 Local Open Scope algebra_scope.
@@ -29,3 +31,51 @@ Example writer_word (X : SetCat@{u u _ _}) (x : X) (a : G)
   := eq_refl.
 
 End LargeAlphabet.
+
+(** The output can live above the alphabet. The action comparison
+    also allows different sizes for elements and equality witnesses. *)
+
+Section Levels.
+Universes u e o p.
+Constraint Set < u, u < e, e < o, o < p.
+Context (A : SetC@{u u}) (O : SetC@{o p}) (D : Automaton A O).
+
+Example rewrite_run (w v : FreeMonoid A) (H : w ≈S v) (q : D)
+  : run D w q ≈S run D v q.
+Proof. rewrite H. reflexivity. Qed.
+
+Context (M : Monoid@{u e e}) (C : Cat@{u o p p p}) (F : Fct B(M) C).
+
+Example recover_action : ActionOfMapF (action_map F) ≅N F
+  := action_roundtrip_iso F.
+
+Example recover_equivariant (α : F ⇒ F)
+  : EquivariantN (nat_equivariant α) ≈N α.
+Proof. apply equivariant_ext. reflexivity. Qed.
+
+End Levels.
+
+(** Noncommuting updates distinguish the two conventions for reading
+    words. Both state and observation must compute through the functors. *)
+
+Definition one_bit := LastLetter (A := BoolS) false.
+Definition two_bits := LastTwo (A := BoolS) false.
+Definition bit := letter_resp BoolS.
+
+Example empty_input : behavior_resp one_bit 1 = false := eq_refl.
+
+Example read_forward
+  : behavior_resp one_bit (bit false ⋅ bit true) = true
+  := eq_refl.
+
+Example read_backward
+  : behavior_resp one_bit (bit true ⋅ bit false) = false
+  := eq_refl.
+
+Example shift_register
+  : run two_bits (bit true ⋅ bit false) (false,true) = (true,false)
+  := eq_refl.
+
+Example project_register (w : FreeMonoid BoolS)
+  : behavior_resp two_bits w ≈S behavior_resp one_bit w
+  := last_two_behavior (A := BoolS) false w.

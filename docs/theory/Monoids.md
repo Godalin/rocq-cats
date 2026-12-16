@@ -65,6 +65,38 @@ smallest object universe, `Set`. The comparison uses the underlying
 [`Algebra.Monoid.Category.MonoidCat`](../../theories/Algebra/Monoid/Category.v)
 at an independent object level, still with object type `unit`.
 
+## Words, actions and automata
+
+The [free monoid](../../theories/Instance/Set/Word.v) on a setoid $A$
+uses the same countable sum of finite powers as
+[Writer](../../theories/Instance/Set/Writer.v). Each representative
+contains a length and a tuple of letters. The sum and its product
+mediators use a common universe bound for the carrier and its equality.
+This bound can lie strictly above `Set`.
+
+`FreeMonoidAdj` expresses the correspondence
+$\mathrm{Monoids}(A^*,M) \cong \mathrm{SetCat}(A,U M)$.
+The unit `letter_resp` inserts a single letter. In the other direction,
+`extend_letters` folds a word using the given interpretation of letters
+and the multiplication in $M$. The general free-object construction
+supplies functoriality and the adjunction.
+
+An [action](../../theories/Algebra/Monoid/Action.v) on an object $X$
+of $C$ is a functor $B(M) \to C$ taking the sole object to $X$.
+`action_map` reads its homomorphism into the endomorphism monoid.
+An equivariant map gives a natural transformation, determined by the
+component at the sole object. For a free monoid, `equivariant_letters`
+reduces this condition to one square per letter.
+
+A [word automaton](../../theories/Instance/Set/Automaton.v) uses
+endomorphisms in the opposite category. This makes the run a right
+action, so $\mathrm{run}(vw,q) = \mathrm{run}(w,\mathrm{run}(v,q))$.
+A simulation preserves the output on every word if it preserves the
+start state, letter transitions and observations. For example, the
+second projection from a two-letter shift register to a one-letter
+register satisfies these conditions. The [tests](../../tests/algebra/FreeMonoid.v)
+run both orders of two distinct Boolean letters to check the convention.
+
 ## Restricting the comparisons to groups
 
 Adding chosen inverses changes the objects in each presentation. All
