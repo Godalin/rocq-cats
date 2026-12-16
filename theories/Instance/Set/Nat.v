@@ -1,7 +1,7 @@
 From Stdlib Require Import Arith.PeanoNat.
 From Cats Require Import
   Cat.Core
-  Order.Core
+  Order.Lattice
   Topos.Nat.
 From Cats Require Import
   Instance.Nat.Order
@@ -108,3 +108,48 @@ Qed.
 
 Definition succ_monotone : is_monotone NatPoset NatPoset S
   := λ x y h, h.
+
+(** ** Minimum and Maximum
+
+    Use the arithmetic bounds to build computational comparisons.
+    The chosen operations reduce to [Nat.min] and [Nat.max]. *)
+
+(** ** 最小值与最大值
+
+    由算术界构造可计算的比较。选定的运算归约为 [Nat.min] 和 [Nat.max]。 *)
+
+Definition NatPoset_HasMeet : HasMeet NatPoset.
+Proof.
+  refine {|meet (x y : NatPoset) := Nat.min x y; meet_universal := _|}.
+  intros x y. split.
+  - split; apply nat_le_of_le; [apply Nat.le_min_l | apply Nat.le_min_r].
+  - intros z h k. apply nat_le_of_le, Nat.min_glb;
+      apply nat_le_to_le; assumption.
+Defined.
+
+Definition NatPoset_HasJoin : HasJoin NatPoset.
+Proof.
+  refine (JoinOfUniversal (S := NatPoset) Nat.max _).
+  intros x y. split.
+  - split; apply nat_le_of_le; [apply Nat.le_max_l | apply Nat.le_max_r].
+  - intros z h k. apply nat_le_of_le, Nat.max_lub;
+      apply nat_le_to_le; assumption.
+Defined.
+
+Definition NatLattice : Lattice
+  := LatticeOfHasLattice NatPoset
+       (MakeHasLattice NatPoset NatPoset_HasMeet NatPoset_HasJoin).
+
+(** Zero is least and minimum distributes over maximum. *)
+
+(** 零为最小元，最小值对最大值满足分配律。 *)
+
+Definition NatLatticeWithBottom : LatticeWithBottom
+  := LatticeWithBottomOfLattice NatLattice
+       (BottomOfLeast (S := NatLattice) 0 (λ _, tt)).
+
+Definition NatDistributiveLattice : DistributiveLattice.
+Proof.
+  refine (DistributiveLatticeOfLattice NatLattice _).
+  constructor. exact Nat.min_max_distr.
+Defined.

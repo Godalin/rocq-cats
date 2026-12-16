@@ -66,6 +66,12 @@ and dependent type theory.
   For [natural numbers](../../theories/Instance/Set/Nat.v),
   `MonotoneF succ_monotone` acts on `NatOrderCat` and preserves each
   computational comparison witness unchanged.
+  [Lattices](../../theories/Order/Lattice.v) combine two semilattices
+  over one poset. [Finite bounds](../../theories/Order/Bounds.v) transfer
+  meets, joins, greatest and least elements to products, coproducts,
+  terminal and initial objects in either direction. The choices are
+  explicit. On natural numbers the two binary operations compute to
+  minimum and maximum.
 
 - [Three views of a monoid](Monoids.md) compares setoid monoids, cartesian
   monoid objects and strict one-object categories. The comparison explains

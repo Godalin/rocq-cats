@@ -1,6 +1,10 @@
 From Cats Require Import
   Order.Presentation
+  Order.Bounds
   Cat.CatCat
+  Cat.Terminal
+  Cat.Product.Core
+  Cat.Coproduct.Core
   Instance.Nat.Order
   Instance.Set.Nat.
 
@@ -67,14 +71,14 @@ Program Definition fine : Preorder
 Definition comparison_only : is_monotone coarse fine (λ x, x)
   := λ _ _ h, h.
 
-Example unequal_isomorphic : 0 ≅[OrderCat fine] 1
-  := snd (@order_iso fine 0 1) (tt,tt).
+Example unequal_isomorphic : 0%nat ≅[OrderCat fine] 1%nat
+  := snd (@order_iso fine 0%nat 1%nat) (tt,tt).
 
 Example equality_fails
   : ¬ Proper (carrier_equiv coarse ==> carrier_equiv fine)
         (λ x : coarse, x).
 Proof.
-  intro H. pose proof (H 0 1 (tt,tt)) as E. discriminate E.
+  intro H. pose proof (H 0%nat 1%nat (tt,tt)) as E. discriminate E.
 Qed.
 
 (** The two parent paths select exactly the same category. *)
@@ -112,7 +116,7 @@ End Skeletal.
     poset. Skeletality uses exactly this selected equality. *)
 
 Example distinct_representatives
-  : @ObEq (PosetThinCat coarse) _ 0 1
+  : @ObEq (PosetThinCat coarse) _ 0%nat 1%nat
   := (tt,tt).
 
 Example fine_not_skeletal
@@ -122,3 +126,49 @@ Proof.
   intro H. pose proof (@ob_eq_of_iso _ _ H _ _ unequal_isomorphic) as E.
   discriminate E.
 Qed.
+
+(** The two paths share the very same order. Each mediator reduces to
+    the input bound witness even at independent universe levels. *)
+
+Section FiniteBounds.
+Universes u e r.
+Constraint u < e, e < r.
+Context (P : Poset@{u e r}) `{!HasLattice P}
+    `{!HasTop P} `{!HasBottom P}.
+
+Example rewrite_bounds (x y z : P) (E : x ≈S y)
+  : (x ⊔ z) ⊓ x ≈S (y ⊔ z) ⊓ y.
+Proof. rewrite E. reflexivity. Qed.
+
+Example pairing_witness (x y z : P) (f : z ≤ x) (g : z ≤ y)
+  : @pair (OrderCat P) (OrderCat_HasProduct P) x y z f g
+  = leq_meet f g
+  := eq_refl.
+
+Example copairing_witness (x y z : P) (f : x ≤ z) (g : y ≤ z)
+  : @copair (OrderCat P) (OrderCat_HasCoproduct P) x y z f g
+  = join_leq f g
+  := eq_refl.
+
+Example recovered_top
+  : @top P _ (@HasTopOfTerminal P (OrderCat_HasTerminal P)) = (⊤ : P)
+  := eq_refl.
+
+Example recovered_bottom
+  : @bottom P _ (@HasBottomOfInitial P (OrderCat_HasInitial P)) = (⊥ : P)
+  := eq_refl.
+
+End FiniteBounds.
+
+Example shared_order (L : BoundedDistributiveLattice)
+  : (BoundedDistributiveLatticeToBoundedLattice L : Poset)
+  = (BoundedDistributiveLatticeToDistributiveLattice L : Poset)
+  := eq_refl.
+
+Example natural_product
+  : @Prod NatOrderCat (OrderCat_HasProduct NatLattice) 4 7 = 4
+  := eq_refl.
+
+Example natural_coproduct
+  : @Coprod NatOrderCat (OrderCat_HasCoproduct NatLattice) 4 7 = 7
+  := eq_refl.
