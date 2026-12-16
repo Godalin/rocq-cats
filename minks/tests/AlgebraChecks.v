@@ -36,6 +36,7 @@ Minks.Struct ProductMagma
   extends Magma
   with  hasMagma as product.
 Minks.Inspect hasMul.
+Minks.Inspect Ring.
 
 Minks.Struct ProductFirst
   extends ProductMagma, Rng.

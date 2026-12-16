@@ -188,7 +188,9 @@ Elpi Accumulate lp:{{
     if (Head = none) (if (primary-base Cs C) (Mode = " [Coercion]") (Mode = " [explicit]"))
       (if (auto-instance Cs C) (Mode = " [instance]") (Mode = " [explicit]")),
     type-text Env Parents Mode Key Ty Line,
-    if (History = [_ | _]) (Retired = ["    Retired keys: " ^ {bracketed History}]) (Retired = []).
+    if (History = [_ | _])
+      (Row is "    Retired keys: " ^ {bracketed History}, Retired = [Row])
+      (Retired = []).
 
   pred print-struct i:list struct-parent, i:id, i:list id, i:list inductive, i:labels,
       i:list comp, i:list struct-conversion, i:list constant, i:list (pair inductive (list id)).
