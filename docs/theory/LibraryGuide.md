@@ -933,6 +933,10 @@ extraction itself needs neither products nor joint monicity.
 [Topos.RelationSpanPreservation](../../theories/Topos/RelationSpanPreservation.v)
 uses that same extracted factor in the original quotient map and compares it
 with any explicit span map over the same base arrow.
+[Relation operations](../../theories/Cat/RelationSpanEquivalence.v)
+recover reflexivity and symmetry maps from their actions on generalized
+elements. Joint monicity gives representation and involutivity of reversal.
+Transitivity uses a single supplied pullback of composable witnesses.
 
 Full doctrine packaging, exactness and meaningful models remain separate.
 The optional [ambient coproducts](../../theories/Topos/Coproduct.v) take the join
