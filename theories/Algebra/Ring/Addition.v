@@ -23,7 +23,8 @@ Minks.Struct AddMonoid@{u p l}
 
 Minks.Struct AddGroup@{u p l}
   extends AddMonoid@{u p l}
-  with  hasNeg : HasInverse.
+  with  hasNeg : HasInverse
+  exports HasAddGroup [baseSet].
 
 Infix "+" := (@mul _ (AddMonoid_hasAdd _))
   (at level 50, left associativity)
@@ -120,3 +121,34 @@ Proof.
 Qed.
 
 End Negatives.
+
+(** ** Additive Maps
+
+    A respectful map preserving sums preserves zero by cancellation.
+    It then takes negatives to negatives by uniqueness. *)
+
+(** ** 加法映射
+
+    保持和的保相等映射由消去律保持零元，再由唯一性保持相反数。 *)
+
+Section AdditiveMaps.
+Context {A B : AddGroup}.
+
+Definition is_additive (f : A →r B)
+  := ∀ x y, f (x + y) ≈S f x + f y.
+
+Context {f : A →r B} (H : is_additive f).
+
+Lemma additive_zero : f 0 ≈S 0.
+Proof.
+  apply (add_cancel_l (f 0)).
+  rewrite <- (H 0 0), add_zero_l, add_zero_r. reflexivity.
+Qed.
+
+Lemma additive_neg (x : A) : f (- x) ≈S - (f x).
+Proof.
+  apply neg_unique. rewrite <- (H (- x) x), add_neg_l.
+  apply additive_zero.
+Qed.
+
+End AdditiveMaps.

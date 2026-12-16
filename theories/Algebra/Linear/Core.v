@@ -1,0 +1,128 @@
+From Cats Require Export
+  Algebra.Ring.Division.
+
+Local Open Scope algebra_scope.
+
+(** * Left Modules and Vector Spaces
+
+    Fix the ring of scalars. Its addition and the addition of
+    vectors may live on different setoids at unrelated sizes. *)
+
+(** * 左模与向量空间
+
+    固定标量环。标量加法和向量加法可以定义在大小互不相关的两个广集上。 *)
+
+Reserved Infix "•" (at level 40, left associativity).
+
+Minks.Mixin HasScalarAction (R : Ring) (V : AddGroup)
+  :=
+  { scale : R → V → V
+      where "a • x" := (scale a x)
+        : algebra_scope
+  ; scale_proper :: Proper ([≈S] ==> [≈S] ==> [≈S]) scale
+  ; scale_one (x : V) : 1 • x ≈S x
+  ; scale_mul (a b : R) (x : V) : (a ⋅ b) • x ≈S a • (b • x)
+  ; scale_add (a b : R) (x : V) : (a + b) • x ≈S a • x + b • x
+  ; scale_sum (a : R) (x y : V) : a • (x + y) ≈S a • x + a • y
+  }.
+
+Arguments scale {_ _ _} _ _.
+Arguments scale_one {_ _ _} _.
+Arguments scale_mul {_ _ _} _ _ _.
+Arguments scale_add {_ _ _} _ _ _.
+Arguments scale_sum {_ _ _} _ _ _.
+
+Infix "•" := scale
+  : algebra_scope.
+
+Minks.Struct LeftModule@{u e l v p k s t} (R : Ring@{u e l})
+  over vectors : AddGroup@{v p k}
+  with  hasScalarAction as hasScalarAction :
+          HasScalarAction@{s t k l u e v p} [R, vectors].
+
+(** A field supplies the scalar ring. There is no extra operation
+    on the vectors. *)
+
+(** 域提供标量环，向量上无需增加运算。 *)
+
+Definition VectorSpace (K : Field) := LeftModule K.
+
+(** Left multiplication acts on the additive group of the ring.
+    The order of the factors works for noncommutative rings. *)
+
+(** 左乘作用于环的加法群，乘法次序也适用于非交换环。 *)
+
+Program Definition RegularModule (R : Ring) : LeftModule R
+  := MakeLeftModule R R
+    {|scale a x := a ⋅ x
+    ; scale_proper := _
+    ; scale_one := _
+    ; scale_mul := _
+    ; scale_add := _
+    ; scale_sum := _
+    |}.
+Next Obligation. apply mul_proper. Qed.
+Next Obligation. apply mul_unit_l. Qed.
+Next Obligation. apply mul_assoc. Qed.
+Next Obligation. apply mul_add_r. Qed.
+Next Obligation. apply mul_add_l. Qed.
+
+Definition SelfSpace (K : Field) : VectorSpace K := RegularModule K.
+
+(** ** Fixing One Argument
+
+    Both partial applications are additive. This gives both zero
+    laws and both sign rules without additional action fields. *)
+
+(** ** 固定一个参数
+
+    分别固定数乘的两个参数都得到加法映射。
+    因此两条零元律和两条符号律均无需增加作用字段。 *)
+
+Section PartialActions.
+Context {R : Ring} {V : LeftModule R}.
+
+Program Definition scale_resp (a : R) : V →r V
+  := MakeFunS_resp {|resp_func x := a • x|}.
+Next Obligation.
+  intros x y H. apply scale_proper; [reflexivity|exact H].
+Qed.
+
+Program Definition orbit_resp (x : V) : R →r V
+  := MakeFunS_resp {|resp_func a := a • x|}.
+Next Obligation.
+  intros a b H. apply scale_proper; [exact H|reflexivity].
+Qed.
+
+Lemma scale_additive (a : R) : is_additive (scale_resp a).
+Proof. intros x y. apply scale_sum. Qed.
+
+Lemma orbit_additive (x : V) : is_additive (orbit_resp x).
+Proof. intros a b. apply scale_add. Qed.
+
+Lemma scale_zero_l (x : V) : (0 : R) • x ≈S 0.
+Proof. exact (additive_zero (orbit_additive x)). Qed.
+
+Lemma scale_zero_r (a : R) : a • (0 : V) ≈S 0.
+Proof. exact (additive_zero (scale_additive a)). Qed.
+
+Lemma scale_neg_l (a : R) (x : V) : (- a) • x ≈S - (a • x).
+Proof. exact (additive_neg (orbit_additive x) a). Qed.
+
+Lemma scale_neg_r (a : R) (x : V) : a • (- x) ≈S - (a • x).
+Proof. exact (additive_neg (scale_additive a) x). Qed.
+
+End PartialActions.
+
+(** Nonzero scalars act by cancellable maps on a vector space. *)
+
+(** 向量空间上的非零标量作用可以消去。 *)
+
+Lemma scale_cancel {K : Field} {V : VectorSpace K} (a : K)
+    (h : nonzero a) (x y : V) (H : a • x ≈S a • y)
+  : x ≈S y.
+Proof.
+  transitivity (recip a h • (a • x)).
+  - rewrite <- scale_mul, (mul_recip_l a h), scale_one. reflexivity.
+  - rewrite H, <- scale_mul, (mul_recip_l a h), scale_one. reflexivity.
+Qed.
