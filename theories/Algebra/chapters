@@ -20,6 +20,12 @@ Group/Category.v
 Ring/Category.v
 Monoid/Presentation.v
 Group/Presentation.v
+Ring/Preadditive.v
+Linear/Core.v
+Linear/Morphism.v
+Linear/Additive.v
+Linear/Presentation.v
+Linear/Product.v
 Monoid/Conjugation.v
 Group/Conjugation.v
 Group/ConjugationFamily.v

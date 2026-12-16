@@ -3,6 +3,8 @@ Isomorphism.v
 Functor/Core.v
 Natural.v
 OneObject.v
+Restricted.v
+Preadditive.v
 Yoneda.v
 Presheaf
 Terminal.v

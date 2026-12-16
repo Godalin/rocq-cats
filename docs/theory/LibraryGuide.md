@@ -104,6 +104,13 @@ and dependent type theory.
   [two-element field](../../theories/Instance/Bool/Field.v), addition
   is xor and multiplication is conjunction.
 
+- [Left modules and vector spaces](../../theories/Algebra/Linear/Core.v)
+  fix the scalar ring or field. [Linear maps](../../theories/Algebra/Linear/Morphism.v)
+  form a preadditive category. The [two equivalences](Monoids.md#rings-and-modules)
+  interpret rings as one-object preadditive categories and modules as
+  additive functors. The [plane](../../theories/Algebra/Linear/Product.v)
+  gives a noncommutative endomorphism ring over any field.
+
 - [Three views of a monoid](Monoids.md) compares setoid monoids, cartesian
   monoid objects and strict one-object categories. The comparison explains
   which natural isomorphisms express equality of homomorphisms.
@@ -1017,7 +1024,7 @@ object from the Topos structure; this batch preserves the existing ETCS field.
 
 - [Algebra](../../theories/Algebra/): setoid monoids and groups, their
   single-object categorical interpretations, endomorphism structures,
-  regular actions, and the hierarchy from semirings to fields.
+  regular actions, rings, modules and vector spaces.
   The algebraic core modules depend on foundational sets, not categories.
 - [Set](../../theories/Set/): foundational sets with designated Type-valued equality.
   [Core](../../theories/Set/Core.v) defines `SetC`;

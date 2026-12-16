@@ -146,3 +146,50 @@ object level to exceed the bound on group laws. The functor hom-setoids
 then need a larger carrier level. Packaging the comparison as `≃C`
 in `CatCat` requires a common ambient size for the two categories.
 Choose that bound large enough to contain the functors.
+
+## Rings and modules
+
+What happens when the arrows can be added? A
+[preadditive category](../../theories/Cat/Preadditive.v) equips each
+hom-setoid with an abelian group and requires composition to distribute
+over addition in both arguments. At any object $X$, this makes
+$\mathrm{End}(X)$ a ring with product $g \cdot f = g \circ f$.
+Postcomposition makes $\mathrm{Hom}(W,X)$ a left module over that ring.
+
+A [ring](../../theories/Algebra/Ring/Preadditive.v) gives the converse
+construction on the category with sole object $\mathrm{tt}$. Its addition
+is the original ring addition. The comparison uses the same chosen object,
+contraction and equality of functors as for monoids. It restricts the
+arrows to unital ring homomorphisms on one side and additive functors
+on the other. Commutativity of multiplication is an additional law.
+
+For a fixed ring $R$, a [left module](../../theories/Algebra/Linear/Core.v)
+is an additive group $V$ with a scalar action. Its
+[representation](../../theories/Algebra/Linear/Presentation.v) sends
+$\mathrm{tt}$ to $V$ and $a$ to the additive map $x \mapsto a \cdot x$.
+The two distributive laws have different roles.
+
+- $a \cdot (x+y) = a \cdot x + a \cdot y$ makes each arrow additive.
+- $(a+b) \cdot x = a \cdot x + b \cdot x$ makes the functor additive.
+
+A natural transformation has one component, an additive map. Naturality
+at $a$ says exactly that this map commutes with scaling by $a$. In
+both comparisons the two round trips are naturally isomorphic to the
+identities and satisfy the triangle laws.
+
+```coq
+From Cats Require Import
+  Algebra.Linear.Presentation
+  Algebra.Linear.Product.
+
+Check ring_one_obj_equiv : Rings ≃C OneObjPreadditives.
+Check module_representation_equiv
+  : ∀ R : Ring, Modules R ≃C Representations R.
+Check plane_noncomm.
+```
+
+The [plane](../../theories/Algebra/Linear/Product.v) gives a test of the
+multiplication order. Let $p(x,y)=(x,x)$ and $q(x,y)=(y,y)$. Then
+$(p \cdot q)(1,0)=(0,0)$ while $(q \cdot p)(1,0)=(1,1)$.
+The [computation test](../../tests/algebra/Linear.v) uses the two-element
+field. The proof works over every field.
