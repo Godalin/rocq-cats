@@ -10,10 +10,14 @@ Group/Core.v
 Group/Morphism.v
 Group/Abelian.v
 Group/Transport.v
+Ring/Addition.v
+Ring/Core.v
+Ring/Division.v
 Magma/Category.v
 Semigroup/Category.v
 Monoid/Category.v
 Group/Category.v
+Ring/Category.v
 Monoid/Presentation.v
 Group/Presentation.v
 Monoid/Conjugation.v

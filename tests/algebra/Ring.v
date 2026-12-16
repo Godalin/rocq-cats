@@ -1,5 +1,6 @@
 From Cats Require Import
-  Algebra.Ring.Core
+  Algebra.Ring.Category
+  Instance.Bool.Field
   Instance.Nat.Semiring.
 
 Local Open Scope algebra_scope.
@@ -48,3 +49,46 @@ Example shared_rng (R : CommRing)
 Example commutative_product {R : CommRng} (x y : R)
   : x ⋅ y ≈S y ⋅ x.
 Proof. apply mul_comm. Qed.
+
+Section Division.
+Universes u e l v k.
+Constraint e < u, u < l, l < v, v < k.
+Context (F : Field@{u e l}) (x y : F).
+
+Example chosen_field : FieldOfIsField F (FieldToIsField F) = F
+  := eq_refl.
+
+Example field_commutes : x ⋅ y ≈S y ⋅ x.
+Proof. apply mul_comm. Qed.
+
+Example same_recip (h h' : nonzero x) : recip x h ≈S recip x h'.
+Proof. apply (recip_proper h h'). reflexivity. Qed.
+
+Example large_units : AbGroup@{v e k} := NonzeroAbGroup F.
+
+Example inverse_computes (h : nonzero x)
+  : ((x; h) : large_units)⁻¹.1 = recip x h
+  := eq_refl.
+
+Example iso_inverse (h : nonzero x)
+  : (fst (nonzero_iff_iso x) h).1 = recip x h
+  := eq_refl.
+
+Example unit_forward (h : nonzero x)
+  : ((NonzeroUnitIso F).1.1 (x; h)).1 = x
+  := eq_refl.
+
+Example unit_backward (a : UnitGroup F)
+  : ((NonzeroUnitIso F).2.1.1 a).1 = a.1
+  := eq_refl.
+
+End Division.
+
+Example characteristic_two : (1 : BoolField) + 1 = false := eq_refl.
+Example bool_product : (1 : BoolField) ⋅ 1 = true := eq_refl.
+Example bool_inverse : recip (1 : BoolField) one_ne_zero = true := eq_refl.
+
+Example zero_not_iso : ¬ @is_iso B(BoolField) tt tt 0.
+Proof.
+  intro i. apply (snd (nonzero_iff_iso (0 : BoolField)) i). reflexivity.
+Qed.

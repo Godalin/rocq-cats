@@ -91,6 +91,19 @@ and dependent type theory.
   elimination adds the Boolean law of excluded middle, as in the
   [two-element algebra](../../theories/Instance/Bool/Order.v).
 
+- [Semirings, rngs and rings](../../theories/Algebra/Ring/Core.v) share
+  one setoid with distinct additive and multiplicative operations.
+  [Natural numbers](../../theories/Instance/Nat/Semiring.v) supply the
+  semiring laws directly. In a rng, distributivity and additive
+  cancellation imply both zero laws.
+  [Division rings and fields](../../theories/Algebra/Ring/Division.v)
+  choose a right inverse given a witness that the input differs from
+  zero. The other inverse law follows. The nonzero elements form a
+  [group isomorphic to the automorphism group](../../theories/Algebra/Ring/Category.v)
+  of the sole object of the multiplicative category. In the
+  [two-element field](../../theories/Instance/Bool/Field.v), addition
+  is xor and multiplication is conjunction.
+
 - [Three views of a monoid](Monoids.md) compares setoid monoids, cartesian
   monoid objects and strict one-object categories. The comparison explains
   which natural isomorphisms express equality of homomorphisms.
@@ -1002,8 +1015,9 @@ object from the Topos structure; this batch preserves the existing ETCS field.
 
 ## Repository layout
 
-- [Algebra](../../theories/Algebra/): setoid monoids and groups, their single-object
-  categorical interpretations, endomorphism structures, and regular actions.
+- [Algebra](../../theories/Algebra/): setoid monoids and groups, their
+  single-object categorical interpretations, endomorphism structures,
+  regular actions, and the hierarchy from semirings to fields.
   The algebraic core modules depend on foundational sets, not categories.
 - [Set](../../theories/Set/): foundational sets with designated Type-valued equality.
   [Core](../../theories/Set/Core.v) defines `SetC`;

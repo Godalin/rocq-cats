@@ -1,0 +1,168 @@
+From Cats Require Export
+  Algebra.Ring.Core.
+From Cats.Set Require Import
+  Subset.
+
+Local Open Scope algebra_scope.
+
+(** * Division Rings and Fields
+
+    A nonzero element refutes equality to the additive identity.
+    No decision procedure for equality is needed. *)
+
+(** * 除环与域
+
+    非零元素带有否定它等于加法零元的见证，无需判定相等。 *)
+
+Definition nonzero {A : AddMonoid} (x : A) := ¬ (x ≈S 0).
+
+(** Choose a right inverse only on nonzero inputs. The left inverse
+    law and independence of the nonzero witness follow below. *)
+
+(** 只为非零输入选择右逆。左逆律及对非零见证的无关性由下文推出。 *)
+
+Minks.Mixin HasReciprocal (S : SetC)
+    (A : HasMagma S) (Z : @HasUnit S A)
+  extends HasUnit S
+  :=
+  { one_nonzero : ¬ (mul_unit ≈S @mul_unit S A Z)
+  ; recip (x : S) : (¬ (x ≈S @mul_unit S A Z)) → S
+  ; mul_recip_r (x : S) (h : ¬ (x ≈S @mul_unit S A Z))
+      : mul x (recip x h) ≈S mul_unit
+  }.
+
+Arguments recip {_ _ _ _ _ _} _ _.
+Arguments mul_recip_r {_ _ _ _ _ _} _ _.
+
+Minks.Struct DivisionRing
+  extends Ring
+  with  hasReciprocal :
+          HasReciprocal [baseSet, hasAdd, hasZero, hasMul, hasOne].
+
+(** List the multiplicative commutative monoid first so [mul_comm]
+    selects multiplication even though addition also commutes. *)
+
+(** 先列出乘法交换幺半群，使 [mul_comm] 默认选取乘法的交换律。 *)
+
+Minks.Struct Field
+  extends CommMonoid, CommRing, DivisionRing
+  exports IsField [Ring].
+
+Canonical DivisionRingToAddMonoid.
+Canonical DivisionRingToAddGroup.
+Canonical DivisionRingToRng.
+Canonical FieldToAddMonoid.
+Canonical FieldToAddGroup.
+Canonical FieldToRng.
+Canonical FieldToRing.
+Canonical FieldToDivisionRing.
+
+(** ** Nonzero Elements
+
+    A second right inverse lets us apply uniqueness of a two-sided
+    inverse. This works even when multiplication is noncommutative. *)
+
+(** ** 非零元素
+
+    再取一次右逆，即可应用双侧逆的唯一性。乘法不必交换。 *)
+
+Section Reciprocals.
+Context {D : DivisionRing}.
+
+Lemma one_ne_zero : nonzero (1 : D).
+Proof. exact (@one_nonzero D _ _ _ _ (DivisionRing_hasReciprocal D)). Qed.
+
+Lemma recip_nonzero (x : D) (hx : nonzero x) : nonzero (recip x hx).
+Proof.
+  intro E. apply one_ne_zero.
+  transitivity (x ⋅ recip x hx).
+  - symmetry. apply mul_recip_r.
+  - rewrite E, mul_zero_r. reflexivity.
+Qed.
+
+Lemma recip_recip (x : D) (hx : nonzero x) (hy : nonzero (recip x hx))
+  : recip (recip x hx) hy ≈S x.
+Proof.
+  symmetry. apply (mul_inv_unique (recip x hx)); apply mul_recip_r.
+Qed.
+
+Lemma mul_recip_l (x : D) (hx : nonzero x) : recip x hx ⋅ x ≈S 1.
+Proof.
+  transitivity (recip x hx ⋅ recip (recip x hx) (recip_nonzero x hx)).
+  - apply mul_proper; [reflexivity|symmetry; apply recip_recip].
+  - apply mul_recip_r.
+Qed.
+
+Lemma recip_proper {x y : D} (hx : nonzero x) (hy : nonzero y)
+    (H : x ≈S y)
+  : recip x hx ≈S recip y hy.
+Proof.
+  apply (mul_inv_unique x).
+  - apply mul_recip_l.
+  - rewrite H. apply mul_recip_r.
+Qed.
+
+Lemma mul_nonzero (x y : D) (hx : nonzero x) (hy : nonzero y)
+  : nonzero (x ⋅ y).
+Proof.
+  intro E. apply hy.
+  transitivity (recip x hx ⋅ (x ⋅ y)).
+  - rewrite <- mul_assoc, mul_recip_l, mul_unit_l. reflexivity.
+  - rewrite E, mul_zero_r. reflexivity.
+Qed.
+
+End Reciprocals.
+
+(** ** The Multiplicative Group
+
+    Subset equality forgets the witnesses. Product and inverse
+    compute on the underlying elements of the division ring. *)
+
+(** ** 乘法群
+
+    子集相等忽略非零见证，乘法与逆运算在除环元素上计算。 *)
+
+Section Units.
+Universes u e l v k.
+Context (D : DivisionRing@{u e l}).
+
+Definition NonzeroS : SetC@{v e} := SubsetS@{e v u e} D (@nonzero D).
+
+Program Definition NonzeroMonoid : Monoid@{v e k}
+  := MakeMonoid NonzeroS
+    {|mul x y := (x.1 ⋅ y.1; mul_nonzero x.1 y.1 x.2 y.2)
+    ; mul_proper := _
+    |}
+    {|mul_assoc := _|}
+    {|mul_unit := ((1 : D); one_ne_zero)
+    ; isUnit :=
+        {|mul_unit_l := _
+        ; mul_unit_r := _
+        |}
+    |}.
+Next Obligation. intros x y H u v K. apply mul_proper; assumption. Qed.
+Next Obligation. apply mul_assoc. Qed.
+Next Obligation. apply mul_unit_l. Qed.
+Next Obligation. apply mul_unit_r. Qed.
+
+Program Definition NonzeroGroup : Group@{v e k}
+  := GroupOfMonoid NonzeroMonoid
+    {|inv x := (recip x.1 x.2; recip_nonzero x.1 x.2)
+    ; isInverse :=
+        {|mul_inv_l := _
+        ; mul_inv_r := _
+        |}
+    |}.
+Next Obligation. apply mul_recip_l. Qed.
+Next Obligation. apply mul_recip_r. Qed.
+
+End Units.
+
+(** Over a field this very group is abelian. *)
+
+(** 在域上，这个乘法群是阿贝尔群。 *)
+
+Program Definition NonzeroAbGroup@{u e l v k} (F : Field@{u e l})
+  : AbGroup@{v e k}
+  := AbGroupOfGroup (NonzeroGroup F) {|mul_comm := _|}.
+Next Obligation. apply mul_comm. Qed.
