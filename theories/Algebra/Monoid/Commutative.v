@@ -25,13 +25,17 @@ Minks.Mixin IsCommMagma (S : SetC)
 
 Arguments mul_comm {_ _ _} x y.
 
-(** A commutative monoid equips its own multiplication with commutativity. *)
+(** Commutativity can be shared before a unit is chosen. The two
+    parents of a commutative monoid use the same multiplication. *)
 
-(** 交换幺半群为其选定的乘法配备交换律。 *)
+(** 选定单位元之前即可共享交换律。交换幺半群的两个父结构使用同一乘法。 *)
+
+Minks.Struct CommMagma
+  extends Magma
+  with  isCommMagma : IsCommMagma.
 
 Minks.Struct CommMonoid
-  extends Monoid
-  with  isCommMagma : IsCommMagma.
+  extends Monoid, CommMagma.
 
 (** ** Exchanging the Middle Factors
 
