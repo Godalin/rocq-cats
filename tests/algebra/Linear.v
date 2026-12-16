@@ -1,5 +1,6 @@
 From Cats Require Import
-  Algebra.Linear.Morphism
+  Algebra.Linear.Presentation
+  Algebra.Linear.Product
   Instance.Bool.Field.
 
 Local Open Scope algebra_scope.
@@ -18,6 +19,15 @@ Example zero_vector : a • (0 : V) ≈S 0.
 Proof. apply scale_zero_r. Qed.
 
 Example orbit_computes : (orbit_linear V x).1 a = a • x := eq_refl.
+
+Example recover_scale
+  : @scale R _ (hasScalarAction R
+      (ModuleOfRepresentation (ModuleRepresentation V))) a x = a • x
+  := eq_refl.
+
+Example recover_linear (f : LinearMapS V V)
+  : (LinearN f tt).1 x = f.1 x
+  := eq_refl.
 
 End SeparateSizes.
 
@@ -51,3 +61,54 @@ End Regular.
 Example boolean_scale (a : BoolField) (x : SelfSpace BoolField)
   : a • x = andb a x
   := eq_refl.
+
+(** The chosen linear product and the endomorphism ring must
+    compute in composition order, including after the round trip. *)
+
+Definition matrices := PlaneEndRing BoolField.
+
+Example first_after_second
+  : (copy_fst BoolField ⋅ copy_snd BoolField).1 (true, false)
+    = (false, false)
+  := eq_refl.
+
+Example second_after_first
+  : (copy_snd BoolField ⋅ copy_fst BoolField).1 (true, false)
+    = (true, true)
+  := eq_refl.
+
+Example matrix_sum
+  : (copy_fst BoolField + copy_snd BoolField).1 (true, false)
+    = (true, true)
+  := eq_refl.
+
+Example matrix_roundtrip
+  : (ring_one_obj_iso.1 matrices).1.1
+      (copy_fst BoolField ⋅ copy_snd BoolField)
+    ≈S copy_fst BoolField ⋅ copy_snd BoolField.
+Proof. intro v. destruct v. split; reflexivity. Qed.
+
+Example matrix_composition_not_commutative
+  : ¬ (∀ f g : Hom[Modules BoolField] (Plane BoolField) (Plane BoolField),
+        f ∘ g ≈ g ∘ f).
+Proof. intro H. apply (plane_noncomm BoolField). apply H. Qed.
+
+Example matrix_ring_not_commutative
+  : ¬ @IsCommMagma matrices (Ring_hasMul matrices).
+Proof.
+  intro H. apply matrix_composition_not_commutative.
+  exact (fst (end_ring_comm (C := Modules BoolField) (Plane BoolField)) H).
+Qed.
+
+Section HomAction.
+Context {C : PreadditiveCat} {W X Y : C} (f : Hom W X) (g : Hom X Y).
+
+Example pre_computes
+  : (hom_module_pre f).1 g = g ∘ f
+  := eq_refl.
+
+Example post_computes (a : EndRing C Y) (x : HomModule X Y)
+  : a • x = a ∘ x
+  := eq_refl.
+
+End HomAction.

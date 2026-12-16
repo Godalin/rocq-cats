@@ -183,3 +183,33 @@ Lemma representation_module_triangle (F : Representations)
 Proof. intro x. reflexivity. Qed.
 
 End ModuleEquivalence.
+
+(** ** Modules from Hom-Sets
+
+    In a preadditive category, postcomposition makes the arrows
+    into [Y] a left module over the endomorphism ring of [Y].
+    Precomposition is linear for this action. *)
+
+(** ** 从态射广集得到模
+
+    在预加性范畴中，后复合使到 [Y] 的态射构成 [Y] 的自同态环上的左模。
+    前复合对该作用是线性的。 *)
+
+Section HomModules.
+Context {C : Cat} `{!HasPreadditive C}.
+
+Program Definition HomModule (X Y : C) : LeftModule (EndRing C Y)
+  := MakeLeftModule (EndRing C Y) (HomGroup X Y)
+    {|scale g f := g ∘ f
+    ; scale_proper := comp_proper
+    ; scale_one := comp_id_l
+    ; scale_mul := comp_assoc
+    ; scale_add := comp_add_r
+    ; scale_sum := comp_add_l
+    |}.
+
+Definition hom_module_pre {W X Y : C} (f : Hom W X)
+  : LinearMapS (HomModule X Y) (HomModule W Y)
+  := (f^*; (comp_r_additive f, λ a x, comp_assoc a x f)).
+
+End HomModules.

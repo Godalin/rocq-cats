@@ -185,3 +185,17 @@ Lemma one_obj_ring_triangle (C : OneObjPreadditive)
   : fmap OneObjRingF (one_obj_ring_iso.1 C)
     ≈ ring_one_obj_iso.1 (OneObjRingF C).
 Proof. intro x. exact (sole_arrow_end (C := C) x). Qed.
+
+(** Commutativity of the endomorphism ring is exactly commutativity
+    of composition at the selected object. *)
+
+(** 自同态环的交换性恰为选定对象处复合的交换性。 *)
+
+Definition end_ring_comm {C : Cat} `{!HasPreadditive C} (X : C)
+  : @IsCommMagma (EndRing C X) (Ring_hasMul (EndRing C X))
+    ↔ ∀ f g : Hom X X, f ∘ g ≈ g ∘ f.
+Proof.
+  split.
+  - intro H. exact (@mul_comm _ _ H).
+  - intro H. constructor. exact H.
+Defined.
