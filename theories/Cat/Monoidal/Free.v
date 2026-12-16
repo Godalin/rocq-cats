@@ -62,21 +62,25 @@ Arguments word_sum_lr {_ _} _ {_}.
 Arguments word_sum_rr {_ _} _ {_}.
 
 (** A useful sufficient condition takes an ordinary countable coproduct.
-    Only the generator and the resulting sum need preservation. *)
+    Only the generator and the resulting sum need preservation.
+    Keep the comparison universe [s] of the sum explicit so that
+    the natural number index does not minimize it to [Set]. *)
 
 (** 一个方便的充分条件从通常的可数余积出发。只须生成元和所得的余积
-    满足相应的保持性。 *)
+    满足相应的保持性。显式保留余积的比较宇宙 [s]，避免自然数指标
+    将它最小化为 [Set]。 *)
 
 Definition preserves_sums {C D : Cat} (F : Fct C D)
   := ∀ (P : nat → C) (W : C) (i : ∀ n, Hom (P n) W),
     is_sum (P := P) i →
     is_sum (P := λ n, F (P n)) (W := F W) (λ n, fmap F (i n)).
 
-Definition WordsOfCoproduct {C : Cat} `{MC : !HasMonoidal C}
+Definition WordsOfCoproduct@{s +} {C : Cat}
+    `{MC : !HasMonoidal C}
     (X : C) `{HC : !HasColimit C (DiscreteF (TensorPower X))}
     (L : preserves_sums (AtLF tensorF X))
     (R : preserves_sums (AtRF tensorF ∐[TensorPower X]))
-  : HasWordSum X.
+  : HasWordSum@{s _ _ _ _ _ _ _} X.
 Proof.
   pose (S := indexed_sum (TensorPower X)).
   refine {|words := ∐[TensorPower X]

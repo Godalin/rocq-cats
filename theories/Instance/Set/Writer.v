@@ -6,11 +6,13 @@ From Cats Require Import
   Cat.Product.Core
   Cat.Monoidal.Cartesian
   Cat.Monoidal.Natural
-  Instance.Set.Colimit
-  Instance.Set.Distribution
-  Instance.Set.Terminal.
+  Instance.Set.Core
+  Instance.Set.Product
+  Instance.Set.Terminal
+  Instance.Set.Word.
 From Cats.Set Require Import
-  Constant.
+  Constant
+  Generated.
 
 Local Open Scope monoidal_scope.
 Local Open Scope applicative_scope.
@@ -191,15 +193,7 @@ Universe u.
 Let C := SetCat@{u u _ _}.
 Context (G : C).
 
-Definition LogWords : HasWordSum G.
-Proof.
-  pose (H := SetCat_IndexedCoproductColimit (DiscreteF (TensorPower G))).
-  refine (WordsOfCoproduct G (HC := H) _ _).
-  - intros P W i S. exact (set_sum_l S G).
-  - intros P W i S. exact (set_sum_r S _).
-Defined.
-
-Local Existing Instance LogWords.
+Local Existing Instance SetWordSum.
 
 Definition FreeWriterA : Applicative C := WriterA (FreeMonoidObj G).
 
