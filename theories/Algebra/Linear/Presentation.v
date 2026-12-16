@@ -1,0 +1,185 @@
+From Cats Require Export
+  Algebra.Linear.Additive
+  Algebra.Ring.Preadditive.
+From Cats Require Import
+  Algebra.Monoid.Action.
+
+Local Open Scope algebra_scope.
+
+(** * Modules as Additive Functors
+
+    A scalar acts by an additive endomorphism. The other sum law
+    makes the resulting functor additive on the hom-set of the
+    one-object category of the ring. *)
+
+(** * 作为加性函子的模
+
+    每个标量作用为加法自同态。另一条分配律保证所得函子
+    在环的单对象范畴的态射广集上保持加法。 *)
+
+Section Representation.
+Context {R : Ring}.
+
+Program Definition ModuleActionF (V : LeftModule R)
+  : Fct (RingOneObj R) AddGroups
+  := MakeFct
+    {|fobj _ := V
+    ; fmap _ _ a := AddMapOfSums (scale_additive (V := V) a)
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
+Next Obligation.
+  intros a b H x. apply scale_proper; [exact H|reflexivity].
+Qed.
+Next Obligation. intro x. apply scale_one. Qed.
+Next Obligation. intro x. apply scale_mul. Qed.
+
+Global Instance ModuleActionF_IsAdditiveF (V : LeftModule R)
+  : IsAdditiveF (ModuleActionF V).
+Proof. constructor. intros X Y a b x. apply scale_add. Qed.
+
+Definition ModuleRepresentation (V : LeftModule R)
+  : AdditiveFct (RingOneObj R) AddGroups
+  := MakeAdditiveFct _ _ (ModuleActionF V) (ModuleActionF_IsAdditiveF V).
+
+(** In reverse, evaluate at the sole object. Functoriality gives
+    the action laws and each arrow already preserves sums. *)
+
+(** 反向在唯一对象处求值。函子律给出作用律，每个态射已经保持和。 *)
+
+Program Definition ModuleOfRepresentation
+    (F : AdditiveFct (RingOneObj R) AddGroups)
+  : LeftModule R
+  := MakeLeftModule R (F tt)
+    {|scale a x := (fmap F (X := tt) (Y := tt) a).1 x
+    ; scale_proper := _
+    ; scale_one := _
+    ; scale_mul := _
+    ; scale_add := _
+    ; scale_sum := _
+    |}.
+Next Obligation.
+  intros a b E x y H.
+  transitivity ((fmap F (X := tt) (Y := tt) a).1 y).
+  - apply func_proper. exact H.
+  - exact (act_proper F a b E y).
+Qed.
+Next Obligation. exact (act_unit F x). Qed.
+Next Obligation. exact (act_mul F a b x). Qed.
+Next Obligation.
+  exact (fmap_add (IsAdditiveF := AdditiveFct_isAdditiveF _ _ F)
+    (X := tt) (Y := tt) a b x).
+Qed.
+Next Obligation. apply (snd (act F a).2). Qed.
+
+End Representation.
+
+(** ** Linearity and Naturality
+
+    A linear map intertwines the actions, which is precisely the
+    naturality square for each scalar. *)
+
+(** ** 线性与自然性
+
+    线性映射交织两个数乘作用，这正是每个标量对应的自然性方块。 *)
+
+Section LinearComparison.
+Context {R : Ring}.
+
+Definition LinearN {V W : LeftModule R} (f : LinearMapS V W)
+  : ModuleActionF V ⇒ ModuleActionF W
+  := EquivariantN (F := ModuleActionF V) (G := ModuleActionF W)
+       (f := linear_add_map f) (λ a x, snd f.2 a x).
+
+Definition linear_of_nat
+    {F G : AdditiveFct (RingOneObj R) AddGroups} (α : F ⇒ G)
+  : LinearMapS (ModuleOfRepresentation F) (ModuleOfRepresentation G)
+  := ((α tt).1; (snd (α tt).2, λ a, nat_equivariant α a)).
+
+End LinearComparison.
+
+(** ** Equivalence of Categories
+
+    Use all natural transformations between the additive functors.
+    The comparison components keep each vector unchanged. *)
+
+(** ** 范畴等价
+
+    使用加性函子之间的所有自然变换。比较分量保持每个向量不变。 *)
+
+Section ModuleEquivalence.
+Context (R : Ring).
+
+Definition Representations := AdditiveFctCat (RingOneObj R) AddGroups.
+
+Program Definition ModuleRepresentationF : Fct (Modules R) Representations
+  := MakeFct
+    {|fobj := ModuleRepresentation
+    ; fmap _ _ := LinearN
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
+Next Obligation. intros f g E [] x. apply E. Qed.
+Next Obligation. intros [] x. reflexivity. Qed.
+Next Obligation. intros [] x. reflexivity. Qed.
+
+Program Definition RepresentationModuleF : Fct Representations (Modules R)
+  := MakeFct
+    {|fobj := ModuleOfRepresentation
+    ; fmap _ _ := linear_of_nat
+    ; isFct :=
+        {|fmap_proper := _
+        ; fmap_id := _
+        ; fmap_comp := _
+        |}
+    |}.
+Next Obligation. intros α β E. exact (E tt). Qed.
+Next Obligation. intro x. reflexivity. Qed.
+Next Obligation. intro x. reflexivity. Qed.
+
+Program Definition module_representation_iso
+  : RepresentationModuleF ∘F ModuleRepresentationF ≅N @IdF (Modules R)
+  := (MakeNat {|nt V := linear_id V|} {|nat_naturality := _|};
+      λ V, (linear_id V; (_, _))).
+Next Obligation. intro x. reflexivity. Qed.
+Next Obligation. intro x. reflexivity. Qed.
+Next Obligation. intro x. reflexivity. Qed.
+
+Program Definition representation_module_iso
+  : ModuleRepresentationF ∘F RepresentationModuleF
+    ≅N @IdF Representations
+  := (MakeNat
+        {|nt F := EquivariantN
+            (F := ModuleActionF (ModuleOfRepresentation F)) (G := F)
+            (f := id[F tt]) _|}
+        {|nat_naturality := _|};
+      λ F, (EquivariantN
+        (F := F) (G := ModuleActionF (ModuleOfRepresentation F))
+        (f := id[F tt]) _; (_, _))).
+Next Obligation. intros a x. reflexivity. Qed.
+Next Obligation. intros [] x. reflexivity. Qed.
+Next Obligation. intros a x. reflexivity. Qed.
+Next Obligation. intros [] x. reflexivity. Qed.
+Next Obligation. intros [] x. reflexivity. Qed.
+
+Definition module_representation_equiv : Modules R ≃C Representations
+  := (ModuleRepresentationF; (RepresentationModuleF;
+       (module_representation_iso, representation_module_iso))).
+
+Lemma module_representation_triangle (V : LeftModule R)
+  : fmap ModuleRepresentationF (module_representation_iso.1 V)
+    ≈ representation_module_iso.1 (ModuleRepresentationF V).
+Proof. intros [] x. reflexivity. Qed.
+
+Lemma representation_module_triangle (F : Representations)
+  : fmap RepresentationModuleF (representation_module_iso.1 F)
+    ≈ module_representation_iso.1 (RepresentationModuleF F).
+Proof. intro x. reflexivity. Qed.
+
+End ModuleEquivalence.
