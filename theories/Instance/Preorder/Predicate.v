@@ -1,0 +1,107 @@
+From Cats Require Export
+  Order.Galois.
+
+Local Open Scope order_scope.
+
+(** * Families of Types Ordered by Entailment
+
+    Over an index type, a comparison is a family of maps on witnesses.
+    Equality means mutual entailment. The indices of joins and meets
+    may be as large as the fibers. *)
+
+(** * 按蕴含排序的类型族
+
+    在指标类型上，比较是作用于见证的一族映射。相等指相互蕴含。
+    上下确界的指标可以和纤维一样大。 *)
+
+Section Predicates.
+Universes x u.
+Context (X : Type@{x}).
+
+Definition entails (P Q : X → Type@{u})
+  := ∀ x, P x → Q x.
+
+Definition Entails_PreOrder : PreOrder entails
+  :=
+  {|PreOrder_Reflexive P x p := p
+  ; PreOrder_Transitive P Q R f g x p := g x (f x p)
+  |}.
+
+Definition PredicatePoset : Poset
+  := @PosetOfRelation _ entails Entails_PreOrder.
+
+(** A dependent product supplies a witness at every index. *)
+
+(** 依赖积在每个指标处给出一个见证。 *)
+
+Definition PredicatePoset_HasAMeet
+  : HasAMeet@{_ _ _ u} PredicatePoset.
+Proof.
+  refine {|ameet (I : Type@{u}) (f : I → PredicatePoset) x := ∀ i, f i x
+         ; ameet_universal := _|}.
+  intros I f. split.
+  - exact (λ i x h, h i).
+  - exact (λ z h x p i, h i x p).
+Defined.
+
+(** A dependent sum keeps the index together with its witness. *)
+
+(** 依赖和保留指标及其见证。 *)
+
+Definition PredicatePoset_HasAJoin
+  : HasAJoin@{_ _ _ u} PredicatePoset.
+Proof.
+  refine (AJoinOfUniversal (S := PredicatePoset)
+    (λ I f x, ∃ i, f i x) _).
+  intros I f. split.
+  - exact (λ i x h, existT (λ j, f j x) i h).
+  - exact (λ z h x p, h p.1 x p.2).
+Defined.
+
+Definition PredicateLattice : CompleteLattice
+  := CompleteLatticeOfHasCompleteLattice PredicatePoset
+       (MakeHasCompleteLattice PredicatePoset
+         PredicatePoset_HasAMeet PredicatePoset_HasAJoin).
+
+End Predicates.
+
+(** ** Quantification Along a Projection
+
+    Ignoring one coordinate has an existential left adjoint and a
+    universal right adjoint. Both transposes act on actual witnesses. *)
+
+(** ** 沿投影量化
+
+    忽略一个坐标的左伴随为存在量化，右伴随为全称量化。
+    两个转置都作用于实际见证。 *)
+
+Section Quantification.
+Context {X I : Type}.
+
+Definition weaken_predicate (P : PredicatePoset X)
+  : PredicatePoset (X * I)
+  := λ a, P (fst a).
+
+Definition exists_predicate (P : PredicatePoset (X * I))
+  : PredicatePoset X
+  := λ x, ∃ i, P (x,i).
+
+Definition forall_predicate (P : PredicatePoset (X * I))
+  : PredicatePoset X
+  := λ x, ∀ i, P (x,i).
+
+Definition exists_galois : is_galois exists_predicate weaken_predicate.
+Proof.
+  intros P Q. split.
+  - intros h [x i] p. exact (h x (existT (λ j, P (x,j)) i p)).
+  - intros h x [i p]. exact (h (x,i) p).
+Defined.
+
+Definition forall_galois : is_galois weaken_predicate forall_predicate.
+Proof.
+  intros P Q. split.
+  - exact (λ h x p i, h (x,i) p).
+  - intros h [x i] p. exact (h x p i).
+Defined.
+
+End Quantification.

@@ -72,6 +72,18 @@ and dependent type theory.
   terminal and initial objects in either direction. The choices are
   explicit. On natural numbers the two binary operations compute to
   minimum and maximum.
+  [Small meets and joins](../../theories/Order/Complete.v) recover
+  the finite choices from Boolean and empty families. They also give
+  limits and colimits of diagrams whose object families fit the index
+  universe. The fixed-point construction for a monotone endomap needs
+  the index universe to contain both representatives and comparison
+  witnesses. The equality universe is independent.
+  [Galois connections](../../theories/Order/Galois.v) induce adjunctions
+  and closures. [Monads on preorders](../../theories/Instance/Preorder/Closure.v)
+  give closures in turn, and their multiplication is invertible.
+  For [families of types](../../theories/Instance/Preorder/Predicate.v),
+  existential and universal quantification are the two adjoints of
+  weakening along a projection.
 
 - [Three views of a monoid](Monoids.md) compares setoid monoids, cartesian
   monoid objects and strict one-object categories. The comparison explains

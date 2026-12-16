@@ -1,10 +1,18 @@
 From Cats Require Import
   Order.Presentation
   Order.Bounds
+  Order.Galois
+  Cat.Adjunction
+  Cat.Monad.Adjunction
   Cat.CatCat
+  Cat.Diagram.Core
+  Cat.Limit.Core
+  Cat.Colimit.Core
   Cat.Terminal
   Cat.Product.Core
   Cat.Coproduct.Core
+  Instance.Preorder.Predicate
+  Instance.Preorder.Closure
   Instance.Nat.Order
   Instance.Set.Nat.
 
@@ -141,7 +149,7 @@ Example rewrite_bounds (x y z : P) (E : x ≈S y)
 Proof. rewrite E. reflexivity. Qed.
 
 Example pairing_witness (x y z : P) (f : z ≤ x) (g : z ≤ y)
-  : @pair (OrderCat P) (OrderCat_HasProduct P) x y z f g
+  : @Cat.Product.Core.pair (OrderCat P) (OrderCat_HasProduct P) x y z f g
   = leq_meet f g
   := eq_refl.
 
@@ -172,3 +180,82 @@ Example natural_product
 Example natural_coproduct
   : @Coprod NatOrderCat (OrderCat_HasCoproduct NatLattice) 4 7 = 7
   := eq_refl.
+
+(** Small families do not require indices as large as the carrier. *)
+
+Section SmallFamilies.
+Universes i u e r.
+Constraint i < u, u < r, r < e.
+Context (P : CompleteLattice@{u e r i}).
+
+Let B := CompleteLatticeToBoundedLattice P.
+
+Example binary_meet (x y : P)
+  : @meet B _ _ x y = ameet (λ b : bool, if b then x else y)
+  := eq_refl.
+
+Example empty_join
+  : @bottom B _ _ = ajoin (λ i : Empty_set, match i with end : P)
+  := eq_refl.
+
+Context (J : Cat@{i u r e e}) (D : Fct J (OrderCat P)).
+
+Example diagram_mediator (x : OrderCat P) (κ : x ⇒Δ D)
+  : @limit_lift J (OrderCat P) D (OrderCat_HasLimit P D) x κ
+  = leq_ameet D x (λ j, κ j)
+  := eq_refl.
+
+Example diagram_comediator (x : OrderCat P) (κ : D ⇒∇ x)
+  : @colimit_desc J (OrderCat P) D (OrderCat_HasColimit P D) x κ
+  = ajoin_leq D x (λ j, op_cone κ j)
+  := eq_refl.
+
+End SmallFamilies.
+
+(** Fixed points need room for a representative and an order witness,
+    but even a larger equality universe is immaterial. *)
+
+Section FixedPoints.
+Universes u e r.
+Constraint u < r, r < e.
+Context (P : CompleteLattice@{u e r r}) (f : P → P)
+    (H : is_monotone P P f).
+
+Example least_fixed : f (least_fixed_point f) ≈S least_fixed_point f
+  := least_fixed_point_eq f H.
+
+Example greatest_fixed : f (greatest_fixed_point f) ≈S greatest_fixed_point f
+  := greatest_fixed_point_eq f H.
+
+End FixedPoints.
+
+(** The existential witness, including its chosen index, survives the
+    adjunction and the closure construction. *)
+
+Section Quantifiers.
+Context {X I : Type} (P : PredicatePoset (X * I)).
+Let H := @exists_galois X I.
+Let A := GaloisAdj H.
+
+Example witness_index (x : X) (i : I) (p : P (x,i))
+  : (galois_unit H P (x,i) p).1 = i
+  := eq_refl.
+
+Example adjunction_index (x : X) (i : I) (p : P (x,i))
+  : (fst (adj_galois A P (exists_predicate P))
+       (λ _ s, s) (x,i) p).1 = i
+  := eq_refl.
+
+Example closure_action
+  : ClosOfMonad (AdjMonad A) P = GaloisClos H P
+  := eq_refl.
+
+Example closure_inverse
+  : @is_iso _ _ _ (μ[AdjMonad A] P)%monad
+  := preorder_monad_mul_iso (AdjMonad A) P.
+
+Example reflected_closure
+  : ClosOfMonad (ClosMonad (GaloisClos H)) P = GaloisClos H P
+  := eq_refl.
+
+End Quantifiers.

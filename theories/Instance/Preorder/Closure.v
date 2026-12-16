@@ -145,3 +145,36 @@ Proof.
 Defined.
 
 End Reflection.
+
+(** ** Reading a Monad as a Closure
+
+    On a preorder category, the action on arrows is monotonicity, the
+    unit is inflation, and multiplication is flattening. Thinness also
+    makes the component of the unit at each image a two-sided inverse
+    to multiplication. *)
+
+(** ** 把单子读作闭包
+
+    在预序范畴上，态射作用给出单调性，单位给出扩张，乘法给出压平。
+    由薄性，每个像对象处的单位分量也是乘法分量的双侧逆。 *)
+
+Section MonadClosure.
+Universes x r p l.
+Context {X : Type@{x}} {R : crelation@{x r} X} `{!PreOrder R}.
+Let C := PreorderCatAt@{x r p l} R.
+Context (M : Monad C).
+
+Definition ClosOfMonad : Clos R
+  := MakeClos (λ x, M x)
+       {|closure_monotone x y h := fmap M (X := x) (Y := y) h
+       ; closure_inflate x := η[M] x
+       ; closure_flatten x := μ[M] x
+       |}.
+
+Definition preorder_monad_mul_iso (x : X)
+  : @is_iso C _ _ (μ[M] x).
+Proof.
+  exists (η[M] (M x)). split; exact tt.
+Defined.
+
+End MonadClosure.
