@@ -1,7 +1,7 @@
 From Cats Require Import
   Order.Presentation
   Order.Bounds
-  Order.Galois
+  Order.Heyting
   Cat.Adjunction
   Cat.Monad.Adjunction
   Cat.CatCat
@@ -11,6 +11,16 @@ From Cats Require Import
   Cat.Terminal
   Cat.Product.Core
   Cat.Coproduct.Core
+  Cat.Exponential.Core
+  Cat.CCC.Core
+  Cat.Equalizer
+  Cat.Pullback
+  Topos.Sub
+  Topos.PredicateOrder
+  Topos.Conjunction
+  Topos.Implication
+  Topos.Heyting
+  Instance.Bool.Order
   Instance.Preorder.Predicate
   Instance.Preorder.Closure
   Instance.Nat.Order
@@ -259,3 +269,49 @@ Example reflected_closure
   := eq_refl.
 
 End Quantifiers.
+
+(** Implication and its chosen transpose survive both conversions. *)
+
+Section Implication.
+Universes u r e.
+Constraint u < r, r < e.
+Context (H : HeytingAlgebra@{u e r}).
+
+Example recover_imply (x y : H)
+  : @imply H _ _ (@HasImplicationOfExp H _ (OrderCat_HasExponential H))
+      x y
+  = (x ⇒ₕ y)
+  := eq_refl.
+
+Example curry_comparison (x y z : H) (h : z ⊓ x ≤ y)
+  : @Exponential.Core.curry (HeytingCCC H) _ _ x y z h = leq_imply h
+  := eq_refl.
+
+Example rewrite_imply (x x' y : H) (E : x ≈S x')
+  : (x ⇒ₕ y) ≈S (x' ⇒ₕ y).
+Proof. rewrite E. reflexivity. Qed.
+
+End Implication.
+
+Example bool_exp_true
+  : @exp (HeytingCCC BoolAlgebra) _ _ false false = true
+  := eq_refl.
+
+Example bool_exp_false
+  : @exp (HeytingCCC BoolAlgebra) _ _ false true = false
+  := eq_refl.
+
+(** Transpose the original classifier factor, with all choices fixed. *)
+
+Section Classifier.
+Context {C : Cat} `{HT : !HasTerminal C}
+    `{HC : !HasSubObjClassifier HT} `{PB : !HasPullback C}
+    `{HP : !HasProduct C} `{HE : !HasEqualizer C}
+    `{HX : !HasExponential HP} {X : C} (r f g : Hom X Ω).
+
+Example curry_predicate (h : r ∧Ω f ⊢Ω g)
+  : @Exponential.Core.curry (HeytingCCC (ClassifierHeyting X)) _ _ f g r h
+  = fst (predicate_implication_universal r f g) h
+  := eq_refl.
+
+End Classifier.

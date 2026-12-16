@@ -84,6 +84,12 @@ and dependent type theory.
   For [families of types](../../theories/Instance/Preorder/Predicate.v),
   existential and universal quantification are the two adjoints of
   weakening along a projection.
+  [Heyting implication](../../theories/Order/Heyting.v) is right
+  adjoint to meet. In the thin category, implication gives the
+  exponential and transposition keeps the comparison witness.
+  Distributivity follows from this adjunction. Double negation
+  elimination adds the Boolean law of excluded middle, as in the
+  [two-element algebra](../../theories/Instance/Bool/Order.v).
 
 - [Three views of a monoid](Monoids.md) compares setoid monoids, cartesian
   monoid objects and strict one-object categories. The comparison explains
@@ -696,6 +702,9 @@ the equalizer of conjunction and first projection. It proves substitution,
 the truth criterion and the Type-valued Heyting adjunction with conjunction.
 Equalizers remain explicit choices; a topos obtains them from its products
 and pullbacks through the existing finite-limit conversion.
+[Classifier predicates](../../theories/Topos/Heyting.v) form a Heyting
+algebra on the original hom-set. In any topos, `ToposHeyting X` chooses
+the equalizers from those same products and pullbacks.
 The optional [universal quantifier](../../theories/Topos/Forall.v) classifies
 the name of constant truth. It gives quantification over a fixed product
 factor, commuting with context substitution and right adjoint to projection
