@@ -174,6 +174,23 @@ End PackedUse.
   both applications must elaborate. Use the existing test targets and stop the
   migration when the interfaces and their consumers pass the agreed checks. [Universe regressions](../../tests/Universes.v) · [Development checks](Testing.md)
 
+## Algebra defaults and explicit choices
+
+- The category fixes composition and identities. On `EndMagma C X`,
+  infer associativity and the unit. On `EndMonoid C X`, infer inverses
+  from the selected `IsGpd C`. In the other direction, the instance for
+  `B(G)` reads the inverse stored in the group `G`. Two groups can store
+  different witnesses on the same monoid.
+- The nonzero monoid of a division ring uses the given reciprocal.
+  For a field its nonzero group also inherits commutativity. Keep the
+  subset and law universes independent of the field's law bound.
+- Importing `Algebra.Group.Preadditive` or `Algebra.Linear.Additive` gives
+  additive or linear maps their pointwise group structure, respectively.
+  `Algebra.Linear.Product` supplies the componentwise product of modules.
+- Pass the maps and recovery equations for transport explicitly.
+  A general subset of maps also needs its own closure witnesses.
+  Keep these constructions as named definitions.
+
 ## Profunctors and selected strength
 
 Ordinary `Prof C D` remains the existing mixed-variance `Fct`; it adds no

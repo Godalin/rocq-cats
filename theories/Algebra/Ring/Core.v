@@ -166,10 +166,10 @@ Abbreviation add_zero_r
   := (@mul_unit_r _ _ _
         (isUnit (HasUnit := HasCommMonoid_hasUnit))).
 
-Arguments HasAbGroup_hasInverse {_ _}.
+Arguments HasAbGroup_hasInv {_ _}.
 
 Notation "- x"
-  := (@inv _ _ _ HasAbGroup_hasInverse x)
+  := (@inv _ _ _ HasAbGroup_hasInv x)
   (at level 35)
   : ring_scope.
 

@@ -14,7 +14,11 @@ Section UnchosenExtension.
 Context (M : Monoid).
 
 Fail Definition unchosen_group_extension
-  : @HasInverse M (Monoid_hasMagma M) (hasUnit M)
+  : HasInv M
+  := ltac:(typeclasses eauto).
+
+Fail Definition unchosen_groupoid
+  : IsGpd B(M)
   := ltac:(typeclasses eauto).
 
 End UnchosenExtension.
@@ -25,7 +29,8 @@ End UnchosenExtension.
     rewriting derives respectfulness without selecting a group extension. *)
 
 Section CandidateRespectfulness.
-Context {M : Monoid} {i : M → M} `{Hi : !@IsInverse M i (Monoid_hasMagma M) (hasUnit M)}.
+Context {M : Monoid} {i : M → M}
+  `{Hi : !IsInv M i}.
 
 (** Candidate inversion rewrites inside multiplication using derived
     respectfulness alone. *)
@@ -76,21 +81,21 @@ Definition TokenMonoid
   := MonoidOfSemigroup TokenSemigroup TokenHasUnit.
 
 Program Definition TokenExtension (e t : bool)
-  : @HasInverse TokenMonoid (Monoid_hasMagma TokenMonoid) (hasUnit TokenMonoid)
+  : HasInv TokenMonoid
   :=
   {|inv _ := e
-  ; isInverse :=
-      {|mul_inv_l _ := t
-      ; mul_inv_r _ := negb t
-      |}
+  ; isInv :=
+    {|mul_inv_l _ := t
+    ; mul_inv_r _ := negb t
+    |}
   |}.
 
 Definition FalseExtension
-  : @HasInverse TokenMonoid (Monoid_hasMagma TokenMonoid) (hasUnit TokenMonoid)
+  : HasInv TokenMonoid
   := TokenExtension false false.
 
 Definition TrueExtension
-  : @HasInverse TokenMonoid (Monoid_hasMagma TokenMonoid) (hasUnit TokenMonoid)
+  : HasInv TokenMonoid
   := TokenExtension true true.
 
 Local Existing Instance FalseExtension.
@@ -109,7 +114,7 @@ Example stored_parent
 Proof. reflexivity. Qed.
 
 Example stored_extension
-  : hasInverse FirstGroup = FalseExtension.
+  : hasInv FirstGroup = FalseExtension.
 Proof. reflexivity. Qed.
 
 Example stored_units
@@ -118,7 +123,7 @@ Example stored_units
 Proof. reflexivity. Qed.
 
 Example stored_inverses
-  : (@inv _ _ _ (hasInverse FirstGroup) true, @inv _ _ _ (hasInverse SecondGroup) true) =
+  : (@inv _ _ _ (hasInv FirstGroup) true, @inv _ _ _ (hasInv SecondGroup) true) =
       (false, true).
 Proof. reflexivity. Qed.
 
@@ -130,38 +135,39 @@ Example notation_stored_inverses
 Proof. reflexivity. Qed.
 
 Example stored_left_tokens
-  : (@mul_inv_l _ _ _ _ (@isInverse _ _ _ (hasInverse FirstGroup)) true,
-      @mul_inv_l _ _ _ _ (@isInverse _ _ _ (hasInverse SecondGroup)) true) = (false, true).
+  : (@mul_inv_l _ _ _ _ (@isInv _ _ _ (hasInv FirstGroup)) true,
+      @mul_inv_l _ _ _ _ (@isInv _ _ _ (hasInv SecondGroup)) true) = (false, true).
 Proof. reflexivity. Qed.
 
 Example stored_right_tokens
-  : (@mul_inv_r _ _ _ _ (@isInverse _ _ _ (hasInverse FirstGroup)) false,
-      @mul_inv_r _ _ _ _ (@isInverse _ _ _ (hasInverse SecondGroup)) false) = (true, false).
+  : (@mul_inv_r _ _ _ _ (@isInv _ _ _ (hasInv FirstGroup)) false,
+      @mul_inv_r _ _ _ _ (@isInv _ _ _ (hasInv SecondGroup)) false) = (true, false).
 Proof. reflexivity. Qed.
 
 (** The actual one-object groupoid keeps the selected inverse and laws. *)
 
 Example groupoid_inverse_uses_stored_choices
-  : let i := @gpd_iso (MonoidOneObjCat FirstGroup)
-      (MonoidOneObjCat_IsGpd FirstGroup) tt tt true in
-      (i.1, i.2) = (false, (false, true)).
+  : let i := @gpd_iso B(FirstGroup) _ tt tt true in
+    let j := @gpd_iso B(SecondGroup) _ tt tt true in
+    ((i.1, i.2), (j.1, j.2))
+    = ((false, (false, true)), (true, (true, false))).
 Proof. reflexivity. Qed.
 
 Example candidate_inverses_agree
-  : @inv _ _ _ (hasInverse FirstGroup) ≈f @inv _ _ _ (hasInverse SecondGroup).
+  : @inv _ _ _ (hasInv FirstGroup) ≈f @inv _ _ _ (hasInv SecondGroup).
 Proof.
   exact (inv_candidates_equiv TokenMonoid _ _
-    (@isInverse TokenMonoid _ _ FalseExtension)
-    (@isInverse TokenMonoid _ _ TrueExtension)).
+    (@isInv TokenMonoid _ _ FalseExtension)
+    (@isInv TokenMonoid _ _ TrueExtension)).
 Qed.
 
 Fail Definition native_inverses_equal
-  : @inv _ _ _ (hasInverse FirstGroup) true = @inv _ _ _ (hasInverse SecondGroup) true
+  : @inv _ _ _ (hasInv FirstGroup) true = @inv _ _ _ (hasInv SecondGroup) true
   := eq_refl.
 
 Fail Definition native_left_tokens_equal
-  : @mul_inv_l _ _ _ _ (@isInverse _ _ _ (hasInverse FirstGroup)) true =
-      @mul_inv_l _ _ _ _ (@isInverse _ _ _ (hasInverse SecondGroup)) true
+  : @mul_inv_l _ _ _ _ (@isInv _ _ _ (hasInv FirstGroup)) true =
+      @mul_inv_l _ _ _ _ (@isInv _ _ _ (hasInv SecondGroup)) true
   := eq_refl.
 
 (** ** Strict Independent Levels
@@ -173,7 +179,7 @@ Section StrictUniverses.
 Universes u p l.
 Constraint u < p, p < l.
 Context (MA : Monoid@{u p l}) (MB : Monoid@{p u l}).
-Context (HA : @HasInverse MA (Monoid_hasMagma MA) (hasUnit MA)) (HB : @HasInverse MB (Monoid_hasMagma MB) (hasUnit MB)).
+Context (HA : HasInv MA) (HB : HasInv MB).
 
 Definition low_carrier_group
   : Group@{u p l}
@@ -225,7 +231,7 @@ Example fixed_sum : x + y = @mul S (HasAbGroup_hasMagma A) x y
 Example fixed_zero : (0 : S) = @mul_unit S _ (HasAbGroup_hasUnit A)
   := eq_refl.
 
-Example fixed_neg : - x = @inv S _ _ (@HasAbGroup_hasInverse _ A) x
+Example fixed_neg : - x = @inv S _ _ (@HasAbGroup_hasInv _ A) x
   := eq_refl.
 
 Example fixed_cancel (H : x ≈S y) : - x + y ≈S 0.

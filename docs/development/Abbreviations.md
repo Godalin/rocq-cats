@@ -34,6 +34,42 @@ When a later batch shortens an earlier target again, the earlier row is
 updated to the current final name; the later table also records the intermediate
 name being replaced. These are migration entries, not compatibility aliases.
 
+## Algebra component witnesses
+
+Use `Inv` for the inverse component, its laws and its projections.
+Name each witness after the structure it extends. For example,
+`EndMagma_HasUnit` supplies the unit of the endomorphism magma,
+while `EndMonoid` packs the result.
+
+| Previous identifier | Current identifier | Source |
+| --- | --- | --- |
+| `HasInverse` | `HasInv` | [Algebra.Group.Core](../../theories/Algebra/Group/Core.v) |
+| `IsInverse` | `IsInv` | [Algebra.Group.Core](../../theories/Algebra/Group/Core.v) |
+| `hasInverse` | `hasInv` | [Algebra.Group.Core](../../theories/Algebra/Group/Core.v) |
+| `isInverse` | `isInv` | [Algebra.Group.Core](../../theories/Algebra/Group/Core.v) |
+| `Build_HasInverse` | `Build_HasInv` | [Algebra.Group.Core](../../theories/Algebra/Group/Core.v) |
+| `Build_IsInverse` | `Build_IsInv` | [Algebra.Group.Core](../../theories/Algebra/Group/Core.v) |
+| `AbGroup_hasInverse` | `AbGroup_hasInv` | [Algebra.Group.Abelian](../../theories/Algebra/Group/Abelian.v) |
+| `HasAbGroup_hasInverse` | `HasAbGroup_hasInv` | [Algebra.Group.Abelian](../../theories/Algebra/Group/Abelian.v) |
+| `EndHasUnit` | `EndMagma_HasUnit` | [Algebra.Monoid.Category](../../theories/Algebra/Monoid/Category.v) |
+| `EndHasInverse` | `EndMonoid_HasInv` | [Algebra.Group.Category](../../theories/Algebra/Group/Category.v) |
+| `HasMonoidTransport` | `SemigroupTransport_HasUnit` | [Algebra.Monoid.Transport](../../theories/Algebra/Monoid/Transport.v) |
+| `HasGroupTransport` | `MonoidTransport_HasInv` | [Algebra.Group.Transport](../../theories/Algebra/Group/Transport.v) |
+| `PointwiseAddition` | `SubsetS_HasAbGroup` | [Algebra.Group.Preadditive](../../theories/Algebra/Group/Preadditive.v) |
+| `AddMapsAddition` | `AddMapS_HasAbGroup` | [Algebra.Group.Preadditive](../../theories/Algebra/Group/Preadditive.v) |
+| `LinearMapsAddition` | `LinearMapS_HasAbGroup` | [Algebra.Linear.Additive](../../theories/Algebra/Linear/Additive.v) |
+| `BoolS_HasInverse` | `BoolS_HasInv` | [Instance.Bool.Group](../../theories/Instance/Bool/Group.v) |
+
+`inv_ext_unique` and `end_group_conjugation_inv` infer the inverse
+components. Use `@` to choose distinct witnesses explicitly.
+[GroupExtensions](../../tests/algebra/GroupExtensions.v) checks that
+`B(G)` uses the inverse stored in `G`, including its law witnesses.
+[Linear](../../tests/algebra/Linear.v) checks the pointwise additions
+and the componentwise product against the categorical operations.
+The local `@check-library` and `@check-tests` builds passed with Rocq
+9.3.0, including the independent nonzero-group universe levels in
+[Ring](../../tests/algebra/Ring.v).
+
 ## Categories of structures
 
 Use `XCat` for the category whose objects are structures of kind `X`.
@@ -981,8 +1017,8 @@ unchanged; no compatibility aliases are introduced.
 | `group_mul_r_solve_β` | `mul_r_solve_β` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
 | `group_mul_r_solve_η` | `mul_r_solve_η` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
 | `HasMonoid`, `IsMonoid` | `HasUnit`, `IsUnit` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
-| `HasGroup`, `IsGroup` | `HasInverse`, `IsInverse` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
-| `hasMonoid`, `isMonoid`, `hasGroup`, `isGroup` | `hasUnit`, `isUnit`, `hasInverse`, `isInverse` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v), [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
+| `HasGroup`, `IsGroup` | `HasInv`, `IsInv` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
+| `hasMonoid`, `isMonoid`, `hasGroup`, `isGroup` | `hasUnit`, `isUnit`, `hasInv`, `isInv` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v), [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
 | `is_monoid_object`, `monoid_object_laws` | `IsMonoidObj`, `isMonoidObj` | [Cat/Monoidal/Monoid.v](../../theories/Cat/Monoidal/Monoid.v) |
 | `monoid_object_unit`, `monoid_object_mul` | `monoid_obj_unit`, `monoid_obj_mul` | [Cat/Monoidal/Monoid.v](../../theories/Cat/Monoidal/Monoid.v) |
 | `monoid_object_unit_l`, `monoid_object_unit_r`, `monoid_object_assoc` | `monoid_obj_unit_l`, `monoid_obj_unit_r`, `monoid_obj_assoc` | [Cat/Monoidal/Monoid.v](../../theories/Cat/Monoidal/Monoid.v) |

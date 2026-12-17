@@ -14,7 +14,7 @@ Local Open Scope ordinal_scope.
     computing its returned tetrahedron exercises the existing closure fold. *)
 
 Fail Definition unchosen_group
-  : @HasInverse BoolS_Monoid (Monoid_hasMagma BoolS_Monoid) (hasUnit BoolS_Monoid)
+  : HasInv BoolS_Monoid
   := _.
 
 Fail Definition unchosen_Kan

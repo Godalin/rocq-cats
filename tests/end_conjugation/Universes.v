@@ -21,7 +21,13 @@ Proof. setoid_rewrite H. reflexivity. Qed.
 Context (D : Cat@{o e h l l}) (U V : @Ob D) (j : U ≅ V).
 Definition reverse_cell_sizes := EndMonoidConjugationF j.
 Definition reverse_unit_comparison := end_monoid_conjugation_unit_iso j.
+Fail Definition missing_groupoid
+  : HasInv (EndMonoid C X)
+  := ltac:(typeclasses eauto).
+
 Context (HC HC' : IsGpd C).
 Definition group_inverse_preservation (f : @EndGroup C HC X)
-  := @end_group_conjugation_inv C X Y i (@EndHasInverse C HC X) (@EndHasInverse C HC' Y) f.
+  := @end_group_conjugation_inv C X Y i
+       (@EndMonoid_HasInv C HC X)
+       (@EndMonoid_HasInv C HC' Y) f.
 End IndependentSizes.

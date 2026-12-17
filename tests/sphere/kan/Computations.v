@@ -14,7 +14,7 @@ Local Open Scope ordinal_scope.
     Kan objects. *)
 
 Fail Definition unchosen_group
-  : @HasInverse BoolS_Monoid (Monoid_hasMagma BoolS_Monoid) (hasUnit BoolS_Monoid)
+  : HasInv BoolS_Monoid
   := _.
 
 Fail Definition unchosen_Kan

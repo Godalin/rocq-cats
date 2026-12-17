@@ -19,7 +19,7 @@ Local Open Scope algebra_scope.
 
 (** 指定运算给出选定乘法和单位元上的逆。 *)
 
-Minks.Mixin IsInverse (S : SetC) (i : S → S)
+Minks.Mixin IsInv (S : SetC) (i : S → S)
   extends HasUnit S
   :=
   { mul_inv_l x : mul (i x) x ≈S mul_unit
@@ -31,11 +31,11 @@ Minks.Mixin IsInverse (S : SetC) (i : S → S)
 
 (** 在同一乘法和单位元上选取逆及其定律。 *)
 
-Minks.Mixin HasInverse (S : SetC)
+Minks.Mixin HasInv (S : SetC)
   extends HasUnit S
   :=
   { inv : S → S
-  ; isInverse :: @IsInverse S inv hasMagma hasUnit
+  ; isInv :: @IsInv S inv hasMagma hasUnit
   }.
 
 Arguments mul_inv_l {_ _ _ _ _} _.
@@ -48,10 +48,10 @@ Arguments mul_inv_r {_ _ _ _ _} _.
 
 Minks.Struct Group@{u p l}
   extends Monoid@{u p l}
-  with  hasInverse as hasInverse : HasInverse.
+  with  hasInv as hasInv : HasInv.
 
 Notation "x '⁻¹'"
-  := (@inv _ _ _ (hasInverse _) x)
+  := (@inv _ _ _ (hasInv _) x)
   (at level 1)
   : algebra_scope.
 
@@ -68,7 +68,7 @@ Notation "- x"
 
 Lemma inv_candidates_equiv (M : Monoid)
     (i j : M → M)
-    (Hi : IsInverse M i) (Hj : IsInverse M j)
+    (Hi : IsInv M i) (Hj : IsInv M j)
   : i ≈f j.
 Proof.
   intros x. apply (mul_inv_unique x).
@@ -84,7 +84,7 @@ Qed.
 
 Global Instance inv_proper
     {M : Monoid} {i : M → M}
-    `{Hi : !IsInverse M i}
+    `{Hi : !IsInv M i}
   : Proper (carrier_equiv M ==> carrier_equiv M) i.
 Proof.
   intros x y H. apply (mul_inv_unique y).
@@ -100,9 +100,9 @@ Qed.
 
 Global Instance selected_inv_proper {S : SetC}
     `{M : !HasMagma S} `{U : !@HasUnit S M}
-    `{I : !@HasInverse S M U} `{H : !@IsSemigroup S M}
+    `{I : !@HasInv S M U} `{H : !@IsSemigroup S M}
   : Proper ([≈S] ==> [≈S]) (@inv S M U I)
-  := @inv_proper (MakeMonoid S M H U) _ (isInverse (HasInverse := I)).
+  := @inv_proper (MakeMonoid S M H U) _ (isInv (HasInv := I)).
 
 (** A left inverse agrees with the selected inverse using only the
     extension of the specified monoid. *)
@@ -110,9 +110,9 @@ Global Instance selected_inv_proper {S : SetC}
 (** 左逆仅需指定幺半群上的扩充，就与选定逆相等。 *)
 
 Lemma inv_ext_unique (M : Monoid)
-    (HG : HasInverse M) (x y : M)
+    `{HG : !HasInv M} (x y : M)
     (H : (y ⋅ x) ≈S 1)
-  : y ≈S @inv _ _ _ HG x.
+  : y ≈S inv x.
 Proof.
   eapply mul_inv_unique; [exact H |].
   rewrite mul_inv_r. reflexivity.
@@ -139,7 +139,7 @@ Context {G : Group}.
 Lemma inv_unique (x y : G) (H : y ⋅ x ≈S 1)
   : y ≈S x⁻¹.
 Proof.
-  exact (inv_ext_unique G (hasInverse G) x y H).
+  exact (inv_ext_unique G x y H).
 Qed.
 
 (** The unit is its own inverse. *)

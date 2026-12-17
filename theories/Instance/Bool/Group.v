@@ -72,14 +72,14 @@ Definition BoolS_Monoid
 
 (** 取逆为恒等函数，扩展同一个选定幺半群。 *)
 
-Program Definition BoolS_HasInverse
-  : @HasInverse BoolS_Monoid (Monoid_hasMagma BoolS_Monoid) (hasUnit BoolS_Monoid)
+Program Definition BoolS_HasInv
+  : HasInv BoolS_Monoid
   :=
   {|inv x := x
-  ; isInverse :=
-      {|mul_inv_l := _
-      ; mul_inv_r := _
-      |}
+  ; isInv :=
+    {|mul_inv_l := _
+    ; mul_inv_r := _
+    |}
   |}.
 Next Obligation. destruct x; reflexivity. Defined.
 Next Obligation. destruct x; reflexivity. Defined.
@@ -90,4 +90,4 @@ Next Obligation. destruct x; reflexivity. Defined.
 
 Definition BoolS_Group
   : Group
-  := GroupOfMonoid BoolS_Monoid BoolS_HasInverse.
+  := GroupOfMonoid BoolS_Monoid BoolS_HasInv.

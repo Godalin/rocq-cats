@@ -37,7 +37,7 @@ Context (A : Monoid) {B : SetC}
 
 (** 保留直接半群父结构，单位元由给定来源幺半群显式计算。 *)
 
-Program Definition HasMonoidTransport
+Program Definition SemigroupTransport_HasUnit
   : HasUnit (SemigroupTransport A f g Hfg)
   :=
   {|mul_unit := g 1
@@ -68,7 +68,7 @@ Defined.
 Definition MonoidTransport
   : Monoid
   := MonoidOfSemigroup (SemigroupTransport A f g Hfg)
-      HasMonoidTransport.
+      SemigroupTransport_HasUnit.
 
 (** The forward map preserves this same selected unit. *)
 

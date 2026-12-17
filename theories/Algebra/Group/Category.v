@@ -7,14 +7,15 @@ Local Open Scope algebra_scope.
 
 (** * Groups as Single-Object Groupoids
 
-    Reuse the monoid category, selecting inverses as arrow inverses.
-    Enable the resulting groupoid structure explicitly. *)
+    The one-object category of a group uses its stored
+    inverses, even when other choices are in scope. *)
 
 (** * 群的单对象群胚解释
 
-    复用幺半群范畴，以群逆作为箭头的逆，所得群胚结构须显式启用。 *)
+    群的单对象范畴使用群中选定的逆，
+    即使上下文中存在其他选择也保留这份逆。 *)
 
-Program Definition MonoidOneObjCat_IsGpd
+Global Program Instance MonoidOneObjCat_IsGpd
     (G : Group)
   : (MonoidOneObjCat G) ⦂ Gpd
   :=
@@ -29,7 +30,7 @@ Program Definition MonoidOneObjCat_IsGpd
 
 Definition GroupGpd (G : Group)
   : Gpd
-  := MakeGpd B(G) (MonoidOneObjCat_IsGpd G).
+  := MakeGpd B(G) _.
 
 (** Endomorphisms at any specified object of a groupoid form a
     group. Project both laws directly so their
@@ -38,12 +39,12 @@ Definition GroupGpd (G : Group)
 (** 群胚任意指定对象处的自态射构成群。直接投影两条逆律，保留所选见证的
     计算行为。 *)
 
-Program Definition EndHasInverse (C : Cat)
-    `{HC : !IsGpd C} (X : C)
-  : HasInverse (EndMonoid C X)
+Global Program Instance EndMonoid_HasInv
+    (C : Cat) `{HC : !IsGpd C} (X : C)
+  : HasInv (EndMonoid C X)
   :=
   {|inv f := gpd_inv f
-  ; isInverse :=
+  ; isInv :=
     {|mul_inv_l f := fst (gpd_iso f).2
     ; mul_inv_r f := snd (gpd_iso f).2
     |}
@@ -56,4 +57,4 @@ Program Definition EndHasInverse (C : Cat)
 Definition EndGroup (C : Cat) `{HC : !IsGpd C}
     (X : C)
   : Group
-  := GroupOfMonoid (EndMonoid C X) (EndHasInverse C X).
+  := GroupOfMonoid (EndMonoid C X) _.

@@ -32,7 +32,7 @@ Program Definition ProdAbGroup (A B : AbGroup)
       |}
     |}
     {|inv x := (- fst x, - snd x)
-    ; isInverse :=
+    ; isInv :=
       {|mul_inv_l := _
       ; mul_inv_r := _
       |}
@@ -79,7 +79,11 @@ Next Obligation. split; apply scale_mul. Qed.
 Next Obligation. split; apply scale_add. Qed.
 Next Obligation. split; apply scale_sum. Qed.
 
-Program Definition ModuleCat_HasProduct
+(** Use the componentwise product by default in [ModuleCat R]. *)
+
+(** 在 [ModuleCat R] 中默认使用逐分量的积。 *)
+
+Global Program Instance ModuleCat_HasProduct
   : HasProduct (ModuleCat R)
   :=
   {|Prod := ProdModule
@@ -121,7 +125,6 @@ Local Open Scope ring_scope.
 
 Section Plane.
 Context (K : Field).
-Local Existing Instance ModuleCat_HasProduct.
 
 Definition Plane
   : VectorSpace K

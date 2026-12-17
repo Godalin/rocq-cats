@@ -16,7 +16,7 @@ Program Definition BoolRng : Rng
      RngOfSemigroup
        (MakeSemigroup BoolS {|mul := andb|} {|mul_assoc := _|})
        (hasMagma A) (isSemigroup A) (hasUnit A)
-       (hasInverse A) (AbGroup_isCommMagma A)
+       (hasInv A) (AbGroup_isCommMagma A)
        {|mul_add_l := _
        ; mul_add_r := _
        |}.

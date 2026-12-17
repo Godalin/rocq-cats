@@ -18,8 +18,11 @@ From Cats Require Import
 
 (** 范畴复合的结合律扩展同一个原群。 *)
 
-Program Definition EndSemigroup (C : Cat) (X : C)
+Global Program Instance EndMagma_IsSemigroup
+    (C : Cat) (X : C)
+  : IsSemigroup (EndMagma C X)
+  := {|mul_assoc := comp_assoc|}.
+
+Definition EndSemigroup (C : Cat) (X : C)
   : Semigroup
-  := let M := EndMagma C X in
-     SemigroupOfMagma M
-       {|mul_assoc := comp_assoc|}.
+  := SemigroupOfMagma (EndMagma C X) _.

@@ -489,7 +489,7 @@ Lemma cocycle_two_sphere_inv_l (x : Q)
 Proof.
   apply (snd (cocycle_two_sphere_class_eq_iff _ _)).
   rewrite cocycle_two_sphere_mul_value, cocycle_two_sphere_inv_value,
-    (@mul_inv_l _ _ _ _ (@isInverse _ _ _ (hasInverse M))).
+    (@mul_inv_l _ _ _ _ (@isInv _ _ _ (hasInv M))).
   symmetry. apply cocycle_constant_triangle_value.
 Defined.
 
@@ -503,7 +503,7 @@ Lemma cocycle_two_sphere_inv_r (x : Q)
 Proof.
   apply (snd (cocycle_two_sphere_class_eq_iff _ _)).
   rewrite cocycle_two_sphere_mul_value, cocycle_two_sphere_inv_value,
-    (@mul_inv_r _ _ _ _ (@isInverse _ _ _ (hasInverse M))).
+    (@mul_inv_r _ _ _ _ (@isInv _ _ _ (hasInv M))).
   symmetry. apply cocycle_constant_triangle_value.
 Defined.
 
@@ -520,7 +520,7 @@ Program Definition cocycle_two_sphere_Group
       (hasUnit cocycle_two_sphere_Monoid) in
      GroupOfMonoid M
        {|inv (x : Q) := cocycle_two_sphere_inv x
-       ; isInverse :=
+       ; isInv :=
            {|mul_inv_l (x : Q) := cocycle_two_sphere_inv_l x
            ; mul_inv_r (x : Q) := cocycle_two_sphere_inv_r x
            |}

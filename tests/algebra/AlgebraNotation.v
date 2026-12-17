@@ -65,11 +65,11 @@ Example inferred_unit_laws (M : Monoid) (x : M)
 Proof. rewrite mul_unit_l, mul_unit_r. reflexivity. Qed.
 
 Example inherited_inverse (G : Group) (x : G)
-  : x⁻¹ = @inv _ _ _ (hasInverse G) x.
+  : x⁻¹ = @inv _ _ _ (hasInv G) x.
 Proof. reflexivity. Qed.
 
 Example inverse_precedence (G : Group) (x y : G)
-  : x ⋅ y⁻¹ = @mul _ (hasMagma G) x (@inv _ _ _ (hasInverse G) y).
+  : x ⋅ y⁻¹ = @mul _ (hasMagma G) x (@inv _ _ _ (hasInv G) y).
 Proof. reflexivity. Qed.
 
 Example explicit_natural_numeral
@@ -88,7 +88,7 @@ Example delimited_group_forms (G : Group) (x y : G)
       (1 : G)%alg, (x⁻¹)%alg) =
       (@mul _ (hasMagma G) x y, @mul _ (hasMagma G) x y,
         @mul _ (hasMagma G) x y, @mul_unit _ _ (hasUnit G),
-        @inv _ _ _ (hasInverse G) x).
+        @inv _ _ _ (hasInv G) x).
 Proof. reflexivity. Qed.
 
 (** The optional additive reading needs no commutativity or
@@ -104,7 +104,7 @@ Context `{U : !@HasUnit S M}.
 
 Example zero_only : (0 : S) = @mul_unit S M U := eq_refl.
 
-Context `{I : !@HasInverse S M U}.
+Context `{I : !@HasInv S M U}.
 
 Example inverse_only : - x = @inv S M U I x := eq_refl.
 

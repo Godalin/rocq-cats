@@ -44,6 +44,22 @@ Example recover_linear (f : LinearMapS V V)
   : (LinearN f tt).1 x = f.1 x
   := eq_refl.
 
+(** The defaults agree with the chosen categorical operations. *)
+
+Example linear_addition
+  : (ltac:(typeclasses eauto) : HasAbGroup (LinearMapS V V))
+    = @hom_add_group (ModuleCat R) _ V V
+  := eq_refl.
+
+Example additive_maps
+  : (ltac:(typeclasses eauto) : HasAbGroup (AddMapS V V))
+    = @hom_add_group AbGroupCat _ V V
+  := eq_refl.
+
+Example module_product
+  : @Prod (ModuleCat R) _ V V = ProdModule V V
+  := eq_refl.
+
 End SeparateSizes.
 
 Section LargerScalars.

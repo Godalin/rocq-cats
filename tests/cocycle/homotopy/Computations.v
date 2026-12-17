@@ -13,7 +13,7 @@ Local Open Scope nat_scope.
     time and evaluate a map while retaining a nontrivial chain witness. *)
 
 Fail Definition unchosen_coefficient_group
-  : @HasInverse BoolS_Monoid (Monoid_hasMagma BoolS_Monoid) (hasUnit BoolS_Monoid)
+  : HasInv BoolS_Monoid
   := _.
 
 Fail Definition unchosen_class_group

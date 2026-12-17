@@ -154,17 +154,25 @@ Next Obligation. apply mul_assoc. Qed.
 Next Obligation. apply mul_unit_l. Qed.
 Next Obligation. apply mul_unit_r. Qed.
 
-Program Definition NonzeroGroup
-  : Group@{v e k}
-  := GroupOfMonoid NonzeroMonoid
-    {|inv x := (recip x.1 x.2; recip_nonzero x.1 x.2)
-    ; isInverse :=
-      {|mul_inv_l := _
-      ; mul_inv_r := _
-      |}
-    |}.
+(** Reciprocals supply the inverse on the nonzero monoid. *)
+
+(** 倒数给出非零元幺半群上的逆。 *)
+
+Global Program Instance NonzeroMonoid_HasInv
+  : HasInv NonzeroMonoid
+  :=
+  {|inv x := (recip x.1 x.2; recip_nonzero x.1 x.2)
+  ; isInv :=
+    {|mul_inv_l := _
+    ; mul_inv_r := _
+    |}
+  |}.
 Next Obligation. apply mul_recip_l. Qed.
 Next Obligation. apply mul_recip_r. Qed.
+
+Definition NonzeroGroup
+  : Group@{v e k}
+  := GroupOfMonoid NonzeroMonoid _.
 
 End Units.
 
@@ -172,8 +180,17 @@ End Units.
 
 (** 在域上，这个乘法群是阿贝尔群。 *)
 
-Program Definition NonzeroAbGroup@{u e l v k}
-    (F : Field@{u e l})
-  : AbGroup@{v e k}
-  := AbGroupOfGroup (NonzeroGroup F) {|mul_comm := _|}.
+Section FieldUnits.
+Universes u e l v k.
+Context (F : Field@{u e l}).
+
+Global Program Instance NonzeroGroup_IsCommMagma
+  : IsCommMagma (NonzeroGroup@{u e l v k} F)
+  := {|mul_comm := _|}.
 Next Obligation. apply mul_comm. Qed.
+
+Definition NonzeroAbGroup
+  : AbGroup@{v e k}
+  := AbGroupOfGroup (NonzeroGroup F) _.
+
+End FieldUnits.

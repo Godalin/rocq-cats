@@ -14,10 +14,14 @@ From Cats Require Export
 Section LinearAddition.
 Context {R : Ring}.
 
-Program Definition LinearMapsAddition
+(** The default addition on linear maps is pointwise. *)
+
+(** 线性映射默认采用逐点加法。 *)
+
+Global Program Instance LinearMapS_HasAbGroup
     (V W : LeftModule R)
   : HasAbGroup (LinearMapS V W)
-  := @PointwiseAddition V W (@is_linear R V W) _ _ _.
+  := @SubsetS_HasAbGroup V W (@is_linear R V W) _ _ _.
 Next Obligation.
   rename X into Hf, X0 into Hg. split.
   - exact (sum_additive (fst Hf) (fst Hg)).
@@ -35,7 +39,7 @@ Qed.
 
 Global Program Instance ModuleCat_HasHomAddition
   : HasHomAddition (ModuleCat R)
-  := {|hom_add_group := LinearMapsAddition|}.
+  := {|hom_add_group := LinearMapS_HasAbGroup|}.
 
 Global Program Instance ModuleCat_IsBilinear
   : IsBilinear (ModuleCat R)

@@ -12,7 +12,7 @@ Local Open Scope algebra_scope.
     retained composition tetrahedron must compute all four face labels. *)
 
 Fail Definition unchosen_coefficient_group
-  : @HasInverse BoolS_Monoid (Monoid_hasMagma BoolS_Monoid) (hasUnit BoolS_Monoid)
+  : HasInv BoolS_Monoid
   := _.
 
 Fail Definition unchosen_class_magma

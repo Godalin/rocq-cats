@@ -29,15 +29,14 @@ Local Open Scope algebra_scope.
 
 Lemma end_group_conjugation_inv {C : Cat}
     {X Y : C} (i : X ≅ Y)
-    (HX : HasInverse (EndMonoid C X))
-    (HY : HasInverse (EndMonoid C Y))
+    `{HX : !HasInv (EndMonoid C X)}
+    `{HY : !HasInv (EndMonoid C Y)}
     (f : EndMonoid C X)
   : act (EndMonoidConjugationF i) (@inv _ _ _ HX f)
     ≈S @inv _ _ _ HY (act (EndMonoidConjugationF i) f).
 Proof.
   exact (@gpd_fmap_inv B(GroupOfMonoid (EndMonoid C X) HX)
     B(GroupOfMonoid (EndMonoid C Y) HY)
-    (MonoidOneObjCat_IsGpd (GroupOfMonoid (EndMonoid C X) HX))
-    (MonoidOneObjCat_IsGpd (GroupOfMonoid (EndMonoid C Y) HY))
+    _ _
     (EndMonoidConjugationF i) tt tt f).
 Qed.

@@ -13,7 +13,7 @@ Local Open Scope ordinal_scope.
     as a replacement for a homotopy. *)
 
 Fail Definition unchosen_group
-  : @HasInverse BoolS_Monoid (Monoid_hasMagma BoolS_Monoid) (hasUnit BoolS_Monoid)
+  : HasInv BoolS_Monoid
   := _.
 
 Fail Definition unchosen_Kan

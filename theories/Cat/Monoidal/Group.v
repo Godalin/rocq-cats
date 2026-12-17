@@ -145,7 +145,7 @@ Context {C : Cat} `{HC : !HasCart C} (X : C).
 Program Definition ElementGroup (A : GroupObj C) : Group
   := GroupOfMonoid (ElementMonoid X A)
     {|inv x := inv[A] ∘ x
-    ; isInverse :=
+    ; isInv :=
       {|mul_inv_l := _
       ; mul_inv_r := _
       |}

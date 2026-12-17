@@ -54,7 +54,11 @@ Context (P : (A →r B) → Type)
   (Pzero : P (const[A] (0 : B)))
   (Pneg : ∀ f, P f → P (neg_resp f)).
 
-Program Definition PointwiseAddition
+(** The three closure witnesses select the subgroup of maps. *)
+
+(** 三项封闭性见证给出映射的子群结构。 *)
+
+Program Definition SubsetS_HasAbGroup
   : HasAbGroup (SubsetS (A →S B) P)
   := MakeHasAbGroup _
     {|mul f g := (sum_resp f.1 g.1; Psum f.1 g.1 f.2 g.2)
@@ -68,7 +72,7 @@ Program Definition PointwiseAddition
       |}
     |}
     {|inv f := (neg_resp f.1; Pneg f.1 f.2)
-    ; isInverse :=
+    ; isInv :=
       {|mul_inv_l := _
       ; mul_inv_r := _
       |}
@@ -125,9 +129,10 @@ End Sums.
 
 (** 复合的两条分配律分别来自逐点求值和外层映射保持和。 *)
 
-Program Definition AddMapsAddition (A B : AbGroup)
+Global Program Instance AddMapS_HasAbGroup
+    (A B : AbGroup)
   : HasAbGroup (AddMapS A B)
-  := @PointwiseAddition A B (is_monoid_map A B) _ _ _.
+  := @SubsetS_HasAbGroup A B (is_monoid_map A B) _ _ _.
 Next Obligation.
   rename X into Hf, X0 into Hg.
   exact (AddMapOfSums (sum_additive (snd Hf) (snd Hg))).2.
@@ -139,7 +144,7 @@ Qed.
 
 Global Program Instance AbGroupCat_HasHomAddition
   : HasHomAddition AbGroupCat
-  := {|hom_add_group := AddMapsAddition|}.
+  := {|hom_add_group := AddMapS_HasAbGroup|}.
 
 Global Program Instance AbGroupCat_IsBilinear
   : IsBilinear AbGroupCat

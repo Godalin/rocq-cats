@@ -82,8 +82,8 @@ Proof. vm_compute. reflexivity. Qed.
 
 Example unit_inverse_values
   : (@mul_unit _ _ (hasUnit TaggedGroup),
-     @inv _ _ _ (hasInverse TaggedGroup) (false, 19),
-     @inv _ _ _ (hasInverse TaggedGroup) (true, 23)) =
+     @inv _ _ _ (hasInv TaggedGroup) (false, 19),
+     @inv _ _ _ (hasInv TaggedGroup) (true, 23)) =
     ((true, 0), (false, 0), (true, 0)).
 Proof. vm_compute. reflexivity. Qed.
 
@@ -107,15 +107,15 @@ Proof. reflexivity. Qed.
     ignoring both different tags and different equality-witness flags. *)
 
 Definition inverse_proper_client
-  : @inv _ _ _ (hasInverse TaggedGroup) (false, 5) ≈S
-      @inv _ _ _ (hasInverse TaggedGroup) (false, 81)
-  := @inv_proper (GroupToMonoid TaggedGroup) _ (@isInverse _ _ _ (hasInverse TaggedGroup))
+  : @inv _ _ _ (hasInv TaggedGroup) (false, 5) ≈S
+      @inv _ _ _ (hasInv TaggedGroup) (false, 81)
+  := @inv_proper (GroupToMonoid TaggedGroup) _ (@isInv _ _ _ (hasInv TaggedGroup))
       (false, 5) (false, 81) (eq_refl, true).
 
 (** Generic involution recovers the target element in specified equality. *)
 
 Definition involution_client (x : TaggedS)
-  : @inv _ _ _ (hasInverse TaggedGroup) (@inv _ _ _ (hasInverse TaggedGroup) x) ≈S x
+  : @inv _ _ _ (hasInv TaggedGroup) (@inv _ _ _ (hasInv TaggedGroup) x) ≈S x
   := @inv_inv TaggedGroup x.
 
 (** Inverse uniqueness uses the exact inherited monoid and its laws. *)
@@ -123,15 +123,15 @@ Definition involution_client (x : TaggedS)
 Definition uniqueness_client (x y : TaggedS)
     (H : @mul _ (hasMagma TaggedGroup) y x ≈S
       @mul_unit _ _ (hasUnit TaggedGroup))
-  : y ≈S @inv _ _ _ (hasInverse TaggedGroup) x
+  : y ≈S @inv _ _ _ (hasInv TaggedGroup) x
   := @inv_unique TaggedGroup x y H.
 
 (** Generic inversion of a product applies without another inverse proof. *)
 
 Definition product_inverse_client (x y : TaggedS)
-  : @inv _ _ _ (hasInverse TaggedGroup) (@mul _ (hasMagma TaggedGroup) x y) ≈S
+  : @inv _ _ _ (hasInv TaggedGroup) (@mul _ (hasMagma TaggedGroup) x y) ≈S
       @mul _ (hasMagma TaggedGroup)
-        (@inv _ _ _ (hasInverse TaggedGroup) y) (@inv _ _ _ (hasInverse TaggedGroup) x)
+        (@inv _ _ _ (hasInv TaggedGroup) y) (@inv _ _ _ (hasInv TaggedGroup) x)
   := @inv_mul TaggedGroup x y.
 
 (** The three forward comparison equations apply to the very same group. *)
@@ -153,8 +153,8 @@ Definition unit_comparison_client
 (** Inverse comparison reads the original source inverse. *)
 
 Definition inverse_comparison_client (x : TaggedS)
-  : to_bool (@inv _ _ _ (hasInverse TaggedGroup) x) ≈S
-      @inv _ _ _ (hasInverse BoolS_Group) (to_bool x)
+  : to_bool (@inv _ _ _ (hasInv TaggedGroup) x) ≈S
+      @inv _ _ _ (hasInv BoolS_Group) (to_bool x)
   := group_transport_map_inv BoolS_Group to_bool from_bool
       source_recovery target_recovery x.
 
@@ -167,7 +167,9 @@ Fail Definition native_unit_law
   : @mul _ (hasMagma TaggedGroup) (@mul_unit _ _ (hasUnit TaggedGroup))
       (false, 17) = (false, 17)
   := eq_refl.
-Fail Definition no_implicit_model : @HasInverse BoolS_Monoid (Monoid_hasMagma BoolS_Monoid) (hasUnit BoolS_Monoid) := ltac:(typeclasses eauto).
+Fail Definition no_implicit_model
+  : HasInv BoolS_Monoid
+  := ltac:(typeclasses eauto).
 
 (** Native pairs support the same one-sided associative transport, even
     though target recovery and a unit for all tags are impossible. *)

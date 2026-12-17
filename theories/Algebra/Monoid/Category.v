@@ -48,7 +48,8 @@ Notation "'B(' M ')'"
 (** 恒等箭头将已有自态射半群扩展为幺半群；特别地，这给出指定单对象范畴的
     反向构造，不重复保存复合。 *)
 
-Program Definition EndHasUnit (C : Cat) (X : C)
+Global Program Instance EndMagma_HasUnit
+    (C : Cat) (X : C)
   : HasUnit (EndMagma C X)
   :=
   {|mul_unit := id[X]
@@ -66,7 +67,7 @@ Program Definition EndHasUnit (C : Cat) (X : C)
 
 Definition EndMonoid (C : Cat) (X : C)
   : Monoid
-  := MonoidOfSemigroup (EndSemigroup C X) (EndHasUnit C X).
+  := MonoidOfSemigroup (EndSemigroup C X) _.
 
 (** The inclusion of the endomorphism monoid sends its sole object
     to [X] and keeps each arrow unchanged. *)

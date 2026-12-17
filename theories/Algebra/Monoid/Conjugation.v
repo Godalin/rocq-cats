@@ -143,7 +143,7 @@ Qed.
 
 (** 沿逆同构共轭给出左右两侧的消去律。 *)
 
-Section InverseComparisons.
+Section InvComparisons.
 Context {X Y : C} (i : X ≅ Y).
 
 Definition end_monoid_conjugation_unit_iso
@@ -166,7 +166,7 @@ Definition EndMonoidConjugationUnitN
 Definition EndMonoidConjugationCounitN
   := end_monoid_conjugation_counit_iso.1.
 
-End InverseComparisons.
+End InvComparisons.
 
 (** Compare identity, composition and equal forward maps. The selected
     inverse witnesses need not be equal. *)

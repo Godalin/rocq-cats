@@ -35,9 +35,7 @@ Example selected_comparison_inverse_computes
       = ((true, true), false).
 Proof. reflexivity. Qed.
 Definition inverse_preservation
-  := @end_group_conjugation_inv C tt tt SwapIso
-      (@EndHasInverse C (MonoidOneObjCat_IsGpd BoolTripleAutGroup) tt)
-      (@EndHasInverse C (MonoidOneObjCat_IsGpd BoolTripleAutGroup) tt)
-      BoolTripleSwap23Aut.
+  := end_group_conjugation_inv SwapIso
+       BoolTripleSwap23Aut.
 Example actual_roundtrip : Returned ≈S BoolTripleSwap23Aut.
 Proof. exact (end_monoid_conjugation_l SwapIso BoolTripleSwap23Aut). Qed.

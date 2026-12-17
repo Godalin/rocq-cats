@@ -119,8 +119,8 @@ Example operation_square_endpoints_compute
   : ((mapped (@mul _ (hasMagma (G false false true)) x y)).1,
      (@mul _ (hasMagma (G true true false))
        (mapped x) (mapped y)).1,
-     (mapped (@inv _ _ _ (hasInverse (G false false true)) x)).1,
-     (@inv _ _ _ (hasInverse (G true true false)) (mapped x)).1,
+     (mapped (@inv _ _ _ (hasInv (G false false true)) x)).1,
+     (@inv _ _ _ (hasInv (G true true false)) (mapped x)).1,
      (mapped (@mul_unit _ _ (hasUnit (G false false true)))).1,
      (@mul_unit _ _ (hasUnit (G true true false))).1) =
     (false, true, false, true, true, true).
@@ -141,8 +141,8 @@ Definition product_cylinder
 
 Definition inverse_cylinder
   : TwoSphereCylinderHomotopy W true
-      (mapped (@inv _ _ _ (hasInverse (G false false true)) x))
-      (@inv _ _ _ (hasInverse (G true true false)) (mapped x))
+      (mapped (@inv _ _ _ (hasInv (G false false true)) x))
+      (@inv _ _ _ (hasInv (G true true false)) (mapped x))
   := two_sphere_cylinder_map_left_inverse FlipN false
       (choices fin_first false) (choices fin_first⁺ true)
       (choices fin_first true) (choices fin_first⁺ false)
@@ -223,8 +223,8 @@ Fail Definition product_square_is_not_native
       @mul _ (hasMagma (G true true false)) (mapped x) (mapped y)
   := ltac:(vm_compute; reflexivity).
 Fail Definition inverse_square_is_not_native
-  : mapped (@inv _ _ _ (hasInverse (G false false true)) x) =
-      @inv _ _ _ (hasInverse (G true true false)) (mapped x)
+  : mapped (@inv _ _ _ (hasInv (G false false true)) x) =
+      @inv _ _ _ (hasInv (G true true false)) (mapped x)
   := ltac:(vm_compute; reflexivity).
 
 (** ** Mapping the Actual Nonzero Cocycle Group
@@ -307,8 +307,8 @@ Example nonzero_map_squares_compute
        (@mul _ (hasMagma GZ) bool_cocycle_sphere bool_cocycle_sphere)),
      value (@mul _ (hasMagma GZ) (model_mapped bool_cocycle_sphere)
        (model_mapped bool_cocycle_sphere)),
-     value (model_mapped (@inv _ _ _ (hasInverse GZ) bool_cocycle_sphere)),
-     value (@inv _ _ _ (hasInverse GZ) (model_mapped bool_cocycle_sphere)),
+     value (model_mapped (@inv _ _ _ (hasInv GZ) bool_cocycle_sphere)),
+     value (@inv _ _ _ (hasInv GZ) (model_mapped bool_cocycle_sphere)),
      value (model_mapped (@mul_unit _ _ (hasUnit GZ))),
      value (@mul_unit _ _ (hasUnit GZ))) = (false, false, true, true, false, false).
 Proof. vm_compute. reflexivity. Defined.

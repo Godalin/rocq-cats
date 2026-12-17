@@ -10,7 +10,7 @@ Local Open Scope algebra_scope.
     After local enabling, solution projections should compute actual bits. *)
 
 Fail Definition unchosen_boolean_group
-  : @HasInverse BoolS_Monoid (Monoid_hasMagma BoolS_Monoid) (hasUnit BoolS_Monoid)
+  : HasInv BoolS_Monoid
   := ltac:(typeclasses eauto).
 
 Fail Definition unchosen_boolean_commutativity

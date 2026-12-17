@@ -14,7 +14,7 @@ Local Open Scope ordinal_scope.
     normalizing equality witnesses or losing its spatial/time coordinates. *)
 
 Fail Definition unchosen_coefficient_group
-  : @HasInverse BoolS_Monoid (Monoid_hasMagma BoolS_Monoid) (hasUnit BoolS_Monoid)
+  : HasInv BoolS_Monoid
   := _.
 
 Fail Definition unchosen_class_group

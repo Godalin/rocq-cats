@@ -26,7 +26,7 @@ Program Definition EndRing
   := let A := HomGroup X X in
      RingOfMonoid (EndMonoid C X)
        (hasMagma A) (isSemigroup A) (hasUnit A)
-       (hasInverse A) (AbGroup_isCommMagma A)
+       (hasInv A) (AbGroup_isCommMagma A)
        {|mul_add_l := _
        ; mul_add_r := _
        |}.

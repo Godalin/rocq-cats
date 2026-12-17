@@ -30,7 +30,7 @@ Program Definition SetGroupObj (G : Group) : GroupObj SetCat
       |}
     |}.
 Next Obligation.
-  exact (@inv_proper G _ (isInverse (HasInverse := hasInverse G))).
+  exact (@inv_proper G _ (isInv (HasInv := hasInv G))).
 Qed.
 
 (** The two projections evaluate to the supplied law witnesses,
@@ -48,7 +48,7 @@ Next Obligation. intro x. exact (mul_inv_r (x : G)). Defined.
 Program Definition SetObjGroup (A : GroupObj SetCat) : Group
   := GroupOfMonoid (SetObjMonoid A)
     {|inv := inv[A]
-    ; isInverse :=
+    ; isInv :=
       {|mul_inv_l := group_obj_inv_l (isGroupObj (hasGroupObj A))
       ; mul_inv_r := group_obj_inv_r (isGroupObj (hasGroupObj A))
       |}

@@ -99,7 +99,7 @@ Qed.
 
 Definition cocycle_aut_action_is_iso (g : G)
   : is_iso (@fmap _ _ CocycleAutActionF tt tt g)
-  := @gpd_fmap_iso _ _ (MonoidOneObjCat_IsGpd G)
-       CocycleAutActionF tt tt g.
+  := gpd_fmap_iso CocycleAutActionF
+       (X := tt) (Y := tt) g.
 
 End Action.

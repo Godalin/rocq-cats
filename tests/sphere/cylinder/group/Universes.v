@@ -97,7 +97,7 @@ Definition lower_unit_value
 (** Inverse is the original actual left-candidate representative. *)
 
 Definition lower_inverse_value (x : C)
-  : @inv _ _ _ (hasInverse lower_group) x = (@SphereKanLeftInverse X b K x).1
+  : @inv _ _ _ (hasInv lower_group) x = (@SphereKanLeftInverse X b K x).1
   := eq_refl.
 
 (** The existing map back to generated classes preserves multiplication. *)
@@ -125,8 +125,8 @@ Defined.
 
 Definition lower_inverse_comparison (x : C)
   : two_sphere_class_of_cylinder_resp X b KR KC
-      (@inv _ _ _ (hasInverse lower_group) x) ≈S
-      @inv _ _ _ (hasInverse (TwoSphereClassGroup X b H K L)) x.
+      (@inv _ _ _ (hasInv lower_group) x) ≈S
+      @inv _ _ _ (hasInv (TwoSphereClassGroup X b H K L)) x.
 Proof.
   rewrite lower_inverse_value.
   exact (two_sphere_cylinder_class_recovery X b KR KC
@@ -151,14 +151,14 @@ Definition lower_target_recovery (x : C)
 Definition lower_inverse_proper (x y : C)
     (E : TwoSphereCylinderHomotopy X b x y)
   : TwoSphereCylinderHomotopy X b
-      (@inv _ _ _ (hasInverse lower_group) x) (@inv _ _ _ (hasInverse lower_group) y)
-  := @inv_proper (GroupToMonoid lower_group) _ (@isInverse _ _ _ (hasInverse lower_group)) x y E.
+      (@inv _ _ _ (hasInv lower_group) x) (@inv _ _ _ (hasInv lower_group) y)
+  := @inv_proper (GroupToMonoid lower_group) _ (@isInv _ _ _ (hasInv lower_group)) x y E.
 
 (** Generic involution returns an actual full relative cylinder. *)
 
 Definition lower_involution (x : C)
   : TwoSphereCylinderHomotopy X b
-      (@inv _ _ _ (hasInverse lower_group) (@inv _ _ _ (hasInverse lower_group) x)) x
+      (@inv _ _ _ (hasInv lower_group) (@inv _ _ _ (hasInv lower_group) x)) x
   := @inv_inv lower_group x.
 
 (** Generic associativity is available on the same selected parent. *)
@@ -267,7 +267,7 @@ Definition higher_unit_value
 (** Inverse is the original actual left-candidate representative. *)
 
 Definition higher_inverse_value (x : C)
-  : @inv _ _ _ (hasInverse higher_group) x = (@SphereKanLeftInverse X b K x).1
+  : @inv _ _ _ (hasInv higher_group) x = (@SphereKanLeftInverse X b K x).1
   := eq_refl.
 
 (** The existing map back to generated classes preserves multiplication. *)
@@ -295,8 +295,8 @@ Defined.
 
 Definition higher_inverse_comparison (x : C)
   : two_sphere_class_of_cylinder_resp X b KR KC
-      (@inv _ _ _ (hasInverse higher_group) x) ≈S
-      @inv _ _ _ (hasInverse (TwoSphereClassGroup X b H K L)) x.
+      (@inv _ _ _ (hasInv higher_group) x) ≈S
+      @inv _ _ _ (hasInv (TwoSphereClassGroup X b H K L)) x.
 Proof.
   rewrite higher_inverse_value.
   exact (two_sphere_cylinder_class_recovery X b KR KC
@@ -321,14 +321,14 @@ Definition higher_target_recovery (x : C)
 Definition higher_inverse_proper (x y : C)
     (E : TwoSphereCylinderHomotopy X b x y)
   : TwoSphereCylinderHomotopy X b
-      (@inv _ _ _ (hasInverse higher_group) x) (@inv _ _ _ (hasInverse higher_group) y)
-  := @inv_proper (GroupToMonoid higher_group) _ (@isInverse _ _ _ (hasInverse higher_group)) x y E.
+      (@inv _ _ _ (hasInv higher_group) x) (@inv _ _ _ (hasInv higher_group) y)
+  := @inv_proper (GroupToMonoid higher_group) _ (@isInv _ _ _ (hasInv higher_group)) x y E.
 
 (** Generic involution returns an actual full relative cylinder. *)
 
 Definition higher_involution (x : C)
   : TwoSphereCylinderHomotopy X b
-      (@inv _ _ _ (hasInverse higher_group) (@inv _ _ _ (hasInverse higher_group) x)) x
+      (@inv _ _ _ (hasInv higher_group) (@inv _ _ _ (hasInv higher_group) x)) x
   := @inv_inv higher_group x.
 
 (** Generic associativity is available on the same selected parent. *)

@@ -225,7 +225,7 @@ Proof.
   transitivity ((BoolPairAutDecode (BoolPairAutEncode f))⁻¹).
   - apply bool_pair_aut_decode_inv.
   - exact (@inv_proper (GroupToMonoid BoolPairAutGroup) _
-      (@isInverse _ _ _ (hasInverse BoolPairAutGroup)) _ _ (bool_pair_aut_decode_encode f)).
+      (@isInv _ _ _ (hasInv BoolPairAutGroup)) _ _ (bool_pair_aut_decode_encode f)).
 Qed.
 
 (** Code equality exactly detects the specified equality of arbitrary actual automorphisms. *)

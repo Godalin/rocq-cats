@@ -149,7 +149,7 @@ Program Definition TwoSphereClassGroup
   := let M := TwoSphereClassMonoid H in
      GroupOfMonoid M
        {|inv x := (@SphereKanLeftInverse X b K x).1
-       ; isInverse :=
+       ; isInv :=
            {|mul_inv_l := two_sphere_kan_mul_inverse_l X b H K
            ; mul_inv_r := _
            |}
@@ -177,11 +177,11 @@ Lemma two_sphere_class_group_inverse_choice_eq
       @inv_resp (TwoSphereClassGroup H' K' L').
 Proof.
   intros x. refine (@inv_unique (TwoSphereClassGroup H' K' L') x
-    (@inv _ _ _ (hasInverse (TwoSphereClassGroup H K L)) x) _).
+    (@inv _ _ _ (hasInv (TwoSphereClassGroup H K L)) x) _).
   transitivity (two_sphere_kan_mul X b H
-    (@inv _ _ _ (hasInverse (TwoSphereClassGroup H K L)) x) x).
+    (@inv _ _ _ (hasInv (TwoSphereClassGroup H K L)) x) x).
   - exact (two_sphere_kan_composite_choice_eq X b H' H _ x).
-  - exact (@mul_inv_l _ _ _ _ (@isInverse _ _ _ (hasInverse (TwoSphereClassGroup H K L))) x).
+  - exact (@mul_inv_l _ _ _ _ (@isInv _ _ _ (hasInv (TwoSphereClassGroup H K L))) x).
 Defined.
 
 End SphereClassGroup.

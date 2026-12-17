@@ -43,11 +43,11 @@ Context (A : Group) {B : SetC}
     {%[MonoidTransport]%}% 中的选择，
     选定逆计算为 [g ((f x)⁻¹)]。 *)
 
-Program Definition HasGroupTransport
-  : HasInverse (MonoidTransport A f g Hfg Hgf)
+Program Definition MonoidTransport_HasInv
+  : HasInv (MonoidTransport A f g Hfg Hgf)
   :=
   {|inv x := g ((f x)⁻¹)
-  ; isInverse :=
+  ; isInv :=
     {|mul_inv_l := _
     ; mul_inv_r := _
     |}
@@ -75,7 +75,7 @@ Defined.
 Definition GroupTransport
   : Group
   := GroupOfMonoid (MonoidTransport A f g Hfg Hgf)
-      HasGroupTransport.
+      MonoidTransport_HasInv.
 
 (** The forward map preserves the selected inverse, in addition to the
     product and unit equations from the preceding transport layers. *)

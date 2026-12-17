@@ -16,7 +16,7 @@ From Cats Require Export
 
 Definition GroupOneObjGpd (G : Group)
   : OneObjGpd
-  := OneObjGpdOfOneObj (MonoidOneObj G) (MonoidOneObjCat_IsGpd G).
+  := OneObjGpdOfOneObj (MonoidOneObj G) _.
 
 Definition OneObjGpdGroup (C : OneObjGpd)
   : Group

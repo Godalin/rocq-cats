@@ -66,7 +66,7 @@ Example products_agree (x y : BoolCocycleSphereClassS)
 Proof. exact (cocycle_kan_mul_eq three_choice x y). Defined.
 
 Example inverses_agree (x : BoolCocycleSphereClassS)
-  : @inv _ _ _ (hasInverse class_group) x ≈S (cocycle_two_sphere_inv (M := BoolS_Group)) x.
+  : @inv _ _ _ (hasInv class_group) x ≈S (cocycle_two_sphere_inv (M := BoolS_Group)) x.
 Proof. exact (cocycle_kan_left_inverse_eq (M := BoolS_Group) left_choice x). Defined.
 
 (** The existing classification maps now preserve the generic product. *)
@@ -105,7 +105,7 @@ Definition product_values (a b : bool)
 Definition inverse_values (a : bool)
   : bool * bool
   := (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid)
-        (@inv _ _ _ (hasInverse class_group) (cocycle_two_sphere_resp (M := BoolS_Monoid) a)),
+        (@inv _ _ _ (hasInv class_group) (cocycle_two_sphere_resp (M := BoolS_Monoid) a)),
       (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid))
         (cocycle_two_sphere_inv (M := BoolS_Group) (cocycle_two_sphere_resp (M := BoolS_Monoid) a))).
 
