@@ -12,7 +12,7 @@ From Cats Require Import
 
 (** 复合是自态射上的保相等二元运算。此第一层不使用结合律或恒等箭头。 *)
 
-Program Definition EndMagma (C : Cat) (X : @Ob C)
+Program Definition EndMagma (C : Cat) (X : C)
   : Magma
   := MakeMagma (HomSet X X)
     {|mul g f := g ∘ f

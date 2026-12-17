@@ -31,10 +31,12 @@ Definition MagmaMapS (M N : Magma)
   : SetC
   := SubsetS (M →S N) (is_magma_map M N).
 
-Lemma is_magma_map_id (M : Magma) : is_magma_map M M id_resp.
+Lemma is_magma_map_id (M : Magma)
+  : is_magma_map M M id_resp.
 Proof. intros x y. reflexivity. Qed.
 
-Lemma is_magma_map_comp (M N P : Magma) (g : N →r P) (f : M →r N)
+Lemma is_magma_map_comp (M N P : Magma)
+    (g : N →r P) (f : M →r N)
     (Hg : is_magma_map N P g) (Hf : is_magma_map M N f)
   : is_magma_map M P (g ∘r f).
 Proof.
@@ -53,5 +55,6 @@ Definition MagmaForgetF
   := @RestrictedInclusionF SetCat Magma MagmaToSetC
        is_magma_map is_magma_map_id is_magma_map_comp.
 
-Lemma magma_forget_faithful : is_faithful MagmaForgetF.
+Lemma magma_forget_faithful
+  : is_faithful MagmaForgetF.
 Proof. apply restricted_inclusion_faithful. Qed.

@@ -22,21 +22,26 @@ Local Open Scope linear_scope.
 Section Linearity.
 Context {R : Ring}.
 
-Definition is_linear {V W : LeftModule R} (f : V →r W)
+Definition is_linear {V W : LeftModule R}
+    (f : V →r W)
   := is_additive f ∧ ∀ (a : R) (x : V), f (a • x) ≈S a • f x.
 
-Definition LinearMapS (V W : LeftModule R) : SetC
+Definition LinearMapS (V W : LeftModule R)
+  : SetC
   := SubsetS (V →S W) (@is_linear V W).
 
-Definition linear_add_map {V W : LeftModule R} (f : LinearMapS V W)
+Definition linear_add_map {V W : LeftModule R}
+    (f : LinearMapS V W)
   : AddMapS V W
   := AddMapOfSums (fst f.2).
 
-Program Definition linear_id (V : LeftModule R) : LinearMapS V V
+Program Definition linear_id (V : LeftModule R)
+  : LinearMapS V V
   := (id_resp; _).
 Next Obligation. split; intros x y; reflexivity. Qed.
 
-Program Definition linear_comp {U V W : LeftModule R}
+Program Definition linear_comp
+    {U V W : LeftModule R}
     (g : LinearMapS V W) (f : LinearMapS U V)
   : LinearMapS U W
   := (g.1 ∘r f.1; _).
@@ -54,8 +59,8 @@ End Linearity.
 
 (** ** Modules over One Ring
 
-    Forgetting the action keeps the same maps and their addition
-    laws. *)
+    Forgetting the action keeps the same maps and
+    their addition laws. *)
 
 (** ** 固定环上的模
 
@@ -64,7 +69,8 @@ End Linearity.
 Section ModuleCategory.
 Context (R : Ring).
 
-Program Definition ModuleCat : Cat
+Program Definition ModuleCat
+  : Cat
   := MakeCat (LeftModule R)
     {|CatHomSet := LinearMapS
     ; cat_id := linear_id
@@ -79,15 +85,16 @@ Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Program Definition ModuleForgetF : Fct ModuleCat AbGroupCat
+Program Definition ModuleForgetF
+  : Fct ModuleCat AbGroupCat
   := MakeFct
     {|fobj V := V
     ; fmap _ _ := linear_add_map
     ; isFct :=
-        {|fmap_proper := _
-        ; fmap_id := _
-        ; fmap_comp := _
-        |}
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
     |}.
 Next Obligation. intros f g E x. apply E. Qed.
 Next Obligation. intro x. reflexivity. Qed.
@@ -95,7 +102,8 @@ Next Obligation. intro x. reflexivity. Qed.
 
 End ModuleCategory.
 
-Definition VectorSpaceCat (K : Field) := ModuleCat K.
+Definition VectorSpaceCat (K : Field)
+  := ModuleCat K.
 
 (** ** Evaluation at One
 
@@ -104,12 +112,14 @@ Definition VectorSpaceCat (K : Field) := ModuleCat K.
 
 (** ** 在单位元处求值
 
-    从正则模出发的线性映射由一的像确定。反过来每个向量都给出这样的映射。 *)
+    从正则模出发的线性映射由一的像确定。
+    反过来每个向量都给出这样的映射。 *)
 
 Section Evaluation.
 Context {R : Ring} (V : LeftModule R).
 
-Program Definition orbit_linear (x : V) : LinearMapS (RegularModule R) V
+Program Definition orbit_linear (x : V)
+  : LinearMapS (RegularModule R) V
   := (orbit_resp x; (orbit_additive x, _)).
 Next Obligation. apply scale_mul. Qed.
 

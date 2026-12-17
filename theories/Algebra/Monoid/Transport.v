@@ -1,15 +1,15 @@
 From Cats Require Export
-  Algebra.Monoid.Core.
-From Cats Require Export
+  Algebra.Monoid.Core
   Algebra.Semigroup.Transport.
 
 Local Open Scope algebra_scope.
 
 (** * Transporting a Unit
 
-    Add the returned source unit [g 1] to the same transported semigroup.
-    Unlike associativity, the unit laws also need [g (f b) ≈S b]: after
-    applying a source unit law one must recover the original target input. *)
+    Add the returned source unit [g 1] to the same transported
+    semigroup. Unlike associativity, the unit laws also need
+    [g (f b) ≈S b]: after applying a source unit law one must
+    recover the original target input. *)
 
 (** * 运输单位元
 
@@ -18,8 +18,9 @@ Local Open Scope algebra_scope.
 
 (** ** Pointwise Mutually Inverse Maps
 
-    Fix both recovery equations in the specified equalities. Their witnesses
-    need not be native equal, and the two carrier/equality sizes stay separate. *)
+    Fix both recovery equations in the specified equalities. Their
+    witnesses need not be native equal, and the two carrier/equality
+    sizes stay separate. *)
 
 (** ** 逐点互逆映射
 
@@ -27,23 +28,23 @@ Local Open Scope algebra_scope.
     仍然独立。 *)
 
 Section Transport.
-Context (A : Monoid) {B : SetC}.
-Context (f : B →r A) (g : A →r B).
+Context (A : Monoid) {B : SetC}
+  (f : B →r A) (g : A →r B)
+  (Hfg : (f ∘r g) ≈f id_resp) (Hgf : (g ∘r f) ≈f id_resp).
 
 (** Retain the immediate semigroup parent, with unit explicitly computed
     from the supplied source monoid. *)
 
 (** 保留直接半群父结构，单位元由给定来源幺半群显式计算。 *)
 
-Program Definition HasMonoidTransport (Hfg : (f ∘r g) ≈f id_resp)
-    (Hgf : (g ∘r f) ≈f id_resp)
-  : @HasUnit B (Semigroup_hasMagma (SemigroupTransport A f g Hfg))
+Program Definition HasMonoidTransport
+  : HasUnit (SemigroupTransport A f g Hfg)
   :=
   {|mul_unit := g 1
   ; isUnit :=
-      {|mul_unit_l := _
-      ; mul_unit_r := _
-      |}
+    {|mul_unit_l := _
+    ; mul_unit_r := _
+    |}
   |}.
 Next Obligation.
   change (g (f (g 1) ⋅ f x) ≈S x).
@@ -65,19 +66,16 @@ Defined.
 (** 将运输半群及其选定单位扩充打包。 *)
 
 Definition MonoidTransport
-    (Hfg : (f ∘r g) ≈f id_resp)
-    (Hgf : (g ∘r f) ≈f id_resp)
   : Monoid
   := MonoidOfSemigroup (SemigroupTransport A f g Hfg)
-      (HasMonoidTransport Hfg Hgf).
+      HasMonoidTransport.
 
 (** The forward map preserves this same selected unit. *)
 
 (** 正向映射保持这个同一选定单位元。 *)
 
-Lemma monoid_transport_map_unit (Hfg : (f ∘r g) ≈f id_resp)
-    (Hgf : (g ∘r f) ≈f id_resp)
-  : f (1 : MonoidTransport Hfg Hgf) ≈S 1.
+Lemma monoid_transport_map_unit
+  : f (1 : MonoidTransport) ≈S 1.
 Proof. exact (Hfg 1). Defined.
 
 End Transport.

@@ -18,7 +18,8 @@ Local Open Scope linear_scope.
 
     加法和数乘逐分量作用。底层广集采用已有的乘积及其选定相等。 *)
 
-Program Definition ProdAbGroup (A B : AbGroup) : AbGroup
+Program Definition ProdAbGroup (A B : AbGroup)
+  : AbGroup
   := MakeAbGroup (A ×S B)
     {|mul x y := (fst x + fst y, snd x + snd y)
     ; mul_proper := _
@@ -26,15 +27,15 @@ Program Definition ProdAbGroup (A B : AbGroup) : AbGroup
     {|mul_assoc := _|}
     {|mul_unit := (0, 0)
     ; isUnit :=
-        {|mul_unit_l := _
-        ; mul_unit_r := _
-        |}
+      {|mul_unit_l := _
+      ; mul_unit_r := _
+      |}
     |}
     {|inv x := (- fst x, - snd x)
     ; isInverse :=
-        {|mul_inv_l := _
-        ; mul_inv_r := _
-        |}
+      {|mul_inv_l := _
+      ; mul_inv_r := _
+      |}
     |}
     {|mul_comm := _|}.
 Next Obligation.
@@ -60,7 +61,8 @@ Next Obligation. split; apply mul_comm. Qed.
 Section ModuleProducts.
 Context {R : Ring}.
 
-Program Definition ProdModule (V W : LeftModule R) : LeftModule R
+Program Definition ProdModule (V W : LeftModule R)
+  : LeftModule R
   := MakeLeftModule R (ProdAbGroup V W)
     {|scale a x := (a • fst x, a • snd x)
     ; scale_proper := _
@@ -77,7 +79,8 @@ Next Obligation. split; apply scale_mul. Qed.
 Next Obligation. split; apply scale_add. Qed.
 Next Obligation. split; apply scale_sum. Qed.
 
-Program Definition ModuleCat_HasProduct : HasProduct (ModuleCat R)
+Program Definition ModuleCat_HasProduct
+  : HasProduct (ModuleCat R)
   :=
   {|Prod := ProdModule
   ; π1 V W := _
@@ -120,17 +123,24 @@ Section Plane.
 Context (K : Field).
 Local Existing Instance ModuleCat_HasProduct.
 
-Definition Plane : VectorSpace K := ProdModule (SelfSpace K) (SelfSpace K).
+Definition Plane
+  : VectorSpace K
+  := ProdModule (SelfSpace K) (SelfSpace K).
 
-Definition PlaneEndRing : Ring := EndRing (ModuleCat K) Plane.
+Definition PlaneEndRing
+  : Ring
+  := EndRing (ModuleCat K) Plane.
 
-Definition copy_fst : PlaneEndRing
+Definition copy_fst
+  : PlaneEndRing
   := ⟨π1[SelfSpace K,SelfSpace K],π1⟩.
 
-Definition copy_snd : PlaneEndRing
+Definition copy_snd
+  : PlaneEndRing
   := ⟨π2[SelfSpace K,SelfSpace K],π2⟩.
 
-Lemma plane_noncomm : ¬ (copy_fst ⋅ copy_snd ≈S copy_snd ⋅ copy_fst).
+Lemma plane_noncomm
+  : ¬ (copy_fst ⋅ copy_snd ≈S copy_snd ⋅ copy_fst).
 Proof.
   intro H. apply (@one_ne_zero K).
   symmetry. exact (fst (H ((1 : K), (0 : K)))).

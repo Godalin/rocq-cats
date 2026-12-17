@@ -18,16 +18,17 @@ From Cats Require Import
 Section Representation.
 Context {R : Ring}.
 
-Program Definition ModuleActionF (V : LeftModule R)
+Program Definition ModuleActionF
+    (V : LeftModule R)
   : Fct (RingOneObj R) AbGroupCat
   := MakeFct
     {|fobj _ := V
     ; fmap _ _ a := AddMapOfSums (scale_additive (V := V) a)
     ; isFct :=
-        {|fmap_proper := _
-        ; fmap_id := _
-        ; fmap_comp := _
-        |}
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
     |}.
 Next Obligation.
   intros a b H x. apply scale_proper; [exact H|reflexivity].
@@ -35,13 +36,14 @@ Qed.
 Next Obligation. intro x. apply scale_one. Qed.
 Next Obligation. intro x. apply scale_mul. Qed.
 
-Global Instance ModuleActionF_IsAdditiveF (V : LeftModule R)
+Global Instance ModuleActionF_IsAdditiveF
+    (V : LeftModule R)
   : IsAdditiveF (ModuleActionF V).
 Proof. constructor. intros X Y a b x. apply scale_add. Qed.
 
 Definition ModuleRepresentation (V : LeftModule R)
   : AdditiveFct (RingOneObj R) AbGroupCat
-  := MakeAdditiveFct _ _ (ModuleActionF V) (ModuleActionF_IsAdditiveF V).
+  := MakeAdditiveFct _ _ (ModuleActionF V) _.
 
 (** In reverse, evaluate at the sole object. Functoriality gives
     the action laws and each arrow already preserves sums. *)
@@ -52,7 +54,7 @@ Program Definition ModuleOfRepresentation
     (F : AdditiveFct (RingOneObj R) AbGroupCat)
   : LeftModule R
   := MakeLeftModule R (F tt)
-    {|scale a x := (fmap F (X := tt) (Y := tt) a).1 x
+    {|scale a x := (act F a).1 x
     ; scale_proper := _
     ; scale_one := _
     ; scale_mul := _
@@ -61,7 +63,7 @@ Program Definition ModuleOfRepresentation
     |}.
 Next Obligation.
   intros a b E x y H.
-  transitivity ((fmap F (X := tt) (Y := tt) a).1 y).
+  transitivity ((act F a).1 y).
   - apply func_proper. exact H.
   - exact (act_proper F a b E y).
 Qed.
@@ -73,8 +75,6 @@ Next Obligation.
 Qed.
 Next Obligation. apply (snd (act F a).2). Qed.
 
-End Representation.
-
 (** ** Linearity and Naturality
 
     A linear map intertwines the actions, which is precisely the
@@ -84,20 +84,19 @@ End Representation.
 
     线性映射交织两个数乘作用，这正是每个标量对应的自然性方块。 *)
 
-Section LinearComparison.
-Context {R : Ring}.
-
-Definition LinearN {V W : LeftModule R} (f : LinearMapS V W)
+Definition LinearN {V W : LeftModule R}
+    (f : LinearMapS V W)
   : ModuleActionF V ⇒ ModuleActionF W
   := EquivariantN (F := ModuleActionF V) (G := ModuleActionF W)
        (f := linear_add_map f) (λ a x, snd f.2 a x).
 
 Definition linear_of_nat
-    {F G : AdditiveFct (RingOneObj R) AbGroupCat} (α : F ⇒ G)
+    {F G : AdditiveFct (RingOneObj R) AbGroupCat}
+    (α : F ⇒ G)
   : LinearMapS (ModuleOfRepresentation F) (ModuleOfRepresentation G)
   := ((α tt).1; (snd (α tt).2, λ a, nat_equivariant α a)).
 
-End LinearComparison.
+End Representation.
 
 (** ** Equivalence of Categories
 
@@ -120,10 +119,10 @@ Program Definition ModuleRepresentationF
     {|fobj := ModuleRepresentation
     ; fmap _ _ := LinearN
     ; isFct :=
-        {|fmap_proper := _
-        ; fmap_id := _
-        ; fmap_comp := _
-        |}
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
     |}.
 Next Obligation. intros f g E [] x. apply E. Qed.
 Next Obligation. intros [] x. reflexivity. Qed.
@@ -135,17 +134,17 @@ Program Definition RepresentationModuleF
     {|fobj := ModuleOfRepresentation
     ; fmap _ _ := linear_of_nat
     ; isFct :=
-        {|fmap_proper := _
-        ; fmap_id := _
-        ; fmap_comp := _
-        |}
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
     |}.
 Next Obligation. intros α β E. exact (E tt). Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
 Program Definition module_representation_iso
-  : RepresentationModuleF ∘F ModuleRepresentationF ≅N @IdF (ModuleCat R)
+  : RepresentationModuleF ∘F ModuleRepresentationF ≅N IdF
   := (MakeNat {|nt V := linear_id V|} {|nat_naturality := _|};
       λ V, (linear_id V; (_, _))).
 Next Obligation. intro x. reflexivity. Qed.
@@ -154,7 +153,7 @@ Next Obligation. intro x. reflexivity. Qed.
 
 Program Definition representation_module_iso
   : ModuleRepresentationF ∘F RepresentationModuleF
-    ≅N @IdF RepresentationCat
+    ≅N IdF
   := (MakeNat
         {|nt F := EquivariantN
             (F := ModuleActionF (ModuleOfRepresentation F)) (G := F)
@@ -174,12 +173,14 @@ Definition module_representation_equiv
   := (ModuleRepresentationF; (RepresentationModuleF;
        (module_representation_iso, representation_module_iso))).
 
-Lemma module_representation_triangle (V : LeftModule R)
+Lemma module_representation_triangle
+    (V : LeftModule R)
   : fmap ModuleRepresentationF (module_representation_iso.1 V)
     ≈ representation_module_iso.1 (ModuleRepresentationF V).
 Proof. intros [] x. reflexivity. Qed.
 
-Lemma representation_module_triangle (F : RepresentationCat)
+Lemma representation_module_triangle
+    (F : RepresentationCat)
   : fmap RepresentationModuleF (representation_module_iso.1 F)
     ≈ module_representation_iso.1 (RepresentationModuleF F).
 Proof. intro x. reflexivity. Qed.
@@ -200,7 +201,8 @@ End ModuleEquivalence.
 Section HomModules.
 Context {C : Cat} `{!HasPreadditive C}.
 
-Program Definition HomModule (X Y : C) : LeftModule (EndRing C Y)
+Program Definition HomModule (X Y : C)
+  : LeftModule (EndRing C Y)
   := MakeLeftModule (EndRing C Y) (HomGroup X Y)
     {|scale g f := g ∘ f
     ; scale_proper := comp_proper
@@ -210,7 +212,8 @@ Program Definition HomModule (X Y : C) : LeftModule (EndRing C Y)
     ; scale_sum := comp_add_l
     |}.
 
-Definition hom_module_pre {W X Y : C} (f : Hom W X)
+Definition hom_module_pre {W X Y : C}
+    (f : Hom W X)
   : LinearMapS (HomModule X Y) (HomModule W Y)
   := (f^*; (comp_r_additive f, λ a x, comp_assoc a x f)).
 

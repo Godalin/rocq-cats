@@ -1,6 +1,5 @@
 From Cats Require Export
-  Algebra.Semigroup.Core.
-From Cats Require Export
+  Algebra.Semigroup.Core
   Algebra.Magma.Transport.
 
 Local Open Scope algebra_scope.
@@ -10,8 +9,8 @@ Local Open Scope algebra_scope.
     Associativity transfers to the exact magma from
     %\coqref{Cats.Algebra.Magma.Transport.MagmaTransport}
     {%[MagmaTransport]%}%. The one-sided
-    recovery equation [f (g a) ≈S a] suffices: nested target products insert
-    only this composite inside the source multiplication. *)
+    recovery equation [f (g a) ≈S a] suffices. Nested products
+    insert only this composite into the source multiplication. *)
 
 (** * 运输结合律
 
@@ -30,22 +29,23 @@ Local Open Scope algebra_scope.
     保持两广集及映射独立；不要求单位元、逆或恢复 [B] 元素的方程。 *)
 
 Section Transport.
-Context (A : Semigroup) {B : SetC}.
-Context (f : B →r A) (g : A →r B).
+Context (A : Semigroup) {B : SetC}
+  (f : B →r A) (g : A →r B).
 
 (** The unique immediate parent is the previously transported magma,
     with its multiplication unchanged. *)
 
 (** 唯一直接父结构就是先前运输的原群，乘法原样保留。 *)
 
-Program Definition SemigroupTransport (Hfg : (f ∘r g) ≈f id_resp)
+Program Definition SemigroupTransport
+    (Hfg : (f ∘r g) ≈f id_resp)
   : Semigroup
   := let M := MagmaTransport A f g in
      SemigroupOfMagma M
        {|mul_assoc := _|}.
 Next Obligation.
-  change (g (f (g (f x ⋅ f y)) ⋅ f z) ≈S
-    g (f x ⋅ f (g (f y ⋅ f z)))).
+  change (g (f (g (f x ⋅ f y)) ⋅ f z)
+    ≈S g (f x ⋅ f (g (f y ⋅ f z)))).
   apply (func_proper g).
   transitivity ((f x ⋅ f y) ⋅ f z).
   - apply mul_proper; [apply Hfg | reflexivity].

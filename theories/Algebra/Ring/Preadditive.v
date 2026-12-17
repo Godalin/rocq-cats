@@ -21,7 +21,8 @@ Local Open Scope ring_scope.
 Section Endomorphisms.
 Context (C : Cat) `{!HasPreadditive C} (X : C).
 
-Program Definition EndRing : Ring
+Program Definition EndRing
+  : Ring
   := let A := HomGroup X X in
      RingOfMonoid (EndMonoid C X)
        (hasMagma A) (isSemigroup A) (hasUnit A)
@@ -42,7 +43,8 @@ End Endomorphisms.
 Minks.Struct OneObjPreadditive
   extends OneObj, PreadditiveCat.
 
-Program Definition RingOneObj (R : Ring) : OneObjPreadditive
+Program Definition RingOneObj (R : Ring)
+  : OneObjPreadditive
   := OneObjPreadditiveOfOneObj (MonoidOneObj R)
     {|hom_add_group _ _ := Rng_HasAbGroup R|}
     {|comp_add_l := _
@@ -51,7 +53,8 @@ Program Definition RingOneObj (R : Ring) : OneObjPreadditive
 Next Obligation. apply mul_add_l. Qed.
 Next Obligation. apply mul_add_r. Qed.
 
-Definition OneObjRing (C : OneObjPreadditive) := EndRing C (sole C).
+Definition OneObjRing (C : OneObjPreadditive)
+  := EndRing C (sole C).
 
 (** ** Homomorphisms and Additive Functors
 
@@ -64,9 +67,11 @@ Definition OneObjRing (C : OneObjPreadditive) := EndRing C (sole C).
     同时限制已有幺半群比较的两侧。环同态保持一。
     函子相等在指定对象处按固定的端点比较检验。 *)
 
-Program Definition RingCat : Cat
+Program Definition RingCat
+  : Cat
   := @RestrictedCat MonoidCat Ring RingToMonoid
-       (λ R S f, @is_additive (RngToAbGroup R) (RngToAbGroup S) f.1) _ _.
+       (λ R S f,
+         @is_additive (RngToAbGroup R) (RngToAbGroup S) f.1) _ _.
 Next Obligation. intros x y. reflexivity. Qed.
 Next Obligation.
   rename X0 into Hg, X1 into Hf.
@@ -75,7 +80,8 @@ Next Obligation.
   - apply Hg.
 Qed.
 
-Program Definition OneObjPreadditiveCat : Cat
+Program Definition OneObjPreadditiveCat
+  : Cat
   := @RestrictedCat OneObjCat OneObjPreadditive
        OneObjPreadditiveToOneObj
        (λ C D F, @IsAdditiveF C D _ _ F) _ _.
@@ -92,7 +98,8 @@ Qed.
 
 (** 运输到唯一对象保持选定的和，只需消去端点之间的路径。 *)
 
-Lemma sole_arrow_add {C : OneObjPreadditive} {X Y : C}
+Lemma sole_arrow_add {C : OneObjPreadditive}
+    {X Y : C}
     (f g : Hom X Y)
   : sole_arrow (f +ₕ g) ≈ sole_arrow f +ₕ sole_arrow g.
 Proof.
@@ -100,30 +107,32 @@ Proof.
   rewrite !sole_arrow_end. reflexivity.
 Qed.
 
-Program Definition RingOneObjF : Fct RingCat OneObjPreadditiveCat
+Program Definition RingOneObjF
+  : Fct RingCat OneObjPreadditiveCat
   := MakeFct
     {|fobj := RingOneObj
     ; fmap _ _ f := (MonoidMapF f.1; _)
     ; isFct :=
-        {|fmap_proper := _
-        ; fmap_id := _
-        ; fmap_comp := _
-        |}
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
     |}.
 Next Obligation. constructor. intros A B x y. apply f.2. Qed.
 Next Obligation. intros f g E x. apply E. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Program Definition OneObjRingF : Fct OneObjPreadditiveCat RingCat
+Program Definition OneObjRingF
+  : Fct OneObjPreadditiveCat RingCat
   := MakeFct
     {|fobj := OneObjRing
     ; fmap _ _ f := (one_monoid_map f.1; _)
     ; isFct :=
-        {|fmap_proper := _
-        ; fmap_id := _
-        ; fmap_comp := _
-        |}
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
     |}.
 Next Obligation.
   intros x y. unfold one_map. cbn.
@@ -147,7 +156,7 @@ Next Obligation. intro x. exact (one_map_comp f.1 g.1 x). Qed.
     及其逆函子，并补上加性见证。 *)
 
 Program Definition ring_one_obj_iso
-  : OneObjRingF ∘F RingOneObjF ≅N @IdF RingCat
+  : OneObjRingF ∘F RingOneObjF ≅N IdF
   := (MakeNat {|nt R := (monoid_map_id R; _)|}
         {|nat_naturality := _|};
       λ R, ((monoid_map_id R; _); (_, _))).
@@ -158,7 +167,7 @@ Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
 Program Definition one_obj_ring_iso
-  : RingOneObjF ∘F OneObjRingF ≅N @IdF OneObjPreadditiveCat
+  : RingOneObjF ∘F OneObjRingF ≅N IdF
   := (MakeNat {|nt C := (EndMonoidInclusionF C (sole C); _)|}
         {|nat_naturality := _|};
       λ C, ((SoleEndF C; _); (_, _))).
@@ -168,7 +177,8 @@ Next Obligation. constructor. intros A B f g. apply sole_arrow_add. Qed.
 Next Obligation. intro x. exact (sole_arrow_end (C := C) x). Qed.
 Next Obligation. intro x. exact (sole_arrow_end (sole_arrow x)). Qed.
 
-Definition ring_one_obj_equiv : RingCat ≃C OneObjPreadditiveCat
+Definition ring_one_obj_equiv
+  : RingCat ≃C OneObjPreadditiveCat
   := (RingOneObjF; (OneObjRingF; (ring_one_obj_iso, one_obj_ring_iso))).
 
 (** The two comparisons obey the triangles inherited from monoids. *)
@@ -180,7 +190,8 @@ Lemma ring_one_obj_triangle (R : Ring)
     ≈ one_obj_ring_iso.1 (RingOneObjF R).
 Proof. intro x. reflexivity. Qed.
 
-Lemma one_obj_ring_triangle (C : OneObjPreadditive)
+Lemma one_obj_ring_triangle
+    (C : OneObjPreadditive)
   : fmap OneObjRingF (one_obj_ring_iso.1 C)
     ≈ ring_one_obj_iso.1 (OneObjRingF C).
 Proof. intro x. exact (sole_arrow_end (C := C) x). Qed.
@@ -190,8 +201,9 @@ Proof. intro x. exact (sole_arrow_end (C := C) x). Qed.
 
 (** 自同态环的交换性恰为选定对象处复合的交换性。 *)
 
-Definition end_ring_comm {C : Cat} `{!HasPreadditive C} (X : C)
-  : @IsCommMagma (EndRing C X) (Ring_hasMul (EndRing C X))
+Definition end_ring_comm {C : Cat}
+    `{!HasPreadditive C} (X : C)
+  : IsCommMagma (EndRing C X)
     ↔ ∀ f g : Hom X X, f ∘ g ≈ g ∘ f.
 Proof.
   split.

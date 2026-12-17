@@ -18,7 +18,8 @@ Local Open Scope ring_scope.
     任意幺半群的可逆元就是其单对象范畴中唯一对象的自同构。
     核心群胚保留选定的逆，只比较底层箭头。 *)
 
-Definition UnitGroup (M : Monoid) : Group
+Definition UnitGroup (M : Monoid)
+  : Group
   := EndGroup (CoreGpd B(M)) tt.
 
 (** In the one-object category of multiplication, the invertible

@@ -21,10 +21,12 @@ Local Open Scope algebra_scope.
     在原群同态条件上增加保单位元条件。两个见证附在同一个广集映射上，
     第一投影仍直接给出映射。 *)
 
-Definition is_monoid_map (M N : Monoid) (f : M →r N)
+Definition is_monoid_map (M N : Monoid)
+    (f : M →r N)
   := f 1 ≈S 1 ∧ is_magma_map M N f.
 
-Global Instance is_monoid_map_proper (M N : Monoid)
+Global Instance is_monoid_map_proper
+    (M N : Monoid)
   : Proper (carrier_equiv (M →S N) ==> iffT) (is_monoid_map M N).
 Proof.
   intros f g E. split; intros [Hu Hm]; split.
@@ -38,11 +40,14 @@ Definition MonoidMapS (M N : Monoid)
   : SetC
   := SubsetS (M →S N) (is_monoid_map M N).
 
-Lemma is_monoid_map_id (M : Monoid) : is_monoid_map M M id_resp.
+Lemma is_monoid_map_id (M : Monoid)
+  : is_monoid_map M M id_resp.
 Proof. split; [reflexivity | apply is_magma_map_id]. Qed.
 
-Lemma is_monoid_map_comp (M N P : Monoid) (g : N →r P) (f : M →r N)
-    (Hg : is_monoid_map N P g) (Hf : is_monoid_map M N f)
+Lemma is_monoid_map_comp (M N P : Monoid)
+    (g : N →r P) (f : M →r N)
+    (Hg : is_monoid_map N P g)
+    (Hf : is_monoid_map M N f)
   : is_monoid_map M P (g ∘r f).
 Proof.
   split.
@@ -66,7 +71,8 @@ Definition MonoidCat
 
 (** 忘掉单位元只删除保单位元见证。再忘掉乘法便得到底层广集映射。 *)
 
-Definition monoid_map_to_magma {M N : Monoid} (f : MonoidMapS M N)
+Definition monoid_map_to_magma {M N : Monoid}
+    (f : MonoidMapS M N)
   : MagmaMapS M N
   := (f.1; snd f.2).
 
@@ -76,23 +82,25 @@ Program Definition MonoidToSemigroupF
     {|fobj := MonoidToSemigroup
     ; fmap _ _ := monoid_map_to_magma
     ; isFct :=
-        {|fmap_proper := _
-        ; fmap_id := _
-        ; fmap_comp := _
-        |}
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
     |}.
 Next Obligation. intros f g E. exact E. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Lemma monoid_to_semigroup_faithful : is_faithful MonoidToSemigroupF.
+Lemma monoid_to_semigroup_faithful
+  : is_faithful MonoidToSemigroupF.
 Proof. intros X Y f g E. exact E. Qed.
 
 Definition MonoidForgetF
   : Fct MonoidCat SetCat
   := MagmaForgetF ∘F SemigroupForgetF ∘F MonoidToSemigroupF.
 
-Lemma monoid_forget_faithful : is_faithful MonoidForgetF.
+Lemma monoid_forget_faithful
+  : is_faithful MonoidForgetF.
 Proof. intros X Y f g E. exact E. Qed.
 
 (** ** Commutativity and Units
@@ -140,10 +148,10 @@ Program Definition CommMonoidToCommMagmaF
     {|fobj := CommMonoidToCommMagma
     ; fmap _ _ := monoid_map_to_magma
     ; isFct :=
-        {|fmap_proper := _
-        ; fmap_id := _
-        ; fmap_comp := _
-        |}
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
     |}.
 Next Obligation. intros f g E. exact E. Qed.
 Next Obligation. intro x. reflexivity. Qed.

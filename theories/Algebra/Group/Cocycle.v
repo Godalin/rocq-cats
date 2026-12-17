@@ -15,8 +15,8 @@ Local Open Scope algebra_scope.
 
     These are the coefficients appearing in
     %\coqref{Cats.Cat.Diagram.Cocycle.two cocycle tetrahedron}
-    {%[two_cocycle_tetrahedron]%}%. Here we isolate their equations before
-    constructing a compatible family of simplicial faces.
+    {%[two_cocycle_tetrahedron]%}%. Here we isolate the equations
+    before constructing a compatible family of simplicial faces.
 
     The diagram compares two routes from a singleton to the coefficient
     set: the endpoint equality is the equation on the four labels. The
@@ -48,14 +48,16 @@ Local Open Scope algebra_scope.
 
 (** ** Four Possible Missing Labels
 
-    Fix a setoid [G] with a chosen group. Each construction retains the
-    selected label, its equation and uniqueness in the equality of [G].
-    The order of the factors matters; inverse factors are not commuted. *)
+    Fix a setoid [G] with a chosen group. Each construction retains
+    the selected label, its equation and uniqueness in the equality
+    of [G]. The order of the factors matters;
+    inverse factors are not commuted. *)
 
 (** ** 四种缺失标签
 
-    固定带选定群结构的广集 [G]。每个构造保存选定标签、方程及 [G] 相等下的
-    唯一性。因子次序有意义，不能随意交换逆因子的位置。 *)
+    固定带选定群结构的广集 [G]。每个构造保存选定标签、
+    方程及 [G] 相等下的唯一性。因子次序有意义，
+    不能随意交换逆因子的位置。 *)
 
 Section Completion.
 Context {G : Group}.
@@ -113,7 +115,8 @@ Proof.
     symmetry. exact H.
 Defined.
 
-(** Changing the three known labels preserves the selected first label. *)
+(** Changing the three known labels preserves the
+    selected first label. *)
 
 (** 三个已知标签的相等保持选定的第一个标签。 *)
 
@@ -143,7 +146,8 @@ Proof.
   rewrite Hp, Hr, Hs. reflexivity.
 Defined.
 
-(** Respectfulness compares labels, without comparing uniqueness witnesses. *)
+(** Respectfulness compares labels, without
+    comparing uniqueness witnesses. *)
 
 (** 保相等性只比较标签，不比较唯一性见证。 *)
 
@@ -183,18 +187,20 @@ End Completion.
     [g=c123], [h=c124], [i=c134], [j=c234]. There are five tetrahedra:
     [g⋅i≈j⋅h], [d⋅f≈j⋅e], [b⋅f≈i⋅c], [a⋅e≈h⋅c], [a⋅d≈g⋅b].
 
-    Any four equations imply the fifth. Each proof compares longer products,
-    substitutes the four known equations, and cancels one common factor.
-    Commutativity is used to move that factor past another label. Thus the
-    result explains one consistency check beyond solving a single equation.
-    It does not supply faces, their overlap maps or a simplicial horn filler.
+    Any four equations imply the fifth. Each proof compares longer
+    products, substitutes the four known equations, and cancels one
+    common factor. Commutativity is used to move that factor past
+    another label. Thus the result explains one consistency check
+    beyond solving a single equation. It does not supply faces,
+    their overlap maps or a simplicial horn filler.
 
-    For example, omit the equation on [0,1,2,3]. In the diagram, [H0] through
-    [H3] are the four given equations, numbered by the omitted vertex.
-    Every solid arrow denotes an equality of products; reassociation is
-    implicit where needed. The two solid routes imply the dashed equality.
-    Cancelling [f] gives [a⋅d≈g⋅b]. The bottom middle arrow is the only
-    exchange of factors. *)
+    For example, omit the equation on [0,1,2,3]. In the diagram,
+    [H0] through [H3] are the four given equations, numbered by the
+    omitted vertex. Every solid arrow denotes an equality of
+    products; reassociation is implicit where needed. The two solid
+    routes imply the dashed equality. Cancelling [f] gives
+    [a⋅d≈g⋅b]. The bottom middle arrow is the
+    only exchange of factors. *)
 
 (** ** 五个顶点与冗余方程
 
@@ -204,9 +210,11 @@ End Completion.
     分别要求 [g⋅i≈j⋅h]、[d⋅f≈j⋅e]、[b⋅f≈i⋅c]、[a⋅e≈h⋅c]、
     [a⋅d≈g⋅b]。
 
-    任意四条方程推出第五条。每个证明先比较较长的乘积，代入四条已知方程，
-    再消去一个公共因子；交换律用于让该因子越过另一标签。因此这里给出
-    单个方程求解之外的一项相容性检查，尚不提供各个面、重叠映射或单纯角填充。
+    任意四条方程推出第五条。每个证明先比较较长的乘积，
+    代入四条已知方程，再消去一个公共因子；
+    交换律用于让该因子越过另一标签。
+    因此这里给出单个方程求解之外的一项相容性检查，尚不提供各个面、
+    重叠映射或单纯角填充。
 
     例如缺少 [0,1,2,3] 上的方程。图中 [H0] 到 [H3] 是四条已知方程，
     按省略的顶点编号。每条实线表示乘积的相等，必要的重结合隐含在其中。

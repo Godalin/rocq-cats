@@ -14,7 +14,8 @@ Local Open Scope algebra_scope.
 
     复用幺半群范畴，以群逆作为箭头的逆，所得群胚结构须显式启用。 *)
 
-Program Definition MonoidOneObjCat_IsGpd (G : Group)
+Program Definition MonoidOneObjCat_IsGpd
+    (G : Group)
   : (MonoidOneObjCat G) ⦂ Gpd
   :=
   {|gpd_iso X Y (g : G) :=
@@ -30,8 +31,9 @@ Definition GroupGpd (G : Group)
   : Gpd
   := MakeGpd B(G) (MonoidOneObjCat_IsGpd G).
 
-(** Endomorphisms at any specified object of a groupoid form a group.
-    Project both laws directly so their chosen witnesses still compute. *)
+(** Endomorphisms at any specified object of a groupoid form a
+    group. Project both laws directly so their
+    chosen witnesses still compute. *)
 
 (** 群胚任意指定对象处的自态射构成群。直接投影两条逆律，保留所选见证的
     计算行为。 *)
@@ -51,6 +53,7 @@ Program Definition EndHasInverse (C : Cat)
 
 (** 现有自态射群读取恰好该幺半群及扩充。 *)
 
-Definition EndGroup (C : Cat) `{HC : !IsGpd C} (X : C)
+Definition EndGroup (C : Cat) `{HC : !IsGpd C}
+    (X : C)
   : Group
   := GroupOfMonoid (EndMonoid C X) (EndHasInverse C X).

@@ -19,7 +19,8 @@ Local Open Scope algebra_scope.
     底层幺半群的同态把左逆送到左逆。目标群中逆的唯一性保证它与选定
     的逆按指定相等关系相等。 *)
 
-Lemma group_map_inv {G H : Group} (f : MonoidMapS G H) (x : G)
+Lemma group_map_inv {G H : Group}
+    (f : MonoidMapS G H) (x : G)
   : f.1 (x⁻¹) ≈S (f.1 x)⁻¹.
 Proof.
   apply inv_unique.
@@ -85,10 +86,10 @@ Program Definition AbGroupToCommMonoidF
     {|fobj := AbGroupToCommMonoid
     ; fmap _ _ f := f
     ; isFct :=
-        {|fmap_proper := _
-        ; fmap_id := _
-        ; fmap_comp := _
-        |}
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
     |}.
 Next Obligation. intros f g E. exact E. Qed.
 Next Obligation. intro x. reflexivity. Qed.

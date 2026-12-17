@@ -19,7 +19,8 @@ Local Open Scope additive_scope.
 Definition AddMapS (A B : AbGroup)
   := MonoidMapS A B.
 
-Definition AddMapOfSums {A B : AbGroup} {f : A →r B}
+Definition AddMapOfSums {A B : AbGroup}
+    {f : A →r B}
     (H : is_additive f)
   : AddMapS A B
   := (f; (additive_zero H, H)).
@@ -62,15 +63,15 @@ Program Definition PointwiseAddition
     {|mul_assoc := _|}
     {|mul_unit := (const[A] (0 : B); Pzero)
     ; isUnit :=
-        {|mul_unit_l := _
-        ; mul_unit_r := _
-        |}
+      {|mul_unit_l := _
+      ; mul_unit_r := _
+      |}
     |}
     {|inv f := (neg_resp f.1; Pneg f.1 f.2)
     ; isInverse :=
-        {|mul_inv_l := _
-        ; mul_inv_r := _
-        |}
+      {|mul_inv_l := _
+      ; mul_inv_r := _
+      |}
     |}
     {|mul_comm := _|}.
 Next Obligation.
@@ -105,14 +106,16 @@ Proof.
   exact (@mul_interchange B _ (f x) (f y) (g x) (g y)).
 Qed.
 
-Lemma neg_additive {f : A →r B} (H : is_additive f)
+Lemma neg_additive {f : A →r B}
+    (H : is_additive f)
   : is_additive (neg_resp f).
 Proof.
   intros x y. cbn. rewrite (H x y).
   exact (@inv_mul_comm B _ (f x) (f y)).
 Qed.
 
-Lemma zero_additive : @is_additive A B (const[A] (0 : B)).
+Lemma zero_additive
+  : @is_additive A B (const[A] (0 : B)).
 Proof. intros x y. symmetry. apply mul_unit_l. Qed.
 
 End Sums.
@@ -140,8 +143,9 @@ Global Program Instance AbGroupCat_HasHomAddition
 
 Global Program Instance AbGroupCat_IsBilinear
   : IsBilinear AbGroupCat
-  := {|comp_add_l := _
-     ; comp_add_r := _
-     |}.
+  :=
+  {|comp_add_l := _
+  ; comp_add_r := _
+  |}.
 Next Obligation. intro x. apply (snd h.2). Qed.
 Next Obligation. intro x. reflexivity. Qed.

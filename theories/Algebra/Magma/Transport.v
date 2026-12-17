@@ -5,10 +5,11 @@ Local Open Scope algebra_scope.
 
 (** * Transporting a Multiplication
 
-    Given respectful maps [f : B →r A] and [g : A →r B], multiply in [B]
-    by moving both inputs to [A], multiplying there, and returning with [g].
-    This raw operation needs no inverse equation. Stronger structures reuse
-    this exact magma in their respective transport modules. *)
+    Given respectful maps [f : B →r A] and [g : A →r B], multiply in
+    [B] by moving both inputs to [A], multiplying there, and
+    returning with [g]. This raw operation needs no inverse
+    equation. Stronger structures reuse this exact magma in their
+    respective transport modules. *)
 
 (** * 运输乘法
 
@@ -28,13 +29,14 @@ Local Open Scope algebra_scope.
     不会注册目标结构。 *)
 
 Section Transport.
-Context (A : Magma) {B : SetC}.
-Context (f : B →r A) (g : A →r B).
+Context (A : Magma) {B : SetC}
+  (f : B →r A) (g : A →r B).
 
-(** The transported operation is [g (f x ⋅ f y)]. Its respectfulness uses
-    only the two supplied maps and the original operation. *)
+(** The transported operation is [g (f x ⋅ f y)]. Its respectfulness
+    uses only the two supplied maps and the original operation. *)
 
-(** 运输后的运算为 [g (f x ⋅ f y)]，其保相等性只使用给定两映射及原运算。 *)
+(** 运输后的运算为 [g (f x ⋅ f y)]，
+    其保相等性只使用给定两映射及原运算。 *)
 
 Program Definition MagmaTransport
   : Magma
@@ -47,14 +49,15 @@ Next Obligation.
   apply mul_proper; apply (func_proper f); assumption.
 Defined.
 
-(** If [f] recovers elements returned by [g], it preserves the transported
-    product. Only this pointwise equation is needed; there is no equality
-    of functions or their preservation fields.
+(** If [f] recovers elements returned by [g], it preserves the
+    transported product. Only this pointwise equation is needed;
+    there is no equality of functions or their preservation fields.
 
     The square below uses specified equality in [A]. *)
 
-(** 若 [f] 恢复经 [g] 返回的元素，它就保持运输后的乘积。这里只需逐点方程，
-    不比较函数或保相等字段；下图的交换指 [A] 中指定的广集相等。 *)
+(** 若 [f] 恢复经 [g] 返回的元素，它就保持运输后的乘积。
+    这里只需逐点方程，不比较函数或保相等字段；
+    下图的交换指 [A] 中指定的广集相等。 *)
 
 (** @lang both
 %\begin{center}
@@ -66,7 +69,8 @@ A\times A \arrow[r, "\mu_A"'] & A
 \end{center}%
 *)
 
-Lemma magma_transport_map_mul (Hfg : (f ∘r g) ≈f id_resp) (x y : B)
+Lemma magma_transport_map_mul
+    (Hfg : (f ∘r g) ≈f id_resp) (x y : B)
   : f ((x : MagmaTransport) ⋅ y) ≈S f x ⋅ f y.
 Proof. exact (Hfg (f x ⋅ f y)). Defined.
 

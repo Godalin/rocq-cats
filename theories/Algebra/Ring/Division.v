@@ -14,7 +14,9 @@ Local Open Scope ring_scope.
 
     非零元素带有否定它等于加法零元的见证，无需判定相等。 *)
 
-Definition nonzero {S : SetC} `{!HasCommMonoid S} (x : S) := ¬ (x ≈S 0).
+Definition nonzero {S : SetC} `{!HasCommMonoid S}
+    (x : S)
+  := ¬ (x ≈S 0).
 
 (** Choose a right inverse only on nonzero inputs. The left inverse
     law and independence of the nonzero witness follow below. *)
@@ -28,7 +30,7 @@ Minks.Mixin HasReciprocal (S : SetC)
   { one_nonzero : ¬ (mul_unit ≈S @mul_unit S A Z)
   ; recip (x : S) : (¬ (x ≈S @mul_unit S A Z)) → S
   ; mul_recip_r (x : S) (h : ¬ (x ≈S @mul_unit S A Z))
-      : mul x (recip x h) ≈S mul_unit
+    : mul x (recip x h) ≈S mul_unit
   }.
 
 Arguments recip {_ _ _ _ _ _} _ _.
@@ -36,8 +38,8 @@ Arguments mul_recip_r {_ _ _ _ _ _} _ _.
 
 Minks.Struct DivRing
   extends Ring
-  with  hasReciprocal :
-          HasReciprocal [baseSet, hasAdd, hasZero, hasMul, hasOne].
+  with  hasReciprocal
+          : HasReciprocal [baseSet, hasAdd, hasZero, hasMul, hasOne].
 
 (** List the multiplicative commutative monoid first so [mul_comm]
     selects multiplication even though addition also commutes. *)
@@ -65,10 +67,14 @@ Canonical FieldToDivRing.
 Section Reciprocals.
 Context {D : DivRing}.
 
-Lemma one_ne_zero : nonzero (1 : D).
-Proof. exact (@one_nonzero D _ _ _ _ (DivRing_hasReciprocal D)). Qed.
+Lemma one_ne_zero
+  : nonzero (1 : D).
+Proof.
+  exact (@one_nonzero D _ _ _ _ (DivRing_hasReciprocal D)).
+Qed.
 
-Lemma recip_nonzero (x : D) (hx : nonzero x) : nonzero (recip x hx).
+Lemma recip_nonzero (x : D) (hx : nonzero x)
+  : nonzero (recip x hx).
 Proof.
   intro E. apply one_ne_zero.
   transitivity (x ⋅ recip x hx).
@@ -76,20 +82,23 @@ Proof.
   - rewrite E, mul_zero_r. reflexivity.
 Qed.
 
-Lemma recip_recip (x : D) (hx : nonzero x) (hy : nonzero (recip x hx))
+Lemma recip_recip (x : D)
+    (hx : nonzero x) (hy : nonzero (recip x hx))
   : recip (recip x hx) hy ≈S x.
 Proof.
   symmetry. apply (mul_inv_unique (recip x hx)); apply mul_recip_r.
 Qed.
 
-Lemma mul_recip_l (x : D) (hx : nonzero x) : recip x hx ⋅ x ≈S 1.
+Lemma mul_recip_l (x : D) (hx : nonzero x)
+  : recip x hx ⋅ x ≈S 1.
 Proof.
   transitivity (recip x hx ⋅ recip (recip x hx) (recip_nonzero x hx)).
   - apply mul_proper; [reflexivity|symmetry; apply recip_recip].
   - apply mul_recip_r.
 Qed.
 
-Lemma recip_proper {x y : D} (hx : nonzero x) (hy : nonzero y)
+Lemma recip_proper {x y : D}
+    (hx : nonzero x) (hy : nonzero y)
     (H : x ≈S y)
   : recip x hx ≈S recip y hy.
 Proof.
@@ -98,7 +107,8 @@ Proof.
   - rewrite H. apply mul_recip_r.
 Qed.
 
-Lemma mul_nonzero (x y : D) (hx : nonzero x) (hy : nonzero y)
+Lemma mul_nonzero (x y : D)
+    (hx : nonzero x) (hy : nonzero y)
   : nonzero (x ⋅ y).
 Proof.
   intro E. apply hy.
@@ -122,9 +132,12 @@ Section Units.
 Universes u e l v k.
 Context (D : DivRing@{u e l}).
 
-Definition NonzeroS : SetC@{v e} := SubsetS@{e v u e} D (@nonzero D _).
+Definition NonzeroS
+  : SetC@{v e}
+  := SubsetS@{e v u e} D (@nonzero D _).
 
-Program Definition NonzeroMonoid : Monoid@{v e k}
+Program Definition NonzeroMonoid
+  : Monoid@{v e k}
   := MakeMonoid NonzeroS
     {|mul x y := (x.1 ⋅ y.1; mul_nonzero x.1 y.1 x.2 y.2)
     ; mul_proper := _
@@ -132,22 +145,23 @@ Program Definition NonzeroMonoid : Monoid@{v e k}
     {|mul_assoc := _|}
     {|mul_unit := ((1 : D); one_ne_zero)
     ; isUnit :=
-        {|mul_unit_l := _
-        ; mul_unit_r := _
-        |}
+      {|mul_unit_l := _
+      ; mul_unit_r := _
+      |}
     |}.
 Next Obligation. intros x y H u v K. apply mul_proper; assumption. Qed.
 Next Obligation. apply mul_assoc. Qed.
 Next Obligation. apply mul_unit_l. Qed.
 Next Obligation. apply mul_unit_r. Qed.
 
-Program Definition NonzeroGroup : Group@{v e k}
+Program Definition NonzeroGroup
+  : Group@{v e k}
   := GroupOfMonoid NonzeroMonoid
     {|inv x := (recip x.1 x.2; recip_nonzero x.1 x.2)
     ; isInverse :=
-        {|mul_inv_l := _
-        ; mul_inv_r := _
-        |}
+      {|mul_inv_l := _
+      ; mul_inv_r := _
+      |}
     |}.
 Next Obligation. apply mul_recip_l. Qed.
 Next Obligation. apply mul_recip_r. Qed.
@@ -158,7 +172,8 @@ End Units.
 
 (** 在域上，这个乘法群是阿贝尔群。 *)
 
-Program Definition NonzeroAbGroup@{u e l v k} (F : Field@{u e l})
+Program Definition NonzeroAbGroup@{u e l v k}
+    (F : Field@{u e l})
   : AbGroup@{v e k}
   := AbGroupOfGroup (NonzeroGroup F) {|mul_comm := _|}.
 Next Obligation. apply mul_comm. Qed.

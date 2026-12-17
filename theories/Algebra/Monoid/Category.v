@@ -9,16 +9,17 @@ Local Open Scope algebra_scope.
 
 (** * Monoids and Single-Object Categories
 
-    Multiplication [g ⋅ f] is categorical composition [g ∘ f]. The object
-    type is literally [unit], viewed at any object level [o]. The arrow
-    and equality levels are those of the original setoid. *)
+    Multiplication [g ⋅ f] is categorical composition [g ∘ f]. The
+    object type is literally [unit], viewed at any object level [o].
+    The arrow and equality levels are those of the original setoid. *)
 
 (** * 幺半群与单对象范畴
 
     乘法 [g ⋅ f] 解释为范畴复合 [g ∘ f]。对象类型确为 [unit]，可置于任意
     对象宇宙 [o]。态射及其相等沿用原广集的宇宙。 *)
 
-Program Definition MonoidOneObjCat@{u p l o} (M : Monoid@{u p l})
+Program Definition MonoidOneObjCat@{u p l o}
+    (M : Monoid@{u p l})
   : Cat@{o u p l l}
   := MakeCat unit
     {|CatHomSet _ _ := M
@@ -35,7 +36,8 @@ Program Definition MonoidOneObjCat@{u p l o} (M : Monoid@{u p l})
 
 (** 简写默认选最小对象宇宙，使各处 [B(M)] 共用 [unit] 的原生宇宙。 *)
 
-Notation "'B(' M ')'" := (MonoidOneObjCat@{_ _ _ Set} M)
+Notation "'B(' M ')'"
+  := (MonoidOneObjCat@{_ _ _ Set} M)
   (at level 0, format "B( M )")
   : cat_scope.
 
@@ -47,17 +49,18 @@ Notation "'B(' M ')'" := (MonoidOneObjCat@{_ _ _ Set} M)
     反向构造，不重复保存复合。 *)
 
 Program Definition EndHasUnit (C : Cat) (X : C)
-  : @HasUnit (HomSet X X) (hasMagma (EndMagma C X))
+  : HasUnit (EndMagma C X)
   :=
   {|mul_unit := id[X]
   ; isUnit :=
-      {|mul_unit_l := comp_id_l
-      ; mul_unit_r := comp_id_r
-      |}
+    {|mul_unit_l := comp_id_l
+    ; mul_unit_r := comp_id_r
+    |}
   |}.
 
-(** The existing monoid presentation reuses the selected endomorphism
-    semigroup and its identity extension without rebuilding composition. *)
+(** The existing monoid presentation reuses the selected
+    endomorphism semigroup and its identity extension without
+    rebuilding composition. *)
 
 (** 现有幺半群呈现复用选定自态射半群及恒等扩充，不重建复合。 *)
 
@@ -70,7 +73,8 @@ Definition EndMonoid (C : Cat) (X : C)
 
 (** 自态射幺半群的嵌入把唯一对象送到 [X]，保持各个态射不变。 *)
 
-Program Definition EndMonoidInclusionF (C : Cat) (X : C)
+Program Definition EndMonoidInclusionF
+    (C : Cat) (X : C)
   : Fct (MonoidOneObjCat (EndMonoid C X)) C
   := MakeFct
     {|fobj _ := X

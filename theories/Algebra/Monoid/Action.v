@@ -26,25 +26,28 @@ Context {M : Monoid} {C : Cat}.
 
 (** 自态射表示通过自态射的嵌入给出作用。 *)
 
-Definition ActionOfMapF {X : C} (a : MonoidMapS M (EndMonoid C X))
+Definition ActionOfMapF {X : C}
+    (a : MonoidMapS M (EndMonoid C X))
   : Fct B(M) C
   := EndMonoidInclusionF C X ∘F MonoidMapF a.
 
-Definition act (F : Fct B(M) C) (m : M) : Hom (F tt) (F tt)
+Definition act (F : Fct B(M) C) (m : M)
+  : Hom (F tt) (F tt)
   := fmap F (X := tt) (Y := tt) m.
 
 Global Instance act_proper (F : Fct B(M) C)
   : Proper ([≈S] ==> ≈[F tt,F tt]) (act F).
 Proof. intros m n E. unfold act. now apply fmap_proper. Qed.
 
-Lemma act_unit (F : Fct B(M) C) : act F 1 ≈ id.
+Lemma act_unit (F : Fct B(M) C)
+  : act F 1 ≈ id.
 Proof. exact (fmap_id (IsFct := isFct F) (X := tt)). Qed.
 
 Lemma act_mul (F : Fct B(M) C) (m n : M)
   : act F (m ⋅ n) ≈ act F m ∘ act F n.
 Proof.
-  exact (fmap_comp (IsFct := isFct F) (X := tt) (Y := tt) (Z := tt)
-    m n).
+  exact (fmap_comp (IsFct := isFct F)
+    (X := tt) (Y := tt) (Z := tt) m n).
 Qed.
 
 (** Reading the functor on loops recovers the representation. *)
@@ -68,7 +71,8 @@ Definition is_equivariant (f : Hom (F tt) (G tt))
 
 (** 与两个元素的作用交换，就与其乘积的作用交换。 *)
 
-Lemma equivariant_mul {f : Hom (F tt) (G tt)} {m n : M}
+Lemma equivariant_mul {f : Hom (F tt) (G tt)}
+    {m n : M}
     (H : f ∘ act F m ≈ act G m ∘ f)
     (K : f ∘ act F n ≈ act G n ∘ f)
   : f ∘ act F (m ⋅ n) ≈ act G (m ⋅ n) ∘ f.
@@ -76,15 +80,19 @@ Proof.
   rewrite !act_mul, <- comp_assoc, H, !comp_assoc, K. reflexivity.
 Qed.
 
-Definition nat_equivariant (α : F ⇒ G) : is_equivariant (α tt)
+Definition nat_equivariant (α : F ⇒ G)
+  : is_equivariant (α tt)
   := λ m, nat_naturality α (X := tt) (Y := tt) m.
 
-Program Definition EquivariantN {f : Hom (F tt) (G tt)}
-    (H : is_equivariant f) : F ⇒ G
+Program Definition EquivariantN
+    {f : Hom (F tt) (G tt)}
+    (H : is_equivariant f)
+  : F ⇒ G
   := MakeNat {|nt 'tt := f|} {|nat_naturality := _|}.
 Next Obligation. destruct X, Y. apply H. Qed.
 
-Lemma equivariant_ext (α β : F ⇒ G) (E : α tt ≈ β tt)
+Lemma equivariant_ext (α β : F ⇒ G)
+    (E : α tt ≈ β tt)
   : α ≈N β.
 Proof. intros []. exact E. Qed.
 
@@ -95,7 +103,8 @@ End Actions.
 
 (** 比较在唯一分量处取恒等，联系原作用与从其自态射重建的作用。 *)
 
-Definition action_roundtrip_iso {M : Monoid} {C : Cat} (F : Fct B(M) C)
+Definition action_roundtrip_iso
+    {M : Monoid} {C : Cat} (F : Fct B(M) C)
   : ActionOfMapF (action_map F) ≅N F.
 Proof.
   unshelve eexists (EquivariantN (F := ActionOfMapF (action_map F))
@@ -114,12 +123,13 @@ Defined.
     生成族给出按左乘归纳的原理，只需在这族元素上检验自然性方块。 *)
 
 Section Generators.
-Context {A : SetC} {M : Monoid} {C : Cat} {F G : Fct B(M) C}
-    (i : A →r M) (f : Hom (F tt) (G tt)).
+Context {A : SetC} {M : Monoid} {C : Cat}
+  {F G : Fct B(M) C}
+  (i : A →r M) (f : Hom (F tt) (G tt)).
 
 Lemma equivariant_generators
-    (ind : ∀ P : M → Type, P 1 →
-      (∀ (a : A) w, P w → P (i a ⋅ w)) → ∀ w, P w)
+    (ind : ∀ P : M → Type, P 1
+      → (∀ (a : A) w, P w → P (i a ⋅ w)) → ∀ w, P w)
   : is_equivariant (F := F) (G := G) f
     ↔ ∀ a, f ∘ act F (i a) ≈ act G (i a) ∘ f.
 Proof.
@@ -133,9 +143,10 @@ End Generators.
 
 (** * The Left Regular Action
 
-    An action is a set-valued functor on the single-object category. The
-    regular action is the existing covariant hom functor [Hom(tt,-)]; its
-    unit and composition laws are inherited rather than proved again. *)
+    An action is a set-valued functor on the single-object category.
+    The regular action is the existing covariant hom functor
+    [Hom(tt,-)]; its unit and composition laws are inherited rather
+    than proved again. *)
 
 (** * 左正则作用
 

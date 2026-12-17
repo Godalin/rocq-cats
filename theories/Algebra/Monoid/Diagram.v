@@ -19,8 +19,8 @@ Local Open Scope algebra_scope.
     isomorphism of single-object diagrams. This is only a sufficient
     condition for natural isomorphism, not a new functor equality. *)
 
-(** 逐点相等的箭头数据给出分量为恒等的单对象图式自然同构。这只是自然同构的
-    充分条件，不另定义函子相等。 *)
+(** 逐点相等的箭头数据给出分量为恒等的单对象图式自然同构。
+    这只是自然同构的充分条件，不另定义函子相等。 *)
 
 Program Definition monoid_diagram_iso@{u p +}
     {M : Monoid@{u p _}}
@@ -39,10 +39,12 @@ Next Obligation.
     rewrite mul_unit_l; reflexivity.
 Qed.
 
-(** Interpret every ordered interval as its product in the arrow chain.
-    The object map is constant; no equality between objects is needed. *)
+(** Interpret every ordered interval as its product in the arrow
+    chain. The object map is constant; no
+    equality between objects is needed. *)
 
-(** 将每个有序区间解释为箭头链中的段积。对象映射为常映射，不需要比较对象。 *)
+(** 将每个有序区间解释为箭头链中的段积。对象映射为常映射，
+    不需要比较对象。 *)
 
 Program Definition MonoidChainF@{u p +}
     {M : Monoid@{u p _}}
@@ -52,10 +54,10 @@ Program Definition MonoidChainF@{u p +}
     {|fobj i := tt
     ; fmap i j f := xs⟦i, j⟧⋅
     ; isFct :=
-        {|fmap_proper := _
-        ; fmap_id := _
-        ; fmap_comp := _
-        |}
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
     |}.
 Next Obligation.
   intros f g H. reflexivity.
@@ -77,7 +79,10 @@ Global Instance MonoidChainF_proper@{u p +}
   : Proper (carrier_equiv (M ^S n) ==> NatIso) (@MonoidChainF M n).
 Proof.
   intros xs ys H. apply monoid_diagram_iso. intros i j f.
-  apply (@monoid_segment_proper M); [exact H | reflexivity | reflexivity].
+  apply (@monoid_segment_proper M).
+  - exact H.
+  - reflexivity.
+  - reflexivity.
 Defined.
 
 (** Chain substitution agrees with precomposition of the associated

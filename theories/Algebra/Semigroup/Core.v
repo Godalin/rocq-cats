@@ -10,7 +10,8 @@ Local Open Scope algebra_scope.
 
 (** * 广集上的半群
 
-    半群为一个选定原群增加结合律，原样继承其运算与相等，不要求单位元。 *)
+    半群为一个选定原群增加结合律，原样继承其运算与相等，
+    不要求单位元。 *)
 
 (** Associativity refers to the selected multiplication and setoid. *)
 
@@ -23,7 +24,8 @@ Minks.Mixin IsSemigroup (S : SetC)
     : mul (mul x y) z ≈S mul x (mul y z)
   }.
 
-(** Pack one setoid, its multiplication and its associativity witness. *)
+(** Pack one setoid, its multiplication and its
+    associativity witness. *)
 
 (** 将一份广集、乘法及结合律见证平铺打包。 *)
 
@@ -33,8 +35,9 @@ Minks.Struct Semigroup@{u p l}
 
 (** ** Associative Multiplication
 
-    Fix a setoid with its selected semigroup structure; derive equations for
-    repeated multiplication from its associative operation. *)
+    Fix a setoid with its selected semigroup structure; derive
+    equations for repeated multiplication from
+    its associative operation. *)
 
 (** ** 结合乘法
 
@@ -43,27 +46,24 @@ Minks.Struct Semigroup@{u p l}
 Section Multiplication.
 Context {S : Semigroup}.
 
-(** Left multiplication sends a product to composition of respectful maps.
-    This is the unit-free part of the left regular action. *)
+(** Left multiplication sends a product to composition of respectful
+    maps. This is the unit-free part of the left regular action. *)
 
-(** 左乘将乘积送到保相等映射的复合，这是左正则作用中不依赖单位元的部分。 *)
+(** 左乘将乘积送到保相等映射的复合，
+    这是左正则作用中不依赖单位元的部分。 *)
 
 Lemma mul_l_comp (x y : S)
   : ((x ⋅ y) ⋅−) ≈f ((x ⋅−) ∘r (y ⋅−)).
-Proof. intros z. cbn. rewrite mul_assoc.
-  reflexivity.
-Qed.
+Proof. intro z. cbn. apply mul_assoc. Qed.
 
-(** Right multiplication reverses the order in the corresponding
-    composition law. *)
+(** Right multiplication reverses the order in
+    the corresponding composition law. *)
 
 (** 右乘在相应复合律中反转次序。 *)
 
 Lemma mul_r_comp (x y : S)
   : (−⋅ (x ⋅ y)) ≈f ((−⋅ y) ∘r (−⋅ x)).
-Proof. intros z. cbn. rewrite mul_assoc.
-  reflexivity.
-Qed.
+Proof. intro z. cbn. symmetry. apply mul_assoc. Qed.
 
 (** Left and right multiplication commute as maps, without requiring a
     commutative multiplication operation. *)
@@ -72,8 +72,6 @@ Qed.
 
 Lemma mul_lr_comm (x y : S)
   : ((x ⋅−) ∘r (−⋅ y)) ≈f ((−⋅ y) ∘r (x ⋅−)).
-Proof. intros z. cbn. rewrite mul_assoc.
-  reflexivity.
-Qed.
+Proof. intro z. cbn. symmetry. apply mul_assoc. Qed.
 
 End Multiplication.

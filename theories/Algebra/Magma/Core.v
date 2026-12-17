@@ -22,7 +22,8 @@ Delimit Scope algebra_scope with alg.
 Declare Scope additive_scope.
 Delimit Scope additive_scope with add.
 
-Reserved Infix "⋅" (at level 40, left associativity).
+Reserved Infix "⋅"
+  (at level 40, left associativity).
 
 (** A chosen respectful multiplication on the supplied setoid. *)
 
@@ -35,7 +36,7 @@ Minks.Mixin HasMagma (S : SetC)
     :: Proper ([≈S] ==> [≈S] ==> [≈S]) mul
   }.
 
-(** A complete magma owns its setoid and one multiplication extension. *)
+(** A magma bundles one setoid with its multiplication. *)
 
 (** 完整原群拥有其广集及一份乘法扩充。 *)
 
@@ -43,17 +44,19 @@ Minks.Struct Magma@{u p l}
   over  baseSet : SetC@{u p}
   with  hasMagma as hasMagma : HasMagma@{l u p}.
 
-Infix "⋅" := (@mul _ (hasMagma _))
+Infix "⋅"
+  := (@mul _ (hasMagma _))
   : algebra_scope.
 
-Infix "+" := mul
+Infix "+"
+  := mul
   (at level 50, left associativity)
   : additive_scope.
 
 Local Open Scope algebra_scope.
 
-(** Left multiplication is respectful without an associativity or unit
-    assumption. *)
+(** Left multiplication is respectful without an
+    associativity or unit assumption. *)
 
 (** 左乘保持相等，无须结合律或单位元前提。 *)
 
@@ -62,9 +65,9 @@ Program Definition mul_l_resp {M : Magma} (x : M)
   := MakeFunS_resp {|resp_func y := x ⋅ y|}.
 Next Obligation.
   intros y z H. rewrite H. reflexivity.
-Defined.
+Qed.
 
-(** Right multiplication is respectful under the same weak assumptions. *)
+(** Right multiplication needs the same assumptions. *)
 
 (** 右乘在同样的较弱前提下保持相等。 *)
 
@@ -73,22 +76,30 @@ Program Definition mul_r_resp {M : Magma} (y : M)
   := MakeFunS_resp {|resp_func x := x ⋅ y|}.
 Next Obligation.
   intros x z H. rewrite H. reflexivity.
-Defined.
+Qed.
 
-(** Sections of multiplication denote respectful maps: [(x ⋅−)] sends
-    [y] to [x ⋅ y], and [(−⋅ y)] sends [x] to [x ⋅ y]. The vacant position
-    indicates the argument of the map. *)
+(** Sections of multiplication denote respectful maps: [(x ⋅−)]
+    sends [y] to [x ⋅ y], and [(−⋅ y)] sends [x] to [x ⋅ y]. The
+    vacant position indicates the argument of the map. *)
 
 (** 乘法的偏应用记号表示保相等映射：[(x ⋅−)] 将 [y] 送到 [x ⋅ y]，
     [(−⋅ y)] 将 [x] 送到 [x ⋅ y]；空位表示映射的输入。 *)
 
-Notation "'(' x '⋅−)'" := (mul_l_resp x) : algebra_scope.
-Notation "'(−⋅' y ')'" := (mul_r_resp y) : algebra_scope.
+Notation "'(' x '⋅−)'"
+  := (mul_l_resp x)
+  (at level 0)
+  : algebra_scope.
+Notation "'(−⋅' y ')'"
+  := (mul_r_resp y)
+  (at level 0)
+  : algebra_scope.
 
-(** Left multiplication also respects its fixed factor, using pointwise
-    equality of respectful maps rather than equality of function records. *)
+(** Left multiplication also respects its fixed factor, using
+    pointwise equality of respectful maps rather
+    than equality of function records. *)
 
-(** 左乘也保持固定因子的相等，使用保相等映射的逐点相等，不比较函数记录。 *)
+(** 左乘也保持固定因子的相等，使用保相等映射的逐点相等，
+    不比较函数记录。 *)
 
 Global Instance mul_l_proper {M : Magma}
   : Proper ([≈S] ==> carrier_equiv (M →S M))
@@ -108,7 +119,7 @@ Proof.
   intros x y H z. cbn. rewrite H. reflexivity.
 Qed.
 
-(** A map preserves the chosen operation without any assumption on it. *)
+(** Preservation of multiplication requires no algebraic laws. *)
 
 (** 保持选定运算的映射无需假定运算满足任何定律。 *)
 

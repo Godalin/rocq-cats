@@ -5,9 +5,9 @@ Local Open Scope algebra_scope.
 
 (** * Solving Multiplication Equations
 
-    In a group, knowing a product and either factor determines the other.
-    The selected solutions of [a ⋅ x ≈S b] and [x ⋅ a ≈S b] are respectively
-    [a⁻¹ ⋅ b] and [b ⋅ a⁻¹]. They use the inverse already stored by
+    In a group, a product and either factor determine the other.
+    The solutions of [a ⋅ x ≈S b] and [x ⋅ a ≈S b] are [a⁻¹ ⋅ b]
+    and [b ⋅ a⁻¹], respectively. They use the inverse stored by
     %\coqref{Cats.Algebra.Group.Core.Group}{%[Group]%}%.
     No commutativity, native equality or choice principle is needed.
 
@@ -22,7 +22,7 @@ Local Open Scope algebra_scope.
 
     For a later equation [p ⋅ q ≈S r ⋅ s], fixing three labels reduces
     solving for the fourth to one of these two equations. This algebraic
-    step alone does not construct a compatible family of simplicial faces. *)
+    step alone does not give a compatible family of faces. *)
 
 (** * 求解乘法方程
 
@@ -31,15 +31,15 @@ Local Open Scope algebra_scope.
     %\coqref{Cats.Algebra.Group.Core.Group}{%[Group]%}% 已保存的逆运算，
     不需要交换律、原生相等或选择原理。
 
-    图中两条箭头是同一个广集 [G] 上实际的保相等函数。由结合律和两条逆律，
+    图中两条箭头是广集 [G] 上的保相等函数。由结合律和两条逆律，
     它们的复合逐点等于恒等函数。因此，即使 [G] 不交换，乘以 [a] 也可逆。
     正向映射为 %\coqref{Cats.Algebra.Magma.Core.mul l resp}
     {%[(a ⋅−)]%}%，逆映射为下方的
     %\coqref{Cats.Algebra.Group.Equation.mul l solve resp}
     {%[mul_l_solve_resp]%}%。
 
-    对后续的方程 [p ⋅ q ≈S r ⋅ s]，固定三个标签后，求第四个就归结为这两类
-    方程之一。这一步代数求解本身尚未构造相容的单纯形面族。 *)
+    对方程 [p ⋅ q ≈S r ⋅ s]，固定三个标签后，求第四个就归结为
+    这两类方程之一。这一步代数求解本身尚未构造相容的单纯形面族。 *)
 
 (** @lang both
 %\begin{center}
@@ -52,8 +52,9 @@ G \arrow[l,shift left=1,"{y\mapsto a^{-1}\cdot y}"]
 
 (** ** Cancellation and Selected Solutions
 
-    Fix a setoid [G] with its chosen group structure. Cancellation and
-    uniqueness use the equality of [G], and solution witnesses stay in [Type]. *)
+    Fix a setoid [G] with its chosen group structure. Cancellation
+    and uniqueness use the equality of [G], and
+    solution witnesses stay in [Type]. *)
 
 (** ** 消去律与选定解
 
@@ -63,11 +64,13 @@ G \arrow[l,shift left=1,"{y\mapsto a^{-1}\cdot y}"]
 Section Equations.
 Context {G : Group}.
 
-(** Cancel a fixed left factor by multiplying with its selected inverse. *)
+(** Cancel a fixed left factor by multiplying
+    with its selected inverse. *)
 
 (** 乘以选定的逆，消去固定的左因子。 *)
 
-Lemma mul_cancel_l (a x y : G) (H : a ⋅ x ≈S a ⋅ y)
+Lemma mul_cancel_l (a x y : G)
+    (H : a ⋅ x ≈S a ⋅ y)
   : x ≈S y.
 Proof.
   transitivity (a⁻¹ ⋅ (a ⋅ x)).
@@ -80,7 +83,8 @@ Defined.
 
 (** 消去固定的右因子，不交换因子。 *)
 
-Lemma mul_cancel_r (a x y : G) (H : x ⋅ a ≈S y ⋅ a)
+Lemma mul_cancel_r (a x y : G)
+    (H : x ⋅ a ≈S y ⋅ a)
   : x ≈S y.
 Proof.
   transitivity ((x ⋅ a) ⋅ a⁻¹).
@@ -90,7 +94,8 @@ Proof.
 Defined.
 
 (** The image of the unit is idempotent. Cancellation in the target
-    group forces it to be the unit, even if the source is only a monoid. *)
+    group forces it to be the unit, even if the
+    source is only a monoid. *)
 
 (** 单位元的像是幂等元。由目标群的消去律，它必为单位元，
     源端只需是幺半群。 *)
@@ -103,7 +108,8 @@ Proof.
   rewrite <- (H 1 1), mul_unit_l, mul_unit_r. reflexivity.
 Qed.
 
-(** The inverse on the left gives an actual solution of left multiplication. *)
+(** The inverse on the left gives an actual
+    solution of left multiplication. *)
 
 (** 在左侧乘以逆，给出左乘方程的实际解。 *)
 
@@ -126,7 +132,8 @@ Defined.
 (** Select the left-multiplication solution, its equation and its full
     uniqueness property. The first projection computes to [a⁻¹ ⋅ b]. *)
 
-(** 选取左乘方程的解、方程见证及完整唯一性；第一投影计算为 [a⁻¹ ⋅ b]。 *)
+(** 选取左乘方程的解、方程见证及完整唯一性；
+    第一投影计算为 [a⁻¹ ⋅ b]。 *)
 
 Definition GroupMulLSolution (a b : G)
   : ∃ x : G, is_unique (R := carrier_equiv G) (λ x, a ⋅ x ≈S b) x.
@@ -140,8 +147,8 @@ Proof.
     rewrite H. symmetry. apply mul_l_solution.
 Defined.
 
-(** Select the right-multiplication solution in the same specified equality.
-    Its first projection computes to [b ⋅ a⁻¹]. *)
+(** Select the right-multiplication solution in the same specified
+    equality. Its first projection computes to [b ⋅ a⁻¹]. *)
 
 (** 在同一指定相等中选取右乘方程的解；第一投影计算为 [b ⋅ a⁻¹]。 *)
 
@@ -157,8 +164,9 @@ Proof.
     rewrite H. symmetry. apply mul_r_solution.
 Defined.
 
-(** Varying the right-hand side preserves its equality. The selected inverse
-    of the fixed factor is reused, rather than selected again. *)
+(** Varying the right-hand side preserves its equality. The selected
+    inverse of the fixed factor is reused, rather
+    than selected again. *)
 
 (** 改变方程右端保持其相等；复用固定因子已选定的逆，不重新作选择。 *)
 
@@ -200,7 +208,8 @@ Proof.
   intros a a' H b. cbn. rewrite H. reflexivity.
 Defined.
 
-(** Multiplying the selected left solution recovers the right-hand side. *)
+(** Multiplying the selected left solution
+    recovers the right-hand side. *)
 
 (** 对选定左乘解作乘法，恢复方程右端。 *)
 
@@ -208,7 +217,8 @@ Lemma mul_l_solve_β (a : G)
   : (a ⋅−) ∘r mul_l_solve_resp a ≈f id_resp.
 Proof. intro b. exact (this (GroupMulLSolution a b).2). Defined.
 
-(** Solving after left multiplication recovers the input, by uniqueness. *)
+(** Solving after left multiplication recovers
+    the input, by uniqueness. *)
 
 (** 由唯一性，先左乘再求解即可恢复输入。 *)
 

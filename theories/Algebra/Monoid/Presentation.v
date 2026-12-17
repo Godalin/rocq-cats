@@ -8,18 +8,21 @@ Local Open Scope algebra_scope.
 (** * Monoids as Strict One-Object Categories
 
     Multiplication has the order of composition. The literal [unit]
-    presentation is functorial on homomorphisms. Conversely, the action
-    of a functor on the chosen endomorphisms preserves the same order. *)
+    presentation is functorial on homomorphisms. Conversely, the
+    action of a functor on the chosen
+    endomorphisms preserves the same order. *)
 
 (** * 幺半群作为严格单对象范畴
 
     乘法顺序与复合一致。以 [unit] 为对象类型的呈现对同态具有函子性。
     反过来，函子在指定自态射上的作用保持同样的顺序。 *)
 
-Program Definition MonoidOneObj (M : Monoid) : OneObj
+Program Definition MonoidOneObj (M : Monoid)
+  : OneObj
   := MakeOneObj (MonoidOneObjCat M) {|sole := tt|}.
 
-(** The path must reduce when transporting an arrow from [tt] to [tt]. *)
+(** The path must reduce when transporting an
+    arrow from [tt] to [tt]. *)
 
 (** 从 [tt] 到 [tt] 运输态射时需要这条路径可计算。 *)
 
@@ -30,8 +33,10 @@ Next Obligation. destruct X. reflexivity. Defined.
 
 (** [B(M)] 上的态射作用逐点相等给出自然同构，各分量及其逆都是单位元。 *)
 
-Definition monoid_fct_iso {M N : Monoid} (F G : Fct B(M) B(N))
-    (E : ∀ x : M, @fmap _ _ F tt tt x ≈S @fmap _ _ G tt tt x)
+Definition monoid_fct_iso {M N : Monoid}
+    (F G : Fct B(M) B(N))
+    (E : ∀ x : M,
+      @fmap _ _ F tt tt x ≈S @fmap _ _ G tt tt x)
   : F ≅N G.
 Proof.
   refine (@OneFctIso (MonoidOneObj M) (MonoidOneObj N) F G _).
@@ -39,7 +44,8 @@ Proof.
   destruct (F tt), (G tt). exact (E x).
 Defined.
 
-Program Definition MonoidMapF {M N : Monoid} (f : MonoidMapS M N)
+Program Definition MonoidMapF {M N : Monoid}
+    (f : MonoidMapS M N)
   : Fct (MonoidOneObjCat M) (MonoidOneObjCat N)
   := MakeFct
     {|fobj _ := tt
@@ -54,7 +60,8 @@ Next Obligation. exact (func_proper f.1). Qed.
 Next Obligation. exact (fst f.2). Qed.
 Next Obligation. apply (snd f.2). Qed.
 
-Program Definition MonoidOneObjF : Fct MonoidCat OneObjCat
+Program Definition MonoidOneObjF
+  : Fct MonoidCat OneObjCat
   := MakeFct
     {|fobj := MonoidOneObj
     ; fmap _ _ := MonoidMapF
@@ -77,9 +84,11 @@ Next Obligation. intro x. reflexivity. Qed.
 
     取指定对象的自态射幺半群，不另选乘法或逆。 *)
 
-Definition OneObjMonoid (C : OneObj) := EndMonoid C (sole C).
+Definition OneObjMonoid (C : OneObj)
+  := EndMonoid C (sole C).
 
-Program Definition one_monoid_map {C D : OneObj} (F : Fct C D)
+Program Definition one_monoid_map {C D : OneObj}
+    (F : Fct C D)
   : MonoidMapS (OneObjMonoid C) (OneObjMonoid D)
   := (MakeFunS_resp {|resp_func := one_map F|}; _).
 Next Obligation.
@@ -87,12 +96,13 @@ Next Obligation.
   - change (sole_arrow (fmap F id[sole C]) ≈ id[sole D]).
     rewrite fmap_id. apply sole_arrow_id.
   - intros x y.
-    change (sole_arrow (fmap F (x ∘ y)) ≈
-      sole_arrow (fmap F x) ∘ sole_arrow (fmap F y)).
+    change (sole_arrow (fmap F (x ∘ y))
+      ≈ sole_arrow (fmap F x) ∘ sole_arrow (fmap F y)).
     rewrite fmap_comp. apply sole_arrow_comp.
 Qed.
 
-Program Definition OneObjMonoidF : Fct OneObjCat MonoidCat
+Program Definition OneObjMonoidF
+  : Fct OneObjCat MonoidCat
   := MakeFct
     {|fobj := OneObjMonoid
     ; fmap _ _ := one_monoid_map
@@ -165,7 +175,8 @@ Defined.
 
 (** 比较使用带指定点处相等的函子。两个复合都自然同构于恒等函子。 *)
 
-Definition monoid_one_obj_equiv : MonoidCat ≃C OneObjCat
+Definition monoid_one_obj_equiv
+  : MonoidCat ≃C OneObjCat
   := (MonoidOneObjF; (OneObjMonoidF;
        (monoid_one_obj_roundtrip_iso, one_obj_monoid_roundtrip_iso))).
 

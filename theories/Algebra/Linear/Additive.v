@@ -14,7 +14,8 @@ From Cats Require Export
 Section LinearAddition.
 Context {R : Ring}.
 
-Program Definition LinearMapsAddition (V W : LeftModule R)
+Program Definition LinearMapsAddition
+    (V W : LeftModule R)
   : HasAbGroup (LinearMapS V W)
   := @PointwiseAddition V W (@is_linear R V W) _ _ _.
 Next Obligation.
@@ -36,10 +37,12 @@ Global Program Instance ModuleCat_HasHomAddition
   : HasHomAddition (ModuleCat R)
   := {|hom_add_group := LinearMapsAddition|}.
 
-Global Program Instance ModuleCat_IsBilinear : IsBilinear (ModuleCat R)
-  := {|comp_add_l := _
-     ; comp_add_r := _
-     |}.
+Global Program Instance ModuleCat_IsBilinear
+  : IsBilinear (ModuleCat R)
+  :=
+  {|comp_add_l := _
+  ; comp_add_r := _
+  |}.
 Next Obligation. intro x. apply (fst h.2). Qed.
 Next Obligation. intro x. reflexivity. Qed.
 

@@ -24,7 +24,8 @@ Minks.Struct AbGroup
 
 (** 群乘法满足交换律时，取逆按原有次序保持乘积。 *)
 
-Lemma inv_mul_comm {G : Group} `{HC : !IsCommMagma G} (x y : G)
+Lemma inv_mul_comm {G : Group}
+    `{HC : !IsCommMagma G} (x y : G)
   : (x ⋅ y)⁻¹ ≈S x⁻¹ ⋅ y⁻¹.
 Proof.
   rewrite inv_mul. apply mul_comm.
@@ -48,10 +49,12 @@ Definition is_additive (f : A →r B)
 
 Context {f : A →r B} (H : is_additive f).
 
-Lemma additive_zero : f 0 ≈S 0.
+Lemma additive_zero
+  : f 0 ≈S 0.
 Proof. exact (magma_map_unit H). Qed.
 
-Lemma additive_neg (x : A) : f (- x) ≈S - (f x).
+Lemma additive_neg (x : A)
+  : f (- x) ≈S - (f x).
 Proof.
   apply (@inv_unique B). rewrite <- (H (- x) x), mul_inv_l.
   apply additive_zero.

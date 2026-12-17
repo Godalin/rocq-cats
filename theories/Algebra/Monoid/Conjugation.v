@@ -1,6 +1,7 @@
-From Cats Require Export Algebra.Monoid.Category.
+From Cats Require Export
+  Algebra.Monoid.Category.
 From Cats Require Import
-  Algebra.Monoid.Presentation
+  Algebra.Monoid.Action
   Cat.Functor.Transport.
 
 (** * Conjugating Endomorphism Monoids
@@ -30,26 +31,14 @@ Context {X Y : C} (i : X ≅ Y).
 Let T := TransportF (EndMonoidInclusionF C X : Fct B(EndMonoid C X) C)
   (λ _, Y) (λ _, iso_symm i).
 
-(** Restrict the transported action to its target endomorphism monoid. *)
+(** Restrict the transported action to its target
+    endomorphism monoid. *)
 
 (** 将运输作用限制到其目标自态射幺半群。 *)
 
-Program Definition EndMonoidConjugationF
+Definition EndMonoidConjugationF
   : Fct B(EndMonoid C X) B(EndMonoid C Y)
-  := MakeFct
-    {|fobj _ := tt
-    ; fmap _ _ f := @fmap _ _ T tt tt f
-    ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-    |}.
-Next Obligation.
-  intros f g H. exact (@fmap_proper _ _ _ _ (isFct T) tt tt f g H).
-Qed.
-Next Obligation. exact (fmap_id (IsFct := isFct T) (X := tt)). Qed.
-Next Obligation. exact (@fmap_comp _ _ _ _ (isFct T) tt tt tt f g). Qed.
+  := MonoidMapF (action_map T).
 
 (** The native arrow action uses precisely the two supplied maps. *)
 
@@ -65,9 +54,10 @@ End Transport.
 
 (** 用同一个逆反向共轭，恢复原自态射。 *)
 
-Lemma end_monoid_conjugation_l {X Y : C} (i : X ≅ Y) (f : Hom X X)
-  : @fmap _ _ (EndMonoidConjugationF (iso_symm i)) tt tt
-      (@fmap _ _ (EndMonoidConjugationF i) tt tt f) ≈ f.
+Lemma end_monoid_conjugation_l {X Y : C}
+    (i : X ≅ Y) (f : Hom X X)
+  : act (EndMonoidConjugationF (iso_symm i))
+      (act (EndMonoidConjugationF i) f) ≈ f.
 Proof.
   change ((i.2.1 ∘ (i.1 ∘ f ∘ i.2.1) ∘ i.1) ≈ f).
   rewrite !comp_assoc, (fst i.2.2), comp_id_r,
@@ -78,20 +68,22 @@ Qed.
 
 (** 反向往返是在逆同构上使用同一论证。 *)
 
-Lemma end_monoid_conjugation_r {X Y : C} (i : X ≅ Y) (f : Hom Y Y)
-  : @fmap _ _ (EndMonoidConjugationF i) tt tt
-      (@fmap _ _ (EndMonoidConjugationF (iso_symm i)) tt tt f) ≈ f.
+Lemma end_monoid_conjugation_r {X Y : C}
+    (i : X ≅ Y) (f : Hom Y Y)
+  : act (EndMonoidConjugationF i)
+      (act (EndMonoidConjugationF (iso_symm i)) f) ≈ f.
 Proof. exact (end_monoid_conjugation_l (iso_symm i) f). Qed.
 
 (** Equality of forward maps suffices: inverse compatibility is derived
     from uniqueness, not imposed on the two selected inverse records. *)
 
-(** 正向映射相等已足够；逆的相容性由唯一性导出，不对两份选定逆记录附加要求。 *)
+(** 正向映射相等已足够；逆的相容性由唯一性导出，
+    不对两份选定逆记录附加要求。 *)
 
 Lemma end_monoid_conjugation_equiv {X Y : C}
     (i j : X ≅ Y) (H : i.1 ≈ j.1) (f : Hom X X)
-  : @fmap _ _ (EndMonoidConjugationF i) tt tt f ≈
-      @fmap _ _ (EndMonoidConjugationF j) tt tt f.
+  : act (EndMonoidConjugationF i) f
+    ≈ act (EndMonoidConjugationF j) f.
 Proof.
   assert (K : i.2.1 ≈ j.2.1).
   { refine (inverse_unique i.1 i.2.1 j.2.1 (fst i.2.2) _).
@@ -113,25 +105,27 @@ Qed.
 
 (** 沿恒等的共轭作用为原自态射。 *)
 
-Lemma end_monoid_conjugation_id (X : C) (f : Hom X X)
-  : @fmap _ _ (EndMonoidConjugationF (@iso_refl C X)) tt tt f ≈ f.
+Lemma end_monoid_conjugation_id (X : C)
+    (f : Hom X X)
+  : act (EndMonoidConjugationF (@iso_refl C X)) f ≈ f.
 Proof.
   change ((id[X] ∘ f ∘ id[X]) ≈ f).
   rewrite comp_id_l, comp_id_r. reflexivity.
 Qed.
 
-(** Composite conjugation reads the supplied inverses in reverse order. *)
+(** Composite conjugation reads the supplied
+    inverses in reverse order. *)
 
 (** 复合共轭以逆序读取给定逆。 *)
 
 Lemma end_monoid_conjugation_comp {X Y Z : C}
     (i : X ≅ Y) (j : Y ≅ Z) (f : Hom X X)
-  : @fmap _ _ (EndMonoidConjugationF (iso_trans i j)) tt tt f ≈
-      @fmap _ _ (EndMonoidConjugationF j) tt tt
-        (@fmap _ _ (EndMonoidConjugationF i) tt tt f).
+  : act (EndMonoidConjugationF (iso_trans i j)) f
+    ≈ act (EndMonoidConjugationF j)
+      (act (EndMonoidConjugationF i) f).
 Proof.
-  change (((j.1 ∘ i.1) ∘ f ∘ (i.2.1 ∘ j.2.1)) ≈
-    (j.1 ∘ (i.1 ∘ f ∘ i.2.1) ∘ j.2.1)).
+  change (((j.1 ∘ i.1) ∘ f ∘ (i.2.1 ∘ j.2.1))
+    ≈ (j.1 ∘ (i.1 ∘ f ∘ i.2.1) ∘ j.2.1)).
   rewrite !comp_assoc. reflexivity.
 Qed.
 
@@ -155,12 +149,16 @@ Context {X Y : C} (i : X ≅ Y).
 Definition end_monoid_conjugation_unit_iso
   : EndMonoidConjugationF (iso_symm i) ∘F EndMonoidConjugationF i
     ≅N IdF.
-Proof. apply monoid_fct_iso. exact (end_monoid_conjugation_l i). Defined.
+Proof.
+  apply monoid_fct_iso. exact (end_monoid_conjugation_l i).
+Defined.
 
 Definition end_monoid_conjugation_counit_iso
   : EndMonoidConjugationF i ∘F EndMonoidConjugationF (iso_symm i)
     ≅N IdF.
-Proof. apply monoid_fct_iso. exact (end_monoid_conjugation_r i). Defined.
+Proof.
+  apply monoid_fct_iso. exact (end_monoid_conjugation_r i).
+Defined.
 
 Definition EndMonoidConjugationUnitN
   := end_monoid_conjugation_unit_iso.1.
@@ -177,12 +175,15 @@ End InverseComparisons.
 
 Definition end_monoid_conjugation_id_iso (X : C)
   : EndMonoidConjugationF (@iso_refl C X) ≅N IdF.
-Proof. apply monoid_fct_iso. exact (end_monoid_conjugation_id X). Defined.
+Proof.
+  apply monoid_fct_iso. exact (end_monoid_conjugation_id X).
+Defined.
 
 Definition EndMonoidConjugationIdN (X : C)
   := (end_monoid_conjugation_id_iso X).1.
 
-Definition end_monoid_conjugation_comp_iso {X Y Z : C}
+Definition end_monoid_conjugation_comp_iso
+    {X Y Z : C}
     (i : X ≅ Y) (j : Y ≅ Z)
   : EndMonoidConjugationF (iso_trans i j)
     ≅N EndMonoidConjugationF j ∘F EndMonoidConjugationF i.
@@ -213,10 +214,11 @@ Definition EndMonoidConjugationEqN {X Y : C}
 
 (** 基范畴结合律比较两种所选复合。 *)
 
-Definition EndMonoidConjugationAssocN {W X Y Z : C}
+Definition EndMonoidConjugationAssocN
+    {W X Y Z : C}
     (i : W ≅ X) (j : X ≅ Y) (k : Y ≅ Z)
-  : EndMonoidConjugationF (iso_trans (iso_trans i j) k) ⇒
-      EndMonoidConjugationF (iso_trans i (iso_trans j k)).
+  : EndMonoidConjugationF (iso_trans (iso_trans i j) k)
+    ⇒ EndMonoidConjugationF (iso_trans i (iso_trans j k)).
 Proof.
   refine (EndMonoidConjugationEqN _ _ _).
   change ((k.1 ∘ (j.1 ∘ i.1)) ≈ ((k.1 ∘ j.1) ∘ i.1)).
@@ -227,17 +229,16 @@ Defined.
 
 (** 两条三阶段比较路径按目标 Hom 相等一致。 *)
 
-Lemma end_monoid_conjugation_assoc_coherence {W X Y Z : C}
+Lemma end_monoid_conjugation_assoc_coherence
+    {W X Y Z : C}
     (i : W ≅ X) (j : X ≅ Y) (k : Y ≅ Z)
-  : (WhiskerLN (EndMonoidConjugationF k)
-       (EndMonoidConjugationCompN i j) ∘Nv
-     EndMonoidConjugationCompN (iso_trans i j) k)
-    ≈N ((CompF_assoc (EndMonoidConjugationF k) (EndMonoidConjugationF j)
-        (EndMonoidConjugationF i)).1 ∘Nv
-      (WhiskerRN (EndMonoidConjugationCompN j k)
-         (EndMonoidConjugationF i) ∘Nv
-        (EndMonoidConjugationCompN i (iso_trans j k) ∘Nv
-          EndMonoidConjugationAssocN i j k))).
+  : (EndMonoidConjugationF k ∘Nl EndMonoidConjugationCompN i j)
+    ∘Nv EndMonoidConjugationCompN (iso_trans i j) k
+    ≈N (CompF_assoc (EndMonoidConjugationF k)
+         (EndMonoidConjugationF j) (EndMonoidConjugationF i)).1
+      ∘Nv (EndMonoidConjugationCompN j k ∘Nr EndMonoidConjugationF i)
+      ∘Nv EndMonoidConjugationCompN i (iso_trans j k)
+      ∘Nv EndMonoidConjugationAssocN i j k.
 Proof.
   intros [].
   change ((k.1 ∘ id[Y] ∘ k.2.1) ∘ id[Z]
@@ -249,12 +250,14 @@ Qed.
 
 (** 源侧单位路径包含函子右单位比较。 *)
 
-Lemma end_monoid_conjugation_id_l_coherence {X Y : C} (i : X ≅ Y)
-  : ((CompF_id_r (EndMonoidConjugationF i)).1 ∘Nv
-      (WhiskerLN (EndMonoidConjugationF i) (EndMonoidConjugationIdN X) ∘Nv
-        EndMonoidConjugationCompN (@iso_refl C X) i)) ≈N
-    EndMonoidConjugationEqN (iso_trans (@iso_refl C X) i) i
-      (comp_id_r i.1).
+Lemma end_monoid_conjugation_id_l_coherence
+    {X Y : C}
+    (i : X ≅ Y)
+  : (CompF_id_r (EndMonoidConjugationF i)).1
+    ∘Nv (EndMonoidConjugationF i ∘Nl EndMonoidConjugationIdN X)
+    ∘Nv EndMonoidConjugationCompN (@iso_refl C X) i
+    ≈N EndMonoidConjugationEqN (iso_trans (@iso_refl C X) i) i
+         (comp_id_r i.1).
 Proof.
   intros [].
   change (id[Y] ∘ ((i.1 ∘ id[X] ∘ i.2.1) ∘ id[Y]) ≈ id[Y]).
@@ -265,12 +268,14 @@ Qed.
 
 (** 目标侧单位路径包含函子左单位比较。 *)
 
-Lemma end_monoid_conjugation_id_r_coherence {X Y : C} (i : X ≅ Y)
-  : ((CompF_id_l (EndMonoidConjugationF i)).1 ∘Nv
-      (WhiskerRN (EndMonoidConjugationIdN Y) (EndMonoidConjugationF i) ∘Nv
-        EndMonoidConjugationCompN i (@iso_refl C Y))) ≈N
-    EndMonoidConjugationEqN (iso_trans i (@iso_refl C Y)) i
-      (comp_id_l i.1).
+Lemma end_monoid_conjugation_id_r_coherence
+    {X Y : C}
+    (i : X ≅ Y)
+  : (CompF_id_l (EndMonoidConjugationF i)).1
+    ∘Nv (EndMonoidConjugationIdN Y ∘Nr EndMonoidConjugationF i)
+    ∘Nv EndMonoidConjugationCompN i (@iso_refl C Y)
+    ≈N EndMonoidConjugationEqN (iso_trans i (@iso_refl C Y)) i
+         (comp_id_l i.1).
 Proof.
   intros [].
   change (id[Y] ∘ (id[Y] ∘ id[Y]) ≈ id[Y]).
@@ -296,7 +301,8 @@ Context {X Y : C}.
 
 (** 使用 [j] 复合 [i] 的所存反向，从沿 [i] 的共轭改为沿 [j] 的共轭。 *)
 
-Program Definition EndMonoidConjugationChangeN (i j : X ≅ Y)
+Program Definition EndMonoidConjugationChangeN
+    (i j : X ≅ Y)
   : EndMonoidConjugationF i ⇒ EndMonoidConjugationF j
   := MakeNat {|nt _ := j.1 ∘ i.2.1|} {|nat_naturality := _|}.
 Next Obligation.
@@ -311,9 +317,11 @@ Qed.
 
 (** 保留显式逆分量：[i] 复合 [j] 的所存反向。 *)
 
-Definition end_monoid_conjugation_change_iso (i j : X ≅ Y)
+Definition end_monoid_conjugation_change_iso
+    (i j : X ≅ Y)
   : EndMonoidConjugationF i ≅N EndMonoidConjugationF j
-  := (EndMonoidConjugationChangeN i j; λ _, (iso_trans (iso_symm i) j).2).
+  := (EndMonoidConjugationChangeN i j;
+      λ _, (iso_trans (iso_symm i) j).2).
 
 (** *** Coherence under Change
 
@@ -335,8 +343,10 @@ Proof. intros []. exact (snd i.2.2). Qed.
 
 (** 连续改变与直接改变一致。 *)
 
-Lemma end_monoid_conjugation_change_comp (i j k : X ≅ Y)
-  : (EndMonoidConjugationChangeN j k ∘Nv EndMonoidConjugationChangeN i j)
+Lemma end_monoid_conjugation_change_comp
+    (i j k : X ≅ Y)
+  : EndMonoidConjugationChangeN j k
+    ∘Nv EndMonoidConjugationChangeN i j
     ≈N EndMonoidConjugationChangeN i k.
 Proof.
   intros [].
@@ -349,7 +359,8 @@ Qed.
 
 (** 在正向态射相等时，此比较与恒等分量比较一致。 *)
 
-Lemma end_monoid_conjugation_change_eq (i j : X ≅ Y) (E : i.1 ≈ j.1)
+Lemma end_monoid_conjugation_change_eq
+    (i j : X ≅ Y) (E : i.1 ≈ j.1)
   : EndMonoidConjugationChangeN i j ≈N EndMonoidConjugationEqN i j E.
 Proof.
   intros []. change (j.1 ∘ i.2.1 ≈ id[Y]).

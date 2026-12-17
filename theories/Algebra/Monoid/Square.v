@@ -2,6 +2,7 @@ From Cats Require Export
   Algebra.Monoid.Category
   Algebra.Monoid.Commutative.
 From Cats Require Import
+  Algebra.Monoid.Action
   Cat.Core
   Cat.Functor.Core
   Cat.Product.Core.
@@ -21,13 +22,14 @@ Local Open Scope algebra_scope.
 
 Section MonoidSquare.
 Context (M : Monoid).
-Let P := EndMonoid (B(M) ×C B(M)) (tt,tt).
+Let P := EndMonoid (B(M) ×C B(M)) (tt, tt).
 
 (** ** Projection and Inclusion *)
 
 (** ** 投影与嵌入 *)
 
-Program Definition MonoidSquareFstF : Fct B(P) B(M)
+Program Definition MonoidSquareFstF
+  : Fct B(P) B(M)
   := MakeFct
     {|fobj _ := tt
     ; fmap _ _ f := fst f
@@ -41,7 +43,8 @@ Next Obligation. intros [a b] [c d] [H K]. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
 
-Program Definition MonoidSquareInlF : Fct B(M) B(P)
+Program Definition MonoidSquareInlF
+  : Fct B(M) B(P)
   := MakeFct
     {|fobj _ := tt
     ; fmap _ _ f := (f, (1 : M))
@@ -53,11 +56,12 @@ Program Definition MonoidSquareInlF : Fct B(M) B(P)
     |}.
 Next Obligation. intros a b H. split; [exact H | reflexivity]. Qed.
 Next Obligation. split; reflexivity. Qed.
-Next Obligation. split; [reflexivity |]. symmetry. apply mul_unit_l. Qed.
+Next Obligation.
+  split; [reflexivity |]. symmetry. apply mul_unit_l.
+Qed.
 
 Lemma monoid_square_split (x : M)
-  : @fmap _ _ MonoidSquareFstF tt tt
-      (@fmap _ _ MonoidSquareInlF tt tt x) ≈S x.
+  : act MonoidSquareFstF (act MonoidSquareInlF x) ≈S x.
 Proof. reflexivity. Qed.
 
 (** ** Multiplying the Coordinates
@@ -71,7 +75,8 @@ Proof. reflexivity. Qed.
 
 Context `{HC : !IsCommMagma M}.
 
-Program Definition MonoidSquareMulF : Fct B(P) B(M)
+Program Definition MonoidSquareMulF
+  : Fct B(P) B(M)
   := MakeFct
     {|fobj _ := tt
     ; fmap _ _ f := fst f ⋅ snd f
@@ -81,7 +86,9 @@ Program Definition MonoidSquareMulF : Fct B(P) B(M)
       ; fmap_comp := _
       |}
     |}.
-Next Obligation. intros [a b] [c d] [H K]. apply mul_proper; assumption. Qed.
+Next Obligation.
+  intros [a b] [c d] [H K]. apply mul_proper; assumption.
+Qed.
 Next Obligation. apply mul_unit_l. Qed.
 Next Obligation.
   destruct f as [a b], g as [c d].

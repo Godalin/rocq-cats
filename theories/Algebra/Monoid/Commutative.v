@@ -23,12 +23,13 @@ Minks.Mixin IsCommMagma (S : SetC)
     : mul x y ≈S mul y x
   }.
 
-Arguments mul_comm {_ _ _} x y.
+Arguments mul_comm {_ _ _} _ _.
 
 (** Commutativity can be shared before a unit is chosen. The two
     parents of a commutative monoid use the same multiplication. *)
 
-(** 选定单位元之前即可共享交换律。交换幺半群的两个父结构使用同一乘法。 *)
+(** 选定单位元之前即可共享交换律。
+    交换幺半群的两个父结构使用同一乘法。 *)
 
 Minks.Struct CommMagma
   extends Magma
@@ -40,8 +41,9 @@ Minks.Struct CommMonoid
 
 (** ** Exchanging the Middle Factors
 
-    Fix the selected semigroup [M] and a commutativity witness. Associativity
-    changes the brackets; commutativity exchanges only the middle pair. *)
+    Fix the selected semigroup [M] and a commutativity witness.
+    Associativity changes the brackets;
+    commutativity exchanges only the middle pair. *)
 
 (** ** 交换中间两个因子
 
@@ -51,7 +53,8 @@ Minks.Struct CommMonoid
 Section Interchange.
 Context {M : Semigroup} `{HC : !IsCommMagma M}.
 
-(** Multiplying two pairs can be regrouped by their first and second entries. *)
+(** Multiplying two pairs can be regrouped by
+    their first and second entries. *)
 
 (** 两对元素的乘积可以按各自的第一、第二分量重新分组。 *)
 

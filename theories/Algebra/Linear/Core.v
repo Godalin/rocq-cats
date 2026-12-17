@@ -19,13 +19,16 @@ Local Open Scope linear_scope.
     固定标量环。标量加法和向量加法可以定义在大小互不相关的两个广集上。
     [a • x] 的整个标量表达式使用环记号，整个向量表达式使用加法记号。 *)
 
-Reserved Infix "•" (at level 40, left associativity).
+Reserved Infix "•"
+  (at level 40, left associativity).
 
-Minks.Mixin HasScalarAction (R : Ring) (V : AbGroup)
+Minks.Mixin HasScalarAction
+    (R : Ring) (V : AbGroup)
   :=
   { scale : R → V → V
-      where "a • x" := (scale a%ring x%add)
-        : linear_scope
+    where "a • x"
+      := (scale a%ring x%add)
+      : linear_scope
   ; scale_proper :: Proper ([≈S] ==> [≈S] ==> [≈S]) scale
   ; scale_one (x : V) : 1 • x ≈S x
   ; scale_mul (a b : R) (x : V) : (a ⋅ b) • x ≈S a • (b • x)
@@ -39,27 +42,31 @@ Arguments scale_mul {_ _ _} _ _ _.
 Arguments scale_add {_ _ _} _ _ _.
 Arguments scale_sum {_ _ _} _ _ _.
 
-Notation "a • x" := (scale a%ring x%add)
+Notation "a • x"
+  := (scale a%ring x%add)
   : linear_scope.
 
-Minks.Struct LeftModule@{u e l v p k s t} (R : Ring@{u e l})
+Minks.Struct LeftModule@{u e l v p k s t}
+    (R : Ring@{u e l})
   over  vectors : AbGroup@{v p k}
-  with  hasScalarAction as hasScalarAction :
-          HasScalarAction@{s t k l u e v p} [R, vectors].
+  with  hasScalarAction as hasScalarAction
+          : HasScalarAction@{s t k l u e v p} [R, vectors].
 
-(** A field supplies the scalar ring. There is no extra operation
-    on the vectors. *)
+(** A field supplies the scalar ring. There is no
+    extra operation on the vectors. *)
 
 (** 域提供标量环，向量上无需增加运算。 *)
 
-Definition VectorSpace (K : Field) := LeftModule K.
+Definition VectorSpace (K : Field)
+  := LeftModule K.
 
 (** Left multiplication acts on the additive group of the ring.
     The order of the factors works for noncommutative rings. *)
 
 (** 左乘作用于环的加法群，乘法次序也适用于非交换环。 *)
 
-Program Definition RegularModule (R : Ring) : LeftModule R
+Program Definition RegularModule (R : Ring)
+  : LeftModule R
   := MakeLeftModule R (RngToAbGroup R)
     {|scale a x := a ⋅ x
     ; scale_proper := _
@@ -74,7 +81,9 @@ Next Obligation. apply mul_assoc. Qed.
 Next Obligation. apply mul_add_r. Qed.
 Next Obligation. apply mul_add_l. Qed.
 
-Definition SelfSpace (K : Field) : VectorSpace K := RegularModule K.
+Definition SelfSpace (K : Field)
+  : VectorSpace K
+  := RegularModule K.
 
 (** ** Fixing One Argument
 
@@ -89,35 +98,42 @@ Definition SelfSpace (K : Field) : VectorSpace K := RegularModule K.
 Section PartialActions.
 Context {R : Ring} {V : LeftModule R}.
 
-Program Definition scale_resp (a : R) : V →r V
+Program Definition scale_resp (a : R)
+  : V →r V
   := MakeFunS_resp {|resp_func x := a • x|}.
 Next Obligation.
   intros x y H. apply scale_proper; [reflexivity|exact H].
 Qed.
 
-Program Definition orbit_resp (x : V) : R →r V
+Program Definition orbit_resp (x : V)
+  : R →r V
   := MakeFunS_resp {|resp_func a := a • x|}.
 Next Obligation.
   intros a b H. apply scale_proper; [exact H|reflexivity].
 Qed.
 
-Lemma scale_additive (a : R) : is_additive (scale_resp a).
+Lemma scale_additive (a : R)
+  : is_additive (scale_resp a).
 Proof. intros x y. apply scale_sum. Qed.
 
 Lemma orbit_additive (x : V)
   : @is_additive (RngToAbGroup R) V (orbit_resp x).
 Proof. intros a b. apply scale_add. Qed.
 
-Lemma scale_zero_l (x : V) : (0 : R) • x ≈S 0.
+Lemma scale_zero_l (x : V)
+  : (0 : R) • x ≈S 0.
 Proof. exact (additive_zero (orbit_additive x)). Qed.
 
-Lemma scale_zero_r (a : R) : a • (0 : V) ≈S 0.
+Lemma scale_zero_r (a : R)
+  : a • (0 : V) ≈S 0.
 Proof. exact (additive_zero (scale_additive a)). Qed.
 
-Lemma scale_neg_l (a : R) (x : V) : (- a) • x ≈S - (a • x).
+Lemma scale_neg_l (a : R) (x : V)
+  : (- a) • x ≈S - (a • x).
 Proof. exact (additive_neg (orbit_additive x) a). Qed.
 
-Lemma scale_neg_r (a : R) (x : V) : a • (- x) ≈S - (a • x).
+Lemma scale_neg_r (a : R) (x : V)
+  : a • (- x) ≈S - (a • x).
 Proof. exact (additive_neg (scale_additive a) x). Qed.
 
 End PartialActions.
@@ -126,8 +142,9 @@ End PartialActions.
 
 (** 向量空间上的非零标量作用可以消去。 *)
 
-Lemma scale_cancel {K : Field} {V : VectorSpace K} (a : K)
-    (h : nonzero a) (x y : V) (H : a • x ≈S a • y)
+Lemma scale_cancel {K : Field} {V : VectorSpace K}
+    (a : K) (h : nonzero a)
+    (x y : V) (H : a • x ≈S a • y)
   : x ≈S y.
 Proof.
   transitivity (recip a h • (a • x)).

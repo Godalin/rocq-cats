@@ -5,14 +5,17 @@ Local Open Scope algebra_scope.
 
 (** * Groups on Sets
 
-    A group extends a selected monoid by computational inverses. Their
-    respectfulness and coherence are derived from uniqueness, not stored. *)
+    A group extends a selected monoid by computational inverses.
+    Their respectfulness and coherence are
+    derived from uniqueness, not stored. *)
 
 (** * 广集上的群
 
-    群为选定幺半群增加可计算的逆，逆的保相等性与相干性由唯一性导出而不另存。 *)
+    群为选定幺半群增加可计算的逆，
+    逆的保相等性与相干性由唯一性导出而不另存。 *)
 
-(** A specified operation inverts the selected multiplication and unit. *)
+(** A specified operation inverts the selected
+    multiplication and unit. *)
 
 (** 指定运算给出选定乘法和单位元上的逆。 *)
 
@@ -23,7 +26,8 @@ Minks.Mixin IsInverse (S : SetC) (i : S → S)
   ; mul_inv_r x : mul x (i x) ≈S mul_unit
   }.
 
-(** Choose an inverse and its laws on the same multiplication and unit. *)
+(** Choose an inverse and its laws on the same
+    multiplication and unit. *)
 
 (** 在同一乘法和单位元上选取逆及其定律。 *)
 
@@ -34,10 +38,11 @@ Minks.Mixin HasInverse (S : SetC)
   ; isInverse :: @IsInverse S inv hasMagma hasUnit
   }.
 
-Arguments mul_inv_l {_ _ _ _ _} x.
-Arguments mul_inv_r {_ _ _ _ _} x.
+Arguments mul_inv_l {_ _ _ _ _} _.
+Arguments mul_inv_r {_ _ _ _ _} _.
 
-(** Store one setoid with its multiplication, associativity, unit and inverse. *)
+(** Store one setoid with its multiplication,
+    associativity, unit and inverse. *)
 
 (** 将一份广集及其乘法、结合律、单位元和逆元平铺保存。 *)
 
@@ -45,23 +50,25 @@ Minks.Struct Group@{u p l}
   extends Monoid@{u p l}
   with  hasInverse as hasInverse : HasInverse.
 
-Notation "x '⁻¹'" := (@inv _ _ _ (hasInverse _) x)
+Notation "x '⁻¹'"
+  := (@inv _ _ _ (hasInverse _) x)
   (at level 1)
   : algebra_scope.
 
-Notation "- x" := (inv x)
+Notation "- x"
+  := (inv x)
   (at level 35)
   : additive_scope.
 
-(** Candidate inverse maps agree pointwise in the specified equality;
-    neither their native functions nor their law witnesses are identified. *)
+(** Candidate inverse maps agree pointwise in the specified
+    equality; neither their native functions nor
+    their law witnesses are identified. *)
 
 (** 逆候选映射在指定相等下逐点相等，不等同原生函数或其定律见证。 *)
 
 Lemma inv_candidates_equiv (M : Monoid)
     (i j : M → M)
-    (Hi : @IsInverse M i (Monoid_hasMagma M) (hasUnit M))
-    (Hj : @IsInverse M j (Monoid_hasMagma M) (hasUnit M))
+    (Hi : IsInverse M i) (Hj : IsInverse M j)
   : i ≈f j.
 Proof.
   intros x. apply (mul_inv_unique x).
@@ -70,13 +77,14 @@ Proof.
 Qed.
 
 (** Any supplied two-sided inverse respects the monoid's specified
-    equality. No selected inverse extension or complete group is needed. *)
+    equality. No selected inverse extension or
+    complete group is needed. *)
 
 (** 任意给定双侧逆保持幺半群指定的相等，无须选定逆扩充或完整群。 *)
 
 Global Instance inv_proper
     {M : Monoid} {i : M → M}
-    `{Hi : !@IsInverse M i (Monoid_hasMagma M) (hasUnit M)}
+    `{Hi : !IsInverse M i}
   : Proper (carrier_equiv M ==> carrier_equiv M) i.
 Proof.
   intros x y H. apply (mul_inv_unique y).
@@ -102,7 +110,7 @@ Global Instance selected_inv_proper {S : SetC}
 (** 左逆仅需指定幺半群上的扩充，就与选定逆相等。 *)
 
 Lemma inv_ext_unique (M : Monoid)
-    (HG : @HasInverse M (Monoid_hasMagma M) (hasUnit M)) (x y : M)
+    (HG : HasInverse M) (x y : M)
     (H : (y ⋅ x) ≈S 1)
   : y ≈S @inv _ _ _ HG x.
 Proof.
@@ -112,13 +120,14 @@ Qed.
 
 (** ** Inverse Laws in a Group
 
-    Fix a setoid [G] with a chosen group structure. Derive uniqueness,
-    respectfulness and the unit, involution and multiplication laws for its
-    inverse. *)
+    Fix a setoid [G] with a chosen group structure. Derive
+    uniqueness, respectfulness and the unit, involution and
+    multiplication laws for its inverse. *)
 
 (** ** 群中逆运算的定律
 
-    固定带选定群结构的广集 [G]，由逆的唯一性导出保相等性及单位、对合和乘法定律。 *)
+    固定带选定群结构的广集 [G]，由逆的唯一性导出保相等性及单位、
+    对合和乘法定律。 *)
 
 Section Group.
 Context {G : Group}.
@@ -130,7 +139,7 @@ Context {G : Group}.
 Lemma inv_unique (x y : G) (H : y ⋅ x ≈S 1)
   : y ≈S x⁻¹.
 Proof.
-  exact (inv_ext_unique (GroupToMonoid G) (hasInverse G) x y H).
+  exact (inv_ext_unique G (hasInverse G) x y H).
 Qed.
 
 (** The unit is its own inverse. *)
@@ -175,8 +184,7 @@ Program Definition inv_resp
   : G →r G
   := MakeFunS_resp
     {|resp_func x := x⁻¹
-    ; resp_proper :=
-      @inv_proper (GroupToMonoid G) _ (@isInverse _ _ _ (hasInverse G))
+    ; resp_proper := selected_inv_proper
     |}.
 
 End Group.

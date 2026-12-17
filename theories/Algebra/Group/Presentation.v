@@ -14,10 +14,12 @@ From Cats Require Export
     幺半群呈现在唯一对象处沿用选定的逆。反过来，群胚给定的逆使该对象的
     自态射幺半群成为群。 *)
 
-Definition GroupOneObjGpd (G : Group) : OneObjGpd
+Definition GroupOneObjGpd (G : Group)
+  : OneObjGpd
   := OneObjGpdOfOneObj (MonoidOneObj G) (MonoidOneObjCat_IsGpd G).
 
-Definition OneObjGpdGroup (C : OneObjGpd) : Group
+Definition OneObjGpdGroup (C : OneObjGpd)
+  : Group
   := EndGroup C (sole C).
 
 (** The arrow actions of the monoid comparison already preserve
@@ -25,7 +27,8 @@ Definition OneObjGpdGroup (C : OneObjGpd) : Group
 
 (** 幺半群比较的态射作用已经保持逆。两个函子均沿用原映射和函子律。 *)
 
-Program Definition GroupOneObjGpdF : Fct GroupCat OneObjGpdCat
+Program Definition GroupOneObjGpdF
+  : Fct GroupCat OneObjGpdCat
   := MakeFct
     {|fobj := GroupOneObjGpd
     ; fmap _ _ := MonoidMapF
@@ -39,7 +42,8 @@ Next Obligation. intros f g E x. exact (E x). Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Program Definition OneObjGpdGroupF : Fct OneObjGpdCat GroupCat
+Program Definition OneObjGpdGroupF
+  : Fct OneObjGpdCat GroupCat
   := MakeFct
     {|fobj := OneObjGpdGroup
     ; fmap _ _ := one_monoid_map
@@ -56,7 +60,8 @@ Next Obligation. intro x. exact (@one_map_comp X Y Z f g x). Qed.
 (** Both natural comparisons restrict from the underlying monoids.
     Their inverse components are the same maps and functors. *)
 
-(** 两个自然比较都由底层幺半群的比较限制而来。逆分量沿用原映射和函子。 *)
+(** 两个自然比较都由底层幺半群的比较限制而来。
+    逆分量沿用原映射和函子。 *)
 
 Program Definition group_one_obj_roundtrip_iso
   : OneObjGpdGroupF ∘F GroupOneObjGpdF ≅N @IdF GroupCat
@@ -76,7 +81,8 @@ Next Obligation.
   exact (nat_naturality one_obj_monoid_roundtrip_iso.1 f).
 Qed.
 
-Definition group_one_obj_equiv : GroupCat ≃C OneObjGpdCat
+Definition group_one_obj_equiv
+  : GroupCat ≃C OneObjGpdCat
   := (GroupOneObjGpdF; (OneObjGpdGroupF;
        (group_one_obj_roundtrip_iso, one_obj_group_roundtrip_iso))).
 
