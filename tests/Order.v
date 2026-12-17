@@ -54,7 +54,7 @@ Proof. rewrite <- E. exact h. Qed.
 
 Context (R : Poset@{r u p}) (G : Fct (OrderCat R) (OrderCat R)).
 
-Definition preimage : Hom[Posets] R R
+Definition preimage : Hom[PosetCat] R R
   := (fst poset_cat_fully_faithful R R G).1.
 
 Example preimage_action (x y : R) (h : x ≤ y)
@@ -124,8 +124,8 @@ Example arrow_roundtrip (x y : C) (f : Hom x y)
   := eq_refl.
 
 Definition separated_equivalence
-  : Posets@{_ _ _ _ o e h}
-    ≃C SkeletalThinCats@{_ _ _ _ _ _ _ _ e o h p l}
+  : PosetCat@{_ _ _ _ o e h}
+    ≃C SkeletalThinCatCat@{_ _ _ _ _ _ _ _ e o h p l}
   := poset_thin_equiv.
 
 End Skeletal.
@@ -138,7 +138,7 @@ Example distinct_representatives
   := (tt,tt).
 
 Example fine_not_skeletal
-  : ¬ @IsSkeletal (PreorderCatAt (@leq fine _))
+  : ¬ @IsSkeletal (PreorderThinCatAt (@leq fine _))
         (OrderCatAt_HasObEq fine).
 Proof.
   intro H. pose proof (@ob_eq_of_iso _ _ H _ _ unequal_isomorphic) as E.

@@ -208,7 +208,7 @@ in [CodeStyle.md](CodeStyle.md#minks-declarations).
 Choose a useful public call before deciding which arguments to hide.
 
 - Keep a base explicit when it identifies the construction, as in
-  `MonoidCat C`. Make endpoints implicit when arrows determine them. Use
+  `MonoidObjCat C`. Make endpoints implicit when arrows determine them. Use
   an ordinary explicit witness for a particular supplied choice; use a
   named generalized binder such as `` `{MC : !HasMonoidal C} `` for a
   witness intended for instance search. The `!` preserves the written

@@ -22,7 +22,7 @@ Local Open Scope order_scope.
     映射为箭头，使用目标广集中的逐点相等。 *)
 
 Definition OrderCat (P : Preorder) : Cat
-  := PreorderCat (@leq P _).
+  := PreorderThinCat (@leq P _).
 
 (** Two objects are isomorphic exactly when they compare both ways. *)
 
@@ -91,7 +91,7 @@ Definition monotone_comp {P Q R : Preorder}
   : MonotoneMapS P R
   := (g.1 ∘r f.1; λ x y h, g.2 _ _ (f.2 x y h)).
 
-Program Definition Preorders : Cat
+Program Definition PreorderCat : Cat
   := MakeCat Preorder
     {|CatHomSet := MonotoneMapS
     ; cat_id := monotone_id
@@ -109,15 +109,16 @@ Next Obligation. intro x. reflexivity. Qed.
 
 (** 偏序沿用相同的映射及逐点相等。 *)
 
-Definition Posets : Cat
-  := @InducedCat Preorders Poset PosetToPreorder.
+Definition PosetCat : Cat
+  := @InducedCat PreorderCat Poset PosetToPreorder.
 
-Definition PosetForgetF : Fct Posets Preorders
-  := @InducedInclusionF Preorders Poset PosetToPreorder.
+Definition PosetForgetF : Fct PosetCat PreorderCat
+  := @InducedInclusionF PreorderCat Poset PosetToPreorder.
 
 Definition poset_forget_fully_faithful
   : is_fully_faithful PosetForgetF
-  := @induced_inclusion_fully_faithful Preorders Poset PosetToPreorder.
+  := @induced_inclusion_fully_faithful
+       PreorderCat Poset PosetToPreorder.
 
 (** ** Recovering Maps into Posets
 
@@ -175,7 +176,7 @@ End MapsIntoPosets.
     在 [CatCat] 中，函子按自然同构比较。满性通过 [order_map_of_fct]
     恢复原函子对箭头的作用。 *)
 
-Program Definition PosetCatF : Fct Posets CatCat
+Program Definition PosetCatF : Fct PosetCat CatCat
   := MakeFct
     {|fobj P := OrderCat P
     ; fmap _ _ f := MonotoneF f.2

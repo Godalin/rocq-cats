@@ -15,11 +15,11 @@ Universes u p l o.
 Constraint u < p, p < o, o < l.
 
 Definition high_equality
-  : GroupCat (SetCat@{u p _ l}) ≃C OneObjGpdCat@{_ _ _ _ _ _ o u p}
+  : GroupObjCat (SetCat@{u p _ l}) ≃C OneObjGpdCat@{_ _ _ _ _ _ o u p}
   := group_obj_one_obj_equiv.
 
 Definition high_carrier
-  : GroupCat (SetCat@{p u _ l}) ≃C OneObjGpdCat@{_ _ _ _ _ _ o p u}
+  : GroupObjCat (SetCat@{p u _ l}) ≃C OneObjGpdCat@{_ _ _ _ _ _ o p u}
   := group_obj_one_obj_equiv.
 
 End Levels.
@@ -32,11 +32,11 @@ Universes u p l o h.
 Constraint u < p, p < l, l < o, o < h.
 
 Definition forward
-  : Fct Groups@{_ l u p} OneObjGpdCat@{_ l h _ _ _ o u p}
+  : Fct GroupCat@{_ l u p} OneObjGpdCat@{_ l h _ _ _ o u p}
   := GroupOneObjGpdF.
 
 Definition backward
-  : Fct OneObjGpdCat@{_ l h _ _ _ o u p} Groups@{_ l u p}
+  : Fct OneObjGpdCat@{_ l h _ _ _ o u p} GroupCat@{_ l u p}
   := OneObjGpdGroupF.
 
 Definition group_comparison : backward ∘F forward ≅N IdF

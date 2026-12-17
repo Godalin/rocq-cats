@@ -142,8 +142,8 @@ Proof. reflexivity. Qed.
 (** The actual one-object groupoid keeps the selected inverse and laws. *)
 
 Example groupoid_inverse_uses_stored_choices
-  : let i := @gpd_iso (MonoidCat FirstGroup)
-      (MonoidCat_IsGpd FirstGroup) tt tt true in
+  : let i := @gpd_iso (MonoidOneObjCat FirstGroup)
+      (MonoidOneObjCat_IsGpd FirstGroup) tt tt true in
       (i.1, i.2) = (false, (false, true)).
 Proof. reflexivity. Qed.
 

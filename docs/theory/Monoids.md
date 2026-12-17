@@ -6,8 +6,8 @@ views. In $g \cdot f$, the arrow $f$ acts first.
 
 | Category | Multiplication and unit | Maps |
 | --- | --- | --- |
-| [`Monoids`](../../theories/Algebra/Monoid/Morphism.v) | A respectful product and a chosen element of a setoid | Unit- and product-preserving maps, compared pointwise |
-| [`MonoidCat SetCat`](../../theories/Cat/Monoidal/Monoid.v) | $m : M \times M \to M$ and $e : 1 \to M$ | Arrows commuting with both operations |
+| [`MonoidCat`](../../theories/Algebra/Monoid/Morphism.v) | A respectful product and a chosen element of a setoid | Unit- and product-preserving maps, compared pointwise |
+| [`MonoidObjCat SetCat`](../../theories/Cat/Monoidal/Monoid.v) | $m : M \times M \to M$ and $e : 1 \to M$ | Arrows commuting with both operations |
 | [`OneObjCat`](../../theories/Cat/OneObject.v) | Composition and identity at a chosen object | Functors, compared by their action on endomorphisms |
 
 ```coq
@@ -17,15 +17,15 @@ From Cats Require Import
   Instance.Set.Core
   Instance.Set.Monoid.
 
-Check set_monoid_equiv : Monoids ≃C MonoidCat SetCat.
-Check monoid_one_obj_equiv : Monoids ≃C OneObjCat.
-Check monoid_obj_one_obj_equiv : MonoidCat SetCat ≃C OneObjCat.
+Check set_monoid_equiv : MonoidCat ≃C MonoidObjCat SetCat.
+Check monoid_one_obj_equiv : MonoidCat ≃C OneObjCat.
+Check monoid_obj_one_obj_equiv : MonoidObjCat SetCat ≃C OneObjCat.
 ```
 
 Each equivalence supplies two functors and natural isomorphisms from
 both composites to the respective identities. The first two equivalences
 also have explicit triangle laws. The third composes them through
-`Monoids`.
+`MonoidCat`.
 
 ## Reading the operations
 
@@ -62,7 +62,7 @@ conjugation, the order of composition and computation on maps. They also
 instantiate the comparison with the carrier strictly above and strictly
 below the equality-witness universe. The shorthand `B(M)` uses the
 smallest object universe, `Set`. The comparison uses the underlying
-[`Algebra.Monoid.Category.MonoidCat`](../../theories/Algebra/Monoid/Category.v)
+[`MonoidOneObjCat M`](../../theories/Algebra/Monoid/Category.v)
 at an independent object level, still with object type `unit`.
 
 ## Words, actions and automata
@@ -75,7 +75,7 @@ mediators use a common universe bound for the carrier and its equality.
 This bound can lie strictly above `Set`.
 
 `FreeMonoidAdj` expresses the correspondence
-$\mathrm{Monoids}(A^*,M) \cong \mathrm{SetCat}(A,U M)$.
+$\mathrm{MonoidCat}(A^*,M) \cong \mathrm{SetCat}(A,U M)$.
 The unit `letter_resp` inserts a single letter. In the other direction,
 `extend_letters` folds a word using the given interpretation of letters
 and the multiplication in $M$. The general free-object construction
@@ -105,16 +105,16 @@ uses the hom-setoids and composition of its monoid category.
 
 | Category | Additional data | Forgetful functor |
 | --- | --- | --- |
-| [`Groups`](../../theories/Algebra/Group/Morphism.v) | An inverse operation with the two inverse laws | `GroupForgetF` |
-| [`GroupCat C`](../../theories/Cat/Monoidal/Group.v) | An inverse arrow satisfying two diagrams for the chosen finite products | `GroupObjForgetF C` |
+| [`GroupCat`](../../theories/Algebra/Group/Morphism.v) | An inverse operation with the two inverse laws | `GroupForgetF` |
+| [`GroupObjCat C`](../../theories/Cat/Monoidal/Group.v) | An inverse arrow satisfying two diagrams for the chosen finite products | `GroupObjForgetF C` |
 | [`OneObjGpdCat`](../../theories/Cat/OneObject.v) | An inverse for every arrow of the same strict one-object category | `OneObjGpdForgetF` |
 
 ```coq
 From Cats Require Import Instance.Set.Core Instance.Set.Group.
 
-Check set_group_equiv : Groups ≃C GroupCat SetCat.
-Check group_one_obj_equiv : Groups ≃C OneObjGpdCat.
-Check group_obj_one_obj_equiv : GroupCat SetCat ≃C OneObjGpdCat.
+Check set_group_equiv : GroupCat ≃C GroupObjCat SetCat.
+Check group_one_obj_equiv : GroupCat ≃C OneObjGpdCat.
+Check group_obj_one_obj_equiv : GroupObjCat SetCat ≃C OneObjGpdCat.
 ```
 
 For an internal group $A$, multiplication $m$, unit $e$ and inverse $i$
@@ -182,9 +182,9 @@ From Cats Require Import
   Algebra.Linear.Presentation
   Algebra.Linear.Product.
 
-Check ring_one_obj_equiv : Rings ≃C OneObjPreadditives.
+Check ring_one_obj_equiv : RingCat ≃C OneObjPreadditiveCat.
 Check module_representation_equiv
-  : ∀ R : Ring, Modules R ≃C Representations R.
+  : ∀ R : Ring, ModuleCat R ≃C RepresentationCat R.
 Check plane_noncomm.
 ```
 

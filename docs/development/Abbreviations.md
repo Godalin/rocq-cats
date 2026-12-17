@@ -34,6 +34,54 @@ When a later batch shortens an earlier target again, the earlier row is
 updated to the current final name; the later table also records the intermediate
 name being replaced. These are migration entries, not compatibility aliases.
 
+## Categories of structures
+
+Use `XCat` for the category whose objects are structures of kind `X`.
+Keep parameters that fix the ambient structure, as in `ModuleCat R`.
+Use `XObjCat C` for internal `X` objects in `C`. Name the construction
+on an individual structure separately. For example, `MonoidOneObjCat M`
+is the one-object category of `M`, also written `B(M)`. Similarly,
+`PreorderThinCat R` takes a relation and `OrderCat P` takes a bundled
+preorder. Both produce thin categories.
+
+The source column disambiguates the two former uses of `MonoidCat`.
+
+| Previous identifier | Current identifier | Source |
+| --- | --- | --- |
+| `Monoids` | `MonoidCat` | [Algebra.Monoid.Morphism](../../theories/Algebra/Monoid/Morphism.v) |
+| `MonoidCat` | `MonoidOneObjCat` | [Algebra.Monoid.Category](../../theories/Algebra/Monoid/Category.v) |
+| `MonoidCat_IsGpd` | `MonoidOneObjCat_IsGpd` | [Algebra.Group.Category](../../theories/Algebra/Group/Category.v) |
+| `MonoidCat` | `MonoidObjCat` | [Cat.Monoidal.Monoid](../../theories/Cat/Monoidal/Monoid.v) |
+| `MonoidForgetF` | `MonoidObjForgetF` | [Cat.Monoidal.Monoid](../../theories/Cat/Monoidal/Monoid.v) |
+| `monoid_forget_faithful` | `monoid_obj_forget_faithful` | [Cat.Monoidal.Monoid](../../theories/Cat/Monoidal/Monoid.v) |
+| `MonoidsForgetF` | `MonoidForgetF` | [Instance.Set.Word](../../theories/Instance/Set/Word.v) |
+| `MonoidsForgetF_HasFreeObj` | `MonoidForgetF_HasFreeObj` | [Instance.Set.Word](../../theories/Instance/Set/Word.v) |
+| `Groups` | `GroupCat` | [Algebra.Group.Morphism](../../theories/Algebra/Group/Morphism.v) |
+| `GroupCat` | `GroupObjCat` | [Cat.Monoidal.Group](../../theories/Cat/Monoidal/Group.v) |
+| `AbGroups` | `AbGroupCat` | [Algebra.Group.Preadditive](../../theories/Algebra/Group/Preadditive.v) |
+| `AbGroups_HasHomAddition` | `AbGroupCat_HasHomAddition` | [Algebra.Group.Preadditive](../../theories/Algebra/Group/Preadditive.v) |
+| `AbGroups_IsBilinear` | `AbGroupCat_IsBilinear` | [Algebra.Group.Preadditive](../../theories/Algebra/Group/Preadditive.v) |
+| `Rings` | `RingCat` | [Algebra.Ring.Preadditive](../../theories/Algebra/Ring/Preadditive.v) |
+| `OneObjPreadditives` | `OneObjPreadditiveCat` | [Algebra.Ring.Preadditive](../../theories/Algebra/Ring/Preadditive.v) |
+| `Modules` | `ModuleCat` | [Algebra.Linear.Morphism](../../theories/Algebra/Linear/Morphism.v) |
+| `VectorSpaces` | `VectorSpaceCat` | [Algebra.Linear.Morphism](../../theories/Algebra/Linear/Morphism.v) |
+| `Modules_HasHomAddition` | `ModuleCat_HasHomAddition` | [Algebra.Linear.Additive](../../theories/Algebra/Linear/Additive.v) |
+| `Modules_IsBilinear` | `ModuleCat_IsBilinear` | [Algebra.Linear.Additive](../../theories/Algebra/Linear/Additive.v) |
+| `Modules_HasProduct` | `ModuleCat_HasProduct` | [Algebra.Linear.Product](../../theories/Algebra/Linear/Product.v) |
+| `Representations` | `RepresentationCat` | [Algebra.Linear.Presentation](../../theories/Algebra/Linear/Presentation.v) |
+| `Preorders` | `PreorderCat` | [Order.Category](../../theories/Order/Category.v) |
+| `Posets` | `PosetCat` | [Order.Category](../../theories/Order/Category.v) |
+| `PreorderCat` | `PreorderThinCat` | [Cat.Preorder](../../theories/Cat/Preorder.v) |
+| `PreorderCatAt` | `PreorderThinCatAt` | [Cat.Preorder](../../theories/Cat/Preorder.v) |
+| `PreorderCat_IsGpd` | `PreorderThinCat_IsGpd` | [Cat.Groupoid.Preorder](../../theories/Cat/Groupoid/Preorder.v) |
+| `PreorderCatAt_IsThin` | `PreorderThinCatAt_IsThin` | [Order.Presentation](../../theories/Order/Presentation.v) |
+| `SkeletalThinCats` | `SkeletalThinCatCat` | [Cat.Thin](../../theories/Cat/Thin.v) |
+
+The local migration passed `@check-library` and `@check-tests` on Rocq
+9.3.0. The three code blocks in the [monoid guide](../theory/Monoids.md)
+also compiled independently. A combined import checked the two monoid
+forgetful functors and their group counterparts with explicit endpoints.
+
 ## Structured-category universes
 
 The complete structures now name both their object kind and their result
@@ -1109,8 +1157,8 @@ checkpoints, not the current interface.
 | `FctCat_IsGroupoid` | `FctCat_IsGpd` | [Cat/Groupoid/Functor.v](../../theories/Cat/Groupoid/Functor.v) |
 | `IsGroupoid` | `IsGpd` | [Cat/Groupoid/Core.v](../../theories/Cat/Groupoid/Core.v) |
 | `IsoShape_IsGroupoid` | `IsoShape_IsGpd` | [Cat/Shape/Order.v](../../theories/Cat/Shape/Order.v) |
-| `MonoidCat_IsGroupoid` | `MonoidCat_IsGpd` | [Algebra/Group/Category.v](../../theories/Algebra/Group/Category.v) |
-| `PreorderCat_IsGroupoid` | `PreorderCat_IsGpd` | [Cat/Groupoid/Preorder.v](../../theories/Cat/Groupoid/Preorder.v) |
+| `MonoidCat_IsGroupoid` | `MonoidOneObjCat_IsGpd` | [Algebra/Group/Category.v](../../theories/Algebra/Group/Category.v) |
+| `PreorderCat_IsGroupoid` | `PreorderThinCat_IsGpd` | [Cat/Groupoid/Preorder.v](../../theories/Cat/Groupoid/Preorder.v) |
 | `ProdCat_IsGroupoid` | `ProdCat_IsGpd` | [Cat/Groupoid/Core.v](../../theories/Cat/Groupoid/Core.v) |
 | `VtxCat_IsGroupoid` | `VtxCat_IsGpd` | [Instance/Set/Simplicial/Vertex/Horn2.v](../../theories/Instance/Set/Simplicial/Vertex/Horn2.v) |
 | `equivalence_IsGroupoid` | `equivalence_IsGpd` | [Cat/Groupoid/Functor.v](../../theories/Cat/Groupoid/Functor.v) |
@@ -1936,8 +1984,7 @@ work follows the separate user-authorized bundled-interface migration.
   cannot be renamed to it.
 - `EndofunctorMonoidal` was renamed to `EndofctMonoidal` for endofunctor
   composition. The general `EndoMonoidal` was subsequently renamed to
-  `Endo_HasMonoidal`: it names the assembled interface on the endohom category. The
-  two existing `MonoidCat` declarations remain in their respective namespaces.
+  `Endo_HasMonoidal`: it names the assembled interface on the endohom category.
 - Preserve Type-valued equality/witnesses, universes, transparent computations,
   mathematical statements, canonical/typeclass registrations and explicit
   enabling of model choices.

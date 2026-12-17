@@ -82,7 +82,7 @@ End ComponentAssembly.
 
 Section SymmetricMonoids.
 Context (C : Cat) `{S : !HasSymMonoidal C}.
-Definition monoids : Cat := MonoidCat C.
+Definition monoids : Cat := MonoidObjCat C.
 Example symmetric_selection : (_ : HasMonoidal C) =
     MakeHasMonoidal C (HasSymMonoidal_hasBinoidal S) (HasSymMonoidal_associator S)
       (HasSymMonoidal_interchange S) (HasSymMonoidal_unitors S)

@@ -69,8 +69,9 @@ From Stdlib Require Import
 
 Definition OrdinalShape (n : nat)
   : Cat
-  := @PreorderCat (Ordinal n) (λ i j, NatLe (fin_rank i) (fin_rank j))
-    (pullback_preorder NatLe fin_rank).
+  := @PreorderThinCat (Ordinal n)
+       (λ i j, NatLe (fin_rank i) (fin_rank j))
+       (pullback_preorder NatLe fin_rank).
 
 Notation "'[Ord' n ']'" := (OrdinalShape n) : cat_scope.
 

@@ -20,11 +20,11 @@ Universes u p l o.
 Constraint u < p, p < l, Set < o, o < l.
 
 Definition high_equality
-  : MonoidCat (SetCat@{u p _ l}) ≃C OneObjCat@{_ _ _ _ _ o l u p}
+  : MonoidObjCat (SetCat@{u p _ l}) ≃C OneObjCat@{_ _ _ _ _ o l u p}
   := monoid_obj_one_obj_equiv.
 
 Definition high_carrier
-  : MonoidCat (SetCat@{p u _ l}) ≃C OneObjCat@{_ _ _ _ _ o l p u}
+  : MonoidObjCat (SetCat@{p u _ l}) ≃C OneObjCat@{_ _ _ _ _ o l p u}
   := monoid_obj_one_obj_equiv.
 
 End Levels.

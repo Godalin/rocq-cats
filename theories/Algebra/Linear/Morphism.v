@@ -64,7 +64,7 @@ End Linearity.
 Section ModuleCategory.
 Context (R : Ring).
 
-Program Definition Modules : Cat
+Program Definition ModuleCat : Cat
   := MakeCat (LeftModule R)
     {|CatHomSet := LinearMapS
     ; cat_id := linear_id
@@ -79,7 +79,7 @@ Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Program Definition ModuleForgetF : Fct Modules AbGroups
+Program Definition ModuleForgetF : Fct ModuleCat AbGroupCat
   := MakeFct
     {|fobj V := V
     ; fmap _ _ := linear_add_map
@@ -95,7 +95,7 @@ Next Obligation. intro x. reflexivity. Qed.
 
 End ModuleCategory.
 
-Definition VectorSpaces (K : Field) := Modules K.
+Definition VectorSpaceCat (K : Field) := ModuleCat K.
 
 (** ** Evaluation at One
 

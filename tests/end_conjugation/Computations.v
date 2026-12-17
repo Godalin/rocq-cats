@@ -36,7 +36,8 @@ Example selected_comparison_inverse_computes
 Proof. reflexivity. Qed.
 Definition inverse_preservation
   := @end_group_conjugation_inv C tt tt SwapIso
-      (@EndHasInverse C (MonoidCat_IsGpd BoolTripleAutGroup) tt)
-      (@EndHasInverse C (MonoidCat_IsGpd BoolTripleAutGroup) tt) BoolTripleSwap23Aut.
+      (@EndHasInverse C (MonoidOneObjCat_IsGpd BoolTripleAutGroup) tt)
+      (@EndHasInverse C (MonoidOneObjCat_IsGpd BoolTripleAutGroup) tt)
+      BoolTripleSwap23Aut.
 Example actual_roundtrip : Returned ≈S BoolTripleSwap23Aut.
 Proof. exact (end_monoid_conjugation_l SwapIso BoolTripleSwap23Aut). Qed.

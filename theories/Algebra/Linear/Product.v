@@ -77,7 +77,7 @@ Next Obligation. split; apply scale_mul. Qed.
 Next Obligation. split; apply scale_add. Qed.
 Next Obligation. split; apply scale_sum. Qed.
 
-Program Definition Modules_HasProduct : HasProduct (Modules R)
+Program Definition ModuleCat_HasProduct : HasProduct (ModuleCat R)
   :=
   {|Prod := ProdModule
   ; π1 V W := _
@@ -118,11 +118,11 @@ Local Open Scope ring_scope.
 
 Section Plane.
 Context (K : Field).
-Local Existing Instance Modules_HasProduct.
+Local Existing Instance ModuleCat_HasProduct.
 
 Definition Plane : VectorSpace K := ProdModule (SelfSpace K) (SelfSpace K).
 
-Definition PlaneEndRing : Ring := EndRing (Modules K) Plane.
+Definition PlaneEndRing : Ring := EndRing (ModuleCat K) Plane.
 
 Definition copy_fst : PlaneEndRing
   := ⟨π1[SelfSpace K,SelfSpace K],π1⟩.

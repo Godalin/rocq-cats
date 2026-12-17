@@ -60,5 +60,5 @@ Context `{U : !IsSymUnit M}.
 Definition sym : SymMonoidalCat := M.
 Example exact_sym : sym = SymMonoidalCatOfMonoidalCat M S H U := eq_refl.
 Definition assembled : HasSymMonoidal M := _.
-Definition monoids : Cat := MonoidCat sym.
+Definition monoids : Cat := MonoidObjCat sym.
 End Symmetric.

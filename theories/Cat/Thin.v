@@ -134,5 +134,5 @@ End ThinTarget.
 (** 骨架薄范畴间任意函子均保持选定比较，因而可直接使用 [CatCat] 的
     完整态射广集。 *)
 
-Definition SkeletalThinCats : Cat
+Definition SkeletalThinCatCat : Cat
   := @InducedCat CatCat SkeletalThinCat SkeletalThinCatToCat.

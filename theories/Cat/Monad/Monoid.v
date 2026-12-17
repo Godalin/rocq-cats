@@ -132,7 +132,7 @@ Qed.
 (** 结构转换在底层自然变换上取恒等作用。 *)
 
 Program Definition MonadMonoidF (C : Cat)
-  : Fct (MonadCat C) (MonoidCat (FctCat C C))
+  : Fct (MonadCat C) (MonoidObjCat (FctCat C C))
   := MakeFct
     {|fobj := MonadMonoid
     ; fmap M N α := (α.1; fst (monad_monoid_hom M N α.1) α.2)
@@ -151,7 +151,7 @@ Next Obligation. reflexivity. Qed.
 (** 恢复普通 Monad 及底层相同的同态。 *)
 
 Program Definition MonoidMonadF (C : Cat)
-  : Fct (MonoidCat (FctCat C C)) (MonadCat C)
+  : Fct (MonoidObjCat (FctCat C C)) (MonadCat C)
   := MakeFct
     {|fobj := MonoidMonad
     ; fmap A B α := (α.1; snd (monad_monoid_hom
@@ -199,7 +199,7 @@ Defined.
 
 Program Definition MonoidMonadRoundtripN (C : Cat)
   : MonadMonoidF C ∘F MonoidMonadF C
-    ⇒ @IdF (MonoidCat (FctCat C C))
+    ⇒ @IdF (MonoidObjCat (FctCat C C))
   := MakeNat {|nt A := monoid_hom_id A|} {|nat_naturality := _|}.
 Next Obligation.
   intros Z. cbn. rewrite comp_id_l, comp_id_r.
@@ -212,7 +212,7 @@ Qed.
 
 Definition monoid_monad_roundtrip_iso (C : Cat)
   : MonadMonoidF C ∘F MonoidMonadF C
-    ≅N @IdF (MonoidCat (FctCat C C)).
+    ≅N @IdF (MonoidObjCat (FctCat C C)).
 Proof.
   exists (MonoidMonadRoundtripN C). intros A.
   exists (monoid_hom_id A).
@@ -225,7 +225,7 @@ Defined.
 (** 普通 Monad 在对象及固定基底态射层面等价于自函子幺半范畴中的幺半群对象。 *)
 
 Definition monad_monoid_equiv (C : Cat)
-  : MonadCat C ≃C (MonoidCat (FctCat C C))
+  : MonadCat C ≃C (MonoidObjCat (FctCat C C))
   := (MonadMonoidF C; (MonoidMonadF C;
       (monad_monoid_roundtrip_iso C,
         monoid_monad_roundtrip_iso C))).

@@ -121,7 +121,7 @@ Qed.
 (** 诱导函子用 [fmap L] 映射同态，保相等性及函子律继承自 [L]。 *)
 
 Program Definition LaxMonoidF
-  : Fct (MonoidCat C) (MonoidCat D)
+  : Fct (MonoidObjCat C) (MonoidObjCat D)
   := MakeFct
     {|fobj := LaxMonoidObj
     ; fmap A B f := (fmap L f.1; lax_monoid_hom f.1 f.2)
@@ -239,7 +239,7 @@ Qed.
 
 Program Definition LaxMonoidTransportF
   : Fct (LaxMonoidalFctCat C D)
-      (FctCat (MonoidCat C) (MonoidCat D))
+      (FctCat (MonoidObjCat C) (MonoidObjCat D))
   := MakeFct
     {|fobj := LaxMonoidF
     ; fmap L K α := LaxMonoidN α.1 α.2

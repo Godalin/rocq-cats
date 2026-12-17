@@ -17,7 +17,7 @@ Local Open Scope algebra_scope.
     反过来，函子在指定自态射上的作用保持同样的顺序。 *)
 
 Program Definition MonoidOneObj (M : Monoid) : OneObj
-  := MakeOneObj (MonoidCat M) {|sole := tt|}.
+  := MakeOneObj (MonoidOneObjCat M) {|sole := tt|}.
 
 (** The path must reduce when transporting an arrow from [tt] to [tt]. *)
 
@@ -40,7 +40,7 @@ Proof.
 Defined.
 
 Program Definition MonoidMapF {M N : Monoid} (f : MonoidMapS M N)
-  : Fct (MonoidCat M) (MonoidCat N)
+  : Fct (MonoidOneObjCat M) (MonoidOneObjCat N)
   := MakeFct
     {|fobj _ := tt
     ; fmap _ _ x := f.1 x
@@ -54,7 +54,7 @@ Next Obligation. exact (func_proper f.1). Qed.
 Next Obligation. exact (fst f.2). Qed.
 Next Obligation. apply (snd f.2). Qed.
 
-Program Definition MonoidOneObjF : Fct Monoids OneObjCat
+Program Definition MonoidOneObjF : Fct MonoidCat OneObjCat
   := MakeFct
     {|fobj := MonoidOneObj
     ; fmap _ _ := MonoidMapF
@@ -92,7 +92,7 @@ Next Obligation.
     rewrite fmap_comp. apply sole_arrow_comp.
 Qed.
 
-Program Definition OneObjMonoidF : Fct OneObjCat Monoids
+Program Definition OneObjMonoidF : Fct OneObjCat MonoidCat
   := MakeFct
     {|fobj := OneObjMonoid
     ; fmap _ _ := one_monoid_map
@@ -118,7 +118,7 @@ Next Obligation. intro x. apply one_map_comp. Qed.
     逆函子把每个态射的端点对齐到该对象。 *)
 
 Program Definition SoleEndF (C : OneObj)
-  : Fct C (MonoidCat (OneObjMonoid C))
+  : Fct C (MonoidOneObjCat (OneObjMonoid C))
   := MakeFct
     {|fobj _ := tt
     ; fmap _ _ := sole_arrow
@@ -132,12 +132,12 @@ Next Obligation. exact (sole_arrow_id X). Qed.
 Next Obligation. exact (sole_arrow_comp f g). Qed.
 
 Program Definition MonoidOneObjRoundtripN
-  : OneObjMonoidF ∘F MonoidOneObjF ⇒ @IdF Monoids
+  : OneObjMonoidF ∘F MonoidOneObjF ⇒ @IdF MonoidCat
   := MakeNat {|nt M := monoid_map_id M|} {|nat_naturality := _|}.
 Next Obligation. intro x. reflexivity. Qed.
 
 Definition monoid_one_obj_roundtrip_iso
-  : OneObjMonoidF ∘F MonoidOneObjF ≅N @IdF Monoids.
+  : OneObjMonoidF ∘F MonoidOneObjF ≅N @IdF MonoidCat.
 Proof.
   exists MonoidOneObjRoundtripN. intro M.
   exists (monoid_map_id M). split; intro x; reflexivity.
@@ -165,7 +165,7 @@ Defined.
 
 (** 比较使用带指定点处相等的函子。两个复合都自然同构于恒等函子。 *)
 
-Definition monoid_one_obj_equiv : Monoids ≃C OneObjCat
+Definition monoid_one_obj_equiv : MonoidCat ≃C OneObjCat
   := (MonoidOneObjF; (OneObjMonoidF;
        (monoid_one_obj_roundtrip_iso, one_obj_monoid_roundtrip_iso))).
 

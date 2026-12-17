@@ -14,8 +14,8 @@ Local Open Scope algebra_scope.
 
     复用幺半群范畴，以群逆作为箭头的逆，所得群胚结构须显式启用。 *)
 
-Program Definition MonoidCat_IsGpd (G : Group)
-  : (MonoidCat G) ⦂ Gpd
+Program Definition MonoidOneObjCat_IsGpd (G : Group)
+  : (MonoidOneObjCat G) ⦂ Gpd
   :=
   {|gpd_iso X Y (g : G) :=
       (g⁻¹; (mul_inv_l g, mul_inv_r g))
@@ -28,7 +28,7 @@ Program Definition MonoidCat_IsGpd (G : Group)
 
 Definition GroupGpd (G : Group)
   : Gpd
-  := MakeGpd B(G) (MonoidCat_IsGpd G).
+  := MakeGpd B(G) (MonoidOneObjCat_IsGpd G).
 
 (** Endomorphisms at any specified object of a groupoid form a group.
     Project both laws directly so their chosen witnesses still compute. *)

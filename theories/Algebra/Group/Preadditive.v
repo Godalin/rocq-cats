@@ -18,8 +18,8 @@ Local Open Scope additive_scope.
 
     阿贝尔群构成群范畴的满子范畴。保持和的映射自动保持零元。 *)
 
-Definition AbGroups : Cat
-  := @InducedCat Groups AbGroup AbGroupToGroup.
+Definition AbGroupCat : Cat
+  := @InducedCat GroupCat AbGroup AbGroupToGroup.
 
 Definition AddMapS (A B : AbGroup)
   := MonoidMapS A B.
@@ -137,10 +137,11 @@ Next Obligation.
   rename X into Hf. exact (AddMapOfSums (neg_additive (snd Hf))).2.
 Qed.
 
-Global Program Instance AbGroups_HasHomAddition : HasHomAddition AbGroups
+Global Program Instance AbGroupCat_HasHomAddition
+  : HasHomAddition AbGroupCat
   := {|hom_add_group := AddMapsAddition|}.
 
-Global Program Instance AbGroups_IsBilinear : IsBilinear AbGroups
+Global Program Instance AbGroupCat_IsBilinear : IsBilinear AbGroupCat
   := {|comp_add_l := _
      ; comp_add_r := _
      |}.

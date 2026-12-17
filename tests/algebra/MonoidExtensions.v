@@ -178,9 +178,10 @@ Proof. reflexivity. Qed.
 (** The actual category constructor reads these same stored law tokens. *)
 
 Example category_laws_use_stored_choices
-  : (@comp_id_l (MonoidCat FirstMonoid) tt tt false,
-      @comp_id_r (MonoidCat FirstMonoid) tt tt false,
-      @comp_assoc (MonoidCat FirstMonoid) tt tt tt tt false false false) =
+  : (@comp_id_l (MonoidOneObjCat FirstMonoid) tt tt false,
+      @comp_id_r (MonoidOneObjCat FirstMonoid) tt tt false,
+      @comp_assoc (MonoidOneObjCat FirstMonoid)
+        tt tt tt tt false false false) =
       (false, true, true).
 Proof. reflexivity. Qed.
 

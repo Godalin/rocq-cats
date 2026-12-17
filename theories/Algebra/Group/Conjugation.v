@@ -28,7 +28,7 @@ Lemma end_group_conjugation_inv {C : Cat} {X Y : @Ob C} (i : X ≅ Y)
 Proof.
   exact (@gpd_fmap_inv B(GroupOfMonoid (EndMonoid C X) HX)
     B(GroupOfMonoid (EndMonoid C Y) HY)
-    (MonoidCat_IsGpd (GroupOfMonoid (EndMonoid C X) HX))
-    (MonoidCat_IsGpd (GroupOfMonoid (EndMonoid C Y) HY))
+    (MonoidOneObjCat_IsGpd (GroupOfMonoid (EndMonoid C X) HX))
+    (MonoidOneObjCat_IsGpd (GroupOfMonoid (EndMonoid C Y) HY))
     (EndMonoidConjugationF i) tt tt f).
 Qed.

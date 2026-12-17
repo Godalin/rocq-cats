@@ -54,9 +54,10 @@ and dependent type theory.
 
 - [Preorders and posets](../../theories/Order/Core.v) keep setoid equality
   and order witnesses separate. Open `order_scope` locally for `≤`.
-  [OrderCat](../../theories/Order/Category.v) sends a preorder to its thin
-  category. In a poset, isomorphic objects are equal in the specified
-  setoid. This gives a fully faithful functor `PosetCatF` from `Posets` to
+  [PreorderCat](../../theories/Order/Category.v) has preorders as objects
+  and monotone maps as arrows. `OrderCat P` gives the thin category of
+  one preorder `P`. In a poset, isomorphic objects are equal in the specified
+  setoid. This gives a fully faithful functor `PosetCatF` from `PosetCat` to
   `CatCat`. With [specified object equality](../../theories/Cat/ObjectEquality.v),
   this comparison restricts to an [equivalence of categories](../../theories/Order/Presentation.v)
   between posets and [skeletal thin categories](../../theories/Cat/Thin.v).
@@ -106,7 +107,9 @@ and dependent type theory.
 
 - [Left modules and vector spaces](../../theories/Algebra/Linear/Core.v)
   fix the scalar ring or field. [Linear maps](../../theories/Algebra/Linear/Morphism.v)
-  form a preadditive category. The [two equivalences](Monoids.md#rings-and-modules)
+  are the arrows of the preadditive category `ModuleCat R`. For a field
+  `K`, the same construction gives `VectorSpaceCat K`.
+  The [two equivalences](Monoids.md#rings-and-modules)
   interpret rings as one-object preadditive categories and modules as
   additive functors. The [plane](../../theories/Algebra/Linear/Product.v)
   gives a noncommutative endomorphism ring over any field.

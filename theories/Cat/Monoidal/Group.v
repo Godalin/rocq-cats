@@ -211,15 +211,16 @@ Qed.
 Section GroupObjects.
 Context (C : Cat) `{HC : !HasCart C}.
 
-Definition GroupCat : Cat
-  := @InducedCat (MonoidCat C) (GroupObj C) GroupObjToMonoidObj.
+Definition GroupObjCat : Cat
+  := @InducedCat (MonoidObjCat C) (GroupObj C) GroupObjToMonoidObj.
 
-Definition GroupObjForgetF : Fct GroupCat (MonoidCat C)
-  := @InducedInclusionF (MonoidCat C) (GroupObj C) GroupObjToMonoidObj.
+Definition GroupObjForgetF : Fct GroupObjCat (MonoidObjCat C)
+  := @InducedInclusionF (MonoidObjCat C)
+       (GroupObj C) GroupObjToMonoidObj.
 
 Definition group_obj_forget_fully_faithful
   : is_fully_faithful GroupObjForgetF
-  := @induced_inclusion_fully_faithful (MonoidCat C)
+  := @induced_inclusion_fully_faithful (MonoidObjCat C)
        (GroupObj C) GroupObjToMonoidObj.
 
 End GroupObjects.

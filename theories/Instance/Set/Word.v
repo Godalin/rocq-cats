@@ -103,12 +103,12 @@ End Words.
     忘却函子读取笛卡尔幺半群对象的底层广集。
     由生成元上的唯一延拓，通过一般自由对象定理得到函子和伴随。 *)
 
-Definition MonoidsForgetF : Fct Monoids SetCat
-  := MonoidForgetF SetCat ∘F SetMonoidObjF.
+Definition MonoidForgetF : Fct MonoidCat SetCat
+  := MonoidObjForgetF SetCat ∘F SetMonoidObjF.
 
 Section FreeWords.
 Universe u.
-Let U : Fct Monoids (SetCat@{u u _ _}) := MonoidsForgetF.
+Let U : Fct MonoidCat (SetCat@{u u _ _}) := MonoidForgetF.
 
 Definition letters_universal (G : SetCat@{u u _ _})
   : is_universal_arrow U (A := FreeMonoid G) (letter_resp G).
@@ -118,12 +118,12 @@ Proof.
   intros g E. exact (extend_letters_unique G M f g E).
 Defined.
 
-Definition MonoidsForgetF_HasFreeObj : HasFreeObj U
+Definition MonoidForgetF_HasFreeObj : HasFreeObj U
   := FreeObjOfUniversal U FreeMonoid letter_resp letters_universal.
 
-Local Existing Instance MonoidsForgetF_HasFreeObj.
+Local Existing Instance MonoidForgetF_HasFreeObj.
 
-Definition FreeMonoidF : Fct SetCat Monoids := FreeFct U.
+Definition FreeMonoidF : Fct SetCat MonoidCat := FreeFct U.
 
 Definition FreeMonoidAdj : FreeMonoidF ⊣ U := FreeAdj U.
 

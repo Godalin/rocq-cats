@@ -33,7 +33,7 @@ Next Obligation. intros [] [] [] H K; cbn in *; try (destruct H); try (destruct 
 (** 以薄预序范畴表示的步行箭头。 *)
 
 Definition ArrowShape
-  := PreorderCat BoolLe.
+  := PreorderThinCat BoolLe.
 (** The generating arrow from false to true. *)
 
 (** 从 false 到 true 的生成箭头。 *)

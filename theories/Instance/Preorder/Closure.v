@@ -44,15 +44,15 @@ Context (c : Clos R).
 
 Definition ClosedCat
   : Cat
-  := @InducedCat (PreorderCat R) (∃ x, is_closed c x) (λ x, x.1).
+  := @InducedCat (PreorderThinCat R) (∃ x, is_closed c x) (λ x, x.1).
 
 (** The full inclusion forgets only the chosen closedness witness. *)
 
 (** 全包含只忘去选定闭性见证。 *)
 
 Definition ClosedInclusionF
-  : Fct ClosedCat (PreorderCat R)
-  := @InducedInclusionF (PreorderCat R)
+  : Fct ClosedCat (PreorderThinCat R)
+  := @InducedInclusionF (PreorderThinCat R)
       (∃ x, is_closed c x) (λ x, x.1).
 
 (** Full faithfulness is inherited from the general induced-category
@@ -62,7 +62,7 @@ Definition ClosedInclusionF
 
 Definition closed_inclusion_fully_faithful
   : is_fully_faithful ClosedInclusionF
-  := @induced_inclusion_fully_faithful (PreorderCat R)
+  := @induced_inclusion_fully_faithful (PreorderThinCat R)
       (∃ x, is_closed c x) (λ x, x.1).
 
 (** The reflector chooses [c x] with its flattening witness. Its arrow map
@@ -71,7 +71,7 @@ Definition closed_inclusion_fully_faithful
 (** 反射函子选取 [c x] 及其压平见证，箭头映射恰好就是闭包的单调性。 *)
 
 Program Definition ClosF
-  : Fct (PreorderCat R) ClosedCat
+  : Fct (PreorderThinCat R) ClosedCat
   := MakeFct
     {|fobj x := (c x; closure_closed c x)
     ; fmap x y h := closure_monotone c h
@@ -92,7 +92,7 @@ Next Obligation. exact tt. Qed.
 
 Program Definition closure_adjunct_resp (x : X) (y : ClosedCat)
   : @HomSet ClosedCat (ClosF x) y →r
-      @HomSet (PreorderCat R) x (ClosedInclusionF y)
+      @HomSet (PreorderThinCat R) x (ClosedInclusionF y)
   := MakeFunS_resp {|resp_func h := closure_restrict c h|}.
 Next Obligation. repeat intro; exact tt. Qed.
 
@@ -102,7 +102,7 @@ Next Obligation. repeat intro; exact tt. Qed.
 (** 反向 Hom 映射使用所存见证延拓到闭目标；两个映射都用原始比较数据计算。 *)
 
 Program Definition closure_unadjunct_resp (x : X) (y : ClosedCat)
-  : @HomSet (PreorderCat R) x (ClosedInclusionF y) →r
+  : @HomSet (PreorderThinCat R) x (ClosedInclusionF y) →r
       @HomSet ClosedCat (ClosF x) y
   := MakeFunS_resp {|resp_func h := closure_extend c y.2 h|}.
 Next Obligation. repeat intro; exact tt. Qed.
@@ -128,7 +128,7 @@ Defined.
 (** 复用一般的伴随到 Monad 构造，不另选单位、乘法或 Monad 定律证明。 *)
 
 Definition ClosMonad
-  : Monad (PreorderCat R)
+  : Monad (PreorderThinCat R)
   := AdjMonad ClosAdj.
 
 (** Its multiplication is invertible in the specified hom equality. The
@@ -139,7 +139,7 @@ Definition ClosMonad
     幂等，无须反复闭包对象之间的原生相等。 *)
 
 Definition closure_monad_mul_iso (x : X)
-  : @is_iso (PreorderCat R) _ _ (μ[ClosMonad] x).
+  : @is_iso (PreorderThinCat R) _ _ (μ[ClosMonad] x).
 Proof.
   exists (closure_inflate c (c x)). split; exact tt.
 Defined.
@@ -161,7 +161,7 @@ End Reflection.
 Section MonadClosure.
 Universes x r p l.
 Context {X : Type@{x}} {R : crelation@{x r} X} `{!PreOrder R}.
-Let C := PreorderCatAt@{x r p l} R.
+Let C := PreorderThinCatAt@{x r p l} R.
 Context (M : Monad C).
 
 Definition ClosOfMonad : Clos R

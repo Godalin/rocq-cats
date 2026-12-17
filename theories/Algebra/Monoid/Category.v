@@ -18,7 +18,7 @@ Local Open Scope algebra_scope.
     乘法 [g ⋅ f] 解释为范畴复合 [g ∘ f]。对象类型确为 [unit]，可置于任意
     对象宇宙 [o]。态射及其相等沿用原广集的宇宙。 *)
 
-Program Definition MonoidCat@{u p l o} (M : Monoid@{u p l})
+Program Definition MonoidOneObjCat@{u p l o} (M : Monoid@{u p l})
   : Cat@{o u p l l}
   := MakeCat unit
     {|CatHomSet _ _ := M
@@ -35,7 +35,7 @@ Program Definition MonoidCat@{u p l o} (M : Monoid@{u p l})
 
 (** 简写默认选最小对象宇宙，使各处 [B(M)] 共用 [unit] 的原生宇宙。 *)
 
-Notation "'B(' M ')'" := (MonoidCat@{_ _ _ Set} M)
+Notation "'B(' M ')'" := (MonoidOneObjCat@{_ _ _ Set} M)
   (at level 0, format "B( M )")
   : cat_scope.
 
@@ -71,7 +71,7 @@ Definition EndMonoid (C : Cat) (X : C)
 (** 自态射幺半群的嵌入把唯一对象送到 [X]，保持各个态射不变。 *)
 
 Program Definition EndMonoidInclusionF (C : Cat) (X : C)
-  : Fct (MonoidCat (EndMonoid C X)) C
+  : Fct (MonoidOneObjCat (EndMonoid C X)) C
   := MakeFct
     {|fobj _ := X
     ; fmap _ _ f := f

@@ -204,7 +204,7 @@ Section MonoidCategories.
 (** 幺半群对象及保持运算箭头组成的范畴。Hom 相等继承自 [C]；
     对象宇宙 [o] 与选定幺半结构使用的界 [s] 相互独立。 *)
 
-Program Definition MonoidCat@{s o +} (C : Cat)
+Program Definition MonoidObjCat@{s o +} (C : Cat)
     `{MC : !HasMonoidal@{_ _ _ _ s _ _ _} C}
   : Cat@{o _ _ _ _}
   := MakeCat (MonoidObj C)
@@ -226,8 +226,8 @@ Context (C : Cat) `{MC : !HasMonoidal C}.
 
 (** 忘却幺半群的运算及同态的保持性证明。 *)
 
-Program Definition MonoidForgetF
-  : Fct (MonoidCat C) C
+Program Definition MonoidObjForgetF
+  : Fct (MonoidObjCat C) C
   := MakeFct
     {|fobj A := A
     ; fmap A B f := f.1
@@ -246,8 +246,8 @@ Next Obligation. reflexivity. Qed.
 
 (** 同态的相等本就只比较底层箭头，因此忘却函子忠实。 *)
 
-Lemma monoid_forget_faithful
-  : is_faithful MonoidForgetF.
+Lemma monoid_obj_forget_faithful
+  : is_faithful MonoidObjForgetF.
 Proof. intros A B f g H. exact H. Qed.
 
 End MonoidCategories.

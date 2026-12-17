@@ -75,7 +75,7 @@ Next Obligation.
 Qed.
 
 Program Definition NonzeroUnitIso
-  : NonzeroGroup D ≅[Groups] UnitGroup D
+  : NonzeroGroup D ≅[GroupCat] UnitGroup D
   := (NonzeroToUnit; (UnitToNonzero; (_, _))).
 Next Obligation. intro x. change (x.1 ≈S x.1). reflexivity. Qed.
 Next Obligation. intro x. change (x.1 ≈S x.1). reflexivity. Qed.

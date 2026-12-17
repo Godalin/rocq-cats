@@ -15,7 +15,7 @@ From Cats Require Export
     自态射幺半群成为群。 *)
 
 Definition GroupOneObjGpd (G : Group) : OneObjGpd
-  := OneObjGpdOfOneObj (MonoidOneObj G) (MonoidCat_IsGpd G).
+  := OneObjGpdOfOneObj (MonoidOneObj G) (MonoidOneObjCat_IsGpd G).
 
 Definition OneObjGpdGroup (C : OneObjGpd) : Group
   := EndGroup C (sole C).
@@ -25,7 +25,7 @@ Definition OneObjGpdGroup (C : OneObjGpd) : Group
 
 (** 幺半群比较的态射作用已经保持逆。两个函子均沿用原映射和函子律。 *)
 
-Program Definition GroupOneObjGpdF : Fct Groups OneObjGpdCat
+Program Definition GroupOneObjGpdF : Fct GroupCat OneObjGpdCat
   := MakeFct
     {|fobj := GroupOneObjGpd
     ; fmap _ _ := MonoidMapF
@@ -39,7 +39,7 @@ Next Obligation. intros f g E x. exact (E x). Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Program Definition OneObjGpdGroupF : Fct OneObjGpdCat Groups
+Program Definition OneObjGpdGroupF : Fct OneObjGpdCat GroupCat
   := MakeFct
     {|fobj := OneObjGpdGroup
     ; fmap _ _ := one_monoid_map
@@ -59,7 +59,7 @@ Next Obligation. intro x. exact (@one_map_comp X Y Z f g x). Qed.
 (** 两个自然比较都由底层幺半群的比较限制而来。逆分量沿用原映射和函子。 *)
 
 Program Definition group_one_obj_roundtrip_iso
-  : OneObjGpdGroupF ∘F GroupOneObjGpdF ≅N @IdF Groups
+  : OneObjGpdGroupF ∘F GroupOneObjGpdF ≅N @IdF GroupCat
   := (MakeNat {|nt G := monoid_one_obj_roundtrip_iso.1 G|}
       {|nat_naturality := _|};
       λ G, monoid_one_obj_roundtrip_iso.2 G).
@@ -76,7 +76,7 @@ Next Obligation.
   exact (nat_naturality one_obj_monoid_roundtrip_iso.1 f).
 Qed.
 
-Definition group_one_obj_equiv : Groups ≃C OneObjGpdCat
+Definition group_one_obj_equiv : GroupCat ≃C OneObjGpdCat
   := (GroupOneObjGpdF; (OneObjGpdGroupF;
        (group_one_obj_roundtrip_iso, one_obj_group_roundtrip_iso))).
 

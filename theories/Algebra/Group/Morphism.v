@@ -28,12 +28,12 @@ Qed.
 
 (** 因此群可以直接沿用幺半群同态的整个 Hom 广集。 *)
 
-Definition Groups : Cat
-  := @InducedCat Monoids Group GroupToMonoid.
+Definition GroupCat : Cat
+  := @InducedCat MonoidCat Group GroupToMonoid.
 
-Definition GroupForgetF : Fct Groups Monoids
-  := @InducedInclusionF Monoids Group GroupToMonoid.
+Definition GroupForgetF : Fct GroupCat MonoidCat
+  := @InducedInclusionF MonoidCat Group GroupToMonoid.
 
 Definition group_forget_fully_faithful
   : is_fully_faithful GroupForgetF
-  := @induced_inclusion_fully_faithful Monoids Group GroupToMonoid.
+  := @induced_inclusion_fully_faithful MonoidCat Group GroupToMonoid.

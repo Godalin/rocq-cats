@@ -104,7 +104,8 @@ Example matrix_roundtrip
 Proof. intro v. destruct v. split; reflexivity. Qed.
 
 Example matrix_composition_not_commutative
-  : ¬ (∀ f g : Hom[Modules BoolField] (Plane BoolField) (Plane BoolField),
+  : ¬ (∀ f g : Hom[ModuleCat BoolField]
+          (Plane BoolField) (Plane BoolField),
         f ∘ g ≈ g ∘ f).
 Proof. intro H. apply (plane_noncomm BoolField). apply H. Qed.
 
@@ -112,7 +113,8 @@ Example matrix_ring_not_commutative
   : ¬ @IsCommMagma matrices (Ring_hasMul matrices).
 Proof.
   intro H. apply matrix_composition_not_commutative.
-  exact (fst (end_ring_comm (C := Modules BoolField) (Plane BoolField)) H).
+  exact (fst (end_ring_comm (C := ModuleCat BoolField)
+                (Plane BoolField)) H).
 Qed.
 
 Section HomAction.

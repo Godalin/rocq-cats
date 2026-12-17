@@ -64,8 +64,8 @@ Definition OneObjRing (C : OneObjPreadditive) := EndRing C (sole C).
     同时限制已有幺半群比较的两侧。环同态保持一。
     函子相等在指定对象处按固定的端点比较检验。 *)
 
-Program Definition Rings : Cat
-  := @RestrictedCat Monoids Ring RingToMonoid
+Program Definition RingCat : Cat
+  := @RestrictedCat MonoidCat Ring RingToMonoid
        (λ R S f, @is_additive (RngToAbGroup R) (RngToAbGroup S) f.1) _ _.
 Next Obligation. intros x y. reflexivity. Qed.
 Next Obligation.
@@ -75,7 +75,7 @@ Next Obligation.
   - apply Hg.
 Qed.
 
-Program Definition OneObjPreadditives : Cat
+Program Definition OneObjPreadditiveCat : Cat
   := @RestrictedCat OneObjCat OneObjPreadditive
        OneObjPreadditiveToOneObj
        (λ C D F, @IsAdditiveF C D _ _ F) _ _.
@@ -100,7 +100,7 @@ Proof.
   rewrite !sole_arrow_end. reflexivity.
 Qed.
 
-Program Definition RingOneObjF : Fct Rings OneObjPreadditives
+Program Definition RingOneObjF : Fct RingCat OneObjPreadditiveCat
   := MakeFct
     {|fobj := RingOneObj
     ; fmap _ _ f := (MonoidMapF f.1; _)
@@ -115,7 +115,7 @@ Next Obligation. intros f g E x. apply E. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Program Definition OneObjRingF : Fct OneObjPreadditives Rings
+Program Definition OneObjRingF : Fct OneObjPreadditiveCat RingCat
   := MakeFct
     {|fobj := OneObjRing
     ; fmap _ _ f := (one_monoid_map f.1; _)
@@ -147,7 +147,7 @@ Next Obligation. intro x. exact (one_map_comp f.1 g.1 x). Qed.
     及其逆函子，并补上加性见证。 *)
 
 Program Definition ring_one_obj_iso
-  : OneObjRingF ∘F RingOneObjF ≅N @IdF Rings
+  : OneObjRingF ∘F RingOneObjF ≅N @IdF RingCat
   := (MakeNat {|nt R := (monoid_map_id R; _)|}
         {|nat_naturality := _|};
       λ R, ((monoid_map_id R; _); (_, _))).
@@ -158,7 +158,7 @@ Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
 Program Definition one_obj_ring_iso
-  : RingOneObjF ∘F OneObjRingF ≅N @IdF OneObjPreadditives
+  : RingOneObjF ∘F OneObjRingF ≅N @IdF OneObjPreadditiveCat
   := (MakeNat {|nt C := (EndMonoidInclusionF C (sole C); _)|}
         {|nat_naturality := _|};
       λ C, ((SoleEndF C; _); (_, _))).
@@ -168,7 +168,7 @@ Next Obligation. constructor. intros A B f g. apply sole_arrow_add. Qed.
 Next Obligation. intro x. exact (sole_arrow_end (C := C) x). Qed.
 Next Obligation. intro x. exact (sole_arrow_end (sole_arrow x)). Qed.
 
-Definition ring_one_obj_equiv : Rings ≃C OneObjPreadditives
+Definition ring_one_obj_equiv : RingCat ≃C OneObjPreadditiveCat
   := (RingOneObjF; (OneObjRingF; (ring_one_obj_iso, one_obj_ring_iso))).
 
 (** The two comparisons obey the triangles inherited from monoids. *)

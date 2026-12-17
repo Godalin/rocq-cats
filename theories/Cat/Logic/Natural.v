@@ -22,7 +22,7 @@ Context {C : Cat} {X : Type@{x}} {R : crelation@{x r} X}
     `{HR : !PreOrder R}.
 Let D
   : Cat@{x r p l l}
-  := @PreorderCatAt@{x r p l} X R HR.
+  := @PreorderThinCatAt@{x r p l} X R HR.
 Context {F G : Fct C D}.
 
 (** Assemble the supplied components into the existing natural

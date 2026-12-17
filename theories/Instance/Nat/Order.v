@@ -55,7 +55,7 @@ Program Instance NatLe_PreOrder
 (** 以自然数及可计算顺序见证构成的薄范畴。 *)
 
 Definition NatOrderCat
-  := PreorderCat NatLe.
+  := PreorderThinCat NatLe.
 
 (** Computational order implies the usual arithmetic inequality. *)
 

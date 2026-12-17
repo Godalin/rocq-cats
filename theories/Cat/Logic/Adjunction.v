@@ -34,10 +34,10 @@ Context {X : Type@{x}} {Y : Type@{y}}
     `{HR : !PreOrder R} `{HS : !PreOrder S}.
 Let C
   : Cat@{x r p l l}
-  := @PreorderCatAt@{x r p l} X R HR.
+  := @PreorderThinCatAt@{x r p l} X R HR.
 Let D
   : Cat@{y s q m m}
-  := @PreorderCatAt@{y s q m} Y S HS.
+  := @PreorderThinCatAt@{y s q m} Y S HS.
 Context (F : Fct C D) (G : Fct D C).
 Context (H : ∀ x y, S (F x) y ↔ R x (G y)).
 
@@ -108,10 +108,10 @@ Context {X : Type@{x}} {Y : Type@{y}}
     `{HR : !PreOrder R} `{HS : !PreOrder S}.
 Let C
   : Cat@{x r p l l}
-  := @PreorderCatAt@{x r p l} X R HR.
+  := @PreorderThinCatAt@{x r p l} X R HR.
 Let D
   : Cat@{y s q m m}
-  := @PreorderCatAt@{y s q m} Y S HS.
+  := @PreorderThinCatAt@{y s q m} Y S HS.
 Context {F : Fct C D} {G : Fct D C} (A : F ⊣ G).
 
 (** Recover the Type-valued entailment correspondence by native transposes. *)

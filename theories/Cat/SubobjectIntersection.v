@@ -25,7 +25,7 @@ From Cats Require Import
 
 Definition SubCat {C : Cat} (X : C)
   : Cat
-  := PreorderCat (Sub_le X).
+  := PreorderThinCat (Sub_le X).
 
 (** Every subobject factors through the identity subobject. *)
 

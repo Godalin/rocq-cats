@@ -56,7 +56,7 @@ Qed.
 
 (** 对象保留乘法及单位元的见证，各 Hom 广集保留同态的保持性证据。 *)
 
-Program Definition Monoids : Cat
+Program Definition MonoidCat : Cat
   := MakeCat Monoid
     {|CatHomSet := MonoidMapS
     ; cat_id := monoid_map_id

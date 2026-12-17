@@ -13,10 +13,10 @@ From Cats Require Import
     对称性给出预序范畴的逆箭头。平行关系见证已在 Hom 广集中相等，无需证明
     无关性。 *)
 
-Program Definition PreorderCat_IsGpd {X : Type}
+Program Definition PreorderThinCat_IsGpd {X : Type}
     (R : crelation X)
     `{HR : !PreOrder R} `{HS : !Symmetric R}
-  : (PreorderCat R) ⦂ Gpd
+  : (PreorderThinCat R) ⦂ Gpd
   :=
   {|gpd_iso x y f := (symmetry f; (tt, tt))
   |}.
@@ -39,7 +39,7 @@ Program Definition CodiscreteCat_IsGpd (X : Type)
 Definition PreorderGpd {X : Type} (R : crelation X)
     `{HR : !PreOrder R} `{HS : !Symmetric R}
   : Gpd
-  := MakeGpd (PreorderCat R) (PreorderCat_IsGpd R).
+  := MakeGpd (PreorderThinCat R) (PreorderThinCat_IsGpd R).
 
 (** Package the codiscrete category with its unique reverse arrows. *)
 

@@ -87,7 +87,7 @@ Qed.
 
 (** 这是已有单体范畴中的一个局部同构；不声称全局等价或保持性见证相等。 *)
 
-Definition StrongPromonadFullMonoidIso : OP ≅[@MonoidCat K SM] OQ.
+Definition StrongPromonadFullMonoidIso : OP ≅[@MonoidObjCat K SM] OQ.
 Proof.
   exists (a; strong_promonad_full_forward_hom).
   exists (StrongPromonadFullInverseMap; strong_promonad_full_inverse_hom).

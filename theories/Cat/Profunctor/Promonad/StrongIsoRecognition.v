@@ -35,13 +35,15 @@ Let OQ := StrongPromonadMonoidObj MC HC Q HQ SQ.
 Context (Ha : @is_monoid_hom K SM OP OQ a).
 Let f : @MonoidHomS K SM OP OQ := (a; Ha).
 Let F := PromonadMapF P Q HP HQ a.1 Hu Hm.
-Let forget := StrongProfForgetF C (MC := MC) ∘F (@MonoidForgetF K SM).
+Let forget
+  := StrongProfForgetF C (MC := MC) ∘F (@MonoidObjForgetF K SM).
 
 (** The selected inverse is read through the existing forgetful functors. *)
 
 (** 经已有忘却函子读取选定逆。 *)
 
-Definition StrongPromonadMonoidInverseN (I : @is_iso (@MonoidCat K SM) OP OQ f)
+Definition StrongPromonadMonoidInverseN
+    (I : @is_iso (@MonoidObjCat K SM) OP OQ f)
   : is_nat_iso P Q a.1
   := is_iso_nat_iso a.1 (fct_is_iso forget f I).
 
@@ -49,9 +51,11 @@ Definition StrongPromonadMonoidInverseN (I : @is_iso (@MonoidCat K SM) OP OQ f)
 
 (** 满性保留相同所存反向值。 *)
 
-Definition StrongPromonadMonoidFullyFaithful (I : @is_iso (@MonoidCat K SM) OP OQ f)
+Definition StrongPromonadMonoidFullyFaithful
+    (I : @is_iso (@MonoidObjCat K SM) OP OQ f)
   : is_fully_faithful F
-  := PromonadMapFullyFaithful P Q HP HQ a.1 Hu Hm (StrongPromonadMonoidInverseN I).
+  := PromonadMapFullyFaithful P Q HP HQ a.1 Hu Hm
+       (StrongPromonadMonoidInverseN I).
 
 (** The local criterion concerns the given map and its given preservation
     record; reverse transport uses specified arrow equality, not record equality. *)
@@ -59,7 +63,7 @@ Definition StrongPromonadMonoidFullyFaithful (I : @is_iso (@MonoidCat K SM) OP O
 (** 局部判据涉及给定映射及其给定保持性记录；反向运输使用指定态射相等，而非记录相等。 *)
 
 Lemma strong_promonad_monoid_iso_iff
-  : @is_iso (@MonoidCat K SM) OP OQ f ↔ is_fully_faithful F.
+  : @is_iso (@MonoidObjCat K SM) OP OQ f ↔ is_fully_faithful F.
 Proof.
   split.
   - exact StrongPromonadMonoidFullyFaithful.
@@ -78,7 +82,7 @@ Qed.
 
     从导出的满性数据恢复保留原反向值；指定相等比较所得强态射。 *)
 
-Context (I : @is_iso (@MonoidCat K SM) OP OQ f).
+Context (I : @is_iso (@MonoidObjCat K SM) OP OQ f).
 
 (** Inverse uniqueness compares the recovered arrow with the stored inverse,
     without comparing its strength or monoid-law witnesses. *)

@@ -64,7 +64,7 @@ Program Definition SetObjGroup (A : GroupObj SetCat) : Group
 
     两个方向均保留底层保相等映射。同态律恰好是幺半群比较中的同态律。 *)
 
-Program Definition SetGroupObjF : Fct Groups (GroupCat SetCat)
+Program Definition SetGroupObjF : Fct GroupCat (GroupObjCat SetCat)
   := MakeFct
     {|fobj := SetGroupObj
     ; fmap G H := @fmap _ _ SetMonoidObjF G H
@@ -78,7 +78,7 @@ Next Obligation. intros f g E. exact E. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Program Definition SetObjGroupF : Fct (GroupCat SetCat) Groups
+Program Definition SetObjGroupF : Fct (GroupObjCat SetCat) GroupCat
   := MakeFct
     {|fobj := SetObjGroup
     ; fmap A B := @fmap _ _ SetObjMonoidF
@@ -98,7 +98,7 @@ Next Obligation. intro x. reflexivity. Qed.
 (** 两个往返比较沿用原来的恒等映射及其逆。 *)
 
 Program Definition set_group_roundtrip_iso
-  : SetObjGroupF ∘F SetGroupObjF ≅N @IdF Groups
+  : SetObjGroupF ∘F SetGroupObjF ≅N @IdF GroupCat
   := (MakeNat {|nt G := set_monoid_roundtrip_iso.1 G|}
       {|nat_naturality := _|};
       λ G, set_monoid_roundtrip_iso.2 G).
@@ -107,13 +107,13 @@ Next Obligation.
 Qed.
 
 Program Definition set_group_obj_roundtrip_iso
-  : SetGroupObjF ∘F SetObjGroupF ≅N @IdF (GroupCat SetCat)
+  : SetGroupObjF ∘F SetObjGroupF ≅N @IdF (GroupObjCat SetCat)
   := (MakeNat {|nt A := set_obj_roundtrip_iso.1 (GroupObjToMonoidObj A)|}
       {|nat_naturality := _|};
       λ A, set_obj_roundtrip_iso.2 (GroupObjToMonoidObj A)).
 Next Obligation. exact (nat_naturality set_obj_roundtrip_iso.1 f). Qed.
 
-Definition set_group_equiv : Groups ≃C GroupCat SetCat
+Definition set_group_equiv : GroupCat ≃C GroupObjCat SetCat
   := (SetGroupObjF; (SetObjGroupF;
        (set_group_roundtrip_iso, set_group_obj_roundtrip_iso))).
 
@@ -132,5 +132,5 @@ Proof. exact (set_obj_triangle A). Qed.
 
 (** 广集中的内部群与严格单对象群胚经由共同的广集群呈现给出等价。 *)
 
-Definition group_obj_one_obj_equiv : GroupCat SetCat ≃C OneObjGpdCat
+Definition group_obj_one_obj_equiv : GroupObjCat SetCat ≃C OneObjGpdCat
   := iso_trans (iso_symm set_group_equiv) group_one_obj_equiv.

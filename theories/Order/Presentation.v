@@ -17,9 +17,9 @@ Local Open Scope order_scope.
     比较成为箭头，原广集的相等作用于箭头端点。平行箭头的相等可位于
     独立于比较和对象相等的宇宙。 *)
 
-Global Program Instance PreorderCatAt_IsThin {X : Type} (R : crelation X)
-    `{!PreOrder R}
-  : IsThin (PreorderCatAt R)
+Global Program Instance PreorderThinCatAt_IsThin
+    {X : Type} (R : crelation X) `{!PreOrder R}
+  : IsThin (PreorderThinCatAt R)
   := {|thin_eq _ _ _ _ := tt|}.
 
 (** A preorder already supplies object equality and its action. *)
@@ -27,7 +27,7 @@ Global Program Instance PreorderCatAt_IsThin {X : Type} (R : crelation X)
 (** 预序已经给出对象相等及其作用。 *)
 
 Program Definition OrderCatAt_HasObEq (P : Preorder)
-  : HasObEq (PreorderCatAt (@leq P _))
+  : HasObEq (PreorderThinCatAt (@leq P _))
   :=
   {|ObEq := carrier_equiv P
   ; ob_eq_hom := leq_of_equiv
@@ -45,7 +45,7 @@ Next Obligation. exact tt. Qed.
 (** 反对称性恰好给出额外的骨架性定律。 *)
 
 Program Definition PosetThinCat (P : Poset) : SkeletalThinCat
-  := MakeSkeletalThinCat (PreorderCatAt (@leq P _))
+  := MakeSkeletalThinCat (PreorderThinCatAt (@leq P _))
        (OrderCatAt_HasObEq P)
        {|ob_eq_of_iso _ _ i := leq_antisym _ _ i.1 i.2.1|} _.
 
@@ -83,7 +83,7 @@ Definition PosetMapF {P Q : Poset} (f : MonotoneMapS P Q)
   : Fct (PosetThinCat P) (PosetThinCat Q)
   := @ThinF (PosetThinCat P) (PosetThinCat Q) _ f.1 f.2.
 
-Program Definition PosetThinF : Fct Posets SkeletalThinCats
+Program Definition PosetThinF : Fct PosetCat SkeletalThinCatCat
   := MakeFct
     {|fobj := PosetThinCat
     ; fmap P Q := @PosetMapF P Q
@@ -105,7 +105,7 @@ Definition thin_poset_map {C D : SkeletalThinCat} (F : Fct C D)
   := (@fobj_resp C D _ _ F (skeletal_thin_IsEqF F);
        λ X Y h, fmap F h).
 
-Program Definition ThinPosetF : Fct SkeletalThinCats Posets
+Program Definition ThinPosetF : Fct SkeletalThinCatCat PosetCat
   := MakeFct
     {|fobj := ThinPoset
     ; fmap C D := @thin_poset_map C D
@@ -144,12 +144,12 @@ Program Definition poset_comparison (P : Poset)
 Next Obligation. intros x y e. exact e. Qed.
 
 Program Definition PosetThinRoundtripN
-  : ThinPosetF ∘F PosetThinF ⇒ @IdF Posets
+  : ThinPosetF ∘F PosetThinF ⇒ @IdF PosetCat
   := MakeNat {|nt P := poset_recovery P|} {|nat_naturality := _|}.
 Next Obligation. intro x. reflexivity. Qed.
 
 Definition poset_thin_roundtrip_iso
-  : ThinPosetF ∘F PosetThinF ≅N @IdF Posets.
+  : ThinPosetF ∘F PosetThinF ≅N @IdF PosetCat.
 Proof.
   exists PosetThinRoundtripN. intro P.
   exists (poset_comparison P). split; intro x; reflexivity.
@@ -164,12 +164,12 @@ Definition ThinComparisonF (C : SkeletalThinCat)
   := @ThinF C (PosetThinCat (ThinPoset C)) _ (λ X, X) (λ _ _ f, f).
 
 Program Definition ThinPosetRoundtripN
-  : PosetThinF ∘F ThinPosetF ⇒ @IdF SkeletalThinCats
+  : PosetThinF ∘F ThinPosetF ⇒ @IdF SkeletalThinCatCat
   := MakeNat {|nt C := ThinRecoveryF C|} {|nat_naturality := _|}.
 Next Obligation. apply thin_nat_iso. intro x. reflexivity. Defined.
 
 Definition thin_poset_roundtrip_iso
-  : PosetThinF ∘F ThinPosetF ≅N @IdF SkeletalThinCats.
+  : PosetThinF ∘F ThinPosetF ≅N @IdF SkeletalThinCatCat.
 Proof.
   exists ThinPosetRoundtripN. intro C.
   exists (ThinComparisonF C). split; apply thin_nat_iso;
@@ -181,6 +181,6 @@ Defined.
 
 (** 偏序范畴等价于带指定对象相等的骨架薄范畴所成的满子范畴。 *)
 
-Definition poset_thin_equiv : Posets ≃C SkeletalThinCats
+Definition poset_thin_equiv : PosetCat ≃C SkeletalThinCatCat
   := (PosetThinF; (ThinPosetF;
        (poset_thin_roundtrip_iso, thin_poset_roundtrip_iso))).

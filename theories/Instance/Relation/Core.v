@@ -22,5 +22,5 @@ From Cats Require Import Cat.Preorder.
 Definition RelationFamilyCat@{i a r +}
     {I : Type@{i}} (A : I → Type@{a})
   : Cat
-  := @PreorderCat (RelationFamily@{i a r _} A) (@RelationFamilyLe I A)
-      (RelationFamilyPreorder A).
+  := @PreorderThinCat (RelationFamily@{i a r _} A)
+       (@RelationFamilyLe I A) (RelationFamilyPreorder A).

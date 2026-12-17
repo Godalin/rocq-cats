@@ -38,7 +38,7 @@ Context {C : Cat} `{MC : !HasMonoidal C}
 
 Program Definition LaxDayMonoidF
   : Fct (LaxMonoidalFctCat C (SetCat@{u p _ _}))
-      (MonoidCat (FctCat C (SetCat@{u p _ _})))
+      (MonoidObjCat (FctCat C (SetCat@{u p _ _})))
   := MakeFct
     {|fobj := LaxDayMonoid
     ; fmap L K α := (α.1; fst (lax_day_monoid_hom L K α.1) α.2)
@@ -57,7 +57,7 @@ Next Obligation. intros Q x. reflexivity. Qed.
 (** 将 Day 幺半群及同态限制为原生 lax 呈现。 *)
 
 Program Definition DayMonoidLaxF
-  : Fct (MonoidCat (FctCat C (SetCat@{u p _ _})))
+  : Fct (MonoidObjCat (FctCat C (SetCat@{u p _ _})))
       (LaxMonoidalFctCat C (SetCat@{u p _ _}))
   := MakeFct
     {|fobj := DayMonoidLax
@@ -217,7 +217,7 @@ Defined.
 
 Definition day_lax_monoid_equiv
   : LaxMonoidalFctCat C (SetCat@{u p _ _})
-    ≃C MonoidCat (FctCat C (SetCat@{u p _ _}))
+    ≃C MonoidObjCat (FctCat C (SetCat@{u p _ _}))
   := (LaxDayMonoidF; (DayMonoidLaxF;
       (day_lax_roundtrip_iso,day_monoid_roundtrip_iso))).
 

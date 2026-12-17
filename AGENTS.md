@@ -154,6 +154,10 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   `prof_` for the reviewed profunctor family, including public operations,
   laws and fields. Retain fixed-data `HasExponential`; module paths and
   existing notation stay unchanged.
+- Name a category of structures `XCat` after its object kind `X`, as in
+  `MonoidCat` and `ModuleCat R`. Distinguish internal objects (`MonoidObjCat C`)
+  and constructions on a single structure (`MonoidOneObjCat M`). See the
+  [category naming map](docs/development/Abbreviations.md#categories-of-structures).
 - Use the direct natural-transformation constructions `IdN`, `CompN`,
   `InvN`, `WhiskerLN`, `WhiskerRN`, `HCompN` and `OpN`. Use `MakeNat` for
   the components and their naturality witness, or `NatOfComponents` when

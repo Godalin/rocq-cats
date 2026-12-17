@@ -145,7 +145,7 @@ Qed.
 
 (** 两个方向均打包为函子，对底层保相等映射的作用都是恒等。 *)
 
-Program Definition SetMonoidObjF : Fct Monoids (MonoidCat SetCat)
+Program Definition SetMonoidObjF : Fct MonoidCat (MonoidObjCat SetCat)
   := MakeFct
     {|fobj := SetMonoidObj
     ; fmap M N f := (f.1; fst (set_monoid_obj_hom M N f.1) f.2)
@@ -159,7 +159,7 @@ Next Obligation. intros f g E. exact E. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Program Definition SetObjMonoidF : Fct (MonoidCat SetCat) Monoids
+Program Definition SetObjMonoidF : Fct (MonoidObjCat SetCat) MonoidCat
   := MakeFct
     {|fobj := SetObjMonoid
     ; fmap A B f := (f.1; fst (set_obj_monoid_hom A B f.1) f.2)
@@ -185,12 +185,12 @@ Next Obligation. intro x. reflexivity. Qed.
     乘法在每个序对处恢复，不要求记录或证明字段相等。 *)
 
 Program Definition SetMonoidRoundtripN
-  : SetObjMonoidF ∘F SetMonoidObjF ⇒ @IdF Monoids
+  : SetObjMonoidF ∘F SetMonoidObjF ⇒ @IdF MonoidCat
   := MakeNat {|nt M := monoid_map_id M|} {|nat_naturality := _|}.
 Next Obligation. intro x. reflexivity. Qed.
 
 Definition set_monoid_roundtrip_iso
-  : SetObjMonoidF ∘F SetMonoidObjF ≅N @IdF Monoids.
+  : SetObjMonoidF ∘F SetMonoidObjF ≅N @IdF MonoidCat.
 Proof.
   exists SetMonoidRoundtripN. intro M.
   exists (monoid_map_id M). split; intro x; reflexivity.
@@ -211,12 +211,12 @@ Proof.
 Defined.
 
 Program Definition SetObjRoundtripN
-  : SetMonoidObjF ∘F SetObjMonoidF ⇒ @IdF (MonoidCat SetCat)
+  : SetMonoidObjF ∘F SetObjMonoidF ⇒ @IdF (MonoidObjCat SetCat)
   := MakeNat {|nt := SetObjComparison|} {|nat_naturality := _|}.
 Next Obligation. intro x. reflexivity. Qed.
 
 Definition set_obj_roundtrip_iso
-  : SetMonoidObjF ∘F SetObjMonoidF ≅N @IdF (MonoidCat SetCat).
+  : SetMonoidObjF ∘F SetObjMonoidF ≅N @IdF (MonoidObjCat SetCat).
 Proof.
   exists SetObjRoundtripN. intro A.
   exists (SetObjComparisonInv A). split; intro x; reflexivity.
@@ -226,7 +226,7 @@ Defined.
 
 (** 广集幺半群与笛卡尔幺半群对象组成的范畴等价。 *)
 
-Definition set_monoid_equiv : Monoids ≃C MonoidCat SetCat
+Definition set_monoid_equiv : MonoidCat ≃C MonoidObjCat SetCat
   := (SetMonoidObjF; (SetObjMonoidF;
        (set_monoid_roundtrip_iso, set_obj_roundtrip_iso))).
 
@@ -248,5 +248,5 @@ Proof. intro x. reflexivity. Qed.
 
 (** 经由同一载体上的广集幺半群得到两种范畴呈现的等价。 *)
 
-Definition monoid_obj_one_obj_equiv : MonoidCat SetCat ≃C OneObjCat
+Definition monoid_obj_one_obj_equiv : MonoidObjCat SetCat ≃C OneObjCat
   := iso_trans (iso_symm set_monoid_equiv) monoid_one_obj_equiv.

@@ -1095,7 +1095,7 @@ Definition low_eq_iso_shape (i : X' ≅[D] Y')
 Context (V : Type@{o}) (R : V → V → Type@{h}) `{HR : !PreOrder R}.
 Definition small_eq_preorder
   : Cat@{o h Set l l}
-  := PreorderCat R.
+  := PreorderThinCat R.
 End SmallShapeLevels.
 
 (** The same hom-category must retain distinct 1-cell, 2-cell and
@@ -1637,11 +1637,11 @@ Definition low_eq_group_category
 
 Definition high_eq_group_category_structure
   : high_eq_group_category ⦂ Gpd
-  := MonoidCat_IsGpd X.
+  := MonoidOneObjCat_IsGpd X.
 
 Definition low_eq_group_category_structure
   : low_eq_group_category ⦂ Gpd
-  := MonoidCat_IsGpd Y.
+  := MonoidOneObjCat_IsGpd Y.
 
 Definition high_eq_regular_action
   : Fct high_eq_group_category SetCat@{u p _ _}
@@ -2063,11 +2063,11 @@ Context (C0 : Cat@{o h e _ _}) (C1 : Cat@{o h p _ _})
 
 Definition low_eq_monoid_category
   : Cat@{_ _ e _ _}
-  := MonoidCat C0.
+  := MonoidObjCat C0.
 
 Definition high_eq_monoid_category
   : Cat@{_ _ p _ _}
-  := MonoidCat C1.
+  := MonoidObjCat C1.
 
 Definition low_eq_monad_category
   : Cat@{_ _ e _ _}
@@ -2080,11 +2080,11 @@ Definition high_eq_monad_category
 (** The correspondence also instantiates at both strict universe orders. *)
 
 Definition low_eq_monad_monoid_equiv
-  : low_eq_monad_category ≃C (@MonoidCat _ (EndofctMonoidal C0))
+  : low_eq_monad_category ≃C (@MonoidObjCat _ (EndofctMonoidal C0))
   := monad_monoid_equiv C0.
 
 Definition high_eq_monad_monoid_equiv
-  : high_eq_monad_category ≃C (@MonoidCat _ (EndofctMonoidal C1))
+  : high_eq_monad_category ≃C (@MonoidObjCat _ (EndofctMonoidal C1))
   := monad_monoid_equiv C1.
 End MonoidalLevels.
 
@@ -2099,11 +2099,11 @@ Context (C : Cat) `{MC : !HasMonoidal@{_ _ _ _ chosen _ _ _} C}.
 
 Definition monoid_objects_below_choice
   : Cat@{lo _ _ _ _}
-  := MonoidCat C.
+  := MonoidObjCat C.
 
 Definition monoid_objects_above_choice
   : Cat@{hi _ _ _ _}
-  := MonoidCat C.
+  := MonoidObjCat C.
 End MonoidObjectLevels.
 
 From Cats Require Import
@@ -2198,20 +2198,20 @@ Definition high_eq_lax_underlying
   := L01.
 
 Definition low_eq_lax_monoid_fct
-  : Fct (MonoidCat C1) (MonoidCat C0)
+  : Fct (MonoidObjCat C1) (MonoidObjCat C0)
   := LaxMonoidF L10.
 
 Definition high_eq_lax_monoid_fct
-  : Fct (MonoidCat C0) (MonoidCat C1)
+  : Fct (MonoidObjCat C0) (MonoidObjCat C1)
   := LaxMonoidF L01.
 
 Definition low_eq_lax_monoid_map {A B : MonoidObj C1}
-    (f g : (@Hom (MonoidCat C1)) A B)
+    (f g : (@Hom (MonoidObjCat C1)) A B)
   : Type@{e}
   := fmap low_eq_lax_monoid_fct f ≈ fmap low_eq_lax_monoid_fct g.
 
 Definition high_eq_lax_monoid_map {A B : MonoidObj C0}
-    (f g : (@Hom (MonoidCat C0)) A B)
+    (f g : (@Hom (MonoidObjCat C0)) A B)
   : Type@{p}
   := fmap high_eq_lax_monoid_fct f ≈ fmap high_eq_lax_monoid_fct g.
 

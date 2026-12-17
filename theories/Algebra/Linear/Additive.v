@@ -32,11 +32,11 @@ Next Obligation.
   intros a x. cbn. rewrite (snd Hf a x). symmetry. apply scale_neg_r.
 Qed.
 
-Global Program Instance Modules_HasHomAddition
-  : HasHomAddition (Modules R)
+Global Program Instance ModuleCat_HasHomAddition
+  : HasHomAddition (ModuleCat R)
   := {|hom_add_group := LinearMapsAddition|}.
 
-Global Program Instance Modules_IsBilinear : IsBilinear (Modules R)
+Global Program Instance ModuleCat_IsBilinear : IsBilinear (ModuleCat R)
   := {|comp_add_l := _
      ; comp_add_r := _
      |}.

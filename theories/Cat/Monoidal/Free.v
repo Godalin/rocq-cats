@@ -382,7 +382,7 @@ End Interpretation.
 
 Definition free_monoid_universal {C : Cat} `{MC : !HasMonoidal C}
     (X : C) `{HS : !HasWordSum X}
-  : is_universal_arrow (MonoidForgetF C) (A := FreeMonoidObj X)
+  : is_universal_arrow (MonoidObjForgetF C) (A := FreeMonoidObj X)
       (word_single X).
 Proof.
   intros A f. exists (FreeMonoidHom A f).

@@ -13,15 +13,15 @@ From CatsTests.algebra Require Import
 
 Definition TokenCategory
   : Cat
-  := MonoidCat FirstGroup.
+  := MonoidOneObjCat FirstGroup.
 
 Definition FalseInverse
   : IsGpd TokenCategory
-  := MonoidCat_IsGpd FirstGroup.
+  := MonoidOneObjCat_IsGpd FirstGroup.
 
 Definition TrueInverse
   : IsGpd TokenCategory
-  := MonoidCat_IsGpd SecondGroup.
+  := MonoidOneObjCat_IsGpd SecondGroup.
 
 Program Definition TokenDivision (x t : bool)
   : HasDivR TokenCategory

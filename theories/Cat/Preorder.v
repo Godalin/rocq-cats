@@ -15,7 +15,7 @@ From Cats Require Import Cat.Functor.Core.
 
 (** Hom 相等与定律界可独立于关系见证选取；平行箭头仍使用单元素相等。 *)
 
-Program Definition PreorderCatAt@{x r p l} {X : Type@{x}}
+Program Definition PreorderThinCatAt@{x r p l} {X : Type@{x}}
     (R : crelation@{x r} X) `{HR : !PreOrder R}
   : Cat@{x r p l l}
   := MakeCat X
@@ -35,10 +35,10 @@ Next Obligation. exact tt. Defined.
 
 (** 通常的薄范畴使用最小的 Hom 相等宇宙。 *)
 
-Definition PreorderCat@{x r l} {X : Type@{x}}
+Definition PreorderThinCat@{x r l} {X : Type@{x}}
     (R : crelation@{x r} X) `{HR : !PreOrder R}
   : Cat@{x r Set l l}
-  := @PreorderCatAt@{x r Set l} X R HR.
+  := @PreorderThinCatAt@{x r Set l} X R HR.
 
 (** A relation-preserving function induces a functor of preorder categories. *)
 
@@ -47,7 +47,7 @@ Definition PreorderCat@{x r l} {X : Type@{x}}
 Program Definition PreorderF {X Y : Type} {R : crelation X} {S : crelation Y}
     `{HR : !PreOrder R} `{HS : !PreOrder S}
     (f : X → Y) (Hf : ∀ x y, R x y → S (f x) (f y))
-  : Fct (PreorderCat R) (PreorderCat S)
+  : Fct (PreorderThinCat R) (PreorderThinCat S)
   := MakeFct
     {|fobj := f
     ; fmap x y := Hf x y
@@ -108,7 +108,7 @@ Next Obligation. repeat intro; exact tt. Defined.
 
 Definition CodiscreteCat@{x h p l} (X : Type@{x})
   : Cat@{x h p l l}
-  := @PreorderCatAt X (λ _ _, unit) (codiscrete_preorder X).
+  := @PreorderThinCatAt X (λ _ _, unit) (codiscrete_preorder X).
 
 (** Any two objects of a codiscrete category are isomorphic. *)
 

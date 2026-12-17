@@ -102,12 +102,12 @@ From Cats Require Import
 
 Section PackedUse.
 Context (C D : MonoidalCat) (L : LaxMonoidalFct C D).
-Check LaxMonoidF L : Fct (MonoidCat C) (MonoidCat D).
+Check LaxMonoidF L : Fct (MonoidObjCat C) (MonoidObjCat D).
 End PackedUse.
 ```
 
 - **Binders.** Keep the mathematical input explicit when it identifies
-  the construction (`MonoidCat C`, `LaxMonoidalFct C D`). Use `{X : C}` for
+  the construction (`MonoidObjCat C`, `LaxMonoidalFct C D`). Use `{X : C}` for
   an endpoint inferred from arrows, and a named generalized binder such as
   `` `{MC : !HasMonoidal C} `` for a choice to be found by instance search.
   Here `!` asks Rocq to take the supplied class application as written;
@@ -135,7 +135,7 @@ End PackedUse.
 - **Multiple choices.** Keep each operation tied to the witness that
   selected it. For two structures on `C`, write
   `F : @LaxMonoidalFct C C source target`. For Day convolution, write
-  `@MonoidCat _ DM` to select the tensor determined by the supplied Day
+  `@MonoidObjCat _ DM` to select the tensor determined by the supplied Day
   data. In bundle notation such as `m[A]`, bind the stored evidence in the
   interpretation so the caller only supplies `A`. [TwoUnits and MonoidChoices](../../tests/category/MonoidalExports.v)
 - **Inference in proofs.** Try the public law directly (`exact fmap_proper`,
@@ -169,7 +169,7 @@ End PackedUse.
 - Verify the property the change could affect. Check a diamond by conversion,
   a choice by computing a projection, and an ambiguous choice with a
   positive and a negative application. When moving binders between a section
-  and a header, inspect the inferred signature with `Set Printing Universes`. For `MonoidCat`, the universe
+  and a header, inspect the inferred signature with `Set Printing Universes`. For `MonoidObjCat`, the universe
   of objects may be strictly above or below the bound carried by `HasMonoidal`;
   both applications must elaborate. Use the existing test targets and stop the
   migration when the interfaces and their consumers pass the agreed checks. [Universe regressions](../../tests/Universes.v) · [Development checks](Testing.md)

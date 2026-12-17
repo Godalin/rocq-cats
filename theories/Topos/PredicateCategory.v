@@ -32,7 +32,8 @@ Context {C : Cat} `{HT : !HasTerminal C}
 
 Definition PredicateCat (X : C)
   : Cat
-  := @PreorderCat _ (@predicate_le C HT HC PB X) (PredicatePreorder X).
+  := @PreorderThinCat _ (@predicate_le C HT HC PB X)
+       (PredicatePreorder X).
 
 (** Substitution acts on predicates and on their actual entailment factors
     through the previously proved inverse-image monotonicity. *)
