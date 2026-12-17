@@ -34,7 +34,7 @@ Minks.Mixin HasReciprocal (S : SetC)
 Arguments recip {_ _ _ _ _ _} _ _.
 Arguments mul_recip_r {_ _ _ _ _ _} _ _.
 
-Minks.Struct DivisionRing
+Minks.Struct DivRing
   extends Ring
   with  hasReciprocal :
           HasReciprocal [baseSet, hasAdd, hasZero, hasMul, hasOne].
@@ -45,13 +45,13 @@ Minks.Struct DivisionRing
 (** 先列出乘法交换幺半群，使 [mul_comm] 默认选取乘法的交换律。 *)
 
 Minks.Struct Field
-  extends CommMonoid, CommRing, DivisionRing
+  extends CommMonoid, CommRing, DivRing
   exports IsField [Ring].
 
-Canonical DivisionRingToRng.
+Canonical DivRingToRng.
 Canonical FieldToRng.
 Canonical FieldToRing.
-Canonical FieldToDivisionRing.
+Canonical FieldToDivRing.
 
 (** ** Nonzero Elements
 
@@ -63,10 +63,10 @@ Canonical FieldToDivisionRing.
     再取一次右逆，即可应用双侧逆的唯一性。乘法不必交换。 *)
 
 Section Reciprocals.
-Context {D : DivisionRing}.
+Context {D : DivRing}.
 
 Lemma one_ne_zero : nonzero (1 : D).
-Proof. exact (@one_nonzero D _ _ _ _ (DivisionRing_hasReciprocal D)). Qed.
+Proof. exact (@one_nonzero D _ _ _ _ (DivRing_hasReciprocal D)). Qed.
 
 Lemma recip_nonzero (x : D) (hx : nonzero x) : nonzero (recip x hx).
 Proof.
@@ -120,7 +120,7 @@ End Reciprocals.
 
 Section Units.
 Universes u e l v k.
-Context (D : DivisionRing@{u e l}).
+Context (D : DivRing@{u e l}).
 
 Definition NonzeroS : SetC@{v e} := SubsetS@{e v u e} D (@nonzero D _).
 

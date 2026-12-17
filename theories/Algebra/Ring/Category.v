@@ -28,7 +28,7 @@ Definition UnitGroup (M : Monoid) : Group
 (** 在乘法的单对象范畴中，可逆箭头恰为非零元素。
     正向映射使用与非零乘法群相同的逆元。 *)
 
-Definition nonzero_iff_iso {D : DivisionRing} (x : D)
+Definition nonzero_iff_iso {D : DivRing} (x : D)
   : nonzero x ↔ @is_iso B(D) tt tt x.
 Proof.
   split.
@@ -50,7 +50,7 @@ Defined.
     在除环中，非零见证与逆元数据之间的转换保留元素及其乘积。 *)
 
 Section Comparison.
-Context (D : DivisionRing).
+Context (D : DivRing).
 
 Program Definition NonzeroToUnit
   : MonoidMapS (NonzeroGroup D) (UnitGroup D)

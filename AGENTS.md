@@ -184,6 +184,7 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   Keep one inverse operation on the fixed-category property interface;
   bundle clients pass their stored witness when selecting evidence explicitly.
   Module paths and descriptive prose retain `Groupoid` / groupoid.
+- Use `DivRing` for division rings and keep the `Algebra/Ring/Division.v` path.
 - Use `Div` / `div` for the reviewed division interface: `HasDivR`,
   `HasDivL` and `div_r`. Direction is the `R`/`L` or `_r`/`_l` suffix;
   respectful maps retain `_resp`. Left division stays the same right-division

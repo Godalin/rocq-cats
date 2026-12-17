@@ -1249,6 +1249,41 @@ checkpoint commit is authorized. Earlier uncommitted-status notes retain
 their historical meaning. The recorded targeted checks are reused for
 unchanged inputs; this does not claim full-library integration acceptance.
 
+### Division rings
+
+Use `DivRing` in identifiers and “division ring” in prose. The declaration
+in [Algebra/Ring/Division.v](../../theories/Algebra/Ring/Division.v)
+also determines the constructor, projections, views and packers below.
+The name `DivRingCat` is reserved for a future category of division rings.
+
+| Previous | Current |
+| --- | --- |
+| `DivisionRing` | `DivRing` |
+| `MakeDivisionRing` | `MakeDivRing` |
+| `DivisionRingOfRing` | `DivRingOfRing` |
+| `DivisionRingToMagma` | `DivRingToMagma` |
+| `DivisionRingToMonoid` | `DivRingToMonoid` |
+| `DivisionRingToRing` | `DivRingToRing` |
+| `DivisionRingToRng` | `DivRingToRng` |
+| `DivisionRingToSemigroup` | `DivRingToSemigroup` |
+| `DivisionRingToSetC` | `DivRingToSetC` |
+| `DivisionRing_hasAdd` | `DivRing_hasAdd` |
+| `DivisionRing_hasMul` | `DivRing_hasMul` |
+| `DivisionRing_hasNeg` | `DivRing_hasNeg` |
+| `DivisionRing_hasOne` | `DivRing_hasOne` |
+| `DivisionRing_hasReciprocal` | `DivRing_hasReciprocal` |
+| `DivisionRing_hasZero` | `DivRing_hasZero` |
+| `DivisionRing_isAddAssoc` | `DivRing_isAddAssoc` |
+| `DivisionRing_isAddComm` | `DivRing_isAddComm` |
+| `DivisionRing_isDistrib` | `DivRing_isDistrib` |
+| `DivisionRing_isSemigroup` | `DivRing_isSemigroup` |
+| `FieldOfDivisionRing` | `FieldOfDivRing` |
+| `FieldToDivisionRing` | `FieldToDivRing` |
+
+The local library and regression builds passed. A separate Rocq check
+confirmed that the two paths from `Field` to `Ring` through `DivRing` and
+`CommRing` still agree by reduction.
+
 ## Adj and Of follow-up
 
 The user authorized completing the remaining `Adj` / `adj` family together
