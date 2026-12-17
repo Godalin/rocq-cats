@@ -54,11 +54,11 @@ The source column disambiguates the two former uses of `MonoidCat`.
 | `MonoidCat` | `MonoidObjCat` | [Cat.Monoidal.Monoid](../../theories/Cat/Monoidal/Monoid.v) |
 | `MonoidForgetF` | `MonoidObjForgetF` | [Cat.Monoidal.Monoid](../../theories/Cat/Monoidal/Monoid.v) |
 | `monoid_forget_faithful` | `monoid_obj_forget_faithful` | [Cat.Monoidal.Monoid](../../theories/Cat/Monoidal/Monoid.v) |
-| `MonoidsForgetF` | `MonoidForgetF` | [Instance.Set.Word](../../theories/Instance/Set/Word.v) |
+| `MonoidsForgetF` | `MonoidForgetF` | [Algebra.Monoid.Morphism](../../theories/Algebra/Monoid/Morphism.v) |
 | `MonoidsForgetF_HasFreeObj` | `MonoidForgetF_HasFreeObj` | [Instance.Set.Word](../../theories/Instance/Set/Word.v) |
 | `Groups` | `GroupCat` | [Algebra.Group.Morphism](../../theories/Algebra/Group/Morphism.v) |
 | `GroupCat` | `GroupObjCat` | [Cat.Monoidal.Group](../../theories/Cat/Monoidal/Group.v) |
-| `AbGroups` | `AbGroupCat` | [Algebra.Group.Preadditive](../../theories/Algebra/Group/Preadditive.v) |
+| `AbGroups` | `AbGroupCat` | [Algebra.Group.Morphism](../../theories/Algebra/Group/Morphism.v) |
 | `AbGroups_HasHomAddition` | `AbGroupCat_HasHomAddition` | [Algebra.Group.Preadditive](../../theories/Algebra/Group/Preadditive.v) |
 | `AbGroups_IsBilinear` | `AbGroupCat_IsBilinear` | [Algebra.Group.Preadditive](../../theories/Algebra/Group/Preadditive.v) |
 | `Rings` | `RingCat` | [Algebra.Ring.Preadditive](../../theories/Algebra/Ring/Preadditive.v) |

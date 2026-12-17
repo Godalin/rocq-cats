@@ -21,7 +21,8 @@ Context {C : Cat} (O : Type) (j : O → C)
   (Pid : ∀ X, P X X id[j X])
   (Pcomp : ∀ X Y Z g f, P Y Z g → P X Y f → P X Z (g ∘ f)).
 
-Program Definition RestrictedCat : Cat
+Program Definition RestrictedCat
+  : Cat
   := MakeCat O
     {|CatHomSet X Y := SubsetS (HomSet (j X) (j Y)) (P X Y)
     ; cat_id X := (id[j X]; Pid X)
@@ -38,7 +39,8 @@ Next Obligation. apply comp_assoc. Qed.
 
 (** 嵌入函子只忘掉态射上的性质见证。 *)
 
-Program Definition RestrictedInclusionF : Fct RestrictedCat C
+Program Definition RestrictedInclusionF
+  : Fct RestrictedCat C
   := MakeFct
     {|fobj := j
     ; fmap _ _ f := f.1
@@ -51,5 +53,12 @@ Program Definition RestrictedInclusionF : Fct RestrictedCat C
 Next Obligation. intros f g E. exact E. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
+
+(** Equality in the restricted hom-set only compares underlying arrows. *)
+
+(** 受限 Hom 广集的相等只比较底层箭头。 *)
+
+Lemma restricted_inclusion_faithful : is_faithful RestrictedInclusionF.
+Proof. intros X Y f g E. exact E. Qed.
 
 End Restriction.

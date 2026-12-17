@@ -44,15 +44,12 @@ Local Open Scope additive_scope.
 Context {A B : AbGroup}.
 
 Definition is_additive (f : A →r B)
-  := ∀ x y, f (x + y) ≈S f x + f y.
+  := is_magma_map A B f.
 
 Context {f : A →r B} (H : is_additive f).
 
 Lemma additive_zero : f 0 ≈S 0.
-Proof.
-  apply (@mul_cancel_l B (f 0)).
-  rewrite <- (H 0 0), mul_unit_l, mul_unit_r. reflexivity.
-Qed.
+Proof. exact (magma_map_unit H). Qed.
 
 Lemma additive_neg (x : A) : f (- x) ≈S - (f x).
 Proof.

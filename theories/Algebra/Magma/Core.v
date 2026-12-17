@@ -107,3 +107,10 @@ Global Instance mul_r_proper {M : Magma}
 Proof.
   intros x y H z. cbn. rewrite H. reflexivity.
 Qed.
+
+(** A map preserves the chosen operation without any assumption on it. *)
+
+(** 保持选定运算的映射无需假定运算满足任何定律。 *)
+
+Definition is_magma_map (M N : Magma) (f : M →r N)
+  := ∀ x y, f (x ⋅ y) ≈S f x ⋅ f y.

@@ -25,24 +25,27 @@ Definition high_carrier
 End Levels.
 
 (** The unbundled comparisons also work when the object level exceeds
-    the bound used for group laws. Only the functor homs need raising. *)
+    the bound used for group laws. The ambient setoid category has
+    its own object bound. Only the functor homs need raising. *)
 
 Section LargerObjects.
 Universes u p l o h.
 Constraint u < p, p < l, l < o, o < h.
 
 Definition forward
-  : Fct GroupCat@{_ l u p} OneObjGpdCat@{_ l h _ _ _ o u p}
+  : Fct GroupCat@{_ l _ u p} OneObjGpdCat@{_ l h _ _ _ o u p}
   := GroupOneObjGpdF.
 
 Definition backward
-  : Fct OneObjGpdCat@{_ l h _ _ _ o u p} GroupCat@{_ l u p}
+  : Fct OneObjGpdCat@{_ l h _ _ _ o u p} GroupCat@{_ l _ u p}
   := OneObjGpdGroupF.
 
-Definition group_comparison : backward ∘F forward ≅N IdF
+Definition group_comparison
+  : backward ∘F forward ≅N IdF
   := group_one_obj_roundtrip_iso.
 
-Definition groupoid_comparison : forward ∘F backward ≅N IdF
+Definition groupoid_comparison
+  : forward ∘F backward ≅N IdF
   := one_obj_group_roundtrip_iso.
 
 End LargerObjects.
@@ -57,7 +60,8 @@ Proof. reflexivity. Qed.
     and left/right witnesses. Transport across all three presentations
     must keep those computational choices separate. *)
 
-Definition recovered (G : Group) : Group
+Definition recovered (G : Group)
+  : Group
   := OneObjGpdGroup (group_obj_one_obj_equiv.1 (SetGroupObj G)).
 
 Example selected_inverses
@@ -76,10 +80,13 @@ Proof. reflexivity. Qed.
 (** The same underlying map is a homomorphism despite the different
     representatives of the inverse. The law uses the setoid equality. *)
 
-Definition first := SetGroupObj FirstGroup.
-Definition second := SetGroupObj SecondGroup.
+Definition first
+  := SetGroupObj FirstGroup.
+Definition second
+  := SetGroupObj SecondGroup.
 
-Definition change_inverse : MonoidHomS first second
+Definition change_inverse
+  : MonoidHomS first second
   := monoid_hom_id (GroupObjToMonoidObj first).
 
 Example preserves_inv
@@ -95,9 +102,11 @@ Proof. reflexivity. Qed.
 (** The composite equivalence computes on a nonidentity map and its
     return. The trivial homomorphism collapses the group of order two. *)
 
-Definition two := SetGroupObj BoolS_Group.
+Definition two
+  := SetGroupObj BoolS_Group.
 
-Program Definition collapse : MonoidHomS two two
+Program Definition collapse
+  : MonoidHomS two two
   := (MakeFunS_resp {|resp_func _ := false|}; _).
 Next Obligation. split; [intros [] | intros [x y]]; reflexivity. Qed.
 
@@ -107,7 +116,8 @@ Definition collapsed
 Example collapse_computes : @fmap _ _ collapsed tt tt true = false.
 Proof. reflexivity. Qed.
 
-Definition presented := group_obj_one_obj_equiv.1 two.
+Definition presented
+  := group_obj_one_obj_equiv.1 two.
 
 Example collapse_roundtrip
   : (@fmap _ _ group_obj_one_obj_equiv.2.1

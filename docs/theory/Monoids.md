@@ -65,6 +65,41 @@ smallest object universe, `Set`. The comparison uses the underlying
 [`MonoidOneObjCat M`](../../theories/Algebra/Monoid/Category.v)
 at an independent object level, still with object type `unit`.
 
+## Forgetting structure
+
+A [magma map](../../theories/Algebra/Magma/Morphism.v) preserves one
+binary operation. Associativity and commutativity add no requirements
+on maps. A [monoid map](../../theories/Algebra/Monoid/Morphism.v) also
+preserves the unit. Both witnesses belong to the same setoid map,
+so `f.1` always gives the underlying map.
+
+| Forgetful functor | Source | Target | Fully faithful |
+| --- | --- | --- | --- |
+| `MagmaForgetF` | `MagmaCat` | `SetCat` | No |
+| `SemigroupForgetF` | `SemigroupCat` | `MagmaCat` | Yes |
+| `CommMagmaForgetF` | `CommMagmaCat` | `MagmaCat` | Yes |
+| `MonoidToSemigroupF` | `MonoidCat` | `SemigroupCat` | No |
+| `CommMonoidForgetF` | `CommMonoidCat` | `MonoidCat` | Yes |
+| `CommMonoidToCommMagmaF` | `CommMonoidCat` | `CommMagmaCat` | No |
+| `GroupForgetF` | `GroupCat` | `MonoidCat` | Yes |
+| `AbGroupForgetF` | `AbGroupCat` | `GroupCat` | Yes |
+| `AbGroupToCommMonoidF` | `AbGroupCat` | `CommMonoidCat` | Yes |
+
+All nine functors are faithful. The [Boolean examples](../../tests/algebra/Forgetful.v)
+show where fullness fails. For conjunction, the constant false map
+preserves multiplication but sends the unit to false. For xor, the
+constant true map fails even to preserve multiplication.
+
+When the target is a group, cancellation in $f(1)f(1) = f(1)$ forces
+$f(1) = 1$. Thus the composite from groups to semigroups is fully
+faithful. Its chosen preimage keeps the original map. The same argument
+shows that an additive map between abelian groups preserves zero.
+
+The two paths from commutative monoids to magmas agree up to the
+identity-component natural isomorphism `comm_monoid_forget_iso`.
+The analogous comparison from abelian groups to monoids is
+[`ab_group_forget_iso`](../../theories/Algebra/Group/Morphism.v).
+
 ## Words, actions and automata
 
 The [free monoid](../../theories/Instance/Set/Word.v) on a setoid $A$

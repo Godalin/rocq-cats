@@ -89,6 +89,20 @@ Proof.
   - rewrite H, mul_assoc, mul_inv_r, mul_unit_r. reflexivity.
 Defined.
 
+(** The image of the unit is idempotent. Cancellation in the target
+    group forces it to be the unit, even if the source is only a monoid. *)
+
+(** 单位元的像是幂等元。由目标群的消去律，它必为单位元，
+    源端只需是幺半群。 *)
+
+Lemma magma_map_unit {M : Monoid} {f : M →r G}
+    (H : is_magma_map M G f)
+  : f 1 ≈S 1.
+Proof.
+  apply (mul_cancel_l (f 1)).
+  rewrite <- (H 1 1), mul_unit_l, mul_unit_r. reflexivity.
+Qed.
+
 (** The inverse on the left gives an actual solution of left multiplication. *)
 
 (** 在左侧乘以逆，给出左乘方程的实际解。 *)

@@ -1,8 +1,6 @@
 From Cats Require Export
   Algebra.Group.Morphism
   Cat.Preadditive.
-From Cats Require Import
-  Cat.Induced.
 From Cats.Set Require Import
   Constant
   Subset.
@@ -17,9 +15,6 @@ Local Open Scope additive_scope.
 (** * 阿贝尔群范畴
 
     阿贝尔群构成群范畴的满子范畴。保持和的映射自动保持零元。 *)
-
-Definition AbGroupCat : Cat
-  := @InducedCat GroupCat AbGroup AbGroupToGroup.
 
 Definition AddMapS (A B : AbGroup)
   := MonoidMapS A B.
@@ -43,11 +38,13 @@ Definition AddMapOfSums {A B : AbGroup} {f : A →r B}
 Section Pointwise.
 Context {A : SetC} {B : AbGroup}.
 
-Program Definition sum_resp (f g : A →r B) : A →r B
+Program Definition sum_resp (f g : A →r B)
+  : A →r B
   := MakeFunS_resp {|resp_func x := f x + g x|}.
 Next Obligation. intros x y H. rewrite H. reflexivity. Qed.
 
-Program Definition neg_resp (f : A →r B) : A →r B
+Program Definition neg_resp (f : A →r B)
+  : A →r B
   := MakeFunS_resp {|resp_func x := - (f x)|}.
 Next Obligation. intros x y H. rewrite H. reflexivity. Qed.
 
@@ -141,7 +138,8 @@ Global Program Instance AbGroupCat_HasHomAddition
   : HasHomAddition AbGroupCat
   := {|hom_add_group := AddMapsAddition|}.
 
-Global Program Instance AbGroupCat_IsBilinear : IsBilinear AbGroupCat
+Global Program Instance AbGroupCat_IsBilinear
+  : IsBilinear AbGroupCat
   := {|comp_add_l := _
      ; comp_add_r := _
      |}.

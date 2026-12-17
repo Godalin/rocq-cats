@@ -92,6 +92,10 @@ and dependent type theory.
   elimination adds the Boolean law of excluded middle, as in the
   [two-element algebra](../../theories/Instance/Bool/Order.v).
 
+- [Forgetting structure](Monoids.md#forgetting-structure) follows
+  homomorphisms from magmas through semigroups, monoids and groups.
+  It explains when a map preserving multiplication must preserve the unit.
+
 - [Semirings, rngs and rings](../../theories/Algebra/Ring/Core.v) share
   one setoid with distinct additive and multiplicative operations.
   [Natural numbers](../../theories/Instance/Nat/Semiring.v) supply the

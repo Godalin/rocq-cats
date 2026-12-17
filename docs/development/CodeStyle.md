@@ -86,7 +86,18 @@ Minks.Struct MonoidalCat
 ## Types and terms
 
 Start the result-type `:` and definition-body `:=` on separate lines,
-each indented two spaces. Split a long result at an equation, connective
+each indented two spaces. For `Definition` and `Instance`, including
+`Program` and `Global` forms, end the header after the name and binders
+even when the whole declaration fits on one line. If the type is
+inferred, still start `:=` on a new line.
+
+```coq
+Definition FreeMonoidF
+  : Fct SetCat MonoidCat
+  := FreeFct U.
+```
+
+Split a long result at an equation, connective
 or complete argument boundary. Indent a nested argument one further level;
 avoid large padding merely to align with the width of a keyword.
 

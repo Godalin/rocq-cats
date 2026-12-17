@@ -1,6 +1,7 @@
 From Cats Require Import
   Cat.Functor.Core
   Cat.Adjunction
+  Cat.FreeObject.Adjunction
   Cat.Natural
   Instance.Set.Core
   Instance.Bool.Group
@@ -17,8 +18,13 @@ Universe u.
 Constraint Set < u.
 Context (G : SetCat@{u u _ _}) (M : Monoid@{u u u}) (f : G →r M).
 
+(** The default instance selects finite words and the singleton map. *)
+
+Example word_object : FreeFct MonoidForgetF G = FreeMonoid G
+  := eq_refl.
+
 Example word_unit (a : G)
-  : adj_unit FreeMonoidAdj G a = letter_resp G a
+  : adj_unit (FreeAdj MonoidForgetF) G a = letter_resp G a
   := eq_refl.
 
 Example word_unadjunct (w : FreeMonoid G)
@@ -58,9 +64,12 @@ End Levels.
 (** Noncommuting updates distinguish the two conventions for reading
     words. Both state and observation must compute through the functors. *)
 
-Definition one_bit := LastLetter (A := BoolS) false.
-Definition two_bits := LastTwo (A := BoolS) false.
-Definition bit := letter_resp BoolS.
+Definition one_bit
+  := LastLetter (A := BoolS) false.
+Definition two_bits
+  := LastTwo (A := BoolS) false.
+Definition bit
+  := letter_resp BoolS.
 
 Example empty_input : behavior_resp one_bit 1 = false := eq_refl.
 
