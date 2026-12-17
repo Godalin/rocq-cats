@@ -1,20 +1,48 @@
 # Rocq source layout
 
-These conventions capture repeated reviewed formatting in
-[Cat/Natural.v](../../theories/Cat/Natural.v),
-[Cat/Adjunction.v](../../theories/Cat/Adjunction.v) and
-[Cat/ProductPullback.v](../../theories/Cat/ProductPullback.v).
-Group code by its mathematical and proof structure. Preserve the
-reviewed local layout and keep related arguments together.
+Use this guide for new and edited Rocq code, including tests. Examples
+assume the surrounding module or section. For the choice of parameters
+and components, see the [mathematical interface guide](HierarchyDevelopment.md).
 
-Aim for **72 display columns** in Rocq code and comments, with a
-**soft limit of 76** when a few extra columns keep a mathematical
-expression or phrase together. Count indentation and comment delimiters
-in the width. Chinese characters and full-width punctuation occupy two
-columns each. Wrap prose at natural phrase boundaries in each language.
+## Layout at a glance
 
-For the choice of parameters and components, see the
-[mathematical interface guide](HierarchyDevelopment.md).
+Apply these decisions in order.
+
+1. **Separate the parts of a declaration.** Even a short definition has
+   a header, a result line and a body line. Omit only the parts absent
+   from the source. A shorter name never removes a required break.
+2. **Group by mathematical role.** Keep parameters of the same kind
+   on one line whenever possible. Move the group as a whole before
+   splitting it. Preserve hand-reviewed groupings within these rules.
+3. **Fit each part to the page.** Aim for **68 display columns** in
+   code and comments. Use **69–72** to keep a group or short expression
+   intact. Reflow longer lines unless an indivisible token or a literal
+   whose contents must be preserved prevents it. Count indentation and
+   comment delimiters. Chinese characters and full-width punctuation
+   occupy two columns each.
+
+Use spaces. The counts below are relative to the enclosing command.
+
+| Part | Indent | Break |
+| --- | ---: | --- |
+| Declaration or multiline proof boundary | 0 | Start at the left margin, including inside a section |
+| Continued declaration binders | 4 | Move an entire group to the next line first |
+| Continued `Context` binders | 2 | Between groups of assumptions |
+| Result `:` and direct body `:=` | 2 | Always before each marker on a named declaration |
+| Minks clauses | 2 | Before each clause, then align list entries |
+| Proof body | 2 | Add two per nested level |
+| Term notation | 2 | Before each of `:=`, `(at level …)` and `: …_scope` |
+| Nested record literal | +2 | Relative to the outer opening delimiter or separator |
+
+The declaration rule applies to the outer syntax. Colons in binders,
+record fields, local terms and named arguments follow their own syntax.
+Short local `Let` bindings and short proofs may stay inline.
+
+Use one space around infix operators and after a comma or semicolon in
+ordinary terms. Keep projections and suffixes tight (`f.1`, `C^op`).
+Follow the public notation's spacing for brackets, e.g. `≈[X,Y]`,
+`T[M]` and `α[X; Y; Z]`. Spaces inside a notation's quoted grammar or
+`format` string affect parsing or printing. Review them separately.
 
 ## Module organization
 
@@ -26,17 +54,62 @@ them. For example, [Binoidal.v](../../theories/Cat/Monoidal/Binoidal.v)
 defines centrality, and [Center.v](../../theories/Cat/Monoidal/Center.v)
 constructs the center and its monoidal structure.
 
+Use one blank line between independent declarations. Keep a statement
+with its proof and a `Program` construction with its obligations. Group
+related `Arguments` commands together. Within a section, introduce shared
+assumptions before their first use.
+
+In `theories/`, introduce each section with separate English and Chinese
+coqdoc blocks, in that order. Leave a blank line after each block and
+before a comment following a field. Wrap prose at natural boundaries in
+each language. Use English alone in tests and tooling. See
+[section openings](ExportRequirements.md#section-openings).
+
 ## Declaration groups
 
-List the modules of a grouped `Require Import` or `Require Export` below the
-command, one per line. Group imports by their role and use `Export` for the
-parent interface that clients should inherit.
+List modules below a grouped `Require Import` or `Require Export`,
+one per line. Group imports by role and use `Export` for the parent
+interface that clients should inherit.
 
-Keep the ambient categories or structures near the declaration name.
-Group dependent functors, objects and morphisms by role; related implicit
-and explicit binders may share a line. Ordinary declaration parameter
-continuations use four spaces; continued `Context` groups use two.
-A declaration may benefit from these groups even when it fits on one line.
+### Parameter groups
+
+Read the binders in their declared order. Apply the same rules to
+declarations, `Context`, Minks headers and fields, and long sequences
+of `∀` or `λ` binders.
+
+- Keep peers together, such as source and target categories, their
+  class instances, parallel functors, endpoints, maps or paired laws.
+  Peers can have different types. Group names with a common type and
+  binder kind when introducing them, as in `{X X' Y Y' : C}`.
+- Keep a short ambient group beside the name. When the next group
+  would overflow, move **all** of it to a fresh line. If it fits there
+  within 72 columns, keep it together. Avoid leaving the first member
+  on the previous line or the last member alone on the next.
+- If a group still overflows, split it into smaller units, such as
+  source and target data or corresponding pairs. Break between whole
+  binders first. For a single long binder, wrap its type at a logical
+  boundary, two spaces deeper.
+- Indent continued parameters four spaces, or two for `Context`.
+  Keep the original binder order, explicitness, class markers and
+  dependencies when formatting. Grouping never requires reordering
+  arguments or combining independently bound types.
+
+In [Functor.v](../../theories/Cat/Monoidal/Functor.v), both monoidal
+instances move together. The two maps also share a line.
+
+```coq
+Lemma lax_tensor_natural {C D : Cat}
+    `{MC : !HasMonoidal C} `{MD : !HasMonoidal D}
+    (L : LaxMonoidalFct C D)
+    {X X' Y Y' : C} (f : Hom X X') (g : Hom Y Y')
+  : φ₂[L; X'; Y'] ∘ (fmap L f ⊗ fmap L g)
+    ≈ fmap L (f ⊗ g) ∘ φ₂[L; X; Y].
+Proof.
+  exact (nat_naturality (lax_tensorN (hasLaxMonoidalF L)) (f, g)).
+Qed.
+```
+
+The same convention keeps functors and transformations in pairs.
 
 ```coq
 Definition HCompN {C D E : Cat}
@@ -50,33 +123,56 @@ Context {C D : Cat}
   (A : F ⊣ G).
 ```
 
+### Universes and argument declarations
+
+Keep an explicit universe instance attached to its name. When a
+header is long, move the ordinary binders first. Group related
+universe names and wrap a list of constraints after commas. Preserve
+their order and all explicit bounds.
+
 In `Arguments` declarations use `_` for argument slots, keeping the braces,
 scopes and reduction marks that give the declaration its meaning. At a call
 site a named argument such as `(obj := F)` can identify the needed datum.
 For example, `Arguments hasMonoidObj {_ _} _.` leaves the bundle explicit.
+Keep short registration commands such as `Existing Instance`,
+`Canonical` and `Coercion` on one line. Wrap long lists between names.
 
 ## Minks declarations
+
+For a `Minks.Mixin` body, put `:=` on its own line. Align the opening
+`{`, successive `;` and closing `}` at two spaces. A short field can
+include its type. For a multiline field, put `:` or `::` and any computed
+body `:=` at four spaces. Keep field-local notation beside its field.
+
+```coq
+Minks.Mixin HasMagma (S : SetC)
+  :=
+  { mul : S → S → S
+  ; mul_proper
+    :: Proper ([≈S] ==> [≈S] ==> [≈S]) mul
+  }.
+```
 
 Start each `over` or `extends` clause on a new line, indented two spaces
 from the declaration. Keep the first base or parent on that line. If the
 list wraps, break after a comma and align with the first entry.
 
-Leave two spaces after `over` and `with`. Align later entries with the first. Start
-`exports` on its own line and align continued exports with the first name.
-Keep a short field application together; a long application can start on
-the following indented line with its `:`.
+Leave two spaces after `over` and `with`, one after `extends` and
+`exports`. Align later entries with the first. Start `exports` on its
+own line. Keep an ordered key list together when possible. A long
+component type starts with `:` two spaces beyond the component name.
 
 ```coq
-Minks.Struct BinoidalCat
-  over  category : Cat
-  with  hasBinoidal as hasBinoidal : HasBinoidal.
+Minks.Struct Magma@{u p l}
+  over  baseSet : SetC@{u p}
+  with  hasMagma as hasMagma : HasMagma@{l u p}.
 
-Minks.Struct SymPremonoidalCat
-  extends PremonoidalCat
-  with  hasTensorSym : HasTensorSym,
-        isSymHexagon : IsSymHexagon,
-        isSymUnit : IsSymUnit
-  exports HasSymPremonoidal [category].
+Minks.Struct Rng
+  extends Semigroup
+  with  hasMagma as hasMul,
+        [hasAdd, isAddAssoc, hasZero, hasNeg, isAddComm]
+          : HasAbGroup [baseSet],
+        isDistrib : IsDistributive [baseSet, hasAdd, hasMul].
 
 Minks.Struct MonoidalCat
   extends SemigroupalCat, PremonoidalCat
@@ -85,34 +181,77 @@ Minks.Struct MonoidalCat
 
 ## Types and terms
 
+End a `Definition` or `Instance` header after the name and binders.
+Keep short attributes and modifiers such as `Global` and `Program`
+with the command. A long attribute can occupy the preceding line.
 Start the result-type `:` and definition-body `:=` on separate lines,
-each indented two spaces. For `Definition` and `Instance`, including
-`Program` and `Global` forms, end the header after the name and binders
-even when the whole declaration fits on one line. If the type is
-inferred, still start `:=` on a new line.
+each indented two spaces, even for a single identifier. Keep this
+layout for named statements such as `Lemma`, `Theorem` and `Example`,
+recursive definitions and `Canonical` declarations with a body.
+For an inferred type, go straight to the body line. For a proof,
+end the result line with a period and start `Proof.` at the margin.
 
 ```coq
+Global Instance MonoidForgetF_HasFreeObj
+  : HasFreeObj U
+  := FreeObjOfUniversal U FreeMonoid letter_resp letters_universal.
+
 Definition FreeMonoidF
   : Fct SetCat MonoidCat
   := FreeFct U.
+
+Definition AddMapS (A B : AbGroup)
+  := MonoidMapS A B.
 ```
 
-Split a long result at an equation, connective
-or complete argument boundary. Indent a nested argument one further level;
-avoid large padding merely to align with the width of a keyword.
-
-Keep a short equation on one line. When the two sides need separate lines,
-start the continuation with `=`, `≈`, or the applicable equality notation.
-Keep a pair, bracket notation or a short application together. For a chain of
-compositions, break before `∘` and group the factors by their role.
-The body starts immediately after `:=`, except for a record opening on the
-next line. An `Inductive` or `CoInductive` with an initial bar starts with
-`:=| Constructor`; align later constructor bars with that bar.
+Short section-local `Let` bindings may keep their type beside the name,
+as in [Word.v](../../theories/Instance/Set/Word.v).
 
 ```coq
-assert (H : ⟨const[Y2] (f x), id⟩ ∘ g
-  ≈ (f × g) ∘ ⟨const[X2] x, id⟩).
+Let U : Fct MonoidCat (SetCat@{u u _ _})
+  := MonoidForgetF.
 ```
+
+### Wrapping expressions
+
+Keep short equations on one line. For a longer expression, break at
+the outermost useful boundary first.
+
+1. Start a new line with the relation (`=`, `≈`, etc.) or connective.
+2. If one side is still long, break before `∘` or the corresponding
+   operator. Indent the continuation two spaces beyond that side's
+   enclosing line. Keep sibling factors at the same depth.
+3. Within an application, move related arguments together, just as
+   for binders. Break between complete groups first. Keep pairs,
+   projections, named arguments and bracket notation together. Avoid
+   padding based on the length of a keyword or identifier.
+
+```coq
+Lemma tensor_assoc_pentagon (W X Y Z : C)
+  : α[W; X; Y ⊗ Z] ∘ α[W ⊗ X; Y; Z]
+    ≈ (W ⊲ α[X; Y; Z])
+      ∘ (α[W; X ⊗ Y; Z] ∘ (α[W; X; Y] ⊳ Z)).
+Proof. exact (assoc_pentagon W X Y Z). Qed.
+```
+
+Start a direct term immediately after `:=`. A multiline record may open
+on the next line. In a multiline `match`, align the branches and `end`
+at the indentation of the line introducing the match. Keep `=>` with
+the pattern. An `Inductive` or `CoInductive` with an initial bar starts
+with `:=| Constructor`. Align later constructor bars with that bar.
+
+```coq
+Definition BoundarySieve (n : nat)
+  : Sieve Δ n
+  := match n with
+  | 0 => EmptySieve Δ 0
+  | S m => @GeneratedSieve Δ (S m) (Ordinal (S m))
+      (λ _, m) (λ i, δ[m; i])
+  end.
+```
+
+If an application starts after `:` or `:=`, indent additional
+arguments two spaces beyond the head of the application.
 
 ```coq
 Global Instance nat_whisker_l_proper {C D E : Cat}
@@ -132,6 +271,12 @@ Keep short steps belonging to one phase together, such as
 `apply` or a new proof phase. Use two-space proof nesting; do not build
 column alignment around the spelling or width of a bullet. Wrap long
 `rewrite` lists at commas, retaining coherent groups of laws together.
+Use the same equation breaks in intermediate goals as in statements.
+
+```coq
+assert (H : ⟨const[Y2] (f x), id⟩ ∘ g
+  ≈ (f × g) ∘ ⟨const[X2] x, id⟩).
+```
 
 ```coq
 Next Obligation. intros X. exists id.
@@ -216,13 +361,12 @@ check an unparenthesized expression in an importing module.
 
 Use brackets when a public term notation takes a selected object, boundary
 or other explicit data. Keep Rocq's `@` for explicit application of a name.
-For ordinary term `Notation`, `Infix` and `Reserved` grammar, write the
-precedence explicitly. Open `(at level …)` on its own line with two spaces
-of indentation. Break a long list of modifiers at commas and indent its
-continuation two more spaces. A scope starts on a separate line at two
-spaces, with the colon at the start of that line. Keep a short interpretation
-on the declaration line. For a long one, break before `:=` and indent it two
-spaces, with the interpretation beginning immediately after `:=`.
+For ordinary term `Notation` and `Infix`, end the header after the
+quoted pattern. Even a short interpretation starts on the next line
+with `:=`. Align `:=`, `(at level …)` and `: …_scope` at two spaces.
+Break long modifier lists after commas and indent continuations two
+more spaces. Give the precedence explicitly when declaring grammar.
+A `Reserved` declaration has no interpretation.
 Numeral and string notations use Rocq's primitive grammar. Give them a scope
 without a precedence modifier. Named abbreviations and tactic notation use
 their own grammar. A record field's `where` interpretation uses the
@@ -232,24 +376,16 @@ postfix notation. For an existing precedence, group terms explicitly when
 needed to avoid Rocq's deprecated level tolerance.
 
 ```coq
-Notation "'id[' X ']'" := (@id _ X)
+Notation "'id[' X ']'"
+  := (@id _ X)
   (at level 0, format "id[ X ]")
   : hom_scope.
 
-Infix "∘Nh" := HCompN
+Infix "∘Nh"
+  := HCompN
   (at level 50, left associativity)
   : cat_scope.
 ```
-
-For record literals, keep named fields, the first field immediately after
-`{|`, and aligned `;` and `|}`. Put a multiline record's closing delimiter on
-its own line. Prefer a short constructor for a single-field wrapper.
-
-When a field contains a multiline record, end the field line with `:=`.
-Indent the inner `{|` two spaces from the outer field's `;`. Align the
-inner separators and closing delimiter with that opening, then return to
-the outer indentation for the next field. See
-[BicatHomotopyCat](../../theories/Cat/Bicategory/Homotopy.v).
 
 Use public notation for operations in statements, terms and proofs. Put it in
 the module introducing the operation; inherit it through the appropriate
@@ -259,6 +395,35 @@ the record. Break a field-local scope onto the next line, indented two spaces
 beyond `where` or `and`. Keep postfix notation tight in use, e.g. `C^op`.
 Resolve precedence warnings at their declaration; scope a warning attribute
 to the individual notation when the chosen precedence requires it.
+
+### Record literals
+
+Prefer a short constructor for a single-field wrapper. For a multiline
+literal, put the first field immediately after `{|`. Align the separators
+`;` and the closing `|}` with the opening delimiter. Give the closing
+delimiter its own line.
+
+Keep the outer field name and `:=` together. Each nested literal adds
+one two-space step from the outer `{|` or `;`. This puts the inner
+`{|` directly below the field name. Return to the outer indentation
+after the inner `|}`. See [Yoneda.v](../../theories/Cat/Coend/Yoneda.v).
+
+```coq
+Program Definition RestrictedInclusionF
+  : Fct RestrictedCat C
+  := MakeFct
+    {|fobj := j
+    ; fmap _ _ f := f.1
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
+Next Obligation. intros f g E. exact E. Qed.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
+```
 
 ## Algebra notation
 
@@ -313,7 +478,17 @@ through their types or `Arguments`, and keep bundle-owned choices explicit
 where multiple choices share a category. Scope defaults choose notation;
 the supplied terminal/product evidence still determines the construction.
 
-Use separate English and Chinese coqdoc blocks in `theories/`. Write test,
-configuration and tooling comments in English. Keep blank lines around comments. Apply layout changes to the requested region, rather than
-reflowing unrelated source while editing mathematics. Settle formatting
-before expensive validation, following [the testing guide](Testing.md).
+## Review before building
+
+Review the edited declarations and their immediate clients. Leave
+unrelated source alone. Settle formatting before expensive validation.
+
+- Scan the left edge for headers, binders, results, bodies and proof
+  boundaries. Check the shortest declarations too.
+- Check each parameter break. If a group fits on a fresh line, keep
+  it together. Check the corresponding arguments at call sites.
+- Check long equations, applications, nested records and proof branches
+  as complete blocks. Review widths in display columns.
+- Run `git diff --check` for whitespace errors. Inspect the actual diff
+  for layout and unintended changes to notation strings, comments or
+  tokens. Follow the [testing guide](Testing.md) for affected targets.

@@ -164,24 +164,12 @@ for a separate commit or integration request.
 Apply these conventions in the migrated region, including clients. Do not
 reformat unrelated mathematics or copy an isolated old inconsistency.
 
-| Source element | Required layout |
-| --- | --- |
-| Imports | Group by role; put modules below `Require Import` or `Require Export`, one per line. Export the parent interface clients should inherit. |
-| Declaration binders | Keep ambient structures near the name. Group related endpoints, maps and witnesses; indent continued binders four spaces. |
-| `Context` | Indent continued binder groups two spaces. Keep shared hypotheses together without strengthening weaker constructions. |
-| Results and bodies | Start `:` and `:=` on separate lines at two spaces. Keep a short application together; wrap at complete mathematical boundaries. |
-| Minks bases and parents | Start each `over` or `extends` clause on a new line at two spaces, with its first entry on that line. Wrap after commas and align with that first entry. |
-| Minks components | Leave two spaces after `with`; align later components with the first. Start `exports` on its own line, aligning continued exported names. |
-| Fields and record literals | Keep named fields. Align field separators and the closing delimiter; put a multiline literal's closing delimiter on its own line. Separate a field from following documentation with a blank line. |
-| Equations and proofs | Break long equations before their equality symbol, and compositions before `∘`. Use two-space proof nesting; wrap long rewrite lists at commas. Keep short steps of one proof phase together. |
-| Documentation | Under `theories/`, use separate English-first and Chinese-second coqdoc blocks, with blank lines after comments. Update the mathematical description and assumptions when the interface changes. |
-
-Follow the [source layout guide](CodeStyle.md) for code and comments.
-Aim for 72 display columns with a soft limit of 76. Keep related
-objects, maps and proof steps together. Avoid padding based on keyword
-length and extra parentheses that obscure the public notation. When a
-generated bundle wraps a named component, adjust the indentation to keep
-each equation and its dependent arguments readable.
+Use the [layout table](CodeStyle.md#layout-at-a-glance) for indentation,
+required breaks and line width. Check [Minks clauses](CodeStyle.md#minks-declarations)
+and [nested records](CodeStyle.md#record-literals) when replacing a
+handwritten bundle. Preserve each equation's grouping and remove
+parentheses only when the public notation gives the same parse.
+Update the English and Chinese coqdoc when assumptions or choices change.
 
 For example, the unit component and complete monoid have different roles:
 
