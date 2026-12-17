@@ -5,7 +5,7 @@ From Cats Require Export
 From Cats Require Import
   Cat.Groupoid.CoreGpd.
 
-Local Open Scope algebra_scope.
+Local Open Scope ring_scope.
 
 (** * Units and Automorphisms
 

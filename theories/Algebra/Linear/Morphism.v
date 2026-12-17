@@ -1,38 +1,23 @@
 From Cats Require Export
   Algebra.Linear.Core
-  Algebra.Group.Morphism.
+  Algebra.Group.Preadditive.
 From Cats Require Import
-  Cat.Induced
   Instance.Set.Core.
 From Cats.Set Require Import
   Subset.
 
 Local Open Scope algebra_scope.
+Local Open Scope additive_scope.
+Local Open Scope linear_scope.
 
-(** * Additive and Linear Maps
+(** * Linear Maps
 
-    The additive presentation uses the existing category of groups.
-    A sum-preserving map supplies the required unit law. *)
-
-(** * 加法映射与线性映射
-
-    加法表示沿用已有的群范畴。保持和的映射自动给出所需的单位律。 *)
-
-Definition AddGroups : Cat
-  := @InducedCat Groups AddGroup AddGroupToAbGroup.
-
-Definition AddMapS (A B : AddGroup)
-  := MonoidMapS (AddGroupToAbGroup A) (AddGroupToAbGroup B).
-
-Definition AddMapOfSums {A B : AddGroup} {f : A →r B}
-    (H : is_additive f)
-  : AddMapS A B
-  := (f; (additive_zero H, H)).
-
-(** A linear map is an additive map commuting with scalar action.
+    A linear map is an additive map commuting with scalar action.
     Equality compares its values on vectors. *)
 
-(** 线性映射是与数乘交换的加法映射，相等只比较它在向量上的取值。 *)
+(** * 线性映射
+
+    线性映射是与数乘交换的加法映射，相等只比较它在向量上的取值。 *)
 
 Section Linearity.
 Context {R : Ring}.
@@ -94,7 +79,7 @@ Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Program Definition ModuleForgetF : Fct Modules AddGroups
+Program Definition ModuleForgetF : Fct Modules AbGroups
   := MakeFct
     {|fobj V := V
     ; fmap _ _ := linear_add_map
@@ -137,7 +122,7 @@ Next Obligation.
   intros x y H a. apply scale_proper; [reflexivity|exact H].
 Qed.
 Next Obligation.
-  intros f a. transitivity (f.1 (a ⋅ 1)).
+  intros f a. transitivity (f.1 ((a : R) ⋅ 1)).
   - symmetry. apply (snd f.2).
   - apply (func_proper f.1). apply mul_unit_r.
 Qed.

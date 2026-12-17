@@ -12,15 +12,16 @@ From Cats.Set Require Export
     原群只提供保相等的二元运算，结合律、单位元及逆属于更强结构。
     相等始终是广集指定的 Type 值关系。 *)
 
-(** The algebra family shares one scope. Reserve its multiplication grammar
-    before defining the operation; bind its interpretation only after the
-    complete magma can supply its own selected evidence. *)
+(** Multiplicative and additive notation are independent readings
+    of a single operation. Neither scope is opened on import. *)
 
-(** 代数运算族共用一个作用域。在定义运算前预留乘法语法；完整原群能够提供
-    自己保存的见证后，再绑定唯一的记号解释。 *)
+(** 乘法和加法记号是同一运算的两种读法，导入时均不自动打开。 *)
 
 Declare Scope algebra_scope.
 Delimit Scope algebra_scope with alg.
+Declare Scope additive_scope.
+Delimit Scope additive_scope with add.
+
 Reserved Infix "⋅" (at level 40, left associativity).
 
 (** A chosen respectful multiplication on the supplied setoid. *)
@@ -39,11 +40,16 @@ Minks.Mixin HasMagma (S : SetC)
 (** 完整原群拥有其广集及一份乘法扩充。 *)
 
 Minks.Struct Magma@{u p l}
-  over baseSet : SetC@{u p}
+  over  baseSet : SetC@{u p}
   with  hasMagma as hasMagma : HasMagma@{l u p}.
 
 Infix "⋅" := (@mul _ (hasMagma _))
-: algebra_scope.
+  : algebra_scope.
+
+Infix "+" := mul
+  (at level 50, left associativity)
+  : additive_scope.
+
 Local Open Scope algebra_scope.
 
 (** Left multiplication is respectful without an associativity or unit

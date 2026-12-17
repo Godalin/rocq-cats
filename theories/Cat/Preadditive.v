@@ -1,5 +1,5 @@
 From Cats Require Export
-  Algebra.Ring.Addition
+  Algebra.Group.Abelian
   Cat.Core
   Cat.Functor.Core.
 From Cats Require Import
@@ -18,18 +18,18 @@ From Cats Require Import
 
 Minks.Mixin HasHomAddition (C : Cat)
   :=
-  { hom_add_group (X Y : C) : HasAddGroup (HomSet X Y)
+  { hom_add_group (X Y : C) : HasAbGroup (HomSet X Y)
   }.
 
 Arguments hom_add_group {_ _} _ _.
 
 Definition HomGroup {C : Cat} `{!HasHomAddition C} (X Y : C)
-  : AddGroup
-  := AddGroupOfHasAddGroup (HomSet X Y) (hom_add_group X Y).
+  : AbGroup
+  := AbGroupOfHasAbGroup (HomSet X Y) (hom_add_group X Y).
 
 Definition hom_add {C : Cat} `{!HasHomAddition C} {X Y : C}
   : Hom X Y → Hom X Y → Hom X Y
-  := @mul _ (AddMonoid_hasAdd (HomGroup X Y)).
+  := @mul _ (AbGroup_hasMagma (HomGroup X Y)).
 
 Infix "+ₕ" := hom_add
   (at level 50, left associativity)
@@ -53,7 +53,7 @@ Arguments comp_add_l {_ _ _ _ _ _} _ _ _.
 Arguments comp_add_r {_ _ _ _ _ _} _ _ _.
 
 Minks.Struct PreadditiveCat
-  over category : Cat
+  over  category : Cat
   with  hasHomAddition : HasHomAddition,
         isBilinear : IsBilinear
   exports HasPreadditive.
@@ -72,7 +72,7 @@ Minks.Mixin IsAdditiveF {C D : Cat}
 
 Minks.Struct AdditiveFct (C D : Cat)
     `{HC : !HasHomAddition C} `{HD : !HasHomAddition D}
-  over additiveFunctor : Fct C D
+  over  additiveFunctor : Fct C D
   with  isAdditiveF : IsAdditiveF [C, D, HC, HD, additiveFunctor].
 
 Definition AdditiveFctCat (C D : Cat)

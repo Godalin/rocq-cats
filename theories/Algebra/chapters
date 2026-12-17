@@ -8,9 +8,9 @@ Monoid/Commutative.v
 Monoid/Transport.v
 Group/Core.v
 Group/Morphism.v
+Group/Equation.v
 Group/Abelian.v
 Group/Transport.v
-Ring/Addition.v
 Ring/Core.v
 Ring/Division.v
 Magma/Category.v
@@ -20,6 +20,7 @@ Group/Category.v
 Ring/Category.v
 Monoid/Presentation.v
 Group/Presentation.v
+Group/Preadditive.v
 Ring/Preadditive.v
 Linear/Core.v
 Linear/Morphism.v

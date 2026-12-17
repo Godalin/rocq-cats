@@ -11,15 +11,15 @@ From Cats Require Import
 
     加法沿用异或群。合取对异或满足分配律，以 [true] 为单位元。 *)
 
-Definition BoolAddition := AddGroupOfAbGroup BoolS_AbGroup.
-
 Program Definition BoolRng : Rng
-  := RngOfAddGroup BoolAddition
-    {|mul := andb|}
-    {|mul_assoc := _|}
-    {|mul_add_l := _
-    ; mul_add_r := _
-    |}.
+  := let A := BoolS_AbGroup in
+     RngOfSemigroup
+       (MakeSemigroup BoolS {|mul := andb|} {|mul_assoc := _|})
+       (hasMagma A) (isSemigroup A) (hasUnit A)
+       (hasInverse A) (AbGroup_isCommMagma A)
+       {|mul_add_l := _
+       ; mul_add_r := _
+       |}.
 Next Obligation. destruct x, y, z; reflexivity. Qed.
 Next Obligation. destruct x, y, z; reflexivity. Qed.
 Next Obligation. destruct x, y, z; reflexivity. Qed.

@@ -1,24 +1,31 @@
 From Cats Require Export
   Algebra.Ring.Division.
 
-Local Open Scope algebra_scope.
+Declare Scope linear_scope.
+Delimit Scope linear_scope with lin.
+Local Open Scope ring_scope.
+Local Open Scope additive_scope.
+Local Open Scope linear_scope.
 
 (** * Left Modules and Vector Spaces
 
     Fix the ring of scalars. Its addition and the addition of
-    vectors may live on different setoids at unrelated sizes. *)
+    vectors may live on different setoids at unrelated sizes.
+    In [a • x], read the whole scalar expression in ring notation
+    and the whole vector expression in additive notation. *)
 
 (** * 左模与向量空间
 
-    固定标量环。标量加法和向量加法可以定义在大小互不相关的两个广集上。 *)
+    固定标量环。标量加法和向量加法可以定义在大小互不相关的两个广集上。
+    [a • x] 的整个标量表达式使用环记号，整个向量表达式使用加法记号。 *)
 
 Reserved Infix "•" (at level 40, left associativity).
 
-Minks.Mixin HasScalarAction (R : Ring) (V : AddGroup)
+Minks.Mixin HasScalarAction (R : Ring) (V : AbGroup)
   :=
   { scale : R → V → V
-      where "a • x" := (scale a x)
-        : algebra_scope
+      where "a • x" := (scale a%ring x%add)
+        : linear_scope
   ; scale_proper :: Proper ([≈S] ==> [≈S] ==> [≈S]) scale
   ; scale_one (x : V) : 1 • x ≈S x
   ; scale_mul (a b : R) (x : V) : (a ⋅ b) • x ≈S a • (b • x)
@@ -26,17 +33,17 @@ Minks.Mixin HasScalarAction (R : Ring) (V : AddGroup)
   ; scale_sum (a : R) (x y : V) : a • (x + y) ≈S a • x + a • y
   }.
 
-Arguments scale {_ _ _} _ _.
+Arguments scale {_ _ _} _%_ring _%_add.
 Arguments scale_one {_ _ _} _.
 Arguments scale_mul {_ _ _} _ _ _.
 Arguments scale_add {_ _ _} _ _ _.
 Arguments scale_sum {_ _ _} _ _ _.
 
-Infix "•" := scale
-  : algebra_scope.
+Notation "a • x" := (scale a%ring x%add)
+  : linear_scope.
 
 Minks.Struct LeftModule@{u e l v p k s t} (R : Ring@{u e l})
-  over vectors : AddGroup@{v p k}
+  over  vectors : AbGroup@{v p k}
   with  hasScalarAction as hasScalarAction :
           HasScalarAction@{s t k l u e v p} [R, vectors].
 
@@ -53,7 +60,7 @@ Definition VectorSpace (K : Field) := LeftModule K.
 (** 左乘作用于环的加法群，乘法次序也适用于非交换环。 *)
 
 Program Definition RegularModule (R : Ring) : LeftModule R
-  := MakeLeftModule R R
+  := MakeLeftModule R (RngToAbGroup R)
     {|scale a x := a ⋅ x
     ; scale_proper := _
     ; scale_one := _
@@ -97,7 +104,8 @@ Qed.
 Lemma scale_additive (a : R) : is_additive (scale_resp a).
 Proof. intros x y. apply scale_sum. Qed.
 
-Lemma orbit_additive (x : V) : is_additive (orbit_resp x).
+Lemma orbit_additive (x : V)
+  : @is_additive (RngToAbGroup R) V (orbit_resp x).
 Proof. intros a b. apply scale_add. Qed.
 
 Lemma scale_zero_l (x : V) : (0 : R) • x ≈S 0.

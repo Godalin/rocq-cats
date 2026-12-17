@@ -3,9 +3,11 @@ From Cats Require Import
   Algebra.Linear.Product
   Instance.Bool.Field.
 
-Local Open Scope algebra_scope.
+Local Open Scope ring_scope.
+Local Open Scope linear_scope.
 
 Section SeparateSizes.
+Local Open Scope additive_scope.
 Universes u e l v p k s t.
 Constraint e < u, u < l, l < p, p < v, v < k, k < s, s < t.
 Context (R : Ring@{u e l}) (V : LeftModule@{u e l v p k s t} R).
@@ -17,6 +19,19 @@ Proof. rewrite E, H. reflexivity. Qed.
 
 Example zero_vector : a • (0 : V) ≈S 0.
 Proof. apply scale_zero_r. Qed.
+
+(** The scalar and vector use different zeros even under the same
+    ambient additive notation. The scopes cover nested subterms. *)
+
+Example mixed_action
+  : (a + 0) • (x + 0)
+    = (@mul R (Ring_hasAdd R) a (@mul_unit R _ (Ring_hasZero R)))
+        • (@mul V (AbGroup_hasMagma V) x
+             (@mul_unit V _ (AbGroup_hasUnit V)))
+  := eq_refl.
+
+Example mixed_sums : (a + b) • x ≈S a • x + b • x.
+Proof. apply scale_add. Qed.
 
 Example orbit_computes : (orbit_linear V x).1 a = a • x := eq_refl.
 

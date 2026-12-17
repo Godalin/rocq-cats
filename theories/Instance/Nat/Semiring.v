@@ -15,8 +15,8 @@ From Cats Require Import
     加法和乘法共享 [NatS]。自然数没有加法逆元，
     零的吸收律直接取自算术。 *)
 
-Program Definition NatAddition : AddMonoid
-  := MakeAddMonoid NatS
+Program Definition NatAddition : CommMonoid
+  := MakeCommMonoid NatS
     {|mul := Nat.add|}
     {|mul_assoc := _|}
     {|mul_unit := 0%nat
@@ -46,8 +46,8 @@ Next Obligation. symmetry. apply Nat.mul_assoc. Qed.
 
 Program Definition NatSemiring : Semiring
   := SemiringOfMonoid NatMultiplication
-    (AddMonoid_hasAdd NatAddition) (AddMonoid_isAddAssoc NatAddition)
-    (AddMonoid_hasZero NatAddition) (AddMonoid_isAddComm NatAddition)
+    (hasMagma NatAddition) (isSemigroup NatAddition)
+    (hasUnit NatAddition) (CommMonoid_isCommMagma NatAddition)
     {|mul_add_l := Nat.mul_add_distr_l
     ; mul_add_r := Nat.mul_add_distr_r
     |}

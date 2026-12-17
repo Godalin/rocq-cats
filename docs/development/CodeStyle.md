@@ -61,14 +61,14 @@ Start each `over` or `extends` clause on a new line, indented two spaces
 from the declaration. Keep the first base or parent on that line. If the
 list wraps, break after a comma and align with the first entry.
 
-Leave two spaces after `with` and align subsequent components with the first. Start
+Leave two spaces after `over` and `with`. Align later entries with the first. Start
 `exports` on its own line and align continued exports with the first name.
 Keep a short field application together; a long application can start on
 the following indented line with its `:`.
 
 ```coq
 Minks.Struct BinoidalCat
-  over category : Cat
+  over  category : Cat
   with  hasBinoidal as hasBinoidal : HasBinoidal.
 
 Minks.Struct SymPremonoidalCat
@@ -248,6 +248,28 @@ the record. Break a field-local scope onto the next line, indented two spaces
 beyond `where` or `and`. Keep postfix notation tight in use, e.g. `C^op`.
 Resolve precedence warnings at their declaration; scope a warning attribute
 to the individual notation when the chosen precedence requires it.
+
+## Algebra notation
+
+Open only the scopes needed by the current module or section.
+
+| Scope | Delimiter | Interpretation |
+| --- | --- | --- |
+| `algebra_scope` | `%alg` | One operation written as `⋅`, with `1` and `⁻¹` when available |
+| `additive_scope` | `%add` | The same operation written as `+`, with `0` and unary `-` when available |
+| `ring_scope` | `%ring` | Distinct additive and multiplicative operations on the same setoid |
+| `linear_scope` | `%lin` | Scalar action `a • x` |
+
+For an abelian group, use `Local Open Scope additive_scope.` to read the
+group laws additively. The notation follows the operation, unit and inverse
+as soon as each is available. It requires no commutativity.
+
+For a ring, use `ring_scope` to select the additive components. Writing
+`(x + y)%add` on the underlying multiplicative structure can select
+multiplication. In module theory, open `additive_scope` for vector sums
+and `linear_scope` for the action. In `(a + 0) • (x + 0)`, the entire
+left operand uses `%ring` and the entire right operand uses `%add`.
+Use `%ring` for scalar sums outside the action in this context.
 
 ## Object and morphism products
 

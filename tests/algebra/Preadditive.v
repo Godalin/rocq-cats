@@ -1,7 +1,7 @@
 From Cats Require Import
   Algebra.Ring.Preadditive.
 
-Local Open Scope algebra_scope.
+Local Open Scope ring_scope.
 
 Section RingOperations.
 Universes u e l.

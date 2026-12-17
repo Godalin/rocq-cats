@@ -1,7 +1,7 @@
 From Cats Require Export
-  Algebra.Ring.Addition.
-
-Local Open Scope algebra_scope.
+  Algebra.Group.Abelian.
+From Cats Require Import
+  Algebra.Group.Equation.
 
 (** * Semirings and Rings
 
@@ -47,9 +47,11 @@ Arguments mul_zero_r {_ _ _ _ _} _.
 (** 乘法幺半群和加法交换幺半群共享底层广集，运算的键保持独立。 *)
 
 Minks.Struct Semiring
-  extends Monoid, AddMonoid
+  extends Monoid
   with  hasMagma as hasMul,
         hasUnit as hasOne,
+        [hasAdd, isAddAssoc, hasZero, isAddComm]
+          : HasCommMonoid [baseSet],
         isDistrib : IsDistributive [baseSet, hasAdd, hasMul],
         isAbsorbing : IsAbsorbing [baseSet, hasAdd, hasMul, hasZero].
 
@@ -65,8 +67,10 @@ Minks.Struct CommSemiring
     固定两个运算后剩下相对接口 [IsRingOps]。 *)
 
 Minks.Struct Rng
-  extends Semigroup, AddGroup
+  extends Semigroup
   with  hasMagma as hasMul,
+        [hasAdd, isAddAssoc, hasZero, hasNeg, isAddComm]
+          : HasAbGroup [baseSet],
         isDistrib : IsDistributive [baseSet, hasAdd, hasMul].
 
 Minks.Struct Ring
@@ -81,27 +85,81 @@ Minks.Struct CommRng
 Minks.Struct CommRing
   extends CommMonoid, Ring, CommRng.
 
-(** Use the forward projections to infer packed arguments of additive
-    notation and laws. Multiplication remains the [HasMagma] default. *)
+(** The additive components supply the two relative interfaces.
+    The packed monoid of a ring still selects multiplication. *)
 
-(** 用正向投影推断加法记号及定律的打包参数。
-    乘法仍是默认的 [HasMagma] 实例。 *)
+(** 加法组件提供两个相对接口，环的打包幺半群仍选取乘法。 *)
 
-Canonical SemiringToAddMonoid.
-Canonical CommSemiringToAddMonoid.
+Global Instance Semiring_HasCommMonoid (R : Semiring) : HasCommMonoid R
+  := MakeHasCommMonoid R (Semiring_hasAdd R) (Semiring_isAddAssoc R)
+       (Semiring_hasZero R) (Semiring_isAddComm R).
+
+Global Instance Rng_HasAbGroup (R : Rng) : HasAbGroup R
+  := MakeHasAbGroup R (Rng_hasAdd R) (Rng_isAddAssoc R)
+       (Rng_hasZero R) (Rng_hasNeg R) (Rng_isAddComm R).
+
+Definition RngToAbGroup (R : Rng) : AbGroup
+  := AbGroupOfHasAbGroup R (Rng_HasAbGroup R).
+
+Global Instance Rng_HasCommMonoid (R : Rng) : HasCommMonoid R
+  := CommMonoidToHasCommMonoid (RngToAbGroup R).
+
 Canonical CommSemiringToSemiring.
-Canonical RngToAddMonoid.
-Canonical RngToAddGroup.
-Canonical RingToAddMonoid.
-Canonical RingToAddGroup.
 Canonical RingToRng.
-Canonical CommRngToAddMonoid.
-Canonical CommRngToAddGroup.
 Canonical CommRngToRng.
-Canonical CommRingToAddMonoid.
-Canonical CommRingToAddGroup.
 Canonical CommRingToRng.
 Canonical CommRingToRing.
+
+(** ** Ring Notation
+
+    Multiplication and one refer to the packed multiplicative
+    parents. Addition and zero use the selected commutative monoid.
+    This keeps the two operations distinct even in a commutative ring. *)
+
+(** ** 环记号
+
+    乘法和一取自打包的乘法父结构，加法和零取自选定的交换幺半群，
+    因而在交换环中也能区分两种运算。 *)
+
+Declare Scope ring_scope.
+Delimit Scope ring_scope with ring.
+Local Open Scope ring_scope.
+
+Infix "⋅" := (@mul _ (hasMagma _))
+  (at level 40, left associativity)
+  : ring_scope.
+
+Notation "1" := (@mul_unit _ _ (hasUnit _))
+  : ring_scope.
+
+Arguments HasCommMonoid_hasMagma {_ _}.
+Arguments HasCommMonoid_isSemigroup {_ _}.
+Arguments HasCommMonoid_hasUnit {_ _}.
+Arguments HasCommMonoid_isCommMagma {_ _}.
+
+Infix "+" := (@mul _ HasCommMonoid_hasMagma)
+  (at level 50, left associativity)
+  : ring_scope.
+
+Notation "0" := (@mul_unit _ _ HasCommMonoid_hasUnit)
+  : ring_scope.
+
+Abbreviation add_assoc
+  := (@mul_assoc _ _ HasCommMonoid_isSemigroup).
+Abbreviation add_comm
+  := (@mul_comm _ _ HasCommMonoid_isCommMagma).
+Abbreviation add_zero_l
+  := (@mul_unit_l _ _ _
+    (isUnit (HasUnit := HasCommMonoid_hasUnit))).
+Abbreviation add_zero_r
+  := (@mul_unit_r _ _ _
+    (isUnit (HasUnit := HasCommMonoid_hasUnit))).
+
+Arguments HasAbGroup_hasInverse {_ _}.
+
+Notation "- x" := (@inv _ _ _ HasAbGroup_hasInverse x)
+  (at level 35)
+  : ring_scope.
 
 (** ** Absorption and Signs
 
@@ -116,6 +174,21 @@ Canonical CommRingToRing.
 
 Section Signs.
 Context {R : Rng}.
+Let G := RngToAbGroup R.
+
+Definition add_neg_l (x : R) : - x + x ≈S 0
+  := @mul_inv_l _ _ _ _ (isInverse (HasInverse := Rng_hasNeg R)) x.
+
+Definition add_neg_r (x : R) : x + - x ≈S 0
+  := @mul_inv_r _ _ _ _ (isInverse (HasInverse := Rng_hasNeg R)) x.
+
+Definition neg_neg (x : R) : - (- x) ≈S x := @inv_inv G x.
+
+Definition neg_unique (x y : R) : y + x ≈S 0 → y ≈S - x
+  := @inv_unique G x y.
+
+Definition add_cancel_l (x y z : R) : x + y ≈S x + z → y ≈S z
+  := @mul_cancel_l G x y z.
 
 Global Instance Rng_IsAbsorbing
   : IsAbsorbing R (Rng_hasAdd R) (Rng_hasMul R) (Rng_hasZero R).

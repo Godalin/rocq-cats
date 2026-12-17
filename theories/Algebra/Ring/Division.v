@@ -3,7 +3,7 @@ From Cats Require Export
 From Cats.Set Require Import
   Subset.
 
-Local Open Scope algebra_scope.
+Local Open Scope ring_scope.
 
 (** * Division Rings and Fields
 
@@ -14,7 +14,7 @@ Local Open Scope algebra_scope.
 
     非零元素带有否定它等于加法零元的见证，无需判定相等。 *)
 
-Definition nonzero {A : AddMonoid} (x : A) := ¬ (x ≈S 0).
+Definition nonzero {S : SetC} `{!HasCommMonoid S} (x : S) := ¬ (x ≈S 0).
 
 (** Choose a right inverse only on nonzero inputs. The left inverse
     law and independence of the nonzero witness follow below. *)
@@ -48,11 +48,7 @@ Minks.Struct Field
   extends CommMonoid, CommRing, DivisionRing
   exports IsField [Ring].
 
-Canonical DivisionRingToAddMonoid.
-Canonical DivisionRingToAddGroup.
 Canonical DivisionRingToRng.
-Canonical FieldToAddMonoid.
-Canonical FieldToAddGroup.
 Canonical FieldToRng.
 Canonical FieldToRing.
 Canonical FieldToDivisionRing.
@@ -126,7 +122,7 @@ Section Units.
 Universes u e l v k.
 Context (D : DivisionRing@{u e l}).
 
-Definition NonzeroS : SetC@{v e} := SubsetS@{e v u e} D (@nonzero D).
+Definition NonzeroS : SetC@{v e} := SubsetS@{e v u e} D (@nonzero D _).
 
 Program Definition NonzeroMonoid : Monoid@{v e k}
   := MakeMonoid NonzeroS

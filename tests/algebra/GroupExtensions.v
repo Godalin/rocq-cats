@@ -202,6 +202,37 @@ Example ab_group_shared_monoid (A : AbGroup)
   : GroupToMonoid (AbGroupToGroup A) = CommMonoidToMonoid (AbGroupToCommMonoid A)
   := eq_refl.
 
+Local Open Scope additive_scope.
+
+Example ab_group_addition (A : AbGroup) (x y : A)
+  : x + y = x ⋅ y := eq_refl.
+
+Example ab_group_negative (A : AbGroup) (x : A)
+  : - x = x⁻¹ := eq_refl.
+
+Example ab_group_repack (A : AbGroup)
+  : AbGroupOfHasAbGroup A (AbGroupToHasAbGroup A) = A
+  := eq_refl.
+
+(** The relative interface alone determines all three operations. *)
+
+Section FixedAbGroup.
+Context {S : SetC} `{A : !HasAbGroup S} (x y : S).
+
+Example fixed_sum : x + y = @mul S (HasAbGroup_hasMagma A) x y
+  := eq_refl.
+
+Example fixed_zero : (0 : S) = @mul_unit S _ (HasAbGroup_hasUnit A)
+  := eq_refl.
+
+Example fixed_neg : - x = @inv S _ _ (@HasAbGroup_hasInverse _ A) x
+  := eq_refl.
+
+Example fixed_cancel (H : x ≈S y) : - x + y ≈S 0.
+Proof. rewrite H, mul_inv_l. reflexivity. Qed.
+
+End FixedAbGroup.
+
 Example bool_ab_group_product_inverse
   : ((true : BoolS_AbGroup) ⋅ true)⁻¹ = false
   := eq_refl.

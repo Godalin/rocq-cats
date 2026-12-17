@@ -35,7 +35,8 @@ Minks.Struct CommMagma
   with  isCommMagma : IsCommMagma.
 
 Minks.Struct CommMonoid
-  extends Monoid, CommMagma.
+  extends Monoid, CommMagma
+  exports HasCommMonoid [baseSet].
 
 (** ** Exchanging the Middle Factors
 

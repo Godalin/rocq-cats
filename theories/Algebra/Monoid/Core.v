@@ -50,6 +50,9 @@ Minks.Struct Monoid@{u p l}
 Notation "1" := (@mul_unit _ _ (hasUnit _))
   : algebra_scope.
 
+Notation "0" := mul_unit
+  : additive_scope.
+
 (** Any two specified units of the same selected semigroup agree in its
     setoid equality. Their records and native carrier values need not agree. *)
 

@@ -4,8 +4,6 @@ From Cats Require Export
 From Cats Require Import
   Algebra.Monoid.Action.
 
-Local Open Scope algebra_scope.
-
 (** * Modules as Additive Functors
 
     A scalar acts by an additive endomorphism. The other sum law
@@ -21,7 +19,7 @@ Section Representation.
 Context {R : Ring}.
 
 Program Definition ModuleActionF (V : LeftModule R)
-  : Fct (RingOneObj R) AddGroups
+  : Fct (RingOneObj R) AbGroups
   := MakeFct
     {|fobj _ := V
     ; fmap _ _ a := AddMapOfSums (scale_additive (V := V) a)
@@ -42,7 +40,7 @@ Global Instance ModuleActionF_IsAdditiveF (V : LeftModule R)
 Proof. constructor. intros X Y a b x. apply scale_add. Qed.
 
 Definition ModuleRepresentation (V : LeftModule R)
-  : AdditiveFct (RingOneObj R) AddGroups
+  : AdditiveFct (RingOneObj R) AbGroups
   := MakeAdditiveFct _ _ (ModuleActionF V) (ModuleActionF_IsAdditiveF V).
 
 (** In reverse, evaluate at the sole object. Functoriality gives
@@ -51,7 +49,7 @@ Definition ModuleRepresentation (V : LeftModule R)
 (** 反向在唯一对象处求值。函子律给出作用律，每个态射已经保持和。 *)
 
 Program Definition ModuleOfRepresentation
-    (F : AdditiveFct (RingOneObj R) AddGroups)
+    (F : AdditiveFct (RingOneObj R) AbGroups)
   : LeftModule R
   := MakeLeftModule R (F tt)
     {|scale a x := (fmap F (X := tt) (Y := tt) a).1 x
@@ -95,7 +93,7 @@ Definition LinearN {V W : LeftModule R} (f : LinearMapS V W)
        (f := linear_add_map f) (λ a x, snd f.2 a x).
 
 Definition linear_of_nat
-    {F G : AdditiveFct (RingOneObj R) AddGroups} (α : F ⇒ G)
+    {F G : AdditiveFct (RingOneObj R) AbGroups} (α : F ⇒ G)
   : LinearMapS (ModuleOfRepresentation F) (ModuleOfRepresentation G)
   := ((α tt).1; (snd (α tt).2, λ a, nat_equivariant α a)).
 
@@ -113,7 +111,7 @@ End LinearComparison.
 Section ModuleEquivalence.
 Context (R : Ring).
 
-Definition Representations := AdditiveFctCat (RingOneObj R) AddGroups.
+Definition Representations := AdditiveFctCat (RingOneObj R) AbGroups.
 
 Program Definition ModuleRepresentationF : Fct (Modules R) Representations
   := MakeFct

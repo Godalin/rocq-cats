@@ -49,6 +49,10 @@ Notation "x '⁻¹'" := (@inv _ _ _ (hasInverse _) x)
   (at level 1)
   : algebra_scope.
 
+Notation "- x" := (inv x)
+  (at level 35)
+  : additive_scope.
+
 (** Candidate inverse maps agree pointwise in the specified equality;
     neither their native functions nor their law witnesses are identified. *)
 
@@ -79,6 +83,18 @@ Proof.
   - rewrite <- H, mul_inv_l. reflexivity.
   - rewrite mul_inv_r. reflexivity.
 Qed.
+
+(** On a fixed setoid, the selected inverse and associativity
+    supply the same proof even without a packed monoid in context. *)
+
+(** 在固定广集上，给定逆运算和结合律即可复用上述证明，
+    无需在上下文中另给打包幺半群。 *)
+
+Global Instance selected_inv_proper {S : SetC}
+    `{M : !HasMagma S} `{U : !@HasUnit S M}
+    `{I : !@HasInverse S M U} `{H : !@IsSemigroup S M}
+  : Proper ([≈S] ==> [≈S]) (@inv S M U I)
+  := @inv_proper (MakeMonoid S M H U) _ (isInverse (HasInverse := I)).
 
 (** A left inverse agrees with the selected inverse using only the
     extension of the specified monoid. *)

@@ -90,3 +90,32 @@ Example delimited_group_forms (G : Group) (x y : G)
         @mul _ (hasMagma G) x y, @mul_unit _ _ (hasUnit G),
         @inv _ _ _ (hasInverse G) x).
 Proof. reflexivity. Qed.
+
+(** The optional additive reading needs no commutativity or
+    associativity. Each operation is available as soon as it exists. *)
+
+Section AdditiveReading.
+Local Open Scope additive_scope.
+Context {S : SetC} `{M : !HasMagma S} (x y : S).
+
+Example sum_only : x + y = @mul S M x y := eq_refl.
+
+Context `{U : !@HasUnit S M}.
+
+Example zero_only : (0 : S) = @mul_unit S M U := eq_refl.
+
+Context `{I : !@HasInverse S M U}.
+
+Example inverse_only : - x = @inv S M U I x := eq_refl.
+
+Context `{H : !@IsSemigroup S M}.
+
+Example rewrite_inverse (E : x ≈S y) : - x ≈S - y.
+Proof. rewrite E. reflexivity. Qed.
+
+End AdditiveReading.
+
+Example additive_delimiter (G : Group) (x y : G)
+  : (x + - y)%add = (x ⋅ y⁻¹)%alg := eq_refl.
+
+Example natural_after_close : 0 = O := eq_refl.

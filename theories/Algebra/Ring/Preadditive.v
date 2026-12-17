@@ -5,7 +5,7 @@ From Cats Require Export
 From Cats Require Import
   Cat.Restricted.
 
-Local Open Scope algebra_scope.
+Local Open Scope ring_scope.
 
 (** * Rings and Preadditive Categories
 
@@ -24,9 +24,8 @@ Context (C : Cat) `{!HasPreadditive C} (X : C).
 Program Definition EndRing : Ring
   := let A := HomGroup X X in
      RingOfMonoid (EndMonoid C X)
-       (AddMonoid_hasAdd A) (AddMonoid_isAddAssoc A)
-       (AddMonoid_hasZero A) (AddMonoid_isAddComm A)
-       (AddGroup_hasNeg A)
+       (hasMagma A) (isSemigroup A) (hasUnit A)
+       (hasInverse A) (AbGroup_isCommMagma A)
        {|mul_add_l := _
        ; mul_add_r := _
        |}.
@@ -45,7 +44,7 @@ Minks.Struct OneObjPreadditive
 
 Program Definition RingOneObj (R : Ring) : OneObjPreadditive
   := OneObjPreadditiveOfOneObj (MonoidOneObj R)
-    {|hom_add_group _ _ := AddGroupToHasAddGroup R|}
+    {|hom_add_group _ _ := Rng_HasAbGroup R|}
     {|comp_add_l := _
     ; comp_add_r := _
     |}.
@@ -67,7 +66,7 @@ Definition OneObjRing (C : OneObjPreadditive) := EndRing C (sole C).
 
 Program Definition Rings : Cat
   := @RestrictedCat Monoids Ring RingToMonoid
-       (λ R S f, @is_additive R S f.1) _ _.
+       (λ R S f, @is_additive (RngToAbGroup R) (RngToAbGroup S) f.1) _ _.
 Next Obligation. intros x y. reflexivity. Qed.
 Next Obligation.
   rename X0 into Hg, X1 into Hf.

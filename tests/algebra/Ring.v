@@ -3,7 +3,7 @@ From Cats Require Import
   Instance.Bool.Field
   Instance.Nat.Semiring.
 
-Local Open Scope algebra_scope.
+Local Open Scope ring_scope.
 
 (** The same expressions must select the two different components. *)
 
@@ -27,6 +27,19 @@ Example chosen_ops
 Example ring_product : x ⋅ y = @mul R (Ring_hasMul R) x y := eq_refl.
 Example ring_sum : x + y = @mul R (Ring_hasAdd R) x y := eq_refl.
 
+(** A negative in the first argument must not redirect multiplication
+    to the group operation of the additive view. *)
+
+Example mixed_product : (- x) ⋅ y = @mul R (Ring_hasMul R) (- x) y
+  := eq_refl.
+
+Example additive_view
+  : AbGroup_hasMagma (RngToAbGroup R) = Ring_hasAdd R
+  := eq_refl.
+
+Example mixed_assoc : x + y + z ≈S x + (y + z).
+Proof. rewrite add_assoc. reflexivity. Qed.
+
 Example derived_zero : x ⋅ 0 ≈S (0 : R).
 Proof. rewrite mul_zero_r. reflexivity. Qed.
 
@@ -37,10 +50,29 @@ Example distribute : (x + y) ⋅ z ≈S x ⋅ z + y ⋅ z.
 Proof. rewrite mul_add_r. reflexivity. Qed.
 
 Example shared_semiring
-  : SemiringToAddMonoid (RingToSemiring R) = RingToAddMonoid R
+  : Semiring_HasCommMonoid (RingToSemiring R) = Rng_HasCommMonoid R
   := eq_refl.
 
 End Operations.
+
+(** When both operations commute, only the designated additive
+    components may supply the sum and its unit. *)
+
+Example two_monoids (R : CommRing) (x y z : R)
+  : x ⋅ y + z = @mul R (CommRing_hasAdd R) (mul x y) z
+  := eq_refl.
+
+Example comm_ring_zero (R : CommRing)
+  : (0 : R) = @mul_unit R _ (CommRing_hasZero R)
+  := eq_refl.
+
+Example comm_ring_product (R : CommRing) (x y : R)
+  : mul x y = @mul R (CommRing_hasMul R) x y
+  := eq_refl.
+
+Example commute_both (R : CommRing) (x y z : R)
+  : x ⋅ y + z ≈S z + y ⋅ x.
+Proof. rewrite add_comm, (mul_comm x y). reflexivity. Qed.
 
 Example shared_rng (R : CommRing)
   : RingToRng (CommRingToRing R) = CommRngToRng (CommRingToCommRng R)
@@ -67,7 +99,7 @@ Proof. apply (recip_proper h h'). reflexivity. Qed.
 Example large_units : AbGroup@{v e k} := NonzeroAbGroup F.
 
 Example inverse_computes (h : nonzero x)
-  : ((x; h) : large_units)⁻¹.1 = recip x h
+  : (((x; h) : large_units)⁻¹)%alg.1 = recip x h
   := eq_refl.
 
 Example iso_inverse (h : nonzero x)
@@ -86,6 +118,7 @@ End Division.
 
 Example characteristic_two : (1 : BoolField) + 1 = false := eq_refl.
 Example bool_product : (1 : BoolField) ⋅ 1 = true := eq_refl.
+Example bool_mul : mul (true : BoolField) true = true := eq_refl.
 Example bool_inverse : recip (1 : BoolField) one_ne_zero = true := eq_refl.
 
 Example zero_not_iso : ¬ @is_iso B(BoolField) tt tt 0.
