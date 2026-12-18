@@ -1,7 +1,8 @@
 From Cats Require Export
   Algebra.Monoid.Core.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Commutative Coefficients
 

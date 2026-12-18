@@ -7,8 +7,10 @@ From Stdlib Require Import
   Arith.PeanoNat
   Lia.
 
-Local Open Scope nat_scope.
-Local Open Scope algebra_scope.
+#[local]
+Open Scope nat_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Products of Consecutive Arrows in a Monoid
 
@@ -50,7 +52,8 @@ Defined.
 
 (** 段积保持元组相等及有限端点相等。 *)
 
-Global Instance monoid_segment_proper {n : nat}
+#[global]
+Instance monoid_segment_proper {n : nat}
   : Proper (carrier_equiv (M ^S n) ==> eq ==> eq ==> carrier_equiv M)
       (@monoid_segment n).
 Proof.
@@ -138,7 +141,8 @@ Definition monoid_chain_sub {m n : nat}
 
 (** 替换保持箭头链相等。 *)
 
-Global Instance monoid_chain_sub_proper
+#[global]
+Instance monoid_chain_sub_proper
     {m n : nat}
     (f : Ordinal m → Ordinal n)
   : Proper (carrier_equiv (M ^S n) ==> carrier_equiv (M ^S m))

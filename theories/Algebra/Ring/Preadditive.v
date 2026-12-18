@@ -1,11 +1,12 @@
 From Cats Require Export
-  Algebra.Ring.Core
+  Algebra.Ring.Category
   Algebra.Monoid.Presentation
   Cat.Preadditive.
 From Cats Require Import
   Cat.Restricted.
 
-Local Open Scope ring_scope.
+#[local]
+Open Scope ring_scope.
 
 (** * Rings and Preadditive Categories
 
@@ -21,7 +22,8 @@ Local Open Scope ring_scope.
 Section Endomorphisms.
 Context (C : Cat) `{!HasPreadditive C} (X : C).
 
-Program Definition EndRing
+#[program]
+Definition EndRing
   : Ring
   := let A := HomGroup X X in
      RingOfMonoid (EndMonoid C X)
@@ -43,7 +45,8 @@ End Endomorphisms.
 Minks.Struct OneObjPreadditive
   extends OneObj, PreadditiveCat.
 
-Program Definition RingOneObj (R : Ring)
+#[program]
+Definition RingOneObj (R : Ring)
   : OneObjPreadditive
   := OneObjPreadditiveOfOneObj (MonoidOneObj R)
     {|hom_add_group _ _ := Rng_HasAbGroup R|}
@@ -67,20 +70,8 @@ Definition OneObjRing (C : OneObjPreadditive)
     同时限制已有幺半群比较的两侧。环同态保持一。
     函子相等在指定对象处按固定的端点比较检验。 *)
 
-Program Definition RingCat
-  : Cat
-  := @RestrictedCat MonoidCat Ring RingToMonoid
-       (λ R S f,
-         @is_additive (RngToAbGroup R) (RngToAbGroup S) f.1) _ _.
-Next Obligation. intros x y. reflexivity. Qed.
-Next Obligation.
-  rename X0 into Hg, X1 into Hf.
-  intros x y. transitivity (g.1 (f.1 x + f.1 y)).
-  - apply (func_proper g.1). apply Hf.
-  - apply Hg.
-Qed.
-
-Program Definition OneObjPreadditiveCat
+#[program]
+Definition OneObjPreadditiveCat
   : Cat
   := @RestrictedCat OneObjCat OneObjPreadditive
        OneObjPreadditiveToOneObj
@@ -107,7 +98,8 @@ Proof.
   rewrite !sole_arrow_end. reflexivity.
 Qed.
 
-Program Definition RingOneObjF
+#[program]
+Definition RingOneObjF
   : Fct RingCat OneObjPreadditiveCat
   := MakeFct
     {|fobj := RingOneObj
@@ -123,7 +115,8 @@ Next Obligation. intros f g E x. apply E. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Program Definition OneObjRingF
+#[program]
+Definition OneObjRingF
   : Fct OneObjPreadditiveCat RingCat
   := MakeFct
     {|fobj := OneObjRing
@@ -155,7 +148,8 @@ Next Obligation. intro x. exact (one_map_comp f.1 g.1 x). Qed.
     环一侧的比较在元素上是恒等。另一侧沿用原单对象范畴的嵌入函子
     及其逆函子，并补上加性见证。 *)
 
-Program Definition ring_one_obj_iso
+#[program]
+Definition ring_one_obj_iso
   : OneObjRingF ∘F RingOneObjF ≅N IdF
   := (MakeNat {|nt R := (monoid_map_id R; _)|}
         {|nat_naturality := _|};
@@ -166,7 +160,8 @@ Next Obligation. intros x y. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Program Definition one_obj_ring_iso
+#[program]
+Definition one_obj_ring_iso
   : RingOneObjF ∘F OneObjRingF ≅N IdF
   := (MakeNat {|nt C := (EndMonoidInclusionF C (sole C); _)|}
         {|nat_naturality := _|};

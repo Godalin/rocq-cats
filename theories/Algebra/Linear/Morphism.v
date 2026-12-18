@@ -1,14 +1,15 @@
 From Cats Require Export
   Algebra.Linear.Core
-  Algebra.Group.Preadditive.
-From Cats Require Import
-  Instance.Set.Core.
+  Algebra.Group.Morphism.
 From Cats.Set Require Import
   Subset.
 
-Local Open Scope algebra_scope.
-Local Open Scope additive_scope.
-Local Open Scope linear_scope.
+#[local]
+Open Scope algebra_scope.
+#[local]
+Open Scope additive_scope.
+#[local]
+Open Scope linear_scope.
 
 (** * Linear Maps
 
@@ -35,12 +36,14 @@ Definition linear_add_map {V W : LeftModule R}
   : AddMapS V W
   := AddMapOfSums (fst f.2).
 
-Program Definition linear_id (V : LeftModule R)
+#[program]
+Definition linear_id (V : LeftModule R)
   : LinearMapS V V
   := (id_resp; _).
 Next Obligation. split; intros x y; reflexivity. Qed.
 
-Program Definition linear_comp
+#[program]
+Definition linear_comp
     {U V W : LeftModule R}
     (g : LinearMapS V W) (f : LinearMapS U V)
   : LinearMapS U W
@@ -55,87 +58,39 @@ Next Obligation.
     + apply Kg.
 Qed.
 
-End Linearity.
+(** The default addition on linear maps is pointwise. *)
 
-(** ** Modules over One Ring
+(** 线性映射默认采用逐点加法。 *)
 
-    Forgetting the action keeps the same maps and
-    their addition laws. *)
-
-(** ** 固定环上的模
-
-    忘掉作用后保留原映射及其加法保持律。 *)
-
-Section ModuleCategory.
-Context (R : Ring).
-
-Program Definition ModuleCat
-  : Cat
-  := MakeCat (LeftModule R)
-    {|CatHomSet := LinearMapS
-    ; cat_id := linear_id
-    ; cat_comp _ _ _ := linear_comp
-    |}.
+#[global, program]
+Instance LinearMapS_HasAbGroup
+    (V W : LeftModule R)
+  : HasAbGroup (LinearMapS V W)
+  := @SubsetS_HasAbGroup V W (@is_linear V W) _ _ _.
 Next Obligation.
-  intros g g' E f f' H x. transitivity (g.1 (f'.1 x)).
-  - apply (func_proper g.1). apply H.
-  - apply E.
+  rename X into Hf, X0 into Hg. split.
+  - exact (sum_additive (fst Hf) (fst Hg)).
+  - intros a x. cbn. rewrite (snd Hf a x), (snd Hg a x).
+    symmetry. apply scale_sum.
 Qed.
-Next Obligation. intro x. reflexivity. Qed.
-Next Obligation. intro x. reflexivity. Qed.
-Next Obligation. intro x. reflexivity. Qed.
+Next Obligation.
+  split; [apply zero_additive|].
+  intros a x. symmetry. apply scale_zero_r.
+Qed.
+Next Obligation.
+  rename X into Hf. split; [exact (neg_additive (fst Hf))|].
+  intros a x. cbn. rewrite (snd Hf a x). symmetry. apply scale_neg_r.
+Qed.
 
-Program Definition ModuleForgetF
-  : Fct ModuleCat AbGroupCat
-  := MakeFct
-    {|fobj V := V
-    ; fmap _ _ := linear_add_map
-    ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-    |}.
-Next Obligation. intros f g E x. apply E. Qed.
-Next Obligation. intro x. reflexivity. Qed.
-Next Obligation. intro x. reflexivity. Qed.
+(** Each vector gives a linear map from the regular module. *)
 
-End ModuleCategory.
+(** 每个向量给出从正则模出发的线性映射。 *)
 
-Definition VectorSpaceCat (K : Field)
-  := ModuleCat K.
-
-(** ** Evaluation at One
-
-    A linear map out of the regular module is determined by the
-    image of one. Conversely every vector defines such a map. *)
-
-(** ** 在单位元处求值
-
-    从正则模出发的线性映射由一的像确定。
-    反过来每个向量都给出这样的映射。 *)
-
-Section Evaluation.
-Context {R : Ring} (V : LeftModule R).
-
-Program Definition orbit_linear (x : V)
+#[program]
+Definition orbit_linear (V : LeftModule R)
+    (x : V)
   : LinearMapS (RegularModule R) V
   := (orbit_resp x; (orbit_additive x, _)).
 Next Obligation. apply scale_mul. Qed.
 
-Program Definition eval_one_iso
-  : LinearMapS (RegularModule R) V ≅[SetCat] V
-  := (MakeFunS_resp {|resp_func f := f.1 (1 : R)|};
-      (MakeFunS_resp {|resp_func := orbit_linear|}; (_, _))).
-Next Obligation. intros f g E. apply E. Qed.
-Next Obligation.
-  intros x y H a. apply scale_proper; [reflexivity|exact H].
-Qed.
-Next Obligation.
-  intros f a. transitivity (f.1 ((a : R) ⋅ 1)).
-  - symmetry. apply (snd f.2).
-  - apply (func_proper f.1). apply mul_unit_r.
-Qed.
-Next Obligation. intro x. apply scale_one. Qed.
-
-End Evaluation.
+End Linearity.

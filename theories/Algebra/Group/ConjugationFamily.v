@@ -34,7 +34,8 @@ Context (C : Cat) `(HC : !IsGpd C).
 (** 保留给定固定范畴上的逆组件。函子律返回自然同构数据，
     因此其所选比较映射保持透明。 *)
 
-Program Definition GpdEndMonoidFamilyF
+#[program]
+Definition GpdEndMonoidFamilyF
   : Fct C CatCat
   := MakeFct
     {|fobj X := B(EndMonoid C X)

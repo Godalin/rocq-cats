@@ -7,7 +7,8 @@ From Cats Require Import
   Cat.Functor.Core
   Cat.Product.Core.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * The Square of a Monoid
 
@@ -28,7 +29,8 @@ Let P := EndMonoid (B(M) ×C B(M)) (tt, tt).
 
 (** ** 投影与嵌入 *)
 
-Program Definition MonoidSquareFstF
+#[program]
+Definition MonoidSquareFstF
   : Fct B(P) B(M)
   := MakeFct
     {|fobj _ := tt
@@ -43,7 +45,8 @@ Next Obligation. intros [a b] [c d] [H K]. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
 
-Program Definition MonoidSquareInlF
+#[program]
+Definition MonoidSquareInlF
   : Fct B(M) B(P)
   := MakeFct
     {|fobj _ := tt
@@ -75,7 +78,8 @@ Proof. reflexivity. Qed.
 
 Context `{HC : !IsCommMagma M}.
 
-Program Definition MonoidSquareMulF
+#[program]
+Definition MonoidSquareMulF
   : Fct B(P) B(M)
   := MakeFct
     {|fobj _ := tt

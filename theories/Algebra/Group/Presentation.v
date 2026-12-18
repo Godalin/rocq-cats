@@ -1,6 +1,5 @@
 From Cats Require Export
   Algebra.Group.Category
-  Algebra.Group.Morphism
   Algebra.Monoid.Presentation.
 
 (** * Groups as Strict One-Object Groupoids
@@ -27,7 +26,8 @@ Definition OneObjGpdGroup (C : OneObjGpd)
 
 (** 幺半群比较的态射作用已经保持逆。两个函子均沿用原映射和函子律。 *)
 
-Program Definition GroupOneObjGpdF
+#[program]
+Definition GroupOneObjGpdF
   : Fct GroupCat OneObjGpdCat
   := MakeFct
     {|fobj := GroupOneObjGpd
@@ -42,7 +42,8 @@ Next Obligation. intros f g E x. exact (E x). Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Program Definition OneObjGpdGroupF
+#[program]
+Definition OneObjGpdGroupF
   : Fct OneObjGpdCat GroupCat
   := MakeFct
     {|fobj := OneObjGpdGroup
@@ -63,7 +64,8 @@ Next Obligation. intro x. exact (@one_map_comp X Y Z f g x). Qed.
 (** 两个自然比较都由底层幺半群的比较限制而来。
     逆分量沿用原映射和函子。 *)
 
-Program Definition group_one_obj_roundtrip_iso
+#[program]
+Definition group_one_obj_roundtrip_iso
   : OneObjGpdGroupF ∘F GroupOneObjGpdF ≅N @IdF GroupCat
   := (MakeNat {|nt G := monoid_one_obj_roundtrip_iso.1 G|}
       {|nat_naturality := _|};
@@ -72,7 +74,8 @@ Next Obligation.
   exact (nat_naturality monoid_one_obj_roundtrip_iso.1 f).
 Qed.
 
-Program Definition one_obj_group_roundtrip_iso
+#[program]
+Definition one_obj_group_roundtrip_iso
   : GroupOneObjGpdF ∘F OneObjGpdGroupF ≅N @IdF OneObjGpdCat
   := (MakeNat {|nt C := one_obj_monoid_roundtrip_iso.1 C|}
       {|nat_naturality := _|};

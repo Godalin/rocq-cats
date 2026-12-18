@@ -7,7 +7,8 @@ From Cats Require Import
   Instance.Set.Core
   Instance.Set.Hom.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Actions and Equivariant Maps
 
@@ -35,7 +36,8 @@ Definition act (F : Fct B(M) C) (m : M)
   : Hom (F tt) (F tt)
   := fmap F (X := tt) (Y := tt) m.
 
-Global Instance act_proper (F : Fct B(M) C)
+#[global]
+Instance act_proper (F : Fct B(M) C)
   : Proper ([≈S] ==> ≈[F tt,F tt]) (act F).
 Proof. intros m n E. unfold act. now apply fmap_proper. Qed.
 
@@ -54,7 +56,8 @@ Qed.
 
 (** 读出函子对环路的作用即可恢复表示。 *)
 
-Program Definition action_map (F : Fct B(M) C)
+#[program]
+Definition action_map (F : Fct B(M) C)
   : MonoidMapS M (EndMonoid C (F tt))
   := (MakeFunS_resp {|resp_func := act F|}; (act_unit F, act_mul F)).
 
@@ -84,7 +87,8 @@ Definition nat_equivariant (α : F ⇒ G)
   : is_equivariant (α tt)
   := λ m, nat_naturality α (X := tt) (Y := tt) m.
 
-Program Definition EquivariantN
+#[program]
+Definition EquivariantN
     {f : Hom (F tt) (G tt)}
     (H : is_equivariant f)
   : F ⇒ G

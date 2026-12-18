@@ -1,5 +1,5 @@
 From Cats Require Export
-  Algebra.Group.Abelian
+  Algebra.Group.Morphism
   Cat.Core
   Cat.Functor.Core.
 From Cats Require Import

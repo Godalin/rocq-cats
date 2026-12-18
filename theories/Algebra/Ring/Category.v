@@ -1,11 +1,28 @@
 From Cats Require Export
   Algebra.Ring.Division
-  Algebra.Group.Category
-  Algebra.Group.Morphism.
+  Algebra.Ring.Morphism
+  Algebra.Group.Category.
 From Cats Require Import
-  Cat.Groupoid.CoreGpd.
+  Cat.Groupoid.CoreGpd
+  Cat.Restricted.
 
-Local Open Scope ring_scope.
+#[local]
+Open Scope ring_scope.
+
+(** * The Category of Rings
+
+    Restrict multiplicative monoid maps to additive ones.
+    Each hom-setoid is [RingMapS R S]. *)
+
+(** * 环范畴
+
+    将乘法幺半群同态限制为保加法的同态，
+    得到态射广集 [RingMapS R S]。 *)
+
+Definition RingCat
+  : Cat
+  := @RestrictedCat MonoidCat Ring RingToMonoid
+       is_ring_map is_ring_map_id is_ring_map_comp.
 
 (** * Units and Automorphisms
 
@@ -53,7 +70,8 @@ Defined.
 Section Comparison.
 Context (D : DivRing).
 
-Program Definition NonzeroToUnit
+#[program]
+Definition NonzeroToUnit
   : MonoidMapS (NonzeroGroup D) (UnitGroup D)
   := (MakeFunS_resp
         {|resp_func x := (x.1; fst (nonzero_iff_iso x.1) x.2)|}; _).
@@ -64,7 +82,8 @@ Next Obligation.
   - intros x y. change (x.1 ⋅ y.1 ≈S x.1 ⋅ y.1). reflexivity.
 Qed.
 
-Program Definition UnitToNonzero
+#[program]
+Definition UnitToNonzero
   : MonoidMapS (UnitGroup D) (NonzeroGroup D)
   := (MakeFunS_resp
         {|resp_func x := (x.1; snd (nonzero_iff_iso x.1) x.2)|}; _).
@@ -75,7 +94,8 @@ Next Obligation.
   - intros x y. change (x.1 ⋅ y.1 ≈S x.1 ⋅ y.1). reflexivity.
 Qed.
 
-Program Definition NonzeroUnitIso
+#[program]
+Definition NonzeroUnitIso
   : NonzeroGroup D ≅[GroupCat] UnitGroup D
   := (NonzeroToUnit; (UnitToNonzero; (_, _))).
 Next Obligation. intro x. change (x.1 ≈S x.1). reflexivity. Qed.

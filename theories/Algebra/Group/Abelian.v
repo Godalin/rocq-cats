@@ -1,10 +1,9 @@
 From Cats Require Export
   Algebra.Group.Core
   Algebra.Monoid.Commutative.
-From Cats Require Import
-  Algebra.Group.Equation.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Abelian Groups
 
@@ -30,34 +29,3 @@ Lemma inv_mul_comm {G : Group}
 Proof.
   rewrite inv_mul. apply mul_comm.
 Qed.
-
-(** ** Additive Maps
-
-    A respectful map preserving sums preserves zero by cancellation.
-    It then takes negatives to negatives by uniqueness. *)
-
-(** ** 加法映射
-
-    保持和的保相等映射由消去律保持零元，再由唯一性保持相反数。 *)
-
-Section AdditiveMaps.
-Local Open Scope additive_scope.
-Context {A B : AbGroup}.
-
-Definition is_additive (f : A →r B)
-  := is_magma_map A B f.
-
-Context {f : A →r B} (H : is_additive f).
-
-Lemma additive_zero
-  : f 0 ≈S 0.
-Proof. exact (magma_map_unit H). Qed.
-
-Lemma additive_neg (x : A)
-  : f (- x) ≈S - (f x).
-Proof.
-  apply (@inv_unique B). rewrite <- (H (- x) x), mul_inv_l.
-  apply additive_zero.
-Qed.
-
-End AdditiveMaps.

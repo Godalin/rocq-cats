@@ -1,5 +1,5 @@
 From Cats Require Import
-  Algebra.Group.Morphism
+  Algebra.Group.Category
   Algebra.Ring.Core
   Instance.Bool.Commutative
   Instance.Bool.Field

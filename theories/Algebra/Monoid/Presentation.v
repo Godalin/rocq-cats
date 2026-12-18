@@ -1,9 +1,9 @@
 From Cats Require Export
-  Algebra.Monoid.Morphism
   Algebra.Monoid.Category
   Cat.OneObject.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Monoids as Strict One-Object Categories
 
@@ -17,7 +17,8 @@ Local Open Scope algebra_scope.
     乘法顺序与复合一致。以 [unit] 为对象类型的呈现对同态具有函子性。
     反过来，函子在指定自态射上的作用保持同样的顺序。 *)
 
-Program Definition MonoidOneObj (M : Monoid)
+#[program]
+Definition MonoidOneObj (M : Monoid)
   : OneObj
   := MakeOneObj (MonoidOneObjCat M) {|sole := tt|}.
 
@@ -44,7 +45,8 @@ Proof.
   destruct (F tt), (G tt). exact (E x).
 Defined.
 
-Program Definition MonoidMapF {M N : Monoid}
+#[program]
+Definition MonoidMapF {M N : Monoid}
     (f : MonoidMapS M N)
   : Fct (MonoidOneObjCat M) (MonoidOneObjCat N)
   := MakeFct
@@ -60,7 +62,8 @@ Next Obligation. exact (func_proper f.1). Qed.
 Next Obligation. exact (fst f.2). Qed.
 Next Obligation. apply (snd f.2). Qed.
 
-Program Definition MonoidOneObjF
+#[program]
+Definition MonoidOneObjF
   : Fct MonoidCat OneObjCat
   := MakeFct
     {|fobj := MonoidOneObj
@@ -87,7 +90,8 @@ Next Obligation. intro x. reflexivity. Qed.
 Definition OneObjMonoid (C : OneObj)
   := EndMonoid C (sole C).
 
-Program Definition one_monoid_map {C D : OneObj}
+#[program]
+Definition one_monoid_map {C D : OneObj}
     (F : Fct C D)
   : MonoidMapS (OneObjMonoid C) (OneObjMonoid D)
   := (MakeFunS_resp {|resp_func := one_map F|}; _).
@@ -101,7 +105,8 @@ Next Obligation.
     rewrite fmap_comp. apply sole_arrow_comp.
 Qed.
 
-Program Definition OneObjMonoidF
+#[program]
+Definition OneObjMonoidF
   : Fct OneObjCat MonoidCat
   := MakeFct
     {|fobj := OneObjMonoid
@@ -127,7 +132,8 @@ Next Obligation. intro x. apply one_map_comp. Qed.
     在幺半群上，底层映射是恒等映射。在范畴上，比较函子嵌入指定对象，
     逆函子把每个态射的端点对齐到该对象。 *)
 
-Program Definition SoleEndF (C : OneObj)
+#[program]
+Definition SoleEndF (C : OneObj)
   : Fct C (MonoidOneObjCat (OneObjMonoid C))
   := MakeFct
     {|fobj _ := tt
@@ -141,7 +147,8 @@ Program Definition SoleEndF (C : OneObj)
 Next Obligation. exact (sole_arrow_id X). Qed.
 Next Obligation. exact (sole_arrow_comp f g). Qed.
 
-Program Definition MonoidOneObjRoundtripN
+#[program]
+Definition MonoidOneObjRoundtripN
   : OneObjMonoidF ∘F MonoidOneObjF ⇒ @IdF MonoidCat
   := MakeNat {|nt M := monoid_map_id M|} {|nat_naturality := _|}.
 Next Obligation. intro x. reflexivity. Qed.
@@ -153,7 +160,8 @@ Proof.
   exists (monoid_map_id M). split; intro x; reflexivity.
 Defined.
 
-Program Definition OneObjMonoidRoundtripN
+#[program]
+Definition OneObjMonoidRoundtripN
   : MonoidOneObjF ∘F OneObjMonoidF ⇒ @IdF OneObjCat
   := MakeNat {|nt C := EndMonoidInclusionF C (sole C)|}
       {|nat_naturality := _|}.

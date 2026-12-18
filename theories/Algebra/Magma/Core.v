@@ -3,9 +3,9 @@ From Cats.Set Require Export
 
 (** * Magmas on Sets
 
-    A magma supplies only a respectful binary operation. Associativity,
-    units and inverses belong to stronger structures. Equality remains
-    the setoid's specified Type-valued relation. *)
+    A magma adds one respectful binary operation to a setoid,
+    keeping its Type-valued equality. Stronger structures add
+    associativity, units and inverses. *)
 
 (** * 广集上的原群
 
@@ -53,14 +53,16 @@ Infix "+"
   (at level 50, left associativity)
   : additive_scope.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** Left multiplication is respectful without an
     associativity or unit assumption. *)
 
 (** 左乘保持相等，无须结合律或单位元前提。 *)
 
-Program Definition mul_l_resp {M : Magma} (x : M)
+#[program]
+Definition mul_l_resp {M : Magma} (x : M)
   : M →r M
   := MakeFunS_resp {|resp_func y := x ⋅ y|}.
 Next Obligation.
@@ -71,7 +73,8 @@ Qed.
 
 (** 右乘在同样的较弱前提下保持相等。 *)
 
-Program Definition mul_r_resp {M : Magma} (y : M)
+#[program]
+Definition mul_r_resp {M : Magma} (y : M)
   : M →r M
   := MakeFunS_resp {|resp_func x := x ⋅ y|}.
 Next Obligation.
@@ -94,34 +97,26 @@ Notation "'(−⋅' y ')'"
   (at level 0)
   : algebra_scope.
 
-(** Left multiplication also respects its fixed factor, using
-    pointwise equality of respectful maps rather
-    than equality of function records. *)
+(** Equal left factors give pointwise equal maps. *)
 
-(** 左乘也保持固定因子的相等，使用保相等映射的逐点相等，
-    不比较函数记录。 *)
+(** 相等的左因子给出逐点相等的左乘映射。 *)
 
-Global Instance mul_l_proper {M : Magma}
+#[global]
+Instance mul_l_proper {M : Magma}
   : Proper ([≈S] ==> carrier_equiv (M →S M))
       (λ x : M, (x ⋅−)).
 Proof.
   intros x y H z. cbn. rewrite H. reflexivity.
 Qed.
 
-(** Right multiplication respects its fixed factor pointwise. *)
+(** Equal right factors give pointwise equal maps. *)
 
-(** 右乘逐点保持固定因子的相等。 *)
+(** 相等的右因子给出逐点相等的右乘映射。 *)
 
-Global Instance mul_r_proper {M : Magma}
+#[global]
+Instance mul_r_proper {M : Magma}
   : Proper ([≈S] ==> carrier_equiv (M →S M))
       (λ y : M, (−⋅ y)).
 Proof.
   intros x y H z. cbn. rewrite H. reflexivity.
 Qed.
-
-(** Preservation of multiplication requires no algebraic laws. *)
-
-(** 保持选定运算的映射无需假定运算满足任何定律。 *)
-
-Definition is_magma_map (M N : Magma) (f : M →r N)
-  := ∀ x y, f (x ⋅ y) ≈S f x ⋅ f y.

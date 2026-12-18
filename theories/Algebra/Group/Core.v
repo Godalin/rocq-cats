@@ -1,7 +1,8 @@
 From Cats Require Export
   Algebra.Monoid.Core.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Groups on Sets
 
@@ -82,7 +83,8 @@ Qed.
 
 (** 任意给定双侧逆保持幺半群指定的相等，无须选定逆扩充或完整群。 *)
 
-Global Instance inv_proper
+#[global]
+Instance inv_proper
     {M : Monoid} {i : M → M}
     `{Hi : !IsInv M i}
   : Proper (carrier_equiv M ==> carrier_equiv M) i.
@@ -98,7 +100,8 @@ Qed.
 (** 在固定广集上，给定逆运算和结合律即可复用上述证明，
     无需在上下文中另给打包幺半群。 *)
 
-Global Instance selected_inv_proper {S : SetC}
+#[global]
+Instance selected_inv_proper {S : SetC}
     `{M : !HasMagma S} `{U : !@HasUnit S M}
     `{I : !@HasInv S M U} `{H : !@IsSemigroup S M}
   : Proper ([≈S] ==> [≈S]) (@inv S M U I)
@@ -180,7 +183,8 @@ Qed.
 
 (** 将群逆组合为保相等映射。 *)
 
-Program Definition inv_resp
+#[program]
+Definition inv_resp
   : G →r G
   := MakeFunS_resp
     {|resp_func x := x⁻¹

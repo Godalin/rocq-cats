@@ -6,7 +6,8 @@ From Cats Require Import
   Cat.Groupoid.Functor
   Cat.Functor.Core.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Conjugation of Endomorphism Groups
 

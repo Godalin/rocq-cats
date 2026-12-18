@@ -1,5 +1,6 @@
 From Cats Require Export
-  Algebra.Linear.Morphism.
+  Algebra.Linear.Category
+  Algebra.Group.Preadditive.
 
 (** * Preadditivity of Modules
 
@@ -14,34 +15,13 @@ From Cats Require Export
 Section LinearAddition.
 Context {R : Ring}.
 
-(** The default addition on linear maps is pointwise. *)
-
-(** 线性映射默认采用逐点加法。 *)
-
-Global Program Instance LinearMapS_HasAbGroup
-    (V W : LeftModule R)
-  : HasAbGroup (LinearMapS V W)
-  := @SubsetS_HasAbGroup V W (@is_linear R V W) _ _ _.
-Next Obligation.
-  rename X into Hf, X0 into Hg. split.
-  - exact (sum_additive (fst Hf) (fst Hg)).
-  - intros a x. cbn. rewrite (snd Hf a x), (snd Hg a x).
-    symmetry. apply scale_sum.
-Qed.
-Next Obligation.
-  split; [apply zero_additive|].
-  intros a x. symmetry. apply scale_zero_r.
-Qed.
-Next Obligation.
-  rename X into Hf. split; [exact (neg_additive (fst Hf))|].
-  intros a x. cbn. rewrite (snd Hf a x). symmetry. apply scale_neg_r.
-Qed.
-
-Global Program Instance ModuleCat_HasHomAddition
+#[global, program]
+Instance ModuleCat_HasHomAddition
   : HasHomAddition (ModuleCat R)
   := {|hom_add_group := LinearMapS_HasAbGroup|}.
 
-Global Program Instance ModuleCat_IsBilinear
+#[global, program]
+Instance ModuleCat_IsBilinear
   : IsBilinear (ModuleCat R)
   :=
   {|comp_add_l := _
@@ -50,7 +30,8 @@ Global Program Instance ModuleCat_IsBilinear
 Next Obligation. intro x. apply (fst h.2). Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Global Instance ModuleForgetF_IsAdditiveF
+#[global]
+Instance ModuleForgetF_IsAdditiveF
   : IsAdditiveF (ModuleForgetF R).
 Proof. constructor. intros V W f g x. reflexivity. Qed.
 

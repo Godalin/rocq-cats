@@ -18,7 +18,8 @@ From Cats Require Import
 Section Representation.
 Context {R : Ring}.
 
-Program Definition ModuleActionF
+#[program]
+Definition ModuleActionF
     (V : LeftModule R)
   : Fct (RingOneObj R) AbGroupCat
   := MakeFct
@@ -36,7 +37,8 @@ Qed.
 Next Obligation. intro x. apply scale_one. Qed.
 Next Obligation. intro x. apply scale_mul. Qed.
 
-Global Instance ModuleActionF_IsAdditiveF
+#[global]
+Instance ModuleActionF_IsAdditiveF
     (V : LeftModule R)
   : IsAdditiveF (ModuleActionF V).
 Proof. constructor. intros X Y a b x. apply scale_add. Qed.
@@ -50,7 +52,8 @@ Definition ModuleRepresentation (V : LeftModule R)
 
 (** 反向在唯一对象处求值。函子律给出作用律，每个态射已经保持和。 *)
 
-Program Definition ModuleOfRepresentation
+#[program]
+Definition ModuleOfRepresentation
     (F : AdditiveFct (RingOneObj R) AbGroupCat)
   : LeftModule R
   := MakeLeftModule R (F tt)
@@ -113,7 +116,8 @@ Context (R : Ring).
 Definition RepresentationCat
   := AdditiveFctCat (RingOneObj R) AbGroupCat.
 
-Program Definition ModuleRepresentationF
+#[program]
+Definition ModuleRepresentationF
   : Fct (ModuleCat R) RepresentationCat
   := MakeFct
     {|fobj := ModuleRepresentation
@@ -128,7 +132,8 @@ Next Obligation. intros f g E [] x. apply E. Qed.
 Next Obligation. intros [] x. reflexivity. Qed.
 Next Obligation. intros [] x. reflexivity. Qed.
 
-Program Definition RepresentationModuleF
+#[program]
+Definition RepresentationModuleF
   : Fct RepresentationCat (ModuleCat R)
   := MakeFct
     {|fobj := ModuleOfRepresentation
@@ -143,7 +148,8 @@ Next Obligation. intros α β E. exact (E tt). Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Program Definition module_representation_iso
+#[program]
+Definition module_representation_iso
   : RepresentationModuleF ∘F ModuleRepresentationF ≅N IdF
   := (MakeNat {|nt V := linear_id V|} {|nat_naturality := _|};
       λ V, (linear_id V; (_, _))).
@@ -151,7 +157,8 @@ Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-Program Definition representation_module_iso
+#[program]
+Definition representation_module_iso
   : ModuleRepresentationF ∘F RepresentationModuleF
     ≅N IdF
   := (MakeNat
@@ -201,7 +208,8 @@ End ModuleEquivalence.
 Section HomModules.
 Context {C : Cat} `{!HasPreadditive C}.
 
-Program Definition HomModule (X Y : C)
+#[program]
+Definition HomModule (X Y : C)
   : LeftModule (EndRing C Y)
   := MakeLeftModule (EndRing C Y) (HomGroup X Y)
     {|scale g f := g ∘ f

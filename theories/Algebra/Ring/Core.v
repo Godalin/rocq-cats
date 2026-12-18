@@ -91,13 +91,15 @@ Minks.Struct CommRing
 
 (** 加法组件提供两个相对接口，环的打包幺半群仍选取乘法。 *)
 
-Global Instance Semiring_HasCommMonoid
+#[global]
+Instance Semiring_HasCommMonoid
     (R : Semiring)
   : HasCommMonoid R
   := MakeHasCommMonoid R (Semiring_hasAdd R) (Semiring_isAddAssoc R)
        (Semiring_hasZero R) (Semiring_isAddComm R).
 
-Global Instance Rng_HasAbGroup (R : Rng)
+#[global]
+Instance Rng_HasAbGroup (R : Rng)
   : HasAbGroup R
   := MakeHasAbGroup R (Rng_hasAdd R) (Rng_isAddAssoc R)
        (Rng_hasZero R) (Rng_hasNeg R) (Rng_isAddComm R).
@@ -106,7 +108,8 @@ Definition RngToAbGroup (R : Rng)
   : AbGroup
   := AbGroupOfHasAbGroup R (Rng_HasAbGroup R).
 
-Global Instance Rng_HasCommMonoid (R : Rng)
+#[global]
+Instance Rng_HasCommMonoid (R : Rng)
   : HasCommMonoid R
   := CommMonoidToHasCommMonoid (RngToAbGroup R).
 
@@ -130,7 +133,8 @@ Canonical CommRingToRing.
 
 Declare Scope ring_scope.
 Delimit Scope ring_scope with ring.
-Local Open Scope ring_scope.
+#[local]
+Open Scope ring_scope.
 
 Infix "⋅"
   := (@mul _ (hasMagma _))
@@ -208,7 +212,8 @@ Definition add_cancel_l (x y z : R)
   : x + y ≈S x + z → y ≈S z
   := @mul_cancel_l G x y z.
 
-Global Instance Rng_IsAbsorbing
+#[global]
+Instance Rng_IsAbsorbing
   : IsAbsorbing R (Rng_hasAdd R) (Rng_hasMul R) (Rng_hasZero R).
 Proof.
   constructor; intro x.

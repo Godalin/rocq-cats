@@ -1,11 +1,16 @@
 From Cats Require Export
   Algebra.Ring.Division.
+From Cats Require Import
+  Algebra.Group.Morphism.
 
 Declare Scope linear_scope.
 Delimit Scope linear_scope with lin.
-Local Open Scope ring_scope.
-Local Open Scope additive_scope.
-Local Open Scope linear_scope.
+#[local]
+Open Scope ring_scope.
+#[local]
+Open Scope additive_scope.
+#[local]
+Open Scope linear_scope.
 
 (** * Left Modules and Vector Spaces
 
@@ -65,7 +70,8 @@ Definition VectorSpace (K : Field)
 
 (** 左乘作用于环的加法群，乘法次序也适用于非交换环。 *)
 
-Program Definition RegularModule (R : Ring)
+#[program]
+Definition RegularModule (R : Ring)
   : LeftModule R
   := MakeLeftModule R (RngToAbGroup R)
     {|scale a x := a ⋅ x
@@ -98,14 +104,16 @@ Definition SelfSpace (K : Field)
 Section PartialActions.
 Context {R : Ring} {V : LeftModule R}.
 
-Program Definition scale_resp (a : R)
+#[program]
+Definition scale_resp (a : R)
   : V →r V
   := MakeFunS_resp {|resp_func x := a • x|}.
 Next Obligation.
   intros x y H. apply scale_proper; [reflexivity|exact H].
 Qed.
 
-Program Definition orbit_resp (x : V)
+#[program]
+Definition orbit_resp (x : V)
   : R →r V
   := MakeFunS_resp {|resp_func a := a • x|}.
 Next Obligation.

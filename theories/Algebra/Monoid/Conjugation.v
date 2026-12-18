@@ -301,7 +301,8 @@ Context {X Y : C}.
 
 (** 使用 [j] 复合 [i] 的所存反向，从沿 [i] 的共轭改为沿 [j] 的共轭。 *)
 
-Program Definition EndMonoidConjugationChangeN
+#[program]
+Definition EndMonoidConjugationChangeN
     (i j : X ≅ Y)
   : EndMonoidConjugationF i ⇒ EndMonoidConjugationF j
   := MakeNat {|nt _ := j.1 ∘ i.2.1|} {|nat_naturality := _|}.

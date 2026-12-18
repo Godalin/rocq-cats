@@ -1,7 +1,8 @@
 From Cats Require Export
   Algebra.Group.Core.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Solving Multiplication Equations
 
@@ -93,21 +94,6 @@ Proof.
   - rewrite H, mul_assoc, mul_inv_r, mul_unit_r. reflexivity.
 Defined.
 
-(** The image of the unit is idempotent. Cancellation in the target
-    group forces it to be the unit, even if the
-    source is only a monoid. *)
-
-(** 单位元的像是幂等元。由目标群的消去律，它必为单位元，
-    源端只需是幺半群。 *)
-
-Lemma magma_map_unit {M : Monoid} {f : M →r G}
-    (H : is_magma_map M G f)
-  : f 1 ≈S 1.
-Proof.
-  apply (mul_cancel_l (f 1)).
-  rewrite <- (H 1 1), mul_unit_l, mul_unit_r. reflexivity.
-Qed.
-
 (** The inverse on the left gives an actual
     solution of left multiplication. *)
 
@@ -170,7 +156,8 @@ Defined.
 
 (** 改变方程右端保持其相等；复用固定因子已选定的逆，不重新作选择。 *)
 
-Program Definition mul_l_solve_resp (a : G)
+#[program]
+Definition mul_l_solve_resp (a : G)
   : G →r G
   := MakeFunS_resp {|resp_func b := (GroupMulLSolution a b).1|}.
 Next Obligation.
@@ -181,7 +168,8 @@ Defined.
 
 (** 固定右因子时的保相等求解映射。 *)
 
-Program Definition mul_r_solve_resp (a : G)
+#[program]
+Definition mul_r_solve_resp (a : G)
   : G →r G
   := MakeFunS_resp {|resp_func b := (GroupMulRSolution a b).1|}.
 Next Obligation.
@@ -192,7 +180,8 @@ Defined.
 
 (** 改变固定左因子也保持求解映射的相等。 *)
 
-Global Instance mul_l_solve_proper
+#[global]
+Instance mul_l_solve_proper
   : Proper (carrier_equiv G ==> FunEq) mul_l_solve_resp.
 Proof.
   intros a a' H b. cbn. rewrite H. reflexivity.
@@ -202,7 +191,8 @@ Defined.
 
 (** 改变固定右因子保持右乘求解映射的相等。 *)
 
-Global Instance mul_r_solve_proper
+#[global]
+Instance mul_r_solve_proper
   : Proper (carrier_equiv G ==> FunEq) mul_r_solve_resp.
 Proof.
   intros a a' H b. cbn. rewrite H. reflexivity.

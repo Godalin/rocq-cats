@@ -1,7 +1,8 @@
 From Cats Require Export
   Algebra.Magma.Core.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Semigroups on Sets
 

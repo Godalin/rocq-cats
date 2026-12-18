@@ -6,7 +6,7 @@ views. In $g \cdot f$, the arrow $f$ acts first.
 
 | Category | Multiplication and unit | Maps |
 | --- | --- | --- |
-| [`MonoidCat`](../../theories/Algebra/Monoid/Morphism.v) | A respectful product and a chosen element of a setoid | Unit- and product-preserving maps, compared pointwise |
+| [`MonoidCat`](../../theories/Algebra/Monoid/Category.v) | A respectful product and a chosen element of a setoid | Unit- and product-preserving maps, compared pointwise |
 | [`MonoidObjCat SetCat`](../../theories/Cat/Monoidal/Monoid.v) | $m : M \times M \to M$ and $e : 1 \to M$ | Arrows commuting with both operations |
 | [`OneObjCat`](../../theories/Cat/OneObject.v) | Composition and identity at a chosen object | Functors, compared by their action on endomorphisms |
 
@@ -93,12 +93,13 @@ constant true map fails even to preserve multiplication.
 When the target is a group, cancellation in $f(1)f(1) = f(1)$ forces
 $f(1) = 1$. Thus the composite from groups to semigroups is fully
 faithful. Its chosen preimage keeps the original map. The same argument
-shows that an additive map between abelian groups preserves zero.
+shows that an [additive map](../../theories/Algebra/Group/Morphism.v)
+between abelian groups preserves zero.
 
 The two paths from commutative monoids to magmas agree up to the
 identity-component natural isomorphism `comm_monoid_forget_iso`.
 The analogous comparison from abelian groups to monoids is
-[`ab_group_forget_iso`](../../theories/Algebra/Group/Morphism.v).
+[`ab_group_forget_iso`](../../theories/Algebra/Group/Category.v).
 
 ## Words, actions and automata
 
@@ -140,7 +141,7 @@ uses the hom-setoids and composition of its monoid category.
 
 | Category | Additional data | Forgetful functor |
 | --- | --- | --- |
-| [`GroupCat`](../../theories/Algebra/Group/Morphism.v) | An inverse operation with the two inverse laws | `GroupForgetF` |
+| [`GroupCat`](../../theories/Algebra/Group/Category.v) | An inverse operation with the two inverse laws | `GroupForgetF` |
 | [`GroupObjCat C`](../../theories/Cat/Monoidal/Group.v) | An inverse arrow satisfying two diagrams for the chosen finite products | `GroupObjForgetF C` |
 | [`OneObjGpdCat`](../../theories/Cat/OneObject.v) | An inverse for every arrow of the same strict one-object category | `OneObjGpdForgetF` |
 

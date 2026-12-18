@@ -2,7 +2,8 @@ From Cats Require Export
   Algebra.Semigroup.Core
   Algebra.Magma.Transport.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Transporting Associativity
 
@@ -37,7 +38,8 @@ Context (A : Semigroup) {B : SetC}
 
 (** 唯一直接父结构就是先前运输的原群，乘法原样保留。 *)
 
-Program Definition SemigroupTransport
+#[program]
+Definition SemigroupTransport
     (Hfg : (f ∘r g) ≈f id_resp)
   : Semigroup
   := let M := MagmaTransport A f g in

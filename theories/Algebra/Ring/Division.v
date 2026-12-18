@@ -3,7 +3,8 @@ From Cats Require Export
 From Cats.Set Require Import
   Subset.
 
-Local Open Scope ring_scope.
+#[local]
+Open Scope ring_scope.
 
 (** * Division Rings and Fields
 
@@ -136,7 +137,8 @@ Definition NonzeroS
   : SetC@{v e}
   := SubsetS@{e v u e} D (@nonzero D _).
 
-Program Definition NonzeroMonoid
+#[program]
+Definition NonzeroMonoid
   : Monoid@{v e k}
   := MakeMonoid NonzeroS
     {|mul x y := (x.1 ⋅ y.1; mul_nonzero x.1 y.1 x.2 y.2)
@@ -158,7 +160,8 @@ Next Obligation. apply mul_unit_r. Qed.
 
 (** 倒数给出非零元幺半群上的逆。 *)
 
-Global Program Instance NonzeroMonoid_HasInv
+#[global, program]
+Instance NonzeroMonoid_HasInv
   : HasInv NonzeroMonoid
   :=
   {|inv x := (recip x.1 x.2; recip_nonzero x.1 x.2)
@@ -184,7 +187,8 @@ Section FieldUnits.
 Universes u e l v k.
 Context (F : Field@{u e l}).
 
-Global Program Instance NonzeroGroup_IsCommMagma
+#[global, program]
+Instance NonzeroGroup_IsCommMagma
   : IsCommMagma (NonzeroGroup@{u e l v k} F)
   := {|mul_comm := _|}.
 Next Obligation. apply mul_comm. Qed.

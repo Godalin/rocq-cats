@@ -1,5 +1,5 @@
 From Cats Require Export
-  Algebra.Monoid.Morphism
+  Algebra.Monoid.Category
   Cat.Monoidal.Free.
 From Cats Require Import
   Cat.Functor.Core

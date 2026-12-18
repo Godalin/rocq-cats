@@ -2,7 +2,8 @@ From Cats Require Export
   Algebra.Group.Equation
   Algebra.Monoid.Commutative.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Completing Cocycle Equations
 
@@ -120,7 +121,8 @@ Defined.
 
 (** 三个已知标签的相等保持选定的第一个标签。 *)
 
-Global Instance cocycle012_solution_proper
+#[global]
+Instance cocycle012_solution_proper
   : Proper (carrier_equiv G
         ==> carrier_equiv G
         ==> carrier_equiv G
@@ -135,7 +137,8 @@ Defined.
 
 (** 第二个选定标签也保持全部三个输入的相等。 *)
 
-Global Instance cocycle023_solution_proper
+#[global]
+Instance cocycle023_solution_proper
   : Proper (carrier_equiv G
         ==> carrier_equiv G
         ==> carrier_equiv G
@@ -151,7 +154,8 @@ Defined.
 
 (** 保相等性只比较标签，不比较唯一性见证。 *)
 
-Global Instance cocycle123_solution_proper
+#[global]
+Instance cocycle123_solution_proper
   : Proper (carrier_equiv G
         ==> carrier_equiv G
         ==> carrier_equiv G
@@ -166,7 +170,8 @@ Defined.
 
 (** 最后一个选定标签满足同样的逐点保相等律。 *)
 
-Global Instance cocycle013_solution_proper
+#[global]
+Instance cocycle013_solution_proper
   : Proper (carrier_equiv G
         ==> carrier_equiv G
         ==> carrier_equiv G

@@ -8,7 +8,8 @@ From Cats Require Import
   Cat.Product.Core
   Cat.Functor.Core.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Shears on a Product of Commutative Coefficients
 
@@ -40,7 +41,8 @@ Let P := EndMonoid (B(M) ×C B(M)) (tt, tt).
 
 (** 将第一坐标乘以第二坐标，并保留第二坐标。 *)
 
-Program Definition CommMonoidShearF
+#[program]
+Definition CommMonoidShearF
   : Fct B(P) B(P)
   := MakeFct
     {|fobj _ := tt
@@ -80,7 +82,8 @@ Let P := EndMonoid (B(G) ×C B(G)) (tt, tt).
 
 (** 用第二坐标的所存逆消去它。 *)
 
-Program Definition CommGroupShearInvF
+#[program]
+Definition CommGroupShearInvF
   : Fct B(P) B(P)
   := MakeFct
     {|fobj _ := tt

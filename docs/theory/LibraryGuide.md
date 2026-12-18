@@ -101,6 +101,8 @@ and dependent type theory.
   [Natural numbers](../../theories/Instance/Nat/Semiring.v) supply the
   semiring laws directly. In a rng, distributivity and additive
   cancellation imply both zero laws.
+  [Ring homomorphisms](../../theories/Algebra/Ring/Morphism.v) are
+  multiplicative monoid maps that also preserve sums.
   [Division rings and fields](../../theories/Algebra/Ring/Division.v)
   choose a right inverse given a witness that the input differs from
   zero. The other inverse law follows. The nonzero elements form a
@@ -111,7 +113,8 @@ and dependent type theory.
 
 - [Left modules and vector spaces](../../theories/Algebra/Linear/Core.v)
   fix the scalar ring or field. [Linear maps](../../theories/Algebra/Linear/Morphism.v)
-  are the arrows of the preadditive category `ModuleCat R`. For a field
+  are the arrows of the preadditive category
+  [`ModuleCat R`](../../theories/Algebra/Linear/Category.v). For a field
   `K`, the same construction gives `VectorSpaceCat K`.
   The [two equivalences](Monoids.md#rings-and-modules)
   interpret rings as one-object preadditive categories and modules as

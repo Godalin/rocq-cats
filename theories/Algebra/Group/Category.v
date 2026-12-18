@@ -1,9 +1,13 @@
 From Cats Require Export
-  Algebra.Group.Core
+  Algebra.Group.Morphism
   Algebra.Monoid.Category
   Cat.Groupoid.Core.
+From Cats Require Import
+  Cat.Induced
+  Cat.Natural.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Groups as Single-Object Groupoids
 
@@ -15,7 +19,8 @@ Local Open Scope algebra_scope.
     群的单对象范畴使用群中选定的逆，
     即使上下文中存在其他选择也保留这份逆。 *)
 
-Global Program Instance MonoidOneObjCat_IsGpd
+#[global, program]
+Instance MonoidOneObjCat_IsGpd
     (G : Group)
   : (MonoidOneObjCat G) ⦂ Gpd
   :=
@@ -39,7 +44,8 @@ Definition GroupGpd (G : Group)
 (** 群胚任意指定对象处的自态射构成群。直接投影两条逆律，保留所选见证的
     计算行为。 *)
 
-Global Program Instance EndMonoid_HasInv
+#[global, program]
+Instance EndMonoid_HasInv
     (C : Cat) `{HC : !IsGpd C} (X : C)
   : HasInv (EndMonoid C X)
   :=
@@ -58,3 +64,99 @@ Definition EndGroup (C : Cat) `{HC : !IsGpd C}
     (X : C)
   : Group
   := GroupOfMonoid (EndMonoid C X) _.
+
+(** * The Category of Groups
+
+    Monoid homomorphisms between groups preserve inverses.
+    The forgetful functor keeps the entire hom-setoid. *)
+
+(** * 群范畴
+
+    群之间的幺半群同态自动保持逆，忘却函子保留整个态射广集。 *)
+
+Definition GroupCat
+  : Cat
+  := @InducedCat MonoidCat Group GroupToMonoid.
+
+Definition GroupForgetF
+  : Fct GroupCat MonoidCat
+  := @InducedInclusionF MonoidCat Group GroupToMonoid.
+
+Definition group_forget_fully_faithful
+  : is_fully_faithful GroupForgetF
+  := @induced_inclusion_fully_faithful MonoidCat Group GroupToMonoid.
+
+(** Forgetting the unit is also full on groups. Recover it by
+    cancellation and keep the supplied map as the preimage. *)
+
+(** 限制到群以后，忘掉单位元仍是满的。利用消去律恢复保幺性，
+    原像沿用给定映射。 *)
+
+Definition group_to_semigroup_fully_faithful
+  : is_fully_faithful (MonoidToSemigroupF ∘F GroupForgetF).
+Proof.
+  split.
+  - intros G H f.
+    exists (f.1; (magma_map_unit f.2, f.2)). intro x. reflexivity.
+  - intros G H f g E. exact E.
+Defined.
+
+(** ** Abelian Groups
+
+    An abelian group has two forgetful functors. Forgetting
+    commutativity or inverses leaves the same monoid homomorphisms. *)
+
+(** ** 阿贝尔群
+
+    阿贝尔群有两个忘却函子。无论忘掉交换律还是逆运算，
+    保留的都是同一批幺半群同态。 *)
+
+Definition AbGroupCat
+  : Cat
+  := @InducedCat GroupCat AbGroup AbGroupToGroup.
+
+Definition AbGroupForgetF
+  : Fct AbGroupCat GroupCat
+  := @InducedInclusionF GroupCat AbGroup AbGroupToGroup.
+
+Definition ab_group_forget_fully_faithful
+  : is_fully_faithful AbGroupForgetF
+  := @induced_inclusion_fully_faithful GroupCat AbGroup AbGroupToGroup.
+
+#[program]
+Definition AbGroupToCommMonoidF
+  : Fct AbGroupCat CommMonoidCat
+  := MakeFct
+    {|fobj := AbGroupToCommMonoid
+    ; fmap _ _ f := f
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
+Next Obligation. intros f g E. exact E. Qed.
+Next Obligation. intro x. reflexivity. Qed.
+Next Obligation. intro x. reflexivity. Qed.
+
+Definition ab_group_to_comm_monoid_fully_faithful
+  : is_fully_faithful AbGroupToCommMonoidF.
+Proof.
+  split.
+  - intros X Y f. exists f. intro x. reflexivity.
+  - intros X Y f g E. exact E.
+Defined.
+
+(** Both routes to monoids have identity comparison components. *)
+
+(** 到达幺半群的两条路径以恒等箭头为比较分量。 *)
+
+#[program]
+Definition ab_group_forget_iso
+  : GroupForgetF ∘F AbGroupForgetF
+    ≅N CommMonoidForgetF ∘F AbGroupToCommMonoidF
+  := (MakeNat {|nt X := id[_]|} {|nat_naturality := _|}; _).
+Next Obligation. intro x. reflexivity. Qed.
+Next Obligation.
+  intro X. exists id[_]. split; intro x; reflexivity.
+Defined.

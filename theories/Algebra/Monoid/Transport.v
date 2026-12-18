@@ -2,7 +2,8 @@ From Cats Require Export
   Algebra.Monoid.Core
   Algebra.Semigroup.Transport.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Transporting a Unit
 
@@ -37,7 +38,8 @@ Context (A : Monoid) {B : SetC}
 
 (** 保留直接半群父结构，单位元由给定来源幺半群显式计算。 *)
 
-Program Definition SemigroupTransport_HasUnit
+#[program]
+Definition SemigroupTransport_HasUnit
   : HasUnit (SemigroupTransport A f g Hfg)
   :=
   {|mul_unit := g 1

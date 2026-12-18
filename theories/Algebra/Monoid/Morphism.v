@@ -1,15 +1,11 @@
 From Cats Require Export
-  Algebra.Monoid.Commutative
-  Algebra.Semigroup.Morphism.
-From Cats Require Import
-  Cat.Induced
-  Cat.Natural
-  Cat.Restricted
-  Instance.Set.Core.
+  Algebra.Magma.Morphism
+  Algebra.Monoid.Core.
 From Cats.Set Require Import
   Subset.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Homomorphisms of Setoid Monoids
 
@@ -25,9 +21,11 @@ Definition is_monoid_map (M N : Monoid)
     (f : M →r N)
   := f 1 ≈S 1 ∧ is_magma_map M N f.
 
-Global Instance is_monoid_map_proper
+#[global]
+Instance is_monoid_map_proper
     (M N : Monoid)
-  : Proper (carrier_equiv (M →S N) ==> iffT) (is_monoid_map M N).
+  : Proper (carrier_equiv (M →S N) ==> iffT)
+      (is_monoid_map M N).
 Proof.
   intros f g E. split; intros [Hu Hm]; split.
   - rewrite <- (E 1). exact Hu.
@@ -61,10 +59,15 @@ Definition monoid_map_id (M : Monoid)
   : MonoidMapS M M
   := (id_resp; is_monoid_map_id M).
 
-Definition MonoidCat
-  : Cat
-  := @RestrictedCat SetCat Monoid MonoidToSetC
-       is_monoid_map is_monoid_map_id is_monoid_map_comp.
+(** Composition retains both preservation laws. *)
+
+(** 复合保留两条保持律。 *)
+
+Definition monoid_map_comp {M N P : Monoid}
+    (g : MonoidMapS N P) (f : MonoidMapS M N)
+  : MonoidMapS M P
+  := (g.1 ∘r f.1;
+      is_monoid_map_comp M N P g.1 f.1 g.2 f.2).
 
 (** Forgetting the unit drops only its preservation witness.
     Forgetting multiplication as well recovers the setoid map. *)
@@ -75,101 +78,3 @@ Definition monoid_map_to_magma {M N : Monoid}
     (f : MonoidMapS M N)
   : MagmaMapS M N
   := (f.1; snd f.2).
-
-Program Definition MonoidToSemigroupF
-  : Fct MonoidCat SemigroupCat
-  := MakeFct
-    {|fobj := MonoidToSemigroup
-    ; fmap _ _ := monoid_map_to_magma
-    ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-    |}.
-Next Obligation. intros f g E. exact E. Qed.
-Next Obligation. intro x. reflexivity. Qed.
-Next Obligation. intro x. reflexivity. Qed.
-
-Lemma monoid_to_semigroup_faithful
-  : is_faithful MonoidToSemigroupF.
-Proof. intros X Y f g E. exact E. Qed.
-
-Definition MonoidForgetF
-  : Fct MonoidCat SetCat
-  := MagmaForgetF ∘F SemigroupForgetF ∘F MonoidToSemigroupF.
-
-Lemma monoid_forget_faithful
-  : is_faithful MonoidForgetF.
-Proof. intros X Y f g E. exact E. Qed.
-
-(** ** Commutativity and Units
-
-    Commutativity places no further condition on a homomorphism.
-    Both inclusions therefore keep the original arrows. *)
-
-(** ** 交换律与单位元
-
-    交换律不对同态提出额外要求，两个嵌入函子都保留原来的箭头。 *)
-
-Definition CommMagmaCat
-  : Cat
-  := @InducedCat MagmaCat CommMagma CommMagmaToMagma.
-
-Definition CommMagmaForgetF
-  : Fct CommMagmaCat MagmaCat
-  := @InducedInclusionF MagmaCat CommMagma CommMagmaToMagma.
-
-Definition comm_magma_forget_fully_faithful
-  : is_fully_faithful CommMagmaForgetF
-  := @induced_inclusion_fully_faithful
-       MagmaCat CommMagma CommMagmaToMagma.
-
-Definition CommMonoidCat
-  : Cat
-  := @InducedCat MonoidCat CommMonoid CommMonoidToMonoid.
-
-Definition CommMonoidForgetF
-  : Fct CommMonoidCat MonoidCat
-  := @InducedInclusionF MonoidCat CommMonoid CommMonoidToMonoid.
-
-Definition comm_monoid_forget_fully_faithful
-  : is_fully_faithful CommMonoidForgetF
-  := @induced_inclusion_fully_faithful
-       MonoidCat CommMonoid CommMonoidToMonoid.
-
-(** Forget the unit and associativity, retaining commutativity. *)
-
-(** 忘掉单位元和结合律，保留交换律。 *)
-
-Program Definition CommMonoidToCommMagmaF
-  : Fct CommMonoidCat CommMagmaCat
-  := MakeFct
-    {|fobj := CommMonoidToCommMagma
-    ; fmap _ _ := monoid_map_to_magma
-    ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-    |}.
-Next Obligation. intros f g E. exact E. Qed.
-Next Obligation. intro x. reflexivity. Qed.
-Next Obligation. intro x. reflexivity. Qed.
-
-Lemma comm_monoid_to_comm_magma_faithful
-  : is_faithful CommMonoidToCommMagmaF.
-Proof. intros X Y f g E. exact E. Qed.
-
-(** Both routes retain the same multiplication and underlying map. *)
-
-(** 两条路径保留相同的乘法和底层映射。 *)
-
-Program Definition comm_monoid_forget_iso
-  : CommMagmaForgetF ∘F CommMonoidToCommMagmaF
-    ≅N SemigroupForgetF ∘F MonoidToSemigroupF ∘F CommMonoidForgetF
-  := (MakeNat {|nt X := id[_]|} {|nat_naturality := _|}; _).
-Next Obligation. intro x. reflexivity. Qed.
-Next Obligation.
-  intro X. exists id[_]. split; intro x; reflexivity.
-Defined.

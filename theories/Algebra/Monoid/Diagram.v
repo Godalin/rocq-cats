@@ -8,8 +8,10 @@ From Cats Require Import
   Cat.Shape.Ordinal
   Instance.Nat.Order.
 
-Local Open Scope nat_scope.
-Local Open Scope algebra_scope.
+#[local]
+Open Scope nat_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Arrow Chains as Single-Object Diagrams *)
 
@@ -22,7 +24,8 @@ Local Open Scope algebra_scope.
 (** 逐点相等的箭头数据给出分量为恒等的单对象图式自然同构。
     这只是自然同构的充分条件，不另定义函子相等。 *)
 
-Program Definition monoid_diagram_iso@{u p +}
+#[program]
+Definition monoid_diagram_iso@{u p +}
     {M : Monoid@{u p _}}
     {J : Cat} (F G : Fct J B(M))
     (H : ∀ i j (f : (@Hom J) i j), fmap F f ≈S fmap G f)
@@ -46,7 +49,8 @@ Qed.
 (** 将每个有序区间解释为箭头链中的段积。对象映射为常映射，
     不需要比较对象。 *)
 
-Program Definition MonoidChainF@{u p +}
+#[program]
+Definition MonoidChainF@{u p +}
     {M : Monoid@{u p _}}
     {n : nat} (xs : M ^S n)
   : Fct [Ord n] B(M)
@@ -73,7 +77,8 @@ Qed.
 
 (** 相等的箭头链给出自然同构的图式。 *)
 
-Global Instance MonoidChainF_proper@{u p +}
+#[global]
+Instance MonoidChainF_proper@{u p +}
     {M : Monoid@{u p _}}
     {n : nat}
   : Proper (carrier_equiv (M ^S n) ==> NatIso) (@MonoidChainF M n).

@@ -55,9 +55,9 @@ while `EndMonoid` packs the result.
 | `EndHasInverse` | `EndMonoid_HasInv` | [Algebra.Group.Category](../../theories/Algebra/Group/Category.v) |
 | `HasMonoidTransport` | `SemigroupTransport_HasUnit` | [Algebra.Monoid.Transport](../../theories/Algebra/Monoid/Transport.v) |
 | `HasGroupTransport` | `MonoidTransport_HasInv` | [Algebra.Group.Transport](../../theories/Algebra/Group/Transport.v) |
-| `PointwiseAddition` | `SubsetS_HasAbGroup` | [Algebra.Group.Preadditive](../../theories/Algebra/Group/Preadditive.v) |
-| `AddMapsAddition` | `AddMapS_HasAbGroup` | [Algebra.Group.Preadditive](../../theories/Algebra/Group/Preadditive.v) |
-| `LinearMapsAddition` | `LinearMapS_HasAbGroup` | [Algebra.Linear.Additive](../../theories/Algebra/Linear/Additive.v) |
+| `PointwiseAddition` | `SubsetS_HasAbGroup` | [Algebra.Group.Morphism](../../theories/Algebra/Group/Morphism.v) |
+| `AddMapsAddition` | `AddMapS_HasAbGroup` | [Algebra.Group.Morphism](../../theories/Algebra/Group/Morphism.v) |
+| `LinearMapsAddition` | `LinearMapS_HasAbGroup` | [Algebra.Linear.Morphism](../../theories/Algebra/Linear/Morphism.v) |
 | `BoolS_HasInverse` | `BoolS_HasInv` | [Instance.Bool.Group](../../theories/Instance/Bool/Group.v) |
 
 `inv_ext_unique` and `end_group_conjugation_inv` infer the inverse
@@ -84,23 +84,23 @@ The source column disambiguates the two former uses of `MonoidCat`.
 
 | Previous identifier | Current identifier | Source |
 | --- | --- | --- |
-| `Monoids` | `MonoidCat` | [Algebra.Monoid.Morphism](../../theories/Algebra/Monoid/Morphism.v) |
+| `Monoids` | `MonoidCat` | [Algebra.Monoid.Category](../../theories/Algebra/Monoid/Category.v) |
 | `MonoidCat` | `MonoidOneObjCat` | [Algebra.Monoid.Category](../../theories/Algebra/Monoid/Category.v) |
 | `MonoidCat_IsGpd` | `MonoidOneObjCat_IsGpd` | [Algebra.Group.Category](../../theories/Algebra/Group/Category.v) |
 | `MonoidCat` | `MonoidObjCat` | [Cat.Monoidal.Monoid](../../theories/Cat/Monoidal/Monoid.v) |
 | `MonoidForgetF` | `MonoidObjForgetF` | [Cat.Monoidal.Monoid](../../theories/Cat/Monoidal/Monoid.v) |
 | `monoid_forget_faithful` | `monoid_obj_forget_faithful` | [Cat.Monoidal.Monoid](../../theories/Cat/Monoidal/Monoid.v) |
-| `MonoidsForgetF` | `MonoidForgetF` | [Algebra.Monoid.Morphism](../../theories/Algebra/Monoid/Morphism.v) |
+| `MonoidsForgetF` | `MonoidForgetF` | [Algebra.Monoid.Category](../../theories/Algebra/Monoid/Category.v) |
 | `MonoidsForgetF_HasFreeObj` | `MonoidForgetF_HasFreeObj` | [Instance.Set.Word](../../theories/Instance/Set/Word.v) |
-| `Groups` | `GroupCat` | [Algebra.Group.Morphism](../../theories/Algebra/Group/Morphism.v) |
+| `Groups` | `GroupCat` | [Algebra.Group.Category](../../theories/Algebra/Group/Category.v) |
 | `GroupCat` | `GroupObjCat` | [Cat.Monoidal.Group](../../theories/Cat/Monoidal/Group.v) |
-| `AbGroups` | `AbGroupCat` | [Algebra.Group.Morphism](../../theories/Algebra/Group/Morphism.v) |
+| `AbGroups` | `AbGroupCat` | [Algebra.Group.Category](../../theories/Algebra/Group/Category.v) |
 | `AbGroups_HasHomAddition` | `AbGroupCat_HasHomAddition` | [Algebra.Group.Preadditive](../../theories/Algebra/Group/Preadditive.v) |
 | `AbGroups_IsBilinear` | `AbGroupCat_IsBilinear` | [Algebra.Group.Preadditive](../../theories/Algebra/Group/Preadditive.v) |
-| `Rings` | `RingCat` | [Algebra.Ring.Preadditive](../../theories/Algebra/Ring/Preadditive.v) |
+| `Rings` | `RingCat` | [Algebra.Ring.Category](../../theories/Algebra/Ring/Category.v) |
 | `OneObjPreadditives` | `OneObjPreadditiveCat` | [Algebra.Ring.Preadditive](../../theories/Algebra/Ring/Preadditive.v) |
-| `Modules` | `ModuleCat` | [Algebra.Linear.Morphism](../../theories/Algebra/Linear/Morphism.v) |
-| `VectorSpaces` | `VectorSpaceCat` | [Algebra.Linear.Morphism](../../theories/Algebra/Linear/Morphism.v) |
+| `Modules` | `ModuleCat` | [Algebra.Linear.Category](../../theories/Algebra/Linear/Category.v) |
+| `VectorSpaces` | `VectorSpaceCat` | [Algebra.Linear.Category](../../theories/Algebra/Linear/Category.v) |
 | `Modules_HasHomAddition` | `ModuleCat_HasHomAddition` | [Algebra.Linear.Additive](../../theories/Algebra/Linear/Additive.v) |
 | `Modules_IsBilinear` | `ModuleCat_IsBilinear` | [Algebra.Linear.Additive](../../theories/Algebra/Linear/Additive.v) |
 | `Modules_HasProduct` | `ModuleCat_HasProduct` | [Algebra.Linear.Product](../../theories/Algebra/Linear/Product.v) |

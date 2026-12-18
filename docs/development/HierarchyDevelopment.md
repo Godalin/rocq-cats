@@ -184,7 +184,11 @@ End PackedUse.
 - The nonzero monoid of a division ring uses the given reciprocal.
   For a field its nonzero group also inherits commutativity. Keep the
   subset and law universes independent of the field's law bound.
-- Importing `Algebra.Group.Preadditive` or `Algebra.Linear.Additive` gives
+- Keep the structure and its operations in `Core.v`. Group homomorphism
+  predicates, their respectfulness, map setoids and composition in
+  `Morphism.v` without importing categories. Put categories and forgetful
+  functors in `Category.v`. Semigroups reuse magma maps directly.
+- Importing `Algebra.Group.Morphism` or `Algebra.Linear.Morphism` gives
   additive or linear maps their pointwise group structure, respectively.
   `Algebra.Linear.Product` supplies the componentwise product of modules.
 - Pass the maps and recovery equations for transport explicitly.

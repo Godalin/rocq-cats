@@ -1,7 +1,8 @@
 From Cats Require Export
   Algebra.Magma.Core.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Transporting a Multiplication
 
@@ -13,20 +14,20 @@ Local Open Scope algebra_scope.
 
 (** * 运输乘法
 
-    给定保相等映射 [f : B →r A] 和 [g : A →r B]，先将两个输入送到 [A]，
-    在那里相乘，再用 [g] 返回，得到 [B] 上的乘法。原始运算无须逆方程；
-    更强结构在各自的运输模块中原样复用此原群。 *)
+    给定保相等映射 [f : B →r A] 和 [g : A →r B]，
+    用 [f] 将两个输入送到 [A] 中相乘，再用 [g] 返回 [B]。
+    这一步无须逆方程。更强结构的运输原样复用此原群。 *)
 
 (** ** Two Maps between Independent Setoids
 
-    Fix independently sized carriers and equalities. The supplied source
-    magma determines every multiplication below; no target structure is
-    registered by importing this module. *)
+    The carriers and their equalities have independent sizes.
+    Once [A], [f] and [g] are fixed, use the transported product
+    on [B] only within this section. *)
 
 (** ** 独立广集之间的两个映射
 
-    固定大小独立的载体与相等。以下所有乘法由显式来源原群决定；导入本模块
-    不会注册目标结构。 *)
+    两个载体及其相等关系的大小相互独立。
+    固定 [A]、[f] 和 [g] 后，仅本节默认使用 [B] 上的运输乘法。 *)
 
 Section Transport.
 Context (A : Magma) {B : SetC}
@@ -38,7 +39,8 @@ Context (A : Magma) {B : SetC}
 (** 运输后的运算为 [g (f x ⋅ f y)]，
     其保相等性只使用给定两映射及原运算。 *)
 
-Program Definition MagmaTransport
+#[program]
+Definition MagmaTransport
   : Magma
   := MakeMagma B
     {|mul x y := g (f x ⋅ f y)
@@ -48,6 +50,9 @@ Next Obligation.
   intros x x' Hx y y' Hy. apply (func_proper g).
   apply mul_proper; apply (func_proper f); assumption.
 Defined.
+
+#[local]
+Canonical MagmaTransport.
 
 (** If [f] recovers elements returned by [g], it preserves the
     transported product. Only this pointwise equation is needed;
@@ -70,8 +75,8 @@ A\times A \arrow[r, "\mu_A"'] & A
 *)
 
 Lemma magma_transport_map_mul
-    (Hfg : (f ∘r g) ≈f id_resp) (x y : B)
-  : f ((x : MagmaTransport) ⋅ y) ≈S f x ⋅ f y.
+    (Hfg : f ∘r g ≈f id_resp) (x y : B)
+  : f (x ⋅ y) ≈S f x ⋅ f y.
 Proof. exact (Hfg (f x ⋅ f y)). Defined.
 
 End Transport.

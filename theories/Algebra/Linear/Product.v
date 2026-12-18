@@ -6,8 +6,10 @@ From Cats Require Import
   Instance.Set.Core
   Instance.Set.Product.
 
-Local Open Scope additive_scope.
-Local Open Scope linear_scope.
+#[local]
+Open Scope additive_scope.
+#[local]
+Open Scope linear_scope.
 
 (** * Products of Modules
 
@@ -18,7 +20,8 @@ Local Open Scope linear_scope.
 
     加法和数乘逐分量作用。底层广集采用已有的乘积及其选定相等。 *)
 
-Program Definition ProdAbGroup (A B : AbGroup)
+#[program]
+Definition ProdAbGroup (A B : AbGroup)
   : AbGroup
   := MakeAbGroup (A ×S B)
     {|mul x y := (fst x + fst y, snd x + snd y)
@@ -61,7 +64,8 @@ Next Obligation. split; apply mul_comm. Qed.
 Section ModuleProducts.
 Context {R : Ring}.
 
-Program Definition ProdModule (V W : LeftModule R)
+#[program]
+Definition ProdModule (V W : LeftModule R)
   : LeftModule R
   := MakeLeftModule R (ProdAbGroup V W)
     {|scale a x := (a • fst x, a • snd x)
@@ -83,7 +87,8 @@ Next Obligation. split; apply scale_sum. Qed.
 
 (** 在 [ModuleCat R] 中默认使用逐分量的积。 *)
 
-Global Program Instance ModuleCat_HasProduct
+#[global, program]
+Instance ModuleCat_HasProduct
   : HasProduct (ModuleCat R)
   :=
   {|Prod := ProdModule
@@ -110,7 +115,8 @@ Defined.
 
 End ModuleProducts.
 
-Local Open Scope ring_scope.
+#[local]
+Open Scope ring_scope.
 
 (** ** A Noncommutative Endomorphism Ring
 

@@ -2,7 +2,8 @@ From Cats Require Export
   Algebra.Group.Core
   Algebra.Monoid.Transport.
 
-Local Open Scope algebra_scope.
+#[local]
+Open Scope algebra_scope.
 
 (** * Transporting a Group
 
@@ -43,7 +44,8 @@ Context (A : Group) {B : SetC}
     {%[MonoidTransport]%}% 中的选择，
     选定逆计算为 [g ((f x)⁻¹)]。 *)
 
-Program Definition MonoidTransport_HasInv
+#[program]
+Definition MonoidTransport_HasInv
   : HasInv (MonoidTransport A f g Hfg Hgf)
   :=
   {|inv x := g ((f x)⁻¹)
