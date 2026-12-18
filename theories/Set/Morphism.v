@@ -59,11 +59,14 @@ Next Obligation. intros f g h H1 H2 x. transitivity (g x); auto. Defined.
     [X →r Y] 表示这些打包映射的类型；后面的 [X →S Y] 则表示以该类型为载体、
     以 [FunEq] 为相等的广集。 *)
 
-Minks.Mixin HasResp@{s l u p v q} (X : SetC@{u p}) (Y : SetC@{v q})
+Minks.Mixin HasResp@{s l u p v q}
+    (X : SetC@{u p}) (Y : SetC@{v q})
   : Type@{max(l,v)}
   :=
   { resp_func : X → Y
-  ; resp_proper : Proper@{s l} (carrier_equiv X ==> carrier_equiv Y) resp_func
+  ; resp_proper
+    : Proper@{s l} (carrier_equiv X ==> carrier_equiv Y)
+        resp_func
   }.
 
 (** Pack one choice of function and witness. The application coercion
@@ -73,7 +76,8 @@ Minks.Mixin HasResp@{s l u p v q} (X : SetC@{u p}) (Y : SetC@{v q})
 (** 把函数及其保相等见证打包。函数强制转换直接读取这份选择，
     使重写可以同时替换打包映射及其参数。 *)
 
-Minks.Struct FunS_resp@{s l u p v q} (X : SetC@{u p}) (Y : SetC@{v q})
+Minks.Struct FunS_resp@{s l u p v q}
+    (X : SetC@{u p}) (Y : SetC@{v q})
   with  hasResp as hasResp : HasResp@{s l u p v q} [X, Y].
 
 Arguments MakeFunS_resp {_ _} _.
@@ -84,7 +88,8 @@ Definition func {X Y : SetC} (f : FunS_resp X Y) : X → Y
 
 Coercion func : FunS_resp >-> Funclass.
 
-Global Instance func_proper {X Y : SetC} (f : FunS_resp X Y)
+Global Instance func_proper {X Y : SetC}
+    (f : FunS_resp X Y)
   : Proper (carrier_equiv X ==> carrier_equiv Y) f
   := @resp_proper X Y (hasResp f).
 
@@ -215,7 +220,8 @@ Proof. intros f g H [x]. exact (Lift (H x)). Defined.
 
 (** 恢复原生映射保持提升映射间的逐点相等。 *)
 
-Global Instance unlift_resp_proper@{v q w r +} {X : SetC} {Y : SetC}
+Global Instance unlift_resp_proper@{v q w r +}
+    {X : SetC} {Y : SetC}
   : Proper (carrier_equiv
       (LiftS@{_ _ v q} X →S LiftS@{_ _ w r} Y) ==>
       carrier_equiv (X →S Y))
@@ -241,7 +247,8 @@ Next Obligation. intros x x' Hx. exact Hx. Defined.
     的保相等证明即可得到复合的保相等性。此见证保持透明，因为依赖族运输时
     可能检查所得目标相等。 *)
 
-Program Definition comp_resp {X Y Z} (f : Y →r Z) (g : X →r Y)
+Program Definition comp_resp {X Y Z}
+    (f : Y →r Z) (g : X →r Y)
   : X →r Z
   := MakeFunS_resp {|resp_func (x : X) := f (g x)|}.
 Next Obligation.
@@ -291,6 +298,7 @@ Proof. intros x. reflexivity. Qed.
 
 (** [comp_resp] 结合律。 *)
 
-Theorem comp_resp_assoc {W X Y Z} (f : Y →r Z) (g : X →r Y) (h : W →r X)
-  : ((f ∘r g) ∘r h) ≈f (f ∘r (g ∘r h)).
+Theorem comp_resp_assoc {W X Y Z}
+    (f : Y →r Z) (g : X →r Y) (h : W →r X)
+  : f ∘r g ∘r h ≈f f ∘r (g ∘r h).
 Proof. intros x. reflexivity. Qed.

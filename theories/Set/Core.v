@@ -92,7 +92,8 @@ Definition carrier_equiv (X : SetC) : crelation X
 
 (** 在打包广集的指定相等上注册等价律。仅由裸载体无法确定所选的相等关系。 *)
 
-Global Instance carrier_setoid (X : SetC) : Equivalence (carrier_equiv X)
+Global Instance carrier_setoid (X : SetC)
+  : Equivalence (carrier_equiv X)
   := @set_equivalence X (hasEquiv X).
 
 (** [x ≈S y] reads the equality from the ambient set, and [[≈S]] exposes

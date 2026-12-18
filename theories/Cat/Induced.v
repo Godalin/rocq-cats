@@ -3,18 +3,21 @@ From Cats Require Export
   Cat.Functor.Core
   Cat.Natural.
 
-(** * Categories Induced by an Object Map *)
+(** * Categories Induced by an Object Map
 
-(** * 由对象映射诱导的范畴 *)
+    A map [j : O → C] selects a family of objects, possibly
+    with repetitions. The induced category has objects [O] and
+    uses the entire hom-setoid from [j X] to [j Y]. *)
 
-(** Keep the hom-sets and all operations of an ambient category, while
-    selecting a possibly redundant family of objects. No object equality
-    or injectivity of the selection is required. *)
+(** * 由对象映射诱导的范畴
 
-(** 保留环境范畴的 Hom 广集及全部运算，选取可重复的对象族；不要求对象相等
-    或选取映射具有单射性。 *)
+    映射 [j : O → C] 选取一族可以重复的对象。诱导范畴以 [O]
+    为对象类型，从 [X] 到 [Y] 的态射广集就是从 [j X] 到 [j Y]
+    的整个态射广集。 *)
 
-Program Definition InducedCat {C : Cat} (O : Type) (j : O → @Ob C)
+#[program]
+Definition InducedCat {C : Cat}
+    (O : Type) (j : O → C)
   : Cat
   := MakeCat O
     {|CatHomSet X Y := HomSet (j X) (j Y)
@@ -26,85 +29,110 @@ Next Obligation. apply comp_id_r. Qed.
 Next Obligation. apply comp_id_l. Qed.
 Next Obligation. apply comp_assoc. Qed.
 
-(** Factor a functor through its own object-indexed category. The new
-    object map is identity and its arrow action is the original one. *)
+(** The inclusion acts identically on arrows. Its laws remain
+    transparent when equality carries computational inverse data. *)
 
-(** 将函子经其自身对象索引范畴分解。新对象映射为恒等，态射作用仍为原作用。 *)
+(** 嵌入函子在态射上恒等作用。当相等携带可计算的逆数据时，
+    函子律仍保持透明。 *)
 
-Program Definition InducedF {C D : Cat} (F : Fct C D)
-  : Fct C (InducedCat (@Ob C) F)
-  := MakeFct
-    {|fobj X := X
-    ; fmap X Y f := fmap F f
-    ; isFct :=
-        {|fmap_proper X Y := @fmap_proper _ _ _ _ (@isFct C D F) X Y
-        ; fmap_id X := @fmap_id _ _ _ _ (@isFct C D F) X
-        ; fmap_comp X Y Z g f := @fmap_comp _ _ _ _ (@isFct C D F) X Y Z g f
-        |}
-    |}.
-
-(** The inclusion acts identically on every hom-set. Its laws remain
-    transparent when equality contains computational inverse data. *)
-
-(** 嵌入在每个 Hom 广集上恒等作用；相等包含可计算逆数据时，其定律仍保持透明。 *)
-
-Program Definition InducedInclusionF {C : Cat} (O : Type) (j : O → @Ob C)
+#[program]
+Definition InducedInclusionF {C : Cat}
+    (O : Type) (j : O → C)
   : Fct (InducedCat O j) C
   := MakeFct
     {|fobj := j
-    ; fmap X Y f := f
+    ; fmap _ _ f := f
     ; isFct :=
-        {|fmap_proper := _
-        ; fmap_id := _
-        ; fmap_comp := _
-        |}
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
     |}.
 Next Obligation. intros f g H. exact H. Defined.
 Next Obligation. reflexivity. Defined.
 Next Obligation. reflexivity. Defined.
 
-(** Factoring a functor through its object-indexed category changes no
-    component. Identity arrows compare it naturally with the original. *)
+(** The inclusion is fully faithful with identity preimages. *)
 
-(** 经对象索引范畴分解函子不改变分量；恒等态射给出与原函子的自然比较。 *)
+(** 嵌入函子全忠实，每条态射的原像就是它自身。 *)
 
-Program Definition InducedFactorN {C D : Cat} (F : Fct C D)
-  : (InducedInclusionF (@Ob C) F ∘F InducedF F) ⇒ F
+Definition induced_inclusion_fully_faithful {C : Cat}
+    (O : Type) (j : O → C)
+  : is_fully_faithful (InducedInclusionF O j).
+Proof.
+  split.
+  - intros X Y f. exists f. reflexivity.
+  - intros X Y f g H. exact H.
+Defined.
+
+(** ** Factoring a Functor
+
+    Factor [F] through the category induced by its object map.
+    The first functor fixes objects and acts on arrows as [F] does.
+    The inclusion then recovers [F] up to natural isomorphism. *)
+
+(** ** 函子的分解
+
+    通过 [F] 的对象映射诱导的范畴分解 [F]。第一个函子固定对象，
+    在态射上沿用 [F] 的作用。再复合嵌入函子，所得函子与 [F]
+    自然同构。 *)
+
+#[program]
+Definition InducedF {C D : Cat} (F : Fct C D)
+  : Fct C (InducedCat C F)
+  := MakeFct
+    {|fobj X := X
+    ; fmap _ _ f := fmap F f
+    ; isFct :=
+      {|fmap_proper X Y := fmap_proper (IsFct := isFct F)
+      ; fmap_id X := fmap_id (IsFct := isFct F)
+      ; fmap_comp X Y Z g f := fmap_comp (IsFct := isFct F) g f
+      |}
+    |}.
+
+(** Identity arrows give the comparison in both directions. *)
+
+(** 两个方向的比较分量都是恒等态射。 *)
+
+#[program]
+Definition InducedFactorN {C D : Cat} (F : Fct C D)
+  : InducedInclusionF C F ∘F InducedF F ⇒ F
   := MakeNat {|nt X := id|} {|nat_naturality := _|}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
-(** The factorization comparison retains identity inverse components. *)
-
-(** 分解比较保留恒等逆分量。 *)
-
 Definition InducedFactorIso {C D : Cat} (F : Fct C D)
-  : (InducedInclusionF (@Ob C) F ∘F InducedF F) ≅N F.
+  : InducedInclusionF C F ∘F InducedF F ≅N F.
 Proof.
-  exists (InducedFactorN F). intro X. exists id. split; apply comp_id_l.
+  exists (InducedFactorN F). intro X.
+  exists id. split; apply comp_id_l.
 Defined.
 
-(** * Representatives for an Induced Category *)
+(** ** Representatives for an Induced Category
 
-(** * 诱导范畴的对象代表 *)
+    Choose a representative [r X] and an isomorphism [j (r X) ≅ X]
+    for each object [X]. These choices give a quasi-inverse to the
+    inclusion and both natural isomorphisms of the equivalence. *)
+
+(** ** 诱导范畴的对象代表
+
+    为每个对象 [X] 选取代表 [r X] 和同构 [j (r X) ≅ X]。
+    这些选择给出嵌入函子的拟逆及范畴等价所需的两个自然同构。 *)
 
 Section Representatives.
-Context {C : Cat} (O : Type) (j : O → @Ob C)
-    (r : @Ob C → O) (ε : ∀ X, j (r X) ≅ X).
+Context {C : Cat} (O : Type) (j : O → C)
+  (r : C → O) (ε : ∀ X, j (r X) ≅ X).
 
-(** Chosen representatives define a quasi-inverse to the inclusion. *)
-
-(** 选定对象代表给出嵌入的拟逆函子。 *)
-
-Program Definition InducedRepresentativesF
+#[program]
+Definition InducedRepresentativesF
   : Fct C (InducedCat O j)
   := MakeFct
     {|fobj := r
-    ; fmap X Y f := ((ε Y).2.1 ∘ f ∘ (ε X).1)%hom
+    ; fmap X Y f := (ε Y).2.1 ∘ f ∘ (ε X).1
     ; isFct :=
-        {|fmap_proper := _
-        ; fmap_id := _
-        ; fmap_comp := _
-        |}
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
     |}.
 Next Obligation. intros f g H. rewrite H. reflexivity. Qed.
 Next Obligation. rewrite comp_id_r. exact (fst (ε X).2.2). Qed.
@@ -113,60 +141,45 @@ Next Obligation.
     (snd (ε Y).2.2), comp_id_l. reflexivity.
 Qed.
 
-(** The representative isomorphisms are natural in the ambient category. *)
+(** The chosen isomorphisms are natural in the ambient category. *)
 
-(** 代表同构在环境范畴中自然。 *)
+(** 选定的同构在环境范畴中自然。 *)
 
-Program Definition InducedCounitN
-  : (InducedInclusionF O j ∘F InducedRepresentativesF) ⇒ (@IdF C)
+#[program]
+Definition InducedCounitN
+  : InducedInclusionF O j ∘F InducedRepresentativesF ⇒ IdF
   := MakeNat {|nt X := (ε X).1|} {|nat_naturality := _|}.
 Next Obligation.
   rewrite <- !comp_assoc, (snd (ε Y).2.2), comp_id_l. reflexivity.
 Qed.
 
-(** Inclusion followed by representation is naturally isomorphic to identity. *)
-
-(** 嵌入与代表的复合自然同构于恒等。 *)
-
 Definition induced_counit_nat_iso
-  : (InducedInclusionF O j ∘F InducedRepresentativesF) ≅N (@IdF C).
-Proof. exists InducedCounitN. intros X. exact (ε X).2. Defined.
+  : InducedInclusionF O j ∘F InducedRepresentativesF ≅N IdF.
+Proof.
+  exists InducedCounitN. intro X. exact (ε X).2.
+Defined.
 
-(** The same comparisons give the other composite. *)
+(** Evaluating the same isomorphisms at [j X] gives the
+    comparison in the induced category. *)
 
-(** 同一组比较给出另一个复合的自然变换。 *)
+(** 在 [j X] 处取同一组同构，得到诱导范畴中的比较。 *)
 
-Program Definition InducedUnitN
-  : (InducedRepresentativesF ∘F InducedInclusionF O j) ⇒
-      (@IdF (InducedCat O j))
+#[program]
+Definition InducedUnitN
+  : InducedRepresentativesF ∘F InducedInclusionF O j ⇒ IdF
   := MakeNat {|nt X := (ε (j X)).1|} {|nat_naturality := _|}.
 Next Obligation.
-  change ((ε (j Y)).1 ∘ ((ε (j Y)).2.1 ∘ f ∘ (ε (j X)).1) ≈
-    f ∘ (ε (j X)).1)%cat.
-  rewrite <- !comp_assoc, (snd (ε (j Y)).2.2), comp_id_l. reflexivity.
+  change ((ε (j Y)).1 ∘ ((ε (j Y)).2.1 ∘ f ∘ (ε (j X)).1)
+    ≈ f ∘ (ε (j X)).1).
+  rewrite <- !comp_assoc, (snd (ε (j Y)).2.2), comp_id_l.
+  reflexivity.
 Qed.
 
-(** These two natural isomorphisms exhibit an equivalence, with no choice
-    principle beyond the explicitly supplied representatives. *)
-
-(** 两个自然同构给出范畴等价；只使用显式提供的代表，不附加选择原理。 *)
-
 Definition induced_unit_nat_iso
-  : (InducedRepresentativesF ∘F InducedInclusionF O j) ≅N
-      (@IdF (InducedCat O j)).
-Proof. exists InducedUnitN. intros X. exact (ε (j X)).2. Defined.
+  : InducedRepresentativesF ∘F InducedInclusionF O j
+    ≅N IdF.
+Proof.
+  exists InducedUnitN. intro X. exact (ε (j X)).2.
+Defined.
 
 End Representatives.
-
-(** The induced inclusion is full and faithful, with identity preimages. *)
-
-(** 诱导嵌入全忠实，原像直接取原箭头。 *)
-
-Definition induced_inclusion_fully_faithful {C : Cat}
-    (O : Type) (j : O → @Ob C)
-  : is_fully_faithful (InducedInclusionF O j).
-Proof.
-  split.
-  - intros X Y f. exists f. reflexivity.
-  - intros X Y f g H. exact H.
-Defined.
