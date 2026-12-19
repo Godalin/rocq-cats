@@ -335,11 +335,15 @@ Elpi File minks.spec lp:{{
   primary-base [C | Cs] Base :-
     if (C = comp _ _ _ none _ _) (Base = C) (primary-base Cs Base).
 
-  % The first component of each class head in the packed order is the
-  % default instance of that class.
-  pred auto-instance i:list comp, i:comp.
-  auto-instance Cs (comp _ _ _ (some Ref) X _) :-
-    coq.TC.class? Ref,
+  % Every mixin projection is eligible for typeclass search.
+  pred instance-field i:comp.
+  instance-field (comp _ _ _ (some Ref) _ _) :- coq.TC.class? Ref.
+
+  % Canonical views and automatic assembly still use the first key
+  % of each class head in the complete layout.
+  pred primary-field i:list comp, i:comp.
+  primary-field Cs C :-
+    instance-field C, C = comp _ _ _ (some Ref) X _,
     std.filter Cs (c\ c = comp _ _ _ (some Ref) _ _) [comp _ _ _ _ X _ | _].
 
   % The context variables that supply the stored fields of I at the

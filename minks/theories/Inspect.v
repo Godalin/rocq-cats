@@ -186,7 +186,7 @@ Elpi Accumulate lp:{{
   field-lines Env Parents Cs C [Line | Retired] :-
     C = comp _ Key History Head _ Ty,
     if (Head = none) (if (primary-base Cs C) (Mode = " [Coercion]") (Mode = " [explicit]"))
-      (if (auto-instance Cs C) (Mode = " [instance]") (Mode = " [explicit]")),
+      (if (instance-field C) (Mode = " [instance]") (Mode = " [explicit]")),
     type-text Env Parents Mode Key Ty Line,
     if (History = [_ | _])
       (Row is "    Retired keys: " ^ {bracketed History}, Retired = [Row])

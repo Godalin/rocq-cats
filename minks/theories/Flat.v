@@ -117,8 +117,8 @@ Elpi File minks.flat lp:{{
   parent-mode Cs Parents P Ps Mode :-
     if (preserves-base Cs Ps)
       (if (Ps = [_ | _], std.forall Ps (p\
-        if (auto-instance Ps p) (sigma class c\ p = comp class _ _ _ _ _,
-          class-comp Cs class c, auto-instance Cs c) true))
+        if (primary-field Ps p) (sigma class c\ p = comp class _ _ _ _ _,
+          class-comp Cs class c, primary-field Cs c) true))
         (if (std.mem Parents P) (Mode = coercion-canonical-view) (Mode = canonical-view))
         (if (std.mem Parents P) (Mode = coercion-view) (Mode = explicit-view)))
       (Mode = explicit-view).
@@ -160,13 +160,16 @@ Elpi File minks.flat lp:{{
   register-base P :-
     @global! => @reversible! => coq.coercion.declare (coercion (const P) _ _ _).
 
-  % Mixin fields are instances when they are the default of their class;
-  % the first base is a coercion.
-  pred register-field i:(pred i:constant, i:gref), i:list comp, i:pair comp constant.
-  register-field Register Cs (pr C P) :-
-    if (C = comp _ _ _ (some Ref) _ _)
-      (if (auto-instance Cs C) (Register P Ref) true)
-      (if (primary-base Cs C) (register-base P) true).
+  % All mixin projections share the same registration policy.
+  % Only the primary whole base supplies a coercion.
+  % Rocq tries newer equivalent hints first. Register in reverse layout
+  % order to keep the first field available first at equal priority.
+  pred register-fields i:(pred i:constant, i:gref), i:list comp, i:list (pair comp constant).
+  register-fields Register Cs Fields :-
+    std.forall {std.rev Fields} (f\ sigma c p ref\ f = pr c p,
+      if (instance-field c)
+        (c = comp _ _ _ (some ref) _ _, Register p ref)
+        (if (primary-base Cs c) (register-base p) true)).
 
   % ---------------------------------------------------------------------
   % Views inferred from fields.
@@ -354,7 +357,7 @@ Elpi File minks.flat lp:{{
     family-global I (indt I) ChildTy,
     minks.stored-projections I Ps,
     std.map2 Cs Ps (c\p\r\ sigma c'\ p = const c', r = pr c c') Fields,
-    std.forall Fields (register-field register-packed-projection Cs),
+    register-fields register-packed-projection Cs Fields,
     std.map Ancestors
       (p\v\ std.assert! (ancestor-view I ChildTy Cs Parents p v)
         "Could not generate an ancestor view") ParentViews,

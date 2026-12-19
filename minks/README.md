@@ -267,12 +267,13 @@ missing field structure. See [Linear.v](examples/Linear.v).
   well-typed argument lists using the field names visible at that entry.
   An invalid explicit list is displayed alongside the expected binders.
   The same diagnostics apply to fixed inputs of exported mixins.
-- **Instances.** In packed field order, the first projection of each
-  class head is tried at priority 1 when unification (including canonical
-  structures) or a local pack determines its source. The ordinary projection
-  instance remains available at priority 4, after relative extraction and
-  assembly. Removing the named hint disables both routes. All keys remain accessible by
-  name. For example, if zero precedes one, search for a point selects zero.
+- **Instances.** Every mixin field is an instance, including repeated
+  occurrences of a class. Each packed projection has a priority-1 hint
+  when unification or a local pack determines its source and an ordinary
+  priority-4 instance. Removing the named hint disables both routes.
+  Minks registers projections in reverse field order so that Rocq tries
+  the first of otherwise equivalent hints first. A dependent goal can
+  select a later field. When the exact role matters, name the projection.
   Field selection during declaration still checks for ambiguity.
 - **Universes.** Rocq declares a polymorphic record with the assembled
   fields. A written universe binder fixes the order of its named levels
@@ -344,8 +345,8 @@ without adding a constructor argument or dropping the view.
   Otherwise its `To` and `Of` maps remain explicit, preventing a second
   implicit path. A primary base cannot also be a flattened ancestor.
 - **Canonical Structures.** A generated view to a declared Minks ancestor
-  is also canonical when it preserves the primary base and every default instance
-  of that ancestor keeps the same key in the new structure. This lets
+  is also canonical when it preserves the primary base and the first
+  key of each class head in the ancestor stays first in the child. This lets
   Rocq infer the ancestor from a known projection while preserving
   explicit choices such as two selected points.
 - **Views inferred from fields.** The command also compares the new
@@ -402,10 +403,9 @@ without adding a constructor argument or dropping the view.
      does not identify independently chosen components.
   3. Register the record as a Rocq typeclass. Field projections have names
      `Interface_key` and infer the fixed parameters from the instance.
-     A remaining mixin projection is an instance at priority 2 if its key
-     is the first of that class head in the original packed order. If the
-     first key is fixed, the other keys stay explicit. These projections
-     supply class arguments. Coercions to mixin classes require an explicit
+     Every remaining mixin projection is an instance at priority 2,
+     including later keys of a class whose first key is fixed.
+     Coercions to mixin classes require an explicit
      registration. Only a remaining primary base retains its coercion.
 - **Universes.** In a relative interface, the explicit header levels come
   first, followed by the local levels of its fixed base in their original
@@ -423,13 +423,14 @@ without adding a constructor argument or dropping the view.
   equality of whole records may need a record case split. With a packed
   base, extraction uses the corresponding structure view and reassembly
   starts from that base's projections.
-- **Assembly from components.** If every remaining field is the default
-  instance key for its class head in the complete layout, the interface
+- **Assembly from components.** If every remaining field is the first
+  mixin key for its class head in the complete layout, the interface
   constructor is an instance at priority 3. Rocq searches for each field
   at its declared type, including dependencies on preceding witnesses.
   For example, an available `HasABC X` can supply the two components of
   `HasAB X`. A projection immediately followed by its own interface
-  constructor is cut from search. An export with a nondefault key or a
+  constructor or extraction is cut from search. The packed source already
+  provides each field directly. An export with a later key or a
   remaining whole base uses its explicit constructor.
 - **Composition metadata.** Every export also registers a virtual mixin.
   With a packed base, its first fixed input is the record itself, followed

@@ -903,35 +903,36 @@ registration in the visible environment.
   This prevents an implicit path through a parent to a secondary base.
   All declared views remain available explicitly.
 
-\item \rdefn{Inst-Field}. For each mixin class head, select the first
-  key in the complete packed layout. Register its structure projection
-  at priority 1 when unification (including canonical structures) or a
-  local source closes the projection application without residual goals.
-  Keep the ordinary instance at priority 4 as a fallback; removing its
-  named hint disables the selected-source route as well.
-  In an export, register the projection
-  of that same key at priority 2 if it is a remaining field. When the
-  selected key is fixed, all other keys of that head remain explicit.
-  Mixin projections supply class arguments without adding coercions.
-  Component matching during declaration still checks binding tuples.
+\item \rdefn{Inst-Field}. Register every mixin projection, including
+  repeated class heads, in reverse field order at equal priority within
+  each record. This gives earlier fields precedence among otherwise
+  equivalent hints. The goal indices can select a later field.
+  A packed projection has a priority-1 hint when unification or a local
+  source determines its application without residual goals and an ordinary
+  priority-4 instance. Removing the named hint disables both routes.
+  Each remaining mixin projection of an export has priority 2, even
+  when an earlier key of that class is fixed. These registrations add
+  no coercions and leave declaration-time component matching unchanged.
 \item \rdefn{Inst-Export}. For each export $E$ of $S$, register the
 existing extraction $s\mapsto S\ttt{To}E(s)$ with the same priority-1 check and priority-4 fallback
 when its fixed indices identify the source binder $s:S$. In the
 generated index tuple $\theta(s)$, a stored projection applied to $s$
 or a declared parent view of $s$ identifies that binder, including a
 chain of such projections. Ambient parameters alone do not. An empty
-tuple thus leaves extraction explicit. This rule adds no coercion;
-reassembly $S\ttt{Of}E$ stays explicit.
-\item \rdefn{Inst-Assemble}. If every remaining key of $E$ is selected by
-  \ruse{Inst-Field}, register its constructor $\make_E$ as a priority-3
+tuple thus leaves extraction explicit. Cut each projection of $E$ followed
+immediately by this extraction. The same field is directly available on $S$.
+Reassembly $S\ttt{Of}E$ stays explicit.
+\item \rdefn{Inst-Assemble}. If every remaining key of $E$ is the first
+  mixin of its class head in the complete layout of $S$, register its
+  constructor $\make_E$ as a priority-3
   instance. Each argument keeps its dependent field type. For each
   remaining projection $p$, cut any search path ending in $p,\make_E$.
   An available interface can thus supply components of another export
   without a registration between the two classes.
 \item \rdefn{Canon-View}. A declared ancestor view is eligible for \ttt{Canonical} when
-  it preserves the base and every default component key in the ancestor
-  remains the default for its
-  class head in the child. The rule applies independently of
+  it preserves the base and the first key of each mixin class head
+  in the ancestor stays first for that head in the child.
+  The rule applies independently of
   direct-parent coercion eligibility.
 \end{itemize}
 
@@ -1368,12 +1369,11 @@ The two group layouts are equal, so neither qualifies as a strict
 substructure of the other under \ruse{View-Match}.
 
 \ruse{Coerce-Parent} requests the direct edges and the primary base
-projections. For each structure row, \ruse{Inst-Field} selects every
-first witness key of each class head for selected-source extraction. Thus \ttt{TwoPoints}
-registers $e,p$ and leaves $q$ explicit. The default point agrees with
-that of \ttt{PointedSetC}, so their ancestor view is canonical.
-For the five exports each remaining mixin key is first in its source
-layout and its projection is an instance at priority 2.
+projections. By \ruse{Inst-Field}, \ttt{TwoPoints} registers $e,p,q$.
+Both points are available. A law indexed by $q$ still selects $q$.
+The first point $p$ agrees with that of \ttt{PointedSetC}, so their
+ancestor view is canonical. For the five exports each remaining mixin
+projection is an instance at priority 2.
 Final registration is checked in the visible Rocq environment.
 
 \subsection{Two operations on one setoid: from abelian groups to fields}

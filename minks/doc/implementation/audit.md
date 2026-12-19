@@ -169,7 +169,7 @@ need a second stored dependency graph.
 | Export-Fix, Export-Common, Export-Form, Export-To, Export-Of | [Relative.v](../../theories/Relative.v), [Algebra.v](../../examples/Algebra.v), [Sharing.v](../../tests/Sharing.v) | Selection closure and transparent extraction and packing work in the examples above. Packed-base exports register the same virtual mixin interface as field-key exports. The regressions extend and assemble `IsMonoid M`, check its selected point, and reject duplicate batch keys. [Sections.v](../../tests/Sections.v) also exercises projections of a parameterized packed base. [ViewMatch.v](../../tests/ViewMatch.v) checks an independent packed base with permuted indices and a renamed field. [Commands.v](../../tests/Commands.v) rejects distinct module keys with identical names and types. |
 | Parent-To, Parent-Of, Projection-Name | [Flat.v](../../theories/Flat.v), [Struct.v](../../theories/Struct.v), [Algebra.v](../../examples/Algebra.v) | Declared ancestor maps rebuild selected fields. Direct-parent packers take missing components. [Commands.v](../../tests/Commands.v) rejects repeated and inherited keys even with a projection alias, and checks that a fresh key stores a second witness of the same class. |
 | WF-Compare, View-Match, View-Explicit | [Flat.v](../../theories/Flat.v), [Relative.v](../../theories/Relative.v), [Commands.v](../../tests/Commands.v) | Discovery checks strict component inclusion and checks the candidate term with Rocq. Export declarations generate no inter-interface views. Target fields are aligned with source components by identity class; target indices are then inferred from the aligned field types. [ViewMatch.v](../../tests/ViewMatch.v) checks both declaration orders for an independent three-key layout, reordered indices after parent instantiation, and a missing target index. A packed export and its view also mix a section assumption with a header parameter and drop the unused section assumption at discharge. The resulting views reduce to the original projections. The same test checks discovery after nested discharge, preservation of an occupied view name, and retry after a later export rejects the command. |
-| Coerce-Parent, Inst-Field, Inst-Export, Inst-Assemble, Canon-View | [Flat.v](../../theories/Flat.v), [Relative.v](../../theories/Relative.v), [Commands.v](../../tests/Commands.v) | Direct parent views request coercions when they preserve the primary base. Field registration selects the first key for each class head. Canonical views preserve those keys. Packed fields and anchored exports try a determined source before ordinary extraction; relative projections and assembly retain their priorities. [NativeParents.v](../../tests/NativeParents.v) checks the dependent witness selected through explicit headers and discharged Sections. [ComponentInference.v](../../tests/ComponentInference.v) checks assembly from default component keys and cuts on the reverse projection path. Global inference coherence remains open. |
+| Coerce-Parent, Inst-Field, Inst-Export, Inst-Assemble, Canon-View | [Flat.v](../../theories/Flat.v), [Relative.v](../../theories/Relative.v), [Commands.v](../../tests/Commands.v) | Direct parent views request coercions when they preserve the primary base. Every mixin projection is an instance. Canonical views preserve the first key of each class head. Packed fields and anchored exports try a determined source before ordinary extraction; relative projections and assembly retain their priorities. [NativeParents.v](../../tests/NativeParents.v) checks the dependent witness selected through explicit headers and discharged Sections. [ComponentInference.v](../../tests/ComponentInference.v) checks assembly from first component keys and cuts on the reverse projection path. Global inference coherence remains open. |
 | Section-End | [mixin parameter roles](../../theories/Spec.v), [Sections.v](../../tests/Sections.v), [Commands.v](../../tests/Commands.v) | Nested discharge, import, applied parent views and relative reassembly have executable cases. Preservation for every input used only by hierarchy metadata still needs an argument. |
 
 The `RenamedKeys` module checks both orders of the ring diamond, competing
@@ -221,7 +221,7 @@ proof method remains open. [Language specification](https://github.com/Godalin/r
 Each export records its Rocq class, packed base, fixed and remaining
 components, constructor and origin projections. A fixed field or ancestor
 view identifying the source enables an extraction instance. Remaining mixin
-fields provide instances for default keys. Reverse packers stay explicit.
+fields all provide instances. Reverse packers stay explicit.
 Export-to-export views and the proposed Trans command are unimplemented.
 
 [ComponentInference.v](../../tests/ComponentInference.v) checks generated
@@ -231,7 +231,9 @@ keys and recursion at smaller indices. Two exports with independently chosen
 witnesses for the same pair of inputs exercise backtracking to a common pair
 and rejection when their admissible pairs are disjoint. The monoidal consumer checks that a
 symmetric interface supplies the exact choices used by the monoid category.
-Each cut forbids a projection immediately followed by its own constructor.
+Each cut forbids a projection immediately followed by its own constructor
+or extraction. The repeated-field tests check both packed and exported
+projections, including a later law whose earlier counterpart is fixed.
 The local restriction instance in the overlap test illustrates how adding a
 direct interface-to-interface hint can introduce a separate search cycle.
 

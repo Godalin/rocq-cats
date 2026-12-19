@@ -114,7 +114,7 @@ Elpi File minks.relative lp:{{
     std.append {header-kinds Needed} All Kinds,
     std.forall Refs (set-binder-kinds Kinds),
     std.map2 Remaining Refs (c\r\p\ sigma c'\ r = const c', p = pr c c') Fields,
-    std.forall Fields (register-field (p\_\ coq.TC.declare-instance (const p) 2) Cs).
+    register-fields (p\_\ coq.TC.declare-instance (const p) 2) Cs Fields.
 
   % Pack the child from the base, the fixed components and the interface.
   pred relative-packer i:option inductive, i:list term, i:list comp, i:list comp,
@@ -167,9 +167,9 @@ Elpi File minks.relative lp:{{
       std.map2 Cs ChildRefs (c\r\p\ sigma x c'\ comp-var c x, r = const c', p = pr x c') ByVar,
       std.map Remaining (c\o\ sigma x\ comp-var c x, std.mem ByVar (pr x o)) Origins,
       coq.env.indt Export tt _ _ _ [Ctor] _,
-      if (std.forall Remaining (auto-instance Cs))
-        (minks.stored-projections Export Projections,
-         minks.cut-assembly Projections (indc Ctor),
+      minks.stored-projections Export Projections,
+      if (std.forall Remaining (primary-field Cs))
+        (minks.cut-assembly Projections (indc Ctor),
          coq.TC.declare-instance (indc Ctor) 3)
         true,
       if (Base = some B)
@@ -184,8 +184,11 @@ Elpi File minks.relative lp:{{
         std.map {std.append Fixed Remaining} (c\t\ sigma v\ comp-var c v, subst env v t) fields,
         coq.mk-app MakeExport {std.append bases fields} (Read x)),
       declare-view Child ChildTy Export Read Extraction,
+      % Every component is available directly on the packed source.
+      % Do not search for that source through its own export.
       if (Fixed = [_ | _] ; Base = some Ancestor, std.mem Ancestors Ancestor)
-        (register-packed-projection Extraction (indt Export))
+        (minks.cut-assembly Projections (const Extraction),
+         register-packed-projection Extraction (indt Export))
         true,
       PackName is Child ^ "Of" ^ Name,
       relative-packer Base Covered Fixed Cs I Export Packer,

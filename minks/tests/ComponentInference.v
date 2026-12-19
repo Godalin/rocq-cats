@@ -173,6 +173,48 @@ Example explicit_right (Q : HasA X)
   : TwoChoices_rightPoint (MakeTwoChoices X P Q) = Q
   := eq_refl.
 End Selection.
+
+(** Both projections are registered, even for identical types.
+    Hide the first to check the second without relying on hint order. *)
+Section OtherPoint.
+#[local] Remove Hints Two_leftPoint TwoChoices_leftPoint : typeclass_instances.
+Definition packed_right (S : Two) : HasA S := _.
+Example packed_right_exact (S : Two)
+  : packed_right S = Two_rightPoint S := eq_refl.
+Definition relative_right (X : Type) (H : TwoChoices X) : HasA X := _.
+Example relative_right_exact (X : Type) (H : TwoChoices X)
+  : relative_right X H = TwoChoices_rightPoint H := eq_refl.
+End OtherPoint.
+
+(** The index identifies which law to use, including when the
+    earlier occurrence of its class is fixed by the export. *)
+Minks.Struct TwoLaws
+  over  carrier : Type
+  with  firstB : HasB, secondB : HasB,
+        firstC : HasC [carrier, firstB],
+        secondC : HasC [carrier, secondB]
+  exports BothLaws [carrier], OtherLaw [firstC, secondB].
+
+Section Indexed.
+Context (S : TwoLaws).
+Definition first_law : @HasC S (TwoLaws_firstB S) := _.
+Definition second_law : @HasC S (TwoLaws_secondB S) := _.
+Example first_exact : first_law = TwoLaws_firstC S := eq_refl.
+Example second_exact : second_law = TwoLaws_secondC S := eq_refl.
+End Indexed.
+
+Section Relative.
+Context (X : Type) (H : BothLaws X).
+Definition relative_second : @HasC X (BothLaws_secondB H) := _.
+Example relative_exact : relative_second = BothLaws_secondC H := eq_refl.
+End Relative.
+
+Section Fixed.
+Context (X : Type) (B D : HasB X) (C : @HasC X B)
+  (H : OtherLaw X B D C).
+Definition remaining : @HasC X D := _.
+Example remaining_exact : remaining = OtherLaw_secondC H := eq_refl.
+End Fixed.
 End Repeated.
 
 Module RecursiveAssembly.
