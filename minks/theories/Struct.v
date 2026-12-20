@@ -2,6 +2,8 @@ From elpi Require Import elpi.
 From Minks Require Import
   Mixin
   Spec
+  Component
+  Selection
   Flat
   Resolve
   Relative.
@@ -14,6 +16,8 @@ Elpi Command minks.struct.
 Elpi Accumulate Db Header minks.flat.db.
 Elpi Accumulate Plugin "minks.combinations".
 Elpi Accumulate File minks.spec.
+Elpi Accumulate File minks.component.
+Elpi Accumulate File minks.selection.
 Elpi Accumulate File minks.flat.
 Elpi Accumulate File minks.resolve.
 Elpi Accumulate File minks.relative.
@@ -344,43 +348,25 @@ Elpi Accumulate lp:{{
     add-entries Slots After {std.append Ls Rows} Rs K.
 
   % ---------------------------------------------------------------------
-  % Declaration and registration.
+  % Resolve bases, inherited fields and written entries in one scope.
+  % Keep their bound variables live until the declaration is registered.
 
-  pred save-view i:struct-conversion.
-  save-view (conversion Source Target Ref Mode) :-
-    record-fact (recorded-view Source Target Ref Mode).
+  pred resolve-layout i:list inductive, i:list pending-slot,
+      i:(list (list term) -> list comp -> list local-row -> list id -> prop).
+  resolve-layout FlatParents Slots K :-
+    std.partition Slots (s\ s = pending (base-key _) _ _) Bases Entries,
+    add-entries Bases [] [] [] (bases\rows\_\
+      merge-parents FlatParents [] [] (inherited\branches\
+        sigma initial fixed scopes\
+        std.append bases inherited initial, distinct-spellings initial,
+        % A bare export fixes the base tuple and the shared inherited fields.
+        std.map bases comp-var fixed,
+        if (branches = []) (scopes = [fixed])
+          (std.map branches (b\s\ std.append fixed b s) scopes),
+        add-entries Entries initial rows [] (K scopes))).
 
-  pred open-header i:arity, i:list header-binder, i:id, i:int.
-  open-header (parameter N Kind Ty Rest) Rev ID Count :- !,
-    coq.id->name N Name,
-    @pi-decl Name Ty x\ open-header (Rest x) [binder N Kind Ty x | Rev] ID Count.
-  open-header (arity _) Rev ID Count :-
-    std.rev Rev H, struct-universes (upoly-decl Named _ _ _),
-    (header-universes Named :- !) => (local-header H :- !) => (
-      minks.struct-inputs Inputs, std.map Inputs (t\a\ a = trm t) Args,
-      declare-struct ID Count Args).
-
-  main [str "#discharged", str Name] :- !,
-    coq.locate Name (indt I), coq.env.current-path Here,
-    refresh-key-header I,
-    refresh-relative-arguments Name I,
-    flat-structure Here I, find-views I [] Views, std.forall Views save-view.
-  main [upoly-const-decl ID none Arity UD, int Count] :- !,
-    struct-universes UD => open-header Arity [] ID Count.
-  pred declare-struct i:id, i:int, i:list argument.
-  declare-struct Name Count Args :-
-    if (std.split-at Count Args ParentArgs Rest,
-        resolve-parents ParentArgs Applications Named,
-        minks.struct-syntax (pr Fields Exports), field-terms Fields Rest Slots) true usage,
-    scope-parents Named (build Name Applications Slots Exports).
-
-  % A bare export fixes the components common to all direct parents.
-  pred export-keys i:list (list term), i:list comp, i:option (list id), o:list id.
-  export-keys _ _ (some Keys) Keys :- !.
-  export-keys [] _ none [] :- !.
-  export-keys Branches Cs none Keys :-
-    std.map-filter Cs (c\k\ sigma x\ comp-var c x,
-      std.forall Branches (b\ std.mem b x), comp-key c k) Keys.
+  % ---------------------------------------------------------------------
+  % Key registration and Section discharge.
 
   % Parameters of an inherited structure specialize existing fields. Only
   % locally written entries introduce or reuse a contextual key declaration.
@@ -453,26 +439,56 @@ Elpi Accumulate lp:{{
       std.mem {comp-spellings c} a, !,
       record-fact (field-alias a p)).
 
-  pred build i:id, i:list struct-parent, i:list pending-slot, i:list (pair id (option (list id))).
-  build Name Applications Slots Exports :-
-    struct-ancestors Applications FlatParents,
-    std.assert! (ancestors FlatParents [] All) "Could not read the ancestors",
-    std.partition Slots (s\ s = pending (base-key _) _ _) Bases Entries,
-    add-entries Bases [] [] [] (bases\rows\_\
-      merge-parents FlatParents [] [] (inherited\branches\
-        sigma initial fixed scopes\
-        std.append bases inherited initial, distinct-spellings initial,
-        % A bare export fixes the base tuple and the shared inherited fields.
-        std.map bases comp-var fixed,
-        if (branches = []) (scopes = [fixed])
-          (std.map branches (b\s\ std.append fixed b s) scopes),
-        add-entries Entries initial rows [] (cs\locals\renames\
-          complete Name Applications FlatParents All scopes cs locals renames Exports))).
+  % ---------------------------------------------------------------------
+  % Generate views and relative exports against the completed record.
 
-  pred complete i:id, i:list struct-parent, i:list inductive, i:list inductive,
+  typeabbrev export-request (pair id (option (list id))).
+
+  pred save-view i:struct-conversion.
+  save-view (conversion Source Target Ref Mode) :-
+    record-fact (recorded-view Source Target Ref Mode).
+
+  pred field-row i:comp, o:field-names.
+  field-row (comp _ Key History _ _ _) (field-names Key History).
+
+  % A bare export fixes the components common to all direct parents.
+  pred export-keys i:list (list term), i:list comp, i:option (list id), o:list id.
+  export-keys _ _ (some Keys) Keys :- !.
+  export-keys [] _ none [] :- !.
+  export-keys Branches Cs none Keys :-
+    std.map-filter Cs (c\k\ sigma x\ comp-var c x,
+      std.forall Branches (b\ std.mem b x), comp-key c k) Keys.
+
+  pred declare-export i:id, i:inductive, i:list comp, i:list inductive,
+      i:list struct-conversion, i:list (list term), i:export-request,
+      o:pair inductive (list id).
+  declare-export Name I Cs Ancestors Views Branches (pr Label Selection) (pr Interface Fixed) :-
+    export-keys Branches Cs Selection Keys,
+    std.assert! (@keep-alg-univs! =>
+      generate-relative Name I Cs Ancestors Views Label Keys Interface Fixed)
+      ("Could not generate relative interface " ^ Label).
+
+  pred register-structure i:id, i:list struct-parent, i:list (list term), i:list inductive,
+      i:list inductive, i:list comp, i:list export-request, i:inductive.
+  register-structure Name Applications Branches Parents Ancestors Cs Exports I :-
+    std.map Cs field-row Names,
+    (declared (indt I) (packed Applications Names [] []) => (
+      std.assert! (generate-views Name Parents Ancestors Cs I Views Packers)
+        "Could not generate the structure",
+      std.forall Views save-view,
+      family-global I (indt I) ChildTy,
+      (parent-instance I ChildTy =>
+        std.map Exports (declare-export Name I Cs Ancestors Views Branches) Interfaces))),
+    record-fact (declared (indt I) (packed Applications Names Packers Interfaces)).
+
+  % ---------------------------------------------------------------------
+  % Command pipeline. Resolve the header and parents before opening
+  % the component context. Register its keys before generating views.
+
+  pred declare-layout i:id, i:list struct-parent, i:list inductive, i:list inductive,
       i:list (list term), i:list comp, i:list local-row, i:list id,
-      i:list (pair id (option (list id))).
-  complete Name Applications FlatParents All Branches Cs Locals Renames Exports :-
+      i:list export-request.
+  declare-layout Name Applications FlatParents All Branches Cs Locals Renames Exports :-
     std.forall Exports (e\ sigma ks\
       if (e = pr _ (some ks)) (std.forall ks (k\ if (keyed Cs k _) true (require-fresh Cs k))) true),
     add-distinct FlatParents [] ParentsRev, std.rev ParentsRev Parents,
@@ -483,31 +499,36 @@ Elpi Accumulate lp:{{
     register-keys I Cs Locals (
       register-aliases I Cs Renames,
       active-family I Args =>
-        finish Name Applications Branches FlatParents {std.rev All} Cs Exports I).
+        register-structure Name Applications Branches FlatParents {std.rev All} Cs Exports I).
 
-  pred field-row i:comp, o:field-names.
-  field-row (comp _ Key History _ _ _) (field-names Key History).
+  pred declare-struct i:id, i:int, i:list argument.
+  declare-struct Name Count Args :-
+    if (std.split-at Count Args ParentArgs Rest,
+        resolve-parents ParentArgs Applications Named,
+        minks.struct-syntax (pr Fields Exports), field-terms Fields Rest Slots) true usage,
+    struct-ancestors Applications Parents,
+    scope-parents Named (
+      std.assert! (ancestors Parents [] All) "Could not read the ancestors",
+      resolve-layout Parents Slots (scopes\cs\locals\renames\
+        declare-layout Name Applications Parents All scopes cs locals renames Exports)).
 
-  pred finish i:id, i:list struct-parent, i:list (list term), i:list inductive,
-      i:list inductive, i:list comp, i:list (pair id (option (list id))), i:inductive.
-  finish Name Applications Branches Parents Ancestors Cs Exports I :-
-    std.map Cs field-row Names,
-    (declared (indt I) (packed Applications Names [] []) => (
-      std.assert! (generate-views Name Parents Ancestors Cs I Views Packers)
-        "Could not generate the structure",
-      std.forall Views save-view,
-      % Check exports in the context of the completed record and its actual inputs.
-      family-global I (indt I) ChildTy,
-      (parent-instance I ChildTy =>
-        std.map Exports
-          (e\out\ sigma label selection keys interface fixed\
-            e = pr label selection, export-keys Branches Cs selection keys,
-            std.assert! (@keep-alg-univs! =>
-              generate-relative Name I Cs Ancestors Views label keys interface fixed)
-              ("Could not generate relative interface " ^ label),
-            out = pr interface fixed) Interfaces))),
-    Data = packed Applications Names Packers Interfaces,
-    record-fact (declared (indt I) Data).
+  pred open-header i:arity, i:list header-binder, i:id, i:int.
+  open-header (parameter N Kind Ty Rest) Rev ID Count :- !,
+    coq.id->name N Name,
+    @pi-decl Name Ty x\ open-header (Rest x) [binder N Kind Ty x | Rev] ID Count.
+  open-header (arity _) Rev ID Count :-
+    std.rev Rev H, struct-universes (upoly-decl Named _ _ _),
+    (header-universes Named :- !) => (local-header H :- !) => (
+      minks.struct-inputs Inputs, std.map Inputs (t\a\ a = trm t) Args,
+      declare-struct ID Count Args).
+
+  main [str "#discharged", str Name] :- !,
+    coq.locate Name (indt I), coq.env.current-path Here,
+    refresh-key-header I,
+    refresh-relative-arguments Name I,
+    flat-structure Here I, find-views I [] Views, std.forall Views save-view.
+  main [upoly-const-decl ID none Arity UD, int Count] :- !,
+    struct-universes UD => open-header Arity [] ID Count.
   main _ :- usage.
 }}.
 Elpi Accumulate Db minks.flat.db.

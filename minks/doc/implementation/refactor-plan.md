@@ -116,12 +116,27 @@ plan introduces a binder. Since B the net change is +15 lines.
    `minks.scoped-*` builtins share one closed-module query helper. They
    cannot be removed: command arguments cannot carry syntax to elaborate
    later under the opened header, and the native declarations need the
-   written binders. `component_keys.ml` stays in OCaml (decided 2026-12-10). It
+   written binders. `descriptors.ml` stays in OCaml (decided 2026-12-10). It
    closes native telescopes, reindexes de Bruijn variables and prints with
    the Rocq printer for Inspect, which are host operations. Only the
    Key-Reuse `check` could move, which would add Elpi code without removing
-   the descriptor it shares with printing. Its judgment is the one Spec's
-   `compatible` applies, as [audit.md](audit.md) states.
+   the descriptor it shares with printing. It uses the same judgment as
+   [`compatible`](../../theories/Component.v). See the [audit](audit.md).
 
 At `e66ce7c1`, `@check-library`, `@minks/runtest` and `@check-tests` pass
 and the full golden dump, including Cats modules, matches C2.
+
+## File organization after reverse packing
+
+[Issue #63](https://github.com/Godalin/rocq-cats/issues/63) separates the
+Rocq bridge, component operations and selection policy. The [audit](audit.md#command-and-registration-order)
+maps the command stages to their sources. Compared with `371cf9b0`,
+production code grows from 3,604 to 3,644 lines across four additional
+files. The public commands and the module boundary for view discovery
+stay unchanged.
+
+Temporary comparisons against that baseline matched all 19 example and
+test modules under both `Require` and `Require Import`. They compared
+module declarations, coercions, canonical projections and typeclass
+hints. Six isolated failures kept the same diagnostics for ambiguity,
+missing inputs, incompatible selections and repeated keys.

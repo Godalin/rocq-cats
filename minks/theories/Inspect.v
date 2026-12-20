@@ -1,5 +1,5 @@
 From elpi Require Import elpi.
-From Minks Require Import Spec.
+From Minks Require Import Spec Component.
 
 (** * Inspect mixins, structures and component keys
 
@@ -12,6 +12,7 @@ Elpi Accumulate Db Header minks.flat.db.
 Elpi Accumulate Plugin "minks.combinations".
 Elpi Accumulate Plugin "minks.projection-search".
 Elpi Accumulate File minks.spec.
+Elpi Accumulate File minks.component.
 Elpi Accumulate lp:{{
   pred parameter-names i:term, o:list id.
   parameter-names (prod N _ B) [S | Ss] :- !, coq.name->id N S, pi x\ parameter-names (B x) Ss.

@@ -1,205 +1,10 @@
+(* Register the Rocq bridge before installing the command grammar. *)
 open Names
-open Constrexpr
-
-let error message = CErrors.user_err (Pp.str message)
-
-let local_info_pred = Elpi_query.symbol "minks.local-info"
-let local_origin_pred = Elpi_query.symbol "minks.local-origin"
-let recheck_pred = Elpi_query.symbol "minks.recheck-layout"
-let local_entry_pred = Elpi_query.symbol "minks.local-entry"
-let owned_key_pred = Elpi_query.symbol "minks.owned-key"
-
-(* Regular clauses participate in module substitution. Query a closed
-   module in a snapshot so qualified access never opens names in the caller. *)
-let query_in_module path predicate conversion input =
-  Vernacstate.System.protect (fun () ->
-    Declaremods.Interp.import_module Libobject.unfiltered ~export:Lib.Import path;
-    Elpi_query.run "mixin" predicate conversion input) ()
-
-let in_module path predicate conversion input ~depth target =
-  let open Elpi.API in
-  (* Open modules already contribute their clauses to the running program.
-     Only finished modules have a separate environment to consult. *)
-  (try ignore (Environ.lookup_module path (Global.env ()))
-   with Not_found -> raise BuiltInPredicate.No_clause);
-  match query_in_module path predicate conversion input with
-  | None -> raise BuiltInPredicate.No_clause
-  | Some solution ->
-    match solution.relocate_assignment_to_runtime ~target ~depth "Result" with
-    | Ok term -> term
-    | Error msg -> error ("Could not read qualified Minks metadata: " ^ msg)
-
-(* Rocq substitutes references when a module functor is applied. A replay
-   token names the declaration only: the descriptor lives in the Elpi DB. *)
-let validate_substitution ind =
-  let input = GlobRef.IndRef ind in
-  match query_in_module (MutInd.modpath (fst ind)) recheck_pred Elpi_plugin.Rocq_elpi_HOAS.gref input with
-  | Some _ -> ()
-  | None -> error "Missing substituted Minks component layout."
-
-let replay_keys =
-  let obj = Libobject.superglobal_object "MINKS-CHECK-LAYOUT" ~cache:(fun (ind, changed) ->
-      if changed then validate_substitution ind)
-    ~discharge:(fun token -> Some token)
-    ~subst:(Some (fun (subst, (ind, changed)) ->
-      let next = Mod_subst.subst_ind subst ind in
-      next, changed || not (Ind.UserOrd.equal next ind))) in
-  Libobject.declare_object obj
-
-open Struct_syntax
-
-let read_parent parent =
-  match parent.CAst.v with
-  | CRef (name, instance) -> name, instance, Regular []
-  | CApp ({ CAst.v = CRef (name, instance); _ }, args) -> name, instance, Regular args
-  | CAppExpl ((name, instance), args) -> name, instance, Explicit args
-  | _ -> error "Expected a parent mixin applied to its ordinary parameters."
-
-let qualify reference = Libnames.qualid_of_path (Nametab.path_of_global reference)
-
-let application reference instance args =
-  CAst.make (CAppExpl ((qualify reference, instance), args))
-
-
-let read_arguments reference = function
-  (* With @ every ordinary slot takes the next positional argument. *)
-  | Explicit args -> args, [], []
-  | Regular args ->
-    let implicits = Impargs.select_stronger_impargs (Impargs.implicits_of_global reference) in
-    let positional, named = List.partition_map (fun (term, explicit) ->
-      match Option.map (fun arg -> arg.CAst.v) explicit with
-      | None -> Either.Left term
-      | Some (ExplByName key) -> Either.Right (key, term)
-      | Some (ExplByPos _) -> error "Supply an implicit ordinary parameter by name."
-    ) args in
-    positional, named, implicits
-
-let take_argument kind ann positional named =
-  let binder = Context.binder_name ann in
-  let name = match binder with Name id -> Id.to_string id | Anonymous -> "_" in
-  match kind with
-  | Glob_term.Explicit ->
-    (match positional with
-     | value :: rest -> value, rest, named
-     | [] -> error ("Missing explicit ordinary parameter " ^ name ^ " of the parent."))
-  | Glob_term.NonMaxImplicit | Glob_term.MaxImplicit ->
-    (match binder with
-     | Name id ->
-       (match List.assoc_opt id named with
-        | Some value -> value, positional, List.remove_assoc id named
-        | None -> error ("Pass implicit ordinary parameter " ^ name ^ " by name."))
-     | Anonymous -> error "An implicit ordinary parameter used in extends must have a name.")
-
-(* Arrange the written arguments of a parent in its declaration order. A
-   Mixin parent marks its witness positions, which become holes for the
-   planner; a Struct parent takes only ordinary inputs. *)
-let parent_arguments reference args mask =
-  let env = Global.env () in
-  let ty, _ = Typeops.type_of_global_in_context env reference in
-  let positional, named, statuses = read_arguments reference args in
-  let rec collect env ty mask statuses positional named =
-    match Constr.kind (Reduction.whd_all env ty), mask with
-    | Prod (ann, domain, body), (None | Some (_ :: _)) ->
-      let witness, mask = match mask with Some (w :: m) -> w, Some m | _ -> false, None in
-      let status, statuses = match statuses with [] -> None, [] | s :: ss -> s, ss in
-      let arg, positional, named =
-        if witness then CAst.make (CHole None), positional, named
-        else take_argument (Impargs.binding_kind_of_status status) ann positional named in
-      let env = Environ.push_rel (Context.Rel.Declaration.LocalAssum (ann, domain)) env in
-      arg :: collect env body mask statuses positional named
-    | _, (None | Some []) when positional = [] && named = [] -> []
-    | _ -> error "Unexpected or repeated ordinary argument in extends." in
-  collect env ty mask statuses positional named
-
-let struct_arguments qid args = parent_arguments (Nametab.global qid) args None
-
-(* A virtual mixin retains the ordinary binders of the exported layout. *)
-
-(* The prefix and the public class are elaborated in separate universe
-   contexts. Keep named levels and let Rocq infer fresh, unnamed levels
-   again when it checks the public declaration. *)
-let scoped_term env sigma value =
-  let flags = PrintingFlags.make_raw (PrintingFlags.current ()) in
-  let detype = { flags.detype with universes = true; qualities = true } in
-  let hole = Glob_term.UAnonymous { rigid = UState.UnivFlexible false } in
-  let quality = function CRawQuality (Sorts.Quality.QVar _) -> CQAnon None | q -> q in
-  let level = function Glob_term.UNamed (CRawType _) -> hole | u -> u in
-  let instance = Option.map (fun (qs, us) -> List.map quality qs, List.map level us) in
-  let rec reopen () expr =
-    let expr = Constrexpr_ops.map_constr_expr_with_binders (fun _ () -> ()) reopen () expr in
-    CAst.map (function
-      | CRef (r, u) -> CRef (r, instance u)
-      | CAppExpl ((r, u), args) -> CAppExpl ((r, instance u), args)
-      | CProj (p, (r, u), args, t) -> CProj (p, (r, instance u), args, t)
-      | CArray (u, xs, v, t) -> CArray (instance u, xs, v, t)
-      | CSort (q, Glob_term.UNamed us)
-        when List.exists (function CRawType _, _ -> true | _ -> false) us ->
-        CSort (Option.map quality q, hole)
-      | term -> term) expr in
-  reopen () (Constrextern.extern_constr ~flags:{ flags with detype } env sigma value)
-
-(* Written inputs are elaborated in the Elpi context, whose evar map
-   already holds the header's universe levels. *)
-let resolved scope sigma value =
-  if Evarutil.has_undefined_evars sigma value then
-    error ("Unresolved " ^ scope ^ ".");
-  value
-
-(* Elaborate the parent applications and mixin heads of a structure in
-   order under its header, threading one evar map through them. *)
-let struct_values env sigma =
-  List.fold_left_map (fun sigma e ->
-    let sigma, value = Constrintern.interp_constr_evars env sigma e in
-    sigma, resolved "argument in the scope of this structure" sigma value)
-    sigma (pending ()).inputs
-
-(* Elaborate the ordinary arguments of a written parent in the current Elpi
-   context: the header and the inherited binders planned so far. Inherited
-   positions are holes; the planner selects their components. *)
-let parent_values env sigma index witnesses =
-  let reference, instance, args = List.nth (pending ()).parents index in
-  let args = parent_arguments reference args (Some witnesses) in
-  let sigma, checked = Constrintern.interp_type_evars env sigma
-      (application reference instance args) in
-  let head, values = EConstr.decompose_app_list sigma checked in
-  let values = List.concat (List.map2 (fun witness value ->
-    if witness then [] else [resolved "ordinary argument in the scope of this parent" sigma value]) witnesses values) in
-  sigma, head, values
-
-(* The planned binders follow the written header: witnesses are
-   generalized maximal implicits, ordinary export fields explicit, and
-   parent views local definitions. *)
-let inherited_binders env sigma telescope witnesses =
-  let open Context.Rel.Declaration in
-  let rec binders env t witnesses = match EConstr.kind sigma t, witnesses with
-    | Constr.Prod (n, ty, rest), witness :: witnesses ->
-      let kind = if witness then Generalized (Glob_term.MaxImplicit, true)
-        else Default Glob_term.Explicit in
-      CLocalAssum ([CAst.make n.binder_name], None, kind, scoped_term env sigma ty)
-      :: binders (EConstr.push_rel (LocalAssum (n, ty)) env) rest witnesses
-    | Constr.LetIn (n, v, ty, rest), _ ->
-      CLocalDef (CAst.make n.binder_name, None, scoped_term env sigma v, None)
-      :: binders (EConstr.push_rel (LocalDef (n, v, ty)) env) rest witnesses
-    | Constr.Sort _, [] -> []
-    | _ -> CErrors.anomaly Pp.(str "Invalid inherited mixin telescope.") in
-  binders env telescope witnesses
-
-(* Rocq assigns names to anonymous class binders and can generalize several
-   ordinary parameters from a single binder. Read that telescope to check
-   the header; pass the original binders to the native declaration. *)
-let parameter_names universes binders =
-  List.iter (function CLocalAssum _ -> ()
-    | _ -> error "Expected a parameter binder in the declaration header.") binders;
-  let env = Global.env () in
-  let sigma, _, _ = Constrintern.interp_cumul_univ_decl_opt env universes in
-  let _, context = Constrintern.intern_context env ~bound_univs:(Evd.universe_binders sigma)
-      Constrintern.empty_internalization_env binders in
-  List.rev_map (fun (name, _, _, _, _) -> name) context
-
 
 let error_text e = Pp.string_of_ppcmds (CErrors.print e)
 
-let () =
+let register () =
+  let open Replay in
   let open Elpi.API in
   let open BuiltInPredicate in
   let module Rocq = Elpi_plugin.Rocq_elpi_HOAS in
@@ -241,15 +46,15 @@ let () =
       In (Rocq.gref, "Projection", In (Rocq.gref, "Class",
       Easy "Check that the named projection hint has not been removed.")),
       (fun projection target ~depth:_ ->
-        if not (Projection_hint.enabled projection target) then raise No_clause)),
+        if not (Projections.enabled projection target) then raise No_clause)),
       BuiltIn.DocAbove)]);
   ignore (BuiltIn.declare ~file_name:"minks.combinations" [
-    BuiltIn.MLData Struct_syntax.binder;
+    BuiltIn.MLData Syntax.binder;
     BuiltIn.MLCode (Pred ("minks.struct-syntax",
-      Out (pair (list (pair Struct_syntax.binder (Elpi.Builtin.option (list BuiltInData.string))))
+      Out (pair (list (pair Syntax.binder (Elpi.Builtin.option (list BuiltInData.string))))
         (list (pair BuiltInData.string (Elpi.Builtin.option (list BuiltInData.string)))),
         "Field binders and exports", Easy "Read the parsed structure declaration."),
-      (fun _ ~depth:_ -> (), Some (pending ()).layout)), BuiltIn.DocAbove);
+      (fun _ ~depth:_ -> (), Some (Syntax.pending ()).layout)), BuiltIn.DocAbove);
     BuiltIn.MLConstants [local_info_pred; recheck_pred; local_origin_pred;
       local_entry_pred; owned_key_pred; Packing.overlap_pred];
     BuiltIn.LPCode {|
@@ -262,7 +67,7 @@ let () =
     |};
     BuiltIn.MLCode (Pred ("minks.mixin-parents",
       Out (list Rocq.gref, "Parents", Easy "Read the parents of the mixin being declared."),
-      (fun _ ~depth:_ -> (), Some (List.map (fun (r, _, _) -> r) (pending ()).parents))), BuiltIn.DocAbove);
+      (fun _ ~depth:_ -> (), Some (List.map (fun (r, _, _) -> r) (Syntax.pending ()).parents))), BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.parent-values",
       In (BuiltInData.int, "Parent index",
       In (list Elpi.Builtin.bool, "Inherited positions",
@@ -271,7 +76,7 @@ let () =
       Out (Elpi.Builtin.diagnostic, "Diagnostic",
       Full (proof_context, "Elaborate the ordinary arguments of a written parent in context.")))))),
       (fun index witnesses _ _ _ ~depth proof_context _ state ->
-        match parent_values proof_context.Rocq.env (Rocq.get_sigma state) index witnesses with
+        match Elaboration.parent_values proof_context.Rocq.env (Rocq.get_sigma state) index witnesses with
         | sigma, head, values ->
           let state, goals = Rocq.set_current_sigma ~depth state sigma in
           state, ((((), Some head), Some values), Some Elpi.Builtin.mkOK), goals
@@ -283,7 +88,7 @@ let () =
       COut (!>> list term, "Inputs",
       Full (proof_context, "Elaborate the parent applications and mixin heads of the structure in context.")),
       (fun _ ~depth proof_context _ state ->
-        let sigma, values = struct_values proof_context.Rocq.env (Rocq.get_sigma state) in
+        let sigma, values = Elaboration.struct_values proof_context.Rocq.env (Rocq.get_sigma state) in
         let state, goals = Rocq.set_current_sigma ~depth state sigma in
         state, ((), Some values), goals)),
       BuiltIn.DocAbove);
@@ -300,38 +105,38 @@ let () =
       Out (Rocq.inductive, "Class",
       Full (proof_context, "Declare the native class with the written header and the planned binders.")))),
       (fun telescope witnesses _ ~depth:_ proof_context _ state ->
-        let binders = inherited_binders proof_context.Rocq.env (Rocq.get_sigma state) telescope witnesses in
-        let ind = (pending ()).declare_class binders in
+        let binders = Elaboration.inherited_binders proof_context.Rocq.env (Rocq.get_sigma state) telescope witnesses in
+        let ind = (Syntax.pending ()).declare_class binders in
         (* Registration reads the declared class afresh, as a new command would. *)
         Rocq.grab_global_env_drop_univs_and_sigma state, ((), Some ind), [])),
       BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.add-record",
       In (BuiltInData.string, "Record name",
-      CIn (Packed_record.telescope, "Field telescope",
+      CIn (Records.telescope, "Field telescope",
       Out (Rocq.inductive, "Structure",
       Full (global, "Declare a Rocq record with stored and computed fields.")))),
       (fun name telescope _ ~depth:_ _ _ state ->
         if State.get Elpi_plugin.Rocq_elpi_builtins.tactic_mode state then
-          error "A packed record must be declared by a command.";
-        let ind = Packed_record.declare ~scoped_term name (Rocq.get_sigma state) telescope in
+          Syntax.error "A packed record must be declared by a command.";
+        let ind = Records.declare ~scoped_term:Elaboration.scoped_term name (Rocq.get_sigma state) telescope in
         Rocq.grab_global_env ~uctx:Univ.ContextSet.empty state, ((), Some ind), [])),
       BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.header-kinds",
       In (Rocq.inductive, "Record", Out (list Rocq.implicit_kind, "Ordinary binder kinds",
       Easy "Read the binding kinds in the current Rocq header.")),
-      (fun ind _ ~depth:_ -> (), Some (Component_keys.header_kinds ind))), BuiltIn.DocAbove);
+      (fun ind _ ~depth:_ -> (), Some (Descriptors.header_kinds ind))), BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.describe-entry",
       In (entry, "Registered field", COut (description, "Current component description",
       Full (global, "Read the checked field type, closed over its header and dependencies."))),
       (fun stored _ ~depth _ _ state ->
-        let sigma, desc = Component_keys.descriptor (Global.env ()) (Rocq.get_sigma state) stored in
+        let sigma, desc = Descriptors.descriptor (Global.env ()) (Rocq.get_sigma state) stored in
         let state, goals = Rocq.set_current_sigma ~depth state sigma in
         state, ((), Some desc), goals)), BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.check-key",
       In (BuiltInData.string, "Key", In (entry, "First declaration", In (entry, "Current declaration",
       Easy "Compare checked native telescopes under their registered component identities."))),
       (fun name old current ~depth:_ ->
-        Component_keys.check name old current)),
+        Descriptors.check name old current)),
       BuiltIn.DocAbove);
     (* Rocq-Elpi 3.7 emits a record and its projections in add-indt, but
        omits its constructor. Use the registered name and invocation site. *)
@@ -354,12 +159,12 @@ let () =
       In (Elpi.Builtin.bool, "Guard residual goals",
       Easy "Register the selected-source and optional progress hints."))),
       (fun projection target guarded ~depth:_ ->
-        Projection_hint.register (Globnames.destConstRef projection) target guarded)),
+        Projections.register (Globnames.destConstRef projection) target guarded)),
       BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.guard-fields",
       In (list Rocq.gref, "Stored component projections",
       Easy "Route named field hints through the guarded fallback."),
-      (fun fields ~depth:_ -> Projection_hint.cut fields None)),
+      (fun fields ~depth:_ -> Projections.cut fields None)),
       BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.packing",
       In (Rocq.gref, "Packer",
@@ -385,7 +190,7 @@ let () =
       In (BuiltInData.list Rocq.gref, "Component projections",
       In (Rocq.gref, "Interface constructor or extraction",
       Easy "Cut a projection followed by its own assembly or extraction.")),
-      (fun projections source ~depth:_ -> Projection_hint.cut projections (Some source))),
+      (fun projections source ~depth:_ -> Projections.cut projections (Some source))),
       BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.print-key-reports",
       In (BuiltInData.string, "Inspected name",
@@ -393,7 +198,7 @@ let () =
       In (list (pair entry (pair (list Rocq.gref) (list Rocq.gref))),
           "Origins with their alias and projection paths",
       Easy "Print each selected key's paths and checked Rocq telescope."))),
-      (fun name qualify groups ~depth:_ -> Component_keys.print_reports name qualify groups)),
+      (fun name qualify groups ~depth:_ -> Descriptors.print_reports name qualify groups)),
       BuiltIn.DocAbove);
     scoped "minks.scoped-entry" Rocq.gref "key-entry"
       "Read the first declaration of a stored projection's component." local_entry_pred owner;
@@ -411,7 +216,7 @@ let () =
         let projection = match p with GlobRef.ConstRef c -> c | _ -> raise No_clause in
         let record = try Structures.Structure.find_from_projection env projection with Not_found -> raise No_clause in
         let index = List.find_index (Environ.QGlobRef.equal env p)
-          (Packed_record.stored_projections record.name) in
+          (Records.stored_projections record.name) in
         let mind, packet = record.name in
         (* Match the access path of the projection, not the last opened alias. *)
         let path = KerName.make (Constant.modpath projection) (MutInd.label mind) in
@@ -423,6 +228,6 @@ let () =
       Out (BuiltInData.list Rocq.gref, "Component projections",
       Easy "Read the projections of constructor arguments in declaration order.")),
       (fun ind _ ~depth:_ ->
-        (), Some (Packed_record.stored_projections ind))),
+        (), Some (Records.stored_projections ind))),
       BuiltIn.DocAbove);
   ])

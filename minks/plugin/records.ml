@@ -57,7 +57,7 @@ let declare ~scoped_term name sigma telescope =
   let open Vernacexpr in
   (* Re-elaborate the selected fields under the written header of the
      declared structure; a generated record has no written header. *)
-  let name, universes, binders = match Option.map (fun p -> p.Struct_syntax.header) !Struct_syntax.current with
+  let name, universes, binders = match Option.map (fun p -> p.Syntax.header) !Syntax.current with
     | Some ((id, universes), binders) when Id.to_string id.CAst.v = name ->
       id, universes, binders
     | _ -> CAst.make (Id.of_string name), None, [] in

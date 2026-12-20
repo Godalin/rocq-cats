@@ -95,7 +95,7 @@ let class_head env sigma head =
   | Constr.Const (c, _) -> Typeclasses.is_class env (GlobRef.ConstRef c)
   | _ -> false
 
-let overlap_pred = Elpi_query.symbol "minks.overlap"
+let overlap_pred = Query.symbol "minks.overlap"
 
 (* Only projection names cross into Elpi. The resulting closed packer
    belongs to this equation, with the universes checked by Rocq. *)
@@ -104,7 +104,7 @@ let overlap sigma field p =
   let module R = Elpi_plugin.Rocq_elpi_HOAS in
   let input = GlobRef.ConstRef field, GlobRef.ConstRef p in
   let ( let* ) = Option.bind in
-  let* answer = Elpi_query.run ~sigma "struct" overlap_pred
+  let* answer = Query.run ~sigma "struct" overlap_pred
       (Elpi.Builtin.pair R.gref R.gref) input in
   let ctx = R.empty_conv_context ~options:(R.default_options ()) answer.state in
   let result = Data.StrMap.find "Result" answer.assignments in

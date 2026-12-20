@@ -1,5 +1,5 @@
 From elpi Require Import elpi.
-From Minks Require Import Spec Flat.
+From Minks Require Import Spec Component Flat.
 From Minks Require Search.
 
 (** * Inference for packed structures

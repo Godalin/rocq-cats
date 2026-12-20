@@ -1,5 +1,5 @@
 From elpi Require Import elpi.
-From Minks Require Import Spec.
+From Minks Require Import Spec Component Selection.
 
 (** * Mixin declarations
 
@@ -10,6 +10,8 @@ Elpi Command minks.mixin.
 Elpi Accumulate Db Header minks.flat.db.
 Elpi Accumulate Plugin "minks.combinations".
 Elpi Accumulate File minks.spec.
+Elpi Accumulate File minks.component.
+Elpi Accumulate File minks.selection.
 Elpi Accumulate lp:{{
   typeabbrev export-field (pair id (pair bool gref)).
   typeabbrev parent-shape (pair (list role) (option (pair gref (list export-field)))).

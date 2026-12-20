@@ -5,6 +5,8 @@ open G_vernac
 open Procq.Prim
 open Procq.Constr
 
+let () = Builtins.register ()
+
 let any_attribute = Attributes.make_attribute (fun atts -> [], atts)
 
 let mixin_declaration = Procq.Entry.make "minks_declaration"
@@ -46,9 +48,9 @@ let rediscover_views =
     origin }
 
 let parent_argument (head, args) = match head.CAst.v with
-  | Constrexpr.CSort _ when args = Struct_syntax.Regular [] -> head
+  | Constrexpr.CSort _ when args = Syntax.Regular [] -> head
   | Constrexpr.CRef (name, instance) ->
-    let inputs = Mixin_parameters.struct_arguments name args in
+    let inputs = Elaboration.struct_arguments name args in
     CAst.make (Constrexpr.CAppExpl ((name, instance), inputs))
   | _ -> CErrors.user_err (Pp.str "Expected a structure or native type head.")
 
@@ -87,14 +89,14 @@ let declare_struct ((name, universes), binders, bases, parents, slots, exports) 
     | Some ps -> List.map parent_argument ps
   in
   let bases = List.map (fun (key, ty) ->
-    (Struct_syntax.Base (key_name key), None), Some (parent_argument ty)
+    (Syntax.Base (key_name key), None), Some (parent_argument ty)
   ) (Option.default [] bases) in
   let fields, heads = List.split (bases @ Option.default [] slots) in
   let count = Cmd.Int (List.length parents) in
   let terms = parents @ List.filter_map Fun.id heads in
   let section_names = Environ.ids_of_named_context_val
       (Environ.named_context_val (Global.env ())) in
-  let _names = Mixin_parameters.parameter_names (snd record_id) binders
+  let _names = Elaboration.parameter_names (snd record_id) binders
     |> List.fold_left (fun seen -> function
       | Names.Name.Name id ->
         if Names.Id.Set.mem id seen then
@@ -106,28 +108,28 @@ let declare_struct ((name, universes), binders, bases, parents, slots, exports) 
      applications and mixin heads in order under it. *)
   let header_decl : Cmd.raw = Cmd.ConstantDecl { name = [name]; atts = [polymorphic];
     udecl = universes; typ = (binders, Some prop); body = None; red = None } in
-  Struct_syntax.(with_pending { empty with header; layout = fields, exports; inputs = terms })
+  Syntax.(with_pending { empty with header; layout = fields, exports; inputs = terms })
     (fun () -> run_minks ?loc "struct" ~atts:[] [header_decl; count]);
   let family = Globnames.destIndRef (Nametab.locate (Libnames.qualid_of_string name)) in
-  Lib.add_leaf (Mixin_parameters.replay_keys (family, false));
+  Lib.add_leaf (Replay.replay_keys (family, false));
   if Lib.sections_are_opened () then Lib.add_leaf (rediscover_views (name, loc))
 
 (* Elpi plans the inherited binders under the elaborated header. The native
    class then receives the written header followed by the planned binders. *)
 let declare_mixin ~atts decl parents =
   let parents = List.map (fun p ->
-    let name, levels, args = Mixin_parameters.read_parent p in
+    let name, levels, args = Elaboration.read_parent p in
     Nametab.locate name, levels, args) parents in
   let ((coercion, (name, universes)), (binders, extra), sort, fields), notations = decl in
-  ignore (Mixin_parameters.parameter_names universes binders);
+  ignore (Elaboration.parameter_names universes binders);
   let udecl = Option.map (fun d ->
     UState.{ d with univdecl_instance = List.map fst d.univdecl_instance }) universes in
   let header : Cmd.raw = Cmd.ConstantDecl { name = [Names.Id.to_string name.CAst.v];
     atts = [polymorphic]; udecl; typ = (binders, Some prop); body = None; red = None } in
   let declare inherited =
     let decl = ((coercion, (name, universes)), (binders @ inherited, extra), sort, fields), notations in
-    Packed_record.declare_native ~atts (Vernacexpr.Class true) decl in
-  Struct_syntax.(with_pending { empty with parents; declare_class = declare })
+    Records.declare_native ~atts (Vernacexpr.Class true) decl in
+  Syntax.(with_pending { empty with parents; declare_class = declare })
     (fun () -> run_minks "mixin" ~atts:[] [header])
 }
 
@@ -150,21 +152,21 @@ GRAMMAR EXTEND Gram
   struct_parent:
     [ [ "@"; head = term LEVEL "0";
         args = LIST0 [ parent_input; a = term LEVEL "9" -> { a } ] ->
-          { head, Struct_syntax.Explicit args }
+          { head, Syntax.Explicit args }
       | head = term LEVEL "0"; args = LIST0 struct_argument ->
-          { head, Struct_syntax.Regular args } ] ];
+          { head, Syntax.Regular args } ] ];
   struct_slot:
     [ [ key = qualid; "as"; f = ident; rhs = OPT slot_rhs ->
           { let k, n = key_name key, ident_name f in
             match rhs with
-            | None -> (Struct_syntax.Rename (k, n), None), None
-            | Some rhs -> slot (Struct_syntax.Single (k, Some n)) rhs }
-      | key = qualid; rhs = slot_rhs -> { slot (Struct_syntax.Single (key_name key, None)) rhs }
+            | None -> (Syntax.Rename (k, n), None), None
+            | Some rhs -> slot (Syntax.Single (k, Some n)) rhs }
+      | key = qualid; rhs = slot_rhs -> { slot (Syntax.Single (key_name key, None)) rhs }
       | ks = slot_keys; ns = OPT [ "as"; ns = slot_names -> { ns } ]; rhs = slot_rhs ->
-          { slot (Struct_syntax.Batch (Some ks, ns)) rhs }
+          { slot (Syntax.Batch (Some ks, ns)) rhs }
       | "as"; ns = slot_names; rhs = slot_rhs ->
-          { slot (Struct_syntax.Batch (None, Some ns)) rhs }
-      | rhs = slot_rhs -> { slot (Struct_syntax.Batch (None, None)) rhs } ] ];
+          { slot (Syntax.Batch (None, Some ns)) rhs }
+      | rhs = slot_rhs -> { slot (Syntax.Batch (None, None)) rhs } ] ];
   slot_keys:
     [ [ "["; ks = LIST0 qualid SEP ","; "]" -> { List.map key_name ks } ] ];
   slot_names:

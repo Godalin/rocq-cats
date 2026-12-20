@@ -1,6 +1,7 @@
 From elpi Require Import elpi.
 From Minks Require Import
   Spec
+  Component
   Flat
   Resolve.
 

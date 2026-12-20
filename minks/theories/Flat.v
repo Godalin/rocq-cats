@@ -1,5 +1,5 @@
 From elpi Require Import elpi.
-From Minks Require Import Spec.
+From Minks Require Import Spec Component.
 
 (** * Flat structure generator
 

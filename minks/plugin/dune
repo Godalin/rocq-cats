@@ -4,4 +4,4 @@
  (libraries rocq-runtime.vernac rocq-elpi.elpi))
 
 (rocq.pp
- (modules g_minks))
+ (modules grammar))
