@@ -17,8 +17,6 @@ Minks.Struct AbGroup
   extends Group, CommMonoid
   exports HasAbGroup [baseSet].
 
-Arguments AbGroupOfHasAbGroup _ {_}.
-
 (** Negation reads the inverse of the selected abelian group. *)
 
 (** 负号读取选定阿贝尔群的逆运算。 *)

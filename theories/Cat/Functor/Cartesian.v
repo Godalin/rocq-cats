@@ -61,7 +61,7 @@ Arguments IsCartF_preservesTerminal {_ _ _ _ _} _.
 Arguments IsCartF_preservesProduct {_ _ _ _ _} _.
 Arguments CartFctToFct {_ _ _ _} _.
 Arguments CartFctToIsCartF {_ _ _ _} _.
-Arguments CartFctOfIsCartF {_ _ _ _} _ _.
+Arguments CartFctOfIsCartF {_ _ _ _} _ {_}, {_ _ _ _} _ _.
 Arguments CartFct_preservesTerminal {_ _ _ _} _.
 Arguments CartFct_preservesProduct {_ _ _ _} _.
 Arguments MakeCartFct {_ _ _ _} _ _ _.

@@ -143,6 +143,32 @@ Elpi File minks.relative lp:{{
         std.append env read all,
         constructor I ctor, assemble-vars ctor {std.map Cs comp-var} all (body v)) T.
 
+  pred relative-pack-name i:id, i:id, o:id.
+  relative-pack-name Child Name PackName :- PackName is Child ^ "Of" ^ Name.
+
+  % After the fixed inputs, Rocq can insert the view or take it by
+  % position. An unindexed export still takes its only witness explicitly.
+  pred relative-arguments i:constant, i:list id.
+  relative-arguments _ [].
+  relative-arguments Pack ([_ | _] as Inputs) :-
+    local-header H,
+    std.map Inputs (_\k\ k = explicit) Fixed,
+    std.append {header-kinds H} Fixed Prefix,
+    std.append Prefix [maximal] Inferred,
+    std.append Prefix [explicit] Selected,
+    @global! => coq.arguments.set-implicit (const Pack) [Inferred, Selected].
+
+  % Rocq 9.3 generalizes both lists at End but keeps their old arity
+  % bounds. Reapply the discharged lists to recompute those bounds.
+  pred refresh-relative-arguments i:id, i:inductive.
+  refresh-relative-arguments Child I :-
+    metadata I (packed _ _ _ Exports),
+    std.forall Exports (e\ sigma export name pack kinds\
+      e = pr export _, coq.gref->id (indt export) name,
+      coq.locate {relative-pack-name Child name} pack,
+      coq.arguments.implicit pack kinds,
+      if (kinds = [_, _ | _]) (@global! => coq.arguments.set-implicit pack kinds) true).
+
   pred generate-relative i:id, i:inductive, i:list comp,
       i:list inductive, i:list struct-conversion, i:id, i:list id,
       o:inductive, o:list id.
@@ -191,9 +217,10 @@ Elpi File minks.relative lp:{{
         (register-packed-projection ff Extraction (indt Export),
          minks.guard-fields [const Extraction])
         true,
-      PackName is Child ^ "Of" ^ Name,
+      relative-pack-name Child Name PackName,
       relative-packer Base Covered Fixed Cs I Export Packer,
-      declare-map PackName Packer _).
+      declare-map PackName Packer Pack,
+      relative-arguments Pack Parameters).
 
   % The packed base of an extraction: a declared view, or the assembled record.
   pred relative-source i:option inductive, i:list comp, i:list struct-conversion,

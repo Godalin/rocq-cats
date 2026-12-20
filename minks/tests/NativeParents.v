@@ -256,6 +256,28 @@ Example same_reassembled_map
   := eq_refl.
 End CompareMaps.
 
+(** Both header styles allow an inferred interface or a positional
+    witness. A supplied witness overrides the one in scope. *)
+
+Section RelativeArguments.
+Context {A : Type} (B : Type) (a : A) (p : PackedMap A B).
+
+Fail Definition missing_law : HeaderMap B a := HeaderMapOfHeaderLaw B a p.
+
+Context (h : HeaderLaw B a p) (s : SectionLaw B a p).
+
+Example inferred_header
+  : HeaderMapOfHeaderLaw B a p = HeaderMapOfHeaderLaw B a p h
+  := eq_refl.
+Example inferred_section
+  : SectionMapOfSectionLaw B a p = SectionMapOfSectionLaw B a p s
+  := eq_refl.
+Example positional_law (other : HeaderLaw B a p)
+  : HeaderMap_law B a (HeaderMapOfHeaderLaw B a p other)
+    = HeaderLaw_law B a other
+  := eq_refl.
+End RelativeArguments.
+
 (** Infer the unknown map from a pack, both for a checked header and after
     Section discharge. The selected law depends on that very map. *)
 

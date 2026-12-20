@@ -25,6 +25,20 @@ Example same_view
 
 End MapInterface.
 
+Section AbelianInterface.
+Context (S : SetC) (H : HasAbGroup S).
+
+Example inferred_abelian
+  : AbGroupOfHasAbGroup S = AbGroupOfHasAbGroup S H
+  := eq_refl.
+
+Example selected_abelian (K : HasAbGroup S)
+  : AbGroup_hasMagma (AbGroupOfHasAbGroup S K)
+    = HasAbGroup_hasMagma K
+  := eq_refl.
+
+End AbelianInterface.
+
 (** A whole base can also supply the fixed data. *)
 
 Section BaseSet.

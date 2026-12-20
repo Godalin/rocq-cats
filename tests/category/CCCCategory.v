@@ -37,6 +37,21 @@ Proof. rewrite H. reflexivity. Qed.
 
 End CategoricalClients.
 
+(** Finish packing before applying the functor to an object. *)
+
+Section RelativePacking.
+Context {C D : CCC} (F : Fct C D) (H : @IsCCCF C D F).
+
+Example inferred_interface
+  : CCCFctOfIsCCCF F = CCCFctOfIsCCCF F H
+  := eq_refl.
+
+Example inferred_application (X : C)
+  : (CCCFctOfIsCCCF F) X = F X
+  := eq_refl.
+
+End RelativePacking.
+
 (** ** Distinct Choices and Concrete Computation
 
     Reuse the two terminal-map witnesses from BundledCartesian. Products

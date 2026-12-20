@@ -64,7 +64,7 @@ Arguments CCCFctOfCartFct {_ _} _ _.
 Arguments CCCFctToCartFct {_ _} _.
 Arguments CCCFct_preservesExp {_ _} _.
 Arguments CCCFctToIsCCCF {_ _} _.
-Arguments CCCFctOfIsCCCF {_ _} _ _.
+Arguments CCCFctOfIsCCCF {_ _} _ {_}, {_ _} _ _.
 
 (** Identity functors are cartesian closed relative to the same choices. *)
 

@@ -222,7 +222,12 @@ proof method remains open. [Language specification](https://github.com/Godalin/r
 Each export records its Rocq class, packed base, fixed and remaining
 components, constructor and origin projections. A fixed field or ancestor
 view identifying the source enables an extraction instance. Remaining mixin
-fields all provide instances. Export reassembly stays explicit.
+fields all provide instances. The caller names the reassembly function.
+For a nonempty fixed selection, its final argument can be inferred or
+supplied by position. [NativeParents.v](../../tests/NativeParents.v)
+checks both forms under explicit headers and after Section discharge.
+At `End`, the generator reapplies Rocq's generalized argument lists
+so their arity bounds include the new explicit parameters.
 Export-to-export views and the proposed Trans command are unimplemented.
 
 [ComponentInference.v](../../tests/ComponentInference.v) checks generated

@@ -363,6 +363,7 @@ Elpi Accumulate lp:{{
   main [str "#discharged", str Name] :- !,
     coq.locate Name (indt I), coq.env.current-path Here,
     refresh-key-header I,
+    refresh-relative-arguments Name I,
     flat-structure Here I, find-views I [] Views, std.forall Views save-view.
   main [upoly-const-decl ID none Arity UD, int Count] :- !,
     struct-universes UD => open-header Arity [] ID Count.

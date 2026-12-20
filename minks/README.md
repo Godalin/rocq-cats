@@ -437,7 +437,14 @@ without adding a constructor argument or dropping the view.
   reads a field of the source
   or uses a declared ancestor view. An empty selection and a lone
   structurally matched, undeclared base leave extraction explicit.
-  Reassembly is an explicit function.
+  Call the reassembly function explicitly. When the interface fixes a
+  packed base or at least one key, Rocq accepts two argument lists.
+  For example, `MonoidOfHasMonoid A` uses typeclass search for the view,
+  and `MonoidOfHasMonoid A H` selects `H` directly. The header keeps
+  its declared implicit arguments. An export with no fixed inputs takes
+  its view explicitly. For a callable result, parenthesize the shorter
+  form before applying it, as in `(PackOfView f) x`. In `PackOfView f x`,
+  Rocq reads `x` as the view.
   The resulting field projections reduce to the supplied choices. An
   equality of whole records may need a record case split. With a packed
   base, extraction uses the corresponding structure view and reassembly

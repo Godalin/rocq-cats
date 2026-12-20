@@ -927,7 +927,9 @@ or a declared parent view of $s$ identifies that binder, including a
 chain of such projections. Ambient parameters alone do not. An empty
 tuple thus leaves extraction explicit. The extraction may not introduce
 subgoals for missing components of $S$.
-Reassembly $S\ttt{Of}E$ stays explicit.
+The caller names $S\ttt{Of}E$. With a nonempty fixed tuple, its final
+interface argument may be supplied by position or inferred by typeclass
+search. An empty tuple requires the interface explicitly.
 \item \rdefn{Inst-Assemble}. If every remaining key of $E$ is the first
   mixin of its class head in the complete layout of $S$, register its
   constructor $\make_E$ as a priority-3
