@@ -88,7 +88,7 @@ Context {D : DivRing}.
 Lemma one_ne_zero
   : nonzero (1 : D).
 Proof.
-  exact (@one_nonzero D _ _ _ _ (DivRing_hasReciprocal D)).
+  exact (one_nonzero (S := D)).
 Qed.
 
 Lemma recip_nonzero (x : D) (hx : nonzero x)
@@ -98,7 +98,7 @@ Proof.
   transitivity (x ⋅ recip x hx).
   - symmetry. apply mul_recip_r.
   - rewrite E.
-    exact (mul_zero_r (IsAbsorbing := Rng_IsAbsorbing (R := D)) x).
+    apply mul_zero_r.
 Qed.
 
 Lemma recip_recip (x : D)
@@ -128,14 +128,13 @@ Qed.
 
 Lemma mul_nonzero (x y : D)
     (hx : nonzero x) (hy : nonzero y)
-  : nonzero (x ⋅ y : D).
+  : nonzero (x ⋅ y).
 Proof.
   intro E. apply hy.
   transitivity (recip x hx ⋅ (x ⋅ y)).
   - rewrite <- mul_assoc, mul_recip_l, mul_unit_l. reflexivity.
   - rewrite E.
-    exact (mul_zero_r (IsAbsorbing := Rng_IsAbsorbing (R := D))
-      (recip x hx)).
+    apply mul_zero_r.
 Qed.
 
 End Reciprocals.
@@ -165,7 +164,7 @@ Definition NonzeroMonoid
     ; mul_proper := _
     |}
     {|mul_assoc := _|}
-    {|mul_unit := ((1 : D); one_ne_zero)
+    {|mul_unit := (1; one_ne_zero)
     ; isUnit :=
       {|mul_unit_l := _
       ; mul_unit_r := _

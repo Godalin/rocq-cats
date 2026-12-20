@@ -102,7 +102,7 @@ Proof.
     transitivity (x ⋅ y).
     + symmetry. exact R.
     + rewrite E.
-      exact (mul_zero_l (IsAbsorbing := Rng_IsAbsorbing (R := D)) y).
+      apply mul_zero_l.
 Defined.
 
 (** ** The Group Comparison
@@ -120,28 +120,24 @@ Context (D : DivRing).
 #[program]
 Definition NonzeroToUnit
   : MonoidMap (NonzeroGroup D) (UnitGroup D)
-  := @MakeMonoidMap _ _
+  := MakeMonoidMap
     (MakeFunS_resp
       {|resp_func x := (x.1; fst (nonzero_iff_iso x.1) x.2)|})
     {|map_mul := _|} {|map_one := _|}.
 Next Obligation. intros x y H. exact H. Qed.
-Next Obligation.
-  change (x.1 ⋅ y.1 ≈S x.1 ⋅ y.1). reflexivity.
-Qed.
-Next Obligation. change ((1 : D) ≈S 1). reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
 
 #[program]
 Definition UnitToNonzero
   : MonoidMap (UnitGroup D) (NonzeroGroup D)
-  := @MakeMonoidMap _ _
+  := MakeMonoidMap
     (MakeFunS_resp
       {|resp_func x := (x.1; snd (nonzero_iff_iso x.1) x.2)|})
     {|map_mul := _|} {|map_one := _|}.
 Next Obligation. intros x y H. exact H. Qed.
-Next Obligation.
-  change (x.1 ⋅ y.1 ≈S x.1 ⋅ y.1). reflexivity.
-Qed.
-Next Obligation. change ((1 : D) ≈S 1). reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
 
 #[program]
 Definition NonzeroUnitIso

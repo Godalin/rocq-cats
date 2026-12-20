@@ -34,7 +34,8 @@ Minks.Mixin HasScalarAction
     where "a • x"
       := (scale a%ring x%add)
       : linear_scope
-  ; scale_proper :: Proper ([≈S] ==> [≈S] ==> [≈S]) scale
+  ; scale_proper
+    :: Proper ([≈S] ==> [≈S] ==> [≈S]) scale
   ; scale_one (x : V) : 1 • x ≈S x
   ; scale_mul (a b : R) (x : V)
     : (a ⋅ b) • x ≈S a • (b • x)
@@ -124,29 +125,32 @@ Next Obligation.
   intros a b H. apply scale_proper; [exact H|reflexivity].
 Qed.
 
-Lemma scale_additive (a : R)
-  : IsMagmaMap V V (scale_resp a).
-Proof. constructor. intros x y. exact (scale_sum a x y). Qed.
+#[global, program]
+Instance scale_resp_IsMagmaMap (a : R)
+  : IsMagmaMap V V (scale_resp a)
+  := {|map_mul := scale_sum a|}.
 
-Lemma orbit_additive (x : V)
-  : IsMagmaMap (AbGroupOfHasAbGroup R) V (orbit_resp x).
-Proof. constructor. intros a b. exact (@scale_add R V _ a b x). Qed.
+#[global, program]
+Instance orbit_resp_IsMagmaMap (x : V)
+  : IsMagmaMap (AbGroupOfHasAbGroup R) V (orbit_resp x)
+  := {|map_mul := _|}.
+Next Obligation. apply scale_add. Qed.
 
 Lemma scale_zero_l (x : V)
-  : (0 : R) • x ≈S 0.
-Proof. exact (additive_zero (orbit_additive x)). Qed.
+  : 0 • x ≈S 0.
+Proof. exact (additive_zero (orbit_resp_IsMagmaMap x)). Qed.
 
 Lemma scale_zero_r (a : R)
-  : a • (0 : V) ≈S 0.
-Proof. exact (additive_zero (scale_additive a)). Qed.
+  : a • 0 ≈S 0.
+Proof. exact (map_one (f := scale_resp a)). Qed.
 
 Lemma scale_neg_l (a : R) (x : V)
   : (- a) • x ≈S - (a • x).
-Proof. exact (additive_neg (orbit_additive x) a). Qed.
+Proof. exact (additive_neg (orbit_resp_IsMagmaMap x) a). Qed.
 
 Lemma scale_neg_r (a : R) (x : V)
   : a • (- x) ≈S - (a • x).
-Proof. exact (additive_neg (scale_additive a) x). Qed.
+Proof. exact (group_map_inv (scale_resp a) x). Qed.
 
 End PartialActions.
 
@@ -160,6 +164,8 @@ Lemma scale_cancel {K : Field} {V : VectorSpace K}
   : x ≈S y.
 Proof.
   transitivity (recip a h • (a • x)).
-  - rewrite <- scale_mul, (mul_recip_l a h), scale_one. reflexivity.
-  - rewrite H, <- scale_mul, (mul_recip_l a h), scale_one. reflexivity.
+  - rewrite <- scale_mul, (mul_recip_l a h).
+    symmetry. apply scale_one.
+  - rewrite H, <- scale_mul, (mul_recip_l a h).
+    apply scale_one.
 Qed.

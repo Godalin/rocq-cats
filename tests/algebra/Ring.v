@@ -5,6 +5,21 @@ From Cats Require Import
 
 Local Open Scope ring_scope.
 
+(** A competing group keeps its explicit projection, but ring
+    negation always uses the additive inverse chosen by the rng. *)
+
+Example explicit_inverse (S : SetC) (A : HasAbGroup S)
+  : HasAbGroup_hasInv A = @HasAbGroup_hasInv S A
+  := eq_refl.
+
+Example rng_negation (R : Rng) (x : R)
+  : - x = @inv R _ _ (Rng_hasNeg R) x
+  := eq_refl.
+
+Example selected_negation (R : Ring) (A : HasAbGroup R) (x : R)
+  : - x = @inv R _ _ (Ring_hasNeg R) x
+  := eq_refl.
+
 (** The same expressions must select the two different components. *)
 
 Example arithmetic (x y : NatSemiring)
@@ -20,6 +35,14 @@ Example natural_zero (x : NatCommSemiring)
 Fail Definition ambiguous_sum (M : CommMonoid) (x y : M)
   : M
   := x + y.
+
+Fail Definition monoid_ring_one (M : Monoid)
+  : M
+  := 1%ring.
+
+Example ring_one (R : Ring)
+  : (1%ring : R) = @mul_unit R _ (Ring_hasOne R)
+  := eq_refl.
 
 (** Packing the abelian group selects addition. The inherited
     monoid still selects multiplication. *)
@@ -118,7 +141,7 @@ Proof. apply map_mul. Qed.
 
 Example additive_key
   : f (x + y) ≈S f x + f y.
-Proof. exact (map_mul (IsMagmaMap := RingMap_isAdditive f) x y). Qed.
+Proof. apply map_add. Qed.
 
 Example rewrite_map (E : f ≈ g) (H : x ≈S y)
   : f x ≈S g y.
@@ -134,7 +157,11 @@ Example additive_composite
 
 Example additive_zero_law
   : f 0 ≈S 0.
-Proof. exact (map_one (f := ring_add_map f)). Qed.
+Proof. apply map_zero. Qed.
+
+Example additive_negation
+  : f (- x) ≈S - (f x).
+Proof. apply map_neg. Qed.
 
 Fail Definition wrong_operation
   : MonoidMap (AbGroupOfHasAbGroup R) (AbGroupOfHasAbGroup S)

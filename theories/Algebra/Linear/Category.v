@@ -79,10 +79,7 @@ Next Obligation.
 Qed.
 Next Obligation.
   intros f a. transitivity (f ((a : R) ⋅ 1)).
-  - symmetry.
-    exact (map_scale
-      (IsScaleMap := LinearMap_isScaleMap (RegularModule R) V f)
-      a (1 : R)).
+  - symmetry. exact (map_scale (f := f) a (1 : R)).
   - apply (func_proper f). apply mul_unit_r.
 Qed.
 Next Obligation. intro x. apply scale_one. Qed.

@@ -50,7 +50,7 @@ Minks.Struct OneObjPreadditive
 Definition RingOneObj (R : Ring)
   : OneObjPreadditive
   := OneObjPreadditiveOfOneObj (MonoidOneObj R)
-    {|hom_add_group _ _ := (_ : HasAbGroup R)|}
+    {|hom_add_group _ _ := _|}
     {|comp_add_l := _
     ; comp_add_r := _
     |}.
@@ -76,13 +76,13 @@ Definition OneObjPreadditiveCat
   : Cat
   := RestrictedCat (@PredicateRestriction OneObjCat OneObjPreadditive
        OneObjPreadditiveToOneObj
-       (λ C D F, @IsAdditiveF C D _ _ F) _ _).
+       (λ C D F, IsAdditiveF F) _ _).
 Next Obligation. constructor. intros A B f g. reflexivity. Qed.
 Next Obligation.
   constructor. intros A B x y. cbn.
   transitivity (fmap g (fmap f x +ₕ fmap f y)).
-  - apply fmap_proper. apply (fmap_add (F := f)).
-  - apply (fmap_add (F := g)).
+  - apply fmap_proper. apply fmap_add.
+  - apply fmap_add.
 Qed.
 
 (** Transport to the unique object preserves the chosen sum.
@@ -124,8 +124,7 @@ Definition OneObjRingF
   := MakeFct
     {|fobj := OneObjRing
     ; fmap C D f :=
-        @RingMapOfMonoidMap (OneObjRing C) (OneObjRing D)
-          (one_monoid_map f.1) {|map_mul := _|}
+        RingMapOfMonoidMap (one_monoid_map f.1) {|map_mul := _|}
     ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
@@ -157,10 +156,10 @@ Next Obligation. intro x. exact (one_map_comp f.1 g.1 x). Qed.
 Definition ring_one_obj_iso
   : OneObjRingF ∘F RingOneObjF ≅N IdF
   := (MakeNat
-        {|nt R := @RingMapOfMonoidMap (OneObjRing (RingOneObj R)) R
+        {|nt R := RingMapOfMonoidMap
             (monoid_one_obj_roundtrip_iso.1 R) {|map_mul := _|}|}
         {|nat_naturality := _|};
-      λ R, (@RingMapOfMonoidMap R (OneObjRing (RingOneObj R))
+      λ R, (RingMapOfMonoidMap
         (monoid_one_obj_roundtrip_iso.2 R).1 {|map_mul := _|};
         (_, _))).
 Next Obligation. reflexivity. Qed.
@@ -178,7 +177,7 @@ Definition one_obj_ring_iso
 Next Obligation. constructor. intros A B f g. reflexivity. Qed.
 Next Obligation. intro x. apply sole_arrow_end. Qed.
 Next Obligation.
-  constructor. intros A B f g. exact (sole_arrow_add (C := C) f g).
+  constructor. intros A B f g. exact (sole_arrow_add f g).
 Qed.
 Next Obligation. intro x. exact (sole_arrow_end (C := C) x). Qed.
 Next Obligation. intro x. exact (sole_arrow_end (sole_arrow x)). Qed.
@@ -200,7 +199,7 @@ Lemma one_obj_ring_triangle
     (C : OneObjPreadditive)
   : fmap OneObjRingF (one_obj_ring_iso.1 C)
     ≈ ring_one_obj_iso.1 (OneObjRingF C).
-Proof. intro x. exact (sole_arrow_end (C := C) x). Qed.
+Proof. intro x. apply sole_arrow_end. Qed.
 
 (** Commutativity of the endomorphism ring is exactly commutativity
     of composition at the selected object. *)

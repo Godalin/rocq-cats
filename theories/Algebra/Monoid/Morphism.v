@@ -26,8 +26,10 @@ Minks.Struct MonoidMap (M N : Monoid)
   with  isUnital : IsUnital [M, N, underlyingMap]
   exports IsMonoidMap [underlyingMap].
 
-Arguments MakeMonoidMap {_ _} _ {_ _}.
-Arguments MonoidMapOfMagmaMap {_ _} _ _.
+Arguments MakeMonoidMap {_ _} & _ _ _.
+Arguments MonoidMapOfMagmaMap {_ _} & _ _.
+Arguments MonoidMapOfIsMonoidMap {_ _} & _ _.
+Arguments MonoidMapToIsMonoidMap {_ _} _.
 
 (** Both requirements are invariant under pointwise equality. *)
 
@@ -71,23 +73,3 @@ Next Obligation.
   - apply (func_proper g). apply map_one.
   - apply map_one.
 Qed.
-
-(** A packed map reaches its setoid through the magma view.
-    Match that path for identities and compositions before
-    reverse packing can choose a different monoid. *)
-
-(** 打包映射经过原群视图得到广集。恒等与复合先匹配这条路径，
-    避免逆向装配选取不同的幺半群。 *)
-
-#[global]
-Instance magma_id_IsUnital (M : Monoid)
-  : IsUnital M M (@id_resp (M : Magma))
-  := id_resp_IsUnital M.
-
-#[global]
-Instance magma_comp_IsUnital {M N P : Monoid}
-    (g : (N : Magma) →r (P : Magma))
-    (f : (M : Magma) →r (N : Magma))
-    `{!IsUnital N P g} `{!IsUnital M N f}
-  : IsUnital M P (g ∘r f)
-  := comp_resp_IsUnital (N := N) g f.

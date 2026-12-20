@@ -80,11 +80,7 @@ Definition GroupCat
 
 Definition GroupForgetF
   : Fct GroupCat MonoidCat
-  := @InducedInclusionF MonoidCat Group GroupToMonoid.
-
-Definition group_forget_fully_faithful
-  : is_fully_faithful GroupForgetF
-  := @induced_inclusion_fully_faithful MonoidCat Group GroupToMonoid.
+  := InducedInclusionF Group GroupToMonoid.
 
 (** Forgetting the unit is also full on groups. Recover it by
     cancellation and keep the supplied map as the preimage. *)
@@ -97,7 +93,7 @@ Definition group_to_semigroup_fully_faithful
 Proof.
   split.
   - intros G H f.
-    exists (MonoidMapOfMul f). intro x. reflexivity.
+    exists (MonoidMapOfMagmaMap f _). intro x. reflexivity.
   - intros G H f g E. exact E.
 Defined.
 
@@ -117,11 +113,7 @@ Definition AbGroupCat
 
 Definition AbGroupForgetF
   : Fct AbGroupCat GroupCat
-  := @InducedInclusionF GroupCat AbGroup AbGroupToGroup.
-
-Definition ab_group_forget_fully_faithful
-  : is_fully_faithful AbGroupForgetF
-  := @induced_inclusion_fully_faithful GroupCat AbGroup AbGroupToGroup.
+  := InducedInclusionF AbGroup AbGroupToGroup.
 
 #[program]
 Definition AbGroupToCommMonoidF

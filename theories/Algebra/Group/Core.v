@@ -97,10 +97,10 @@ Qed.
 
 #[global]
 Instance selected_inv_proper {S : SetC}
-    `{M : !HasMagma S} `{U : !@HasUnit S M}
-    `{I : !@HasInv S M U} `{H : !@IsSemigroup S M}
-  : Proper ([≈S] ==> [≈S]) (@inv S M U I)
-  := @inv_proper (MakeMonoid S M H U) _ (isInv (HasInv := I)).
+    `{M : !HasMagma S} `{U : !HasUnit S}
+    `{I : !HasInv S} `{H : !IsSemigroup S}
+  : Proper ([≈S] ==> [≈S]) inv
+  := inv_proper (M := MakeMonoid S M H U).
 
 (** A left inverse agrees with the selected inverse using only the
     extension of the specified monoid. *)

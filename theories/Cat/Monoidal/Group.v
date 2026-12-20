@@ -167,7 +167,7 @@ Qed.
 Definition element_monoid_map {A B : CartMonoid}
     (f : MonoidHomS A B)
   : MonoidMap (ElementMonoid X A) (ElementMonoid X B)
-  := @MakeMonoidMap _ _ (MakeFunS_resp {|resp_func x := f.1 ∘ x|})
+  := MakeMonoidMap (MakeFunS_resp {|resp_func x := f.1 ∘ x|})
     {|map_mul := _|} {|map_one := _|}.
 Next Obligation.
   intros x y E. apply comp_proper; [reflexivity | exact E].

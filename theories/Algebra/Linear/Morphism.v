@@ -31,8 +31,8 @@ Minks.Struct LinearMap {R : Ring} (V W : LeftModule R)
   with  isMultiplicative as isAdditive,
         isScaleMap : IsScaleMap [R, V, W, underlyingMap].
 
-Arguments MakeLinearMap {_ _ _} _ {_ _}.
-Arguments LinearMapOfMagmaMap {_ _ _} _ _.
+Arguments MakeLinearMap {_ _ _} & _ _ _.
+Arguments LinearMapOfMagmaMap {_ _ _} & _ _.
 
 (** ** Maps over a Fixed Ring
 
@@ -43,24 +43,44 @@ Arguments LinearMapOfMagmaMap {_ _ _} _ _.
 
     继承的原群同态律表达加性，目标群的消去律给出保零性。 *)
 
+Section AdditiveLaws.
+Context {R : Ring} {V W : LeftModule R} (f : LinearMap V W).
+
+Definition linear_add_map
+  : MonoidMap V W
+  := MonoidMapOfMagmaMap f _.
+
+Lemma linear_map_add (x y : V)
+  : f (x + y) ≈S f x + f y.
+Proof. apply map_mul. Qed.
+
+Lemma linear_map_zero
+  : f 0 ≈S 0.
+Proof. exact (map_one (f := linear_add_map)). Qed.
+
+Lemma linear_map_neg (x : V)
+  : f (- x) ≈S - (f x).
+Proof. exact (group_map_inv linear_add_map x). Qed.
+
+End AdditiveLaws.
+
+(** Over a fixed ring, identities and composites commute with
+    scalar multiplication. *)
+
+(** 固定标量环后，恒等映射和复合映射都与数乘交换。 *)
+
 Section Linearity.
 Context {R : Ring}.
 
-Definition linear_add_map {V W : LeftModule R}
-    (f : LinearMap V W)
-  : MonoidMap V W
-  := MonoidMapOfMul f.
-
 #[global, program]
 Instance id_resp_IsScaleMap (V : LeftModule R)
-  : IsScaleMap V V (@id_resp (V : Magma))
+  : IsScaleMap V V id_resp
   := {|map_scale := _|}.
 Next Obligation. reflexivity. Qed.
 
 #[global, program]
 Instance comp_resp_IsScaleMap {U V W : LeftModule R}
-    (g : (V : Magma) →r (W : Magma))
-    (f : (U : Magma) →r (V : Magma))
+    (g : V →r W) (f : U →r V)
     `{!IsScaleMap V W g} `{!IsScaleMap U V f}
   : IsScaleMap U W (g ∘r f)
   := {|map_scale := _|}.
@@ -75,11 +95,14 @@ Qed.
 
 (** 数乘给出把一送到指定向量的线性映射。 *)
 
-#[program]
+#[global, program]
+Instance orbit_resp_IsScaleMap {V : LeftModule R} (x : V)
+  : IsScaleMap (RegularModule R) V (orbit_resp x)
+  := {|map_scale := _|}.
+Next Obligation. apply scale_mul. Qed.
+
 Definition orbit_linear (V : LeftModule R) (x : V)
   : LinearMap (RegularModule R) V
-  := @MakeLinearMap _ _ _ (orbit_resp x)
-      (orbit_additive x) {|map_scale := _|}.
-Next Obligation. apply scale_mul. Qed.
+  := orbit_resp x.
 
 End Linearity.

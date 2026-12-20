@@ -24,7 +24,7 @@ Definition ModuleActionF
   : Fct (RingOneObj R) AbGroupCat
   := MakeFct
     {|fobj _ := V
-    ; fmap _ _ a := AddMapOfSums (scale_additive (V := V) a)
+    ; fmap _ _ a := (scale_resp a : MonoidMap V V)
     ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
@@ -74,9 +74,9 @@ Next Obligation. exact (act_unit F x). Qed.
 Next Obligation. exact (act_mul F a b x). Qed.
 Next Obligation.
   exact (fmap_add (IsAdditiveF := AdditiveFct_isAdditiveF _ _ F)
-    (X := tt) (Y := tt) a b x).
+    a b x).
 Qed.
-Next Obligation. exact (map_mul (f := act F a) x y). Qed.
+Next Obligation. apply map_mul. Qed.
 
 (** ** Linearity and Naturality
 
@@ -91,16 +91,14 @@ Definition LinearN {V W : LeftModule R}
     (f : LinearMap V W)
   : ModuleActionF V ⇒ ModuleActionF W
   := EquivariantN (F := ModuleActionF V) (G := ModuleActionF W)
-       (f := linear_add_map f) (λ a x, map_scale (f := f) a x).
+       (f := linear_add_map f) (map_scale (f := f)).
 
 #[program]
 Definition linear_of_nat
     {F G : AdditiveFct (RingOneObj R) AbGroupCat}
     (α : F ⇒ G)
   : LinearMap (ModuleOfRepresentation F) (ModuleOfRepresentation G)
-  := @LinearMapOfMagmaMap R
-      (ModuleOfRepresentation F) (ModuleOfRepresentation G) (α tt)
-    {|map_scale := _|}.
+  := LinearMapOfMagmaMap (α tt) {|map_scale := _|}.
 Next Obligation. exact (nat_equivariant α a x). Qed.
 
 End Representation.
@@ -156,13 +154,11 @@ Next Obligation. intro x. reflexivity. Qed.
 Definition module_representation_iso
   : RepresentationModuleF ∘F ModuleRepresentationF ≅N IdF
   := (MakeNat
-        {|nt V := @LinearMapOfMagmaMap R
-            (ModuleOfRepresentation (ModuleRepresentation V)) V
-            (MakeMagmaMap id_resp) {|map_scale := _|}|}
+        {|nt V := LinearMapOfMagmaMap
+            id_resp {|map_scale := _|}|}
         {|nat_naturality := _|};
-      λ V, (@LinearMapOfMagmaMap R V
-        (ModuleOfRepresentation (ModuleRepresentation V))
-        (MakeMagmaMap id_resp) {|map_scale := _|}; (_, _))).
+      λ V, (LinearMapOfMagmaMap id_resp
+        {|map_scale := _|}; (_, _))).
 Next Obligation. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -232,13 +228,16 @@ Definition HomModule (X Y : C)
     ; scale_sum := comp_add_l
     |}.
 
-#[program]
+#[global, program]
+Instance comp_r_resp_IsScaleMap {W X Y : C}
+    (f : Hom W X)
+  : IsScaleMap (HomModule X Y) (HomModule W Y) f^*
+  := {|map_scale := _|}.
+Next Obligation. apply comp_assoc. Qed.
+
 Definition hom_module_pre {W X Y : C}
     (f : Hom W X)
   : LinearMap (HomModule X Y) (HomModule W Y)
-  := @MakeLinearMap (EndRing C Y) (HomModule X Y) (HomModule W Y)
-      f^* (comp_r_additive f)
-    {|map_scale := _|}.
-Next Obligation. apply comp_assoc. Qed.
+  := f^*.
 
 End HomModules.

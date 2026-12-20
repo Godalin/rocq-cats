@@ -28,7 +28,7 @@ Open Scope algebra_scope.
 Definition monoid_diagram_iso@{u p +}
     {M : Monoid@{u p _}}
     {J : Cat} (F G : Fct J B(M))
-    (H : ∀ i j (f : (@Hom J) i j), fmap F f ≈S fmap G f)
+    (H : ∀ i j (f : Hom i j), fmap F f ≈S fmap G f)
   : F ≅N G
   := (MakeNat {|nt j := 1|} {|nat_naturality := _|}; _).
 Next Obligation.
@@ -66,11 +66,9 @@ Definition MonoidChainF@{u p +}
 Next Obligation.
   intros f g H. reflexivity.
 Qed.
+Next Obligation. apply monoid_segment_id. Qed.
 Next Obligation.
-  exact (@monoid_segment_id M _ xs _).
-Qed.
-Next Obligation.
-  apply (@monoid_segment_comp M); apply nat_le_to_le; assumption.
+  apply monoid_segment_comp; apply nat_le_to_le; assumption.
 Qed.
 
 (** Equal chains give naturally isomorphic diagrams. *)
@@ -84,7 +82,7 @@ Instance MonoidChainF_proper@{u p +}
   : Proper (carrier_equiv (M ^S n) ==> NatIso) (@MonoidChainF M n).
 Proof.
   intros xs ys H. apply monoid_diagram_iso. intros i j f.
-  apply (@monoid_segment_proper M).
+  apply monoid_segment_proper.
   - exact H.
   - reflexivity.
   - reflexivity.
@@ -101,7 +99,7 @@ Definition monoid_chain_sub_iso@{u p +}
   : MonoidChainF xs[f]M ≅N (MonoidChainF xs ∘F f).
 Proof.
   apply monoid_diagram_iso. intros i j a.
-  apply (@monoid_segment_sub M).
+  apply monoid_segment_sub.
   - exact (ordinal_fct_monotone f).
   - exact (nat_le_to_le a).
 Defined.

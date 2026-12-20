@@ -21,9 +21,9 @@ Instance AbGroupHom_HasAbGroup (A B : AbGroup)
   : HasAbGroup (@HomSet AbGroupCat A B)
   := @InducedS_HasAbGroup A B (MonoidMap A B)
       (MonoidMapToFunS_resp A B)
-      (λ f g, MonoidMapOfMul (MakeMagmaMap (@sum_resp A B f g)))
-      (MonoidMapOfMul (MakeMagmaMap (const[A] (0 : B))))
-      (λ f, MonoidMapOfMul (MakeMagmaMap (@neg_resp A B f)))
+      (λ f g, sum_resp f g)
+      (const[A] 0)
+      (λ f, neg_resp f)
       _ _ _.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -41,5 +41,5 @@ Instance AbGroupCat_IsBilinear
   {|comp_add_l := _
   ; comp_add_r := _
   |}.
-Next Obligation. intro x. exact (map_mul (f := h) (f x) (g x)). Qed.
+Next Obligation. intro x. apply map_mul. Qed.
 Next Obligation. intro x. reflexivity. Qed.

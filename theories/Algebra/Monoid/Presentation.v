@@ -94,7 +94,7 @@ Definition OneObjMonoid (C : OneObj)
 Definition one_monoid_map {C D : OneObj}
     (F : Fct C D)
   : MonoidMap (OneObjMonoid C) (OneObjMonoid D)
-  := @MakeMonoidMap _ _ (MakeFunS_resp {|resp_func := one_map F|})
+  := MakeMonoidMap (MakeFunS_resp {|resp_func := one_map F|})
     {|map_mul := _|} {|map_one := _|}.
 Next Obligation.
   change (sole_arrow (fmap F (x ∘ y))
@@ -151,7 +151,7 @@ Next Obligation. exact (sole_arrow_comp f g). Qed.
 #[program]
 Definition MonoidOneObjRoundtripN
   : OneObjMonoidF ∘F MonoidOneObjF ⇒ @IdF MonoidCat
-  := MakeNat {|nt M := MakeMonoidMap id_resp|}
+  := MakeNat {|nt M := id[M]|}
       {|nat_naturality := _|}.
 Next Obligation. intro x. reflexivity. Qed.
 
@@ -159,7 +159,7 @@ Definition monoid_one_obj_roundtrip_iso
   : OneObjMonoidF ∘F MonoidOneObjF ≅N @IdF MonoidCat.
 Proof.
   exists MonoidOneObjRoundtripN. intro M.
-  exists (MakeMonoidMap id_resp). split; intro x; reflexivity.
+  exists id[M]. split; intro x; reflexivity.
 Defined.
 
 #[program]
@@ -204,4 +204,4 @@ Proof. intro x. reflexivity. Qed.
 Lemma one_obj_monoid_triangle (C : OneObj)
   : fmap OneObjMonoidF (one_obj_monoid_roundtrip_iso.1 C)
     ≈ monoid_one_obj_roundtrip_iso.1 (OneObjMonoidF C).
-Proof. intro x. exact (sole_arrow_end (C := C) x). Qed.
+Proof. intro x. apply sole_arrow_end. Qed.

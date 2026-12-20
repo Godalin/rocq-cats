@@ -102,14 +102,16 @@ Canonical CommRingToRing.
 
     [RingOps] groups multiplication and the additive commutative
     monoid for notation and rewriting. Minks discovers the views
-    by matching keys. The parent lists above stay unchanged.
-    One still comes from the multiplicative monoid. *)
+    by matching keys. [1] uses the unit stored by [Semiring].
+    Negation uses the inverse stored by [Rng], even when another
+    abelian group is available on the same setoid. *)
 
 (** ** 环记号
 
     [RingOps] 为记号和重写打包乘法与加法交换幺半群。
     Minks 按键匹配自动发现下列视图，无需给上述结构增加父结构。
-    一仍取自乘法幺半群。 *)
+    [1] 取自 [Semiring] 的乘法单位元。即使同一广集上还有其他阿贝尔群，
+    负号也取 [Rng] 选定的加法逆元。 *)
 
 Minks.Struct RingOps
   extends Magma
@@ -139,7 +141,7 @@ Infix "⋅"
   : ring_scope.
 
 Notation "1"
-  := (@mul_unit _ _ (Monoid_hasUnit _))
+  := (@mul_unit _ _ (Semiring_hasOne _))
   : ring_scope.
 
 Infix "+"
@@ -160,10 +162,8 @@ Abbreviation add_zero_l
 Abbreviation add_zero_r
   := (@mul_unit_r _ _ _ (isUnit (HasUnit := RingOps_hasZero _))).
 
-Arguments HasAbGroup_hasInv {_ _}.
-
 Notation "- x"
-  := (@inv _ _ _ HasAbGroup_hasInv x)
+  := (@inv _ _ _ (Rng_hasNeg _) x)
   (at level 35)
   : ring_scope.
 

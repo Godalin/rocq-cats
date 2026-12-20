@@ -107,7 +107,7 @@ Qed.
 
 Lemma end_monoid_conjugation_id (X : C)
     (f : Hom X X)
-  : act (EndMonoidConjugationF (@iso_refl C X)) f ≈ f.
+  : act (EndMonoidConjugationF iso_refl) f ≈ f.
 Proof.
   change ((id[X] ∘ f ∘ id[X]) ≈ f).
   rewrite comp_id_l, comp_id_r. reflexivity.
@@ -255,8 +255,8 @@ Lemma end_monoid_conjugation_id_l_coherence
     (i : X ≅ Y)
   : (CompF_id_r (EndMonoidConjugationF i)).1
     ∘Nv (EndMonoidConjugationF i ∘Nl EndMonoidConjugationIdN X)
-    ∘Nv EndMonoidConjugationCompN (@iso_refl C X) i
-    ≈N EndMonoidConjugationEqN (iso_trans (@iso_refl C X) i) i
+    ∘Nv EndMonoidConjugationCompN iso_refl i
+    ≈N EndMonoidConjugationEqN (iso_trans iso_refl i) i
          (comp_id_r i.1).
 Proof.
   intros [].
@@ -273,8 +273,8 @@ Lemma end_monoid_conjugation_id_r_coherence
     (i : X ≅ Y)
   : (CompF_id_l (EndMonoidConjugationF i)).1
     ∘Nv (EndMonoidConjugationIdN Y ∘Nr EndMonoidConjugationF i)
-    ∘Nv EndMonoidConjugationCompN i (@iso_refl C Y)
-    ≈N EndMonoidConjugationEqN (iso_trans i (@iso_refl C Y)) i
+    ∘Nv EndMonoidConjugationCompN i iso_refl
+    ≈N EndMonoidConjugationEqN (iso_trans i iso_refl) i
          (comp_id_l i.1).
 Proof.
   intros [].

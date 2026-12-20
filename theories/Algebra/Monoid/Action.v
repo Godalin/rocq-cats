@@ -34,7 +34,7 @@ Definition ActionOfMapF {X : C}
 
 Definition act (F : Fct B(M) C) (m : M)
   : Hom (F tt) (F tt)
-  := fmap F (X := tt) (Y := tt) m.
+  := fmap F m.
 
 #[global]
 Instance act_proper (F : Fct B(M) C)
@@ -43,14 +43,11 @@ Proof. intros m n E. unfold act. now apply fmap_proper. Qed.
 
 Lemma act_unit (F : Fct B(M) C)
   : act F 1 ≈ id.
-Proof. exact (fmap_id (IsFct := isFct F) (X := tt)). Qed.
+Proof. exact (fmap_id (IsFct := isFct F)). Qed.
 
 Lemma act_mul (F : Fct B(M) C) (m n : M)
   : act F (m ⋅ n) ≈ act F m ∘ act F n.
-Proof.
-  exact (fmap_comp (IsFct := isFct F)
-    (X := tt) (Y := tt) (Z := tt) m n).
-Qed.
+Proof. exact (fmap_comp (IsFct := isFct F) m n). Qed.
 
 (** Reading the functor on loops recovers the representation. *)
 
@@ -59,7 +56,7 @@ Qed.
 #[program]
 Definition action_map (F : Fct B(M) C)
   : MonoidMap M (EndMonoid C (F tt))
-  := @MakeMonoidMap _ _ (MakeFunS_resp {|resp_func := act F|})
+  := MakeMonoidMap (MakeFunS_resp {|resp_func := act F|})
     {|map_mul := act_mul F|} {|map_one := act_unit F|}.
 
 (** Equivariance is the naturality square at the unique object. *)
@@ -86,7 +83,7 @@ Qed.
 
 Definition nat_equivariant (α : F ⇒ G)
   : is_equivariant (α tt)
-  := λ m, nat_naturality α (X := tt) (Y := tt) m.
+  := λ m, nat_naturality α m.
 
 #[program]
 Definition EquivariantN
@@ -135,7 +132,7 @@ Context {A : SetC} {M : Monoid} {C : Cat}
 Lemma equivariant_generators
     (ind : ∀ P : M → Type, P 1
       → (∀ (a : A) w, P w → P (i a ⋅ w)) → ∀ w, P w)
-  : is_equivariant (F := F) (G := G) f
+  : is_equivariant f
     ↔ ∀ a, f ∘ act F (i a) ≈ act G (i a) ∘ f.
 Proof.
   split; [exact (λ H a, H (i a)) |].
@@ -178,7 +175,7 @@ Proof. reflexivity. Qed.
 Definition regular_action_faithful (M : Monoid)
   : is_faithful (RegularActionF M).
 Proof.
-  intros [] [] x y H. specialize (H (1 : M)).
-  change ((x : M) ⋅ 1 ≈S (y : M) ⋅ 1) in H.
+  intros [] [] x y H. specialize (H 1).
+  change (x ⋅ 1 ≈S y ⋅ 1) in H.
   rewrite !mul_unit_r in H. exact H.
 Defined.

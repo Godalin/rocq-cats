@@ -64,12 +64,9 @@ Definition MagmaForgetF
 
 #[global]
 Instance magma_map_proper (M N : Magma)
-  : Proper (@HomEq MagmaCat M N ==> [≈S]) (MagmaMapToFunS_resp M N)
+  : Proper (@HomEq MagmaCat M N ==> [≈S])
+      (MagmaMapToFunS_resp M N)
   := fmap_proper (IsFct := isFct MagmaForgetF).
-
-Lemma magma_forget_faithful
-  : is_faithful MagmaForgetF.
-Proof. apply restricted_inclusion_faithful. Qed.
 
 (** ** Commutative Magmas
 
@@ -82,14 +79,8 @@ Proof. apply restricted_inclusion_faithful. Qed.
 
 Definition CommMagmaCat
   : Cat
-  := @InducedCat MagmaCat CommMagma
-      CommMagmaToMagma.
+  := @InducedCat MagmaCat CommMagma CommMagmaToMagma.
 
 Definition CommMagmaForgetF
   : Fct CommMagmaCat MagmaCat
-  := @InducedInclusionF MagmaCat CommMagma CommMagmaToMagma.
-
-Definition comm_magma_forget_fully_faithful
-  : is_fully_faithful CommMagmaForgetF
-  := @induced_inclusion_fully_faithful
-      MagmaCat CommMagma CommMagmaToMagma.
+  := InducedInclusionF CommMagma CommMagmaToMagma.

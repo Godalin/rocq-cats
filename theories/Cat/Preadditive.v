@@ -92,12 +92,16 @@ Definition AdditiveFctCat (C D : Cat)
 Section Composition.
 Context {C : Cat} `{!HasPreadditive C} {X Y Z : C}.
 
-Lemma comp_l_additive (g : Hom Y Z)
-  : IsMagmaMap (HomGroup X Y) (HomGroup X Z) g _*.
-Proof. constructor. intros f h. apply comp_add_l. Qed.
+#[global, program]
+Instance comp_l_resp_IsMagmaMap (g : Hom Y Z)
+  : IsMagmaMap (HomGroup X Y) (HomGroup X Z) g _*
+  := {|map_mul := _|}.
+Next Obligation. apply comp_add_l. Qed.
 
-Lemma comp_r_additive (f : Hom X Y)
-  : IsMagmaMap (HomGroup Y Z) (HomGroup X Z) f^*.
-Proof. constructor. intros g h. apply comp_add_r. Qed.
+#[global, program]
+Instance comp_r_resp_IsMagmaMap (f : Hom X Y)
+  : IsMagmaMap (HomGroup Y Z) (HomGroup X Z) f^*
+  := {|map_mul := _|}.
+Next Obligation. apply comp_add_r. Qed.
 
 End Composition.

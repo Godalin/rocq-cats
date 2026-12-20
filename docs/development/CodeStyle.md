@@ -455,9 +455,12 @@ For a ring, use `ring_scope` to write both operations. The independent
 `RingOps` view selects `⋅`, `+` and `0` by key. Register the views
 discovered in the same module as canonical. For structures in another
 module, expose the same keys on the new carrier as in `FieldToRingOps`.
-The multiplicative monoid supplies `1`. The commutative parent of a
-commutative ring carries multiplication. To use `%add` for its additive
-group, select the group explicitly with
+Use `Semiring_hasOne` for `1` in `%ring` and `%alg` for a standalone
+monoid's unit. Negation reads `Rng_hasNeg`
+so a second abelian group on the same setoid cannot change the inverse.
+Use `%add` for negation on a standalone abelian group. The commutative
+parent of a commutative ring carries multiplication. To use `%add` for
+its additive group, select the group explicitly with
 `(0 + (x : AbGroupOfHasAbGroup R))%add`.
 For a magma law on the sum alone, use `MakeMagma R (Ring_hasAdd R)`.
 In module theory, open `additive_scope` for vector sums

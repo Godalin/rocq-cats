@@ -162,6 +162,13 @@ End PackedUse.
 
 ## Proofs, modules and checks
 
+- Name reusable constructions such as categories and forgetful functors.
+  When a claim follows by direct specialization of a general theorem,
+  apply it at the use site. For example, prove full faithfulness of
+  `CommMagmaForgetF` with `apply induced_inclusion_fully_faithful`.
+  Keep a separate theorem when it adds a mathematical argument, as in
+  [`group_to_semigroup_fully_faithful`](../../theories/Algebra/Group/Category.v),
+  where cancellation recovers preservation of the unit.
 - Place a construction with the theory it develops. For example,
   [presheaves](../../theories/Cat/Presheaf/Core.v) on an arbitrary category
   belong under `Cat/` even though they take values in `SetCat`. The
@@ -201,7 +208,16 @@ End PackedUse.
   predicates, their respectfulness, map setoids and composition in
   `Morphism.v` without importing categories. Put categories and forgetful
   functors in `Category.v`. Semigroups reuse magma maps directly.
-- Importing `Algebra.Group.Morphism` or `Algebra.Linear.Morphism` gives
+- Set a map's argument conventions in its defining module. Keep the
+  endpoints implicit when the underlying map or expected result supplies
+  them. When the expected type is `MonoidMap M N` and the laws are
+  available, use the underlying map `f` directly. Use a packer such as
+  `MonoidMapOfIsMonoidMap f H` to select a particular witness. Keep
+  imported projection arguments intact when defining notation.
+- Use `map_add`, `map_zero` and `map_neg` for ring maps. The corresponding
+  linear map laws are `linear_map_add`, `linear_map_zero` and
+  `linear_map_neg`. Both reuse the chosen additive group maps.
+- Importing `Algebra.Group.Preadditive` or `Algebra.Linear.Additive` gives
   additive or linear maps their pointwise group structure, respectively.
   `Algebra.Linear.Product` supplies the componentwise product of modules.
 - Pass the maps and recovery equations for transport explicitly.

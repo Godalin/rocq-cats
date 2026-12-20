@@ -60,7 +60,7 @@ Qed.
 Next Obligation. split; [apply mul_unit_l | reflexivity]. Qed.
 Next Obligation.
   split; [| reflexivity].
-  apply (mul_interchange (M := M)).
+  apply mul_interchange.
 Qed.
 
 End Forward.
@@ -107,8 +107,8 @@ Next Obligation.
   split; [| reflexivity].
   change ((fst f ⋅ fst g) ⋅ (snd f ⋅ snd g)⁻¹
     ≈S (fst f ⋅ (snd f)⁻¹) ⋅ (fst g ⋅ (snd g)⁻¹)).
-  rewrite (@inv_mul_comm G HC).
-  apply (mul_interchange (M := G)).
+  rewrite (inv_mul_comm (G := G)).
+  apply mul_interchange.
 Qed.
 
 (** The selected reverse cancels the forward shear pointwise. *)

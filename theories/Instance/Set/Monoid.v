@@ -157,7 +157,7 @@ Program Definition SetMonoidObjF : Fct MonoidCat (MonoidObjCat SetCat)
     {|fobj := SetMonoidObj
     ; fmap M N f :=
         (f; fst (set_monoid_obj_hom M N f)
-          (MonoidMapToIsMonoidMap M N f))
+          (MonoidMapToIsMonoidMap f))
     ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
@@ -171,8 +171,7 @@ Next Obligation. intro x. reflexivity. Qed.
 Program Definition SetObjMonoidF : Fct (MonoidObjCat SetCat) MonoidCat
   := MakeFct
     {|fobj := SetObjMonoid
-    ; fmap A B f := MonoidMapOfIsMonoidMap
-        (SetObjMonoid A) (SetObjMonoid B) f.1
+    ; fmap A B f := MonoidMapOfIsMonoidMap f.1
         (fst (set_obj_monoid_hom A B f.1) f.2)
     ; isFct :=
       {|fmap_proper := _
@@ -198,7 +197,7 @@ Next Obligation. intro x. reflexivity. Qed.
 Program Definition SetMonoidRoundtripN
   : SetObjMonoidF ∘F SetMonoidObjF ⇒ @IdF MonoidCat
   := MakeNat
-    {|nt M := @MakeMonoidMap _ _ id_resp
+    {|nt M := MakeMonoidMap id_resp
         {|map_mul := _|} {|map_one := _|}|}
     {|nat_naturality := _|}.
 Next Obligation. reflexivity. Qed.
@@ -209,10 +208,9 @@ Definition set_monoid_roundtrip_iso
   : SetObjMonoidF ∘F SetMonoidObjF ≅N @IdF MonoidCat.
 Proof.
   exists SetMonoidRoundtripN. intro M.
-  unshelve eexists (@MakeMonoidMap M (SetObjMonoid (SetMonoidObj M))
-    id_resp {|map_mul := _|} {|map_one := _|}).
-  - intros. reflexivity.
-  - reflexivity.
+  unshelve eexists.
+  - refine (MakeMonoidMap id_resp _ _);
+      constructor; intros; reflexivity.
   - split; intro x; reflexivity.
 Defined.
 

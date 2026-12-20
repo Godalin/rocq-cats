@@ -127,10 +127,6 @@ Definition MonoidToSemigroupF
   : Fct MonoidCat SemigroupCat
   := RestrictedInclusionF MonoidRestriction.
 
-Lemma monoid_to_semigroup_faithful
-  : is_faithful MonoidToSemigroupF.
-Proof. apply restricted_inclusion_faithful. Qed.
-
 Definition MonoidForgetF
   : Fct MonoidCat SetCat
   := MagmaForgetF ∘F SemigroupForgetF ∘F MonoidToSemigroupF.
@@ -160,12 +156,7 @@ Definition CommMonoidCat
 
 Definition CommMonoidForgetF
   : Fct CommMonoidCat MonoidCat
-  := @InducedInclusionF MonoidCat CommMonoid CommMonoidToMonoid.
-
-Definition comm_monoid_forget_fully_faithful
-  : is_fully_faithful CommMonoidForgetF
-  := @induced_inclusion_fully_faithful
-      MonoidCat CommMonoid CommMonoidToMonoid.
+  := InducedInclusionF CommMonoid CommMonoidToMonoid.
 
 (** Forget the unit and associativity, retaining commutativity. *)
 

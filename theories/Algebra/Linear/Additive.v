@@ -25,7 +25,7 @@ Context {R : Ring}.
 #[global, program]
 Instance sum_resp_IsScaleMap {V W : LeftModule R}
     {f g : V →r W} `{!IsScaleMap V W f} `{!IsScaleMap V W g}
-  : IsScaleMap V W (@sum_resp V W f g)
+  : IsScaleMap V W (sum_resp f g)
   := {|map_scale := _|}.
 Next Obligation.
   rewrite !map_scale. symmetry. apply scale_sum.
@@ -33,14 +33,14 @@ Qed.
 
 #[global, program]
 Instance zero_IsScaleMap (V W : LeftModule R)
-  : IsScaleMap V W (const[V] (0 : W))
+  : IsScaleMap V W (const[V] 0)
   := {|map_scale := _|}.
 Next Obligation. symmetry. apply scale_zero_r. Qed.
 
 #[global, program]
 Instance neg_resp_IsScaleMap {V W : LeftModule R}
     {f : V →r W} `{!IsScaleMap V W f}
-  : IsScaleMap V W (@neg_resp V W f)
+  : IsScaleMap V W (neg_resp f)
   := {|map_scale := _|}.
 Next Obligation. rewrite map_scale. symmetry. apply scale_neg_r. Qed.
 
@@ -49,9 +49,9 @@ Instance LinearHom_HasAbGroup (V W : LeftModule R)
   : HasAbGroup (@HomSet (ModuleCat R) V W)
   := @InducedS_HasAbGroup V W (LinearMap V W)
       (LinearMapToFunS_resp V W)
-      (λ f g, MakeLinearMap (@sum_resp V W f g))
-      (MakeLinearMap (const[V] (0 : W)))
-      (λ f, MakeLinearMap (@neg_resp V W f))
+      (λ f g, sum_resp f g)
+      (const[V] 0)
+      (λ f, neg_resp f)
       _ _ _.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -69,7 +69,7 @@ Instance ModuleCat_IsBilinear
   {|comp_add_l := _
   ; comp_add_r := _
   |}.
-Next Obligation. intro x. exact (map_mul (f := h) (f x) (g x)). Qed.
+Next Obligation. intro x. exact (linear_map_add h (f x) (g x)). Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
 #[global]

@@ -25,7 +25,7 @@ Minks.Struct MagmaMap (M N : Magma)
   with  isMultiplicative
         : IsMagmaMap [M, N, underlyingMap].
 
-Arguments MakeMagmaMap {_ _} _ {_}.
+Arguments MakeMagmaMap {_ _} & _ _.
 
 (** Multiplication preservation is invariant under pointwise
     equality. *)

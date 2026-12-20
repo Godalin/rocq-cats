@@ -15,8 +15,8 @@ From Cats Require Export
 
 Section RingMaps.
 Context (R S : Ring).
-Let addR : Magma := MakeMagma R (Ring_hasAdd R).
-Let addS : Magma := MakeMagma S (Ring_hasAdd S).
+Let addR := MakeMagma R (Ring_hasAdd R).
+Let addS := MakeMagma S (Ring_hasAdd S).
 
 Minks.Struct RingMap
   extends MonoidMap R S
@@ -25,8 +25,8 @@ Minks.Struct RingMap
 End RingMaps.
 
 Arguments RingMap_isAdditive {_ _} _.
-Arguments MakeRingMap {_ _} _ {_ _ _}.
-Arguments RingMapOfMonoidMap {_ _} _ _.
+Arguments MakeRingMap {_ _} & _ _ _ _.
+Arguments RingMapOfMonoidMap {_ _} & _ _.
 
 (** The additive view fixes another multiplication on the same
     setoid. Reuse the magma laws with that choice. *)
@@ -37,7 +37,7 @@ Arguments RingMapOfMonoidMap {_ _} _ _.
 Instance add_id_IsMagmaMap (R : Ring)
   : IsMagmaMap (MakeMagma R (Ring_hasAdd R))
       (MakeMagma R (Ring_hasAdd R)) id_resp
-  := id_resp_IsMagmaMap (MakeMagma R (Ring_hasAdd R)).
+  := id_resp_IsMagmaMap _.
 
 #[global]
 Instance add_comp_IsMagmaMap {R S T : Ring}
@@ -47,15 +47,34 @@ Instance add_comp_IsMagmaMap {R S T : Ring}
   := comp_resp_IsMagmaMap (RingMap_isAdditive g)
        (RingMap_isAdditive f).
 
-(** Select the additive key explicitly. Multiplication remains
-    the default interpretation of [map_mul]. *)
+(** ** Additive Laws
 
-(** 显式选取加法键，保留 [map_mul] 默认的乘法解释。 *)
+    Select the additive key of a ring map. Its additive group
+    homomorphism preserves zero and negatives. *)
 
-Lemma map_add {R S : Ring} (f : RingMap R S) (x y : R)
-  : f (x + y)%ring ≈S (f x + f y)%ring.
-Proof. exact (map_mul (IsMagmaMap := RingMap_isAdditive f) x y). Qed.
+(** ** 加法定律
 
-Definition ring_add_map {R S : Ring} (f : RingMap R S)
+    选取环同态的加法分量。对应的加法群同态保持零元和相反数。 *)
+
+Section AdditiveLaws.
+#[local]
+Open Scope ring_scope.
+Context {R S : Ring} (f : RingMap R S).
+
+Definition ring_add_map
   : MonoidMap (AbGroupOfHasAbGroup R) (AbGroupOfHasAbGroup S)
   := AddMapOfSums (RingMap_isAdditive f).
+
+Lemma map_add (x y : R)
+  : f (x + y) ≈S f x + f y.
+Proof. exact (map_mul (f := ring_add_map) x y). Qed.
+
+Lemma map_zero
+  : f 0 ≈S 0.
+Proof. exact (map_one (f := ring_add_map)). Qed.
+
+Lemma map_neg (x : R)
+  : f (- x) ≈S - (f x).
+Proof. exact (group_map_inv ring_add_map x). Qed.
+
+End AdditiveLaws.

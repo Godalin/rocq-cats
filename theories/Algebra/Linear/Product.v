@@ -96,23 +96,22 @@ Instance ModuleCat_HasProduct
   ; π2 V W := _
   |}.
 Next Obligation.
-  refine (@MakeLinearMap R (ProdModule V W) V (@π1 SetCat _ V W) _ _);
-    constructor; intros; reflexivity.
+  refine (MakeLinearMap (@π1 SetCat SetCat_HasProduct V W)
+    {|map_mul := _|} {|map_scale := _|}); intros; reflexivity.
 Defined.
 Next Obligation.
-  refine (@MakeLinearMap R (ProdModule V W) W (@π2 SetCat _ V W) _ _);
-    constructor; intros; reflexivity.
+  refine (MakeLinearMap (@π2 SetCat SetCat_HasProduct V W)
+    {|map_mul := _|} {|map_scale := _|}); intros; reflexivity.
 Defined.
 Next Obligation.
   intros U f g.
-  unshelve eexists (@MakeLinearMap R U (ProdModule X Y)
-    (@pair SetCat SetCat_HasProduct X Y U f g) _ _).
-  - constructor. intros x y. split.
-    + exact (map_mul (f := f) x y).
-    + exact (map_mul (f := g) x y).
-  - constructor. intros a x. split.
-    + exact (map_scale (f := f) a x).
-    + exact (map_scale (f := g) a x).
+  unshelve eexists.
+  - refine (MakeLinearMap
+      (@pair SetCat SetCat_HasProduct X Y U f g) _ _).
+    + constructor. intros x y. split.
+      * exact (linear_map_add f x y).
+      * exact (linear_map_add g x y).
+    + constructor. intros a x. split; apply map_scale.
   - split.
     + split; intro x; reflexivity.
     + intros k E.
@@ -158,7 +157,7 @@ Lemma plane_noncomm
   : ¬ (copy_fst ⋅ copy_snd ≈S copy_snd ⋅ copy_fst).
 Proof.
   intro H. apply (@one_ne_zero K).
-  symmetry. exact (fst (H ((1 : K), (0 : K)))).
+  symmetry. exact (fst (H (1, 0))).
 Qed.
 
 End Plane.

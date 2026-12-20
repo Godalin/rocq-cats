@@ -36,26 +36,17 @@ Qed.
 (** 单位元的像是幂等元。由目标群的消去律，它必为单位元，
     源端只需是幺半群。 *)
 
-Lemma magma_map_unit {G : Group} {M : Monoid}
-    {f : M →r G}
-    (H : IsMagmaMap M G f)
-  : f 1 ≈S 1.
-Proof.
+#[global, program]
+Instance IsMagmaMap_IsUnital {M N : Monoid}
+    `{!HasInv N} {f : M →r N} `{!IsMagmaMap M N f}
+  : IsUnital M N f
+  := {|map_one := _|}.
+Next Obligation.
   apply (mul_cancel_l (f 1)).
   transitivity (f (1 ⋅ 1)).
-  - symmetry. exact (map_mul (IsMagmaMap := H) 1 1).
+  - symmetry. apply map_mul.
   - rewrite mul_unit_l, mul_unit_r. reflexivity.
 Qed.
-
-(** Recover the unit by cancellation in the target. *)
-
-(** 用目标群的消去律恢复保幺性。 *)
-
-Definition MonoidMapOfMul {M : Monoid} {G : Group}
-    (f : MagmaMap M G)
-  : MonoidMap M G
-  := MonoidMapOfMagmaMap f
-      {|map_one := magma_map_unit (MagmaMap_isMultiplicative M G f)|}.
 
 (** ** Additive Maps
 
@@ -73,26 +64,24 @@ Context {A B : AbGroup} {f : A →r B} (H : IsMagmaMap A B f).
 
 Lemma additive_zero
   : f 0 ≈S 0.
-Proof. exact (magma_map_unit H). Qed.
+Proof. apply map_one. Qed.
 
 Lemma additive_neg (x : A)
   : f (- x) ≈S - (f x).
-Proof.
-  apply (@inv_unique B).
-  rewrite <- (map_mul (IsMagmaMap := H) (- x) x), mul_inv_l.
-  apply additive_zero.
-Qed.
+Proof. exact (group_map_inv f x). Qed.
 
 End AdditiveMaps.
 
-(** Preservation of sums suffices to construct a group map. *)
+(** Select the additive law explicitly when a map preserves
+    more than one operation. The target group supplies cancellation. *)
 
-(** 仅需保持加法即可构造群同态。 *)
+(** 当映射保持多种运算时，显式选取保加法的证明。
+    目标群提供消去律。 *)
 
 Definition AddMapOfSums {A B : AbGroup}
     {f : A →r B} (H : IsMagmaMap A B f)
   : MonoidMap A B
-  := MonoidMapOfMul f.
+  := f.
 
 Arguments AddMapOfSums {_ _ _} & _.
 
@@ -112,13 +101,17 @@ Context {A : SetC} {B : AbGroup}.
 Definition sum_resp (f g : A →r B)
   : A →r B
   := MakeFunS_resp {|resp_func x := f x + g x|}.
-Next Obligation. intros x y H. rewrite H. reflexivity. Qed.
+Next Obligation.
+  intros x y H. rewrite H. reflexivity.
+Qed.
 
 #[program]
 Definition neg_resp (f : A →r B)
   : A →r B
   := MakeFunS_resp {|resp_func x := - (f x)|}.
-Next Obligation. intros x y H. rewrite H. reflexivity. Qed.
+Next Obligation.
+  intros x y H. rewrite H. reflexivity.
+Qed.
 
 Context {F : Type} (eval : F → A →r B)
   (add : F → F → F) (zero : F) (neg : F → F)
@@ -155,7 +148,9 @@ Next Obligation.
   intros f f' E g g' H x. rewrite !add_at.
   apply mul_proper; [apply E|apply H].
 Qed.
-Next Obligation. intro t. rewrite !add_at. apply mul_assoc. Qed.
+Next Obligation.
+  intro t. rewrite !add_at. apply mul_assoc.
+Qed.
 Next Obligation.
   intro t. rewrite add_at, zero_at. apply mul_unit_l.
 Qed.
@@ -168,7 +163,9 @@ Qed.
 Next Obligation.
   intro t. rewrite add_at, neg_at, zero_at. apply mul_inv_r.
 Qed.
-Next Obligation. intro t. rewrite !add_at. apply mul_comm. Qed.
+Next Obligation.
+  intro t. rewrite !add_at. apply mul_comm.
+Qed.
 
 End Pointwise.
 
@@ -191,7 +188,7 @@ Instance sum_resp_IsMagmaMap {f g : A →r B}
   := {|map_mul := _|}.
 Next Obligation.
   cbn. rewrite !map_mul.
-  exact (@mul_interchange B _ (f x) (f y) (g x) (g y)).
+  apply mul_interchange.
 Qed.
 
 #[global, program]
@@ -201,12 +198,12 @@ Instance neg_resp_IsMagmaMap {f : A →r B}
   := {|map_mul := _|}.
 Next Obligation.
   cbn. rewrite map_mul.
-  exact (@inv_mul_comm B _ (f x) (f y)).
+  apply inv_mul_comm.
 Qed.
 
 #[global, program]
 Instance zero_IsMagmaMap
-  : IsMagmaMap A B (const[A] (0 : B))
+  : IsMagmaMap A B (const[A] 0)
   := {|map_mul := _|}.
 Next Obligation. symmetry. apply mul_unit_l. Qed.
 

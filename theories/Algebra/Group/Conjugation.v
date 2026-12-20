@@ -33,8 +33,8 @@ Lemma end_group_conjugation_inv {C : Cat}
     `{HX : !HasInv (EndMonoid C X)}
     `{HY : !HasInv (EndMonoid C Y)}
     (f : EndMonoid C X)
-  : act (EndMonoidConjugationF i) (@inv _ _ _ HX f)
-    ≈S @inv _ _ _ HY (act (EndMonoidConjugationF i) f).
+  : act (EndMonoidConjugationF i) (inv f)
+    ≈S inv (act (EndMonoidConjugationF i) f).
 Proof.
   exact (@gpd_fmap_inv B(GroupOfMonoid (EndMonoid C X) HX)
     B(GroupOfMonoid (EndMonoid C Y) HY)

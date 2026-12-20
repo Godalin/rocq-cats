@@ -20,10 +20,37 @@ Definition from_view
   := f.
 
 Example same_view
-  : from_view = MonoidMapOfIsMonoidMap M N f H
+  : from_view = MonoidMapOfIsMonoidMap f H
+  := eq_refl.
+
+Example selected_view (K : IsMonoidMap M N f)
+  : MonoidMapToIsMonoidMap (MonoidMapOfIsMonoidMap f K) = K
   := eq_refl.
 
 End MapInterface.
+
+(** Multiplicativity alone suffices once the target has inverses. *)
+
+Section DerivedUnit.
+Context (M N : Monoid) (f : MagmaMap M N).
+
+Timeout 3 Fail Definition without_inv : MonoidMap M N := f.
+
+Context `{!HasInv N}.
+
+Definition with_inv
+  : MonoidMap M N
+  := f.
+
+Example same_multiplication
+  : MonoidMapToMagmaMap M N with_inv = f
+  := eq_refl.
+
+Example derived_unit
+  : f 1%alg ≈S 1%alg.
+Proof. apply map_one. Qed.
+
+End DerivedUnit.
 
 Section AbelianInterface.
 Context (S : SetC) (H : HasAbGroup S).
@@ -348,6 +375,10 @@ Example same_magma_map
   : MonoidMapToMagmaMap R S unital = f
   := eq_refl.
 
+Example unital_parent
+  : unital = MonoidMapOfMagmaMap f U
+  := eq_refl.
+
 Timeout 3 Fail Definition missing_add : RingMap R S := unital.
 
 Context (A : IsMagmaMap (MakeMagma R (Ring_hasAdd R))
@@ -359,6 +390,14 @@ Definition via_monoid_map
 
 Example selected_add
   : RingMap_isAdditive via_monoid_map = A
+  := eq_refl.
+
+Example explicit_fields
+  : RingMap_isMultiplicative R S (MakeRingMap f H U A) = H
+  := eq_refl.
+
+Example ring_parent
+  : via_monoid_map = RingMapOfMonoidMap unital A
   := eq_refl.
 
 End MapParents.
@@ -376,6 +415,10 @@ Definition linear
 
 Example same_additive_map
   : LinearMapToMagmaMap V W linear = f
+  := eq_refl.
+
+Example linear_parent
+  : linear = LinearMapOfMagmaMap f L
   := eq_refl.
 
 End Linear.

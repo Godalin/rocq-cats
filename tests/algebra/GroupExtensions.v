@@ -241,7 +241,7 @@ Example fixed_sum : x + y = @mul S (HasAbGroup_hasMagma A) x y
 Example fixed_zero : (0 : S) = @mul_unit S _ (HasAbGroup_hasUnit A)
   := eq_refl.
 
-Example fixed_neg : - x = @inv S _ _ (@HasAbGroup_hasInv _ A) x
+Example fixed_neg : - x = @inv S _ _ (HasAbGroup_hasInv A) x
   := eq_refl.
 
 Example fixed_cancel (H : x ≈S y) : - x + y ≈S 0.

@@ -56,7 +56,7 @@ Definition OneObjGpdGroupF
     |}.
 Next Obligation. intros F G E x. exact (E x). Qed.
 Next Obligation. intro x. apply sole_arrow_end. Qed.
-Next Obligation. intro x. exact (@one_map_comp X Y Z f g x). Qed.
+Next Obligation. intro x. exact (one_map_comp f g x). Qed.
 
 (** Both natural comparisons restrict from the underlying monoids.
     Their inverse components are the same maps and functors. *)

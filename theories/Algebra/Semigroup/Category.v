@@ -39,15 +39,8 @@ Definition EndSemigroup (C : Cat) (X : C)
 
 Definition SemigroupCat
   : Cat
-  := @InducedCat MagmaCat Semigroup
-      SemigroupToMagma.
+  := @InducedCat MagmaCat Semigroup SemigroupToMagma.
 
 Definition SemigroupForgetF
   : Fct SemigroupCat MagmaCat
-  := @InducedInclusionF MagmaCat Semigroup
-      SemigroupToMagma.
-
-Definition semigroup_forget_fully_faithful
-  : is_fully_faithful SemigroupForgetF
-  := @induced_inclusion_fully_faithful
-      MagmaCat Semigroup SemigroupToMagma.
+  := InducedInclusionF Semigroup SemigroupToMagma.

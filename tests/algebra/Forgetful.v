@@ -28,7 +28,7 @@ Qed.
 #[program]
 Definition and_zero
   : MagmaMap BoolCommRing BoolCommRing
-  := @MakeMagmaMap _ _ (const[BoolCommRing] (false : BoolCommRing))
+  := MakeMagmaMap (const[BoolCommRing] (false : BoolCommRing))
     {|map_mul := _|}.
 Next Obligation. reflexivity. Qed.
 
@@ -60,7 +60,7 @@ Qed.
 #[program]
 Definition xor_zero
   : MagmaMap BoolS_Group BoolS_Group
-  := @MakeMagmaMap _ _ (const[BoolS_Group] (false : BoolS_Group))
+  := MakeMagmaMap (const[BoolS_Group] (false : BoolS_Group))
     {|map_mul := _|}.
 Next Obligation. reflexivity. Qed.
 

@@ -49,7 +49,7 @@ Definition MonoidSquareInlF
   : Fct B(M) B(P)
   := MakeFct
     {|fobj _ := tt
-    ; fmap _ _ f := (f, (1 : M))
+    ; fmap _ _ f := (f, 1)
     ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _

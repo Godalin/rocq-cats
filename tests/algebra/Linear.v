@@ -33,6 +33,17 @@ Example mixed_action
 Example mixed_sums : (a + b) • x ≈S a • x + b • x.
 Proof. exact (scale_add a b x). Qed.
 
+(** A fixed scalar acts additively, but need not commute
+    with the action of every other scalar. *)
+
+Example scale_computes
+  : (scale_resp a : MonoidMap V V) x = a • x
+  := eq_refl.
+
+Timeout 3 Fail Definition scale_linear
+  : LinearMap V V
+  := scale_resp a.
+
 Example orbit_computes : orbit_linear V x a = a • x := eq_refl.
 
 Example recover_scale
@@ -43,6 +54,13 @@ Example recover_scale
 Example recover_linear (f : LinearMap V V)
   : LinearN f tt x = f x
   := eq_refl.
+
+Example linear_sign (f : LinearMap V V)
+  : f (- x + 0) ≈S - (f x) + 0.
+Proof.
+  rewrite linear_map_add, linear_map_neg, linear_map_zero.
+  reflexivity.
+Qed.
 
 (** The defaults agree with the chosen categorical operations. *)
 
@@ -64,6 +82,7 @@ Example module_product
 End SeparateSizes.
 
 Section LargerScalars.
+Local Open Scope additive_scope.
 Universes u e l v p k s t.
 Constraint v < p, p < k, k < u, u < e, e < l, l < s, s < t.
 Context (R : Ring@{u e l}) (V : LeftModule@{u e l v p k s t} R).
@@ -139,6 +158,11 @@ Context {C : PreadditiveCat} {W X Y : C} (f : Hom W X) (g : Hom X Y).
 
 Example pre_computes
   : hom_module_pre f g = g ∘ f
+  := eq_refl.
+
+Example post_additive
+  : (g _* : MonoidMap (HomGroup W X) (HomGroup W Y)) f
+    = g ∘ f
   := eq_refl.
 
 Example post_computes (a : EndRing C Y) (x : HomModule X Y)
