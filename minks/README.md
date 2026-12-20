@@ -349,11 +349,10 @@ without adding a constructor argument or dropping the view.
   primary base or its primary key maps to the child's primary key.
   Otherwise its `To` and `Of` maps remain explicit, preventing a second
   implicit path. A primary base cannot also be a flattened ancestor.
-- **Canonical Structures.** A generated view to a declared Minks ancestor
-  is also canonical when it preserves the primary base and the first
-  key of each class head in the ancestor stays first in the child. This lets
-  Rocq infer the ancestor from a known projection while preserving
-  explicit choices such as two selected points.
+- **Canonical Structures.** Every declared ancestor view that preserves
+  the primary base and has projections is canonical. The view copies
+  components by key, even when another field of the same class comes
+  first in the child. This leaves instance search priorities unchanged.
 - **Views inferred from fields.** The command also compares the new
   structure with previously declared structures in the same module.
   Compatible layouts get a named view from the

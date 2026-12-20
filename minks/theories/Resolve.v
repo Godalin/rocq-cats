@@ -17,22 +17,15 @@ Elpi File minks.resolve lp:{{
       (primary-base Cs (comp Child _ _ _ _ _), meets Keys Child)
       true.
 
-  % A canonical view keeps the first choice of every parent class.
-  pred preserves-choices i:list comp, i:list comp.
-  preserves-choices Cs Ps :-
-    Ps = [_ | _],
-    std.filter Ps (primary-field Ps) Choices,
-    std.forall Choices (p\ sigma class c\
-      p = comp class _ _ _ _ _, class-comp Cs class c, primary-field Cs c).
-
+  % Declared views already select every component by key. Only
+  % nonempty parents have projections for canonical lookup.
   pred parent-mode i:list comp, i:list inductive, i:inductive, i:list comp,
       o:view-registration.
   parent-mode Cs Parents P Ps Mode :-
     preserves-base Cs Ps, !,
     if (std.mem Parents P)
-      (Plain = coercion-view, Canonical = coercion-canonical-view)
-      (Plain = explicit-view, Canonical = canonical-view),
-    if (preserves-choices Cs Ps) (Mode = Canonical) (Mode = Plain).
+      (if (Ps = []) (Mode = coercion-view) (Mode = coercion-canonical-view))
+      (if (Ps = []) (Mode = explicit-view) (Mode = canonical-view)).
   parent-mode _ _ _ _ explicit-view.
 
   pred ancestor-view i:inductive, i:term, i:list comp, i:list inductive, i:inductive,

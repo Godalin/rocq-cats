@@ -80,6 +80,26 @@ Example restored (P : BC) (Q : Selected P bool)
   : (P : SelectedBC bool) = SelectedBCOfBC bool P Q := eq_refl.
 End Registration.
 
+(** The two parent views select different keys of the same class.
+    Inferring the right parent must leave the default point unchanged. *)
+
+Module KeyedParents.
+Minks.Mixin HasPoint (A : Type) := { point : A }.
+Minks.Struct Left over carrier : Type with lhs : HasPoint.
+Minks.Struct Right over carrier : Type with rhs : HasPoint.
+Minks.Struct Pair extends Left, Right.
+Minks.Struct Child extends Pair.
+
+Definition right_point {S : Right} (_ : S) := @point S (Right_rhs S).
+
+Example direct (S : Pair) (x : S)
+  : right_point x = @point S (Pair_rhs S) := eq_refl.
+Example inherited (S : Child) (x : S)
+  : right_point x = @point S (Child_rhs S) := eq_refl.
+Example default_point (S : Pair)
+  : (ltac:(typeclasses eauto) : HasPoint S) = Pair_lhs S := eq_refl.
+End KeyedParents.
+
 (** Only the parent that preserves the primary base contributes a
     reverse projection pattern. The other packer stays explicit. *)
 

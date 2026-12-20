@@ -950,11 +950,10 @@ search. An empty tuple requires the interface explicitly.
   In particular, reading a field
   from a pack built with that very field missing makes no progress.
   This local check gives no termination guarantee for arbitrary instances.
-\item \rdefn{Canon-View}. A declared ancestor view is eligible for \ttt{Canonical} when
-  it preserves the base and the first key of each mixin class head
-  in the ancestor stays first for that head in the child.
-  The rule applies independently of
-  direct-parent coercion eligibility.
+\item \rdefn{Canon-View}. Register each base-preserving view to a
+  nonempty declared ancestor as \ttt{Canonical}. The view copies fields
+  by key, independently of the order of instances of the same class.
+  This applies to direct and indirect ancestors.
 \item \rdefn{Canon-Extend}. Consider $\proj^S_j(?s)\equiv t$
   where $?s$ is unknown and native canonical lookup found no solution.
   Each declared ancestor $\mu:H\to S$ preserving the primary base
@@ -1421,8 +1420,8 @@ substructure of the other under \ruse{View-Match}.
 \ruse{Coerce-Parent} requests the direct edges and the primary base
 projections. By \ruse{Inst-Field}, \ttt{TwoPoints} registers $e,p,q$.
 Both points are available. A law indexed by $q$ still selects $q$.
-The first point $p$ agrees with that of \ttt{PointedSetC}, so their
-ancestor view is canonical. For the five exports each remaining mixin
+The canonical view to \ttt{PointedSetC} selects $p$ by key, regardless
+of field order. For the five exports each remaining mixin
 projection is an instance at priority 2.
 Final registration is checked in the visible Rocq environment.
 

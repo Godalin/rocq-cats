@@ -41,8 +41,6 @@ Minks.Struct DivRing
   with  hasReciprocal
         : HasReciprocal [baseSet, hasAdd, hasZero, hasMul, hasOne].
 
-Canonical DivRingToRng.
-
 (** View discovery is local to a module. Expose the inherited
     operation keys on the carrier of the division ring. *)
 
@@ -63,10 +61,6 @@ Canonical DivRingToRingOps (D : DivRing)
 Minks.Struct Field
   extends CommMonoid, CommRing, DivRing
   exports IsField [Ring].
-
-Canonical FieldToRng.
-Canonical FieldToRing.
-Canonical FieldToDivRing.
 
 Canonical FieldToRingOps (F : Field)
   : RingOps

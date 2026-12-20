@@ -339,8 +339,7 @@ Elpi File minks.spec lp:{{
   pred instance-field i:comp.
   instance-field (comp _ _ _ (some Ref) _ _) :- coq.TC.class? Ref.
 
-  % Canonical views and automatic assembly still use the first key
-  % of each class head in the complete layout.
+  % Automatic export assembly uses the first key of each class head.
   pred primary-field i:list comp, i:comp.
   primary-field Cs C :-
     instance-field C, C = comp _ _ _ (some Ref) X _,

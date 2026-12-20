@@ -62,8 +62,6 @@ Minks.Struct CommSemiring
   extends CommMonoid, Semiring
   with  isCommMagma as isMulComm.
 
-Canonical CommSemiringToSemiring.
-
 (** A rng uses an additive abelian group. A ring adds a unit for
     the existing multiplication. Fixing the two operations leaves the
     relative interface [IsRingOps]. *)
@@ -84,19 +82,12 @@ Minks.Struct Ring
   with  hasUnit as hasOne
   exports IsRingOps [hasMul, hasAdd].
 
-Canonical RingToRng.
-
 Minks.Struct CommRng
   extends CommMagma, Rng
   with  isCommMagma as isMulComm.
 
-Canonical CommRngToRng.
-
 Minks.Struct CommRing
   extends CommMonoid, Ring, CommRng.
-
-Canonical CommRingToRng.
-Canonical CommRingToRing.
 
 (** ** Ring Notation
 
