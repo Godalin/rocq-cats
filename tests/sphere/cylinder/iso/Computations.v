@@ -129,8 +129,9 @@ Definition backward
 
 Definition product_cylinder
   : TwoSphereCylinderHomotopy W false
-      (backward (@mul _ (hasMagma (G true true false true)) z z))
-      (@mul _ (hasMagma (G false false true false)) (backward z) (backward z))
+      (backward (@mul _ (Magma_hasMagma (G true true false true)) z z))
+      (@mul _ (Magma_hasMagma (G false false true false))
+        (backward z) (backward z))
   := two_sphere_cylinder_inverse_mul FlipN flip_iso false
       (choices fin_first false) (choices fin_first⁺ true)
       (choices fin_first true) (choices fin_first⁺ false)
@@ -140,8 +141,9 @@ Definition product_cylinder
 
 Definition inverse_cylinder
   : TwoSphereCylinderHomotopy W false
-      (backward (@inv _ _ _ (hasInv (G true true false true)) z))
-      (@inv _ _ _ (hasInv (G false false true false)) (backward z))
+      (backward (@inv _ _ _ (Group_hasInv (G true true false true)) z))
+      (@inv _ _ _ (Group_hasInv (G false false true false))
+        (backward z))
   := two_sphere_cylinder_inverse_left_inverse FlipN flip_iso false
       (choices fin_first false) (choices fin_first⁺ true)
       (choices fin_first true) (choices fin_first⁺ false)
@@ -152,8 +154,9 @@ Definition inverse_cylinder
 
 Definition unit_cylinder
   : TwoSphereCylinderHomotopy W false
-      (backward (@mul_unit _ _ (hasUnit (G true true false true))))
-      (@mul_unit _ _ (hasUnit (G false false true false)))
+      (backward
+        (@mul_unit _ _ (Monoid_hasUnit (G true true false true))))
+      (@mul_unit _ _ (Monoid_hasUnit (G false false true false)))
   := two_sphere_cylinder_inverse_unit FlipN flip_iso false
       (choices fin_first false) (choices fin_first⁺ true)
       (choices fin_first true) (choices fin_first⁺ false).
@@ -191,12 +194,17 @@ Example base_and_operations_compute
   : ((FlipN ^-1N flip_iso) 0 (FlipN 0 false), false,
      (backward (forward x)).1, x.1,
      (forward (backward z)).1, z.1,
-     (backward (@mul _ (hasMagma (G true true false true)) z z)).1,
-     (@mul _ (hasMagma (G false false true false)) (backward z) (backward z)).1,
-     (backward (@inv _ _ _ (hasInv (G true true false true)) z)).1,
-     (@inv _ _ _ (hasInv (G false false true false)) (backward z)).1,
-     (backward (@mul_unit _ _ (hasUnit (G true true false true)))).1,
-     (@mul_unit _ _ (hasUnit (G false false true false))).1) =
+     (backward
+       (@mul _ (Magma_hasMagma (G true true false true)) z z)).1,
+     (@mul _ (Magma_hasMagma (G false false true false))
+       (backward z) (backward z)).1,
+     (backward
+       (@inv _ _ _ (Group_hasInv (G true true false true)) z)).1,
+     (@inv _ _ _ (Group_hasInv (G false false true false))
+       (backward z)).1,
+     (backward
+       (@mul_unit _ _ (Monoid_hasUnit (G true true false true)))).1,
+     (@mul_unit _ _ (Monoid_hasUnit (G false false true false))).1) =
     (true, false, true, false, false, true, true, false,
      true, false, true, false).
 Proof. vm_compute. reflexivity. Defined.
@@ -262,16 +270,17 @@ Fail Definition right_not_native
   : forward (backward z) = z
   := ltac:(vm_compute; reflexivity).
 Fail Definition product_not_native
-  : backward (@mul _ (hasMagma (G true true false true)) z z) =
-      @mul _ (hasMagma (G false false true false)) (backward z) (backward z)
+  : backward (@mul _ (Magma_hasMagma (G true true false true)) z z)
+    = @mul _ (Magma_hasMagma (G false false true false))
+        (backward z) (backward z)
   := ltac:(vm_compute; reflexivity).
 Fail Definition inverse_not_native
-  : backward (@inv _ _ _ (hasInv (G true true false true)) z) =
-      @inv _ _ _ (hasInv (G false false true false)) (backward z)
+  : backward (@inv _ _ _ (Group_hasInv (G true true false true)) z)
+    = @inv _ _ _ (Group_hasInv (G false false true false)) (backward z)
   := ltac:(vm_compute; reflexivity).
 Fail Definition unit_not_native
-  : backward (@mul_unit _ _ (hasUnit (G true true false true))) =
-      @mul_unit _ _ (hasUnit (G false false true false))
+  : backward (@mul_unit _ _ (Monoid_hasUnit (G true true false true)))
+    = @mul_unit _ _ (Monoid_hasUnit (G false false true false))
   := ltac:(vm_compute; reflexivity).
 
 (** ** Real Nonzero Cocycle Consumers
@@ -352,11 +361,15 @@ Definition value
 Example nonzero_inverse_map_compute
   : (value (model_backward bool_cocycle_sphere),
      value (model_backward
-       (@mul _ (hasMagma GZ) bool_cocycle_sphere bool_cocycle_sphere)),
-     value (@mul _ (hasMagma GZ) (model_backward bool_cocycle_sphere)
+       (@mul _ (Magma_hasMagma GZ)
+         bool_cocycle_sphere bool_cocycle_sphere)),
+     value (@mul _ (Magma_hasMagma GZ)
+       (model_backward bool_cocycle_sphere)
        (model_backward bool_cocycle_sphere)),
-     value (model_backward (@inv _ _ _ (hasInv GZ) bool_cocycle_sphere)),
-     value (@inv _ _ _ (hasInv GZ) (model_backward bool_cocycle_sphere))) =
+     value (model_backward
+       (@inv _ _ _ (Group_hasInv GZ) bool_cocycle_sphere)),
+     value (@inv _ _ _ (Group_hasInv GZ)
+       (model_backward bool_cocycle_sphere))) =
     (true, false, false, true, true).
 Proof. vm_compute. reflexivity. Defined.
 
@@ -385,7 +398,8 @@ Local Transparent TwoSphereClassCylinder TwoSphereCylinderEquivalence.
 (** A nonzero actual inverse image still cannot equal the unit by a cylinder. *)
 
 Definition inverse_image_nonzero_not_unit
-  : ¬ ((model_backward bool_cocycle_sphere : CZ) ≈S @mul_unit _ _ (hasUnit GZ)).
+  : ¬ ((model_backward bool_cocycle_sphere : CZ)
+       ≈S @mul_unit _ _ (Monoid_hasUnit GZ)).
 Proof.
   intros E. pose proof (@func_proper CZ BoolS value _ _ E) as H.
   change (true = false) in H. discriminate H.

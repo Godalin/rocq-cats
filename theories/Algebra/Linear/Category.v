@@ -2,6 +2,7 @@ From Cats Require Export
   Algebra.Linear.Morphism
   Algebra.Group.Category.
 From Cats Require Import
+  Cat.Restricted
   Instance.Set.Core.
 
 #[local]
@@ -22,37 +23,32 @@ Section ModuleCategory.
 Context (R : Ring).
 
 #[program]
-Definition ModuleCat
-  : Cat
-  := MakeCat (LeftModule R)
-    {|CatHomSet := LinearMapS
-    ; cat_id := linear_id
-    ; cat_comp _ _ _ := linear_comp
-    |}.
-Next Obligation.
-  intros g g' E f f' H x. transitivity (g.1 (f'.1 x)).
-  - apply (func_proper g.1). apply H.
-  - apply E.
-Qed.
-Next Obligation. intro x. reflexivity. Qed.
+Definition ModuleRestriction
+  : HomRestriction AbGroupCat (LeftModule R) (LeftModuleToAbGroup R)
+  :=
+  {|arrow := LinearMap
+  ; underlying _ _ := linear_add_map
+  ; lift_id _ := id_resp
+  ; lift_comp _ _ _ g f := g ∘r f
+  ; underlying_id := _
+  ; underlying_comp := _
+  |}.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
-#[program]
+Definition ModuleCat
+  : Cat
+  := RestrictedCat ModuleRestriction.
+
 Definition ModuleForgetF
   : Fct ModuleCat AbGroupCat
-  := MakeFct
-    {|fobj V := V
-    ; fmap _ _ := linear_add_map
-    ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-    |}.
-Next Obligation. intros f g E x. apply E. Qed.
-Next Obligation. intro x. reflexivity. Qed.
-Next Obligation. intro x. reflexivity. Qed.
+  := RestrictedInclusionF ModuleRestriction.
+
+#[global]
+Instance linear_map_proper (V W : LeftModule R)
+  : Proper (@HomEq ModuleCat V W ==> [≈S])
+      (LinearMapToFunS_resp V W)
+  := fmap_proper (IsFct := isFct ModuleForgetF).
 
 End ModuleCategory.
 
@@ -74,17 +70,20 @@ Context {R : Ring} (V : LeftModule R).
 
 #[program]
 Definition eval_one_iso
-  : LinearMapS (RegularModule R) V ≅[SetCat] V
-  := (MakeFunS_resp {|resp_func f := f.1 (1 : R)|};
+  : @HomSet (ModuleCat R) (RegularModule R) V ≅[SetCat] V
+  := (MakeFunS_resp {|resp_func f := f (1 : R)|};
       (MakeFunS_resp {|resp_func := orbit_linear V|}; (_, _))).
 Next Obligation. intros f g E. apply E. Qed.
 Next Obligation.
   intros x y H a. apply scale_proper; [reflexivity|exact H].
 Qed.
 Next Obligation.
-  intros f a. transitivity (f.1 ((a : R) ⋅ 1)).
-  - symmetry. apply (snd f.2).
-  - apply (func_proper f.1). apply mul_unit_r.
+  intros f a. transitivity (f ((a : R) ⋅ 1)).
+  - symmetry.
+    exact (map_scale
+      (IsScaleMap := LinearMap_isScaleMap (RegularModule R) V f)
+      a (1 : R)).
+  - apply (func_proper f). apply mul_unit_r.
 Qed.
 Next Obligation. intro x. apply scale_one. Qed.
 

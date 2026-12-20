@@ -46,8 +46,10 @@ Next Obligation. symmetry. apply Nat.mul_assoc. Qed.
 
 Program Definition NatSemiring : Semiring
   := SemiringOfMonoid NatMultiplication
-    (hasMagma NatAddition) (isSemigroup NatAddition)
-    (hasUnit NatAddition) (CommMonoid_isCommMagma NatAddition)
+    (CommMonoid_hasMagma NatAddition)
+    (CommMonoid_isSemigroup NatAddition)
+    (CommMonoid_hasUnit NatAddition)
+    (CommMonoid_isCommMagma NatAddition)
     {|mul_add_l := Nat.mul_add_distr_l
     ; mul_add_r := Nat.mul_add_distr_r
     |}

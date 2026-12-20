@@ -1,6 +1,5 @@
 From Cats Require Export
-  Algebra.Group.Equation
-  Algebra.Monoid.Commutative.
+  Algebra.Group.Equation.
 
 #[local]
 Open Scope algebra_scope.

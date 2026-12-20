@@ -45,10 +45,12 @@ Proof. reflexivity. Qed.
     explicitly enabled monoid instance. *)
 
 Definition boolean_interchange (a b c d : BoolS)
-  : @mul _ (hasMagma BoolS_Monoid)
-      (@mul _ (hasMagma BoolS_Monoid) a b) (@mul _ (hasMagma BoolS_Monoid) c d) ≈S
-      @mul _ (hasMagma BoolS_Monoid)
-        (@mul _ (hasMagma BoolS_Monoid) a c) (@mul _ (hasMagma BoolS_Monoid) b d)
+  : @mul _ (Magma_hasMagma BoolS_Monoid)
+      (@mul _ (Magma_hasMagma BoolS_Monoid) a b)
+      (@mul _ (Magma_hasMagma BoolS_Monoid) c d)
+    ≈S @mul _ (Magma_hasMagma BoolS_Monoid)
+        (@mul _ (Magma_hasMagma BoolS_Monoid) a c)
+        (@mul _ (Magma_hasMagma BoolS_Monoid) b d)
   := mul_interchange (M := BoolS_Semigroup) a b c d.
 
 End BooleanComputations.

@@ -52,13 +52,17 @@ Minks.Struct Semiring
   with  hasMagma as hasMul,
         hasUnit as hasOne,
         [hasAdd, isAddAssoc, hasZero, isAddComm]
-          : HasCommMonoid [baseSet],
-        isDistrib : IsDistributive [baseSet, hasAdd, hasMul],
-        isAbsorbing : IsAbsorbing [baseSet, hasAdd, hasMul, hasZero].
+        : HasCommMonoid [baseSet],
+        isDistrib
+        : IsDistributive [baseSet, hasAdd, hasMul],
+        isAbsorbing
+        : IsAbsorbing [baseSet, hasAdd, hasMul, hasZero].
 
 Minks.Struct CommSemiring
   extends CommMonoid, Semiring
   with  isCommMagma as isMulComm.
+
+Canonical CommSemiringToSemiring.
 
 (** A rng uses an additive abelian group. A ring adds a unit for
     the existing multiplication. Fixing the two operations leaves the
@@ -71,65 +75,58 @@ Minks.Struct Rng
   extends Semigroup
   with  hasMagma as hasMul,
         [hasAdd, isAddAssoc, hasZero, hasNeg, isAddComm]
-          : HasAbGroup [baseSet],
-        isDistrib : IsDistributive [baseSet, hasAdd, hasMul].
+        : HasAbGroup [baseSet],
+        isDistrib
+        : IsDistributive [baseSet, hasAdd, hasMul].
 
 Minks.Struct Ring
   extends Monoid, Rng
   with  hasUnit as hasOne
   exports IsRingOps [hasMul, hasAdd].
 
+Canonical RingToRng.
+
 Minks.Struct CommRng
   extends CommMagma, Rng
   with  isCommMagma as isMulComm.
 
+Canonical CommRngToRng.
+
 Minks.Struct CommRing
   extends CommMonoid, Ring, CommRng.
 
-(** The additive components supply the two relative interfaces.
-    The packed monoid of a ring still selects multiplication. *)
-
-(** 加法组件提供两个相对接口，环的打包幺半群仍选取乘法。 *)
-
-#[global]
-Instance Semiring_HasCommMonoid
-    (R : Semiring)
-  : HasCommMonoid R
-  := MakeHasCommMonoid R (Semiring_hasAdd R) (Semiring_isAddAssoc R)
-       (Semiring_hasZero R) (Semiring_isAddComm R).
-
-#[global]
-Instance Rng_HasAbGroup (R : Rng)
-  : HasAbGroup R
-  := MakeHasAbGroup R (Rng_hasAdd R) (Rng_isAddAssoc R)
-       (Rng_hasZero R) (Rng_hasNeg R) (Rng_isAddComm R).
-
-Definition RngToAbGroup (R : Rng)
-  : AbGroup
-  := AbGroupOfHasAbGroup R (Rng_HasAbGroup R).
-
-#[global]
-Instance Rng_HasCommMonoid (R : Rng)
-  : HasCommMonoid R
-  := CommMonoidToHasCommMonoid (RngToAbGroup R).
-
-Canonical CommSemiringToSemiring.
-Canonical RingToRng.
-Canonical CommRngToRng.
 Canonical CommRingToRng.
 Canonical CommRingToRing.
 
 (** ** Ring Notation
 
-    Multiplication and one refer to the packed multiplicative
-    parents. Addition and zero use the selected commutative monoid.
-    This keeps the two operations distinct even
-    in a commutative ring. *)
+    [RingOps] groups multiplication and the additive commutative
+    monoid for notation and rewriting. Minks discovers the views
+    by matching keys. The parent lists above stay unchanged.
+    One still comes from the multiplicative monoid. *)
 
 (** ** 环记号
 
-    乘法和一取自打包的乘法父结构，加法和零取自选定的交换幺半群，
-    因而在交换环中也能区分两种运算。 *)
+    [RingOps] 为记号和重写打包乘法与加法交换幺半群。
+    Minks 按键匹配自动发现下列视图，无需给上述结构增加父结构。
+    一仍取自乘法幺半群。 *)
+
+Minks.Struct RingOps
+  extends Magma
+  with  hasMagma as hasMul,
+        [hasAdd, isAddAssoc, hasZero, isAddComm]
+        : HasCommMonoid [baseSet].
+
+(** The forward views fix both operations before instance search. *)
+
+(** 正向视图在实例搜索之前就确定了两个运算。 *)
+
+Canonical SemiringToRingOps.
+Canonical CommSemiringToRingOps.
+Canonical RngToRingOps.
+Canonical CommRngToRingOps.
+Canonical RingToRingOps.
+Canonical CommRingToRingOps.
 
 Declare Scope ring_scope.
 Delimit Scope ring_scope with ring.
@@ -137,38 +134,31 @@ Delimit Scope ring_scope with ring.
 Open Scope ring_scope.
 
 Infix "⋅"
-  := (@mul _ (hasMagma _))
+  := (@mul _ (RingOps_hasMul _))
   (at level 40, left associativity)
   : ring_scope.
 
 Notation "1"
-  := (@mul_unit _ _ (hasUnit _))
+  := (@mul_unit _ _ (Monoid_hasUnit _))
   : ring_scope.
 
-Arguments HasCommMonoid_hasMagma {_ _}.
-Arguments HasCommMonoid_isSemigroup {_ _}.
-Arguments HasCommMonoid_hasUnit {_ _}.
-Arguments HasCommMonoid_isCommMagma {_ _}.
-
 Infix "+"
-  := (@mul _ HasCommMonoid_hasMagma)
+  := (@mul _ (RingOps_hasAdd _))
   (at level 50, left associativity)
   : ring_scope.
 
 Notation "0"
-  := (@mul_unit _ _ HasCommMonoid_hasUnit)
+  := (@mul_unit _ _ (RingOps_hasZero _))
   : ring_scope.
 
 Abbreviation add_assoc
-  := (@mul_assoc _ _ HasCommMonoid_isSemigroup).
+  := (@mul_assoc _ _ (RingOps_isAddAssoc _)).
 Abbreviation add_comm
-  := (@mul_comm _ _ HasCommMonoid_isCommMagma).
+  := (@mul_comm _ _ (RingOps_isAddComm _)).
 Abbreviation add_zero_l
-  := (@mul_unit_l _ _ _
-        (isUnit (HasUnit := HasCommMonoid_hasUnit))).
+  := (@mul_unit_l _ _ _ (isUnit (HasUnit := RingOps_hasZero _))).
 Abbreviation add_zero_r
-  := (@mul_unit_r _ _ _
-        (isUnit (HasUnit := HasCommMonoid_hasUnit))).
+  := (@mul_unit_r _ _ _ (isUnit (HasUnit := RingOps_hasZero _))).
 
 Arguments HasAbGroup_hasInv {_ _}.
 
@@ -190,70 +180,78 @@ Notation "- x"
 
 Section Signs.
 Context {R : Rng}.
-Let G := RngToAbGroup R.
+
+(** Select addition on [R] locally. The inverse and cancellation
+    laws infer a [Group] directly from the type of an element. *)
+
+(** 在本节中为 [R] 选取加法。逆元律和消去律直接从元素的类型
+    推断 [Group]。 *)
+
+Let additive := AbGroupOfHasAbGroup R.
+#[local]
+Canonical additive.
+
+Let additive_group := MakeGroup R _ _ _ _.
+#[local]
+Canonical additive_group.
 
 Definition add_neg_l (x : R)
   : - x + x ≈S 0
-  := mul_inv_l (x : G).
+  := mul_inv_l x.
 
 Definition add_neg_r (x : R)
   : x + - x ≈S 0
-  := mul_inv_r (x : G).
+  := mul_inv_r x.
 
 Definition neg_neg (x : R)
   : - (- x) ≈S x
-  := @inv_inv G x.
+  := inv_inv x.
 
 Definition neg_unique (x y : R)
   : y + x ≈S 0 → y ≈S - x
-  := @inv_unique G x y.
+  := inv_unique x y.
 
 Definition add_cancel_l (x y z : R)
   : x + y ≈S x + z → y ≈S z
-  := @mul_cancel_l G x y z.
+  := mul_cancel_l x y z.
 
 #[global]
 Instance Rng_IsAbsorbing
-  : IsAbsorbing R (Rng_hasAdd R) (Rng_hasMul R) (Rng_hasZero R).
+  : IsAbsorbing R
+      (Rng_hasAdd R)
+      (Rng_hasMul R)
+      (Rng_hasZero R).
 Proof.
   constructor; intro x.
-  - change ((0 : R) ⋅ x ≈S 0). apply (add_cancel_l ((0 : R) ⋅ x)).
-    rewrite <- mul_add_r, add_zero_l, add_zero_r. reflexivity.
-  - change (x ⋅ 0 ≈S (0 : R)). apply (add_cancel_l (x ⋅ 0)).
-    rewrite <- mul_add_l, add_zero_l, add_zero_r. reflexivity.
+  - apply (add_cancel_l (0 ⋅ x)).
+    rewrite <- mul_add_r, add_zero_l, add_zero_r.
+    reflexivity.
+  - apply (add_cancel_l (x ⋅ 0)).
+    rewrite <- mul_add_l, add_zero_l, add_zero_r.
+    reflexivity.
 Qed.
 
 Lemma neg_mul (x y : R)
   : (- x) ⋅ y ≈S - (x ⋅ y).
 Proof.
-  apply neg_unique. rewrite <- mul_add_r, add_neg_l, mul_zero_l.
+  apply neg_unique.
+  rewrite <- mul_add_r, add_neg_l, mul_zero_l.
   reflexivity.
 Qed.
 
 Lemma mul_neg (x y : R)
   : x ⋅ (- y) ≈S - (x ⋅ y).
 Proof.
-  apply neg_unique. rewrite <- mul_add_l, add_neg_l, mul_zero_r.
+  apply neg_unique.
+  rewrite <- mul_add_l, add_neg_l, mul_zero_r.
   reflexivity.
 Qed.
 
 Lemma neg_mul_neg (x y : R)
   : (- x) ⋅ (- y) ≈S x ⋅ y.
-Proof. rewrite neg_mul, mul_neg, neg_neg. reflexivity. Qed.
+Proof.
+  rewrite neg_mul, mul_neg, neg_neg.
+  reflexivity.
+Qed.
 
 End Signs.
-
-(** Only the proof of absorption is computed. All operations and
-    the two units are the ones stored by the ring. *)
-
-(** 只需导出吸收律证明，运算和两个单位元均沿用环中所选者。 *)
-
-Definition RingToSemiring (R : Ring)
-  : Semiring
-  := SemiringOfMonoid R (Ring_hasAdd R) (Ring_isAddAssoc R)
-       (Ring_hasZero R) (Ring_isAddComm R) (Ring_isDistrib R)
-       (Rng_IsAbsorbing (R := R)).
-
-Definition CommRingToCommSemiring (R : CommRing)
-  : CommSemiring
-  := CommSemiringOfSemiring (RingToSemiring R) (CommRing_isMulComm R).

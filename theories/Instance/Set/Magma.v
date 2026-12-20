@@ -20,5 +20,5 @@ Program Definition set_magma_mul_resp (M : Magma)
   := MakeFunS_resp {|resp_func p := fst p ⋅ snd p|}.
 Next Obligation.
   intros [x y] [x' y'] [Hx Hy].
-  exact (@mul_proper _ (hasMagma M) x x' Hx y y' Hy).
+  exact (@mul_proper _ (Magma_hasMagma M) x x' Hx y y' Hy).
 Defined.

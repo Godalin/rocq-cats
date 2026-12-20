@@ -2,18 +2,11 @@ From Cats Require Import
   Cat.Monoidal.Symmetric
   Cat.Monoidal.Monoid.
 
-(** Local reverse packers test the two parents of a symmetric monoidal category. *)
+(** Generated packers through both parents of a symmetric monoidal category. *)
 
-(** 局部的反向打包函数检验对称幺半范畴的两种父结构。 *)
+(** 经由对称幺半范畴的两种父结构反向装配。 *)
 
 Section Symmetric.
-#[local] Canonical symmetric_on_monoidal (M : MonoidalCat)
-    `{S : !HasTensorSym M} `{H : !IsSymHexagon M} `{U : !IsSymUnit M}
-  : SymMonoidalCat := SymMonoidalCatOfMonoidalCat M S H U.
-#[local] Canonical symmetric_on_premonoidal (P : SymPremonoidalCat)
-    `{I : !IsMagmoidal P}
-  : SymMonoidalCat := SymMonoidalCatOfSymPremonoidalCat P I.
-
 (** The symmetric premonoidal parent needs interchange. *)
 
 (** 对称预幺半父结构还需交换律。 *)

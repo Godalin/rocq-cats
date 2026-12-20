@@ -97,11 +97,11 @@ Definition G (r c : bool)
 (** Compute through the full selected parent chain, not a replacement formula. *)
 
 Example selected_operations_compute
-  : ((@mul _ (hasMagma (G false true)) x y).1,
-     (@mul _ (hasMagma (G false true)) y x).1,
-     (@mul_unit _ _ (hasUnit (G false true))).1,
-     (@inv _ _ _ (hasInv (G false true)) x).1,
-     (@inv _ _ _ (hasInv (G false true)) y).1) =
+  : ((@mul _ (Magma_hasMagma (G false true)) x y).1,
+     (@mul _ (Magma_hasMagma (G false true)) y x).1,
+     (@mul_unit _ _ (Monoid_hasUnit (G false true))).1,
+     (@inv _ _ _ (Group_hasInv (G false true)) x).1,
+     (@inv _ _ _ (Group_hasInv (G false true)) y).1) =
     (true, true, false, false, false).
 Proof. vm_compute. reflexivity. Defined.
 
@@ -109,12 +109,15 @@ Proof. vm_compute. reflexivity. Defined.
     representative definitionally unchanged, including its boundary data. *)
 
 Example presentation_choices_keep_values
-  : ((@mul _ (hasMagma (G false true)) x y : TwoSphereS W false),
-     (@mul_unit _ _ (hasUnit (G false true)) : TwoSphereS W false),
-     (@inv _ _ _ (hasInv (G false true)) y : TwoSphereS W false)) =
-    ((@mul _ (hasMagma (G true false)) x y : TwoSphereS W false),
-     (@mul_unit _ _ (hasUnit (G true false)) : TwoSphereS W false),
-     (@inv _ _ _ (hasInv (G true false)) y : TwoSphereS W false)).
+  : ((@mul _ (Magma_hasMagma (G false true)) x y : TwoSphereS W false),
+     (@mul_unit _ _ (Monoid_hasUnit (G false true))
+       : TwoSphereS W false),
+     (@inv _ _ _ (Group_hasInv (G false true)) y
+       : TwoSphereS W false)) =
+    ((@mul _ (Magma_hasMagma (G true false)) x y : TwoSphereS W false),
+     (@mul_unit _ _ (Monoid_hasUnit (G true false))
+       : TwoSphereS W false),
+     (@inv _ _ _ (Group_hasInv (G true false)) y : TwoSphereS W false)).
 Proof. vm_compute. reflexivity. Defined.
 
 (** Recovery preserves the original triangle and its native boundary witness. *)
@@ -137,41 +140,42 @@ Definition input_cylinder
 
 Definition inverse_cylinder
   : TwoSphereCylinderHomotopy W false
-      (@inv _ _ _ (hasInv (G false true)) x)
-      (@inv _ _ _ (hasInv (G false true)) y)
-  := @inv_proper _ _ (@isInv _ _ _ (hasInv (G false true))) x y input_cylinder.
+      (@inv _ _ _ (Group_hasInv (G false true)) x)
+      (@inv _ _ _ (Group_hasInv (G false true)) y)
+  := @inv_proper _ _ (@isInv _ _ _ (Group_hasInv (G false true)))
+     x y input_cylinder.
 
 (** Generic left unit returns a cylinder between native-distinct values. *)
 
 Definition left_unit_cylinder
   : TwoSphereCylinderHomotopy W false
-      (@mul _ (hasMagma (G false true))
-        (@mul_unit _ _ (hasUnit (G false true))) x) x
-  := @mul_unit_l _ _ _ (@isUnit _ _ (hasUnit (G false true))) x.
+      (@mul _ (Magma_hasMagma (G false true))
+        (@mul_unit _ _ (Monoid_hasUnit (G false true))) x) x
+  := @mul_unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit (G false true))) x.
 
 (** The right-unit law is the inherited law of that same monoid. *)
 
 Definition right_unit_cylinder
   : TwoSphereCylinderHomotopy W false
-      (@mul _ (hasMagma (G false true)) y
-        (@mul_unit _ _ (hasUnit (G false true)))) y
-  := @mul_unit_r _ _ _ (@isUnit _ _ (hasUnit (G false true))) y.
+      (@mul _ (Magma_hasMagma (G false true)) y
+        (@mul_unit _ _ (Monoid_hasUnit (G false true)))) y
+  := @mul_unit_r _ _ _ (@isUnit _ _ (Monoid_hasUnit (G false true))) y.
 
 (** Both inverse equations return actual cylinders, including the independently
     chosen right-candidate comparison already proved in the source group. *)
 
 Definition left_inverse_cylinder
-  := @mul_inv_l _ _ _ _ (@isInv _ _ _ (hasInv (G false true))) y.
+  := @mul_inv_l _ _ _ _ (@isInv _ _ _ (Group_hasInv (G false true))) y.
 
 (** Read the right law from the same selected group. *)
 
 Definition right_inverse_cylinder
-  := @mul_inv_r _ _ _ _ (@isInv _ _ _ (hasInv (G false true))) y.
+  := @mul_inv_r _ _ _ _ (@isInv _ _ _ (Group_hasInv (G false true))) y.
 
 (** The actual associativity law is obtained from its same inherited parent. *)
 
 Definition associative_cylinder
-  := @mul_assoc _ _ (isSemigroup (G false true)) x y x.
+  := @mul_assoc _ _ (Semigroup_isSemigroup (G false true)) x y x.
 
 (** Generic involution and uniqueness require no sphere-specific proofs. *)
 
@@ -182,7 +186,8 @@ Definition involution_cylinder
 
 Definition uniqueness_cylinder
   := @inv_unique (G false true) y
-      (@inv _ _ _ (hasInv (G false true)) y) left_inverse_cylinder.
+      (@inv _ _ _ (Group_hasInv (G false true)) y)
+        left_inverse_cylinder.
 
 (** A five-dimensional boundary shape and independently varying time exercise
     the entire relative law, rather than just its vertices. *)
@@ -220,8 +225,8 @@ Local Transparent TwoSphereClassCylinder TwoSphereCylinderEquivalence.
 (** A group law is specified cylinder equality, not native triangle equality. *)
 
 Fail Definition unit_law_is_not_native
-  : @mul _ (hasMagma (G false true))
-      (@mul_unit _ _ (hasUnit (G false true))) x = x
+  : @mul _ (Magma_hasMagma (G false true))
+      (@mul_unit _ _ (Monoid_hasUnit (G false true))) x = x
   := eq_refl.
 Fail Definition unchosen_model : HasMagma (Q false true)
   := ltac:(typeclasses eauto).
@@ -297,41 +302,44 @@ Definition value
 
 Definition product_value (a c : bool)
   : bool
-  := value (@mul _ (hasMagma GZ) (cocycle_two_sphere_resp (M := BoolS_Monoid) a)
+  := value (@mul _ (Magma_hasMagma GZ)
+     (cocycle_two_sphere_resp (M := BoolS_Monoid) a)
       (cocycle_two_sphere_resp (M := BoolS_Monoid) c)).
 
 (** Actual selected inverses retain their coefficient values. *)
 
 Definition inverse_value (a : bool)
   : bool
-  := value (@inv _ _ _ (hasInv GZ) (cocycle_two_sphere_resp (M := BoolS_Monoid) a)).
+  := value (@inv _ _ _ (Group_hasInv GZ)
+     (cocycle_two_sphere_resp (M := BoolS_Monoid) a)).
 
 Example cocycle_group_computes
   : (product_value false false, product_value false true,
      product_value true false, product_value true true,
-     value (@mul_unit _ _ (hasUnit GZ)), inverse_value false, inverse_value true) =
+     value (@mul_unit _ _ (Monoid_hasUnit GZ)),
+     inverse_value false, inverse_value true) =
     (false, true, true, false, false, false, true).
 Proof. vm_compute. reflexivity. Defined.
 
 (** Coefficient multiplication preservation reuses the old Kan comparison. *)
 
 Definition value_product_client (a c : CZ)
-  : value (@mul _ (hasMagma GZ) a c) ≈S
-      @mul _ (hasMagma BoolS_Group) (value a) (value c)
+  : value (@mul _ (Magma_hasMagma GZ) a c)
+    ≈S @mul _ (Magma_hasMagma BoolS_Group) (value a) (value c)
   := cocycle_kan_mul_value product_choice a c.
 
 (** Inverse preservation reuses the old actual left-candidate comparison. *)
 
 Definition value_inverse_client (a : CZ)
-  : value (@inv _ _ _ (hasInv GZ) a) ≈S
-      @inv _ _ _ (hasInv BoolS_Group) (value a)
+  : value (@inv _ _ _ (Group_hasInv GZ) a)
+    ≈S @inv _ _ _ (Group_hasInv BoolS_Group) (value a)
   := @cocycle_kan_left_inverse_value BoolS_Group left_choice a.
 
 (** A genuine nonzero sphere is not equal to the unit even by an actual
     cylinder; use the accepted comparison to the original nonzero theorem. *)
 
 Definition geometric_nonzero_not_unit
-  : ¬ ((bool_cocycle_sphere : CZ) ≈S @mul_unit _ _ (hasUnit GZ)).
+  : ¬ ((bool_cocycle_sphere : CZ) ≈S @mul_unit _ _ (Monoid_hasUnit GZ)).
 Proof.
   intros H. apply bool_cocycle_sphere_not_null.
   exact (func_proper
@@ -343,9 +351,11 @@ Defined.
 
 Definition cocycle_inverse_cylinder
   : TwoSphereCylinderHomotopy Z b
-      (@mul _ (hasMagma GZ) (@inv _ _ _ (hasInv GZ) bool_cocycle_sphere)
-        bool_cocycle_sphere) (@mul_unit _ _ (hasUnit GZ))
-  := @mul_inv_l _ _ _ _ (@isInv _ _ _ (hasInv GZ)) bool_cocycle_sphere.
+      (@mul _ (Magma_hasMagma GZ)
+        (@inv _ _ _ (Group_hasInv GZ) bool_cocycle_sphere)
+        bool_cocycle_sphere) (@mul_unit _ _ (Monoid_hasUnit GZ))
+  := @mul_inv_l _ _ _ _ (@isInv _ _ _ (Group_hasInv GZ))
+     bool_cocycle_sphere.
 
 Local Opaque TwoSphereClassCylinder TwoSphereCylinderEquivalence.
 

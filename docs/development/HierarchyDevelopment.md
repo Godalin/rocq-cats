@@ -31,6 +31,13 @@ until their own migration.
   [StrongMonad](../../theories/Cat/Monad/Strength.v) uses `extends Monad C`
   to share the selected endofunctor and monad operations.
   Define each operation once at the layer that introduces it. [Applicative](../../theories/Cat/Applicative/Core.v)
+- Keep the default Rocq projection `Struct_key` for each `with` component.
+  Write `with  hasMagma : HasMagma` and use `Magma_hasMagma` to select it
+  explicitly. Leave out projection overrides of the form
+  `key as projection : Mixin`, including in batches. Reserve `as` for
+  renaming an inherited key, as in `with  hasMagma as hasMul` in `Rng`.
+  This gives multiplication its own name alongside addition and preserves
+  the original component in the parent view.
 - Share a choice by inheriting the same component key with the same
   dependencies. In `MonoidalCat` the pentagon and triangle refer to the
   same tensor and associator. A merge can consist entirely of parents.
@@ -127,9 +134,15 @@ End PackedUse.
   object, function or functor (`Hom A B`, `F X`, `fmap F f`). A coercion supplies an underlying view when a term has an expected type.
   Instance search supplies a class witness when elaborating an operation.
   Use Canonical Structures for inference from known projections. Reuse
-  registrations provided by Minks. Keep packers that require missing
-  components explicit; a reverse Canonical that searches for them can
-  re-enter the same instance search. Register a model choice globally only
+  registrations provided by Minks. A declared ancestor can supply its
+  fields when it preserves the primary base. Single-base structures can
+  also pack from a bare base or reuse overlapping keys and fill missing
+  leaf fields. Check missing witnesses and competing instances. A bare
+  base allows the same evidence in two roles. Use `AbGroupOfHasAbGroup R` to
+  pack the additive group of a ring, as in
+  [Ring/Core.v](../../theories/Algebra/Ring/Core.v). With competing
+  instances, select the witness explicitly with `@AbGroupOfHasAbGroup R H`.
+  Register a model choice globally only
   when it is a designated default, as with the standard terminal object
   and binary products in their respective `SetCat` modules.
 - **Multiple choices.** Keep each operation tied to the witness that

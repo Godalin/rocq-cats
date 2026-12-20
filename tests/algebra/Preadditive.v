@@ -3,6 +3,37 @@ From Cats Require Import
 
 Local Open Scope ring_scope.
 
+Section OneObjectPacking.
+Context (C : Cat) (O : HasSoleObj C) (A : HasHomAddition C).
+
+Timeout 3 Fail Definition no_bilinearity : OneObjPreadditive := C.
+
+Context (B : @IsBilinear C A).
+
+Example flat_one_object
+  : (C : OneObjPreadditive) = MakeOneObjPreadditive C O A B
+  := eq_refl.
+
+End OneObjectPacking.
+
+(** With both operations in scope, a projection from a reconstructed
+    group cannot supply its own missing inverse. *)
+
+Timeout 15 Fail Definition missing_negative (R : CommSemiring)
+  : HasAbGroup R
+  := _.
+
+Timeout 10 Definition additive_components (R : CommRing)
+  : HasAbGroup R
+  := _.
+
+Example chosen_addition (R : CommRing)
+  : additive_components R
+    = MakeHasAbGroup R (CommRing_hasAdd R)
+        (CommRing_isAddAssoc R) (CommRing_hasZero R)
+        (CommRing_hasNeg R) (CommRing_isAddComm R)
+  := eq_refl.
+
 Section RingOperations.
 Universes u e l.
 Constraint u < e, e < l.
@@ -22,7 +53,7 @@ Example recover_unit
   := eq_refl.
 
 Example map_computes
-  : (ring_one_obj_iso.1 R).1.1 a = a
+  : (ring_one_obj_iso.1 R) a = a
   := eq_refl.
 
 End RingOperations.

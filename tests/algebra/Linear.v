@@ -24,35 +24,36 @@ Proof. apply scale_zero_r. Qed.
     ambient additive notation. The scopes cover nested subterms. *)
 
 Example mixed_action
-  : (a + 0) • (x + 0)
+  : (a + 0) • (x + (0 : V))
     = (@mul R (Ring_hasAdd R) a (@mul_unit R _ (Ring_hasZero R)))
         • (@mul V (AbGroup_hasMagma V) x
              (@mul_unit V _ (AbGroup_hasUnit V)))
   := eq_refl.
 
 Example mixed_sums : (a + b) • x ≈S a • x + b • x.
-Proof. apply scale_add. Qed.
+Proof. exact (scale_add a b x). Qed.
 
-Example orbit_computes : (orbit_linear V x).1 a = a • x := eq_refl.
+Example orbit_computes : orbit_linear V x a = a • x := eq_refl.
 
 Example recover_scale
-  : @scale R _ (hasScalarAction R
+  : @scale R _ (LeftModule_hasScalarAction R
       (ModuleOfRepresentation (ModuleRepresentation V))) a x = a • x
   := eq_refl.
 
-Example recover_linear (f : LinearMapS V V)
-  : (LinearN f tt).1 x = f.1 x
+Example recover_linear (f : LinearMap V V)
+  : LinearN f tt x = f x
   := eq_refl.
 
 (** The defaults agree with the chosen categorical operations. *)
 
 Example linear_addition
-  : (ltac:(typeclasses eauto) : HasAbGroup (LinearMapS V V))
+  : (ltac:(typeclasses eauto)
+      : HasAbGroup (@HomSet (ModuleCat R) V V))
     = @hom_add_group (ModuleCat R) _ V V
   := eq_refl.
 
 Example additive_maps
-  : (ltac:(typeclasses eauto) : HasAbGroup (AddMapS V V))
+  : (ltac:(typeclasses eauto) : HasAbGroup (@HomSet AbGroupCat V V))
     = @hom_add_group AbGroupCat _ V V
   := eq_refl.
 
@@ -79,12 +80,12 @@ Example cancel_selected (a : K) (h : nonzero a) (H : a • x ≈S a • y)
   : x ≈S y.
 Proof. exact (scale_cancel a h x y H). Qed.
 
-Example eval_computes (f : LinearMapS (SelfSpace K) V)
-  : (eval_one_iso V).1 f = f.1 (1 : K)
+Example eval_computes (f : LinearMap (SelfSpace K) V)
+  : (eval_one_iso V).1 f = f (1 : K)
   := eq_refl.
 
 Example orbit_inverse (a : K)
-  : ((eval_one_iso V).2.1 x).1 a = a • x
+  : (eval_one_iso V).2.1 x a = a • x
   := eq_refl.
 
 End Regular.
@@ -99,22 +100,22 @@ Example boolean_scale (a : BoolField) (x : SelfSpace BoolField)
 Definition matrices := PlaneEndRing BoolField.
 
 Example first_after_second
-  : (copy_fst BoolField ⋅ copy_snd BoolField).1 (true, false)
+  : (copy_fst BoolField ⋅ copy_snd BoolField) (true, false)
     = (false, false)
   := eq_refl.
 
 Example second_after_first
-  : (copy_snd BoolField ⋅ copy_fst BoolField).1 (true, false)
+  : (copy_snd BoolField ⋅ copy_fst BoolField) (true, false)
     = (true, true)
   := eq_refl.
 
 Example matrix_sum
-  : (copy_fst BoolField + copy_snd BoolField).1 (true, false)
+  : (copy_fst BoolField + copy_snd BoolField) (true, false)
     = (true, true)
   := eq_refl.
 
 Example matrix_roundtrip
-  : (ring_one_obj_iso.1 matrices).1.1
+  : ring_one_obj_iso.1 matrices
       (copy_fst BoolField ⋅ copy_snd BoolField)
     ≈S copy_fst BoolField ⋅ copy_snd BoolField.
 Proof. intro v. destruct v. split; reflexivity. Qed.
@@ -137,7 +138,7 @@ Section HomAction.
 Context {C : PreadditiveCat} {W X Y : C} (f : Hom W X) (g : Hom X Y).
 
 Example pre_computes
-  : (hom_module_pre f).1 g = g ∘ f
+  : hom_module_pre f g = g ∘ f
   := eq_refl.
 
 Example post_computes (a : EndRing C Y) (x : HomModule X Y)

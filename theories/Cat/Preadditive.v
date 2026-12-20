@@ -25,7 +25,8 @@ Arguments hom_add_group {_ _} _ _.
 
 Definition HomGroup {C : Cat} `{!HasHomAddition C} (X Y : C)
   : AbGroup
-  := AbGroupOfHasAbGroup (HomSet X Y) (hom_add_group X Y).
+  := let G := hom_add_group X Y in
+     AbGroupOfHasAbGroup (HomSet X Y).
 
 Definition hom_add {C : Cat} `{!HasHomAddition C} {X Y : C}
   : Hom X Y → Hom X Y → Hom X Y
@@ -92,11 +93,11 @@ Section Composition.
 Context {C : Cat} `{!HasPreadditive C} {X Y Z : C}.
 
 Lemma comp_l_additive (g : Hom Y Z)
-  : @is_additive (HomGroup X Y) (HomGroup X Z) g _*.
-Proof. intros f h. apply comp_add_l. Qed.
+  : IsMagmaMap (HomGroup X Y) (HomGroup X Z) g _*.
+Proof. constructor. intros f h. apply comp_add_l. Qed.
 
 Lemma comp_r_additive (f : Hom X Y)
-  : @is_additive (HomGroup Y Z) (HomGroup X Z) f^*.
-Proof. intros g h. apply comp_add_r. Qed.
+  : IsMagmaMap (HomGroup Y Z) (HomGroup X Z) f^*.
+Proof. constructor. intros g h. apply comp_add_r. Qed.
 
 End Composition.

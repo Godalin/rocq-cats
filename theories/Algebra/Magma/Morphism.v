@@ -1,7 +1,5 @@
 From Cats Require Export
   Algebra.Magma.Core.
-From Cats.Set Require Import
-  Subset.
 
 #[local]
 Open Scope algebra_scope.
@@ -15,35 +13,52 @@ Open Scope algebra_scope.
 
     将广集映射限制为保持乘法的映射，逐点相等忽略保乘法见证。 *)
 
-Definition is_magma_map (M N : Magma)
-    (f : M →r N)
-  := ∀ x y, f (x ⋅ y) ≈S f x ⋅ f y.
+Minks.Mixin IsMagmaMap (M N : Magma) (f : M →r N)
+  :=
+  { map_mul (x y : M) : f (x ⋅ y) ≈S f x ⋅ f y
+  }.
+
+Arguments map_mul {_ _ _ _} _ _.
+
+Minks.Struct MagmaMap (M N : Magma)
+  over  underlyingMap : FunS_resp M N
+  with  isMultiplicative
+        : IsMagmaMap [M, N, underlyingMap].
+
+Arguments MakeMagmaMap {_ _} _ {_}.
+
+(** Multiplication preservation is invariant under pointwise
+    equality. *)
+
+(** 保乘法性质在逐点相等下不变。 *)
 
 #[global]
-Instance is_magma_map_proper (M N : Magma)
+Instance IsMagmaMap_proper (M N : Magma)
   : Proper (carrier_equiv (M →S N) ==> iffT)
-      (is_magma_map M N).
+      (IsMagmaMap M N).
 Proof.
-  intros f g E. split; intros H x y.
-  - rewrite <- (E (x ⋅ y)), <- (E x), <- (E y). apply H.
-  - rewrite (E (x ⋅ y)), (E x), (E y). apply H.
+  intros f g E. split; intros H; constructor; intros x y.
+  - rewrite <- (E (x ⋅ y)), <- (E x), <- (E y).
+    apply map_mul.
+  - rewrite (E (x ⋅ y)), (E x), (E y). apply map_mul.
 Qed.
 
-Definition MagmaMapS (M N : Magma)
-  : SetC
-  := SubsetS (M →S N) (is_magma_map M N).
+#[global, program]
+Instance id_resp_IsMagmaMap (M : Magma)
+  : IsMagmaMap M M id_resp
+  := {|map_mul := _|}.
+Next Obligation. reflexivity. Qed.
 
-Lemma is_magma_map_id (M : Magma)
-  : is_magma_map M M id_resp.
-Proof. intros x y. reflexivity. Qed.
-
-Lemma is_magma_map_comp (M N P : Magma)
+#[global, program]
+Instance comp_resp_IsMagmaMap {M N P : Magma}
     (g : N →r P) (f : M →r N)
-    (Hg : is_magma_map N P g)
-    (Hf : is_magma_map M N f)
-  : is_magma_map M P (g ∘r f).
-Proof.
-  intros x y. transitivity (g (f x ⋅ f y)).
-  - exact (func_proper g _ _ (Hf x y)).
-  - apply Hg.
+    `{!IsMagmaMap N P g} `{!IsMagmaMap M N f}
+  : IsMagmaMap M P (g ∘r f)
+  := {|map_mul := _|}.
+Next Obligation.
+  transitivity (g (f x ⋅ f y)).
+  - apply (func_proper g). apply map_mul.
+  - apply map_mul.
 Qed.
+
+Arguments comp_resp_IsMagmaMap {_ _ _ _ _} _ _.

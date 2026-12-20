@@ -114,17 +114,19 @@ Example stored_parent
 Proof. reflexivity. Qed.
 
 Example stored_extension
-  : hasInv FirstGroup = FalseExtension.
+  : Group_hasInv FirstGroup = FalseExtension.
 Proof. reflexivity. Qed.
 
 Example stored_units
-  : (@mul_unit _ _ (hasUnit FirstGroup), @mul_unit _ _ (hasUnit SecondGroup)) =
-      (false, false).
+  : (@mul_unit _ _ (Monoid_hasUnit FirstGroup),
+     @mul_unit _ _ (Monoid_hasUnit SecondGroup))
+    = (false, false).
 Proof. reflexivity. Qed.
 
 Example stored_inverses
-  : (@inv _ _ _ (hasInv FirstGroup) true, @inv _ _ _ (hasInv SecondGroup) true) =
-      (false, true).
+  : (@inv _ _ _ (Group_hasInv FirstGroup) true,
+     @inv _ _ _ (Group_hasInv SecondGroup) true)
+    = (false, true).
 Proof. reflexivity. Qed.
 
 (** Shared notation keeps the explicitly typed group's inverse even when
@@ -135,13 +137,19 @@ Example notation_stored_inverses
 Proof. reflexivity. Qed.
 
 Example stored_left_tokens
-  : (@mul_inv_l _ _ _ _ (@isInv _ _ _ (hasInv FirstGroup)) true,
-      @mul_inv_l _ _ _ _ (@isInv _ _ _ (hasInv SecondGroup)) true) = (false, true).
+  : (@mul_inv_l _ _ _ _
+       (@isInv _ _ _ (Group_hasInv FirstGroup)) true,
+     @mul_inv_l _ _ _ _
+       (@isInv _ _ _ (Group_hasInv SecondGroup)) true)
+    = (false, true).
 Proof. reflexivity. Qed.
 
 Example stored_right_tokens
-  : (@mul_inv_r _ _ _ _ (@isInv _ _ _ (hasInv FirstGroup)) false,
-      @mul_inv_r _ _ _ _ (@isInv _ _ _ (hasInv SecondGroup)) false) = (true, false).
+  : (@mul_inv_r _ _ _ _
+       (@isInv _ _ _ (Group_hasInv FirstGroup)) false,
+     @mul_inv_r _ _ _ _
+       (@isInv _ _ _ (Group_hasInv SecondGroup)) false)
+    = (true, false).
 Proof. reflexivity. Qed.
 
 (** The actual one-object groupoid keeps the selected inverse and laws. *)
@@ -154,7 +162,8 @@ Example groupoid_inverse_uses_stored_choices
 Proof. reflexivity. Qed.
 
 Example candidate_inverses_agree
-  : @inv _ _ _ (hasInv FirstGroup) ≈f @inv _ _ _ (hasInv SecondGroup).
+  : @inv _ _ _ (Group_hasInv FirstGroup)
+    ≈f @inv _ _ _ (Group_hasInv SecondGroup).
 Proof.
   exact (inv_candidates_equiv TokenMonoid _ _
     (@isInv TokenMonoid _ _ FalseExtension)
@@ -162,12 +171,13 @@ Proof.
 Qed.
 
 Fail Definition native_inverses_equal
-  : @inv _ _ _ (hasInv FirstGroup) true = @inv _ _ _ (hasInv SecondGroup) true
+  : @inv _ _ _ (Group_hasInv FirstGroup) true
+    = @inv _ _ _ (Group_hasInv SecondGroup) true
   := eq_refl.
 
 Fail Definition native_left_tokens_equal
-  : @mul_inv_l _ _ _ _ (@isInv _ _ _ (hasInv FirstGroup)) true =
-      @mul_inv_l _ _ _ _ (@isInv _ _ _ (hasInv SecondGroup)) true
+  : @mul_inv_l _ _ _ _ (@isInv _ _ _ (Group_hasInv FirstGroup)) true
+    = @mul_inv_l _ _ _ _ (@isInv _ _ _ (Group_hasInv SecondGroup)) true
   := eq_refl.
 
 (** ** Strict Independent Levels
@@ -217,7 +227,7 @@ Example ab_group_negative (A : AbGroup) (x : A)
   : - x = x⁻¹ := eq_refl.
 
 Example ab_group_repack (A : AbGroup)
-  : AbGroupOfHasAbGroup A (AbGroupToHasAbGroup A) = A
+  : AbGroupOfHasAbGroup A = A
   := eq_refl.
 
 (** The relative interface alone determines all three operations. *)
@@ -239,6 +249,13 @@ Proof. rewrite H, mul_inv_l. reflexivity. Qed.
 
 End FixedAbGroup.
 
+(** The sum and product expose only their respective magma views.
+    Pin the group on the result before taking its inverse. *)
+
+Example bool_ab_group_sum_neg
+  : - ((true : BoolS_AbGroup) + true : BoolS_AbGroup) = false
+  := eq_refl.
+
 Example bool_ab_group_product_inverse
-  : ((true : BoolS_AbGroup) ⋅ true)⁻¹ = false
+  : ((true : BoolS_AbGroup) ⋅ true : BoolS_AbGroup)⁻¹ = false
   := eq_refl.

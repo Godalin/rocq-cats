@@ -1,6 +1,5 @@
 From Cats Require Export
   Algebra.Monoid.Morphism
-  Algebra.Monoid.Commutative
   Algebra.Semigroup.Category.
 From Cats Require Import
   Cat.Induced
@@ -106,63 +105,54 @@ Next Obligation. reflexivity. Qed.
 
     态射保持乘法和单位元。忘掉单位元后得到半群同态。 *)
 
+#[program]
+Definition MonoidRestriction
+  : HomRestriction SemigroupCat Monoid MonoidToSemigroup
+  :=
+  {|arrow := MonoidMap
+  ; underlying := MonoidMapToMagmaMap
+  ; lift_id _ := id_resp
+  ; lift_comp _ _ _ g f := g ∘r f
+  ; underlying_id := _
+  ; underlying_comp := _
+  |}.
+Next Obligation. intro x. reflexivity. Qed.
+Next Obligation. intro x. reflexivity. Qed.
+
 Definition MonoidCat
   : Cat
-  := @RestrictedCat SetCat Monoid MonoidToSetC
-      is_monoid_map is_monoid_map_id
-      is_monoid_map_comp.
+  := RestrictedCat MonoidRestriction.
 
-#[program]
 Definition MonoidToSemigroupF
   : Fct MonoidCat SemigroupCat
-  := MakeFct
-    {|fobj := MonoidToSemigroup
-    ; fmap _ _ := monoid_map_to_magma
-    ; isFct :=
-      {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
-      |}
-    |}.
-Next Obligation. intros f g E. exact E. Qed.
-Next Obligation. intro x. reflexivity. Qed.
-Next Obligation. intro x. reflexivity. Qed.
+  := RestrictedInclusionF MonoidRestriction.
 
 Lemma monoid_to_semigroup_faithful
   : is_faithful MonoidToSemigroupF.
-Proof. intros X Y f g E. exact E. Qed.
+Proof. apply restricted_inclusion_faithful. Qed.
 
 Definition MonoidForgetF
   : Fct MonoidCat SetCat
-  := MagmaForgetF ∘F SemigroupForgetF
-      ∘F MonoidToSemigroupF.
+  := MagmaForgetF ∘F SemigroupForgetF ∘F MonoidToSemigroupF.
+
+#[global]
+Instance monoid_map_proper (M N : Monoid)
+  : Proper (@HomEq MonoidCat M N ==> [≈S])
+      (MonoidMapToFunS_resp M N)
+  := fmap_proper (IsFct := isFct MonoidForgetF).
 
 Lemma monoid_forget_faithful
   : is_faithful MonoidForgetF.
 Proof. intros X Y f g E. exact E. Qed.
 
-(** ** Commutativity and Units
+(** ** Commutative Monoids and Forgetful Functors
 
-    Commutativity places no further condition on a homomorphism.
-    Both inclusions therefore keep the original arrows. *)
+    Every monoid homomorphism between commutative monoids is
+    already a morphism in [CommMonoidCat]. *)
 
-(** ** 交换律与单位元
+(** ** 交换幺半群与忘却函子
 
-    交换律不对同态提出额外要求，两个嵌入函子都保留原来的箭头。 *)
-
-Definition CommMagmaCat
-  : Cat
-  := @InducedCat MagmaCat CommMagma
-      CommMagmaToMagma.
-
-Definition CommMagmaForgetF
-  : Fct CommMagmaCat MagmaCat
-  := @InducedInclusionF MagmaCat CommMagma CommMagmaToMagma.
-
-Definition comm_magma_forget_fully_faithful
-  : is_fully_faithful CommMagmaForgetF
-  := @induced_inclusion_fully_faithful
-      MagmaCat CommMagma CommMagmaToMagma.
+    交换幺半群之间的每个幺半群同态都是 [CommMonoidCat] 的态射。 *)
 
 Definition CommMonoidCat
   : Cat
@@ -186,7 +176,7 @@ Definition CommMonoidToCommMagmaF
   : Fct CommMonoidCat CommMagmaCat
   := MakeFct
     {|fobj := CommMonoidToCommMagma
-    ; fmap _ _ := monoid_map_to_magma
+    ; fmap _ _ f := f
     ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _

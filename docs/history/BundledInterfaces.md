@@ -1255,7 +1255,7 @@ assumption results above belong to their stated stages.
 | [Group](../../theories/Algebra/Group/Core.v) | `Record` | Set algebra |
 | [Magma](../../theories/Algebra/Magma/Core.v) | `Record` | Set algebra |
 | [Monoid](../../theories/Algebra/Monoid/Core.v) | `Record` | Set algebra |
-| [IsCommMagma](../../theories/Algebra/Monoid/Commutative.v) | `Class` | Fixed-data laws and relations |
+| [IsCommMagma](../../theories/Algebra/Magma/Commutative.v) | `Class` | Fixed-data laws and relations |
 | [Semigroup](../../theories/Algebra/Semigroup/Core.v) | `Record` | Set algebra |
 | [Adj](../../theories/Cat/Adjunction.v) | `Class` | Fixed-data laws and relations |
 | [ApplicativeAp](../../theories/Cat/Applicative/Application.v) | `Class` | Computational structures |

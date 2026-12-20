@@ -1,10 +1,10 @@
 Magma/Core.v
+Magma/Commutative.v
 Magma/Morphism.v
 Magma/Transport.v
 Semigroup/Core.v
 Semigroup/Transport.v
 Monoid/Core.v
-Monoid/Commutative.v
 Monoid/Morphism.v
 Monoid/Transport.v
 Group/Core.v

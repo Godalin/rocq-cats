@@ -71,19 +71,19 @@ Definition TaggedGroup
     a proof of an inherited law. The payload is chosen by the return map. *)
 
 Example product_table
-  : (@mul _ (hasMagma TaggedGroup) (false, 4) (false, 7),
-     @mul _ (hasMagma TaggedGroup) (false, 4) (true, 7),
-     @mul _ (hasMagma TaggedGroup) (true, 4) (false, 7),
-     @mul _ (hasMagma TaggedGroup) (true, 4) (true, 7)) =
+  : (@mul _ (Magma_hasMagma TaggedGroup) (false, 4) (false, 7),
+     @mul _ (Magma_hasMagma TaggedGroup) (false, 4) (true, 7),
+     @mul _ (Magma_hasMagma TaggedGroup) (true, 4) (false, 7),
+     @mul _ (Magma_hasMagma TaggedGroup) (true, 4) (true, 7)) =
     ((true, 0), (false, 0), (false, 0), (true, 0)).
 Proof. vm_compute. reflexivity. Qed.
 
 (** The transported unit and both inverses are actual returned values. *)
 
 Example unit_inverse_values
-  : (@mul_unit _ _ (hasUnit TaggedGroup),
-     @inv _ _ _ (hasInv TaggedGroup) (false, 19),
-     @inv _ _ _ (hasInv TaggedGroup) (true, 23)) =
+  : (@mul_unit _ _ (Monoid_hasUnit TaggedGroup),
+     @inv _ _ _ (Group_hasInv TaggedGroup) (false, 19),
+     @inv _ _ _ (Group_hasInv TaggedGroup) (true, 23)) =
     ((true, 0), (false, 0), (true, 0)).
 Proof. vm_compute. reflexivity. Qed.
 
@@ -107,54 +107,59 @@ Proof. reflexivity. Qed.
     ignoring both different tags and different equality-witness flags. *)
 
 Definition inverse_proper_client
-  : @inv _ _ _ (hasInv TaggedGroup) (false, 5) ≈S
-      @inv _ _ _ (hasInv TaggedGroup) (false, 81)
-  := @inv_proper (GroupToMonoid TaggedGroup) _ (@isInv _ _ _ (hasInv TaggedGroup))
+  : @inv _ _ _ (Group_hasInv TaggedGroup) (false, 5)
+    ≈S @inv _ _ _ (Group_hasInv TaggedGroup) (false, 81)
+  := @inv_proper (GroupToMonoid TaggedGroup) _
+     (@isInv _ _ _ (Group_hasInv TaggedGroup))
       (false, 5) (false, 81) (eq_refl, true).
 
 (** Generic involution recovers the target element in specified equality. *)
 
 Definition involution_client (x : TaggedS)
-  : @inv _ _ _ (hasInv TaggedGroup) (@inv _ _ _ (hasInv TaggedGroup) x) ≈S x
+  : @inv _ _ _ (Group_hasInv TaggedGroup)
+    (@inv _ _ _ (Group_hasInv TaggedGroup) x)
+    ≈S x
   := @inv_inv TaggedGroup x.
 
 (** Inverse uniqueness uses the exact inherited monoid and its laws. *)
 
 Definition uniqueness_client (x y : TaggedS)
-    (H : @mul _ (hasMagma TaggedGroup) y x ≈S
-      @mul_unit _ _ (hasUnit TaggedGroup))
-  : y ≈S @inv _ _ _ (hasInv TaggedGroup) x
+    (H : @mul _ (Magma_hasMagma TaggedGroup) y x
+    ≈S @mul_unit _ _ (Monoid_hasUnit TaggedGroup))
+  : y ≈S @inv _ _ _ (Group_hasInv TaggedGroup) x
   := @inv_unique TaggedGroup x y H.
 
 (** Generic inversion of a product applies without another inverse proof. *)
 
 Definition product_inverse_client (x y : TaggedS)
-  : @inv _ _ _ (hasInv TaggedGroup) (@mul _ (hasMagma TaggedGroup) x y) ≈S
-      @mul _ (hasMagma TaggedGroup)
-        (@inv _ _ _ (hasInv TaggedGroup) y) (@inv _ _ _ (hasInv TaggedGroup) x)
+  : @inv _ _ _ (Group_hasInv TaggedGroup)
+    (@mul _ (Magma_hasMagma TaggedGroup) x y)
+    ≈S @mul _ (Magma_hasMagma TaggedGroup)
+        (@inv _ _ _ (Group_hasInv TaggedGroup) y)
+        (@inv _ _ _ (Group_hasInv TaggedGroup) x)
   := @inv_mul TaggedGroup x y.
 
 (** The three forward comparison equations apply to the very same group. *)
 
 Definition product_comparison_client (x y : TaggedS)
-  : to_bool (@mul _ (hasMagma TaggedGroup) x y) ≈S
-      @mul _ (hasMagma BoolS_Group) (to_bool x) (to_bool y)
+  : to_bool (@mul _ (Magma_hasMagma TaggedGroup) x y)
+    ≈S @mul _ (Magma_hasMagma BoolS_Group) (to_bool x) (to_bool y)
   := magma_transport_map_mul BoolS_Group to_bool from_bool
       source_recovery x y.
 
 (** Unit comparison reads the original source unit. *)
 
 Definition unit_comparison_client
-  : to_bool (@mul_unit _ _ (hasUnit TaggedGroup)) ≈S
-      @mul_unit _ _ (hasUnit BoolS_Group)
+  : to_bool (@mul_unit _ _ (Monoid_hasUnit TaggedGroup))
+    ≈S @mul_unit _ _ (Monoid_hasUnit BoolS_Group)
   := monoid_transport_map_unit BoolS_Group to_bool from_bool
       source_recovery target_recovery.
 
 (** Inverse comparison reads the original source inverse. *)
 
 Definition inverse_comparison_client (x : TaggedS)
-  : to_bool (@inv _ _ _ (hasInv TaggedGroup) x) ≈S
-      @inv _ _ _ (hasInv BoolS_Group) (to_bool x)
+  : to_bool (@inv _ _ _ (Group_hasInv TaggedGroup) x)
+    ≈S @inv _ _ _ (Group_hasInv BoolS_Group) (to_bool x)
   := group_transport_map_inv BoolS_Group to_bool from_bool
       source_recovery target_recovery x.
 
@@ -164,7 +169,8 @@ Fail Definition native_recovery
   : from_bool (to_bool (false, 17)) = (false, 17)
   := eq_refl.
 Fail Definition native_unit_law
-  : @mul _ (hasMagma TaggedGroup) (@mul_unit _ _ (hasUnit TaggedGroup))
+  : @mul _ (Magma_hasMagma TaggedGroup) (@mul_unit _ _
+    (Monoid_hasUnit TaggedGroup))
       (false, 17) = (false, 17)
   := eq_refl.
 Fail Definition no_implicit_model
@@ -209,17 +215,18 @@ Definition NativeTaggedSemigroup
 (** The required law follows from that actual semigroup. *)
 
 Definition native_associativity_client (x y z : NativeTaggedS)
-  : @mul _ (hasMagma NativeTaggedSemigroup)
-      (@mul _ (hasMagma NativeTaggedSemigroup) x y) z ≈S
-      @mul _ (hasMagma NativeTaggedSemigroup) x
-        (@mul _ (hasMagma NativeTaggedSemigroup) y z)
-  := @mul_assoc _ _ (isSemigroup NativeTaggedSemigroup) x y z.
+  : @mul _ (Magma_hasMagma NativeTaggedSemigroup)
+      (@mul _ (Magma_hasMagma NativeTaggedSemigroup) x y) z
+    ≈S @mul _ (Magma_hasMagma NativeTaggedSemigroup) x
+        (@mul _ (Magma_hasMagma NativeTaggedSemigroup) y z)
+  := @mul_assoc _ _ (Semigroup_isSemigroup NativeTaggedSemigroup) x y z.
 
 (** Every possible left factor produces tag zero, so no left unit can
     recover the element with tag one. This is a genuine missing hypothesis. *)
 
 Example no_native_left_unit (e : NativeTaggedS)
-  : @mul _ (hasMagma NativeTaggedSemigroup) e (false, 1%nat) ≠ (false, 1%nat).
+  : @mul _ (Magma_hasMagma NativeTaggedSemigroup) e (false, 1%nat)
+    ≠ (false, 1%nat).
 Proof. intros H. pose proof (f_equal snd H) as K. discriminate K. Qed.
 
 (** The omitted target recovery cannot be supplied by native reflexivity. *)

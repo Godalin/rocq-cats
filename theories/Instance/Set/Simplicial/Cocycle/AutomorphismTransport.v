@@ -78,8 +78,10 @@ Defined.
 (** 保持选定圈逆的性质继承自前置。 *)
 
 Lemma cocycle_aut_transport_inv (f : G M)
-  : @fmap _ _ CocycleAutTransportF tt tt (@inv _ _ _ (hasInv (G M)) f) ≈S
-      @inv _ _ _ (hasInv (G N)) (@fmap _ _ CocycleAutTransportF tt tt f).
+  : @fmap _ _ CocycleAutTransportF tt tt
+      (@inv _ _ _ (Group_hasInv (G M)) f)
+    ≈S @inv _ _ _ (Group_hasInv (G N))
+         (@fmap _ _ CocycleAutTransportF tt tt f).
 Proof.
   exact (end_group_conjugation_inv (C := CoreGpd C)
     CocycleTransportCoreIso f).

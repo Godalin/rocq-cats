@@ -48,15 +48,11 @@ Arguments mul_unit_r {_ _ _ _} _.
 
 Minks.Struct Monoid@{u p l}
   extends Semigroup@{u p l}
-  with  hasUnit as hasUnit : HasUnit.
+  with  hasUnit : HasUnit.
 
 Notation "1"
-  := (@mul_unit _ _ (hasUnit _))
+  := (@mul_unit _ _ (Monoid_hasUnit _))
   : algebra_scope.
-
-Notation "0"
-  := mul_unit
-  : additive_scope.
 
 (** Any two specified units of the same selected semigroup agree in
     its setoid equality. Their records and native
@@ -90,3 +86,24 @@ Proof.
   - rewrite <- mul_assoc, Hy.
     rewrite mul_unit_l. reflexivity.
 Qed.
+
+(** ** Commutative Monoids
+
+    The monoid and the commutative magma share their underlying
+    setoid and multiplication. *)
+
+(** ** 交换幺半群
+
+    幺半群与交换原群共享底层广集和乘法。 *)
+
+Minks.Struct CommMonoid
+  extends Monoid, CommMagma
+  exports HasCommMonoid [baseSet].
+
+(** Additive zero is the unit of the selected commutative monoid. *)
+
+(** 加法零元取自选定的交换幺半群。 *)
+
+Notation "0"
+  := (@mul_unit _ _ (CommMonoid_hasUnit _))
+  : additive_scope.

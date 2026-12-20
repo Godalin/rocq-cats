@@ -1,6 +1,5 @@
 From Cats Require Export
-  Algebra.Monoid.Commutative
-  Algebra.Group.Core.
+  Algebra.Group.Abelian.
 From Cats Require Import
   Algebra.Monoid.Action
   Algebra.Monoid.Category
@@ -61,7 +60,7 @@ Qed.
 Next Obligation. split; [apply mul_unit_l | reflexivity]. Qed.
 Next Obligation.
   split; [| reflexivity].
-  apply mul_interchange.
+  apply (mul_interchange (M := M)).
 Qed.
 
 End Forward.
@@ -108,8 +107,8 @@ Next Obligation.
   split; [| reflexivity].
   change ((fst f ⋅ fst g) ⋅ (snd f ⋅ snd g)⁻¹
     ≈S (fst f ⋅ (snd f)⁻¹) ⋅ (fst g ⋅ (snd g)⁻¹)).
-  rewrite inv_mul, (mul_comm (snd g)⁻¹ (snd f)⁻¹).
-  apply mul_interchange.
+  rewrite (@inv_mul_comm G HC).
+  apply (mul_interchange (M := G)).
 Qed.
 
 (** The selected reverse cancels the forward shear pointwise. *)

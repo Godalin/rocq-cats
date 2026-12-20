@@ -210,16 +210,7 @@ Next Obligation.
   rewrite fmap_id. apply two_cocycle_unit_r.
 Defined.
 Next Obligation.
-  transitivity (c⟦fmap F f, fmap F g⟧₂ ⋅
-    c⟦fmap F g ∘ fmap F f, fmap F h⟧₂).
-  - apply (@mul_proper _ (hasMagma M)); [reflexivity |].
-    apply two_cocycle_triangle_proper; [apply fmap_comp | reflexivity].
-  - transitivity (c⟦fmap F g, fmap F h⟧₂ ⋅
-      c⟦fmap F f, fmap F h ∘ fmap F g⟧₂).
-    + apply two_cocycle_tetrahedron.
-    + apply (@mul_proper _ (hasMagma M)); [reflexivity |].
-      apply two_cocycle_triangle_proper;
-        [reflexivity | symmetry; apply fmap_comp].
+  rewrite !fmap_comp. apply two_cocycle_tetrahedron.
 Defined.
 
 (** Pullback preserves equality of cocycles, retaining its witness. *)

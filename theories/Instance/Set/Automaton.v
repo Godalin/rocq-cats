@@ -72,7 +72,8 @@ Context {A : C} {O : SetC} (D : Automaton A O).
 
 Let E := EndMonoid (C^op) D.
 
-Definition transition_map : MonoidMapS (FreeMonoid A) E
+Definition transition_map
+  : MonoidMap (FreeMonoid A) E
   := extend_letters A E (transition (hasAutomaton D)).
 
 Definition TransitionF : Fct B(FreeMonoid A) (C^op)
@@ -90,14 +91,14 @@ Definition run (w : FreeMonoid A) : D →r D
 
 Global Instance run_proper
   : Proper ([≈S] ==> [≈S]) run.
-Proof. exact (func_proper transition_map.1). Qed.
+Proof. exact (func_proper transition_map). Qed.
 
 Lemma run_empty (q : D) : run 1 q ≈S q.
-Proof. exact (fst transition_map.2 q). Qed.
+Proof. exact (@map_one (FreeMonoid A) E transition_map _ q). Qed.
 
 Lemma run_append (v w : FreeMonoid A) (q : D)
   : run (v ⋅ w) q ≈S run w (run v q).
-Proof. exact (snd transition_map.2 v w q). Qed.
+Proof. exact (map_mul (f := transition_map) v w q). Qed.
 
 Lemma run_letter (a : A) (q : D)
   : run (letter_resp A a) q ≈S transition (hasAutomaton D) a q.

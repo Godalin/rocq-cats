@@ -34,6 +34,23 @@ When a later batch shortens an earlier target again, the earlier row is
 updated to the current final name; the later table also records the intermediate
 name being replaced. These are migration entries, not compatibility aliases.
 
+## Algebra component projections
+
+The component keys stay unchanged. Explicit selections use the
+[default Rocq projections](HierarchyDevelopment.md#components-and-shared-choices).
+
+| Previous projection | Current projection | Source |
+| --- | --- | --- |
+| `hasMagma` | `Magma_hasMagma` | [Algebra.Magma.Core](../../theories/Algebra/Magma/Core.v) |
+| `isSemigroup` | `Semigroup_isSemigroup` | [Algebra.Semigroup.Core](../../theories/Algebra/Semigroup/Core.v) |
+| `hasUnit` | `Monoid_hasUnit` | [Algebra.Monoid.Core](../../theories/Algebra/Monoid/Core.v) |
+| `hasInv` | `Group_hasInv` | [Algebra.Group.Core](../../theories/Algebra/Group/Core.v) |
+| `hasScalarAction` | `LeftModule_hasScalarAction` | [Algebra.Linear.Core](../../theories/Algebra/Linear/Core.v) |
+
+Both `@check-library` and `@check-tests` passed locally. A separate
+Rocq check confirmed that `Rng_hasMul A` and `Magma_hasMagma A` agree
+by conversion for every `A : Rng`.
+
 ## Algebra component witnesses
 
 Use `Inv` for the inverse component, its laws and its projections.
@@ -45,7 +62,7 @@ while `EndMonoid` packs the result.
 | --- | --- | --- |
 | `HasInverse` | `HasInv` | [Algebra.Group.Core](../../theories/Algebra/Group/Core.v) |
 | `IsInverse` | `IsInv` | [Algebra.Group.Core](../../theories/Algebra/Group/Core.v) |
-| `hasInverse` | `hasInv` | [Algebra.Group.Core](../../theories/Algebra/Group/Core.v) |
+| `hasInverse` | `Group_hasInv` | [Algebra.Group.Core](../../theories/Algebra/Group/Core.v) |
 | `isInverse` | `isInv` | [Algebra.Group.Core](../../theories/Algebra/Group/Core.v) |
 | `Build_HasInverse` | `Build_HasInv` | [Algebra.Group.Core](../../theories/Algebra/Group/Core.v) |
 | `Build_IsInverse` | `Build_IsInv` | [Algebra.Group.Core](../../theories/Algebra/Group/Core.v) |
@@ -55,9 +72,9 @@ while `EndMonoid` packs the result.
 | `EndHasInverse` | `EndMonoid_HasInv` | [Algebra.Group.Category](../../theories/Algebra/Group/Category.v) |
 | `HasMonoidTransport` | `SemigroupTransport_HasUnit` | [Algebra.Monoid.Transport](../../theories/Algebra/Monoid/Transport.v) |
 | `HasGroupTransport` | `MonoidTransport_HasInv` | [Algebra.Group.Transport](../../theories/Algebra/Group/Transport.v) |
-| `PointwiseAddition` | `SubsetS_HasAbGroup` | [Algebra.Group.Morphism](../../theories/Algebra/Group/Morphism.v) |
-| `AddMapsAddition` | `AddMapS_HasAbGroup` | [Algebra.Group.Morphism](../../theories/Algebra/Group/Morphism.v) |
-| `LinearMapsAddition` | `LinearMapS_HasAbGroup` | [Algebra.Linear.Morphism](../../theories/Algebra/Linear/Morphism.v) |
+| `PointwiseAddition` | `InducedS_HasAbGroup` | [Algebra.Group.Morphism](../../theories/Algebra/Group/Morphism.v) |
+| `AddMapsAddition` | `AbGroupHom_HasAbGroup` | [Algebra.Group.Preadditive](../../theories/Algebra/Group/Preadditive.v) |
+| `LinearMapsAddition` | `LinearHom_HasAbGroup` | [Algebra.Linear.Additive](../../theories/Algebra/Linear/Additive.v) |
 | `BoolS_HasInverse` | `BoolS_HasInv` | [Instance.Bool.Group](../../theories/Instance/Bool/Group.v) |
 
 `inv_ext_unique` and `end_group_conjugation_inv` infer the inverse
@@ -1002,8 +1019,8 @@ unchanged; no compatibility aliases are introduced.
 | `monoid_inverse_unique` | `mul_inv_unique` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
 | `group_inverse_candidates_equiv` | `inv_candidates_equiv` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
 | `group_extension_inv_unique` | `inv_ext_unique` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
-| `monoid_mul_comm` | `mul_comm` | [Algebra/Monoid/Commutative.v](../../theories/Algebra/Monoid/Commutative.v) |
-| `monoid_mul_interchange` | `mul_interchange` | [Algebra/Monoid/Commutative.v](../../theories/Algebra/Monoid/Commutative.v) |
+| `monoid_mul_comm` | `mul_comm` | [Algebra/Magma/Commutative.v](../../theories/Algebra/Magma/Commutative.v) |
+| `monoid_mul_interchange` | `mul_interchange` | [Algebra/Semigroup/Core.v](../../theories/Algebra/Semigroup/Core.v) |
 | `group_mul_cancel_l` | `mul_cancel_l` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
 | `group_mul_cancel_r` | `mul_cancel_r` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
 | `group_mul_l_solution` | `mul_l_solution` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
@@ -1018,11 +1035,11 @@ unchanged; no compatibility aliases are introduced.
 | `group_mul_r_solve_η` | `mul_r_solve_η` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
 | `HasMonoid`, `IsMonoid` | `HasUnit`, `IsUnit` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
 | `HasGroup`, `IsGroup` | `HasInv`, `IsInv` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
-| `hasMonoid`, `isMonoid`, `hasGroup`, `isGroup` | `hasUnit`, `isUnit`, `hasInv`, `isInv` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v), [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
+| `hasMonoid`, `isMonoid`, `hasGroup`, `isGroup` | `Monoid_hasUnit`, `isUnit`, `Group_hasInv`, `isInv` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v), [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
 | `is_monoid_object`, `monoid_object_laws` | `IsMonoidObj`, `isMonoidObj` | [Cat/Monoidal/Monoid.v](../../theories/Cat/Monoidal/Monoid.v) |
 | `monoid_object_unit`, `monoid_object_mul` | `monoid_obj_unit`, `monoid_obj_mul` | [Cat/Monoidal/Monoid.v](../../theories/Cat/Monoidal/Monoid.v) |
 | `monoid_object_unit_l`, `monoid_object_unit_r`, `monoid_object_assoc` | `monoid_obj_unit_l`, `monoid_obj_unit_r`, `monoid_obj_assoc` | [Cat/Monoidal/Monoid.v](../../theories/Cat/Monoidal/Monoid.v) |
-| `IsCommutativeMonoid`, `IsCommMonoid` | `IsCommMagma` | [Algebra/Monoid/Commutative.v](../../theories/Algebra/Monoid/Commutative.v) |
+| `IsCommutativeMonoid`, `IsCommMonoid` | `IsCommMagma` | [Algebra/Magma/Commutative.v](../../theories/Algebra/Magma/Commutative.v) |
 | `BoolS_IsCommutativeMonoid` | `BoolS_IsCommMonoid` | [Instance/Bool/Commutative.v](../../theories/Instance/Bool/Commutative.v) |
 | `BoolCocycleSphereClassS_IsCommutativeMonoid` | `BoolCocycleSphereClassS_IsCommMonoid` | [Instance/Bool/CocycleSphereGroup.v](../../theories/Instance/Bool/CocycleSphereGroup.v) |
 | `cocycle_two_sphere_IsCommutativeMonoid` | `cocycle_two_sphere_IsCommMonoid` | [Instance/Set/Simplicial/Cocycle/SphereGroup.v](../../theories/Instance/Set/Simplicial/Cocycle/SphereGroup.v) |
@@ -1103,7 +1120,7 @@ introduced; Rocq's `From ... Require` command is unchanged.
 
 | Old | New | Source |
 | --- | --- | --- |
-| `IsCommutativeMonoid`, `IsCommMonoid` | `IsCommMagma` | [Algebra/Monoid/Commutative.v](../../theories/Algebra/Monoid/Commutative.v) |
+| `IsCommutativeMonoid`, `IsCommMonoid` | `IsCommMagma` | [Algebra/Magma/Commutative.v](../../theories/Algebra/Magma/Commutative.v) |
 | `BoolS_IsCommutativeMonoid` | `BoolS_IsCommMonoid` | [Instance/Bool/Commutative.v](../../theories/Instance/Bool/Commutative.v) |
 | `BoolCocycleSphereClassS_IsCommutativeMonoid` | `BoolCocycleSphereClassS_IsCommMonoid` | [Instance/Bool/CocycleSphereGroup.v](../../theories/Instance/Bool/CocycleSphereGroup.v) |
 | `cocycle_two_sphere_IsCommutativeMonoid` | `cocycle_two_sphere_IsCommMonoid` | [Instance/Set/Simplicial/Cocycle/SphereGroup.v](../../theories/Instance/Set/Simplicial/Cocycle/SphereGroup.v) |

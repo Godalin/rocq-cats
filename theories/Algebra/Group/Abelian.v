@@ -1,6 +1,5 @@
 From Cats Require Export
-  Algebra.Group.Core
-  Algebra.Monoid.Commutative.
+  Algebra.Group.Core.
 
 #[local]
 Open Scope algebra_scope.
@@ -17,6 +16,17 @@ Open Scope algebra_scope.
 Minks.Struct AbGroup
   extends Group, CommMonoid
   exports HasAbGroup [baseSet].
+
+Arguments AbGroupOfHasAbGroup _ {_}.
+
+(** Negation reads the inverse of the selected abelian group. *)
+
+(** 负号读取选定阿贝尔群的逆运算。 *)
+
+Notation "- x"
+  := (@inv _ _ _ (AbGroup_hasInv _) x)
+  (at level 35)
+  : additive_scope.
 
 (** Inversion preserves products in their original order when the group
     multiplication commutes. *)

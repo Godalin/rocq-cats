@@ -19,7 +19,7 @@ From Cats Require Export
     导入模块不会全局选定系数群或交换性见证。 *)
 
 Program Definition BoolS_IsCommMagma
-  : @IsCommMagma BoolS_Magma (hasMagma BoolS_Magma)
+  : @IsCommMagma BoolS_Magma (Magma_hasMagma BoolS_Magma)
   :=
   {|mul_comm x y := _
   |}.

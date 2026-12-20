@@ -32,12 +32,12 @@ Example first_parent_is_preserved
 Proof. destruct SG. reflexivity. Qed.
 
 Example first_extension_is_preserved
-  : hasUnit (MonoidOfSemigroup SG H) = H.
+  : Monoid_hasUnit (MonoidOfSemigroup SG H) = H.
 Proof. reflexivity. Qed.
 
 Example first_unit_is_selected
-  : @mul_unit _ _ (hasUnit (MonoidOfSemigroup SG H)) =
-      @mul_unit SG _ H.
+  : @mul_unit _ _ (Monoid_hasUnit (MonoidOfSemigroup SG H))
+    = @mul_unit SG _ H.
 Proof. reflexivity. Qed.
 
 Example selected_units_are_equivalent
@@ -90,7 +90,7 @@ Definition TrueMagma
 Local Existing Instance TrueMultiplication.
 
 Program Definition OtherAssociativity
-  : @IsSemigroup ConstantBoolMagma (hasMagma ConstantBoolMagma)
+  : @IsSemigroup ConstantBoolMagma (Magma_hasMagma ConstantBoolMagma)
   := {|mul_assoc _ _ _ := false|}.
 
 Local Existing Instance OtherAssociativity.
@@ -100,8 +100,8 @@ Definition OtherSemigroup
   := SemigroupOfMagma ConstantBoolMagma OtherAssociativity.
 
 Example stored_multiplications_compute
-  : (@mul _ (hasMagma ConstantBoolMagma) false false,
-      @mul _ (hasMagma TrueMagma) false false) = (false, true).
+  : (@mul _ (Magma_hasMagma ConstantBoolMagma) false false,
+      @mul _ (Magma_hasMagma TrueMagma) false false) = (false, true).
 Proof. reflexivity. Qed.
 
 (** Shared notation follows the typed magma, including both respectful
@@ -115,8 +115,11 @@ Example notation_stored_multiplications
 Proof. reflexivity. Qed.
 
 Example stored_associativities_compute
-  : (@mul_assoc _ _ (isSemigroup ConstantBoolSemigroup) true false true,
-      @mul_assoc _ _ (isSemigroup OtherSemigroup) true false true) = (true, false).
+  : (@mul_assoc _ _ (Semigroup_isSemigroup ConstantBoolSemigroup)
+       true false true,
+     @mul_assoc _ _ (Semigroup_isSemigroup OtherSemigroup)
+       true false true)
+    = (true, false).
 Proof. reflexivity. Qed.
 
 Example inherited_magma_carrier
@@ -153,8 +156,8 @@ Definition SecondMonoid
   := MonoidOfSemigroup ConstantBoolSemigroup TrueUnit.
 
 Example stored_units_compute
-  : (@mul_unit _ _ (hasUnit FirstMonoid),
-      @mul_unit _ _ (hasUnit SecondMonoid)) = (false, true).
+  : (@mul_unit _ _ (Monoid_hasUnit FirstMonoid),
+      @mul_unit _ _ (Monoid_hasUnit SecondMonoid)) = (false, true).
 Proof. reflexivity. Qed.
 
 (** The same numeral reads different units from the explicitly typed bundles. *)
@@ -164,15 +167,19 @@ Example notation_stored_units
 Proof. reflexivity. Qed.
 
 Example stored_left_laws_compute
-  : (@mul_unit_l _ _ _ (@isUnit _ _ (hasUnit FirstMonoid)) false,
-      @mul_unit_l _ _ _ (@isUnit _ _ (hasUnit SecondMonoid)) false) =
-      (false, true).
+  : (@mul_unit_l _ _ _
+       (@isUnit _ _ (Monoid_hasUnit FirstMonoid)) false,
+     @mul_unit_l _ _ _
+       (@isUnit _ _ (Monoid_hasUnit SecondMonoid)) false)
+    = (false, true).
 Proof. reflexivity. Qed.
 
 Example stored_right_laws_compute
-  : (@mul_unit_r _ _ _ (@isUnit _ _ (hasUnit FirstMonoid)) true,
-      @mul_unit_r _ _ _ (@isUnit _ _ (hasUnit SecondMonoid)) true) =
-      (true, false).
+  : (@mul_unit_r _ _ _
+       (@isUnit _ _ (Monoid_hasUnit FirstMonoid)) true,
+     @mul_unit_r _ _ _
+       (@isUnit _ _ (Monoid_hasUnit SecondMonoid)) true)
+    = (true, false).
 Proof. reflexivity. Qed.
 
 (** The actual category constructor reads these same stored law tokens. *)
@@ -186,8 +193,8 @@ Example category_laws_use_stored_choices
 Proof. reflexivity. Qed.
 
 Fail Definition native_units_equal
-  : @mul_unit _ _ (hasUnit FirstMonoid) =
-      @mul_unit _ _ (hasUnit SecondMonoid)
+  : @mul_unit _ _ (Monoid_hasUnit FirstMonoid)
+    = @mul_unit _ _ (Monoid_hasUnit SecondMonoid)
   := eq_refl.
 
 (** ** Concrete Clients and Independent Sizes
@@ -196,7 +203,7 @@ Fail Definition native_units_equal
     independence, not historical universe-argument positions. *)
 
 Example xor_unit_computes
-  : @mul_unit _ _ (hasUnit BoolS_Monoid) = false.
+  : @mul_unit _ _ (Monoid_hasUnit BoolS_Monoid) = false.
 Proof. reflexivity. Qed.
 
 Example endomorphism_parent_computes (C : Cat) (X : C)
@@ -204,7 +211,7 @@ Example endomorphism_parent_computes (C : Cat) (X : C)
 Proof. reflexivity. Qed.
 
 Example endomorphism_unit_computes (C : Cat) (X : C)
-  : @mul_unit _ _ (hasUnit (EndMonoid C X)) = id[X].
+  : @mul_unit _ _ (Monoid_hasUnit (EndMonoid C X)) = id[X].
 Proof. reflexivity. Qed.
 
 Section IndependentUniverses.

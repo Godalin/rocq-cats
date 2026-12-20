@@ -1,5 +1,9 @@
-From Cats Require Import Instance.Set.Simplicial.Cocycle.Pointwise
- Algebra.Monoid.Commutative Cat.Core Cat.Functor.Core Cat.Natural.
+From Cats Require Import
+  Instance.Set.Simplicial.Cocycle.Pointwise
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Natural.
+
 Section LowEquality.
 Universes h e l u p. Constraint e < h, h < l, l < u, u < p.
 Context (M : Monoid@{h e l}) (HC : IsCommMagma M)

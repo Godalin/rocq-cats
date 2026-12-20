@@ -235,16 +235,18 @@ Lemma two_sphere_cylinder_homotopy_inverse_left_inverse
   : TwoSphereCylinderHomotopy X b
       (two_sphere_cylinder_homotopy_inverse_resp
         (@SphereKanLeftInverse Y (f 0 b) I x).1)
-      (@inv _ _ _ (hasInv (TwoSphereCylinderGroup X b KRX KCX H K L))
+      (@inv _ _ _
+        (Group_hasInv (TwoSphereCylinderGroup X b KRX KCX H K L))
         (two_sphere_cylinder_homotopy_inverse_resp x)).
 Proof.
   assert (G : (two_sphere_class_homotopy_inverse_resp f g b T E
       (@SphereKanLeftInverse Y (f 0 b) I x).1 : TwoSphereClassS X b) ≈S
-      @inv _ _ _ (hasInv (TwoSphereClassGroup X b H K L))
+      @inv _ _ _ (Group_hasInv (TwoSphereClassGroup X b H K L))
         (two_sphere_class_homotopy_inverse_resp f g b T E x)).
   { unfold two_sphere_class_homotopy_inverse_resp.
     transitivity (two_sphere_class_change_base_resp X (sphere_homotopy_base T b b E false)
-      (@inv _ _ _ (hasInv (TwoSphereClassGroup X (g 0 (f 0 b)) H K L))
+      (@inv _ _ _
+        (Group_hasInv (TwoSphereClassGroup X (g 0 (f 0 b)) H K L))
         (two_sphere_class_map_resp g (f 0 b) x))).
     - exact (func_proper
         (two_sphere_class_change_base_resp X

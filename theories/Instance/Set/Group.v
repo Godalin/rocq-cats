@@ -30,7 +30,7 @@ Program Definition SetGroupObj (G : Group) : GroupObj SetCat
       |}
     |}.
 Next Obligation.
-  exact (@inv_proper G _ (isInv (HasInv := hasInv G))).
+  exact (@inv_proper G _ (isInv (HasInv := Group_hasInv G))).
 Qed.
 
 (** The two projections evaluate to the supplied law witnesses,

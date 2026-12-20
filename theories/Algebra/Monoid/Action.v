@@ -28,7 +28,7 @@ Context {M : Monoid} {C : Cat}.
 (** 自态射表示通过自态射的嵌入给出作用。 *)
 
 Definition ActionOfMapF {X : C}
-    (a : MonoidMapS M (EndMonoid C X))
+    (a : MonoidMap M (EndMonoid C X))
   : Fct B(M) C
   := EndMonoidInclusionF C X ∘F MonoidMapF a.
 
@@ -58,8 +58,9 @@ Qed.
 
 #[program]
 Definition action_map (F : Fct B(M) C)
-  : MonoidMapS M (EndMonoid C (F tt))
-  := (MakeFunS_resp {|resp_func := act F|}; (act_unit F, act_mul F)).
+  : MonoidMap M (EndMonoid C (F tt))
+  := @MakeMonoidMap _ _ (MakeFunS_resp {|resp_func := act F|})
+    {|map_mul := act_mul F|} {|map_one := act_unit F|}.
 
 (** Equivariance is the naturality square at the unique object. *)
 

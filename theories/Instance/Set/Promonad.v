@@ -44,7 +44,7 @@ Qed.
 Program Definition ConstPromonadOps (C : Cat) (M : Monoid)
   : PromonadOps C
   := MakePromonadOps (ConstF ((C^op) ×C C) (C := SetCat) M)
-      {|promonad_pure X Y f := @mul_unit _ _ (hasUnit M)
+      {|promonad_pure X Y f := @mul_unit _ _ (Monoid_hasUnit M)
       ; promonad_seq_resp X Y Z := const_promonad_seq_resp M
       ; isPromonadOps :=
           {|promonad_unit_l X Y Z f y := _

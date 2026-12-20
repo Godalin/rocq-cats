@@ -18,11 +18,11 @@ Definition high_equality_composition
 
 Definition low_unit
   : (Z²(M) : Fct (Δ^op) SetCat@{u o _ _}) ⇒ Z²(M)
-  := @mul_unit _ _ (hasUnit (CocycleHomotopyMonoid M)).
+  := @mul_unit _ _ (Monoid_hasUnit (CocycleHomotopyMonoid M)).
 
 Definition high_unit
   : (Z²(N) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Z²(N)
-  := @mul_unit _ _ (hasUnit (CocycleHomotopyMonoid N)).
+  := @mul_unit _ _ (Monoid_hasUnit (CocycleHomotopyMonoid N)).
 
 Context (X Y : Fct (Δ^op) SetCat@{u p _ _})
     (a : X ⇒ Y) (b : (Z²(N) : Fct (Δ^op) SetCat@{u p _ _}) ⇒ Z²(N)).

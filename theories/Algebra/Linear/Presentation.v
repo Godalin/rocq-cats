@@ -41,7 +41,7 @@ Next Obligation. intro x. apply scale_mul. Qed.
 Instance ModuleActionF_IsAdditiveF
     (V : LeftModule R)
   : IsAdditiveF (ModuleActionF V).
-Proof. constructor. intros X Y a b x. apply scale_add. Qed.
+Proof. constructor. intros X Y a b x. exact (scale_add a b x). Qed.
 
 Definition ModuleRepresentation (V : LeftModule R)
   : AdditiveFct (RingOneObj R) AbGroupCat
@@ -57,7 +57,7 @@ Definition ModuleOfRepresentation
     (F : AdditiveFct (RingOneObj R) AbGroupCat)
   : LeftModule R
   := MakeLeftModule R (F tt)
-    {|scale a x := (act F a).1 x
+    {|scale a x := (act F a) x
     ; scale_proper := _
     ; scale_one := _
     ; scale_mul := _
@@ -66,7 +66,7 @@ Definition ModuleOfRepresentation
     |}.
 Next Obligation.
   intros a b E x y H.
-  transitivity ((act F a).1 y).
+  transitivity ((act F a) y).
   - apply func_proper. exact H.
   - exact (act_proper F a b E y).
 Qed.
@@ -76,7 +76,7 @@ Next Obligation.
   exact (fmap_add (IsAdditiveF := AdditiveFct_isAdditiveF _ _ F)
     (X := tt) (Y := tt) a b x).
 Qed.
-Next Obligation. apply (snd (act F a).2). Qed.
+Next Obligation. exact (map_mul (f := act F a) x y). Qed.
 
 (** ** Linearity and Naturality
 
@@ -88,16 +88,20 @@ Next Obligation. apply (snd (act F a).2). Qed.
     线性映射交织两个数乘作用，这正是每个标量对应的自然性方块。 *)
 
 Definition LinearN {V W : LeftModule R}
-    (f : LinearMapS V W)
+    (f : LinearMap V W)
   : ModuleActionF V ⇒ ModuleActionF W
   := EquivariantN (F := ModuleActionF V) (G := ModuleActionF W)
-       (f := linear_add_map f) (λ a x, snd f.2 a x).
+       (f := linear_add_map f) (λ a x, map_scale (f := f) a x).
 
+#[program]
 Definition linear_of_nat
     {F G : AdditiveFct (RingOneObj R) AbGroupCat}
     (α : F ⇒ G)
-  : LinearMapS (ModuleOfRepresentation F) (ModuleOfRepresentation G)
-  := ((α tt).1; (snd (α tt).2, λ a, nat_equivariant α a)).
+  : LinearMap (ModuleOfRepresentation F) (ModuleOfRepresentation G)
+  := @LinearMapOfMagmaMap R
+      (ModuleOfRepresentation F) (ModuleOfRepresentation G) (α tt)
+    {|map_scale := _|}.
+Next Obligation. exact (nat_equivariant α a x). Qed.
 
 End Representation.
 
@@ -151,9 +155,17 @@ Next Obligation. intro x. reflexivity. Qed.
 #[program]
 Definition module_representation_iso
   : RepresentationModuleF ∘F ModuleRepresentationF ≅N IdF
-  := (MakeNat {|nt V := linear_id V|} {|nat_naturality := _|};
-      λ V, (linear_id V; (_, _))).
+  := (MakeNat
+        {|nt V := @LinearMapOfMagmaMap R
+            (ModuleOfRepresentation (ModuleRepresentation V)) V
+            (MakeMagmaMap id_resp) {|map_scale := _|}|}
+        {|nat_naturality := _|};
+      λ V, (@LinearMapOfMagmaMap R V
+        (ModuleOfRepresentation (ModuleRepresentation V))
+        (MakeMagmaMap id_resp) {|map_scale := _|}; (_, _))).
+Next Obligation. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
@@ -220,9 +232,13 @@ Definition HomModule (X Y : C)
     ; scale_sum := comp_add_l
     |}.
 
+#[program]
 Definition hom_module_pre {W X Y : C}
     (f : Hom W X)
-  : LinearMapS (HomModule X Y) (HomModule W Y)
-  := (f^*; (comp_r_additive f, λ a x, comp_assoc a x f)).
+  : LinearMap (HomModule X Y) (HomModule W Y)
+  := @MakeLinearMap (EndRing C Y) (HomModule X Y) (HomModule W Y)
+      f^* (comp_r_additive f)
+    {|map_scale := _|}.
+Next Obligation. apply comp_assoc. Qed.
 
 End HomModules.

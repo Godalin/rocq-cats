@@ -78,22 +78,24 @@ Defined.
 Context (M : Monoid@{u u _}) (f : G →r M).
 
 Definition extend_letters
-  : MonoidMapS FreeMonoid M
-  := (word_fold (SetMonoidObj M) f;
-      fst (set_obj_monoid_hom (FreeMonoidObj G) (SetMonoidObj M) _)
-        (word_fold_hom (SetMonoidObj M) f)).
+  : MonoidMap FreeMonoid M
+  := SetMonoidRoundtripN M
+      ∘ fmap SetObjMonoidF
+          (X := FreeMonoidObj G) (Y := SetMonoidObj M)
+          (word_fold (SetMonoidObj M) f;
+           word_fold_hom (SetMonoidObj M) f).
 
 Lemma extend_letters_β (x : G)
-  : extend_letters.1 (letter_resp x) ≈S f x.
+  : extend_letters (letter_resp x) ≈S f x.
 Proof. exact (word_fold_single (SetMonoidObj M) f x). Qed.
 
-Lemma extend_letters_unique (g : MonoidMapS FreeMonoid M)
-    (E : g.1 ∘r letter_resp ≈S f)
-  : g ≈S extend_letters.
+Lemma extend_letters_unique (g : MonoidMap FreeMonoid M)
+    (E : g ∘r letter_resp ≈S f)
+  : @HomEq MonoidCat FreeMonoid M g extend_letters.
 Proof.
-  refine (word_fold_unique (SetMonoidObj M) f g.1 _ E).
-  exact (snd (set_obj_monoid_hom (FreeMonoidObj G) (SetMonoidObj M) _)
-    g.2).
+  refine (word_fold_unique (SetMonoidObj M) f g _ E).
+  exact (fmap SetMonoidObjF g
+    ∘ SetObjComparisonInv (FreeMonoidObj G)).2.
 Qed.
 
 End Words.

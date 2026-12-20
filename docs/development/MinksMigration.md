@@ -183,7 +183,7 @@ Minks.Mixin HasUnit (S : SetC)
 
 Minks.Struct Monoid@{u p l}
   extends Semigroup@{u p l}
-  with  hasUnit as hasUnit : HasUnit.
+  with  hasUnit : HasUnit.
 ```
 
 The complete bundle gets its selected multiplication through the semigroup

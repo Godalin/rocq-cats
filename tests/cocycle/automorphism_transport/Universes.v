@@ -41,7 +41,7 @@ Let J := CocycleAutGroup@{h e l u p _ _ _ _ _ _ _ _ _ _ _ _ _ _} N.
 Definition ReverseSizes : Fct B(G) B(J) := CocycleAutTransportF a H.
 Definition ReverseComparison : B(G) ≅[CatCat] B(J) := cocycle_aut_transport_equivalence a H.
 Example preserves_selected_inverse (f : G)
-  : @fmap _ _ ReverseSizes tt tt (@inv _ _ _ (hasInv G) f) ≈S
-      @inv _ _ _ (hasInv J) (@fmap _ _ ReverseSizes tt tt f).
+  : @fmap _ _ ReverseSizes tt tt (@inv _ _ _ (Group_hasInv G) f)
+    ≈S @inv _ _ _ (Group_hasInv J) (@fmap _ _ ReverseSizes tt tt f).
 Proof. apply cocycle_aut_transport_inv. Qed.
 End LargeEqualities.

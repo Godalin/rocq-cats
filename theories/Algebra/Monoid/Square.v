@@ -1,6 +1,5 @@
 From Cats Require Export
-  Algebra.Monoid.Category
-  Algebra.Monoid.Commutative.
+  Algebra.Monoid.Category.
 From Cats Require Import
   Algebra.Monoid.Action
   Cat.Core

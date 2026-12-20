@@ -28,8 +28,8 @@ Example word_unit (a : G)
   := eq_refl.
 
 Example word_unadjunct (w : FreeMonoid G)
-  : (@unadjunct _ _ _ _ FreeMonoidAdj G M f).1 w
-  = (extend_letters G M f).1 w
+  : (@unadjunct _ _ _ _ FreeMonoidAdj G M f) w
+  = (extend_letters G M f) w
   := eq_refl.
 
 Example writer_word (X : SetCat@{u u _ _}) (x : X) (a : G)

@@ -27,8 +27,9 @@ Definition EndRing
   : Ring
   := let A := HomGroup X X in
      RingOfMonoid (EndMonoid C X)
-       (hasMagma A) (isSemigroup A) (hasUnit A)
-       (hasInv A) (AbGroup_isCommMagma A)
+       (AbGroup_hasMagma A) (AbGroup_isSemigroup A)
+       (AbGroup_hasUnit A) (AbGroup_hasInv A)
+       (AbGroup_isCommMagma A)
        {|mul_add_l := _
        ; mul_add_r := _
        |}.
@@ -49,7 +50,7 @@ Minks.Struct OneObjPreadditive
 Definition RingOneObj (R : Ring)
   : OneObjPreadditive
   := OneObjPreadditiveOfOneObj (MonoidOneObj R)
-    {|hom_add_group _ _ := Rng_HasAbGroup R|}
+    {|hom_add_group _ _ := (_ : HasAbGroup R)|}
     {|comp_add_l := _
     ; comp_add_r := _
     |}.
@@ -73,9 +74,9 @@ Definition OneObjRing (C : OneObjPreadditive)
 #[program]
 Definition OneObjPreadditiveCat
   : Cat
-  := @RestrictedCat OneObjCat OneObjPreadditive
+  := RestrictedCat (@PredicateRestriction OneObjCat OneObjPreadditive
        OneObjPreadditiveToOneObj
-       (λ C D F, @IsAdditiveF C D _ _ F) _ _.
+       (λ C D F, @IsAdditiveF C D _ _ F) _ _).
 Next Obligation. constructor. intros A B f g. reflexivity. Qed.
 Next Obligation.
   constructor. intros A B x y. cbn.
@@ -103,14 +104,16 @@ Definition RingOneObjF
   : Fct RingCat OneObjPreadditiveCat
   := MakeFct
     {|fobj := RingOneObj
-    ; fmap _ _ f := (MonoidMapF f.1; _)
+    ; fmap _ _ f := (MonoidMapF f; _)
     ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
       ; fmap_comp := _
       |}
     |}.
-Next Obligation. constructor. intros A B x y. apply f.2. Qed.
+Next Obligation.
+  constructor. intros A B x y. exact (map_add f x y).
+Qed.
 Next Obligation. intros f g E x. apply E. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
@@ -120,7 +123,9 @@ Definition OneObjRingF
   : Fct OneObjPreadditiveCat RingCat
   := MakeFct
     {|fobj := OneObjRing
-    ; fmap _ _ f := (one_monoid_map f.1; _)
+    ; fmap C D f :=
+        @RingMapOfMonoidMap (OneObjRing C) (OneObjRing D)
+          (one_monoid_map f.1) {|map_mul := _|}
     ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
@@ -128,7 +133,7 @@ Definition OneObjRingF
       |}
     |}.
 Next Obligation.
-  intros x y. unfold one_map. cbn.
+  unfold one_map. cbn.
   transitivity (sole_arrow (fmap f.1 x +ₕ fmap f.1 y)).
   - apply sole_arrow_proper. apply (fmap_add (IsAdditiveF := f.2)).
   - apply sole_arrow_add.
@@ -151,12 +156,16 @@ Next Obligation. intro x. exact (one_map_comp f.1 g.1 x). Qed.
 #[program]
 Definition ring_one_obj_iso
   : OneObjRingF ∘F RingOneObjF ≅N IdF
-  := (MakeNat {|nt R := (monoid_map_id R; _)|}
+  := (MakeNat
+        {|nt R := @RingMapOfMonoidMap (OneObjRing (RingOneObj R)) R
+            (monoid_one_obj_roundtrip_iso.1 R) {|map_mul := _|}|}
         {|nat_naturality := _|};
-      λ R, ((monoid_map_id R; _); (_, _))).
-Next Obligation. intros x y. reflexivity. Qed.
+      λ R, (@RingMapOfMonoidMap R (OneObjRing (RingOneObj R))
+        (monoid_one_obj_roundtrip_iso.2 R).1 {|map_mul := _|};
+        (_, _))).
+Next Obligation. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
-Next Obligation. intros x y. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
@@ -168,7 +177,9 @@ Definition one_obj_ring_iso
       λ C, ((SoleEndF C; _); (_, _))).
 Next Obligation. constructor. intros A B f g. reflexivity. Qed.
 Next Obligation. intro x. apply sole_arrow_end. Qed.
-Next Obligation. constructor. intros A B f g. apply sole_arrow_add. Qed.
+Next Obligation.
+  constructor. intros A B f g. exact (sole_arrow_add (C := C) f g).
+Qed.
 Next Obligation. intro x. exact (sole_arrow_end (C := C) x). Qed.
 Next Obligation. intro x. exact (sole_arrow_end (sole_arrow x)). Qed.
 

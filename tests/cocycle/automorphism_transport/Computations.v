@@ -17,21 +17,28 @@ Example chosen_reverse_computes
 Proof. reflexivity. Qed.
 
 Example selected_inverse_computes
-  : @fmap _ _ BoolTripleAutActionF tt tt (@inv _ _ _ (hasInv BoolTripleAutGroup) Transported) ((true, true), false)
+  : @fmap _ _ BoolTripleAutActionF tt tt (@inv _ _ _
+    (Group_hasInv BoolTripleAutGroup) Transported)
+    ((true, true), false)
       = ((false, true), true).
 Proof. reflexivity. Qed.
 
 Example inverse_rewrites (f : BoolTripleAutGroup)
-  : @fmap _ _ BoolTripleAutSwapTransportF tt tt (@inv _ _ _ (hasInv BoolTripleAutGroup) f) ≈S
-      @inv _ _ _ (hasInv BoolTripleAutGroup)
+  : @fmap _ _ BoolTripleAutSwapTransportF tt tt (@inv _ _ _
+    (Group_hasInv BoolTripleAutGroup) f)
+    ≈S @inv _ _ _ (Group_hasInv BoolTripleAutGroup)
         (@fmap _ _ BoolTripleAutSwapTransportF tt tt f).
 Proof. apply cocycle_aut_transport_inv. Qed.
 
 Example multiplication_rewrites (f g : BoolTripleAutGroup)
-  : @fmap _ _ BoolTripleAutSwapTransportF tt tt (f ⋅ g) ≈S
-      (@fmap _ _ BoolTripleAutSwapTransportF tt tt f) ⋅
-        (@fmap _ _ BoolTripleAutSwapTransportF tt tt g).
-Proof. exact (@fmap_comp _ _ _ _ (isFct BoolTripleAutSwapTransportF) tt tt tt f g). Qed.
+  : @fmap _ _ BoolTripleAutSwapTransportF tt tt (f ⋅ g)
+    ≈S (@fmap _ _ BoolTripleAutSwapTransportF tt tt f
+          : BoolTripleAutGroup)
+        ⋅ (@fmap _ _ BoolTripleAutSwapTransportF tt tt g).
+Proof.
+  exact (@fmap_comp _ _ _ _ (isFct BoolTripleAutSwapTransportF)
+    tt tt tt f g).
+Qed.
 
 Example concrete_rewrite (x : BoolTripleMonoid)
   : @fmap _ _ BoolTripleAutActionF tt tt

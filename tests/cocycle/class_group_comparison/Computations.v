@@ -62,31 +62,35 @@ Definition class_commutativity
 (** The general comparison consumes the exact generic group multiplication. *)
 
 Example products_agree (x y : BoolCocycleSphereClassS)
-  : @mul _ (hasMagma class_magma) x y ≈S (cocycle_two_sphere_mul (M := BoolS_Monoid)) x y.
+  : @mul _ (Magma_hasMagma class_magma) x y
+    ≈S (cocycle_two_sphere_mul (M := BoolS_Monoid)) x y.
 Proof. exact (cocycle_kan_mul_eq three_choice x y). Defined.
 
 Example inverses_agree (x : BoolCocycleSphereClassS)
-  : @inv _ _ _ (hasInv class_group) x ≈S (cocycle_two_sphere_inv (M := BoolS_Group)) x.
+  : @inv _ _ _ (Group_hasInv class_group) x
+    ≈S (cocycle_two_sphere_inv (M := BoolS_Group)) x.
 Proof. exact (cocycle_kan_left_inverse_eq (M := BoolS_Group) left_choice x). Defined.
 
 (** The existing classification maps now preserve the generic product. *)
 
 Example decoding_preserves_product (x y : BoolCocycleSphereClassS)
-  : (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid)) (@mul _ (hasMagma class_magma) x y) ≈S
-      (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid)) x ⋅
+  : (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid))
+    (@mul _ (Magma_hasMagma class_magma) x y)
+    ≈S (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid)) x ⋅
         (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid)) y.
 Proof. exact (cocycle_kan_mul_value three_choice x y). Defined.
 
 Example encoding_preserves_product (a b : bool)
   : (cocycle_two_sphere_class_resp (M := BoolS_Monoid)) ((a : BoolS_Monoid) ⋅ b) ≈S
-      @mul _ (hasMagma class_magma)
+      @mul _ (Magma_hasMagma class_magma)
         (cocycle_two_sphere_class_resp (M := BoolS_Monoid) a) (cocycle_two_sphere_class_resp (M := BoolS_Monoid) b).
 Proof. exact (cocycle_kan_class_mul three_choice a b). Defined.
 
 (** The new property proves the model law on that same inherited magma. *)
 
 Example model_multiplication_commutes (x y : BoolCocycleSphereClassS)
-  : @mul _ (hasMagma class_magma) x y ≈S @mul _ (hasMagma class_magma) y x.
+  : @mul _ (Magma_hasMagma class_magma) x y
+    ≈S @mul _ (Magma_hasMagma class_magma) y x.
 Proof.
   exact (@mul_comm class_group (Group_hasMagma class_group) class_commutativity x y).
 Defined.
@@ -96,7 +100,7 @@ Defined.
 Definition product_values (a b : bool)
   : bool * bool
   := (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid)
-        (@mul _ (hasMagma class_magma)
+        (@mul _ (Magma_hasMagma class_magma)
           (cocycle_two_sphere_resp (M := BoolS_Monoid) a) (cocycle_two_sphere_resp (M := BoolS_Monoid) b)),
       (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid))
         (cocycle_two_sphere_mul (M := BoolS_Monoid)
@@ -105,7 +109,8 @@ Definition product_values (a b : bool)
 Definition inverse_values (a : bool)
   : bool * bool
   := (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid)
-        (@inv _ _ _ (hasInv class_group) (cocycle_two_sphere_resp (M := BoolS_Monoid) a)),
+        (@inv _ _ _ (Group_hasInv class_group)
+          (cocycle_two_sphere_resp (M := BoolS_Monoid) a)),
       (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid))
         (cocycle_two_sphere_inv (M := BoolS_Group) (cocycle_two_sphere_resp (M := BoolS_Monoid) a))).
 

@@ -45,7 +45,8 @@ Program Definition bool_coefficient_class_IsSemigroup
   : @IsSemigroup BoolCoefficientMapClassS bool_coefficient_class_HasMagma
   := {|mul_assoc f g h := _|}.
 Next Obligation.
-  exact (@mul_assoc _ _ (isSemigroup (CocycleHomotopyMonoid BoolS_Monoid))
+  exact (@mul_assoc _ _
+    (Semigroup_isSemigroup (CocycleHomotopyMonoid BoolS_Monoid))
     f.1 g.1 h.1).
 Qed.
 
@@ -61,11 +62,13 @@ Program Definition bool_coefficient_class_HasUnit
   |}.
 Next Obligation.
   exact (@mul_unit_l _ _ _
-    (@isUnit _ _ (hasUnit (CocycleHomotopyMonoid BoolS_Monoid))) x.1).
+    (@isUnit _ _
+      (Monoid_hasUnit (CocycleHomotopyMonoid BoolS_Monoid))) x.1).
 Qed.
 Next Obligation.
   exact (@mul_unit_r _ _ _
-    (@isUnit _ _ (hasUnit (CocycleHomotopyMonoid BoolS_Monoid))) x.1).
+    (@isUnit _ _
+      (Monoid_hasUnit (CocycleHomotopyMonoid BoolS_Monoid))) x.1).
 Qed.
 
 (** Package the same subset carrier and selected composition components. *)

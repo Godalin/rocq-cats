@@ -15,8 +15,7 @@ Open Scope ring_scope.
 
     非零元素带有否定它等于加法零元的见证，无需判定相等。 *)
 
-Definition nonzero {S : SetC} `{!HasCommMonoid S}
-    (x : S)
+Definition nonzero {R : RingOps} (x : R)
   := ¬ (x ≈S 0).
 
 (** Choose a right inverse only on nonzero inputs. The left inverse
@@ -40,7 +39,21 @@ Arguments mul_recip_r {_ _ _ _ _ _} _ _.
 Minks.Struct DivRing
   extends Ring
   with  hasReciprocal
-          : HasReciprocal [baseSet, hasAdd, hasZero, hasMul, hasOne].
+        : HasReciprocal [baseSet, hasAdd, hasZero, hasMul, hasOne].
+
+Canonical DivRingToRng.
+
+(** View discovery is local to a module. Expose the inherited
+    operation keys on the carrier of the division ring. *)
+
+(** 视图自动发现限于同一模块。这里在除环的底层广集上
+    指明继承的运算键。 *)
+
+Canonical DivRingToRingOps (D : DivRing)
+  : RingOps
+  := MakeRingOps D (DivRing_hasMul D) (DivRing_hasAdd D)
+       (DivRing_isAddAssoc D) (DivRing_hasZero D)
+       (DivRing_isAddComm D).
 
 (** List the multiplicative commutative monoid first so [mul_comm]
     selects multiplication even though addition also commutes. *)
@@ -51,10 +64,14 @@ Minks.Struct Field
   extends CommMonoid, CommRing, DivRing
   exports IsField [Ring].
 
-Canonical DivRingToRng.
 Canonical FieldToRng.
 Canonical FieldToRing.
 Canonical FieldToDivRing.
+
+Canonical FieldToRingOps (F : Field)
+  : RingOps
+  := MakeRingOps F (Field_hasMul F) (Field_hasAdd F)
+       (Field_isAddAssoc F) (Field_hasZero F) (Field_isAddComm F).
 
 (** ** Nonzero Elements
 
@@ -80,7 +97,8 @@ Proof.
   intro E. apply one_ne_zero.
   transitivity (x ⋅ recip x hx).
   - symmetry. apply mul_recip_r.
-  - rewrite E, mul_zero_r. reflexivity.
+  - rewrite E.
+    exact (mul_zero_r (IsAbsorbing := Rng_IsAbsorbing (R := D)) x).
 Qed.
 
 Lemma recip_recip (x : D)
@@ -110,12 +128,14 @@ Qed.
 
 Lemma mul_nonzero (x y : D)
     (hx : nonzero x) (hy : nonzero y)
-  : nonzero (x ⋅ y).
+  : nonzero (x ⋅ y : D).
 Proof.
   intro E. apply hy.
   transitivity (recip x hx ⋅ (x ⋅ y)).
   - rewrite <- mul_assoc, mul_recip_l, mul_unit_l. reflexivity.
-  - rewrite E, mul_zero_r. reflexivity.
+  - rewrite E.
+    exact (mul_zero_r (IsAbsorbing := Rng_IsAbsorbing (R := D))
+      (recip x hx)).
 Qed.
 
 End Reciprocals.
@@ -135,7 +155,7 @@ Context (D : DivRing@{u e l}).
 
 Definition NonzeroS
   : SetC@{v e}
-  := SubsetS@{e v u e} D (@nonzero D _).
+  := SubsetS@{e v u e} D nonzero.
 
 #[program]
 Definition NonzeroMonoid

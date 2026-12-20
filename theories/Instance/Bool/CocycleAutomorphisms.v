@@ -1,7 +1,6 @@
 From Cats Require Export
   Instance.Set.Simplicial.Cocycle.Automorphisms
   Instance.Bool.CocyclePermutations.
-From Cats Require Import Algebra.Monoid.Commutative.
 
 Local Open Scope algebra_scope.
 

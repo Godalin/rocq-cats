@@ -1,5 +1,9 @@
-From Cats Require Import Instance.Set.Simplicial.Cocycle.Pointwise Algebra.Monoid.Commutative
- Cat.Core Cat.Functor.Core Cat.Natural.
+From Cats Require Import
+  Instance.Set.Simplicial.Cocycle.Pointwise
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Natural.
+
 Section GivenSource.
 Universes u p.
 Context (M : Monoid) (HC HC' : IsCommMagma M)

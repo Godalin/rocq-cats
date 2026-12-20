@@ -96,21 +96,27 @@ Instance ModuleCat_HasProduct
   ; π2 V W := _
   |}.
 Next Obligation.
-  exists (@π1 SetCat _ V W). split; intros x y; reflexivity.
+  refine (@MakeLinearMap R (ProdModule V W) V (@π1 SetCat _ V W) _ _);
+    constructor; intros; reflexivity.
 Defined.
 Next Obligation.
-  exists (@π2 SetCat _ V W). split; intros x y; reflexivity.
+  refine (@MakeLinearMap R (ProdModule V W) W (@π2 SetCat _ V W) _ _);
+    constructor; intros; reflexivity.
 Defined.
 Next Obligation.
   intros U f g.
-  unshelve eexists (@pair SetCat _ X Y U f.1 g.1; _).
-  - split.
-    + intros x y. split; [apply (fst f.2)|apply (fst g.2)].
-    + intros a x. split; [apply (snd f.2)|apply (snd g.2)].
+  unshelve eexists (@MakeLinearMap R U (ProdModule X Y)
+    (@pair SetCat SetCat_HasProduct X Y U f g) _ _).
+  - constructor. intros x y. split.
+    + exact (map_mul (f := f) x y).
+    + exact (map_mul (f := g) x y).
+  - constructor. intros a x. split.
+    + exact (map_scale (f := f) a x).
+    + exact (map_scale (f := g) a x).
   - split.
     + split; intro x; reflexivity.
     + intros k E.
-      exact (that (@product_pair_unique SetCat _ X Y U f.1 g.1) k.1 E).
+      exact (that (@product_pair_unique SetCat _ X Y U f g) k E).
 Defined.
 
 End ModuleProducts.

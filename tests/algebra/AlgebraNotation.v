@@ -3,7 +3,7 @@ From Cats Require Import
 
 (** * Inherited Algebra Notation
 
-    Importing only the group core exposes the whole algebra notation family
+    Importing only the group core exposes multiplicative notation
     without opening its scope. Explicit delimiters work before a local open;
     every interpretation reads the complete object's stored evidence. *)
 
@@ -13,7 +13,7 @@ Fail Open Scope magma_scope.
 Fail Open Scope monoid_scope.
 
 Example delimited_product (M : Magma) (x y : M)
-  : (x ⋅ y)%alg = @mul _ (hasMagma M) x y.
+  : (x ⋅ y)%alg = @mul _ (Magma_hasMagma M) x y.
 Proof. reflexivity. Qed.
 
 Example default_numeral
@@ -55,7 +55,7 @@ Proof. reflexivity. Qed.
 (** The stronger layers add only the unit and inverse interpretations. *)
 
 Example inherited_unit (M : Monoid)
-  : (1 : M) = @mul_unit _ _ (hasUnit M).
+  : (1 : M) = @mul_unit _ _ (Monoid_hasUnit M).
 Proof. reflexivity. Qed.
 
 (** Unit laws infer their selected structure from the expression. *)
@@ -65,11 +65,12 @@ Example inferred_unit_laws (M : Monoid) (x : M)
 Proof. rewrite mul_unit_l, mul_unit_r. reflexivity. Qed.
 
 Example inherited_inverse (G : Group) (x : G)
-  : x⁻¹ = @inv _ _ _ (hasInv G) x.
+  : x⁻¹ = @inv _ _ _ (Group_hasInv G) x.
 Proof. reflexivity. Qed.
 
 Example inverse_precedence (G : Group) (x y : G)
-  : x ⋅ y⁻¹ = @mul _ (hasMagma G) x (@inv _ _ _ (hasInv G) y).
+  : x ⋅ y⁻¹
+    = @mul _ (Magma_hasMagma G) x (@inv _ _ _ (Group_hasInv G) y).
 Proof. reflexivity. Qed.
 
 Example explicit_natural_numeral
@@ -86,36 +87,92 @@ Fail Check (λ (G : Group) (x : G), x⁻¹).
 Example delimited_group_forms (G : Group) (x y : G)
   : ((x ⋅ y)%alg, ((x ⋅−) y)%alg, ((−⋅ y) x)%alg,
       (1 : G)%alg, (x⁻¹)%alg) =
-      (@mul _ (hasMagma G) x y, @mul _ (hasMagma G) x y,
-        @mul _ (hasMagma G) x y, @mul_unit _ _ (hasUnit G),
-        @inv _ _ _ (hasInv G) x).
+      (@mul _ (Magma_hasMagma G) x y, @mul _ (Magma_hasMagma G) x y,
+        @mul _ (Magma_hasMagma G) x y, @mul_unit _ _ (Monoid_hasUnit G),
+        @inv _ _ _ (Group_hasInv G) x).
 Proof. reflexivity. Qed.
 
-(** The optional additive reading needs no commutativity or
-    associativity. Each operation is available as soon as it exists. *)
+From Cats Require Import Algebra.Group.Abelian.
+
+(** Addition requires a commutative operation. Zero also requires
+    associativity and a unit for that operation. *)
 
 Section AdditiveReading.
 Local Open Scope additive_scope.
 Context {S : SetC} `{M : !HasMagma S} (x y : S).
 
-Example sum_only : x + y = @mul S M x y := eq_refl.
+Fail Definition sum_without_commutativity := x + y.
+
+Section Commutative.
+Context `{C : !@IsCommMagma S M}.
+
+Example sum_only
+  : x + y = @mul S M x y
+  := eq_refl.
+
+Example sum_comm
+  : x + y ≈S y + x.
+Proof. rewrite mul_comm. reflexivity. Qed.
+
+(** A second operation lacks the witness required for addition. *)
+
+Context `{N : !HasMagma S}.
+
+Example selected_sum
+  : x + y = @mul S M x y
+  := eq_refl.
+
+End Commutative.
 
 Context `{U : !@HasUnit S M}.
 
-Example zero_only : (0 : S) = @mul_unit S M U := eq_refl.
+Fail Definition zero_from_unit : S := 0.
 
 Context `{I : !@HasInv S M U}.
 
-Example inverse_only : - x = @inv S M U I x := eq_refl.
+Fail Definition neg_without_assoc := - x.
 
 Context `{H : !@IsSemigroup S M}.
+
+Fail Definition zero_without_commutativity : S := 0.
+Fail Definition neg_without_commutativity := - x.
+
+Context `{C : !@IsCommMagma S M}.
+
+Example selected_inverse
+  : - x = @inv S M U I x
+  := eq_refl.
 
 Example rewrite_inverse (E : x ≈S y) : - x ≈S - y.
 Proof. rewrite E. reflexivity. Qed.
 
 End AdditiveReading.
 
-Example additive_delimiter (G : Group) (x y : G)
-  : (x + - y)%add = (x ⋅ y⁻¹)%alg := eq_refl.
+(** Only the first of two monoid structures has a commutativity
+    witness. Its operation and unit must be selected together. *)
+
+Section CompetingUnits.
+Local Open Scope additive_scope.
+Context {S : SetC} `{M : !HasMagma S} `{U : !@HasUnit S M}
+  `{H : !@IsSemigroup S M} `{C : !@IsCommMagma S M}.
+Context `{N : !HasMagma S} `{V : !@HasUnit S N}
+  `{K : !@IsSemigroup S N}.
+
+Example selected_zero
+  : (0 : S) = @mul_unit S M U
+  := eq_refl.
+
+Example selected_zero_l (x : S)
+  : 0 + x ≈S x.
+Proof. apply mul_unit_l. Qed.
+
+End CompetingUnits.
+
+Fail Definition group_sum (G : Group) (x y : G) := (x + y)%add.
+
+Example additive_delimiter (G : Group)
+    `{!IsCommMagma G} (x y : G)
+  : (x + - y)%add = (x ⋅ y⁻¹)%alg
+  := eq_refl.
 
 Example natural_after_close : 0 = O := eq_refl.

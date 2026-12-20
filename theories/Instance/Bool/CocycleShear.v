@@ -30,6 +30,9 @@ Local Open Scope algebra_scope.
 
 (** 在已有异或幺半群上实例化较弱的正向构造。 *)
 
+#[local]
+Existing Instance BoolS_IsCommMagma.
+
 Definition BoolPairShearF
   : Fct B(BoolPairMonoid) B(BoolPairMonoid)
   := CommMonoidShearF BoolS_AbGroup.

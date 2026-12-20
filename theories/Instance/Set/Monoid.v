@@ -123,21 +123,28 @@ End External.
 Lemma set_obj_monoid_hom (A B : MonoidObj SetCat)
     (f : Hom[SetCat] A B)
   : is_monoid_hom A B f ↔
-    is_monoid_map (SetObjMonoid A) (SetObjMonoid B) f.
+    IsMonoidMap (SetObjMonoid A) (SetObjMonoid B) f.
 Proof.
-  split; intros [Hu Hm]; split.
-  - exact (Hu tt).
-  - intros x y. exact (Hm (x,y)).
-  - intros []. exact Hu.
-  - intros [x y]. exact (Hm x y).
+  split.
+  - intros [Hu Hm]. constructor; constructor.
+    + intros x y. exact (Hm (x,y)).
+    + exact (Hu tt).
+  - intros [[Hm] [Hu]]. split.
+    + intros []. exact Hu.
+    + intros [x y]. exact (Hm x y).
 Qed.
 
 Lemma set_monoid_obj_hom (M N : Monoid) (f : M →r N)
-  : is_monoid_map M N f ↔
+  : IsMonoidMap M N f ↔
     is_monoid_hom (SetMonoidObj M) (SetMonoidObj N) f.
 Proof.
-  destruct (set_obj_monoid_hom (SetMonoidObj M) (SetMonoidObj N) f)
-    as [H K]. split; assumption.
+  split.
+  - intros [[Hm] [Hu]]. split.
+    + intros []. exact Hu.
+    + intros [x y]. exact (Hm x y).
+  - intros [Hu Hm]. constructor; constructor.
+    + intros x y. exact (Hm (x,y)).
+    + exact (Hu tt).
 Qed.
 
 (** Package each direction as a functor with identity action on the
@@ -148,7 +155,9 @@ Qed.
 Program Definition SetMonoidObjF : Fct MonoidCat (MonoidObjCat SetCat)
   := MakeFct
     {|fobj := SetMonoidObj
-    ; fmap M N f := (f.1; fst (set_monoid_obj_hom M N f.1) f.2)
+    ; fmap M N f :=
+        (f; fst (set_monoid_obj_hom M N f)
+          (MonoidMapToIsMonoidMap M N f))
     ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
@@ -162,7 +171,9 @@ Next Obligation. intro x. reflexivity. Qed.
 Program Definition SetObjMonoidF : Fct (MonoidObjCat SetCat) MonoidCat
   := MakeFct
     {|fobj := SetObjMonoid
-    ; fmap A B f := (f.1; fst (set_obj_monoid_hom A B f.1) f.2)
+    ; fmap A B f := MonoidMapOfIsMonoidMap
+        (SetObjMonoid A) (SetObjMonoid B) f.1
+        (fst (set_obj_monoid_hom A B f.1) f.2)
     ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
@@ -186,28 +197,37 @@ Next Obligation. intro x. reflexivity. Qed.
 
 Program Definition SetMonoidRoundtripN
   : SetObjMonoidF ∘F SetMonoidObjF ⇒ @IdF MonoidCat
-  := MakeNat {|nt M := monoid_map_id M|} {|nat_naturality := _|}.
+  := MakeNat
+    {|nt M := @MakeMonoidMap _ _ id_resp
+        {|map_mul := _|} {|map_one := _|}|}
+    {|nat_naturality := _|}.
+Next Obligation. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
 
 Definition set_monoid_roundtrip_iso
   : SetObjMonoidF ∘F SetMonoidObjF ≅N @IdF MonoidCat.
 Proof.
   exists SetMonoidRoundtripN. intro M.
-  exists (monoid_map_id M). split; intro x; reflexivity.
+  unshelve eexists (@MakeMonoidMap M (SetObjMonoid (SetMonoidObj M))
+    id_resp {|map_mul := _|} {|map_one := _|}).
+  - intros. reflexivity.
+  - reflexivity.
+  - split; intro x; reflexivity.
 Defined.
 
 Definition SetObjComparison (A : MonoidObj SetCat)
   : MonoidHomS (SetMonoidObj (SetObjMonoid A)) A.
 Proof.
   exists id_resp. apply (snd (set_obj_monoid_hom _ _ _)).
-  exact (monoid_map_id (SetObjMonoid A)).2.
+  constructor; constructor; intros; reflexivity.
 Defined.
 
 Definition SetObjComparisonInv (A : MonoidObj SetCat)
   : MonoidHomS A (SetMonoidObj (SetObjMonoid A)).
 Proof.
   exists id_resp. apply (snd (set_obj_monoid_hom _ _ _)).
-  exact (monoid_map_id (SetObjMonoid A)).2.
+  constructor; constructor; intros; reflexivity.
 Defined.
 
 Program Definition SetObjRoundtripN

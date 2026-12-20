@@ -111,11 +111,13 @@ Proof.
     (lower w)⟦fmap δ[2; fin_first] a, fmap δ[2; fin_first] b⟧₂ ⋅
     (lower w)⟦fmap δ[2; fin_first⁺⁺] a, fmap δ[2; fin_first⁺⁺] b⟧₂).
   transitivity ((lower w)⟦f, g⟧₂ ⋅ (lower w)⟦g ∘ f, h⟧₂).
-  - apply (@mul_proper _ (hasMagma M)); apply ordinal_cocycle_triangle_transport;
+  - apply (@mul_proper _ (Magma_hasMagma M));
+    apply ordinal_cocycle_triangle_transport;
       reflexivity.
   - transitivity ((lower w)⟦g, h⟧₂ ⋅ (lower w)⟦f, h ∘ g⟧₂).
     + apply two_cocycle_tetrahedron.
-    + apply (@mul_proper _ (hasMagma M)); apply ordinal_cocycle_triangle_transport;
+    + apply (@mul_proper _ (Magma_hasMagma M));
+      apply ordinal_cocycle_triangle_transport;
         reflexivity.
 Defined.
 
@@ -155,8 +157,8 @@ Proof.
     - apply cocycle_constant_triangle_value. }
   rewrite V0,
     V1,
-    (@mul_unit_l _ _ _ (@isUnit _ _ (hasUnit M))),
-    (@mul_unit_r _ _ _ (@isUnit _ _ (hasUnit M))) in E.
+    (@mul_unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))),
+    (@mul_unit_r _ _ _ (@isUnit _ _ (Monoid_hasUnit M))) in E.
   transitivity (two_cocycle_triangle_value_resp (d[Z; 2; fin_first⁺⁺] w)).
   - symmetry. apply func_proper. exact H2.
   - transitivity (two_cocycle_triangle_value_resp (d[Z; 2; fin_first⁺⁺⁺] w)).
@@ -176,8 +178,9 @@ Definition CocycleTwoSphereHomotopy
 Proof.
   assert (E : cocycle_two_sphere_value_resp y ⋅ 1 ≈S
       1 ⋅ cocycle_two_sphere_value_resp x).
-  { rewrite (@mul_unit_l _ _ _ (@isUnit _ _ (hasUnit M))),
-    (@mul_unit_r _ _ _ (@isUnit _ _ (hasUnit M))). symmetry. exact H. }
+  { rewrite (@mul_unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))),
+    (@mul_unit_r _ _ _ (@isUnit _ _ (Monoid_hasUnit M))).
+    symmetry. exact H. }
   exists {|lower := TetrahedronTwoCocycle
     (cocycle_two_sphere_value_resp y) 1 1 (cocycle_two_sphere_value_resp x) E
     |}.

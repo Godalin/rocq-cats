@@ -1,8 +1,6 @@
 From Cats Require Export
   Algebra.Linear.Core
   Algebra.Group.Morphism.
-From Cats.Set Require Import
-  Subset.
 
 #[local]
 Open Scope algebra_scope.
@@ -20,77 +18,68 @@ Open Scope linear_scope.
 
     线性映射是与数乘交换的加法映射，相等只比较它在向量上的取值。 *)
 
+Minks.Mixin IsScaleMap {R : Ring} (V W : LeftModule R)
+    (f : V →r W)
+  :=
+  { map_scale (a : R) (x : V) : f (a • x) ≈S a • f x
+  }.
+
+Arguments map_scale {_ _ _ _ _} _ _.
+
+Minks.Struct LinearMap {R : Ring} (V W : LeftModule R)
+  extends MagmaMap V W
+  with  isMultiplicative as isAdditive,
+        isScaleMap : IsScaleMap [R, V, W, underlyingMap].
+
+Arguments MakeLinearMap {_ _ _} _ {_ _}.
+Arguments LinearMapOfMagmaMap {_ _ _} _ _.
+
+(** ** Maps over a Fixed Ring
+
+    The inherited magma law is additivity. Cancellation in
+    the target gives the missing zero law. *)
+
+(** ** 固定环上的映射
+
+    继承的原群同态律表达加性，目标群的消去律给出保零性。 *)
+
 Section Linearity.
 Context {R : Ring}.
 
-Definition is_linear {V W : LeftModule R}
-    (f : V →r W)
-  := is_additive f ∧ ∀ (a : R) (x : V), f (a • x) ≈S a • f x.
-
-Definition LinearMapS (V W : LeftModule R)
-  : SetC
-  := SubsetS (V →S W) (@is_linear V W).
-
 Definition linear_add_map {V W : LeftModule R}
-    (f : LinearMapS V W)
-  : AddMapS V W
-  := AddMapOfSums (fst f.2).
-
-#[program]
-Definition linear_id (V : LeftModule R)
-  : LinearMapS V V
-  := (id_resp; _).
-Next Obligation. split; intros x y; reflexivity. Qed.
-
-#[program]
-Definition linear_comp
-    {U V W : LeftModule R}
-    (g : LinearMapS V W) (f : LinearMapS U V)
-  : LinearMapS U W
-  := (g.1 ∘r f.1; _).
-Next Obligation.
-  destruct f as [f [Hf Kf]], g as [g [Hg Kg]]. split.
-  - intros x y. transitivity (g (f x + f y)).
-    + apply (func_proper g). apply Hf.
-    + apply Hg.
-  - intros a x. transitivity (g (a • f x)).
-    + apply (func_proper g). apply Kf.
-    + apply Kg.
-Qed.
-
-(** The default addition on linear maps is pointwise. *)
-
-(** 线性映射默认采用逐点加法。 *)
+    (f : LinearMap V W)
+  : MonoidMap V W
+  := MonoidMapOfMul f.
 
 #[global, program]
-Instance LinearMapS_HasAbGroup
-    (V W : LeftModule R)
-  : HasAbGroup (LinearMapS V W)
-  := @SubsetS_HasAbGroup V W (@is_linear V W) _ _ _.
+Instance id_resp_IsScaleMap (V : LeftModule R)
+  : IsScaleMap V V (@id_resp (V : Magma))
+  := {|map_scale := _|}.
+Next Obligation. reflexivity. Qed.
+
+#[global, program]
+Instance comp_resp_IsScaleMap {U V W : LeftModule R}
+    (g : (V : Magma) →r (W : Magma))
+    (f : (U : Magma) →r (V : Magma))
+    `{!IsScaleMap V W g} `{!IsScaleMap U V f}
+  : IsScaleMap U W (g ∘r f)
+  := {|map_scale := _|}.
 Next Obligation.
-  rename X into Hf, X0 into Hg. split.
-  - exact (sum_additive (fst Hf) (fst Hg)).
-  - intros a x. cbn. rewrite (snd Hf a x), (snd Hg a x).
-    symmetry. apply scale_sum.
-Qed.
-Next Obligation.
-  split; [apply zero_additive|].
-  intros a x. symmetry. apply scale_zero_r.
-Qed.
-Next Obligation.
-  rename X into Hf. split; [exact (neg_additive (fst Hf))|].
-  intros a x. cbn. rewrite (snd Hf a x). symmetry. apply scale_neg_r.
+  transitivity (g (a • f x)).
+  - apply (func_proper g). apply map_scale.
+  - apply map_scale.
 Qed.
 
-(** Each vector gives a linear map from the regular module. *)
+(** Scalar multiplication defines the linear map sending one to
+    the chosen vector. *)
 
-(** 每个向量给出从正则模出发的线性映射。 *)
+(** 数乘给出把一送到指定向量的线性映射。 *)
 
 #[program]
-Definition orbit_linear (V : LeftModule R)
-    (x : V)
-  : LinearMapS (RegularModule R) V
-  := (orbit_resp x; (orbit_additive x, _)).
+Definition orbit_linear (V : LeftModule R) (x : V)
+  : LinearMap (RegularModule R) V
+  := @MakeLinearMap _ _ _ (orbit_resp x)
+      (orbit_additive x) {|map_scale := _|}.
 Next Obligation. apply scale_mul. Qed.
 
 End Linearity.

@@ -163,22 +163,26 @@ Next Obligation.
   rewrite comp_id_l, element_unit_eval in H. exact H.
 Qed.
 
-Program Definition element_monoid_map {A B : CartMonoid}
+#[program]
+Definition element_monoid_map {A B : CartMonoid}
     (f : MonoidHomS A B)
-  : MonoidMapS (ElementMonoid X A) (ElementMonoid X B)
-  := (MakeFunS_resp {|resp_func x := f.1 ∘ x|}; _).
+  : MonoidMap (ElementMonoid X A) (ElementMonoid X B)
+  := @MakeMonoidMap _ _ (MakeFunS_resp {|resp_func x := f.1 ∘ x|})
+    {|map_mul := _|} {|map_one := _|}.
 Next Obligation.
   intros x y E. apply comp_proper; [reflexivity | exact E].
 Qed.
 Next Obligation.
-  destruct f as [f [Hu Hm]]. split.
-  - change (f ∘ (e[A] ∘ ![X]) ≈ e[B] ∘ !).
-    rewrite <- comp_assoc, Hu. reflexivity.
-  - intros x y.
-    change (f ∘ (m[A] ∘ ⟨x,y⟩) ≈ m[B] ∘ ⟨f ∘ x,f ∘ y⟩).
-    setoid_rewrite cartesian_tensor_map in Hm.
-    rewrite <- comp_assoc, Hm, comp_assoc.
-    apply comp_proper; [reflexivity | apply product_comp_l].
+  destruct f as [f [Hu Hm]].
+  change (f ∘ (m[A] ∘ ⟨x,y⟩) ≈ m[B] ∘ ⟨f ∘ x,f ∘ y⟩).
+  setoid_rewrite cartesian_tensor_map in Hm.
+  rewrite <- comp_assoc, Hm, comp_assoc.
+  apply comp_proper; [reflexivity | apply product_comp_l].
+Qed.
+Next Obligation.
+  destruct f as [f [Hu Hm]].
+  change (f ∘ (e[A] ∘ ![X]) ≈ e[B] ∘ !).
+  rewrite <- comp_assoc, Hu. reflexivity.
 Qed.
 
 End ElementGroups.

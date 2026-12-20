@@ -36,9 +36,12 @@ Minks.Mixin HasScalarAction
       : linear_scope
   ; scale_proper :: Proper ([≈S] ==> [≈S] ==> [≈S]) scale
   ; scale_one (x : V) : 1 • x ≈S x
-  ; scale_mul (a b : R) (x : V) : (a ⋅ b) • x ≈S a • (b • x)
-  ; scale_add (a b : R) (x : V) : (a + b) • x ≈S a • x + b • x
-  ; scale_sum (a : R) (x y : V) : a • (x + y) ≈S a • x + a • y
+  ; scale_mul (a b : R) (x : V)
+    : (a ⋅ b) • x ≈S a • (b • x)
+  ; scale_add (a b : R) (x : V)
+    : (a + b) • x ≈S a • x + b • x
+  ; scale_sum (a : R) (x y : V)
+    : a • (x + y) ≈S a • x + a • y
   }.
 
 Arguments scale {_ _ _} _%_ring _%_add.
@@ -54,7 +57,7 @@ Notation "a • x"
 Minks.Struct LeftModule@{u e l v p k s t}
     (R : Ring@{u e l})
   over  vectors : AbGroup@{v p k}
-  with  hasScalarAction as hasScalarAction
+  with  hasScalarAction
           : HasScalarAction@{s t k l u e v p} [R, vectors].
 
 (** A field supplies the scalar ring. There is no
@@ -73,7 +76,7 @@ Definition VectorSpace (K : Field)
 #[program]
 Definition RegularModule (R : Ring)
   : LeftModule R
-  := MakeLeftModule R (RngToAbGroup R)
+  := MakeLeftModule R (AbGroupOfHasAbGroup R)
     {|scale a x := a ⋅ x
     ; scale_proper := _
     ; scale_one := _
@@ -109,7 +112,8 @@ Definition scale_resp (a : R)
   : V →r V
   := MakeFunS_resp {|resp_func x := a • x|}.
 Next Obligation.
-  intros x y H. apply scale_proper; [reflexivity|exact H].
+  intros x y H. apply scale_proper;
+    [reflexivity|exact H].
 Qed.
 
 #[program]
@@ -121,12 +125,12 @@ Next Obligation.
 Qed.
 
 Lemma scale_additive (a : R)
-  : is_additive (scale_resp a).
-Proof. intros x y. apply scale_sum. Qed.
+  : IsMagmaMap V V (scale_resp a).
+Proof. constructor. intros x y. exact (scale_sum a x y). Qed.
 
 Lemma orbit_additive (x : V)
-  : @is_additive (RngToAbGroup R) V (orbit_resp x).
-Proof. intros a b. apply scale_add. Qed.
+  : IsMagmaMap (AbGroupOfHasAbGroup R) V (orbit_resp x).
+Proof. constructor. intros a b. exact (@scale_add R V _ a b x). Qed.
 
 Lemma scale_zero_l (x : V)
   : (0 : R) • x ≈S 0.

@@ -161,11 +161,13 @@ Leave two spaces after `over` and `with`, one after `extends` and
 `exports`. Align later entries with the first. Start `exports` on its
 own line. Keep an ordered key list together when possible. A long
 component type starts with `:` two spaces beyond the component name.
+Keep [default projection names](HierarchyDevelopment.md#components-and-shared-choices).
+Use `as` only to rename an inherited key.
 
 ```coq
 Minks.Struct Magma@{u p l}
   over  baseSet : SetC@{u p}
-  with  hasMagma as hasMagma : HasMagma@{l u p}.
+  with  hasMagma : HasMagma@{l u p}.
 
 Minks.Struct Rng
   extends Semigroup
@@ -200,8 +202,8 @@ Definition FreeMonoidF
   : Fct SetCat MonoidCat
   := FreeFct U.
 
-Definition AddMapS (A B : AbGroup)
-  := MonoidMapS A B.
+Definition VectorSpaceCat (K : Field)
+  := ModuleCat K.
 ```
 
 Short section-local `Let` bindings may keep their type beside the name,
@@ -409,20 +411,19 @@ one two-space step from the outer `{|` or `;`. This puts the inner
 after the inner `|}`. See [Yoneda.v](../../theories/Cat/Coend/Yoneda.v).
 
 ```coq
-Program Definition RestrictedInclusionF
+#[program]
+Definition RestrictedInclusionF
   : Fct RestrictedCat C
   := MakeFct
     {|fobj := j
-    ; fmap _ _ f := f.1
+    ; fmap _ _ := underlying R
     ; isFct :=
       {|fmap_proper := _
-      ; fmap_id := _
-      ; fmap_comp := _
+      ; fmap_id := underlying_id R
+      ; fmap_comp _ _ _ := underlying_comp R
       |}
     |}.
 Next Obligation. intros f g E. exact E. Qed.
-Next Obligation. reflexivity. Qed.
-Next Obligation. reflexivity. Qed.
 ```
 
 ## Algebra notation
@@ -432,17 +433,34 @@ Open only the scopes needed by the current module or section.
 | Scope | Delimiter | Interpretation |
 | --- | --- | --- |
 | `algebra_scope` | `%alg` | One operation written as `⋅`, with `1` and `⁻¹` when available |
-| `additive_scope` | `%add` | The same operation written as `+`, with `0` and unary `-` when available |
+| `additive_scope` | `%add` | A commutative operation written as `+`, with `0` and unary `-` when available |
 | `ring_scope` | `%ring` | Distinct additive and multiplicative operations on the same setoid |
 | `linear_scope` | `%lin` | Scalar action `a • x` |
 
-For an abelian group, use `Local Open Scope additive_scope.` to read the
-group laws additively. The notation follows the operation, unit and inverse
-as soon as each is available. It requires no commutativity.
+Open `additive_scope` locally. Each operation reads a packed projection.
 
-For a ring, use `ring_scope` to select the additive components. Writing
-`(x + y)%add` on the underlying multiplicative structure can select
-multiplication. In module theory, open `additive_scope` for vector sums
+| Form | Bundle | Introduced in |
+| --- | --- | --- |
+| `x + y` | `CommMagma` | `Algebra.Magma.Commutative` |
+| `0` | `CommMonoid` | `Algebra.Monoid.Core` |
+| `- x` | `AbGroup` | `Algebra.Group.Abelian` |
+
+On a bare setoid, hand-written canonical packers can recover the bundle
+from the available components. When several operations commute, bind
+the operands at the intended bundle before combining them. Otherwise
+the left operand can change which operation is inferred.
+See [the Boolean example](../../tests/algebra/CanonicalPacking.v).
+
+For a ring, use `ring_scope` to write both operations. The independent
+`RingOps` view selects `⋅`, `+` and `0` by key. Register the views
+discovered in the same module as canonical. For structures in another
+module, expose the same keys on the new carrier as in `FieldToRingOps`.
+The multiplicative monoid supplies `1`. The commutative parent of a
+commutative ring carries multiplication. To use `%add` for its additive
+group, select the group explicitly with
+`(0 + (x : AbGroupOfHasAbGroup R))%add`.
+For a magma law on the sum alone, use `MakeMagma R (Ring_hasAdd R)`.
+In module theory, open `additive_scope` for vector sums
 and `linear_scope` for the action. In `(a + 0) • (x + 0)`, the entire
 left operand uses `%ring` and the entire right operand uses `%add`.
 Use `%ring` for scalar sums outside the action in this context.

@@ -1,80 +1,93 @@
 From Cats Require Export
   Algebra.Magma.Morphism
   Algebra.Monoid.Core.
-From Cats.Set Require Import
-  Subset.
 
 #[local]
 Open Scope algebra_scope.
 
-(** * Homomorphisms of Setoid Monoids
+(** * Monoid Homomorphisms
 
-    Add preservation of the unit to the magma law. Keep both witnesses
-    on the same setoid map so its first projection is still the map. *)
+    A monoid map preserves the unit in addition to the operation.
+    [IsMonoidMap] collects both laws on a fixed map. *)
 
-(** * 广集幺半群的同态
+(** * 幺半群同态
 
-    在原群同态条件上增加保单位元条件。两个见证附在同一个广集映射上，
-    第一投影仍直接给出映射。 *)
+    幺半群同态除了保持运算，还保持单位元。
+    [IsMonoidMap] 汇集固定映射上的两条定律。 *)
 
-Definition is_monoid_map (M N : Monoid)
-    (f : M →r N)
-  := f 1 ≈S 1 ∧ is_magma_map M N f.
+Minks.Mixin IsUnital (M N : Monoid) (f : M →r N)
+  :=
+  { map_one : f 1 ≈S 1 }.
+
+Arguments map_one {_ _ _ _}.
+
+Minks.Struct MonoidMap (M N : Monoid)
+  extends MagmaMap M N
+  with  isUnital : IsUnital [M, N, underlyingMap]
+  exports IsMonoidMap [underlyingMap].
+
+Arguments MakeMonoidMap {_ _} _ {_ _}.
+Arguments MonoidMapOfMagmaMap {_ _} _ _.
+
+(** Both requirements are invariant under pointwise equality. *)
+
+(** 保幺性和保运算性均在逐点相等下不变。 *)
 
 #[global]
-Instance is_monoid_map_proper
-    (M N : Monoid)
+Instance IsUnital_proper (M N : Monoid)
   : Proper (carrier_equiv (M →S N) ==> iffT)
-      (is_monoid_map M N).
+    (IsUnital M N).
 Proof.
-  intros f g E. split; intros [Hu Hm]; split.
-  - rewrite <- (E 1). exact Hu.
-  - exact (fst (is_magma_map_proper M N f g E) Hm).
-  - rewrite (E 1). exact Hu.
-  - exact (snd (is_magma_map_proper M N f g E) Hm).
+  intros f g E. split; intro H; constructor.
+  - rewrite <- (E 1). apply map_one.
+  - rewrite (E 1). apply map_one.
 Qed.
 
-Definition MonoidMapS (M N : Monoid)
-  : SetC
-  := SubsetS (M →S N) (is_monoid_map M N).
+#[global]
+Instance IsMonoidMap_proper (M N : Monoid)
+  : Proper (carrier_equiv (M →S N) ==> iffT) (IsMonoidMap M N).
+Proof.
+  intros f g E. split; intros [Hm Hu]; constructor.
+  - rewrite <- E. exact Hm.
+  - rewrite <- E. exact Hu.
+  - rewrite E. exact Hm.
+  - rewrite E. exact Hu.
+Qed.
 
-Lemma is_monoid_map_id (M : Monoid)
-  : is_monoid_map M M id_resp.
-Proof. split; [reflexivity | apply is_magma_map_id]. Qed.
+#[global, program]
+Instance id_resp_IsUnital (M : Monoid)
+  : IsUnital M M id_resp
+  := {|map_one := _|}.
+Next Obligation. reflexivity. Qed.
 
-Lemma is_monoid_map_comp (M N P : Monoid)
+#[global, program]
+Instance comp_resp_IsUnital {M N P : Monoid}
     (g : N →r P) (f : M →r N)
-    (Hg : is_monoid_map N P g)
-    (Hf : is_monoid_map M N f)
-  : is_monoid_map M P (g ∘r f).
-Proof.
-  split.
-  - transitivity (g 1).
-    + exact (func_proper g _ _ (fst Hf)).
-    + exact (fst Hg).
-  - exact (is_magma_map_comp M N P g f (snd Hg) (snd Hf)).
+    `{!IsUnital N P g} `{!IsUnital M N f}
+  : IsUnital M P (g ∘r f)
+  := {|map_one := _|}.
+Next Obligation.
+  transitivity (g 1).
+  - apply (func_proper g). apply map_one.
+  - apply map_one.
 Qed.
 
-Definition monoid_map_id (M : Monoid)
-  : MonoidMapS M M
-  := (id_resp; is_monoid_map_id M).
+(** A packed map reaches its setoid through the magma view.
+    Match that path for identities and compositions before
+    reverse packing can choose a different monoid. *)
 
-(** Composition retains both preservation laws. *)
+(** 打包映射经过原群视图得到广集。恒等与复合先匹配这条路径，
+    避免逆向装配选取不同的幺半群。 *)
 
-(** 复合保留两条保持律。 *)
+#[global]
+Instance magma_id_IsUnital (M : Monoid)
+  : IsUnital M M (@id_resp (M : Magma))
+  := id_resp_IsUnital M.
 
-Definition monoid_map_comp {M N P : Monoid}
-    (g : MonoidMapS N P) (f : MonoidMapS M N)
-  : MonoidMapS M P
-  := (g.1 ∘r f.1;
-      is_monoid_map_comp M N P g.1 f.1 g.2 f.2).
-
-(** Forgetting the unit drops only its preservation witness.
-    Forgetting multiplication as well recovers the setoid map. *)
-
-(** 忘掉单位元只删除保单位元见证。再忘掉乘法便得到底层广集映射。 *)
-
-Definition monoid_map_to_magma {M N : Monoid}
-    (f : MonoidMapS M N)
-  : MagmaMapS M N
-  := (f.1; snd f.2).
+#[global]
+Instance magma_comp_IsUnital {M N P : Monoid}
+    (g : (N : Magma) →r (P : Magma))
+    (f : (M : Magma) →r (N : Magma))
+    `{!IsUnital N P g} `{!IsUnital M N f}
+  : IsUnital M P (g ∘r f)
+  := comp_resp_IsUnital (N := N) g f.

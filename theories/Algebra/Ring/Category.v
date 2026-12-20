@@ -4,25 +4,71 @@ From Cats Require Export
   Algebra.Group.Category.
 From Cats Require Import
   Cat.Groupoid.CoreGpd
-  Cat.Restricted.
+  Cat.Restricted
+  Instance.Set.Core.
 
 #[local]
 Open Scope ring_scope.
 
 (** * The Category of Rings
 
-    Restrict multiplicative monoid maps to additive ones.
-    Each hom-setoid is [RingMapS R S]. *)
+    Restrict multiplicative monoid maps by requiring the same
+    preservation law on the additive magmas. *)
 
 (** * 环范畴
 
-    将乘法幺半群同态限制为保加法的同态，
-    得到态射广集 [RingMapS R S]。 *)
+    对乘法幺半群同态再要求同一条原群同态律作用于加法。 *)
+
+#[program]
+Definition RingRestriction
+  : HomRestriction MonoidCat Ring RingToMonoid
+  :=
+  {|arrow := RingMap
+  ; underlying := RingMapToMonoidMap
+  ; lift_id _ := id_resp
+  ; lift_comp _ _ _ g f := g ∘r f
+  ; underlying_id := _
+  ; underlying_comp := _
+  |}.
+Next Obligation. intro x. reflexivity. Qed.
+Next Obligation. intro x. reflexivity. Qed.
 
 Definition RingCat
   : Cat
-  := @RestrictedCat MonoidCat Ring RingToMonoid
-       is_ring_map is_ring_map_id is_ring_map_comp.
+  := RestrictedCat RingRestriction.
+
+Definition RingToMonoidF
+  : Fct RingCat MonoidCat
+  := RestrictedInclusionF RingRestriction.
+
+Definition RingForgetF
+  : Fct RingCat SetCat
+  := MonoidForgetF ∘F RingToMonoidF.
+
+#[global]
+Instance ring_map_proper (R S : Ring)
+  : Proper (@HomEq RingCat R S ==> [≈S]) (RingMapToFunS_resp R S)
+  := fmap_proper (IsFct := isFct RingForgetF).
+
+(** The other forgetful functor retains addition. *)
+
+(** 另一个忘却函子保留加法。 *)
+
+#[program]
+Definition RingToAbGroupF
+  : Fct RingCat AbGroupCat
+  := MakeFct
+    {|fobj R := AbGroupOfHasAbGroup R
+    ; fmap _ _ := ring_add_map
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
+Next Obligation. intros f g E x. apply E. Qed.
+Next Obligation. intro x. reflexivity. Qed.
+Next Obligation. intro x. reflexivity. Qed.
 
 (** * Units and Automorphisms
 
@@ -55,7 +101,8 @@ Proof.
     apply (@one_ne_zero D).
     transitivity (x ⋅ y).
     + symmetry. exact R.
-    + rewrite E, mul_zero_l. reflexivity.
+    + rewrite E.
+      exact (mul_zero_l (IsAbsorbing := Rng_IsAbsorbing (R := D)) y).
 Defined.
 
 (** ** The Group Comparison
@@ -72,27 +119,29 @@ Context (D : DivRing).
 
 #[program]
 Definition NonzeroToUnit
-  : MonoidMapS (NonzeroGroup D) (UnitGroup D)
-  := (MakeFunS_resp
-        {|resp_func x := (x.1; fst (nonzero_iff_iso x.1) x.2)|}; _).
+  : MonoidMap (NonzeroGroup D) (UnitGroup D)
+  := @MakeMonoidMap _ _
+    (MakeFunS_resp
+      {|resp_func x := (x.1; fst (nonzero_iff_iso x.1) x.2)|})
+    {|map_mul := _|} {|map_one := _|}.
 Next Obligation. intros x y H. exact H. Qed.
 Next Obligation.
-  split.
-  - change ((1 : D) ≈S 1). reflexivity.
-  - intros x y. change (x.1 ⋅ y.1 ≈S x.1 ⋅ y.1). reflexivity.
+  change (x.1 ⋅ y.1 ≈S x.1 ⋅ y.1). reflexivity.
 Qed.
+Next Obligation. change ((1 : D) ≈S 1). reflexivity. Qed.
 
 #[program]
 Definition UnitToNonzero
-  : MonoidMapS (UnitGroup D) (NonzeroGroup D)
-  := (MakeFunS_resp
-        {|resp_func x := (x.1; snd (nonzero_iff_iso x.1) x.2)|}; _).
+  : MonoidMap (UnitGroup D) (NonzeroGroup D)
+  := @MakeMonoidMap _ _
+    (MakeFunS_resp
+      {|resp_func x := (x.1; snd (nonzero_iff_iso x.1) x.2)|})
+    {|map_mul := _|} {|map_one := _|}.
 Next Obligation. intros x y H. exact H. Qed.
 Next Obligation.
-  split.
-  - change ((1 : D) ≈S 1). reflexivity.
-  - intros x y. change (x.1 ⋅ y.1 ≈S x.1 ⋅ y.1). reflexivity.
+  change (x.1 ⋅ y.1 ≈S x.1 ⋅ y.1). reflexivity.
 Qed.
+Next Obligation. change ((1 : D) ≈S 1). reflexivity. Qed.
 
 #[program]
 Definition NonzeroUnitIso

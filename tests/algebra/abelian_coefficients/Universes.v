@@ -1,6 +1,5 @@
 From Cats Require Import
-  Algebra.Group.Equation
-  Algebra.Monoid.Commutative.
+  Algebra.Group.Equation.
 
 Local Open Scope algebra_scope.
 

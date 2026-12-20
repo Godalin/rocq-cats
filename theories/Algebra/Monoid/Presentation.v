@@ -47,20 +47,20 @@ Defined.
 
 #[program]
 Definition MonoidMapF {M N : Monoid}
-    (f : MonoidMapS M N)
+    (f : MonoidMap M N)
   : Fct (MonoidOneObjCat M) (MonoidOneObjCat N)
   := MakeFct
     {|fobj _ := tt
-    ; fmap _ _ x := f.1 x
+    ; fmap _ _ x := f x
     ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
       ; fmap_comp := _
       |}
     |}.
-Next Obligation. exact (func_proper f.1). Qed.
-Next Obligation. exact (fst f.2). Qed.
-Next Obligation. apply (snd f.2). Qed.
+Next Obligation. exact (func_proper f). Qed.
+Next Obligation. apply map_one. Qed.
+Next Obligation. apply map_mul. Qed.
 
 #[program]
 Definition MonoidOneObjF
@@ -93,16 +93,17 @@ Definition OneObjMonoid (C : OneObj)
 #[program]
 Definition one_monoid_map {C D : OneObj}
     (F : Fct C D)
-  : MonoidMapS (OneObjMonoid C) (OneObjMonoid D)
-  := (MakeFunS_resp {|resp_func := one_map F|}; _).
+  : MonoidMap (OneObjMonoid C) (OneObjMonoid D)
+  := @MakeMonoidMap _ _ (MakeFunS_resp {|resp_func := one_map F|})
+    {|map_mul := _|} {|map_one := _|}.
 Next Obligation.
-  split.
-  - change (sole_arrow (fmap F id[sole C]) ≈ id[sole D]).
-    rewrite fmap_id. apply sole_arrow_id.
-  - intros x y.
-    change (sole_arrow (fmap F (x ∘ y))
-      ≈ sole_arrow (fmap F x) ∘ sole_arrow (fmap F y)).
-    rewrite fmap_comp. apply sole_arrow_comp.
+  change (sole_arrow (fmap F (x ∘ y))
+    ≈ sole_arrow (fmap F x) ∘ sole_arrow (fmap F y)).
+  rewrite fmap_comp. apply sole_arrow_comp.
+Qed.
+Next Obligation.
+  change (sole_arrow (fmap F id[sole C]) ≈ id[sole D]).
+  rewrite fmap_id. apply sole_arrow_id.
 Qed.
 
 #[program]
@@ -150,14 +151,15 @@ Next Obligation. exact (sole_arrow_comp f g). Qed.
 #[program]
 Definition MonoidOneObjRoundtripN
   : OneObjMonoidF ∘F MonoidOneObjF ⇒ @IdF MonoidCat
-  := MakeNat {|nt M := monoid_map_id M|} {|nat_naturality := _|}.
+  := MakeNat {|nt M := MakeMonoidMap id_resp|}
+      {|nat_naturality := _|}.
 Next Obligation. intro x. reflexivity. Qed.
 
 Definition monoid_one_obj_roundtrip_iso
   : OneObjMonoidF ∘F MonoidOneObjF ≅N @IdF MonoidCat.
 Proof.
   exists MonoidOneObjRoundtripN. intro M.
-  exists (monoid_map_id M). split; intro x; reflexivity.
+  exists (MakeMonoidMap id_resp). split; intro x; reflexivity.
 Defined.
 
 #[program]

@@ -5,7 +5,7 @@ From Cats Require Import
   Algebra.Group.Equation.
 From Cats.Set Require Import
   Constant
-  Subset.
+  Induced.
 
 #[local]
 Open Scope algebra_scope.
@@ -22,11 +22,11 @@ Open Scope algebra_scope.
     的逆按指定相等关系相等。 *)
 
 Lemma group_map_inv {G H : Group}
-    (f : MonoidMapS G H) (x : G)
-  : f.1 (x⁻¹) ≈S (f.1 x)⁻¹.
+    (f : MonoidMap G H) (x : G)
+  : f (x⁻¹) ≈S (f x)⁻¹.
 Proof.
   apply inv_unique.
-  rewrite <- (snd f.2), mul_inv_l. exact (fst f.2).
+  rewrite <- map_mul, mul_inv_l. apply map_one.
 Qed.
 
 (** The image of the unit is idempotent. Cancellation in the target
@@ -38,17 +38,28 @@ Qed.
 
 Lemma magma_map_unit {G : Group} {M : Monoid}
     {f : M →r G}
-    (H : is_magma_map M G f)
+    (H : IsMagmaMap M G f)
   : f 1 ≈S 1.
 Proof.
   apply (mul_cancel_l (f 1)).
-  rewrite <- (H 1 1), mul_unit_l, mul_unit_r. reflexivity.
+  transitivity (f (1 ⋅ 1)).
+  - symmetry. exact (map_mul (IsMagmaMap := H) 1 1).
+  - rewrite mul_unit_l, mul_unit_r. reflexivity.
 Qed.
+
+(** Recover the unit by cancellation in the target. *)
+
+(** 用目标群的消去律恢复保幺性。 *)
+
+Definition MonoidMapOfMul {M : Monoid} {G : Group}
+    (f : MagmaMap M G)
+  : MonoidMap M G
+  := MonoidMapOfMagmaMap f
+      {|map_one := magma_map_unit (MagmaMap_isMultiplicative M G f)|}.
 
 (** ** Additive Maps
 
-    A respectful map preserving sums preserves zero by cancellation.
-    It then takes negatives to negatives by uniqueness. *)
+    On abelian groups the same magma law expresses additivity. *)
 
 (** ** 加法映射
 
@@ -58,12 +69,7 @@ Qed.
 Open Scope additive_scope.
 
 Section AdditiveMaps.
-Context {A B : AbGroup}.
-
-Definition is_additive (f : A →r B)
-  := is_magma_map A B f.
-
-Context {f : A →r B} (H : is_additive f).
+Context {A B : AbGroup} {f : A →r B} (H : IsMagmaMap A B f).
 
 Lemma additive_zero
   : f 0 ≈S 0.
@@ -72,31 +78,32 @@ Proof. exact (magma_map_unit H). Qed.
 Lemma additive_neg (x : A)
   : f (- x) ≈S - (f x).
 Proof.
-  apply (@inv_unique B). rewrite <- (H (- x) x), mul_inv_l.
+  apply (@inv_unique B).
+  rewrite <- (map_mul (IsMagmaMap := H) (- x) x), mul_inv_l.
   apply additive_zero.
 Qed.
 
 End AdditiveMaps.
 
-Definition AddMapS (A B : AbGroup)
-  := MonoidMapS A B.
+(** Preservation of sums suffices to construct a group map. *)
+
+(** 仅需保持加法即可构造群同态。 *)
 
 Definition AddMapOfSums {A B : AbGroup}
-    {f : A →r B}
-    (H : is_additive f)
-  : AddMapS A B
-  := (f; (additive_zero H, H)).
+    {f : A →r B} (H : IsMagmaMap A B f)
+  : MonoidMap A B
+  := MonoidMapOfMul f.
+
+Arguments AddMapOfSums {_ _ _} & _.
 
 (** ** Pointwise Addition
 
-    Two maps into an additive group can be added and negated
-    pointwise. Use these operations on any subset closed under
-    them and containing the zero map. *)
+    Lift the abelian group laws along evaluation. Only the
+    pointwise behaviour of the three operations is needed. *)
 
 (** ** 逐点加法
 
-    到加法群的映射可以逐点相加和取负。
-    对这些运算封闭且包含零映射的任意子集都继承加法群结构。 *)
+    沿求值提升阿贝尔群律，只需给出三种运算的逐点行为。 *)
 
 Section Pointwise.
 Context {A : SetC} {B : AbGroup}.
@@ -113,30 +120,31 @@ Definition neg_resp (f : A →r B)
   := MakeFunS_resp {|resp_func x := - (f x)|}.
 Next Obligation. intros x y H. rewrite H. reflexivity. Qed.
 
-Context (P : (A →r B) → Type)
-  (Psum : ∀ f g, P f → P g → P (sum_resp f g))
-  (Pzero : P (const[A] (0 : B)))
-  (Pneg : ∀ f, P f → P (neg_resp f)).
+Context {F : Type} (eval : F → A →r B)
+  (add : F → F → F) (zero : F) (neg : F → F)
+  (add_at : ∀ f g x, eval (add f g) x ≈S eval f x + eval g x)
+  (zero_at : ∀ x, eval zero x ≈S 0)
+  (neg_at : ∀ f x, eval (neg f) x ≈S - (eval f x)).
 
-(** The three closure witnesses select the subgroup of maps. *)
+(** Compare the represented maps pointwise. *)
 
-(** 三项封闭性见证给出映射的子群结构。 *)
+(** 逐点比较所表示的映射。 *)
 
 #[program]
-Definition SubsetS_HasAbGroup
-  : HasAbGroup (SubsetS (A →S B) P)
+Definition InducedS_HasAbGroup
+  : HasAbGroup (InducedS (A →S B) F eval)
   := MakeHasAbGroup _
-    {|mul f g := (sum_resp f.1 g.1; Psum f.1 g.1 f.2 g.2)
+    {|mul := add
     ; mul_proper := _
     |}
     {|mul_assoc := _|}
-    {|mul_unit := (const[A] (0 : B); Pzero)
+    {|mul_unit := zero
     ; isUnit :=
       {|mul_unit_l := _
       ; mul_unit_r := _
       |}
     |}
-    {|inv f := (neg_resp f.1; Pneg f.1 f.2)
+    {|inv := neg
     ; isInv :=
       {|mul_inv_l := _
       ; mul_inv_r := _
@@ -144,14 +152,23 @@ Definition SubsetS_HasAbGroup
     |}
     {|mul_comm := _|}.
 Next Obligation.
-  intros f f' E g g' H x. apply mul_proper; [apply E|apply H].
+  intros f f' E g g' H x. rewrite !add_at.
+  apply mul_proper; [apply E|apply H].
 Qed.
-Next Obligation. intro t. apply mul_assoc. Qed.
-Next Obligation. intro t. apply mul_unit_l. Qed.
-Next Obligation. intro t. apply mul_unit_r. Qed.
-Next Obligation. intro t. apply mul_inv_l. Qed.
-Next Obligation. intro t. apply mul_inv_r. Qed.
-Next Obligation. intro t. apply mul_comm. Qed.
+Next Obligation. intro t. rewrite !add_at. apply mul_assoc. Qed.
+Next Obligation.
+  intro t. rewrite add_at, zero_at. apply mul_unit_l.
+Qed.
+Next Obligation.
+  intro t. rewrite add_at, zero_at. apply mul_unit_r.
+Qed.
+Next Obligation.
+  intro t. rewrite add_at, neg_at, zero_at. apply mul_inv_l.
+Qed.
+Next Obligation.
+  intro t. rewrite add_at, neg_at, zero_at. apply mul_inv_r.
+Qed.
+Next Obligation. intro t. rewrite !add_at. apply mul_comm. Qed.
 
 End Pointwise.
 
@@ -167,42 +184,30 @@ End Pointwise.
 Section Sums.
 Context {A B : AbGroup}.
 
-Lemma sum_additive {f g : A →r B}
-    (H : is_additive f) (K : is_additive g)
-  : is_additive (sum_resp f g).
-Proof.
-  intros x y. cbn. rewrite (H x y), (K x y).
+#[global, program]
+Instance sum_resp_IsMagmaMap {f g : A →r B}
+    `{!IsMagmaMap A B f} `{!IsMagmaMap A B g}
+  : IsMagmaMap A B (sum_resp f g)
+  := {|map_mul := _|}.
+Next Obligation.
+  cbn. rewrite !map_mul.
   exact (@mul_interchange B _ (f x) (f y) (g x) (g y)).
 Qed.
 
-Lemma neg_additive {f : A →r B}
-    (H : is_additive f)
-  : is_additive (neg_resp f).
-Proof.
-  intros x y. cbn. rewrite (H x y).
+#[global, program]
+Instance neg_resp_IsMagmaMap {f : A →r B}
+    `{!IsMagmaMap A B f}
+  : IsMagmaMap A B (neg_resp f)
+  := {|map_mul := _|}.
+Next Obligation.
+  cbn. rewrite map_mul.
   exact (@inv_mul_comm B _ (f x) (f y)).
 Qed.
 
-Lemma zero_additive
-  : @is_additive A B (const[A] (0 : B)).
-Proof. intros x y. symmetry. apply mul_unit_l. Qed.
+#[global, program]
+Instance zero_IsMagmaMap
+  : IsMagmaMap A B (const[A] (0 : B))
+  := {|map_mul := _|}.
+Next Obligation. symmetry. apply mul_unit_l. Qed.
 
 End Sums.
-
-(** Additive maps form an abelian group under pointwise addition. *)
-
-(** 加性映射按逐点加法构成阿贝尔群。 *)
-
-#[global, program]
-Instance AddMapS_HasAbGroup
-    (A B : AbGroup)
-  : HasAbGroup (AddMapS A B)
-  := @SubsetS_HasAbGroup A B (is_monoid_map A B) _ _ _.
-Next Obligation.
-  rename X into Hf, X0 into Hg.
-  exact (AddMapOfSums (sum_additive (snd Hf) (snd Hg))).2.
-Qed.
-Next Obligation. exact (AddMapOfSums (@zero_additive A B)).2. Qed.
-Next Obligation.
-  rename X into Hf. exact (AddMapOfSums (neg_additive (snd Hf))).2.
-Qed.

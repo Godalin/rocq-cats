@@ -62,6 +62,8 @@ Proof. destruct x as [[a b] c]. repeat split; reflexivity. Qed.
 (** 其选定逆读取反向轮换，不选择原像。 *)
 
 Lemma bool_triple_action_cycle_inv (x : BoolTripleMonoid)
-  : @fmap _ _ BoolTripleAutActionF tt tt (BoolTripleSwap23Aut ⋅ BoolTripleSwap12Aut)⁻¹ x ≈S
-      ((snd x, fst (fst x)), snd (fst x)).
+  : @fmap _ _ BoolTripleAutActionF tt tt
+      (BoolTripleSwap23Aut ⋅ BoolTripleSwap12Aut
+        : BoolTripleAutGroup)⁻¹ x
+    ≈S ((snd x, fst (fst x)), snd (fst x)).
 Proof. destruct x as [[a b] c]. repeat split; reflexivity. Qed.

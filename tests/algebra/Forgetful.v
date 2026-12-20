@@ -18,26 +18,27 @@ Example magma_forget_not_full : ¬ is_full MagmaForgetF.
 Proof.
   intro H.
   destruct (H BoolS_Group BoolS_Group xor_true) as [g E].
-  change (carrier_equiv (BoolS_Group →S BoolS_Group) g.1 xor_true) in E.
-  assert (K : is_magma_map BoolS_Group BoolS_Group xor_true).
-  { rewrite <- E. exact g.2. }
-  specialize (K false false). discriminate.
+  change (carrier_equiv (BoolS_Group →S BoolS_Group) g xor_true) in E.
+  assert (K : IsMagmaMap BoolS_Group BoolS_Group xor_true).
+  { rewrite <- E. apply MagmaMap_isMultiplicative. }
+  pose proof (map_mul (IsMagmaMap := K) false false) as Hmul.
+  discriminate.
 Qed.
 
+#[program]
 Definition and_zero
-  : MagmaMapS BoolCommRing BoolCommRing.
-Proof.
-  exists (const[BoolCommRing] (false : BoolCommRing)).
-  intros x y. reflexivity.
-Defined.
+  : MagmaMap BoolCommRing BoolCommRing
+  := @MakeMagmaMap _ _ (const[BoolCommRing] (false : BoolCommRing))
+    {|map_mul := _|}.
+Next Obligation. reflexivity. Qed.
 
-Lemma and_zero_not_unital (g : MonoidMapS BoolCommRing BoolCommRing)
-  : ¬ carrier_equiv (BoolCommRing →S BoolCommRing) g.1 and_zero.1.
+Lemma and_zero_not_unital (g : MonoidMap BoolCommRing BoolCommRing)
+  : ¬ carrier_equiv (BoolCommRing →S BoolCommRing) g and_zero.
 Proof.
   intro E.
-  assert (K : is_monoid_map BoolCommRing BoolCommRing and_zero.1).
-  { rewrite <- E. exact g.2. }
-  destruct K as [K _]. discriminate.
+  pose proof (map_one (IsUnital := MonoidMap_isUnital _ _ g)) as U.
+  specialize (E (1 : BoolCommRing)%alg).
+  rewrite E in U. discriminate.
 Qed.
 
 Example unit_forget_not_full : ¬ is_full MonoidToSemigroupF.
@@ -56,14 +57,14 @@ Qed.
 
 (** The full preimage on groups computes to the supplied map. *)
 
+#[program]
 Definition xor_zero
-  : MagmaMapS BoolS_Group BoolS_Group.
-Proof.
-  exists (const[BoolS_Group] (false : BoolS_Group)).
-  intros x y. reflexivity.
-Defined.
+  : MagmaMap BoolS_Group BoolS_Group
+  := @MakeMagmaMap _ _ (const[BoolS_Group] (false : BoolS_Group))
+    {|map_mul := _|}.
+Next Obligation. reflexivity. Qed.
 
 Example recovered_group_map
   : (fst group_to_semigroup_fully_faithful
-      BoolS_Group BoolS_Group xor_zero).1.1 true = false
+      BoolS_Group BoolS_Group xor_zero).1 true = false
   := eq_refl.

@@ -33,11 +33,11 @@ Universes u p l o h.
 Constraint u < p, p < l, l < o, o < h.
 
 Definition forward
-  : Fct GroupCat@{_ l _ u p} OneObjGpdCat@{_ l h _ _ _ o u p}
+  : Fct GroupCat@{_ l _ _ _ u p} OneObjGpdCat@{_ l h _ _ _ o u p}
   := GroupOneObjGpdF.
 
 Definition backward
-  : Fct OneObjGpdCat@{_ l h _ _ _ o u p} GroupCat@{_ l _ u p}
+  : Fct OneObjGpdCat@{_ l h _ _ _ o u p} GroupCat@{_ l _ _ _ u p}
   := OneObjGpdGroupF.
 
 Definition group_comparison

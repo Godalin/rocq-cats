@@ -85,26 +85,29 @@ Definition lower_semigroup_parent
 (** Actual multiplication is the originally chosen Kan output. *)
 
 Definition lower_product_value (x y : C)
-  : @mul _ (hasMagma lower_group) x y = two_sphere_kan_mul X b H x y
+  : @mul _ (Magma_hasMagma lower_group) x y
+    = two_sphere_kan_mul X b H x y
   := eq_refl.
 
 (** The unit is the original constant sphere. *)
 
 Definition lower_unit_value
-  : @mul_unit _ _ (hasUnit lower_group) = two_sphere_base X b
+  : @mul_unit _ _ (Monoid_hasUnit lower_group) = two_sphere_base X b
   := eq_refl.
 
 (** Inverse is the original actual left-candidate representative. *)
 
 Definition lower_inverse_value (x : C)
-  : @inv _ _ _ (hasInv lower_group) x = (@SphereKanLeftInverse X b K x).1
+  : @inv _ _ _ (Group_hasInv lower_group) x
+    = (@SphereKanLeftInverse X b K x).1
   := eq_refl.
 
 (** The existing map back to generated classes preserves multiplication. *)
 
 Definition lower_product_comparison (x y : C)
   : two_sphere_class_of_cylinder_resp X b KR KC
-      (@mul _ (hasMagma lower_group) x y) ≈S two_sphere_kan_mul X b H x y.
+      (@mul _ (Magma_hasMagma lower_group) x y)
+    ≈S two_sphere_kan_mul X b H x y.
 Proof.
   rewrite lower_product_value.
   exact (two_sphere_cylinder_class_recovery X b KR KC
@@ -115,7 +118,8 @@ Defined.
 
 Definition lower_unit_comparison
   : two_sphere_class_of_cylinder_resp X b KR KC
-      (@mul_unit _ _ (hasUnit lower_group)) ≈S two_sphere_base X b.
+      (@mul_unit _ _ (Monoid_hasUnit lower_group))
+    ≈S two_sphere_base X b.
 Proof.
   rewrite lower_unit_value.
   exact (two_sphere_cylinder_class_unit X b KR KC).
@@ -125,8 +129,8 @@ Defined.
 
 Definition lower_inverse_comparison (x : C)
   : two_sphere_class_of_cylinder_resp X b KR KC
-      (@inv _ _ _ (hasInv lower_group) x) ≈S
-      @inv _ _ _ (hasInv (TwoSphereClassGroup X b H K L)) x.
+      (@inv _ _ _ (Group_hasInv lower_group) x)
+    ≈S @inv _ _ _ (Group_hasInv (TwoSphereClassGroup X b H K L)) x.
 Proof.
   rewrite lower_inverse_value.
   exact (two_sphere_cylinder_class_recovery X b KR KC
@@ -151,23 +155,28 @@ Definition lower_target_recovery (x : C)
 Definition lower_inverse_proper (x y : C)
     (E : TwoSphereCylinderHomotopy X b x y)
   : TwoSphereCylinderHomotopy X b
-      (@inv _ _ _ (hasInv lower_group) x) (@inv _ _ _ (hasInv lower_group) y)
-  := @inv_proper (GroupToMonoid lower_group) _ (@isInv _ _ _ (hasInv lower_group)) x y E.
+      (@inv _ _ _ (Group_hasInv lower_group) x)
+      (@inv _ _ _ (Group_hasInv lower_group) y)
+  := @inv_proper (GroupToMonoid lower_group) _
+     (@isInv _ _ _ (Group_hasInv lower_group)) x y E.
 
 (** Generic involution returns an actual full relative cylinder. *)
 
 Definition lower_involution (x : C)
   : TwoSphereCylinderHomotopy X b
-      (@inv _ _ _ (hasInv lower_group) (@inv _ _ _ (hasInv lower_group) x)) x
+      (@inv _ _ _ (Group_hasInv lower_group)
+        (@inv _ _ _ (Group_hasInv lower_group) x)) x
   := @inv_inv lower_group x.
 
 (** Generic associativity is available on the same selected parent. *)
 
 Definition lower_associativity (x y z : C)
   : TwoSphereCylinderHomotopy X b
-      (@mul _ (hasMagma lower_group) (@mul _ (hasMagma lower_group) x y) z)
-      (@mul _ (hasMagma lower_group) x (@mul _ (hasMagma lower_group) y z))
-  := @mul_assoc _ _ (isSemigroup lower_group) x y z.
+      (@mul _ (Magma_hasMagma lower_group)
+        (@mul _ (Magma_hasMagma lower_group) x y) z)
+      (@mul _ (Magma_hasMagma lower_group) x
+        (@mul _ (Magma_hasMagma lower_group) y z))
+  := @mul_assoc _ _ (Semigroup_isSemigroup lower_group) x y z.
 
 (** Algebra and full Kan are still not selected by import. *)
 
@@ -255,26 +264,29 @@ Definition higher_semigroup_parent
 (** Actual multiplication is the originally chosen Kan output. *)
 
 Definition higher_product_value (x y : C)
-  : @mul _ (hasMagma higher_group) x y = two_sphere_kan_mul X b H x y
+  : @mul _ (Magma_hasMagma higher_group) x y
+    = two_sphere_kan_mul X b H x y
   := eq_refl.
 
 (** The unit is the original constant sphere. *)
 
 Definition higher_unit_value
-  : @mul_unit _ _ (hasUnit higher_group) = two_sphere_base X b
+  : @mul_unit _ _ (Monoid_hasUnit higher_group) = two_sphere_base X b
   := eq_refl.
 
 (** Inverse is the original actual left-candidate representative. *)
 
 Definition higher_inverse_value (x : C)
-  : @inv _ _ _ (hasInv higher_group) x = (@SphereKanLeftInverse X b K x).1
+  : @inv _ _ _ (Group_hasInv higher_group) x
+    = (@SphereKanLeftInverse X b K x).1
   := eq_refl.
 
 (** The existing map back to generated classes preserves multiplication. *)
 
 Definition higher_product_comparison (x y : C)
   : two_sphere_class_of_cylinder_resp X b KR KC
-      (@mul _ (hasMagma higher_group) x y) ≈S two_sphere_kan_mul X b H x y.
+      (@mul _ (Magma_hasMagma higher_group) x y)
+    ≈S two_sphere_kan_mul X b H x y.
 Proof.
   rewrite higher_product_value.
   exact (two_sphere_cylinder_class_recovery X b KR KC
@@ -285,7 +297,8 @@ Defined.
 
 Definition higher_unit_comparison
   : two_sphere_class_of_cylinder_resp X b KR KC
-      (@mul_unit _ _ (hasUnit higher_group)) ≈S two_sphere_base X b.
+      (@mul_unit _ _ (Monoid_hasUnit higher_group))
+    ≈S two_sphere_base X b.
 Proof.
   rewrite higher_unit_value.
   exact (two_sphere_cylinder_class_unit X b KR KC).
@@ -295,8 +308,8 @@ Defined.
 
 Definition higher_inverse_comparison (x : C)
   : two_sphere_class_of_cylinder_resp X b KR KC
-      (@inv _ _ _ (hasInv higher_group) x) ≈S
-      @inv _ _ _ (hasInv (TwoSphereClassGroup X b H K L)) x.
+      (@inv _ _ _ (Group_hasInv higher_group) x)
+    ≈S @inv _ _ _ (Group_hasInv (TwoSphereClassGroup X b H K L)) x.
 Proof.
   rewrite higher_inverse_value.
   exact (two_sphere_cylinder_class_recovery X b KR KC
@@ -321,23 +334,28 @@ Definition higher_target_recovery (x : C)
 Definition higher_inverse_proper (x y : C)
     (E : TwoSphereCylinderHomotopy X b x y)
   : TwoSphereCylinderHomotopy X b
-      (@inv _ _ _ (hasInv higher_group) x) (@inv _ _ _ (hasInv higher_group) y)
-  := @inv_proper (GroupToMonoid higher_group) _ (@isInv _ _ _ (hasInv higher_group)) x y E.
+      (@inv _ _ _ (Group_hasInv higher_group) x)
+      (@inv _ _ _ (Group_hasInv higher_group) y)
+  := @inv_proper (GroupToMonoid higher_group) _
+     (@isInv _ _ _ (Group_hasInv higher_group)) x y E.
 
 (** Generic involution returns an actual full relative cylinder. *)
 
 Definition higher_involution (x : C)
   : TwoSphereCylinderHomotopy X b
-      (@inv _ _ _ (hasInv higher_group) (@inv _ _ _ (hasInv higher_group) x)) x
+      (@inv _ _ _ (Group_hasInv higher_group)
+        (@inv _ _ _ (Group_hasInv higher_group) x)) x
   := @inv_inv higher_group x.
 
 (** Generic associativity is available on the same selected parent. *)
 
 Definition higher_associativity (x y z : C)
   : TwoSphereCylinderHomotopy X b
-      (@mul _ (hasMagma higher_group) (@mul _ (hasMagma higher_group) x y) z)
-      (@mul _ (hasMagma higher_group) x (@mul _ (hasMagma higher_group) y z))
-  := @mul_assoc _ _ (isSemigroup higher_group) x y z.
+      (@mul _ (Magma_hasMagma higher_group)
+        (@mul _ (Magma_hasMagma higher_group) x y) z)
+      (@mul _ (Magma_hasMagma higher_group) x
+        (@mul _ (Magma_hasMagma higher_group) y z))
+  := @mul_assoc _ _ (Semigroup_isSemigroup higher_group) x y z.
 
 (** Algebra and full Kan are still not selected by import. *)
 

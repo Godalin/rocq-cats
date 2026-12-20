@@ -97,7 +97,7 @@ Definition group_to_semigroup_fully_faithful
 Proof.
   split.
   - intros G H f.
-    exists (f.1; (magma_map_unit f.2, f.2)). intro x. reflexivity.
+    exists (MonoidMapOfMul f). intro x. reflexivity.
   - intros G H f g E. exact E.
 Defined.
 

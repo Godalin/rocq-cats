@@ -42,6 +42,7 @@ Example conjugated_cycle_computes
 Proof. reflexivity. Qed.
 Example selected_inverse_cycle_computes
   : @fmap _ _ BoolTripleAutActionF tt tt
-      (@inv _ _ _ (hasInv BoolTripleAutGroup) TransportedCycle) ((true, false), false)
+      (@inv _ _ _ (Group_hasInv BoolTripleAutGroup) TransportedCycle)
+        ((true, false), false)
       = ((false, false), true).
 Proof. reflexivity. Qed.

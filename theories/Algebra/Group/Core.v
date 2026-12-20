@@ -49,17 +49,12 @@ Arguments mul_inv_r {_ _ _ _ _} _.
 
 Minks.Struct Group@{u p l}
   extends Monoid@{u p l}
-  with  hasInv as hasInv : HasInv.
+  with  hasInv : HasInv.
 
 Notation "x '⁻¹'"
-  := (@inv _ _ _ (hasInv _) x)
+  := (@inv _ _ _ (Group_hasInv _) x)
   (at level 1)
   : algebra_scope.
-
-Notation "- x"
-  := (inv x)
-  (at level 35)
-  : additive_scope.
 
 (** Candidate inverse maps agree pointwise in the specified
     equality; neither their native functions nor

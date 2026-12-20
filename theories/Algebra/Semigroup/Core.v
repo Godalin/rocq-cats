@@ -1,5 +1,5 @@
 From Cats Require Export
-  Algebra.Magma.Core.
+  Algebra.Magma.Commutative.
 
 #[local]
 Open Scope algebra_scope.
@@ -32,7 +32,7 @@ Minks.Mixin IsSemigroup (S : SetC)
 
 Minks.Struct Semigroup@{u p l}
   extends Magma@{u p l}
-  with  isSemigroup as isSemigroup : IsSemigroup.
+  with  isSemigroup : IsSemigroup.
 
 (** ** Associative Multiplication
 
@@ -76,3 +76,33 @@ Lemma mul_lr_comm (x y : S)
 Proof. intro z. cbn. symmetry. apply mul_assoc. Qed.
 
 End Multiplication.
+
+(** ** Exchanging the Middle Factors
+
+    Fix the selected semigroup [M] and a commutativity witness.
+    Associativity changes the brackets;
+    commutativity exchanges only the middle pair. *)
+
+(** ** 交换中间两个因子
+
+    固定选定半群 [M] 及其交换性见证。结合律改变括号，交换律只交换中间
+    的一对因子。 *)
+
+Section Interchange.
+Context {M : Semigroup} `{HC : !IsCommMagma M}.
+
+(** Multiplying two pairs can be regrouped by
+    their first and second entries. *)
+
+(** 两对元素的乘积可以按各自的第一、第二分量重新分组。 *)
+
+Lemma mul_interchange (a b c d : M)
+  : (a ⋅ b) ⋅ (c ⋅ d) ≈S (a ⋅ c) ⋅ (b ⋅ d).
+Proof.
+  rewrite mul_assoc, <- (mul_assoc b c d),
+    (mul_comm b c), (mul_assoc c b d),
+    <- (mul_assoc a c (b ⋅ d)).
+  reflexivity.
+Defined.
+
+End Interchange.
