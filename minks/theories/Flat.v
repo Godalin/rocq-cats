@@ -1,6 +1,5 @@
 From elpi Require Import elpi.
 From Minks Require Import Spec.
-From Minks Require Search.
 
 (** * Flat structure generator
 
@@ -67,11 +66,6 @@ Elpi File minks.flat lp:{{
   field-values I X Vs :-
     minks.stored-projections I Ps, std.map Ps (family-global I) Fs, apply-fields Fs X Vs.
 
-  % Bind the variables that supply the fields of record I to the fields of X.
-  pred field-env i:inductive, i:list comp, i:term, o:list (pair term term).
-  field-env I Cs X Env :-
-    map-into I Cs Xs, field-values I X Vs, std.map2 Xs Vs (x\v\p\ p = pr x v) Env.
-
   % The record being declared stores its components in context order.
   pred self-env i:inductive, i:list comp, i:term, o:list (pair term term).
   self-env I Cs X Env :-
@@ -104,72 +98,16 @@ Elpi File minks.flat lp:{{
     view-name Child Ancestor Name,
     declare-map Name (fun `child` ChildTy Body) View.
 
-  % A parent with a different primary base would give an implicit path
-  % to a secondary value, even if the two values have the same type.
-  pred preserves-base i:list comp, i:list comp.
-  preserves-base Cs Ps :-
-    if (primary-base Ps (comp Keys _ _ _ _ _))
-      (primary-base Cs (comp Child _ _ _ _ _), meets Keys Child)
-      true.
-
-  % Canonical inference must preserve the child's explicit mixin choices.
-  pred parent-mode i:list comp, i:list inductive, i:inductive, i:list comp, o:view-registration.
-  parent-mode Cs Parents P Ps Mode :-
-    if (preserves-base Cs Ps)
-      (if (Ps = [_ | _], std.forall Ps (p\
-        if (primary-field Ps p) (sigma class c\ p = comp class _ _ _ _ _,
-          class-comp Cs class c, primary-field Cs c) true))
-        (if (std.mem Parents P) (Mode = coercion-canonical-view) (Mode = canonical-view))
-        (if (std.mem Parents P) (Mode = coercion-view) (Mode = explicit-view)))
-      (Mode = explicit-view).
-
-  pred ancestor-view i:inductive, i:term, i:list comp, i:list inductive, i:inductive,
-      o:struct-conversion.
-  ancestor-view I ChildTy Cs Parents P (conversion I P View Mode) :-
-    coq.gref->id (indt I) Child,
-    (pi x\ sigma env\ self-env I Cs x env, assemble P Cs env (Body x)),
-    declare-view Child ChildTy P Body View,
-    parent-instance P Ty,
-    open-fields P Ty (ps\ parent-mode Cs Parents P ps Mode).
-
-  pred register-parent-view i:struct-conversion.
-  register-parent-view (conversion _ _ View Mode) :-
-    if (std.mem [coercion-view, coercion-canonical-view] Mode)
-      (@global! => coq.coercion.declare (coercion (const View) _ _ _))
-      true,
-    if (std.mem [canonical-view, coercion-canonical-view] Mode)
-      (coq.CS.declare-instance (const View))
-      true.
-
-  % Pack the child from a direct parent and the components it lacks.
-  pred pack-from-parent i:id, i:inductive, i:list comp, i:inductive, o:constant.
-  pack-from-parent Child I Cs P Pack :-
-    coq.gref->id (indt P) PName, Name is Child ^ "Of" ^ PName,
+  % A packing plan pairs target variables with the source projections
+  % supplying them. Named and anonymous packers share this construction.
+  pred pack-fields i:inductive, i:list comp, i:inductive,
+      i:list (pair term gref), o:term.
+  pack-fields I Cs P Links (fun `parent` PTy Body) :-
     family-global P (indt P) PTy, constructor I Ctor,
+    std.unzip Links Supplied Ps, std.map Ps (family-global P) Fs,
     std.map Cs comp-var Xs,
-    (pi p\ sigma env\ field-env P Cs p env,
-      pack-missing Cs env (e\t\ assemble-vars Ctor Xs e t) (Body p)),
-    declare-map Name (fun `parent` PTy Body) Pack.
-
-  pred register-packed-projection i:constant, i:gref.
-  register-packed-projection C Target :-
-    minks.projection-hint (const C) Target,
-    coq.TC.declare-instance (const C) 4.
-
-  pred register-base i:constant.
-  register-base P :-
-    @global! => @reversible! => coq.coercion.declare (coercion (const P) _ _ _).
-
-  % All mixin projections share the same registration policy.
-  % Only the primary whole base supplies a coercion.
-  % Rocq tries newer equivalent hints first. Register in reverse layout
-  % order to keep the first field available first at equal priority.
-  pred register-fields i:(pred i:constant, i:gref), i:list comp, i:list (pair comp constant).
-  register-fields Register Cs Fields :-
-    std.forall {std.rev Fields} (f\ sigma c p ref\ f = pr c p,
-      if (instance-field c)
-        (c = comp _ _ _ (some ref) _ _, Register p ref)
-        (if (primary-base Cs c) (register-base p) true)).
+    pi p\ sigma vs env\ apply-fields Fs p vs, std.zip Supplied vs env,
+      pack-missing Cs env (e\t\ assemble-vars Ctor Xs e t) (Body p).
 
   % ---------------------------------------------------------------------
   % Views inferred from fields.
@@ -350,27 +288,4 @@ Elpi File minks.flat lp:{{
       set-binder-kinds Kinds (indc Ctor),
       minks.stored-projections I Stored,
       std.forall Stored (set-binder-kinds Kinds)).
-
-  pred generate-views i:id, i:list inductive, i:list inductive, i:list comp, i:inductive,
-      o:list struct-conversion, o:list constant.
-  generate-views N Parents Ancestors Cs I Views Packers :-
-    family-global I (indt I) ChildTy,
-    minks.stored-projections I Ps,
-    std.map2 Cs Ps (c\p\r\ sigma c'\ p = const c', r = pr c c') Fields,
-    register-fields register-packed-projection Cs Fields,
-    std.map Ancestors
-      (p\v\ std.assert! (ancestor-view I ChildTy Cs Parents p v)
-        "Could not generate an ancestor view") ParentViews,
-    std.map-filter Fields (f\v\ sigma ty head base proj c\
-      f = pr c proj, c = comp _ _ _ none _ ty, primary-base Cs c,
-      coq.safe-dest-app ty head _, coq.env.global (indt base) head,
-      v = conversion I base proj coercion-view) BaseViews,
-    std.append ParentViews BaseViews Declared,
-    find-views I Declared OtherViews,
-    coq.env.current-path Here,
-    record-fact (flat-structure Here I),
-    std.append Declared OtherViews Views,
-    std.forall ParentViews register-parent-view,
-    std.filter Ancestors (p\ std.mem Parents p) DirectParents,
-    std.map DirectParents (p\f\ pack-from-parent N I Cs p f) Packers.
 }}.

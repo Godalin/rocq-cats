@@ -3,6 +3,7 @@ From Minks Require Import
   Mixin
   Spec
   Flat
+  Resolve
   Relative.
 
 (** * Declare structures
@@ -14,6 +15,7 @@ Elpi Accumulate Db Header minks.flat.db.
 Elpi Accumulate Plugin "minks.combinations".
 Elpi Accumulate File minks.spec.
 Elpi Accumulate File minks.flat.
+Elpi Accumulate File minks.resolve.
 Elpi Accumulate File minks.relative.
 Elpi Accumulate lp:{{
   pred usage.

@@ -68,7 +68,8 @@ and worked examples.
 \textit{Generation.} \ruse{Projection-Name}, \ruse{Parent-To}, \ruse{Parent-Of}, \ruse{Export-Form},
 \ruse{Export-To}, \ruse{Export-Of}, \ruse{WF-Compare}, \ruse{View-Match},
 \ruse{View-Explicit}, \ruse{Trans-Export}, \ruse{Coerce-Parent}, \ruse{Inst-Field}, \ruse{Inst-Export}, \ruse{Inst-Assemble},
-\ruse{Canon-View}, \ruse{Section-End}.\par
+\ruse{Inst-Progress}, \ruse{Canon-View}, \ruse{Canon-Extend},
+\ruse{Canon-Overlap}, \ruse{Canon-Pack}, \ruse{Section-End}.\par
 \textit{Proof obligations.} \ruse{Gen-Preserve}, \ruse{Fix-Compose}.\par}
 
 \section{Language and scope}
@@ -93,9 +94,9 @@ and $\iota$ for a universe instance. The sort and field body use Rocq syntax.
  \mid \ttt{@}\mathit{mixin}\langle\iota\rangle\ \overline{\mathit{term}}}
 \newcommand{\grammarStructDecl}{%
   \mathit{structDecl} &::=&
- \ttt{Minks.Struct}\ \mathit{struct}\langle U\rangle\ \Delta\
- \langle\ttt{over}\ \overline{\mathit{base}}\rangle\\
- &&\quad \langle\ttt{extends}\ \overline{\mathit{structParent}}\rangle\\
+ \ttt{Minks.Struct}\ \mathit{struct}\langle U\rangle\ \Delta\\
+ &&\quad \langle\ttt{over}\ \overline{\mathit{base}}\rangle\
+ \langle\ttt{extends}\ \overline{\mathit{structParent}}\rangle\\
  &&\quad \langle\ttt{with}\ \overline{\mathit{component}}\rangle\
  \langle\ttt{exports}\ \overline{\mathit{export}}\rangle\ \ttt{.}}
 \newcommand{\grammarBase}{%
@@ -196,6 +197,10 @@ the fields. For example, if no field mentions $A$, declaring
 \ttt{Tagged (A : Type)} still yields \ttt{Tagged : Type} $\to$ \ttt{Type}
 (up to universes). Enclosing section assumptions follow \ruse{Section-End}. The clauses list
 whole bases, flattened parents, local mixins and relative interfaces in order.
+A declared ancestor can supply its projections (\ruse{Canon-Extend}).
+With one whole base and only class fields besides it, a structure can
+also use a partial overlap (\ruse{Canon-Overlap}) or a bare base
+(\ruse{Canon-Pack}). These rules preserve the stored layout.
 
 \paragraph{Bases and parents (\texttt{over}, \texttt{extends}).}
 
@@ -779,9 +784,10 @@ head that is also a flattened ancestor.
 declared Minks ancestor $H$, copying its fields in $H$'s constructor
 order. With the recorded field map $\mu:H\to S$, a view of $s:S$ has value
 $\make_H((\proj^S_{\mu(k)}(s))_{k\in A_H})$.
-\item \rdefn{Parent-Of}. For each distinct direct Minks parent, generate
-$S\mathbin{\ttt{Of}}H$ taking the parent and the missing fields in child
-order, with dependent arguments typed at the parent's actual projections.
+\item \rdefn{Parent-Of}. For each distinct declared Minks ancestor $H$,
+generate $S\mathbin{\ttt{Of}}H$ taking the ancestor and the missing fields
+in child order, with dependent arguments typed at the ancestor's actual
+projections.
 \end{itemize}
 
 \rdefn{Projection-Name}. An alias belongs to the structure that declares
@@ -908,19 +914,19 @@ registration in the visible environment.
   each record. This gives earlier fields precedence among otherwise
   equivalent hints. The goal indices can select a later field.
   A packed projection has a priority-1 hint when unification or a local
-  source determines its application without residual goals and an ordinary
-  priority-4 instance. Removing the named hint disables both routes.
+  source determines its application without residual goals. Its priority-4
+  route requires \ruse{Inst-Progress}. Removing the named hint disables both routes.
   Each remaining mixin projection of an export has priority 2, even
   when an earlier key of that class is fixed. These registrations add
   no coercions and leave declaration-time component matching unchanged.
 \item \rdefn{Inst-Export}. For each export $E$ of $S$, register the
-existing extraction $s\mapsto S\ttt{To}E(s)$ with the same priority-1 check and priority-4 fallback
+existing extraction $s\mapsto S\ttt{To}E(s)$ with the priority-1 check alone
 when its fixed indices identify the source binder $s:S$. In the
 generated index tuple $\theta(s)$, a stored projection applied to $s$
 or a declared parent view of $s$ identifies that binder, including a
 chain of such projections. Ambient parameters alone do not. An empty
-tuple thus leaves extraction explicit. Cut each projection of $E$ followed
-immediately by this extraction. The same field is directly available on $S$.
+tuple thus leaves extraction explicit. The extraction may not introduce
+subgoals for missing components of $S$.
 Reassembly $S\ttt{Of}E$ stays explicit.
 \item \rdefn{Inst-Assemble}. If every remaining key of $E$ is the first
   mixin of its class head in the complete layout of $S$, register its
@@ -929,11 +935,53 @@ Reassembly $S\ttt{Of}E$ stays explicit.
   remaining projection $p$, cut any search path ending in $p,\make_E$.
   An available interface can thus supply components of another export
   without a registration between the two classes.
+\item \rdefn{Inst-Progress}. For a stored mixin projection $p$, check
+  $p(s)$ against the requested class. Reject an unresolved source $s$.
+  Reduce $p(s)$ to weak head form and reject a bare metavariable.
+  Also reject a primitive projection $q(?e)$ of an unresolved source
+  when $q$ already has an active hint for this class. Its own search
+  path enforces the cuts above. For reduced evidence $v$ and the
+  instantiated goal type $T$, require
+  $\operatorname{holes}(T)\subseteq\operatorname{holes}(v)$, including
+  shelved goals. This keeps the indices independent of discarded
+  arguments. Refine with $v$ so unused fields of $s$ leave no goals.
+  In particular, reading a field
+  from a pack built with that very field missing makes no progress.
+  This local check gives no termination guarantee for arbitrary instances.
 \item \rdefn{Canon-View}. A declared ancestor view is eligible for \ttt{Canonical} when
   it preserves the base and the first key of each mixin class head
   in the ancestor stays first for that head in the child.
   The rule applies independently of
   direct-parent coercion eligibility.
+\item \rdefn{Canon-Extend}. Consider $\proj^S_j(?s)\equiv t$
+  where $?s$ is unknown and native canonical lookup found no solution.
+  Each declared ancestor $\mu:H\to S$ preserving the primary base
+  supplies the following patterns.
+  $$ (\proj^S_{\mu(k)},\proj^H_k)\mapsto S\ttt{Of}H
+      \qquad(k\in A_H). $$
+  If $j=\mu(k)$ and $t$ has head $\proj^H_k$, use the projected
+  ancestor as the input to \ruse{Parent-Of}. Missing fields add no
+  patterns. Inferred views and relative interfaces add none either.
+\item \rdefn{Canon-Overlap}. If no exact pattern matches, let $t$
+  project from $H$. Require $S$ and $H$ each to have one whole base
+  and otherwise class fields. Use the same ordinary arguments in order
+  for both structures. Write $K_X=\keys(A_X)$, identifying aliases
+  by origin. Let $D_S$ contain the keys used in other field types of $S$.
+  Require the same base key $b$ and the same projected key $j$, with
+  $$ I=K_S\cap K_H,\qquad D_S\cup\{b,j\}\subseteq I,\qquad
+     I\subsetneq K_S,\quad I\subsetneq K_H. $$
+  Apply $\make_S$ in layout order, copying each key in $I$ from $H$
+  and abstracting over the remaining fields. Rocq must accept this
+  function in the shared parameter context. It is local to the equation.
+\item \rdefn{Canon-Pack}. If neither rule applies, require $j$ to be
+  the sole whole base of $S$ and all other fields to be class fields.
+  Defer if weak head $\beta\delta\zeta$ reduction changes the head of $t$
+  at the current transparency settings. Exclude class heads, coercion
+  projections and existing forward coercion paths. Use $\make_S$ with
+  base $t$.
+  All three rules leave the remaining arguments to Rocq.
+  Instance search may select the same evidence at different keys.
+  Supply explicit fields when the choices must differ.
 \end{itemize}
 
 \subsection{Discharging a Rocq section}

@@ -76,7 +76,7 @@ let prop = CAst.make (Constrexpr.CSort (None, Glob_term.UNamed [Constrexpr.CProp
 let polymorphic = CAst.make ("universes", Attributes.VernacFlagList
     [CAst.make ("polymorphic", Attributes.VernacFlagEmpty)])
 
-let declare_struct ~atts ((name, universes), binders, bases, parents, slots, exports) =
+let declare_struct ((name, universes), binders, bases, parents, slots, exports) =
   let record_id = record_name (name, universes) in
   let header = record_id, binders in
   let loc = name.CAst.loc in
@@ -107,7 +107,7 @@ let declare_struct ~atts ((name, universes), binders, bases, parents, slots, exp
   let header_decl : Cmd.raw = Cmd.ConstantDecl { name = [name]; atts = [polymorphic];
     udecl = universes; typ = (binders, Some prop); body = None; red = None } in
   Struct_syntax.(with_pending { empty with header; layout = fields, exports; inputs = terms })
-    (fun () -> run_minks ?loc "struct" ~atts [header_decl; count]);
+    (fun () -> run_minks ?loc "struct" ~atts:[] [header_decl; count]);
   let family = Globnames.destIndRef (Nametab.locate (Libnames.qualid_of_string name)) in
   Lib.add_leaf (Mixin_parameters.replay_keys (family, false));
   if Lib.sections_are_opened () then Lib.add_leaf (rediscover_views (name, loc))
@@ -207,6 +207,6 @@ VERNAC ARGUMENT EXTEND minks_struct_decl
 END
 
 VERNAC COMMAND EXTEND MinksStruct CLASSIFIED AS SIDEFF
-| #[ atts = any_attribute ] [ "Minks.Struct" minks_struct_decl(declaration) ] ->
-  { declare_struct ~atts declaration }
+| [ "Minks.Struct" minks_struct_decl(declaration) ] ->
+  { declare_struct declaration }
 END

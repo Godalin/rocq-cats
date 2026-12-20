@@ -18,7 +18,7 @@ Example comm_ring_rng_coherence (R : CommRing)
   : RingToRng (CommRingToRing R) = CommRngToRng (CommRingToCommRng R)
   := eq_refl.
 
-Fail Check (λ R : Rng, 1[R]).
+Timeout 5 Fail Check (λ R : Rng, 1[R]).
 
 (** A shared multiplicative field retains its identity through renaming.
     Its public spelling follows the renamed path in either parent order. *)
@@ -348,7 +348,10 @@ Example monoid_of_umagma (M : UMagma)
   : MonoidToUMagma (MonoidOfUMagma M A) = M.
 Proof. destruct M. reflexivity. Qed.
 
-Fail Check MonoidOfMagma.
+Example monoid_of_magma (M : Magma) (A : IsSemigroup M)
+    (P : HasPoint M) (U : IsUnitAt M (hasPoint := P))
+  : MonoidToMagma (MonoidOfMagma M A P U) = M
+  := eq_refl.
 
 (** Rocq's coercion through either branch reads this same magma. *)
 

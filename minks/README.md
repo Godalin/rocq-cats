@@ -162,7 +162,8 @@ Minks.Struct Name binders
 Each clause is optional and accepts a comma-separated list. The clauses
 appear in the order shown. The brackets around a clause above indicate
 optional syntax. The key lists inside `with` and `exports` use literal
-square brackets.
+square brackets. [Reverse packing](doc/implementation/canonical-packing.md)
+uses the declared parents and component keys. It requires no attributes.
 
 #### Whole bases and flattened parents
 
@@ -269,8 +270,12 @@ missing field structure. See [Linear.v](examples/Linear.v).
   The same diagnostics apply to fixed inputs of exported mixins.
 - **Instances.** Every mixin field is an instance, including repeated
   occurrences of a class. Each packed projection has a priority-1 hint
-  when unification or a local pack determines its source and an ordinary
-  priority-4 instance. Removing the named hint disables both routes.
+  when unification or a local pack determines its source. Its priority-4
+  fallback reduces the projected evidence. It rejects a bare unresolved
+  witness and leaves an active projection of an unknown interface to its
+  own hint. Every hole in the resulting goal indices must also occur
+  in the reduced evidence. Only that evidence introduces subgoals. Removing
+  the named hint disables both routes.
   Minks registers projections in reverse field order so that Rocq tries
   the first of otherwise equivalent hints first. A dependent goal can
   select a later field. When the exact role matters, name the projection.
@@ -330,7 +335,7 @@ without adding a constructor argument or dropping the view.
   dependencies even for an empty parent layout. Only stored components
   contribute keys and constructor arguments. A public ancestor function can use
   a fresh target universe instance whenever its components typecheck there.
-- **Constructing values.** Use the generated constructor or a direct-parent
+- **Constructing values.** Use the generated constructor or an ancestor
   packing function, such as `MakeMagma` or `SemigroupOfMagma`. In Rocq 9.3,
   a record literal (`{| ... |}`) is rejected when the record contains an
   anonymous definition, even if the literal supplies every stored field.
@@ -357,13 +362,27 @@ without adding a constructor argument or dropping the view.
   declared first. At each section `End`, discovery runs again for the
   structures being generalized, using their new parameter lists. Such
   inferred views are explicit.
-- **Packing from a parent.** Each directly listed Minks parent gets a
-  transparent `NameOfParent`. The function takes the parent first, then
-  takes the components missing from that parent in `MakeName` field order.
-  Their types refer to the specific fields of the supplied parent. Pack
-  from distant ancestors by composing these functions. Minks generates
-  the packers in ancestor traversal order, filtered to direct parents.
-  Whole bases are direct arguments of `MakeName`.
+- **Packing from a parent.** Each distinct declared Minks ancestor gets
+  a transparent `NameOfParent`. It takes the parent first, then the
+  missing components in `MakeName` field order. Their types refer to
+  that parent's projections. Whole bases are arguments of `MakeName`.
+- **Reverse packing.** Native canonical solutions take precedence.
+  A projection copied from a base-preserving declared ancestor selects
+  `NameOfParent`. For structures with one whole base and class fields,
+  Minks can also use the following two forms of inference.
+  - **Overlapping structures.** When each side contributes distinct keys,
+    copy every common key, including the base. The projection in the
+    equation must be one of these copies. The ordinary parameters must
+    work positionally on both sides. Each missing field may depend only
+    on copied fields and parameters. Otherwise supply an intermediate pack.
+  - **Bare base.** A stable term at the base projection can select
+    `MakeName`. This waits for alias reduction and yields to class heads,
+    coercion projections and existing forward coercion paths.
+  - Rocq searches for the missing class arguments and may reuse evidence
+    of the same type for different keys. Use an explicit pack or a native
+    canonical view to select particular witnesses. Inspect marks the
+    constructor with `[base, overlap]` and eligible ancestor packers with
+    `[exact]`. No pairwise conversion is declared for an overlap.
 - **Universe arguments.** Generated conversion and packing functions are
   universe-polymorphic. Rocq infers their universe parameters and constraints
   from the function types and bodies. A parent conversion can therefore
@@ -414,8 +433,8 @@ without adding a constructor argument or dropping the view.
   and reads its exact fields. `NameOfInterface` takes the fixed parameters
   in class parameter order and then the interface value. It uses both to
   reconstruct `Name`. Both functions are transparent. Extraction is also
-  registered with the same selected-source hint and ordinary fallback as a packed
-  field when a fixed index reads a field of the source
+  available at priority 1 from a determined source when a fixed index
+  reads a field of the source
   or uses a declared ancestor view. An empty selection and a lone
   structurally matched, undeclared base leave extraction explicit.
   Reassembly is an explicit function.
@@ -429,8 +448,8 @@ without adding a constructor argument or dropping the view.
   at its declared type, including dependencies on preceding witnesses.
   For example, an available `HasABC X` can supply the two components of
   `HasAB X`. A projection immediately followed by its own interface
-  constructor or extraction is cut from search. The packed source already
-  provides each field directly. An export with a later key or a
+  constructor is cut from search. Extraction cannot introduce new
+  component goals. An export with a later key or a
   remaining whole base uses its explicit constructor.
 - **Composition metadata.** Every export also registers a virtual mixin.
   With a packed base, its first fixed input is the record itself, followed

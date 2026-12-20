@@ -15,8 +15,8 @@ Check MakeModuleOn
   : ∀ (V : AbGroup) (R : Ring), HasScalarAction R V → ModuleOn V R.
 Check LeftModule_scalars : LeftModule → Ring.
 Fail Check LeftModuleToRing.
-Fail Definition implicit_ring (M : LeftModule) : Ring := M.
-Fail Definition implicit_field (V : VectorSpace) : Ring := V.
+Timeout 5 Fail Definition implicit_ring (M : LeftModule) : Ring := M.
+Timeout 5 Fail Definition implicit_field (V : VectorSpace) : Ring := V.
 
 Example vector_view (V : VectorSpace)
   : (V : AbGroup) = LeftModuleToAbGroup V

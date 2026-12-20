@@ -1,7 +1,8 @@
 From elpi Require Import elpi.
 From Minks Require Import
   Spec
-  Flat.
+  Flat
+  Resolve.
 
 (** * Relative interfaces
 
@@ -187,8 +188,8 @@ Elpi File minks.relative lp:{{
       % Every component is available directly on the packed source.
       % Do not search for that source through its own export.
       if (Fixed = [_ | _] ; Base = some Ancestor, std.mem Ancestors Ancestor)
-        (minks.cut-assembly Projections (const Extraction),
-         register-packed-projection Extraction (indt Export))
+        (register-packed-projection ff Extraction (indt Export),
+         minks.guard-fields [const Extraction])
         true,
       PackName is Child ^ "Of" ^ Name,
       relative-packer Base Covered Fixed Cs I Export Packer,

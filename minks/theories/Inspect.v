@@ -10,6 +10,7 @@ From Minks Require Import Spec.
 Elpi Command minks.inspect.
 Elpi Accumulate Db Header minks.flat.db.
 Elpi Accumulate Plugin "minks.combinations".
+Elpi Accumulate Plugin "minks.projection-search".
 Elpi Accumulate File minks.spec.
 Elpi Accumulate lp:{{
   pred parameter-names i:term, o:list id.
@@ -173,7 +174,7 @@ Elpi Accumulate lp:{{
   % A remaining field is an instance when its projection is registered as one.
   pred field-mode i:term, i:constant, o:string.
   field-mode Ty P Mode :- mixin-head Ty (some Ref), !,
-    if (coq.TC.db-for Ref Db, std.mem Db (tc-instance (const P) _))
+    if (minks.projection-enabled (const P) Ref)
       (Mode = " [instance]") (Mode = " [explicit]").
   field-mode _ P Mode :-
     if (coq.coercion.db Db, std.mem Db (coercion (const P) _ _ _))
@@ -192,9 +193,23 @@ Elpi Accumulate lp:{{
       (Row is "    Retired keys: " ^ {bracketed History}, Retired = [Row])
       (Retired = []).
 
-  pred print-struct i:list struct-parent, i:id, i:list id, i:list inductive, i:labels,
+  % Read active rules once per stored projection. Display packers in
+  % declaration order, including explicit maps without a registered rule.
+  pred packing-lines i:inductive, i:list constant, o:list string.
+  packing-lines I Packers Lines :-
+    minks.stored-projections I Fields,
+    std.map Fields minks.packing-rules Rows, std.flatten Rows Rules,
+    if (std.mem Rules (pr none Ctor))
+      (Flat = [{calc ("  " ^ {coq.gref->id Ctor} ^ " [base, overlap]")}])
+      (Flat = []),
+    std.map Packers (p\l\ sigma mode\
+      if (std.mem Rules (pr (some _) (const p))) (mode = " [exact]") (mode = ""),
+      l is "  " ^ {coq.gref->id (const p)} ^ mode) Extensions,
+    std.append Flat Extensions Lines.
+
+  pred print-struct i:inductive, i:list struct-parent, i:id, i:list id, i:list inductive, i:labels,
       i:list comp, i:list struct-conversion, i:list constant, i:list (pair inductive (list id)).
-  print-struct Declared Name Params Parents Env Cs Views Packers Exports :-
+  print-struct I Declared Name Params Parents Env Cs Views Packers Exports :-
     std.map Declared parent-label Names,
     Title is "Minks structure " ^ Name,
     if (Params = []) (Header = [Title])
@@ -203,10 +218,15 @@ Elpi Accumulate lp:{{
       (ParentLine is "Direct parents: " ^ {std.string.concat ", " Names}),
     std.map Cs (c\k\ sigma key class\ c = comp class key _ _ _ _, k = pr key class) Classes,
     (parent-classes Classes => std.map Cs (field-lines Env Parents Cs) FieldRows),
-    std.map Views (v\l\ sigma ref mode label\ v = conversion _ _ ref mode,
-      registration-label mode label,
+    coq.CS.db Canonicals,
+    std.map Views (v\l\ sigma ref mode label\
+      v = conversion _ _ ref mode,
+      if (std.mem Canonicals (cs-instance _ _ (const ref)))
+        (if (mode = coercion-view ; mode = coercion-canonical-view)
+          (label = "Coercion, Canonical") (label = "Canonical"))
+        (registration-label mode label),
       l is "  " ^ {coq.gref->id (const ref)} ^ " [" ^ label ^ "]") ViewLines,
-    std.map Packers (p\l\ l is "  " ^ {coq.gref->id (const p)}) PackerLines,
+    packing-lines I Packers PackerLines,
     std.map Exports (e\l\ sigma export keys\ e = pr export keys,
       l is "  " ^ {coq.gref->id (indt export)} ^ " " ^ {bracketed keys}) ExportLines,
     section-lines "Conversions:" ViewLines Conversions,
@@ -234,7 +254,7 @@ Elpi Accumulate lp:{{
       std.map2 ps Params (x\n\p\ p = pr x {calc ("param:" ^ n)}) params,
       std.map cs (c\p\ sigma x k\ comp-var c x, comp-key c k, p = pr x k) comps,
       std.append comps params env,
-      print-struct Declared Name Params Parents env cs Views Packers Exports).
+      print-struct I Declared Name Params Parents env cs Views Packers Exports).
 
   % A spelling, an alias and a projection may all find the same key.
   % Keep each kind of path, but emit only one descriptor per origin.

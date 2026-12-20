@@ -1,9 +1,10 @@
 From elpi Require Import elpi.
 From Minks Require Spec.
 
-(** * Search from a determined packed source
+(** * Search from a packed source
 
-    Try a packed projection without leaving its source as a new goal. *)
+    First try a determined source. Only a stored field can use the
+    guarded fallback. Interface extractions require a determined source. *)
 
 Elpi Tactic minks.project.
 Elpi Accumulate Plugin "minks.projection-search".
@@ -15,19 +16,50 @@ Elpi Accumulate lp:{{
     if (B Arg = prod _ _ _) (apply-projection Applied (B Arg) Pack T)
       (Pack = Arg, T = Applied).
 
-  solve (goal Ctx _ Ty _ [trm Projection] as G) [] :-
+  % A residual projection of an unknown interface already has a direct
+  % route. Leave it to that named hint and its assembly/extraction cuts.
+  pred delegated i:gref, i:term.
+  delegated Target (app [primitive (proj P _), E]) :-
+    var E,
+    (coq.env.primitive-projection? P C _ ;
+     coq.primitive.projection-unfolded Q P,
+     coq.env.primitive-projection? Q C _),
+    minks.projection-enabled (const C) Target.
+
+  % A hole in a goal index must survive in the reduced evidence.
+  % Otherwise that index would refer to a discarded pack argument.
+  pred index-holes i:term, i:term.
+  index-holes Ty Result :-
+    coq.ltac.collect-goals Ty Open Shelved,
+    if (Open = [], Shelved = []) true (
+      coq.ltac.collect-goals Result Active Pending,
+      std.append Active Pending Retained,
+      std.forall {std.append Open Shelved} (g\ std.exists Retained (same_term g))).
+
+  pred select-source i:list (pred), i:term, i:term.
+  select-source Ctx Pack Candidate :-
+    if (coq.ltac.collect-goals Candidate [] []) true (
+      (std.mem Ctx Entry, (Entry = decl Local _ _ ; Entry = def Local _ _ _) ;
+       coq.env.section-variables Vars, std.mem Vars V, coq.env.global (const V) Local),
+      coq.unify-eq Pack Local ok,
+      coq.ltac.collect-goals Candidate [] []).
+
+  solve (goal Ctx _ Ty _ [trm Projection | Mode] as G) Goals :-
     coq.safe-dest-app Ty Head _, coq.env.global Target Head,
     coq.env.global Ref Projection, minks.projection-enabled Ref Target,
     coq.typecheck Projection Signature ok,
     apply-projection Projection Signature Pack Candidate,
     coq.typecheck Candidate Ty ok,
-    if (coq.ltac.collect-goals Candidate [] []) true (
-      (std.mem Ctx Entry, (Entry = decl Local _ _ ; Entry = def Local _ _ _) ;
-       coq.env.section-variables Vars, std.mem Vars V, coq.env.global (const V) Local),
-      coq.unify-eq Pack Local ok,
-      coq.ltac.collect-goals Candidate [] []),
-    refine.typecheck Candidate G [].
-  solve _ _ :- coq.ltac.fail 0 "No determined Minks projection source".
+    if (Mode = []) (select-source Ctx Pack Candidate, Result = Candidate, Goals = []) (
+      % In particular p (MakeS ... ?p ...) is just the original problem.
+      not (var Pack),
+      coq.reduction.lazy.whd_all Candidate Result,
+      not (var Result), not (delegated Target Result),
+      index-holes Ty Result),
+    % Do not request witnesses for unused fields of an intermediate pack.
+    refine.typecheck Result G Goals.
+  solve _ _ :- coq.ltac.fail 0 "No progressing Minks projection".
 }}.
 
 Ltac minks_project projection := elpi minks.project ltac_term:(projection).
+Ltac minks_progress projection := elpi minks.project ltac_term:(projection) "progress".

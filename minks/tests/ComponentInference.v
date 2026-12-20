@@ -33,7 +33,7 @@ Definition from_atoms : HasABC X := _.
 Example exact_a : HasABC_first from_atoms = A := eq_refl.
 Example exact_b : HasABC_middle from_atoms = B := eq_refl.
 Example exact_c : HasABC_last from_atoms = C := eq_refl.
-Fail Definition no_pack : ABC := X.
+Example exact_pack : (X : ABC) = MakeABC X B A C := eq_refl.
 End Independent.
 
 Section Projection.
@@ -250,7 +250,7 @@ Timeout 3 Fail Definition no_inverse : IsGroup M := _.
 Context `{I : !HasInverse M}.
 Definition relative : IsGroup M := _.
 Example exact_inverse : IsGroup_hasInverse relative = I := eq_refl.
-Fail Definition automatic_group : Group := M.
+Example automatic_group : (M : Group) = GroupOfMonoid M I := eq_refl.
 Definition packed : Group := GroupOfIsGroup M relative.
 End Assembly.
 End RelativeGroup.

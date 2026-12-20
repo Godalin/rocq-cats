@@ -1,25 +1,238 @@
+From Minks Require Import all.
 From MinksTests Require Import ComponentInference.
 
 Set Universe Polymorphism.
 
-(** All reverse packers and additional search hints in this file are local. *)
+(** Canonical packing from components, ancestors and overlapping layouts. *)
+
+(** Section discharge preserves exact and fallback rules outside the
+    native canonical table, including a generalized header. *)
+
+Module Registration.
+Import JointDependency.
+Section WithParameter.
+Context (T : Type).
+Minks.Mixin Selected (X Y : Type) := { choose : X -> Y }.
+Minks.Struct SelectedBC
+  extends BC
+  with  selectedAt : Selected [carrier, T].
+End WithParameter.
+
+Elpi Query minks.struct lp:{{
+  coq.locate "SelectedBC_selectedAt" P,
+  coq.locate "MakeSelectedBC" Default,
+  coq.CS.db-for P cs-default [], not (minks.packing-for P none _),
+  coq.locate "SelectedBC_left" L,
+  coq.locate "BC_left" Ancestor,
+  coq.locate "SelectedBCOfBC" Pack,
+  not (minks.packing-for L none _),
+  coq.locate "SelectedBC_carrier" Base,
+  minks.packing-for Base none Default,
+  coq.CS.db-for L (cs-gref Ancestor) [],
+  minks.packing-for L (some Ancestor) Pack.
+}}.
+
+Example inherited (T : Type) (P : BC) (Q : Selected P T)
+  : (P : SelectedBC T) = SelectedBCOfBC T P Q := eq_refl.
+
+(** A projected parent selects its extension. A bare carrier
+    selects the constructor, including after Section discharge. *)
+
+Minks.Struct ExactBC (T : Type)
+  extends BC
+  with  anotherChoice : Selected [carrier, T].
+
+Example exact_parent (T : Type) (P : BC) (Q : Selected P T)
+  : (P : ExactBC T) = ExactBCOfBC T P Q := eq_refl.
+
+Section BareCarrier.
+Context (X T : Type) (B : HasB X) (C : HasC X) (Q : Selected X T).
+Definition default_on_base : ExactBC T := X.
+Example flat : (X : SelectedBC T) = MakeSelectedBC T X B C Q := eq_refl.
+End BareCarrier.
+
+(** A transparent alias must not force fresh component search when
+    conversion can already recover a pack or a declared parent. *)
+
+Definition as_type (P : SelectedBC bool) : Type := P.
+Definition parent_type (P : BC) : Type := P.
+
+Example preserve_source (F : unit -> SelectedBC bool)
+  : (as_type (F tt) : SelectedBC bool) = F tt := eq_refl.
+Example preserve_parent (F : unit -> BC) (Q : Selected (F tt) bool)
+  : (parent_type (F tt) : SelectedBC bool) = SelectedBCOfBC bool (F tt) Q
+  := eq_refl.
+
+(** A local native entry for the same projection wins, even when an
+    instance could complete the extension differently. *)
+
+Section NativeChoice.
+Local Set Warnings "+redundant-canonical-projection".
+#[local] Canonical keep_constant (P : BC)
+  : SelectedBC bool
+  := SelectedBCOfBC bool P (Build_Selected P bool (fun _ => true)).
+
+Context (P : BC) (Q : Selected P bool).
+Example native_wins : (P : SelectedBC bool) = keep_constant P := eq_refl.
+End NativeChoice.
+
+Example restored (P : BC) (Q : Selected P bool)
+  : (P : SelectedBC bool) = SelectedBCOfBC bool P Q := eq_refl.
+End Registration.
+
+(** Only the parent that preserves the primary base contributes a
+    reverse projection pattern. The other packer stays explicit. *)
+
+Module WholeParents.
+Minks.Struct First over first : Type.
+Minks.Struct Second over second : Type.
+Minks.Struct Pair extends First, Second.
+Elpi Query minks.struct lp:{{
+  coq.locate "Pair_first" P, coq.locate "Pair_second" Q,
+  coq.locate "First_first" A, coq.locate "Second_second" B,
+  coq.locate "PairOfFirst" F, coq.locate "MakePair" D,
+  minks.packing-for P (some A) F,
+  not (minks.packing-for Q (some B) _),
+  not (minks.packing-for Q none D).
+}}.
+Example right (s : Second)
+  : Pair_second (PairOfSecond s nat) = Second_second s := eq_refl.
+
+(** The second whole base still prevents a bare default after extension. *)
+
+Minks.Struct PairCopy extends Pair.
+Check PairCopyOfFirst.
+Fail Check MakePair'.
+Elpi Query minks.struct lp:{{
+  coq.locate "PairCopy_first" P, coq.locate "First_first" A,
+  coq.locate "PairCopyOfFirst" Pack,
+  minks.packing-for P (some A) Pack, not (minks.packing-for P none _).
+}}.
+End WholeParents.
+
+(** The two branches share their index and function. Cross-packing
+    must preserve that function, even with a competing local witness. *)
+
+Module Indexed.
+Set Primitive Projections.
+Minks.Mixin HasFn (X Y : Type) := { fn : X -> Y }.
+Minks.Mixin HasLeft (X Y : Type)
+  extends HasFn X Y
+  := { left : X }.
+Minks.Mixin HasRight (X Y : Type)
+  extends HasFn X Y
+  := { right : Y }.
+Minks.Mixin HasExtra (X Y : Type)
+  extends HasRight X Y
+  := { extra : X }.
+
+Section Shapes.
+Context (Y : Type).
+Minks.Struct Base
+  over  domain : Type
+  with  mapping : HasFn [domain, Y].
+Minks.Struct Left
+  extends Base
+  with  hasLeft : HasLeft [domain, Y, mapping].
+Minks.Struct Right
+  extends Base
+  with  hasRight : HasRight [domain, Y, mapping].
+Minks.Struct Larger
+  extends Right
+  with  hasExtra : HasExtra [domain, Y, mapping, hasRight].
+End Shapes.
+End Indexed.
+
+Module Alias := Indexed.
+Module CrossPacking.
+Import Alias.
+Fail Check RightViaLeft.
+
+Section Forward.
+Context (Y : Type) (L : Left Y) (other : HasFn L Y).
+Timeout 3 Fail Definition missing : Right Y := L.
+Context (R : @HasRight L Y (Left_mapping Y L)).
+Example selected
+  : (L : Right Y) = MakeRight Y L (Left_mapping Y L) R
+  := eq_refl.
+Timeout 3 Fail Definition wrong_index : Right unit := L.
+
+(** An explicit intermediate pack anchors the dependent second step. *)
+
+Context (E : @HasExtra L Y (Left_mapping Y L) R).
+Timeout 3 Fail Definition dependent : Larger Y := L.
+Example staged
+  : ((L : Right Y) : Larger Y) = MakeLarger Y L (Left_mapping Y L) R E
+  := eq_refl.
+End Forward.
+
+Section Backward.
+Context (Y : Type) (R : Right Y).
+Timeout 3 Fail Definition missing_left : Left Y := R.
+Context (L : @HasLeft R Y (Right_mapping Y R)).
+Example reverse
+  : (R : Left Y) = MakeLeft Y R (Right_mapping Y R) L
+  := eq_refl.
+End Backward.
+End CrossPacking.
+
+(** An unregistered projection can compute genuine evidence. Blocking
+    every subgoal after reading a packed field loses this derivation. *)
+
+Module Progress.
+Import JointDependency.
+Minks.Mixin Marked (X : Type)
+  extends HasB X
+  := { mark : X }.
+Minks.Mixin CanMark (X : Type)
+  extends HasB X
+  := { witness : Marked X }.
+Minks.Struct Labeled
+  extends BC
+  with  label : Marked.
+Canonical via_evidence (M : BC) (P : CanMark M)
+  : Labeled := LabeledOfBC M (@witness M _ P).
+Minks.Struct Copy
+  extends BC
+  with  sameLabel : Marked
+  exports BothLabels [carrier].
+
+Section Evidence.
+Context (M : BC).
+Timeout 3 Fail Definition absent : BothLabels M := _.
+Context (P : CanMark M).
+Definition selected : BothLabels M := _.
+Example kept : BothLabels_sameLabel selected = @witness M _ P := eq_refl.
+End Evidence.
+End Progress.
+
+(** An already registered projection must keep its own assembly cut
+    even if unification inserts a reverse packer in between. *)
+
+Module Delegation.
+Import JointDependency.
+Minks.Mixin Marked (X : Type)
+  extends HasB X
+  := { mark : X }.
+Minks.Struct Labeled
+  extends BC
+  with  label : Marked
+  exports IsMarked [BC].
+Canonical via_interface (M : BC) (P : IsMarked M)
+  : Labeled := LabeledOfIsMarked M P.
+Section ThroughExport.
+Context (M : BC).
+Timeout 3 Fail Definition absent : Marked M := _.
+Context (P : IsMarked M).
+Definition available : Marked M := _.
+Example exact_field : available = IsMarked_label P := eq_refl.
+End ThroughExport.
+End Delegation.
 
 Module Diamond.
 Import JointDependency.
 
-Section ForwardOnly.
-Context (P : BCD) `{E : !HasE P}.
-Definition available_interface : HasBCDE P := _.
-Fail Definition automatic : BCDE := P.
-End ForwardOnly.
-
-(** Each immediate parent supplies its own fixed B and C. *)
-
-Section BothParents.
-#[local] Canonical extend_d (P : BCD) `{E : !HasE P}
-  : BCDE := BCDEOfBCD P E.
-#[local] Canonical extend_e (P : BCE) `{D : !HasD P}
-  : BCDE := BCDEOfBCE P D.
+(** Each parent supplies its own fixed B and C. *)
 
 Section Left.
 Context (P : BCD).
@@ -57,45 +270,20 @@ Definition from_interface : BCDE := P.
 Example from_interface_fields : from_interface = BCDEOfHasBCDE X Q := eq_refl.
 End InterfaceSource.
 
-(** Rocq can follow either annotated intermediate. A cast straight from BC
-    requests a different canonical projection. *)
+(** Each ancestor has its own pattern, including the common base. *)
 
 Section Chain.
-#[local] Canonical d_on_base (P : BC) `{D : !HasD P} : BCD := BCDOfBC P D.
-#[local] Canonical e_on_base (P : BC) `{E : !HasE P} : BCE := BCEOfBC P E.
 Context (P : BC) `{D : !HasD P}.
 Timeout 3 Fail Definition missing_last : BCDE := (P : BCD).
 Context `{E : !HasE P}.
-Fail Definition from_base : BCDE := P.
+Definition from_base : BCDE := P.
 Definition via_d : BCDE := (P : BCD).
 Definition via_e : BCDE := (P : BCE).
 Example diamond : via_d = via_e := eq_refl.
+Example direct_path : from_base = via_e := eq_refl.
 End Chain.
 
-(** Two registrations with the same projection keys compete. Promote the
-    native warning to an error here so the collision is checked. *)
-
-Section Collision.
-Local Set Warnings "+redundant-canonical-projection".
-Fail #[local] Canonical from_intermediate (P : BC) `{D : !HasD P} `{E : !HasE P}
-  : BCDE := BCDEOfBCD (BCDOfBC P D) E.
-End Collision.
-End BothParents.
-
-Section DirectAncestor.
-#[local] Canonical flat_child (P : BC) `{D : !HasD P} `{E : !HasE P}
-  : BCDE := MakeBCDE P (BC_left P) (BC_right P) D E.
-Context (P : BC) `{D : !HasD P}.
-Timeout 3 Fail Definition missing_e : BCDE := P.
-Context `{E : !HasE P}.
-Definition direct : BCDE := P.
-Example exact_direct : direct = BCDEOfBCD (BCDOfBC P D) E := eq_refl.
-End DirectAncestor.
 Section Competing.
-#[local] Canonical packed_on_interface (X : Type) `{S : !HasBCDE X}
-  : BCDE := BCDEOfHasBCDE X S.
-#[local] Hint Cut [_* (BCDE_left | BCDE_right | BCDE_jointD | BCDE_jointE |
-  BCDEToHasBCDE) MakeHasBCDE] : typeclass_instances.
 Context (X : Type) (B0 B1 : HasB X) (C0 C1 : HasC X).
 Section Shared.
 Context `{D00 : !@HasD X B0 C0} `{E00 : !@HasE X B0 C0}
@@ -115,6 +303,9 @@ End Disjoint.
 End Competing.
 End Diamond.
 
+(** Native priority lets a local policy require a complete interface
+    even when a single point could fill both fields. *)
+
 Module DistinctKeys.
 Import Repeated Overlap.
 Section Selection.
@@ -127,15 +318,18 @@ Definition both : Two := X.
 Example keep_left : Two_leftPoint both = TwoChoices_leftPoint Q := eq_refl.
 Example keep_right : Two_rightPoint both = TwoChoices_rightPoint Q := eq_refl.
 End Selection.
+
+(** Outside the local policy one witness can fill both roles. *)
+
+Section OneWitness.
+Context (X : Type) (P : HasA X).
+Example ordinary : (X : Two) = MakeTwo X P P := eq_refl.
+End OneWitness.
 End DistinctKeys.
 
 Module Recursive.
 Import RecursiveAssembly.
 Section Packing.
-#[local] Canonical pack_on_type (X : Type) `{S : !Choices X}
-  : Pack := PackOfChoices X S.
-#[local] Hint Cut [_* (Pack_choice | PackToChoices) MakeChoices]
-  : typeclass_instances.
 #[local] Instance product_choice {X : Type} `{S : !Choices X}
   : Choice (X * X) :=
   let x := @chosen X (Choices_choice S) in Build_Choice _ (x, x).
@@ -163,6 +357,12 @@ Definition inferred_native : Choices unit := _.
 Example native_selection : inferred_native = PackToChoices candidate := eq_refl.
 
 #[local] Remove Hints Pack_choice PackToChoices : typeclass_instances.
+
+(** Even without projection hints, a transparent alias for the carrier
+    should reach the native canonical entry before any flat default. *)
+
+Definition unit_alias := unit.
+Example native_alias : (unit_alias : Pack) = candidate := eq_refl.
 
 (** An alternative policy makes a concrete pack discoverable only through
     its selected carrier projection. Compare both outcomes on [unit]. *)
@@ -203,9 +403,18 @@ End SelectedSource.
 
 From MinksExamples Require Import Algebra.
 
+(** An exact parent anchors the first key. Search fills only the second. *)
+
+Module Points.
+Example reuse (P : PointedSetC)
+  : TwoPoints_hasOtherPoint (P : TwoPoints) = PointedSetC_hasPoint P
+  := eq_refl.
+Example choose (P : PointedSetC) (Q : HasPoint P)
+  : (P : TwoPoints) = TwoPointsOfPointedSetC P Q
+  := eq_refl.
+End Points.
+
 Module SelectedMonoid.
-#[local] Canonical group_on_monoid (M : Monoid) `{R : !IsGroup M}
-  : Group := GroupOfIsGroup M R.
 Local Arguments GroupOfMonoid _ {_}.
 
 Section WrongChoices.
@@ -223,6 +432,21 @@ End RelativeEvidence.
 
 Section SelectedParent.
 Context (M : Monoid).
+
+(** Keep the equivalence open while choosing the operation. Passing through
+    Group would leave a missing inverse inside the equivalence index even
+    though the operation itself reduces to the one from M. *)
+
+Example open_index : { E : HasEquiv M & @HasMagma M E }.
+Proof.
+  simple notypeclasses refine (existT (fun E => @HasMagma M E) _ _).
+  2: {
+    cbv beta.
+    Fail Minks.Search.minks_progress Group_hasMagma.
+    exact (Monoid_hasMagma M).
+  }
+Defined.
+
 Timeout 3 Fail Definition missing_atom : HasInverse M := _.
 Timeout 3 Fail Definition missing_relative : IsGroup M := _.
 Timeout 3 Fail Definition missing_group_interface : HasGroup M := _.
@@ -254,22 +478,7 @@ End ConcreteCandidate.
 End SelectedMonoid.
 
 Module BareCarrier.
-(** The carrier in the loop is already a rigid variable. The accompanying
-    comparison records the outcome of enabling each cut separately. *)
-
-#[local] Canonical monoid_on_type (A : Type) `{H : !HasMonoid A}
-  : Monoid := MonoidOfHasMonoid A H.
-#[local] Canonical group_on_type (A : Type) `{H : !HasGroup A}
-  : Group := GroupOfHasGroup A H.
-
-#[local] Hint Cut [_*
-  (Group_hasInverse | Group_hasMagma | Group_hasEquiv | Group_hasPoint |
-   Group_isUnitAt | Group_isSemigroup | GroupToHasGroup | GroupToIsGroup)
-  MakeHasGroup] : typeclass_instances.
-#[local] Hint Cut [_*
-  (Monoid_hasEquiv | Monoid_hasMagma | Monoid_isSemigroup | Monoid_hasPoint |
-   Monoid_isUnitAt | MonoidToHasMonoid | MonoidToIsMonoid | MonoidToIsMonoidWithPoint)
-  MakeHasMonoid] : typeclass_instances.
+(** A default cannot recover a missing component by re-packing it. *)
 
 Timeout 3 Fail Definition no_index : {A : Type & HasGroup A}
   := existT HasGroup _ _.
@@ -323,22 +532,7 @@ Example keep_extraction : extracted = GroupToHasGroup G := eq_refl.
 Example keep_projection : (_ : HasInverse G) = Group_hasInverse G := eq_refl.
 End ExistingPack.
 
-(** A separately registered wrapper has its own hint name. The source term
-    computes to the same projection, but the search trace takes a new edge. *)
-
-Section ForwardedProjection.
-#[local] Instance forwarded_inverse (G : Group) : HasInverse G := Group_hasInverse G.
-#[local] Hint Cut [_* forwarded_inverse MakeHasGroup] : typeclass_instances.
-Context (A : Type) `{H : !HasMonoid A}.
-Timeout 3 Fail Definition missing_forwarded : HasGroup A := _.
-Context `{I : !HasInverse A}.
-Definition with_inverse : Group := A.
-Example forwarded_exact : Group_hasInverse with_inverse = I := eq_refl.
-End ForwardedProjection.
-
 Section MixedPackers.
-#[local] Canonical group_on_parent (M : Monoid) `{R : !IsGroup M}
-  : Group := GroupOfIsGroup M R.
 Context (M : Monoid).
 Timeout 3 Fail Definition no_relative : Group := M.
 Context `{I : !HasInverse M}.
@@ -347,10 +541,8 @@ Example from_exact_inverse : Group_hasInverse from_parent = I := eq_refl.
 End MixedPackers.
 End BareCarrier.
 
-(** Closing the experiments restores the ordinary Class-only behavior. *)
-
 Section AfterExperiments.
 Context (M : Monoid) `{I : !HasInverse M}.
 Definition inferred_interface : IsGroup M := _.
-Fail Definition inferred_pack : Group := M.
+Example inferred_pack : (M : Group) = GroupOfMonoid M I := eq_refl.
 End AfterExperiments.

@@ -3,46 +3,18 @@ open Constrexpr
 
 let error message = CErrors.user_err (Pp.str message)
 
-let local_info_pred =
-  Elpi.API.RawData.Constants.declare_global_symbol "minks.local-info"
-
-let local_origin_pred =
-  Elpi.API.RawData.Constants.declare_global_symbol "minks.local-origin"
-
-let recheck_pred =
-  Elpi.API.RawData.Constants.declare_global_symbol "minks.recheck-layout"
-
-let local_entry_pred =
-  Elpi.API.RawData.Constants.declare_global_symbol "minks.local-entry"
-
-let owned_key_pred =
-  Elpi.API.RawData.Constants.declare_global_symbol "minks.owned-key"
-
-let query_metadata predicate conversion input =
-  let open Elpi.API in
-  let module Vernac = Elpi_plugin.Rocq_elpi_vernacular in
-  let loc = Option.default (Loc.make_loc (0, 0)) (Loc.get_current_command_loc ()) in
-  let program = match Vernac.Interp.get_and_compile ~loc ["minks"; "mixin"] with
-    | Some (program, _) -> program
-    | None -> error "Missing Minks mixin program." in
-  let query state =
-    let state = State.set Elpi_plugin.Rocq_elpi_builtins.base state (Some program) in
-    let state, input, goals = conversion.Conversion.embed ~depth:0 state input in
-    let state, output = FlexibleData.Elpi.make ~name:"Result" state in
-    let result = RawData.mkUnifVar output ~args:[] state in
-    state, RawData.mkAppGlobal predicate input [result], goals in
-  match Vernac.Interp.run ~loc program (Vernac.Fun query) with
-  | Execute.Success solution -> Some solution
-  | Execute.Failure -> None
-  | Execute.NoMoreSteps -> error "Elpi step limit reached in the Minks declaration query."
-
+let local_info_pred = Elpi_query.symbol "minks.local-info"
+let local_origin_pred = Elpi_query.symbol "minks.local-origin"
+let recheck_pred = Elpi_query.symbol "minks.recheck-layout"
+let local_entry_pred = Elpi_query.symbol "minks.local-entry"
+let owned_key_pred = Elpi_query.symbol "minks.owned-key"
 
 (* Regular clauses participate in module substitution. Query a closed
    module in a snapshot so qualified access never opens names in the caller. *)
 let query_in_module path predicate conversion input =
   Vernacstate.System.protect (fun () ->
     Declaremods.Interp.import_module Libobject.unfiltered ~export:Lib.Import path;
-    query_metadata predicate conversion input) ()
+    Elpi_query.run "mixin" predicate conversion input) ()
 
 let in_module path predicate conversion input ~depth target =
   let open Elpi.API in
@@ -278,12 +250,14 @@ let () =
         (list (pair BuiltInData.string (Elpi.Builtin.option (list BuiltInData.string)))),
         "Field binders and exports", Easy "Read the parsed structure declaration."),
       (fun _ ~depth:_ -> (), Some (pending ()).layout)), BuiltIn.DocAbove);
-    BuiltIn.MLConstants [local_info_pred; recheck_pred; local_origin_pred; local_entry_pred; owned_key_pred];
+    BuiltIn.MLConstants [local_info_pred; recheck_pred; local_origin_pred;
+      local_entry_pred; owned_key_pred; Packing.overlap_pred];
     BuiltIn.LPCode {|
       pred minks.recheck-layout i:gref, o:bool.
       pred minks.local-entry i:gref, o:key-entry.
       pred minks.local-origin i:gref, o:key-identity.
       pred minks.local-info i:gref, o:module-info.
+      pred minks.overlap i:(pair gref gref), o:term.
       pred minks.owned-key i:(pair modpath id), o:gref.
     |};
     BuiltIn.MLCode (Pred ("minks.mixin-parents",
@@ -377,20 +351,41 @@ let () =
     BuiltIn.MLCode (Pred ("minks.projection-hint",
       In (Rocq.gref, "Packed projection",
       In (Rocq.gref, "Target class",
-      Easy "Register the shared selected-source tactic for this projection.")),
-      (fun projection target ~depth:_ -> Projection_hint.register (Globnames.destConstRef projection) target)),
+      In (Elpi.Builtin.bool, "Guard residual goals",
+      Easy "Register the selected-source and optional progress hints."))),
+      (fun projection target guarded ~depth:_ ->
+        Projection_hint.register (Globnames.destConstRef projection) target guarded)),
+      BuiltIn.DocAbove);
+    BuiltIn.MLCode (Pred ("minks.guard-fields",
+      In (list Rocq.gref, "Stored component projections",
+      Easy "Route named field hints through the guarded fallback."),
+      (fun fields ~depth:_ -> Projection_hint.cut fields None)),
+      BuiltIn.DocAbove);
+    BuiltIn.MLCode (Pred ("minks.packing",
+      In (Rocq.gref, "Packer",
+      In (list (pair Rocq.gref Rocq.gref), "Copied projections",
+      Easy "Add projection patterns to the Minks fallback hook.")),
+      (fun pack patterns ~depth:_ -> Packing.register pack patterns)),
+      BuiltIn.DocAbove);
+    BuiltIn.MLCode (Pred ("minks.packing-layout",
+      In (Rocq.gref, "Constructor",
+      In (Rocq.gref, "Primary base projection",
+      In (list Rocq.gref, "Stored projections",
+      Easy "Index the structure for packing at unification time."))),
+      (fun ctor base fields ~depth:_ -> Packing.layout ctor base fields)),
+      BuiltIn.DocAbove);
+    BuiltIn.MLCode (Pred ("minks.packing-rules",
+      In (Rocq.gref, "Child projection",
+      Out (list (pair (Elpi.Builtin.option Rocq.gref) Rocq.gref), "Parent patterns and packers",
+      Easy "Read the active packing rules for one projection.")),
+      (fun field _ ~depth:_ ->
+        (), Some (Packing.rules_for (Global.env ()) (Globnames.destConstRef field)))),
       BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.cut-assembly",
       In (BuiltInData.list Rocq.gref, "Component projections",
       In (Rocq.gref, "Interface constructor or extraction",
       Easy "Cut a projection followed by its own assembly or extraction.")),
-      (fun projections source ~depth:_ ->
-        let open Hints in
-        let atom reference = PathAtom (PathHints [reference]) in
-        let alternatives = List.fold_left (fun path p -> PathOr (path, atom p))
-          PathEmpty projections in
-        let path = PathSeq (PathStar (PathAtom PathAny), PathSeq (alternatives, atom source)) in
-        add_hints ~locality:Export [Class_tactics.typeclasses_db] (HintsCutEntry path))),
+      (fun projections source ~depth:_ -> Projection_hint.cut projections (Some source))),
       BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.print-key-reports",
       In (BuiltInData.string, "Inspected name",

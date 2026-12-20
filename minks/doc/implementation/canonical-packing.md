@@ -1,85 +1,84 @@
-# Reverse canonical packing experiments
+# Reverse canonical packing
 
-The two fixtures enable reverse packers locally. Minks still generates the
-component instances and cuts for its relative classes as usual.
-[Plugin fixture](../../tests/CanonicalPacking.v) ·
-[Cats fixture](../../../tests/category/CanonicalMonoidal.v)
+A projection equation can determine a missing structure. Rocq tries its
+native canonical table first. Forward views and user-selected canonical
+models keep their usual priority. Minks uses a [fallback hook](../../plugin/packing.ml)
+to match individual projection pairs and retain the subject of a primitive
+projection.
 
-## Search rules under comparison
+## Registration
 
-1. **Relative class.** The existing cut forbids a field projection of an
-   export immediately followed by that export's constructor.
-2. **Selected parent.** Register a canonical value constructed from a fixed
-   packed parent and its missing class arguments. For example, `M : Monoid`
-   can be used as a `Group` when `IsGroup M` can be found. The class can
-   itself be assembled from the inverse of those exact monoid choices.
-3. **Bare carrier.** When a reverse packer for structure S asks for interface
-   E, also cut the adjacent steps `p MakeE` anywhere in the typeclass trace,
-   for each registered component projection or extraction instance p from S.
-   In the group fixture this includes `Group_hasInverse MakeHasGroup`. The
-   canonical packer runs during unification; its name does not appear between
-   these two hints. Apply the rule independently to each enabled packer.
-4. **Source guard (alternative).** In the one-field fixture, replace both
-   packed projection instances with hints that recognize the carrier of an
-   already selected pack containing no unresolved variables. This also
-   changes which concrete models search can discover.
+[Resolve.v](../../theories/Resolve.v) pairs target variables with source
+projections. [Flat.v](../../theories/Flat.v) uses the same `pack-fields`
+operation for a named ancestor packer and an anonymous overlap. It copies
+the selected projections and abstracts the remaining fields in order.
 
-### Why the bare carrier needs a separate test
+For each declared ancestor preserving the primary base, the hook indexes
+only copied projection pairs. For a single whole base with class fields,
+it also indexes the constructor and base projection by stored projection.
+These references follow module substitution. `Minks.Inspect` reports the
+eligible constructor and exact ancestor packers.
 
-With `A : Type` and `HasMonoid A`, searching for `HasGroup A` tries
-`MakeHasGroup`. For its missing inverse, `Group_hasInverse` asks unification
-to find a group over A. The reverse canonical packer now requests the original
-`HasGroup A` again. The relative-class cut mentions `HasGroup_hasInverse`;
-the trace here uses the packed projection `Group_hasInverse`.
+## Solving one equation
 
-| Local registration or control | Goal and evidence | Observed result |
-| --- | --- | --- |
-| Component rules alone, no reverse canonical | Group interface from monoid interface, inverse missing | Search fails |
-| Reverse from bare A, only the existing class cuts | Same goal via a hole or explicit typeclass search; also `Group := A` | Each hits a two-second timeout |
-| Additionally require a known input with `Hint Mode HasGroup +` | Same interface goal on rigid A | Still times out |
-| Cut `Group_hasInverse MakeHasGroup` | Same missing inverse | Search fails |
-| Both monoid and group reverse packers, only the group cuts | No evidence at A | Monoid class and pack time out; group class and pack fail |
-| Both packers with both sets of cuts | Same four goals; also missing point, equivalence, unknown index or empty ground carrier | Search fails |
-| A user registers a second name for the inverse projection, with the group cuts in place | Monoid interface at A, inverse missing | Times out again; cutting the new hint followed by `MakeHasGroup` restores failure |
-| Ban every repeated occurrence of the same constructor | A supplied leaf lifts twice along product indices | Valid nested pack is lost; adjacent cuts preserve it |
+1. **Exact ancestor.** A copied projection selects the corresponding
+   parent packer. For example, a carrier projected from a monoid selects
+   `GroupOfMonoid`. The packer fixes all the monoid's fields.
+2. **Overlap.** Both single-base layouts must share the base and the
+   requested key, and each must have a key absent from the other.
+   For distinct eligible layouts with equal parameter counts, the hook
+   sends the two projection references to Elpi. Elpi reads their current
+   signatures, binds parameters positionally and copies shared fields by
+   origin. It rejects missing fields used by later field types. Rocq checks
+   the anonymous packer at fresh universes for this equation. The extra
+   query avoids storing a second dependency graph or declaring a conversion.
+3. **Bare base.** Only the base projection can select the constructor
+   directly. Defer to Rocq if unfolding an alias changes the head under
+   weak-head beta, delta and zeta reduction. Reject class heads, coercion
+   projections and existing forward coercion paths.
 
-For the single-group controls, import `MinksExamples.Algebra` and run:
+For instance, converting a rng to a semiring copies both operations
+and the additive zero. Instance search must supply the multiplicative
+unit and absorption for those same operations. If one missing field
+would determine another, first pack a smaller structure explicitly.
+A bare base fixes no operations. Rocq may then reuse one witness at
+several keys. A native canonical view can select a different assignment
+of roles, such as using addition for the group operation of a ring.
 
-```coq
-Section Control.
-#[local] Canonical group_on_type (A : Type) `{G : !HasGroup A}
-  : Group := GroupOfHasGroup A G.
-(* Vary the hints here. *)
-Context (A : Type) `{H : !HasMonoid A}.
-Timeout 2 Definition probe : HasGroup A := _.
-End Control.
-```
+## Search
 
-Use `Set Typeclasses Debug` and `Fail typeclasses eauto 4` on the same goal
-for a bounded trace. To reproduce the wrapper bypass, add the original group
-cut and register `forwarded_inverse` as in `BareCarrier.ForwardedProjection`,
-initially omitting the cut on that new name. The intentional timeouts are
-manual controls. The build runs the corresponding `Timeout 3 Fail` checks:
-a timeout of the outer command fails the test.
+A canonical solution runs during unification, outside the trace used by
+`Hint Cut`. For example, reading an inverse from a pack reconstructed
+using an unknown inverse reduces to that very unknown.
 
-## Behavioral comparisons
+- At priority 1, an available pack supplies its fields and anchored
+  exports without new goals. This includes concrete canonical models.
+- Export projections have priority 2. Eligible class constructors have
+  priority 3. Cut an export projection followed by its own constructor.
+- At priority 4, check the stored projection against the goal, then
+  weak-head reduce its evidence. Reject an undetermined source or bare
+  hole. Leave a primitive projection of an unknown interface with an
+  active hint to that hint and its cuts. Every unresolved goal in the
+  class indices must remain in the reduced evidence, including shelved
+  goals. This prevents an index from retaining a hole that disappeared
+  when the pack reduced. Refine with the reduced evidence
+  so unrelated fields of intermediate packs introduce no obligations.
+  An unregistered projection such as a user proof from another class can
+  still introduce a useful subgoal.
+- The named instance remains the switch for both external hints.
+  Cutting its unguarded path prevents a second search without the check.
+  Extraction only uses the determined-source route. Otherwise an export
+  ineligible for class assembly could be synthesized through its pack.
 
-| Available evidence | What works | What is rejected or distinguished |
-| --- | --- | --- |
-| Fixed monoid | Its relative group interface or selected inverse supplies a group; explicit packing can choose another inverse | No inverse; a carrier-relative group with unrelated monoid choices |
-| Carrier with monoid interface | Packs a monoid. Adding its inverse packs a group with the same parent. A supplied group class also supplies the weaker monoid class | Missing inverse; passing the class value itself as a packed group |
-| Packed group | Its original extraction and field projections still reduce to the stored choices | Two inverse instances at a bare carrier are resolved by ordinary local instance order; the explicit packer selects the alternate witness |
-| BCD or BCE parent | Adding the matching E or D gives BCDE; both results on shared B and C agree by conversion | Missing evidence or an interface indexed by different B and C |
-| Two candidates for each dependent law at a bare carrier | Class assembly backtracks to the common pair; reverse packing gives exactly the same B, C, D and E | Each smaller interface exists but the diagonal and off-diagonal pairs are disjoint; both joint class and pack fail |
-| One full BCDE interface | Reconstituting BCD from its class, then completing the parent, recovers the original four components | With only the ordinary class registrations the cast from BCD to BCDE fails |
-| BC grandparent | Both explicitly typed intermediate routes agree. A separate flat canonical value enables the direct cast in isolation | Registering just the adjacent steps does not enable the direct cast. A nested ancestor packer collides with existing projection keys |
-| Two independent point keys | A supplied relative class preserves both points | A single point cannot fill both keys |
-| Recursive product indices | Uses the same constructor twice with a selected leaf | Missing leaf fails |
-| A registered concrete model | Ordinary extraction can find it from its bare carrier | The experimental pre-unification guard in this fixture loses that use; the generated [projection search](../../theories/Search.v) allows unification to determine the pack first |
-| A real monoidal or symmetric premonoidal category | Symmetry and its two laws complete the first parent; interchange completes the second. Starting from one symmetric interface, the two packed results agree by conversion and can be used with `MonoidCat` | Missing unit coherence, missing interchange, or symmetry chosen for an unrelated tensor |
+## Scope and checks
 
-The selected-parent experiment needs only the existing class cuts in these
-fixtures. Bare-carrier completion has a different search footprint. Cuts on
-generated hints can be bypassed by a separately registered projection, so
-these cases give regression evidence for the tested registrations, not a
-termination theorem for arbitrary hint databases.
+The progress check is local. Arbitrary third-party instances can
+introduce new cycles.
+
+- [Plugin tests](../../tests/CanonicalPacking.v) check registration after
+  discharge, projected evidence, diamonds, backtracking, negative goals,
+  recursive product indices, concrete models and removal of hints.
+- [Algebra](../../../tests/algebra/CanonicalPacking.v) checks the actual
+  setoid hierarchy, two operations, homomorphisms and strict universes.
+- [Symmetric monoidal categories](../../../tests/category/CanonicalMonoidal.v)
+  check both parents and a relative interface sharing the same tensor.
