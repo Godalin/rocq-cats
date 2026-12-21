@@ -48,8 +48,8 @@ Program Definition StructuredMap {C D : Cat} (U : Fct D C)
     (H : fmap U g ∘ comma_arrow Z ≈ comma_arrow W)
   : Hom[X ↓[U]] Z W
   :=
-  {|commaSides := {|comma_left := tt; comma_right := g|}
-  ; isCommaHom := {|comma_comm := _|}
+  {|CommaHom_commaSides := {|comma_left := tt; comma_right := g|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   change (fmap U g ∘ comma_arrow Z ≈ comma_arrow W ∘ id).

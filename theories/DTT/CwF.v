@@ -414,10 +414,10 @@ Notation "'⟨' σ ';' t '⟩[' T ',' A ']'" := (context_pair T A σ t)
     生成的底层视图暴露同一函子，模型仍须显式选择。 *)
 
 Minks.Struct CwF (C : Cat)
-  over contextFunctor : Fct (C^op) FamCat
-  with  hasTerminal as hasTerminal : HasTerminal [C],
-        hasContextExtension as hasContextExtension
+  over  contextFunctor : Fct (C^op) FamCat
+  with  hasTerminal : HasTerminal [C],
+        hasContextExtension
           : HasContextExtension [C, contextFunctor].
 
-Arguments hasTerminal {_} _.
-Arguments hasContextExtension {_} _.
+Arguments CwF_hasTerminal {_} _.
+Arguments CwF_hasContextExtension {_} _.

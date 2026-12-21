@@ -71,18 +71,20 @@ Minks.Mixin IsKripkeFunction {C : Cat} (F G : Fct (C^op) SetCat) (X : C)
 (** 相容函数值 [k] 的应用写作 [k Y f x]。 *)
 
 Minks.Struct KripkeFunction {C : Cat} (F G : Fct (C^op) SetCat) (X : C)
-  with  hasKripkeApply as hasKripkeApply : HasKripkeApply [C, F, G, X],
-        isKripkeFunction as isKripkeFunction
+  with  hasKripkeApply : HasKripkeApply [C, F, G, X],
+        isKripkeFunction
           : IsKripkeFunction [C, F, G, X, hasKripkeApply].
 
 Arguments MakeKripkeFunction {_ _ _ _} _ _.
-Arguments hasKripkeApply {_ _ _ _} _.
-Arguments isKripkeFunction {_ _ _ _} _.
+Arguments KripkeFunction_hasKripkeApply {_ _ _ _} _.
+Arguments KripkeFunction_isKripkeFunction {_ _ _ _} _.
 Arguments kripke_apply_proper {_ _ _ _ _ _ _} _ _ _ _ _ _.
 Arguments kripke_naturality {_ _ _ _ _ _ _ _} _ _ _.
 
-Coercion hasKripkeApply : KripkeFunction >-> HasKripkeApply.
-Coercion isKripkeFunction : KripkeFunction >-> IsKripkeFunction.
+Coercion KripkeFunction_hasKripkeApply
+  : KripkeFunction >-> HasKripkeApply.
+Coercion KripkeFunction_isKripkeFunction
+  : KripkeFunction >-> IsKripkeFunction.
 
 (** ** Restriction and Evaluation
 

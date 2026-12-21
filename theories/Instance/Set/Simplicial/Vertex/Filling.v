@@ -49,9 +49,10 @@ Minks.Mixin HasHorn2Presentation {i : Ordinal 2}
 
 Minks.Struct Horn2Presentation {i : Ordinal 2}
     (h : HornS (Nᵥ(T) : Fct (Δ^op) SetCat@{u p _ _}) 2 i)
-  with  hasHorn2Presentation as hasHorn2Presentation : HasHorn2Presentation [i, h].
+  with  hasHorn2Presentation : HasHorn2Presentation [i, h].
 
-Coercion hasHorn2Presentation : Horn2Presentation >-> HasHorn2Presentation.
+Coercion Horn2Presentation_hasHorn2Presentation
+  : Horn2Presentation >-> HasHorn2Presentation.
 
 Arguments horn2_vertex0 {i h} _.
 Arguments horn2_vertex1 {i h} _.

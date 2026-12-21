@@ -39,20 +39,20 @@ Arguments vertex_fct_transport {_ _ _ _ _ _ _} _ {_ _} _.
 
 (** A vertex functor retains one underlying functor and its fixed-data
     transport witness. Minks generates the unique [VtxFctToFct] view and
-    [MakeVtxFct] packer. A bundle's field calls use its stored [isVtxFct]
+    [MakeVtxFct] packer. Field calls use the stored [VtxFct_isVtxFct]
     witness, keeping independently supplied witnesses separate. *)
 
 (** 顶点函子保留唯一底层函子及其固定数据的运输见证；Minks 生成唯一
     [VtxFctToFct] 视图及 [MakeVtxFct] 构造器。包的字段调用使用自身保存的
-    [isVtxFct] 见证，使独立给定的见证保持分离。 *)
+    [VtxFct_isVtxFct] 见证，使独立给定的见证保持分离。 *)
 
 Minks.Struct VtxFct {X Y : SetC} {C D : Cat}
     (T : Fct (EqGpd X) C) (U : Fct (EqGpd Y) D)
-  over vertexFunctor : Fct (VtxCat T) (VtxCat U)
-  with  isVtxFct as isVtxFct : IsVtxFct [X, Y, C, D, T, U, vertexFunctor].
+  over  vertexFunctor : Fct (VtxCat T) (VtxCat U)
+  with  isVtxFct : IsVtxFct [X, Y, C, D, T, U, vertexFunctor].
 
 Arguments VtxFctToFct {_ _ _ _ _ _} _.
-Arguments isVtxFct {_ _ _ _ _ _} _.
+Arguments VtxFct_isVtxFct {_ _ _ _ _ _} _.
 Arguments MakeVtxFct {_ _ _ _ _ _} _ _.
 
 Notation "T '→ᵥ' U" := (VtxFct T U)
@@ -68,7 +68,7 @@ Notation "T '→ᵥ' U" := (VtxFct T U)
 #[export] Instance VtxFct_Proper {X Y : SetC} {C D : Cat}
     {T : Fct (EqGpd X) C} {U : Fct (EqGpd Y) D} (F : T →ᵥ U)
   : Proper (carrier_equiv X ==> carrier_equiv Y) F
-  := vertex_fct_ob_proper (isVtxFct F).
+  := vertex_fct_ob_proper (VtxFct_isVtxFct F).
 
 (** ** Vertex Functors and Object Equality
 
@@ -86,8 +86,8 @@ Context {X Y : SetC} {C D : Cat}
 Program Definition VtxEqF
   : EqFct (VtxEqCat T) (VtxEqCat U)
   := MakeEqFct F
-    {|fobj_proper := vertex_fct_ob_proper (isVtxFct F)
-    ; fmap_ob_eq _ _ p := vertex_fct_transport (isVtxFct F) p
+    {|fobj_proper := vertex_fct_ob_proper (VtxFct_isVtxFct F)
+    ; fmap_ob_eq _ _ p := vertex_fct_transport (VtxFct_isVtxFct F) p
     |}.
 
 (** The object action is a respectful map of label setoids. *)
@@ -141,12 +141,14 @@ Program Definition VtxCompF {X Y Z : SetC} {C D E : Cat}
     |}.
 Next Obligation.
   intros x y p.
-  exact (vertex_fct_ob_proper (isVtxFct G) _ _
-    (vertex_fct_ob_proper (isVtxFct F) x y p)).
+  exact (vertex_fct_ob_proper (VtxFct_isVtxFct G) _ _
+    (vertex_fct_ob_proper (VtxFct_isVtxFct F) x y p)).
 Defined.
 Next Obligation.
-  transitivity (fmap G U⟦vertex_fct_ob_proper (isVtxFct F) x y p⟧Ob).
-  - apply fmap_proper. exact (vertex_fct_transport (isVtxFct F) p).
+  transitivity (fmap G U⟦vertex_fct_ob_proper
+    (VtxFct_isVtxFct F) x y p⟧Ob).
+  - apply fmap_proper.
+    exact (vertex_fct_transport (VtxFct_isVtxFct F) p).
   - apply vertex_fct_transport_witness.
 Defined.
 
@@ -225,11 +227,12 @@ Program Definition vertex_diagram_postcomp_resp {X Y : SetC} {C D : Cat}
   := MakeFunS_resp {|resp_func P := F ∘F P|}.
 Next Obligation.
   intros P Q [e H].
-  exists (λ j, vertex_fct_ob_proper (isVtxFct F) _ _ (e j)).
+  exists (λ j, vertex_fct_ob_proper (VtxFct_isVtxFct F) _ _ (e j)).
   intros i j f.
-  change (U⟦vertex_fct_ob_proper (isVtxFct F) _ _ (e j)⟧Ob ∘
+  change (U⟦vertex_fct_ob_proper (VtxFct_isVtxFct F) _ _ (e j)⟧Ob ∘
       fmap F (fmap P f) ≈
-    fmap F (fmap Q f) ∘ U⟦vertex_fct_ob_proper (isVtxFct F) _ _ (e i)⟧Ob).
+    fmap F (fmap Q f) ∘ U⟦vertex_fct_ob_proper
+      (VtxFct_isVtxFct F) _ _ (e i)⟧Ob).
   rewrite <- !vertex_fct_transport, <- !fmap_comp.
   apply fmap_proper. exact (H i j f).
 Defined.

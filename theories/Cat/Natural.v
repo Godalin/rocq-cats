@@ -33,10 +33,10 @@ Arguments nt {_ _ _ _} _ _.
 (** 可以先固定分量族，再给出它的自然性见证。 *)
 
 Minks.Struct Components {C D : Cat} (F G : Fct C D)
-  with  hasComponents as hasComponents : HasComponents [C, D, F, G].
+  with  hasComponents : HasComponents [C, D, F, G].
 
 Arguments MakeComponents {_ _ _ _} _.
-Arguments hasComponents {_ _ _ _} _.
+Arguments Components_hasComponents {_ _ _ _} _.
 
 Minks.Mixin IsNatural {C D : Cat} (F G : Fct C D)
   extends @HasComponents C D F G
@@ -63,17 +63,17 @@ Minks.Mixin IsNatural {C D : Cat} (F G : Fct C D)
 
 Minks.Struct Nat {C D : Cat} (F G : Fct C D)
   extends @Components C D F G
-  with  isNatural as isNatural : IsNatural [C, D, F, G, hasComponents].
+  with  isNatural : IsNatural [C, D, F, G, hasComponents].
 
 Arguments MakeNat {_ _ _ _} _ _.
 Arguments NatOfComponents {_ _ _ _} _ _.
 Arguments NatToComponents {_ _ _ _} _.
 Arguments Nat_hasComponents {_ _ _ _} _.
-Arguments isNatural {_ _ _ _} _.
+Arguments Nat_isNatural {_ _ _ _} _.
 Arguments nat_naturality {_ _ _ _ _} _ {_ _} _.
 
 Coercion Nat_hasComponents : Nat >-> HasComponents.
-Coercion isNatural : Nat >-> IsNatural.
+Coercion Nat_isNatural : Nat >-> IsNatural.
 
 Notation "F ⇒ G" := (Nat F G)
   (at level 50, no associativity)

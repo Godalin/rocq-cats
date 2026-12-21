@@ -42,14 +42,15 @@ Arguments comprehension_universal {_ _ _} _ {_ _} _ _.
 
 Minks.Struct Comprehension {E B : Cat} (P : Fct E B)
   with  hasCartLift as comprehension_lifts : HasCartLift [E, B, P],
-        hasDisplayProjection as hasDisplayProjection
+        hasDisplayProjection
           : HasDisplayProjection [E, B, P].
 
 Arguments MakeComprehension {_ _ _} _ _.
 Arguments comprehension_lifts {_ _ _} _.
-Arguments hasDisplayProjection {_ _ _} _.
+Arguments Comprehension_hasDisplayProjection {_ _ _} _.
 
-Coercion hasDisplayProjection : Comprehension >-> HasDisplayProjection.
+Coercion Comprehension_hasDisplayProjection
+  : Comprehension >-> HasDisplayProjection.
 
 Notation "A '^ext[' K ']'" := (ExtF K A)
   (at level 1, no associativity, format "A ^ext[ K ]")
@@ -135,7 +136,7 @@ Program Definition RestrictedComprehension (Hπ : is_comprehension π)
   : Comprehension Q
   :=
   {|comprehension_lifts := HQ
-  ; hasDisplayProjection :=
+  ; Comprehension_hasDisplayProjection :=
     {|ExtF := T ∘F S
     ; projectionN := ComprehensionRestrictionN
     ; comprehension_universal := comprehension_restrict_universal Hπ HS

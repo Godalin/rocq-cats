@@ -37,17 +37,19 @@ Arguments vertex_ambient {_} _.
 Arguments vertex_action {_} _.
 
 (** The complete presentation reuses its native label setoid. Its callable
-    view is the stored action through [hasVtxAction]; the ambient category
-    remains explicit, avoiding a second competing object-type view. *)
+    view uses [VtxPresentation_hasVtxAction]. The ambient category
+    stays explicit to avoid competing object-type views. *)
 
-(** 完整呈现复用原生标签广集；可调用视图通过 [hasVtxAction] 读取保存的作用。
-    环境范畴保持显式，避免引入第二条相互竞争的对象类型视图。 *)
+(** 完整呈现复用原生标签广集；可调用视图通过
+    [VtxPresentation_hasVtxAction] 读取保存的作用。环境范畴保持显式，
+    避免引入第二条相互竞争的对象类型视图。 *)
 
 Minks.Struct VtxPresentation@{x e o h p l a b}
-  over baseSet : SetC@{x e}
-  with  hasVtxAction as hasVtxAction : HasVtxAction@{x e o h p l a b}.
+  over  baseSet : SetC@{x e}
+  with  hasVtxAction : HasVtxAction@{x e o h p l a b}.
 
-Coercion hasVtxAction : VtxPresentation >-> HasVtxAction.
+Coercion VtxPresentation_hasVtxAction
+  : VtxPresentation >-> HasVtxAction.
 
 (** Bundle an existing action by copying its maps and checking its laws
     pointwise at the common bound. Input law universes stay independent. *)
@@ -119,10 +121,12 @@ Program Definition VtxPresentationMap@{x e o h p l a b +}
       ; fmap i j f := fmap F f
       ; isFct := isFct F
       |})
-    {|vertex_fct_ob_proper := vertex_fct_ob_proper (isVtxFct F)
+    {|vertex_fct_ob_proper := vertex_fct_ob_proper (VtxFct_isVtxFct F)
     ; vertex_fct_transport := _
     |}.
-Next Obligation. exact (vertex_fct_transport (isVtxFct F) p). Defined.
+Next Obligation.
+  exact (vertex_fct_transport (VtxFct_isVtxFct F) p).
+Defined.
 
 (** Repackaging preserves prescribed-component comparisons, including
     their Type-valued label witnesses. *)

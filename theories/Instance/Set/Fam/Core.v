@@ -53,14 +53,14 @@ Arguments transpS_comp {_ _} _ {_ _ _} _ _ _ _.
     单独用于运输的保相等律。 *)
 
 Minks.Struct FamS@{u p l v q} (X : SetC@{u p})
-  over fibers : Fibers@{u p v q} X
-  with  hasTransport as hasTransport : HasTransport@{u p l v q} [X, fibers].
+  over  fibers : Fibers@{u p v q} X
+  with  hasTransport : HasTransport@{u p l v q} [X, fibers].
 
 Arguments MakeFamS {_} _ _.
 Arguments FamSToFibers {_} _.
-Arguments hasTransport {_} _.
+Arguments FamS_hasTransport {_} _.
 
-Coercion hasTransport : FamS >-> HasTransport.
+Coercion FamS_hasTransport : FamS >-> HasTransport.
 
 (** The chosen reflexive equality witness of a setoid element. *)
 

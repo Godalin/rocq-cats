@@ -20,12 +20,16 @@ Definition Q : @StrongProf _ S.MC := MakeStrongProf M.P M.SP.
 Definition O := StrongPromonadMonoidObj S.MC S.HC Q M.H M.HS.
 Example selected_carrier : (O : @Ob (@StrongProfCat _ S.MC)) = Q := eq_refl.
 Example selected_strength
-  : hasProfStrength (O : @Ob (@StrongProfCat _ S.MC)) = M.SP := eq_refl.
+  : StrongProf_hasProfStrength (O : @Ob (@StrongProfCat _ S.MC)) = M.SP
+  := eq_refl.
 Example selected_multiplication
   : (m[O]).1 = @PromonadCompN S.C M.P M.H (S.HC Q Q) := eq_refl.
-Definition left_law := monoid_obj_unit_l (@isMonoidObj _ _ _ (hasMonoidObj O)).
-Definition right_law := monoid_obj_unit_r (@isMonoidObj _ _ _ (hasMonoidObj O)).
-Definition assoc_law := monoid_obj_assoc (@isMonoidObj _ _ _ (hasMonoidObj O)).
+Definition left_law
+  := monoid_obj_unit_l (@isMonoidObj _ _ _ (MonoidObj_hasMonoidObj O)).
+Definition right_law
+  := monoid_obj_unit_r (@isMonoidObj _ _ _ (MonoidObj_hasMonoidObj O)).
+Definition assoc_law
+  := monoid_obj_assoc (@isMonoidObj _ _ _ (MonoidObj_hasMonoidObj O)).
 
 Example unit_computes (b : bool) : (e[O]).1 (tt,tt) (Lift tt) b = b.
 Proof. destruct b; vm_compute; reflexivity. Qed.

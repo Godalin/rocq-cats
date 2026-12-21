@@ -105,7 +105,8 @@ Lemma lax_tensor_natural {C D : Cat}
   : φ₂[L; X'; Y'] ∘ (fmap L f ⊗ fmap L g)
     ≈ fmap L (f ⊗ g) ∘ φ₂[L; X; Y].
 Proof.
-  exact (nat_naturality (lax_tensorN (hasLaxMonoidalF L)) (f, g)).
+  exact (nat_naturality
+    (lax_tensorN (LaxMonoidalFct_hasLaxMonoidalF L)) (f, g)).
 Qed.
 ```
 
@@ -133,7 +134,7 @@ their order and all explicit bounds.
 In `Arguments` declarations use `_` for argument slots, keeping the braces,
 scopes and reduction marks that give the declaration its meaning. At a call
 site a named argument such as `(obj := F)` can identify the needed datum.
-For example, `Arguments hasMonoidObj {_ _} _.` leaves the bundle explicit.
+For example, `Arguments MonoidObj_hasMonoidObj {_ _} _.` leaves the bundle explicit.
 Keep short registration commands such as `Existing Instance`,
 `Canonical` and `Coercion` on one line. Wrap long lists between names.
 

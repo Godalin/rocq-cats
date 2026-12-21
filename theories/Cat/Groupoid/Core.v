@@ -36,15 +36,15 @@ Minks.Mixin IsGpd (C : Cat)
     并保持为 [Type] 中的计算数据。到对象类型的唯一转换路径经过底层 [Cat]。 *)
 
 Minks.Struct Gpd
-  over category : Cat
-  with  isGpd as isGpd : IsGpd.
+  over  category : Cat
+  with  isGpd : IsGpd.
 
 (** The generated constructor takes the underlying category and its inverse
-    witnesses explicitly. [GpdToCat] and [isGpd] recover exactly those
-    supplied computational choices; no second inverse operation is stored. *)
+    witnesses explicitly. [GpdToCat] and [Gpd_isGpd] recover those
+    choices without storing a second inverse operation. *)
 
-(** 生成构造器显式接受底层范畴及其逆见证。[GpdToCat] 与 [isGpd] 恰好恢复
-    这些给定的计算选择，不另存第二个逆运算。 *)
+(** 生成构造器显式接受底层范畴及其逆见证。[GpdToCat] 与 [Gpd_isGpd]
+    恰好恢复这些给定的计算选择，不另存第二个逆运算。 *)
 
 Arguments MakeGpd _ _ : clear implicits.
 
@@ -202,7 +202,7 @@ Defined.
 
 Definition OpGpd (G : Gpd)
   : Gpd
-  := MakeGpd (G^op) (@op_IsGpd G (@isGpd G)).
+  := MakeGpd (G^op) (@op_IsGpd G (@Gpd_isGpd G)).
 
 (** The product groupoid inherits the componentwise inverses on the same
     product category. *)
@@ -212,4 +212,4 @@ Definition OpGpd (G : Gpd)
 Definition ProdGpd (G H : Gpd)
   : Gpd
   := MakeGpd (G ×C H)
-      (@ProdCat_IsGpd G H (@isGpd G) (@isGpd H)).
+      (@ProdCat_IsGpd G H (@Gpd_isGpd G) (@Gpd_isGpd H)).

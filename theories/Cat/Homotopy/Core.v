@@ -122,20 +122,20 @@ Arguments homotopy_endpoint {X Y f g h} _ _.
 
 (** A complete homotopy stores one native cylinder map and the endpoint
     component on exactly that map. Its primary view is [HomotopyToHom];
-    [isHomotopy] recovers the supplied endpoint witnesses. *)
+    [Homotopy_isHomotopy] recovers the supplied endpoint witnesses. *)
 
 (** 完整同伦保存一个原生柱映射及恰好该映射上的端点组件。其主要视图为
-    [HomotopyToHom]；[isHomotopy] 恢复给定的端点见证。 *)
+    [HomotopyToHom]；[Homotopy_isHomotopy] 恢复给定的端点见证。 *)
 
 Minks.Struct Homotopy {X Y : @Ob C} (f g : Hom X Y)
-  over homotopyMap : @Hom C (CylinderF X) Y
-  with  isHomotopy as isHomotopy : IsHomotopy [X, Y, f, g, homotopyMap].
+  over  homotopyMap : @Hom C (CylinderF X) Y
+  with  isHomotopy : IsHomotopy [X, Y, f, g, homotopyMap].
 
 Arguments MakeHomotopy {X Y f g} _ _.
 Arguments HomotopyToHom {X Y f g} _.
-Arguments isHomotopy {X Y f g} _.
+Arguments Homotopy_isHomotopy {X Y f g} _.
 
-Coercion isHomotopy : Homotopy >-> IsHomotopy.
+Coercion Homotopy_isHomotopy : Homotopy >-> IsHomotopy.
 
 (** Homotopy witnesses compare by their maps alone. *)
 
@@ -351,7 +351,7 @@ End Homotopy.
 
 Arguments MakeHomotopy {_ _ _ _ _ _ _ _} _ _.
 Arguments HomotopyToHom {_ _ _ _ _ _ _ _} _.
-Arguments isHomotopy {_ _ _ _ _ _ _ _} _.
+Arguments Homotopy_isHomotopy {_ _ _ _ _ _ _ _} _.
 Arguments homotopy_endpoint {_ _ _ _ _ _ _ _ _} _ _.
 Arguments HomotopyEq {_ _ _ _ _ _ _ _} _ _.
 Arguments HomotopyChangeEndpoints {_ _ _ _ _ _ _ _ _ _} _ _ _.

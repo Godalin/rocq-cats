@@ -48,11 +48,11 @@ Definition AJoinOfUniversal {S : SetC} `{!HasOrder S}
 
 Minks.Struct CompleteMeetSemilattice@{u e r i}
   extends Poset@{u e r}
-  with  hasAMeet as hasAMeet : HasAMeet@{u e r i}.
+  with  hasAMeet : HasAMeet@{u e r i}.
 
 Minks.Struct CompleteJoinSemilattice@{u e r i}
   extends Poset@{u e r}
-  with  hasAJoin as hasAJoin : HasAJoin@{u e r i}.
+  with  hasAJoin : HasAJoin@{u e r i}.
 
 Minks.Struct CompleteLattice@{u e r i}
   extends CompleteMeetSemilattice@{u e r i},

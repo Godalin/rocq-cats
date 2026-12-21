@@ -55,11 +55,13 @@ Program Definition ContextElementsF
     {|fobj X := X
     ; fmap X Y f :=
         ContextMapOfArrowHom T X Y
-          {|arrowSides :=
+          {|ArrowHom_arrowSides :=
             {|arrow_bottom := f
             ; arrow_top := display_element_map P f
             |}
-          ; isArrowHom := {|arrow_comm := display_element_map_proj P f|}
+          ; ArrowHom_isArrowHom :=
+            {|arrow_comm := display_element_map_proj P f
+            |}
           |}
     ; isFct :=
         {|fmap_proper := _

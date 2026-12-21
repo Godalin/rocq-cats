@@ -18,8 +18,8 @@ Minks.Mixin IsThin (C : Cat)
   }.
 
 Minks.Struct ThinCat
-  over category : Cat
-  with  isThin as isThin : IsThin.
+  over  category : Cat
+  with  isThin : IsThin.
 
 (** Object equality already acts by isomorphisms. Skeletality
     supplies the converse relative to this same equality. *)
@@ -34,7 +34,7 @@ Minks.Mixin IsSkeletal (C : Cat)
 
 Minks.Struct SkeletalCat
   extends EqCat
-  with  isSkeletal as isSkeletal : IsSkeletal.
+  with  isSkeletal : IsSkeletal.
 
 (** Both parents refer to one category and one hom family. *)
 

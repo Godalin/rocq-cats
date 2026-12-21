@@ -39,8 +39,11 @@ Program Definition comma_inv
     (left : is_iso (comma_left f)) (right : is_iso (comma_right f))
   : Hom Y X
   :=
-  {|commaSides := {|comma_left := left.1; comma_right := right.1|}
-  ; isCommaHom := {|comma_comm := _|}
+  {|CommaHom_commaSides :=
+    {|comma_left := left.1
+    ; comma_right := right.1
+    |}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   exact (iso_square_inv

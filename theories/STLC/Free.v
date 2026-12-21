@@ -85,8 +85,8 @@ Local Instance source_HasExponential
   : HasExponential source_HasProduct
   := TyCat_HasExponential B.
 Local Instance target_HasExponential
-  : HasExponential (hasProduct C)
-  := hasExponential C.
+  : HasExponential (CartCat_hasProduct C)
+  := CCC_hasExponential C.
 Local Instance source_PreservesTerminal : PreservesTerminal F
   := IsCCCF_preservesTerminal HF.
 Local Instance source_PreservesProduct : PreservesProduct F

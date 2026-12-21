@@ -50,8 +50,8 @@ Proof.
   assert (square : fmap F g ∘ comma_arrow X ≈
       id ∘ (fmap F g ∘ comma_arrow X)) by (symmetry; apply comp_id_l).
   unshelve refine (existT _
-    {|commaSides := {|comma_left := _; comma_right := _|}
-    ; isCommaHom := {|comma_comm := _|}
+    {|CommaHom_commaSides := {|comma_left := _; comma_right := _|}
+    ; CommaHom_isCommaHom := {|comma_comm := _|}
     |} _).
   - exact (fmap F g ∘ comma_arrow X).
   - exact g.

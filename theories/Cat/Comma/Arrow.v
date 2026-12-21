@@ -24,9 +24,9 @@ Program Definition CommaArrowF (C : Cat)
       ; arrow_map := comma_arrow X
       |}
     ; fmap X Y f :=
-      {|arrowSides :=
+      {|ArrowHom_arrowSides :=
         {|arrow_top := comma_left f; arrow_bottom := comma_right f|}
-      ; isArrowHom := {|arrow_comm := symmetry (comma_comm f)|}
+      ; ArrowHom_isArrowHom := {|arrow_comm := symmetry (comma_comm f)|}
       |}
     ; isFct :=
       {|fmap_proper := _
@@ -51,9 +51,9 @@ Program Definition ArrowCommaF (C : Cat)
       ; comma_arrow := arrow_map X
       |}
     ; fmap X Y f :=
-      {|commaSides :=
+      {|CommaHom_commaSides :=
         {|comma_left := arrow_top f; comma_right := arrow_bottom f|}
-      ; isCommaHom := {|comma_comm := symmetry (arrow_comm f)|}
+      ; CommaHom_isCommaHom := {|comma_comm := symmetry (arrow_comm f)|}
       |}
     ; isFct :=
       {|fmap_proper := _
@@ -73,8 +73,8 @@ Program Definition CommaArrowRoundtripN (C : Cat)
   : (ArrowCommaF C ∘F CommaArrowF C) ⇒ IdF
   := MakeNat
     {|nt X :=
-      {|commaSides := {|comma_left := id; comma_right := id|}
-      ; isCommaHom := {|comma_comm := _|}
+      {|CommaHom_commaSides := {|comma_left := id; comma_right := id|}
+      ; CommaHom_isCommaHom := {|comma_comm := _|}
       |}
     |}
     {|nat_naturality := _|}.
@@ -90,8 +90,8 @@ Program Definition comma_arrow_inverse (C : Cat)
   : Hom[(@IdF C) ↓C IdF] X
       ((ArrowCommaF C ∘F CommaArrowF C) X)
   :=
-  {|commaSides := {|comma_left := id; comma_right := id|}
-  ; isCommaHom := {|comma_comm := _|}
+  {|CommaHom_commaSides := {|comma_left := id; comma_right := id|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 
@@ -114,8 +114,8 @@ Program Definition ArrowCommaRoundtripN (C : Cat)
   : (CommaArrowF C ∘F ArrowCommaF C) ⇒ IdF
   := MakeNat
     {|nt X :=
-      {|arrowSides := {|arrow_top := id; arrow_bottom := id|}
-      ; isArrowHom := {|arrow_comm := _|}
+      {|ArrowHom_arrowSides := {|arrow_top := id; arrow_bottom := id|}
+      ; ArrowHom_isArrowHom := {|arrow_comm := _|}
       |}
     |}
     {|nat_naturality := _|}.
@@ -129,8 +129,8 @@ Next Obligation. split; cbn; rewrite comp_id_l, comp_id_r; reflexivity. Qed.
 Program Definition arrow_comma_inverse (C : Cat) (X : ArrowOb C)
   : Hom[Arr C] X ((CommaArrowF C ∘F ArrowCommaF C) X)
   :=
-  {|arrowSides := {|arrow_top := id; arrow_bottom := id|}
-  ; isArrowHom := {|arrow_comm := _|}
+  {|ArrowHom_arrowSides := {|arrow_top := id; arrow_bottom := id|}
+  ; ArrowHom_isArrowHom := {|arrow_comm := _|}
   |}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 

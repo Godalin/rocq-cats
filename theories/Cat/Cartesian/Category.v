@@ -29,7 +29,8 @@ From Cats Require Import
 (** 保留原保结构函子，比较其底层函子。 *)
 
 Program Definition CartFctS_HasEquiv (C D : CartCat)
-  : HasEquiv (@CartFct C D (hasTerminal C) (hasProduct C))
+  : HasEquiv (@CartFct C D (CartCat_hasTerminal C)
+    (CartCat_hasProduct C))
   :=
   {|set_equiv F G := (F : Fct C D) ≅N (G : Fct C D)
   |}.
@@ -46,7 +47,8 @@ Defined.
 
 Canonical CartFctS (C D : CartCat)
   : SetC
-  := MakeSetC (@CartFct C D (hasTerminal C) (hasProduct C))
+  := MakeSetC (@CartFct C D (CartCat_hasTerminal C)
+    (CartCat_hasProduct C))
     (CartFctS_HasEquiv C D).
 
 (** Reuse cartesian identity and composition and the ordinary functor laws. *)
@@ -57,7 +59,7 @@ Program Definition CartCat_HasCat@{o h p l +}
   : HasCat CartCat@{l o h p l}
   :=
   {|CatHomSet := CartFctS
-  ; cat_id C := IdCartF C (hasTerminal C) (hasProduct C)
+  ; cat_id C := IdCartF C (CartCat_hasTerminal C) (CartCat_hasProduct C)
   ; cat_comp C D E G F := CompCartF G F
   |}.
 Next Obligation.
@@ -91,9 +93,9 @@ Program Definition TerminalCartF@{o h p l +} (C : CartCat@{l o h p l})
   : CartFctS C TerminalCart@{o h p l}
   := MakeCartFct (ConstF C (C := TerminalCart@{o h p l}) tt)
     {|fct_terminal := @terminal_universal TerminalCart@{o h p l}
-        (hasTerminal TerminalCart@{o h p l})|}
+        (CartCat_hasTerminal TerminalCart@{o h p l})|}
     {|fct_product X Y := @product_universal TerminalCart@{o h p l}
-        (hasProduct TerminalCart@{o h p l}) tt tt
+        (CartCat_hasProduct TerminalCart@{o h p l}) tt tt
     |}.
 
 (** Each product projection preserves its component's chosen finite products. *)
@@ -103,8 +105,8 @@ Program Definition TerminalCartF@{o h p l +} (C : CartCat@{l o h p l})
 Program Definition FstCartF (C D : CartCat)
   : CartFctS (ProdCart C D) C
   := MakeCartFct (π1F C D)
-    {|fct_terminal := @terminal_universal C (hasTerminal C)|}
-    {|fct_product X Y := @product_universal C (hasProduct C)
+    {|fct_terminal := @terminal_universal C (CartCat_hasTerminal C)|}
+    {|fct_product X Y := @product_universal C (CartCat_hasProduct C)
         (fst X) (fst Y)
     |}.
 
@@ -115,8 +117,8 @@ Program Definition FstCartF (C D : CartCat)
 Program Definition SndCartF (C D : CartCat)
   : CartFctS (ProdCart C D) D
   := MakeCartFct (π2F C D)
-    {|fct_terminal := @terminal_universal D (hasTerminal D)|}
-    {|fct_product X Y := @product_universal D (hasProduct D)
+    {|fct_terminal := @terminal_universal D (CartCat_hasTerminal D)|}
+    {|fct_product X Y := @product_universal D (CartCat_hasProduct D)
         (snd X) (snd Y)
     |}.
 

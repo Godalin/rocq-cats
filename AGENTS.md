@@ -180,7 +180,8 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   such as `SemigroupOfMagma`, `MonoidOfSemigroup` or `GroupOfMonoid`.
   Use the corresponding `TargetToParent` view. Avoid repacking wrappers.
 - Use `Gpd`, `IsGpd`, `isGpd` and `gpd_*` for the reviewed groupoid
-  interface, laws and operations; use `_IsGpd` in related instance names.
+  interface, laws and operations. Select the stored `isGpd` component
+  through `Gpd_isGpd`. Use `_IsGpd` in related instance names.
   Keep one inverse operation on the fixed-category property interface;
   bundle clients pass their stored witness when selecting evidence explicitly.
   Module paths and descriptive prose retain `Groupoid` / groupoid.

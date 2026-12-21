@@ -108,8 +108,8 @@ Local Instance source_HasExponential
   : HasExponential source_HasProduct
   := TyCat_HasExponential B.
 Local Instance target_HasExponential
-  : HasExponential (hasProduct C)
-  := hasExponential C.
+  : HasExponential (CartCat_hasProduct C)
+  := CCC_hasExponential C.
 Local Instance source_PreservesTerminal : PreservesTerminal F
   := IsCCCF_preservesTerminal HF.
 Local Instance source_PreservesProduct : PreservesProduct F
@@ -124,7 +124,8 @@ Fixpoint type_compare (A : Ty B)
   : TyI I A ≅ F A
   := match A as A return TyI I A ≅ F A with
   | ty_base b => β b
-  | ty_unit => terminal_unique (@terminal_universal C (hasTerminal C))
+  | ty_unit => terminal_unique (@terminal_universal C
+    (CartCat_hasTerminal C))
       (fct_terminal (F := F))
   | ty_prod A U => iso_trans (product_iso (type_compare A) (type_compare U))
       (iso_symm (fct_product_iso F A U))
@@ -280,7 +281,7 @@ Proof.
       as [h [_ Hu]].
     transitivity h; [apply Hu | symmetry; apply Hu]; constructor.
   - rewrite type_compare_product, comp_assoc.
-    rewrite (@product_comp_l C (hasProduct C) _ _ _ _ _
+    rewrite (@product_comp_l C (CartCat_hasProduct C) _ _ _ _ _
       (tm_eval I t1 ρ) (tm_eval I t2 ρ)
       (type_compare A).1 (type_compare U).1).
     rewrite (IHt1 Z X η ρ z H), (IHt2 Z X η ρ z H).
@@ -297,7 +298,7 @@ Proof.
     rewrite comp_assoc. apply IHt. apply type_compare_environment. exact H.
   - unfold app.
     rewrite <- comp_assoc, <- type_compare_eval, !comp_assoc.
-    rewrite (@product_comp_l C (hasProduct C) _ _ _ _ _
+    rewrite (@product_comp_l C (CartCat_hasProduct C) _ _ _ _ _
       (tm_eval I t1 ρ) (tm_eval I t2 ρ)
       (type_compare (ty_arr A U)).1 (type_compare A).1).
     rewrite (IHt1 Z X η ρ z H), (IHt2 Z X η ρ z H).

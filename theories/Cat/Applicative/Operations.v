@@ -174,20 +174,22 @@ Minks.Mixin HasApplicativeOps {C : Cat}
 
 Minks.Struct ApplicativeOps (C : Cat)
     `{HC : !HasCart C}
-  over applicativeFunctor : Fct C C
-  with  hasApplicativeOps as hasApplicativeOps
-    : HasApplicativeOps [C, HC, applicativeFunctor].
+  over  applicativeFunctor : Fct C C
+  with  hasApplicativeOps
+        : HasApplicativeOps [C, HC, applicativeFunctor].
 
 Arguments MakeApplicativeOps {_ _} _ _.
-Arguments hasApplicativeOps {_ _} _.
+Arguments ApplicativeOps_hasApplicativeOps {_ _} _.
 Arguments operations_pure {_ _ _} _.
 Arguments operations_lift {_ _ _} _ {_ _ _} _.
 Arguments operations_laws {_ _ _} _.
 
-Notation "'pureᵒ[' O ']'" := (operations_pure (hasApplicativeOps O))
+Notation "'pureᵒ[' O ']'"
+  := (operations_pure (ApplicativeOps_hasApplicativeOps O))
   (at level 0, format "pureᵒ[ O ]")
   : applicative_scope.
-Notation "'lift₂ᵒ[' O ';' f ']'" := (operations_lift (hasApplicativeOps O) f)
+Notation "'lift₂ᵒ[' O ';' f ']'"
+  := (operations_lift (ApplicativeOps_hasApplicativeOps O) f)
   (at level 0, format "lift₂ᵒ[ O ;  f ]")
   : applicative_scope.
 
@@ -200,10 +202,12 @@ Global Instance operations_lift_proper {C : Cat}
     `{HC : !HasCart C}
     (O : ApplicativeOps C) {X Y Z : C}
   : Proper (HomEq ==> HomEq)
-      (@operations_lift C HC O (hasApplicativeOps O) X Y Z).
+      (@operations_lift C HC O
+        (ApplicativeOps_hasApplicativeOps O) X Y Z).
 Proof.
   exact (ops_proper
-    (IsApplicativeOps := operations_laws (hasApplicativeOps O))).
+    (IsApplicativeOps := operations_laws
+      (ApplicativeOps_hasApplicativeOps O))).
 Qed.
 
 (** ** Binary lifting from a fixed structural Applicative *)
@@ -257,7 +261,7 @@ Section Reconstruction.
 Context {C : Cat} `{HC : !HasCart C}
   (O : ApplicativeOps C).
 
-Let laws := operations_laws (hasApplicativeOps O).
+Let laws := operations_laws (ApplicativeOps_hasApplicativeOps O).
 
 (** Result naturality determines every lifting from the lifted pairing
     operation, the identity on the chosen product. *)
@@ -386,7 +390,9 @@ Proof. cbn. unfold lax_lift2. rewrite fmap_id, comp_id_l. reflexivity. Qed.
 
 Lemma applicative_roundtrip_unit
   : φ₀[OperationsA (ApplicativeOperations A)] ≈ φ₀[A].
-Proof. exact (applicative_pure_unit (hasApplicative A)). Qed.
+Proof.
+  exact (applicative_pure_unit (Applicative_hasApplicative A)).
+Qed.
 
 (** Pure components are retained by computation. *)
 

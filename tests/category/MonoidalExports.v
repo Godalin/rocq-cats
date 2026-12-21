@@ -38,10 +38,10 @@ Local Notation "'𝐈₂'" := (𝐈[HasMonoidal_unitors target])
 
 Check φ₀[F] : Hom 𝐈₂ (F 𝐈₁).
 Fail Check φ₀[F] : Hom 𝐈₁ (F 𝐈₂).
-Check lax_tensorN (hasLaxMonoidalF F)
+Check lax_tensorN (LaxMonoidalFct_hasLaxMonoidalF F)
   : (tensorF (IM := HasMonoidal_interchange target) ∘F (F ×F F))
       ⇒ (F ∘F tensorF (IM := HasMonoidal_interchange source)).
-Fail Check lax_tensorN (hasLaxMonoidalF F)
+Fail Check lax_tensorN (LaxMonoidalFct_hasLaxMonoidalF F)
   : (tensorF (IM := HasMonoidal_interchange source) ∘F (F ×F F))
       ⇒ (F ∘F tensorF (IM := HasMonoidal_interchange target)).
 End TwoUnits.

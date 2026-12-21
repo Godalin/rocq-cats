@@ -68,12 +68,11 @@ Arguments fmap_id {_ _ _ _ _ X}.
 
 Minks.Struct Fct@{o h p l hm lm o' h' p' l'}
     (C : Cat@{o h p l l}) (D : Cat@{o' h' p' l' l'})
-  with  hasFct as hasFct
-        : HasFct@{o h p l hm lm o' h' p' l'} [C, D].
+  with  hasFct : HasFct@{o h p l hm lm o' h' p' l'} [C, D].
 
 Arguments MakeFct {_ _} _.
-Arguments hasFct {_ _} _.
-Coercion hasFct : Fct >-> HasFct.
+Arguments Fct_hasFct {_ _} _.
+Coercion Fct_hasFct : Fct >-> HasFct.
 
 (** ** Faithful and Full Functors
 

@@ -6,7 +6,7 @@ Module Model.
 Module B := PromonadMonoid.Model.
 Definition M := EndMonoid ((SetCat@{Set Set _ _})^op) (UnitS@{Set Set}).
 Definition Q := ConstPromonadOps B.S.C M.
-Definition HQ := hasPromonadOps Q.
+Definition HQ := PromonadOps_hasPromonadOps Q.
 Definition SQ := ConstPromonadStrength B.S.MC M.
 Program Definition a : B.Q ⇒ Q := MakeNat
   {|nt XY := MakeFunS_resp {|resp_func _ := @id_resp UnitS|}|}
@@ -31,13 +31,19 @@ Proof.
   pose proof (H tt tt B.M.E.flip B.M.E.reset E) as Ebad.
   specialize (Ebad false). discriminate Ebad.
 Qed.
-Lemma strength : is_prof_strength_hom (SP := hasProfStrength B.Q) (SQ := SQ) a.
+Lemma strength
+  : is_prof_strength_hom
+    (SP := StrongProf_hasProfStrength B.Q)
+    (SQ := SQ) a.
 Proof. intros Z X Y x u. exact tt. Qed.
 Definition descended seed := FullPromonadStrength B.S.MC B.Q Q B.M.H HQ a pure sequencing
-  (hasProfStrength B.Q) SQ strength B.M.HS (full seed).
+  (StrongProf_hasProfStrength B.Q) SQ strength B.M.HS (full seed).
 Definition A seed := ArrowOfPromonadOps B.S.MC Q HQ SQ (descended seed).
 Example context_computes seed (f : Q (tt,tt))
-  : @arrow_context B.S.C K B.S.MC (A seed) (hasArrow (A seed)) tt tt tt f = f := eq_refl.
+  : @arrow_context B.S.C K B.S.MC (A seed)
+    (Arrow_hasArrow (A seed)) tt tt tt f
+    = f
+  := eq_refl.
 Example selected_preimage seed (y : Q (tt,tt)) : (full seed tt tt y).1 = seed := eq_refl.
 Example different_choices (y : Q (tt,tt))
   : (full B.M.E.flip tt tt y).1 false <> (full B.M.E.reset tt tt y).1 false.

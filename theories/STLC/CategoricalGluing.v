@@ -136,8 +136,11 @@ Program Definition CategoricalEvaluationM (A : Ty B)
   : (@Hom G)
       (NormalizationSourceOb A) (NormalizationRelationOb A)
   :=
-  {|commaSides := {|comma_left := evaluation A; comma_right := IdN|}
-  ; isCommaHom := {|comma_comm := _|}
+  {|CommaHom_commaSides :=
+    {|comma_left := evaluation A
+    ; comma_right := IdN
+    |}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   intros Γ t. symmetry. exact (gluing_evaluation_syntax A Γ t).
@@ -154,8 +157,11 @@ Program Definition CategoricalQuoteM (A : Ty B)
   : (@Hom G)
       (NormalizationRelationOb A) (NormalizationNormalOb A)
   :=
-  {|commaSides := {|comma_left := GluingQuoteN A; comma_right := IdN|}
-  ; isCommaHom := {|comma_comm := _|}
+  {|CommaHom_commaSides :=
+    {|comma_left := GluingQuoteN A
+    ; comma_right := IdN
+    |}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   intros Γ [[[t] [v]] h]. refine {|lower := _
@@ -171,8 +177,11 @@ Program Definition CategoricalNormalizeM (A : Ty B)
   : (@Hom G)
       (NormalizationSourceOb A) (NormalizationNormalOb A)
   :=
-  {|commaSides := {|comma_left := LiftF ∘Nl NormalizeN A; comma_right := IdN|}
-  ; isCommaHom := {|comma_comm := _|}
+  {|CommaHom_commaSides :=
+    {|comma_left := LiftF ∘Nl NormalizeN A
+    ; comma_right := IdN
+    |}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   intros Γ [t]. exact {|lower := nf_sound t
@@ -202,8 +211,11 @@ Program Definition CategoricalNormalInclusionM (A : Ty B)
   : (@Hom G)
       (NormalizationNormalOb A) (NormalizationSourceOb A)
   :=
-  {|commaSides := {|comma_left := LiftF ∘Nl NfEmbedN A; comma_right := IdN|}
-  ; isCommaHom := {|comma_comm := _|}
+  {|CommaHom_commaSides :=
+    {|comma_left := LiftF ∘Nl NfEmbedN A
+    ; comma_right := IdN
+    |}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. intros Γ t. reflexivity. Defined.
 

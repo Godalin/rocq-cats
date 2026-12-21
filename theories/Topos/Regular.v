@@ -18,7 +18,7 @@ From Cats Require Import
 
 Definition ToposToRegularCat (C : Topos) : RegularCat
   := MakeRegularCat C
-       (Cat.Cartesian.Core.hasTerminal (CCCToCartCat (ToposToCCC C)))
-       (Topos.Core.hasPullback C)
-       (@ToposRegularFactorization C _ _ (Topos.Core.hasPullback C) _ _)
-       (@ToposRegularEpiPullbackStable C _ _ (Topos.Core.hasPullback C) _ _).
+       (CartCat_hasTerminal (CCCToCartCat (ToposToCCC C)))
+       (Topos_hasPullback C)
+       (@ToposRegularFactorization C _ _ (Topos_hasPullback C) _ _)
+       (@ToposRegularEpiPullbackStable C _ _ (Topos_hasPullback C) _ _).

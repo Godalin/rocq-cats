@@ -37,7 +37,7 @@ Minks.Mixin PreservesExp@{l t l' t' +}
   extends @PreservesProduct C D F _
   :=
   { fct_exp (X Y : C)
-    : is_iso (fct_exp_cmp F (PD := hasProduct D) X Y)
+    : is_iso (fct_exp_cmp F (PD := CartCat_hasProduct D) X Y)
   }.
 
 (** Pack the functor with its three preservation witnesses. Fixing the

@@ -50,7 +50,7 @@ to compute with its chosen witness for `e : x ≈S y`.
 `MakeCat O A` equips an object type `O` with `A : HasCat O`. Its field
 `CatHomSet : O → O → SetC` selects each hom-set. The component computes
 `CatHom` and `CatHomEq` from its carrier and equality. For a packed category
-`C`, the public views `HomSet`, `Hom` and `HomEq` use exactly `hasCat C`.
+`C`, the public views `HomSet`, `Hom` and `HomEq` use exactly `Cat_hasCat C`.
 
 Write `Hom[C] X Y` to specify the ambient category
 and `id[X]` to specify the object of an identity. In relation arguments

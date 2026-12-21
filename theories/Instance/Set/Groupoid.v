@@ -31,7 +31,7 @@ Definition EqGpd (X : SetC)
 
 Definition EqGpd_IsGpd (X : SetC)
   : (EqGpd X) ⦂ Gpd
-  := @isGpd (EqGpd X).
+  := @Gpd_isGpd (EqGpd X).
 
 (** Parallel equality witnesses agree in the hom-setoid, regardless of their
     native equality. This is the thinness used by coherent families. *)

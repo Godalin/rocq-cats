@@ -59,19 +59,23 @@ Proof. exact product_pair_η. Qed.
 
 Lemma gluing_right_exp_cmp (X Y : Gluing F)
   : @exp_cmp GC C (GluingRightF F)
-      (hasProduct GC) (hasExponential GC) (hasProduct C) (hasExponential C)
+      (CartCat_hasProduct GC) (CCC_hasExponential GC)
+        (CartCat_hasProduct C) (CCC_hasExponential C)
       (gluing_right_product F preserves) X Y ≈ id.
 Proof.
-  change (@Cats.Cat.Exponential.Core.curry C (hasProduct C) (hasExponential C)
+  change (@Cats.Cat.Exponential.Core.curry C
+    (CartCat_hasProduct C) (CCC_hasExponential C)
     (comma_right_ob X) (comma_right_ob Y)
     (comma_right_ob Y ^ comma_right_ob X)%ob
-    (@eval C (hasProduct C) (hasExponential C)
+    (@eval C (CartCat_hasProduct C) (CCC_hasExponential C)
       (comma_right_ob X) (comma_right_ob Y) ∘
       preserved_product_inv (GluingRightF F) (gluing_right_product F preserves)
-        (@exp GC (hasProduct GC) (hasExponential GC) Y X) X) ≈ id).
+        (@exp GC (CartCat_hasProduct GC)
+          (CCC_hasExponential GC) Y X) X) ≈ id).
   rewrite gluing_right_product_inv.
-  transitivity (@Cats.Cat.Exponential.Core.curry C (hasProduct C)
-    (hasExponential C) (comma_right_ob X) (comma_right_ob Y)
+  transitivity (@Cats.Cat.Exponential.Core.curry C
+    (CartCat_hasProduct C)
+    (CCC_hasExponential C) (comma_right_ob X) (comma_right_ob Y)
     (comma_right_ob Y ^ comma_right_ob X)%ob eval).
   - apply exp_curry_proper. exact (@comp_id_r C _ _ _).
   - apply exp_curry_eval.

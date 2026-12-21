@@ -20,7 +20,8 @@ Definition F := PromonadMapF B.Q B.Q B.M.H B.M.H M.a.1 (fst preservation) (snd p
 Definition K := PromonadCompCat B.Q B.M.H.
 Definition pure_iso := PromonadMapPureIso B.Q B.Q B.M.H B.M.H M.a.1 (fst preservation) (snd preservation).
 Definition context_law := @promonad_map_context B.S.C B.S.MC B.Q B.Q B.M.H B.M.H M.a.1
-  (fst preservation) (snd preservation) (hasProfStrength B.Q) (hasProfStrength B.Q)
+  (fst preservation) (snd preservation)
+    (StrongProf_hasProfStrength B.Q) (StrongProf_hasProfStrength B.Q)
   B.M.HS B.M.HS M.a.2.
 Example same_arrow (f : B.Q (tt,tt))
   : @fmap K K F tt tt f = M.a.1 (tt,tt) f := eq_refl.

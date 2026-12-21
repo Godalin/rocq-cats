@@ -28,8 +28,8 @@ Proof.
   destruct (snd HP (arrow_dom D) (u ∘ arrow_map D) (arrow_top g) Hcone)
     as [h [[Hh1 Hh2] Hhu]].
   unshelve refine (existT _
-    {|arrowSides := {|arrow_top := h; arrow_bottom := u|}
-    ; isArrowHom := {|arrow_comm := _|}
+    {|ArrowHom_arrowSides := {|arrow_top := h; arrow_bottom := u|}
+    ; ArrowHom_isArrowHom := {|arrow_comm := _|}
     |} _).
   - exact Hh1.
   - refine {|this := _; that := _|}.
@@ -112,8 +112,11 @@ Program Definition arrow_reindex (B : ArrowOb C) {X : C}
     (σ : Hom X (arrow_cod B))
   : ArrowHom (ArrowReindexOb B σ) B
   :=
-  {|arrowSides := {|arrow_top := pb2 σ (arrow_map B); arrow_bottom := σ|}
-  ; isArrowHom := {|arrow_comm := _|}
+  {|ArrowHom_arrowSides :=
+    {|arrow_top := pb2 σ (arrow_map B)
+    ; arrow_bottom := σ
+    |}
+  ; ArrowHom_isArrowHom := {|arrow_comm := _|}
   |}.
 Next Obligation. symmetry. apply pullback_comm. Qed.
 

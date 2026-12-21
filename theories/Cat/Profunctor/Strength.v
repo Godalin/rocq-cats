@@ -284,23 +284,23 @@ End Preservation.
     and its strength relative to the selected monoidal structure. [StrongProf C]
     takes that choice implicitly. Minks supplies
     [MakeStrongProf] and the unique native view [StrongProfToFct]. The
-    [hasProfStrength] projection exposes that same stored choice to instance
-    search; importing the module selects no strength for an arbitrary functor. *)
+    [StrongProf_hasProfStrength] projection exposes this choice to
+    instance search. Importing the module selects no strength for
+    an arbitrary functor. *)
 
 (** 强 profunctor 保存唯一底层混合变元函子，以及相对于选定幺半结构的强度。
     [StrongProf C] 隐式接收该结构。
     Minks 提供 [MakeStrongProf] 及唯一原生视图 [StrongProfToFct]。
-    [hasProfStrength] 投影向实例搜索暴露同一存储选择；导入模块不为任意函子
-    选取强度。 *)
+    [StrongProf_hasProfStrength] 投影向实例搜索暴露同一存储选择。
+    导入模块不为任意函子选取强度。 *)
 
 Minks.Struct StrongProf@{u p +} (C : Cat) `{MC : !HasMonoidal C}
-  over strongProf : Fct ((C^op) ×C C) (SetCat@{u p _ _})
-  with hasProfStrength as hasProfStrength
-    : HasProfStrength [C, MC, strongProf].
+  over  strongProf : Fct ((C^op) ×C C) (SetCat@{u p _ _})
+  with  hasProfStrength : HasProfStrength [C, MC, strongProf].
 
 Arguments MakeStrongProf {_ _} _ _.
 Arguments StrongProfToFct {_ _} _.
-Arguments hasProfStrength {_ _} _.
+Arguments StrongProf_hasProfStrength {_ _} _.
 
 (** ** The Strong Profunctor Category
 
@@ -324,7 +324,9 @@ Context {C : Cat} (MC : HasMonoidal C).
 Definition StrongProfHomS (P Q : @StrongProf _ MC)
   : SetC
   := SubsetS (@HomSet (FctCat ((C^op) ×C C) SetCat) P Q)
-      (is_prof_strength_hom (SP := hasProfStrength P) (SQ := hasProfStrength Q)).
+      (is_prof_strength_hom
+        (SP := StrongProf_hasProfStrength P)
+        (SQ := StrongProf_hasProfStrength Q)).
 
 (** Identity changes no value and keeps the original chosen strength. *)
 
@@ -332,7 +334,7 @@ Definition StrongProfHomS (P Q : @StrongProf _ MC)
 
 Definition strong_prof_id (P : @StrongProf _ MC)
   : StrongProfHomS P P
-  := (IdN; prof_strength_hom_id (SP := hasProfStrength P)).
+  := (IdN; prof_strength_hom_id (SP := StrongProf_hasProfStrength P)).
 
 (** Lift the original vertical composition, with its two preservation proofs. *)
 
@@ -342,8 +344,9 @@ Definition strong_prof_comp {P Q R : @StrongProf _ MC}
     (β : StrongProfHomS Q R) (α : StrongProfHomS P Q)
   : StrongProfHomS P R
   := (β.1 ∘Nv α.1; prof_strength_hom_comp
-      (SP := hasProfStrength P)
-      (SQ := hasProfStrength Q) (SR := hasProfStrength R)
+      (SP := StrongProf_hasProfStrength P)
+      (SQ := StrongProf_hasProfStrength Q)
+      (SR := StrongProf_hasProfStrength R)
       β.1 α.1 β.2 α.2).
 
 (** The category laws are the original natural-transformation laws in
@@ -405,7 +408,9 @@ Program Definition StrongProfIso (P Q : @StrongProf _ MC)
     (α : StrongProfHomS P Q) (I : α.1 ⦂ P ≅N Q)
   : P ≅[StrongProfCat] Q
   := (α; ((α.1 ^-1N I;
-      prof_strength_hom_inverse (SP := hasProfStrength P) (SQ := hasProfStrength Q)
+      prof_strength_hom_inverse
+        (SP := StrongProf_hasProfStrength P)
+        (SQ := StrongProf_hasProfStrength Q)
         α.1 α.2 I); _)).
 Next Obligation.
   split; intros XY.

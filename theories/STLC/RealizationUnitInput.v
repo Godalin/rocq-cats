@@ -243,11 +243,11 @@ Defined.
 Program Definition RealizationUnitInputM (A : Ty B)
   : @Hom G (O (ty_arr ty_unit A)) (O A)
   :=
-  {|commaSides :=
+  {|CommaHom_commaSides :=
     {|comma_left := RealizationUnitInputN A
     ; comma_right := RealizationUnitInputSyntaxN A
     |}
-  ; isCommaHom := {|comma_comm := _|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. intros Γ z. refine {|lower := _|}. reflexivity. Qed.
 

@@ -6,7 +6,7 @@ Local Open Scope ob_scope.
 Module Model.
 Module X := PromonadConjugationHandler.Positive.
 Module S := X.S.
-Definition SR := hasProfStrength X.R.
+Definition SR := StrongProf_hasProfStrength X.R.
 Definition Ha := prof_strength_hom_id (SP := S.SP).
 Lemma boundary (Z Y : S.B.S.C)
   : @HomEq S.K (Z ⊗ Y) (Z ⊗ Y) (X.X.E.1 (Z ⊗ Y)) ((prof_strength (S := S.SP) Z) (X.X.E.1 Y)).

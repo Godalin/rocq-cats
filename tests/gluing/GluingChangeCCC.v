@@ -236,10 +236,14 @@ Definition reader_closed_eval_law
 
 Example reader_closed_curry_law {Z : ReaderSourceCCC}
     (f : @Hom ReaderSourceCCC
-      (@Prod _ (hasProduct ReaderSourceCCC) Z ExpChangeProbe) ExpChangeProbe)
+      (@Prod _
+        (CartCat_hasProduct ReaderSourceCCC) Z ExpChangeProbe)
+      ExpChangeProbe)
   : reader_closed_comparison ∘ fmap ReaderChangeCCCF
-      (@Cats.Cat.Exponential.Core.curry ReaderSourceCCC _ (hasExponential ReaderSourceCCC) _ _ _ f) ≈
-      @Cats.Cat.Exponential.Core.curry ReaderTargetCCC _ (hasExponential ReaderTargetCCC) _ _ _
+      (@Cats.Cat.Exponential.Core.curry ReaderSourceCCC _
+        (CCC_hasExponential ReaderSourceCCC) _ _ _ f) ≈
+      @Cats.Cat.Exponential.Core.curry ReaderTargetCCC _
+        (CCC_hasExponential ReaderTargetCCC) _ _ _
         (fmap ReaderChangeCCCF f ∘ fct_product_inv ReaderChangeCCCF Z ExpChangeProbe).
 Proof. exact (fct_curry ReaderChangeCCCF f). Qed.
 

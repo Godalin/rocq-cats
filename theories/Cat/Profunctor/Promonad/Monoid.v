@@ -29,7 +29,7 @@ Context (HC : ∀ Q P : @StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} _ MC,
     HasProfComp C C C Q P).
 Context (P : @StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} _ MC).
 Context (H : HasPromonadOps P).
-Context (HS : IsPromonadStrength MC H (hasProfStrength P)).
+Context (HS : IsPromonadStrength MC H (StrongProf_hasProfStrength P)).
 Let K := @StrongProfCat _ MC.
 Let SM := StrongProfMonoidal MC HC.
 #[local] Existing Instance SM.
@@ -41,7 +41,7 @@ Let t Q P := @StrongProfComp C MC Q P (HC Q P).
 
 Definition StrongPromonadUnit : StrongProfHomS (MC := MC) (StrongHomProf MC) P
   := (PromonadUnitN P H;
-      promonad_unit_strength MC P H (hasProfStrength P) HS).
+      promonad_unit_strength MC P H (StrongProf_hasProfStrength P) HS).
 
 (** Multiplication is the same chosen coend mediator and stored strength. *)
 
@@ -49,7 +49,8 @@ Definition StrongPromonadUnit : StrongProfHomS (MC := MC) (StrongHomProf MC) P
 
 Definition StrongPromonadMul : StrongProfHomS (MC := MC) (t P P) P
   := (@PromonadCompN C P H (HC P P);
-      @promonad_coend_mul_strength C MC P H (hasProfStrength P) HS (HC P P)).
+      @promonad_coend_mul_strength C MC P H
+        (StrongProf_hasProfStrength P) HS (HC P P)).
 
 (** Existing unit diagrams and reassociation supply all monoid laws. The
     tensor-oriented associator is the specified inverse of the old path. *)

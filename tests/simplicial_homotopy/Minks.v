@@ -67,7 +67,7 @@ Example map_recovered
   := eq_refl.
 
 Example component_recovered
-  : isHomotopy FirstHomotopy = TokenEndpoints false false
+  : Homotopy_isHomotopy FirstHomotopy = TokenEndpoints false false
   := eq_refl.
 
 Example both_time_values_retained
@@ -84,7 +84,7 @@ Example endpoint_tokens_retained
 
 Example endpoint_views_agree
   : homotopy_endpoint FirstHomotopy true tt =
-      homotopy_endpoint (isHomotopy FirstHomotopy) true tt
+      homotopy_endpoint (Homotopy_isHomotopy FirstHomotopy) true tt
   := eq_refl.
 
 End CompetingLaws.

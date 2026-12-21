@@ -49,8 +49,10 @@ Program Definition SetObjGroup (A : GroupObj SetCat) : Group
   := GroupOfMonoid (SetObjMonoid A)
     {|inv := inv[A]
     ; isInv :=
-      {|mul_inv_l := group_obj_inv_l (isGroupObj (hasGroupObj A))
-      ; mul_inv_r := group_obj_inv_r (isGroupObj (hasGroupObj A))
+      {|mul_inv_l := group_obj_inv_l (isGroupObj
+        (GroupObj_hasGroupObj A))
+      ; mul_inv_r :=
+        group_obj_inv_r (isGroupObj (GroupObj_hasGroupObj A))
       |}
     |}.
 

@@ -6,7 +6,7 @@ Local Open Scope ob_scope.
 Module Model.
 Module B := PromonadMonoid.Model.
 Definition P := ConstPromonadOps B.S.C BoolS_Monoid.
-Definition HP := hasPromonadOps P.
+Definition HP := PromonadOps_hasPromonadOps P.
 Definition SP := ConstPromonadStrength B.S.MC BoolS_Monoid.
 Program Definition a : P ⇒ B.Q
   := MakeNat
@@ -32,13 +32,17 @@ Proof.
   - specialize (E false). discriminate E.
   - specialize (E true). discriminate E.
 Qed.
-Lemma strength : is_prof_strength_hom (SP := SP) (SQ := hasProfStrength B.Q) a.
+Lemma strength
+  : is_prof_strength_hom
+    (SP := SP)
+    (SQ := StrongProf_hasProfStrength B.Q) a.
 Proof. intros Z X Y x z. reflexivity. Qed.
 Definition reflected := FaithfulPromonadStrength B.S.MC P B.Q HP B.M.H a pure sequencing
-  faithful SP (hasProfStrength B.Q) strength B.M.HS.
+  faithful SP (StrongProf_hasProfStrength B.Q) strength B.M.HS.
 Definition A := ArrowOfPromonadOps B.S.MC P HP SP reflected.
 Example context_computes (b : bool)
-  : @arrow_context B.S.C K B.S.MC A (hasArrow A) tt tt tt b = b := eq_refl.
+  : @arrow_context B.S.C K B.S.MC A (Arrow_hasArrow A) tt tt tt b = b
+  := eq_refl.
 Example sequence_computes : @promonad_seq B.S.C P HP tt tt tt true true = false := eq_refl.
 Example mapped_effect : a (tt,tt) true false = true := eq_refl.
 End Model.

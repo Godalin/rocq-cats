@@ -22,7 +22,7 @@ Section SuppliedPack.
 Context (P : CartCat).
 Definition packed_product := ProductF.
 Definition packed_group : HasCart P := _.
-Check eq_refl : packed_product = @ProductF P (hasProduct P).
+Check eq_refl : packed_product = @ProductF P (CartCat_hasProduct P).
 Check eq_refl : packed_group = CartCatToHasCart P.
 End SuppliedPack.
 
@@ -30,7 +30,7 @@ Section NonlocalPackExpression.
 Context (mk : bool -> CartCat) (flag : bool).
 Definition packed_expression : HasProduct (mk flag) := _.
 Definition packed_export : HasCart (mk flag) := _.
-Check eq_refl : packed_expression = hasProduct (mk flag).
+Check eq_refl : packed_expression = CartCat_hasProduct (mk flag).
 Check eq_refl : packed_export = CartCatToHasCart (mk flag).
 End NonlocalPackExpression.
 
@@ -51,6 +51,6 @@ Fail Definition before_registration : HasProduct C := _.
 
 Definition canonical_product : HasProduct C := _.
 Definition canonical_interface : HasCart C := _.
-Check eq_refl : canonical_product = hasProduct selected.
+Check eq_refl : canonical_product = CartCat_hasProduct selected.
 Check eq_refl : canonical_interface = CartCatToHasCart selected.
 End CanonicalSource.

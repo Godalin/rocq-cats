@@ -68,8 +68,8 @@ Let R := CommaRightBoundaryF F (InvN β Hβ).
 Program Definition CommaBoundaryUnitN : IdF ⇒ (R ∘F T)
   := MakeNat
     {|nt X :=
-      {|commaSides := {|comma_left := id; comma_right := id|}
-      ; isCommaHom := {|comma_comm := _|}
+      {|CommaHom_commaSides := {|comma_left := id; comma_right := id|}
+      ; CommaHom_isCommaHom := {|comma_comm := _|}
       |}
     |}
     {|nat_naturality := _|}.
@@ -87,8 +87,8 @@ Next Obligation. split; cbn; rewrite comp_id_l, comp_id_r; reflexivity. Qed.
 Program Definition CommaBoundaryCounitN : (T ∘F R) ⇒ IdF
   := MakeNat
     {|nt X :=
-      {|commaSides := {|comma_left := id; comma_right := id|}
-      ; isCommaHom := {|comma_comm := _|}
+      {|CommaHom_commaSides := {|comma_left := id; comma_right := id|}
+      ; CommaHom_isCommaHom := {|comma_comm := _|}
       |}
     |}
     {|nat_naturality := _|}.

@@ -165,7 +165,8 @@ Lemma context_bind_unit {W X : C}
   : context_bind u (η[M] X ∘ π2) ≈ u.
 Proof.
   unfold context_bind. rewrite context_extend_return,
-    (cartesian_strength_projection (F := M) (S := hasStrength M) W X),
+    (cartesian_strength_projection (F := M)
+      (S := StrongMonad_hasStrength M) W X),
     product_β2.
   reflexivity.
 Qed.
@@ -281,7 +282,8 @@ Proof.
   unfold context_bind, context_extend, strong_extend.
   rewrite kleisli_extend_pre,
     (comp_assoc (kleisli_extend M k) _ _),
-    (cartesian_strength_projection (F := M) (S := hasStrength M) W X),
+    (cartesian_strength_projection (F := M)
+      (S := StrongMonad_hasStrength M) W X),
     comp_assoc, product_β2. reflexivity.
 Qed.
 
@@ -300,7 +302,8 @@ Proof.
   - apply comp_proper; [| reflexivity].
     apply comp_proper; [| reflexivity].
     apply fmap_proper. rewrite cross_η, comp_id_l. reflexivity.
-  - pose proof (strength_natural (S := hasStrength M) σ id[X]) as H.
+  - pose proof (strength_natural
+      (S := StrongMonad_hasStrength M) σ id[X]) as H.
     rewrite !(cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H.
     rewrite <- H, fmap_id, comp_assoc.
     change (st[V; X] ∘ ((σ × id[M X]) ∘ ⟨id, u⟩)

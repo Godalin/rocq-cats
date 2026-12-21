@@ -74,8 +74,8 @@ Minks.Mixin HasEquiv@{u p} (A : Type@{u})
 (** 将载体与选定的等价关系打包成广集。 *)
 
 Minks.Struct SetC@{u p}
-  over carrier : Type@{u}
-  with  hasEquiv as hasEquiv : HasEquiv@{u p} [carrier].
+  over  carrier : Type@{u}
+  with  hasEquiv : HasEquiv@{u p} [carrier].
 
 Abbreviation carrier := SetC_carrier.
 
@@ -85,7 +85,7 @@ Abbreviation carrier := SetC_carrier.
 (** 即使同一载体上另有其他结构，也使用 [X] 保存的等价关系。 *)
 
 Definition carrier_equiv (X : SetC) : crelation X
-  := @set_equiv X (hasEquiv X).
+  := @set_equiv X (SetC_hasEquiv X).
 
 (** Register the laws on the packed relation. Searching from the raw
     carrier alone would leave the choice of equality undetermined. *)
@@ -94,7 +94,7 @@ Definition carrier_equiv (X : SetC) : crelation X
 
 Global Instance carrier_setoid (X : SetC)
   : Equivalence (carrier_equiv X)
-  := @set_equivalence X (hasEquiv X).
+  := @set_equivalence X (SetC_hasEquiv X).
 
 (** [x ≈S y] reads the equality from the ambient set, and [[≈S]] exposes
     the relation itself when an operation such as [Proper] needs it.

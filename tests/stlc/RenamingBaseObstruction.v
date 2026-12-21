@@ -143,8 +143,10 @@ Context {B : Type@{b}} (label : B).
 Let M := RenamingGluing_CCC@{b r l u
   _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} B.
 Let G : Cat := M.
-Local Instance actual_ambient_products : HasProduct G := hasProduct M.
-Let HE : HasExponential actual_ambient_products := hasExponential M.
+Local Instance actual_ambient_products
+  : HasProduct G
+  := CartCat_hasProduct M.
+Let HE : HasExponential actual_ambient_products := CCC_hasExponential M.
 Local Existing Instance HE.
 Let O (A : Ty B) : Ob G := NormalizationRelationOb@{b r s l e u u
       _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
@@ -167,8 +169,12 @@ Context {B : Type@{b}} (label : B).
 Let M := RenamingGluing_CCC@{b r l u
   _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} B.
 Let G : Cat := M.
-Local Instance actual_ambient_products_dual : HasProduct G := hasProduct M.
-Let HE : HasExponential actual_ambient_products_dual := hasExponential M.
+Local Instance actual_ambient_products_dual
+  : HasProduct G
+  := CartCat_hasProduct M.
+Let HE
+  : HasExponential actual_ambient_products_dual
+  := CCC_hasExponential M.
 Local Existing Instance HE.
 Let O (A : Ty B) : Ob G := NormalizationRelationOb@{b r s l e u u
       _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _

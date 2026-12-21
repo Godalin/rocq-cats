@@ -267,5 +267,7 @@ Definition StrongProfAssociator {C : Cat} (MC : HasMonoidal C)
       (StrongProfComp MC (StrongProfComp MC R Q) P)
       (ProfAssociatorN R Q P;
         prof_associator_strength_hom MC R Q P
-          (hasProfStrength R) (hasProfStrength Q) (hasProfStrength P))
+          (StrongProf_hasProfStrength R)
+          (StrongProf_hasProfStrength Q)
+          (StrongProf_hasProfStrength P))
       (ProfAssociator R Q P).2.

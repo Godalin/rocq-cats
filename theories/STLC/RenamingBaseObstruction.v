@@ -151,13 +151,13 @@ Qed.
 Program Definition BaseProbeM
   : @Hom G (O (ty_arr Base Base) × O Base) (O Base)
   :=
-  {|commaSides :=
+  {|CommaHom_commaSides :=
     {|comma_left := OpenEvaluationGlueN Base ∘Nv
        (BaseProbeSyntaxN ∘Nv PointwiseProductN
          (comma_arrow (O (ty_arr Base Base))) (comma_arrow (O Base)))
     ; comma_right := BaseProbeSyntaxN
     |}
-  ; isCommaHom := {|comma_comm := _|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. intros Γ z. refine {|lower := _|}. reflexivity. Qed.
 

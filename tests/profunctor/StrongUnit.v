@@ -53,7 +53,8 @@ Definition input : H (BoolS,BoolS) := Lift flip.
 Example left_context_roundtrip (z b : bool)
   : lower (L.1.1 (BoolS ⊗ BoolS,BoolS ⊗ BoolS)
       (@prof_strength C MC _
-        (hasProfStrength (@StrongProfComp C MC (StrongHomProf MC) A HL))
+        (StrongProf_hasProfStrength
+          (@StrongProfComp C MC (StrongHomProf MC) A HL))
         BoolS BoolS BoolS (L.2.1.1 (BoolS,BoolS) input))) (z,b)
     = (z,negb b).
 Proof. destruct z,b; vm_compute; reflexivity. Qed.
@@ -61,7 +62,8 @@ Proof. destruct z,b; vm_compute; reflexivity. Qed.
 Example right_context_roundtrip (z b : bool)
   : lower (R.1.1 (BoolS ⊗ BoolS,BoolS ⊗ BoolS)
       (@prof_strength C MC _
-        (hasProfStrength (@StrongProfComp C MC A (StrongHomProf MC) HR))
+        (StrongProf_hasProfStrength
+          (@StrongProfComp C MC A (StrongHomProf MC) HR))
         BoolS BoolS BoolS (R.2.1.1 (BoolS,BoolS) input))) (z,b)
     = (z,negb b).
 Proof. destruct z,b; vm_compute; reflexivity. Qed.

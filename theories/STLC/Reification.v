@@ -328,7 +328,7 @@ Lemma reify_reflect_eta (A : Ty B)
 Proof.
   induction A; intros Γ n;
     cbn [TypeReification reflect_ne reify_sem reflect_function_value
-      hasKripkeApply kripke_apply eta_expand_ne].
+      KripkeFunction_hasKripkeApply kripke_apply eta_expand_ne].
   - reflexivity.
   - reflexivity.
   - f_equal.

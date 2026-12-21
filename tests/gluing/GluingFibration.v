@@ -206,11 +206,11 @@ Program Definition ActionGluingOb
 Program Definition action_square
   : (@Hom (Gluing BoolActionF)) ActionGluingOb ActionGluingOb
   :=
-  {|commaSides :=
+  {|CommaHom_commaSides :=
     {|comma_left := fmap BoolActionF bool_loop
     ; comma_right := bool_loop
     |}
-  ; isCommaHom := {|comma_comm := _|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. intros b. reflexivity. Defined.
 

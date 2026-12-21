@@ -115,7 +115,7 @@ Proof.
   unfold lax_lift2. rewrite H, fmap_comp.
   rewrite !comp_assoc. apply comp_proper; [reflexivity |].
   rewrite <- !comp_assoc.
-  exact (lax_assoc (hasLaxMonoidalF L) X Y Z).
+  exact (lax_assoc (LaxMonoidalFct_hasLaxMonoidalF L) X Y Z).
 Qed.
 
 End Lifting.

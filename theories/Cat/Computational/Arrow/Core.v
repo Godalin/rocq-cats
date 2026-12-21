@@ -107,13 +107,12 @@ Arguments arrow_context_assoc {_ _ _} _ {_ _ _ _ _} _.
     打包结构的上下文记号也使用所存作用。 *)
 
 Minks.Struct Arrow (C K : Cat) `{MC : !HasMonoidal C}
-  over pureFunctor : Fct C K
-  with  hasArrow as hasArrow
-        : HasArrow [C, K, MC, pureFunctor].
+  over  pureFunctor : Fct C K
+  with  hasArrow : HasArrow [C, K, MC, pureFunctor].
 
 Arguments MakeArrow {_ _ _} _ _.
 Arguments ArrowToFct {_ _ _} _.
-Arguments hasArrow {_ _ _} _.
+Arguments Arrow_hasArrow {_ _ _} _.
 
 Declare Scope computation_scope.
 Delimit Scope computation_scope with computation.
@@ -121,7 +120,7 @@ Notation "'arr[' A ';' f ']'" := (fmap A f)
   (at level 0, format "arr[ A ;  f ]")
   : computation_scope.
 Notation "'context[' A ';' Z ';' f ']'"
-  := (@arrow_context _ _ _ _ (hasArrow A) _ _ Z f)
+  := (@arrow_context _ _ _ _ (Arrow_hasArrow A) _ _ Z f)
   (at level 0, format "context[ A ;  Z ;  f ]")
   : computation_scope.
 Local Open Scope computation_scope.

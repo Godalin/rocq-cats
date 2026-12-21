@@ -12,15 +12,19 @@ Example relative_round_trip (R : RegularCat)
 Proof. destruct R. reflexivity. Qed.
 
 Example relative_terminal (R : RegularCat)
-  : IsRegular_hasTerminal (RegularCatToIsRegular R) = Cat.Regular.hasTerminal R := eq_refl.
+  : IsRegular_hasTerminal (RegularCatToIsRegular R)
+    = RegularCat_hasTerminal R
+  := eq_refl.
 Example relative_pullback (R : RegularCat)
-  : IsRegular_hasPullback (RegularCatToIsRegular R) = Cat.Regular.hasPullback R := eq_refl.
+  : IsRegular_hasPullback (RegularCatToIsRegular R)
+    = RegularCat_hasPullback R
+  := eq_refl.
 Example relative_factorization (R : RegularCat)
   : IsRegular_hasRegularFactorization (RegularCatToIsRegular R)
-      = hasRegularFactorization R := eq_refl.
+      = RegularCat_hasRegularFactorization R := eq_refl.
 Example relative_stability (R : RegularCat)
   : IsRegular_isRegularEpiPullbackStable (RegularCatToIsRegular R)
-      = isRegularEpiPullbackStable R := eq_refl.
+      = RegularCat_isRegularEpiPullbackStable R := eq_refl.
 
 (** Intentional relative export enables exactly the components, not limits. *)
 
@@ -51,11 +55,17 @@ Fail Definition regular_default : IsRegular C := ltac:(typeclasses eauto).
 Let R := ToposToRegularCat C.
 Example original_category : (R : Cat) = (C : Cat) := eq_refl.
 Example original_terminal
-  : Cat.Regular.hasTerminal R
-      = Cat.Cartesian.Core.hasTerminal (CCCToCartCat (ToposToCCC C)) := eq_refl.
-Example original_pullback : Cat.Regular.hasPullback R = Topos.Core.hasPullback C := eq_refl.
+  : RegularCat_hasTerminal R
+      = CartCat_hasTerminal (CCCToCartCat (ToposToCCC C)) := eq_refl.
+Example original_pullback
+  : RegularCat_hasPullback R = Topos_hasPullback C
+  := eq_refl.
 Example original_factorization
-  : hasRegularFactorization R = @ToposRegularFactorization C _ _ _ _ _ := eq_refl.
+  : RegularCat_hasRegularFactorization R
+    = @ToposRegularFactorization C _ _ _ _ _
+  := eq_refl.
 Example original_stability
-  : isRegularEpiPullbackStable R = @ToposRegularEpiPullbackStable C _ _ _ _ _ := eq_refl.
+  : RegularCat_isRegularEpiPullbackStable R
+    = @ToposRegularEpiPullbackStable C _ _ _ _ _
+  := eq_refl.
 End ToposView.

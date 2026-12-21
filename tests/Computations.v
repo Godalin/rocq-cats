@@ -164,12 +164,14 @@ Definition Flip
   := mul_l_resp (M := BoolS_Magma) true.
 
 Example left_context_computes
-  : fmap (@TensorAtLF SetCat (hasBinoidal ProductBinoidal) BoolS)
+  : fmap (@TensorAtLF SetCat
+    (BinoidalCat_hasBinoidal ProductBinoidal) BoolS)
       Flip (true, false) = (true, true).
 Proof. reflexivity. Qed.
 
 Example right_context_computes
-  : fmap (@TensorAtRF SetCat (hasBinoidal ProductBinoidal) BoolS)
+  : fmap (@TensorAtRF SetCat
+    (BinoidalCat_hasBinoidal ProductBinoidal) BoolS)
       Flip (true, false) = (false, false).
 Proof. reflexivity. Qed.
 

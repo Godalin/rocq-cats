@@ -66,18 +66,18 @@ Minks.Mixin HasApplicative {C : Cat}
 Minks.Struct Applicative (C : Cat)
     `{HC : !HasCart C}
   extends @LaxMonoidalFct C C _ _
-  with  hasApplicative as hasApplicative
-    : HasApplicative [C, HC, tensorFunctor, hasLaxMonoidalF].
+  with  hasApplicative
+        : HasApplicative [C, HC, tensorFunctor, hasLaxMonoidalF].
 
 Arguments ApplicativeOfLaxMonoidalFct {_ _} _ _.
 Arguments ApplicativeToLaxMonoidalFct {_ _} _.
-Arguments hasApplicative {_ _} _.
+Arguments Applicative_hasApplicative {_ _} _.
 Arguments applicative_pure {_ _ _ _} _.
 Arguments applicative_pure_unit {_ _ _ _} _.
 Arguments applicative_pure_product {_ _ _ _} _ _ _.
 
 Notation "'pure[' A ']'"
-  := (applicative_pure (hasApplicative A))
+  := (applicative_pure (Applicative_hasApplicative A))
   (at level 0, format "pure[ A ]")
   : applicative_scope.
 
@@ -141,7 +141,7 @@ Lemma applicative_lift2_pure {X Y Z : C}
 Proof.
   unfold lax_lift2.
   rewrite comp_assoc,
-    <- (applicative_pure_product (hasApplicative A) X Y).
+    <- (applicative_pure_product (Applicative_hasApplicative A) X Y).
   symmetry. apply applicative_pure_natural.
 Qed.
 
@@ -153,8 +153,9 @@ Lemma applicative_unit_l (X : C)
   : lift₂[A; (π2 : Hom (1 × X) X)] ∘ (pure[A] 1 × id)
     ≈ π2.
 Proof.
-  unfold lax_lift2. rewrite (applicative_pure_unit (hasApplicative A)).
-  pose proof (lax_unit_l (hasLaxMonoidalF A) X) as H.
+  unfold lax_lift2.
+  rewrite (applicative_pure_unit (Applicative_hasApplicative A)).
+  pose proof (lax_unit_l (LaxMonoidalFct_hasLaxMonoidalF A) X) as H.
   rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
 Qed.
 
@@ -166,8 +167,9 @@ Lemma applicative_unit_r (X : C)
   : lift₂[A; (π1 : Hom (X × 1) X)] ∘ (id × pure[A] 1)
     ≈ π1.
 Proof.
-  unfold lax_lift2. rewrite (applicative_pure_unit (hasApplicative A)).
-  pose proof (lax_unit_r (hasLaxMonoidalF A) X) as H.
+  unfold lax_lift2.
+  rewrite (applicative_pure_unit (Applicative_hasApplicative A)).
+  pose proof (lax_unit_r (LaxMonoidalFct_hasLaxMonoidalF A) X) as H.
   rewrite (cartesian_tensor_map (HP := HasCart_hasProduct HC)) in H. exact H.
 Qed.
 

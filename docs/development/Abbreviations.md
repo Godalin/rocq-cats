@@ -51,6 +51,101 @@ Both `@check-library` and `@check-tests` passed locally. A separate
 Rocq check confirmed that `Rng_hasMul A` and `Magma_hasMagma A` agree
 by conversion for every `A : Rng`.
 
+## Default projections across Cats
+
+The following declarations now use the default `Struct_key` projection.
+The key in a Minks declaration keeps its spelling. For an explicitly
+selected field, use the projection of its declaring structure. For example,
+`hasTerminal` has three different projections on `CartCat`, `RegularCat`
+and `CwF`. Existing key renames and intentionally distinct projection
+names are unchanged.
+
+| Previous projection | Current projection | Source |
+| --- | --- | --- |
+| `hasApplicativeAp` | `ApplicativeAp_hasApplicativeAp` | [Cat.Applicative.Application](../../theories/Cat/Applicative/Application.v) |
+| `hasApplicative` | `Applicative_hasApplicative` | [Cat.Applicative.Core](../../theories/Cat/Applicative/Core.v) |
+| `hasApplicativeOps` | `ApplicativeOps_hasApplicativeOps` | [Cat.Applicative.Operations](../../theories/Cat/Applicative/Operations.v) |
+| `arrowSides` | `ArrowHom_arrowSides` | [Cat.Arrow.Core](../../theories/Cat/Arrow/Core.v) |
+| `isArrowHom` | `ArrowHom_isArrowHom` | [Cat.Arrow.Core](../../theories/Cat/Arrow/Core.v) |
+| `hasExponential` | `CCC_hasExponential` | [Cat.CCC.Core](../../theories/Cat/CCC/Core.v) |
+| `hasTerminal` | `CartCat_hasTerminal` | [Cat.Cartesian.Core](../../theories/Cat/Cartesian/Core.v) |
+| `hasProduct` | `CartCat_hasProduct` | [Cat.Cartesian.Core](../../theories/Cat/Cartesian/Core.v) |
+| `commaSides` | `CommaHom_commaSides` | [Cat.Comma.Core](../../theories/Cat/Comma/Core.v) |
+| `isCommaHom` | `CommaHom_isCommaHom` | [Cat.Comma.Core](../../theories/Cat/Comma/Core.v) |
+| `hasDisplayProjection` | `Comprehension_hasDisplayProjection` | [Cat.Comprehension](../../theories/Cat/Comprehension.v) |
+| `hasArrowApply` | `ArrowApply_hasArrowApply` | [Cat.Computational.Arrow.Apply](../../theories/Cat/Computational/Arrow/Apply.v) |
+| `hasArrow` | `Arrow_hasArrow` | [Cat.Computational.Arrow.Core](../../theories/Cat/Computational/Arrow/Core.v) |
+| `hasCat` | `Cat_hasCat` | [Cat.Core](../../theories/Cat/Core.v) |
+| `isWedge` | `Wedge_isWedge` | [Cat.End.Wedge](../../theories/Cat/End/Wedge.v) |
+| `hasFct` | `Fct_hasFct` | [Cat.Functor.Core](../../theories/Cat/Functor/Core.v) |
+| `isEqF` | `EqFct_isEqF` | [Cat.Functor.ObjectEquality](../../theories/Cat/Functor/ObjectEquality.v) |
+| `isGpd` | `Gpd_isGpd` | [Cat.Groupoid.Core](../../theories/Cat/Groupoid/Core.v) |
+| `isHomotopy` | `Homotopy_isHomotopy` | [Cat.Homotopy.Core](../../theories/Cat/Homotopy/Core.v) |
+| `hasMonad` | `Monad_hasMonad` | [Cat.Monad.Core](../../theories/Cat/Monad/Core.v) |
+| `hasStrength` | `StrongMonad_hasStrength` | [Cat.Monad.Strength](../../theories/Cat/Monad/Strength.v) |
+| `hasBinoidal` | `BinoidalCat_hasBinoidal` | [Cat.Monoidal.Binoidal](../../theories/Cat/Monoidal/Binoidal.v) |
+| `hasLaxMonoidalF` | `LaxMonoidalFct_hasLaxMonoidalF` | [Cat.Monoidal.Functor](../../theories/Cat/Monoidal/Functor.v) |
+| `hasGroupObj` | `GroupObj_hasGroupObj` | [Cat.Monoidal.Group](../../theories/Cat/Monoidal/Group.v) |
+| `hasMonoidObj` | `MonoidObj_hasMonoidObj` | [Cat.Monoidal.Monoid](../../theories/Cat/Monoidal/Monoid.v) |
+| `isMono` | `Mono_isMono` | [Cat.Morphism](../../theories/Cat/Morphism.v) |
+| `hasInclusion` | `Sub_hasInclusion` | [Cat.Morphism](../../theories/Cat/Morphism.v) |
+| `hasComponents` | `Components_hasComponents` | [Cat.Natural](../../theories/Cat/Natural.v) |
+| `isNatural` | `Nat_isNatural` | [Cat.Natural](../../theories/Cat/Natural.v) |
+| `hasObEq` | `EqCat_hasObEq` | [Cat.ObjectEquality](../../theories/Cat/ObjectEquality.v) |
+| `hasSoleObj` | `OneObj_hasSoleObj` | [Cat.OneObject](../../theories/Cat/OneObject.v) |
+| `isElementMap` | `ElementMap_isElementMap` | [Cat.Presheaf.Elements](../../theories/Cat/Presheaf/Elements.v) |
+| `hasKripkeApply` | `KripkeFunction_hasKripkeApply` | [Cat.Presheaf.Kripke](../../theories/Cat/Presheaf/Kripke.v) |
+| `isKripkeFunction` | `KripkeFunction_isKripkeFunction` | [Cat.Presheaf.Kripke](../../theories/Cat/Presheaf/Kripke.v) |
+| `isSieveMatching` | `SieveMatching_isSieveMatching` | [Cat.Presheaf.Sieve.Matching](../../theories/Cat/Presheaf/Sieve/Matching.v) |
+| `hasPromonadOps` | `PromonadOps_hasPromonadOps` | [Cat.Profunctor.Promonad.Core](../../theories/Cat/Profunctor/Promonad/Core.v) |
+| `hasProfStrength` | `StrongProf_hasProfStrength` | [Cat.Profunctor.Strength](../../theories/Cat/Profunctor/Strength.v) |
+| `hasTerminal` | `RegularCat_hasTerminal` | [Cat.Regular](../../theories/Cat/Regular.v) |
+| `hasPullback` | `RegularCat_hasPullback` | [Cat.Regular](../../theories/Cat/Regular.v) |
+| `hasRegularFactorization` | `RegularCat_hasRegularFactorization` | [Cat.Regular](../../theories/Cat/Regular.v) |
+| `isRegularEpiPullbackStable` | `RegularCat_isRegularEpiPullbackStable` | [Cat.Regular](../../theories/Cat/Regular.v) |
+| `isSliceHom` | `SliceHom_isSliceHom` | [Cat.Slice.Core](../../theories/Cat/Slice/Core.v) |
+| `isThin` | `ThinCat_isThin` | [Cat.Thin](../../theories/Cat/Thin.v) |
+| `isSkeletal` | `SkeletalCat_isSkeletal` | [Cat.Thin](../../theories/Cat/Thin.v) |
+| `hasTerminal` | `CwF_hasTerminal` | [DTT.CwF](../../theories/DTT/CwF.v) |
+| `hasContextExtension` | `CwF_hasContextExtension` | [DTT.CwF](../../theories/DTT/CwF.v) |
+| `hasEdge` | `Graph_hasEdge` | [Graph.Core](../../theories/Graph/Core.v) |
+| `hasEdgeMap` | `GraphMap_hasEdgeMap` | [Graph.Morphism](../../theories/Graph/Morphism.v) |
+| `hasAutomaton` | `Automaton_hasAutomaton` | [Instance.Set.Automaton](../../theories/Instance/Set/Automaton.v) |
+| `hasFamily` | `FamC_hasFamily` | [Instance.Set.Fam.Cat](../../theories/Instance/Set/Fam/Cat.v) |
+| `hasFiberMap` | `FamF_hasFiberMap` | [Instance.Set.Fam.Cat](../../theories/Instance/Set/Fam/Cat.v) |
+| `hasTransport` | `FamS_hasTransport` | [Instance.Set.Fam.Core](../../theories/Instance/Set/Fam/Core.v) |
+| `isFamMap` | `FamMap_isFamMap` | [Instance.Set.Fam.Fixed](../../theories/Instance/Set/Fam/Fixed.v) |
+| `isSection` | `SectionS_resp_isSection` | [Instance.Set.Fam.Section](../../theories/Instance/Set/Fam/Section.v) |
+| `hasHorn2Presentation` | `Horn2Presentation_hasHorn2Presentation` | [Instance.Set.Simplicial.Vertex.Filling](../../theories/Instance/Set/Simplicial/Vertex/Filling.v) |
+| `hasVtxAction` | `VtxPresentation_hasVtxAction` | [Instance.Set.Vertex.Category](../../theories/Instance/Set/Vertex/Category.v) |
+| `isVtxFct` | `VtxFct_isVtxFct` | [Instance.Set.Vertex.Functor](../../theories/Instance/Set/Vertex/Functor.v) |
+| `hasAMeet` | `CompleteMeetSemilattice_hasAMeet` | [Order.Complete](../../theories/Order/Complete.v) |
+| `hasAJoin` | `CompleteJoinSemilattice_hasAJoin` | [Order.Complete](../../theories/Order/Complete.v) |
+| `hasOrder` | `Preorder_hasOrder` | [Order.Core](../../theories/Order/Core.v) |
+| `isPreorder` | `Preorder_isPreorder` | [Order.Core](../../theories/Order/Core.v) |
+| `isPoset` | `Poset_isPoset` | [Order.Core](../../theories/Order/Core.v) |
+| `hasImplication` | `HeytingAlgebra_hasImplication` | [Order.Heyting](../../theories/Order/Heyting.v) |
+| `isBooleanAlgebra` | `BooleanAlgebra_isBooleanAlgebra` | [Order.Heyting](../../theories/Order/Heyting.v) |
+| `hasMeet` | `MeetSemilattice_hasMeet` | [Order.Lattice](../../theories/Order/Lattice.v) |
+| `hasJoin` | `JoinSemilattice_hasJoin` | [Order.Lattice](../../theories/Order/Lattice.v) |
+| `hasTop` | `LatticeWithTop_hasTop` | [Order.Lattice](../../theories/Order/Lattice.v) |
+| `hasBottom` | `LatticeWithBottom_hasBottom` | [Order.Lattice](../../theories/Order/Lattice.v) |
+| `isDistributiveLattice` | `DistributiveLattice_isDistributiveLattice` | [Order.Lattice](../../theories/Order/Lattice.v) |
+| `isClos` | `Clos_isClos` | [Set.Closure.Core](../../theories/Set/Closure/Core.v) |
+| `hasEquiv` | `SetC_hasEquiv` | [Set.Core](../../theories/Set/Core.v) |
+| `hasResp` | `FunS_resp_hasResp` | [Set.Morphism](../../theories/Set/Morphism.v) |
+| `hasPoint` | `PointedSetC_hasPoint` | [Set.Pointed](../../theories/Set/Pointed.v) |
+| `hasPullback` | `Topos_hasPullback` | [Topos.Core](../../theories/Topos/Core.v) |
+| `hasSubObjClassifier` | `Topos_hasSubObjClassifier` | [Topos.Core](../../theories/Topos/Core.v) |
+| `hasInitial` | `ETCS_hasInitial` | [Topos.ETCS](../../theories/Topos/ETCS.v) |
+| `isWellPointed` | `ETCS_isWellPointed` | [Topos.ETCS](../../theories/Topos/ETCS.v) |
+| `hasAxiomChoice` | `ETCS_hasAxiomChoice` | [Topos.ETCS](../../theories/Topos/ETCS.v) |
+| `hasNaturalNumbersObj` | `ETCS_hasNaturalNumbersObj` | [Topos.ETCS](../../theories/Topos/ETCS.v) |
+
+The migration passed `@check-library` and `@check-tests` with Rocq 9.3.0.
+The rebuilt `.glob` indexes confirmed all 79 projections and 638 references
+in the library and tests, with no references to the previous projections.
+
 ## Algebra component witnesses
 
 Use `Inv` for the inverse component, its laws and its projections.
@@ -392,8 +487,8 @@ from a bundle. On a fixed endofunctor `T`, `monad_fct_scope` reads the
 | `FreydF`, `Build_FreydCat` | Former `FreydCatToFct`, `MakeFreydCat`; now use the [cartesian Arrow specialization](../../theories/Cat/Computational/Freyd.v) and its existing Arrow constructor and view. |
 
 The `pureFunctor` key stores the whole functor. The context action and its laws
-are read from `hasArrow`; dynamic application and its laws are read from
-`hasArrowApply` on that very action. The bundled notations select these
+are read from `Arrow_hasArrow`; dynamic application and its laws are read from
+`ArrowApply_hasArrowApply` on that very action. The bundled notations select these
 stored components.
 
 The computational Arrow modules group extensions by subject:
@@ -471,8 +566,8 @@ existing concise `Ob` projections.
 | `SubObject` | `SubObjS` | [Instance/Set/Subobject.v](../../theories/Instance/Set/Subobject.v) |
 | `VertexProductObjectsF` | `VtxProductObjF` | [Instance/Set/Vertex/Product.v](../../theories/Instance/Set/Vertex/Product.v) |
 | `VertexTerminalObjectsF` | `VtxTerminalObjF` | [Instance/Set/Vertex/Terminal.v](../../theories/Instance/Set/Vertex/Terminal.v) |
-| `hasNaturalNumbersObject` | `hasNaturalNumbersObj` | [Topos/ETCS.v](../../theories/Topos/ETCS.v) |
-| `hasSubObjectClassifier` | `hasSubObjClassifier` | [Topos/Core.v](../../theories/Topos/Core.v) |
+| `hasNaturalNumbersObject` | `ETCS_hasNaturalNumbersObj` | [Topos/ETCS.v](../../theories/Topos/ETCS.v) |
+| `hasSubObjectClassifier` | `Topos_hasSubObjClassifier` | [Topos/Core.v](../../theories/Topos/Core.v) |
 
 ### Batch 2 validation
 
@@ -692,7 +787,7 @@ alias; `ProfCat` remains its ordinary functor category. There is no new class
 or bifunctor implementation. The existing notation and `%profunctor` delimiter
 remain; only the scope's registered name becomes `prof_scope`.
 
-Keep `HasExponential`, `hasExponential`, `CartesianCat`, `CartesianC`,
+Keep `HasExponential`, `CCC_hasExponential`, `CartesianCat`, `CartesianC`,
 `hasCartesian` and the matching `Gluing_CartesianCat` instance. The complete
 cartesian hierarchy is reserved for separate review. Cartesian lift names
 have been inventoried with their arrow-category, CwF and set-family clients;
@@ -1194,7 +1289,7 @@ uncommitted for user review, with no push or integration handoff.
 ## Groupoid interface names
 
 The user expanded the pending groupoid review batch to use `IsGpd`,
-`isGpd` and `gpd_*` throughout the public family, including related instance
+`Gpd_isGpd` and `gpd_*` throughout the public family, including related instance
 and Boolean model names. The exact 48-name map below is separate from the
 two parent/constructor names above and the 54-row algebra map. Module paths
 and ordinary English/Chinese prose retain their descriptive spelling.
@@ -1235,7 +1330,7 @@ checkpoints, not the current interface.
 | `groupoid_iso` | `gpd_iso` | [Cat/Groupoid/Core.v](../../theories/Cat/Groupoid/Core.v) |
 | `horn2_0_IsGroupoid` | `horn2_0_IsGpd` | [Instance/Set/Simplicial/Vertex/Horn2.v](../../theories/Instance/Set/Simplicial/Vertex/Horn2.v) |
 | `horn2_2_IsGroupoid` | `horn2_2_IsGpd` | [Instance/Set/Simplicial/Vertex/Horn2.v](../../theories/Instance/Set/Simplicial/Vertex/Horn2.v) |
-| `isGroupoid` | `isGpd` | [Cat/Groupoid/Core.v](../../theories/Cat/Groupoid/Core.v) |
+| `isGroupoid` | `Gpd_isGpd` | [Cat/Groupoid/Core.v](../../theories/Cat/Groupoid/Core.v) |
 | `left_division_IsGroupoid` | `left_division_IsGpd` | [Cat/Groupoid/Division.v](../../theories/Cat/Groupoid/Division.v) |
 | `left_division_groupoid_iff` | `left_division_gpd_iff` | [Cat/Groupoid/Division.v](../../theories/Cat/Groupoid/Division.v) |
 | `nerve_groupoid_eq_iff` | `nerve_gpd_eq_iff` | [Instance/Set/Simplicial/Nerve.v](../../theories/Instance/Set/Simplicial/Nerve.v) |
@@ -1255,7 +1350,7 @@ checkpoints, not the current interface.
 The former complete-bundle helper `gpd_inv` is removed; that name now
 belongs to the general inverse operation on a supplied category with
 `IsGpd` evidence. Choice-sensitive bundle clients explicitly pass their
-stored `isGpd` witness. This retains one operation at the weakest layer,
+stored `Gpd_isGpd` witness. This retains one operation at the weakest layer,
 with no forwarding alias. All changes remain uncommitted for review.
 
 The final naming batch passes 28 concrete targets and 48 closed public
@@ -1416,7 +1511,7 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 | `@EdgeSet G x y` | `EdgeSet x y` for `x y : G` | [Graph/Core.v](../../theories/Graph/Core.v) |
 | `Build_Graph V E` | `MakeGraph V {\|EdgeSet := E\|}` | [Graph/Core.v](../../theories/Graph/Core.v) |
 | `is_closure R c` | `IsClos R c`, with named monotonicity, inflation and flattening witnesses | [Closure/Core.v](../../theories/Set/Closure/Core.v) |
-| `closure_map R c`, `closure_laws R c` | `c` as a function (or `ClosToClosMap c`), `isClos c` | [Closure/Core.v](../../theories/Set/Closure/Core.v) |
+| `closure_map R c`, `closure_laws R c` | `c` as a function (or `ClosToClosMap c`), `Clos_isClos c` | [Closure/Core.v](../../theories/Set/Closure/Core.v) |
 | `Build_Clos X R c laws` | `MakeClos c laws` with `laws : IsClos R c` | [Closure/Core.v](../../theories/Set/Closure/Core.v) |
 | `fam X A` | `A` as a function, or `FamSToFibers A` | [Fam/Core.v](../../theories/Instance/Set/Fam/Core.v) |
 | `Build_FamS X F t i c` | `MakeFamS F {\|transpS := t; transpS_id := i; transpS_comp := c\|}` | [Fam/Core.v](../../theories/Instance/Set/Fam/Core.v) |
@@ -1585,7 +1680,7 @@ listed below, including actual test clients and local helpers. Replace
 snake-case `functor` and `exponential` segments by `fct` and `exp`.
 Use `cmp` for the reviewed exponential-comparison family, `fmap` for arrow
 maps, `F` for concrete functor
-suffixes, `HasExponential` and `hasExponential` for the existing choice
+suffixes, `HasExponential` and `CCC_hasExponential` for the existing choice
 interface/field, and all module paths. Ordinary English prose and unreviewed
 compound families such as `bifunctor_*` remain unchanged. No compatibility
 aliases are introduced. The `isCartF` row below refers to the former
@@ -1908,7 +2003,7 @@ validation, keeps user formatting and is retained as a local review checkpoint.
 `HasLaxMonoidalF F` gives a fixed functor its unit comparison,
 natural tensorator and three coherence laws. `MakeLaxMonoidalFct F`
 packs this choice. The bundle exposes its underlying functor through
-`LaxMonoidalFctToFct` and its chosen comparisons through `hasLaxMonoidalF`.
+`LaxMonoidalFctToFct` and its chosen comparisons through `LaxMonoidalFct_hasLaxMonoidalF`.
 
 | Previous identifier | Current identifier | Source |
 | --- | --- | --- |
@@ -1983,7 +2078,7 @@ selection. No full-library build, export, commit or push is included.
 The reusable `IsFct` property on fixed maps groups each context action's
 respectfulness, identity and composition laws. `HasFct` stores `fobj`,
 `fmap` and `isFct`. The generated `MakeFct` constructor packs that choice
-and the `hasFct` coercion exposes it on an ordinary functor.
+and the `Fct_hasFct` coercion exposes it on an ordinary functor.
 
 | Earlier presentation | Current presentation |
 | --- | --- |
@@ -2001,7 +2096,7 @@ and the `hasFct` coercion exposes it on an ordinary functor.
 | Fixed-category `BifunctorBinoidal` | `Bifct_HasBinoidal`; `BifctBinoidalCat` is the complete bundle |
 | Fixed-category `ArrowBinoidal` | `ArrowHasBinoidal`; `ArrowBinoidal` is the complete bundle |
 
-`MakeBinoidalCat` is the direct constructor. `hasBinoidal` selects the
+`MakeBinoidalCat` is the direct constructor. `BinoidalCat_hasBinoidal` selects the
 stored extension; `isBinoidalL` and `isBinoidalR` retain its two
 `IsFct` law groups. Subject-specific `binoidal_*` laws remain derived
 public mathematics, not compatibility projections. The premonoidal record now uses independent associator and unitor
@@ -2296,7 +2391,7 @@ No compatibility aliases are retained.
 The Minks migration replaces the intermediate `vertex_fct` projection by
 `VtxFctToFct` in [Vertex.Functor](../../theories/Instance/Set/Vertex/Functor.v).
 `MakeVtxFct` takes the supplied functor and its fixed-functor
-`IsVtxFct` witness. `isVtxFct` extracts that same stored witness.
+`IsVtxFct` witness. `VtxFct_isVtxFct` extracts that same stored witness.
 `vertex_fct_ob_proper` and `vertex_fct_transport` now take this witness
 explicitly; they remain the only definitions of the two laws. No old
 projection or constructor alias is retained.
@@ -2307,7 +2402,7 @@ The Minks migration replaces `vertex_labels` by the generated
 `VtxPresentationToSetC` view in
 [Vertex.Category](../../theories/Instance/Set/Vertex/Category.v).
 `MakeVtxPresentation` takes the original label setoid and one `HasVtxAction`
-component. `hasVtxAction` is the stored component projection; the existing
+component. `VtxPresentation_hasVtxAction` is the stored component projection; the existing
 `vertex_ambient` and `vertex_action` fields now belong to that fixed-label
 mixin. The component projection and action field provide the callable
 coercion path without a forwarding wrapper. The ambient category remains
@@ -2321,7 +2416,7 @@ The Minks migration of
 replaces `Build_Horn2Presentation` by `MakeHorn2Presentation`.
 `HasHorn2Presentation T h` stores the three vertices, local horn and its
 realization witness for the supplied entire horn `h`. The complete
-`Horn2Presentation T h` stores this component once; `hasHorn2Presentation`
+`Horn2Presentation T h` stores this component once; `Horn2Presentation_hasHorn2Presentation`
 recovers it. The original five `horn2_*` fields belong to the component,
 with the generated component projection providing their package view.
 Reconstruction and actual filling retain their original three missing-face
@@ -2331,7 +2426,7 @@ cases and selected witnesses. No old constructor alias is retained.
 
 The Minks migration of [Groupoid.Core](../../theories/Cat/Groupoid/Core.v)
 stores a whole `Cat` with `over` and one fixed-category `IsGpd` component.
-`GpdToCat` and `isGpd` retain their existing mathematical roles and recover
+`GpdToCat` and `Gpd_isGpd` retain their existing mathematical roles and recover
 the supplied category and inverse witnesses by conversion. The generated
 constructor takes precisely those two inputs; no forwarding alias remains.
 This supersedes the constructor spelling in the earlier groupoid-parent
@@ -2357,7 +2452,7 @@ contains the endpoint laws of the supplied cylinder map `h`. The complete
 `Homotopy I f g` reuses that native map as its parent and stores this one
 component. Its generated constructor infers the fixed interval and boundary
 maps from the expected type, then takes the actual map and its endpoint
-component. `isHomotopy` recovers that selected component; the existing
+component. `Homotopy_isHomotopy` recovers that selected component; the existing
 `homotopy_endpoint` law belongs only to the component and can read a package
 through its component coercion. No endpoint-law forwarding lemma is added.
 

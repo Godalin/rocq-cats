@@ -15,7 +15,9 @@ Example native_inclusion (c : BoolCocycleModel 2)
   : fmap (CocycleModelInclusionF@{Set Set Set Set Set _ _ _ _ _ _ _ _ _ _ _ _}) Pairing 2 c = Pairing 2 c.
 Proof. reflexivity. Qed.
 Example stored_product_component
-  : hasProduct ModelsCart = CocycleModel_HasProduct@{Set Set Set Set Set _ _ _ _ _ _ _ _ _ _ _ _}.
+  : CartCat_hasProduct ModelsCart
+    = CocycleModel_HasProduct@{Set Set Set Set Set
+        _ _ _ _ _ _ _ _ _ _ _ _}.
 Proof. reflexivity. Qed.
 Example terminal_label_computes
   : two_cocycle_triangle_value_resp (M := CocycleUnitMonoid@{Set Set Set})

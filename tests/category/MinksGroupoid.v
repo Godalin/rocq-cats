@@ -133,7 +133,7 @@ Example generated_parent_view
   := eq_refl.
 
 Example selected_inverse_component
-  : isGpd (GpdWithDivisionsToGpd SelectedGpd) = FalseInverse
+  : Gpd_isGpd (GpdWithDivisionsToGpd SelectedGpd) = FalseInverse
   := eq_refl.
 
 Example selected_division_components
@@ -146,13 +146,13 @@ Section CompetingInverse.
 Local Existing Instance TrueInverse.
 
 Example bundled_inverse_choices_kept
-  : (@gpd_inv _ (isGpd FalseGpd) tt tt true,
-      @gpd_inv _ (isGpd TrueGpd) tt tt true) = (false, true)
+  : (@gpd_inv _ (Gpd_isGpd FalseGpd) tt tt true,
+      @gpd_inv _ (Gpd_isGpd TrueGpd) tt tt true) = (false, true)
   := eq_refl.
 
 Example bundled_inverse_law_tokens_kept
-  : ((@gpd_iso _ (isGpd FalseGpd) tt tt true).2,
-      (@gpd_iso _ (isGpd TrueGpd) tt tt true).2) =
+  : ((@gpd_iso _ (Gpd_isGpd FalseGpd) tt tt true).2,
+      (@gpd_iso _ (Gpd_isGpd TrueGpd) tt tt true).2) =
       ((false, true), (true, false))
   := eq_refl.
 
@@ -188,7 +188,7 @@ Definition low_object_divided_bundle
   := GpdWithDivisionsOfGpd low_object_bundle D D.
 
 Example low_object_component
-  : isGpd low_object_bundle = H
+  : Gpd_isGpd low_object_bundle = H
   := eq_refl.
 
 End LowObjects.
@@ -207,7 +207,7 @@ Definition high_object_divided_bundle
   := GpdWithDivisionsOfGpd high_object_bundle D D.
 
 Example high_object_component
-  : isGpd high_object_bundle = H
+  : Gpd_isGpd high_object_bundle = H
   := eq_refl.
 
 End HighObjects.

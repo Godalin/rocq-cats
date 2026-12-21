@@ -110,7 +110,7 @@ End StoredPreservation.
 Section CartesianClients.
 Context (S C D : @Ob CartCatCartCat)
     (F F' : (@Hom CartCatCartCat) S C) (G : (@Hom CartCatCartCat) S D).
-Let HP := hasProduct CartCatCartCat.
+Let HP := CartCat_hasProduct CartCatCartCat.
 Local Existing Instance HP.
 
 Definition universe_pair
@@ -167,16 +167,19 @@ Defined.
 Definition ChangePair
   : (@Hom CartCatCartCat) Left (ProdCart Left Right)
   := @Cats.Cat.Product.Core.pair CartCatCartCat
-    (hasProduct CartCatCartCat) Left Right Left
-    (IdCartF Left (hasTerminal Left) (hasProduct Left)) Change.
+    (CartCat_hasProduct CartCatCartCat) Left Right Left
+    (IdCartF Left (CartCat_hasTerminal Left)
+      (CartCat_hasProduct Left)) Change.
 
 Example terminal_choices_compute
-  : @Term (ProdCart Left Right) (hasTerminal (ProdCart Left Right))
+  : @Term (ProdCart Left Right)
+    (CartCat_hasTerminal (ProdCart Left Right))
       = (false,true).
 Proof. reflexivity. Qed.
 
 Example product_choices_compute
-  : @Prod (ProdCart Left Right) (hasProduct (ProdCart Left Right))
+  : @Prod (ProdCart Left Right)
+    (CartCat_hasProduct (ProdCart Left Right))
       (true,false) (false,true) = (false,true).
 Proof. reflexivity. Qed.
 
@@ -189,7 +192,9 @@ Example mediator_arrow_computes
 Proof. reflexivity. Qed.
 
 Example terminal_fct_computes
-  : (@term CartCatCartCat (hasTerminal CartCatCartCat) Left) true = tt.
+  : (@term CartCatCartCat
+    (CartCat_hasTerminal CartCatCartCat) Left) true
+    = tt.
 Proof. reflexivity. Qed.
 
 End CartesianComputation.

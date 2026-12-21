@@ -15,7 +15,7 @@ Local Open Scope ob_scope.
 Module Model.
 Module E := Effects.
 Definition P := FctPromonadOps E.A.
-Definition H := hasPromonadOps P.
+Definition H := PromonadOps_hasPromonadOps P.
 Definition R := PromonadCompCat P H.
 Definition A := ArrowPromonadRoundTrip E.MC E.A.
 Definition flip : P (BoolS,BoolS) := Lift E.flip.
@@ -29,7 +29,9 @@ Example sequence_noncommuting (b : bool)
       lower (@comp R BoolS BoolS BoolS flip reset) b.
 Proof. destruct b; vm_compute; discriminate. Qed.
 Example context_native (b : bool)
-  : lower (@arrow_context E.C R E.MC A (hasArrow A) BoolS BoolS BoolS flip) b = negb b.
+  : lower (@arrow_context E.C R E.MC A
+    (Arrow_hasArrow A) BoolS BoolS BoolS flip) b
+    = negb b.
 Proof. destruct b; vm_compute; reflexivity. Qed.
 Example pure_native (b : bool)
   : lower (@fmap E.C R A BoolS BoolS E.flip) b = b.

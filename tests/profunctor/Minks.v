@@ -48,12 +48,12 @@ Example first_functor
   : StrongProfToFct first_prof = P
   := eq_refl.
 Example first_strength
-  : hasProfStrength first_prof = first
+  : StrongProf_hasProfStrength first_prof = first
   := eq_refl.
 Example second_strength
-  : hasProfStrength second_prof = second
+  : StrongProf_hasProfStrength second_prof = second
   := eq_refl.
-Fail Check (eq_refl : hasProfStrength first_prof = second).
+Fail Check (eq_refl : StrongProf_hasProfStrength first_prof = second).
 
 Example selected_action (Z : C)
   : prof_strengthN (HasProfStrength := first) Z = @prof_strengthN C MC P first Z
@@ -181,7 +181,7 @@ Example composite_identity_computes (b : bool)
 Proof. destruct b; vm_compute; reflexivity. Qed.
 
 Example context_computes (z b : bool)
-  : lower (@prof_strength C MC CP (hasProfStrength CP)
+  : lower (@prof_strength C MC CP (StrongProf_hasProfStrength CP)
       BoolS BoolS BoolS input) (z,b) = (z,b).
 Proof. destruct z,b; vm_compute; reflexivity. Qed.
 

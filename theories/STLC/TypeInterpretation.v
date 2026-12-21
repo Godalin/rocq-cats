@@ -151,16 +151,18 @@ Lemma type_interp_eval (X Y : Ty B)
   : fmap TypeInterpretF (@Cats.Cat.Exponential.Core.eval
       (TyCat@{b e l} B) (TyCat_HasProduct B)
       (TyCat_HasExponential B) X Y) ≈
-      @Cats.Cat.Exponential.Core.eval C (hasProduct C)
-        (hasExponential C) (TyI I X) (TyI I Y).
+      @Cats.Cat.Exponential.Core.eval C (CartCat_hasProduct C)
+        (CCC_hasExponential C) (TyI I X) (TyI I Y).
 Proof.
   change (app
     (π1 (C := C) (X := (TyI I Y ^ TyI I X)%ob) (Y := TyI I X) ∘ id)
     (π2 ∘ id) ≈ @Cats.Cat.Exponential.Core.eval C
-      (hasProduct C) (hasExponential C) (TyI I X) (TyI I Y)).
+      (CartCat_hasProduct C)
+        (CCC_hasExponential C) (TyI I X) (TyI I Y)).
   rewrite !(@comp_id_r C). unfold app.
   transitivity (@Cats.Cat.Exponential.Core.eval C
-    (hasProduct C) (hasExponential C) (TyI I X) (TyI I Y) ∘ id).
+    (CartCat_hasProduct C)
+      (CCC_hasExponential C) (TyI I X) (TyI I Y) ∘ id).
   - apply comp_proper; [reflexivity |].
     symmetry. apply product_pair_unique. split; apply comp_id_r.
   - apply comp_id_r.
@@ -178,7 +180,7 @@ Program Definition TypeInterpretF_IsCartF
   |}.
 Next Obligation.
   refine (product_cone_equiv _ _ (@product_universal C
-    (hasProduct C) (TyI I X) (TyI I Y))).
+    (CartCat_hasProduct C) (TyI I X) (TyI I Y))).
   - symmetry. apply comp_id_r.
   - symmetry. apply comp_id_r.
 Defined.
@@ -210,11 +212,11 @@ Local Existing Instance TypeInterpretF_IsCartF.
 Lemma type_interp_product_inv (X Y : Ty B)
   : fct_product_inv F
       (PC := TyCat_HasProduct B)
-      (PD := hasProduct C) X Y ≈ id.
+      (PD := CartCat_hasProduct C) X Y ≈ id.
 Proof.
   pose proof (fct_product_inv_β F
     (PC := TyCat_HasProduct B)
-    (PD := hasProduct C)
+    (PD := CartCat_hasProduct C)
     X Y) as [H1 H2].
   assert (P1 : fmap F (@Cats.Cat.Product.Core.π1
     (TyCat@{b e l} B) (TyCat_HasProduct B) X Y) ≈
@@ -238,23 +240,25 @@ Lemma type_interp_exp_cmp (X Y : Ty B)
   : fct_exp_cmp F
       (PC := TyCat_HasProduct B)
       (EC := TyCat_HasExponential B)
-      (PD := hasProduct C) (ED := hasExponential C) X Y ≈ id.
+      (PD := CartCat_hasProduct C) (ED := CCC_hasExponential C) X Y
+    ≈ id.
 Proof.
   assert (Pev : fmap F (@Cats.Cat.Exponential.Core.eval
     (TyCat@{b e l} B) (TyCat_HasProduct B) (TyCat_HasExponential B) X Y) ≈
-    @Cats.Cat.Exponential.Core.eval C (hasProduct C)
-      (hasExponential C) (TyI I X) (TyI I Y)).
+    @Cats.Cat.Exponential.Core.eval C (CartCat_hasProduct C)
+      (CCC_hasExponential C) (TyI I X) (TyI I Y)).
   { exact (type_interp_eval I X Y). }
   pose proof (type_interp_product_inv (ty_arr X Y) X) as HP.
   unfold fct_product_inv in HP.
   unfold fct_exp_cmp, exp_cmp.
   rewrite HP, Pev.
   etransitivity.
-  - apply (@exp_curry_proper C (hasProduct C)
-      (hasExponential C) (TyI I X) (TyI I Y)
+  - apply (@exp_curry_proper C (CartCat_hasProduct C)
+      (CCC_hasExponential C) (TyI I X) (TyI I Y)
       (TyI I Y ^ TyI I X)%ob).
     exact (@comp_id_r C _ _ (@Cats.Cat.Exponential.Core.eval C
-      (hasProduct C) (hasExponential C) (TyI I X) (TyI I Y))).
+      (CartCat_hasProduct C)
+        (CCC_hasExponential C) (TyI I X) (TyI I Y))).
   - apply exp_curry_eval.
 Qed.
 

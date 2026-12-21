@@ -127,11 +127,11 @@ Qed.
 Program Definition RealizationGluingAppM (A U : Ty B)
   : @Hom G (O (ty_arr A U) × O A) (O U)
   :=
-  {|commaSides :=
+  {|CommaHom_commaSides :=
     {|comma_left := RealizationAppN A U
     ; comma_right := RealizationSyntaxAppN A U
     |}
-  ; isCommaHom := {|comma_comm := _|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   intros Γ z. refine {|lower := _|}. reflexivity.

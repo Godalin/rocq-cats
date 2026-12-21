@@ -69,8 +69,11 @@ Program Definition gluing_fiber_inclusion_map {R S : GluingFiber F A}
   : (@Hom (Gluing F)) (GluingFiberInclusionOb R)
       (GluingFiberInclusionOb S)
   :=
-  {|commaSides := {|comma_left := SliceHomToHom h; comma_right := id|}
-  ; isCommaHom := {|comma_comm := _|}
+  {|CommaHom_commaSides :=
+    {|comma_left := SliceHomToHom h
+    ; comma_right := id
+    |}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite fmap_id, comp_id_l. symmetry. exact (slice_comm h).

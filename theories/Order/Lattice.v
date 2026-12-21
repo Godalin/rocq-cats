@@ -144,11 +144,11 @@ Definition BottomOfLeast {S : SetC} `{!HasOrder S}
 
 Minks.Struct MeetSemilattice
   extends Poset
-  with  hasMeet as hasMeet : HasMeet.
+  with  hasMeet : HasMeet.
 
 Minks.Struct JoinSemilattice
   extends Poset
-  with  hasJoin as hasJoin : HasJoin.
+  with  hasJoin : HasJoin.
 
 Minks.Struct Lattice
   extends MeetSemilattice, JoinSemilattice
@@ -156,11 +156,11 @@ Minks.Struct Lattice
 
 Minks.Struct LatticeWithTop
   extends Lattice
-  with  hasTop as hasTop : HasTop.
+  with  hasTop : HasTop.
 
 Minks.Struct LatticeWithBottom
   extends Lattice
-  with  hasBottom as hasBottom : HasBottom.
+  with  hasBottom : HasBottom.
 
 Minks.Struct BoundedLattice
   extends LatticeWithTop, LatticeWithBottom.
@@ -316,8 +316,7 @@ Minks.Mixin IsDistributiveLattice (S : SetC)
 
 Minks.Struct DistributiveLattice
   extends Lattice
-  with  isDistributiveLattice as isDistributiveLattice
-          : IsDistributiveLattice.
+  with  isDistributiveLattice : IsDistributiveLattice.
 
 Minks.Struct BoundedDistributiveLattice
   extends BoundedLattice, DistributiveLattice.

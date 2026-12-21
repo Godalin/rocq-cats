@@ -26,7 +26,7 @@ Example wedge_uses_its_component {X Y : C} (f : Hom X Y)
   : wedge_comm κ f = wedge_comm H f
   := eq_refl.
 
-Fail Check (eq_refl : isWedge κ = K).
+Fail Check (eq_refl : Wedge_isWedge κ = K).
 
 End WedgeChoices.
 

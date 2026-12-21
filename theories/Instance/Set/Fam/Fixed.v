@@ -37,15 +37,15 @@ Minks.Mixin IsFamMap {X : SetC} {A B : FamS X} (f : FiberMaps A B)
 (** 将逐纤维映射和它们在同一基底上的自然性打包。 *)
 
 Minks.Struct FamMap {X : SetC} (A B : FamS X)
-  over fiberMaps : @FiberMaps X A B
-  with  isFamMap as isFamMap : IsFamMap [X, A, B, fiberMaps].
+  over  fiberMaps : @FiberMaps X A B
+  with  isFamMap : IsFamMap [X, A, B, fiberMaps].
 
 Arguments MakeFamMap {_ _ _} _ _.
 Arguments FamMapToFiberMaps {_ _ _} _.
-Arguments isFamMap {_ _ _} _.
+Arguments FamMap_isFamMap {_ _ _} _.
 Arguments fam_map_naturality {_ _ _ _} _ {_ _} _ _.
 
-Coercion isFamMap : FamMap >-> IsFamMap.
+Coercion FamMap_isFamMap : FamMap >-> IsFamMap.
 
 Infix "→Fam" := FamMap
   (at level 99)

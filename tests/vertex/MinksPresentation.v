@@ -65,7 +65,7 @@ Example implicit_label_agrees
   := eq_refl.
 
 Example component_kept
-  : hasVtxAction FalsePresentation = FalseAction
+  : VtxPresentation_hasVtxAction FalsePresentation = FalseAction
   := eq_refl.
 
 Example ambient_kept
@@ -150,11 +150,11 @@ Definition higher_equality_presentation
   := MakeVtxPresentation Y K.
 
 Example lower_component_recovered
-  : hasVtxAction lower_equality_presentation = H
+  : VtxPresentation_hasVtxAction lower_equality_presentation = H
   := eq_refl.
 
 Example higher_component_recovered
-  : hasVtxAction higher_equality_presentation = K
+  : VtxPresentation_hasVtxAction higher_equality_presentation = K
   := eq_refl.
 
 End StrictSizes.

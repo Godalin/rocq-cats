@@ -32,13 +32,14 @@ Program Definition SumContextN (Z : C) : W ⇒ ProfContext (MC := MC) W Z
   :=
   MakeNat {|nt '(a,b) := indexed_sum_case_resp (D := λ n, P n (a,b))
       (λ n, i n (Z ⊗ a, Z ⊗ b) ∘r
-        prof_strength (S := hasProfStrength (P n)) Z)
+        prof_strength (S := StrongProf_hasProfStrength (P n)) Z)
   |} {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [a b], Y as [c d], f as [f g].
   intros [n x].
   exact (@func_proper _ _ (i n (Z ⊗ c,Z ⊗ d)) _ _
-    (prof_strength_natural (S := hasProfStrength (P n)) Z f g x)).
+    (prof_strength_natural
+      (S := StrongProf_hasProfStrength (P n)) Z f g x)).
 Qed.
 
 Program Definition SumStrength : HasProfStrength (MC := MC) W
@@ -46,18 +47,21 @@ Program Definition SumStrength : HasProfStrength (MC := MC) W
 Next Obligation.
   intros [n x].
   exact (@func_proper _ _ (i n (Z ⊗ X,W0 ⊗ Y)) _ _
-    (prof_strength_context (HasProfStrength := hasProfStrength (P n))
+    (prof_strength_context
+      (HasProfStrength := StrongProf_hasProfStrength (P n))
       h X Y x)).
 Qed.
 Next Obligation.
   intros [n x].
   exact (@func_proper _ _ (i n (𝐈 ⊗ X,Y)) _ _
-    (prof_strength_unit (HasProfStrength := hasProfStrength (P n)) X Y x)).
+    (prof_strength_unit
+      (HasProfStrength := StrongProf_hasProfStrength (P n)) X Y x)).
 Qed.
 Next Obligation.
   intros [n x].
   exact (@func_proper _ _ (i n ((Z ⊗ W0) ⊗ X,Z ⊗ (W0 ⊗ Y))) _ _
-    (prof_strength_assoc (HasProfStrength := hasProfStrength (P n))
+    (prof_strength_assoc
+      (HasProfStrength := StrongProf_hasProfStrength (P n))
       Z W0 X Y x)).
 Qed.
 
@@ -103,8 +107,8 @@ Proof.
   intros B f.
   pose (h := pointwise_sum (λ n, StrongProfToFct (P n)) W
     (λ n, (i n).1) S B (λ n, (f n).1)).
-  assert (H : is_prof_strength_hom (SP := hasProfStrength W)
-    (SQ := hasProfStrength B) h.1).
+  assert (H : is_prof_strength_hom (SP := StrongProf_hasProfStrength W)
+    (SQ := StrongProf_hasProfStrength B) h.1).
   { intros Z X Y.
     apply (sum_ext (S (X,Y))). intro n. intros x.
     transitivity (h.1 (Z ⊗ X,Z ⊗ Y)
@@ -116,7 +120,7 @@ Proof.
       + transitivity (pstrength[B; Z] ((f n).1 (X,Y) x)).
         * exact ((f n).2 Z X Y x).
         * apply (@func_proper _ _ (prof_strength
-            (S := hasProfStrength B) Z (X := X) (Y := Y))).
+            (S := StrongProf_hasProfStrength B) Z (X := X) (Y := Y))).
           symmetry. exact (this h.2 n (X,Y) x). }
   exists (h.1; H). refine {|this := _; that := _|}.
   - exact (this h.2).

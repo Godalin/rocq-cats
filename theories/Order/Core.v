@@ -41,9 +41,9 @@ Minks.Mixin IsPreorder (S : SetC)
   }.
 
 Minks.Struct Preorder@{u p r}
-  over baseSet : SetC@{u p}
-  with  hasOrder as hasOrder : HasOrder@{u p r},
-        isPreorder as isPreorder : IsPreorder.
+  over  baseSet : SetC@{u p}
+  with  hasOrder : HasOrder@{u p r},
+        isPreorder : IsPreorder.
 
 (** Antisymmetry uses the same equality and comparisons. *)
 
@@ -57,7 +57,7 @@ Minks.Mixin IsPoset (S : SetC)
 
 Minks.Struct Poset@{u p r}
   extends Preorder@{u p r}
-  with  isPoset as isPoset : IsPoset.
+  with  isPoset : IsPoset.
 
 (** ** Derived Preorder Laws
 

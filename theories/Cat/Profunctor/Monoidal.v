@@ -147,8 +147,8 @@ Proof.
   cbv beta iota zeta delta [ai i j l kN mN hk hm k0 m0
     ProfAssociatorInvN ProfAssociator InvN
     prof_comp_map_iso projT1 projT2 fst snd nt comp HomEq
-    cat_comp CatHomEq hasCat SetCat FunS FunEq carrier_equiv
-    comp_resp func resp_func hasResp] in Hinv |- *.
+    cat_comp CatHomEq Cat_hasCat SetCat FunS FunEq carrier_equiv
+    comp_resp func resp_func FunS_resp_hasResp] in Hinv |- *.
   etransitivity; [exact (Hinv v) |].
   etransitivity.
   - apply func_proper. apply func_proper. exact (Em (X,V) v).

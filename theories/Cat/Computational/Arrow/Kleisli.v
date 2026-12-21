@@ -98,7 +98,7 @@ Next Obligation.
     ≈ f ∘K[M] return[M; λ[X]]).
   rewrite kleisli_comp_pure_l, kleisli_comp_pure_r.
   unfold kleisli_context. rewrite <- comp_assoc,
-    (strength_unit (hasStrength M) Y).
+    (strength_unit (StrongMonad_hasStrength M) Y).
   unfold tensor_map. rewrite tensor_sequence_left.
   apply tensor_unitor_l_natural.
 Qed.
@@ -109,7 +109,8 @@ Next Obligation.
       ∘K[M] return[M; α[Z; W; X]]).
   rewrite kleisli_comp_pure_l, kleisli_comp_pure_r.
   unfold kleisli_context.
-  rewrite <- comp_assoc, (strength_assoc (hasStrength M) Z W Y).
+  rewrite <- comp_assoc, (strength_assoc
+    (StrongMonad_hasStrength M) Z W Y).
   pose proof (tensor_map_comp id[Z] id[Z] st[W; Y] (id[W] ⊗ f)) as Ht.
   rewrite comp_id_l in Ht.
   pose proof (tensor_assoc_sequence_natural id[Z] id[W] f) as Ha.

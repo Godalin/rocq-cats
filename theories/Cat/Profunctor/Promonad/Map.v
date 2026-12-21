@@ -106,8 +106,10 @@ Let F := PromonadMapF P Q HP HQ a Hu Hm.
 (** 原强度方块恰好为计算上下文律。 *)
 
 Lemma promonad_map_context {X Y : C} (Z : C) (f : P (X,Y))
-  : @fmap CP CQ F (Z ⊗ X) (Z ⊗ Y) (@arrow_context C CP MC AP (hasArrow AP) X Y Z f) ≈
-      @arrow_context C CQ MC AQ (hasArrow AQ) X Y Z (@fmap CP CQ F X Y f).
+  : @fmap CP CQ F (Z ⊗ X) (Z ⊗ Y)
+      (@arrow_context C CP MC AP (Arrow_hasArrow AP) X Y Z f)
+    ≈ @arrow_context C CQ MC AQ
+        (Arrow_hasArrow AQ) X Y Z (@fmap CP CQ F X Y f).
 Proof. exact (Ha Z X Y f). Qed.
 
 End Context.

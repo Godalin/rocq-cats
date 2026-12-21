@@ -64,8 +64,8 @@ Proof.
       rewrite <- comp_assoc, (comma_comm q).
       rewrite comp_assoc, <- fmap_comp, l2. reflexivity. }
   unshelve refine (existT _
-    {|commaSides := {|comma_left := _; comma_right := _|}
-    ; isCommaHom := {|comma_comm := _|}
+    {|CommaHom_commaSides := {|comma_left := _; comma_right := _|}
+    ; CommaHom_isCommaHom := {|comma_comm := _|}
     |} _).
   - exact l.
   - exact r.
@@ -129,8 +129,8 @@ Program Definition CommaProduct
 Program Definition comma_product_π1
   : Hom[F ↓C G] CommaProduct X
   :=
-  {|commaSides := {|comma_left := p1; comma_right := q1|}
-  ; isCommaHom := {|comma_comm := _|}
+  {|CommaHom_commaSides := {|comma_left := p1; comma_right := q1|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   exact (fst (this
@@ -145,8 +145,8 @@ Qed.
 Program Definition comma_product_π2
   : Hom[F ↓C G] CommaProduct Y
   :=
-  {|commaSides := {|comma_left := p2; comma_right := q2|}
-  ; isCommaHom := {|comma_comm := _|}
+  {|CommaHom_commaSides := {|comma_left := p2; comma_right := q2|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   exact (snd (this

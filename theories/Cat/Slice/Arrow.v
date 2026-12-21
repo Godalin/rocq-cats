@@ -40,8 +40,8 @@ Program Definition slice_to_square {C : Cat} {X : C} {A B : SliceOb C X}
     (h : SliceHom A B)
   : ArrowHom A^Arr B^Arr
   :=
-  {|arrowSides := {|arrow_top := h; arrow_bottom := id|}
-  ; isArrowHom := {|arrow_comm := _|}
+  {|ArrowHom_arrowSides := {|arrow_top := h; arrow_bottom := id|}
+  ; ArrowHom_isArrowHom := {|arrow_comm := _|}
   |}.
 Next Obligation. rewrite comp_id_l. exact (slice_comm h). Qed.
 

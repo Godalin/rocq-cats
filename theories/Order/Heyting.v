@@ -35,7 +35,7 @@ Infix "⇒ₕ" := imply
 
 Minks.Struct HeytingAlgebra
   extends BoundedLattice
-  with  hasImplication as hasImplication : HasImplication.
+  with  hasImplication : HasImplication.
 
 (** ** Residuation
 
@@ -188,7 +188,7 @@ Minks.Mixin IsBooleanAlgebra (S : SetC)
 
 Minks.Struct BooleanAlgebra
   extends HeytingAlgebra
-  with  isBooleanAlgebra as isBooleanAlgebra : IsBooleanAlgebra.
+  with  isBooleanAlgebra : IsBooleanAlgebra.
 
 (** Negating excluded middle gives bottom in any Heyting algebra.
     Double negation elimination then gives excluded middle itself. *)

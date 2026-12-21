@@ -37,10 +37,10 @@ Minks.Mixin HasAxiomChoice (C : Cat)
 
 Minks.Struct ETCS
   extends Topos
-  with  hasInitial as hasInitial : HasInitial,
-        isWellPointed as isWellPointed : IsWellPointed,
-        hasAxiomChoice as hasAxiomChoice : HasAxiomChoice,
-        hasNaturalNumbersObj as hasNaturalNumbersObj : HasNaturalNumbersObj.
+  with  hasInitial : HasInitial,
+        isWellPointed : IsWellPointed,
+        hasAxiomChoice : HasAxiomChoice,
+        hasNaturalNumbersObj : HasNaturalNumbersObj.
 
 Declare Scope etcs_scope.
 Delimit Scope etcs_scope with etcs.

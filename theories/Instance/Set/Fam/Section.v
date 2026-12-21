@@ -38,15 +38,15 @@ Minks.Mixin IsSection {X : SetC} {A : FamS X} (s : SectionValues A)
 (** 相干截面可直接作用于指标。 *)
 
 Minks.Struct SectionS_resp {X : SetC} (A : FamS X)
-  over sectionValues : @SectionValues X A
-  with  isSection as isSection : IsSection [X, A, sectionValues].
+  over  sectionValues : @SectionValues X A
+  with  isSection : IsSection [X, A, sectionValues].
 
 Arguments MakeSectionS_resp {_ _} _ _.
 Arguments SectionS_respToSectionValues {_ _} _.
-Arguments isSection {_ _} _.
+Arguments SectionS_resp_isSection {_ _} _.
 Arguments section_proper {_ _ _} _ {_ _} _.
 
-Coercion isSection : SectionS_resp >-> IsSection.
+Coercion SectionS_resp_isSection : SectionS_resp >-> IsSection.
 
 (** Coherent sections are equal when their values are fiberwise equal. *)
 

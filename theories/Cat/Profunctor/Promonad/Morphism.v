@@ -126,8 +126,8 @@ Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := 
     HasProfComp C C C Q P).
 Context (P Q : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC)).
 Context (HP : HasPromonadOps P) (HQ : HasPromonadOps Q).
-Context (SP : IsPromonadStrength MC HP (hasProfStrength P)).
-Context (SQ : IsPromonadStrength MC HQ (hasProfStrength Q)).
+Context (SP : IsPromonadStrength MC HP (StrongProf_hasProfStrength P)).
+Context (SQ : IsPromonadStrength MC HQ (StrongProf_hasProfStrength Q)).
 Context (a : StrongProfHomS (MC := MC) P Q).
 Let K := StrongProfCat C (MC := MC).
 Let SM := StrongProfMonoidal MC HC.

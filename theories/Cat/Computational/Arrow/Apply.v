@@ -115,17 +115,16 @@ Minks.Mixin HasArrowApply {K : Cat@{o u p _ _}}
 Minks.Struct ArrowApply (K : Cat@{o u p _ _})
   extends @Arrow (SetCat@{u p _ _}) K
     (CartCat_HasMonoidal (C := SetCat))
-  with  hasArrowApply as hasArrowApply
-        : HasArrowApply [K, pureFunctor, hasArrow].
+  with  hasArrowApply : HasArrowApply [K, pureFunctor, hasArrow].
 
 End DynamicApplication.
 
 Arguments ArrowApplyToArrow {_} _.
 Arguments ArrowApplyOfArrow {_} _ _.
-Arguments hasArrowApply {_} _.
+Arguments ArrowApply_hasArrowApply {_} _.
 
 Notation "'apply[' A ';' X ';' Y ']'"
-  := (@arrow_apply _ _ _ (hasArrowApply A) X Y)
+  := (@arrow_apply _ _ _ (ArrowApply_hasArrowApply A) X Y)
   (at level 0, format "apply[ A ;  X ;  Y ]")
   : computation_scope.
 

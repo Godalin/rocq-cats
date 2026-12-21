@@ -48,12 +48,17 @@ Example left_component (b : bool) : L.1 tt b = b.
 Proof. destruct b; vm_compute; reflexivity. Qed.
 Example right_inverse_component (b : bool) : ((R.2 tt).1) b = b.
 Proof. destruct b; vm_compute; reflexivity. Qed.
-Lemma strength : is_prof_strength_hom (SP := hasProfStrength B.Q) (SQ := hasProfStrength B.Q) I.1.
+Lemma strength
+  : is_prof_strength_hom
+    (SP := StrongProf_hasProfStrength B.Q)
+    (SQ := StrongProf_hasProfStrength B.Q) I.1.
 Proof. intros Z X Y f b. reflexivity. Qed.
 Definition inverse_strength := @prof_strength_hom_inverse B.S.C B.S.MC B.Q B.Q
-  (hasProfStrength B.Q) (hasProfStrength B.Q) I.1 strength I.2.
+  (StrongProf_hasProfStrength B.Q)
+    (StrongProf_hasProfStrength B.Q) I.1 strength I.2.
 Definition inverse_context := @promonad_map_context B.S.C B.S.MC B.Q B.Q B.M.H B.M.H
   (I.1 ^-1N I.2) (promonad_inverse_pure B.Q B.Q B.M.H B.M.H I pure)
   (promonad_inverse_seq B.Q B.Q B.M.H B.M.H I sequencing)
-  (hasProfStrength B.Q) (hasProfStrength B.Q) B.M.HS B.M.HS inverse_strength.
+  (StrongProf_hasProfStrength B.Q)
+    (StrongProf_hasProfStrength B.Q) B.M.HS B.M.HS inverse_strength.
 End Model.

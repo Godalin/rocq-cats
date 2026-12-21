@@ -32,15 +32,15 @@ Minks.Mixin HasEdgeMap {G H : Graph} (f : VtxMap G H)
 (** 图映射通过函数应用作用于顶点，通过 [edge_map] 作用于边。 *)
 
 Minks.Struct GraphMap (G H : Graph)
-  over vertexMap : VtxMap G H
-  with  hasEdgeMap as hasEdgeMap : HasEdgeMap [G, H, vertexMap].
+  over  vertexMap : VtxMap G H
+  with  hasEdgeMap : HasEdgeMap [G, H, vertexMap].
 
 Arguments MakeGraphMap {_ _} _ _.
 Arguments GraphMapToVtxMap {_ _} _.
-Arguments hasEdgeMap {_ _} _.
+Arguments GraphMap_hasEdgeMap {_ _} _.
 Arguments edge_map {_ _ _} _ {_ _}.
 
-Coercion hasEdgeMap : GraphMap >-> HasEdgeMap.
+Coercion GraphMap_hasEdgeMap : GraphMap >-> HasEdgeMap.
 
 Notation "G '→G' H" := (GraphMap G H)
   (at level 99, right associativity)

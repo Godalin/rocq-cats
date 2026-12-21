@@ -28,7 +28,9 @@ Let W := RenamingCat unit.
 Let P := Psh_CCC W.
 Local Instance relation_pullbacks : HasPullback P
   := @FctCat_HasPullback _ _ SetCat_HasPullback.
-Let products (X Y : P) := @product_universal P (hasProduct P) X Y.
+Let products (X Y
+  : P)
+  := @product_universal P (CartCat_hasProduct P) X Y.
 Let pullbacks := GluingExpPullback (@IdF P) products.
 Let G := Gluing_CCC (@IdF P) products pullbacks.
 

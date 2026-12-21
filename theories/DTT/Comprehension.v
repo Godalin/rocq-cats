@@ -224,8 +224,11 @@ Program Definition context_type_reindex (Y : ContextType T) {Γ : @Ob C}
     (σ : Hom Γ Y.1)
   : ContextMap T Y[σ]Ctx[T] Y
   := ContextMapOfArrowHom T Y[σ]Ctx[T] Y
-    {|arrowSides := {|arrow_bottom := σ; arrow_top := σ^+[T, Y.2]|}
-    ; isArrowHom := {|arrow_comm := _|}
+    {|ArrowHom_arrowSides :=
+      {|arrow_bottom := σ
+      ; arrow_top := σ^+[T, Y.2]
+      |}
+    ; ArrowHom_isArrowHom := {|arrow_comm := _|}
     |}.
 Next Obligation. apply context_lift_proj. Defined.
 
@@ -247,11 +250,11 @@ Proof.
     as [h [[Hbase Hext] Hunique]].
   pose (k := (ltac:(
     refine (ContextMapOfArrowHom T Z X _);
-    unshelve refine {|arrowSides :=
+    unshelve refine {|ArrowHom_arrowSides :=
         {|arrow_top := _
         ; arrow_bottom := _
         |}
-      ; isArrowHom := {|arrow_comm := _|}
+      ; ArrowHom_isArrowHom := {|arrow_comm := _|}
       |};
     [exact h | exact u | exact Hbase]) : ContextMap T Z X)).
   exists k. refine {|this := _
@@ -324,7 +327,7 @@ Program Definition CwFComprehension
   : Comprehension (CwFBaseF T)
   :=
   {|comprehension_lifts := CwFBaseF_HasCartLift
-  ; hasDisplayProjection :=
+  ; Comprehension_hasDisplayProjection :=
     {|ExtF := CwFExtF T
     ; projectionN := CwFProjectionN T
     ; comprehension_universal := cwf_comprehension_universal

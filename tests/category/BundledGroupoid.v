@@ -60,16 +60,16 @@ Example first_parent_is_selected
 Proof. reflexivity. Qed.
 
 Example first_property_is_selected
-  : isGpd (MakeGpd C H) = H.
+  : Gpd_isGpd (MakeGpd C H) = H.
 Proof. reflexivity. Qed.
 
 Example first_inverse_is_selected
-  : @gpd_inv _ (isGpd (MakeGpd C H)) X Y f =
+  : @gpd_inv _ (Gpd_isGpd (MakeGpd C H)) X Y f =
       @gpd_inv C H X Y f.
 Proof. reflexivity. Qed.
 
 Example second_inverse_is_selected
-  : @gpd_inv _ (isGpd (MakeGpd C K)) X Y f =
+  : @gpd_inv _ (Gpd_isGpd (MakeGpd C K)) X Y f =
       @gpd_inv C K X Y f.
 Proof. reflexivity. Qed.
 

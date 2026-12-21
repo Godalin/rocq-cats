@@ -39,7 +39,8 @@ Program Definition ArrowProfStrengthN (Z : C)
     {|nat_naturality := _|}.
 Next Obligation.
   intros f g E. refine {|lower := _|}.
-  exact (arrow_context_proper A (HasArrow := hasArrow A) Z _ _ (lower E)).
+  exact (arrow_context_proper A
+    (HasArrow := Arrow_hasArrow A) Z _ _ (lower E)).
 Qed.
 Next Obligation.
   intros k. refine {|lower := _|}. cbn.
@@ -56,17 +57,21 @@ Program Definition ArrowProfStrength : HasProfStrength (MC := MC) P
 Next Obligation.
   intros f. refine {|lower := _|}. cbn.
   rewrite !fmap_id, comp_id_l, comp_id_r.
-  symmetry. exact (arrow_context_natural A (HasArrow := hasArrow A) (lower f) h).
+  symmetry.
+  exact (arrow_context_natural A
+    (HasArrow := Arrow_hasArrow A) (lower f) h).
 Qed.
 Next Obligation.
   intros f. refine {|lower := _|}. cbn.
   rewrite !fmap_id, comp_id_l, comp_id_r.
-  exact (arrow_context_unit A (HasArrow := hasArrow A) (lower f)).
+  exact (arrow_context_unit A (HasArrow := Arrow_hasArrow A) (lower f)).
 Qed.
 Next Obligation.
   intros f. refine {|lower := _|}. cbn.
   rewrite !fmap_id, comp_id_l, comp_id_r.
-  symmetry. exact (@arrow_context_assoc C K MC A (hasArrow A) X Y Z W (lower f)).
+  symmetry.
+  exact (@arrow_context_assoc C K MC A
+    (Arrow_hasArrow A) X Y Z W (lower f)).
 Qed.
 
 (** Strength preserves the same pure images and target composition. *)
@@ -82,12 +87,13 @@ Program Definition ArrowPromonadIsStrength
 Next Obligation.
   refine {|lower := _|}.
   transitivity (fmap A (id[Z] ⊗ f)).
-  - exact (arrow_context_arr A (HasArrow := hasArrow A) Z f).
+  - exact (arrow_context_arr A (HasArrow := Arrow_hasArrow A) Z f).
   - unfold tensor_map. rewrite tensor_sequence_left. reflexivity.
 Qed.
 Next Obligation.
   refine {|lower := _|}.
-  exact (arrow_context_comp A (HasArrow := hasArrow A) Z (lower y) (lower x)).
+  exact (arrow_context_comp A
+    (HasArrow := Arrow_hasArrow A) Z (lower y) (lower x)).
 Qed.
 
 (** Returning to an Arrow retains the lifted original pure and context

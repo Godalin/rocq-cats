@@ -36,14 +36,14 @@ Let M : @MonoidObj K SM := FreeMonoidObj P.
 Let W : K := words P.
 
 Definition FreeArrowOps : HasPromonadOps W
-  := MonoidHasPromonadOps MC HC W (hasMonoidObj M).
+  := MonoidHasPromonadOps MC HC W (MonoidObj_hasMonoidObj M).
 
 Definition FreeArrowStrength
-  : IsPromonadStrength MC FreeArrowOps (hasProfStrength W)
-  := MonoidPromonadIsStrength MC HC W (hasMonoidObj M).
+  : IsPromonadStrength MC FreeArrowOps (StrongProf_hasProfStrength W)
+  := MonoidPromonadIsStrength MC HC W (MonoidObj_hasMonoidObj M).
 
 Definition FreeArrow : @Arrow C (PromonadCompCat W FreeArrowOps) MC
-  := ArrowOfPromonadOps MC W FreeArrowOps (hasProfStrength W)
+  := ArrowOfPromonadOps MC W FreeArrowOps (StrongProf_hasProfStrength W)
        FreeArrowStrength.
 
 Definition free_arrow_inj : Hom[K] P W := word_single P.
@@ -56,7 +56,7 @@ Definition free_arrow_inj : Hom[K] P W := word_single P.
     纯箭头和顺序复合的保持性。 *)
 
 Context (Q : K) (H : HasPromonadOps Q)
-  (S : IsPromonadStrength MC H (hasProfStrength Q)).
+  (S : IsPromonadStrength MC H (StrongProf_hasProfStrength Q)).
 Let N := StrongPromonadMonoidObj MC HC Q H S.
 
 Definition is_word_handler (g : StrongProfHomS (MC := MC) W Q)
@@ -71,8 +71,10 @@ Lemma free_arrow_hom (g : Hom[K] W Q)
 Proof.
   pose proof (strong_promonad_hom_iff MC HC W Q FreeArrowOps H
     FreeArrowStrength S g) as E.
-  pose proof (monoid_promonad_reassemble_unit MC HC W (hasMonoidObj M)) as U.
-  pose proof (monoid_promonad_reassemble_mul MC HC W (hasMonoidObj M)) as V.
+  pose proof (monoid_promonad_reassemble_unit MC HC W
+    (MonoidObj_hasMonoidObj M)) as U.
+  pose proof (monoid_promonad_reassemble_mul MC HC W
+    (MonoidObj_hasMonoidObj M)) as V.
   split.
   - intro G. destruct (snd E G) as [Gu Gm]. split.
     + etransitivity; [| exact Gu].

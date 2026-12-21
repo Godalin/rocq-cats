@@ -42,15 +42,15 @@ Minks.Mixin IsElementMap {C : Cat} (P : Fct (C^op) SetCat)
 
 Minks.Struct ElementMap {C : Cat} (P : Fct (C^op) SetCat)
     (X Y : PshElement P)
-  over elementMap : @Hom C X.1 Y.1
-  with  isElementMap as isElementMap : IsElementMap [C, P, X, Y, elementMap].
+  over  elementMap : @Hom C X.1 Y.1
+  with  isElementMap : IsElementMap [C, P, X, Y, elementMap].
 
 Arguments MakeElementMap {_ _ _ _} _ _.
 Arguments ElementMapToHom {_ _ _ _} _.
-Arguments isElementMap {_ _ _ _} _.
+Arguments ElementMap_isElementMap {_ _ _ _} _.
 Arguments element_map_eq {_ _ _ _ _} _.
 
-Coercion isElementMap : ElementMap >-> IsElementMap.
+Coercion ElementMap_isElementMap : ElementMap >-> IsElementMap.
 
 (** ** The Category of Elements
 
@@ -240,7 +240,7 @@ Definition ElementsComprehension {T : Fct (ElementsCat) C}
   : Comprehension ElementsBaseF
   :=
   {|comprehension_lifts := ElementsBaseF_HasCartLift
-  ; hasDisplayProjection :=
+  ; Comprehension_hasDisplayProjection :=
     {|ExtF := T
     ; projectionN := π
     ; comprehension_universal := Hπ

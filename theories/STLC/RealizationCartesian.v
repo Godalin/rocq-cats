@@ -142,11 +142,11 @@ Definition realization_syntax_product_iso (A U : Ty B)
 Program Definition RealizationGluingProductM (A U : Ty B)
   : @Hom G (O (ty_prod A U)) ((O A × O U)%ob)
   :=
-  {|commaSides :=
+  {|CommaHom_commaSides :=
     {|comma_left := RealizationProductN A U
     ; comma_right := RealizationSyntaxProductN A U
     |}
-  ; isCommaHom := {|comma_comm := _|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   intros Γ [[[t] [[a v]]] h]. split; refine {|lower := _|}; reflexivity.
@@ -213,11 +213,11 @@ Definition realization_syntax_unit_iso : S ty_unit ≅N ConstF (W^op) UnitS
 
 Program Definition RealizationGluingUnitM : @Hom G (O ty_unit) (@Term G gluing_terminal)
   :=
-  {|commaSides :=
+  {|CommaHom_commaSides :=
     {|comma_left := RealizationUnitN
     ; comma_right := RealizationSyntaxUnitN
     |}
-  ; isCommaHom := {|comma_comm := _|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. intros Γ z. exact tt. Qed.
 

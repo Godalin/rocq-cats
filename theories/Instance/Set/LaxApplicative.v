@@ -141,7 +141,8 @@ Proof.
     φ₂[L; X; Y]
       (fmap L (const_resp UnitS x) (φ₀[L] tt),
        fmap L (const_resp UnitS y) (φ₀[L] tt))).
-  pose proof (lax_unit_l (hasLaxMonoidalF L) UnitS (tt,φ₀[L] tt)) as Hu.
+  pose proof (lax_unit_l
+    (LaxMonoidalFct_hasLaxMonoidalF L) UnitS (tt,φ₀[L] tt)) as Hu.
   change (fmap L (π2 : UnitS ×S UnitS →r UnitS)
     (φ₂[L; UnitS; UnitS] (φ₀[L] tt,φ₀[L] tt)) ≈S
       φ₀[L] tt) in Hu.
@@ -255,7 +256,7 @@ Lemma set_applicative_pure_roundtrip
   : pure[A] ≈N pure[SetLaxA A].
 Proof.
   exact (set_pure_unique A (φ₀[A] tt) (pure[A])
-    (applicative_pure_unit (hasApplicative A) tt)).
+    (applicative_pure_unit (Applicative_hasApplicative A) tt)).
 Defined.
 
 (** For any supplied native Applicatives, pure preservation adds no further

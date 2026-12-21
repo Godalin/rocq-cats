@@ -216,7 +216,8 @@ Definition StrongProfLeftUnitor
   : StrongProfComp MC StrongHomProf P ≅[@StrongProfCat _ MC] P
   := StrongProfIso (MC := MC) (StrongProfComp MC StrongHomProf P) P
       (ProfLeftUnitorN P;
-        prof_left_unitor_strength_hom MC P (hasProfStrength P))
+        prof_left_unitor_strength_hom MC P
+          (StrongProf_hasProfStrength P))
       (ProfLeftUnitor P).2.
 
 (** Lift the original right unitor using that profunctor's stored strength. *)
@@ -229,7 +230,8 @@ Definition StrongProfRightUnitor
   : StrongProfComp MC P StrongHomProf ≅[@StrongProfCat _ MC] P
   := StrongProfIso (MC := MC) (StrongProfComp MC P StrongHomProf) P
       (ProfRightUnitorN P;
-        prof_right_unitor_strength_hom MC P (hasProfStrength P))
+        prof_right_unitor_strength_hom MC P
+          (StrongProf_hasProfStrength P))
       (ProfRightUnitor P).2.
 
 End StrongComparisons.

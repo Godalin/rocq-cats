@@ -21,8 +21,8 @@ Program Definition SliceCommaF (C : Cat) (X : C)
     {|fobj A := @StructuredOb (C^op) (C^op) IdF X (slice_dom A)
         (slice_arrow A)
     ; fmap A B f :=
-      {|commaSides := {|comma_left := tt; comma_right := f|}
-      ; isCommaHom := {|comma_comm := _|}
+      {|CommaHom_commaSides := {|comma_left := tt; comma_right := f|}
+      ; CommaHom_isCommaHom := {|comma_comm := _|}
       |}
     ; isFct :=
       {|fmap_proper := _
@@ -101,8 +101,8 @@ Program Definition CommaSliceRoundtripN (C : Cat) (X : C)
   : (SliceCommaF C X ∘F CommaSliceF C X) ⇒ IdF
   := MakeNat
     {|nt A :=
-      {|commaSides := {|comma_left := tt; comma_right := id|}
-      ; isCommaHom := {|comma_comm := _|}
+      {|CommaHom_commaSides := {|comma_left := tt; comma_right := id|}
+      ; CommaHom_isCommaHom := {|comma_comm := _|}
       |}
     |}
     {|nat_naturality := _|}.
@@ -120,8 +120,8 @@ Program Definition comma_slice_inverse (C : Cat) (X : C)
   : Hom[(X ↓[(@IdF (C^op))])^op] A
       ((SliceCommaF C X ∘F CommaSliceF C X) A)
   :=
-  {|commaSides := {|comma_left := tt; comma_right := id|}
-  ; isCommaHom := {|comma_comm := _|}
+  {|CommaHom_commaSides := {|comma_left := tt; comma_right := id|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. rewrite comp_id_l, comp_id_r. reflexivity. Qed.
 

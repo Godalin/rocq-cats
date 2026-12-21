@@ -14,52 +14,57 @@ From Cats Require Import
 
 Section Assembly.
 Context (D : CCC) (PB : HasPullback D)
-  (SC : HasSubObjClassifier (hasTerminal D)).
+  (SC : HasSubObjClassifier (CartCat_hasTerminal D)).
 
 Definition selected_topos
   : Topos
   := ToposOfCCC D PB SC.
 
 Example same_terminal
-  : hasTerminal (ToposToCCC selected_topos) = hasTerminal D
+  : CartCat_hasTerminal (ToposToCCC selected_topos)
+    = CartCat_hasTerminal D
   := eq_refl.
 Example same_products
-  : hasProduct (ToposToCCC selected_topos) = hasProduct D
+  : CartCat_hasProduct (ToposToCCC selected_topos)
+    = CartCat_hasProduct D
   := eq_refl.
 Example same_exponentials
-  : hasExponential (ToposToCCC selected_topos) = hasExponential D
+  : CCC_hasExponential (ToposToCCC selected_topos)
+    = CCC_hasExponential D
   := eq_refl.
 Example same_pullbacks
-  : hasPullback selected_topos = PB
+  : Topos_hasPullback selected_topos = PB
   := eq_refl.
 Example same_classifier
-  : hasSubObjClassifier selected_topos = SC
+  : Topos_hasSubObjClassifier selected_topos = SC
   := eq_refl.
 
-Context (I : HasInitial D) (W : IsWellPointed (hasTerminal D))
-  (A : HasAxiomChoice D) (N : HasNaturalNumbersObj (hasTerminal D)).
+Context (I : HasInitial D) (W : IsWellPointed (CartCat_hasTerminal D))
+  (A : HasAxiomChoice D) (N : HasNaturalNumbersObj
+    (CartCat_hasTerminal D)).
 
 Definition selected_etcs
   : ETCS
   := ETCSOfTopos selected_topos I W A N.
 
 Example inherited_terminal
-  : hasTerminal (ToposToCCC (ETCSToTopos selected_etcs)) = hasTerminal D
+  : CartCat_hasTerminal (ToposToCCC (ETCSToTopos selected_etcs))
+    = CartCat_hasTerminal D
   := eq_refl.
 Example inherited_classifier
-  : hasSubObjClassifier (ETCSToTopos selected_etcs) = SC
+  : Topos_hasSubObjClassifier (ETCSToTopos selected_etcs) = SC
   := eq_refl.
 Example same_initial
-  : hasInitial selected_etcs = I
+  : ETCS_hasInitial selected_etcs = I
   := eq_refl.
 Example same_well_pointedness
-  : isWellPointed selected_etcs = W
+  : ETCS_isWellPointed selected_etcs = W
   := eq_refl.
 Example same_choice
-  : hasAxiomChoice selected_etcs = A
+  : ETCS_hasAxiomChoice selected_etcs = A
   := eq_refl.
 Example same_natural_numbers
-  : hasNaturalNumbersObj selected_etcs = N
+  : ETCS_hasNaturalNumbersObj selected_etcs = N
   := eq_refl.
 
 End Assembly.
@@ -70,23 +75,23 @@ Fail Definition unchosen_choice (C : Topos)
   : HasAxiomChoice C
   := ltac:(typeclasses eauto).
 Fail Definition unchosen_natural_numbers (C : Topos)
-  : HasNaturalNumbersObj (hasTerminal C)
+  : HasNaturalNumbersObj (CartCat_hasTerminal C)
   := ltac:(typeclasses eauto).
 
 (** Instance search agrees by conversion with the chosen bundle fields. *)
 
 Definition inferred_classifier (C : ETCS)
-  : HasSubObjClassifier (hasTerminal C)
+  : HasSubObjClassifier (CartCat_hasTerminal C)
   := ltac:(typeclasses eauto).
 Example inferred_same_classifier (C : ETCS)
-  : inferred_classifier C = hasSubObjClassifier (ETCSToTopos C)
+  : inferred_classifier C = Topos_hasSubObjClassifier (ETCSToTopos C)
   := eq_refl.
 
 Definition inferred_recursion (C : ETCS)
-  : HasNaturalNumbersObj (hasTerminal C)
+  : HasNaturalNumbersObj (CartCat_hasTerminal C)
   := ltac:(typeclasses eauto).
 Example inferred_same_recursion (C : ETCS)
-  : inferred_recursion C = hasNaturalNumbersObj C
+  : inferred_recursion C = ETCS_hasNaturalNumbersObj C
   := eq_refl.
 
 (** Rewrite through recursion and composition using the derived Proper

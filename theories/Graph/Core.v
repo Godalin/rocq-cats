@@ -21,14 +21,14 @@ Minks.Mixin HasEdge@{o e p} (V : Type@{o})
 (** 图将顶点类型与选定的边广集打包。 *)
 
 Minks.Struct Graph@{o e p}
-  over carrier : Type@{o}
-  with  hasEdge as hasEdge : HasEdge@{o e p}.
+  over  carrier : Type@{o}
+  with  hasEdge : HasEdge@{o e p}.
 
 Declare Scope graph_scope.
 Delimit Scope graph_scope with graph.
 Open Scope graph_scope.
 
-Notation "x '→[' G ']' y" := (@Edge _ (hasEdge G) x y)
+Notation "x '→[' G ']' y" := (@Edge _ (Graph_hasEdge G) x y)
   (at level 50, no associativity, format "x  →[ G ]  y")
   : graph_scope.
 

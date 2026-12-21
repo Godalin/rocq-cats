@@ -125,13 +125,13 @@ Qed.
 Program Definition RealizationUnitArrowM (A : Ty B)
   : @Hom G (@Term G gluing_terminal) (O (ty_arr A ty_unit))
   :=
-  {|commaSides :=
+  {|CommaHom_commaSides :=
     {|comma_left := RealizationUnitArrowN A
     ; comma_right := MakeNat
       {|nt Γ := MakeFunS_resp {|resp_func _ := Lift (tm_lam tm_unit)|}|}
       {|nat_naturality := _|}
     |}
-  ; isCommaHom := {|comma_comm := _|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation. intros x y h. refine {|lower := _|}. reflexivity. Qed.
 Next Obligation. intros x. refine {|lower := _|}. reflexivity. Qed.

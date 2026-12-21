@@ -60,15 +60,15 @@ Arguments comma_comm {_ _ _} _.
 (** 逗号范畴的态射将两条侧边与交换性见证打包。 *)
 
 Minks.Struct CommaHom (X Y : CommaOb)
-  with  commaSides as commaSides : CommaSides [X, Y],
-        isCommaHom as isCommaHom : IsCommaHom [X, Y, commaSides].
+  with  commaSides : CommaSides [X, Y],
+        isCommaHom : IsCommaHom [X, Y, commaSides].
 
 Arguments MakeCommaHom {_ _} _ _.
-Arguments commaSides {_ _} _.
-Arguments isCommaHom {_ _} _.
+Arguments CommaHom_commaSides {_ _} _.
+Arguments CommaHom_isCommaHom {_ _} _.
 
-Coercion commaSides : CommaHom >-> CommaSides.
-Coercion isCommaHom : CommaHom >-> IsCommaHom.
+Coercion CommaHom_commaSides : CommaHom >-> CommaSides.
+Coercion CommaHom_isCommaHom : CommaHom >-> IsCommaHom.
 
 (** Componentwise hom equality does not compare commutativity witnesses. *)
 
@@ -117,8 +117,8 @@ Canonical CommaHomS (X Y : CommaOb)
 Program Definition comma_id (X : CommaOb)
   : CommaHom X X
   :=
-  {|commaSides := {|comma_left := id; comma_right := id|}
-  ; isCommaHom := {|comma_comm := _|}
+  {|CommaHom_commaSides := {|comma_left := id; comma_right := id|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite !fmap_id, comp_id_l, comp_id_r. reflexivity.
@@ -132,11 +132,11 @@ Program Definition comma_comp {X Y Z : CommaOb}
     (g : CommaHom Y Z) (f : CommaHom X Y)
   : CommaHom X Z
   :=
-  {|commaSides :=
+  {|CommaHom_commaSides :=
     {|comma_left := comma_left g ∘ comma_left f
     ; comma_right := comma_right g ∘ comma_right f
     |}
-  ; isCommaHom := {|comma_comm := _|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite !fmap_comp.

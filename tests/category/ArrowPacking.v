@@ -45,8 +45,8 @@ Section SelectedApplication.
 Universes o u p.
 Constraint p < u, u < o.
 Context {K : Cat@{o u p _ _}} (A : Arrow (SetCat@{u p _ _}) K)
-  (chosen : @HasArrowApply K A (hasArrow A))
-  `{other : !@HasArrowApply K A (hasArrow A)}.
+  (chosen : @HasArrowApply K A (Arrow_hasArrow A))
+  `{other : !@HasArrowApply K A (Arrow_hasArrow A)}.
 
 Let AA := ArrowApplyOfArrow A chosen.
 
@@ -55,7 +55,7 @@ Example selected_parent_functor
   := eq_refl.
 
 Example selected_parent_action
-  : hasArrow (ArrowApplyToArrow AA) = hasArrow A
+  : Arrow_hasArrow (ArrowApplyToArrow AA) = Arrow_hasArrow A
   := eq_refl.
 
 Example selected_application (X Y : SetC@{u p})

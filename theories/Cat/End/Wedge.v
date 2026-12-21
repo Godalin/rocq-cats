@@ -45,15 +45,15 @@ Minks.Mixin IsWedge {C D : Cat}
 
 Minks.Struct Wedge {C D : Cat}
     (F : Fct ((C^op) ×C C) D) (W : D)
-  over legs : @WedgeLegs C D F W
-  with  isWedge as isWedge : IsWedge [C, D, F, W, legs].
+  over  legs : @WedgeLegs C D F W
+  with  isWedge : IsWedge [C, D, F, W, legs].
 
 Arguments MakeWedge {_ _ _ _} _ _.
 Arguments WedgeToWedgeLegs {_ _ _ _} _ _.
-Arguments isWedge {_ _ _ _} _.
+Arguments Wedge_isWedge {_ _ _ _} _.
 Arguments wedge_comm {_ _ _ _ _} _ {_ _} _.
 
-Coercion isWedge : Wedge >-> IsWedge.
+Coercion Wedge_isWedge : Wedge >-> IsWedge.
 
 (** Compare only the legs, using the specified equality in the codomain. *)
 

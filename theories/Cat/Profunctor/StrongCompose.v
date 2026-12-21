@@ -150,7 +150,8 @@ Definition StrongProfComp (Q P : @StrongProf _ MC)
   : @StrongProf _ MC
   := MakeStrongProf (@ProfComp C C C Q P HC)
       (@ProfCompStrength C MC Q P
-        (hasProfStrength Q) (hasProfStrength P) HC).
+        (StrongProf_hasProfStrength Q)
+          (StrongProf_hasProfStrength P) HC).
 
 (** Retain the original natural input map and only add its preservation
     witness. Source and target composition choices are independent. *)
@@ -164,8 +165,11 @@ Definition StrongProfCompMap {Q Q' P P' : @StrongProf _ MC}
   : StrongProfHomS (MC := MC) (StrongProfComp Q P) (StrongProfComp Q' P')
   := (@ProfCompMapN C C C Q Q' P P' HC HC' β.1 α.1;
       prof_comp_map_strength_hom MC
-        (SQ := hasProfStrength Q) (SQ' := hasProfStrength Q')
-        (SP := hasProfStrength P) (SP' := hasProfStrength P') β.1 α.1 β.2 α.2).
+        (SQ := StrongProf_hasProfStrength Q)
+        (SQ' := StrongProf_hasProfStrength Q')
+        (SP := StrongProf_hasProfStrength P)
+        (SP' := StrongProf_hasProfStrength P')
+        β.1 α.1 β.2 α.2).
 
 (** Equality of input transformations suffices for equality of lifted
     maps; preservation witnesses are retained but never compared. *)

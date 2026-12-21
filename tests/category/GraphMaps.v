@@ -37,7 +37,8 @@ Section SelectedMap.
 Context {G H : Graph} (D : G →G H) {x y : G} (e e' : x →[G] y).
 
 Example selected_map
-  : (ltac:(typeclasses eauto) : HasEdgeMap (GraphMapToVtxMap D)) = hasEdgeMap D
+  : (ltac:(typeclasses eauto) : HasEdgeMap (GraphMapToVtxMap D))
+    = GraphMap_hasEdgeMap D
   := eq_refl.
 
 Example selected_endpoints : D x →[H] D y := edge_map D e.

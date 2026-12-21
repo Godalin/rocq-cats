@@ -135,21 +135,23 @@ Definition TransportedCCC
   := EquivalenceCCC E (HC := SetCat_HasCC).
 
 Example transported_pair_computes
-  : @pair ((SetCat^op)^op) (hasProduct TransportedCCC)
+  : @pair ((SetCat^op)^op) (CartCat_hasProduct TransportedCCC)
       BoolS BoolS BoolS id_resp id_resp true = (true, true).
 Proof. reflexivity. Qed.
 
 Example transported_eval_computes
   : @Cats.Cat.Exponential.Core.eval ((SetCat^op)^op)
-      (hasProduct TransportedCCC) (hasExponential TransportedCCC)
+      (CartCat_hasProduct TransportedCCC)
+        (CCC_hasExponential TransportedCCC)
       BoolS BoolS (id_resp, true) = true.
 Proof. reflexivity. Qed.
 
 Example transported_curry_computes
-  : @curry ((SetCat^op)^op) (hasProduct TransportedCCC)
-      (hasExponential TransportedCCC) BoolS BoolS BoolS
+  : @curry ((SetCat^op)^op) (CartCat_hasProduct TransportedCCC)
+      (CCC_hasExponential TransportedCCC) BoolS BoolS BoolS
       (@Cats.Cat.Product.Core.π2 ((SetCat^op)^op)
-        (hasProduct TransportedCCC) BoolS BoolS) false true = true.
+        (CartCat_hasProduct TransportedCCC) BoolS BoolS) false true
+        = true.
 Proof. reflexivity. Qed.
 
 Example transported_exponential_inv_computes

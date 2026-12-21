@@ -60,8 +60,8 @@ Example larger_semantics_same_carrier
   : (larger_semantics_model : Cat) = InducedCat (Ty B) O
   := eq_refl.
 Definition larger_semantics_inclusion
-  : @IsCartF _ _ (hasTerminal larger_semantics_model)
-      (hasProduct larger_semantics_model)
+  : @IsCartF _ _ (CartCat_hasTerminal larger_semantics_model)
+      (CartCat_hasProduct larger_semantics_model)
       (InducedInclusionF (Ty B) O)
   := RealizationInclusion_IsCartF.
 
@@ -76,7 +76,8 @@ Example larger_semantics_base_inverse (A U : Ty B) (Γ : Ctx B) (t : Tm Γ A) (v
 
 Example larger_semantics_projection_witness (A U : Ty B) (Γ : Ctx B)
     (z : comma_left_ob (O (ty_prod A U)) Γ)
-  : (comma_left (@Cats.Cat.Product.Core.π1 larger_semantics_model (hasProduct larger_semantics_model) A U) Γ z).2
+  : (comma_left (@Cats.Cat.Product.Core.π1 larger_semantics_model
+    (CartCat_hasProduct larger_semantics_model) A U) Γ z).2
       = fst z.2
   := eq_refl.
 
@@ -87,7 +88,8 @@ Example larger_semantics_unit_inverse_witness (Γ : Ctx B)
 
 Example larger_semantics_model_pair (A : Ty B) (Γ : Ctx B) (z : comma_left_ob (O A) Γ)
   : lower (fst ((comma_left
-      (@Cats.Cat.Product.Core.pair larger_semantics_model (hasProduct larger_semantics_model) A A A id id)
+      (@Cats.Cat.Product.Core.pair larger_semantics_model
+        (CartCat_hasProduct larger_semantics_model) A A A id id)
       Γ z).1)) = tm_pair (lower (fst z.1)) (lower (fst z.1))
   := eq_refl.
 
@@ -123,7 +125,9 @@ Fail Example larger_semantics_roundtrip_native
 
 Example larger_semantics_model_terminal (A : Ty B) (Γ : Ctx B)
     (z : comma_left_ob (O A) Γ)
-  : (comma_left (@term larger_semantics_model (hasTerminal larger_semantics_model) A) Γ z).2 = tt
+  : (comma_left (@term larger_semantics_model
+    (CartCat_hasTerminal larger_semantics_model) A) Γ z).2
+    = tt
   := eq_refl.
 (** Actual setoid rewriting through the selected syntax inverse. *)
 
@@ -180,8 +184,8 @@ Example larger_equations_same_carrier
   : (larger_equations_model : Cat) = InducedCat (Ty B) O
   := eq_refl.
 Definition larger_equations_inclusion
-  : @IsCartF _ _ (hasTerminal larger_equations_model)
-      (hasProduct larger_equations_model)
+  : @IsCartF _ _ (CartCat_hasTerminal larger_equations_model)
+      (CartCat_hasProduct larger_equations_model)
       (InducedInclusionF (Ty B) O)
   := RealizationInclusion_IsCartF.
 
@@ -196,7 +200,8 @@ Example larger_equations_base_inverse (A U : Ty B) (Γ : Ctx B) (t : Tm Γ A) (v
 
 Example larger_equations_projection_witness (A U : Ty B) (Γ : Ctx B)
     (z : comma_left_ob (O (ty_prod A U)) Γ)
-  : (comma_left (@Cats.Cat.Product.Core.π1 larger_equations_model (hasProduct larger_equations_model) A U) Γ z).2
+  : (comma_left (@Cats.Cat.Product.Core.π1 larger_equations_model
+    (CartCat_hasProduct larger_equations_model) A U) Γ z).2
       = fst z.2
   := eq_refl.
 
@@ -207,7 +212,8 @@ Example larger_equations_unit_inverse_witness (Γ : Ctx B)
 
 Example larger_equations_model_pair (A : Ty B) (Γ : Ctx B) (z : comma_left_ob (O A) Γ)
   : lower (fst ((comma_left
-      (@Cats.Cat.Product.Core.pair larger_equations_model (hasProduct larger_equations_model) A A A id id)
+      (@Cats.Cat.Product.Core.pair larger_equations_model
+        (CartCat_hasProduct larger_equations_model) A A A id id)
       Γ z).1)) = tm_pair (lower (fst z.1)) (lower (fst z.1))
   := eq_refl.
 
@@ -243,7 +249,9 @@ Fail Example larger_equations_roundtrip_native
 
 Example larger_equations_model_terminal (A : Ty B) (Γ : Ctx B)
     (z : comma_left_ob (O A) Γ)
-  : (comma_left (@term larger_equations_model (hasTerminal larger_equations_model) A) Γ z).2 = tt
+  : (comma_left (@term larger_equations_model
+    (CartCat_hasTerminal larger_equations_model) A) Γ z).2
+    = tt
   := eq_refl.
 (** Actual setoid rewriting through the selected syntax inverse. *)
 

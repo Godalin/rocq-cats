@@ -5,8 +5,9 @@ Module Model.
 Module M := PromonadMapCancellation.Model.
 Module E := PromonadMorphism.Model.
 Definition composite_strength := prof_strength_hom_comp
-  (SP := hasProfStrength M.A.B.Q) (SQ := hasProfStrength M.A.B.Q)
-  (SR := hasProfStrength M.A.B.Q) M.A.I.1 M.E.M.a.1
+  (SP := StrongProf_hasProfStrength M.A.B.Q)
+  (SQ := StrongProf_hasProfStrength M.A.B.Q)
+  (SR := StrongProf_hasProfStrength M.A.B.Q) M.A.I.1 M.E.M.a.1
   M.A.strength M.E.M.erase_strength.
 Definition inner := StrongPromonadCancelledInner M.A.B.S.MC M.A.B.Q M.A.B.Q M.A.B.Q
   M.A.B.M.H M.A.B.M.H M.E.M.a.1 M.A.I.1 composite_strength

@@ -62,20 +62,19 @@ Arguments isMonoidObj {_ _} _ {_}.
 
 Minks.Struct MonoidObj (C : Cat)
     `{MC : !HasMonoidal C}
-  over monoidObject : Cat_objects C
-  with  hasMonoidObj as hasMonoidObj
-    : HasMonoidObj [C, MC, monoidObject].
+  over  monoidObject : Cat_objects C
+  with  hasMonoidObj : HasMonoidObj [C, MC, monoidObject].
 
 Arguments MonoidObjToCat_objects {_ _} _.
 Arguments MakeMonoidObj {_ _} _ _.
-Arguments hasMonoidObj {_ _} _.
+Arguments MonoidObj_hasMonoidObj {_ _} _.
 
 Notation "'e[' A ']'"
-  := (@monoid_obj_unit _ _ _ (hasMonoidObj A))
+  := (@monoid_obj_unit _ _ _ (MonoidObj_hasMonoidObj A))
   (at level 0, format "e[ A ]")
   : monoidal_scope.
 Notation "'m[' A ']'"
-  := (@monoid_obj_mul _ _ _ (hasMonoidObj A))
+  := (@monoid_obj_mul _ _ _ (MonoidObj_hasMonoidObj A))
   (at level 0, format "m[ A ]")
   : monoidal_scope.
 

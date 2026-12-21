@@ -117,10 +117,12 @@ Proof.
     + transitivity (φ₀[B] tt).
       * transitivity (α UnitS (pure[A] UnitS tt)).
         -- apply (func_proper (α UnitS)). symmetry.
-           exact (applicative_pure_unit (hasApplicative A) tt).
+           exact (applicative_pure_unit
+             (Applicative_hasApplicative A) tt).
         -- transitivity (pure[B] UnitS tt).
            ++ exact (E UnitS tt).
-           ++ exact (applicative_pure_unit (hasApplicative B) tt).
+           ++ exact (applicative_pure_unit
+             (Applicative_hasApplicative B) tt).
       * symmetry. exact (day_unit_value_ext (φ₀[B] tt)).
 Defined.
 
@@ -258,7 +260,7 @@ Proof.
     (φ₀[DayMonoidLax (MC := MC) (HD := HD) (ApplicativeDayMonoid A)] tt)
     (pure[A])).
   transitivity (φ₀[A] tt).
-  - exact (applicative_pure_unit (hasApplicative A) tt).
+  - exact (applicative_pure_unit (Applicative_hasApplicative A) tt).
   - symmetry. exact (day_lax_unit_roundtrip (MC := MC) (HD := HD) A tt).
 Defined.
 
@@ -268,7 +270,10 @@ Defined.
 
 Lemma day_applicative_tensor_roundtrip
     (A : Applicative SC)
-  : lax_tensorN (hasLaxMonoidalF (DayMonoidA (ApplicativeDayMonoid A))) ≈N lax_tensorN (hasLaxMonoidalF A).
+  : lax_tensorN
+    (LaxMonoidalFct_hasLaxMonoidalF
+      (DayMonoidA (ApplicativeDayMonoid A)))
+    ≈N lax_tensorN (LaxMonoidalFct_hasLaxMonoidalF A).
 Proof. exact (day_lax_tensor_roundtrip (MC := MC) (HD := HD) A). Defined.
 
 (** Every binary lifting is preserved, without expanding selected coends. *)

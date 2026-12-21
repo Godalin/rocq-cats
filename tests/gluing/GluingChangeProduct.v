@@ -414,12 +414,12 @@ Program Definition NonproductConeOb
 Program Definition nonproduct_cone_leg (b : bool)
   : Hom NonproductConeOb (NonproductBaseChangeF TaggedGluingObj)
   :=
-  {|commaSides :=
+  {|CommaHom_commaSides :=
     {|comma_left := tagged_gluing_point 0%nat
     ; comma_right := MakeFunS_resp
         {|resp_func x := b; resp_proper x y h := eq_refl|}
     |}
-  ; isCommaHom := {|comma_comm x := tt|}
+  ; CommaHom_isCommaHom := {|comma_comm x := tt|}
   |}.
 
 (** The two required base projection equations force true to equal false. *)

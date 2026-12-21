@@ -23,9 +23,13 @@ Context (first second : HasPromonadOps P).
 Definition first_ops : PromonadOps C := MakePromonadOps P first.
 Definition second_ops : PromonadOps C := MakePromonadOps P second.
 Example stored_functor : PromonadOpsToFct first_ops = P := eq_refl.
-Example first_choice : hasPromonadOps first_ops = first := eq_refl.
-Example second_choice : hasPromonadOps second_ops = second := eq_refl.
-Fail Check (eq_refl : hasPromonadOps first_ops = second).
+Example first_choice
+  : PromonadOps_hasPromonadOps first_ops = first
+  := eq_refl.
+Example second_choice
+  : PromonadOps_hasPromonadOps second_ops = second
+  := eq_refl.
+Fail Check (eq_refl : PromonadOps_hasPromonadOps first_ops = second).
 End Choices.
 
 (** Pure lifting's Proper evidence must be derived, not supplied by this
@@ -48,7 +52,7 @@ Definition C := SetCat@{Set Set _ _}.
 Definition MC : HasMonoidal C := SetCart_HasMonoidal.
 Definition M := EndMonoid (C^op) BoolS.
 Definition O := ConstPromonadOps C M.
-Definition H := hasPromonadOps O.
+Definition H := PromonadOps_hasPromonadOps O.
 Definition K := PromonadCompCat O H.
 Definition A := ConstPromonadArrow MC M.
 Definition context_fct := @ContextF C K MC A BoolS.
@@ -69,7 +73,7 @@ Example context_functor_selected (f : M)
       context_fct BoolS BoolS f = f
   := eq_refl.
 Example selected_context (f : M)
-  : @arrow_context C K MC A (hasArrow A) BoolS BoolS BoolS f = f
+  : @arrow_context C K MC A (Arrow_hasArrow A) BoolS BoolS BoolS f = f
   := eq_refl.
 
 Example sequence_computes (b : bool)
@@ -83,10 +87,12 @@ Example pure_computes (b : bool)
   : (@fmap C K A BoolS BoolS flip) b = b.
 Proof. destruct b; vm_compute; reflexivity. Qed.
 Example context_computes (b : bool)
-  : (@arrow_context C K MC A (hasArrow A) BoolS BoolS BoolS flip) b = negb b.
+  : (@arrow_context C K MC A
+    (Arrow_hasArrow A) BoolS BoolS BoolS flip) b
+    = negb b.
 Proof. destruct b; vm_compute; reflexivity. Qed.
 Example contextual_sequence_computes (b : bool)
-  : (@arrow_context C K MC A (hasArrow A) BoolS BoolS BoolS
+  : (@arrow_context C K MC A (Arrow_hasArrow A) BoolS BoolS BoolS
       (@comp K BoolS BoolS BoolS reset flip)) b = false.
 Proof. destruct b; vm_compute; reflexivity. Qed.
 End Effects.

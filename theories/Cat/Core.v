@@ -170,8 +170,8 @@ Minks.Mixin HasCat@{o h p +} (Ob : Type@{o})
     [X : C] 即 [X : @Ob C]。 *)
 
 Minks.Struct Cat@{o h p l r}
-  over objects : Type@{o}
-  with  hasCat as hasCat : HasCat@{o h p l r} [objects].
+  over  objects : Type@{o}
+  with  hasCat : HasCat@{o h p l r} [objects].
 
 Abbreviation Ob := Cat_objects.
 
@@ -190,34 +190,34 @@ Section PackedCategory.
 Universes o h p l r.
 Context {c : Cat@{o h p l r}}.
 
-Definition HomSet : c → c → SetC@{h p} := @CatHomSet c (hasCat c).
+Definition HomSet : c → c → SetC@{h p} := @CatHomSet c (Cat_hasCat c).
 
-Definition Hom (X Y : c) : Type@{h} := @CatHom c (hasCat c) X Y.
+Definition Hom (X Y : c) : Type@{h} := @CatHom c (Cat_hasCat c) X Y.
 
 Definition HomEq {X Y : c} : Hom X Y → Hom X Y → Type@{p}
-  := @CatHomEq c (hasCat c) X Y.
+  := @CatHomEq c (Cat_hasCat c) X Y.
 
-Definition id {X : c} : Hom X X := @cat_id c (hasCat c) X.
+Definition id {X : c} : Hom X X := @cat_id c (Cat_hasCat c) X.
 
 Definition comp {X Y Z : c} : Hom Y Z → Hom X Y → Hom X Z
-  := @cat_comp c (hasCat c) X Y Z.
+  := @cat_comp c (Cat_hasCat c) X Y Z.
 
 Global Instance comp_proper {X Y Z : c}
   : Proper (@HomEq Y Z ==> @HomEq X Y ==> @HomEq X Z) comp
-  := @cat_comp_proper c (hasCat c) X Y Z.
+  := @cat_comp_proper c (Cat_hasCat c) X Y Z.
 
 Definition comp_id_r {X Y : c} (f : Hom X Y)
   : HomEq (comp f id) f
-  := @cat_comp_id_r c (hasCat c) X Y f.
+  := @cat_comp_id_r c (Cat_hasCat c) X Y f.
 
 Definition comp_id_l {X Y : c} (f : Hom X Y)
   : HomEq (comp id f) f
-  := @cat_comp_id_l c (hasCat c) X Y f.
+  := @cat_comp_id_l c (Cat_hasCat c) X Y f.
 
 Definition comp_assoc {X Y Z W : c}
     (f : Hom Z W) (g : Hom Y Z) (h : Hom X Y)
   : HomEq (comp (comp f g) h) (comp f (comp g h))
-  := @cat_comp_assoc c (hasCat c) X Y Z W f g h.
+  := @cat_comp_assoc c (Cat_hasCat c) X Y Z W f g h.
 
 End PackedCategory.
 

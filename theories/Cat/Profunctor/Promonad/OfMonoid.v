@@ -240,7 +240,8 @@ Qed.
 (** 所存单位及乘法强度方块给出这些相同提取运算的相容性。 *)
 
 Program Definition MonoidPromonadIsStrength
-  : IsPromonadStrength MC MonoidHasPromonadOps (hasProfStrength P)
+  : IsPromonadStrength MC MonoidHasPromonadOps
+    (StrongProf_hasProfStrength P)
   :=
   {|promonad_strength_pure X Y Z f := _
   ; promonad_strength_seq X Y W Z x y := _
@@ -249,16 +250,20 @@ Next Obligation.
   symmetry. exact (eK.2 Z X Y (Lift f)).
 Qed.
 Next Obligation.
-  change ((prof_strength (S := hasProfStrength P) Z)
+  change ((prof_strength (S := StrongProf_hasProfStrength P) Z)
     (m (X,W) (ιPr[P; P; Y] (x,y))) ≈S
     m (Z ⊗ X,Z ⊗ W) (ιPr[P; P; Z ⊗ Y]
-      ((prof_strength (S := hasProfStrength P) Z) x,(prof_strength (S := hasProfStrength P) Z) y))).
+      ((prof_strength (S := StrongProf_hasProfStrength P) Z) x,
+       (prof_strength (S := StrongProf_hasProfStrength P) Z) y))).
   transitivity (m (Z ⊗ X,Z ⊗ W)
-    (prof_comp_strength MC P P (SQ := hasProfStrength P) (SP := hasProfStrength P)
+    (prof_comp_strength MC P P
+      (SQ := StrongProf_hasProfStrength P)
+      (SP := StrongProf_hasProfStrength P)
       Z X W (ιPr[P; P; Y] (x,y)))).
   - symmetry. exact (mK.2 Z X W (ιPr[P; P; Y] (x,y))).
   - apply func_proper.
-    exact (@prof_comp_strength_inject C MC P P (hasProfStrength P) (hasProfStrength P)
+    exact (@prof_comp_strength_inject C MC P P
+      (StrongProf_hasProfStrength P) (StrongProf_hasProfStrength P)
       Z X W
       (@hasProfCompCoend C C C P P (HC P P) (Z ⊗ X) (Z ⊗ W))
       (@hasProfCompCoend C C C P P (HC P P) X W) Y x y).
@@ -321,7 +326,8 @@ Context {C : Cat} (MC : HasMonoidal C).
 Context (HC : ∀ Q P : @StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} _ MC,
     HasProfComp C C C Q P).
 Context (P : @StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} _ MC).
-Context (H : HasPromonadOps P) (HS : IsPromonadStrength MC H (hasProfStrength P)).
+Context (H : HasPromonadOps P)
+  (HS : IsPromonadStrength MC H (StrongProf_hasProfStrength P)).
 Let M := StrongPromonadHasMonoidObj MC HC P H HS.
 Let R := MonoidHasPromonadOps MC HC P M.
 

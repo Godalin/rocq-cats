@@ -77,20 +77,20 @@ Arguments lax_assoc {_ _ _ _ _} _ _ _ _.
 
 Minks.Struct LaxMonoidalFct (C D : Cat)
     `{MC : !HasMonoidal C} `{MD : !HasMonoidal D}
-  over tensorFunctor : Fct C D
-  with  hasLaxMonoidalF as hasLaxMonoidalF
-    : HasLaxMonoidalF [C, D, MC, MD, tensorFunctor].
+  over  tensorFunctor : Fct C D
+  with  hasLaxMonoidalF
+        : HasLaxMonoidalF [C, D, MC, MD, tensorFunctor].
 
 Arguments MakeLaxMonoidalFct {_ _ _ _} _ _.
 Arguments LaxMonoidalFctToFct {_ _ _ _} _.
-Arguments hasLaxMonoidalF {_ _ _ _} _.
+Arguments LaxMonoidalFct_hasLaxMonoidalF {_ _ _ _} _.
 
 Notation "'φ₀[' L ']'"
-  := (lax_unit (hasLaxMonoidalF L))
+  := (lax_unit (LaxMonoidalFct_hasLaxMonoidalF L))
   (at level 0, format "φ₀[ L ]")
   : monoidal_scope.
 Notation "'φ₂[' L ';' X ';' Y ']'"
-  := (lax_tensorN (hasLaxMonoidalF L) (X, Y))
+  := (lax_tensorN (LaxMonoidalFct_hasLaxMonoidalF L) (X, Y))
   (at level 0, format "φ₂[ L ;  X ;  Y ]")
   : monoidal_scope.
 
@@ -106,7 +106,8 @@ Lemma lax_tensor_natural {C D : Cat}
   : φ₂[L; X'; Y'] ∘ (fmap L f ⊗ fmap L g)
     ≈ fmap L (f ⊗ g) ∘ φ₂[L; X; Y].
 Proof.
-  exact (nat_naturality (lax_tensorN (hasLaxMonoidalF L)) (f, g)).
+  exact (nat_naturality (lax_tensorN
+    (LaxMonoidalFct_hasLaxMonoidalF L)) (f, g)).
 Qed.
 
 (** Fix the monoidal structure for the identity functor and its tensorator. *)
@@ -200,7 +201,8 @@ Minks.Struct MonoidalFct (C D : Cat)
     `{MC : !HasMonoidal C} `{MD : !HasMonoidal D}
   extends @LaxMonoidalFct C D MC MD
   with  isStrongMonoidalF
-    : IsStrongMonoidalF [C, D, MC, MD, tensorFunctor, hasLaxMonoidalF].
+        : IsStrongMonoidalF
+            [C, D, MC, MD, tensorFunctor, hasLaxMonoidalF].
 
 Arguments MonoidalFctOfLaxMonoidalFct {_ _ _ _} _ _.
 Arguments MonoidalFctToLaxMonoidalFct {_ _ _ _} _.
@@ -229,7 +231,7 @@ Definition MonoidalUnitIso
 Definition MonoidalTensorIso
   : (tensorF ∘F (F ×F F)) ≅N (F ∘F tensorF).
 Proof.
-  exists (lax_tensorN (hasLaxMonoidalF F)). intros [X Y].
+  exists (lax_tensorN (LaxMonoidalFct_hasLaxMonoidalF F)). intros [X Y].
   exact (monoidal_tensor_iso F X Y).
 Defined.
 

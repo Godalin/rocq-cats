@@ -25,8 +25,8 @@ Minks.Mixin HasSoleObj (C : Cat)
   }.
 
 Minks.Struct OneObj
-  over category : Cat
-  with  hasSoleObj as hasSoleObj : HasSoleObj.
+  over  category : Cat
+  with  hasSoleObj : HasSoleObj.
 
 Arguments sole _ {_}.
 Arguments sole_path {_ _} _.

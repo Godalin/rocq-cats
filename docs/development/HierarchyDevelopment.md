@@ -239,7 +239,7 @@ and accept `(MC := MC)` to select it explicitly. `StrongProf` stores the whole
 functor with this same strength component. `StrongProf C` infers the monoidal
 structure, and `StrongProf C (MC := MC)` selects a particular witness.
 `MakeStrongProf P S` stores `P` and `S`. Its generated `StrongProfToFct` view
-and `hasProfStrength` projection recover those supplied values. Use the
+and `StrongProf_hasProfStrength` projection recover those supplied values. Use the
 constructor rather than a record literal.
 `StrongProfCat C` and `StrongProfForgetF C` infer the same monoidal choice
 and accept `(MC := MC)` for explicit selection. In `StrongProfHomS P Q`,

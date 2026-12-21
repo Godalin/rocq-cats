@@ -86,8 +86,8 @@ Program Definition VtxPairF {Z : SetC} {E : Cat}
     |}.
 Next Obligation.
   intros x y p. split.
-  - exact (vertex_fct_ob_proper (isVtxFct F) x y p).
-  - exact (vertex_fct_ob_proper (isVtxFct G) x y p).
+  - exact (vertex_fct_ob_proper (VtxFct_isVtxFct F) x y p).
+  - exact (vertex_fct_ob_proper (VtxFct_isVtxFct G) x y p).
 Defined.
 Next Obligation. split; apply vertex_fct_transport_witness. Defined.
 
@@ -138,8 +138,10 @@ Proof.
   - intros F.
     assert (e : ∀ i, ((fst (F i), snd (F i)) : X ×S Y) ≈S F i).
     { intros i. destruct (F i). split; reflexivity. }
-    pose (e1 := λ i, vertex_fct_ob_proper (isVtxFct VtxFstF) _ _ (e i)).
-    pose (e2 := λ i, vertex_fct_ob_proper (isVtxFct VtxSndF) _ _ (e i)).
+    pose (e1 := λ i, vertex_fct_ob_proper
+      (VtxFct_isVtxFct VtxFstF) _ _ (e i)).
+    pose (e2 := λ i, vertex_fct_ob_proper
+      (VtxFct_isVtxFct VtxSndF) _ _ (e i)).
     exists e. intros i j f. split.
     + change (T⟦e1 j⟧Ob ∘ fst (fmap F f) ≈
         fst (fmap F f) ∘ T⟦e1 i⟧Ob).

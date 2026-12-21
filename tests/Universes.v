@@ -383,7 +383,7 @@ Universe t.
 Constraint l < t.
 Example larger_terminal_witness (HT : HasTerminal@{o h p l t} C)
     (HP : HasProduct C) (HE : HasExponential HP)
-  : Cartesian.Core.hasTerminal
+  : CartCat_hasTerminal
       (CCCOfCartCat (MakeCartCat C HT HP) HE : CCC@{o h p l t}) = HT
   := eq_refl.
 
@@ -510,8 +510,8 @@ Definition mixed_levels_bundled_closed_composite
   : CCCFct C C
   := CompCCCF low_eq_bundled_closed_fct high_eq_bundled_closed_fct.
 Definition mixed_levels_bundled_cartesian_composite
-  : @CartFct C C (Cats.Cat.Cartesian.Core.hasTerminal C)
-      (Cats.Cat.Cartesian.Core.hasProduct C)
+  : @CartFct C C (CartCat_hasTerminal C)
+      (CartCat_hasProduct C)
   := CompCartF (CCCFctToCartFct low_eq_bundled_closed_fct)
       (CCCFctToCartFct high_eq_bundled_closed_fct).
 

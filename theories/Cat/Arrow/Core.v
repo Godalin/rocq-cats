@@ -55,15 +55,15 @@ Arguments arrow_comm {_ _ _ _} _.
 (** 箭头范畴的态射保留两条侧边及其交换性见证。 *)
 
 Minks.Struct ArrowHom {C : Cat} (A B : ArrowOb C)
-  with  arrowSides as arrowSides : ArrowSides [C, A, B],
-        isArrowHom as isArrowHom : IsArrowHom [C, A, B, arrowSides].
+  with  arrowSides : ArrowSides [C, A, B],
+        isArrowHom : IsArrowHom [C, A, B, arrowSides].
 
 Arguments MakeArrowHom {_ _ _} _ _.
-Arguments arrowSides {_ _ _} _.
-Arguments isArrowHom {_ _ _} _.
+Arguments ArrowHom_arrowSides {_ _ _} _.
+Arguments ArrowHom_isArrowHom {_ _ _} _.
 
-Coercion arrowSides : ArrowHom >-> ArrowSides.
-Coercion isArrowHom : ArrowHom >-> IsArrowHom.
+Coercion ArrowHom_arrowSides : ArrowHom >-> ArrowSides.
+Coercion ArrowHom_isArrowHom : ArrowHom >-> IsArrowHom.
 
 (** The identity arrow regarded as an object of the arrow category. *)
 
@@ -86,8 +86,8 @@ Program Definition arrow_from_identity {C : Cat} (B : ArrowOb C) {X : C}
     (H : arrow_map B ∘ v ≈ u)
   : ArrowHom (IdentityArrow X) B
   :=
-  {|arrowSides := {|arrow_top := v; arrow_bottom := u|}
-  ; isArrowHom := {|arrow_comm := _|}
+  {|ArrowHom_arrowSides := {|arrow_top := v; arrow_bottom := u|}
+  ; ArrowHom_isArrowHom := {|arrow_comm := _|}
   |}.
 Next Obligation. rewrite comp_id_r. exact H. Qed.
 
@@ -124,8 +124,8 @@ Defined.
 Program Definition arrow_id {C : Cat} (A : ArrowOb C)
   : ArrowHom A A
   :=
-  {|arrowSides := {|arrow_top := id; arrow_bottom := id|}
-  ; isArrowHom := {|arrow_comm := _|}
+  {|ArrowHom_arrowSides := {|arrow_top := id; arrow_bottom := id|}
+  ; ArrowHom_isArrowHom := {|arrow_comm := _|}
   |}.
 Next Obligation. rewrite comp_id_r, comp_id_l. reflexivity. Qed.
 
@@ -137,11 +137,11 @@ Program Definition arrow_comp {C : Cat} {A B D : ArrowOb C}
     (g : ArrowHom B D) (f : ArrowHom A B)
   : ArrowHom A D
   :=
-  {|arrowSides :=
+  {|ArrowHom_arrowSides :=
     {|arrow_top := arrow_top g ∘ arrow_top f
     ; arrow_bottom := arrow_bottom g ∘ arrow_bottom f
     |}
-  ; isArrowHom := {|arrow_comm := _|}
+  ; ArrowHom_isArrowHom := {|arrow_comm := _|}
   |}.
 Next Obligation.
   rewrite <- comp_assoc, (arrow_comm g), comp_assoc, (arrow_comm f),
@@ -224,8 +224,11 @@ Program Definition NatArrowF {C D : Cat} {F G : Fct C D} (α : F ⇒ G)
       ; arrow_map := α X
       |}
     ; fmap X Y f :=
-      {|arrowSides := {|arrow_top := fmap F f; arrow_bottom := fmap G f|}
-      ; isArrowHom := {|arrow_comm := nat_naturality α f|}
+      {|ArrowHom_arrowSides :=
+        {|arrow_top := fmap F f
+        ; arrow_bottom := fmap G f
+        |}
+      ; ArrowHom_isArrowHom := {|arrow_comm := nat_naturality α f|}
       |}
     ; isFct :=
       {|fmap_proper := _

@@ -63,10 +63,10 @@ Definition inherited_curry {X Y Z : C} (f : Hom (Z × X) Y)
   : Hom Z (Y ^ X)
   := ƛ f.
 Definition inherited_classifier
-  : HasSubObjClassifier (hasTerminal C)
+  : HasSubObjClassifier (CartCat_hasTerminal C)
   := ltac:(typeclasses eauto).
 Definition inherited_natural_numbers
-  : HasNaturalNumbersObj (hasTerminal C)
+  : HasNaturalNumbersObj (CartCat_hasTerminal C)
   := ltac:(typeclasses eauto).
 
 End InheritedOperations.
@@ -105,15 +105,19 @@ Program Definition TokenCCC (b : bool)
       SetCat_HasExponential.
 
 Example false_terminal_computes
-  : @term (TokenCCC false) (hasTerminal (TokenCCC false)) UnitS tt = false.
+  : @term (TokenCCC false)
+    (CartCat_hasTerminal (TokenCCC false)) UnitS tt
+    = false.
 Proof. reflexivity. Qed.
 
 Example true_terminal_computes
-  : @term (TokenCCC true) (hasTerminal (TokenCCC true)) UnitS tt = true.
+  : @term (TokenCCC true) (CartCat_hasTerminal (TokenCCC true)) UnitS tt
+    = true.
 Proof. reflexivity. Qed.
 
 Example explicit_product_pair_computes
-  : @Product.Core.pair (TokenCCC true) (hasProduct (TokenCCC true))
+  : @Product.Core.pair (TokenCCC true)
+    (CartCat_hasProduct (TokenCCC true))
       TokenS TokenS TokenS id_resp id_resp false = (false, false).
 Proof. reflexivity. Qed.
 

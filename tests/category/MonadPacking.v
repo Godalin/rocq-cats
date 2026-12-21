@@ -34,7 +34,7 @@ Example selected_unit : η[strong] = @monad_unit _ T H
 Example selected_mul : μ[strong] = @monad_mul _ T H
   := eq_refl.
 
-Example selected_strength : hasStrength strong = S
+Example selected_strength : StrongMonad_hasStrength strong = S
   := eq_refl.
 
 Fail Definition wrong_monad

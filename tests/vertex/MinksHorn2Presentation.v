@@ -26,7 +26,7 @@ Definition selected_presentation
 Local Existing Instance K.
 
 Example selected_component_kept
-  : hasHorn2Presentation T h selected_presentation = H
+  : Horn2Presentation_hasHorn2Presentation T h selected_presentation = H
   := eq_refl.
 
 Example selected_vertex0_kept
@@ -58,7 +58,7 @@ Example selected_realization_kept
 
 Definition reconstructed_component
   : HasHorn2Presentation T h
-  := hasHorn2Presentation T h (horn2_reconstruct T h).
+  := Horn2Presentation_hasHorn2Presentation T h (horn2_reconstruct T h).
 
 End SelectedPresentation.
 
@@ -136,11 +136,15 @@ Definition higher_equality_presentation
   := MakeHorn2Presentation S b K.
 
 Example lower_equality_component_kept
-  : hasHorn2Presentation T a lower_equality_presentation = H
+  : Horn2Presentation_hasHorn2Presentation T a
+      lower_equality_presentation
+    = H
   := eq_refl.
 
 Example higher_equality_component_kept
-  : hasHorn2Presentation S b higher_equality_presentation = K
+  : Horn2Presentation_hasHorn2Presentation S b
+      higher_equality_presentation
+    = K
   := eq_refl.
 
 Definition lower_equality_reconstruction

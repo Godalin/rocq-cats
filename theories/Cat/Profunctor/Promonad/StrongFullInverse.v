@@ -52,8 +52,8 @@ Definition StrongPromonadFullInverseMap : StrongProfHomS (MC := MC) Q P
 
 Context (HC : ∀ Q P : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC),
   HasProfComp C C C Q P).
-Context (SP : IsPromonadStrength MC HP (hasProfStrength P)).
-Context (SQ : IsPromonadStrength MC HQ (hasProfStrength Q)).
+Context (SP : IsPromonadStrength MC HP (StrongProf_hasProfStrength P)).
+Context (SQ : IsPromonadStrength MC HQ (StrongProf_hasProfStrength Q)).
 Let K := StrongProfCat C (MC := MC).
 Let SM := StrongProfMonoidal MC HC.
 Let OP := StrongPromonadMonoidObj MC HC P HP SP.

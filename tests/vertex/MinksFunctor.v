@@ -51,7 +51,7 @@ Example implicit_functor_agrees
   := eq_refl.
 
 Example stored_mixin_kept
-  : isVtxFct FalsePackage = FalseWitness
+  : VtxFct_isVtxFct FalsePackage = FalseWitness
   := eq_refl.
 
 Example identity_functor_view

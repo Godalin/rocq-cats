@@ -46,15 +46,14 @@ Local Open Scope monad_scope.
 Minks.Struct StrongMonad (C : Cat)
     `{MC : !HasMonoidal C}
   extends Monad C
-  with  hasStrength as hasStrength
-        : HasStrength [C, MC, endofunctor],
+  with  hasStrength : HasStrength [C, MC, endofunctor],
         isStrongMonad
         : IsStrongMonad
           [C, MC, endofunctor, hasMonad, hasStrength].
 
 Arguments StrongMonadOfMonad {_ _} _ _ _.
 Arguments StrongMonadToMonad {_ _} _.
-Arguments hasStrength {_ _} _.
+Arguments StrongMonad_hasStrength {_ _} _.
 Arguments strongmonad_unit {_ _} _ {_ _ _} _ _.
 Arguments strongmonad_mul {_ _} _ {_ _ _} _ _.
 
@@ -196,7 +195,7 @@ Proof.
       <- (kleisli_extend_assoc M
         (st[X; U] ∘ (id ⊗ f)) g), !comp_assoc,
       <- (comp_assoc _ _ α[X; Y; M Z]),
-      <- (strength_assoc (hasStrength M) X Y Z),
+      <- (strength_assoc (StrongMonad_hasStrength M) X Y Z),
       <- !comp_assoc, <- kleisli_extend_pre, !comp_assoc. reflexivity.
 Qed.
 

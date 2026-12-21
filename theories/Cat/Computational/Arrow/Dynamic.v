@@ -294,7 +294,9 @@ Lemma arrow_dynamic_name_eval {X Y : SetC@{u p}}
     (f : X →r ArrowGlobalF AA Y)
   : arrow_dynamic_name AA (arrow_dynamic_eval f) ≈f f.
 Proof.
-  intros x. unfold arrow_dynamic_name, arrow_dynamic_eval. cbn [func resp_func hasResp].
+  intros x.
+  unfold arrow_dynamic_name, arrow_dynamic_eval.
+  cbn [func resp_func FunS_resp_hasResp].
   rewrite comp_assoc, <- fmap_comp.
   transitivity (arrow_apply_const AA (f x)).
   - unfold arrow_apply_const. apply comp_proper; [reflexivity |].
@@ -664,7 +666,7 @@ Proof.
       arrow_dynamic_name AA (arrow_dynamic_eval AA f)]).
     + exact (dynamic_naming_context Z (arrow_dynamic_eval AA f)).
     + exact (arrow_context_proper (MC := SetCart_HasMonoidal)
-        ArrowKleisli (HasArrow := hasArrow ArrowKleisli) Z _ _
+        ArrowKleisli (HasArrow := Arrow_hasArrow ArrowKleisli) Z _ _
         (arrow_dynamic_name_eval AA f)).
   - exact (arrow_dynamic_eval_name AA _).
 Qed.

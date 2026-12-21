@@ -90,7 +90,8 @@ Next Obligation. intros x. reflexivity. Qed.
 (** 选定恒等强度保持同一存储运算。 *)
 
 Program Definition ConstPromonadIsStrength
-  : IsPromonadStrength MC (hasPromonadOps (ConstPromonadOps C M))
+  : IsPromonadStrength MC
+    (PromonadOps_hasPromonadOps (ConstPromonadOps C M))
       ConstPromonadStrength
   :=
   {|promonad_strength_pure X Y Z f := _
@@ -105,9 +106,9 @@ Next Obligation. reflexivity. Qed.
 
 Definition ConstPromonadArrow
   : @Arrow C (PromonadCompCat (ConstPromonadOps C M)
-      (hasPromonadOps (ConstPromonadOps C M))) MC
+      (PromonadOps_hasPromonadOps (ConstPromonadOps C M))) MC
   := ArrowOfPromonadOps MC (ConstPromonadOps C M)
-      (hasPromonadOps (ConstPromonadOps C M))
+      (PromonadOps_hasPromonadOps (ConstPromonadOps C M))
       ConstPromonadStrength ConstPromonadIsStrength.
 
 End Context.

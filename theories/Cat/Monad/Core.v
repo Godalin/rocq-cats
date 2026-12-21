@@ -77,13 +77,12 @@ Notation "'μ[' T ']'" := (monad_mul T)
 (** 将自函子与其选定的 Monad 结构打包。 *)
 
 Minks.Struct Monad (C : Cat)
-  over endofunctor : Fct C C
-  with  hasMonad as hasMonad
-        : HasMonad [C, endofunctor].
+  over  endofunctor : Fct C C
+  with  hasMonad : HasMonad [C, endofunctor].
 
 Arguments MakeMonad {_} _ _.
 Arguments MonadToFct {_} _.
-Arguments hasMonad {_} _.
+Arguments Monad_hasMonad {_} _.
 
 Declare Scope monad_scope.
 Delimit Scope monad_scope with monad.
@@ -91,11 +90,11 @@ Notation "'T[' M ']'" := (MonadToFct M)
   (at level 0, format "T[ M ]")
   : monad_scope.
 Notation "'η[' M ']'"
-  := (@monad_unit _ _ (hasMonad M))
+  := (@monad_unit _ _ (Monad_hasMonad M))
   (at level 0, format "η[ M ]")
   : monad_scope.
 Notation "'μ[' M ']'"
-  := (@monad_mul _ _ (hasMonad M))
+  := (@monad_mul _ _ (Monad_hasMonad M))
   (at level 0, format "μ[ M ]")
   : monad_scope.
 Local Open Scope monad_scope.

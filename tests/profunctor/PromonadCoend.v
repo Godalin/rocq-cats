@@ -22,7 +22,7 @@ Module Model.
 Module S := SmallModel.
 Module E := Effects.
 Definition P := ConstPromonadOps S.C E.M.
-Definition H := hasPromonadOps P.
+Definition H := PromonadOps_hasPromonadOps P.
 Definition SP : HasProfStrength (MC := S.MC) P := ConstPromonadStrength S.MC E.M.
 #[local] Existing Instance SP.
 Definition HS := ConstPromonadIsStrength S.MC E.M.

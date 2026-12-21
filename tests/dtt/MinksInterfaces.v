@@ -24,19 +24,19 @@ Example stored_functor
 Proof. reflexivity. Qed.
 
 Example stored_terminal
-  : hasTerminal packed_cwf = HT.
+  : CwF_hasTerminal packed_cwf = HT.
 Proof. reflexivity. Qed.
 
 Example stored_extensions
-  : hasContextExtension packed_cwf = HC.
+  : CwF_hasContextExtension packed_cwf = HC.
 Proof. reflexivity. Qed.
 
 Example other_terminal
-  : hasTerminal (MakeCwF C T KT KC) = KT.
+  : CwF_hasTerminal (MakeCwF C T KT KC) = KT.
 Proof. reflexivity. Qed.
 
 Example other_extensions
-  : hasContextExtension (MakeCwF C T KT KC) = KC.
+  : CwF_hasContextExtension (MakeCwF C T KT KC) = KC.
 Proof. reflexivity. Qed.
 
 End StoredChoices.
@@ -50,7 +50,7 @@ Definition packed_extension {Γ : C} (A : Ty W Γ)
   := Ext W A.
 
 Definition packed_terminal_arrow (Γ : C)
-  : Hom Γ (@Term C (hasTerminal W))
+  : Hom Γ (@Term C (CwF_hasTerminal W))
   := ![Γ].
 
 Example packed_pair_rewrite {Γ Δ : C} (A : Ty W Γ)

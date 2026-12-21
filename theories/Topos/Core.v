@@ -26,5 +26,5 @@ From Cats Require Import
 
 Minks.Struct Topos
   extends CCC
-  with  hasPullback as hasPullback : HasPullback,
-        hasSubObjClassifier as hasSubObjClassifier : HasSubObjClassifier.
+  with  hasPullback : HasPullback,
+        hasSubObjClassifier : HasSubObjClassifier.

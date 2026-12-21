@@ -28,7 +28,7 @@ Definition BoolGpd
 
 Definition BoolGpd_IsGpd
   : BoolGpd ⦂ Gpd
-  := @isGpd BoolGpd.
+  := @Gpd_isGpd BoolGpd.
 
 (** The nonidentity loop of the boolean groupoid. *)
 

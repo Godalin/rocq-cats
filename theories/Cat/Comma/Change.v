@@ -60,11 +60,11 @@ Program Definition CommaChangeOb (X : F ↓C G)
 Program Definition comma_change_map {X Y : F ↓C G} (h : Hom X Y)
   : Hom[F' ↓C G'] (CommaChangeOb X) (CommaChangeOb Y)
   :=
-  {|commaSides :=
+  {|CommaHom_commaSides :=
     {|comma_left := fmap L (comma_left h)
     ; comma_right := fmap R (comma_right h)
     |}
-  ; isCommaHom := {|comma_comm := _|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite <- !(@comp_assoc C').
@@ -194,8 +194,8 @@ Program Definition CommaChangeEqN (Hα : α ≈N α') (Hβ : β ≈N β')
   : CommaChangeF L R K α β ⇒ CommaChangeF L R K α' β'
   := MakeNat
     {|nt X :=
-      {|commaSides := {|comma_left := id; comma_right := id|}
-      ; isCommaHom := {|comma_comm := _|}
+      {|CommaHom_commaSides := {|comma_left := id; comma_right := id|}
+      ; CommaHom_isCommaHom := {|comma_comm := _|}
       |}
     |}
     {|nat_naturality := _|}.
@@ -217,8 +217,8 @@ Program Definition comma_change_equiv_inverse
   : Hom[F' ↓C G'] (CommaChangeOb L R K α' β' X)
       (CommaChangeOb L R K α β X)
   :=
-  {|commaSides := {|comma_left := id; comma_right := id|}
-  ; isCommaHom := {|comma_comm := _|}
+  {|CommaHom_commaSides := {|comma_left := id; comma_right := id|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite (fmap_id (IsFct := isFct G')), (fmap_id (IsFct := isFct F')),
@@ -292,8 +292,8 @@ Program Definition CommaChangeIdN
       ⇒ IdF
   := MakeNat
     {|nt X :=
-      {|commaSides := {|comma_left := id; comma_right := id|}
-      ; isCommaHom := {|comma_comm := _|}
+      {|CommaHom_commaSides := {|comma_left := id; comma_right := id|}
+      ; CommaHom_isCommaHom := {|comma_comm := _|}
       |}
     |}
     {|nat_naturality := _|}.
@@ -313,8 +313,8 @@ Program Definition comma_change_id_inverse (X : F ↓C G)
   : Hom[F ↓C G] X
       (CommaChangeF IdF IdF IdF CommaChangeIdLeftN CommaChangeIdRightN X)
   :=
-  {|commaSides := {|comma_left := id; comma_right := id|}
-  ; isCommaHom := {|comma_comm := _|}
+  {|CommaHom_commaSides := {|comma_left := id; comma_right := id|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite (fmap_id (IsFct := isFct G)), (fmap_id (IsFct := isFct F)).
@@ -430,8 +430,8 @@ Program Definition CommaChangeCompN
         CommaChangeCompLeftN CommaChangeCompRightN
   := MakeNat
     {|nt X :=
-      {|commaSides := {|comma_left := id; comma_right := id|}
-      ; isCommaHom := {|comma_comm := _|}
+      {|CommaHom_commaSides := {|comma_left := id; comma_right := id|}
+      ; CommaHom_isCommaHom := {|comma_comm := _|}
       |}
     |}
     {|nat_naturality := _|}.
@@ -454,8 +454,8 @@ Program Definition comma_change_comp_inverse (X : F ↓C G)
         CommaChangeCompLeftN CommaChangeCompRightN X)
       ((CommaChangeF L' R' K' α' β' ∘F CommaChangeF L R K α β) X)
   :=
-  {|commaSides := {|comma_left := id; comma_right := id|}
-  ; isCommaHom := {|comma_comm := _|}
+  {|CommaHom_commaSides := {|comma_left := id; comma_right := id|}
+  ; CommaHom_isCommaHom := {|comma_comm := _|}
   |}.
 Next Obligation.
   rewrite (fmap_id (IsFct := isFct G'')), (fmap_id (IsFct := isFct F'')),

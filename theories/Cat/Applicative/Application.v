@@ -89,7 +89,8 @@ Lemma operations_lift_from_ap {X Y Z : C} (f : Hom (X × Y) Z)
 Proof.
   unfold application_lift, operations_ap.
   pose proof (ops_pre
-    (IsApplicativeOps := operations_laws (hasApplicativeOps O))
+    (IsApplicativeOps := operations_laws
+      (ApplicativeOps_hasApplicativeOps O))
     (eval (X := Y) (Y := Z)) (ƛ f) id) as H.
   change (lift₂ᵒ[O; (eval (X := Y) (Y := Z))]
     ∘ (fmap O (ƛ f) × fmap O (id[Y])) ≈ lift₂ᵒ[O; uncurry (ƛ f)]) in H.
@@ -138,20 +139,21 @@ Minks.Mixin HasApplicativeAp {C : Cat}
 
 Minks.Struct ApplicativeAp (C : Cat)
     `{CC : !HasCC C}
-  over apFunctor : Fct C C
-  with  hasApplicativeAp as hasApplicativeAp
-    : HasApplicativeAp [C, CC, apFunctor].
+  over  apFunctor : Fct C C
+  with  hasApplicativeAp : HasApplicativeAp [C, CC, apFunctor].
 
 Arguments MakeApplicativeAp {_ _} _ _.
-Arguments hasApplicativeAp {_ _} _.
+Arguments ApplicativeAp_hasApplicativeAp {_ _} _.
 Arguments application_pure {_ _ _} _.
 Arguments application_ap {_ _ _} _ {_ _}.
 Arguments application_laws {_ _ _} _.
 
-Notation "'pureᵃ[' P ']'" := (application_pure (hasApplicativeAp P))
+Notation "'pureᵃ[' P ']'"
+  := (application_pure (ApplicativeAp_hasApplicativeAp P))
   (at level 0, format "pureᵃ[ P ]")
   : applicative_scope.
-Notation "'apᵃ[' P ']'" := (application_ap (hasApplicativeAp P))
+Notation "'apᵃ[' P ']'"
+  := (application_ap (ApplicativeAp_hasApplicativeAp P))
   (at level 0, format "apᵃ[ P ]")
   : applicative_scope.
 
@@ -171,7 +173,8 @@ Program Definition ApplicationOperations (P : ApplicativeAp C)
   := MakeApplicativeOps P
     {|operations_pure := pureᵃ[P]
     ; operations_lift X Y Z f := application_lift P (fun X Y => apᵃ[P]) f
-    ; operations_laws := application_laws (hasApplicativeAp P)
+    ; operations_laws :=
+      application_laws (ApplicativeAp_hasApplicativeAp P)
     |}.
 
 (** Read application from binary operations, transporting their laws along
@@ -185,7 +188,7 @@ Program Definition OperationsApplication (O : ApplicativeOps C)
     {|application_pure := pureᵒ[O]
     ; application_ap X Y := operations_ap O
     ; application_laws := applicative_ops_transport
-        (operations_laws (hasApplicativeOps O))
+        (operations_laws (ApplicativeOps_hasApplicativeOps O))
         (fun X Y Z f => operations_lift_from_ap O f)
     |}.
 
@@ -336,6 +339,8 @@ Qed.
 
 Lemma applicative_application_roundtrip_unit (A : Applicative C)
   : φ₀[ApplicationA (ApplicativeApplication A)] ≈ φ₀[A].
-Proof. exact (applicative_pure_unit (hasApplicative A)). Qed.
+Proof.
+  exact (applicative_pure_unit (Applicative_hasApplicative A)).
+Qed.
 
 End Presentations.

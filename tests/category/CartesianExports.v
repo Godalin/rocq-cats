@@ -61,7 +61,7 @@ Definition packed_cartesian (C : CartCat)
   := _.
 
 Example packed_product (C : CartCat)
-  : HasCart_hasProduct (packed_cartesian C) = hasProduct C
+  : HasCart_hasProduct (packed_cartesian C) = CartCat_hasProduct C
   := eq_refl.
 
 (** SetCat assembles from the existing terminal and product instances.
@@ -92,7 +92,7 @@ End TerminalLevels.
 Definition packed_closed (C : CCC) : HasCC C := _.
 
 Example packed_exponentials (C : CCC)
-  : HasCC_hasExponential (packed_closed C) = hasExponential C
+  : HasCC_hasExponential (packed_closed C) = CCC_hasExponential C
   := eq_refl.
 
 (** A relative closed interface cannot use exponentials chosen for other products. *)

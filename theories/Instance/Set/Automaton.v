@@ -48,9 +48,9 @@ Minks.Mixin HasAutomaton (A O Q : SetC)
 
 Minks.Struct Automaton (A O : SetC)
   extends PointedSetC
-  with  hasAutomaton as hasAutomaton : HasAutomaton [A, O, baseSet].
+  with  hasAutomaton : HasAutomaton [A, O, baseSet].
 
-Arguments hasAutomaton {_ _} _.
+Arguments Automaton_hasAutomaton {_ _} _.
 Arguments transition {_ _ _} _.
 Arguments observe {_ _ _} _.
 
@@ -74,7 +74,7 @@ Let E := EndMonoid (C^op) D.
 
 Definition transition_map
   : MonoidMap (FreeMonoid A) E
-  := extend_letters A E (transition (hasAutomaton D)).
+  := extend_letters A E (transition (Automaton_hasAutomaton D)).
 
 Definition TransitionF : Fct B(FreeMonoid A) (C^op)
   := ActionOfMapF transition_map.
@@ -101,14 +101,17 @@ Lemma run_append (v w : FreeMonoid A) (q : D)
 Proof. exact (map_mul (f := transition_map) v w q). Qed.
 
 Lemma run_letter (a : A) (q : D)
-  : run (letter_resp A a) q ≈S transition (hasAutomaton D) a q.
+  : run (letter_resp A a) q ≈S transition
+    (Automaton_hasAutomaton D) a q.
 Proof.
-  exact (extend_letters_β A E (transition (hasAutomaton D)) a q).
+  exact (extend_letters_β A E (transition
+    (Automaton_hasAutomaton D)) a q).
 Qed.
 
 Program Definition behavior_resp : FreeMonoid A →r O
   := MakeFunS_resp
-    {|resp_func w := observe (hasAutomaton D) (run w (point : D))|}.
+    {|resp_func w := observe
+      (Automaton_hasAutomaton D) (run w (point : D))|}.
 Next Obligation.
   intros v w H. apply func_proper.
   exact (run_proper v w H (point : D)).
@@ -120,10 +123,10 @@ Qed.
 
 Lemma behavior_append_letter (w : FreeMonoid A) (a : A)
   : behavior_resp (w ⋅ letter_resp A a)
-    ≈S observe (hasAutomaton D)
-         (transition (hasAutomaton D) a (run w (point : D))).
+    ≈S observe (Automaton_hasAutomaton D)
+         (transition (Automaton_hasAutomaton D) a (run w (point : D))).
 Proof.
-  apply (@func_proper _ _ (observe (hasAutomaton D))).
+  apply (@func_proper _ _ (observe (Automaton_hasAutomaton D))).
   rewrite run_append, run_letter. reflexivity.
 Qed.
 
@@ -144,8 +147,8 @@ Section Simulation.
 Universe u.
 Context {A : SetC@{u u}} {O : SetC} {D E : Automaton A O} (f : D →r E)
     (step : ∀ (a : A) (q : D),
-      f (transition (hasAutomaton D) a q)
-      ≈S transition (hasAutomaton E) a (f q)).
+      f (transition (Automaton_hasAutomaton D) a q)
+      ≈S transition (Automaton_hasAutomaton E) a (f q)).
 
 Definition SimulationN : RunF D ⇒ RunF E.
 Proof.
@@ -165,14 +168,14 @@ Proof.
 Qed.
 
 Lemma simulation_behavior (start : f (point : D) ≈S (point : E))
-    (out : ∀ q, observe (hasAutomaton D) q
-      ≈S observe (hasAutomaton E) (f q))
+    (out : ∀ q, observe (Automaton_hasAutomaton D) q
+      ≈S observe (Automaton_hasAutomaton E) (f q))
   : behavior_resp D ≈S behavior_resp E.
 Proof.
-  intro w. transitivity (observe (hasAutomaton E)
+  intro w. transitivity (observe (Automaton_hasAutomaton E)
     (f (run D w (point : D)))).
   - apply out.
-  - apply (@func_proper _ _ (observe (hasAutomaton E))).
+  - apply (@func_proper _ _ (observe (Automaton_hasAutomaton E))).
     rewrite simulation_run.
     apply func_proper. exact start.
 Qed.

@@ -42,15 +42,15 @@ Arguments isGroupObj {_ _ _ _} _.
 
 Minks.Struct GroupObj (C : Cat) `{HC : !HasCart C}
   extends @MonoidObj C _
-  with  hasGroupObj as hasGroupObj
-    : HasGroupObj [C, HC, monoidObject, hasMonoidObj].
+  with  hasGroupObj
+        : HasGroupObj [C, HC, monoidObject, hasMonoidObj].
 
 Arguments GroupObjToMonoidObj {_ _} _.
 Arguments GroupObjOfMonoidObj {_ _} _ _.
-Arguments hasGroupObj {_ _} _.
+Arguments GroupObj_hasGroupObj {_ _} _.
 
 Notation "'inv[' A ']'"
-  := (@group_obj_inv _ _ _ _ (hasGroupObj A))
+  := (@group_obj_inv _ _ _ _ (GroupObj_hasGroupObj A))
   (at level 0, format "inv[ A ]")
   : monoidal_scope.
 
@@ -153,13 +153,13 @@ Program Definition ElementGroup (A : GroupObj C) : Group
 Next Obligation.
   change (m[A] ∘ ⟨inv[A] ∘ x,x⟩ ≈ e[A] ∘ !).
   pose proof (element_mul_eval X A _ _ _
-    (group_obj_inv_l (isGroupObj (hasGroupObj A))) x) as H.
+    (group_obj_inv_l (isGroupObj (GroupObj_hasGroupObj A))) x) as H.
   rewrite comp_id_l, element_unit_eval in H. exact H.
 Qed.
 Next Obligation.
   change (m[A] ∘ ⟨x,inv[A] ∘ x⟩ ≈ e[A] ∘ !).
   pose proof (element_mul_eval X A _ _ _
-    (group_obj_inv_r (isGroupObj (hasGroupObj A))) x) as H.
+    (group_obj_inv_r (isGroupObj (GroupObj_hasGroupObj A))) x) as H.
   rewrite comp_id_l, element_unit_eval in H. exact H.
 Qed.
 

@@ -23,10 +23,10 @@ Minks.Mixin HasFamily (X : SetC)
 (** 打包后的族可用作基底类型，也可作用于指标以取得纤维。 *)
 
 Minks.Struct FamC@{u p l v q}
-  over baseSet : SetC@{u p}
-  with  hasFamily as hasFamily : HasFamily@{u p l v q}.
+  over  baseSet : SetC@{u p}
+  with  hasFamily : HasFamily@{u p l v q}.
 
-Coercion hasFamily : FamC >-> HasFamily.
+Coercion FamC_hasFamily : FamC >-> HasFamily.
 
 (** Reindex the target along the base map. The remaining data is exactly
     a fixed-base morphism, with its transport law. *)
@@ -41,15 +41,15 @@ Minks.Mixin HasFiberMap (U V : FamC) (f : U →r V)
 (** 态射通过函数应用作用于基底，通过 [fiber_map] 作用于纤维。 *)
 
 Minks.Struct FamF (U V : FamC)
-  over baseMap : FunS_resp U V
-  with  hasFiberMap as hasFiberMap : HasFiberMap [U, V, baseMap].
+  over  baseMap : FunS_resp U V
+  with  hasFiberMap : HasFiberMap [U, V, baseMap].
 
 Arguments MakeFamF {_ _} _ _.
 Arguments FamFToFunS_resp {_ _} _.
-Arguments hasFiberMap {_ _} _.
+Arguments FamF_hasFiberMap {_ _} _.
 Arguments fiber_map {_ _ _} _.
 
-Coercion hasFiberMap : FamF >-> HasFiberMap.
+Coercion FamF_hasFiberMap : FamF >-> HasFiberMap.
 
 (** Base maps are compared pointwise. Their witnesses transport the fiber
     outputs into the same fiber; law proofs are not compared. *)

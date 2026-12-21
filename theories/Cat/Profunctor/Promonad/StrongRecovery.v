@@ -23,8 +23,8 @@ Universes u p.
 Context {C : Cat} (MC : HasMonoidal C).
 Context (P Q : StrongProf@{u p _ _ _ _ _ _ _ _ _ _ _ _ _ _ _} C (MC := MC)).
 Context (HP : HasPromonadOps P) (HQ : HasPromonadOps Q).
-Context (SP : IsPromonadStrength MC HP (hasProfStrength P)).
-Context (SQ : IsPromonadStrength MC HQ (hasProfStrength Q)).
+Context (SP : IsPromonadStrength MC HP (StrongProf_hasProfStrength P)).
+Context (SQ : IsPromonadStrength MC HQ (StrongProf_hasProfStrength Q)).
 Context (m : ∀ (X Y : C), P (X,Y) →r Q (X,Y)).
 Let CP := PromonadCompCat P HP.
 Let CQ := PromonadCompCat Q HQ.
@@ -32,11 +32,12 @@ Context (HF : @IsFct CP CQ (λ X, X) (λ X Y, m X Y)).
 Let F := PromonadGivenF P Q HP HQ m HF.
 Context (N : (F ∘F PromonadPureF P HP) ⇒ PromonadPureF Q HQ).
 Context (HN : ∀ X : C, @HomEq CQ X X (N X) (@id CQ X)).
-Let AP := ArrowOfPromonadOps MC P HP (hasProfStrength P) SP.
-Let AQ := ArrowOfPromonadOps MC Q HQ (hasProfStrength Q) SQ.
+Let AP := ArrowOfPromonadOps MC P HP (StrongProf_hasProfStrength P) SP.
+Let AQ := ArrowOfPromonadOps MC Q HQ (StrongProf_hasProfStrength Q) SQ.
 Context (Hctx : ∀ (Z X Y : C) (x : P (X,Y)),
-  m (Z ⊗ X) (Z ⊗ Y) (@arrow_context C CP MC AP (hasArrow AP) X Y Z x) ≈S
-    @arrow_context C CQ MC AQ (hasArrow AQ) X Y Z (m X Y x)).
+  m (Z ⊗ X) (Z ⊗ Y) (@arrow_context C CP MC AP
+    (Arrow_hasArrow AP) X Y Z x) ≈S
+    @arrow_context C CQ MC AQ (Arrow_hasArrow AQ) X Y Z (m X Y x)).
 Let a := PromonadComparisonRecoveredN P Q HP HQ m HF N HN.
 
 (** Keep the original context witness by conversion, not reconstruction. *)
@@ -44,7 +45,9 @@ Let a := PromonadComparisonRecoveredN P Q HP HQ m HF N HN.
 (** 按转换保留原上下文见证，而非重建。 *)
 
 Definition promonad_recovered_strength
-  : is_prof_strength_hom (SP := hasProfStrength P) (SQ := hasProfStrength Q) a := Hctx.
+  : is_prof_strength_hom
+    (SP := StrongProf_hasProfStrength P)
+    (SQ := StrongProf_hasProfStrength Q) a := Hctx.
 
 (** The subset arrow retains the recovered components and given context token. *)
 

@@ -30,7 +30,7 @@ Section Factors.
 Context {C : Cat} {X : C} (i j k : Sub X) (a : i ≲Sub j) (b : j ≲Sub k).
 
 Example chosen_inclusion
-  : (ltac:(typeclasses eauto) : HasInclusion X i) = hasInclusion i
+  : (ltac:(typeclasses eauto) : HasInclusion X i) = Sub_hasInclusion i
   := eq_refl.
 
 Example monic_factor : (Sub_le_Mono a).1 = a.1 := eq_refl.

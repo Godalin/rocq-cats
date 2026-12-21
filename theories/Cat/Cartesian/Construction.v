@@ -44,5 +44,7 @@ Defined.
 Program Definition ProdCart (C D : CartCat)
   : CartCat
   := MakeCartCat (C ×C D)
-      (ProdCat_HasTerminal (hasTerminal C) (hasTerminal D))
-      (ProdCat_HasProduct (hasProduct C) (hasProduct D)).
+      (ProdCat_HasTerminal (CartCat_hasTerminal C)
+        (CartCat_hasTerminal D))
+      (ProdCat_HasProduct (CartCat_hasProduct C)
+        (CartCat_hasProduct D)).

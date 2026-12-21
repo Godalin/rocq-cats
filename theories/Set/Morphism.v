@@ -78,20 +78,20 @@ Minks.Mixin HasResp@{s l u p v q}
 
 Minks.Struct FunS_resp@{s l u p v q}
     (X : SetC@{u p}) (Y : SetC@{v q})
-  with  hasResp as hasResp : HasResp@{s l u p v q} [X, Y].
+  with  hasResp : HasResp@{s l u p v q} [X, Y].
 
 Arguments MakeFunS_resp {_ _} _.
-Arguments hasResp {_ _} _.
+Arguments FunS_resp_hasResp {_ _} _.
 
 Definition func {X Y : SetC} (f : FunS_resp X Y) : X → Y
-  := @resp_func X Y (hasResp f).
+  := @resp_func X Y (FunS_resp_hasResp f).
 
 Coercion func : FunS_resp >-> Funclass.
 
 Global Instance func_proper {X Y : SetC}
     (f : FunS_resp X Y)
   : Proper (carrier_equiv X ==> carrier_equiv Y) f
-  := @resp_proper X Y (hasResp f).
+  := @resp_proper X Y (FunS_resp_hasResp f).
 
 Infix "→r" := FunS_resp
   (at level 99)

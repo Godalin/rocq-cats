@@ -143,15 +143,15 @@ Minks.Mixin IsMono {C : Cat} {X Y : C} (f : Hom X Y)
 (** 将箭头与其消去律打包。 *)
 
 Minks.Struct Mono {C : Cat} (X Y : C)
-  over monoMap : @Hom C X Y
-  with  isMono as isMono : IsMono [C, X, Y, monoMap].
+  over  monoMap : @Hom C X Y
+  with  isMono : IsMono [C, X, Y, monoMap].
 
 Arguments MakeMono {_ _ _} _ _.
 Arguments MonoToHom {_ _ _} _.
-Arguments isMono {_ _ _} _.
+Arguments Mono_isMono {_ _ _} _.
 Arguments mor_mono {_ _ _ _} _.
 
-Coercion isMono : Mono >-> IsMono.
+Coercion Mono_isMono : Mono >-> IsMono.
 
 Notation "X '↣' Y" := (Mono X Y)
   (at level 35, no associativity)
@@ -244,15 +244,15 @@ Minks.Mixin HasInclusion {C : Cat} (X A : C)
 (** 子对象的定义域就是所选包含映射的定义域。 *)
 
 Minks.Struct Sub {C : Cat} (X : C)
-  over subObject : Cat_objects C
-  with  hasInclusion as hasInclusion : HasInclusion [C, X, subObject].
+  over  subObject : Cat_objects C
+  with  hasInclusion : HasInclusion [C, X, subObject].
 
 Arguments MakeSub {_ _} _ _.
 Arguments SubToCat_objects {_ _} _.
-Arguments hasInclusion {_ _} _.
+Arguments Sub_hasInclusion {_ _} _.
 Arguments sub_mono {_ _ _} _.
 
-Coercion hasInclusion : Sub >-> HasInclusion.
+Coercion Sub_hasInclusion : Sub >-> HasInclusion.
 
 Notation "X '⊆' Z" := (X : Sub Z)
   (at level 50)

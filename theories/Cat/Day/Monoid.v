@@ -123,7 +123,7 @@ Program Definition LaxDayTensorN
     (L : LaxMonoidalFct C (SetCat@{u p _ _}))
   : DayValuesF L L ⇒ (L ∘F tensorF)
   := MakeNat
-    {|nt q := lax_tensorN (hasLaxMonoidalF L) q|}
+    {|nt q := lax_tensorN (LaxMonoidalFct_hasLaxMonoidalF L) q|}
     {|nat_naturality := _|}.
 Next Obligation.
   destruct X as [X1 X2], Y as [Y1 Y2], f as [f g].
@@ -486,9 +486,13 @@ Lemma lax_day_coherence (L : LaxMonoidalFct C (SetCat@{u p _ _}))
   : is_day_lax (φ₀[L] tt) (LaxDayTensorN L).
 Proof.
   split; [| split].
-  - intros X x. exact (lax_unit_l (hasLaxMonoidalF L) X (tt,x)).
-  - intros X x. exact (lax_unit_r (hasLaxMonoidalF L) X (x,tt)).
-  - intros a b c x y z. exact (lax_assoc (hasLaxMonoidalF L) a b c ((x,y),z)).
+  - intros X x.
+    exact (lax_unit_l (LaxMonoidalFct_hasLaxMonoidalF L) X (tt,x)).
+  - intros X x.
+    exact (lax_unit_r (LaxMonoidalFct_hasLaxMonoidalF L) X (x,tt)).
+  - intros a b c x y z.
+    exact (lax_assoc
+      (LaxMonoidalFct_hasLaxMonoidalF L) a b c ((x,y),z)).
 Qed.
 
 (** Recover the existing complete lax interface from those same operations. *)
@@ -712,8 +716,9 @@ Qed.
 
 Lemma day_lax_tensor_roundtrip
     (L : LaxMonoidalFct C (SetCat@{u p _ _}))
-  : lax_tensorN (hasLaxMonoidalF (DayMonoidLax (LaxDayMonoid L)))
-    ≈N lax_tensorN (hasLaxMonoidalF L).
+  : lax_tensorN
+    (LaxMonoidalFct_hasLaxMonoidalF (DayMonoidLax (LaxDayMonoid L)))
+    ≈N lax_tensorN (LaxMonoidalFct_hasLaxMonoidalF L).
 Proof.
   intros q xy.
   exact (day_restrict_ext tensorF (LaxDayTensorN L) q xy).

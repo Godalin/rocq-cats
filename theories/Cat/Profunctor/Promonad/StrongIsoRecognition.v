@@ -26,8 +26,8 @@ Context (HP : HasPromonadOps P) (HQ : HasPromonadOps Q) (a : StrongProfHomS (MC 
 Context (Hu : ∀ (X Y : C) (f : Hom X Y), a.1 (X,Y) pureᵖ[HP; f] ≈S pureᵖ[HQ; f]).
 Context (Hm : ∀ (X Y Z : C) (x : P (X,Y)) (y : P (Y,Z)),
   a.1 (X,Z) (x ⋙ᵖ[HP] y) ≈S a.1 (X,Y) x ⋙ᵖ[HQ] a.1 (Y,Z) y).
-Context (SP : IsPromonadStrength MC HP (hasProfStrength P)).
-Context (SQ : IsPromonadStrength MC HQ (hasProfStrength Q)).
+Context (SP : IsPromonadStrength MC HP (StrongProf_hasProfStrength P)).
+Context (SQ : IsPromonadStrength MC HQ (StrongProf_hasProfStrength Q)).
 Let K := StrongProfCat C (MC := MC).
 Let SM := StrongProfMonoidal MC HC.
 Let OP := StrongPromonadMonoidObj MC HC P HP SP.
