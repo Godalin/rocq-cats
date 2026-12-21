@@ -62,20 +62,20 @@ Minks.Struct CommSemiring
   extends CommMonoid, Semiring
   with  isCommMagma as isMulComm.
 
-(** A rng uses an additive abelian group. A ring adds a unit for
-    the existing multiplication. Fixing the two operations leaves the
-    relative interface [IsRingOps]. *)
+(** A rng reuses the additive laws and distributivity of a semiring.
+    The zero determines the operation inverted by [hasNeg].
+    A ring adds a multiplicative unit. Fixing the two operations
+    leaves the relative interface [IsRingOps]. *)
 
-(** 无幺环采用加法阿贝尔群。环为已有乘法增加单位元。
-    固定两个运算后剩下相对接口 [IsRingOps]。 *)
+(** 无幺环复用半环的加法定律与分配律。零元确定 [hasNeg]
+    所对应的运算。环再加入乘法单位元。固定两个运算后，
+    剩下相对接口 [IsRingOps]。 *)
 
 Minks.Struct Rng
   extends Semigroup
   with  hasMagma as hasMul,
-        [hasAdd, isAddAssoc, hasZero, hasNeg, isAddComm]
-        : HasAbGroup [baseSet],
-        isDistrib
-        : IsDistributive [baseSet, hasAdd, hasMul].
+        isAddAssoc, hasZero, hasNeg : HasInv,
+        isAddComm, isDistrib.
 
 Minks.Struct Ring
   extends Monoid, Rng
@@ -91,24 +91,21 @@ Minks.Struct CommRing
 
 (** ** Ring Notation
 
-    [RingOps] groups multiplication and the additive commutative
-    monoid for notation and rewriting. Minks discovers the views
-    by matching keys. [1] uses the unit stored by [Semiring].
+    [RingOps] selects addition, multiplication and zero on one
+    setoid. Rewriting selects the laws of that same addition.
+    [1] uses the unit stored by [Semiring].
     Negation uses the inverse stored by [Rng], even when another
     abelian group is available on the same setoid. *)
 
 (** ** 环记号
 
-    [RingOps] 为记号和重写打包乘法与加法交换幺半群。
-    Minks 按键匹配自动发现下列视图，无需给上述结构增加父结构。
+    [RingOps] 在同一广集上选取加法、乘法和零元。
+    重写时取这份加法对应的定律。
     [1] 取自 [Semiring] 的乘法单位元。即使同一广集上还有其他阿贝尔群，
     负号也取 [Rng] 选定的加法逆元。 *)
 
 Minks.Struct RingOps
-  extends Magma
-  with  hasMagma as hasMul,
-        [hasAdd, isAddAssoc, hasZero, isAddComm]
-        : HasCommMonoid [baseSet].
+  with  hasAdd, hasMul, hasZero.
 
 Declare Scope ring_scope.
 Delimit Scope ring_scope with ring.
@@ -134,9 +131,9 @@ Notation "0"
   : ring_scope.
 
 Abbreviation add_assoc
-  := (@mul_assoc _ _ (RingOps_isAddAssoc _)).
+  := (mul_assoc (hasMagma := RingOps_hasAdd _)).
 Abbreviation add_comm
-  := (@mul_comm _ _ (RingOps_isAddComm _)).
+  := (mul_comm (hasMagma := RingOps_hasAdd _)).
 Abbreviation add_zero_l
   := (@mul_unit_l _ _ _ (isUnit (HasUnit := RingOps_hasZero _))).
 Abbreviation add_zero_r

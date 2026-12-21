@@ -44,7 +44,8 @@ End LargeAlphabet.
 Section Levels.
 Universes u e o p.
 Constraint Set < u, u < e, e < o, o < p.
-Context (A : SetC@{u u}) (O : SetC@{o p}) (D : Automaton A O).
+Context (A : SetC@{u u}) (Output : SetC@{o p})
+  (D : Automaton A Output).
 
 Example rewrite_run (w v : FreeMonoid A) (H : w ≈S v) (q : D)
   : run D w q ≈S run D v q.

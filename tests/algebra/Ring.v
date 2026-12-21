@@ -5,6 +5,34 @@ From Cats Require Import
 
 Local Open Scope ring_scope.
 
+(** The three requested keys share one setoid. Zero belongs to
+    addition. The constructor needs no associativity or commutativity. *)
+
+Example minimal_ops (S : SetC) (A M : HasMagma S)
+    (Z : @HasUnit S A)
+  : RingOps_hasZero (MakeRingOps S A M Z) = Z
+  := eq_refl.
+
+Example selected_magma (R : RingOps) (other : HasMagma R)
+  : Magma_hasMagma (R : Magma) = RingOps_hasMul R
+  := eq_refl.
+
+Example minimal_sum (R : RingOps) (x y : R)
+  : x + y = @mul R (RingOps_hasAdd R) x y
+  := eq_refl.
+
+(** A law on multiplication alone cannot justify a sum rewrite. *)
+
+Fail Definition wrong_comm (R : RingOps)
+    (H : @IsCommMagma R (RingOps_hasMul R)) (x y : R)
+  : x + y ≈S y + x
+  := add_comm x y.
+
+Example selected_comm (R : RingOps)
+    (H : @IsCommMagma R (RingOps_hasAdd R)) (x y : R)
+  : x + y ≈S y + x.
+Proof. rewrite add_comm. reflexivity. Qed.
+
 (** A competing group keeps its explicit projection, but ring
     negation always uses the additive inverse chosen by the rng. *)
 

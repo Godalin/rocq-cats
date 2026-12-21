@@ -38,6 +38,12 @@ until their own migration.
   renaming an inherited key, as in `with  hasMagma as hasMul` in `Rng`.
   This gives multiplication its own name alongside addition and preserves
   the original component in the parent view.
+- Reuse registered keys directly when their dependencies determine the
+  intended fields. In [RingOps](../../theories/Algebra/Ring/Core.v),
+  `with  hasAdd, hasMul, hasZero` also supplies the shared setoid.
+  In `Rng`, `isAddAssoc` brings in `hasAdd` and `hasNeg : HasInv`
+  introduces a new component. Keep `extends` when the declared parent
+  view and its packer are part of the interface.
 - Share a choice by inheriting the same component key with the same
   dependencies. In `MonoidalCat` the pentagon and triangle refer to the
   same tensor and associator. A merge can consist entirely of parents.

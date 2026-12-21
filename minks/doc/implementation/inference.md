@@ -33,13 +33,21 @@ batch. This includes views from older structures to the new one.
 ## RingOps
 
 The [Cats ring declarations](../../../theories/Algebra/Ring/Core.v)
-introduce `RingOps` after six structures that contain its keys. The
-declaration names only `Magma` as a parent. No handwritten Canonical
-registration is required for these views.
+introduce `RingOps` after six structures that contain its keys.
+
+```coq
+Minks.Struct RingOps
+  with  hasAdd, hasMul, hasZero.
+```
+
+The closure adds `baseSet` once. Both operations have type
+`HasMagma baseSet`, and `hasZero` depends on `hasAdd`. The alias
+`hasMul` retains the origin of `hasMagma`. The declaration has no
+explicit parent and needs no handwritten Canonical registration.
 
 | Direction | Active registration | Reason |
 | --- | --- | --- |
-| `RingOps → Magma` | Coercion and Canonical | Declared parent and immediate view. |
+| `RingOps → Magma` | Anonymous forward lookup | The imported magma layout matches multiplication. |
 | `Rng → RingOps`, `Semiring → RingOps` | Canonical | Newly discovered covers. Neither source explicitly extends `RingOps`. |
 | `Ring → RingOps`, `CommRng → RingOps`, `CommRing → RingOps` | Explicit map only | A path through `Rng` reaches the same target. |
 | `CommSemiring → RingOps` | Explicit map only | The path through `Semiring` suffices. |
