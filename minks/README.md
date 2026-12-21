@@ -349,10 +349,12 @@ without adding a constructor argument or dropping the view.
   primary base or its primary key maps to the child's primary key.
   Otherwise its `To` and `Of` maps remain explicit, preventing a second
   implicit path. A primary base cannot also be a flattened ancestor.
-- **Canonical Structures.** Every declared ancestor view that preserves
-  the primary base and has projections is canonical. The view copies
-  components by key, even when another field of the same class comes
-  first in the child. This leaves instance search priorities unchanged.
+- **Canonical Structures.** Consider all new named views together with
+  the existing ones. A view must preserve the primary base and its target
+  must have fields. Register it unless two such views through an
+  intermediate structure reach the same target at convertible indices.
+  This applies equally to declared and discovered views. Inserting a
+  structure later leaves earlier registrations intact.
 - **Views inferred from fields.** The command also compares the new
   structure with previously declared structures in the same module.
   Compatible layouts get a named view from the
@@ -360,7 +362,13 @@ without adding a constructor argument or dropping the view.
   typechecks and the name is available. Either structure can have been
   declared first. At each section `End`, discovery runs again for the
   structures being generalized, using their new parameter lists. Such
-  inferred views are explicit.
+  inferred views receive no automatic coercion.
+- **Projection fallback.** If native lookup fails, Minks can recover an
+  ancestor or a strictly smaller compatible layout. It copies fields by
+  key without searching for instances. With qualified names after
+  `Require`, it can construct a view anonymously across modules without
+  opening their coercions or hints. See [projection inference](doc/implementation/canonical-packing.md)
+  for the additional restriction on tactic unification in Rocq 9.3.
 - **Packing from a parent.** Each distinct declared Minks ancestor gets
   a transparent `NameOfParent`. It takes the parent first, then the
   missing components in `MakeName` field order. Their types refer to

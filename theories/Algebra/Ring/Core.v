@@ -110,17 +110,6 @@ Minks.Struct RingOps
         [hasAdd, isAddAssoc, hasZero, isAddComm]
         : HasCommMonoid [baseSet].
 
-(** The forward views fix both operations before instance search. *)
-
-(** 正向视图在实例搜索之前就确定了两个运算。 *)
-
-Canonical SemiringToRingOps.
-Canonical CommSemiringToRingOps.
-Canonical RngToRingOps.
-Canonical CommRngToRingOps.
-Canonical RingToRingOps.
-Canonical CommRingToRingOps.
-
 Declare Scope ring_scope.
 Delimit Scope ring_scope with ring.
 #[local]

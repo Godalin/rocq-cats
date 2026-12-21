@@ -18,12 +18,9 @@ Elpi Db minks.flat.db lp:{{
 
   kind struct-parent type.
   type named-parent inductive -> list id -> struct-parent.
-  kind view-registration type.
-  type explicit-view, coercion-view, canonical-view,
-    coercion-canonical-view view-registration.
+  % Active coercions and canonicals belong to Rocq's tables.
   kind struct-conversion type.
-  type conversion inductive -> inductive -> constant -> view-registration
-    -> struct-conversion.
+  type conversion inductive -> inductive -> constant -> struct-conversion.
 
   % The current key and retired spellings, newest first.
   kind field-names type.
@@ -37,7 +34,7 @@ Elpi Db minks.flat.db lp:{{
   typeabbrev selection (pair gref (option (pair id gref))).
   type primitive list gref -> list (option selection) -> declaration.
   pred declared i:gref, o:declaration.
-  pred recorded-view i:inductive, o:inductive, o:constant, o:view-registration.
+  pred recorded-view i:inductive, o:inductive, o:constant.
   % Projection to canonical origin. The optional declaration name also
   % allows local registrations of the same module key to find its first field.
   typeabbrev key-identity (pair gref id).
@@ -63,9 +60,8 @@ Elpi File minks.spec lp:{{
   % reads the same rows in the defining module's scope.
   pred recorded-views i:inductive, o:list struct-conversion.
   recorded-views I Views :-
-    std.findall (recorded-view I _ _ _) Rows,
-    std.map Rows (r\v\ sigma t c m\ r = recorded-view I t c m,
-      v = conversion I t c m) Views.
+    std.findall (recorded-view I _ _) Rows,
+    std.map Rows (r\v\ sigma t c\ r = recorded-view I t c, v = conversion I t c) Views.
 
   minks.local-info (indt I) (pr Data Views) :-
     declared (indt I) Data, recorded-views I Views.
@@ -175,8 +171,9 @@ Elpi File minks.spec lp:{{
   struct-views I Vs :- declared (indt I) _, !, recorded-views I Vs.
   struct-views I Vs :- minks.scoped-info (indt I) (pr (packed _ _ _ _) Vs).
 
-  pred struct-view i:inductive, i:inductive, o:constant, o:view-registration.
-  struct-view I T C M :- struct-views I Views, std.mem Views (conversion I T C M).
+  pred struct-view i:inductive, o:inductive, o:constant.
+  struct-view I T C :- declared (indt I) _, !, recorded-view I T C.
+  struct-view I T C :- struct-views I Views, std.mem Views (conversion I T C).
 
   pred struct-ancestors i:list struct-parent, o:list inductive.
   struct-ancestors Ps Is :-

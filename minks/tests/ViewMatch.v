@@ -149,7 +149,7 @@ Minks.Mixin Select (A : Type) := { pick : A }.
 Minks.Struct Big (Y : Type) with point : Select [Y], viewTag : HasFlag.
 
 (** [X] is fixed inside the section. Once abstracted, the target can take
-    the source index, and the new explicit view selects the original field. *)
+    the source index. The new view is canonical but is not a coercion. *)
 
 Section Outer.
 Variable unused : nat.
@@ -160,6 +160,11 @@ Fail Check BigToTiny.
 End Inner.
 Check BigToTiny : ∀ X, Big X → Tiny X.
 End Outer.
+Elpi Query minks.struct lp:{{
+  sigma entries coercions\ coq.locate "BigToTiny" View,
+  coq.CS.db entries, std.mem entries (cs-instance _ _ View),
+  coq.coercion.db coercions, not (std.mem coercions (coercion View _ _ _)).
+}}.
 Example selected (X : Type) (b : Big X)
   : Tiny_point X (BigToTiny X b) = Big_point X b
   := eq_refl.
@@ -169,7 +174,7 @@ Elpi Query minks.struct lp:{{
   coq.locate "DischargedViews.Big" (indt Big),
   coq.locate "DischargedViews.Tiny" (indt Tiny),
   coq.locate "DischargedViews.BigToTiny" (const View),
-  struct-view Big Tiny View explicit-view.
+  struct-view Big Tiny View.
 }}.
 
 (** A user declaration later in the section keeps its name when Rocq
@@ -185,3 +190,58 @@ Definition BigToTiny := true.
 End S.
 Check BigToTiny : bool.
 End ReservedViewName.
+
+(** ** Incremental covers
+
+    Inserting [Middle] discovers both neighbors. The old entry stays
+    active. Declaring [Late] afterwards skips the shortcut to [Root]
+    despite the explicit parent, while keeping its ordinary coercion. *)
+
+Module Incremental.
+Minks.Struct Root
+  over  source : Type.
+Minks.Struct Early
+  extends Root
+  with  firstKey : HasFlag, earlyKey : HasFlag.
+Minks.Struct Middle
+  over  source : Type
+  with  firstKey : HasFlag.
+Minks.Struct Late
+  extends Root
+  with  firstKey : HasFlag, lateKey : HasFlag.
+
+Elpi Query minks.inspect lp:{{
+  sigma old mid new\
+  coq.locate "Early" E, inspect-lines "Early" E old,
+  std.mem old "  EarlyToRoot [Coercion, Canonical]",
+  std.mem old "  EarlyToMiddle [Canonical]",
+  coq.locate "Middle" M, inspect-lines "Middle" M mid,
+  std.mem mid "  MiddleToRoot [Canonical]",
+  coq.locate "Late" L, inspect-lines "Late" L new,
+  std.mem new "  LateToRoot [Coercion]",
+  std.mem new "  LateToMiddle [Canonical]".
+}}.
+End Incremental.
+
+(** The index of [Small] is absent from its fields. Only the path
+    ending at [Small true] can factor through [Middle]. *)
+
+Module IndexedCovers.
+Minks.Struct Small (b : bool)
+  with  seedAt : HasFlag.
+Minks.Struct Middle
+  extends Small true
+  with  extraAt : HasFlag.
+Minks.Struct Different
+  extends Small false
+  with  extraAt : HasFlag, lastAt : HasFlag.
+Minks.Struct Same
+  extends Small true
+  with  extraAt : HasFlag, anotherAt : HasFlag.
+
+Elpi Query minks.struct lp:{{
+  coq.locate "DifferentToSmall" D, coq.locate "SameToSmall" S,
+  sigma entries\ coq.CS.db entries, std.mem entries (cs-instance _ _ D),
+  not (std.mem entries (cs-instance _ _ S)).
+}}.
+End IndexedCovers.

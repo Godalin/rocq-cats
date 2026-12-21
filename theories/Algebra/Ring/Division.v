@@ -41,18 +41,6 @@ Minks.Struct DivRing
   with  hasReciprocal
         : HasReciprocal [baseSet, hasAdd, hasZero, hasMul, hasOne].
 
-(** View discovery is local to a module. Expose the inherited
-    operation keys on the carrier of the division ring. *)
-
-(** 视图自动发现限于同一模块。这里在除环的底层广集上
-    指明继承的运算键。 *)
-
-Canonical DivRingToRingOps (D : DivRing)
-  : RingOps
-  := MakeRingOps D (DivRing_hasMul D) (DivRing_hasAdd D)
-       (DivRing_isAddAssoc D) (DivRing_hasZero D)
-       (DivRing_isAddComm D).
-
 (** List the multiplicative commutative monoid first so [mul_comm]
     selects multiplication even though addition also commutes. *)
 
@@ -61,11 +49,6 @@ Canonical DivRingToRingOps (D : DivRing)
 Minks.Struct Field
   extends CommMonoid, CommRing, DivRing
   exports IsField [Ring].
-
-Canonical FieldToRingOps (F : Field)
-  : RingOps
-  := MakeRingOps F (Field_hasMul F) (Field_hasAdd F)
-       (Field_isAddAssoc F) (Field_hasZero F) (Field_isAddComm F).
 
 (** ** Nonzero Elements
 

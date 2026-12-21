@@ -950,10 +950,24 @@ search. An empty tuple requires the interface explicitly.
   In particular, reading a field
   from a pack built with that very field missing makes no progress.
   This local check gives no termination guarantee for arbitrary instances.
-\item \rdefn{Canon-View}. Register each base-preserving view to a
-  nonempty declared ancestor as \ttt{Canonical}. The view copies fields
-  by key, independently of the order of instances of the same class.
-  This applies to direct and indirect ancestors.
+\item \rdefn{Canon-View}. At declaration or Section discharge, let
+  $V$ contain the existing and newly generated named views between
+  layouts that preserve the primary base and have nonempty targets.
+  Exclude whole-base projections. For each new $v:S\to H[B]$ in $V$,
+  register $v$ as \ttt{Canonical} unless $V$ contains a path
+  $$ S \longrightarrow M[C] \longrightarrow H[D[C]] $$
+  through a distinct intermediate family with
+  $\Delta_S\vdash_\Phi H[B]\equiv H[D[C]]$.
+  The three views copy fields by origin. This tests both directions
+  of discovery together and retains prior registrations.
+
+  If native lookup fails, consider
+  $\proj^H_k(?h)\equiv\proj^S_j(s)$ with the same key origin.
+  Require a base-preserving view $v:S\to H$ with the given indices.
+  Use the declared ancestor application when present, otherwise require
+  \ruse{View-Match}. Offer $?h:=v(s)$ to Rocq. This copies every field
+  by key without instance search. The fallback needs neither a name
+  for $v$ nor a shared module. It adds no coercion or table entry.
 \item \rdefn{Canon-Extend}. Consider $\proj^S_j(?s)\equiv t$
   where $?s$ is unknown and native canonical lookup found no solution.
   Each declared ancestor $\mu:H\to S$ preserving the primary base

@@ -98,6 +98,14 @@ Elpi File minks.flat lp:{{
     view-name Child Ancestor Name,
     declare-map Name (fun `child` ChildTy Body) View.
 
+  % Read the target family at this source application, including indices
+  % which do not occur in any stored field.
+  pred view-result i:constant, i:term, o:term.
+  view-result V Source Target :-
+    coq.safe-dest-app Source _ Args, coq.env.global (const V) Head,
+    coq.mk-app Head Args Applied, coq.typecheck Applied (prod _ Domain Body) ok,
+    coq.unify-eq Source Domain ok, pi x\ Target = Body x.
+
   % A packing plan pairs target variables with the source projections
   % supplying them. Named and anonymous packers share this construction.
   pred pack-fields i:inductive, i:list comp, i:inductive,
@@ -167,18 +175,22 @@ Elpi File minks.flat lp:{{
     pi x\ sigma values args\ apply-fields Fs x values,
       std.map Positions (i\v\ std.nth i values v) args, coq.mk-app Ctor args (Body x).
 
-  pred inferred-view i:inductive, i:inductive, o:constant.
-  inferred-view Source Target View :-
+  pred inferred-term i:inductive, i:inductive, o:term, o:term.
+  inferred-term Source Target Term Ty :-
     field-classes Target Small, field-classes Source Large,
     std.length Small N, std.length Large M, N < M,
-    not (struct-view Source Target _ _),
+    coq.env.global (indt Source) Head, coq.typecheck Head Arity ok,
+    inferred-body Arity Head [] Source Target Term,
+    coq.typecheck Term Ty ok.
+
+  pred inferred-view i:inductive, i:inductive, o:constant.
+  inferred-view Source Target View :-
+    not (struct-view Source Target _),
     coq.gref->id (indt Source) From, view-name From Target Name,
     coq.env.fresh-global-id Name Name,
     coq.env.current-path Here, std.append Here [Name] Path,
     std.string.concat "." Path Qualified, coq.locate-all Qualified [],
-    coq.env.global (indt Source) Head, coq.typecheck Head Arity ok,
-    inferred-body Arity Head [] Source Target Term,
-    coq.typecheck Term Ty ok,
+    inferred-term Source Target Term Ty,
     @univpoly! => coq.env.add-const Name Term Ty @transparent! View.
 
   % View-Explicit compares declarations in the current module in both
@@ -189,10 +201,10 @@ Elpi File minks.flat lp:{{
     coq.env.current-path Here,
     std.findall (flat-structure Here _) Previous,
     std.map-filter Previous (row\v\ sigma old view\ row = flat-structure Here old,
-        inferred-view old I view, v = conversion old I view explicit-view) Incoming,
+        inferred-view old I view, v = conversion old I view) Incoming,
     std.map-filter Previous (row\v\ sigma old view\ row = flat-structure Here old,
-        not (std.mem Declared (conversion I old _ _)),
-        inferred-view I old view, v = conversion I old view explicit-view) Outgoing,
+        not (std.mem Declared (conversion I old _)),
+        inferred-view I old view, v = conversion I old view) Outgoing,
     std.append Outgoing Incoming Views.
 
   % ---------------------------------------------------------------------

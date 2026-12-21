@@ -24,6 +24,71 @@ Elpi Query minks.inspect lp:{{
 }}.
 Fail Check (fun M : Algebra.Magma => (M : Algebra.SetC)).
 
+(** A projection equation can use a qualified view without importing
+    the source module's coercions, hints or short names. *)
+
+Definition magma_of {M : Algebra.Magma} (_ : Algebra.Magma_carrier M)
+  : Algebra.Magma := M.
+
+Example qualified_ancestor (G : Algebra.Group) (x : Algebra.Group_carrier G)
+  : magma_of x = Algebra.GroupToMagma G := eq_refl.
+
+Module Independent.
+Set Universe Polymorphism.
+Minks.Struct Operation
+  over  Algebra.carrier : Type
+  with  Algebra.hasEquiv : Algebra.HasEquiv,
+        Algebra.hasMagma : Algebra.HasMagma.
+End Independent.
+Fail Check Independent.GroupToOperation.
+
+Section QualifiedSubset.
+Local Set Universe Polymorphism.
+Definition operation_of {M : Independent.Operation}
+    (_ : Independent.Operation_carrier M) := M.
+Definition projected (G : Algebra.Group) (x : Algebra.Group_carrier G)
+  := operation_of x.
+
+Example qualified_subset@{u e | e < u}
+    (G : Algebra.Group@{u e}) (x : Algebra.Group_carrier G)
+  : Independent.Operation_hasMagma (projected G x) = Algebra.Group_hasMagma G
+  := eq_refl.
+Example other_order@{u e | u < e}
+    (G : Algebra.Group@{u e}) (x : Algebra.Group_carrier G)
+  : Independent.Operation@{u e} := projected G x.
+End QualifiedSubset.
+Fail Check Group.
+
+(** Without a whole base, only the projected key and its ordinary
+    parameter can identify the target. An unrelated key with the same
+    spelling and class is insufficient. *)
+
+Module Selected.
+Minks.Struct Box (A : Type) with value : Algebra.HasPoint [A].
+End Selected.
+Module Choices.
+Minks.Struct Pair (A : Type)
+  with  Selected.value : Algebra.HasPoint [A],
+        valueOfOther : Algebra.HasPoint [A].
+End Choices.
+Module Unrelated.
+Minks.Struct Box (A : Type) with value : Algebra.HasPoint [A].
+End Unrelated.
+
+Section IndexedProjection.
+Context (A : Type) (P : Choices.Pair A).
+Definition select {T : Type} {B : Selected.Box T}
+    (_ : Selected.Box_value T B = Selected.Box_value T B) := B.
+Example same_key
+  : select (eq_refl (Choices.Pair_value A P))
+    = Selected.MakeBox A (Choices.Pair_value A P) := eq_refl.
+Fail Check (select (eq_refl (Choices.Pair_valueOfOther A P))).
+Fail Check (select (T := bool) (eq_refl (Choices.Pair_value A P))).
+Definition unrelated {B : Unrelated.Box A}
+    (_ : Unrelated.Box_value A B = Unrelated.Box_value A B) := B.
+Fail Check (unrelated (eq_refl (Choices.Pair_value A P))).
+End IndexedProjection.
+
 Minks.Struct QualifiedChild
   extends Algebra.Magma.
 Check @MakeQualifiedChild

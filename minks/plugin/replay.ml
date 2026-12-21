@@ -38,7 +38,8 @@ let validate_substitution ind =
 
 let replay_keys =
   let obj = Libobject.superglobal_object "MINKS-CHECK-LAYOUT" ~cache:(fun (ind, changed) ->
-      if changed then validate_substitution ind)
+      if changed then validate_substitution ind;
+      Packing.track ind)
     ~discharge:(fun token -> Some token)
     ~subst:(Some (fun (subst, (ind, changed)) ->
       let next = Mod_subst.subst_ind subst ind in

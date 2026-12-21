@@ -90,6 +90,16 @@ Minks.Struct Right over carrier : Type with rhs : HasPoint.
 Minks.Struct Pair extends Left, Right.
 Minks.Struct Child extends Pair.
 
+(** Only the direct edge enters Rocq's table. The fallback still
+    recovers the second point through the intermediate record. *)
+
+Elpi Query minks.struct lp:{{
+  coq.locate "PairToRight" Direct, coq.locate "ChildToRight" Indirect,
+  sigma entries\ coq.CS.db entries,
+  std.mem entries (cs-instance _ _ Direct),
+  not (std.mem entries (cs-instance _ _ Indirect)).
+}}.
+
 Definition right_point {S : Right} (_ : S) := @point S (Right_rhs S).
 
 Example direct (S : Pair) (x : S)
@@ -98,6 +108,14 @@ Example inherited (S : Child) (x : S)
   : right_point x = @point S (Child_rhs S) := eq_refl.
 Example default_point (S : Pair)
   : (ltac:(typeclasses eauto) : HasPoint S) = Pair_lhs S := eq_refl.
+
+(** [apply] poses a projection problem with a tactic metavariable. *)
+
+Lemma right_refl {S : Right} : @point S (Right_rhs S) = @point S (Right_rhs S).
+Proof. reflexivity. Qed.
+Example inherited_apply (S : Child)
+  : @point S (Child_rhs S) = @point S (Child_rhs S).
+Proof. apply right_refl. Qed.
 End KeyedParents.
 
 (** Only the parent that preserves the primary base contributes a
@@ -113,6 +131,7 @@ Elpi Query minks.struct lp:{{
   coq.locate "PairOfFirst" F, coq.locate "MakePair" D,
   minks.packing-for P (some A) F,
   not (minks.packing-for Q (some B) _),
+  not (minks.forward (pr B Q) _),
   not (minks.packing-for Q none D).
 }}.
 Example right (s : Second)

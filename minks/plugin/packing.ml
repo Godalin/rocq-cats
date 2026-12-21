@@ -16,13 +16,28 @@ let empty = { exact = Index.empty; layout = None }
 let name = "minks-packing"
 let rules = Summary.ref ~name Index.empty
 
-let lookup env field = Index.find_opt env field !rules
+let lookup env field = Option.value ~default:empty (Index.find_opt env field !rules)
+let ( let* ) = Option.bind
+
+(* Keep only the owner and stored arity for the cheap rejection of
+   unrelated equations. Forward lookup also works on qualified names. *)
+let owners = Summary.ref ~name:"minks-fields" Index.empty
+let activate () =
+  if not (List.mem name !Evarconv.active_hooks) then Evarconv.activate_hook ~name
+
+let track ind =
+  activate ();
+  let env = Global.env () in
+  let fields = Records.stored_projections ind in
+  let shape = ind, List.length fields in
+  List.iter (fun p ->
+    owners := Index.add env (Globnames.destConstRef p) shape !owners) fields
+
 let cache registration =
   let env = Global.env () in
-  if not (List.mem name !Evarconv.active_hooks) then Evarconv.activate_hook ~name;
+  activate ();
   let update p f =
-    let r = Option.value ~default:empty (lookup env p) in
-    rules := Index.add env p (f r) !rules in
+    rules := Index.add env p (f (lookup env p)) !rules in
   match registration with
   | Extension (pack, pairs) ->
     List.iter (fun (p,q) ->
@@ -58,12 +73,10 @@ let primary env field r =
 
 (* Inspect reports the same static entries used by the hook. *)
 let rules_for env field =
-  match lookup env field with
-  | None -> []
-  | Some r ->
-    let base = Option.fold ~none:[] ~some:(fun c -> [None, c]) (primary env field r) in
-    Index.fold (fun p pack acc -> (Some (GlobRef.ConstRef p), pack) :: acc)
-      r.exact base
+  let r = lookup env field in
+  let base = Option.fold ~none:[] ~some:(fun c -> [None, c]) (primary env field r) in
+  Index.fold (fun p pack acc -> (Some (GlobRef.ConstRef p), pack) :: acc)
+    r.exact base
 
 let projection env = function
   | ValuePattern.Proj_cs p -> Some (Environ.projection_repr_constant env p)
@@ -95,49 +108,70 @@ let class_head env sigma head =
   | Constr.Const (c, _) -> Typeclasses.is_class env (GlobRef.ConstRef c)
   | _ -> false
 
+let forward_pred = Query.symbol "minks.forward"
 let overlap_pred = Query.symbol "minks.overlap"
 
-(* Only projection names cross into Elpi. The resulting closed packer
-   belongs to this equation, with the universes checked by Rocq. *)
-let overlap sigma field p =
+(* A closed view depends only on the two projections. Keep the query
+   separate from the caller's unresolved universe variables. Instantiate
+   named views as Rocq globals and import only the sort context of an
+   anonymous term, with the same flexibility as a native solution. *)
+let query predicate env sigma field p =
   let open Elpi.API in
   let module R = Elpi_plugin.Rocq_elpi_HOAS in
   let input = GlobRef.ConstRef field, GlobRef.ConstRef p in
-  let ( let* ) = Option.bind in
-  let* answer = Query.run ~sigma "struct" overlap_pred
+  let* answer = Query.run "struct" predicate
       (Elpi.Builtin.pair R.gref R.gref) input in
   let ctx = R.empty_conv_context ~options:(R.default_options ()) answer.state in
   let result = Data.StrMap.find "Result" answer.assignments in
   let state, term, goals = R.lp2constr_closed_ground ~depth:0 ctx
       answer.constraints answer.state result in
-  if goals = [] then Some (R.get_sigma state, term) else None
+  if goals <> [] then None else
+  let local = R.get_sigma state in
+  match EConstr.kind local term with
+  | Constr.Const (c, _) -> Some (Evd.fresh_global env sigma (GlobRef.ConstRef c))
+  | _ ->
+    let* body = EConstr.to_constr_opt local term in
+    let sigma = Evd.merge_sort_context_set Evd.univ_flexible ~src:UState.Internal
+        sigma (Evd.sort_context_set local) in
+    Some (sigma, EConstr.of_constr body)
 
-let projected env sigma field rules p =
-  match Index.find_opt env p rules.exact with
-  | Some pack -> Some (Evd.fresh_global env sigma pack)
-  | None ->
-    match rules.layout, lookup env p with
-    | Some dst, Some { layout = Some src; _ }
-      when not (Environ.QConstant.equal env dst.base src.base)
-        && Structure.projection_nparams env field = Structure.projection_nparams env p ->
-      overlap sigma field p
-    | _ -> None
+(* Only forward views are complete without reverse packing rules. *)
+let forward env sigma field (target, size) p =
+  match Index.find_opt env p !owners with
+  | Some (source, n) when size <= n && not (Environ.QInd.equal env source target) ->
+    query forward_pred env sigma field p
+  | _ -> None
 
-let select env sigma field rules head args =
+let overlap env sigma field rules p =
+  let* dst = rules.layout in
+  let* src = (lookup env p).layout in
+  if Environ.QConstant.equal env dst.base src.base
+     || Structure.projection_nparams env field <> Structure.projection_nparams env p
+  then None else query overlap_pred env sigma field p
+
+let bare_base env sigma field rules proj head args =
+  let* ctor = primary env field rules in
+  let coerced p = Coercionops.coercion_exists (GlobRef.ConstRef p) in
+  if Option.fold ~none:false ~some:coerced proj || class_head env sigma head
+     || has_forward_path env sigma field head || not (stable_head env sigma head args)
+  then None else Some (Evd.fresh_global env sigma ctor)
+
+let select env sigma field owner rules head args =
   let pattern, _, subjects =
     try ValuePattern.of_constr sigma head
     with Constr.DestKO -> ValuePattern.Default_cs, None, [] in
   let proj = projection env pattern in
-  let selected = match Option.bind proj (projected env sigma field rules) with
-    | Some _ as pack -> pack
+  let projected =
+    let* p = proj in
+    match Index.find_opt env p rules.exact with
+    | Some pack -> Some (Evd.fresh_global env sigma pack)
     | None ->
-      let coerced p = Coercionops.coercion_exists (GlobRef.ConstRef p) in
-      match primary env field rules with
-      | Some ctor when not (Option.fold ~none:false ~some:coerced proj
-          || class_head env sigma head || has_forward_path env sigma field head)
-          && stable_head env sigma head args ->
-        Some (Evd.fresh_global env sigma ctor)
-      | _ -> None in
+      match forward env sigma field owner p with
+      | Some _ as view -> view
+      | None -> overlap env sigma field rules p in
+  let selected = match projected with
+    | Some _ -> projected
+    | None -> bare_base env sigma field rules proj head args in
   Option.map (fun pack -> pack, subjects @ args) selected
 
 (* Read the packer's current telescope, including discharged parameters. *)
@@ -161,10 +195,14 @@ let solution env field ((sigma, constant), actual) =
     nparams; params; cvalue_abstraction; cvalue_arguments })
 
 let solve env sigma ((field, _), _, source) (rhs, args) =
-  match lookup env field with
-  | Some r when EConstr.isEvar sigma source ->
-    let head, _ = EConstr.decompose_app sigma (Reductionops.shrink_eta sigma rhs) in
-    Option.bind (select env sigma field r head args) (solution env field)
-  | _ -> None
+  (* Tactic metas can use a complete view. Only evars may introduce
+     further goals for missing components. *)
+  let evar = EConstr.isEvar sigma source in
+  if not (evar || EConstr.isMeta sigma source) then None else
+  let* owner = Index.find_opt env field !owners in
+  let rules = if evar then lookup env field else empty in
+  let head, _ = EConstr.decompose_app sigma (Reductionops.shrink_eta sigma rhs) in
+  let* pack = select env sigma field owner rules head args in
+  solution env field pack
 
 let () = Evarconv.register_hook ~name solve

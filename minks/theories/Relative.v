@@ -233,7 +233,7 @@ Elpi File minks.relative lp:{{
       i:list (pair term term), i:term, o:list term.
   relative-source none _ _ _ _ [].
   relative-source (some Base) Cs Views Env X [T] :-
-    if (std.mem Views (conversion _ Base View _))
+    if (std.mem Views (conversion _ Base View))
       (local-header H, header-global (const View) Head,
        coq.mk-app Head {std.append {header-args H} [X]} T)
       (assemble Base Cs Env T).

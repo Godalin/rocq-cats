@@ -4,8 +4,8 @@ From Minks Require Search.
 
 (** * Inference for packed structures
 
-    Select the forward views for Rocq and the reverse projection pairs
-    for the fallback hook. Explicit packers exist independently of their
+    Register direct coercions and select projection equations for the
+    fallback hook. Explicit packers exist independently of their
     use during unification. *)
 
 Elpi File minks.resolve lp:{{
@@ -17,34 +17,52 @@ Elpi File minks.resolve lp:{{
       (primary-base Cs (comp Child _ _ _ _ _), meets Keys Child)
       true.
 
-  % Declared views already select every component by key. Only
-  % nonempty parents have projections for canonical lookup.
-  pred parent-mode i:list comp, i:list inductive, i:inductive, i:list comp,
-      o:view-registration.
-  parent-mode Cs Parents P Ps Mode :-
-    preserves-base Cs Ps, !,
-    if (std.mem Parents P)
-      (if (Ps = []) (Mode = coercion-view) (Mode = coercion-canonical-view))
-      (if (Ps = []) (Mode = explicit-view) (Mode = canonical-view)).
-  parent-mode _ _ _ _ explicit-view.
-
-  pred ancestor-view i:inductive, i:term, i:list comp, i:list inductive, i:inductive,
-      o:struct-conversion.
-  ancestor-view I ChildTy Cs Parents P (conversion I P View Mode) :-
+  pred ancestor-view i:inductive, i:term, i:list comp, i:inductive, o:struct-conversion.
+  ancestor-view I ChildTy Cs P (conversion I P View) :-
     coq.gref->id (indt I) Child,
     (pi x\ sigma env\ self-env I Cs x env, assemble P Cs env (Body x)),
-    declare-view Child ChildTy P Body View,
-    parent-instance P Ty,
-    open-fields P Ty (ps\ parent-mode Cs Parents P ps Mode).
+    declare-view Child ChildTy P Body View.
 
-  pred register-parent-view i:struct-conversion.
-  register-parent-view (conversion _ _ View Mode) :-
-    if (std.mem [coercion-view, coercion-canonical-view] Mode)
-      (@global! => coq.coercion.declare (coercion (const View) _ _ _))
-      true,
-    if (std.mem [canonical-view, coercion-canonical-view] Mode)
-      (coq.CS.declare-instance (const View))
-      true.
+  % New views are not in the database until the command ends.
+  % Whole-base projections are not maps between component layouts.
+  pred layout-view i:list struct-conversion, i:inductive, o:inductive, o:constant.
+  layout-view New S T C :-
+    (std.mem New (conversion S T C) ; struct-view S T C),
+    not (minks.stored-slot (const C) _).
+
+  pred view-preserves-base i:inductive, i:inductive.
+  view-preserves-base S T :-
+    generic-context S (_\src\ generic-context T (_\dst\ preserves-base src dst)).
+
+  % A path S -> M -> T factors the view only at the same target indices.
+  % All three maps already copy the uniquely identified source fields.
+  pred factored-view i:list struct-conversion, i:inductive, i:inductive, i:constant.
+  factored-view New S T View :-
+    layout-view New S M Left, not (M = T), layout-view New M T Right,
+    view-preserves-base S M, view-preserves-base M T,
+    coq.env.typeof (indt S) Ty, coq.env.global (indt S) Head,
+    open-parameters Ty Head [] (_\source\ sigma mid target indirect\
+      view-result View source target, view-result Left source mid,
+      view-result Right mid indirect, coq.unify-eq target indirect ok).
+
+  % Process both directions of discovery together. Inserting an
+  % intermediate structure never revokes a previously published entry.
+  pred register-covers i:list struct-conversion.
+  register-covers New :-
+    std.forall New (v\ sigma s t ref\ v = conversion s t ref,
+      if (not (minks.stored-projections t []), view-preserves-base s t,
+          not (factored-view New s t ref))
+        (coq.CS.declare-instance (const ref)) true).
+
+  % Follow the exact indices of a declared ancestor, including equal
+  % layouts. For an independent target, require a strict inclusion and
+  % infer its indices by the same rule as a named structural view.
+  minks.forward (pr F P) Term :-
+    minks.same-key F P,
+    minks.stored-slot F (pr T _), minks.stored-slot P (pr S _),
+    view-preserves-base S T,
+    if (struct-view S T View) (coq.env.global (const View) Term)
+      (inferred-term S T Term _).
 
   pred minks.packing-for i:gref, i:option gref, o:gref.
   minks.packing-for F Parent Pack :-
@@ -52,14 +70,13 @@ Elpi File minks.resolve lp:{{
 
   % Each ancestor gives a total plan on its fields. Only copied
   % projections participate in reverse inference.
-  pred pack-from-parent i:id, i:inductive, i:list comp, i:list gref,
+  pred pack-from-parent i:id, i:inductive, i:list comp, i:list gref, i:list inductive,
       i:inductive, o:constant.
-  pack-from-parent Child I Cs Fields P Pack :-
+  pack-from-parent Child I Cs Fields Eligible P Pack :-
     coq.gref->id (indt P) PName, Name is Child ^ "Of" ^ PName,
     map-into P Cs Xs, minks.stored-projections P Ps, std.zip Xs Ps Links,
     pack-fields I Cs P Links Body, declare-map Name Body Pack,
-    if (Links = [_ | _], parent-instance P Ty,
-        open-fields P Ty (ps\ preserves-base Cs ps)) (
+    if (Links = [_ | _], std.mem Eligible P) (
       std.zip {std.map Cs comp-var} Fields ByVar,
       std.map2 Xs Ps (x\q\e\ sigma f\ std.mem ByVar (pr x f), e = pr f q) Patterns,
       minks.packing (const Pack) Patterns) true.
@@ -137,18 +154,24 @@ Elpi File minks.resolve lp:{{
       instance-field c, p = const projection) Guarded,
     if (Guarded = []) true (minks.guard-fields Guarded),
     std.map Ancestors
-      (p\v\ std.assert! (ancestor-view I ChildTy Cs Parents p v)
+      (p\v\ std.assert! (ancestor-view I ChildTy Cs p v)
         "Could not generate an ancestor view") ParentViews,
     std.map-filter Fields (f\v\ sigma ty head base proj c\
       f = pr c proj, c = comp _ _ _ none _ ty, primary-base Cs c,
       coq.safe-dest-app ty head _, coq.env.global (indt base) head,
-      v = conversion I base proj coercion-view) BaseViews,
+      v = conversion I base proj) BaseViews,
     std.append ParentViews BaseViews Declared,
     find-views I Declared OtherViews,
     coq.env.current-path Here,
     record-fact (flat-structure Here I),
     std.append Declared OtherViews Views,
-    std.forall ParentViews register-parent-view,
-    std.map Ancestors (pack-from-parent N I Cs Ps) Packers,
+    % Check the applied parents once for both directions of inference.
+    std.filter Ancestors (p\ sigma ty\ parent-instance p ty,
+      open-fields p ty (ps\ preserves-base Cs ps)) Eligible,
+    std.forall ParentViews (v\ sigma p ref\ v = conversion I p ref,
+      if (std.mem Parents p, std.mem Eligible p)
+        (@global! => coq.coercion.declare (coercion (const ref) _ _ _)) true),
+    register-covers {std.append ParentViews OtherViews},
+    std.map Ancestors (pack-from-parent N I Cs Ps Eligible) Packers,
     packing-layout I Cs Ps.
 }}.

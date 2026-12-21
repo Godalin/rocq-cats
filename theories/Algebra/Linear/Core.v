@@ -55,11 +55,11 @@ Notation "a • x"
   := (scale a%ring x%add)
   : linear_scope.
 
-Minks.Struct LeftModule@{u e l v p k s t}
+Minks.Struct LeftModule@{u e l v p k +}
     (R : Ring@{u e l})
   over  vectors : AbGroup@{v p k}
   with  hasScalarAction
-          : HasScalarAction@{s t k l u e v p} [R, vectors].
+        : HasScalarAction [R, vectors].
 
 (** A field supplies the scalar ring. There is no
     extra operation on the vectors. *)

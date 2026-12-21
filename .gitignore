@@ -6,3 +6,4 @@ _opam
 experiments
 *.synctex.gz
 minks-seminar
+/output/

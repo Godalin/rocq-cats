@@ -56,12 +56,13 @@ let register () =
         "Field binders and exports", Easy "Read the parsed structure declaration."),
       (fun _ ~depth:_ -> (), Some (Syntax.pending ()).layout)), BuiltIn.DocAbove);
     BuiltIn.MLConstants [local_info_pred; recheck_pred; local_origin_pred;
-      local_entry_pred; owned_key_pred; Packing.overlap_pred];
+      local_entry_pred; owned_key_pred; Packing.forward_pred; Packing.overlap_pred];
     BuiltIn.LPCode {|
       pred minks.recheck-layout i:gref, o:bool.
       pred minks.local-entry i:gref, o:key-entry.
       pred minks.local-origin i:gref, o:key-identity.
       pred minks.local-info i:gref, o:module-info.
+      pred minks.forward i:(pair gref gref), o:term.
       pred minks.overlap i:(pair gref gref), o:term.
       pred minks.owned-key i:(pair modpath id), o:gref.
     |};

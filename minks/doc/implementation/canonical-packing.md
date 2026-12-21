@@ -1,12 +1,46 @@
-# Reverse canonical packing
+# Projection inference and reverse packing
 
 A projection equation can determine a missing structure. Rocq tries its
-native canonical table first. Forward views and user-selected canonical
-models keep their usual priority. Minks uses a [fallback hook](../../plugin/packing.ml)
+native canonical table first. Minks uses a [fallback hook](../../plugin/packing.ml)
 to match individual projection pairs and retain the subject of a primitive
 projection.
 
 ## Registration
+
+At declaration and Section discharge, [Resolve.v](../../theories/Resolve.v)
+checks each new named view against the previous views and the entire new
+batch. This includes views from older structures to the new one.
+
+1. Use maps between layouts that preserve the primary base. Exclude
+   whole-base projections and empty targets.
+2. For a candidate `S → T`, look for `S → M` and `M → T`. Read all three
+   applications in the parameter context of `S`. The intermediate path
+   must reach the same target indices by Rocq conversion. Field identity
+   already fixes the copied projections.
+3. Register the candidate as canonical only when no such path exists.
+   Keep prior registrations after inserting an intermediate structure.
+   This computes covers among available named views incrementally.
+   Only declared direct parents can add parent coercions.
+
+For other forward equations, the hook needs only the
+owner and stored field count of each projection. The layout replay token
+maintains that index on `Require`, before any `Import`. The index contains
+no component identities. Elpi resolves those from the original declarations.
+
+Queries receive closed references and run independently of the caller's
+evar map. Rocq instantiates a named view with `Evd.fresh_global`. For an
+anonymous term the hook merges the query's sort context as flexible
+levels. This keeps elaboration of the view from minimizing unrelated
+universes in the caller's proof. The [cocycle regression](../../../tests/cocycle/map_recovery/Universes.v)
+checks independent coefficient levels after a proof uses packed operations.
+
+In Rocq 9.3 the tactic unifier used by `apply` checks
+`CanonicalSolution.is_open_canonical_projection` before calling
+`Evarconv.check_conv_record`. A target projection needs an active native
+entry to reach the hook there. In [ring notation](../../../theories/Algebra/Ring/Core.v),
+declaring `RingOps` discovers `RngToRingOps` and `SemiringToRingOps` as
+covers. The path through `Rng` makes a native entry for `RingToRingOps`
+unnecessary. Ordinary elaboration can reach the hook with an empty table.
 
 [Resolve.v](../../theories/Resolve.v) pairs target variables with source
 projections. [Flat.v](../../theories/Flat.v) uses the same `pack-fields`
@@ -24,7 +58,14 @@ eligible constructor and exact ancestor packers.
 1. **Exact ancestor.** A copied projection selects the corresponding
    parent packer. For example, a carrier projected from a monoid selects
    `GroupOfMonoid`. The packer fixes all the monoid's fields.
-2. **Overlap.** Both single-base layouts must share the base and the
+2. **Forward view.** Match the projected key by origin and preserve the
+   primary base. A declared ancestor fixes its indices, even when the
+   layouts have equal size. Otherwise require strict inclusion and use
+   the field alignment and parameter inference of named structural views.
+   Reuse an existing view when available. An anonymous view is checked
+   for this equation alone. This is the only fallback available for
+   tactic metavariables, since it needs no missing components.
+3. **Overlap.** Both single-base layouts must share the base and the
    requested key, and each must have a key absent from the other.
    For distinct eligible layouts with equal parameter counts, the hook
    sends the two projection references to Elpi. Elpi reads their current
@@ -32,7 +73,7 @@ eligible constructor and exact ancestor packers.
    origin. It rejects missing fields used by later field types. Rocq checks
    the anonymous packer at fresh universes for this equation. The extra
    query avoids storing a second dependency graph or declaring a conversion.
-3. **Bare base.** Only the base projection can select the constructor
+4. **Bare base.** Only the base projection can select the constructor
    directly. Defer to Rocq if unfolding an alias changes the head under
    weak-head beta, delta and zeta reduction. Reject class heads, coercion
    projections and existing forward coercion paths.

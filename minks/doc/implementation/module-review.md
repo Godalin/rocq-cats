@@ -73,7 +73,7 @@ relative to the Minks package. Examples and tests use `Minks.all`.
 | [Mixin.v](../../theories/Mixin.v) | The grammar invokes `plan-mixin` to expand parents, test sharing plans and order ready witnesses through Component and Selection. `select-plan` diagnoses ties and requests a strict replay when no plan succeeds. | [Sharing](../../tests/Sharing.v), `SelectedRight`. |
 | [Struct.v](../../theories/Struct.v) | The grammar invokes `resolve-layout` to merge by origin and add fresh entries. `resolve` diagnoses missing or ambiguous tuples. Flat, Resolve and Relative consume the chosen layout. | [Commands](../../tests/Commands.v) exercises explicit and omitted inputs. |
 | [Flat.v](../../theories/Flat.v) | Struct, Resolve and Relative use Component to match layouts and build records and maps. `find-views` considers both declaration orders in the current module. | [ViewMatch](../../tests/ViewMatch.v), `TaggedToPairAt`. |
-| [Resolve.v](../../theories/Resolve.v) | Struct calls `generate-views` for forward registrations and reverse patterns. It shares `register-fields` with Relative. The packing hook calls back into `overlap-body` for a checked Flat packer. | [CanonicalPacking](../../tests/CanonicalPacking.v), `SelectedBCOfBC`. |
+| [Resolve.v](../../theories/Resolve.v) | Struct calls `generate-views` for forward registrations and reverse patterns. `register-covers` compares named paths at declaration and Section discharge. It shares `register-fields` with Relative. The hook requests forward views by key or a checked packer for an overlap. | [CanonicalPacking](../../tests/CanonicalPacking.v), `SelectedBCOfBC`. |
 | [Relative.v](../../theories/Relative.v) | Struct supplies the default or written selection. `emit-relative` closes fixed inputs, builds the residual Class and maps, and registers eligible instances through Resolve and the bridge. | [Algebra](../../examples/Algebra.v), `IsMonoid [Magma]`. |
 | [Inspect.v](../../theories/Inspect.v) | The public command renders Spec metadata, Component contexts and live Rocq tables. It never reruns the planner. Check which projection each label describes below. | [ComponentInference](../../tests/ComponentInference.v), `Repeated.TwoChoices`. |
 
@@ -86,10 +86,10 @@ relative to the Minks package. Examples and tests use `Minks.all`.
 | [elaboration.ml](../../plugin/elaboration.ml) | Grammar and Builtins use Rocq implicit statuses and the witness mask in `parent_arguments`. Only ordinary positions consume user arguments, even with `@`. | [Commands](../../tests/Commands.v) supplies explicit parent arguments. |
 | [replay.ml](../../plugin/replay.ml) | Builtins query a closed module through Query under `Vernacstate.System.protect`. Grammar installs a `Libobject` token for rechecking substituted identities. | [Modules](../../tests/Modules.v), `Fail Check Magma`. |
 | [builtins.ml](../../plugin/builtins.ml) | Grammar calls `register` once. Typed Elpi conversions pass terms, references and masks to host operations and return declarations, descriptors or search results. | `minks.declare-class` returns the inductive for `HasMagma`. |
-| [query.ml](../../plugin/query.ml) | Replay and Packing use Rocq-Elpi's vernacular interpreter to run a one-input query with a named result. Only overlap passes the caller's evar map. | `minks.local-info` and `minks.overlap`. |
+| [query.ml](../../plugin/query.ml) | Replay and Packing run a one-input query with a named result in an independent Rocq state. | `minks.local-info`, `minks.forward` and `minks.overlap`. |
 | [descriptors.ml](../../plugin/descriptors.ml) | Builtins call `descriptor` to close a field over its header and ordered dependencies for printing and `check`. Rocq compares the reindexed types by conversion. | [Sections](../../tests/Sections.v), `FirstDeclaration.Again`. |
 | [records.ml](../../plugin/records.ml) | Grammar and Builtins use native record elaboration for written Classes and packed telescopes with computed fields. `stored_projections` omits computed fields. | [DeclarationAnchors](../../tests/DeclarationAnchors.v) checks generated names via the glob test. |
-| [packing.ml](../../plugin/packing.ml) | Builtins populate a substitutable projection index. Rocq's `Evarconv` hook looks up exact patterns, asks Query about overlap and guards the base fallback. | [CanonicalPacking](../../tests/CanonicalPacking.v), `CrossPacking`. |
+| [packing.ml](../../plugin/packing.ml) | Layout replay indexes projection owners on `Require`. Builtins index reverse rules on import. Rocq's `Evarconv` hook looks up exact patterns, asks Elpi for forward views and overlaps, and guards the base fallback. | [CanonicalPacking](../../tests/CanonicalPacking.v), `CrossPacking`. |
 | [projections.ml](../../plugin/projections.ml) | Builtins install patterned external hints and cuts in Rocq's hint DB. Section replay rebuilds the pattern. Search and Inspect call `enabled` to check the named hint. | [ComponentInference](../../tests/ComponentInference.v), `PackedPoint`. |
 
 ## Three traces against the [formal rules](../formal-semantics.tex)
@@ -166,7 +166,7 @@ same key in [ComponentInference](../../tests/ComponentInference.v).
 | `Two_leftPoint` | explicit | instance |
 | `TwoChoices_leftPoint` | instance | explicit |
 
-For views, the recorded mode remains useful for generation. The report
-checks Rocq's coercion and canonical tables independently. In
+View metadata keeps the source, target and map. The report checks
+Rocq's coercion and canonical tables independently. In
 [Modules](../../tests/Modules.v), qualified lookup finds `MagmaToSetC`
 before import. Only after import does Rocq insert the coercion.

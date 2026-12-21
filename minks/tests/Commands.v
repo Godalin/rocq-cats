@@ -556,7 +556,9 @@ Example later_view_preserves_point (S : LaterPointed)
     = LaterPointed_chosenPoint S
   := eq_refl.
 
-Fail Check (λ S : EarlierPointed, (S : LaterPoint)).
+Example earlier_projection (S : EarlierPointed)
+  : (S : LaterPoint) = EarlierPointedToLaterPoint S
+  := eq_refl.
 Fail Check LaterPointToEarlierPointed.
 
 (** The imported mixin still exposes the implicit carrier generalized by Rocq. *)

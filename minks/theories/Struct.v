@@ -62,11 +62,9 @@ Elpi Accumulate lp:{{
     coq.safe-dest-app T _ Args, std.map Args argument-label Labels,
     resolve-parents Ts Ps Named.
 
-  pred ancestor-type i:inductive, i:term, i:list term, i:inductive, o:(pair inductive term).
-  ancestor-type I Ty Args Parent (pr Parent Result) :-
-    struct-view I Parent C _, coq.env.global (const C) View,
-    coq.mk-app View Args Applied, coq.typecheck Applied (prod _ Source Body) ok,
-    coq.unify-eq Ty Source ok, pi x\ Result = Body x.
+  pred ancestor-type i:inductive, i:term, i:inductive, o:(pair inductive term).
+  ancestor-type I Ty Parent (pr Parent Result) :-
+    struct-view I Parent C, view-result C Ty Result.
 
   % Read the instances of the parents and of their ancestors. Two paths to
   % the same declared ancestor must agree on its inputs.
@@ -76,8 +74,8 @@ Elpi Accumulate lp:{{
     if (parent-instance I Prior)
       (std.assert-ok! (coq.unify-eq Ty Prior) "Incompatible applications of a shared parent",
        scope-parents Rest Goal)
-      (struct-spec I Ps _, struct-ancestors Ps Parents, coq.safe-dest-app Ty _ Args,
-       std.map Parents (ancestor-type I Ty Args) More,
+      (struct-spec I Ps _, struct-ancestors Ps Parents,
+       std.map Parents (ancestor-type I Ty) More,
        parent-instance I Ty => scope-parents {std.append More Rest} Goal).
 
   % ---------------------------------------------------------------------
@@ -445,8 +443,8 @@ Elpi Accumulate lp:{{
   typeabbrev export-request (pair id (option (list id))).
 
   pred save-view i:struct-conversion.
-  save-view (conversion Source Target Ref Mode) :-
-    record-fact (recorded-view Source Target Ref Mode).
+  save-view (conversion Source Target Ref) :-
+    record-fact (recorded-view Source Target Ref).
 
   pred field-row i:comp, o:field-names.
   field-row (comp _ Key History _ _ _) (field-names Key History).
@@ -526,7 +524,8 @@ Elpi Accumulate lp:{{
     coq.locate Name (indt I), coq.env.current-path Here,
     refresh-key-header I,
     refresh-relative-arguments Name I,
-    flat-structure Here I, find-views I [] Views, std.forall Views save-view.
+    flat-structure Here I, find-views I [] Views,
+    register-covers Views, std.forall Views save-view.
   main [upoly-const-decl ID none Arity UD, int Count] :- !,
     struct-universes UD => open-header Arity [] ID Count.
   main _ :- usage.

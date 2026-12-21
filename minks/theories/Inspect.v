@@ -220,7 +220,7 @@ Elpi Accumulate lp:{{
     (parent-classes Classes => std.map2 Cs Projections (field-lines Env Parents) FieldRows),
     coq.coercion.db Coercions, coq.CS.db Canonicals,
     std.map Views (v\l\ sigma ref coercible canonical label\
-      v = conversion _ _ ref _,
+      v = conversion _ _ ref,
       if (std.mem Coercions (coercion (const ref) _ _ _)) (coercible = tt) (coercible = ff),
       if (std.mem Canonicals (cs-instance _ _ (const ref))) (canonical = tt) (canonical = ff),
       registration-label coercible canonical label,
