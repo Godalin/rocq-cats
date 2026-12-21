@@ -181,6 +181,9 @@ Elpi File minks.flat lp:{{
     coq.typecheck Term Ty ok,
     @univpoly! => coq.env.add-const Name Term Ty @transparent! View.
 
+  % View-Explicit compares declarations in the current module in both
+  % directions. Importing a module makes its metadata available for
+  % explicit use but does not add candidates to this enumeration.
   pred find-views i:inductive, i:list struct-conversion, o:list struct-conversion.
   find-views I Declared Views :-
     coq.env.current-path Here,

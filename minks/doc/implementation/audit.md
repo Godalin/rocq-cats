@@ -2,6 +2,7 @@
 
 The audit follows the [declaration rules](../formal-semantics.pdf).
 The examples and regressions check their implementation on Rocq 9.3.
+For the reverse lookup, see the [module index and call paths](module-review.md).
 
 ## Command and registration order
 
@@ -269,6 +270,10 @@ symmetric interface supplies the exact choices used by the monoid category.
 Cut each export projection followed by its own constructor. An extraction
 requires a determined source. The repeated-field tests check packed and exported
 projections, including a later law whose earlier counterpart is fixed.
+The `PackedPoint` and `ExportedPoint` sections remove one hint at a time
+and check the labels returned by `inspect-lines` against the selected
+witnesses. [Modules.v](../../tests/Modules.v) checks the base and parent
+view labels before and after importing the module.
 The local restriction instance in the overlap test illustrates how adding a
 direct interface-to-interface hint can introduce a separate search cycle.
 

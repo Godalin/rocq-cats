@@ -1,5 +1,8 @@
 # Minks implementation guide
 
+Use the [module review](module-review.md) to locate a rule's owner,
+its callers and the tests that exercise it.
+
 ## Generate from the checked signature
 
 - Use the selected components, their dependencies and ordinary parameters.
