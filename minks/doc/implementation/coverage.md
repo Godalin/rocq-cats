@@ -23,6 +23,7 @@ from these checks.
 
 | Rule | Start in | Regression |
 | --- | --- | --- |
+| Key-Close | [Spec](../../theories/Spec.v) · `reference-key`, [Struct](../../theories/Struct.v) · `supply-field` | [KeyClosure](../../tests/KeyClosure.v) checks shared dependencies, repeated roles, aliases, constructor order and ordinary inputs across Section discharge. |
 | Whole-Base | [Struct](../../theories/Struct.v) · `resolve-layout` | [Bases](../../tests/Bases.v) exercises two bases, repeated heads and the first implicit path. [NativeParents](../../tests/NativeParents.v) covers primitive projections and transparent aliases. |
 | Key-New, Key-Reuse | [Spec](../../theories/Spec.v) · `key-descriptor`, [Descriptors](../../plugin/descriptors.ml) · `check` | [Commands](../../tests/Commands.v) compares `FlagA` and `FlagB`, aliases and reordered dependencies. [Modules](../../tests/Modules.v) checks substituted layouts. |
 | Key-Rename | [Struct](../../theories/Struct.v) · `share-names`, `register-aliases` | [AlgebraChecks](../../tests/AlgebraChecks.v) covers both diamond orders, competing renames, retired keys, a packed export and Section discharge. |

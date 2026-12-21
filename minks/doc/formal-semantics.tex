@@ -61,7 +61,7 @@ and worked examples.
 \ruse{Struct-Univ}, \ruse{Univ-Assemble}.\par
 \textit{Mixin signatures.} \ruse{Mixin-Ext}, \ruse{Parent-Scan},
 \ruse{Witness-Share}, \ruse{Binder-Order}, \ruse{Expand-Field}.\par
-\textit{Structure signatures.} \ruse{Key-New}, \ruse{Key-Reuse},
+\textit{Structure signatures.} \ruse{Key-New}, \ruse{Key-Reuse}, \ruse{Key-Close},
 \ruse{Whole-Base}, \ruse{Parent-Inst}, \ruse{Parent-Union}, \ruse{Key-Rename}, \ruse{Ancestor-Agree},
 \ruse{Struct-Pack}, \ruse{With-Assembly}, \ruse{Export-Fix},
 \ruse{Export-Common}.\par
@@ -111,7 +111,7 @@ and $\iota$ for a universe instance. The sort and field body use Rocq syntax.
   \mathit{component} &::=& \mathit{key}\ \langle\ttt{as}\ \mathit{proj}\rangle\
  \ttt{:}\ \mathit{mixin}\langle\iota\rangle\
  \langle\ttt{[}\overline{\mathit{input}}\ttt{]}\rangle\\
-  &&\mid \mathit{key}\ \ttt{as}\ \mathit{newKey}\\
+  &&\mid \mathit{key}\mid \mathit{key}\ \ttt{as}\ \mathit{newKey}\\
   &&\mid \langle\ttt{[}\overline{\mathit{key}}\ttt{]}\rangle\
     \langle\ttt{as}\ \ttt{[}\overline{\mathit{proj}}\ttt{]}\rangle\
     \ttt{:}\ \mathit{interface}\langle\iota\rangle\
@@ -231,7 +231,9 @@ A primitive mixin entry adds one field to the current layout. Its key
 may already be registered (\ruse{Key-Reuse}). The optional \ttt{as} names its
 projection. An explicit list takes parameters or available fields in
 mixin-parameter order. Omitting the brackets requests field inference.
-An entry without a colon renames an available field key for subsequent
+A key alone requests an existing component and its dependencies
+(\ruse{Key-Close}). The form $\mathit{key}\ \ttt{as}\ \mathit{newKey}$
+renames an available field key for subsequent
 entries, exports and descendants (\ruse{Key-Rename}).
 A relative interface binds its remaining components together. The optional
 lists to the left of the colon give their new keys and projection names in
@@ -564,6 +566,23 @@ Intersection and union preserve dependency closure. Thus
 $\mathcal L_\Gamma$ is a distributive lattice. Extending the registry
 with fresh keys preserves old selections and their order.
 
+\rdefn{Key-Close}. Resolve a bare key, including visible renames, to
+one origin $k$. Reject a missing or ambiguous origin. For a layout
+$A$ in the same ordinary context, the resulting layout $A'$ satisfies
+$$
+ \keys(A')=\keys(A)\cup{\downarrow}k,\qquad
+ {\downarrow}k=\{d\in K_\Gamma\mid d\preceq_\Gamma k\}.
+$$
+Match the written header to the suffix of the registered telescope by
+\ruse{Key-Reuse}. The prefix must select a unique subsequence of Section
+assumptions in order, retaining the identities of still open inputs.
+Visit dependencies depth first, siblings in canonical key order.
+Substitute each chosen field into the remaining telescope.
+Reuse compatible identities and append each missing field once.
+Apply \ruse{Key-Rename} for a requested alias. A field inserted only as
+a dependency may be requested once later in place. Reject a repeated
+written binding, an inherited root or a retired spelling.
+
 A checked layout denotes its set of component identities. Constructor
 order, projection names and the chosen inheritance paths are information
 about its presentation. Two independently declared structures can denote
@@ -670,7 +689,8 @@ the projection. Dependencies and exports continue to use the original key.
 Among inherited fields whose dependencies are ready,
 prefer keys shared by several direct parents, then first occurrence in
 parent and field order. Process local entries in source order, appending
-one fresh field for each direct mixin. Assembly of
+one fresh field for each direct mixin. Apply \ruse{Key-Close} at each
+bare reference. Assembly of
 an export follows \ruse{With-Assembly}.
 
 A different direct-parent order can change constructor and export

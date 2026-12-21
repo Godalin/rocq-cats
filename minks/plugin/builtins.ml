@@ -66,7 +66,7 @@ let register () =
       pred minks.local-info i:gref, o:module-info.
       pred minks.forward i:(pair gref gref), o:term.
       pred minks.overlap i:(pair gref gref), o:term.
-      pred minks.owned-key i:(pair modpath id), o:gref.
+      pred minks.owned-key i:(pair modpath (pair id bool)), o:list gref.
     |};
     BuiltIn.MLCode (Pred ("minks.mixin-parents",
       Out (list Rocq.gref, "Parents", Easy "Read the parents of the mixin being declared."),
@@ -207,8 +207,8 @@ let register () =
       "Read the first declaration of a stored projection's component." local_entry_pred owner;
     scoped "minks.scoped-origin" Rocq.gref "key-identity"
       "Read the origin projection and original key of a stored projection." local_origin_pred owner;
-    scoped "minks.scoped-key" (pair Rocq.modpath BuiltInData.string) "gref"
-      "Read the original projection of a key declared in a module." owned_key_pred fst;
+    scoped "minks.scoped-key" (pair Rocq.modpath (pair BuiltInData.string Elpi.Builtin.bool)) "list gref"
+      "Find key declarations and optionally aliases in a closed module." owned_key_pred fst;
     scoped "minks.scoped-info" Rocq.gref "module-info"
       "Read the metadata of a structure from its defining module." local_info_pred owner;
     BuiltIn.MLCode (Pred ("minks.stored-slot",

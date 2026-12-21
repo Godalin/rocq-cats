@@ -210,7 +210,7 @@ missing field structure. See [Linear.v](examples/Linear.v).
   Inheritance and inspection reject missing or inconsistent entries. An empty structure records an empty table.
   An empty parent list contributes zero fields.
 - **Component identity.** A named key belongs to its declaring Rocq module.
-  A bare binding first reuses a key declared in the current module, then
+  An unqualified typed binding first reuses a key declared in the current module, then
   looks for a unique visible key of that name. `Import` and `Require
   Import` open a module's keys; `Require` alone leaves them qualified.
   If no key is visible, the binding declares one in the current module.
@@ -228,6 +228,18 @@ missing field structure. See [Linear.v](examples/Linear.v).
   Unused header parameters count. Two roles of the same type can use
   different keys. For example, applying a two-point parent at `X X` keeps
   both point fields and every law's selection.
+- **Existing keys.** Write `with isSemigroup` to request the registered
+  component and all its dependencies. In [Algebra](examples/Algebra.v)
+  this gives `carrier, hasEquiv, hasMagma, isSemigroup`. No parent or
+  extra law is requested. Mix references with ordinary entries, for
+  example `with hasMagma, hasMagma as op, isSemigroup, extra : HasPoint`.
+  A reference must resolve to one visible origin. Several renames of that
+  origin agree. Qualify ambiguous names with their module.
+  The written header matches the final ordinary parameters in order,
+  including binding kinds. A missing prefix must come from a unique
+  ordered selection of Section assumptions. Open Section inputs retain
+  their identities. If two variables fit, use a typed entry with explicit
+  inputs, such as `selected : HasPoint [A]`.
 - **Local freshness.** A written key must be fresh among inherited fields,
   retired names and earlier entries in the current declaration. Applying a
   parent specializes its existing fields. Writing a new `with` entry,
@@ -251,9 +263,12 @@ missing field structure. See [Linear.v](examples/Linear.v).
      flattened fields in order and merge matching keys. Place components
      common to two or more direct parents before the other inherited
      components, keeping their first-encounter order within each group.
-  3. Append any new `with` components in declaration order. `MakeName` takes
-     these fields in the resulting order.
-- **Argument resolution.** At a `with` entry, the available fields are
+  3. Process `with` entries from left to right. For an existing key visit
+     each dependency depth first, siblings in canonical key order, before
+     the key itself. Reuse compatible fields by identity. A dependency
+     inserted implicitly may itself be requested once later, without
+     moving it. `MakeName` takes the fields in the resulting order.
+- **Argument resolution.** At a typed `with` entry, the available fields are
   the `over` bases, inherited fields and preceding entries in `with`.
   A bracketed argument list can also name a declaration parameter or a
   visible section assumption.

@@ -63,6 +63,7 @@ through record generation and key registration.
 | Parent applications | `declare-struct`, `scope-parents` | The actual arguments of a shared ancestor must convert on both paths. |
 | Stored fields | `resolve-layout`, `merge-parents` | Local whole bases come first. Shared inherited fields precede the other inherited fields, in stable order. |
 | Written entries | `add-entries`, `add-batch` | Follow renames, retired spellings and the earlier values substituted in each batch. |
+| Existing keys | `reference-key`, `key-inputs`, `supply-deps` | Open the same descriptor as Inspect. Substitute the selected variables in dependency order. Only an implicitly inserted field can be requested again. |
 | Argument selection | `resolve`, `selection-message` | Written inputs can name parameters. Omission searches fields and requires one legal tuple. |
 | Record | `declare-layout`, [Flat.v](../../theories/Flat.v) | `declare-packed` uses the native record bridge in [records.ml](../../plugin/records.ml). Computed parent views add no stored fields. |
 | Publication | `register-keys`, `register-aliases`, `register-structure` | Origins and the provisional layout are visible while views, packers and exports are built. The completed declaration records the results. |

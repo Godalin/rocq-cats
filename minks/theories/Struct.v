@@ -26,17 +26,20 @@ Elpi Accumulate lp:{{
   usage :-
     coq.error "Usage: Minks.Struct Name [over key : TypeHead arg ..., ...]"
       "[extends Parent arg ..., ...]"
-      "[with key : Mixin | old as new | [keys] : Export, ...]"
+      "[with key | key : Mixin | old as new | [keys] : Export, ...]"
       "[exports Interface [key, ...], ...].".
 
   kind pending-slot type.
+  type request id -> gref -> pending-slot.
   type rename id -> id -> pending-slot.
   type pending slot-binder -> term -> option (list id) -> pending-slot.
 
   % Rejoin parsed binders with elaborated heads in grammar order.
-  % Renaming an existing key consumes no term.
+  % References and renames consume no term.
   pred field-terms i:list (pair slot-binder (option (list id))), i:list argument, o:list pending-slot.
   field-terms [] [] [].
+  field-terms [pr (key-ref Raw) none | Fs] Args [request Key Origin | Slots] :- !,
+    reference-key Raw Key Origin, field-terms Fs Args Slots.
   field-terms [pr (renamed-keys K N) none | Fs] Args [rename K N | Slots] :- !,
     field-terms Fs Args Slots.
   field-terms [pr Binder Deps | Fs] [trm M | Args] [pending Binder M Deps | Slots] :-
@@ -300,13 +303,75 @@ Elpi Accumulate lp:{{
   source-class none [].
   source-class (some P) [origin O] :- projection-origin P O.
 
-  % Introduce the fields of a telescope under the given keys.
+  % Bind one checked field for both written and recovered telescopes.
+  pred bind-field i:id, i:list identity, i:term, i:list comp, i:(list comp -> term -> prop).
+  bind-field Key Class Ty Cs K :-
+    std.assert-ok! (coq.typecheck-ty Ty _) ("Ill-typed component " ^ Key),
+    mixin-head Ty Head, coq.id->name Key Name,
+    @pi-decl Name Ty x\ K {std.append Cs [comp Class Key [] Head x Ty]} x.
+
   pred add-batch i:term, i:list (pair id (option gref)), i:list comp, i:(list comp -> prop).
   add-batch _ [] Cs K :- K Cs.
   add-batch (prod _ Ty B) [pr Key Source | Bs] Cs K :-
-    std.assert-ok! (coq.typecheck-ty Ty _) ("Ill-typed component " ^ Key),
-    source-class Source Class, mixin-head Ty Head, coq.id->name Key Name,
-    @pi-decl Name Ty x\ add-batch (B x) Bs {std.append Cs [comp Class Key [] Head x Ty]} K.
+    source-class Source Class,
+    bind-field Key Class Ty Cs (cs\x\ add-batch (B x) Bs cs K).
+
+  % Match the entire written header positionally. Only the preceding
+  % parameters can come from the Section, in declaration order. An open
+  % assumption still names its own variable until discharge.
+  pred key-args i:list (option implicit_kind), i:list constant,
+      i:list header-binder, i:term, o:list term.
+  key-args [] _ [] _ [].
+  key-args [some Kind | Ks] _ [binder _ Kind _ X | H] (prod _ _ B) [X | Xs] :-
+    key-args Ks [] H (B X) Xs.
+  key-args [Mode | Ks] Vars H (prod N _ B) [X | Xs] :-
+    std.length Ks Count, std.length H Written, Count >= Written,
+    std.appendR _ [V | Rest] Vars,
+    if (Mode = none) (coq.name->id N Name, coq.gref->id (const V) Name) true,
+    X = global (const V),
+    key-args Ks Rest H (B X) Xs.
+
+  pred open-inputs i:list term, i:term, o:term.
+  open-inputs [] T T.
+  open-inputs [X | Xs] (prod _ Dom B) T :-
+    coq.typecheck X Actual ok, coq.unify-eq Dom Actual ok,
+    open-inputs Xs (B X) T.
+
+  pred key-inputs i:id, i:list (option implicit_kind), i:term, o:term.
+  key-inputs Key Modes T Fields :-
+    local-header H, coq.env.section-variables Section,
+    std.filter Section (v\ coq.env.const-body v none) Vars,
+    std.findall (key-args Modes Vars H T _) Rows,
+    % Check in the declaration's universe context, retaining only the
+    % constraints of the unique match.
+    std.map Rows (r\xs\ r = key-args _ _ _ _ xs) Candidates,
+    std.filter Candidates (xs\ not (not (open-inputs xs T _))) Matches,
+    if (Matches = [Args]) (open-inputs Args T Fields)
+      (if (Matches = []) (Reason = "No matching parameters for")
+         (Reason = "Ambiguous parameters for"),
+       coq.error Reason Key "in this context. Supply a matching header or a typed entry with explicit inputs.").
+
+  % An implicitly added dependency may itself be requested later.
+  % Distinguish it from a parent field and from a written binding.
+  pred implied i:term.
+
+  % Insert a missing identity once. An existing field may have a
+  % different local spelling, but must have the same dependent type.
+  pred supply-field i:key-identity, i:term, i:list comp, i:(list comp -> term -> prop).
+  supply-field (pr P Key) Ty Cs K :-
+    if (class-comp Cs [origin P] C)
+      (C = comp _ _ _ Head X Old,
+       if (compatible Cs Head Old Ty) true (coq.error "Incompatible dependency:" Key),
+       K Cs X)
+      (require-fresh Cs Key,
+       bind-field Key [origin P] Ty Cs (cs\x\ implied x => K cs x)).
+
+  % The descriptor already orders the transitive dependencies. Substitute
+  % each selected field before opening the next dependent type.
+  pred supply-deps i:list key-identity, i:term, i:list comp, i:(list comp -> term -> prop).
+  supply-deps [] Ty Cs K :- K Cs Ty.
+  supply-deps [D | Ds] (prod _ Ty Tail) Cs K :-
+    supply-field D Ty Cs (cs\x\ supply-deps Ds (Tail x) cs K).
 
   % Specialize a virtual mixin's constructor and introduce its residual
   % telescope. A primitive mixin uses the same insertion path with one
@@ -344,6 +409,16 @@ Elpi Accumulate lp:{{
   pred add-entries i:list pending-slot, i:list comp, i:list local-row, i:list id,
       i:(list comp -> list local-row -> list id -> prop).
   add-entries [] Cs Ls Rs K :- K Cs Ls Rs.
+  add-entries [request Key Origin | Slots] Cs Ls Rs K :-
+    std.assert! (key-descriptor Origin (triple _ (quadruple Id Modes _ Deps) T))
+      ("Missing component descriptor for " ^ Key),
+    Id = pr Origin Original, key-inputs Key Modes T Fields,
+    if (Key = Original) (Next = Slots) (Next = [rename Original Key | Slots]),
+    supply-deps Deps Fields Cs (cs\ty\
+      supply-field Id ty cs (all\x\
+        if (implied x, not (std.mem Ls (local-row x _ _ _)), keyed all Original _)
+          true (coq.error "Component already present or retired:" Key),
+        add-entries Next all [local-row x Original (some Origin) none | Ls] Rs K)).
   add-entries [rename Old New | Slots] Cs Ls Rs K :-
     require-fresh Cs New,
     if (keyed Cs Old C) true (coq.error "No current field named" Old),

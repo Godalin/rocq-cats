@@ -147,30 +147,57 @@ Elpi File minks.spec lp:{{
     coq.env.indt I tt N _ _ _ _,
     registered-header I N Kinds, recheck-layout I Kinds.
 
-  minks.owned-key (pr MP Key) P :-
-    visible-key Key P, coq.gref->path P {coq.modpath->path MP}.
+  % A bare reference may select a rename. Typed declarations still bind
+  % only registered keys, so an alias never creates a global reservation.
+  pred key-path i:id, i:bool, o:gref, o:list string.
+  key-path K Aliases P Path :-
+    (visible-key K P ; Aliases = tt, field-alias K C, P = const C),
+    coq.gref->path P Path.
+
+  pred key-matches i:id, i:bool, i:list string, o:list gref.
+  key-matches K Aliases Path Ps :-
+    std.findall (key-path K Aliases _ Path) Rows,
+    std.map Rows (r\p\ r = key-path _ _ p _) Ps.
+
+  minks.owned-key (pr MP (pr K Aliases)) Ps :-
+    key-matches K Aliases {coq.modpath->path MP} Ps, Ps = [_ | _].
 
   % A path still under construction can already contribute visible rows.
   % Resolve closed paths using Rocq's module names, including module aliases.
-  pred qualified-key i:list string, i:id, o:gref.
-  qualified-key Prefix K P :-
+  pred qualified-keys i:list string, i:id, i:bool, o:list gref.
+  qualified-keys Prefix K Aliases Ps :-
     std.string.concat "." Prefix Name, coq.locate-all Name Matches,
     if (std.mem Matches (loc-modpath MP))
-      (if (minks.owned-key (pr MP K) P) true (minks.scoped-key (pr MP K) P))
-      (visible-key K P, coq.gref->path P Path, std.appendR _ Prefix Path,
-       coq.env.current-path Here, std.appendR Path _ Here).
+      (Arg = pr MP (pr K Aliases),
+       if (minks.owned-key Arg Ps) true (minks.scoped-key Arg Ps))
+      (key-path K Aliases _ Path, std.appendR _ Prefix Path,
+       coq.env.current-path Here, std.appendR Path _ Here,
+       key-matches K Aliases Path Ps).
 
-  % An unqualified key in the current module shadows imported names.
-  % Return all remaining matches for the caller to diagnose or display.
-  pred lookup-key i:id, o:id, o:list string, o:list gref.
-  lookup-key Name Short Prefix Keys :-
+  % A spelling in the current module shadows imported names.
+  pred lookup-paths i:bool, i:id, o:id, o:list string, o:list gref.
+  lookup-paths Aliases Name Short Prefix Keys :-
     rex.split "[.]" Name Parts, std.rev Parts [Short | Rev], std.rev Rev Prefix,
     if (Prefix = [])
-      (coq.env.current-path Here,
-       if (visible-key Short P, coq.gref->path P Here) (Keys = [P])
-         (std.findall (visible-key Short _) Rows,
-          std.map Rows (r\p\ r = visible-key Short p) Keys))
-      (if (qualified-key Prefix Short P) (Keys = [P]) (Keys = [])).
+      (coq.env.current-path Here, key-matches Short Aliases Here Local,
+       if (Local = []) (
+         std.findall (key-path Short Aliases _ _) Rows,
+         std.map Rows (r\p\ r = key-path _ _ p _) Keys)
+         (Keys = Local))
+      (if (qualified-keys Prefix Short Aliases Ps) (Keys = Ps) (Keys = [])).
+
+  pred lookup-key i:id, o:id, o:list string, o:list gref.
+  lookup-key Name Short Prefix Keys :- lookup-paths ff Name Short Prefix Keys.
+
+  % Several aliases are unambiguous when they reach the same origin.
+  pred reference-key i:id, o:id, o:gref.
+  reference-key Name Short Origin :-
+    lookup-paths tt Name Short _ Paths,
+    if (Paths = [P | Rest]) (
+      projection-origin P Origin,
+      if (std.forall Rest (q\ projection-origin q Origin)) true
+        (coq.error "Ambiguous component reference:" Name Paths))
+      (coq.error "Unknown component reference:" Name).
 
   % Only a missing unqualified name introduces a fresh key. A qualified
   % name must select an existing declaration.

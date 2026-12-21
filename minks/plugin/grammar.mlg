@@ -86,7 +86,7 @@ let polymorphic = CAst.make ("universes", Attributes.VernacFlagList
 
 (* Pass the number of flattened parents with the header. The pending
    term stream starts with those applications, then the whole bases and
-   mixin heads. A rename consumes no term. *)
+   mixin heads. Renames and key references consume no term. *)
 let declare_struct ((name, universes), binders, bases, parents, slots, exports) =
   let record_id = record_name (name, universes) in
   let header = record_id, binders in
@@ -171,6 +171,7 @@ GRAMMAR EXTEND Gram
             | None -> (Syntax.Rename (k, n), None), None
             | Some rhs -> slot (Syntax.Single (k, Some n)) rhs }
       | key = qualid; rhs = slot_rhs -> { slot (Syntax.Single (key_name key, None)) rhs }
+      | key = qualid -> { (Syntax.Reference (key_name key), None), None }
       | ks = slot_keys; ns = OPT [ "as"; ns = slot_names -> { ns } ]; rhs = slot_rhs ->
           { slot (Syntax.Batch (Some ks, ns)) rhs }
       | "as"; ns = slot_names; rhs = slot_rhs ->

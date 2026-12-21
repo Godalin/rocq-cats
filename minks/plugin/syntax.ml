@@ -1,6 +1,7 @@
 
 type binder =
   | Base of string
+  | Reference of string
   | Rename of string * string
   | Single of string * string option
   | Batch of string list option * string list option
@@ -14,12 +15,15 @@ let binder =
     ty = TyName "slot-binder"; doc = "Parsed structure field binder.";
     pp = (fun fmt -> function
       | Base k -> Format.fprintf fmt "over %s" k
+      | Reference k -> Format.pp_print_string fmt k
       | Rename (key, name) -> Format.fprintf fmt "%s as %s" key name
       | Single (key, _) -> Format.pp_print_string fmt key
       | Batch _ -> Format.pp_print_string fmt "field batch");
     constructors = [
       K ("base-key", "", A(name,N), B (fun k -> Base k),
         M (fun ~ok ~ko -> function Base k -> ok k | _ -> ko ()));
+      K ("key-ref", "", A(name,N), B (fun k -> Reference k),
+        M (fun ~ok ~ko -> function Reference k -> ok k | _ -> ko ()));
       K ("renamed-keys", "", A(name,A(name,N)), B (fun k n -> Rename (k,n)),
         M (fun ~ok ~ko -> function Rename (k,n) -> ok k n | _ -> ko ()));
       K ("single", "", A(name,A(Elpi.Builtin.option name,N)), B (fun k n -> Single (k,n)),
