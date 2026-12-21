@@ -113,7 +113,9 @@ Elpi File minks.resolve lp:{{
   register-base P :-
     @global! => @reversible! => coq.coercion.declare (coercion (const P) _ _ _).
 
-  % All mixin projections share the same registration policy.
+  % Run once for the packed record and again for each relative class.
+  % Cs is always the complete layout, even if the class fixes its base.
+  % Fields pairs the remaining components with this record's projections.
   % Only the primary whole base supplies a coercion.
   % Rocq tries newer equivalent hints first. Register in reverse layout
   % order to keep the first field available first at equal priority.

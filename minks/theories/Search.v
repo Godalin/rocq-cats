@@ -4,7 +4,10 @@ From Minks Require Spec.
 (** * Search from a packed source
 
     First try a determined source. Only a stored field can use the
-    guarded fallback. Interface extractions require a determined source. *)
+    guarded fallback. Interface extractions require a determined source.
+    Each route checks the named projection hint in the current scope.
+    This lets [Remove Hints] disable one projection without disabling
+    another projection of the same component. *)
 
 Elpi Tactic minks.project.
 Elpi Accumulate Plugin "minks.projection-search".

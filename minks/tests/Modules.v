@@ -14,6 +14,16 @@ Minks.Inspect Algebra.HasMonoid.
 Minks.Inspect Algebra.hasMagma.
 Fail Minks.Inspect hasMagma.
 
+(** A qualified lookup can see the view without activating it. *)
+
+Elpi Query minks.inspect lp:{{
+  sigma s lines\
+    coq.locate "Algebra.Magma" s, inspect-lines "Algebra.Magma" s lines,
+    std.mem lines "  carrier : Type [explicit]",
+    std.mem lines "  MagmaToSetC [explicit]".
+}}.
+Fail Check (fun M : Algebra.Magma => (M : Algebra.SetC)).
+
 Minks.Struct QualifiedChild
   extends Algebra.Magma.
 Check @MakeQualifiedChild
@@ -43,6 +53,13 @@ End Public.
 Module Client.
 Import Public.
 Minks.Inspect hasMagma.
+Elpi Query minks.inspect lp:{{
+  sigma s lines\
+    coq.locate "Magma" s, inspect-lines "Magma" s lines,
+    std.mem lines "  carrier : Type [Coercion]",
+    std.mem lines "  MagmaToSetC [Coercion, Canonical]".
+}}.
+Check (fun M : Magma => (M : SetC)).
 Minks.Struct FromImport
   extends SetC
   with  hasMagma : HasMagma.

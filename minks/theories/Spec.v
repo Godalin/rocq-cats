@@ -9,8 +9,10 @@ From elpi Require Import elpi.
 Declare ML Module "rocq-minks.plugin".
 
 Elpi Db minks.flat.db lp:{{
-  % A relative interface: its packed base, fixed component keys, and the
-  % remaining keys with the projections of the exporting structure.
+  % A relative interface stores its base, fixed keys and remaining keys.
+  % Each remaining key points back to the exporting structure for identity
+  % and sharing. Read the interface's own projections from its Rocq record
+  % when inspecting or registering hints.
   kind minks-export type.
   type relative-interface option inductive -> list id -> list (pair id constant) -> minks-export.
 

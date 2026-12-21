@@ -8,7 +8,10 @@ From Minks Require Import
 (** * Relative interfaces
 
     Fix a dependency-closed selection of components as parameters.
-    The remaining components become fields of a generated class. *)
+    The remaining components become fields of a generated class.
+    The class supports ordinary instance search. Its virtual mixin
+    expansion refers back to the selected components of the original
+    structure, so a later declaration can share them by key. *)
 
 Elpi File minks.relative lp:{{
   pred distinct-selection i:list id.
@@ -191,6 +194,8 @@ Elpi File minks.relative lp:{{
     active-family Export Args => (
       std.map Fixed comp-key FixedKeys,
       std.map Remaining comp-key RemainingKeys,
+      % Source projections identify the components of the virtual mixin.
+      % Export projections carry the independent hints and search cuts.
       minks.stored-projections I ChildRefs,
       std.map2 Cs ChildRefs (c\r\p\ sigma x c'\ comp-var c x, r = const c', p = pr x c') ByVar,
       std.map Remaining (c\o\ sigma x\ comp-var c x, std.mem ByVar (pr x o)) Origins,

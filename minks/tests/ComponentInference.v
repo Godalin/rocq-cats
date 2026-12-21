@@ -174,17 +174,49 @@ Example explicit_right (Q : HasA X)
   := eq_refl.
 End Selection.
 
-(** Both projections are registered, even for identical types.
-    Hide the first to check the second without relying on hint order. *)
-Section OtherPoint.
-#[local] Remove Hints Two_leftPoint TwoChoices_leftPoint : typeclass_instances.
+(** The packed record and its export have independent hints for the
+    same key. Hide one at a time and check both reports against the
+    witnesses selected by Rocq. *)
+
+Section PackedPoint.
+#[local] Remove Hints Two_leftPoint : typeclass_instances.
+Elpi Query minks.inspect lp:{{
+  sigma s packed e exported\
+    coq.locate "Two" s, inspect-lines "Two" s packed,
+    coq.locate "TwoChoices" e, inspect-lines "TwoChoices" e exported,
+    std.mem packed "  leftPoint : HasA [carrier] (declared here) [explicit]",
+    std.mem exported "  leftPoint : HasA [carrier] (declared here) [instance]".
+}}.
 Definition packed_right (S : Two) : HasA S := _.
 Example packed_right_exact (S : Two)
   : packed_right S = Two_rightPoint S := eq_refl.
+Definition relative_left (X : Type) (H : TwoChoices X) : HasA X := _.
+Example relative_left_exact (X : Type) (H : TwoChoices X)
+  : relative_left X H = TwoChoices_leftPoint H := eq_refl.
+End PackedPoint.
+
+Section ExportedPoint.
+#[local] Remove Hints TwoChoices_leftPoint : typeclass_instances.
+Elpi Query minks.inspect lp:{{
+  sigma s packed e exported\
+    coq.locate "Two" s, inspect-lines "Two" s packed,
+    coq.locate "TwoChoices" e, inspect-lines "TwoChoices" e exported,
+    std.mem packed "  leftPoint : HasA [carrier] (declared here) [instance]",
+    std.mem exported "  leftPoint : HasA [carrier] (declared here) [explicit]".
+}}.
+Definition packed_left (S : Two) : HasA S := _.
+Example packed_left_exact (S : Two)
+  : packed_left S = Two_leftPoint S := eq_refl.
 Definition relative_right (X : Type) (H : TwoChoices X) : HasA X := _.
 Example relative_right_exact (X : Type) (H : TwoChoices X)
   : relative_right X H = TwoChoices_rightPoint H := eq_refl.
-End OtherPoint.
+End ExportedPoint.
+
+Elpi Query minks.inspect lp:{{
+  sigma e exported\
+    coq.locate "TwoChoices" e, inspect-lines "TwoChoices" e exported,
+    std.mem exported "  leftPoint : HasA [carrier] (declared here) [instance]".
+}}.
 
 (** The index identifies which law to use, including when the
     earlier occurrence of its class is fixed by the export. *)

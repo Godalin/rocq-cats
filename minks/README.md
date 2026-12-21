@@ -523,10 +523,16 @@ without adding a constructor argument or dropping the view.
   ```
 
   For a field-key export, the fixed components are shown as components.
-- **Structure output.** The summary lists the declared parents and marks each whole base as implicit or explicit.
-  It reports fields in packed order, selected dependency keys, inherited sources,
-  and instance status. It also lists conversions and
-  their registrations, packing functions, and relative interfaces.
+- **Structure output.** The summary lists the declared parents, fields in
+  packed order, dependency keys, inherited sources, conversions, packing
+  functions and relative interfaces.
+- **Active registrations.** Field and conversion labels describe the current
+  scope. A qualified name can show a view as `[explicit]` after `Require`
+  and as `[Coercion, Canonical]` after `Import`. An `[instance]` label
+  means the projection's named hint is active. Removing that hint locally
+  changes its label to `[explicit]` until the section ends. A structure
+  and its export have separate hints even when they share a component key.
+  These labels do not predict which candidate will solve a particular goal.
 - **Output.** Successful mixin and structure declarations are silent by default.
 - **Effect.** The command reads the existing declarations and metadata.
 
