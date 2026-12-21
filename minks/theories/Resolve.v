@@ -17,6 +17,8 @@ Elpi File minks.resolve lp:{{
       (primary-base Cs (comp Child _ _ _ _ _), meets Keys Child)
       true.
 
+  % Use the application fixed by extends. This also handles equal layouts
+  % without inferring target indices.
   pred ancestor-view i:inductive, i:term, i:list comp, i:inductive, o:struct-conversion.
   ancestor-view I ChildTy Cs P (conversion I P View) :-
     coq.gref->id (indt I) Child,
@@ -64,6 +66,8 @@ Elpi File minks.resolve lp:{{
     if (struct-view S T View) (coq.env.global (const View) Term)
       (inferred-term S T Term _).
 
+  % Enumerate static reverse rules for Inspect. A missing parent
+  % projection denotes a bare base entry.
   pred minks.packing-for i:gref, i:option gref, o:gref.
   minks.packing-for F Parent Pack :-
     minks.packing-rules F Rules, std.mem Rules (pr Parent Pack).
@@ -121,11 +125,15 @@ Elpi File minks.resolve lp:{{
     coq.env.typeof (indt S) Ty, overlap-body S T Ty [] Term,
     coq.typecheck Term _ ok.
 
+  % The named instance controls visibility. Guarded fields can also try
+  % the progress check in Search. Extractions require a determined
+  % source.
   pred register-packed-projection i:bool, i:constant, i:gref.
   register-packed-projection Guarded C Target :-
     minks.projection-hint (const C) Target Guarded,
     coq.TC.declare-instance (const C) 4.
 
+  % Expose the primary stored base as a reversible projection coercion.
   pred register-base i:constant.
   register-base P :-
     @global! => @reversible! => coq.coercion.declare (coercion (const P) _ _ _).
@@ -143,6 +151,9 @@ Elpi File minks.resolve lp:{{
         (c = comp _ _ _ (some ref) _ _, Register p ref)
         (if (primary-base Cs c) (register-base p) true)).
 
+  % Collect declared maps, the primary base projection and discovered
+  % maps. Only declared direct parents can receive a parent coercion.
+  % Compare all new layout maps together before indexing reverse rules.
   pred generate-views i:id, i:list inductive, i:list inductive, i:list comp, i:inductive,
       o:list struct-conversion, o:list constant.
   generate-views N Parents Ancestors Cs I Views Packers :-

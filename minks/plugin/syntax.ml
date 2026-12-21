@@ -51,6 +51,8 @@ let empty = { header = ((CAst.make (Names.Id.of_string "_"), None), []); layout 
   inputs = []; parents = []; declare_class = fun _ -> error "Use Minks.Mixin to declare a mixin." }
 
 let current : pending option ref = ref None
+(* Expose the original syntax only during this command. Restore any
+   enclosing declaration even if elaboration fails. *)
 let with_pending value f = Flags.with_modified_ref current (fun _ -> Some value) f ()
 
 let pending () = match !current with

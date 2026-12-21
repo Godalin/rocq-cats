@@ -1,9 +1,8 @@
-# Minks core refactor: plan and progress
+# Minks core refactor history
 
-This file records the plan for the `minks-core-60` refactor, its constraints,
-and the measured result of each step. Update it in the same commit as each
-step. [audit.md](audit.md) describes the resulting implementation; this
-file tracks how it got there and what remains.
+Historical decisions and checks for #60 and #63. The constraints and
+measurements below apply to those work items. For current maintenance
+instructions, see the [implementation guide](../implementation/README.md).
 
 ## Constraints
 
@@ -121,7 +120,7 @@ plan introduces a binder. Since B the net change is +15 lines.
    the Rocq printer for Inspect, which are host operations. Only the
    Key-Reuse `check` could move, which would add Elpi code without removing
    the descriptor it shares with printing. It uses the same judgment as
-   [`compatible`](../../theories/Component.v). See the [audit](audit.md).
+   [`compatible`](../../theories/Component.v). See the [elaboration guide](../implementation/elaboration.md).
 
 At `e66ce7c1`, `@check-library`, `@minks/runtest` and `@check-tests` pass
 and the full golden dump, including Cats modules, matches C2.
@@ -129,7 +128,7 @@ and the full golden dump, including Cats modules, matches C2.
 ## File organization after reverse packing
 
 [Issue #63](https://github.com/Godalin/rocq-cats/issues/63) separates the
-Rocq bridge, component operations and selection policy. The [audit](audit.md#command-and-registration-order)
+Rocq bridge, component operations and selection policy. The [elaboration guide](../implementation/elaboration.md)
 maps the command stages to their sources. Compared with `371cf9b0`,
 production code grows from 3,604 to 3,644 lines across four additional
 files. The public commands and the module boundary for view discovery

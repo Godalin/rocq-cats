@@ -16,6 +16,8 @@ Elpi Accumulate Plugin "minks.projection-search".
 Elpi Accumulate File minks.spec.
 Elpi Accumulate File minks.component.
 Elpi Accumulate lp:{{
+  % Read names from the current telescope so discharged parameters appear
+  % in order and local definitions consume no positions.
   pred parameter-names i:term, o:list id.
   parameter-names (prod N _ B) [S | Ss] :- !, coq.name->id N S, pi x\ parameter-names (B x) Ss.
   parameter-names (let _ _ V B) Ss :- !, parameter-names (B V) Ss.
@@ -26,8 +28,8 @@ Elpi Accumulate lp:{{
   section-lines Title [Line | Lines] [Title, Line | Lines].
 
   % A qualified lookup can read a view before its module is imported.
-  % The recorded mode describes the declaration. Only registrations in
-  % the caller's tables are available here, including later manual ones.
+  % Read the caller's tables for the active mode, including any manual
+  % registrations made after the declaration.
   pred registration-label i:bool, i:bool, o:string.
   registration-label ff ff "explicit".
   registration-label tt ff "Coercion".
@@ -62,6 +64,8 @@ Elpi Accumulate lp:{{
       coq.env.primitive-projection? p c n, t = app [primitive (proj p n), X],
       l = pr t key) Env.
 
+  % Label mixin fields with their supplying parents. Render a whole base
+  % as a Rocq type, including its applied parameters.
   pred type-text i:labels, i:list inductive, i:string, i:id, i:term, o:string.
   type-text Env Parents Mode Key Ty Line :-
     component-text Env Ty Text, !,
@@ -83,7 +87,8 @@ Elpi Accumulate lp:{{
     std.map Args (input-text Env) Labels,
     Text is {coq.gref->id Ref} ^ " " ^ {bracketed Labels}.
 
-  % The direct parents with a field of the given current key.
+  % Resolve the current spelling in the child first. Match each parent
+  % by identity so a renamed field still reports all its sources.
   pred parent-sources i:list inductive, i:id, o:list id.
   pred parent-classes o:list (pair id (list identity)).
   parent-sources Parents Key Sources :-
@@ -162,6 +167,8 @@ Elpi Accumulate lp:{{
   open-fixed T [] Env Acc K Keys :-
     std.rev Acc Fixed, open-fields-by-key T Keys Env [] (env\fields\ K env Fixed fields).
 
+  % Extend the label environment as each residual field comes into scope.
+  % Later dependent types can then refer to earlier keys.
   pred open-fields-by-key i:term, i:list id, i:labels, i:list (pair id term),
       i:(labels -> list (pair id term) -> prop).
   open-fields-by-key (prod N Ty B) [K | Ks] Env Acc Done :- !,
@@ -174,6 +181,8 @@ Elpi Accumulate lp:{{
   projection-line Env Parents (pr Key Ty) P Line :-
     field-mode Ty P Mode, type-text Env Parents Mode Key Ty Line.
 
+  % Check a mixin projection's named hint or a native field's coercion in
+  % the caller's environment.
   pred field-mode i:term, i:gref, o:string.
   field-mode Ty P Mode :- mixin-head Ty (some Ref), !,
     if (minks.projection-enabled P Ref)
@@ -205,6 +214,8 @@ Elpi Accumulate lp:{{
       l is "  " ^ {coq.gref->id (const p)} ^ mode) Extensions,
     std.append Flat Extensions Lines.
 
+  % Combine stored outgoing maps with live Rocq tables. An explicit label
+  % means the function exists without an active automatic registration.
   pred struct-report i:inductive, i:list struct-parent, i:id, i:list id, i:list inductive, i:labels,
       i:list comp, i:list struct-conversion, i:list constant, i:list (pair inductive (list id)),
       o:list string.
@@ -234,6 +245,9 @@ Elpi Accumulate lp:{{
     std.flatten [Header, [ParentLine, "Packed fields:"], {std.flatten FieldRows},
                  Conversions, Packing, Interfaces] Lines.
 
+  % Choose a report by the registered declaration kind. Read the current
+  % telescope so a Section or module application is reflected in the
+  % output.
   pred inspect-lines i:id, i:gref, o:list string.
   inspect-lines Name (indt I) Lines :-
     mixin-bindings I Direct Bindings, !,
@@ -274,6 +288,8 @@ Elpi Accumulate lp:{{
     std.map-filter Hits (hit\p\ hit = pr _ (projection-match p)) Refs,
     inspect-groups Other Groups.
 
+  % Group key, alias and projection matches by origin. Qualify the titles
+  % when the input was qualified or identifies multiple origins.
   pred key-reports i:id, i:list located, o:bool,
       o:list (pair gref (pair (list gref) (list gref))).
   key-reports Name Found Qualify Groups :-

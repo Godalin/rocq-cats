@@ -25,6 +25,9 @@ let owners = Summary.ref ~name:"minks-fields" Index.empty
 let activate () =
   if not (List.mem name !Evarconv.active_hooks) then Evarconv.activate_hook ~name
 
+(* Index every stored projection on Require. Qualified forward lookup
+   needs its owner even when the module's reverse rules are not
+   imported. *)
 let track ind =
   activate ();
   let env = Global.env () in
@@ -33,6 +36,8 @@ let track ind =
   List.iter (fun p ->
     owners := Index.add env (Globnames.destConstRef p) shape !owners) fields
 
+(* Merge imported patterns by target field. An exact rule is indexed a
+   second time by the projection on the right of the equation. *)
 let cache registration =
   let env = Global.env () in
   activate ();
@@ -45,6 +50,8 @@ let cache registration =
   | Layout (layout, fields) ->
     List.iter (fun p -> update p (fun r -> { r with layout = Some layout })) fields
 
+(* Substitute both sides of every pair together with the packer when
+   applying a module functor. *)
 let subst (s, registration) =
   let sub = Mod_subst.subst_constant s in
   let global = Globnames.subst_global_reference s in
@@ -66,6 +73,8 @@ let layout ctor base fields =
   let c = Globnames.destConstRef in
   Lib.add_leaf (entry (Layout ({ ctor; base = c base }, List.map c fields)))
 
+(* Only the primary base equation can recover a pack from a bare value.
+   Other fields need evidence about the source layout. *)
 let primary env field r =
   match r.layout with
   | Some l when Environ.QConstant.equal env field l.base -> Some l.ctor
@@ -78,6 +87,8 @@ let rules_for env field =
   Index.fold (fun p pack acc -> (Some (GlobRef.ConstRef p), pack) :: acc)
     r.exact base
 
+(* Normalize primitive projections and constant heads to the same index
+   key. Keep the subject separately for the final argument comparison. *)
 let projection env = function
   | ValuePattern.Proj_cs p -> Some (Environ.projection_repr_constant env p)
   | ValuePattern.Const_cs (GlobRef.ConstRef p) -> Some p
@@ -93,6 +104,8 @@ let stable_head env sigma head args =
     (EConstr.applist (head, args)) in
   EConstr.eq_constr sigma head exposed
 
+(* Defer to an existing coercion path before attempting to construct a
+   new pack. Primitive projections have a dedicated coercion class. *)
 let has_forward_path env sigma field head =
   try
     let src = match EConstr.kind sigma head with
@@ -142,6 +155,8 @@ let forward env sigma field (target, size) p =
     query forward_pred env sigma field p
   | _ -> None
 
+(* Reject identical base projections and unequal parameter counts before
+   asking Elpi to align keys and check the remaining dependencies. *)
 let overlap env sigma field rules p =
   let* dst = rules.layout in
   let* src = (lookup env p).layout in
@@ -149,6 +164,8 @@ let overlap env sigma field rules p =
      || Structure.projection_nparams env field <> Structure.projection_nparams env p
   then None else query overlap_pred env sigma field p
 
+(* Last resort for a stable head. A class goal or a coercion projection
+   may itself be looking for the very structure we would introduce. *)
 let bare_base env sigma field rules proj head args =
   let* ctor = primary env field rules in
   let coerced p = Coercionops.coercion_exists (GlobRef.ConstRef p) in
@@ -156,6 +173,9 @@ let bare_base env sigma field rules proj head args =
      || has_forward_path env sigma field head || not (stable_head env sigma head args)
   then None else Some (Evd.fresh_global env sigma ctor)
 
+(* Try an exact parent, a complete forward view, an overlap, then a bare
+   base. Restore primitive projection subjects ahead of the argument
+   stack so solution sees the same application as the unifier. *)
 let select env sigma field owner rules head args =
   let pattern, _, subjects =
     try ValuePattern.of_constr sigma head
@@ -194,6 +214,8 @@ let solution env field ((sigma, constant), actual) =
   else Some (sigma, CanonicalSolution.{ constant; abstractions_ty; body;
     nparams; params; cvalue_abstraction; cvalue_arguments })
 
+(* Entry point for a projection equation with an unknown subject. Return
+   None to leave unrelated projections and rigid subjects to Rocq. *)
 let solve env sigma ((field, _), _, source) (rhs, args) =
   (* Tactic metas can use a complete view. Only evars may introduce
      further goals for missing components. *)

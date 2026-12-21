@@ -9,8 +9,9 @@ packs those components in a parameter context. An export fixes part of
 the structure and presents the rest as a relative interface. Generated
 declarations preserve the component selected for each dependency.
 
-See the [implementation guide](doc/implementation/README.md) for development
-principles and the [rule audit](doc/implementation/audit.md) for evidence.
+For the language model and its proof obligations, see the
+[formal specification](doc/formal-semantics.pdf) ([source](doc/formal-semantics.tex)).
+For implementation changes, start with the [source and test index](doc/implementation/README.md).
 
 ## Design principle: choose components once
 
@@ -162,7 +163,7 @@ Minks.Struct Name binders
 Each clause is optional and accepts a comma-separated list. The clauses
 appear in the order shown. The brackets around a clause above indicate
 optional syntax. The key lists inside `with` and `exports` use literal
-square brackets. [Reverse packing](doc/implementation/canonical-packing.md)
+square brackets. [Reverse packing](doc/implementation/inference.md)
 uses the declared parents and component keys. It requires no attributes.
 
 #### Whole bases and flattened parents
@@ -367,7 +368,7 @@ without adding a constructor argument or dropping the view.
   ancestor or a strictly smaller compatible layout. It copies fields by
   key without searching for instances. With qualified names after
   `Require`, it can construct a view anonymously across modules without
-  opening their coercions or hints. See [projection inference](doc/implementation/canonical-packing.md)
+  opening their coercions or hints. See [projection inference](doc/implementation/inference.md)
   for the additional restriction on tactic unification in Rocq 9.3.
 - **Packing from a parent.** Each distinct declared Minks ancestor gets
   a transparent `NameOfParent`. It takes the parent first, then the

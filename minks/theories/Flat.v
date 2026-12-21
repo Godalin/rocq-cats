@@ -22,6 +22,8 @@ Elpi File minks.flat lp:{{
   pred header-universes o:list univ.variable.
   header-universes [].
 
+  % Reuse the universe prefix chosen for this declaration. Keep the
+  % reference's remaining levels fresh.
   pred header-global i:gref, o:term.
   header-global Ref Head :-
     header-universes Levels, coq.env.global Ref Fresh,
@@ -37,6 +39,8 @@ Elpi File minks.flat lp:{{
   pred parent-inputs i:inductive, o:list term.
   parent-inputs I Args :- parent-instance I Ty, coq.safe-dest-app Ty _ Args.
 
+  % Prefer parameters bound by the current construction. Other records
+  % use the application chosen during ancestor traversal.
   pred family-args i:inductive, o:list term.
   family-args I Args :- active-family I Args, !.
   family-args I Args :- parent-inputs I Args, !.
@@ -71,6 +75,8 @@ Elpi File minks.flat lp:{{
   self-env I Cs X Env :-
     field-values I X Vs, std.map2 Cs Vs (c\v\p\ sigma x\ comp-var c x, p = pr x v) Env.
 
+  % Read variables in target constructor order. Env can mix source
+  % projections and freshly bound arguments.
   pred assemble-vars i:term, i:list term, i:list (pair term term), o:term.
   assemble-vars Ctor Xs Env T :- std.map Xs (subst Env) Args, coq.mk-app Ctor Args T.
 
@@ -93,6 +99,8 @@ Elpi File minks.flat lp:{{
     coq.gref->id (indt Ancestor) AncestorName,
     Name is Child ^ "To" ^ AncestorName.
 
+  % Publish a transparent map with a final source binder. Resolve decides
+  % separately whether to register it for inference.
   pred declare-view i:id, i:term, i:inductive, i:(term -> term), o:constant.
   declare-view Child ChildTy Ancestor Body View :-
     view-name Child Ancestor Name,
@@ -157,11 +165,15 @@ Elpi File minks.flat lp:{{
     argument-pattern Head Ty Q, argument-pattern Head P Q,
     match-fields (Body X) Cs.
 
+  % Retain mixin heads. For native fields compare the argument spine here
+  % and let Rocq check the actual head in the completed term.
   pred argument-pattern i:option gref, i:term, o:term.
   argument-pattern (some _) T T :- !.
   argument-pattern none T P :-
     if (coq.safe-dest-app T _ Args, Args = [_ | _]) (P = app [sort prop | Args]) (P = sort prop).
 
+  % Abstract over the source header. Permute projected values into target
+  % constructor order using the matched positions.
   pred inferred-body i:term, i:term, i:list term, i:inductive, i:inductive, o:term.
   inferred-body (prod Name Ty Body) Head Params Source Target (fun Name Ty Rest) :- !,
     @pi-decl Name Ty x\ inferred-body (Body x) Head [x | Params] Source Target (Rest x).
@@ -175,6 +187,9 @@ Elpi File minks.flat lp:{{
     pi x\ sigma values args\ apply-fields Fs x values,
       std.map Positions (i\v\ std.nth i values v) args, coq.mk-app Ctor args (Body x).
 
+  % Share this strict inclusion check between named discovery and the
+  % hook. Typecheck the actual application after matching erased
+  % patterns.
   pred inferred-term i:inductive, i:inductive, o:term, o:term.
   inferred-term Source Target Term Ty :-
     field-classes Target Small, field-classes Source Large,
@@ -183,6 +198,8 @@ Elpi File minks.flat lp:{{
     inferred-body Arity Head [] Source Target Term,
     coq.typecheck Term Ty ok.
 
+  % Skip existing views and occupied names. An anonymous query can still
+  % use inferred-term independently of this publication step.
   pred inferred-view i:inductive, i:inductive, o:constant.
   inferred-view Source Target View :-
     not (struct-view Source Target _),
@@ -210,6 +227,7 @@ Elpi File minks.flat lp:{{
   % ---------------------------------------------------------------------
   % Records and maps.
 
+  % Accumulate the universe bound of residual fields, starting in Prop.
   pred packed-sort i:sort, i:sort, o:sort.
   packed-sort (typ U) (typ V) (typ R) :- !, coq.univ.alg-max U V R.
   packed-sort _ (typ V) (typ V) :- !.
@@ -229,22 +247,29 @@ Elpi File minks.flat lp:{{
     std.rev Reversed Levels.
   head-levels _ [].
 
+  % Publish the generated record and add the constructor anchor missing
+  % from the glob output of add-indt.
   pred add-generated-record i:indt-decl, o:inductive.
   add-generated-record Decl I :-
     (@primitive! => coq.env.add-indt Decl I), minks.glob-record-constructor I.
 
   pred struct-universes o:upoly-decl.
+  % Close a generated declaration over the selected parameters,
+  % substituting each new binder into the remaining telescope.
   pred bind-header i:list header-binder, i:indt-decl, o:indt-decl.
   bind-header [] Decl Bound :- copy-indt-decl Decl Bound.
   bind-header [binder Name Kind Ty Var | H] Decl (parameter Name Kind Domain Tail) :-
     copy Ty Domain, pi x\ (copy Var x :- !) => bind-header H Decl (Tail x).
 
+  % Close a map or field telescope over the written header. Retain even
+  % parameters absent from the body.
   pred abstract-term i:list header-binder, i:term, o:term.
   abstract-term [] T Closed :- copy T Closed.
   abstract-term [binder Name _ Ty Var | H] T (fun N Domain Tail) :-
     coq.id->name Name N, copy Ty Domain,
     pi x\ (copy Var x :- !) => abstract-term H T (Tail x).
 
+  % Keep the header prefix in order and append only new base levels.
   pred merge-levels i:list univ.variable, i:list univ.variable, o:list univ.variable.
   merge-levels First Rest Levels :-
     std.filter Rest (l\ not (std.mem First l)) New, std.append First New Levels.
@@ -265,6 +290,8 @@ Elpi File minks.flat lp:{{
   pred set-binder-kinds i:list implicit_kind, i:gref.
   set-binder-kinds Ks Ref :- @global! => coq.arguments.set-implicit Ref [Ks].
 
+  % Check the closed map before publishing it. Recover names from its
+  % lambdas and restore the header's implicit argument modes.
   pred declare-map i:id, i:term, o:constant.
   declare-map Name Term Ref :-
     local-header H, abstract-term H Term Closed,
@@ -290,6 +317,9 @@ Elpi File minks.flat lp:{{
     comp-var C X,
     if (std.mem Projections (pr X F)) true (projection-id N Cs C F), coq.id->name F Name.
 
+  % Close stored components around computed parent definitions. After
+  % native elaboration propagate the header's binder modes to the
+  % constructor and stored projections.
   pred declare-packed i:id, i:list inductive, i:list comp, i:list (pair term id),
       o:inductive, o:list term.
   declare-packed N Parents Cs Projections I Args :- @keep-alg-univs! ==>

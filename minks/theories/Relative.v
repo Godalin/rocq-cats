@@ -47,7 +47,9 @@ Elpi File minks.relative lp:{{
     coq.env.global (indt Base) Head, coq.mk-app Head Inputs Ty,
     parent-instance Base Ty => K Xs.
 
-  % Fix the selection with its dependencies, in layout order; the rest remain.
+  % Visit fields backwards so every newly found dependency is still
+  % ahead in the scan. Partition in layout order and omit components
+  % already supplied by the packed base from the individual parameters.
   pred relative-layout i:list comp, i:list term, i:list comp, o:list comp, o:list comp.
   relative-layout Cs Covered Selected Fixed Remaining :-
     std.map Selected comp-var Roots, std.append Roots Covered Seeds,
@@ -57,6 +59,8 @@ Elpi File minks.relative lp:{{
     std.partition Cs (c\ sigma x\ comp-var c x, std.mem Closure x) AllFixed Remaining,
     std.filter AllFixed (c\ sigma x\ comp-var c x, not (std.mem Covered x)) Fixed.
 
+  % Substitute fixed values and earlier residual fields into each field
+  % type. Accumulate the class sort while checking these types.
   pred relative-fields i:list (pair comp id), i:list (pair term term), i:sort, o:sort, o:record-decl.
   relative-fields [] _ Sort Sort end-record.
   relative-fields [pr C F | Cs] Env Current Sort (field [] F Ty Tail) :-
@@ -65,6 +69,8 @@ Elpi File minks.relative lp:{{
     packed-sort Current FieldSort Next, coq.id->name F Name,
     pi x\ @pi-decl Name Ty x\ relative-fields Cs [pr X x | Env] Next Sort (Tail x).
 
+  % Bind individual fixed components before exposing the residual fields
+  % in their original dependency order.
   pred relative-record i:id, i:list comp, i:list (pair comp id), i:list (pair term term), o:indt-decl.
   relative-record Name [] Remaining Env (record Name (sort Sort) Ctor Body) :-
     Ctor is "Make" ^ Name,
@@ -74,10 +80,14 @@ Elpi File minks.relative lp:{{
     pi x\ @pi-parameter Key Ty x\
       relative-record Name Fixed Remaining [pr X x | Env] (Tail x).
 
+  % Pair source variables covered by the base with projections of the
+  % supplied value, in base constructor order.
   pred base-env i:inductive, i:list term, i:term, o:list (pair term term).
   base-env Base Covered X Env :-
     field-values Base X Vs, std.map2 Covered Vs (x\v\p\ p = pr x v) Env.
 
+  % Bind the packed base first when present. Its projections replace
+  % covered variables in both fixed parameters and residual fields.
   pred relative-declaration i:id, i:option inductive, i:list term, i:list comp,
       i:list (pair comp id), o:indt-decl.
   relative-declaration Name none _ Fixed Remaining Decl :-
@@ -101,6 +111,8 @@ Elpi File minks.relative lp:{{
     if (occurs X Decl ; std.exists Rest (b\ sigma ty\ b = binder _ _ ty _, occurs X ty))
       (Out = [B | Rest]) (Out = Rest).
 
+  % Keep only header inputs used by the class. Return their actual
+  % arguments for the maps and register class projections at priority 2.
   pred declare-relative i:id, i:option inductive, i:list term, i:list comp,
       i:list comp, i:list comp, o:inductive, o:list term.
   declare-relative Name Base Covered Cs Fixed Remaining Export Args :-
@@ -129,6 +141,8 @@ Elpi File minks.relative lp:{{
     family-global Base (indt Base) Ty,
     pi x\ packer-body [x] {base-env Base Covered x} Fixed Cs I Export (Body x).
 
+  % Interleave the residual projections with fixed inputs in source
+  % constructor order.
   pred packer-body i:list term, i:list (pair term term), i:list comp, i:list comp,
       i:inductive, i:inductive, o:term.
   packer-body Bases Env Fixed Cs I Export T :-
@@ -173,6 +187,8 @@ Elpi File minks.relative lp:{{
       coq.arguments.implicit pack kinds,
       if (kinds = [_, _ | _]) (@global! => coq.arguments.set-implicit pack kinds) true).
 
+  % Scope the packed base application over the entire export, including
+  % both maps.
   pred generate-relative i:id, i:inductive, i:list comp,
       i:list inductive, i:list struct-conversion, i:id, i:list id,
       o:inductive, o:list id.
@@ -181,6 +197,9 @@ Elpi File minks.relative lp:{{
     with-export-base Cs Base (covered\
       emit-relative Child I Cs Ancestors Views Name Base covered Selected Export Parameters).
 
+  % Reject overlapping inputs and empty residuals before declaration. Use
+  % source projections for virtual expansion and class projections for
+  % search. Only primary residual fields permit automatic reassembly.
   pred emit-relative i:id, i:inductive, i:list comp, i:list inductive,
       i:list struct-conversion, i:id, i:option inductive, i:list term, i:list comp,
       o:inductive, o:list id.

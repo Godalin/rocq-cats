@@ -3,6 +3,8 @@ open Constrexpr
 
 open Syntax
 
+(* Retain the universe instance and the distinction between ordinary
+   application and @ until the planner supplies the witness mask. *)
 let read_parent parent =
   match parent.CAst.v with
   | CRef (name, instance) -> name, instance, Regular []
@@ -15,6 +17,8 @@ let qualify reference = Libnames.qualid_of_path (Nametab.path_of_global referenc
 let application reference instance args =
   CAst.make (CAppExpl ((qualify reference, instance), args))
 
+(* Separate named inputs from positional ones. An empty status list
+   makes every ordinary position explicit for @. *)
 let read_arguments reference = function
   (* With @ every ordinary slot takes the next positional argument. *)
   | Explicit args -> args, [], []
@@ -28,6 +32,8 @@ let read_arguments reference = function
     ) args in
     positional, named, implicits
 
+(* Consume exactly one ordinary binder. Requiring a written input still
+   lets Rocq solve a supplied hole in the full parent application. *)
 let take_argument kind ann positional named =
   let binder = Context.binder_name ann in
   let name = match binder with Name id -> Id.to_string id | Anonymous -> "_" in

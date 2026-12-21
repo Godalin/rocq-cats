@@ -33,6 +33,8 @@ Elpi Accumulate lp:{{
   type rename id -> id -> pending-slot.
   type pending slot-binder -> term -> option (list id) -> pending-slot.
 
+  % Rejoin parsed binders with elaborated heads in grammar order.
+  % Renaming an existing key consumes no term.
   pred field-terms i:list (pair slot-binder (option (list id))), i:list argument, o:list pending-slot.
   field-terms [] [] [].
   field-terms [pr (renamed-keys K N) none | Fs] Args [rename K N | Slots] :- !,
@@ -62,6 +64,8 @@ Elpi Accumulate lp:{{
     coq.safe-dest-app T _ Args, std.map Args argument-label Labels,
     resolve-parents Ts Ps Named.
 
+  % Recover the applied ancestor from the declared view's result,
+  % including arguments invisible in the stored fields.
   pred ancestor-type i:inductive, i:term, i:inductive, o:(pair inductive term).
   ancestor-type I Ty Parent (pr Parent Result) :-
     struct-view I Parent C, view-result C Ty Result.
@@ -89,6 +93,8 @@ Elpi Accumulate lp:{{
     add-distinct {std.append [CK | CH] [K | H]} [] Spellings,
     std.filter Spellings (s\ not (s = NK)) NH.
 
+  % Walk one parent telescope. Substitute each reused or new variable
+  % into the next field type and return this branch in constructor order.
   pred merge-rows i:term, i:list (pair gref field-names), i:list comp, i:list term,
       i:(list comp -> list term -> prop).
   merge-rows _ [] Cs Xs K :- K Cs {std.rev Xs}.
@@ -101,6 +107,8 @@ Elpi Accumulate lp:{{
        @pi-decl Name Ty x\
          merge-rows (Body x) Rows {std.append Cs [comp Class Key History Head x Ty]} [x | Xs] K).
 
+  % Check dependency identity and conversion before choosing the shared
+  % spelling. Replace the row in place to preserve its binding position.
   pred merge-comp i:comp, i:list identity, i:id, i:list id, i:term, i:list comp, o:list comp.
   merge-comp C Class Key History Ty Cs Shared :-
     C = comp _ CKey CHistory _ _ _,
@@ -124,6 +132,8 @@ Elpi Accumulate lp:{{
   shared-var X [B | Bs] :-
     if (std.mem B X) (std.exists Bs (b\ std.mem b X)) (shared-var X Bs).
 
+  % Check the combined layout after merging identities. A retired name on
+  % one branch cannot name a distinct field on another.
   pred distinct-spellings i:list comp.
   distinct-spellings [].
   distinct-spellings [C | Cs] :-
@@ -141,6 +151,8 @@ Elpi Accumulate lp:{{
   pred fits i:term, i:list comp, i:comp.
   fits Dom Cs (comp _ _ _ Head _ Ty) :- mixin-head Dom Head, same-dependencies Cs Head Dom Ty.
 
+  % Enumerate earlier fields for one omitted argument. Only fixed export
+  % inputs reserve a field against reuse in the same tuple.
   pred choose i:param-role, i:option id, i:term, i:list comp, i:list term, o:term.
   choose ordinary _ _ Cs _ X :- std.mem Cs C, comp-var C X.
   choose witness _ Dom Cs _ X :- std.mem Cs C, fits Dom Cs C, comp-var C X.
@@ -148,6 +160,8 @@ Elpi Accumulate lp:{{
     if (Preferred = some K, keyed Cs K C, fits Dom Cs C, comp-var C X, not (std.mem Used X))
       true (std.mem Cs C, fits Dom Cs C, comp-var C X, not (std.mem Used X)).
 
+  % Substitute each choice into later domains. Leave typechecking to the
+  % complete application so Rocq sees all dependent arguments.
   pred candidate i:term, i:list param-role, i:list (option id), i:list comp, i:list term,
       o:list term.
   candidate (let _ _ V B) Rs Ps Cs Used Out :- !, candidate (B V) Rs Ps Cs Used Out.
@@ -175,6 +189,9 @@ Elpi Accumulate lp:{{
   pred typecheck-arguments i:term, i:list term.
   typecheck-arguments Head Args :- coq.mk-app Head Args Ty, coq.typecheck-ty Ty _ ok.
 
+  % Written lists select a single tuple, including an explicit empty
+  % list. For an omitted list require a unique legal assignment of
+  % fields.
   pred resolve i:(pair string (pair string string)), i:term, i:list param-role,
       i:list (option id), i:option (list id), i:list comp, o:list term.
   resolve (pr _ (pr _ Mismatch)) Head Roles _ (some Keys) Cs Args :- !,
@@ -221,6 +238,8 @@ Elpi Accumulate lp:{{
   argument-text _ X Label :- ordinary-binding Label X, !.
   argument-text _ T Label :- coq.term->string T Label.
 
+  % Show the supplied arity for a written list or the first two competing
+  % tuples for an ambiguous inferred application.
   pred selection-message i:string, i:term, i:list comp,
       i:option (list id), i:list (list term), o:string.
   selection-message Reason Head Cs Selection Matches Message :-
@@ -257,6 +276,8 @@ Elpi Accumulate lp:{{
   kind local-row type.
   type local-row term -> id -> option gref -> option id -> local-row.
 
+  % Resolve keys independently of projection aliases. An unnamed batch
+  % keeps the export's source identities in residual field order.
   pred entry-names i:slot-binder, i:term, o:list (pair id (option gref)), o:list (pair id id).
   entry-names Binder Head Bindings Projections :-
     coq.env.global Ref Head,
@@ -287,6 +308,9 @@ Elpi Accumulate lp:{{
     source-class Source Class, mixin-head Ty Head, coq.id->name Key Name,
     @pi-decl Name Ty x\ add-batch (B x) Bs {std.append Cs [comp Class Key [] Head x Ty]} K.
 
+  % Specialize a virtual mixin's constructor and introduce its residual
+  % telescope. A primitive mixin uses the same insertion path with one
+  % field.
   pred add-entry i:term, i:option (list id), i:list comp, i:list (pair id (option gref)),
       i:(list comp -> prop).
   add-entry Head Selection Cs Bindings K :-
@@ -314,6 +338,9 @@ Elpi Accumulate lp:{{
        coq.mk-app Head Args Ty,
        add-batch (prod `_` Ty _\ sort prop) Bindings Cs K).
 
+  % Process entries in scope order. Renaming preserves the variable and
+  % origin. Every insertion checks freshness before extending the
+  % context.
   pred add-entries i:list pending-slot, i:list comp, i:list local-row, i:list id,
       i:(list comp -> list local-row -> list id -> prop).
   add-entries [] Cs Ls Rs K :- K Cs Ls Rs.
@@ -336,6 +363,8 @@ Elpi Accumulate lp:{{
         (require-fresh Cs k), out = [k | seen]) _,
     add-entry Head Selection Cs Bindings (cs\ added-entry Slots Cs cs Bindings Projections Ls Rs K).
 
+  % Record only newly appended fields. Keep the initial key and
+  % projection alias tied to the variable across later renames.
   pred added-entry i:list pending-slot, i:list comp, i:list comp,
       i:list (pair id (option gref)), i:list (pair id id), i:list local-row, i:list id,
       i:(list comp -> list local-row -> list id -> prop).
@@ -405,6 +434,8 @@ Elpi Accumulate lp:{{
       record-fact (registered-header I N Kinds)),
     recheck-layout I Kinds.
 
+  % Compare local reuses with their first declarations and save their
+  % positions for replay. Flattened fields retain their parent's origin.
   pred check-reuses i:inductive, i:pair (list implicit_kind) (list key-identity),
       i:list gref, i:list key-identity, i:list (pair (pair id gref) (list id)), i:int.
   check-reuses _ _ [] [] [] _.
@@ -414,6 +445,8 @@ Elpi Accumulate lp:{{
        record-fact (reused-slot I Index Name)),
     Next is Index + 1, check-reuses I Context Ps Fields Rows Next.
 
+  % Resolve all origins before comparing any field so each descriptor can
+  % follow its dependencies through the complete layout.
   pred register-layout i:inductive, i:list gref, i:list (pair (pair id gref) (list id)), i:prop.
   register-layout I Ps Rows Continue :-
     with-origins Ps Rows (
@@ -457,6 +490,8 @@ Elpi Accumulate lp:{{
     std.map-filter Cs (c\k\ sigma x\ comp-var c x,
       std.forall Branches (b\ std.mem b x), comp-key c k) Keys.
 
+  % Compute the default selection only for a bare export. Pass an
+  % explicit empty selection unchanged to Relative.
   pred declare-export i:id, i:inductive, i:list comp, i:list inductive,
       i:list struct-conversion, i:list (list term), i:export-request,
       o:pair inductive (list id).
@@ -466,6 +501,9 @@ Elpi Accumulate lp:{{
       generate-relative Name I Cs Ancestors Views Label Keys Interface Fixed)
       ("Could not generate relative interface " ^ Label).
 
+  % Expose the layout provisionally for view generation. Pass the new
+  % views to exports and publish the structure with its packers and
+  % interfaces.
   pred register-structure i:id, i:list struct-parent, i:list (list term), i:list inductive,
       i:list inductive, i:list comp, i:list export-request, i:inductive.
   register-structure Name Applications Branches Parents Ancestors Cs Exports I :-
@@ -483,6 +521,9 @@ Elpi Accumulate lp:{{
   % Command pipeline. Resolve the header and parents before opening
   % the component context. Register its keys before generating views.
 
+  % Reject a duplicate primary path before record generation. Once the
+  % projections exist, attach identities and aliases before building
+  % maps.
   pred declare-layout i:id, i:list struct-parent, i:list inductive, i:list inductive,
       i:list (list term), i:list comp, i:list local-row, i:list id,
       i:list export-request.
@@ -499,6 +540,9 @@ Elpi Accumulate lp:{{
       active-family I Args =>
         register-structure Name Applications Branches FlatParents {std.rev All} Cs Exports I).
 
+  % Split the input stream at the parent count from the grammar. Keep
+  % every ancestor application in scope through layout and map
+  % generation.
   pred declare-struct i:id, i:int, i:list argument.
   declare-struct Name Count Args :-
     if (std.split-at Count Args ParentArgs Rest,
@@ -510,6 +554,8 @@ Elpi Accumulate lp:{{
       resolve-layout Parents Slots (scopes\cs\locals\renames\
         declare-layout Name Applications Parents All scopes cs locals renames Exports)).
 
+  % Bind written parameters before elaborating any input. Preserve their
+  % declaration order, binder modes and named universe prefix.
   pred open-header i:arity, i:list header-binder, i:id, i:int.
   open-header (parameter N Kind Ty Rest) Rev ID Count :- !,
     coq.id->name N Name,
@@ -520,6 +566,8 @@ Elpi Accumulate lp:{{
       minks.struct-inputs Inputs, std.map Inputs (t\a\ a = trm t) Args,
       declare-struct ID Count Args).
 
+  % At End the generalized parameters may make new structural views
+  % available. Recheck keys and packer arguments before rediscovery.
   main [str "#discharged", str Name] :- !,
     coq.locate Name (indt I), coq.env.current-path Here,
     refresh-key-header I,

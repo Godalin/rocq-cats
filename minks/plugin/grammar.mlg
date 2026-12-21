@@ -31,6 +31,8 @@ let exports_word = clause_word "exports"
 
 module Cmd = Elpi_plugin.Rocq_elpi_arg_HOAS.Cmd
 
+(* Preserve the command location across the native grammar boundary so
+   generated declarations share a source anchor. *)
 let run_minks ?loc command ~atts args =
   let loc = match loc with
     | Some loc -> loc
@@ -47,6 +49,8 @@ let rediscover_views =
     run_minks ?loc "struct" ~atts:[] [Cmd.String "#discharged"; Cmd.String name];
     origin }
 
+(* Expand ordinary arguments before entering Elpi. A sort used as a
+   whole base has no reference or application to expand. *)
 let parent_argument (head, args) = match head.CAst.v with
   | Constrexpr.CSort _ when args = Syntax.Regular [] -> head
   | Constrexpr.CRef (name, instance) ->
@@ -62,6 +66,8 @@ let field_name name =
 let key_name q = field_name (Libnames.string_of_qualid q)
 let ident_name id = field_name (Names.Id.to_string id)
 
+(* Keep the written keys separate from the mixin head. Elpi expands the
+   head only after the earlier fields are in scope. *)
 let slot binder (head, deps) = match head.CAst.v with
   | Constrexpr.CRef (name, instance) ->
     (binder, deps), Some (CAst.make (Constrexpr.CAppExpl ((name, instance), [])))
@@ -78,6 +84,9 @@ let prop = CAst.make (Constrexpr.CSort (None, Glob_term.UNamed [Constrexpr.CProp
 let polymorphic = CAst.make ("universes", Attributes.VernacFlagList
     [CAst.make ("polymorphic", Attributes.VernacFlagEmpty)])
 
+(* Pass the number of flattened parents with the header. The pending
+   term stream starts with those applications, then the whole bases and
+   mixin heads. A rename consumes no term. *)
 let declare_struct ((name, universes), binders, bases, parents, slots, exports) =
   let record_id = record_name (name, universes) in
   let header = record_id, binders in

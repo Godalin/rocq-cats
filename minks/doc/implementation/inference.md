@@ -1,5 +1,8 @@
 # Projection inference and reverse packing
 
+[Implementation guide](README.md) · [Declaration flow](elaboration.md) ·
+[Regression cases](coverage.md#views-and-search)
+
 A projection equation can determine a missing structure. Rocq tries its
 native canonical table first. Minks uses a [fallback hook](../../plugin/packing.ml)
 to match individual projection pairs and retain the subject of a primitive
@@ -7,6 +10,11 @@ projection.
 
 ## Registration
 
+For a missing name, first check `find-views` in [Flat.v](../../theories/Flat.v).
+It considers both declaration orders in the current module. An imported
+layout can supply a declared ancestor without joining that enumeration.
+
+For a missing Canonical entry, follow `register-covers` and `factored-view`.
 At declaration and Section discharge, [Resolve.v](../../theories/Resolve.v)
 checks each new named view against the previous views and the entire new
 batch. This includes views from older structures to the new one.
@@ -22,8 +30,31 @@ batch. This includes views from older structures to the new one.
    This computes covers among available named views incrementally.
    Only declared direct parents can add parent coercions.
 
-For other forward equations, the hook needs only the
-owner and stored field count of each projection. The layout replay token
+## RingOps
+
+The [Cats ring declarations](../../../theories/Algebra/Ring/Core.v)
+introduce `RingOps` after six structures that contain its keys. The
+declaration names only `Magma` as a parent. No handwritten Canonical
+registration is required for these views.
+
+| Direction | Active registration | Reason |
+| --- | --- | --- |
+| `RingOps → Magma` | Coercion and Canonical | Declared parent and immediate view. |
+| `Rng → RingOps`, `Semiring → RingOps` | Canonical | Newly discovered covers. Neither source explicitly extends `RingOps`. |
+| `Ring → RingOps`, `CommRng → RingOps`, `CommRing → RingOps` | Explicit map only | A path through `Rng` reaches the same target. |
+| `CommSemiring → RingOps` | Explicit map only | The path through `Semiring` suffices. |
+| `DivRing` or `Field` to `RingOps` | Anonymous forward lookup | [Division.v](../../../theories/Algebra/Ring/Division.v) declares them in another module. |
+
+Run `Minks.Inspect Rng.` and `Minks.Inspect Ring.` to compare the
+incoming views. Inspecting `RingOps` itself lists its outgoing views.
+A two-step path explains why registration can be skipped. The hook
+can still use the direct named map. The local `additive` and
+`additive_group` registrations select addition for group laws.
+
+## Hook boundary
+
+The hook filters projections by owner and stored field count.
+The layout replay token
 maintains that index on `Require`, before any `Import`. The index contains
 no component identities. Elpi resolves those from the original declarations.
 
@@ -37,10 +68,10 @@ checks independent coefficient levels after a proof uses packed operations.
 In Rocq 9.3 the tactic unifier used by `apply` checks
 `CanonicalSolution.is_open_canonical_projection` before calling
 `Evarconv.check_conv_record`. A target projection needs an active native
-entry to reach the hook there. In [ring notation](../../../theories/Algebra/Ring/Core.v),
-declaring `RingOps` discovers `RngToRingOps` and `SemiringToRingOps` as
-covers. The path through `Rng` makes a native entry for `RingToRingOps`
-unnecessary. Ordinary elaboration can reach the hook with an empty table.
+entry to reach the hook there. The two incoming [RingOps](#ringops)
+entries provide this for `apply map_mul` and `apply map_add` in
+[Ring.v](../../../tests/algebra/Ring.v). Ordinary elaboration can reach
+the hook with an empty table.
 
 [Resolve.v](../../theories/Resolve.v) pairs target variables with source
 projections. [Flat.v](../../theories/Flat.v) uses the same `pack-fields`
@@ -54,6 +85,11 @@ These references follow module substitution. `Minks.Inspect` reports the
 eligible constructor and exact ancestor packers.
 
 ## Solving one equation
+
+In [packing.ml](../../plugin/packing.ml), `solve` filters the subject,
+`select` tries these cases in order, and `solution` reads the chosen
+term's current telescope. The two dynamic queries call `minks.forward`
+and `minks.overlap` in [Resolve.v](../../theories/Resolve.v).
 
 1. **Exact ancestor.** A copied projection selects the corresponding
    parent packer. For example, a carrier projected from a monoid selects
@@ -78,7 +114,13 @@ eligible constructor and exact ancestor packers.
    weak-head beta, delta and zeta reduction. Reject class heads, coercion
    projections and existing forward coercion paths.
 
-For instance, converting a rng to a semiring copies both operations
+In [CrossPacking](../../tests/CanonicalPacking.v), converting `L : Left Y`
+to `Right Y` copies `Left_mapping Y L` even with another mapping in scope.
+The remaining goal is `@HasRight L Y (Left_mapping Y L)`. Reaching
+`Larger Y` in one step fails because the next field depends on that
+missing witness. The staged term `((L : Right Y) : Larger Y)` succeeds.
+
+Converting a rng to a semiring copies both operations
 and the additive zero. Instance search must supply the multiplicative
 unit and absorption for those same operations. If one missing field
 would determine another, first pack a smaller structure explicitly.
@@ -88,14 +130,24 @@ of roles, such as using addition for the group operation of a ring.
 
 ## Search
 
+Trace a class goal from `register-fields` in [Resolve.v](../../theories/Resolve.v)
+or `emit-relative` in [Relative.v](../../theories/Relative.v), through
+[projections.ml](../../plugin/projections.ml) to [Search.v](../../theories/Search.v).
+These priorities decide when to try evidence. Component identity decides
+which fields a view copies.
+
 A canonical solution runs during unification, outside the trace used by
 `Hint Cut`. For example, reading an inverse from a pack reconstructed
 using an unknown inverse reduces to that very unknown.
 
 - At priority 1, an available pack supplies its fields and anchored
-  exports without new goals. This includes concrete canonical models.
-- Export projections have priority 2. Eligible class constructors have
-  priority 3. Cut an export projection followed by its own constructor.
+  exports without new goals. An export is anchored when it fixes at
+  least one individual component or its packed base is a declared ancestor.
+- Export projections have priority 2. An export constructor gets priority 3
+  only if every residual field is the first occurrence of its class head
+  in the full source layout. See `primary-field` in
+  [Component.v](../../theories/Component.v). Cut an export projection
+  followed by its own constructor.
 - At priority 4, check the stored projection against the goal, then
   weak-head reduce its evidence. Reject an undetermined source or bare
   hole. Leave a primitive projection of an unknown interface with an
@@ -111,15 +163,9 @@ using an unknown inverse reduces to that very unknown.
   Extraction only uses the determined-source route. Otherwise an export
   ineligible for class assembly could be synthesized through its pack.
 
-## Scope and checks
+## Limits
 
 The progress check is local. Arbitrary third-party instances can
-introduce new cycles.
-
-- [Plugin tests](../../tests/CanonicalPacking.v) check registration after
-  discharge, projected evidence, diamonds, backtracking, negative goals,
-  recursive product indices, concrete models and removal of hints.
-- [Algebra](../../../tests/algebra/CanonicalPacking.v) checks the actual
-  setoid hierarchy, two operations, homomorphisms and strict universes.
-- [Symmetric monoidal categories](../../../tests/category/CanonicalMonoidal.v)
-  check both parents and a relative interface sharing the same tensor.
+introduce new cycles. An export projection followed by its own
+constructor is cut. This does not cover arbitrary direct hints between
+exports. See [the search regressions](coverage.md#views-and-search).

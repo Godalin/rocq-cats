@@ -15,6 +15,8 @@ let query_in_module path predicate conversion input =
     Declaremods.Interp.import_module Libobject.unfiltered ~export:Lib.Import path;
     Query.run "mixin" predicate conversion input) ()
 
+(* Relocate the qualified result into the calling Elpi runtime at its
+   current binder depth. A lookup miss allows another metadata clause. *)
 let in_module path predicate conversion input ~depth target =
   let open Elpi.API in
   (* Open modules already contribute their clauses to the running program.
@@ -36,6 +38,8 @@ let validate_substitution ind =
   | Some _ -> ()
   | None -> error "Missing substituted Minks component layout."
 
+(* Track owners on load. Only a substitution that changed the inductive
+   path requires a fresh compatibility check. *)
 let replay_keys =
   let obj = Libobject.superglobal_object "MINKS-CHECK-LAYOUT" ~cache:(fun (ind, changed) ->
       if changed then validate_substitution ind;

@@ -3,6 +3,9 @@ let symbol = Elpi.API.RawData.Constants.declare_global_symbol
 
 let error msg = CErrors.user_err (Pp.str msg)
 
+(* Embed the input in a fresh execution of the named command. Logical
+   failure lets the caller try another rule. An exhausted query must
+   report its error instead of silently changing inference. *)
 let run command predicate conversion input =
   let open Elpi.API in
   let module Vernac = Elpi_plugin.Rocq_elpi_vernacular in

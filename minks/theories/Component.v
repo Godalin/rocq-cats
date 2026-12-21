@@ -7,6 +7,8 @@ From Minks Require Import Spec.
     dependencies and Rocq types before joining their identities. *)
 
 Elpi File minks.component lp:{{
+  % A variable identifies a slot in this open context. Its current key
+  % names the slot and its retired spellings prevent capture.
   pred comp-var i:comp, o:term.
   comp-var (comp _ _ _ _ X _) X.
   pred comp-key i:comp, o:id.
@@ -16,6 +18,7 @@ Elpi File minks.component lp:{{
   pred comp-spellings i:comp, o:list id.
   comp-spellings (comp _ K H _ _ _) [K | H].
 
+  % Look up written arguments by current key only.
   pred keyed i:list comp, i:id, o:comp.
   keyed Cs K C :- std.mem Cs C, comp-key C K, !.
 
@@ -55,12 +58,16 @@ Elpi File minks.component lp:{{
     pi y\ sigma cs t\ ((copy X y :- !) => (std.map Cs copy-comp cs, copy T t)),
       close-comps cs Name t (Rest y).
 
+  % Rebind references in the type of a later slot while keeping its own
+  % variable available for the next substitution.
   pred copy-comp i:comp, o:comp.
   copy-comp (comp A K H M X T) (comp A K H M X U) :- copy T U.
 
   pred spelled i:list comp, i:id.
   spelled Cs K :- std.exists Cs (c\ std.mem {comp-spellings c} K).
 
+  % A rename retires the old spelling for the rest of this layout.
+  % Reusing it could redirect a later inherited reference.
   pred require-fresh i:list comp, i:id.
   require-fresh Cs K :-
     if (spelled Cs K) (coq.error "Component key is already in use or retired:" K) true.
@@ -101,8 +108,8 @@ Elpi File minks.component lp:{{
     instance-field C, C = comp _ _ _ (some Ref) X _,
     std.filter Cs (c\ c = comp _ _ _ (some Ref) _ _) [comp _ _ _ _ X _ | _].
 
-  % The context variables that supply the stored fields of I at the
-  % instance Ty, found by component identity.
+  % Select a distinct context variable for each stored field of I by
+  % identity. Return them in I's constructor order, even after a rename.
   pred map-into i:inductive, i:list comp, o:list term.
   map-into I Cs Xs :-
     field-classes I Rows,
@@ -120,6 +127,9 @@ Elpi File minks.component lp:{{
     constructor-fields I Ty Fields, field-classes I Rows,
     open-rows Fields Rows [] K.
 
+  % Specialize the constructor at the record's universe instance before
+  % substituting parameters. The remaining products describe stored
+  % fields.
   pred constructor-fields i:inductive, i:term, o:term.
   constructor-fields I Ty Fields :-
     coq.safe-dest-app Ty Head Args, coq.env.indt I tt _ _ _ [K] _,
@@ -127,6 +137,8 @@ Elpi File minks.component lp:{{
       (coq.env.typeof (indc K) CtorTy),
     coq.subst-prod Args CtorTy Fields.
 
+  % Pair native types with identities in constructor order. Each field
+  % variable is in scope for all later types.
   pred open-rows i:term, i:list (pair gref field-names), i:list comp, i:(list comp -> prop).
   open-rows _ [] Acc K :- K {std.rev Acc}.
   open-rows (prod _ Ty Body) [R | Rows] Acc K :-
@@ -140,6 +152,8 @@ Elpi File minks.component lp:{{
     coq.env.typeof (indt I) Arity, coq.env.global (indt I) Head,
     open-parameters Arity Head [] (ps\ty\ open-fields I ty (K ps)).
 
+  % Expose assumptions in declaration order. A local definition
+  % contributes its value to later types without consuming an argument.
   pred open-parameters i:term, i:term, i:list term, i:(list term -> term -> prop).
   open-parameters (prod N Ty Body) Head Acc K :- !,
     @pi-decl N Ty x\ open-parameters (Body x) Head [x | Acc] K.

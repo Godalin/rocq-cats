@@ -30,6 +30,9 @@ Elpi Db minks.flat.db lp:{{
   type relative minks-export -> declaration.
   type packed list struct-parent -> list field-names -> list constant ->
       list (pair inductive (list id)) -> declaration.
+  % Parent positions distinguish ordinary inputs (none), bare witnesses
+  % (some none) and keyed witnesses (some (some ...)). A selection also
+  % records the mixin head used to compare requirements.
   typeabbrev role (option (option (pair id gref))).
   typeabbrev selection (pair gref (option (pair id gref))).
   type primitive list gref -> list (option selection) -> declaration.
@@ -45,6 +48,9 @@ Elpi Db minks.flat.db lp:{{
   % dependencies, and the current field type closed over that context.
   typeabbrev key-description (triple inductive
     (quadruple key-identity (list (option implicit_kind)) (list key-identity) (list key-identity)) term).
+  % Remember which stored positions need another compatibility check on
+  % discharge or substitution. Header modes are indexed by parameter
+  % count.
   pred reused-slot i:inductive, o:int, o:id.
   pred registered-header i:inductive, o:int, o:list implicit_kind.
   typeabbrev module-info (pair declaration (list struct-conversion)).
@@ -70,11 +76,15 @@ Elpi File minks.spec lp:{{
   pred recorded-origin o:gref, o:option id, o:key-identity.
   recorded-origin P Name Id :- registered-origin P Name Id.
 
+  % Only named registrations participate in short-name lookup. Inherited
+  % projections can carry an origin without introducing a local key.
   pred visible-key i:id, o:gref.
   visible-key Key P :- registered-origin P (some Key) _.
 
   minks.local-origin P Origin :- recorded-origin P _ Origin.
 
+  % Read one link of the origin chain from local facts or the defining
+  % module. A scoped lookup leaves the caller's imports unchanged.
   pred stored-identity i:gref, o:key-identity.
   stored-identity P Id :- recorded-origin P _ Local, !, Id = Local.
   stored-identity (const P) Id :- minks.scoped-origin (const P) Id.
@@ -89,6 +99,8 @@ Elpi File minks.spec lp:{{
   pred projection-origin i:gref, o:gref.
   projection-origin P Origin :- projection-identity P (pr Origin _).
 
+  % Compare the ends of both origin chains, even if the projections have
+  % different local spellings.
   pred minks.same-key i:gref, i:gref.
   minks.same-key P Q :- projection-origin P A, projection-origin Q B, A = B.
 
@@ -97,20 +109,26 @@ Elpi File minks.spec lp:{{
     coq.env.indt I tt N _ _ _ _, registered-header I N Kinds,
     stored-identity Origin (pr Origin _), layout-identities I Fields.
 
+  % Recover the first owner's slot, frozen header and layout. Missing
+  % metadata is a lookup failure even when the Rocq types convert.
   pred first-entry i:gref, o:key-entry.
   first-entry Origin Entry :- minks.local-entry Origin Local, !, Entry = Local.
   first-entry Origin Entry :- minks.scoped-entry Origin Entry.
 
+  % Ask the native bridge to close the original field type over its
+  % current parameters and dependencies for Inspect.
   pred key-descriptor i:gref, o:key-description.
   key-descriptor Projection Description :-
     projection-origin Projection Origin, first-entry Origin Entry,
     minks.describe-entry Entry Description.
 
-  % Validate the substituted declaration against the actual arguments'
-  % first descriptors, rather than the descriptors of its formal modules.
+  % Resolve stored projections in constructor order. After a functor
+  % application these origins point into the actual module arguments.
   pred layout-identities i:inductive, o:list key-identity.
   layout-identities I Fields :- minks.stored-projections I Ps, std.map Ps projection-identity Fields.
 
+  % Rebuild the identity list before checking reused slots. Substitution
+  % may have identified two formerly distinct module components.
   pred recheck-layout i:inductive, i:list implicit_kind.
   recheck-layout I Kinds :-
     layout-identities I Fields, distinct-origins Fields,
@@ -142,6 +160,8 @@ Elpi File minks.spec lp:{{
       (visible-key K P, coq.gref->path P Path, std.appendR _ Prefix Path,
        coq.env.current-path Here, std.appendR Path _ Here).
 
+  % An unqualified key in the current module shadows imported names.
+  % Return all remaining matches for the caller to diagnose or display.
   pred lookup-key i:id, o:id, o:list string, o:list gref.
   lookup-key Name Short Prefix Keys :-
     rex.split "[.]" Name Parts, std.rev Parts [Short | Rev], std.rev Rev Prefix,
@@ -152,6 +172,8 @@ Elpi File minks.spec lp:{{
           std.map Rows (r\p\ r = visible-key Short p) Keys))
       (if (qualified-key Prefix Short P) (Keys = [P]) (Keys = [])).
 
+  % Only a missing unqualified name introduces a fresh key. A qualified
+  % name must select an existing declaration.
   pred binding-key i:id, o:id, o:option gref.
   binding-key Name Short Source :-
     lookup-key Name Short Prefix Keys,
@@ -160,6 +182,8 @@ Elpi File minks.spec lp:{{
          (if (Prefix = []) (Source = none) (coq.error "Unknown Minks key:" Name))
          (coq.error "Ambiguous Minks key; qualify its module:" Short Keys)).
 
+  % Use the visible declaration first. Qualified access can retrieve the
+  % same data from a closed module through Replay.
   pred metadata i:inductive, o:declaration.
   metadata I Data :- declared (indt I) Local, !, Data = Local.
   metadata I Data :- minks.scoped-info (indt I) (pr Data _).
@@ -167,6 +191,8 @@ Elpi File minks.spec lp:{{
   pred struct-spec i:inductive, o:list struct-parent, o:list field-names.
   struct-spec I Parents Names :- metadata I (packed Parents Names _ _).
 
+  % Read outgoing maps independently of whether their coercions or
+  % canonical entries are active in the caller's scope.
   pred struct-views i:inductive, o:list struct-conversion.
   struct-views I Vs :- declared (indt I) _, !, recorded-views I Vs.
   struct-views I Vs :- minks.scoped-info (indt I) (pr (packed _ _ _ _) Vs).
@@ -179,6 +205,8 @@ Elpi File minks.spec lp:{{
   struct-ancestors Ps Is :-
     std.map Ps (p\i\ p = named-parent i _) Is.
 
+  % Visit each declared ancestor once. Discovered structural views do not
+  % add parents to the inheritance graph.
   pred ancestors i:list inductive, i:list inductive, o:list inductive.
   ancestors [] Seen Seen.
   ancestors [P | Parents] Seen All :-
@@ -197,6 +225,8 @@ Elpi File minks.spec lp:{{
     std.assert! (Extra >= 0) "A registered mixin has fewer parameters than its declared roles",
     std.map {std.iota Extra} (_\r\ r = none) Prefix, std.append Prefix Stored Bindings.
 
+  % Read the virtual expansion and the native constructor together so a
+  % client can inherit components and rebuild the interface value.
   pred mixin-combination i:gref, o:option inductive, o:list id,
       o:list (pair id constant), o:constructor.
   mixin-combination (indt I) Base Fixed Remaining Ctor :-
@@ -258,6 +288,8 @@ Elpi File minks.spec lp:{{
   pred local-header o:list header-binder.
   local-header [].
 
+  % Explicit arguments can refer to either the written header or Section
+  % variables. Neither source introduces a component identity.
   pred ordinary-binding o:id, o:term.
   ordinary-binding Name Var :-
     local-header H, std.mem H (binder Name _ _ Var).

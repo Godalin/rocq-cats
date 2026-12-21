@@ -39,6 +39,8 @@ Elpi Accumulate lp:{{
       std.append Active Pending Retained,
       std.forall {std.append Open Shelved} (g\ std.exists Retained (same_term g))).
 
+  % Accept a solved projection or try local and Section values as its
+  % source. A candidate must close all goals, including shelved ones.
   pred select-source i:list (pred), i:term, i:term.
   select-source Ctx Pack Candidate :-
     if (coq.ltac.collect-goals Candidate [] []) true (
@@ -47,6 +49,8 @@ Elpi Accumulate lp:{{
       coq.unify-eq Pack Local ok,
       coq.ltac.collect-goals Candidate [] []).
 
+  % The first hint requires a determined source. The fallback reduces the
+  % evidence before refinement and rejects circular or delegated goals.
   solve (goal Ctx _ Ty _ [trm Projection | Mode] as G) Goals :-
     coq.safe-dest-app Ty Head _, coq.env.global Target Head,
     coq.env.global Ref Projection, minks.projection-enabled Ref Target,

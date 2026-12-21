@@ -1,7 +1,24 @@
 # Minks implementation guide
 
-Use the [module review](module-review.md) to locate a rule's owner,
-its callers and the tests that exercise it.
+The [command reference](../../README.md#command-reference) describes what to
+write. The [formal specification](../formal-semantics.tex) defines the
+judgments and proof obligations. These pages locate the code and tests
+for each judgment. Use the rule names to move between them.
+
+## Where to make a change
+
+| If you need to change… | Start here | Check |
+| --- | --- | --- |
+| Parent arguments, witness sharing or binder order | [Mixin planning](elaboration.md#mixin-planning) | [Inputs](coverage.md#inputs-and-witnesses) |
+| Whole bases, field order, names or omitted arguments | [Struct assembly](elaboration.md#struct-assembly) | [Layouts](coverage.md#keys-and-layouts) |
+| Key identity, qualified lookup or functor substitution | [State and scope](architecture.md#state-and-scope) | [Keys](coverage.md#keys-and-layouts) |
+| Relative interfaces or Section parameters | [Exports](elaboration.md#relative-interfaces) and [discharge](elaboration.md#section-discharge) | [Generation](coverage.md#declarations-and-exports) |
+| Which views exist and which become canonical | [View registration](inference.md#registration) | [Views](coverage.md#views-and-search) |
+| Why a projection or class goal succeeds | [Projection equations](inference.md#solving-one-equation) and [instance search](inference.md#search) | [Views](coverage.md#views-and-search) |
+| What Inspect prints or how a command reaches Rocq | [Module index](architecture.md#module-index) | [Reporting](coverage.md#reporting-and-source-locations) |
+
+For a worked example, follow [RingOps](inference.md#ringops) from a new
+declaration to the native Canonical table and a cross-module use.
 
 ## Generate from the checked signature
 
@@ -35,20 +52,24 @@ its callers and the tests that exercise it.
 ## Check public behavior
 
 Put usage demonstrations in `examples/` and regression checks in `tests/`.
-Tests may import examples. Use `Minks.all` in both. Check that a shared field takes one constructor
-argument, a qualified parent leaves short names unopened, and an ambiguous
-selection fails. For Coercion, Canonical or instance registrations, check
+Tests may import examples. Use `Minks.all` in both. Check that a shared
+field takes one constructor argument, a qualified parent leaves short
+names unopened, and an ambiguous selection fails. For Coercion, Canonical
+or instance registrations, check
 the selected witness and projection reduction as well as the map's type.
 
 From `minks/`, build the affected example or test, e.g.
 `opam exec --switch=rocq-cats -- dune build tests/Modules.vo`.
 Use `opam exec --switch=rocq-cats -- dune runtest` for cross-command changes
-and check an affected Cats consumer when its interface changes. Update the
-[command reference](../../README.md) for public changes and the [audit](audit.md)
-for regression evidence and open obligations.
+and check an affected Cats consumer when its interface changes.
 
-## Track the refactor
+## Maintaining the guides
 
-The [refactor plan](refactor-plan.md) records the constraints, acceptance
-checks and measured progress of the current core refactor. Update it in the
-commit that completes each step.
+Change the model when the language judgment changes. Keep host APIs,
+call order and troubleshooting here. Document nontrivial predicates and
+functions at their definitions. Explain what the caller supplies, which
+choices survive and when failure lets another rule run. Keep small
+accessors together under one comment. Update the command reference for
+observable changes and link each new regression from the
+[coverage matrix](coverage.md).
+The [refactor history](../history/refactor-plan.md) records earlier decisions.

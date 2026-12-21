@@ -46,6 +46,8 @@ let replay =
       ~cache:ignore ~discharge:(fun entry -> Some entry) in
   Libobject.declare_object {obj with rebuild_function = fun entry -> install entry; entry}
 
+(* Install the hint immediately for use inside the current Section. Keep
+   the original references for rebuilding it at End. *)
 let register projection target guarded =
   let entry = projection, target, guarded in
   install entry;

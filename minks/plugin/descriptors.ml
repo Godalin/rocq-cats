@@ -2,6 +2,8 @@
    for conversion and printing, including its discharged parameters. *)
 open Names
 
+(* Snapshot ordinary parameter modes at registration. Missing trailing
+   statuses denote explicit arguments. *)
 let header_kinds ind =
   let count = (Global.lookup_mind (fst ind)).mind_nparams in
   let statuses = Impargs.select_stronger_impargs
@@ -68,11 +70,11 @@ let descriptor env sigma (ind, (index, (header_kinds, origins))) =
   let selected indices = List.map (Array.get origins) indices in
   sigma, (ind, (origins.(index), kinds, selected direct, selected order), EConstr.of_constr closed)
 
+let key_name key = Id.to_string (KerName.label key)
+
 (* Present the same closed telescope that Key-Reuse compares. Give its
    field binders the registered key names so dependencies remain readable
    even when their originating projections were renamed. *)
-let key_name key = Id.to_string (KerName.label key)
-
 let describe env sigma title (owner, (_, kinds, direct, deps), ty) =
   let direct = List.map (identity env) direct and deps = List.map (identity env) deps in
   let flags = PrintingFlags.current () in
@@ -145,6 +147,8 @@ let print_reports name qualify groups =
   |> List.sort (fun (a, _) (b, _) -> KerName.compare a b)
   |> List.iter (fun (_, msg) -> Feedback.msg_notice msg)
 
+(* Check binder modes and both dependency lists before conversion of the
+   closed types. An open Section assumption has no final mode until End. *)
 let check key first candidate =
   let env = Global.env () in
   let sigma, (old, (_, ks, direct, ds), t) = descriptor env (Evd.from_env env) first in

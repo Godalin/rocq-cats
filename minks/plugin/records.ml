@@ -6,6 +6,8 @@ module ContextualConversion = Elpi.API.ContextualConversion
 module Rocq = Elpi_plugin.Rocq_elpi_HOAS
 
 
+(* Read the closed term from Elpi without discarding local definitions.
+   The conversion is only used on the input side of the builtin. *)
 let telescope = ContextualConversion.{
   ty = Conversion.TyName "term";
   pp_doc = (fun fmt () -> Format.pp_print_string fmt "Field telescope");
@@ -32,6 +34,9 @@ let dump_record kind {Record.Ast.name; idbuild; cfs} =
     | Vernacexpr.AssumExpr (n, _, _) | Vernacexpr.DefExpr (n, _, _, _) ->
       Dumpglob.dump_constraint (for_glob n) false "proj") cfs
 
+(* Run Rocq's record preprocessing for both written Classes and
+   generated Records. Return the declared inductive so Elpi can read its
+   final shape. *)
 let declare_native ~atts kind decl =
   let tag = match kind with Vernacexpr.Class _ -> "class" | _ -> "rec" in
   let open Vernacexpr in
@@ -53,6 +58,9 @@ let declare_native ~atts kind decl =
      | _ -> CErrors.anomaly Pp.(str "Expected one record declaration."))
   | Inductive _ -> CErrors.anomaly Pp.(str "Expected a record declaration.")
 
+(* Decode header lambdas as context, products as stored fields and lets
+   as computed fields. Only stored fields contribute constructor
+   arguments. *)
 let declare ~scoped_term name sigma telescope =
   let open Vernacexpr in
   (* Re-elaborate the selected fields under the written header of the
@@ -83,6 +91,8 @@ let declare ~scoped_term name sigma telescope =
     [CAst.make ("polymorphic", Attributes.VernacFlagEmpty)]) in
   declare_native ~atts:[poly] Vernacexpr.Record decl
 
+(* Keep constructor order when aligning the record with Elpi's layout. A
+   missing projection for a stored field would shift every later key. *)
 let stored_projections ind =
   let record = Structures.Structure.find (Global.env ()) ind in
   List.filter_map (fun p ->

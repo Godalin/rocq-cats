@@ -36,6 +36,8 @@ Elpi Accumulate lp:{{
     std.map-filter Canonical (b\s\ b = some s) Inherited,
     std.append Inherited [pr P none] Requirements.
 
+  % Follow a reused projection back to its origin before comparing roles
+  % contributed by different parents.
   pred canonical-binding i:option selection, o:option selection.
   canonical-binding (some (pr H (some (pr K P)))) (some (pr H (some (pr K Origin)))) :- !,
     projection-origin P Origin.
@@ -48,6 +50,8 @@ Elpi Accumulate lp:{{
     std.mem Seen (pr H (some (pr _ P))), !.
   add-role R Seen [R | Seen].
 
+  % Branch only when a bare head has keyed alternatives. Keep a fresh
+  % option so incompatible keys cannot force an invalid sharing.
   pred choices-for i:list selection, i:selection, o:pair gref (list (option (pair id gref))).
   choices-for All (pr H none) (pr H Choices) :-
     std.map-filter All (r\k\ sigma key\ r = pr H (some key), k = some key) Keys,
@@ -122,6 +126,8 @@ Elpi Accumulate lp:{{
   term-ref (match T P Bs) R :- term-ref T R ; term-ref P R ; (std.mem Bs B, term-ref B R).
   term-ref (fix _ _ T B) R :- term-ref T R ; pi x\ term-ref (B x) R.
 
+  % Reserve global names mentioned in parent inputs before introducing
+  % binders that could capture them on re-elaboration.
   pred value-names i:term, i:list id, o:list id.
   value-names T Rs Out :-
     std.findall (term-ref T _) Found,
@@ -158,6 +164,8 @@ Elpi Accumulate lp:{{
     if (class-comp Cs [origin P] C) (share-requirement C [origin P] Ty Plan K)
       (introduce [origin P] Key tt none Key Ty Plan K).
 
+  % Thread one plan through the parents in source order. The continuation
+  % keeps earlier binders in scope for later parent applications.
   pred inherit i:list parent-entry, i:list selection, i:plan, i:(plan -> prop).
   inherit [] _ P K :- K P.
   inherit [pr I (pr Ref Shape) | Ps] Choices P K :-
@@ -176,6 +184,9 @@ Elpi Accumulate lp:{{
     coq.typecheck Head Ty ok,
     add-params Ty Roles Values Ref Head Combination Choices [] (plan Cs Ns Ss Vs Reserved) K.
 
+  % Consume a written value only for an ordinary position. Witnesses come
+  % from the chosen plan and local definitions are substituted
+  % immediately.
   pred add-params i:term, i:list role, i:list term, i:gref, i:term,
     i:option (pair gref (list export-field)), i:list selection, i:list term, i:plan, i:(plan -> prop).
   add-params (let _ _ V B) Rs Vs Ref Head C Ch In P K :- !,
@@ -201,6 +212,8 @@ Elpi Accumulate lp:{{
     coq.subst-prod Inputs CtorTy FieldTys,
     expand-fields FieldTys Fields [] P (p\args\ add-view Ref CtorHead {std.append Inputs args} p K).
 
+  % Walk the native constructor and the recorded fields in lockstep.
+  % Substitute each chosen value into all later field types.
   pred expand-fields i:term, i:list export-field, i:list term, i:plan,
     i:(plan -> list term -> prop).
   expand-fields (prod _ T B) [pr Key (pr tt P) | Fs] Acc Plan K :- !,
@@ -245,17 +258,23 @@ Elpi Accumulate lp:{{
     !, std.filter Pending (row\ not (row = pr Key _)) Rest,
     minks.order-witnesses Rest Order.
 
+  % Translate dependencies on bound variables to the fresh binder names
+  % used by the ordering pass.
   pred witness-row i:list comp, i:list (pair term id), i:list term, i:comp, o:witness-row.
   witness-row Cs Ns Ss C (pr N (pr Shared Deps)) :-
     comp-var C X, std.lookup Ns X N,
     if (std.mem Ss X) (Shared = tt) (Shared = ff),
     comp-deps Cs {comp-type C} Ys, std.map Ys (std.lookup Ns) Deps.
 
+  % Place reconstructed parent values in local definitions after the
+  % witnesses. They consume no arguments in the resulting class.
   pred close-views i:list view, o:term.
   close-views [] (sort prop).
   close-views [view X N V Ty | Vs] (let Name Ty V F) :-
     close-views Vs T, coq.id->name N Name, pi y\ (copy X y :- !) => copy T (F y).
 
+  % Derive the telescope, class binder mask and persistent roles from one
+  % ordering. Only the telescope includes reconstructed parent views.
   pred finish-plan i:plan, o:term, o:list bool, o:list (option selection).
   finish-plan (plan Cs Ns Ss Vs _) Telescope Mask Roles :-
     std.map Cs (witness-row Cs Ns Ss) Rows,
@@ -276,6 +295,8 @@ Elpi Accumulate lp:{{
   % ---------------------------------------------------------------------
   % Selection: the unique inclusion-maximal sharing assignment.
 
+  % Probe the whole inheritance chain under double negation so bindings
+  % from a trial cannot affect the next assignment.
   pred feasible i:list parent-entry, i:list id, i:list selection.
   feasible Parents Reserved Chosen :-
     not (not (inherit Parents Chosen (plan [] [] [] [] Reserved) (_\ true))).
@@ -296,6 +317,8 @@ Elpi Accumulate lp:{{
       if (key = none) (f = [H | Fresh]) (f = Fresh),
       search-plans Parents Reserved More [pr H key | Chosen] f best next) Out.
 
+  % Reject incomparable best assignments. When no plan works, replay the
+  % all-fresh choice in strict mode to report the failing requirement.
   pred select-plan i:list parent-entry, i:list id, i:list choice-row, o:list selection.
   select-plan _ _ [] [] :- !.
   select-plan Parents Reserved Choices Chosen :-
@@ -307,6 +330,9 @@ Elpi Accumulate lp:{{
         (std.map Choices (c\s\ sigma h\ c = pr h _, s = pr h none) Chosen)
         (coq.error "Ambiguous inherited mixin: multiple compatible component selections.")).
 
+  % Collect alternatives across all parents before choosing any bare
+  % witness. Replay the selected plan in declaration order under the
+  % header.
   pred plan-mixin i:list id, i:list gref, o:term, o:list bool, o:list (option selection).
   plan-mixin Header Parents Telescope Mask Roles :-
     std.map Parents (p\row\ sigma s r\ parent-info p s r, row = pr s r) Info,
@@ -329,6 +355,9 @@ Elpi Accumulate lp:{{
   export-heads (prod _ T B) 0 [H | Hs] :- !, mixin-head T H, pi x\ export-heads (B x) 0 Hs.
   export-heads _ 0 [].
 
+  % Use the source projection for identity and the actual constructor
+  % field type to decide whether to introduce a witness or an ordinary
+  % input.
   pred export-field-info i:pair id constant, i:option gref, o:export-field.
   export-field-info (pr K P) Head (pr K (pr Ordinary Origin)) :-
     projection-origin (const P) Origin,
@@ -342,6 +371,9 @@ Elpi Accumulate lp:{{
     mixin-head T (some H), pi x\ witness-heads (B x) Bs Hs.
   witness-heads _ [] [].
 
+  % Check the native class against the planned witness heads while the
+  % declaration is still provisional. Commit its roles only after
+  % success.
   pred register-mixin i:gref, i:list (option selection), i:list gref.
   register-mixin Ref Bindings Expected :-
     coq.gref->id Ref Name,

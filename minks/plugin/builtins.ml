@@ -3,6 +3,8 @@ open Names
 
 let error_text e = Pp.string_of_ppcmds (CErrors.print e)
 
+(* Install the conversions and host operations used by the Elpi
+   programs. The grammar calls this once when the plugin loads. *)
 let register () =
   let open Replay in
   let open Elpi.API in
