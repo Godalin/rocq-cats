@@ -9,21 +9,21 @@ Set Universe Polymorphism.
 (** The vector group is the only implicit base, including after extending
     a module. Reassembling its scalar field does not change the ring. *)
 
-Check MakeLeftModule
-  : ∀ (V : AbGroup) (R : Ring), HasScalarAction R V → LeftModule.
+Check MakeLModule
+  : ∀ (V : AbGroup) (R : Ring), HasScalarAction R V → LModule.
 Check MakeModuleOn
   : ∀ (V : AbGroup) (R : Ring), HasScalarAction R V → ModuleOn V R.
-Check LeftModule_scalars : LeftModule → Ring.
-Fail Check LeftModuleToRing.
-Timeout 5 Fail Definition implicit_ring (M : LeftModule) : Ring := M.
+Check LModule_scalars : LModule → Ring.
+Fail Check LModuleToRing.
+Timeout 5 Fail Definition implicit_ring (M : LModule) : Ring := M.
 Timeout 5 Fail Definition implicit_field (V : VectorSpace) : Ring := V.
 
 Example vector_view (V : VectorSpace)
-  : (V : AbGroup) = LeftModuleToAbGroup V
+  : (V : AbGroup) = LModuleToAbGroup V
   := eq_refl.
 
 Example field_ring (V : VectorSpace)
-  : FieldToRing (ScalarField V) = LeftModule_scalars V
+  : FieldToRing (ScalarField V) = LModule_scalars V
   := eq_refl.
 
 Example field_round_trip (K : Field)

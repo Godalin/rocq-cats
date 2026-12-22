@@ -20,7 +20,7 @@ Context {R : Ring}.
 
 #[program]
 Definition ModuleActionF
-    (V : LeftModule R)
+    (V : LModule R)
   : Fct (RingOneObj R) AbGroupCat
   := MakeFct
     {|fobj _ := V
@@ -39,11 +39,11 @@ Next Obligation. intro x. apply scale_mul. Qed.
 
 #[global]
 Instance ModuleActionF_IsAdditiveF
-    (V : LeftModule R)
+    (V : LModule R)
   : IsAdditiveF (ModuleActionF V).
 Proof. constructor. intros X Y a b x. exact (scale_add a b x). Qed.
 
-Definition ModuleRepresentation (V : LeftModule R)
+Definition ModuleRepresentation (V : LModule R)
   : AdditiveFct (RingOneObj R) AbGroupCat
   := MakeAdditiveFct _ _ (ModuleActionF V) _.
 
@@ -55,8 +55,8 @@ Definition ModuleRepresentation (V : LeftModule R)
 #[program]
 Definition ModuleOfRepresentation
     (F : AdditiveFct (RingOneObj R) AbGroupCat)
-  : LeftModule R
-  := MakeLeftModule R (F tt)
+  : LModule R
+  := MakeLModule R (F tt)
     {|scale a x := (act F a) x
     ; scale_proper := _
     ; scale_one := _
@@ -87,7 +87,7 @@ Next Obligation. apply map_bop. Qed.
 
     线性映射交织两个数乘作用，这正是每个标量对应的自然性方块。 *)
 
-Definition LinearN {V W : LeftModule R}
+Definition LinearN {V W : LModule R}
     (f : LinearMap V W)
   : ModuleActionF V ⇒ ModuleActionF W
   := EquivariantN (F := ModuleActionF V) (G := ModuleActionF W)
@@ -189,7 +189,7 @@ Definition module_representation_equiv
        (module_representation_iso, representation_module_iso))).
 
 Lemma module_representation_triangle
-    (V : LeftModule R)
+    (V : LModule R)
   : fmap ModuleRepresentationF (module_representation_iso.1 V)
     ≈ representation_module_iso.1 (ModuleRepresentationF V).
 Proof. intros [] x. reflexivity. Qed.
@@ -218,8 +218,8 @@ Context {C : Cat} `{!HasPreadditive C}.
 
 #[program]
 Definition HomModule (X Y : C)
-  : LeftModule (EndRing C Y)
-  := MakeLeftModule (EndRing C Y) (HomGroup X Y)
+  : LModule (EndRing C Y)
+  := MakeLModule (EndRing C Y) (HomGroup X Y)
     {|scale g f := g ∘ f
     ; scale_proper := comp_proper
     ; scale_one := comp_id_l

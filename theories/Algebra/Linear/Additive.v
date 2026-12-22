@@ -23,7 +23,7 @@ Section LinearAddition.
 Context {R : Ring}.
 
 #[global, program]
-Instance sum_resp_IsScaleMap {V W : LeftModule R}
+Instance sum_resp_IsScaleMap {V W : LModule R}
     {f g : V →r W} `{!IsScaleMap V W f} `{!IsScaleMap V W g}
   : IsScaleMap V W (sum_resp f g)
   := {|map_scale := _|}.
@@ -32,20 +32,20 @@ Next Obligation.
 Qed.
 
 #[global, program]
-Instance zero_IsScaleMap (V W : LeftModule R)
+Instance zero_IsScaleMap (V W : LModule R)
   : IsScaleMap V W (const[V] 0)
   := {|map_scale := _|}.
 Next Obligation. symmetry. apply scale_zero_r. Qed.
 
 #[global, program]
-Instance neg_resp_IsScaleMap {V W : LeftModule R}
+Instance neg_resp_IsScaleMap {V W : LModule R}
     {f : V →r W} `{!IsScaleMap V W f}
   : IsScaleMap V W (neg_resp f)
   := {|map_scale := _|}.
 Next Obligation. rewrite map_scale. symmetry. apply scale_neg_r. Qed.
 
 #[global, program]
-Instance LinearHom_HasAbGroup (V W : LeftModule R)
+Instance LinearHom_HasAbGroup (V W : LModule R)
   : HasAbGroup (@HomSet (ModuleCat R) V W)
   := @InducedS_HasAbGroup V W (LinearMap V W)
       (LinearMapToFunS_resp V W)

@@ -55,7 +55,7 @@ Notation "a • x"
   := (scale a%ring x%add)
   : linear_scope.
 
-Minks.Struct LeftModule@{u e l v p k +}
+Minks.Struct LModule@{u e l v p k +}
     (R : Ring@{u e l})
   over  vectors : AbGroup@{v p k}
   with  hasScalarAction
@@ -67,7 +67,7 @@ Minks.Struct LeftModule@{u e l v p k +}
 (** 域提供标量环，向量上无需增加运算。 *)
 
 Definition VectorSpace (K : Field)
-  := LeftModule K.
+  := LModule K.
 
 (** Left multiplication acts on the additive group of the ring.
     The order of the factors works for noncommutative rings. *)
@@ -76,8 +76,8 @@ Definition VectorSpace (K : Field)
 
 #[program]
 Definition RegularModule (R : Ring)
-  : LeftModule R
-  := MakeLeftModule R (AbGroupOfHasAbGroup R)
+  : LModule R
+  := MakeLModule R (AbGroupOfHasAbGroup R)
     {|scale a x := a ⋅ x
     ; scale_proper := _
     ; scale_one := _
@@ -106,7 +106,7 @@ Definition SelfSpace (K : Field)
     因此两条零元律和两条符号律均无需增加作用字段。 *)
 
 Section PartialActions.
-Context {R : Ring} {V : LeftModule R}.
+Context {R : Ring} {V : LModule R}.
 
 #[program]
 Definition scale_resp (a : R)

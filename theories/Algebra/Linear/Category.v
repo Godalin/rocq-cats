@@ -24,7 +24,7 @@ Context (R : Ring).
 
 #[program]
 Definition ModuleRestriction
-  : HomRestriction AbGroupCat (LeftModule R) (LeftModuleToAbGroup R)
+  : HomRestriction AbGroupCat (LModule R) (LModuleToAbGroup R)
   :=
   {|arrow := LinearMap
   ; underlying _ _ := linear_add_map
@@ -45,7 +45,7 @@ Definition ModuleForgetF
   := RestrictedInclusionF ModuleRestriction.
 
 #[global]
-Instance linear_map_proper (V W : LeftModule R)
+Instance linear_map_proper (V W : LModule R)
   : Proper (@HomEq ModuleCat V W ==> [≈S])
       (LinearMapToFunS_resp V W)
   := fmap_proper (IsFct := isFct ModuleForgetF).
@@ -66,7 +66,7 @@ Definition VectorSpaceCat (K : Field)
     反过来每个向量都给出这样的映射。 *)
 
 Section Evaluation.
-Context {R : Ring} (V : LeftModule R).
+Context {R : Ring} (V : LModule R).
 
 #[program]
 Definition eval_one_iso

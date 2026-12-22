@@ -18,7 +18,7 @@ Open Scope linear_scope.
 
     线性映射是与数乘交换的加法映射，相等只比较它在向量上的取值。 *)
 
-Minks.Mixin IsScaleMap {R : Ring} (V W : LeftModule R)
+Minks.Mixin IsScaleMap {R : Ring} (V W : LModule R)
     (f : V →r W)
   :=
   { map_scale (a : R) (x : V) : f (a • x) ≈S a • f x
@@ -26,7 +26,7 @@ Minks.Mixin IsScaleMap {R : Ring} (V W : LeftModule R)
 
 Arguments map_scale {_ _ _ _ _} _ _.
 
-Minks.Struct LinearMap {R : Ring} (V W : LeftModule R)
+Minks.Struct LinearMap {R : Ring} (V W : LModule R)
   extends MagmaMap V W
   with  isMultiplicative as isAdditive,
         isScaleMap : IsScaleMap [R, V, W, underlyingMap].
@@ -44,7 +44,7 @@ Arguments LinearMapOfMagmaMap {_ _ _} & _ _.
     继承的原群同态律表达加性，目标群的消去律给出保零性。 *)
 
 Section AdditiveLaws.
-Context {R : Ring} {V W : LeftModule R} (f : LinearMap V W).
+Context {R : Ring} {V W : LModule R} (f : LinearMap V W).
 
 Definition linear_add_map
   : MonoidMap V W
@@ -73,13 +73,13 @@ Section Linearity.
 Context {R : Ring}.
 
 #[global, program]
-Instance id_resp_IsScaleMap (V : LeftModule R)
+Instance id_resp_IsScaleMap (V : LModule R)
   : IsScaleMap V V id_resp
   := {|map_scale := _|}.
 Next Obligation. reflexivity. Qed.
 
 #[global, program]
-Instance comp_resp_IsScaleMap {U V W : LeftModule R}
+Instance comp_resp_IsScaleMap {U V W : LModule R}
     (g : V →r W) (f : U →r V)
     `{!IsScaleMap V W g} `{!IsScaleMap U V f}
   : IsScaleMap U W (g ∘r f)
@@ -96,12 +96,12 @@ Qed.
 (** 数乘给出把一送到指定向量的线性映射。 *)
 
 #[global, program]
-Instance orbit_resp_IsScaleMap {V : LeftModule R} (x : V)
+Instance orbit_resp_IsScaleMap {V : LModule R} (x : V)
   : IsScaleMap (RegularModule R) V (orbit_resp x)
   := {|map_scale := _|}.
 Next Obligation. apply scale_mul. Qed.
 
-Definition orbit_linear (V : LeftModule R) (x : V)
+Definition orbit_linear (V : LModule R) (x : V)
   : LinearMap (RegularModule R) V
   := orbit_resp x.
 

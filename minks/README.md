@@ -183,18 +183,18 @@ same meaning after `over`. Each entry binds one ordinary component key.
 It creates no extra wrapper, parent edge or packing function.
 
 ```coq
-Minks.Struct LeftModule
+Minks.Struct LModule
   over vectors : AbGroup, scalars : Ring
   with  hasScalarAction : HasScalarAction [scalars, vectors]
   exports ModuleOn.
 
 Minks.Struct VectorSpace
-  extends LeftModule
+  extends LModule
   with  [scalarComm, scalarInverse] : IsField [scalars].
 ```
 
-Here `M : LeftModule` can be used as an `AbGroup`. Write
-`LeftModule_scalars M` to select its ring. The two values can have different
+Here `M : LModule` can be used as an `AbGroup`. Write
+`LModule_scalars M` to select its ring. The two values can have different
 carriers. `VectorSpace` keeps the same ring and action and adds just the
 missing field structure. See [Linear.v](examples/Linear.v).
 

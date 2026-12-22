@@ -188,12 +188,12 @@ End TwoOperations.
 Section ScalarAction.
 Context (R : Ring) (V : AbGroup).
 
-Timeout 3 Fail Definition no_action : LeftModule R := V.
+Timeout 3 Fail Definition no_action : LModule R := V.
 
 Context (H : HasScalarAction R V).
 
 Example selected_action
-  : (V : LeftModule R) = MakeLeftModule R V H
+  : (V : LModule R) = MakeLModule R V H
   := eq_refl.
 
 End ScalarAction.
@@ -403,7 +403,7 @@ Example ring_parent
 End MapParents.
 
 Section Linear.
-Context {R : Ring} (V W : LeftModule R) (f : MagmaMap V W).
+Context {R : Ring} (V W : LModule R) (f : MagmaMap V W).
 
 Timeout 3 Fail Definition missing_scale : LinearMap V W := f.
 
@@ -576,7 +576,7 @@ Example computes (x : M)
 End MonoidMaps.
 
 Section LinearMaps.
-Context {R : Ring} {V W X : LeftModule R}
+Context {R : Ring} {V W X : LModule R}
   (f : LinearMap V W) (g : LinearMap W X).
 
 Definition linear_id

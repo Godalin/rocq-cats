@@ -25,7 +25,7 @@ Minks.Mixin HasScalarAction (R : Ring) (V : AbGroup)
 (** The first base supplies the implicit view to the additive group.
     The scalar ring is selected explicitly. A bare export fixes both. *)
 
-Minks.Struct LeftModule
+Minks.Struct LModule
   over vectors : AbGroup, scalars : Ring
   with  hasScalarAction : HasScalarAction [scalars, vectors]
   exports ModuleOn.
@@ -34,7 +34,7 @@ Minks.Struct LeftModule
     Expand just the two missing components of the field. *)
 
 Minks.Struct VectorSpace
-  extends LeftModule
+  extends LModule
   with  [scalarComm, scalarInverse] : IsField [scalars].
 
 (** The field is recovered from the very ring used by the action. *)
@@ -57,11 +57,11 @@ Program Definition RegularAction (R : Ring)
   ; scale_sum := mul_add_l R _ _ _
   |}.
 
-Definition RegularModule (R : Ring) : LeftModule
-  := MakeLeftModule (RngAddGroup R) R (RegularAction R).
+Definition RegularModule (R : Ring) : LModule
+  := MakeLModule (RngAddGroup R) R (RegularAction R).
 
 (** Every field is a vector space over itself, with no second ring. *)
 
 Definition SelfSpace (K : Field) : VectorSpace
-  := VectorSpaceOfLeftModule (RegularModule K)
+  := VectorSpaceOfLModule (RegularModule K)
        (Field_isMulComm K) (Field_hasFieldInverse K).

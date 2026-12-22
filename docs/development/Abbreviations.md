@@ -34,6 +34,28 @@ When a later batch shortens an earlier target again, the earlier row is
 updated to the current final name; the later table also records the intermediate
 name being replaced. These are migration entries, not compatibility aliases.
 
+## Left modules
+
+Use `LModule R` for a left module over a fixed ring in
+[Cats](../../theories/Algebra/Linear/Core.v). Keep `ModuleCat R` for
+its category. The independent [Minks example](../../minks/examples/Linear.v)
+also uses `LModule` but stores the scalar ring as a second base.
+
+The library, algebra regressions and Minks tests passed, including
+checks of the generated projections and independent universe levels.
+
+| Old name | New name | Where |
+| --- | --- | --- |
+| `LeftModule` | `LModule` | Both |
+| `MakeLeftModule` | `MakeLModule` | Both |
+| `LeftModule_hasScalarAction` | `LModule_hasScalarAction` | Both |
+| `LeftModuleToAbGroup` | `LModuleToAbGroup` | Both |
+| `LeftModule_scalars` | `LModule_scalars` | Minks example |
+| `LeftModuleOfModuleOn` | `LModuleOfModuleOn` | Minks example |
+| `LeftModuleToModuleOn` | `LModuleToModuleOn` | Minks example |
+| `VectorSpaceOfLeftModule` | `VectorSpaceOfLModule` | Minks example |
+| `VectorSpaceToLeftModule` | `VectorSpaceToLModule` | Minks example |
+
 ## Endomorphism conjugation
 
 Use `Conj` and `conj` for conjugation in compound identifiers.
@@ -160,7 +182,7 @@ The component keys stay unchanged. Explicit selections use the
 | `isSemigroup` | `Semigroup_isSemigroup` | [Algebra.Semigroup.Core](../../theories/Algebra/Semigroup/Core.v) |
 | `hasUnit` | `Monoid_hasUnit` | [Algebra.Monoid.Core](../../theories/Algebra/Monoid/Core.v) |
 | `hasInv` | `Group_hasInv` | [Algebra.Group.Core](../../theories/Algebra/Group/Core.v) |
-| `hasScalarAction` | `LeftModule_hasScalarAction` | [Algebra.Linear.Core](../../theories/Algebra/Linear/Core.v) |
+| `hasScalarAction` | `LModule_hasScalarAction` | [Algebra.Linear.Core](../../theories/Algebra/Linear/Core.v) |
 
 Both `@check-library` and `@check-tests` passed locally. A separate
 Rocq check confirmed that `Rng_hasMul A` and `Magma_hasMagma A` agree

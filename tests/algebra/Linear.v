@@ -10,7 +10,7 @@ Section SeparateSizes.
 Local Open Scope additive_scope.
 Universes u e l v p k s t.
 Constraint e < u, u < l, l < p, p < v, v < k, k < s, s < t.
-Context (R : Ring@{u e l}) (V : LeftModule@{u e l v p k s t} R).
+Context (R : Ring@{u e l}) (V : LModule@{u e l v p k s t} R).
 Context (a b : R) (x y : V).
 
 Example scale_rewrite (E : a ≈S b) (H : x ≈S y)
@@ -47,7 +47,7 @@ Timeout 3 Fail Definition scale_linear
 Example orbit_computes : orbit_linear V x a = a • x := eq_refl.
 
 Example recover_scale
-  : @scale R _ (LeftModule_hasScalarAction R
+  : @scale R _ (LModule_hasScalarAction R
       (ModuleOfRepresentation (ModuleRepresentation V))) a x = a • x
   := eq_refl.
 
@@ -85,7 +85,7 @@ Section LargerScalars.
 Local Open Scope additive_scope.
 Universes u e l v p k s t.
 Constraint v < p, p < k, k < u, u < e, e < l, l < s, s < t.
-Context (R : Ring@{u e l}) (V : LeftModule@{u e l v p k s t} R).
+Context (R : Ring@{u e l}) (V : LModule@{u e l v p k s t} R).
 
 Example scale_sign (a : R) (x : V) : (- a) • x ≈S - (a • x).
 Proof. apply scale_neg_l. Qed.

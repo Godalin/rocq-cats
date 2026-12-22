@@ -1629,19 +1629,19 @@ A module combines an abelian group of vectors with a scalar ring.
 In the algebra hierarchy these structures share ancestors, but here
 their underlying sets and operations are independent.
 \begin{verbatim}
-Minks.Struct LeftModule
+Minks.Struct LModule
   over vectors : AbGroup, scalars : Ring
   with hasScalarAction : HasScalarAction [scalars, vectors]
   exports ModuleOn.
 
 Minks.Struct VectorSpace
-  extends LeftModule
+  extends LModule
   with [scalarComm, scalarInverse] : IsField [scalars].
 \end{verbatim}
 Write $V$ and $R$ for the two base keys. The action has dependencies
 $\{R,V\}$. The bare export fixes both keys and leaves the action.
 Only $V$ supplies an implicit conversion. The projection
-\ttt{LeftModule\_scalars} selects $R$ explicitly.
+\ttt{LModule\_scalars} selects $R$ explicitly.
 
 The field hierarchy exports \ttt{IsField [Ring]}. Expanding it here
 adds commutativity and the reciprocal structure for the same $R$.

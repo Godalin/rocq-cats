@@ -65,9 +65,9 @@ Section ModuleProducts.
 Context {R : Ring}.
 
 #[program]
-Definition ProdModule (V W : LeftModule R)
-  : LeftModule R
-  := MakeLeftModule R (ProdAbGroup V W)
+Definition ProdModule (V W : LModule R)
+  : LModule R
+  := MakeLModule R (ProdAbGroup V W)
     {|scale a x := (a • fst x, a • snd x)
     ; scale_proper := _
     ; scale_one := _
