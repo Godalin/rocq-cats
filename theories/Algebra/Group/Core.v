@@ -100,7 +100,7 @@ Instance selected_inv_proper {S : SetC}
     `{M : !HasMagma S} `{U : !HasUnit S}
     `{I : !HasInv S} `{H : !IsSemigroup S}
   : Proper ([≈S] ==> [≈S]) inv
-  := inv_proper (M := MakeMonoid S M H U).
+  := inv_proper.
 
 (** ** Inverse Laws
 
@@ -124,7 +124,7 @@ Context {S : SetC} `{hasMagma : !HasMagma S}
 Lemma inv_unique (x y : S) (E : bop y x ≈S bop_unit)
   : y ≈S inv x.
 Proof.
-  apply (@bop_inv_unique (MakeMonoid S hasMagma H U) x).
+  apply (bop_inv_unique x).
   - exact E.
   - apply inv_r.
 Qed.
