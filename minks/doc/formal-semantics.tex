@@ -67,7 +67,7 @@ and worked examples.
 \ruse{Export-Common}.\par
 \textit{Generation.} \ruse{Projection-Name}, \ruse{Parent-To}, \ruse{Parent-Of}, \ruse{Export-Form},
 \ruse{Export-To}, \ruse{Export-Of}, \ruse{WF-Compare}, \ruse{View-Match},
-\ruse{View-Explicit}, \ruse{Trans-Export}, \ruse{Coerce-Parent}, \ruse{Inst-Field}, \ruse{Inst-Export}, \ruse{Inst-Assemble},
+\ruse{View-Explicit}, \ruse{Key-View}, \ruse{Trans-Export}, \ruse{Coerce-Parent}, \ruse{Inst-Field}, \ruse{Inst-Export}, \ruse{Inst-Assemble},
 \ruse{Inst-Progress}, \ruse{Canon-View}, \ruse{Canon-Extend},
 \ruse{Canon-Overlap}, \ruse{Canon-Pack}, \ruse{Section-End}.\par
 \textit{Proof obligations.} \ruse{Gen-Preserve}, \ruse{Fix-Compose}.\par}
@@ -198,7 +198,7 @@ the fields. For example, if no field mentions $A$, declaring
 (up to universes). Enclosing section assumptions follow \ruse{Section-End}. The clauses list
 whole bases, flattened parents, local mixins and relative interfaces in order.
 A declared ancestor can supply its projections (\ruse{Canon-Extend}).
-With one whole base and only class fields besides it, a structure can
+With one whole base and only class fields besides it, a written structure can
 also use a partial overlap (\ruse{Canon-Overlap}) or a bare base
 (\ruse{Canon-Pack}). These rules preserve the stored layout.
 
@@ -893,6 +893,29 @@ directly and uses \ruse{Parent-To}.
 \ruse{View-Match} discovers an explicit view when the generated name is
 fresh and the map typechecks. Either family may be declared first.
 
+\paragraph{Minimal key views.}
+\rdefn{Key-View}. Let $S$ be the first structure to declare $k$.
+In its parameter context, restrict its layout $A$ to
+$$
+  \keys(\operatorname{View}(k))=\cl_A(\{k\}).
+$$
+Keep the induced order, types and dependency identities.
+A fresh $k$ occurs in no earlier structure. If the closure covers $S$,
+publish transparent aliases of $S$ and its projection. Otherwise pack
+the restriction once, with the same explicit header, and expose its
+projection of $k$. Use \ruse{Section-End} on the resulting declarations.
+This step introduces no keys and therefore no further views.
+
+A rename publishes aliases for the same record and selector.
+Later presentations leave the first choice unchanged.
+A generated record participates in \ruse{View-Explicit},
+\ruse{Coerce-Parent} and \ruse{Canon-View}. Its selectors add no
+class hints, preserving the original priority among same-class keys.
+Exclude this record from both sides of \ruse{Canon-Overlap} and
+from \ruse{Canon-Pack}. An inferred view must copy its selected key.
+A class witness alone does not identify that key.
+Transparent aliases retain the registrations of their underlying record.
+
 \paragraph{Requested conversions between exports.}
 \rdefn{Trans-Export}. For a source export $E$ and target export $F$, bind
 the source parameters $\theta$ and a witness $e:E(\theta)$. Read the
@@ -929,7 +952,7 @@ registration in the visible environment.
   This prevents an implicit path through a parent to a secondary base.
   All declared views remain available explicitly.
 
-\item \rdefn{Inst-Field}. Register every mixin projection, including
+\item \rdefn{Inst-Field}. In a written structure register every mixin projection, including
   repeated class heads, in reverse field order at equal priority within
   each record. This gives earlier fields precedence among otherwise
   equivalent hints. The goal indices can select a later field.

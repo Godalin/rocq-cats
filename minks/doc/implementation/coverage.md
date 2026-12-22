@@ -26,7 +26,7 @@ from these checks.
 | Key-Close | [Spec](../../theories/Spec.v) · `reference-key`, [Struct](../../theories/Struct.v) · `supply-field` | [KeyClosure](../../tests/KeyClosure.v) checks shared dependencies, repeated roles, aliases, constructor order and ordinary inputs across Section discharge. |
 | Whole-Base | [Struct](../../theories/Struct.v) · `resolve-layout` | [Bases](../../tests/Bases.v) exercises two bases, repeated heads and the first implicit path. [NativeParents](../../tests/NativeParents.v) covers primitive projections and transparent aliases. |
 | Key-New, Key-Reuse | [Spec](../../theories/Spec.v) · `key-descriptor`, [Descriptors](../../plugin/descriptors.ml) · `check` | [Commands](../../tests/Commands.v) compares `FlagA` and `FlagB`, aliases and reordered dependencies. [Modules](../../tests/Modules.v) checks substituted layouts. |
-| Key-Rename | [Struct](../../theories/Struct.v) · `share-names`, `register-aliases` | [AlgebraChecks](../../tests/AlgebraChecks.v) covers both diamond orders, competing renames, retired keys, a packed export and Section discharge. |
+| Key-Rename | [Struct](../../theories/Struct.v) · `share-names`, [KeyView](../../theories/KeyView.v) · `publish-alias` | [AlgebraChecks](../../tests/AlgebraChecks.v) covers both diamond orders, competing renames, retired keys, a packed export and Section discharge. |
 | Parent-Inst, Ancestor-Agree | [Struct](../../theories/Struct.v) · `scope-parents` | [NativeParents](../../tests/NativeParents.v) accepts convertible applications at the same index and rejects distinct indices. |
 | Parent-Union, Struct-Pack | [Component](../../theories/Component.v) · `share-comp`, [Struct](../../theories/Struct.v) · `merge-parents` | [Sections](../../tests/Sections.v) and [NativeParents](../../tests/NativeParents.v) exercise shared fields, empty parents and specialized applications. |
 | Expand-Field, With-Assembly | [Struct](../../theories/Struct.v) · `add-entry`, `add-batch` | [Sharing](../../tests/Sharing.v) selects a flag from the batch despite older flags. [Commands](../../tests/Commands.v) checks arity and duplicate keys. |
@@ -45,6 +45,7 @@ from these checks.
 
 | Rule | Start in | Regression |
 | --- | --- | --- |
+| Key-View | [KeyView](../../theories/KeyView.v) · `minimal-record`, `publish-view` | [KeyViews](../../tests/KeyViews.v) checks module substitution, Section discharge, late insertion, collisions and live registration. [Cats ring tests](../../../tests/algebra/Ring.v) check six key roles, a whole base and nested operations with distinct keys. |
 | WF-Compare, View-Match, View-Explicit | [Flat](../../theories/Flat.v) · `inferred-term`, `find-views` | [ViewMatch](../../tests/ViewMatch.v) checks both declaration orders, missing indices, projection reduction and rollback. |
 | Coerce-Parent, Canon-View | [Resolve](../../theories/Resolve.v) · `register-covers`, `factored-view` | [ViewMatch](../../tests/ViewMatch.v) checks late insertion, distinct target indices and the live tables. [Modules](../../tests/Modules.v) exercises qualified forward lookup without opening either module. |
 | Canon-Extend | [Resolve](../../theories/Resolve.v) · `pack-from-parent`, [Packing](../../plugin/packing.ml) · `select` | [CanonicalPacking](../../tests/CanonicalPacking.v) checks the exact parent, native precedence, diamonds and repeated keys. |

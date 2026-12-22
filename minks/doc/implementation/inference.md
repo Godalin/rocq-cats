@@ -30,6 +30,47 @@ batch. This includes views from older structures to the new one.
    This computes covers among available named views incrementally.
    Only declared direct parents can add parent coercions.
 
+## Minimal key views
+
+[KeyView.v](../../theories/KeyView.v) publishes either a transparent
+alias or a new record. An alias leaves the original inference rules
+intact. For a new record, `pack-minimal` supplies `minimal-layout` to
+`field-inference` in [Resolve.v](../../theories/Resolve.v).
+
+- Keep the primary base coercion, layout lookup and forward views.
+- Skip duplicate field hints. Otherwise a second point's view can
+  change which point instance search prefers on the original record.
+- Omit the reverse packing layout. Overlap requires two such layouts,
+  and bare-base packing requires one for its target. In the
+  [ring regression](../../../tests/algebra/Ring.v), this prevents the
+  inner product of `x ⋅ y + 0` from supplying the outer addition through
+  an unrelated `HasMagma` instance. A monoid alone has no additive key.
+
+### Cost on the algebra chain
+
+Compared with `dd960ff7`, the eight modules from `Magma/Core` through
+`Ring/Division` have 490 top-level record, class, constructor, projection
+and definition entries in their `.glob` files, up from 364. The extra
+126 entries comprise 11 records, 11 constructors, 38 projections,
+13 transparent names and 53 maps.
+
+After importing `Algebra.Ring.Division`, filtering the Elpi tables by
+the `Cats.Algebra` path gives the following local measurements.
+
+| Entry | Before | With views |
+| --- | ---: | ---: |
+| Canonical projection entries | 140 | 208 |
+| Distinct canonical declarations | 24 | 46 |
+| Coercions | 39 | 50 |
+| Named typeclass instances | 141 | 141 |
+
+On Rocq 9.3.0, checking `x ⋅ y + 0` on a field against its stored
+operations by `eq_refl` in the existing ring scope took 3.41 ms before
+and 3.49 ms with views on average. This temporary probe used three
+fresh processes per version, each with 30 timed declarations. The
+times include elaboration and checking, with millisecond resolution.
+They describe one expression and do not establish a general speed bound.
+
 ## RingOps
 
 The [Cats ring declarations](../../../theories/Algebra/Ring/Core.v)

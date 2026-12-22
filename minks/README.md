@@ -203,7 +203,7 @@ missing field structure. See [Linear.v](examples/Linear.v).
 - **Parent layout.** Only a registered Minks structure can follow
   `extends`. It contributes its instantiated fields. To store a type or
   record directly, write `over carrier : Type` or `over category : Cat`.
-  No auxiliary structure is generated. To share a base, reuse its key
+  The base occupies one field. To share a base, reuse its key
   at a compatible type in the same parameter context, or inherit it
   from a common structure.
   Every registered structure records one identity entry per field.
@@ -284,8 +284,8 @@ missing field structure. See [Linear.v](examples/Linear.v).
   well-typed argument lists using the field names visible at that entry.
   An invalid explicit list is displayed alongside the expected binders.
   The same diagnostics apply to fixed inputs of exported mixins.
-- **Instances.** Every mixin field is an instance, including repeated
-  occurrences of a class. Each packed projection has a priority-1 hint
+- **Instances.** Every written structure registers its mixin fields,
+  including repeated occurrences of a class. Each packed projection has a priority-1 hint
   when unification or a local pack determines its source. Its priority-4
   fallback reduces the projected evidence. It rejects a bare unresolved
   witness and leaves an active projection of an unknown interface to its
@@ -300,6 +300,37 @@ missing field structure. See [Linear.v](examples/Linear.v).
   fields. A written universe binder fixes the order of its named levels
   and supplies its constraints to Rocq. Without a binder, the levels,
   their order and constraints are inferred as for a handwritten record.
+
+#### Minimal key views
+
+Each fresh key `k` has a public type `ViewK` and a selector `ViewK_k`.
+For example, in [Algebra](examples/Algebra.v), `ViewHasMagma` is a
+transparent name for `Magma`. Renaming `hasMagma` to `hasMul` gives
+`ViewHasMul` and `ViewHasMul_hasMul` the same record and projection.
+The independent addition key `hasAdd` has its own view.
+
+1. Take the key and all its dependencies in the first owner's layout
+   order. Keep its written parameter modes and universe declaration.
+   Rocq generalizes the Section inputs used by each record at `End`.
+2. If this covers the owner, alias it and its stored projection.
+   Otherwise generate a flat record with the selected fields and a
+   `MakeViewK` constructor. Whole bases participate like all other keys.
+   There is no recursive generation. Reuse and later equivalent
+   structures leave the original view in place.
+3. A rename publishes transparent names for the original view. The
+   selector works even when the stored projection has a custom name.
+   In `extends` and export selections a view denotes its backing record.
+   Generated parent APIs use the backing record's name.
+4. New records support ordinary discovery, primary-base coercion and
+   forward inference. Their selectors add no typeclass hints, preserving
+   the owner's instance order. They do not participate in overlap or
+   bare-base packing. A multiplication alone cannot supply an addition
+   of the same type. Aliases retain the original record's behavior.
+5. Capitalize an initial ASCII lowercase letter after `View`. Names
+   belong to the declaring module. If another origin's generated view
+   already occupies the name, use Rocq's fresh suffix. A conflict with
+   a user declaration fails the command. Use `Minks.Inspect` on the key
+   or the public type to see the backing record and selector.
 
 #### Ordinary parameters in headers and sections
 
@@ -391,7 +422,7 @@ without adding a constructor argument or dropping the view.
   that parent's projections. Whole bases are arguments of `MakeName`.
 - **Reverse packing.** Native canonical solutions take precedence.
   A projection copied from a base-preserving declared ancestor selects
-  `NameOfParent`. For structures with one whole base and class fields,
+  `NameOfParent`. For written structures with one whole base and class fields,
   Minks can also use the following two forms of inference.
   - **Overlapping structures.** When each side contributes distinct keys,
     copy every common key, including the base. The projection in the
@@ -518,7 +549,7 @@ without adding a constructor argument or dropping the view.
 
 ### `Minks.Inspect`
 
-- **Input.** Supply a registered mixin, structure, or global component key.
+- **Input.** Supply a registered mixin, structure, key view, or component key.
   When a declaration and a key share a name, both summaries are printed.
 - **Qualified keys.** `Minks.Inspect A.hasEquiv.` selects the key of module
   `A`. A bare query reports the current module’s key or the matching visible keys

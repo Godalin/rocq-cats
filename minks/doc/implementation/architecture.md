@@ -17,6 +17,7 @@ The module index lists the main entry points.
 flowchart TD
   All["all.v"] --> Mixin & Struct & Inspect
   Mixin & Struct --> Selection
+  Struct --> KeyView --> Flat
   Struct --> Relative --> Resolve
   Resolve --> Search & Flat
   Mixin & Struct & Inspect & Flat --> Component
@@ -75,8 +76,9 @@ flowchart LR
   signature can still hide different implicit binder modes.
 - **Inspection.** `key-descriptor` computes the first owner, binder modes,
   ordered dependencies and closed type on demand. `struct-report` reads
-  active registrations from Rocq. A registered view stores only its
-  source, target and map. See the [scope checks](coverage.md#reporting-and-source-locations).
+  active registrations from Rocq. A structural conversion stores its
+  source, target and map. A key view records the public type and
+  selector together with the backing record and stored projection. See the [scope checks](coverage.md#reporting-and-source-locations).
 
 ## Module index
 
@@ -97,6 +99,7 @@ relative to the Minks package. Examples and tests use `Minks.all`.
 | [Struct.v](../../theories/Struct.v) | The grammar invokes `resolve-layout` to merge by origin and add fresh entries. `resolve` diagnoses missing or ambiguous tuples. Flat, Resolve and Relative consume the chosen layout. | [Commands](../../tests/Commands.v) exercises explicit and omitted inputs. |
 | [Flat.v](../../theories/Flat.v) | Struct, Resolve and Relative use Component to match layouts and build records and maps. `find-views` considers both declaration orders in the current module. | [ViewMatch](../../tests/ViewMatch.v), `TaggedToPairAt`. |
 | [Resolve.v](../../theories/Resolve.v) | Struct calls `generate-views` for forward registrations and reverse patterns. `register-covers` compares named paths at declaration and Section discharge. It shares `register-fields` with Relative. The hook requests forward views by key or a checked packer for an overlap. | [CanonicalPacking](../../tests/CanonicalPacking.v), `SelectedBCOfBC`. |
+| [KeyView.v](../../theories/KeyView.v) | `publish-keys` reads each fresh origin's descriptor. `pack-minimal` calls the ordinary record generator on strict subsets. The continuation exposes earlier siblings before publication. | [KeyViews](../../tests/KeyViews.v) checks aliases, scope, parameter modes and registration. |
 | [Relative.v](../../theories/Relative.v) | Struct supplies the default or written selection. `emit-relative` closes fixed inputs, builds the residual Class and maps, and registers eligible instances through Resolve and the bridge. | [Algebra](../../examples/Algebra.v), `IsMonoid [Magma]`. |
 | [Inspect.v](../../theories/Inspect.v) | The public command renders Spec metadata, Component contexts and live Rocq tables. It never reruns the planner. Check which projection each label describes below. | [ComponentInference](../../tests/ComponentInference.v), `Repeated.TwoChoices`. |
 

@@ -63,12 +63,10 @@ let declare_native ~atts kind decl =
    arguments. *)
 let declare ~scoped_term name sigma telescope =
   let open Vernacexpr in
-  (* Re-elaborate the selected fields under the written header of the
-     declared structure; a generated record has no written header. *)
-  let name, universes, binders = match Option.map (fun p -> p.Syntax.header) !Syntax.current with
-    | Some ((id, universes), binders) when Id.to_string id.CAst.v = name ->
-      id, universes, binders
-    | _ -> CAst.make (Id.of_string name), None, [] in
+  (* A key view retains the explicit parameters and universe declaration
+     of its origin. All records share the command's source anchor. *)
+  let (id, universes), binders = (Syntax.pending ()).header in
+  let name = CAst.map (fun _ -> Id.of_string name) id in
   let constructor = CAst.map (Nameops.add_prefix "Make") name in
   let field_flags = { rfu_attrs = []; rfu_coercion = NoCoercion;
     rfu_instance = NoInstance; rfu_priority = None; rfu_notation = [] } in

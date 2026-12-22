@@ -151,6 +151,20 @@ Elpi File minks.resolve lp:{{
         (c = comp _ _ _ (some ref) _ _, Register p ref)
         (if (primary-base Cs c) (register-base p) true)).
 
+  % Key views consume an identified field. Register the primary base
+  % as usual, but do not select another key by reassembling from classes
+  % or change the owner's class priorities by repeating its hints.
+  pred minimal-layout i:inductive.
+  pred field-inference i:inductive, i:list comp, i:list (pair comp constant), i:list gref.
+  field-inference I Cs Fields _ :- minimal-layout I, !,
+    register-fields (_\_\ true) Cs Fields.
+  field-inference I Cs Fields Ps :-
+    register-fields (register-packed-projection tt) Cs Fields,
+    std.map-filter Fields (f\p\ sigma c projection\ f = pr c projection,
+      instance-field c, p = const projection) Guarded,
+    if (Guarded = []) true (minks.guard-fields Guarded),
+    packing-layout I Cs Ps.
+
   % Collect declared maps, the primary base projection and discovered
   % maps. Only declared direct parents can receive a parent coercion.
   % Compare all new layout maps together before indexing reverse rules.
@@ -160,10 +174,7 @@ Elpi File minks.resolve lp:{{
     family-global I (indt I) ChildTy,
     minks.stored-projections I Ps,
     std.map2 Cs Ps (c\p\r\ sigma c'\ p = const c', r = pr c c') Fields,
-    register-fields (register-packed-projection tt) Cs Fields,
-    std.map-filter Fields (f\p\ sigma c projection\ f = pr c projection,
-      instance-field c, p = const projection) Guarded,
-    if (Guarded = []) true (minks.guard-fields Guarded),
+    field-inference I Cs Fields Ps,
     std.map Ancestors
       (p\v\ std.assert! (ancestor-view I ChildTy Cs p v)
         "Could not generate an ancestor view") ParentViews,
@@ -183,6 +194,5 @@ Elpi File minks.resolve lp:{{
       if (std.mem Parents p, std.mem Eligible p)
         (@global! => coq.coercion.declare (coercion (const ref) _ _ _)) true),
     register-covers {std.append ParentViews OtherViews},
-    std.map Ancestors (pack-from-parent N I Cs Ps Eligible) Packers,
-    packing-layout I Cs Ps.
+    std.map Ancestors (pack-from-parent N I Cs Ps Eligible) Packers.
 }}.

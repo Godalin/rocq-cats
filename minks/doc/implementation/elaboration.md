@@ -66,7 +66,8 @@ through record generation and key registration.
 | Existing keys | `reference-key`, `key-inputs`, `supply-deps` | Open the same descriptor as Inspect. Substitute the selected variables in dependency order. Only an implicitly inserted field can be requested again. |
 | Argument selection | `resolve`, `selection-message` | Written inputs can name parameters. Omission searches fields and requires one legal tuple. |
 | Record | `declare-layout`, [Flat.v](../../theories/Flat.v) | `declare-packed` uses the native record bridge in [records.ml](../../plugin/records.ml). Computed parent views add no stored fields. |
-| Publication | `register-keys`, `register-aliases`, `register-structure` | Origins and the provisional layout are visible while views, packers and exports are built. The completed declaration records the results. |
+| Publication | `register-keys`, `register-structure` | Origins and the provisional layout are visible while views, packers and exports are built. The completed declaration records the results. |
+| Minimal views | [KeyView.v](../../theories/KeyView.v) · `publish-keys`, `minimal-record` | Filter the original layout by the registered dependency closure. An exact match aliases the owner. A strict subset calls `pack-minimal` once. `publish-alias` indexes each rename and its selector together. |
 
 **Trace.** In the [Minks algebra example](../../examples/Algebra.v),
 `Monoid` extends `Semigroup` and `UMagma`. Both supply the same `Magma`
@@ -119,6 +120,8 @@ the Section inputs used by the declaration. A computed parent inside
 the record retains inputs used only by that parent application.
 Public parent maps are declared separately.
 
+The native callback in [grammar.mlg](../../plugin/grammar.mlg) queues
+each generated record for replay after Elpi publishes its metadata.
 At `End`, follow `#discharged` in [Struct.v](../../theories/Struct.v).
 `refresh-key-header` adds the generalized prefix and rechecks reuse.
 `refresh-relative-arguments` adjusts the reassembly functions. The

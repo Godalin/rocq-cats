@@ -2,6 +2,7 @@ open Names
 
 let error message = CErrors.user_err (Pp.str message)
 
+let local_view_pred = Query.symbol "minks.local-key-view"
 let local_info_pred = Query.symbol "minks.local-info"
 let local_origin_pred = Query.symbol "minks.local-origin"
 let recheck_pred = Query.symbol "minks.recheck-layout"

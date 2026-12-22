@@ -268,9 +268,23 @@ Elpi Accumulate lp:{{
       std.append comps params env,
       struct-report I Declared Name Params Parents env cs Views Packers Exports Lines).
 
+  % Distinguish same-spelled views from different modules whenever
+  % the key report also qualifies the corresponding origins.
+  pred view-line i:bool, i:key-view, o:string.
+  view-line Qualify (key-view R F I P) Line :-
+    if (Qualify = tt)
+      (coq.gref->path R Path, std.string.concat "." {std.append Path [{coq.gref->id R}]} Name)
+      (coq.gref->id R Name),
+    if (R = indt I, F = P) (Suffix = "")
+      (Suffix is " via " ^ {coq.gref->id (indt I)} ^ "." ^ {coq.gref->id P}),
+    Line is "Key view: " ^ Name ^ ", " ^ {coq.gref->id F} ^ Suffix.
+
   pred inspect i:id, i:gref.
   inspect Name Ref :-
-    inspect-lines Name Ref Lines,
+    if (key-view-of Ref (key-view Ref F I P))
+      (view-line ff (key-view Ref F I P) Line,
+       inspect-lines {coq.gref->id (indt I)} (indt I) Body, Lines = [Line | Body])
+      (inspect-lines Name Ref Lines),
     coq.say {std.string.concat "\n" Lines}.
 
   % A spelling, an alias and a projection may all find the same key.
@@ -311,7 +325,9 @@ Elpi Accumulate lp:{{
     if (Groups = []) (std.assert! (Declaration = tt) ("No registered Minks declaration or key named " ^ Name))
       (std.map Groups (g\r\ sigma origin paths first\ g = pr origin paths,
          first-entry origin first, r = pr first paths) Reports,
-       minks.print-key-reports Name Qualify Reports).
+       minks.print-key-reports Name Qualify Reports,
+       std.forall Groups (g\ sigma origin info\ g = pr origin _,
+         key-view-of origin info, coq.say {view-line Qualify info})).
   main _ :- coq.error "Usage: Minks.Inspect Name.".
 }}.
 Elpi Accumulate Db minks.flat.db.

@@ -30,7 +30,7 @@ Elpi File minks.relative lp:{{
     if (Packed = []) (Base = none) (
       if (Packed = [Name]) true
         (coq.error "Expected at most one packed export base:" Packed),
-      if (coq.locate-all Name [_ | _], coq.locate Name (indt I), struct-spec I _ _) true
+      if (coq.locate-all Name [_ | _], coq.locate Name Ref, packed-ref Ref I) true
         (coq.error "Unknown export parameter key or packed structure:" Name),
       Base = some I).
 

@@ -54,6 +54,10 @@ Elpi Db minks.flat.db lp:{{
   pred reused-slot i:inductive, o:int, o:id.
   pred registered-header i:inductive, o:int, o:list implicit_kind.
   typeabbrev module-info (pair declaration (list struct-conversion)).
+  % The public type, its principal projection, and the actual record slot.
+  kind key-view type.
+  type key-view gref -> gref -> inductive -> gref -> key-view.
+  pred published-view i:gref, o:key-view.
   pred field-alias i:id, o:constant.
   pred flat-structure i:list string, o:inductive.
 }}.
@@ -71,6 +75,13 @@ Elpi File minks.spec lp:{{
 
   minks.local-info (indt I) (pr Data Views) :-
     declared (indt I) Data, recorded-views I Views.
+
+  % Index by original key projection and by public type. In a closed
+  % module resolve the same references without importing its short names.
+  minks.local-key-view Ref View :- published-view Ref View.
+  pred key-view-of i:gref, o:key-view.
+  key-view-of R Info :- published-view R V, !, Info = V.
+  key-view-of R Info :- minks.scoped-key-view R Info.
 
   % Construction can assume extra origins before the command publishes their names.
   pred recorded-origin o:gref, o:option id, o:key-identity.
@@ -217,6 +228,12 @@ Elpi File minks.spec lp:{{
 
   pred struct-spec i:inductive, o:list struct-parent, o:list field-names.
   struct-spec I Parents Names :- metadata I (packed Parents Names _ _).
+
+  % A transparent key view denotes the same packed record at both
+  % parent and export boundaries. Other constants are not structures.
+  pred packed-ref i:gref, o:inductive.
+  packed-ref (indt I) I :- struct-spec I _ _.
+  packed-ref (const C) I :- key-view-of (const C) (key-view (const C) _ I _).
 
   % Read outgoing maps independently of whether their coercions or
   % canonical entries are active in the caller's scope.

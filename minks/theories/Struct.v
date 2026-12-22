@@ -6,7 +6,8 @@ From Minks Require Import
   Selection
   Flat
   Resolve
-  Relative.
+  Relative
+  KeyView.
 
 (** * Declare structures
 
@@ -21,6 +22,7 @@ Elpi Accumulate File minks.selection.
 Elpi Accumulate File minks.flat.
 Elpi Accumulate File minks.resolve.
 Elpi Accumulate File minks.relative.
+Elpi Accumulate File minks.keyview.
 Elpi Accumulate lp:{{
   pred usage.
   usage :-
@@ -60,8 +62,9 @@ Elpi Accumulate lp:{{
   % arguments, implicit conversions and holes at their expected types.
   pred resolve-parents i:list argument, o:list struct-parent, o:list (pair inductive term).
   resolve-parents [] [] [].
-  resolve-parents [trm T | Ts] [named-parent I Labels | Ps] [pr I T | Named] :-
-    if (head-ref T (indt I), struct-spec I _ _) true
+  resolve-parents [trm T | Ts] [named-parent I Labels | Ps] [pr I Applied | Named] :-
+    if (head-ref T Ref, packed-ref Ref I)
+      (if (Ref = indt I) (Applied = T) (coq.reduction.lazy.whd_all T Applied))
       (check-base T, coq.error "Expected a Minks structure after extends. Use over key :"
          {coq.term->string T} "to store a whole base."),
     coq.safe-dest-app T _ Args, std.map Args argument-label Labels,
@@ -536,15 +539,6 @@ Elpi Accumulate lp:{{
     std.map2 Cs Ps (key-row Locals) Rows,
     register-layout I Ps Rows Continue.
 
-  % Index each written rename at its declaration, including intermediate
-  % spellings when the same field is renamed twice in this structure.
-  pred register-aliases i:inductive, i:list comp, i:list id.
-  register-aliases I Cs Renames :-
-    minks.stored-projections I Ps, std.map2 Cs Ps (c\p\r\ r = pr c p) Fields,
-    std.forall Renames (a\ sigma c p\ std.mem Fields (pr c (const p)),
-      std.mem {comp-spellings c} a, !,
-      record-fact (field-alias a p)).
-
   % ---------------------------------------------------------------------
   % Generate views and relative exports against the completed record.
 
@@ -580,8 +574,8 @@ Elpi Accumulate lp:{{
   % views to exports and publish the structure with its packers and
   % interfaces.
   pred register-structure i:id, i:list struct-parent, i:list (list term), i:list inductive,
-      i:list inductive, i:list comp, i:list export-request, i:inductive.
-  register-structure Name Applications Branches Parents Ancestors Cs Exports I :-
+      i:list inductive, i:list comp, i:list export-request, i:inductive, i:prop.
+  register-structure Name Applications Branches Parents Ancestors Cs Exports I Continue :-
     std.map Cs field-row Names,
     (declared (indt I) (packed Applications Names [] []) => (
       std.assert! (generate-views Name Parents Ancestors Cs I Views Packers)
@@ -590,7 +584,25 @@ Elpi Accumulate lp:{{
       family-global I (indt I) ChildTy,
       (parent-instance I ChildTy =>
         std.map Exports (declare-export Name I Cs Ancestors Views Branches) Interfaces))),
-    record-fact (declared (indt I) (packed Applications Names Packers Interfaces)).
+    Data = packed Applications Names Packers Interfaces,
+    record-fact (declared (indt I) Data),
+    % Later records in the same command can already use these rows.
+    coq.env.current-path Here,
+    declared (indt I) Data => flat-structure Here I => with-views Views Continue.
+
+  pred with-views i:list struct-conversion, i:prop.
+  with-views [] K :- K.
+  with-views [conversion S T C | Vs] K :- recorded-view S T C => with-views Vs K.
+
+  % A generated record uses the same header, origin registration,
+  % hierarchy and Section replay. Only a written declaration starts
+  % a key-view pass.
+  pred pack-minimal i:id, i:list comp, i:(inductive -> list gref -> prop).
+  pack-minimal Name Cs K :-
+    declare-packed Name [] Cs [] I Args,
+    register-keys I Cs [] (
+      minimal-layout I => active-family I Args =>
+        register-structure Name [] [] [] [] Cs [] I (K I {minks.stored-projections I})).
 
   % ---------------------------------------------------------------------
   % Command pipeline. Resolve the header and parents before opening
@@ -611,9 +623,9 @@ Elpi Accumulate lp:{{
       (coq.error "The primary base is also a flattened ancestor:" B) true,
     declare-packed Name Parents Cs Projections I Args,
     register-keys I Cs Locals (
-      register-aliases I Cs Renames,
       active-family I Args =>
-        register-structure Name Applications Branches FlatParents {std.rev All} Cs Exports I).
+        register-structure Name Applications Branches FlatParents {std.rev All} Cs Exports I
+          (publish-keys pack-minimal I Cs Renames)).
 
   % Split the input stream at the parent count from the grammar. Keep
   % every ancestor application in scope through layout and map

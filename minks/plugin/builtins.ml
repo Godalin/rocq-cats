@@ -57,12 +57,13 @@ let register () =
         (list (pair BuiltInData.string (Elpi.Builtin.option (list BuiltInData.string)))),
         "Field binders and exports", Easy "Read the parsed structure declaration."),
       (fun _ ~depth:_ -> (), Some (Syntax.pending ()).layout)), BuiltIn.DocAbove);
-    BuiltIn.MLConstants [local_info_pred; recheck_pred; local_origin_pred;
+    BuiltIn.MLConstants [local_info_pred; local_view_pred; recheck_pred; local_origin_pred;
       local_entry_pred; owned_key_pred; Packing.forward_pred; Packing.overlap_pred];
     BuiltIn.LPCode {|
       pred minks.recheck-layout i:gref, o:bool.
       pred minks.local-entry i:gref, o:key-entry.
       pred minks.local-origin i:gref, o:key-identity.
+      pred minks.local-key-view i:gref, o:key-view.
       pred minks.local-info i:gref, o:module-info.
       pred minks.forward i:(pair gref gref), o:term.
       pred minks.overlap i:(pair gref gref), o:term.
@@ -122,6 +123,7 @@ let register () =
         if State.get Elpi_plugin.Rocq_elpi_builtins.tactic_mode state then
           Syntax.error "A packed record must be declared by a command.";
         let ind = Records.declare ~scoped_term:Elaboration.scoped_term name (Rocq.get_sigma state) telescope in
+        (Syntax.pending ()).on_record ind;
         Rocq.grab_global_env ~uctx:Univ.ContextSet.empty state, ((), Some ind), [])),
       BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.header-kinds",
@@ -203,6 +205,8 @@ let register () =
       Easy "Print each selected key's paths and checked Rocq telescope."))),
       (fun name qualify groups ~depth:_ -> Descriptors.print_reports name qualify groups)),
       BuiltIn.DocAbove);
+    scoped "minks.scoped-key-view" Rocq.gref "key-view"
+      "Read the backing structure and field of a minimal view." local_view_pred owner;
     scoped "minks.scoped-entry" Rocq.gref "key-entry"
       "Read the first declaration of a stored projection's component." local_entry_pred owner;
     scoped "minks.scoped-origin" Rocq.gref "key-identity"

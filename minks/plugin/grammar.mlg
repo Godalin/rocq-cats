@@ -117,11 +117,17 @@ let declare_struct ((name, universes), binders, bases, parents, slots, exports) 
      applications and mixin heads in order under it. *)
   let header_decl : Cmd.raw = Cmd.ConstantDecl { name = [name]; atts = [polymorphic];
     udecl = universes; typ = (binders, Some prop); body = None; red = None } in
-  Syntax.(with_pending { empty with header; layout = fields, exports; inputs = terms })
+  (* Install replay tokens after Elpi has published the metadata for
+     every record in this command, including minimal key views. *)
+  let records = ref [] in
+  let on_record i = records := i :: !records in
+  Syntax.(with_pending { empty with header; layout = fields, exports; inputs = terms; on_record })
     (fun () -> run_minks ?loc "struct" ~atts:[] [header_decl; count]);
-  let family = Globnames.destIndRef (Nametab.locate (Libnames.qualid_of_string name)) in
-  Lib.add_leaf (Replay.replay_keys (family, false));
-  if Lib.sections_are_opened () then Lib.add_leaf (rediscover_views (name, loc))
+  List.iter (fun ((mind, _) as family) ->
+    Lib.add_leaf (Replay.replay_keys (family, false));
+    if Lib.sections_are_opened () then
+      let name = Names.Id.to_string (Names.MutInd.label mind) in
+      Lib.add_leaf (rediscover_views (name, loc))) (List.rev !records)
 
 (* Elpi plans the inherited binders under the elaborated header. The native
    class then receives the written header followed by the planned binders. *)

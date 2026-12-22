@@ -46,13 +46,19 @@ type pending = {
   layout : (binder * string list option) list * (string * string list option) list;
   inputs : Constrexpr.constr_expr list;
   parents : (Names.GlobRef.t * Constrexpr.instance_expr option * parent_arguments) list;
+  on_record : Names.inductive -> unit;
   declare_class : Constrexpr.local_binder_expr list -> Names.inductive;
 }
 
 let error message = CErrors.user_err (Pp.str message)
 
-let empty = { header = ((CAst.make (Names.Id.of_string "_"), None), []); layout = [], [];
-  inputs = []; parents = []; declare_class = fun _ -> error "Use Minks.Mixin to declare a mixin." }
+let empty = {
+  header = ((CAst.make (Names.Id.of_string "_"), None), []);
+  layout = [], [];
+  inputs = []; parents = [];
+  on_record = ignore;
+  declare_class = fun _ -> error "Use Minks.Mixin to declare a mixin.";
+}
 
 let current : pending option ref = ref None
 (* Expose the original syntax only during this command. Restore any

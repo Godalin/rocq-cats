@@ -12,6 +12,7 @@ for each judgment. Use the rule names to move between them.
 | Parent arguments, witness sharing or binder order | [Mixin planning](elaboration.md#mixin-planning) | [Inputs](coverage.md#inputs-and-witnesses) |
 | Whole bases, field order, names or omitted arguments | [Struct assembly](elaboration.md#struct-assembly) | [Layouts](coverage.md#keys-and-layouts) |
 | Key identity, qualified lookup or functor substitution | [State and scope](architecture.md#state-and-scope) | [Keys](coverage.md#keys-and-layouts) |
+| Minimal key views, selectors or alias reuse | [Struct assembly](elaboration.md#struct-assembly) | [Key views](coverage.md#views-and-search) |
 | Relative interfaces or Section parameters | [Exports](elaboration.md#relative-interfaces) and [discharge](elaboration.md#section-discharge) | [Generation](coverage.md#declarations-and-exports) |
 | Which views exist and which become canonical | [View registration](inference.md#registration) | [Views](coverage.md#views-and-search) |
 | Why a projection or class goal succeeds | [Projection equations](inference.md#solving-one-equation) and [instance search](inference.md#search) | [Views](coverage.md#views-and-search) |
