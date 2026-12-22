@@ -72,8 +72,8 @@ Proof. reflexivity. Qed.
 Example selected_laws
   : let L := recovered FirstGroup in
     let R := recovered SecondGroup in
-    ((mul_inv_l (true : L), mul_inv_r (true : L)),
-     (mul_inv_l (true : R), mul_inv_r (true : R)))
+    ((inv_l (true : L), inv_r (true : L)),
+     (inv_l (true : R), inv_r (true : R)))
     = ((false,true), (true,false)).
 Proof. reflexivity. Qed.
 

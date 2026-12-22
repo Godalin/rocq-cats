@@ -14,7 +14,7 @@ From Cats Require Import
 Program Definition BoolRng : Rng
   := let A := BoolS_AbGroup in
      RngOfSemigroup
-       (MakeSemigroup BoolS {|mul := andb|} {|mul_assoc := _|})
+       (MakeSemigroup BoolS {|bop := andb|} {|assoc := _|})
        (AbGroup_hasMagma A) (AbGroup_isSemigroup A)
        (AbGroup_hasUnit A) (AbGroup_hasInv A)
        (AbGroup_isCommMagma A)
@@ -27,17 +27,17 @@ Next Obligation. destruct x, y, z; reflexivity. Qed.
 
 Program Definition BoolRing : Ring
   := RingOfRng BoolRng
-    {|mul_unit := true
+    {|bop_unit := true
     ; isUnit :=
-        {|mul_unit_l := _
-        ; mul_unit_r := _
+        {|unit_l := _
+        ; unit_r := _
         |}
     |}.
 Next Obligation. reflexivity. Qed.
 Next Obligation. destruct x; reflexivity. Qed.
 
 Program Definition BoolCommRing : CommRing
-  := CommRingOfRing BoolRing {|mul_comm := _|}.
+  := CommRingOfRing BoolRing {|comm := _|}.
 Next Obligation. destruct x, y; reflexivity. Qed.
 
 (** The only nonzero element is its own reciprocal. *)

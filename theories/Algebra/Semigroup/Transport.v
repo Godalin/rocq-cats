@@ -44,16 +44,16 @@ Definition SemigroupTransport
   : Semigroup
   := let M := MagmaTransport A f g in
      SemigroupOfMagma M
-       {|mul_assoc := _|}.
+       {|assoc := _|}.
 Next Obligation.
   change (g (f (g (f x ⋅ f y)) ⋅ f z)
     ≈S g (f x ⋅ f (g (f y ⋅ f z)))).
   apply (func_proper g).
   transitivity ((f x ⋅ f y) ⋅ f z).
-  - apply mul_proper; [apply Hfg | reflexivity].
+  - apply bop_proper; [apply Hfg | reflexivity].
   - transitivity (f x ⋅ (f y ⋅ f z)).
-    + apply mul_assoc.
-    + apply mul_proper; [reflexivity | symmetry; apply Hfg].
+    + apply assoc.
+    + apply bop_proper; [reflexivity | symmetry; apply Hfg].
 Defined.
 
 End Transport.

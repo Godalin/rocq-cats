@@ -28,9 +28,9 @@ Reserved Infix "⋅"
 
 Minks.Mixin HasMagma (S : SetC)
   :=
-  { mul : S → S → S
-  ; mul_proper
-    :: Proper ([≈S] ==> [≈S] ==> [≈S]) mul
+  { bop : S → S → S
+  ; bop_proper
+    :: Proper ([≈S] ==> [≈S] ==> [≈S]) bop
   }.
 
 (** A magma bundles one setoid with its multiplication. *)
@@ -42,7 +42,7 @@ Minks.Struct Magma@{u p l}
   with  hasMagma : HasMagma@{l u p}.
 
 Infix "⋅"
-  := (@mul _ (Magma_hasMagma _))
+  := (@bop _ (Magma_hasMagma _))
   : algebra_scope.
 
 #[local]
@@ -54,7 +54,7 @@ Open Scope algebra_scope.
 (** 左乘保持相等，无须结合律或单位元前提。 *)
 
 #[program]
-Definition mul_l_resp {M : Magma} (x : M)
+Definition bop_l_resp {M : Magma} (x : M)
   : M →r M
   := MakeFunS_resp {|resp_func y := x ⋅ y|}.
 Next Obligation.
@@ -66,7 +66,7 @@ Qed.
 (** 右乘在同样的较弱前提下保持相等。 *)
 
 #[program]
-Definition mul_r_resp {M : Magma} (y : M)
+Definition bop_r_resp {M : Magma} (y : M)
   : M →r M
   := MakeFunS_resp {|resp_func x := x ⋅ y|}.
 Next Obligation.
@@ -81,11 +81,11 @@ Qed.
     [(−⋅ y)] 将 [x] 送到 [x ⋅ y]；空位表示映射的输入。 *)
 
 Notation "'(' x '⋅−)'"
-  := (mul_l_resp x)
+  := (bop_l_resp x)
   (at level 0)
   : algebra_scope.
 Notation "'(−⋅' y ')'"
-  := (mul_r_resp y)
+  := (bop_r_resp y)
   (at level 0)
   : algebra_scope.
 
@@ -94,7 +94,7 @@ Notation "'(−⋅' y ')'"
 (** 相等的左因子给出逐点相等的左乘映射。 *)
 
 #[global]
-Instance mul_l_proper {M : Magma}
+Instance bop_l_proper {M : Magma}
   : Proper ([≈S] ==> carrier_equiv (M →S M))
       (λ x : M, (x ⋅−)).
 Proof.
@@ -106,7 +106,7 @@ Qed.
 (** 相等的右因子给出逐点相等的右乘映射。 *)
 
 #[global]
-Instance mul_r_proper {M : Magma}
+Instance bop_r_proper {M : Magma}
   : Proper ([≈S] ==> carrier_equiv (M →S M))
       (λ y : M, (−⋅ y)).
 Proof.

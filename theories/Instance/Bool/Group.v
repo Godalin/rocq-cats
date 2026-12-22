@@ -29,8 +29,8 @@ Program Definition BoolS
 Program Definition BoolS_Magma
   : Magma
   := MakeMagma BoolS
-    {|mul := xorb
-    ; mul_proper := _
+    {|bop := xorb
+    ; bop_proper := _
     |}.
 
 (** Associativity extends that same operation to a semigroup. *)
@@ -41,7 +41,7 @@ Program Definition BoolS_Semigroup
   : Semigroup
   := let M := BoolS_Magma in
      SemigroupOfMagma M
-       {|mul_assoc := _|}.
+       {|assoc := _|}.
 Next Obligation. destruct x, y, z; reflexivity. Defined.
 
 (** The xor monoid adds its unit to the selected semigroup. *)
@@ -51,10 +51,10 @@ Next Obligation. destruct x, y, z; reflexivity. Defined.
 Program Definition BoolS_HasUnit
   : @HasUnit BoolS_Semigroup (Semigroup_hasMagma BoolS_Semigroup)
   :=
-  {|mul_unit := false
+  {|bop_unit := false
   ; isUnit :=
-      {|mul_unit_l := _
-      ; mul_unit_r := _
+      {|unit_l := _
+      ; unit_r := _
       |}
   |}.
 Next Obligation. destruct x; reflexivity. Defined.
@@ -77,8 +77,8 @@ Program Definition BoolS_HasInv
   :=
   {|inv x := x
   ; isInv :=
-    {|mul_inv_l := _
-    ; mul_inv_r := _
+    {|inv_l := _
+    ; inv_r := _
     |}
   |}.
 Next Obligation. destruct x; reflexivity. Defined.

@@ -34,6 +34,73 @@ When a later batch shortens an earlier target again, the earlier row is
 updated to the current final name; the later table also records the intermediate
 name being replaced. These are migration entries, not compatibility aliases.
 
+## Role-neutral algebra laws
+
+The field `bop` denotes a binary operation. Its unit is `bop_unit` since
+`unit` already names Rocq's one-element type. The original laws can be
+used directly, for example `rewrite assoc, unit_l`. Both forms of inverse
+uniqueness for a selected inverse now use `inv_unique` on the components.
+
+| Old name | New name | Source |
+| --- | --- | --- |
+| `mul` | `bop` | [Magma/Core](../../theories/Algebra/Magma/Core.v) |
+| `mul_proper` | `bop_proper` | [Magma/Core](../../theories/Algebra/Magma/Core.v) |
+| `mul_l_resp` | `bop_l_resp` | [Magma/Core](../../theories/Algebra/Magma/Core.v) |
+| `mul_r_resp` | `bop_r_resp` | [Magma/Core](../../theories/Algebra/Magma/Core.v) |
+| `mul_l_proper` | `bop_l_proper` | [Magma/Core](../../theories/Algebra/Magma/Core.v) |
+| `mul_r_proper` | `bop_r_proper` | [Magma/Core](../../theories/Algebra/Magma/Core.v) |
+| `mul_comm` | `comm` | [Magma/Commutative](../../theories/Algebra/Magma/Commutative.v) |
+| `map_mul` | `map_bop` | [Magma/Morphism](../../theories/Algebra/Magma/Morphism.v) |
+| `magma_transport_map_mul` | `magma_transport_map_bop` | [Magma/Transport](../../theories/Algebra/Magma/Transport.v) |
+| `mul_assoc` | `assoc` | [Semigroup/Core](../../theories/Algebra/Semigroup/Core.v) |
+| `mul_l_comp` | `bop_l_comp` | [Semigroup/Core](../../theories/Algebra/Semigroup/Core.v) |
+| `mul_r_comp` | `bop_r_comp` | [Semigroup/Core](../../theories/Algebra/Semigroup/Core.v) |
+| `mul_lr_comm` | `bop_lr_comm` | [Semigroup/Core](../../theories/Algebra/Semigroup/Core.v) |
+| `mul_interchange` | `interchange` | [Semigroup/Core](../../theories/Algebra/Semigroup/Core.v) |
+| `mul_unit` | `bop_unit` | [Monoid/Core](../../theories/Algebra/Monoid/Core.v) |
+| `mul_unit_l` | `unit_l` | [Monoid/Core](../../theories/Algebra/Monoid/Core.v) |
+| `mul_unit_r` | `unit_r` | [Monoid/Core](../../theories/Algebra/Monoid/Core.v) |
+| `mul_inv_unique` | `bop_inv_unique` | [Monoid/Core](../../theories/Algebra/Monoid/Core.v) |
+| `map_one` | `map_unit` | [Monoid/Morphism](../../theories/Algebra/Monoid/Morphism.v) |
+| `mul_inv_l` | `inv_l` | [Group/Core](../../theories/Algebra/Group/Core.v) |
+| `mul_inv_r` | `inv_r` | [Group/Core](../../theories/Algebra/Group/Core.v) |
+| `inv_mul` | `inv_bop` | [Group/Core](../../theories/Algebra/Group/Core.v) |
+| `inv_ext_unique` | `inv_unique` | [Group/Core](../../theories/Algebra/Group/Core.v) |
+| `inv_mul_comm` | `inv_bop_comm` | [Group/Abelian](../../theories/Algebra/Group/Abelian.v) |
+| `mul_cancel_l` | `cancel_l` | [Group/Equation](../../theories/Algebra/Group/Equation.v) |
+| `mul_cancel_r` | `cancel_r` | [Group/Equation](../../theories/Algebra/Group/Equation.v) |
+| `mul_l_solution` | `bop_l_solution` | [Group/Equation](../../theories/Algebra/Group/Equation.v) |
+| `mul_r_solution` | `bop_r_solution` | [Group/Equation](../../theories/Algebra/Group/Equation.v) |
+| `GroupMulLSolution` | `GroupBopLSolution` | [Group/Equation](../../theories/Algebra/Group/Equation.v) |
+| `GroupMulRSolution` | `GroupBopRSolution` | [Group/Equation](../../theories/Algebra/Group/Equation.v) |
+| `mul_l_solve_resp` | `bop_l_solve_resp` | [Group/Equation](../../theories/Algebra/Group/Equation.v) |
+| `mul_r_solve_resp` | `bop_r_solve_resp` | [Group/Equation](../../theories/Algebra/Group/Equation.v) |
+| `mul_l_solve_proper` | `bop_l_solve_proper` | [Group/Equation](../../theories/Algebra/Group/Equation.v) |
+| `mul_r_solve_proper` | `bop_r_solve_proper` | [Group/Equation](../../theories/Algebra/Group/Equation.v) |
+| `mul_l_solve_β` | `bop_l_solve_β` | [Group/Equation](../../theories/Algebra/Group/Equation.v) |
+| `mul_l_solve_η` | `bop_l_solve_η` | [Group/Equation](../../theories/Algebra/Group/Equation.v) |
+| `mul_r_solve_β` | `bop_r_solve_β` | [Group/Equation](../../theories/Algebra/Group/Equation.v) |
+| `mul_r_solve_η` | `bop_r_solve_η` | [Group/Equation](../../theories/Algebra/Group/Equation.v) |
+
+## Ring laws by operation
+
+[Ring.Core](../../theories/Algebra/Ring/Core.v) binds the notation to
+the stored components. Apply the original laws directly to either
+operation. The [ring regressions](../../tests/algebra/Ring.v) check
+mixed rewrites, competing choices and missing witnesses.
+
+| Old name | New name |
+| --- | --- |
+| `add_assoc` | `assoc` |
+| `add_comm` | `comm` |
+| `add_zero_l` | `unit_l` |
+| `add_zero_r` | `unit_r` |
+| `add_neg_l` | `inv_l` |
+| `add_neg_r` | `inv_r` |
+| `neg_neg` | `inv_inv` |
+| `neg_unique` | `inv_unique` |
+| `add_cancel_l` | `cancel_l` |
+
 ## Algebra component projections
 
 The component keys stay unchanged. Explicit selections use the
@@ -172,7 +239,7 @@ while `EndMonoid` packs the result.
 | `LinearMapsAddition` | `LinearHom_HasAbGroup` | [Algebra.Linear.Additive](../../theories/Algebra/Linear/Additive.v) |
 | `BoolS_HasInverse` | `BoolS_HasInv` | [Instance.Bool.Group](../../theories/Instance/Bool/Group.v) |
 
-`inv_ext_unique` and `end_group_conjugation_inv` infer the inverse
+`inv_unique` and `end_group_conjugation_inv` infer the inverse
 components. Use `@` to choose distinct witnesses explicitly.
 [GroupExtensions](../../tests/algebra/GroupExtensions.v) checks that
 `B(G)` uses the inverse stored in `G`, including its law witnesses.
@@ -1087,47 +1154,47 @@ unchanged; no compatibility aliases are introduced.
 | `SemigroupM` | `SemigroupToMagma` | [Algebra/Semigroup/Core.v](../../theories/Algebra/Semigroup/Core.v) |
 | `MonoidSG` | `MonoidToSemigroup` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
 | `GroupM` | `GroupToMonoid` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
-| `magma_mul` | `mul` | [Algebra/Magma/Core.v](../../theories/Algebra/Magma/Core.v) |
-| `monoid_unit` | `mul_unit` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
-| `magma_mul_proper` | `mul_proper` | [Algebra/Magma/Core.v](../../theories/Algebra/Magma/Core.v) |
-| `semigroup_assoc` | `mul_assoc` | [Algebra/Semigroup/Core.v](../../theories/Algebra/Semigroup/Core.v) |
-| `monoid_unit_l` | `mul_unit_l` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
-| `monoid_unit_r` | `mul_unit_r` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
-| `group_inv_l` | `mul_inv_l` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
-| `group_inv_r` | `mul_inv_r` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
-| `magma_mul_l_resp` | `mul_l_resp` | [Algebra/Magma/Core.v](../../theories/Algebra/Magma/Core.v) |
-| `magma_mul_r_resp` | `mul_r_resp` | [Algebra/Magma/Core.v](../../theories/Algebra/Magma/Core.v) |
-| `magma_mul_l_proper` | `mul_l_proper` | [Algebra/Magma/Core.v](../../theories/Algebra/Magma/Core.v) |
-| `magma_mul_r_proper` | `mul_r_proper` | [Algebra/Magma/Core.v](../../theories/Algebra/Magma/Core.v) |
+| `magma_mul` | `bop` | [Algebra/Magma/Core.v](../../theories/Algebra/Magma/Core.v) |
+| `monoid_unit` | `bop_unit` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
+| `magma_mul_proper` | `bop_proper` | [Algebra/Magma/Core.v](../../theories/Algebra/Magma/Core.v) |
+| `semigroup_assoc` | `assoc` | [Algebra/Semigroup/Core.v](../../theories/Algebra/Semigroup/Core.v) |
+| `monoid_unit_l` | `unit_l` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
+| `monoid_unit_r` | `unit_r` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
+| `group_inv_l` | `inv_l` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
+| `group_inv_r` | `inv_r` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
+| `magma_mul_l_resp` | `bop_l_resp` | [Algebra/Magma/Core.v](../../theories/Algebra/Magma/Core.v) |
+| `magma_mul_r_resp` | `bop_r_resp` | [Algebra/Magma/Core.v](../../theories/Algebra/Magma/Core.v) |
+| `magma_mul_l_proper` | `bop_l_proper` | [Algebra/Magma/Core.v](../../theories/Algebra/Magma/Core.v) |
+| `magma_mul_r_proper` | `bop_r_proper` | [Algebra/Magma/Core.v](../../theories/Algebra/Magma/Core.v) |
 | `group_inv` | `inv` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
 | `group_inv_unique` | `inv_unique` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
 | `group_inv_proper` | `inv_proper` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
 | `group_inv_unit` | `inv_unit` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
 | `group_inv_inv` | `inv_inv` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
-| `group_inv_mul` | `inv_mul` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
+| `group_inv_mul` | `inv_bop` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
 | `group_inv_resp` | `inv_resp` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
-| `semigroup_mul_l_comp` | `mul_l_comp` | [Algebra/Semigroup/Core.v](../../theories/Algebra/Semigroup/Core.v) |
-| `semigroup_mul_r_comp` | `mul_r_comp` | [Algebra/Semigroup/Core.v](../../theories/Algebra/Semigroup/Core.v) |
-| `semigroup_mul_lr_comm` | `mul_lr_comm` | [Algebra/Semigroup/Core.v](../../theories/Algebra/Semigroup/Core.v) |
+| `semigroup_mul_l_comp` | `bop_l_comp` | [Algebra/Semigroup/Core.v](../../theories/Algebra/Semigroup/Core.v) |
+| `semigroup_mul_r_comp` | `bop_r_comp` | [Algebra/Semigroup/Core.v](../../theories/Algebra/Semigroup/Core.v) |
+| `semigroup_mul_lr_comm` | `bop_lr_comm` | [Algebra/Semigroup/Core.v](../../theories/Algebra/Semigroup/Core.v) |
 | `monoid_units_equiv` | `units_equiv` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
 | `monoid_extension_inverse_unique` | `mul_ext_inv_unique` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
-| `monoid_inverse_unique` | `mul_inv_unique` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
+| `monoid_inverse_unique` | `bop_inv_unique` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
 | `group_inverse_candidates_equiv` | `inv_candidates_equiv` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
-| `group_extension_inv_unique` | `inv_ext_unique` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
-| `monoid_mul_comm` | `mul_comm` | [Algebra/Magma/Commutative.v](../../theories/Algebra/Magma/Commutative.v) |
-| `monoid_mul_interchange` | `mul_interchange` | [Algebra/Semigroup/Core.v](../../theories/Algebra/Semigroup/Core.v) |
-| `group_mul_cancel_l` | `mul_cancel_l` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
-| `group_mul_cancel_r` | `mul_cancel_r` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
-| `group_mul_l_solution` | `mul_l_solution` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
-| `group_mul_r_solution` | `mul_r_solution` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
-| `group_mul_l_solve_resp` | `mul_l_solve_resp` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
-| `group_mul_r_solve_resp` | `mul_r_solve_resp` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
-| `group_mul_l_solve_proper` | `mul_l_solve_proper` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
-| `group_mul_r_solve_proper` | `mul_r_solve_proper` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
-| `group_mul_l_solve_β` | `mul_l_solve_β` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
-| `group_mul_l_solve_η` | `mul_l_solve_η` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
-| `group_mul_r_solve_β` | `mul_r_solve_β` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
-| `group_mul_r_solve_η` | `mul_r_solve_η` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
+| `group_extension_inv_unique` | `inv_unique` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
+| `monoid_mul_comm` | `comm` | [Algebra/Magma/Commutative.v](../../theories/Algebra/Magma/Commutative.v) |
+| `monoid_mul_interchange` | `interchange` | [Algebra/Semigroup/Core.v](../../theories/Algebra/Semigroup/Core.v) |
+| `group_mul_cancel_l` | `cancel_l` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
+| `group_mul_cancel_r` | `cancel_r` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
+| `group_mul_l_solution` | `bop_l_solution` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
+| `group_mul_r_solution` | `bop_r_solution` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
+| `group_mul_l_solve_resp` | `bop_l_solve_resp` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
+| `group_mul_r_solve_resp` | `bop_r_solve_resp` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
+| `group_mul_l_solve_proper` | `bop_l_solve_proper` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
+| `group_mul_r_solve_proper` | `bop_r_solve_proper` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
+| `group_mul_l_solve_β` | `bop_l_solve_β` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
+| `group_mul_l_solve_η` | `bop_l_solve_η` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
+| `group_mul_r_solve_β` | `bop_r_solve_β` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
+| `group_mul_r_solve_η` | `bop_r_solve_η` | [Algebra/Group/Equation.v](../../theories/Algebra/Group/Equation.v) |
 | `HasMonoid`, `IsMonoid` | `HasUnit`, `IsUnit` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
 | `HasGroup`, `IsGroup` | `HasInv`, `IsInv` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
 | `hasMonoid`, `isMonoid`, `hasGroup`, `isGroup` | `Monoid_hasUnit`, `isUnit`, `Group_hasInv`, `isInv` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v), [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
@@ -1145,9 +1212,9 @@ unchanged; no compatibility aliases are introduced.
 | `SemigroupFromProperty` | `SemigroupOfMagma` | [Algebra/Semigroup/Core.v](../../theories/Algebra/Semigroup/Core.v) |
 
 Each parent name denotes the same immediate `:>` projection; no direct
-ancestor bypass is added. All stronger structures inherit one `mul` and
+ancestor bypass is added. All stronger structures inherit one `bop` and
 its laws from the weakest defining layer. `inv` is the one selected inverse;
-`mul_unit` names the selected multiplicative unit; bare `unit` conflicts
+`bop_unit` names the selected unit; bare `unit` conflicts
 with Rocq's one-element type. When another theory uses a short name, qualify the algebra
 declaration rather than adding a structure-specific alias.
 
@@ -1225,7 +1292,7 @@ introduced; Rocq's `From ... Require` command is unchanged.
 | `GroupFromExtension` | `GroupOfExt` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
 | `SemigroupFromProperty` | `SemigroupOfProperty` | [Algebra/Semigroup/Core.v](../../theories/Algebra/Semigroup/Core.v) |
 | `mul_extension_inv_unique` | `mul_ext_inv_unique` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
-| `inv_extension_unique` | `inv_ext_unique` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
+| `inv_extension_unique` | `inv_unique` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
 
 All 29 renamed Rocq source/client targets compile with the project switch
 and `-j2`. Eleven full signature/assumption checks are closed; all eleven

@@ -52,11 +52,11 @@ Definition linear_add_map
 
 Lemma linear_map_add (x y : V)
   : f (x + y) ≈S f x + f y.
-Proof. apply map_mul. Qed.
+Proof. apply map_bop. Qed.
 
 Lemma linear_map_zero
   : f 0 ≈S 0.
-Proof. exact (map_one (f := linear_add_map)). Qed.
+Proof. exact (map_unit (f := linear_add_map)). Qed.
 
 Lemma linear_map_neg (x : V)
   : f (- x) ≈S - (f x).

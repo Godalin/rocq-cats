@@ -75,13 +75,13 @@ Example actual_carrier
 Proof. reflexivity. Qed.
 
 Example selected_product (x y : B)
-  : @mul _ (Magma_hasMagma transported_group) x y
-    = g (@mul _ (Magma_hasMagma A) (f x) (f y)).
+  : @bop _ (Magma_hasMagma transported_group) x y
+    = g (@bop _ (Magma_hasMagma A) (f x) (f y)).
 Proof. reflexivity. Qed.
 
 Example selected_unit
-  : @mul_unit _ _ (Monoid_hasUnit transported_group)
-    = g (@mul_unit _ _ (Monoid_hasUnit A)).
+  : @bop_unit _ _ (Monoid_hasUnit transported_group)
+    = g (@bop_unit _ _ (Monoid_hasUnit A)).
 Proof. reflexivity. Qed.
 
 Example selected_inverse (x : B)
@@ -90,13 +90,13 @@ Example selected_inverse (x : B)
 Proof. reflexivity. Qed.
 
 Definition forward_product (x y : B)
-  : f (@mul _ (Magma_hasMagma transported_group) x y)
-    ≈S @mul _ (Magma_hasMagma A) (f x) (f y)
-  := magma_transport_map_mul A f g Hfg x y.
+  : f (@bop _ (Magma_hasMagma transported_group) x y)
+    ≈S @bop _ (Magma_hasMagma A) (f x) (f y)
+  := magma_transport_map_bop A f g Hfg x y.
 
 Definition forward_unit
-  : f (@mul_unit _ _ (Monoid_hasUnit transported_group))
-    ≈S @mul_unit _ _ (Monoid_hasUnit A)
+  : f (@bop_unit _ _ (Monoid_hasUnit transported_group))
+    ≈S @bop_unit _ _ (Monoid_hasUnit A)
   := monoid_transport_map_unit A f g Hfg Hgf.
 
 Definition forward_inverse (x : B)
@@ -114,13 +114,13 @@ Definition actual_inverse_involution (x : B)
   : @inv _ _ _ (Group_hasInv transported_group)
     (@inv _ _ _ (Group_hasInv transported_group) x)
     ≈S x
-  := @inv_inv transported_group x.
+  := inv_inv (S := transported_group) x.
 
 Definition actual_inverse_unique (x y : B)
-    (H : @mul _ (Magma_hasMagma transported_group) y x
-    ≈S @mul_unit _ _ (Monoid_hasUnit transported_group))
+    (H : @bop _ (Magma_hasMagma transported_group) y x
+    ≈S @bop_unit _ _ (Monoid_hasUnit transported_group))
   : y ≈S @inv _ _ _ (Group_hasInv transported_group) x
-  := @inv_unique transported_group x y H.
+  := inv_unique (S := transported_group) x y H.
 
 Fail Definition missing_source_recovery
   : Semigroup
@@ -212,13 +212,13 @@ Example high_actual_carrier
 Proof. reflexivity. Qed.
 
 Example high_selected_product (x y : B)
-  : @mul _ (Magma_hasMagma high_transported_group) x y
-    = g (@mul _ (Magma_hasMagma A) (f x) (f y)).
+  : @bop _ (Magma_hasMagma high_transported_group) x y
+    = g (@bop _ (Magma_hasMagma A) (f x) (f y)).
 Proof. reflexivity. Qed.
 
 Example high_selected_unit
-  : @mul_unit _ _ (Monoid_hasUnit high_transported_group)
-    = g (@mul_unit _ _ (Monoid_hasUnit A)).
+  : @bop_unit _ _ (Monoid_hasUnit high_transported_group)
+    = g (@bop_unit _ _ (Monoid_hasUnit A)).
 Proof. reflexivity. Qed.
 
 Example high_selected_inverse (x : B)
@@ -227,13 +227,13 @@ Example high_selected_inverse (x : B)
 Proof. reflexivity. Qed.
 
 Definition high_forward_product (x y : B)
-  : f (@mul _ (Magma_hasMagma high_transported_group) x y)
-    ≈S @mul _ (Magma_hasMagma A) (f x) (f y)
-  := magma_transport_map_mul A f g Hfg x y.
+  : f (@bop _ (Magma_hasMagma high_transported_group) x y)
+    ≈S @bop _ (Magma_hasMagma A) (f x) (f y)
+  := magma_transport_map_bop A f g Hfg x y.
 
 Definition high_forward_unit
-  : f (@mul_unit _ _ (Monoid_hasUnit high_transported_group))
-    ≈S @mul_unit _ _ (Monoid_hasUnit A)
+  : f (@bop_unit _ _ (Monoid_hasUnit high_transported_group))
+    ≈S @bop_unit _ _ (Monoid_hasUnit A)
   := monoid_transport_map_unit A f g Hfg Hgf.
 
 Definition high_forward_inverse (x : B)
@@ -251,13 +251,13 @@ Definition high_actual_inverse_involution (x : B)
   : @inv _ _ _ (Group_hasInv high_transported_group)
     (@inv _ _ _ (Group_hasInv high_transported_group) x)
     ≈S x
-  := @inv_inv high_transported_group x.
+  := inv_inv (S := high_transported_group) x.
 
 Definition high_actual_inverse_unique (x y : B)
-    (H : @mul _ (Magma_hasMagma high_transported_group) y x
-    ≈S @mul_unit _ _ (Monoid_hasUnit high_transported_group))
+    (H : @bop _ (Magma_hasMagma high_transported_group) y x
+    ≈S @bop_unit _ _ (Monoid_hasUnit high_transported_group))
   : y ≈S @inv _ _ _ (Group_hasInv high_transported_group) x
-  := @inv_unique high_transported_group x y H.
+  := inv_unique (S := high_transported_group) x y H.
 
 Fail Definition high_missing_source_recovery
   : Semigroup

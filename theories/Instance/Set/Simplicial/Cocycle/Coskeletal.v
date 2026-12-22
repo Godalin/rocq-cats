@@ -62,11 +62,11 @@ Proof.
   pose (b := ordinal_step (n := 3) (fin_next fin_first)).
   pose (d := ordinal_step (n := 3) (fin_next (fin_next fin_first))).
   transitivity (c⟦a, b⟧₂ ⋅ c⟦b ∘ a, d⟧₂).
-  - apply (@mul_proper _ (Magma_hasMagma M)); cbn;
+  - apply (@bop_proper _ (Magma_hasMagma M)); cbn;
       apply two_cocycle_triangle_proper; exact tt.
   - transitivity (c⟦b, d⟧₂ ⋅ c⟦a, d ∘ b⟧₂).
     + apply two_cocycle_tetrahedron.
-    + apply (@mul_proper _ (Magma_hasMagma M)); cbn;
+    + apply (@bop_proper _ (Magma_hasMagma M)); cbn;
         apply two_cocycle_triangle_proper; exact tt.
 Qed.
 

@@ -9,11 +9,11 @@ Proof.
   - change (BoolTripleSwap12Aut ⋅ BoolTripleSwap12Aut ≈S (1 : BoolTripleAutGroup)).
     transitivity (BoolTripleSwap12Aut⁻¹ ⋅ BoolTripleSwap12Aut).
     + rewrite bool_triple_aut12_inverse. reflexivity.
-    + apply mul_inv_l.
+    + apply inv_l.
   - change (BoolTripleSwap12Aut ⋅ BoolTripleSwap12Aut ≈S (1 : BoolTripleAutGroup)).
     transitivity (BoolTripleSwap12Aut ⋅ BoolTripleSwap12Aut⁻¹).
     + rewrite bool_triple_aut12_inverse. reflexivity.
-    + apply mul_inv_r.
+    + apply inv_r.
 Defined.
 Definition Forward := EndMonoidConjugationF SwapIso.
 Definition Backward := EndMonoidConjugationF (iso_symm SwapIso).

@@ -57,22 +57,22 @@ Next Obligation. split; repeat intro; exact true. Defined.
 Program Definition TokenMagma
   : Magma
   := MakeMagma TokenS
-    {|mul _ _ := false; mul_proper := _|}.
+    {|bop _ _ := false; bop_proper := _|}.
 Next Obligation. repeat intro; exact true. Defined.
 
 Program Definition TokenSemigroup
   : Semigroup
   := let M := TokenMagma in
      SemigroupOfMagma M
-       {|mul_assoc _ _ _ := true|}.
+       {|assoc _ _ _ := true|}.
 
 Program Definition TokenHasUnit
   : @HasUnit TokenSemigroup (Semigroup_hasMagma TokenSemigroup)
   :=
-  {|mul_unit := false
+  {|bop_unit := false
   ; isUnit :=
-      {|mul_unit_l _ := true
-      ; mul_unit_r _ := true
+      {|unit_l _ := true
+      ; unit_r _ := true
       |}
   |}.
 
@@ -85,8 +85,8 @@ Program Definition TokenExtension (e t : bool)
   :=
   {|inv _ := e
   ; isInv :=
-    {|mul_inv_l _ := t
-    ; mul_inv_r _ := negb t
+    {|inv_l _ := t
+    ; inv_r _ := negb t
     |}
   |}.
 
@@ -118,8 +118,8 @@ Example stored_extension
 Proof. reflexivity. Qed.
 
 Example stored_units
-  : (@mul_unit _ _ (Monoid_hasUnit FirstGroup),
-     @mul_unit _ _ (Monoid_hasUnit SecondGroup))
+  : (@bop_unit _ _ (Monoid_hasUnit FirstGroup),
+     @bop_unit _ _ (Monoid_hasUnit SecondGroup))
     = (false, false).
 Proof. reflexivity. Qed.
 
@@ -137,17 +137,17 @@ Example notation_stored_inverses
 Proof. reflexivity. Qed.
 
 Example stored_left_tokens
-  : (@mul_inv_l _ _ _ _
+  : (@inv_l _ _ _ _
        (@isInv _ _ _ (Group_hasInv FirstGroup)) true,
-     @mul_inv_l _ _ _ _
+     @inv_l _ _ _ _
        (@isInv _ _ _ (Group_hasInv SecondGroup)) true)
     = (false, true).
 Proof. reflexivity. Qed.
 
 Example stored_right_tokens
-  : (@mul_inv_r _ _ _ _
+  : (@inv_r _ _ _ _
        (@isInv _ _ _ (Group_hasInv FirstGroup)) false,
-     @mul_inv_r _ _ _ _
+     @inv_r _ _ _ _
        (@isInv _ _ _ (Group_hasInv SecondGroup)) false)
     = (true, false).
 Proof. reflexivity. Qed.
@@ -176,8 +176,8 @@ Fail Definition native_inverses_equal
   := eq_refl.
 
 Fail Definition native_left_tokens_equal
-  : @mul_inv_l _ _ _ _ (@isInv _ _ _ (Group_hasInv FirstGroup)) true
-    = @mul_inv_l _ _ _ _ (@isInv _ _ _ (Group_hasInv SecondGroup)) true
+  : @inv_l _ _ _ _ (@isInv _ _ _ (Group_hasInv FirstGroup)) true
+    = @inv_l _ _ _ _ (@isInv _ _ _ (Group_hasInv SecondGroup)) true
   := eq_refl.
 
 (** ** Strict Independent Levels
@@ -235,17 +235,17 @@ Example ab_group_repack (A : AbGroup)
 Section FixedAbGroup.
 Context {S : SetC} `{A : !HasAbGroup S} (x y : S).
 
-Example fixed_sum : x + y = @mul S (HasAbGroup_hasMagma A) x y
+Example fixed_sum : x + y = @bop S (HasAbGroup_hasMagma A) x y
   := eq_refl.
 
-Example fixed_zero : (0 : S) = @mul_unit S _ (HasAbGroup_hasUnit A)
+Example fixed_zero : (0 : S) = @bop_unit S _ (HasAbGroup_hasUnit A)
   := eq_refl.
 
 Example fixed_neg : - x = @inv S _ _ (HasAbGroup_hasInv A) x
   := eq_refl.
 
 Example fixed_cancel (H : x ≈S y) : - x + y ≈S 0.
-Proof. rewrite H, mul_inv_l. reflexivity. Qed.
+Proof. rewrite H, inv_l. reflexivity. Qed.
 
 End FixedAbGroup.
 

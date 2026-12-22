@@ -116,7 +116,7 @@ Let E := CocycleHomotopyMapS (M := M) Z.
 (** 选取原有复合及其导出的保持律。 *)
 
 Program Definition cocycle_homotopy_HasMagma : HasMagma E
-  := {|mul g f := g ∘Nv f|}.
+  := {|bop g f := g ∘Nv f|}.
 Next Obligation. apply cocycle_homotopy_comp_proper. Qed.
 
 (** Associativity is inherited from the original natural composition. *)
@@ -125,7 +125,7 @@ Next Obligation. apply cocycle_homotopy_comp_proper. Qed.
 
 Program Definition cocycle_homotopy_IsSemigroup
   : @IsSemigroup E cocycle_homotopy_HasMagma
-  := {|mul_assoc f g h := _|}.
+  := {|assoc f g h := _|}.
 Next Obligation. apply cocycle_homotopy_map_eq. intros n. apply comp_assoc. Qed.
 
 (** The actual identity map is the selected two-sided unit. *)
@@ -134,7 +134,7 @@ Next Obligation. apply cocycle_homotopy_map_eq. intros n. apply comp_assoc. Qed.
 
 Program Definition cocycle_homotopy_HasUnit
   : @HasUnit E cocycle_homotopy_HasMagma
-  := {|mul_unit := IdN; isUnit := {|mul_unit_l := _; mul_unit_r := _|}|}.
+  := {|bop_unit := IdN; isUnit := {|unit_l := _; unit_r := _|}|}.
 Next Obligation. apply cocycle_homotopy_map_eq. intros n. apply comp_id_l. Qed.
 Next Obligation. apply cocycle_homotopy_map_eq. intros n. apply comp_id_r. Qed.
 

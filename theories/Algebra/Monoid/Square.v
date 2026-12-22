@@ -59,7 +59,7 @@ Definition MonoidSquareInlF
 Next Obligation. intros a b H. split; [exact H | reflexivity]. Qed.
 Next Obligation. split; reflexivity. Qed.
 Next Obligation.
-  split; [reflexivity |]. symmetry. apply mul_unit_l.
+  split; [reflexivity |]. symmetry. apply unit_l.
 Qed.
 
 Lemma monoid_square_split (x : M)
@@ -90,13 +90,13 @@ Definition MonoidSquareMulF
       |}
     |}.
 Next Obligation.
-  intros [a b] [c d] [H K]. apply mul_proper; assumption.
+  intros [a b] [c d] [H K]. apply bop_proper; assumption.
 Qed.
-Next Obligation. apply mul_unit_l. Qed.
+Next Obligation. apply unit_l. Qed.
 Next Obligation.
   destruct f as [a b], g as [c d].
   change ((a ⋅ c) ⋅ (b ⋅ d) ≈S (a ⋅ b) ⋅ (c ⋅ d)).
-  apply mul_interchange.
+  apply interchange.
 Qed.
 
 End MonoidSquare.

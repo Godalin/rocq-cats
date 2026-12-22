@@ -165,7 +165,7 @@ Lemma two_sphere_composite_group_inverse {x y : TwoSphereS Y c}
   : (y : TwoSphereClassS Y c) ≈S
       @inv _ _ _ (Group_hasInv (TwoSphereClassGroup Y c H K L)) x.
 Proof.
-  apply (@inv_unique (TwoSphereClassGroup Y c H K L) x y).
+  apply (inv_unique (S := TwoSphereClassGroup Y c H K L) x y).
   exact (two_sphere_composite_output_eq Y c
     (TwoSphereKanMulComposite Y c H y x) W).
 Defined.

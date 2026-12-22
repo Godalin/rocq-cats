@@ -33,13 +33,13 @@ Definition monoid_diagram_iso@{u p +}
   := (MakeNat {|nt j := 1|} {|nat_naturality := _|}; _).
 Next Obligation.
   change (1 ⋅ fmap F f ≈S fmap G f ⋅ 1).
-  rewrite mul_unit_l, mul_unit_r.
+  rewrite unit_l, unit_r.
   apply H.
 Qed.
 Next Obligation.
   intros j. exists 1.
   split; change (1 ⋅ 1 ≈S (1 : M));
-    rewrite mul_unit_l; reflexivity.
+    rewrite unit_l; reflexivity.
 Qed.
 
 (** Interpret every ordered interval as its product in the arrow

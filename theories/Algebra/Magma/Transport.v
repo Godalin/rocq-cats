@@ -43,12 +43,12 @@ Context (A : Magma) {B : SetC}
 Definition MagmaTransport
   : Magma
   := MakeMagma B
-    {|mul x y := g (f x ⋅ f y)
-    ; mul_proper := _
+    {|bop x y := g (f x ⋅ f y)
+    ; bop_proper := _
     |}.
 Next Obligation.
   intros x x' Hx y y' Hy. apply (func_proper g).
-  apply mul_proper; apply (func_proper f); assumption.
+  apply bop_proper; apply (func_proper f); assumption.
 Defined.
 
 #[local]
@@ -74,7 +74,7 @@ A\times A \arrow[r, "\mu_A"'] & A
 \end{center}%
 *)
 
-Lemma magma_transport_map_mul
+Lemma magma_transport_map_bop
     (Hfg : f ∘r g ≈f id_resp) (x y : B)
   : f (x ⋅ y) ≈S f x ⋅ f y.
 Proof. exact (Hfg (f x ⋅ f y)). Defined.

@@ -21,7 +21,7 @@ Proof.
   change (carrier_equiv (BoolS_Group →S BoolS_Group) g xor_true) in E.
   assert (K : IsMagmaMap BoolS_Group BoolS_Group xor_true).
   { rewrite <- E. apply MagmaMap_isMultiplicative. }
-  pose proof (map_mul (IsMagmaMap := K) false false) as Hmul.
+  pose proof (map_bop (IsMagmaMap := K) false false) as Hmul.
   discriminate.
 Qed.
 
@@ -29,14 +29,14 @@ Qed.
 Definition and_zero
   : MagmaMap BoolCommRing BoolCommRing
   := MakeMagmaMap (const[BoolCommRing] (false : BoolCommRing))
-    {|map_mul := _|}.
+    {|map_bop := _|}.
 Next Obligation. reflexivity. Qed.
 
 Lemma and_zero_not_unital (g : MonoidMap BoolCommRing BoolCommRing)
   : ¬ carrier_equiv (BoolCommRing →S BoolCommRing) g and_zero.
 Proof.
   intro E.
-  pose proof (map_one (IsUnital := MonoidMap_isUnital _ _ g)) as U.
+  pose proof (map_unit (IsUnital := MonoidMap_isUnital _ _ g)) as U.
   specialize (E (1 : BoolCommRing)%alg).
   rewrite E in U. discriminate.
 Qed.
@@ -61,7 +61,7 @@ Qed.
 Definition xor_zero
   : MagmaMap BoolS_Group BoolS_Group
   := MakeMagmaMap (const[BoolS_Group] (false : BoolS_Group))
-    {|map_mul := _|}.
+    {|map_bop := _|}.
 Next Obligation. reflexivity. Qed.
 
 Example recovered_group_map

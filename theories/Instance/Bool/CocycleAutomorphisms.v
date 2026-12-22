@@ -85,5 +85,5 @@ Proof. exact bool_triple_swaps_not_commute. Qed.
 Lemma bool_triple_aut_not_commutative : ¬ IsCommMagma BoolTripleAutGroup.
 Proof.
   intro H. apply bool_triple_aut_not_commute.
-  exact (@mul_comm _ _ H BoolTripleSwap23Aut BoolTripleSwap12Aut).
+  exact (@comm _ _ H BoolTripleSwap23Aut BoolTripleSwap12Aut).
 Qed.

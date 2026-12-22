@@ -116,13 +116,13 @@ Definition mapped
 (** The two sides of the product and inverse squares really differ natively. *)
 
 Example operation_square_endpoints_compute
-  : ((mapped (@mul _ (Magma_hasMagma (G false false true)) x y)).1,
-     (@mul _ (Magma_hasMagma (G true true false))
+  : ((mapped (@bop _ (Magma_hasMagma (G false false true)) x y)).1,
+     (@bop _ (Magma_hasMagma (G true true false))
        (mapped x) (mapped y)).1,
      (mapped (@inv _ _ _ (Group_hasInv (G false false true)) x)).1,
      (@inv _ _ _ (Group_hasInv (G true true false)) (mapped x)).1,
-     (mapped (@mul_unit _ _ (Monoid_hasUnit (G false false true)))).1,
-     (@mul_unit _ _ (Monoid_hasUnit (G true true false))).1) =
+     (mapped (@bop_unit _ _ (Monoid_hasUnit (G false false true)))).1,
+     (@bop_unit _ _ (Monoid_hasUnit (G true true false))).1) =
     (false, true, false, true, true, true).
 Proof. vm_compute. reflexivity. Defined.
 
@@ -130,8 +130,8 @@ Proof. vm_compute. reflexivity. Defined.
 
 Definition product_cylinder
   : TwoSphereCylinderHomotopy W true
-      (mapped (@mul _ (Magma_hasMagma (G false false true)) x y))
-      (@mul _
+      (mapped (@bop _ (Magma_hasMagma (G false false true)) x y))
+      (@bop _
         (Magma_hasMagma (G true true false)) (mapped x) (mapped y))
   := two_sphere_cylinder_map_mul FlipN false
       (choices fin_first false) (choices fin_first⁺ true)
@@ -154,8 +154,8 @@ Definition inverse_cylinder
 
 Definition unit_cylinder
   : TwoSphereCylinderHomotopy W true
-      (mapped (@mul_unit _ _ (Monoid_hasUnit (G false false true))))
-      (@mul_unit _ _ (Monoid_hasUnit (G true true false)))
+      (mapped (@bop_unit _ _ (Monoid_hasUnit (G false false true))))
+      (@bop_unit _ _ (Monoid_hasUnit (G true true false)))
   := two_sphere_cylinder_map_unit FlipN false
       (choices fin_first false) (choices fin_first⁺ true)
       (choices fin_first true) (choices fin_first⁺ false).
@@ -220,8 +220,8 @@ Local Transparent TwoSphereClassCylinder TwoSphereCylinderEquivalence.
 (** The actual witnesses do not imply native endpoint equality. *)
 
 Fail Definition product_square_is_not_native
-  : mapped (@mul _ (Magma_hasMagma (G false false true)) x y)
-    = @mul _ (Magma_hasMagma (G true true false)) (mapped x) (mapped y)
+  : mapped (@bop _ (Magma_hasMagma (G false false true)) x y)
+    = @bop _ (Magma_hasMagma (G true true false)) (mapped x) (mapped y)
   := ltac:(vm_compute; reflexivity).
 Fail Definition inverse_square_is_not_native
   : mapped (@inv _ _ _ (Group_hasInv (G false false true)) x)
@@ -305,17 +305,17 @@ Definition value
 
 Example nonzero_map_squares_compute
   : (value (model_mapped
-       (@mul _ (Magma_hasMagma GZ)
+       (@bop _ (Magma_hasMagma GZ)
          bool_cocycle_sphere bool_cocycle_sphere)),
-     value (@mul _ (Magma_hasMagma GZ)
+     value (@bop _ (Magma_hasMagma GZ)
        (model_mapped bool_cocycle_sphere)
        (model_mapped bool_cocycle_sphere)),
      value (model_mapped
        (@inv _ _ _ (Group_hasInv GZ) bool_cocycle_sphere)),
      value (@inv _ _ _ (Group_hasInv GZ)
        (model_mapped bool_cocycle_sphere)),
-     value (model_mapped (@mul_unit _ _ (Monoid_hasUnit GZ))),
-     value (@mul_unit _ _ (Monoid_hasUnit GZ)))
+     value (model_mapped (@bop_unit _ _ (Monoid_hasUnit GZ))),
+     value (@bop_unit _ _ (Monoid_hasUnit GZ)))
     = (false, false, true, true, false, false).
 Proof. vm_compute. reflexivity. Defined.
 
@@ -349,7 +349,7 @@ Local Transparent TwoSphereClassCylinder TwoSphereCylinderEquivalence.
 
 Definition mapped_nonzero_not_unit
   : ¬ ((model_mapped bool_cocycle_sphere : CZ)
-       ≈S @mul_unit _ _ (Monoid_hasUnit GZ)).
+       ≈S @bop_unit _ _ (Monoid_hasUnit GZ)).
 Proof.
   intros E. pose proof (@func_proper CZ BoolS value _ _ E) as H.
   change (true = false) in H. discriminate H.

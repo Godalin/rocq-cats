@@ -46,7 +46,9 @@ Proof.
   intros a a' E b b' K n v. refine {|lower := _|}. intros x y z f g.
   change ((lower (a n v))⟦f,g⟧₂ ⋅ (lower (b n v))⟦f,g⟧₂ ≈S
     (lower (a' n v))⟦f,g⟧₂ ⋅ (lower (b' n v))⟦f,g⟧₂).
-  apply mul_proper; [exact (lower (E n v) x y z f g) | exact (lower (K n v) x y z f g)].
+  apply bop_proper.
+  - exact (lower (E n v) x y z f g).
+  - exact (lower (K n v) x y z f g).
 Qed.
 
 (** The triangle coefficient computes to the original product. *)
@@ -68,7 +70,7 @@ Proof.
   intros n v. refine {|lower := _|}. intros x y z f g.
   change ((lower (a n v))⟦f,g⟧₂ ⋅ (lower (b n v))⟦f,g⟧₂ ≈S
     (lower (b n v))⟦f,g⟧₂ ⋅ (lower (a n v))⟦f,g⟧₂).
-  exact (@mul_comm M _ HC _ _).
+  exact (@comm M _ HC _ _).
 Qed.
 
 (** Associativity inherits the same selected coefficient multiplication. *)
@@ -82,7 +84,7 @@ Proof.
   intros n v. refine {|lower := _|}. intros x y z f g.
   change (((lower (a n v))⟦f,g⟧₂ ⋅ (lower (b n v))⟦f,g⟧₂) ⋅ (lower (c n v))⟦f,g⟧₂ ≈S
     (lower (a n v))⟦f,g⟧₂ ⋅ ((lower (b n v))⟦f,g⟧₂ ⋅ (lower (c n v))⟦f,g⟧₂)).
-  apply mul_assoc.
+  apply assoc.
 Qed.
 
 End Pointwise.

@@ -21,8 +21,8 @@ From Cats Require Import
 Definition EndMagma (C : Cat) (X : C)
   : Magma
   := MakeMagma (HomSet X X)
-    {|mul g f := g ∘ f
-    ; mul_proper := comp_proper
+    {|bop g f := g ∘ f
+    ; bop_proper := comp_proper
     |}.
 
 (** * The Category of Magmas

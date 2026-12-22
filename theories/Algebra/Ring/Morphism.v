@@ -67,11 +67,11 @@ Definition ring_add_map
 
 Lemma map_add (x y : R)
   : f (x + y) ≈S f x + f y.
-Proof. exact (map_mul (f := ring_add_map) x y). Qed.
+Proof. exact (map_bop (f := ring_add_map) x y). Qed.
 
 Lemma map_zero
   : f 0 ≈S 0.
-Proof. exact (map_one (f := ring_add_map)). Qed.
+Proof. exact (map_unit (f := ring_add_map)). Qed.
 
 Lemma map_neg (x : R)
   : f (- x) ≈S - (f x).

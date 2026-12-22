@@ -21,7 +21,7 @@ From Cats Require Export
 Program Definition BoolS_IsCommMagma
   : @IsCommMagma BoolS_Magma (Magma_hasMagma BoolS_Magma)
   :=
-  {|mul_comm x y := _
+  {|comm x y := _
   |}.
 Next Obligation. destruct x, y; reflexivity. Defined.
 

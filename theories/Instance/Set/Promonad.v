@@ -33,7 +33,7 @@ Local Program Definition const_promonad_seq_resp (M : Monoid)
   : (M ×S M) →r M
   := MakeFunS_resp {|resp_func xy := fst xy ⋅ snd xy|}.
 Next Obligation.
-  intros [x y] [x' y'] [Ex Ey]. exact (mul_proper x x' Ex y y' Ey).
+  intros [x y] [x' y'] [Ex Ey]. exact (bop_proper x x' Ex y y' Ey).
 Qed.
 
 (** The complete presentation stores the original monoid operations once.
@@ -44,7 +44,7 @@ Qed.
 Program Definition ConstPromonadOps (C : Cat) (M : Monoid)
   : PromonadOps C
   := MakePromonadOps (ConstF ((C^op) ×C C) (C := SetCat) M)
-      {|promonad_pure X Y f := @mul_unit _ _ (Monoid_hasUnit M)
+      {|promonad_pure X Y f := @bop_unit _ _ (Monoid_hasUnit M)
       ; promonad_seq_resp X Y Z := const_promonad_seq_resp M
       ; isPromonadOps :=
           {|promonad_unit_l X Y Z f y := _
@@ -52,9 +52,9 @@ Program Definition ConstPromonadOps (C : Cat) (M : Monoid)
           ; promonad_assoc W X Y Z x y z := _
           |}
       |}.
-Next Obligation. apply mul_unit_l. Qed.
-Next Obligation. apply mul_unit_r. Qed.
-Next Obligation. apply mul_assoc. Qed.
+Next Obligation. apply unit_l. Qed.
+Next Obligation. apply unit_r. Qed.
+Next Obligation. apply assoc. Qed.
 
 (** ** Context and Computational Arrow
 

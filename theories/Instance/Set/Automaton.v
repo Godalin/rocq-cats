@@ -94,11 +94,11 @@ Global Instance run_proper
 Proof. exact (func_proper transition_map). Qed.
 
 Lemma run_empty (q : D) : run 1 q ≈S q.
-Proof. exact (@map_one (FreeMonoid A) E transition_map _ q). Qed.
+Proof. exact (@map_unit (FreeMonoid A) E transition_map _ q). Qed.
 
 Lemma run_append (v w : FreeMonoid A) (q : D)
   : run (v ⋅ w) q ≈S run w (run v q).
-Proof. exact (map_mul (f := transition_map) v w q). Qed.
+Proof. exact (map_bop (f := transition_map) v w q). Qed.
 
 Lemma run_letter (a : A) (q : D)
   : run (letter_resp A a) q ≈S transition

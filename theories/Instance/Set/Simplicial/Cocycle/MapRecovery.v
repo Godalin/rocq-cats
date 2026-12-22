@@ -49,7 +49,7 @@ Proof. cbn. apply two_cocycle_triangle_proper; exact tt. Qed.
 Program Definition CocycleMultiplicationTetrahedron (x y : M)
   : (Z²(M) : Fct (Δ^op) SetCat@{u p _ _}) 3
   := {|lower := TetrahedronTwoCocycle x y (x ⋅ y) 1 _|}.
-Next Obligation. symmetry. apply mul_unit_r. Qed.
+Next Obligation. symmetry. apply unit_r. Qed.
 
 End RecoveryShapes.
 
@@ -171,7 +171,7 @@ Proof.
   rewrite <- E0, <- E1, <- E2, <- E3 in E.
   change (cocycle_recovered_coefficient_resp x ⋅ cocycle_recovered_coefficient_resp y ≈S
     cocycle_recovered_coefficient_resp (x ⋅ y) ⋅ cocycle_recovered_coefficient_resp 1) in E.
-  rewrite cocycle_recovered_unit, mul_unit_r in E. symmetry. exact E.
+  rewrite cocycle_recovered_unit, unit_r in E. symmetry. exact E.
 Qed.
 
 (** Package the native recovered map using the existing one-object
@@ -244,7 +244,7 @@ Next Obligation.
   destruct X, Y.
   change ((1 : N) ⋅ @fmap _ _ (CocycleRecoveredF A) tt tt f ≈S
     @fmap _ _ F tt tt f ⋅ 1).
-  rewrite mul_unit_l, mul_unit_r. apply cocycle_map_recovery_β.
+  rewrite unit_l, unit_r. apply cocycle_map_recovery_β.
 Qed.
 
 (** Retain the unit inverse components and both pointwise inverse laws. *)
@@ -254,7 +254,7 @@ Qed.
 Definition cocycle_recovery_coefficient_iso : CocycleRecoveredF A ≅N F.
 Proof.
   exists CocycleRecoveryComparisonN. intro x. exists (1 : N). split;
-    change ((1 : N) ⋅ 1 ≈S 1); apply mul_unit_l.
+    change ((1 : N) ⋅ 1 ≈S 1); apply unit_l.
 Defined.
 
 End CoefficientRoundTrip.

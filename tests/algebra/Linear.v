@@ -25,9 +25,9 @@ Proof. apply scale_zero_r. Qed.
 
 Example mixed_action
   : (a + 0) • (x + (0 : V))
-    = (@mul R (Ring_hasAdd R) a (@mul_unit R _ (Ring_hasZero R)))
-        • (@mul V (AbGroup_hasMagma V) x
-             (@mul_unit V _ (AbGroup_hasUnit V)))
+    = (@bop R (Ring_hasAdd R) a (@bop_unit R _ (Ring_hasZero R)))
+        • (@bop V (AbGroup_hasMagma V) x
+             (@bop_unit V _ (AbGroup_hasUnit V)))
   := eq_refl.
 
 Example mixed_sums : (a + b) • x ≈S a • x + b • x.

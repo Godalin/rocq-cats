@@ -163,8 +163,8 @@ Definition backward
 
 Definition product_cylinder
   : TwoSphereCylinderHomotopy W false
-      (backward (@mul _ (Magma_hasMagma (G true true false true)) z z))
-      (@mul _ (Magma_hasMagma (G false false true false))
+      (backward (@bop _ (Magma_hasMagma (G true true false true)) z z))
+      (@bop _ (Magma_hasMagma (G false false true false))
         (backward z) (backward z))
   := two_sphere_cylinder_homotopy_inverse_mul FlipN IdN false
       left_homotopy left_trajectory
@@ -191,8 +191,8 @@ Definition inverse_cylinder
 Definition unit_cylinder
   : TwoSphereCylinderHomotopy W false
       (backward
-        (@mul_unit _ _ (Monoid_hasUnit (G true true false true))))
-      (@mul_unit _ _ (Monoid_hasUnit (G false false true false)))
+        (@bop_unit _ _ (Monoid_hasUnit (G true true false true))))
+      (@bop_unit _ _ (Monoid_hasUnit (G false false true false)))
   := two_sphere_cylinder_homotopy_inverse_unit FlipN IdN false
       left_homotopy left_trajectory
       (choices fin_first false) (choices fin_first⁺ true)
@@ -248,16 +248,16 @@ Example base_and_operations_compute
      (backward (forward x)).1, x.1,
      (forward (backward z)).1, z.1,
      (backward
-       (@mul _ (Magma_hasMagma (G true true false true)) z z)).1,
-     (@mul _ (Magma_hasMagma (G false false true false))
+       (@bop _ (Magma_hasMagma (G true true false true)) z z)).1,
+     (@bop _ (Magma_hasMagma (G false false true false))
        (backward z) (backward z)).1,
      (backward
        (@inv _ _ _ (Group_hasInv (G true true false true)) z)).1,
      (@inv _ _ _ (Group_hasInv (G false false true false))
        (backward z)).1,
      (backward
-       (@mul_unit _ _ (Monoid_hasUnit (G true true false true)))).1,
-     (@mul_unit _ _ (Monoid_hasUnit (G false false true false))).1) =
+       (@bop_unit _ _ (Monoid_hasUnit (G true true false true)))).1,
+     (@bop_unit _ _ (Monoid_hasUnit (G false false true false))).1) =
     (true, false, true, false, false, true, true, false,
      true, false, true, false).
 Proof. vm_compute. reflexivity. Defined.
@@ -336,8 +336,8 @@ Fail Definition right_not_native
   : forward (backward z) = z
   := ltac:(vm_compute; reflexivity).
 Fail Definition product_not_native
-  : backward (@mul _ (Magma_hasMagma (G true true false true)) z z)
-    = @mul _ (Magma_hasMagma (G false false true false))
+  : backward (@bop _ (Magma_hasMagma (G true true false true)) z z)
+    = @bop _ (Magma_hasMagma (G false false true false))
         (backward z) (backward z)
   := ltac:(vm_compute; reflexivity).
 Fail Definition inverse_not_native
@@ -345,8 +345,8 @@ Fail Definition inverse_not_native
     = @inv _ _ _ (Group_hasInv (G false false true false)) (backward z)
   := ltac:(vm_compute; reflexivity).
 Fail Definition unit_not_native
-  : backward (@mul_unit _ _ (Monoid_hasUnit (G true true false true)))
-    = @mul_unit _ _ (Monoid_hasUnit (G false false true false))
+  : backward (@bop_unit _ _ (Monoid_hasUnit (G true true false true)))
+    = @bop_unit _ _ (Monoid_hasUnit (G false false true false))
   := ltac:(vm_compute; reflexivity).
 
 (** The reflected actual cylinder also has native-distinct source endpoints. *)
@@ -454,9 +454,9 @@ Definition value
 Example nonzero_inverse_map_compute
   : (value (model_backward bool_cocycle_sphere),
      value (model_backward
-       (@mul _ (Magma_hasMagma GZ)
+       (@bop _ (Magma_hasMagma GZ)
          bool_cocycle_sphere bool_cocycle_sphere)),
-     value (@mul _ (Magma_hasMagma GZ)
+     value (@bop _ (Magma_hasMagma GZ)
        (model_backward bool_cocycle_sphere)
        (model_backward bool_cocycle_sphere)),
      value (model_backward
@@ -494,7 +494,7 @@ Local Transparent TwoSphereClassCylinder TwoSphereCylinderEquivalence.
 
 Definition inverse_image_nonzero_not_unit
   : ¬ ((model_backward bool_cocycle_sphere : CZ)
-       ≈S @mul_unit _ _ (Monoid_hasUnit GZ)).
+       ≈S @bop_unit _ _ (Monoid_hasUnit GZ)).
 Proof.
   intros E. pose proof (@func_proper CZ BoolS value _ _ E) as H.
   change (true = false) in H. discriminate H.

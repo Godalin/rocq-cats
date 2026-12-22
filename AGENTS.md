@@ -192,11 +192,11 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   theory on the opposite category. Keep the `Division.v` module path.
 - Prefix laws by their mathematical subject, not `axiom_`. Reuse descriptive
   endings (`_id`, `_comp`, `_inv`, `_iso`, `_unique`, `_β1`, `_η`).
-  Define an operation once at its weakest structure, with a short subject
-  name such as `mul`; stronger structures inherit that same field. Name the
-  selected multiplicative unit `mul_unit`. Name multiplication's
-  laws `mul_proper`, `mul_assoc`, `mul_unit_l/r`, `mul_inv_l/r`, while laws
-  about inverse itself use `inv_inv`, `inv_mul`, etc. Do not generate
+  Define an operation once at its weakest structure. Use role-neutral
+  names from `HasMagma` onward, including `bop`, `bop_proper`, `bop_unit`,
+  `assoc`, `comm`, `unit_l/r`, `inv_l/r` and `cancel_l/r`. Apply those laws
+  directly in rings. Disambiguate with operands or the selected component.
+  Keep role names for mixed laws such as `mul_add_l`. Do not generate
   structure-prefixed forwarding aliases at each inheritance level. Review
   collisions, qualification and selected evidence before shortening names.
   `_universal` denotes the full universal property; distinguish mediator

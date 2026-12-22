@@ -23,8 +23,8 @@ Open Scope algebra_scope.
 Minks.Mixin IsUnit (S : SetC) (e : S)
   extends HasMagma S
   :=
-  { mul_unit_l x : mul e x ≈S x
-  ; mul_unit_r x : mul x e ≈S x
+  { unit_l x : bop e x ≈S x
+  ; unit_r x : bop x e ≈S x
   }.
 
 (** Choose a unit and retain its Type-valued laws
@@ -35,12 +35,12 @@ Minks.Mixin IsUnit (S : SetC) (e : S)
 Minks.Mixin HasUnit (S : SetC)
   extends HasMagma S
   :=
-  { mul_unit : S
-  ; isUnit :: @IsUnit S mul_unit hasMagma
+  { bop_unit : S
+  ; isUnit :: @IsUnit S bop_unit hasMagma
   }.
 
-Arguments mul_unit_l {_ _ _ _} _.
-Arguments mul_unit_r {_ _ _ _} _.
+Arguments unit_l {_ _ _ _} _.
+Arguments unit_r {_ _ _ _} _.
 
 (** Store multiplication, associativity and a unit on one setoid. *)
 
@@ -51,7 +51,7 @@ Minks.Struct Monoid@{u p l}
   with  hasUnit : HasUnit.
 
 Notation "1"
-  := (@mul_unit _ _ (Monoid_hasUnit _))
+  := (@bop_unit _ _ (Monoid_hasUnit _))
   : algebra_scope.
 
 (** Any two specified units of the same selected semigroup agree in
@@ -66,25 +66,25 @@ Lemma units_equiv {S : SetC} `{M : !HasMagma S}
     `{He : !@IsUnit S e M} `{Hf : !@IsUnit S f M}
   : e ≈S f.
 Proof.
-  transitivity (mul e f).
-  - symmetry. rewrite mul_unit_r. reflexivity.
-  - rewrite mul_unit_l. reflexivity.
+  transitivity (bop e f).
+  - symmetry. rewrite unit_r. reflexivity.
+  - rewrite unit_l. reflexivity.
 Qed.
 
 (** A left and a right inverse agree on the chosen monoid. *)
 
 (** 在选定幺半群中左逆与右逆相等。 *)
 
-Lemma mul_inv_unique {M : Monoid}
+Lemma bop_inv_unique {M : Monoid}
     (x y z : M)
     (Hy : y ⋅ x ≈S 1) (Hz : x ⋅ z ≈S 1)
   : y ≈S z.
 Proof.
   transitivity (y ⋅ (x ⋅ z)).
   - rewrite Hz. symmetry.
-    rewrite mul_unit_r. reflexivity.
-  - rewrite <- mul_assoc, Hy.
-    rewrite mul_unit_l. reflexivity.
+    rewrite unit_r. reflexivity.
+  - rewrite <- assoc, Hy.
+    rewrite unit_l. reflexivity.
 Qed.
 
 (** ** Commutative Monoids
@@ -105,5 +105,5 @@ Minks.Struct CommMonoid
 (** 加法零元取自选定的交换幺半群。 *)
 
 Notation "0"
-  := (@mul_unit _ _ (CommMonoid_hasUnit _))
+  := (@bop_unit _ _ (CommMonoid_hasUnit _))
   : additive_scope.

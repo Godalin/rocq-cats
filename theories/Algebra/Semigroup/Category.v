@@ -22,7 +22,7 @@ From Cats Require Import
 Instance EndMagma_IsSemigroup
     (C : Cat) (X : C)
   : IsSemigroup (EndMagma C X)
-  := {|mul_assoc := comp_assoc|}.
+  := {|assoc := comp_assoc|}.
 
 Definition EndSemigroup (C : Cat) (X : C)
   : Semigroup

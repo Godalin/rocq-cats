@@ -23,8 +23,8 @@ Open Scope algebra_scope.
 Minks.Mixin IsInv (S : SetC) (i : S → S)
   extends HasUnit S
   :=
-  { mul_inv_l x : mul (i x) x ≈S mul_unit
-  ; mul_inv_r x : mul x (i x) ≈S mul_unit
+  { inv_l x : bop (i x) x ≈S bop_unit
+  ; inv_r x : bop x (i x) ≈S bop_unit
   }.
 
 (** Choose an inverse and its laws on the same
@@ -39,8 +39,8 @@ Minks.Mixin HasInv (S : SetC)
   ; isInv :: @IsInv S inv hasMagma hasUnit
   }.
 
-Arguments mul_inv_l {_ _ _ _ _} _.
-Arguments mul_inv_r {_ _ _ _ _} _.
+Arguments inv_l {_ _ _ _ _} _.
+Arguments inv_r {_ _ _ _ _} _.
 
 (** Store one setoid with its multiplication,
     associativity, unit and inverse. *)
@@ -67,9 +67,9 @@ Lemma inv_candidates_equiv (M : Monoid)
     (Hi : IsInv M i) (Hj : IsInv M j)
   : i ≈f j.
 Proof.
-  intros x. apply (mul_inv_unique x).
-  - rewrite mul_inv_l. reflexivity.
-  - rewrite mul_inv_r. reflexivity.
+  intros x. apply (bop_inv_unique x).
+  - rewrite inv_l. reflexivity.
+  - rewrite inv_r. reflexivity.
 Qed.
 
 (** Any supplied two-sided inverse respects the monoid's specified
@@ -84,9 +84,9 @@ Instance inv_proper
     `{Hi : !IsInv M i}
   : Proper (carrier_equiv M ==> carrier_equiv M) i.
 Proof.
-  intros x y H. apply (mul_inv_unique y).
-  - rewrite <- H, mul_inv_l. reflexivity.
-  - rewrite mul_inv_r. reflexivity.
+  intros x y H. apply (bop_inv_unique y).
+  - rewrite <- H, inv_l. reflexivity.
+  - rewrite inv_r. reflexivity.
 Qed.
 
 (** On a fixed setoid, the selected inverse and associativity
@@ -102,43 +102,53 @@ Instance selected_inv_proper {S : SetC}
   : Proper ([≈S] ==> [≈S]) inv
   := inv_proper (M := MakeMonoid S M H U).
 
-(** A left inverse agrees with the selected inverse using only the
-    extension of the specified monoid. *)
+(** ** Inverse Laws
 
-(** 左逆仅需指定幺半群上的扩充，就与选定逆相等。 *)
+    Fix the operation and its witnesses on one setoid. This keeps
+    the same laws available for either operation of a ring whenever
+    the required witnesses exist. *)
 
-Lemma inv_ext_unique (M : Monoid)
-    `{HG : !HasInv M} (x y : M)
-    (H : (y ⋅ x) ≈S 1)
-  : y ≈S inv x.
-Proof.
-  eapply mul_inv_unique; [exact H |].
-  rewrite mul_inv_r. reflexivity.
-Qed.
+(** ** 逆运算的定律
 
-(** ** Inverse Laws in a Group
+    固定一个广集上的运算及其见证。环上的任一运算只要具备相应见证，
+    即可使用同一组定律。 *)
 
-    Fix a setoid [G] with a chosen group structure. Derive
-    uniqueness, respectfulness and the unit, involution and
-    multiplication laws for its inverse. *)
-
-(** ** 群中逆运算的定律
-
-    固定带选定群结构的广集 [G]，由逆的唯一性导出保相等性及单位、
-    对合和乘法定律。 *)
-
-Section Group.
-Context {G : Group}.
+Section InverseLaws.
+Context {S : SetC} `{hasMagma : !HasMagma S}
+  `{H : !IsSemigroup S} `{U : !HasUnit S} `{I : !HasInv S}.
 
 (** A left inverse agrees with the selected inverse. *)
 
-(** 左逆与选定群逆相等。 *)
+(** 左逆与选定的逆相等。 *)
 
-Lemma inv_unique (x y : G) (H : y ⋅ x ≈S 1)
-  : y ≈S x⁻¹.
+Lemma inv_unique (x y : S) (E : bop y x ≈S bop_unit)
+  : y ≈S inv x.
 Proof.
-  exact (inv_ext_unique G x y H).
+  apply (@bop_inv_unique (MakeMonoid S hasMagma H U) x).
+  - exact E.
+  - apply inv_r.
 Qed.
+
+(** Taking inverses twice recovers the original element. *)
+
+(** 连续取逆两次恢复原元素。 *)
+
+Lemma inv_inv (x : S)
+  : inv (inv x) ≈S x.
+Proof.
+  symmetry. apply inv_unique.
+  rewrite inv_r. reflexivity.
+Qed.
+
+End InverseLaws.
+
+(** In a packed group the inverse fixes the unit and reverses
+    the order of a product. *)
+
+(** 在打包的群中，取逆保持单位元并反转乘积的次序。 *)
+
+Section Group.
+Context {G : Group}.
 
 (** The unit is its own inverse. *)
 
@@ -148,30 +158,19 @@ Lemma inv_unit
   : (1 : G)⁻¹ ≈S 1.
 Proof.
   symmetry. apply inv_unique.
-  rewrite mul_unit_l. reflexivity.
-Qed.
-
-(** Taking inverses twice recovers the original element. *)
-
-(** 连续取逆两次恢复原元素。 *)
-
-Lemma inv_inv (x : G)
-  : (x⁻¹)⁻¹ ≈S x.
-Proof.
-  symmetry. apply inv_unique.
-  rewrite mul_inv_r. reflexivity.
+  rewrite unit_l. reflexivity.
 Qed.
 
 (** The inverse of a product reverses the order of its factors. *)
 
 (** 乘积的逆反转因子次序。 *)
 
-Lemma inv_mul (x y : G)
+Lemma inv_bop (x y : G)
   : (x ⋅ y)⁻¹ ≈S y⁻¹ ⋅ x⁻¹.
 Proof.
   symmetry. apply inv_unique.
-  rewrite mul_assoc, <- (mul_assoc x⁻¹), mul_inv_l.
-  rewrite mul_unit_l, mul_inv_l. reflexivity.
+  rewrite assoc, <- (assoc x⁻¹), inv_l.
+  rewrite unit_l, inv_l. reflexivity.
 Qed.
 
 (** Group inversion packaged as a respectful map. *)

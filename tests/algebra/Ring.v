@@ -50,15 +50,15 @@ Example additive_unit
 (** The inner product must not supply the outer addition. *)
 
 Example mixed_roles (x y : R)
-  : @mul _ (ViewHasAdd_hasAdd _)
-      (@mul _ (ViewHasMul_hasMul _) x y)
-      (@mul_unit _ _ (ViewHasZero_hasZero _))
+  : @bop _ (ViewHasAdd_hasAdd _)
+      (@bop _ (ViewHasMul_hasMul _) x y)
+      (@bop_unit _ _ (ViewHasZero_hasZero _))
     = x ⋅ y + 0
   := eq_refl.
 
 Fail Definition monoid_has_no_addition (M : Monoid) (x y : M)
   : M
-  := @mul _ (ViewHasAdd_hasAdd _) x y.
+  := @bop _ (ViewHasAdd_hasAdd _) x y.
 
 Fail Definition wrong_role
   : ViewHasAdd_hasAdd (R : ViewHasAdd) = Field_hasMul R
@@ -79,7 +79,7 @@ Example selected_magma (R : RingOps) (other : HasMagma R)
   := eq_refl.
 
 Example minimal_sum (R : RingOps) (x y : R)
-  : x + y = @mul R (RingOps_hasAdd R) x y
+  : x + y = @bop R (RingOps_hasAdd R) x y
   := eq_refl.
 
 (** A leading zero must determine the same operations as the
@@ -87,19 +87,44 @@ Example minimal_sum (R : RingOps) (x y : R)
 
 Example leading_zero (R : RingOps) (x : R)
   : 0 + 0 ⋅ x ≈S 0 ⋅ x.
-Proof. rewrite add_zero_l. reflexivity. Qed.
+Proof. rewrite unit_l. reflexivity. Qed.
 
 (** A law on multiplication alone cannot justify a sum rewrite. *)
 
 Fail Definition wrong_comm (R : RingOps)
     (H : @IsCommMagma R (RingOps_hasMul R)) (x y : R)
   : x + y ≈S y + x
-  := add_comm x y.
+  := comm x y.
 
 Example selected_comm (R : RingOps)
     (H : @IsCommMagma R (RingOps_hasAdd R)) (x y : R)
   : x + y ≈S y + x.
-Proof. rewrite add_comm. reflexivity. Qed.
+Proof. rewrite comm. reflexivity. Qed.
+
+(** Selecting addition does not give multiplication the same laws. *)
+
+Section SeparateLaws.
+Context (R : RingOps) (x y z : R)
+  (H : @IsSemigroup R (RingOps_hasAdd R)).
+
+Example sum_assoc
+  : x + y + z ≈S x + (y + z).
+Proof. rewrite assoc. reflexivity. Qed.
+
+Fail Definition product_assoc
+  : x ⋅ y ⋅ z ≈S x ⋅ (y ⋅ z)
+  := assoc x y z.
+
+End SeparateLaws.
+
+(** Both unit laws hold without an inverse. *)
+
+Example both_units (R : Semiring) (x y : R)
+  : (0 + x) ⋅ (y ⋅ 1) ≈S x ⋅ y.
+Proof. rewrite unit_r, unit_l. reflexivity. Qed.
+
+Fail Definition semiring_inverse (R : Semiring) (x : R)
+  := inv_l (hasMagma := RingOps_hasMul R) x.
 
 (** A competing group keeps its explicit projection, but ring
     negation always uses the additive inverse chosen by the rng. *)
@@ -137,7 +162,7 @@ Fail Definition monoid_ring_one (M : Monoid)
   := 1%ring.
 
 Example ring_one (R : Ring)
-  : (1%ring : R) = @mul_unit R _ (Ring_hasOne R)
+  : (1%ring : R) = @bop_unit R _ (Ring_hasOne R)
   := eq_refl.
 
 (** Packing the abelian group selects addition. The inherited
@@ -163,14 +188,14 @@ Example comm_ring_multiplicative (R : CommRing)
 
 Example rng_mix (R : Rng) (x y z : R)
   : x ⋅ y + z
-    = @mul R (Rng_hasAdd R) (@mul R (Rng_hasMul R) x y) z
+    = @bop R (Rng_hasAdd R) (@bop R (Rng_hasMul R) x y) z
   := eq_refl.
 
 Example semiring_mix (S : Semiring) (x y : S)
   : x ⋅ y + 1
-    = @mul S (Semiring_hasAdd S)
-        (@mul S (Semiring_hasMul S) x y)
-        (@mul_unit S _ (Semiring_hasOne S))
+    = @bop S (Semiring_hasAdd S)
+        (@bop S (Semiring_hasMul S) x y)
+        (@bop_unit S _ (Semiring_hasOne S))
   := eq_refl.
 
 (** A semiring alone supplies its additive commutative monoid. *)
@@ -189,13 +214,13 @@ Example chosen_ops
       (RingToIsRingOps R) = R
   := eq_refl.
 
-Example ring_product : x ⋅ y = @mul R (Ring_hasMul R) x y := eq_refl.
-Example ring_sum : x + y = @mul R (Ring_hasAdd R) x y := eq_refl.
+Example ring_product : x ⋅ y = @bop R (Ring_hasMul R) x y := eq_refl.
+Example ring_sum : x + y = @bop R (Ring_hasAdd R) x y := eq_refl.
 
 (** A negative in the first argument must not redirect multiplication
     to the group operation of the additive view. *)
 
-Example mixed_product : (- x) ⋅ y = @mul R (Ring_hasMul R) (- x) y
+Example mixed_product : (- x) ⋅ y = @bop R (Ring_hasMul R) (- x) y
   := eq_refl.
 
 Example additive_view
@@ -203,7 +228,15 @@ Example additive_view
   := eq_refl.
 
 Example mixed_assoc : x + y + z ≈S x + (y + z).
-Proof. rewrite add_assoc. reflexivity. Qed.
+Proof. rewrite assoc. reflexivity. Qed.
+
+Example both_assoc
+  : x ⋅ y ⋅ z + y + z ≈S x ⋅ (y ⋅ z) + (y + z).
+Proof. rewrite assoc, assoc. reflexivity. Qed.
+
+Fail Definition ring_product_commutes
+  : x ⋅ y ≈S y ⋅ x
+  := comm x y.
 
 Example derived_zero : x ⋅ 0 ≈S 0.
 Proof.
@@ -233,7 +266,7 @@ Context {R S T : Ring} (f g : Hom[RingCat] R S)
 
 Example multiplicative_key
   : f (x ⋅ y) ≈S f x ⋅ f y.
-Proof. apply map_mul. Qed.
+Proof. apply map_bop. Qed.
 
 Example additive_key
   : f (x + y) ≈S f x + f y.
@@ -280,11 +313,11 @@ End SeparateMapSizes.
     components may supply the sum and its unit. *)
 
 Example two_monoids (R : CommRing) (x y z : R)
-  : x ⋅ y + z = @mul R (CommRing_hasAdd R) (mul x y) z
+  : x ⋅ y + z = @bop R (CommRing_hasAdd R) (bop x y) z
   := eq_refl.
 
 Example comm_ring_zero (R : CommRing)
-  : (0 : R) = @mul_unit R _ (CommRing_hasZero R)
+  : (0 : R) = @bop_unit R _ (CommRing_hasZero R)
   := eq_refl.
 
 (** The commutative parent is multiplicative. Select the additive
@@ -316,12 +349,41 @@ Example nonzero_uses_addition
 End LocalChoice.
 
 Example comm_ring_product (R : CommRing) (x y : R)
-  : mul x y = @mul R (CommRing_hasMul R) x y
+  : bop x y = @bop R (CommRing_hasMul R) x y
   := eq_refl.
 
-Example commute_both (R : CommRing) (x y z : R)
+Section CompetingRoles.
+Context (R : CommRing) (x y z : R)
+  (A : HasAbGroup R) (M : HasMagma R).
+
+Example commute_both
   : x ⋅ y + z ≈S z + y ⋅ x.
-Proof. rewrite add_comm, (mul_comm x y). reflexivity. Qed.
+Proof. rewrite comm, (comm x y). reflexivity. Qed.
+
+(** When the operands coincide, select the product by its key. *)
+
+Example commute_product_only
+  : (x + y) ⋅ (x ⋅ y) ≈S (x + y) ⋅ (y ⋅ x).
+Proof.
+  rewrite (comm (hasMagma := RingOps_hasMul R) x y).
+  reflexivity.
+Qed.
+
+(** One proof of the exchange law serves both operations. *)
+
+Example exchange_both
+  : x ⋅ (y ⋅ z) + (y + z) ≈S y + (y ⋅ (x ⋅ z) + z).
+Proof. rewrite comm_l, (comm_l x y z). reflexivity. Qed.
+
+Example chosen_inverse
+  : - x + x ≈S 0.
+Proof. rewrite inv_l. reflexivity. Qed.
+
+Example cancel_sum
+  : y + x ≈S z + x → y ≈S z.
+Proof. apply (cancel_r x). Qed.
+
+End CompetingRoles.
 
 Example shared_rng (R : CommRing)
   : RingToRng (CommRingToRing R) = CommRngToRng (CommRingToCommRng R)
@@ -329,19 +391,19 @@ Example shared_rng (R : CommRing)
 
 Example commutative_product {R : CommRng} (x y : R)
   : x ⋅ y ≈S y ⋅ x.
-Proof. apply mul_comm. Qed.
+Proof. apply comm. Qed.
 
 Example comm_rng_zero (R : CommRng) (x y : R)
   : (x + y) ⋅ 0
-    = @mul R (CommRng_hasMul R)
-        (@mul R (CommRng_hasAdd R) x y)
-        (@mul_unit R _ (CommRng_hasZero R))
+    = @bop R (CommRng_hasMul R)
+        (@bop R (CommRng_hasAdd R) x y)
+        (@bop_unit R _ (CommRng_hasZero R))
   := eq_refl.
 
 (** These structures live outside the module that declares RingOps. *)
 
 Example division_sum (D : DivRing) (x y : D)
-  : x + y = @mul D (DivRing_hasAdd D) x y
+  : x + y = @bop D (DivRing_hasAdd D) x y
   := eq_refl.
 
 Section Division.
@@ -353,7 +415,7 @@ Example chosen_field : FieldOfIsField F (FieldToIsField F) = F
   := eq_refl.
 
 Example field_commutes : x ⋅ y ≈S y ⋅ x.
-Proof. apply mul_comm. Qed.
+Proof. apply comm. Qed.
 
 Example same_recip (h h' : nonzero x) : recip x h ≈S recip x h'.
 Proof. apply (recip_proper h h'). reflexivity. Qed.
@@ -384,7 +446,7 @@ Example characteristic_two
 Example bool_product
   : (1 : BoolField) ⋅ (1 : BoolField) = true
   := eq_refl.
-Example bool_mul : mul (true : BoolField) true = true := eq_refl.
+Example bool_mul : bop (true : BoolField) true = true := eq_refl.
 Example bool_inverse : recip (1 : BoolField) one_ne_zero = true := eq_refl.
 
 Example zero_not_iso : ¬ @is_iso B(BoolField) tt tt (0 : BoolField).

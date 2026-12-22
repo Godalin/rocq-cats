@@ -41,11 +41,11 @@ Context (R : Ring@{u e l}).
 Let S := OneObjRing (RingOneObj R).
 Context (a b : S).
 
-Example recover_sum : a + b = @mul R (Ring_hasAdd R) a b
+Example recover_sum : a + b = @bop R (Ring_hasAdd R) a b
   := eq_refl.
 
 Example recover_product
-  : a ⋅ b = @mul R (Ring_hasMul R) a b
+  : a ⋅ b = @bop R (Ring_hasMul R) a b
   := eq_refl.
 
 Example recover_unit

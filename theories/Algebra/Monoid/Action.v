@@ -57,7 +57,7 @@ Proof. exact (fmap_comp (IsFct := isFct F) m n). Qed.
 Definition action_map (F : Fct B(M) C)
   : MonoidMap M (EndMonoid C (F tt))
   := MakeMonoidMap (MakeFunS_resp {|resp_func := act F|})
-    {|map_mul := act_mul F|} {|map_one := act_unit F|}.
+    {|map_bop := act_mul F|} {|map_unit := act_unit F|}.
 
 (** Equivariance is the naturality square at the unique object. *)
 
@@ -177,5 +177,5 @@ Definition regular_action_faithful (M : Monoid)
 Proof.
   intros [] [] x y H. specialize (H 1).
   change (x ⋅ 1 ≈S y ⋅ 1) in H.
-  rewrite !mul_unit_r in H. exact H.
+  rewrite !unit_r in H. exact H.
 Defined.

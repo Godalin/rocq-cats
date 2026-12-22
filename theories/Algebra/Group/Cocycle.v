@@ -9,8 +9,8 @@ Open Scope algebra_scope.
     Label the triangles of a tetrahedron by [p=c012], [q=c023],
     [r=c123] and [s=c013]. Its equation is [p ⋅ q ≈S r ⋅ s].
     Knowing three labels determines the fourth in a group. We reuse
-    %\coqref{Cats.Algebra.Group.Equation.GroupMulLSolution}
-    {%[GroupMulLSolution]%}% and its right-handed counterpart; no
+    %\coqref{Cats.Algebra.Group.Equation.GroupBopLSolution}
+    {%[GroupBopLSolution]%}% and its right-handed counterpart; no
     commutativity is needed for this single equation.
 
     These are the coefficients appearing in
@@ -27,8 +27,8 @@ Open Scope algebra_scope.
 
     将四面体的三角形标为 [p=c012]、[q=c023]、[r=c123]、[s=c013]，
     方程就是 [p ⋅ q ≈S r ⋅ s]。在群中，已知三个标签即可确定第四个。
-    这里复用 %\coqref{Cats.Algebra.Group.Equation.GroupMulLSolution}
-    {%[GroupMulLSolution]%}% 及其右乘版本；单个方程不需要交换性。
+    这里复用 %\coqref{Cats.Algebra.Group.Equation.GroupBopLSolution}
+    {%[GroupBopLSolution]%}% 及其右乘版本；单个方程不需要交换性。
 
     这就是 %\coqref{Cats.Cat.Diagram.Cocycle.two cocycle tetrahedron}
     {%[two_cocycle_tetrahedron]%}% 中出现的系数。这里先单独处理它们的
@@ -69,7 +69,7 @@ Context {G : Group}.
 Definition Cocycle012Solution (q r s : G)
   : ∃ p : G, is_unique (R := carrier_equiv G)
       (λ p, p ⋅ q ≈S r ⋅ s) p
-  := GroupMulRSolution q (r ⋅ s).
+  := GroupBopRSolution q (r ⋅ s).
 
 (** Solve for [c023], the second factor on the left. *)
 
@@ -78,7 +78,7 @@ Definition Cocycle012Solution (q r s : G)
 Definition Cocycle023Solution (p r s : G)
   : ∃ q : G, is_unique (R := carrier_equiv G)
       (λ q, p ⋅ q ≈S r ⋅ s) q
-  := GroupMulLSolution p (r ⋅ s).
+  := GroupBopLSolution p (r ⋅ s).
 
 (** Solve for [c123]. Symmetry turns the old solution equation into
     the tetrahedron's original orientation. *)
@@ -89,12 +89,12 @@ Definition Cocycle123Solution (p q s : G)
   : ∃ r : G, is_unique (R := carrier_equiv G)
       (λ r, p ⋅ q ≈S r ⋅ s) r.
 Proof.
-  exists (GroupMulRSolution s (p ⋅ q)).1.
+  exists (GroupBopRSolution s (p ⋅ q)).1.
   refine {|this := _
           ; that := _
           |}.
-  - symmetry. exact (this (GroupMulRSolution s (p ⋅ q)).2).
-  - intros r H. apply (that (GroupMulRSolution s (p ⋅ q)).2 r).
+  - symmetry. exact (this (GroupBopRSolution s (p ⋅ q)).2).
+  - intros r H. apply (that (GroupBopRSolution s (p ⋅ q)).2 r).
     symmetry. exact H.
 Defined.
 
@@ -106,12 +106,12 @@ Definition Cocycle013Solution (p q r : G)
   : ∃ s : G, is_unique (R := carrier_equiv G)
       (λ s, p ⋅ q ≈S r ⋅ s) s.
 Proof.
-  exists (GroupMulLSolution r (p ⋅ q)).1.
+  exists (GroupBopLSolution r (p ⋅ q)).1.
   refine {|this := _
           ; that := _
           |}.
-  - symmetry. exact (this (GroupMulLSolution r (p ⋅ q)).2).
-  - intros s H. apply (that (GroupMulLSolution r (p ⋅ q)).2 s).
+  - symmetry. exact (this (GroupBopLSolution r (p ⋅ q)).2).
+  - intros s H. apply (that (GroupBopLSolution r (p ⋅ q)).2 s).
     symmetry. exact H.
 Defined.
 
@@ -249,10 +249,10 @@ Lemma cocycle_tetrahedron_1234
     (H3 : a ⋅ e ≈S h ⋅ c) (H4 : a ⋅ d ≈S g ⋅ b)
   : g ⋅ i ≈S j ⋅ h.
 Proof.
-  apply (mul_cancel_r c).
-  rewrite (mul_assoc g i c), <- H2, <- (mul_assoc g b f), <- H4,
-    (mul_assoc a d f), H1, <- (mul_assoc a j e), (mul_comm a j),
-    (mul_assoc j a e), H3, <- (mul_assoc j h c).
+  apply (cancel_r c).
+  rewrite (assoc g i c), <- H2, <- (assoc g b f), <- H4,
+    (assoc a d f), H1, <- (assoc a j e), (comm a j),
+    (assoc j a e), H3, <- (assoc j h c).
   reflexivity.
 Defined.
 
@@ -265,10 +265,10 @@ Lemma cocycle_tetrahedron_0234
     (H3 : a ⋅ e ≈S h ⋅ c) (H4 : a ⋅ d ≈S g ⋅ b)
   : d ⋅ f ≈S j ⋅ e.
 Proof.
-  apply (mul_cancel_l a).
-  rewrite <- (mul_assoc a d f), H4, (mul_assoc g b f), H2,
-    <- (mul_assoc g i c), H0, (mul_assoc j h c), <- H3,
-    <- (mul_assoc j a e), (mul_comm j a), (mul_assoc a j e).
+  apply (cancel_l a).
+  rewrite <- (assoc a d f), H4, (assoc g b f), H2,
+    <- (assoc g i c), H0, (assoc j h c), <- H3,
+    <- (assoc j a e), (comm j a), (assoc a j e).
   reflexivity.
 Defined.
 
@@ -281,10 +281,10 @@ Lemma cocycle_tetrahedron_0134
     (H3 : a ⋅ e ≈S h ⋅ c) (H4 : a ⋅ d ≈S g ⋅ b)
   : b ⋅ f ≈S i ⋅ c.
 Proof.
-  apply (mul_cancel_l g).
-  rewrite <- (mul_assoc g b f), <- H4, (mul_assoc a d f), H1,
-    <- (mul_assoc a j e), (mul_comm a j), (mul_assoc j a e), H3,
-    <- (mul_assoc j h c), <- H0, (mul_assoc g i c).
+  apply (cancel_l g).
+  rewrite <- (assoc g b f), <- H4, (assoc a d f), H1,
+    <- (assoc a j e), (comm a j), (assoc j a e), H3,
+    <- (assoc j h c), <- H0, (assoc g i c).
   reflexivity.
 Defined.
 
@@ -297,10 +297,10 @@ Lemma cocycle_tetrahedron_0124
     (H2 : b ⋅ f ≈S i ⋅ c) (H4 : a ⋅ d ≈S g ⋅ b)
   : a ⋅ e ≈S h ⋅ c.
 Proof.
-  apply (mul_cancel_l j).
-  rewrite <- (mul_assoc j a e), (mul_comm j a), (mul_assoc a j e),
-    <- H1, <- (mul_assoc a d f), H4, (mul_assoc g b f), H2,
-    <- (mul_assoc g i c), H0, (mul_assoc j h c).
+  apply (cancel_l j).
+  rewrite <- (assoc j a e), (comm j a), (assoc a j e),
+    <- H1, <- (assoc a d f), H4, (assoc g b f), H2,
+    <- (assoc g i c), H0, (assoc j h c).
   reflexivity.
 Defined.
 
@@ -313,10 +313,10 @@ Lemma cocycle_tetrahedron_0123
     (H2 : b ⋅ f ≈S i ⋅ c) (H3 : a ⋅ e ≈S h ⋅ c)
   : a ⋅ d ≈S g ⋅ b.
 Proof.
-  apply (mul_cancel_r f).
-  rewrite (mul_assoc a d f), H1, <- (mul_assoc a j e), (mul_comm a j),
-    (mul_assoc j a e), H3, <- (mul_assoc j h c), <- H0,
-    (mul_assoc g i c), <- H2, <- (mul_assoc g b f).
+  apply (cancel_r f).
+  rewrite (assoc a d f), H1, <- (assoc a j e), (comm a j),
+    (assoc j a e), H3, <- (assoc j h c), <- H0,
+    (assoc g i c), <- H2, <- (assoc g b f).
   reflexivity.
 Defined.
 

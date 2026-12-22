@@ -24,33 +24,33 @@ Open Scope linear_scope.
 Definition ProdAbGroup (A B : AbGroup)
   : AbGroup
   := MakeAbGroup (A ×S B)
-    {|mul x y := (fst x + fst y, snd x + snd y)
-    ; mul_proper := _
+    {|bop x y := (fst x + fst y, snd x + snd y)
+    ; bop_proper := _
     |}
-    {|mul_assoc := _|}
-    {|mul_unit := (0, 0)
+    {|assoc := _|}
+    {|bop_unit := (0, 0)
     ; isUnit :=
-      {|mul_unit_l := _
-      ; mul_unit_r := _
+      {|unit_l := _
+      ; unit_r := _
       |}
     |}
     {|inv x := (- fst x, - snd x)
     ; isInv :=
-      {|mul_inv_l := _
-      ; mul_inv_r := _
+      {|inv_l := _
+      ; inv_r := _
       |}
     |}
-    {|mul_comm := _|}.
+    {|comm := _|}.
 Next Obligation.
   intros [x y] [x' y'] [E H] [u v] [u' v'] [F K].
-  split; apply mul_proper; assumption.
+  split; apply bop_proper; assumption.
 Qed.
-Next Obligation. split; apply mul_assoc. Qed.
-Next Obligation. destruct x. split; apply mul_unit_l. Qed.
-Next Obligation. destruct x. split; apply mul_unit_r. Qed.
-Next Obligation. split; apply mul_inv_l. Qed.
-Next Obligation. split; apply mul_inv_r. Qed.
-Next Obligation. split; apply mul_comm. Qed.
+Next Obligation. split; apply assoc. Qed.
+Next Obligation. destruct x. split; apply unit_l. Qed.
+Next Obligation. destruct x. split; apply unit_r. Qed.
+Next Obligation. split; apply inv_l. Qed.
+Next Obligation. split; apply inv_r. Qed.
+Next Obligation. split; apply comm. Qed.
 
 (** ** Linear Pairing
 
@@ -97,11 +97,11 @@ Instance ModuleCat_HasProduct
   |}.
 Next Obligation.
   refine (MakeLinearMap (@π1 SetCat SetCat_HasProduct V W)
-    {|map_mul := _|} {|map_scale := _|}); intros; reflexivity.
+    {|map_bop := _|} {|map_scale := _|}); intros; reflexivity.
 Defined.
 Next Obligation.
   refine (MakeLinearMap (@π2 SetCat SetCat_HasProduct V W)
-    {|map_mul := _|} {|map_scale := _|}); intros; reflexivity.
+    {|map_bop := _|} {|map_scale := _|}); intros; reflexivity.
 Defined.
 Next Obligation.
   intros U f g.

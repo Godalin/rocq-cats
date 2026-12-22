@@ -42,25 +42,25 @@ Context (A : Monoid) {B : SetC}
 Definition SemigroupTransport_HasUnit
   : HasUnit (SemigroupTransport A f g Hfg)
   :=
-  {|mul_unit := g 1
+  {|bop_unit := g 1
   ; isUnit :=
-    {|mul_unit_l := _
-    ; mul_unit_r := _
+    {|unit_l := _
+    ; unit_r := _
     |}
   |}.
 Next Obligation.
   change (g (f (g 1) ⋅ f x) ≈S x).
   transitivity (g (f x)); [apply (func_proper g) | apply Hgf].
   transitivity (1 ⋅ f x).
-  - apply mul_proper; [apply Hfg | reflexivity].
-  - exact (mul_unit_l (f x)).
+  - apply bop_proper; [apply Hfg | reflexivity].
+  - exact (unit_l (f x)).
 Defined.
 Next Obligation.
   change (g (f x ⋅ f (g 1)) ≈S x).
   transitivity (g (f x)); [apply (func_proper g) | apply Hgf].
   transitivity (f x ⋅ 1).
-  - apply mul_proper; [reflexivity | apply Hfg].
-  - exact (mul_unit_r (f x)).
+  - apply bop_proper; [reflexivity | apply Hfg].
+  - exact (unit_r (f x)).
 Defined.
 
 (** Pack the transported semigroup and its chosen unit extension. *)

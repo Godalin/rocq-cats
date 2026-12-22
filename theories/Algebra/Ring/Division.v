@@ -27,10 +27,10 @@ Minks.Mixin HasReciprocal (S : SetC)
     (A : HasMagma S) (Z : @HasUnit S A)
   extends HasUnit S
   :=
-  { one_nonzero : ¬ (mul_unit ≈S @mul_unit S A Z)
-  ; recip (x : S) : (¬ (x ≈S @mul_unit S A Z)) → S
-  ; mul_recip_r (x : S) (h : ¬ (x ≈S @mul_unit S A Z))
-    : mul x (recip x h) ≈S mul_unit
+  { one_nonzero : ¬ (bop_unit ≈S @bop_unit S A Z)
+  ; recip (x : S) : (¬ (x ≈S @bop_unit S A Z)) → S
+  ; mul_recip_r (x : S) (h : ¬ (x ≈S @bop_unit S A Z))
+    : bop x (recip x h) ≈S bop_unit
   }.
 
 Arguments recip {_ _ _ _ _ _} _ _.
@@ -41,10 +41,10 @@ Minks.Struct DivRing
   with  hasReciprocal
         : HasReciprocal [baseSet, hasAdd, hasZero, hasMul, hasOne].
 
-(** List the multiplicative commutative monoid first so [mul_comm]
+(** List the multiplicative commutative monoid first so [comm]
     selects multiplication even though addition also commutes. *)
 
-(** 先列出乘法交换幺半群，使 [mul_comm] 默认选取乘法的交换律。 *)
+(** 先列出乘法交换幺半群，使 [comm] 默认选取乘法的交换律。 *)
 
 Minks.Struct Field
   extends CommMonoid, CommRing, DivRing
@@ -82,14 +82,14 @@ Lemma recip_recip (x : D)
     (hx : nonzero x) (hy : nonzero (recip x hx))
   : recip (recip x hx) hy ≈S x.
 Proof.
-  symmetry. apply (mul_inv_unique (recip x hx)); apply mul_recip_r.
+  symmetry. apply (bop_inv_unique (recip x hx)); apply mul_recip_r.
 Qed.
 
 Lemma mul_recip_l (x : D) (hx : nonzero x)
   : recip x hx ⋅ x ≈S 1.
 Proof.
   transitivity (recip x hx ⋅ recip (recip x hx) (recip_nonzero x hx)).
-  - apply mul_proper; [reflexivity|symmetry; apply recip_recip].
+  - apply bop_proper; [reflexivity|symmetry; apply recip_recip].
   - apply mul_recip_r.
 Qed.
 
@@ -98,7 +98,7 @@ Lemma recip_proper {x y : D}
     (H : x ≈S y)
   : recip x hx ≈S recip y hy.
 Proof.
-  apply (mul_inv_unique x).
+  apply (bop_inv_unique x).
   - apply mul_recip_l.
   - rewrite H. apply mul_recip_r.
 Qed.
@@ -109,7 +109,7 @@ Lemma mul_nonzero (x y : D)
 Proof.
   intro E. apply hy.
   transitivity (recip x hx ⋅ (x ⋅ y)).
-  - rewrite <- mul_assoc, mul_recip_l, mul_unit_l. reflexivity.
+  - rewrite <- assoc, mul_recip_l, unit_l. reflexivity.
   - rewrite E.
     apply mul_zero_r.
 Qed.
@@ -137,20 +137,20 @@ Definition NonzeroS
 Definition NonzeroMonoid
   : Monoid@{v e k}
   := MakeMonoid NonzeroS
-    {|mul x y := (x.1 ⋅ y.1; mul_nonzero x.1 y.1 x.2 y.2)
-    ; mul_proper := _
+    {|bop x y := (x.1 ⋅ y.1; mul_nonzero x.1 y.1 x.2 y.2)
+    ; bop_proper := _
     |}
-    {|mul_assoc := _|}
-    {|mul_unit := (1; one_ne_zero)
+    {|assoc := _|}
+    {|bop_unit := (1; one_ne_zero)
     ; isUnit :=
-      {|mul_unit_l := _
-      ; mul_unit_r := _
+      {|unit_l := _
+      ; unit_r := _
       |}
     |}.
-Next Obligation. intros x y H u v K. apply mul_proper; assumption. Qed.
-Next Obligation. apply mul_assoc. Qed.
-Next Obligation. apply mul_unit_l. Qed.
-Next Obligation. apply mul_unit_r. Qed.
+Next Obligation. intros x y H u v K. apply bop_proper; assumption. Qed.
+Next Obligation. apply assoc. Qed.
+Next Obligation. apply unit_l. Qed.
+Next Obligation. apply unit_r. Qed.
 
 (** Reciprocals supply the inverse on the nonzero monoid. *)
 
@@ -162,8 +162,8 @@ Instance NonzeroMonoid_HasInv
   :=
   {|inv x := (recip x.1 x.2; recip_nonzero x.1 x.2)
   ; isInv :=
-    {|mul_inv_l := _
-    ; mul_inv_r := _
+    {|inv_l := _
+    ; inv_r := _
     |}
   |}.
 Next Obligation. apply mul_recip_l. Qed.
@@ -186,8 +186,8 @@ Context (F : Field@{u e l}).
 #[global, program]
 Instance NonzeroGroup_IsCommMagma
   : IsCommMagma (NonzeroGroup@{u e l v k} F)
-  := {|mul_comm := _|}.
-Next Obligation. apply mul_comm. Qed.
+  := {|comm := _|}.
+Next Obligation. apply comm. Qed.
 
 Definition NonzeroAbGroup
   : AbGroup@{v e k}

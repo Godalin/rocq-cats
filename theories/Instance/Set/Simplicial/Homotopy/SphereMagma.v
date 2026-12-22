@@ -201,8 +201,8 @@ Program Definition TwoSphereClassMagma
     (H : HasHornFillers X 3 fin_first⁺⁺)
   : Magma
   := MakeMagma (TwoSphereClassS X b)
-    {|mul := two_sphere_kan_mul H
-    ; mul_proper := two_sphere_kan_mul_proper H
+    {|bop := two_sphere_kan_mul H
+    ; bop_proper := two_sphere_kan_mul_proper H
     |}.
 
 (** The two multiplications agree as respectful maps from the
@@ -225,7 +225,7 @@ Defined.
 
 Lemma two_sphere_class_magma_first_eq
     (H : HasHornFillers X 3 fin_first⁺⁺) (y : TwoSphereClassS X b)
-  : @mul_r_resp (TwoSphereClassMagma H) y ≈f
+  : @bop_r_resp (TwoSphereClassMagma H) y ≈f
       two_sphere_kan_composite_first_resp X b H y.
 Proof. intros x. reflexivity. Defined.
 
@@ -235,7 +235,7 @@ Proof. intros x. reflexivity. Defined.
 
 Lemma two_sphere_class_magma_second_eq
     (H : HasHornFillers X 3 fin_first⁺⁺) (x : TwoSphereClassS X b)
-  : @mul_l_resp (TwoSphereClassMagma H) x ≈f
+  : @bop_l_resp (TwoSphereClassMagma H) x ≈f
       two_sphere_kan_composite_second_resp X b H x.
 Proof. intros y. reflexivity. Defined.
 

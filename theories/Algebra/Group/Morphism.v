@@ -26,7 +26,7 @@ Lemma group_map_inv {G H : Group}
   : f (x⁻¹) ≈S (f x)⁻¹.
 Proof.
   apply inv_unique.
-  rewrite <- map_mul, mul_inv_l. apply map_one.
+  rewrite <- map_bop, inv_l. apply map_unit.
 Qed.
 
 (** The image of the unit is idempotent. Cancellation in the target
@@ -40,12 +40,12 @@ Qed.
 Instance IsMagmaMap_IsUnital {M N : Monoid}
     `{!HasInv N} {f : M →r N} `{!IsMagmaMap M N f}
   : IsUnital M N f
-  := {|map_one := _|}.
+  := {|map_unit := _|}.
 Next Obligation.
-  apply (mul_cancel_l (f 1)).
+  apply (cancel_l (f 1)).
   transitivity (f (1 ⋅ 1)).
-  - symmetry. apply map_mul.
-  - rewrite mul_unit_l, mul_unit_r. reflexivity.
+  - symmetry. exact (map_bop (f := f) 1 1).
+  - rewrite unit_l, unit_r. reflexivity.
 Qed.
 
 (** ** Additive Maps
@@ -64,7 +64,7 @@ Context {A B : AbGroup} {f : A →r B} (H : IsMagmaMap A B f).
 
 Lemma additive_zero
   : f 0 ≈S 0.
-Proof. apply map_one. Qed.
+Proof. apply map_unit. Qed.
 
 Lemma additive_neg (x : A)
   : f (- x) ≈S - (f x).
@@ -127,44 +127,44 @@ Context {F : Type} (eval : F → A →r B)
 Definition InducedS_HasAbGroup
   : HasAbGroup (InducedS (A →S B) F eval)
   := MakeHasAbGroup _
-    {|mul := add
-    ; mul_proper := _
+    {|bop := add
+    ; bop_proper := _
     |}
-    {|mul_assoc := _|}
-    {|mul_unit := zero
+    {|assoc := _|}
+    {|bop_unit := zero
     ; isUnit :=
-      {|mul_unit_l := _
-      ; mul_unit_r := _
+      {|unit_l := _
+      ; unit_r := _
       |}
     |}
     {|inv := neg
     ; isInv :=
-      {|mul_inv_l := _
-      ; mul_inv_r := _
+      {|inv_l := _
+      ; inv_r := _
       |}
     |}
-    {|mul_comm := _|}.
+    {|comm := _|}.
 Next Obligation.
   intros f f' E g g' H x. rewrite !add_at.
-  apply mul_proper; [apply E|apply H].
+  apply bop_proper; [apply E|apply H].
 Qed.
 Next Obligation.
-  intro t. rewrite !add_at. apply mul_assoc.
+  intro t. rewrite !add_at. apply assoc.
 Qed.
 Next Obligation.
-  intro t. rewrite add_at, zero_at. apply mul_unit_l.
+  intro t. rewrite add_at, zero_at. apply unit_l.
 Qed.
 Next Obligation.
-  intro t. rewrite add_at, zero_at. apply mul_unit_r.
+  intro t. rewrite add_at, zero_at. apply unit_r.
 Qed.
 Next Obligation.
-  intro t. rewrite add_at, neg_at, zero_at. apply mul_inv_l.
+  intro t. rewrite add_at, neg_at, zero_at. apply inv_l.
 Qed.
 Next Obligation.
-  intro t. rewrite add_at, neg_at, zero_at. apply mul_inv_r.
+  intro t. rewrite add_at, neg_at, zero_at. apply inv_r.
 Qed.
 Next Obligation.
-  intro t. rewrite !add_at. apply mul_comm.
+  intro t. rewrite !add_at. apply comm.
 Qed.
 
 End Pointwise.
@@ -185,26 +185,26 @@ Context {A B : AbGroup}.
 Instance sum_resp_IsMagmaMap {f g : A →r B}
     `{!IsMagmaMap A B f} `{!IsMagmaMap A B g}
   : IsMagmaMap A B (sum_resp f g)
-  := {|map_mul := _|}.
+  := {|map_bop := _|}.
 Next Obligation.
-  cbn. rewrite !map_mul.
-  apply mul_interchange.
+  cbn. rewrite !map_bop.
+  apply interchange.
 Qed.
 
 #[global, program]
 Instance neg_resp_IsMagmaMap {f : A →r B}
     `{!IsMagmaMap A B f}
   : IsMagmaMap A B (neg_resp f)
-  := {|map_mul := _|}.
+  := {|map_bop := _|}.
 Next Obligation.
-  cbn. rewrite map_mul.
-  apply inv_mul_comm.
+  cbn. rewrite map_bop.
+  apply inv_bop_comm.
 Qed.
 
 #[global, program]
 Instance zero_IsMagmaMap
   : IsMagmaMap A B (const[A] 0)
-  := {|map_mul := _|}.
-Next Obligation. symmetry. apply mul_unit_l. Qed.
+  := {|map_bop := _|}.
+Next Obligation. symmetry. apply unit_l. Qed.
 
 End Sums.

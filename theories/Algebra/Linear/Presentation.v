@@ -76,7 +76,7 @@ Next Obligation.
   exact (fmap_add (IsAdditiveF := AdditiveFct_isAdditiveF _ _ F)
     a b x).
 Qed.
-Next Obligation. apply map_mul. Qed.
+Next Obligation. apply map_bop. Qed.
 
 (** ** Linearity and Naturality
 

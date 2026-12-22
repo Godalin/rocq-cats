@@ -177,8 +177,8 @@ For example, the unit component and complete monoid have different roles:
 Minks.Mixin HasUnit (S : SetC)
   extends HasMagma S
   :=
-  { mul_unit : S
-  ; isUnit :: @IsUnit S mul_unit hasMagma
+  { bop_unit : S
+  ; isUnit :: @IsUnit S bop_unit hasMagma
   }.
 
 Minks.Struct Monoid@{u p l}
@@ -211,7 +211,7 @@ Choose a useful public call before deciding which arguments to hide.
   partial application and rewriting natural. In `Arguments`, use `_` for
   slots, retaining the intended braces, scopes and reduction modifiers.
   For example, the current unit laws use
-  `Arguments mul_unit_l {_ _ _ _} x.`; do not copy its arity to another law.
+  `Arguments unit_l {_ _ _ _} x.`; do not copy its arity to another law.
 - Inspect `Minks.Inspect`, `About`, `Print Implicit` and, where needed,
   `Set Printing Universes` after changing declarations. Written header
   parameters precede inherited witnesses; used section assumptions are
@@ -235,9 +235,9 @@ Lemma units_equiv {S : SetC} `{M : !HasMagma S} {e f : S}
     `{He : !@IsUnit S e M} `{Hf : !@IsUnit S f M}
   : e ≈S f.
 Proof.
-  transitivity (mul e f).
-  - symmetry. rewrite mul_unit_r. reflexivity.
-  - rewrite mul_unit_l. reflexivity.
+  transitivity (bop e f).
+  - symmetry. rewrite unit_r. reflexivity.
+  - rewrite unit_l. reflexivity.
 Qed.
 ```
 
@@ -319,7 +319,7 @@ and relevant projections. A failed `Program` attempt alone does not establish
 that all its laws must remain transparent.
 
 **Proof calls.** Replace structure-prefixed forwarding aliases with the
-single public law. Try `rewrite mul_unit_l` or `exact fmap_proper` before
+single public law. Try `rewrite unit_l` or `exact fmap_proper` before
 supplying every projection. Add the smallest informative argument when
 inference is ambiguous or expensive. Check new or migrated `Proper`
 instances through an actual setoid rewrite. Avoid unfolding a large stored

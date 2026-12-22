@@ -95,7 +95,7 @@ Proof.
   destruct i as [[] | i].
   - change (monoid_segment (tuple_tail xs) fin_first fin_first
       ⋅ tuple_head xs ≈S tuple_head xs).
-    rewrite monoid_segment_id, mul_unit_l. reflexivity.
+    rewrite monoid_segment_id, unit_l. reflexivity.
   - apply IH.
 Defined.
 
@@ -112,14 +112,14 @@ Lemma monoid_segment_comp {n : nat} (xs : M ^S n)
     ≈S monoid_segment xs j k ⋅ monoid_segment xs i j.
 Proof.
   induction n as [|n IH] in xs, i, j, k, Hij, Hjk |- *.
-  - rewrite mul_unit_l. reflexivity.
+  - rewrite unit_l. reflexivity.
   - destruct i as [[] | i], j as [[] | j], k as [[] | k];
       cbn [fin_rank] in Hij, Hjk; try lia;
       cbn [monoid_segment].
-    + rewrite mul_unit_l. reflexivity.
-    + rewrite mul_unit_r. reflexivity.
+    + rewrite unit_l. reflexivity.
+    + rewrite unit_r. reflexivity.
     + rewrite (IH (tuple_tail xs) fin_first j k).
-      * rewrite mul_assoc. reflexivity.
+      * rewrite assoc. reflexivity.
       * cbn. lia.
       * cbn. lia.
     + apply IH; cbn in *; lia.

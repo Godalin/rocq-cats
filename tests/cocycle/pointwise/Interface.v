@@ -13,9 +13,10 @@ Example actual_rewrite : CocyclePointwiseMulN M HC a b ≈N CocyclePointwiseMulN
 Proof. setoid_rewrite E. reflexivity. Qed.
 Example original_precomposition := cocycle_pointwise_mul_precompose M HC a b h.
 Example original_association := cocycle_pointwise_mul_assoc M HC a b c.
-Example native_triangle (v : X 2) : two_cocycle_triangle_value_resp
- (CocyclePointwiseMulN M HC a b 2 v) =
- @mul M _ (two_cocycle_triangle_value_resp (a 2 v)) (two_cocycle_triangle_value_resp (b 2 v)).
+Example native_triangle (v : X 2)
+  : two_cocycle_triangle_value_resp (CocyclePointwiseMulN M HC a b 2 v)
+    = @bop M _ (two_cocycle_triangle_value_resp (a 2 v))
+        (two_cocycle_triangle_value_resp (b 2 v)).
 Proof. reflexivity. Qed.
 Example independent_commutativity_witnesses
  : CocyclePointwiseMulN M HC a b ≈N CocyclePointwiseMulN M HC' a b.

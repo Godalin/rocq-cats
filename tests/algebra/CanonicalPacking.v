@@ -48,7 +48,7 @@ Example same_multiplication
 
 Example derived_unit
   : f 1%alg ≈S 1%alg.
-Proof. apply map_one. Qed.
+Proof. apply map_unit. Qed.
 
 End DerivedUnit.
 
@@ -104,7 +104,7 @@ Example flat_monoid
   := eq_refl.
 
 Example flat_one
-  : (1%alg : S) = @mul_unit S M U
+  : (1%alg : S) = @bop_unit S M U
   := eq_refl.
 
 Timeout 3 Fail Definition missing_inverse : Group := S.
@@ -297,7 +297,7 @@ Example selected_one
 
 Fail Check MonoidViaRng.
 Example notation_one
-  : (1%ring : R) = @mul_unit R (Rng_hasMul R) U
+  : (1%ring : R) = @bop_unit R (Rng_hasMul R) U
   := eq_refl.
 Example absorption
   : Semiring_isAbsorbing (R : Semiring) = @Rng_IsAbsorbing R
@@ -635,7 +635,7 @@ Timeout 3 Fail Definition missing_comm := x + y.
 Context `{C : !@IsCommMagma S M}.
 
 Example from_operation
-  : x + y = @mul S M x y
+  : x + y = @bop S M x y
   := eq_refl.
 
 Context `{A : !@IsSemigroup S M}.
@@ -645,7 +645,7 @@ Timeout 3 Fail Definition missing_unit : S := 0.
 Context `{U : !@HasUnit S M}.
 
 Example from_unit
-  : (0 : S) = @mul_unit S M U
+  : (0 : S) = @bop_unit S M U
   := eq_refl.
 
 Timeout 3 Fail Definition missing_inv := - x.
@@ -658,7 +658,7 @@ Example from_inv
 
 Example cancel (E : x ≈S y)
   : - x + y ≈S 0.
-Proof. rewrite E, mul_inv_l. reflexivity. Qed.
+Proof. rewrite E, inv_l. reflexivity. Qed.
 
 End Components.
 
@@ -681,7 +681,7 @@ Example stored_neg
   := eq_refl.
 
 Fail Definition redirected_sum
-  : x + y = @mul B (@HasCommMagma_hasMagma B H) x y
+  : x + y = @bop B (@HasCommMagma_hasMagma B H) x y
   := eq_refl.
 
 End Stored.
@@ -703,7 +703,7 @@ Example same_witness
 
 Example relative_cancel (E : x ≈S y)
   : - x + y ≈S 0.
-Proof. rewrite E, mul_inv_l. reflexivity. Qed.
+Proof. rewrite E, inv_l. reflexivity. Qed.
 
 End Relative.
 

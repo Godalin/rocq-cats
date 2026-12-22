@@ -148,9 +148,9 @@ body `:=` at four spaces. Keep field-local notation beside its field.
 ```coq
 Minks.Mixin HasMagma (S : SetC)
   :=
-  { mul : S → S → S
-  ; mul_proper
-    :: Proper ([≈S] ==> [≈S] ==> [≈S]) mul
+  { bop : S → S → S
+  ; bop_proper
+    :: Proper ([≈S] ==> [≈S] ==> [≈S]) bop
   }.
 ```
 
@@ -453,9 +453,12 @@ the left operand can change which operation is inferred.
 See [the Boolean example](../../tests/algebra/CanonicalPacking.v).
 
 For a ring, use `ring_scope` to write both operations. The independent
-`RingOps` view selects `⋅`, `+` and `0` by key. Bind `add_assoc` and
-`add_comm` to `RingOps_hasAdd` so the selected addition determines
-which laws to look up. Minks registers the immediate views in the same
+`RingOps` view selects `⋅`, `+` and `0` by key. Bind the binary notation
+directly to `RingOps_hasMul` and `RingOps_hasAdd`, respectively. In a
+commutative ring, `rewrite comm, (comm x y)` turns `x ⋅ y + z` into
+`z + y ⋅ x`. If both operations have the same operands, use
+`rewrite (comm (hasMagma := RingOps_hasMul R) x y)` to select the product.
+Minks registers the immediate views in the same
 module and resolves views from other modules such as `Field` on demand.
 Use `Semiring_hasOne` for `1` in `%ring` and `%alg` for a standalone
 monoid's unit. Negation reads `Rng_hasNeg`

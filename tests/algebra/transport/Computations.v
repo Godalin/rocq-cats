@@ -71,17 +71,17 @@ Definition TaggedGroup
     a proof of an inherited law. The payload is chosen by the return map. *)
 
 Example product_table
-  : (@mul _ (Magma_hasMagma TaggedGroup) (false, 4) (false, 7),
-     @mul _ (Magma_hasMagma TaggedGroup) (false, 4) (true, 7),
-     @mul _ (Magma_hasMagma TaggedGroup) (true, 4) (false, 7),
-     @mul _ (Magma_hasMagma TaggedGroup) (true, 4) (true, 7)) =
+  : (@bop _ (Magma_hasMagma TaggedGroup) (false, 4) (false, 7),
+     @bop _ (Magma_hasMagma TaggedGroup) (false, 4) (true, 7),
+     @bop _ (Magma_hasMagma TaggedGroup) (true, 4) (false, 7),
+     @bop _ (Magma_hasMagma TaggedGroup) (true, 4) (true, 7)) =
     ((true, 0), (false, 0), (false, 0), (true, 0)).
 Proof. vm_compute. reflexivity. Qed.
 
 (** The transported unit and both inverses are actual returned values. *)
 
 Example unit_inverse_values
-  : (@mul_unit _ _ (Monoid_hasUnit TaggedGroup),
+  : (@bop_unit _ _ (Monoid_hasUnit TaggedGroup),
      @inv _ _ _ (Group_hasInv TaggedGroup) (false, 19),
      @inv _ _ _ (Group_hasInv TaggedGroup) (true, 23)) =
     ((true, 0), (false, 0), (true, 0)).
@@ -119,39 +119,39 @@ Definition involution_client (x : TaggedS)
   : @inv _ _ _ (Group_hasInv TaggedGroup)
     (@inv _ _ _ (Group_hasInv TaggedGroup) x)
     ≈S x
-  := @inv_inv TaggedGroup x.
+  := inv_inv (S := TaggedGroup) x.
 
 (** Inverse uniqueness uses the exact inherited monoid and its laws. *)
 
 Definition uniqueness_client (x y : TaggedS)
-    (H : @mul _ (Magma_hasMagma TaggedGroup) y x
-    ≈S @mul_unit _ _ (Monoid_hasUnit TaggedGroup))
+    (H : @bop _ (Magma_hasMagma TaggedGroup) y x
+    ≈S @bop_unit _ _ (Monoid_hasUnit TaggedGroup))
   : y ≈S @inv _ _ _ (Group_hasInv TaggedGroup) x
-  := @inv_unique TaggedGroup x y H.
+  := inv_unique (S := TaggedGroup) x y H.
 
 (** Generic inversion of a product applies without another inverse proof. *)
 
 Definition product_inverse_client (x y : TaggedS)
   : @inv _ _ _ (Group_hasInv TaggedGroup)
-    (@mul _ (Magma_hasMagma TaggedGroup) x y)
-    ≈S @mul _ (Magma_hasMagma TaggedGroup)
+    (@bop _ (Magma_hasMagma TaggedGroup) x y)
+    ≈S @bop _ (Magma_hasMagma TaggedGroup)
         (@inv _ _ _ (Group_hasInv TaggedGroup) y)
         (@inv _ _ _ (Group_hasInv TaggedGroup) x)
-  := @inv_mul TaggedGroup x y.
+  := @inv_bop TaggedGroup x y.
 
 (** The three forward comparison equations apply to the very same group. *)
 
 Definition product_comparison_client (x y : TaggedS)
-  : to_bool (@mul _ (Magma_hasMagma TaggedGroup) x y)
-    ≈S @mul _ (Magma_hasMagma BoolS_Group) (to_bool x) (to_bool y)
-  := magma_transport_map_mul BoolS_Group to_bool from_bool
+  : to_bool (@bop _ (Magma_hasMagma TaggedGroup) x y)
+    ≈S @bop _ (Magma_hasMagma BoolS_Group) (to_bool x) (to_bool y)
+  := magma_transport_map_bop BoolS_Group to_bool from_bool
       source_recovery x y.
 
 (** Unit comparison reads the original source unit. *)
 
 Definition unit_comparison_client
-  : to_bool (@mul_unit _ _ (Monoid_hasUnit TaggedGroup))
-    ≈S @mul_unit _ _ (Monoid_hasUnit BoolS_Group)
+  : to_bool (@bop_unit _ _ (Monoid_hasUnit TaggedGroup))
+    ≈S @bop_unit _ _ (Monoid_hasUnit BoolS_Group)
   := monoid_transport_map_unit BoolS_Group to_bool from_bool
       source_recovery target_recovery.
 
@@ -169,7 +169,7 @@ Fail Definition native_recovery
   : from_bool (to_bool (false, 17)) = (false, 17)
   := eq_refl.
 Fail Definition native_unit_law
-  : @mul _ (Magma_hasMagma TaggedGroup) (@mul_unit _ _
+  : @bop _ (Magma_hasMagma TaggedGroup) (@bop_unit _ _
     (Monoid_hasUnit TaggedGroup))
       (false, 17) = (false, 17)
   := eq_refl.
@@ -215,17 +215,17 @@ Definition NativeTaggedSemigroup
 (** The required law follows from that actual semigroup. *)
 
 Definition native_associativity_client (x y z : NativeTaggedS)
-  : @mul _ (Magma_hasMagma NativeTaggedSemigroup)
-      (@mul _ (Magma_hasMagma NativeTaggedSemigroup) x y) z
-    ≈S @mul _ (Magma_hasMagma NativeTaggedSemigroup) x
-        (@mul _ (Magma_hasMagma NativeTaggedSemigroup) y z)
-  := @mul_assoc _ _ (Semigroup_isSemigroup NativeTaggedSemigroup) x y z.
+  : @bop _ (Magma_hasMagma NativeTaggedSemigroup)
+      (@bop _ (Magma_hasMagma NativeTaggedSemigroup) x y) z
+    ≈S @bop _ (Magma_hasMagma NativeTaggedSemigroup) x
+        (@bop _ (Magma_hasMagma NativeTaggedSemigroup) y z)
+  := @assoc _ _ (Semigroup_isSemigroup NativeTaggedSemigroup) x y z.
 
 (** Every possible left factor produces tag zero, so no left unit can
     recover the element with tag one. This is a genuine missing hypothesis. *)
 
 Example no_native_left_unit (e : NativeTaggedS)
-  : @mul _ (Magma_hasMagma NativeTaggedSemigroup) e (false, 1%nat)
+  : @bop _ (Magma_hasMagma NativeTaggedSemigroup) e (false, 1%nat)
     ≠ (false, 1%nat).
 Proof. intros H. pose proof (f_equal snd H) as K. discriminate K. Qed.
 

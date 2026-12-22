@@ -23,31 +23,31 @@ Minks.Mixin HasHomAddition (C : Cat)
 
 Arguments hom_add_group {_ _} _ _.
 
-Definition HomGroup {C : Cat} `{!HasHomAddition C} (X Y : C)
+Definition HomGroup {C : Cat} `{!HasHomAddition C}
+    (X Y : C)
   : AbGroup
-  := let G := hom_add_group X Y in
-     AbGroupOfHasAbGroup (HomSet X Y).
+  := AbGroupOfHasAbGroup _ (hom_add_group X Y).
 
 Definition hom_add {C : Cat} `{!HasHomAddition C} {X Y : C}
   : Hom X Y → Hom X Y → Hom X Y
-  := @mul _ (AbGroup_hasMagma (HomGroup X Y)).
+  := @bop _ (AbGroup_hasMagma (HomGroup X Y)).
 
 Infix "+ₕ" := hom_add
   (at level 50, left associativity)
   : hom_scope.
 
-Global Instance hom_add_proper {C : Cat} `{!HasHomAddition C}
-    {X Y : C}
+Global Instance hom_add_proper {C : Cat}
+    `{!HasHomAddition C} {X Y : C}
   : Proper (≈[X,Y] ==> ≈[X,Y] ==> ≈[X,Y]) hom_add.
-Proof. apply mul_proper. Qed.
+Proof. apply bop_proper. Qed.
 
 Minks.Mixin IsBilinear (C : Cat)
   extends HasHomAddition C
   :=
   { comp_add_l {X Y Z : C} (h : Hom Y Z) (f g : Hom X Y)
-      : h ∘ (f +ₕ g) ≈ h ∘ f +ₕ h ∘ g
+    : h ∘ (f +ₕ g) ≈ h ∘ f +ₕ h ∘ g
   ; comp_add_r {X Y Z : C} (g h : Hom Y Z) (f : Hom X Y)
-      : (g +ₕ h) ∘ f ≈ g ∘ f +ₕ h ∘ f
+    : (g +ₕ h) ∘ f ≈ g ∘ f +ₕ h ∘ f
   }.
 
 Arguments comp_add_l {_ _ _ _ _ _} _ _ _.
@@ -65,7 +65,8 @@ Minks.Struct PreadditiveCat
 (** 加性函子在每个态射广集上的作用保持和，因而保持零元和相反数。 *)
 
 Minks.Mixin IsAdditiveF {C D : Cat}
-    `{!HasHomAddition C} `{!HasHomAddition D} (F : Fct C D)
+    `{!HasHomAddition C} `{!HasHomAddition D}
+    (F : Fct C D)
   :=
   { fmap_add {X Y : C} (f g : Hom X Y)
       : fmap F (f +ₕ g) ≈ fmap F f +ₕ fmap F g
@@ -79,7 +80,7 @@ Minks.Struct AdditiveFct (C D : Cat)
 Definition AdditiveFctCat (C D : Cat)
     `{!HasHomAddition C} `{!HasHomAddition D}
   := @InducedCat (FctCat C D) (AdditiveFct C D)
-       (AdditiveFctToFct C D).
+      (AdditiveFctToFct C D).
 
 (** ** Bilinear Composition
 
@@ -95,13 +96,13 @@ Context {C : Cat} `{!HasPreadditive C} {X Y Z : C}.
 #[global, program]
 Instance comp_l_resp_IsMagmaMap (g : Hom Y Z)
   : IsMagmaMap (HomGroup X Y) (HomGroup X Z) g _*
-  := {|map_mul := _|}.
+  := {|map_bop := _|}.
 Next Obligation. apply comp_add_l. Qed.
 
 #[global, program]
 Instance comp_r_resp_IsMagmaMap (f : Hom X Y)
   : IsMagmaMap (HomGroup Y Z) (HomGroup X Z) f^*
-  := {|map_mul := _|}.
+  := {|map_bop := _|}.
 Next Obligation. apply comp_add_r. Qed.
 
 End Composition.

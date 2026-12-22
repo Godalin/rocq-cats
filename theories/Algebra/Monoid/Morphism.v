@@ -17,9 +17,9 @@ Open Scope algebra_scope.
 
 Minks.Mixin IsUnital (M N : Monoid) (f : M →r N)
   :=
-  { map_one : f 1 ≈S 1 }.
+  { map_unit : f 1 ≈S 1 }.
 
-Arguments map_one {_ _ _ _}.
+Arguments map_unit {_ _ _ _}.
 
 Minks.Struct MonoidMap (M N : Monoid)
   extends MagmaMap M N
@@ -41,8 +41,8 @@ Instance IsUnital_proper (M N : Monoid)
     (IsUnital M N).
 Proof.
   intros f g E. split; intro H; constructor.
-  - rewrite <- (E 1). apply map_one.
-  - rewrite (E 1). apply map_one.
+  - rewrite <- (E 1). apply map_unit.
+  - rewrite (E 1). apply map_unit.
 Qed.
 
 #[global]
@@ -59,7 +59,7 @@ Qed.
 #[global, program]
 Instance id_resp_IsUnital (M : Monoid)
   : IsUnital M M id_resp
-  := {|map_one := _|}.
+  := {|map_unit := _|}.
 Next Obligation. reflexivity. Qed.
 
 #[global, program]
@@ -67,9 +67,9 @@ Instance comp_resp_IsUnital {M N P : Monoid}
     (g : N →r P) (f : M →r N)
     `{!IsUnital N P g} `{!IsUnital M N f}
   : IsUnital M P (g ∘r f)
-  := {|map_one := _|}.
+  := {|map_unit := _|}.
 Next Obligation.
   transitivity (g 1).
-  - apply (func_proper g). apply map_one.
-  - apply map_one.
+  - apply (func_proper g). apply map_unit.
+  - apply map_unit.
 Qed.

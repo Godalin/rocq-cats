@@ -123,7 +123,7 @@ Definition NonzeroToUnit
   := MakeMonoidMap
     (MakeFunS_resp
       {|resp_func x := (x.1; fst (nonzero_iff_iso x.1) x.2)|})
-    {|map_mul := _|} {|map_one := _|}.
+    {|map_bop := _|} {|map_unit := _|}.
 Next Obligation. intros x y H. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
@@ -134,7 +134,7 @@ Definition UnitToNonzero
   := MakeMonoidMap
     (MakeFunS_resp
       {|resp_func x := (x.1; snd (nonzero_iff_iso x.1) x.2)|})
-    {|map_mul := _|} {|map_one := _|}.
+    {|map_bop := _|} {|map_unit := _|}.
 Next Obligation. intros x y H. exact H. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

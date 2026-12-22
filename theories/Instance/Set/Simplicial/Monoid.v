@@ -109,7 +109,7 @@ Lemma monoid_nerve_face_middle@{u p +}
       ((b ⋅ a) ∷S []S).
 Proof.
   intros [[] | []]. change ((1 ⋅ b) ⋅ a ≈S b ⋅ a).
-  rewrite (@mul_unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))).
+  rewrite (@unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))).
   reflexivity.
 Defined.
 
@@ -124,7 +124,7 @@ Lemma monoid_nerve_face_last_pair@{u p +}
 Proof.
   intros [[] | []].
   change (1 ⋅ a ≈S a).
-  apply (@mul_unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))).
+  apply (@unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))).
 Defined.
 
 (** Degenerating the empty chain gives the identity arrow. *)
@@ -146,7 +146,7 @@ Lemma monoid_nerve_degeneracy_first@{u p +}
 Proof.
   intros [[] | [[] | []]]; [reflexivity |].
   change (1 ⋅ a ≈S a).
-  apply (@mul_unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))).
+  apply (@unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))).
 Defined.
 
 (** Repeating the target vertex inserts a unit after a single arrow. *)
@@ -159,7 +159,7 @@ Lemma monoid_nerve_degeneracy_last@{u p +}
 Proof.
   intros [[] | [[] | []]]; [|reflexivity].
   change (1 ⋅ a ≈S a).
-  apply (@mul_unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))).
+  apply (@unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))).
 Defined.
 
 (** * Comparison with the Diagram Nerve

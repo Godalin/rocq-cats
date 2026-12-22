@@ -146,7 +146,7 @@ Lemma bool_pair_shear_square
 Proof.
   transitivity (BoolPairShearAut⁻¹ ⋅ BoolPairShearAut).
   - rewrite bool_pair_shear_inverse. reflexivity.
-  - apply mul_inv_l.
+  - apply inv_l.
 Qed.
 
 (** The swap-shear composite has order dividing three. *)

@@ -13,11 +13,11 @@ From Cats Require Export
 Minks.Mixin IsCommMagma (S : SetC)
   extends HasMagma S
   :=
-  { mul_comm (x y : S)
-    : mul x y ≈S mul y x
+  { comm (x y : S)
+    : bop x y ≈S bop y x
   }.
 
-Arguments mul_comm {_ _ _} _ _.
+Arguments comm {_ _ _} _ _.
 
 Minks.Struct CommMagma
   extends Magma
@@ -35,6 +35,6 @@ Declare Scope additive_scope.
 Delimit Scope additive_scope with add.
 
 Infix "+"
-  := (@mul _ (CommMagma_hasMagma _))
+  := (@bop _ (CommMagma_hasMagma _))
   (at level 50, left associativity)
   : additive_scope.

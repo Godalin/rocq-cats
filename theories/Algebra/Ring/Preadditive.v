@@ -124,7 +124,7 @@ Definition OneObjRingF
   := MakeFct
     {|fobj := OneObjRing
     ; fmap C D f :=
-        RingMapOfMonoidMap (one_monoid_map f.1) {|map_mul := _|}
+        RingMapOfMonoidMap (one_monoid_map f.1) {|map_bop := _|}
     ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
@@ -157,10 +157,10 @@ Definition ring_one_obj_iso
   : OneObjRingF ∘F RingOneObjF ≅N IdF
   := (MakeNat
         {|nt R := RingMapOfMonoidMap
-            (monoid_one_obj_roundtrip_iso.1 R) {|map_mul := _|}|}
+            (monoid_one_obj_roundtrip_iso.1 R) {|map_bop := _|}|}
         {|nat_naturality := _|};
       λ R, (RingMapOfMonoidMap
-        (monoid_one_obj_roundtrip_iso.2 R).1 {|map_mul := _|};
+        (monoid_one_obj_roundtrip_iso.2 R).1 {|map_bop := _|};
         (_, _))).
 Next Obligation. reflexivity. Qed.
 Next Obligation. intro x. reflexivity. Qed.
@@ -212,6 +212,6 @@ Definition end_ring_comm {C : Cat}
     ↔ ∀ f g : Hom X X, f ∘ g ≈ g ∘ f.
 Proof.
   split.
-  - intro H. exact (@mul_comm _ _ H).
+  - intro H. exact (@comm _ _ H).
   - intro H. constructor. exact H.
 Defined.

@@ -24,7 +24,7 @@ Local Open Scope algebra_scope.
 Program Definition bool_coefficient_class_HasMagma
   : HasMagma BoolCoefficientMapClassS
   :=
-  {|mul g f := (g.1 ∘Nv f.1; (g.2.1 ∘F f.2.1; _))
+  {|bop g f := (g.1 ∘Nv f.1; (g.2.1 ∘F f.2.1; _))
   |}.
 Next Obligation.
   transitivity (CocycleCoefficientN g.2.1 ∘Nv CocycleCoefficientN f.2.1).
@@ -43,9 +43,9 @@ Qed.
 
 Program Definition bool_coefficient_class_IsSemigroup
   : @IsSemigroup BoolCoefficientMapClassS bool_coefficient_class_HasMagma
-  := {|mul_assoc f g h := _|}.
+  := {|assoc f g h := _|}.
 Next Obligation.
-  exact (@mul_assoc _ _
+  exact (@assoc _ _
     (Semigroup_isSemigroup (CocycleHomotopyMonoid BoolS_Monoid))
     f.1 g.1 h.1).
 Qed.
@@ -57,16 +57,16 @@ Qed.
 Program Definition bool_coefficient_class_HasUnit
   : @HasUnit BoolCoefficientMapClassS bool_coefficient_class_HasMagma
   :=
-  {|mul_unit := bool_coefficient_class_resp true
-  ; isUnit := {|mul_unit_l := _; mul_unit_r := _|}
+  {|bop_unit := bool_coefficient_class_resp true
+  ; isUnit := {|unit_l := _; unit_r := _|}
   |}.
 Next Obligation.
-  exact (@mul_unit_l _ _ _
+  exact (@unit_l _ _ _
     (@isUnit _ _
       (Monoid_hasUnit (CocycleHomotopyMonoid BoolS_Monoid))) x.1).
 Qed.
 Next Obligation.
-  exact (@mul_unit_r _ _ _
+  exact (@unit_r _ _ _
     (@isUnit _ _
       (Monoid_hasUnit (CocycleHomotopyMonoid BoolS_Monoid))) x.1).
 Qed.
@@ -121,11 +121,11 @@ Lemma bool_coefficient_class_mul_value (g f : BoolCoefficientMapClassS_Monoid)
       andb (bool_coefficient_class_value_resp g) (bool_coefficient_class_value_resp f).
 Proof.
   transitivity (bool_coefficient_class_value_resp
-    (@mul BoolCoefficientMapClassS bool_coefficient_class_HasMagma
+    (@bop BoolCoefficientMapClassS bool_coefficient_class_HasMagma
       (bool_coefficient_class_resp (bool_coefficient_class_value_resp g))
       (bool_coefficient_class_resp (bool_coefficient_class_value_resp f)))).
   - apply (func_proper bool_coefficient_class_value_resp).
-    apply (@mul_proper _ bool_coefficient_class_HasMagma);
+    apply (@bop_proper _ bool_coefficient_class_HasMagma);
       symmetry; apply bool_coefficient_class_η.
   - destruct (bool_coefficient_class_value_resp g),
       (bool_coefficient_class_value_resp f); reflexivity.
@@ -194,4 +194,4 @@ End ConjunctionClassification.
 
 Program Definition BoolCoefficientMapClassS_IsCommMagma
   : @IsCommMagma BoolCoefficientMapClassS bool_coefficient_class_HasMagma
-  := {|mul_comm x y := bool_coefficient_class_mul_comm x y|}.
+  := {|comm x y := bool_coefficient_class_mul_comm x y|}.

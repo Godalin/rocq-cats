@@ -70,8 +70,8 @@ Next Obligation.
   destruct x as [[] | [[] | [[] | [[] | []]]]], y as [[] | [[] | [[] | [[] | []]]]],
     z as [[] | [[] | [[] | [[] | []]]]], w as [[] | [[] | [[] | [[] | []]]]];
     cbn in *; try solve [destruct f | destruct g | destruct h];
-    rewrite ?(@mul_unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))),
-      ?(@mul_unit_r _ _ _ (@isUnit _ _ (Monoid_hasUnit M)));
+    rewrite ?(@unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))),
+      ?(@unit_r _ _ _ (@isUnit _ _ (Monoid_hasUnit M)));
     try reflexivity;
     assumption.
 Defined.
@@ -126,8 +126,8 @@ Next Obligation.
     y as [[] | [[] | [[] | [[] | [[] | []]]]]],
     z as [[] | [[] | [[] | [[] | [[] | []]]]]], w as [[] | [[] | [[] | [[] | [[] | []]]]]];
     cbn in *; try solve [destruct f0 | destruct g0 | destruct h0];
-    rewrite ?(@mul_unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))),
-      ?(@mul_unit_r _ _ _ (@isUnit _ _ (Monoid_hasUnit M)));
+    rewrite ?(@unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))),
+      ?(@unit_r _ _ _ (@isUnit _ _ (Monoid_hasUnit M)));
     try reflexivity;
     assumption.
 Defined.

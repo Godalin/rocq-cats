@@ -161,7 +161,7 @@ Definition ProductBinoidal
   := BifctBinoidalCat (@ProductF SetCat SetCat_HasProduct).
 
 Definition Flip
-  := mul_l_resp (M := BoolS_Magma) true.
+  := bop_l_resp (M := BoolS_Magma) true.
 
 Example left_context_computes
   : fmap (@TensorAtLF SetCat

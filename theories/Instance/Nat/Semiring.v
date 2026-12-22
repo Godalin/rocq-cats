@@ -17,25 +17,25 @@ From Cats Require Import
 
 Program Definition NatAddition : CommMonoid
   := MakeCommMonoid NatS
-    {|mul := Nat.add|}
-    {|mul_assoc := _|}
-    {|mul_unit := 0%nat
+    {|bop := Nat.add|}
+    {|assoc := _|}
+    {|bop_unit := 0%nat
     ; isUnit :=
-        {|mul_unit_l := Nat.add_0_l
-        ; mul_unit_r := Nat.add_0_r
+        {|unit_l := Nat.add_0_l
+        ; unit_r := Nat.add_0_r
         |}
     |}
-    {|mul_comm := Nat.add_comm|}.
+    {|comm := Nat.add_comm|}.
 Next Obligation. symmetry. apply Nat.add_assoc. Qed.
 
 Program Definition NatMultiplication : Monoid
   := MakeMonoid NatS
-    {|mul := Nat.mul|}
-    {|mul_assoc := _|}
-    {|mul_unit := 1%nat
+    {|bop := Nat.mul|}
+    {|assoc := _|}
+    {|bop_unit := 1%nat
     ; isUnit :=
-        {|mul_unit_l := Nat.mul_1_l
-        ; mul_unit_r := Nat.mul_1_r
+        {|unit_l := Nat.mul_1_l
+        ; unit_r := Nat.mul_1_r
         |}
     |}.
 Next Obligation. symmetry. apply Nat.mul_assoc. Qed.
@@ -58,4 +58,4 @@ Program Definition NatSemiring : Semiring
     |}.
 
 Program Definition NatCommSemiring : CommSemiring
-  := CommSemiringOfSemiring NatSemiring {|mul_comm := Nat.mul_comm|}.
+  := CommSemiringOfSemiring NatSemiring {|comm := Nat.mul_comm|}.

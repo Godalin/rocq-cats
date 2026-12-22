@@ -25,7 +25,7 @@ Instance MonoidOneObjCat_IsGpd
   : (MonoidOneObjCat G) ⦂ Gpd
   :=
   {|gpd_iso X Y (g : G) :=
-      (g⁻¹; (mul_inv_l g, mul_inv_r g))
+      (g⁻¹; (inv_l g, inv_r g))
   |}.
 
 (** Bundle the original one-object category and its inverses.
@@ -51,8 +51,8 @@ Instance EndMonoid_HasInv
   :=
   {|inv f := gpd_inv f
   ; isInv :=
-    {|mul_inv_l f := fst (gpd_iso f).2
-    ; mul_inv_r f := snd (gpd_iso f).2
+    {|inv_l f := fst (gpd_iso f).2
+    ; inv_r f := snd (gpd_iso f).2
     |}
   |}.
 

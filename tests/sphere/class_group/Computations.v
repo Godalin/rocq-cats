@@ -57,7 +57,7 @@ Definition class_magma
 Definition product_value (a b : bool)
   : bool
   := (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid))
-      (@mul _ (Magma_hasMagma class_magma)
+      (@bop _ (Magma_hasMagma class_magma)
         (cocycle_two_sphere_resp (M := BoolS_Monoid) a) (cocycle_two_sphere_resp (M := BoolS_Monoid) b)).
 
 Definition inverse_value (a : bool)
@@ -70,7 +70,7 @@ Example parent_and_inverse_compute
   : (product_value false false, product_value false true,
      product_value true false, product_value true true,
      (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid))
-       (@mul_unit _ _ (Monoid_hasUnit (GroupToMonoid class_group))),
+       (@bop_unit _ _ (Monoid_hasUnit (GroupToMonoid class_group))),
      inverse_value false, inverse_value true)
       = (false, true, true, false, false, false, true).
 Proof. vm_compute. reflexivity. Defined.
@@ -139,24 +139,24 @@ Proof. apply func_proper. exact input_chain. Defined.
     replacements for their algebraic proofs. *)
 
 Example inverse_unique (x y : BoolCocycleSphereClassS)
-    (E : @mul _ (Magma_hasMagma class_magma) y x
-    ≈S @mul_unit _ _ (Monoid_hasUnit (GroupToMonoid class_group)))
+    (E : @bop _ (Magma_hasMagma class_magma) y x
+    ≈S @bop_unit _ _ (Monoid_hasUnit (GroupToMonoid class_group)))
   : y ≈S @inv _ _ _ (Group_hasInv class_group) x.
-Proof. exact (@inv_unique class_group x y E). Defined.
+Proof. exact (inv_unique (S := class_group) x y E). Defined.
 
 Example inverse_involutive (x : BoolCocycleSphereClassS)
   : @inv _ _ _ (Group_hasInv class_group)
     (@inv _ _ _ (Group_hasInv class_group) x)
     ≈S x.
-Proof. exact (@inv_inv class_group x). Defined.
+Proof. exact (inv_inv (S := class_group) x). Defined.
 
 Example inverse_product (x y : BoolCocycleSphereClassS)
   : @inv _ _ _ (Group_hasInv class_group)
-    (@mul _ (Magma_hasMagma class_magma) x y)
-    ≈S @mul _ (Magma_hasMagma class_magma)
+    (@bop _ (Magma_hasMagma class_magma) x y)
+    ≈S @bop _ (Magma_hasMagma class_magma)
         (@inv _ _ _ (Group_hasInv class_group) y)
         (@inv _ _ _ (Group_hasInv class_group) x).
-Proof. exact (@inv_mul class_group x y). Defined.
+Proof. exact (@inv_bop class_group x y). Defined.
 
 (** The chosen left inverse agrees with the independently supplied right
     candidate in the generated class relation. *)

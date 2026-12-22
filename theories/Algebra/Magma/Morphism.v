@@ -15,10 +15,10 @@ Open Scope algebra_scope.
 
 Minks.Mixin IsMagmaMap (M N : Magma) (f : M →r N)
   :=
-  { map_mul (x y : M) : f (x ⋅ y) ≈S f x ⋅ f y
+  { map_bop (x y : M) : f (x ⋅ y) ≈S f x ⋅ f y
   }.
 
-Arguments map_mul {_ _ _ _} _ _.
+Arguments map_bop {_ _ _ _} _ _.
 
 Minks.Struct MagmaMap (M N : Magma)
   over  underlyingMap : FunS_resp M N
@@ -39,14 +39,14 @@ Instance IsMagmaMap_proper (M N : Magma)
 Proof.
   intros f g E. split; intros H; constructor; intros x y.
   - rewrite <- (E (x ⋅ y)), <- (E x), <- (E y).
-    apply map_mul.
-  - rewrite (E (x ⋅ y)), (E x), (E y). apply map_mul.
+    apply map_bop.
+  - rewrite (E (x ⋅ y)), (E x), (E y). apply map_bop.
 Qed.
 
 #[global, program]
 Instance id_resp_IsMagmaMap (M : Magma)
   : IsMagmaMap M M id_resp
-  := {|map_mul := _|}.
+  := {|map_bop := _|}.
 Next Obligation. reflexivity. Qed.
 
 #[global, program]
@@ -54,11 +54,11 @@ Instance comp_resp_IsMagmaMap {M N P : Magma}
     (g : N →r P) (f : M →r N)
     `{!IsMagmaMap N P g} `{!IsMagmaMap M N f}
   : IsMagmaMap M P (g ∘r f)
-  := {|map_mul := _|}.
+  := {|map_bop := _|}.
 Next Obligation.
   transitivity (g (f x ⋅ f y)).
-  - apply (func_proper g). apply map_mul.
-  - apply map_mul.
+  - apply (func_proper g). apply map_bop.
+  - apply map_bop.
 Qed.
 
 Arguments comp_resp_IsMagmaMap {_ _ _ _ _} _ _.

@@ -88,15 +88,15 @@ Qed.
 
 Program Definition ElementMagma : Magma
   := MakeMagma (HomSet X A)
-    {|mul x y := m[A] ∘ ⟨x,y⟩
-    ; mul_proper := _
+    {|bop x y := m[A] ∘ ⟨x,y⟩
+    ; bop_proper := _
     |}.
 Next Obligation.
   intros f g E h k H. rewrite E, H. reflexivity.
 Qed.
 
 Program Definition ElementSemigroup : Semigroup
-  := SemigroupOfMagma ElementMagma {|mul_assoc := _|}.
+  := SemigroupOfMagma ElementMagma {|assoc := _|}.
 Next Obligation.
   change (m[A] ∘ ⟨m[A] ∘ ⟨x,y⟩,z⟩ ≈ m[A] ∘ ⟨x,m[A] ∘ ⟨y,z⟩⟩).
   pose proof (comp_proper _ _ (cartesian_monoid_assoc A)
@@ -107,10 +107,10 @@ Qed.
 
 Program Definition ElementMonoid : Monoid
   := MonoidOfSemigroup ElementSemigroup
-    {|mul_unit := e[A] ∘ !
+    {|bop_unit := e[A] ∘ !
     ; isUnit :=
-      {|mul_unit_l := _
-      ; mul_unit_r := _
+      {|unit_l := _
+      ; unit_r := _
       |}
     |}.
 Next Obligation.
@@ -146,8 +146,8 @@ Program Definition ElementGroup (A : GroupObj C) : Group
   := GroupOfMonoid (ElementMonoid X A)
     {|inv x := inv[A] ∘ x
     ; isInv :=
-      {|mul_inv_l := _
-      ; mul_inv_r := _
+      {|inv_l := _
+      ; inv_r := _
       |}
     |}.
 Next Obligation.
@@ -168,7 +168,7 @@ Definition element_monoid_map {A B : CartMonoid}
     (f : MonoidHomS A B)
   : MonoidMap (ElementMonoid X A) (ElementMonoid X B)
   := MakeMonoidMap (MakeFunS_resp {|resp_func x := f.1 ∘ x|})
-    {|map_mul := _|} {|map_one := _|}.
+    {|map_bop := _|} {|map_unit := _|}.
 Next Obligation.
   intros x y E. apply comp_proper; [reflexivity | exact E].
 Qed.

@@ -25,7 +25,7 @@ Definition BoolPairEndCode : Set := (BoolPairMonoid * BoolPairMonoid)%type.
 (** 在原幺半群中求值两个 Boolean 线性系数。 *)
 
 Definition BoolPairEndApply (c : BoolPairEndCode) (x : BoolPairMonoid) : BoolPairMonoid
-  := @mul _ (Monoid_hasMagma BoolPairMonoid)
+  := @bop _ (Monoid_hasMagma BoolPairMonoid)
       (if fst x then fst c else (false, false))
       (if snd x then snd c else (false, false)).
 

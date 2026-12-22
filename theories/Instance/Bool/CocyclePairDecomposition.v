@@ -17,7 +17,7 @@ From Cats Require Import Instance.Bool.CocycleModel Instance.Bool.CocyclePairOrb
 (** 同一原乘法的显式交换性证据，不作为默认。 *)
 
 Program Definition BoolPairMonoid_IsCommMagma : IsCommMagma BoolPairMonoid
-  := {|mul_comm x y := _|}.
+  := {|comm x y := _|}.
 Next Obligation.
   destruct x as [a b], y as [c d]. destruct a,b,c,d; split; reflexivity.
 Qed.

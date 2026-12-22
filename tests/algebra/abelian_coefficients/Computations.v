@@ -26,31 +26,31 @@ Section BooleanComputations.
 Local Existing Instance BoolS_IsCommMagma.
 
 Example left_solution_computes
-  : (GroupMulLSolution (G := BoolS_Group) true false).1 = true.
+  : (GroupBopLSolution (G := BoolS_Group) true false).1 = true.
 Proof. reflexivity. Qed.
 
 Example right_solution_computes
-  : (GroupMulRSolution (G := BoolS_Group) true false).1 = true.
+  : (GroupBopRSolution (G := BoolS_Group) true false).1 = true.
 Proof. reflexivity. Qed.
 
 Example left_solution_map_computes
-  : (mul_l_solve_resp (G := BoolS_Group)) true true = false.
+  : (bop_l_solve_resp (G := BoolS_Group)) true true = false.
 Proof. reflexivity. Qed.
 
 Example right_solution_map_computes
-  : (mul_r_solve_resp (G := BoolS_Group)) false true = true.
+  : (bop_r_solve_resp (G := BoolS_Group)) false true = true.
 Proof. reflexivity. Qed.
 
 (** The group and commutativity witnesses infer coherently without a second
     explicitly enabled monoid instance. *)
 
 Definition boolean_interchange (a b c d : BoolS)
-  : @mul _ (Magma_hasMagma BoolS_Monoid)
-      (@mul _ (Magma_hasMagma BoolS_Monoid) a b)
-      (@mul _ (Magma_hasMagma BoolS_Monoid) c d)
-    ≈S @mul _ (Magma_hasMagma BoolS_Monoid)
-        (@mul _ (Magma_hasMagma BoolS_Monoid) a c)
-        (@mul _ (Magma_hasMagma BoolS_Monoid) b d)
-  := mul_interchange (M := BoolS_Semigroup) a b c d.
+  : @bop _ (Magma_hasMagma BoolS_Monoid)
+      (@bop _ (Magma_hasMagma BoolS_Monoid) a b)
+      (@bop _ (Magma_hasMagma BoolS_Monoid) c d)
+    ≈S @bop _ (Magma_hasMagma BoolS_Monoid)
+        (@bop _ (Magma_hasMagma BoolS_Monoid) a c)
+        (@bop _ (Magma_hasMagma BoolS_Monoid) b d)
+  := interchange (M := BoolS_Semigroup) a b c d.
 
 End BooleanComputations.

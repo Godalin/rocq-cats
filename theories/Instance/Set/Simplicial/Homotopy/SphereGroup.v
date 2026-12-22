@@ -14,8 +14,8 @@ Local Open Scope ordinal_scope.
     retains exactly the already selected multiplication and equality.
 
     The key algebraic step is already available as
-    %\coqref{Cats.Algebra.Monoid.Core.mul_inv_unique}
-    {%[mul_inv_unique]%}%: a left and a right inverse agree. Apply
+    %\coqref{Cats.Algebra.Monoid.Core.bop_inv_unique}
+    {%[bop_inv_unique]%}%: a left and a right inverse agree. Apply
     it to the two candidates, then choose the left one as the group
     inverse. The right inverse law follows by that agreement. Generic
     [inv_proper], [inv_unique] and [inv_resp] now apply;
@@ -40,8 +40,8 @@ Local Open Scope ordinal_scope.
     每个父结构都保留完全相同的已选乘法及相等。
 
     关键代数步骤已经由
-    %\coqref{Cats.Algebra.Monoid.Core.mul_inv_unique}
-    {%[mul_inv_unique]%}% 给出：左逆与右逆相等。将它应用于两个候选，
+    %\coqref{Cats.Algebra.Monoid.Core.bop_inv_unique}
+    {%[bop_inv_unique]%}% 给出：左逆与右逆相等。将它应用于两个候选，
     再选左候选为群逆；由候选相等得到右逆律。一般 [inv_proper]、
     [inv_unique]、[inv_resp] 随即适用，不为球面重做代数证明。
 
@@ -98,7 +98,7 @@ Program Definition TwoSphereClassSemigroup
   : Semigroup
   := let M := TwoSphereClassMagma X b H in
      SemigroupOfMagma M
-       {|mul_assoc := two_sphere_kan_mul_assoc X b H|}.
+       {|assoc := two_sphere_kan_mul_assoc X b H|}.
 
 (** Keep that same semigroup and the actual constant sphere as unit. *)
 
@@ -109,14 +109,14 @@ Program Definition TwoSphereClassMonoid
   : Monoid
   := let S := TwoSphereClassSemigroup H in
      MonoidOfSemigroup S
-       {|mul_unit := two_sphere_base X b
+       {|bop_unit := two_sphere_base X b
        ; isUnit :=
-           {|mul_unit_l := two_sphere_kan_mul_unit_l X b H
-           ; mul_unit_r := two_sphere_kan_mul_unit_r X b H
+           {|unit_l := two_sphere_kan_mul_unit_l X b H
+           ; unit_r := two_sphere_kan_mul_unit_r X b H
            |}
        |}.
 
-(** General mul inv uniqueness identifies the two independent
+(** Uniqueness of two-sided inverses identifies the two independent
     candidates in generated class equality, not as tetrahedron records. *)
 
 (** 一般幺半群逆唯一性按生成类相等识别两个独立候选，不等同四面体记录。 *)
@@ -128,7 +128,7 @@ Lemma two_sphere_inverse_candidates_eq
   : ((@SphereKanLeftInverse X b K x).1 : Q) ≈S
       (@SphereKanRightInverse X b L x).1.
 Proof.
-  exact (@mul_inv_unique (TwoSphereClassMonoid H) x
+  exact (@bop_inv_unique (TwoSphereClassMonoid H) x
     (@SphereKanLeftInverse X b K x).1 (@SphereKanRightInverse X b L x).1
     (two_sphere_kan_mul_inverse_l X b H K x)
     (two_sphere_kan_mul_inverse_r X b H L x)).
@@ -150,8 +150,8 @@ Program Definition TwoSphereClassGroup
      GroupOfMonoid M
        {|inv x := (@SphereKanLeftInverse X b K x).1
        ; isInv :=
-           {|mul_inv_l := two_sphere_kan_mul_inverse_l X b H K
-           ; mul_inv_r := _
+           {|inv_l := two_sphere_kan_mul_inverse_l X b H K
+           ; inv_r := _
            |}
        |}.
 Next Obligation.
@@ -176,12 +176,12 @@ Lemma two_sphere_class_group_inverse_choice_eq
   : @inv_resp (TwoSphereClassGroup H K L) ≈f
       @inv_resp (TwoSphereClassGroup H' K' L').
 Proof.
-  intros x. refine (@inv_unique (TwoSphereClassGroup H' K' L') x
+  intros x. refine (inv_unique (S := TwoSphereClassGroup H' K' L') x
     (@inv _ _ _ (Group_hasInv (TwoSphereClassGroup H K L)) x) _).
   transitivity (two_sphere_kan_mul X b H
     (@inv _ _ _ (Group_hasInv (TwoSphereClassGroup H K L)) x) x).
   - exact (two_sphere_kan_composite_choice_eq X b H' H _ x).
-  - exact (@mul_inv_l _ _ _ _
+  - exact (@inv_l _ _ _ _
       (@isInv _ _ _ (Group_hasInv (TwoSphereClassGroup H K L))) x).
 Defined.
 

@@ -21,8 +21,8 @@ Open Scope algebra_scope.
 Minks.Mixin IsSemigroup (S : SetC)
   extends HasMagma S
   :=
-  { mul_assoc (x y z : S)
-    : mul (mul x y) z ≈S mul x (mul y z)
+  { assoc (x y z : S)
+    : bop (bop x y) z ≈S bop x (bop y z)
   }.
 
 (** Pack one setoid, its multiplication and its
@@ -53,27 +53,27 @@ Context {S : Semigroup}.
 (** 左乘将乘积送到保相等映射的复合，
     这是左正则作用中不依赖单位元的部分。 *)
 
-Lemma mul_l_comp (x y : S)
+Lemma bop_l_comp (x y : S)
   : ((x ⋅ y) ⋅−) ≈f ((x ⋅−) ∘r (y ⋅−)).
-Proof. intro z. cbn. apply mul_assoc. Qed.
+Proof. intro z. cbn. apply assoc. Qed.
 
 (** Right multiplication reverses the order in
     the corresponding composition law. *)
 
 (** 右乘在相应复合律中反转次序。 *)
 
-Lemma mul_r_comp (x y : S)
+Lemma bop_r_comp (x y : S)
   : (−⋅ (x ⋅ y)) ≈f ((−⋅ y) ∘r (−⋅ x)).
-Proof. intro z. cbn. symmetry. apply mul_assoc. Qed.
+Proof. intro z. cbn. symmetry. apply assoc. Qed.
 
 (** Left and right multiplication commute as maps, without requiring a
     commutative multiplication operation. *)
 
 (** 左乘与右乘作为映射交换，无须乘法运算本身满足交换律。 *)
 
-Lemma mul_lr_comm (x y : S)
+Lemma bop_lr_comm (x y : S)
   : ((x ⋅−) ∘r (−⋅ y)) ≈f ((−⋅ y) ∘r (x ⋅−)).
-Proof. intro z. cbn. symmetry. apply mul_assoc. Qed.
+Proof. intro z. cbn. symmetry. apply assoc. Qed.
 
 End Multiplication.
 
@@ -88,6 +88,18 @@ End Multiplication.
     固定选定半群 [M] 及其交换性见证。结合律改变括号，交换律只交换中间
     的一对因子。 *)
 
+Lemma comm_l {S : SetC} `{hasMagma : !HasMagma S}
+    `{!IsSemigroup S} `{!IsCommMagma S} (x y z : S)
+  : bop x (bop y z) ≈S bop y (bop x z).
+Proof.
+  rewrite <- assoc, (comm x y), assoc. reflexivity.
+Qed.
+
+(** In a commutative semigroup this also exchanges the two inner
+    factors of a product of pairs. *)
+
+(** 在交换半群中，还可交换两对元素乘积的中间两个因子。 *)
+
 Section Interchange.
 Context {M : Semigroup} `{HC : !IsCommMagma M}.
 
@@ -96,12 +108,10 @@ Context {M : Semigroup} `{HC : !IsCommMagma M}.
 
 (** 两对元素的乘积可以按各自的第一、第二分量重新分组。 *)
 
-Lemma mul_interchange (a b c d : M)
+Lemma interchange (a b c d : M)
   : (a ⋅ b) ⋅ (c ⋅ d) ≈S (a ⋅ c) ⋅ (b ⋅ d).
 Proof.
-  rewrite mul_assoc, <- (mul_assoc b c d),
-    (mul_comm b c), (mul_assoc c b d),
-    <- (mul_assoc a c (b ⋅ d)).
+  rewrite assoc, (comm_l b c d), <- (assoc a c (b ⋅ d)).
   reflexivity.
 Defined.
 

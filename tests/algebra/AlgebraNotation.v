@@ -13,7 +13,7 @@ Fail Open Scope magma_scope.
 Fail Open Scope monoid_scope.
 
 Example delimited_product (M : Magma) (x y : M)
-  : (x ⋅ y)%alg = @mul _ (Magma_hasMagma M) x y.
+  : (x ⋅ y)%alg = @bop _ (Magma_hasMagma M) x y.
 Proof. reflexivity. Qed.
 
 Example default_numeral
@@ -55,14 +55,14 @@ Proof. reflexivity. Qed.
 (** The stronger layers add only the unit and inverse interpretations. *)
 
 Example inherited_unit (M : Monoid)
-  : (1 : M) = @mul_unit _ _ (Monoid_hasUnit M).
+  : (1 : M) = @bop_unit _ _ (Monoid_hasUnit M).
 Proof. reflexivity. Qed.
 
 (** Unit laws infer their selected structure from the expression. *)
 
 Example inferred_unit_laws (M : Monoid) (x : M)
   : 1 ⋅ x ⋅ 1 ≈S x.
-Proof. rewrite mul_unit_l, mul_unit_r. reflexivity. Qed.
+Proof. rewrite unit_l, unit_r. reflexivity. Qed.
 
 Example inherited_inverse (G : Group) (x : G)
   : x⁻¹ = @inv _ _ _ (Group_hasInv G) x.
@@ -70,7 +70,7 @@ Proof. reflexivity. Qed.
 
 Example inverse_precedence (G : Group) (x y : G)
   : x ⋅ y⁻¹
-    = @mul _ (Magma_hasMagma G) x (@inv _ _ _ (Group_hasInv G) y).
+    = @bop _ (Magma_hasMagma G) x (@inv _ _ _ (Group_hasInv G) y).
 Proof. reflexivity. Qed.
 
 Example explicit_natural_numeral
@@ -87,8 +87,8 @@ Fail Check (λ (G : Group) (x : G), x⁻¹).
 Example delimited_group_forms (G : Group) (x y : G)
   : ((x ⋅ y)%alg, ((x ⋅−) y)%alg, ((−⋅ y) x)%alg,
       (1 : G)%alg, (x⁻¹)%alg) =
-      (@mul _ (Magma_hasMagma G) x y, @mul _ (Magma_hasMagma G) x y,
-        @mul _ (Magma_hasMagma G) x y, @mul_unit _ _ (Monoid_hasUnit G),
+      (@bop _ (Magma_hasMagma G) x y, @bop _ (Magma_hasMagma G) x y,
+        @bop _ (Magma_hasMagma G) x y, @bop_unit _ _ (Monoid_hasUnit G),
         @inv _ _ _ (Group_hasInv G) x).
 Proof. reflexivity. Qed.
 
@@ -107,19 +107,19 @@ Section Commutative.
 Context `{C : !@IsCommMagma S M}.
 
 Example sum_only
-  : x + y = @mul S M x y
+  : x + y = @bop S M x y
   := eq_refl.
 
 Example sum_comm
   : x + y ≈S y + x.
-Proof. rewrite mul_comm. reflexivity. Qed.
+Proof. rewrite comm. reflexivity. Qed.
 
 (** A second operation lacks the witness required for addition. *)
 
 Context `{N : !HasMagma S}.
 
 Example selected_sum
-  : x + y = @mul S M x y
+  : x + y = @bop S M x y
   := eq_refl.
 
 End Commutative.
@@ -159,12 +159,12 @@ Context `{N : !HasMagma S} `{V : !@HasUnit S N}
   `{K : !@IsSemigroup S N}.
 
 Example selected_zero
-  : (0 : S) = @mul_unit S M U
+  : (0 : S) = @bop_unit S M U
   := eq_refl.
 
 Example selected_zero_l (x : S)
   : 0 + x ≈S x.
-Proof. apply mul_unit_l. Qed.
+Proof. apply unit_l. Qed.
 
 End CompetingUnits.
 

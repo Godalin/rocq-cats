@@ -203,26 +203,21 @@ End PackedUse.
 
 ## Reusing a theory across operation roles
 
-When several operations share a body of theory, consider a hand-written
-Rocq module functor. Minks tracks component identities and supplies views.
-The library author chooses which theories to combine and which names to
-expose. For a single specialization, apply the general lemma directly.
+Give the original fields and lemmas neutral names such as `bop`, `assoc`
+and `comm`. Keep each law at its weakest sufficient assumptions. A semiring
+can use `unit_r` for multiplication without providing an inverse.
 
-- Select each operation once from a view that distinguishes the roles.
-  For example, use `RingOps_hasAdd` and `RingOps_hasMul` for addition and
-  multiplication. Use the same selection in notation and in the laws.
-- Prove shared results once, parameterized by the selection. Instantiate
-  the functor for each role to expose names such as `Add.assoc` and
-  `Mul.assoc`. Keep laws involving both operations, such as distributivity,
-  in the joint theory.
-- Keep hypotheses on the lemmas that need them. Including inverse laws
-  in `Mul` should still allow `rewrite Mul.unit_r` in a semiring.
-  Applying `Mul.inv_l` requires an inverse for the selected multiplication.
-- Grow the theory in layers with `Include`. A later module can include
-  `Early.Add` and add new laws for the same selection. When both roles
-  grow together, write the extension once as a functor and apply it to
-  `Early.Add` and `Early.Mul`. Clients importing only the earlier layer
-  keep its original interface.
+- Bind notation to the components that distinguish the operations.
+  [Ring.Core](../../theories/Algebra/Ring/Core.v) uses `RingOps_hasAdd`
+  and `RingOps_hasMul`. Apply the shared laws directly. When a rewrite
+  has multiple matches, specify the operands, then the component if
+  needed. See the [mixed rewrites](../../tests/algebra/Ring.v).
+- Keep distributivity and other laws involving both operations in the
+  joint theory. Avoid maintaining separate lists of aliases for each role.
+- If a reusable collection of laws warrants a hand-written Rocq module
+  functor, define it alongside the theory of a single binary operation.
+  Use `Include` to extend the collection as the theory grows. Leave the
+  choice of modules to the library author.
 
 ## Algebra defaults and explicit choices
 

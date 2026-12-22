@@ -16,10 +16,10 @@ Open Scope algebra_scope.
     [G]. Their composites equal the identity pointwise, by associativity
     and the two inverse laws. Thus multiplying by [a] is reversible even
     when [G] is not commutative. The forward map is
-    %\coqref{Cats.Algebra.Magma.Core.mul l resp}
+    %\coqref{Cats.Algebra.Magma.Core.bop l resp}
     {%[(a ⋅−)]%}%; its inverse is
-    %\coqref{Cats.Algebra.Group.Equation.mul l solve resp}
-    {%[mul_l_solve_resp]%}% below.
+    %\coqref{Cats.Algebra.Group.Equation.bop l solve resp}
+    {%[bop_l_solve_resp]%}% below.
 
     For a later equation [p ⋅ q ≈S r ⋅ s], fixing three labels reduces
     solving for the fourth to one of these two equations. This algebraic
@@ -34,10 +34,10 @@ Open Scope algebra_scope.
 
     图中两条箭头是广集 [G] 上的保相等函数。由结合律和两条逆律，
     它们的复合逐点等于恒等函数。因此，即使 [G] 不交换，乘以 [a] 也可逆。
-    正向映射为 %\coqref{Cats.Algebra.Magma.Core.mul l resp}
+    正向映射为 %\coqref{Cats.Algebra.Magma.Core.bop l resp}
     {%[(a ⋅−)]%}%，逆映射为下方的
-    %\coqref{Cats.Algebra.Group.Equation.mul l solve resp}
-    {%[mul_l_solve_resp]%}%。
+    %\coqref{Cats.Algebra.Group.Equation.bop l solve resp}
+    {%[bop_l_solve_resp]%}%。
 
     对方程 [p ⋅ q ≈S r ⋅ s]，固定三个标签后，求第四个就归结为
     这两类方程之一。这一步代数求解本身尚未构造相容的单纯形面族。 *)
@@ -62,57 +62,67 @@ G \arrow[l,shift left=1,"{y\mapsto a^{-1}\cdot y}"]
     固定带选定群结构的广集 [G]。消去与唯一性使用 [G] 的相等，解的见证
     保留在 [Type] 中。 *)
 
-Section Equations.
-Context {G : Group}.
+Section Cancellation.
+Context {G : SetC} `{hasMagma : !HasMagma G}
+  `{!IsSemigroup G} `{!HasUnit G} `{!HasInv G}.
 
 (** Cancel a fixed left factor by multiplying
     with its selected inverse. *)
 
 (** 乘以选定的逆，消去固定的左因子。 *)
 
-Lemma mul_cancel_l (a x y : G)
-    (H : a ⋅ x ≈S a ⋅ y)
+Lemma cancel_l (a x y : G)
+    (H : bop a x ≈S bop a y)
   : x ≈S y.
 Proof.
-  transitivity (a⁻¹ ⋅ (a ⋅ x)).
-  - symmetry. rewrite <- mul_assoc, mul_inv_l, mul_unit_l.
+  transitivity (bop (inv a) (bop a x)).
+  - symmetry. rewrite <- assoc, inv_l, unit_l.
     reflexivity.
-  - rewrite H, <- mul_assoc, mul_inv_l, mul_unit_l. reflexivity.
+  - rewrite H, <- assoc, inv_l, unit_l. reflexivity.
 Defined.
 
 (** Cancel a fixed right factor; no exchange of factors is used. *)
 
 (** 消去固定的右因子，不交换因子。 *)
 
-Lemma mul_cancel_r (a x y : G)
-    (H : x ⋅ a ≈S y ⋅ a)
+Lemma cancel_r (a x y : G)
+    (H : bop x a ≈S bop y a)
   : x ≈S y.
 Proof.
-  transitivity ((x ⋅ a) ⋅ a⁻¹).
-  - symmetry. rewrite mul_assoc, mul_inv_r, mul_unit_r.
+  transitivity (bop (bop x a) (inv a)).
+  - symmetry. rewrite assoc, inv_r, unit_r.
     reflexivity.
-  - rewrite H, mul_assoc, mul_inv_r, mul_unit_r. reflexivity.
+  - rewrite H, assoc, inv_r, unit_r. reflexivity.
 Defined.
+
+End Cancellation.
+
+(** Fix a group to package the selected solutions as maps. *)
+
+(** 固定一个群，将选定解打包成映射。 *)
+
+Section Equations.
+Context {G : Group}.
 
 (** The inverse on the left gives an actual
     solution of left multiplication. *)
 
 (** 在左侧乘以逆，给出左乘方程的实际解。 *)
 
-Lemma mul_l_solution (a b : G)
+Lemma bop_l_solution (a b : G)
   : a ⋅ (a⁻¹ ⋅ b) ≈S b.
 Proof.
-  rewrite <- mul_assoc, mul_inv_r, mul_unit_l. reflexivity.
+  rewrite <- assoc, inv_r, unit_l. reflexivity.
 Defined.
 
 (** The inverse on the right solves right multiplication. *)
 
 (** 在右侧乘以逆，解出右乘方程。 *)
 
-Lemma mul_r_solution (a b : G)
+Lemma bop_r_solution (a b : G)
   : (b ⋅ a⁻¹) ⋅ a ≈S b.
 Proof.
-  rewrite mul_assoc, mul_inv_l, mul_unit_r. reflexivity.
+  rewrite assoc, inv_l, unit_r. reflexivity.
 Defined.
 
 (** Select the left-multiplication solution, its equation and its full
@@ -121,16 +131,16 @@ Defined.
 (** 选取左乘方程的解、方程见证及完整唯一性；
     第一投影计算为 [a⁻¹ ⋅ b]。 *)
 
-Definition GroupMulLSolution (a b : G)
+Definition GroupBopLSolution (a b : G)
   : ∃ x : G, is_unique (R := carrier_equiv G) (λ x, a ⋅ x ≈S b) x.
 Proof.
   exists (a⁻¹ ⋅ b).
   refine {|this := _
           ; that := _
           |}.
-  - apply mul_l_solution.
-  - intros x H. apply (mul_cancel_l a).
-    rewrite H. symmetry. apply mul_l_solution.
+  - apply bop_l_solution.
+  - intros x H. apply (cancel_l a).
+    rewrite H. symmetry. apply bop_l_solution.
 Defined.
 
 (** Select the right-multiplication solution in the same specified
@@ -138,16 +148,16 @@ Defined.
 
 (** 在同一指定相等中选取右乘方程的解；第一投影计算为 [b ⋅ a⁻¹]。 *)
 
-Definition GroupMulRSolution (a b : G)
+Definition GroupBopRSolution (a b : G)
   : ∃ x : G, is_unique (R := carrier_equiv G) (λ x, x ⋅ a ≈S b) x.
 Proof.
   exists (b ⋅ a⁻¹).
   refine {|this := _
           ; that := _
           |}.
-  - apply mul_r_solution.
-  - intros x H. apply (mul_cancel_r a).
-    rewrite H. symmetry. apply mul_r_solution.
+  - apply bop_r_solution.
+  - intros x H. apply (cancel_r a).
+    rewrite H. symmetry. apply bop_r_solution.
 Defined.
 
 (** Varying the right-hand side preserves its equality. The selected
@@ -157,9 +167,9 @@ Defined.
 (** 改变方程右端保持其相等；复用固定因子已选定的逆，不重新作选择。 *)
 
 #[program]
-Definition mul_l_solve_resp (a : G)
+Definition bop_l_solve_resp (a : G)
   : G →r G
-  := MakeFunS_resp {|resp_func b := (GroupMulLSolution a b).1|}.
+  := MakeFunS_resp {|resp_func b := (GroupBopLSolution a b).1|}.
 Next Obligation.
   intros b c H. cbn. rewrite H. reflexivity.
 Defined.
@@ -169,9 +179,9 @@ Defined.
 (** 固定右因子时的保相等求解映射。 *)
 
 #[program]
-Definition mul_r_solve_resp (a : G)
+Definition bop_r_solve_resp (a : G)
   : G →r G
-  := MakeFunS_resp {|resp_func b := (GroupMulRSolution a b).1|}.
+  := MakeFunS_resp {|resp_func b := (GroupBopRSolution a b).1|}.
 Next Obligation.
   intros b c H. cbn. rewrite H. reflexivity.
 Defined.
@@ -181,8 +191,8 @@ Defined.
 (** 改变固定左因子也保持求解映射的相等。 *)
 
 #[global]
-Instance mul_l_solve_proper
-  : Proper (carrier_equiv G ==> FunEq) mul_l_solve_resp.
+Instance bop_l_solve_proper
+  : Proper (carrier_equiv G ==> FunEq) bop_l_solve_resp.
 Proof.
   intros a a' H b. cbn. rewrite H. reflexivity.
 Defined.
@@ -192,8 +202,8 @@ Defined.
 (** 改变固定右因子保持右乘求解映射的相等。 *)
 
 #[global]
-Instance mul_r_solve_proper
-  : Proper (carrier_equiv G ==> FunEq) mul_r_solve_resp.
+Instance bop_r_solve_proper
+  : Proper (carrier_equiv G ==> FunEq) bop_r_solve_resp.
 Proof.
   intros a a' H b. cbn. rewrite H. reflexivity.
 Defined.
@@ -203,20 +213,20 @@ Defined.
 
 (** 对选定左乘解作乘法，恢复方程右端。 *)
 
-Lemma mul_l_solve_β (a : G)
-  : (a ⋅−) ∘r mul_l_solve_resp a ≈f id_resp.
-Proof. intro b. exact (this (GroupMulLSolution a b).2). Defined.
+Lemma bop_l_solve_β (a : G)
+  : (a ⋅−) ∘r bop_l_solve_resp a ≈f id_resp.
+Proof. intro b. exact (this (GroupBopLSolution a b).2). Defined.
 
 (** Solving after left multiplication recovers
     the input, by uniqueness. *)
 
 (** 由唯一性，先左乘再求解即可恢复输入。 *)
 
-Lemma mul_l_solve_η (a : G)
-  : mul_l_solve_resp a ∘r (a ⋅−) ≈f id_resp.
+Lemma bop_l_solve_η (a : G)
+  : bop_l_solve_resp a ∘r (a ⋅−) ≈f id_resp.
 Proof.
   intro x. symmetry.
-  apply (that (GroupMulLSolution a (a ⋅ x)).2 x).
+  apply (that (GroupBopLSolution a (a ⋅ x)).2 x).
   reflexivity.
 Defined.
 
@@ -224,19 +234,19 @@ Defined.
 
 (** 右乘方程的解满足同样的求值律。 *)
 
-Lemma mul_r_solve_β (a : G)
-  : (−⋅ a) ∘r mul_r_solve_resp a ≈f id_resp.
-Proof. intro b. exact (this (GroupMulRSolution a b).2). Defined.
+Lemma bop_r_solve_β (a : G)
+  : (−⋅ a) ∘r bop_r_solve_resp a ≈f id_resp.
+Proof. intro b. exact (this (GroupBopRSolution a b).2). Defined.
 
 (** Uniqueness also gives the right-multiplication round trip. *)
 
 (** 唯一性也给出右乘情形的往返律。 *)
 
-Lemma mul_r_solve_η (a : G)
-  : mul_r_solve_resp a ∘r (−⋅ a) ≈f id_resp.
+Lemma bop_r_solve_η (a : G)
+  : bop_r_solve_resp a ∘r (−⋅ a) ≈f id_resp.
 Proof.
   intro x. symmetry.
-  apply (that (GroupMulRSolution a (x ⋅ a)).2 x).
+  apply (that (GroupBopRSolution a (x ⋅ a)).2 x).
   reflexivity.
 Defined.
 

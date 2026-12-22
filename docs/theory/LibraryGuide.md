@@ -98,6 +98,8 @@ and dependent type theory.
 
 - [Semirings, rngs and rings](../../theories/Algebra/Ring/Core.v) share
   one setoid with distinct additive and multiplicative operations.
+  In `ring_scope`, addition and multiplication share the same general laws.
+  For example, `rewrite unit_l, unit_r` reduces `(0 + x) ⋅ 1` to `x` in a semiring.
   [Natural numbers](../../theories/Instance/Nat/Semiring.v) supply the
   semiring laws directly. In a rng, distributivity and additive
   cancellation imply both zero laws.

@@ -141,10 +141,10 @@ Definition class_magma
       three_choice.
 
 Example magma_associates (x y z : BoolCocycleSphereClassS)
-  : @mul _ (Magma_hasMagma class_magma)
-    (@mul _ (Magma_hasMagma class_magma) x y) z
-    ≈S @mul _ (Magma_hasMagma class_magma) x
-        (@mul _ (Magma_hasMagma class_magma) y z).
+  : @bop _ (Magma_hasMagma class_magma)
+    (@bop _ (Magma_hasMagma class_magma) x y) z
+    ≈S @bop _ (Magma_hasMagma class_magma) x
+        (@bop _ (Magma_hasMagma class_magma) y z).
 Proof.
   exact (two_sphere_kan_mul_assoc BoolCocycleModel
     (two_cocycle_simplex_unit (M := BoolS_Monoid) 0) three_choice x y z).

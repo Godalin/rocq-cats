@@ -85,9 +85,9 @@ Definition RegularModule (R : Ring)
     ; scale_add := _
     ; scale_sum := _
     |}.
-Next Obligation. apply mul_proper. Qed.
-Next Obligation. apply mul_unit_l. Qed.
-Next Obligation. apply mul_assoc. Qed.
+Next Obligation. apply bop_proper. Qed.
+Next Obligation. apply unit_l. Qed.
+Next Obligation. apply assoc. Qed.
 Next Obligation. apply mul_add_r. Qed.
 Next Obligation. apply mul_add_l. Qed.
 
@@ -128,12 +128,12 @@ Qed.
 #[global, program]
 Instance scale_resp_IsMagmaMap (a : R)
   : IsMagmaMap V V (scale_resp a)
-  := {|map_mul := scale_sum a|}.
+  := {|map_bop := scale_sum a|}.
 
 #[global, program]
 Instance orbit_resp_IsMagmaMap (x : V)
   : IsMagmaMap (AbGroupOfHasAbGroup R) V (orbit_resp x)
-  := {|map_mul := _|}.
+  := {|map_bop := _|}.
 Next Obligation. apply scale_add. Qed.
 
 Lemma scale_zero_l (x : V)
@@ -142,7 +142,7 @@ Proof. exact (additive_zero (orbit_resp_IsMagmaMap x)). Qed.
 
 Lemma scale_zero_r (a : R)
   : a • 0 ≈S 0.
-Proof. exact (map_one (f := scale_resp a)). Qed.
+Proof. exact (map_unit (f := scale_resp a)). Qed.
 
 Lemma scale_neg_l (a : R) (x : V)
   : (- a) • x ≈S - (a • x).

@@ -6,7 +6,7 @@ From Cats Require Import
   Instance.Set.Core.
 
 #[local]
-Open Scope algebra_scope.
+Open Scope ring_scope.
 #[local]
 Open Scope linear_scope.
 
@@ -80,7 +80,7 @@ Qed.
 Next Obligation.
   intros f a. transitivity (f ((a : R) ⋅ 1)).
   - symmetry. exact (map_scale (f := f) a (1 : R)).
-  - apply (func_proper f). apply mul_unit_r.
+  - apply (func_proper f). apply unit_r.
 Qed.
 Next Obligation. intro x. apply scale_one. Qed.
 

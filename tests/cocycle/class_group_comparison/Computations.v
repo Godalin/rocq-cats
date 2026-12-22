@@ -62,7 +62,7 @@ Definition class_commutativity
 (** The general comparison consumes the exact generic group multiplication. *)
 
 Example products_agree (x y : BoolCocycleSphereClassS)
-  : @mul _ (Magma_hasMagma class_magma) x y
+  : @bop _ (Magma_hasMagma class_magma) x y
     ≈S (cocycle_two_sphere_mul (M := BoolS_Monoid)) x y.
 Proof. exact (cocycle_kan_mul_eq three_choice x y). Defined.
 
@@ -75,24 +75,25 @@ Proof. exact (cocycle_kan_left_inverse_eq (M := BoolS_Group) left_choice x). Def
 
 Example decoding_preserves_product (x y : BoolCocycleSphereClassS)
   : (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid))
-    (@mul _ (Magma_hasMagma class_magma) x y)
+    (@bop _ (Magma_hasMagma class_magma) x y)
     ≈S (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid)) x ⋅
         (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid)) y.
 Proof. exact (cocycle_kan_mul_value three_choice x y). Defined.
 
 Example encoding_preserves_product (a b : bool)
   : (cocycle_two_sphere_class_resp (M := BoolS_Monoid)) ((a : BoolS_Monoid) ⋅ b) ≈S
-      @mul _ (Magma_hasMagma class_magma)
+      @bop _ (Magma_hasMagma class_magma)
         (cocycle_two_sphere_class_resp (M := BoolS_Monoid) a) (cocycle_two_sphere_class_resp (M := BoolS_Monoid) b).
 Proof. exact (cocycle_kan_class_mul three_choice a b). Defined.
 
 (** The new property proves the model law on that same inherited magma. *)
 
 Example model_multiplication_commutes (x y : BoolCocycleSphereClassS)
-  : @mul _ (Magma_hasMagma class_magma) x y
-    ≈S @mul _ (Magma_hasMagma class_magma) y x.
+  : @bop _ (Magma_hasMagma class_magma) x y
+    ≈S @bop _ (Magma_hasMagma class_magma) y x.
 Proof.
-  exact (@mul_comm class_group (Group_hasMagma class_group) class_commutativity x y).
+  exact (@comm class_group (Group_hasMagma class_group)
+    class_commutativity x y).
 Defined.
 
 (** Preserve actual Kan computations while reading their coefficients. *)
@@ -100,7 +101,7 @@ Defined.
 Definition product_values (a b : bool)
   : bool * bool
   := (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid)
-        (@mul _ (Magma_hasMagma class_magma)
+        (@bop _ (Magma_hasMagma class_magma)
           (cocycle_two_sphere_resp (M := BoolS_Monoid) a) (cocycle_two_sphere_resp (M := BoolS_Monoid) b)),
       (cocycle_two_sphere_class_value_resp (M := BoolS_Monoid))
         (cocycle_two_sphere_mul (M := BoolS_Monoid)

@@ -59,8 +59,8 @@ Definition MonoidMapF {M N : Monoid}
       |}
     |}.
 Next Obligation. exact (func_proper f). Qed.
-Next Obligation. apply map_one. Qed.
-Next Obligation. apply map_mul. Qed.
+Next Obligation. apply map_unit. Qed.
+Next Obligation. apply map_bop. Qed.
 
 #[program]
 Definition MonoidOneObjF
@@ -95,7 +95,7 @@ Definition one_monoid_map {C D : OneObj}
     (F : Fct C D)
   : MonoidMap (OneObjMonoid C) (OneObjMonoid D)
   := MakeMonoidMap (MakeFunS_resp {|resp_func := one_map F|})
-    {|map_mul := _|} {|map_one := _|}.
+    {|map_bop := _|} {|map_unit := _|}.
 Next Obligation.
   change (sole_arrow (fmap F (x ∘ y))
     ≈ sole_arrow (fmap F x) ∘ sole_arrow (fmap F y)).

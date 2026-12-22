@@ -103,8 +103,8 @@ Definition moved (E : @carrier_equiv WitnessS false true)
 Definition product_cylinder
   : TwoSphereCylinderHomotopy W true
       (moved true
-        (@mul _ (Magma_hasMagma (G false false true false)) x y))
-      (@mul _ (Magma_hasMagma (G true true false true))
+        (@bop _ (Magma_hasMagma (G false false true false)) x y))
+      (@bop _ (Magma_hasMagma (G true true false true))
         (moved true x) (moved true y))
   := two_sphere_cylinder_change_base_mul W
       (choices fin_first false) (choices fin_first⁺ true)
@@ -130,8 +130,8 @@ Definition inverse_cylinder
 Definition unit_cylinder
   : TwoSphereCylinderHomotopy W true
       (moved true
-        (@mul_unit _ _ (Monoid_hasUnit (G false false true false))))
-      (@mul_unit _ _ (Monoid_hasUnit (G true true false true)))
+        (@bop_unit _ _ (Monoid_hasUnit (G false false true false))))
+      (@bop_unit _ _ (Monoid_hasUnit (G true true false true)))
   := @two_sphere_cylinder_change_base_unit W
       (choices fin_first false) (choices fin_first⁺ true)
       (choices fin_first true) (choices fin_first⁺ false) false true true.
@@ -176,16 +176,16 @@ Definition comparison
 Example transport_and_operations_compute
   : ((moved true y).1, (moved false y).1,
      (moved true
-       (@mul _ (Magma_hasMagma (G false false true false)) x y)).1,
-     (@mul _ (Magma_hasMagma (G true true false true))
+       (@bop _ (Magma_hasMagma (G false false true false)) x y)).1,
+     (@bop _ (Magma_hasMagma (G true true false true))
        (moved true x) (moved true y)).1,
      (moved false
        (@inv _ _ _ (Group_hasInv (G false false true false)) x)).1,
      (@inv _ _ _ (Group_hasInv (G true true false true))
        (moved false x)).1,
      (moved true
-       (@mul_unit _ _ (Monoid_hasUnit (G false false true false)))).1,
-     (@mul_unit _ _ (Monoid_hasUnit (G true true false true))).1) =
+       (@bop_unit _ _ (Monoid_hasUnit (G false false true false)))).1,
+     (@bop_unit _ _ (Monoid_hasUnit (G true true false true))).1) =
     (true, true, false, true, false, true, false, true).
 Proof. vm_compute. reflexivity. Defined.
 
@@ -241,8 +241,8 @@ Local Transparent TwoSphereClassCylinder TwoSphereCylinderEquivalence.
 
 Fail Definition product_not_native
   : moved true
-    (@mul _ (Magma_hasMagma (G false false true false)) x y)
-    = @mul _ (Magma_hasMagma (G true true false true))
+    (@bop _ (Magma_hasMagma (G false false true false)) x y)
+    = @bop _ (Magma_hasMagma (G true true false true))
         (moved true x) (moved true y)
   := ltac:(vm_compute; reflexivity).
 Fail Definition inverse_not_native
@@ -252,8 +252,8 @@ Fail Definition inverse_not_native
   := ltac:(vm_compute; reflexivity).
 Fail Definition unit_not_native
   : moved true
-    (@mul_unit _ _ (Monoid_hasUnit (G false false true false)))
-    = @mul_unit _ _ (Monoid_hasUnit (G true true false true))
+    (@bop_unit _ _ (Monoid_hasUnit (G false false true false)))
+    = @bop_unit _ _ (Monoid_hasUnit (G true true false true))
   := ltac:(vm_compute; reflexivity).
 
 (** ** The Actual Nonzero Cocycle Sphere
@@ -360,7 +360,7 @@ Local Transparent TwoSphereClassCylinder TwoSphereCylinderEquivalence.
 
 Definition transported_nonzero_not_unit
   : ¬ ((model_mapped bool_cocycle_sphere : CZ)
-       ≈S @mul_unit _ _ (Monoid_hasUnit GZ)).
+       ≈S @bop_unit _ _ (Monoid_hasUnit GZ)).
 Proof.
   intros E. pose proof (@func_proper CZ BoolS value _ _ E) as H.
   change (true = false) in H. discriminate H.

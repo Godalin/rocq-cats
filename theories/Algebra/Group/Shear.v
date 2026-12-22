@@ -54,13 +54,13 @@ Definition CommMonoidShearF
     |}.
 Next Obligation.
   intros [a b] [c d] [E F]. split; cbn.
-  - apply mul_proper; assumption.
+  - apply bop_proper; assumption.
   - exact F.
 Qed.
-Next Obligation. split; [apply mul_unit_l | reflexivity]. Qed.
+Next Obligation. split; [apply unit_l | reflexivity]. Qed.
 Next Obligation.
   split; [| reflexivity].
-  apply mul_interchange.
+  apply interchange.
 Qed.
 
 End Forward.
@@ -95,20 +95,20 @@ Definition CommGroupShearInvF
     |}.
 Next Obligation.
   intros [a b] [c d] [E F]. split; cbn.
-  - apply mul_proper; [exact E |].
+  - apply bop_proper; [exact E |].
     rewrite F. reflexivity.
   - exact F.
 Qed.
 Next Obligation.
   split; [| reflexivity]. change (1 ⋅ (1 : G)⁻¹ ≈S 1).
-  rewrite inv_unit, mul_unit_l. reflexivity.
+  rewrite inv_unit, unit_l. reflexivity.
 Qed.
 Next Obligation.
   split; [| reflexivity].
   change ((fst f ⋅ fst g) ⋅ (snd f ⋅ snd g)⁻¹
     ≈S (fst f ⋅ (snd f)⁻¹) ⋅ (fst g ⋅ (snd g)⁻¹)).
-  rewrite (inv_mul_comm (G := G)).
-  apply mul_interchange.
+  rewrite (inv_bop_comm (G := G)).
+  apply interchange.
 Qed.
 
 (** The selected reverse cancels the forward shear pointwise. *)
@@ -120,7 +120,7 @@ Lemma comm_group_shear_l (x : P)
 Proof.
   destruct x as [a b]. split; [| reflexivity].
   change ((a ⋅ b) ⋅ b⁻¹ ≈S a).
-  rewrite mul_assoc, mul_inv_r, mul_unit_r. reflexivity.
+  rewrite assoc, inv_r, unit_r. reflexivity.
 Qed.
 
 (** Forward shear cancels the same selected reverse pointwise. *)
@@ -132,7 +132,7 @@ Lemma comm_group_shear_r (x : P)
 Proof.
   destruct x as [a b]. split; [| reflexivity].
   change ((a ⋅ b⁻¹) ⋅ b ≈S a).
-  rewrite mul_assoc, mul_inv_l, mul_unit_r. reflexivity.
+  rewrite assoc, inv_l, unit_r. reflexivity.
 Qed.
 
 End Reverse.

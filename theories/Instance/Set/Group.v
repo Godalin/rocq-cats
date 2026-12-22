@@ -38,8 +38,8 @@ Qed.
 
 (** 即使广集相等有多个见证，这两个投影也计算为原来给定的定律见证。 *)
 
-Next Obligation. intro x. exact (mul_inv_l (x : G)). Defined.
-Next Obligation. intro x. exact (mul_inv_r (x : G)). Defined.
+Next Obligation. intro x. exact (inv_l (x : G)). Defined.
+Next Obligation. intro x. exact (inv_r (x : G)). Defined.
 
 (** Evaluate the inverse diagrams at an arbitrary element. *)
 
@@ -49,9 +49,9 @@ Program Definition SetObjGroup (A : GroupObj SetCat) : Group
   := GroupOfMonoid (SetObjMonoid A)
     {|inv := inv[A]
     ; isInv :=
-      {|mul_inv_l := group_obj_inv_l (isGroupObj
+      {|inv_l := group_obj_inv_l (isGroupObj
         (GroupObj_hasGroupObj A))
-      ; mul_inv_r :=
+      ; inv_r :=
         group_obj_inv_r (isGroupObj (GroupObj_hasGroupObj A))
       |}
     |}.

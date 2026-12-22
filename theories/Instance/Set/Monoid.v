@@ -60,9 +60,9 @@ Program Definition SetMonoidObj
         ; monoid_obj_assoc := _
         |}
     |}.
-Next Obligation. intros [u x]. exact (mul_unit_l x). Qed.
-Next Obligation. intros [x u]. exact (mul_unit_r x). Qed.
-Next Obligation. intros [[x y] z]. exact (mul_assoc x y z). Qed.
+Next Obligation. intros [u x]. exact (unit_l x). Qed.
+Next Obligation. intros [x u]. exact (unit_r x). Qed.
+Next Obligation. intros [[x y] z]. exact (assoc x y z). Qed.
 
 End SetMonoid.
 
@@ -84,8 +84,8 @@ Context (A : MonoidObj SetCat).
 
 Program Definition SetObjMagma : Magma
   := MakeMagma (A : SetCat)
-    {|mul x y := m[A] (x,y)
-    ; mul_proper := _
+    {|bop x y := m[A] (x,y)
+    ; bop_proper := _
     |}.
 Next Obligation.
   intros x x' E y y' H.
@@ -93,17 +93,17 @@ Next Obligation.
 Qed.
 
 Program Definition SetObjSemigroup : Semigroup
-  := SemigroupOfMagma SetObjMagma {|mul_assoc := _|}.
+  := SemigroupOfMagma SetObjMagma {|assoc := _|}.
 Next Obligation.
   exact (monoid_obj_assoc (isMonoidObj A) ((x,y),z)).
 Qed.
 
 Program Definition SetObjMonoid : Monoid
   := MonoidOfSemigroup SetObjSemigroup
-    {|mul_unit := e[A] tt
+    {|bop_unit := e[A] tt
     ; isUnit :=
-      {|mul_unit_l := _
-      ; mul_unit_r := _
+      {|unit_l := _
+      ; unit_r := _
       |}
     |}.
 Next Obligation. exact (monoid_obj_unit_l (isMonoidObj A) (tt,x)). Qed.
@@ -198,7 +198,7 @@ Program Definition SetMonoidRoundtripN
   : SetObjMonoidF ∘F SetMonoidObjF ⇒ @IdF MonoidCat
   := MakeNat
     {|nt M := MakeMonoidMap id_resp
-        {|map_mul := _|} {|map_one := _|}|}
+        {|map_bop := _|} {|map_unit := _|}|}
     {|nat_naturality := _|}.
 Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.

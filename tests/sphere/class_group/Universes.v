@@ -110,7 +110,7 @@ Definition lower_unique
     (E : two_sphere_kan_mul X b H y x ≈S
       (two_sphere_base X b : TwoSphereClassS X b))
   : y ≈S @inv _ _ _ (Group_hasInv (TwoSphereClassGroup X b H K L)) x
-  := @inv_unique (TwoSphereClassGroup X b H K L) x y E.
+  := inv_unique (S := TwoSphereClassGroup X b H K L) x y E.
 
 (** The existing Semigroup interface retains independently sized classes. *)
 
@@ -203,6 +203,6 @@ Definition higher_unique
     (E : two_sphere_kan_mul X b H y x ≈S
       (two_sphere_base X b : TwoSphereClassS X b))
   : y ≈S @inv _ _ _ (Group_hasInv (TwoSphereClassGroup X b H K L)) x
-  := @inv_unique (TwoSphereClassGroup X b H K L) x y E.
+  := inv_unique (S := TwoSphereClassGroup X b H K L) x y E.
 
 End StrictSizes.

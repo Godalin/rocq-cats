@@ -103,7 +103,7 @@ Global Instance cocycle_two_sphere_mul_proper
   : Proper ([≈S] ==> [≈S] ==> [≈S]) cocycle_two_sphere_mul.
 Proof.
   intros x x' E y y' F. apply func_proper.
-  apply (@mul_proper _ (Magma_hasMagma M));
+  apply (@bop_proper _ (Magma_hasMagma M));
     apply func_proper; assumption.
 Defined.
 
@@ -114,8 +114,8 @@ Defined.
 Program Definition cocycle_two_sphere_Magma
   : Magma
   := MakeMagma Q
-    {|mul := cocycle_two_sphere_mul
-    ; mul_proper := _
+    {|bop := cocycle_two_sphere_mul
+    ; bop_proper := _
     |}.
 
 (** Associativity follows by decoding, using the coefficient law. *)
@@ -128,7 +128,7 @@ Lemma cocycle_two_sphere_mul_assoc (x y z : Q)
 Proof.
   apply (snd (cocycle_two_sphere_class_eq_iff _ _)).
   repeat rewrite cocycle_two_sphere_mul_value.
-  apply (@mul_assoc _ _ (Semigroup_isSemigroup M)).
+  apply (@assoc _ _ (Semigroup_isSemigroup M)).
 Defined.
 
 (** Keep exactly the selected magma as the semigroup's parent. *)
@@ -139,7 +139,7 @@ Program Definition cocycle_two_sphere_Semigroup
   : Semigroup
   := let M := MakeMagma Q (Magma_hasMagma cocycle_two_sphere_Magma) in
      SemigroupOfMagma M
-       {|mul_assoc (x y z : Q) := cocycle_two_sphere_mul_assoc x y z|}.
+       {|assoc (x y z : Q) := cocycle_two_sphere_mul_assoc x y z|}.
 
 (** The constant sphere is a left unit in generated class equality. *)
 
@@ -157,7 +157,7 @@ Proof.
     cocycle_two_sphere_class_value_resp x).
   change ((1 : M) ⋅ cocycle_two_sphere_class_value_resp x ≈S
     cocycle_two_sphere_class_value_resp x).
-  apply (@mul_unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))).
+  apply (@unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))).
 Defined.
 
 (** The same constant sphere is a right unit. *)
@@ -176,7 +176,7 @@ Proof.
     cocycle_two_sphere_class_value_resp x).
   change (cocycle_two_sphere_class_value_resp x ⋅ (1 : M) ≈S
     cocycle_two_sphere_class_value_resp x).
-  apply (@mul_unit_r _ _ _ (@isUnit _ _ (Monoid_hasUnit M))).
+  apply (@unit_r _ _ _ (@isUnit _ _ (Monoid_hasUnit M))).
 Defined.
 
 (** A chosen monoid with the actual base sphere as its unit. *)
@@ -189,10 +189,10 @@ Program Definition cocycle_two_sphere_Monoid
       (MakeMagma Q (Magma_hasMagma cocycle_two_sphere_Magma))
       (Semigroup_isSemigroup cocycle_two_sphere_Semigroup) in
      MonoidOfSemigroup S
-       {|mul_unit := two_sphere_base Z (two_cocycle_simplex_unit 0)
+       {|bop_unit := two_sphere_base Z (two_cocycle_simplex_unit 0)
        ; isUnit :=
-           {|mul_unit_l := cocycle_two_sphere_unit_l
-           ; mul_unit_r := cocycle_two_sphere_unit_r
+           {|unit_l := cocycle_two_sphere_unit_l
+           ; unit_r := cocycle_two_sphere_unit_r
            |}
        |}.
 
@@ -234,11 +234,11 @@ Proof.
     two_cocycle_triangle_value_resp (d[Z; 2; fin_first⁺] w) ≈S
     two_cocycle_triangle_value_resp (d[Z; 2; fin_first] w) ⋅
     two_cocycle_triangle_value_resp (d[Z; 2; fin_first⁺⁺] w)) in E.
-  rewrite V0, (@mul_unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))) in E.
+  rewrite V0, (@unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))) in E.
   transitivity (two_cocycle_triangle_value_resp
       (d[Z; 2; fin_first⁺⁺⁺] w) ⋅
     two_cocycle_triangle_value_resp (d[Z; 2; fin_first⁺] w)).
-  - apply (@mul_proper _ (Magma_hasMagma M));
+  - apply (@bop_proper _ (Magma_hasMagma M));
     symmetry; apply func_proper; assumption.
   - transitivity (two_cocycle_triangle_value_resp
       (d[Z; 2; fin_first⁺⁺] w)); [exact E |].
@@ -258,7 +258,7 @@ Proof.
   assert (E : cocycle_two_sphere_value_resp x ⋅
       cocycle_two_sphere_value_resp y ≈S
       1 ⋅ cocycle_two_sphere_value_resp z).
-  { rewrite (@mul_unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))).
+  { rewrite (@unit_l _ _ _ (@isUnit _ _ (Monoid_hasUnit M))).
     exact H. }
   exists {|lower := TetrahedronTwoCocycle
     (cocycle_two_sphere_value_resp x) (cocycle_two_sphere_value_resp y)
@@ -491,7 +491,7 @@ Lemma cocycle_two_sphere_inv_l (x : Q)
 Proof.
   apply (snd (cocycle_two_sphere_class_eq_iff _ _)).
   rewrite cocycle_two_sphere_mul_value, cocycle_two_sphere_inv_value,
-    (@mul_inv_l _ _ _ _ (@isInv _ _ _ (Group_hasInv M))).
+    (@inv_l _ _ _ _ (@isInv _ _ _ (Group_hasInv M))).
   symmetry. apply cocycle_constant_triangle_value.
 Defined.
 
@@ -505,7 +505,7 @@ Lemma cocycle_two_sphere_inv_r (x : Q)
 Proof.
   apply (snd (cocycle_two_sphere_class_eq_iff _ _)).
   rewrite cocycle_two_sphere_mul_value, cocycle_two_sphere_inv_value,
-    (@mul_inv_r _ _ _ _ (@isInv _ _ _ (Group_hasInv M))).
+    (@inv_r _ _ _ _ (@isInv _ _ _ (Group_hasInv M))).
   symmetry. apply cocycle_constant_triangle_value.
 Defined.
 
@@ -523,8 +523,8 @@ Program Definition cocycle_two_sphere_Group
      GroupOfMonoid M
        {|inv (x : Q) := cocycle_two_sphere_inv x
        ; isInv :=
-           {|mul_inv_l (x : Q) := cocycle_two_sphere_inv_l x
-           ; mul_inv_r (x : Q) := cocycle_two_sphere_inv_r x
+           {|inv_l (x : Q) := cocycle_two_sphere_inv_l x
+           ; inv_r (x : Q) := cocycle_two_sphere_inv_r x
            |}
        |}.
 
@@ -574,7 +574,7 @@ Lemma cocycle_two_sphere_mul_comm (x y : Q)
 Proof.
   apply (snd (cocycle_two_sphere_class_eq_iff _ _)).
   repeat rewrite cocycle_two_sphere_mul_value.
-  exact (@mul_comm M (Monoid_hasMagma M) HC _ _).
+  exact (@comm M (Monoid_hasMagma M) HC _ _).
 Defined.
 
 (** Commutativity of the selected class multiplication. *)
@@ -584,7 +584,7 @@ Defined.
 Program Definition cocycle_two_sphere_IsCommMagma
   : @IsCommMagma Q (Magma_hasMagma cocycle_two_sphere_Magma)
   :=
-  {|mul_comm (x y : Q) := cocycle_two_sphere_mul_comm x y
+  {|comm (x y : Q) := cocycle_two_sphere_mul_comm x y
   |}.
 
 End SphereCommutativity.

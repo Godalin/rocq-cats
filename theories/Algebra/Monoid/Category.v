@@ -29,10 +29,10 @@ Definition MonoidOneObjCat@{u p l o}
     {|CatHomSet _ _ := M
     ; cat_id _ := 1
     ; cat_comp _ _ _ g f := g ⋅ f
-    ; cat_comp_proper _ _ _ := mul_proper
-    ; cat_comp_id_r _ _ := mul_unit_r
-    ; cat_comp_id_l _ _ := mul_unit_l
-    ; cat_comp_assoc _ _ _ _ := mul_assoc
+    ; cat_comp_proper _ _ _ := bop_proper
+    ; cat_comp_id_r _ _ := unit_r
+    ; cat_comp_id_l _ _ := unit_l
+    ; cat_comp_assoc _ _ _ _ := assoc
     |}.
 
 (** Use the smallest object universe by default. Repeated occurrences
@@ -57,10 +57,10 @@ Instance EndMagma_HasUnit
     (C : Cat) (X : C)
   : HasUnit (EndMagma C X)
   :=
-  {|mul_unit := id[X]
+  {|bop_unit := id[X]
   ; isUnit :=
-    {|mul_unit_l := comp_id_l
-    ; mul_unit_r := comp_id_r
+    {|unit_l := comp_id_l
+    ; unit_r := comp_id_r
     |}
   |}.
 

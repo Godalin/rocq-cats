@@ -31,9 +31,9 @@ Notation "- x"
 
 (** 群乘法满足交换律时，取逆按原有次序保持乘积。 *)
 
-Lemma inv_mul_comm {G : Group}
+Lemma inv_bop_comm {G : Group}
     `{HC : !IsCommMagma G} (x y : G)
   : (x ⋅ y)⁻¹ ≈S x⁻¹ ⋅ y⁻¹.
 Proof.
-  rewrite inv_mul. apply mul_comm.
+  rewrite inv_bop. apply comm.
 Qed.

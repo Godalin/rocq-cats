@@ -41,5 +41,5 @@ Instance AbGroupCat_IsBilinear
   {|comp_add_l := _
   ; comp_add_r := _
   |}.
-Next Obligation. intro x. apply map_mul. Qed.
+Next Obligation. intro x. apply map_bop. Qed.
 Next Obligation. intro x. reflexivity. Qed.
