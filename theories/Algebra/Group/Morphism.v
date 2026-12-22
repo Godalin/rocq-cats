@@ -72,19 +72,6 @@ Proof. exact (group_map_inv f x). Qed.
 
 End AdditiveMaps.
 
-(** Select the additive law explicitly when a map preserves
-    more than one operation. The target group supplies cancellation. *)
-
-(** 当映射保持多种运算时，显式选取保加法的证明。
-    目标群提供消去律。 *)
-
-Definition AddMapOfSums {A B : AbGroup}
-    {f : A →r B} (H : IsMagmaMap A B f)
-  : MonoidMap A B
-  := f.
-
-Arguments AddMapOfSums {_ _ _} & _.
-
 (** ** Pointwise Addition
 
     Lift the abelian group laws along evaluation. Only the

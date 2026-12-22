@@ -28,24 +28,18 @@ Arguments RingMap_isAdditive {_ _} _.
 Arguments MakeRingMap {_ _} & _ _ _ _.
 Arguments RingMapOfMonoidMap {_ _} & _ _.
 
-(** The additive view fixes another multiplication on the same
-    setoid. Reuse the magma laws with that choice. *)
+(** Compose the additive laws of the two ring maps. *)
 
-(** 加法视图为同一广集选定另一种运算，按此选择复用原群同态律。 *)
-
-#[global]
-Instance add_id_IsMagmaMap (R : Ring)
-  : IsMagmaMap (MakeMagma R (Ring_hasAdd R))
-      (MakeMagma R (Ring_hasAdd R)) id_resp
-  := id_resp_IsMagmaMap _.
+(** 将两个环同态的加法保持律复合。 *)
 
 #[global]
 Instance add_comp_IsMagmaMap {R S T : Ring}
     (g : RingMap S T) (f : RingMap R S)
   : IsMagmaMap (MakeMagma R (Ring_hasAdd R))
       (MakeMagma T (Ring_hasAdd T)) (g ∘r f)
-  := comp_resp_IsMagmaMap (RingMap_isAdditive g)
-       (RingMap_isAdditive f).
+  := comp_resp_IsMagmaMap
+      (RingMap_isAdditive g)
+      (RingMap_isAdditive f).
 
 (** ** Additive Laws
 
@@ -63,7 +57,7 @@ Context {R S : Ring} (f : RingMap R S).
 
 Definition ring_add_map
   : MonoidMap (AbGroupOfHasAbGroup R) (AbGroupOfHasAbGroup S)
-  := AddMapOfSums (RingMap_isAdditive f).
+  := MakeMagmaMap f (RingMap_isAdditive f).
 
 Lemma map_add (x y : R)
   : f (x + y) ≈S f x + f y.
