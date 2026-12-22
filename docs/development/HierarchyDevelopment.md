@@ -201,6 +201,29 @@ End PackedUse.
   both applications must elaborate. Use the existing test targets and stop the
   migration when the interfaces and their consumers pass the agreed checks. [Universe regressions](../../tests/Universes.v) · [Development checks](Testing.md)
 
+## Reusing a theory across operation roles
+
+When several operations share a body of theory, consider a hand-written
+Rocq module functor. Minks tracks component identities and supplies views.
+The library author chooses which theories to combine and which names to
+expose. For a single specialization, apply the general lemma directly.
+
+- Select each operation once from a view that distinguishes the roles.
+  For example, use `RingOps_hasAdd` and `RingOps_hasMul` for addition and
+  multiplication. Use the same selection in notation and in the laws.
+- Prove shared results once, parameterized by the selection. Instantiate
+  the functor for each role to expose names such as `Add.assoc` and
+  `Mul.assoc`. Keep laws involving both operations, such as distributivity,
+  in the joint theory.
+- Keep hypotheses on the lemmas that need them. Including inverse laws
+  in `Mul` should still allow `rewrite Mul.unit_r` in a semiring.
+  Applying `Mul.inv_l` requires an inverse for the selected multiplication.
+- Grow the theory in layers with `Include`. A later module can include
+  `Early.Add` and add new laws for the same selection. When both roles
+  grow together, write the extension once as a functor and apply it to
+  `Early.Add` and `Early.Mul`. Clients importing only the earlier layer
+  keep its original interface.
+
 ## Algebra defaults and explicit choices
 
 - The category fixes composition and identities. On `EndMagma C X`,
