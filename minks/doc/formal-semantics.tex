@@ -952,13 +952,13 @@ registration in the visible environment.
   This prevents an implicit path through a parent to a secondary base.
   All declared views remain available explicitly.
 
-\item \rdefn{Inst-Field}. In a written structure register every mixin projection, including
-  repeated class heads, in reverse field order at equal priority within
-  each record. This gives earlier fields precedence among otherwise
-  equivalent hints. The goal indices can select a later field.
-  A packed projection has a priority-1 hint when unification or a local
-  source determines its application without residual goals. Its priority-4
-  route requires \ruse{Inst-Progress}. Removing the named hint disables both routes.
+\item \rdefn{Inst-Field}. Register every mixin projection of a written
+  structure in reverse field order. Earlier fields take precedence even
+  for repeated classes, subject to the goal indices. Packed projections
+  share two entries. Priority 1 requires unification or a local source
+  to determine the application without subgoals. Priority 4 requires
+  \ruse{Inst-Progress}. Later user instances win ties even for projections
+  added afterwards. Removing a named hint disables both routes for that field.
   Each remaining mixin projection of an export has priority 2, even
   when an earlier key of that class is fixed. These registrations add
   no coercions and leave declaration-time component matching unchanged.

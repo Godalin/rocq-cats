@@ -226,6 +226,12 @@ Minks.Mixin Marked (X : Type)
 Minks.Mixin CanMark (X : Type)
   extends HasB X
   := { witness : Marked X }.
+
+(** Declaring another record must not move the shared fallback
+    before this equal-priority instance. *)
+#[local] Instance preferred (X : Type) (B : HasB X) : @Marked X B | 4
+  := {| mark := @b X B |}.
+
 Minks.Struct Labeled
   extends BC
   with  label : Marked.
@@ -236,7 +242,16 @@ Minks.Struct Copy
   with  sameLabel : Marked
   exports BothLabels [carrier].
 
+Section Override.
+Context (M : BC) (P : CanMark M).
+Definition searched : Marked M.
+Proof. typeclasses eauto. Defined.
+Example tied : (_ : Marked M) = preferred M (BC_left M) := eq_refl.
+Example tied_search : searched = preferred M (BC_left M) := eq_refl.
+End Override.
+
 Section Evidence.
+#[local] Remove Hints preferred : typeclass_instances.
 Context (M : BC).
 Timeout 3 Fail Definition absent : BothLabels M := _.
 Context (P : CanMark M).

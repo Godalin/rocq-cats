@@ -6,6 +6,7 @@ open Procq.Prim
 open Procq.Constr
 
 let () = Builtins.register ()
+let () = Projections.declare ()
 
 let any_attribute = Attributes.make_attribute (fun atts -> [], atts)
 

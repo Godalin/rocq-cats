@@ -45,8 +45,10 @@ flowchart LR
   Replay & Packing --> Query
   Query -. "scope / forward / overlap" .-> Commands
   Packing -.-> Rules["Summary / Libobject"]
-  Projections -.-> Hints["typeclass_instances"]
-  Hints -. "external hints" .-> Search
+  Projections -.-> Rules
+  Projections -. "cuts" .-> Hints["typeclass_instances"]
+  Hints -. "priorities 1 and 4" .-> Projections
+  Projections -. "one candidate" .-> Search
 ```
 
 ## State and scope
@@ -58,6 +60,7 @@ flowchart LR
 | Module declarations | [Spec.v](../../theories/Spec.v) | Substitutable Elpi facts for declarations, key origins, aliases, binder kinds and named views. |
 | Loaded structures | [replay.ml](../../plugin/replay.ml) | A replay token identifies each structure. `Packing.track` indexes projection owners and stored arities on `Require`. |
 | Imported rules | [packing.ml](../../plugin/packing.ml) | Exact projection pairs and eligible layouts for reverse packing. |
+| Imported projections | [projections.ml](../../plugin/projections.ml) | Ordered candidates per class head, including eligibility for the guarded phase. |
 | Caller environment | Rocq | Active coercions, Canonical entries and typeclass hints. |
 | One equation | [query.ml](../../plugin/query.ml) | An isolated query can return an anonymous view or packer without declaring a name. |
 
@@ -95,7 +98,7 @@ relative to the Minks package. Examples and tests use `Minks.all`.
 | [Spec.v](../../theories/Spec.v) | The commands share `metadata`, `lookup-key` and `projection-identity` over DB facts and scoped replay. A rename keeps its origin. | [Modules](../../tests/Modules.v) reuses `Algebra.hasMagma` without opening its module. |
 | [Component.v](../../theories/Component.v) | Mixin and Struct use `share-comp` to check dependencies and conversion in one open context. Flat and Inspect also open stored fields using Spec identities. | [Sharing](../../tests/Sharing.v) distinguishes the two flags. |
 | [Selection.v](../../theories/Selection.v) | Mixin, Struct and Diagnostic pass feasible candidates to `select-candidate`. It returns none, one or a tie, without generating candidates or errors. | [Sharing](../../tests/Sharing.v) checks both orders of an ambiguous inheritance. |
-| [Search.v](../../theories/Search.v) | Hints from Projections run `minks.project`. It checks hint availability, then requires a determined source or progress that preserves index holes. | [CanonicalPacking](../../tests/CanonicalPacking.v) rejects a missing atom. |
+| [Search.v](../../theories/Search.v) | Two shared hints run `minks.project` on each candidate. It checks hint availability, then requires a determined source or progress that preserves index holes. | [CanonicalPacking](../../tests/CanonicalPacking.v) rejects a missing atom. |
 | [Mixin.v](../../theories/Mixin.v) | The grammar invokes `plan-mixin` to expand parents, test sharing plans and order ready witnesses through Component and Selection. `select-plan` diagnoses ties and requests a strict replay when no plan succeeds. | [Sharing](../../tests/Sharing.v), `SelectedRight`. |
 | [Struct.v](../../theories/Struct.v) | The grammar invokes `resolve-layout` to merge by origin and add fresh entries. `resolve` diagnoses missing or ambiguous tuples. Flat, Resolve and Relative consume the chosen layout. | [Commands](../../tests/Commands.v) exercises explicit and omitted inputs. |
 | [Flat.v](../../theories/Flat.v) | Struct, Resolve and Relative use Component to match layouts and build records and maps. `find-views` considers both declaration orders in the current module. | [ViewMatch](../../tests/ViewMatch.v), `TaggedToPairAt`. |
@@ -118,4 +121,4 @@ relative to the Minks package. Examples and tests use `Minks.all`.
 | [descriptors.ml](../../plugin/descriptors.ml) | Builtins call `descriptor` to close a field over its header and ordered dependencies for printing and `check`. Rocq compares the reindexed types by conversion. | [Sections](../../tests/Sections.v), `FirstDeclaration.Again`. |
 | [records.ml](../../plugin/records.ml) | Grammar and Builtins use native record elaboration for written Classes and packed telescopes with computed fields. `stored_projections` omits computed fields. | [DeclarationAnchors](../../tests/DeclarationAnchors.v) checks generated names via the glob test. |
 | [packing.ml](../../plugin/packing.ml) | Layout replay indexes projection owners on `Require`. Builtins index reverse rules on import. Rocq's `Evarconv` hook looks up exact patterns, asks Elpi for forward views and overlaps, and guards the base fallback. | [CanonicalPacking](../../tests/CanonicalPacking.v), `CrossPacking`. |
-| [projections.ml](../../plugin/projections.ml) | Builtins install patterned external hints and cuts in Rocq's hint DB. Section replay rebuilds the pattern. Search and Inspect call `enabled` to check the named hint. | [ComponentInference](../../tests/ComponentInference.v), `PackedPoint`. |
+| [projections.ml](../../plugin/projections.ml) | Builtins index candidates and install cuts. `dispatch` offers alternatives to Rocq. Search and Inspect call `enabled` to check the named hint. | [ComponentInference](../../tests/ComponentInference.v), `Dispatch` and `PackedPoint`. |

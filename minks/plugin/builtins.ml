@@ -162,7 +162,7 @@ let register () =
       In (Rocq.gref, "Packed projection",
       In (Rocq.gref, "Target class",
       In (Elpi.Builtin.bool, "Guard residual goals",
-      Easy "Register the selected-source and optional progress hints."))),
+      Easy "Index a direct candidate and optionally enable its guarded fallback."))),
       (fun projection target guarded ~depth:_ ->
         Projections.register (Globnames.destConstRef projection) target guarded)),
       BuiltIn.DocAbove);

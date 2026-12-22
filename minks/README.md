@@ -285,15 +285,18 @@ missing field structure. See [Linear.v](examples/Linear.v).
   An invalid explicit list is displayed alongside the expected binders.
   The same diagnostics apply to fixed inputs of exported mixins.
 - **Instances.** Every written structure registers its mixin fields,
-  including repeated occurrences of a class. Each packed projection has a priority-1 hint
-  when unification or a local pack determines its source. Its priority-4
-  fallback reduces the projected evidence. It rejects a bare unresolved
+  including repeated occurrences of a class. Two shared hints try packed
+  projections. Priority 1 requires a source determined by unification
+  or a local pack. Priority 4 reduces the projected evidence.
+  A user instance declared after loading Minks wins a tie with either
+  hint, even if the structure is declared later. For example, priority 1
+  can override direct selection, while priority 2 lets it run first.
+  The fallback rejects a bare unresolved
   witness and leaves an active projection of an unknown interface to its
   own hint. Every hole in the resulting goal indices must also occur
   in the reduced evidence. Only that evidence introduces subgoals. Removing
   the named hint disables both routes.
-  Minks registers projections in reverse field order so that Rocq tries
-  the first of otherwise equivalent hints first. A dependent goal can
+  Within each record Minks tries fields in declaration order. A dependent goal can
   select a later field. When the exact role matters, name the projection.
   Field selection during declaration still checks for ambiguity.
 - **Universes.** Rocq declares a polymorphic record with the assembled

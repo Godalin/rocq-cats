@@ -286,3 +286,47 @@ Example automatic_group : (M : Group) = GroupOfMonoid M I := eq_refl.
 Definition packed : Group := GroupOfIsGroup M relative.
 End Assembly.
 End RelativeGroup.
+
+(** A priority-1 instance declared before the record still precedes
+    the fixed direct dispatcher. A priority-2 instance waits for it. *)
+Module Dispatch.
+Minks.Mixin Data (X : Type) := { number : nat }.
+#[export] Instance other (X : Type) : Data X | 1 := {| number := 42 |}.
+
+Minks.Struct Bundle
+  over  carrier : Type
+  with  first : Data, second : Data.
+
+Section Priority.
+Context (S : Bundle).
+Definition searched : Data S.
+Proof. typeclasses eauto. Defined.
+Example tied : (_ : Data S) = other S := eq_refl.
+Example tied_search : searched = other S := eq_refl.
+
+#[local] Remove Hints other : typeclass_instances.
+#[local] Existing Instance other | 2.
+Definition direct : Data S.
+Proof. typeclasses eauto. Defined.
+Example earlier : (_ : Data S) = Bundle_first S := eq_refl.
+Example earlier_search : direct = Bundle_first S := eq_refl.
+End Priority.
+
+(** Keep both goals open at once. Only the second candidate can
+    discharge the dependent check. *)
+Class Valid (X : Type) (D : Data X) := { holds : @number X D = 0 }.
+Class Choice (X : Type) := { chosen : Data X ; valid : Valid X chosen }.
+#[local] Hint Extern 3 (Choice ?T) =>
+  simple refine (@Build_Choice T _ _) : typeclass_instances.
+#[local] Hint Mode Valid + + : typeclass_instances.
+
+Section Retry.
+#[local] Remove Hints other : typeclass_instances.
+Context (S : Bundle) (H : Valid S (Bundle_second S)).
+Definition inferred : Choice S := _.
+Definition retried : Choice S.
+Proof. typeclasses eauto. Defined.
+Example inferred_second : @chosen S inferred = Bundle_second S := eq_refl.
+Example searched_second : @chosen S retried = Bundle_second S := eq_refl.
+End Retry.
+End Dispatch.

@@ -23,6 +23,9 @@ Elpi Query minks.inspect lp:{{
     std.mem lines "  MagmaToSetC [explicit]".
 }}.
 Fail Check (fun M : Algebra.Magma => (M : Algebra.SetC)).
+Fail Definition before_import (M : Algebra.Magma)
+  : @Algebra.HasMagma (Algebra.Magma_carrier M) (Algebra.Magma_hasEquiv M)
+  := _.
 
 (** A projection equation can use a qualified view without importing
     the source module's coercions, hints or short names. *)
@@ -125,6 +128,8 @@ Elpi Query minks.inspect lp:{{
     std.mem lines "  MagmaToSetC [Coercion, Canonical]".
 }}.
 Check (fun M : Magma => (M : SetC)).
+Example after_import (M : Magma)
+  : (_ : HasMagma M) = Magma_hasMagma M := eq_refl.
 Minks.Struct FromImport
   extends SetC
   with  hasMagma : HasMagma.
@@ -187,3 +192,44 @@ Elpi Query minks.struct lp:{{
   minks.same-key L Left, minks.same-key R Right, not (minks.same-key L R).
 }}.
 End KeyClient.
+
+(** Both the class head and its projections change when the functor
+    is applied. The Section parameter becomes a projection argument. *)
+
+Module Type ResultType.
+Parameter A : Set.
+End ResultType.
+
+Module Equip (P : ResultType).
+Set Universe Polymorphism.
+Minks.Mixin Label (X Y : Type) := { mark : X → P.A }.
+
+Section Header.
+Context (T : Type).
+Minks.Struct Bundle
+  over  carrier : Type
+  with  first : Label [carrier, T], second : Label [carrier, T].
+Definition inside (B : Bundle) : Label B T := _.
+End Header.
+End Equip.
+
+Module NatResult.
+Definition A := nat.
+End NatResult.
+
+Module Labels := Equip NatResult.
+Module LabelClient.
+Fail Definition hidden (T : Type) (B : Labels.Bundle T)
+  : Labels.Label (Labels.Bundle_carrier T B) T := _.
+
+Import Labels.
+Section Selected.
+Context (T : Type) (B : Bundle T).
+Example visible : (_ : Label B T) = Bundle_first T B := eq_refl.
+Section Hide.
+#[local] Remove Hints Bundle_first : typeclass_instances.
+Example other : (_ : Label B T) = Bundle_second T B := eq_refl.
+End Hide.
+Example restored : (_ : Label B T) = Bundle_first T B := eq_refl.
+End Selected.
+End LabelClient.

@@ -87,3 +87,11 @@ Elpi Accumulate Db minks.flat.db.
 
 Ltac minks_project projection := elpi minks.project ltac_term:(projection).
 Ltac minks_progress projection := elpi minks.project ltac_term:(projection) "progress".
+
+(** Register both phases once. At equal priority a later user hint
+    precedes the whole phase, even for structures declared after it. *)
+
+#[global] Hint Extern 1 => Spec.minks_direct minks_project
+  : typeclass_instances.
+#[global] Hint Extern 4 => Spec.minks_fallback minks_progress
+  : typeclass_instances.

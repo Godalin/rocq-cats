@@ -1,31 +1,65 @@
 open Names
+module Option = Stdlib.Option
+module Index = Environ.QGlobRef.Map
 
-(* Rocq-Elpi can register instances, but not pattern-indexed external hints.
-   Store the projection as a global tactic argument so module substitution
-   acts on the reference rather than looking up its printed name at runtime. *)
-let install (projection, target, guarded) =
+(* The newest registration comes first. Resolve registers a record's
+   fields in reverse order. Reopening a module must not add a second
+   attempt for the same projection. *)
+let buckets = Summary.ref ~name:"minks-projections" Index.empty
+
+let candidates env target =
+  Option.value ~default:[] (Index.find_opt env target !buckets)
+
+let cache (projection, target, guarded) =
   let env = Global.env () in
-  let signature = (Environ.lookup_constant projection env).const_type in
-  let _, result = Term.decompose_prod_decls signature in
-  let _, indices = Constr.decompose_app result in
-  let head = Pattern.PRef target in
-  let pattern = match indices with
-    | [||] -> head
-    | _ -> Pattern.PApp (head, Array.make (Array.length indices) (Pattern.PMeta None)) in
-  let open Ltac_plugin.Tacexpr in
-  let add priority name =
-    let tactic = Ltac_plugin.Tacenv.locate_tactic
-        (Libnames.qualid_of_string ("Minks.Search." ^ name)) in
-    let term = DAst.make (Glob_term.GRef (GlobRef.ConstRef projection, None)) in
-    let arg = ConstrMayEval (ConstrTerm (term, None)) in
-    let call = TacCall (CAst.make (Locus.ArgArg (None, tactic), [arg])) in
-    let body = Gentactic.Glb (Ltac_plugin.Tacarg.wit_ltac, CAst.make (TacArg call)) in
-    let info = Typeclasses.{hint_priority = Some priority; hint_pattern = Some (Id.Set.empty, pattern)} in
-    let locality = if Lib.sections_are_opened () then Hints.Local else Hints.Export in
-    Hints.add_hints ~locality [Class_tactics.typeclasses_db] (Hints.HintsExternEntry (info, body))
+  let keep (p, _) = not (Environ.QConstant.equal env p projection) in
+  let rest = List.filter keep (candidates env target) in
+  buckets := Index.add env target ((projection, guarded) :: rest) !buckets
+
+(* A functor application can change both the projection and its class.
+   Section discharge preserves their names. Read the fresh telescope at use. *)
+let subst (s, (p, t, g)) =
+  Mod_subst.subst_constant s p, Globnames.subst_global_reference s t, g
+
+let entry = Libobject.declare_object
+  (Libobject.global_object "MINKS_PROJECTION_HINT" ~cat:Hints.hint_cat
+     ~cache ~subst:(Some subst) ~discharge:Option.some)
+
+let register projection target guarded =
+  Lib.add_leaf (entry (projection, target, guarded))
+
+(* Ltac supplies the Elpi continuation. Give each branch its own fresh
+   universe instance and let Proofview roll it back on later failure. *)
+let dispatch fallback callback =
+  let open Ltac_plugin in
+  let callback = match Taccoerce.Value.to_tacvalue callback with
+    | Some k -> k
+    | None -> CErrors.user_err (Pp.str "Expected a projection tactic.") in
+  Proofview.Goal.enter (fun gl ->
+    let env = Proofview.Goal.env gl and sigma = Proofview.Goal.sigma gl in
+    let invoke p =
+      let sigma, term = Evd.fresh_global env sigma (GlobRef.ConstRef p) in
+      Proofview.tclTHEN (Proofview.Unsafe.tclEVARS sigma)
+        (Tacinterp.Value.apply callback [Tacinterp.Value.of_constr term])
+    in
+    (* A later dependent goal can require a different field of this class. *)
+    let rec visit = function
+      | [] -> Tacticals.tclFAIL (Pp.mt ())
+      | (_, false) :: rest when fallback -> visit rest
+      | (p, _) :: rest -> Proofview.tclOR (invoke p) (fun _ -> visit rest)
+    in
+    match Hints.decompose_app_bound env sigma (Proofview.Goal.concl gl) with
+    | target, _ -> visit (candidates env target)
+    | exception Hints.Bound -> visit [])
+
+let declare () =
+  let open Ltac_plugin.Tacentries in
+  let bind name phase =
+    ml_tactic_extend ~plugin:"rocq-minks.plugin" ~name ~local:false
+      (MLTyArg MLTyNil) (dispatch phase)
   in
-  add 1 "minks_project";
-  if guarded then add 4 "minks_progress"
+  bind "minks_direct" false;
+  bind "minks_fallback" true
 
 (* Cut either the unguarded projection itself or a projection followed
    by assembly. The named entry remains available for Remove Hints. *)
@@ -38,20 +72,6 @@ let cut projections next =
     | Some source -> PathSeq (fields, PathAtom (PathHints [source])) in
   let path = PathSeq (PathStar (PathAtom PathAny), suffix) in
   add_hints ~locality:Export [Class_tactics.typeclasses_db] (HintsCutEntry path)
-
-(* External hints can only be local inside a Section. Rebuild the hint
-   against the discharged projection and its generalized result indices. *)
-let replay =
-  let obj = Libobject.local_object "MINKS_PROJECTION_HINT"
-      ~cache:ignore ~discharge:(fun entry -> Some entry) in
-  Libobject.declare_object {obj with rebuild_function = fun entry -> install entry; entry}
-
-(* Install the hint immediately for use inside the current Section. Keep
-   the original references for rebuilding it at End. *)
-let register projection target guarded =
-  let entry = projection, target, guarded in
-  install entry;
-  if Lib.sections_are_opened () then Lib.add_leaf (replay entry)
 
 (* Hint Extern has no name of its own. Respect a client's Remove Hints on
    the projection by checking its ordinary entry in the active hint DB. *)

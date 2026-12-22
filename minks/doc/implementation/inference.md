@@ -190,6 +190,21 @@ or `emit-relative` in [Relative.v](../../theories/Relative.v), through
 These priorities decide when to try evidence. Component identity decides
 which fields a view copies.
 
+Two external hints in `typeclass_instances` serve every packed record.
+They are installed when Search loads. A later user hint at the same
+priority runs before the whole phase. Adding a record changes the
+candidate list without moving either hint. Rocq still schedules ordinary
+instances, including export projections and constructors.
+
+`dispatch` looks up the goal's class head before calling Elpi. An
+unrelated head costs a failed lookup. Each candidate gets a fresh
+universe instance. `Proofview.tclOR` lets a dependent failure roll
+back that choice and try another projection. Import restores the
+ordered lists. A module functor substitutes both references, and
+Section discharge keeps the names while the telescope changes.
+The index stores no search outcomes. A carrier can admit multiple
+packs, so the dispatcher keeps alternatives from other layouts.
+
 A canonical solution runs during unification, outside the trace used by
 `Hint Cut`. For example, reading an inverse from a pack reconstructed
 using an unknown inverse reduces to that very unknown.
@@ -229,6 +244,37 @@ The progress check is local. Arbitrary third-party instances can
 introduce new cycles. An export projection followed by its own
 constructor is cut. This does not cover arbitrary direct hints between
 exports. See [the search regressions](coverage.md#views-and-search).
+
+### Dispatch cost
+
+For [#68](https://github.com/Godalin/rocq-cats/issues/68), importing
+`Algebra.Ring.Preadditive` on Rocq 9.3.0 exposed 130 direct and 123
+guarded external hints at `5ca2521b`. Two shared hints now serve those
+130 candidates. Named instances and cuts remain separate. A single
+priority-4 hint lost direct selection to a priority-2 user instance.
+
+Temporary probes timed the three declarations in
+[Preadditive](../../../tests/algebra/Preadditive.v) in three fresh
+processes per version. Times are medians in milliseconds. Separate
+instrumented runs counted calls to the external hints, Elpi projection
+tactic and unification hook.
+
+| Goal | Time, old → shared | Hint calls | Elpi calls | Unification calls |
+| --- | ---: | ---: | ---: | ---: |
+| `no_bilinearity` | 19 → 20 | 9 → 6 | 9 → 9 | 14 → 14 |
+| `missing_negative` | 2847 → 2863 | 1277 → 551 | 1277 → 1277 | 4749 → 4749 |
+| `additive_components` | 451 → 445 | 360 → 180 | 360 → 360 | 512 → 517 |
+
+The change bounds registrations. Failed search can still try every
+candidate of one class. With 36 layouts sharing that class, finding
+the oldest layout and then failing on a bare carrier took 108 Elpi
+calls in both versions. With 36 roles in one layout it took 73.
+
+Unrelated goals pay for dispatch. A loop of 5,000 failing
+`typeclasses eauto` calls on a foreign class took 81 ms before and
+118 ms with shared dispatch, with no Elpi calls. Restricting both
+hints to a single mixin in a separate probe took 86 ms. That approach
+would require more hints as the number of mixins grows.
 
 ## Resolution queries
 

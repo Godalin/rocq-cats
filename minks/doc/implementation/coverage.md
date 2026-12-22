@@ -53,6 +53,12 @@ from these checks.
 | Inst-Field, Inst-Export, Inst-Assemble | [Resolve](../../theories/Resolve.v) · `register-fields`, [Relative](../../theories/Relative.v) · `emit-relative` | [ComponentInference](../../tests/ComponentInference.v) checks cuts, repeated fields, smaller recursive indices and backtracking to common witnesses. |
 | Inst-Progress | [Search](../../theories/Search.v), [Projections](../../plugin/projections.ml) | [CanonicalPacking](../../tests/CanonicalPacking.v) checks repeated projections, distinct sources, open indices, disabled hints and productive user derivations. |
 
+**Shared dispatch.** [ComponentInference](../../tests/ComponentInference.v)
+checks equal-priority overrides, priority 2 and dependent backtracking
+under elaboration and `typeclasses eauto`. [Modules](../../tests/Modules.v)
+checks a discharged projection through a module functor before and after
+import, local removal and restoration.
+
 **Cats consumers.** [Ring](../../../tests/algebra/Ring.v) checks the
 [RingOps example](inference.md#ringops) through notation, rewriting and
 `apply`. [Algebra](../../../tests/algebra/CanonicalPacking.v) checks two
