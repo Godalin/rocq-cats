@@ -56,15 +56,30 @@ Elpi File minks.resolve lp:{{
           not (factored-view New s t ref))
         (coq.CS.declare-instance (const ref)) true).
 
+  % A closed source supplies projections in constructor order. Resolve
+  % their origins after module substitution, without opening the fields.
+  pred source-keys i:inductive, o:list (pair gref gref).
+  source-keys S Rows :-
+    minks.stored-projections S Ps,
+    std.map Ps (p\r\ r = pr p {projection-origin p}) Rows.
+
+  % A missing key rules out an inferred view before index matching.
+  % A positive match still needs the full dependent conversion check.
+  pred covers-keys i:inductive, i:inductive.
+  covers-keys S T :-
+    source-keys S Rows, minks.stored-projections T Qs,
+    std.length Qs N, N < {std.length Rows},
+    std.forall Qs (q\ std.mem Rows (pr _ {projection-origin q})).
+
   % Follow the exact indices of a declared ancestor, including equal
   % layouts. For an independent target, require a strict inclusion and
   % infer its indices by the same rule as a named structural view.
   minks.forward (pr F P) Term :-
     minks.same-key F P,
     minks.stored-slot F (pr T _), minks.stored-slot P (pr S _),
-    view-preserves-base S T,
-    if (struct-view S T View) (coq.env.global (const View) Term)
-      (inferred-term S T Term _).
+    if (struct-view S T View)
+      (view-preserves-base S T, coq.env.global (const View) Term)
+      (covers-keys S T, view-preserves-base S T, inferred-term S T Term _).
 
   % Enumerate static reverse rules for Inspect. A missing parent
   % projection denotes a bare base entry.
@@ -94,16 +109,18 @@ Elpi File minks.resolve lp:{{
     minks.packing-layout (indc Ctor) Projection Fields.
   packing-layout _ _ _.
 
-  % Both layouts must contribute a field. Any missing target component
-  % must be a leaf so instance search cannot change later field types.
-  pred overlap-plan i:inductive, i:list comp, i:list comp, o:list (pair term gref).
-  overlap-plan S Src Dst Links :-
-    preserves-base Dst Src,
-    minks.stored-projections S Ps,
-    std.map-filter {std.zip Src Ps} (row\link\ sigma k p d\
-      row = pr (comp k _ _ _ _ _) p, class-comp Dst k d,
+  % Both layouts must contribute a field. On single-base layouts the
+  % projection supplying the target base must have the source's bare
+  % constructor rule. Only missing leaves can be left to instance search.
+  pred overlap-plan i:inductive, i:list comp, o:list (pair term gref).
+  overlap-plan S Dst Links :-
+    source-keys S Rows,
+    std.map-filter Rows (row\link\ sigma k p d\
+      row = pr p k, class-comp Dst [origin k] d,
       link = pr {comp-var d} p) Links,
-    std.length Links N, N < {std.length Src}, N < {std.length Dst},
+    primary-base Dst (comp _ _ _ _ Base _),
+    std.mem Links (pr Base P), minks.packing-for P none _,
+    std.length Links N, N < {std.length Rows}, N < {std.length Dst},
     std.forall Dst (c\ sigma x\ comp-var c x,
       if (std.mem Links (pr x _)) true
         (not (std.exists Dst (d\ occurs x {comp-type d})))).
@@ -115,9 +132,9 @@ Elpi File minks.resolve lp:{{
   overlap-body S T _ Rev Term :-
     std.rev Rev Args,
     active-family S Args ==> active-family T Args ==>
-    family-global S (indt S) ST, family-global T (indt T) TT,
-    open-fields S ST (src\ open-fields T TT (dst\ sigma links\
-      overlap-plan S src dst links, pack-fields T dst S links Term)).
+    family-global T (indt T) TT,
+    open-fields T TT (dst\ sigma links\
+      overlap-plan S dst links, pack-fields T dst S links Term).
 
   minks.overlap (pr F P) Term :-
     minks.same-key F P,
