@@ -51,7 +51,7 @@ from these checks.
 | Canon-Extend | [Resolve](../../theories/Resolve.v) · `pack-from-parent`, [Packing](../../plugin/packing.ml) · `select` | [CanonicalPacking](../../tests/CanonicalPacking.v) checks the exact parent, native precedence, diamonds and repeated keys. |
 | Canon-Overlap, Canon-Pack | [Resolve](../../theories/Resolve.v) · `overlap-plan`, [Packing](../../plugin/packing.ml) · `bare_base` | [CanonicalPacking](../../tests/CanonicalPacking.v) checks both overlap directions, alias reduction, missing witnesses and dependent holes that require staging. |
 | Inst-Field, Inst-Export, Inst-Assemble | [Resolve](../../theories/Resolve.v) · `register-fields`, [Relative](../../theories/Relative.v) · `emit-relative` | [ComponentInference](../../tests/ComponentInference.v) checks cuts, repeated fields, smaller recursive indices and backtracking to common witnesses. |
-| Inst-Progress | [Search](../../theories/Search.v), [Projections](../../plugin/projections.ml) | [CanonicalPacking](../../tests/CanonicalPacking.v) distinguishes delegated projections, missing evidence and a productive user derivation. |
+| Inst-Progress | [Search](../../theories/Search.v), [Projections](../../plugin/projections.ml) | [CanonicalPacking](../../tests/CanonicalPacking.v) checks repeated projections, distinct sources, open indices, disabled hints and productive user derivations. |
 
 **Cats consumers.** [Ring](../../../tests/algebra/Ring.v) checks the
 [RingOps example](inference.md#ringops) through notation, rewriting and

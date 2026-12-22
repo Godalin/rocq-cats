@@ -268,6 +268,61 @@ Example exact_field : available = IsMarked_label P := eq_refl.
 End ThroughExport.
 End Delegation.
 
+(** Rebuilding BCD just to read the left field of BC repeats the
+    direct projection, unless the client has disabled that route. *)
+
+Module DirectFields.
+Import JointDependency.
+
+Section Parent.
+Context (P : BC).
+Goal HasB P.
+Proof.
+  Fail Minks.Search.minks_progress BCD_left.
+  Minks.Search.minks_project BC_left.
+Qed.
+
+#[local] Remove Hints BC_left : typeclass_instances.
+Example through_child : HasB P.
+Proof.
+  Fail Minks.Search.minks_project BC_left.
+  Minks.Search.minks_progress BCD_left.
+Defined.
+Example exact_parent : through_child = BC_left P := eq_refl.
+End Parent.
+
+(** Matching the projection can determine the missing index. *)
+
+Section OpenIndex.
+Context (P : BCD).
+Example selected : { B : HasB P & @HasD P B (BCD_right P) }.
+Proof.
+  simple notypeclasses refine
+    (existT (fun B => @HasD P B (BCD_right P)) _ _).
+  2: { cbv beta. Minks.Search.minks_progress BCD_jointD. }
+Defined.
+Example exact_index : projT1 selected = BCD_left P := eq_refl.
+End OpenIndex.
+
+(** The same projection on a different pack is a distinct candidate. *)
+
+Minks.Struct Fixed (X : Type)
+  with  fixedB : HasB [X].
+Minks.Struct Other
+  over  base : Type
+  with  otherB : HasB.
+Section TwoSources.
+Context (F G : Fixed unit).
+#[local] Canonical redirect : Other := MakeOther unit (Fixed_fixedB unit G).
+Example direct : HasB unit.
+Proof. Minks.Search.minks_project Fixed_fixedB. Defined.
+Example alternate : HasB unit.
+Proof. Minks.Search.minks_progress Other_otherB. Defined.
+Example from_first : direct = Fixed_fixedB unit F := eq_refl.
+Example from_second : alternate = Fixed_fixedB unit G := eq_refl.
+End TwoSources.
+End DirectFields.
+
 Module Diamond.
 Import JointDependency.
 

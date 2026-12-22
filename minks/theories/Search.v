@@ -10,6 +10,7 @@ From Minks Require Spec.
     another projection of the same component. *)
 
 Elpi Tactic minks.project.
+Elpi Accumulate Db Header minks.flat.db.
 Elpi Accumulate Plugin "minks.projection-search".
 Elpi Accumulate lp:{{
   % The final binder is the pack; preceding binders are header parameters.
@@ -19,15 +20,11 @@ Elpi Accumulate lp:{{
     if (B Arg = prod _ _ _) (apply-projection Applied (B Arg) Pack T)
       (Pack = Arg, T = Applied).
 
-  % A residual projection of an unknown interface already has a direct
-  % route. Leave it to that named hint and its assembly/extraction cuts.
-  pred delegated i:gref, i:term.
-  delegated Target (app [primitive (proj P _), E]) :-
-    var E,
-    (coq.env.primitive-projection? P C _ ;
-     coq.primitive.projection-unfolded Q P,
-     coq.env.primitive-projection? Q C _),
-    minks.projection-enabled (const C) Target.
+  pred match-projection i:term, i:term, o:term, o:term.
+  match-projection Projection Ty Pack Candidate :-
+    coq.typecheck Projection Signature ok,
+    apply-projection Projection Signature Pack Candidate,
+    coq.typecheck Candidate Ty ok.
 
   % A hole in a goal index must survive in the reduced evidence.
   % Otherwise that index would refer to a discarded pack argument.
@@ -49,24 +46,44 @@ Elpi Accumulate lp:{{
       coq.unify-eq Pack Local ok,
       coq.ltac.collect-goals Candidate [] []).
 
+  % A residual projection of an unknown interface must keep its own
+  % assembly cut. For a known source, skip only a stored field that
+  % the direct hint selects on that very pack. Commit to its first
+  % source before comparing, since a later one may be different.
+  pred delegated i:list (pred), i:term, i:bool, i:gref, i:term.
+  delegated Ctx Ty Closed Target (app [primitive (proj P _), E]) :-
+    (coq.env.primitive-projection? P C _ ;
+     coq.primitive.projection-unfolded Q P,
+     coq.env.primitive-projection? Q C _),
+    minks.projection-enabled (const C) Target,
+    if (var E) true (
+      Closed = tt, coq.ltac.collect-goals E [] [],
+      registered-origin (const C) _ _,
+      coq.env.global (const C) Projection,
+      match-projection Projection Ty Pack Candidate,
+      select-source Ctx Pack Candidate, !,
+      same_term E Pack).
+
   % The first hint requires a determined source. The fallback reduces the
   % evidence before refinement and rejects circular or delegated goals.
   solve (goal Ctx _ Ty _ [trm Projection | Mode] as G) Goals :-
     coq.safe-dest-app Ty Head _, coq.env.global Target Head,
     coq.env.global Ref Projection, minks.projection-enabled Ref Target,
-    coq.typecheck Projection Signature ok,
-    apply-projection Projection Signature Pack Candidate,
-    coq.typecheck Candidate Ty ok,
+    % Matching the fallback can itself instantiate open indices.
+    if (Mode = [_ | _], coq.ltac.collect-goals Ty [] [])
+      (Closed = tt) (Closed = ff),
+    match-projection Projection Ty Pack Candidate,
     if (Mode = []) (select-source Ctx Pack Candidate, Result = Candidate, Goals = []) (
       % In particular p (MakeS ... ?p ...) is just the original problem.
       not (var Pack),
       coq.reduction.lazy.whd_all Candidate Result,
-      not (var Result), not (delegated Target Result),
+      not (var Result), not (delegated Ctx Ty Closed Target Result),
       index-holes Ty Result),
     % Do not request witnesses for unused fields of an intermediate pack.
     refine.typecheck Result G Goals.
   solve _ _ :- coq.ltac.fail 0 "No progressing Minks projection".
 }}.
+Elpi Accumulate Db minks.flat.db.
 
 Ltac minks_project projection := elpi minks.project ltac_term:(projection).
 Ltac minks_progress projection := elpi minks.project ltac_term:(projection) "progress".

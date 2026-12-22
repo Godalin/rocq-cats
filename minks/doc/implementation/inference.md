@@ -200,10 +200,16 @@ using an unknown inverse reduces to that very unknown.
 - At priority 4, check the stored projection against the goal, then
   weak-head reduce its evidence. Reject an undetermined source or bare
   hole. Leave a primitive projection of an unknown interface with an
-  active hint to that hint and its cuts. Every unresolved goal in the
-  class indices must remain in the reduced evidence, including shelved
-  goals. This prevents an index from retaining a hole that disappeared
-  when the pack reduced. Refine with the reduced evidence
+  active hint to that hint and its cuts.
+- If the original goal had no holes and reduction yields a stored
+  projection `q s` on a fully determined source, check the active direct
+  hint for `q`. Skip the fallback only if the first source selected by
+  that hint is syntactically the same `s`. This avoids rediscovering a
+  parent's field by rebuilding its child. A different source, a removed
+  hint or a goal with open indices keeps the fallback available.
+- Every unresolved goal in the class indices must remain in the reduced
+  evidence, including shelved goals. This prevents an index from retaining
+  a hole that disappeared when the pack reduced. Refine with the reduced evidence
   so unrelated fields of intermediate packs introduce no obligations.
   An unregistered projection such as a user proof from another class can
   still introduce a useful subgoal.
