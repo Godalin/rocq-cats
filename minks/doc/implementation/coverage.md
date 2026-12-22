@@ -51,6 +51,7 @@ from these checks.
 | Canon-Extend | [Resolve](../../theories/Resolve.v) · `pack-from-parent`, [Packing](../../plugin/packing.ml) · `select` | [CanonicalPacking](../../tests/CanonicalPacking.v) checks the exact parent, native precedence, diamonds and repeated keys. |
 | Canon-Overlap, Canon-Pack | [Resolve](../../theories/Resolve.v) · `overlap-plan`, [Packing](../../plugin/packing.ml) · `bare_base` | [CanonicalPacking](../../tests/CanonicalPacking.v) checks both overlap directions, alias reduction, missing witnesses and dependent holes that require staging. |
 | Inst-Field, Inst-Export, Inst-Assemble | [Resolve](../../theories/Resolve.v) · `register-fields`, [Relative](../../theories/Relative.v) · `emit-relative` | [ComponentInference](../../tests/ComponentInference.v) checks cuts, repeated fields, smaller recursive indices and backtracking to common witnesses. |
+| Inst-Relative | [Relative](../../theories/Relative.v) · `relative-inference`, [Search](../../theories/Search.v) · `supplied-interface` | [ComponentInference](../../tests/ComponentInference.v) contrasts omitted and visible fixed inputs, exact instances, staging, removal and circular rules. |
 | Inst-Progress | [Search](../../theories/Search.v), [Projections](../../plugin/projections.ml) | [CanonicalPacking](../../tests/CanonicalPacking.v) checks repeated projections, distinct sources, open indices, disabled hints and productive user derivations. |
 
 **Shared dispatch.** [ComponentInference](../../tests/ComponentInference.v)

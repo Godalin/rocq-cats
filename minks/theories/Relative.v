@@ -111,8 +111,19 @@ Elpi File minks.relative lp:{{
     if (occurs X Decl ; std.exists Rest (b\ sigma ty\ b = binder _ _ ty _, occurs X ty))
       (Out = [B | Rest]) (Out = Rest).
 
+  % A field that omits a fixed mixin cannot identify that input.
+  % Require an available interface instead of searching for the input
+  % to construct an interface just to read this field.
+  pred relative-inference i:inductive, i:list comp, i:list comp, i:list (pair comp constant).
+  relative-inference Export Cs Fixed Fields :-
+    std.filter Fixed instance-field Inputs,
+    std.partition Fields (f\ sigma c\ f = pr c _, instance-field c,
+      std.exists Inputs (b\ not (occurs {comp-var b} {comp-type c}))) Direct Native,
+    indexed-fields Export ff Cs Direct,
+    register-fields (p\_\ coq.TC.declare-instance (const p) 2) Cs Native.
+
   % Keep only header inputs used by the class. Return their actual
-  % arguments for the maps and register class projections at priority 2.
+  % arguments for the maps and register the class projections.
   pred declare-relative i:id, i:option inductive, i:list term, i:list comp,
       i:list comp, i:list comp, o:inductive, o:list term.
   declare-relative Name Base Covered Cs Fixed Remaining Export Args :-
@@ -131,7 +142,7 @@ Elpi File minks.relative lp:{{
     std.append {header-kinds Needed} All Kinds,
     std.forall Refs (set-binder-kinds Kinds),
     std.map2 Remaining Refs (c\r\p\ sigma c'\ r = const c', p = pr c c') Fields,
-    register-fields (p\_\ coq.TC.declare-instance (const p) 2) Cs Fields.
+    relative-inference Export Cs Fixed Fields.
 
   % Pack the child from the base, the fixed components and the interface.
   pred relative-packer i:option inductive, i:list term, i:list comp, i:list comp,

@@ -44,6 +44,11 @@ let register () =
     | GlobRef.IndRef (m, _) -> MutInd.modpath m
     | _ -> raise No_clause in
   ignore (BuiltIn.declare ~file_name:"minks.projection-search" [
+    BuiltIn.MLCode (Pred ("minks.interface-values",
+      In (Rocq.gref, "Class", Out (list Rocq.gref, "Direct evidence",
+      Easy "Read the active named exact hints for a class.")),
+      (fun target _ ~depth:_ -> (), Some (Projections.interface_values target))),
+      BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.projection-enabled",
       In (Rocq.gref, "Projection", In (Rocq.gref, "Class",
       Easy "Check that the named projection hint has not been removed.")),

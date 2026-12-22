@@ -36,13 +36,23 @@ Elpi Accumulate lp:{{
       std.append Active Pending Retained,
       std.forall {std.append Open Shelved} (g\ std.exists Retained (same_term g))).
 
+  % Read an already supplied interface without trying to assemble it.
+  pred supplied-interface i:term, o:term.
+  supplied-interface Pack Value :-
+    coq.typecheck Pack T ok, coq.safe-dest-app T Head _,
+    coq.env.global (indt I) Head, declared (indt I) (relative _),
+    minks.interface-values (indt I) Refs,
+    std.mem Refs (const C), coq.env.global (const C) Value,
+    coq.typecheck Value T ok.
+
   % Accept a solved projection or try local and Section values as its
   % source. A candidate must close all goals, including shelved ones.
   pred select-source i:list (pred), i:term, i:term.
   select-source Ctx Pack Candidate :-
     if (coq.ltac.collect-goals Candidate [] []) true (
       (std.mem Ctx Entry, (Entry = decl Local _ _ ; Entry = def Local _ _ _) ;
-       coq.env.section-variables Vars, std.mem Vars V, coq.env.global (const V) Local),
+       coq.env.section-variables Vars, std.mem Vars V, coq.env.global (const V) Local ;
+       supplied-interface Pack Local),
       coq.unify-eq Pack Local ok,
       coq.ltac.collect-goals Candidate [] []).
 

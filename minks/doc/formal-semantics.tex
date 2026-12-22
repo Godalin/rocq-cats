@@ -67,7 +67,7 @@ and worked examples.
 \ruse{Export-Common}.\par
 \textit{Generation.} \ruse{Projection-Name}, \ruse{Parent-To}, \ruse{Parent-Of}, \ruse{Export-Form},
 \ruse{Export-To}, \ruse{Export-Of}, \ruse{WF-Compare}, \ruse{View-Match},
-\ruse{View-Explicit}, \ruse{Key-View}, \ruse{Trans-Export}, \ruse{Coerce-Parent}, \ruse{Inst-Field}, \ruse{Inst-Export}, \ruse{Inst-Assemble},
+\ruse{View-Explicit}, \ruse{Key-View}, \ruse{Trans-Export}, \ruse{Coerce-Parent}, \ruse{Inst-Field}, \ruse{Inst-Relative}, \ruse{Inst-Export}, \ruse{Inst-Assemble},
 \ruse{Inst-Progress}, \ruse{Canon-View}, \ruse{Canon-Extend},
 \ruse{Canon-Overlap}, \ruse{Canon-Pack}, \ruse{Section-End}.\par
 \textit{Queries.} \ruse{Resolve-Plan}. \textit{Proof obligations.} \ruse{Gen-Preserve}, \ruse{Fix-Compose}.\par}
@@ -964,9 +964,16 @@ registration in the visible environment.
   class order. Priority 4 keeps class order and requires
   \ruse{Inst-Progress}. Later user instances win ties even for projections
   added afterwards. Removing a named hint disables both routes for that field.
-  Each remaining mixin projection of an export has priority 2, even
-  when an earlier key of that class is fixed. These registrations add
-  no coercions and leave declaration-time component matching unchanged.
+  These registrations add no coercions and leave component matching unchanged.
+\item \rdefn{Inst-Relative}. Let $F$ be the individually fixed mixin
+  components of an export, excluding those supplied by its packed base.
+  For a remaining mixin field of type $T$ in the original layout,
+  use an ordinary priority-2 projection if $F\subseteq\mathrm{FV}(T)$.
+  Otherwise use only the shared priority-1 entry. The source must be
+  determined by unification, a local or Section value, or an active
+  named exact instance of the interface. Accept only a complete
+  application. Do not search for an omitted input or apply a rule with
+  premises to obtain the interface.
 \item \rdefn{Inst-Export}. For each export $E$ of $S$, register the
 existing extraction $s\mapsto S\ttt{To}E(s)$ with the priority-1 check alone
 when its fixed indices identify the source binder $s:S$. In the
@@ -1514,8 +1521,9 @@ substructure of the other under \ruse{View-Match}.
 projections. By \ruse{Inst-Field}, \ttt{TwoPoints} registers $e,p,q$.
 Both points are available. A law indexed by $q$ still selects $q$.
 The canonical view to \ttt{PointedSetC} selects $p$ by key, regardless
-of field order. For the five exports each remaining mixin
-projection is an instance at priority 2.
+of field order. In \ttt{IsMonoidWithPoint}, associativity does not
+mention $p_M$, so \ruse{Inst-Relative} requires an available interface
+to project it. The unit laws mention $p_M$ and keep priority 2.
 Final registration is checked in the visible Rocq environment.
 
 \subsection{Two operations on one setoid: from abelian groups to fields}

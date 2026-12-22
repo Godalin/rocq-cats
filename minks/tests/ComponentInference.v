@@ -381,3 +381,88 @@ Example picked_first : picked = One_own S := eq_refl.
 Example alternate : (_ : Data S) = Other_alternative (alt S) := eq_refl.
 End NativeView.
 End Dispatch.
+
+(** A law can depend on just one of the two operations fixed by an
+    interface. Project it from available evidence without guessing the
+    other operation. *)
+
+Module FixedInputs.
+Minks.Mixin Operation (X : Type) := { op : X -> X }.
+Minks.Mixin Law (X : Type)
+  extends Operation X
+  := { witness : X }.
+Minks.Struct Pair
+  over  carrier : Type
+  with  left : Operation, right : Operation,
+        law : Law [carrier, left]
+  exports Extra [left, right].
+
+Section Given.
+Context (X : Type) (L R : Operation X) (H : Extra X L R).
+Definition inferred : @Law X L := _.
+Definition searched : @Law X L.
+Proof. typeclasses eauto. Defined.
+Example inferred_exact : inferred = Extra_law H := eq_refl.
+Example searched_exact : searched = Extra_law H := eq_refl.
+Timeout 3 Fail Definition wrong_role : @Law X R := _.
+
+#[local] Remove Hints Extra_law : typeclass_instances.
+Timeout 3 Fail Definition hidden : @Law X L := _.
+End Given.
+
+Section Registered.
+Context (X : Type) (L R : Operation X) (f : unit -> Extra X L R).
+#[local] Instance supplied : Extra X L R := f tt.
+Definition selected : @Law X L := _.
+Example selected_exact : selected = Extra_law supplied := eq_refl.
+#[local] Remove Hints supplied : typeclass_instances.
+Timeout 3 Fail Definition removed : @Law X L := _.
+End Registered.
+
+(** A user rule can still build the interface at specified inputs.
+    Projecting one law must not trigger this rule to discover R. *)
+
+Class Additional (X : Type) (L R : Operation X) :=
+  { extra : Extra X L R }.
+#[local] Instance from_data {X : Type} {L R : Operation X}
+  (d : Additional X L R) : Extra X L R := @extra _ _ _ d.
+
+Section Derived.
+Context (X : Type) (L R : Operation X) (d : Additional X L R).
+Timeout 3 Fail Definition indirect : @Law X L := _.
+Goal @Law X L.
+Proof.
+  Timeout 3 Fail typeclasses eauto.
+Abort.
+Let ready : Extra X L R := _.
+Definition staged : @Law X L := _.
+Example staged_exact : staged = Extra_law (@extra _ _ _ d) := eq_refl.
+End Derived.
+
+Section Circular.
+Context (X : Type) (L R : Operation X).
+#[local] Instance loop (d : @Law X L) : Extra X L R :=
+  MakeExtra X L R d.
+#[local] Hint Cut [_* loop Extra_law] : typeclass_instances.
+Timeout 3 Fail Definition missing : @Law X L := _.
+End Circular.
+End FixedInputs.
+
+(** When the law mentions every fixed component, keep the native
+    projection. Rocq can apply a user rule with premises as usual. *)
+
+Module VisibleInputs.
+Import FixedInputs.
+Minks.Struct Single
+  over  carrier : Type
+  with  left : Operation, law : Law
+  exports One [left].
+Section Derived.
+Context (X : Type) (L : Operation X) (f : unit -> One X L).
+Class Available := { token : unit }.
+#[local] Instance provide (a : Available) : One X L := f (@token a).
+Context (a : Available).
+Definition automatic : @Law X L := _.
+Example automatic_exact : automatic = One_law (provide a) := eq_refl.
+End Derived.
+End VisibleInputs.

@@ -232,7 +232,19 @@ using an unknown inverse reduces to that very unknown.
 - At priority 1, an available pack supplies its fields and anchored
   exports without new goals. An export is anchored when it fixes at
   least one individual component or its packed base is a declared ancestor.
-- Export projections have priority 2. An export constructor gets priority 3
+- `relative-inference` checks each residual field type in the open
+  layout. If it mentions every individually fixed mixin, the projection
+  keeps priority 2. The packed base and header parameters are excluded.
+  Otherwise only the shared priority-1 hint may project that field.
+  For example, reading an additive inverse must not launch a search for
+  the multiplication fixed by the same interface.
+- For these direct projections, `select-source` also accepts a named
+  exact instance of the interface. `interface_values` reads active
+  `Give_exact` hints from Rocq. Elpi checks the type and requires all
+  holes to close. Applying a user rule with premises here would hide
+  that step from Rocq's path cuts. Ask for the interface at its fixed
+  inputs first when such a rule is needed.
+- An export constructor gets priority 3
   only if every residual field is the first occurrence of its class head
   in the full source layout. See `primary-field` in
   [Component.v](../../theories/Component.v). Cut an export projection

@@ -169,6 +169,15 @@ Elpi File minks.resolve lp:{{
         (c = comp _ _ _ (some ref) _ _, Register p ref)
         (if (primary-base Cs c) (register-base p) true)).
 
+  % Index these projections together. Keep their named instances for
+  % visibility checks but let only the shared hints run them.
+  pred indexed-fields i:inductive, i:bool, i:list comp, i:list (pair comp constant).
+  indexed-fields I Fallback Cs Fields :-
+    register-fields (register-packed-projection I Fallback) Cs Fields,
+    std.map-filter Fields (f\p\ sigma c projection\ f = pr c projection,
+      instance-field c, p = const projection) Guarded,
+    if (Guarded = []) true (minks.guard-fields Guarded).
+
   % Key views consume an identified field. Register the primary base
   % as usual, but do not select another key by reassembling from classes
   % or change the owner's class priorities by repeating its hints.
@@ -177,10 +186,7 @@ Elpi File minks.resolve lp:{{
   field-inference I Cs Fields _ :- minimal-layout I, !,
     register-fields (_\_\ true) Cs Fields.
   field-inference I Cs Fields Ps :-
-    register-fields (register-packed-projection I tt) Cs Fields,
-    std.map-filter Fields (f\p\ sigma c projection\ f = pr c projection,
-      instance-field c, p = const projection) Guarded,
-    if (Guarded = []) true (minks.guard-fields Guarded),
+    indexed-fields I tt Cs Fields,
     packing-layout I Cs Ps.
 
   % Collect declared maps, the primary base projection and discovered

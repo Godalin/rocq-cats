@@ -493,8 +493,13 @@ without adding a constructor argument or dropping the view.
      does not identify independently chosen components.
   3. Register the record as a Rocq typeclass. Field projections have names
      `Interface_key` and infer the fixed parameters from the instance.
-     Every remaining mixin projection is an instance at priority 2,
-     including later keys of a class whose first key is fixed.
+     If the field type mentions every individually fixed mixin, Rocq
+     searches for the interface through the usual priority-2 projection.
+     Otherwise the shared priority-1 hint requires a complete interface
+     value. A local witness or a named exact instance suffices. Search
+     will not guess an unrelated operation to build that interface.
+     If a user rule needs premises, first request the interface at the
+     intended inputs, e.g. `Let H : IsRingOps S E M A := _.`
      Coercions to mixin classes require an explicit
      registration. Only a remaining primary base retains its coercion.
 - **Universes.** In a relative interface, the explicit header levels come

@@ -128,12 +128,24 @@ let cut projections next =
   let path = PathSeq (PathStar (PathAtom PathAny), suffix) in
   add_hints ~locality:Export [Class_tactics.typeclasses_db] (HintsCutEntry path)
 
+let class_hints target =
+  let db = Hints.searchtable_map Class_tactics.typeclasses_db in
+  Hints.Hint_db.map_all (Global.env ()) ~secvars:Id.Pred.full target db
+
 (* Hint Extern has no name of its own. Respect a client's Remove Hints on
    the projection by checking its ordinary entry in the active hint DB. *)
 let enabled projection target =
   let env = Global.env () in
-  let db = Hints.searchtable_map Class_tactics.typeclasses_db in
-  Hints.Hint_db.map_all env ~secvars:Id.Pred.full target db
+  class_hints target
   |> List.exists (fun hint -> match Hints.FullHint.name hint with
        | Some ref -> Environ.QGlobRef.equal env ref projection
        | None -> false)
+
+(* Elpi's TC database lists instances without distinguishing exact
+   evidence from rules with premises. Read Rocq's active hints directly
+   so extracting a field never applies those rules outside Hint Cut. *)
+let interface_values target =
+  class_hints target
+  |> List.filter_map (fun h -> match Hints.FullHint.repr h with
+       | Hints.Give_exact _ -> Hints.FullHint.name h
+       | _ -> None)
