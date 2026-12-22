@@ -15,14 +15,23 @@ For implementation changes, start with the [source and test index](doc/implement
 
 ## Design principle: choose components once
 
-Components are where a model chooses operations and proves their laws.
-A relative interface presents those same choices on a fixed base; a complete
-bundle carries the base as well. Develop the theory against the interfaces
-it uses, then assemble useful views from the selected components. Giving
-such a view a name need not give typeclass search a new instance: if the
-generated assembly already works, a transparent Rocq `Definition` names its
-result without changing search. Explicit selections remain available when
-the same base admits different structures.
+A relative interface describes the selected components on a fixed base.
+A complete bundle carries the base as well.
+
+- **Building a model.** Define the individual operations and laws first.
+  Register the intended defaults as ordinary Rocq instances. When Minks
+  can already assemble a relative interface, use a transparent `Definition`
+  if the assembled value needs a name.
+- **Using a model.** Assume the smallest interface the theory needs.
+  An existing relative interface can supply its fields directly. When
+  several choices share a base, select the intended witnesses explicitly.
+
+For example, in [Algebra](examples/Algebra.v), `IsRingOps` fixes both
+multiplication and addition. An existing `IsRingOps` witness supplies
+the additive inverse. If you are defining that inverse, provide its
+`HasInverse` instance directly. Otherwise Rocq may search for a
+multiplication just to recover an operation that depends only on the
+additive structure.
 
 [Design TODO: Minks Derive](https://github.com/Godalin/rocq-cats/issues/59)
 tracks possible command support for this manual convention; no such command
