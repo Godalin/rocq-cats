@@ -2,7 +2,7 @@
 
 Minks generates flat, universe-polymorphic Rocq structures from registered
 mixins. The independent Dune package is `rocq-minks`. Import
-[`Minks.all`](theories/all.v) to use its three commands.
+[`Minks.all`](theories/all.v) to use its commands.
 
 A mixin adds operations or laws over selected dependencies. A structure
 packs those components in a parameter context. An export fixes part of
@@ -590,6 +590,39 @@ without adding a constructor argument or dropping the view.
   These labels do not predict which candidate will solve a particular goal.
 - **Output.** Successful mixin and structure declarations are silent by default.
 - **Effect.** The command reads the existing declarations and metadata.
+
+### `Minks.Resolve` (experimental)
+
+Check the fields of a structure or the remaining fields of an applied
+relative interface. The query prints one row per requirement in constructor
+order. It declares no packed value, hint or conversion.
+
+```coq
+(* After the quick start above. *)
+Minks.Resolve TwoPoints from Pointed.
+
+Section Choice.
+Context (P : Pointed) (Q : HasSecondPoint P).
+Minks.Resolve TwoPoints from (P) using hasSecondPoint (Q).
+End Choice.
+```
+
+- Give one or more sources after `from`. A type stands for an arbitrary
+  value of that type. Parenthesize applications and concrete values.
+  An export supplies its fixed inputs and residual projections.
+- Origins select roles before Rocq checks the instantiated types.
+  Renames keep the same origin. Two keys of the same class stay separate.
+- `using key (term)` assigns an explicitly selected witness to that role.
+  `using key auto` asks Rocq to select a class instance only when the key
+  has no supplied candidate and its dependencies are known. Repeat
+  `using` for additional keys. Omit `from` when only using these clauses.
+- A row names its source or reports `missing`, `blocked by` unresolved
+  inputs, `incompatible` types, or `ambiguous` nonconvertible witnesses.
+  Independent rows are still checked. Convertible paths count once.
+- The report is local to the supplied evidence. It does not backtrack
+  across ambiguous rows or enumerate alternatives to Rocq's choice for
+  `auto`. A complete report describes field coverage, without predicting
+  whether an implicit cast will succeed.
 
 ## Build the examples and run the tests
 

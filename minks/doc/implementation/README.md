@@ -16,6 +16,7 @@ for each judgment. Use the rule names to move between them.
 | Relative interfaces or Section parameters | [Exports](elaboration.md#relative-interfaces) and [discharge](elaboration.md#section-discharge) | [Generation](coverage.md#declarations-and-exports) |
 | Which views exist and which become canonical | [View registration](inference.md#registration) | [Views](coverage.md#views-and-search) |
 | Why a projection or class goal succeeds | [Projection equations](inference.md#solving-one-equation) and [instance search](inference.md#search) | [Views](coverage.md#views-and-search) |
+| How a query checks supplied components | [Diagnostic.v](../../theories/Diagnostic.v) · `check-slots` | [Resolution](../../tests/Resolution.v) |
 | What Inspect prints or how a command reaches Rocq | [Module index](architecture.md#module-index) | [Reporting](coverage.md#reporting-and-source-locations) |
 
 For a worked example, follow [RingOps](inference.md#ringops) from a new

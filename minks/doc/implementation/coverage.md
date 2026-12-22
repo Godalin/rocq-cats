@@ -62,6 +62,10 @@ checks independent coefficient levels after projection inference.
 
 ## Reporting and source locations
 
+- [Resolution](../../tests/Resolution.v) checks the read-only query in
+  [Diagnostic](../../theories/Diagnostic.v). It covers fixed export inputs,
+  key aliases, incompatible indices, equivalent and competing witnesses,
+  and a missing class that must not solve itself.
 - [Inspect](../../theories/Inspect.v) reads the inspected projections.
   In [ComponentInference](../../tests/ComponentInference.v), removing a
   hint on `Two` leaves the corresponding hint on `TwoChoices` active,

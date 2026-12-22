@@ -15,7 +15,8 @@ The module index lists the main entry points.
 
 ```mermaid
 flowchart TD
-  All["all.v"] --> Mixin & Struct & Inspect
+  All["all.v"] --> Mixin & Struct & Inspect & Diagnostic
+  Diagnostic --> Flat
   Mixin & Struct --> Selection
   Struct --> KeyView --> Flat
   Struct --> Relative --> Resolve
@@ -35,7 +36,7 @@ flowchart LR
   Grammar --> Builtins
   Grammar -.-> Pending["Syntax.pending"]
   Grammar -.-> Commands["Mixin / Struct"]
-  Commands & Inspect & Search --> Builtins
+  Commands & Inspect & Diagnostic & Search --> Builtins
   Builtins --> Host["Elaboration / Records / Descriptors"]
   Host -.-> Pending
   Builtins -.-> Pending
@@ -90,8 +91,8 @@ relative to the Minks package. Examples and tests use `Minks.all`.
 
 | Module | Responsibility and dependencies | Example |
 | --- | --- | --- |
-| [all.v](../../theories/all.v) | Clients load Mixin, Struct and Inspect here. Only Inspect needs an `Elpi Export` because the grammar installs the other two commands. | [Modules](../../tests/Modules.v) inspects a qualified parent. |
-| [Spec.v](../../theories/Spec.v) | All three commands use `metadata`, `lookup-key` and `projection-identity` over DB facts and scoped replay. A rename keeps its origin. | [Modules](../../tests/Modules.v) reuses `Algebra.hasMagma` without opening its module. |
+| [all.v](../../theories/all.v) | The native grammar installs Mixin and Struct. `Elpi Export` exposes Inspect and Resolve. | [Modules](../../tests/Modules.v) inspects a qualified parent. |
+| [Spec.v](../../theories/Spec.v) | The commands share `metadata`, `lookup-key` and `projection-identity` over DB facts and scoped replay. A rename keeps its origin. | [Modules](../../tests/Modules.v) reuses `Algebra.hasMagma` without opening its module. |
 | [Component.v](../../theories/Component.v) | Mixin and Struct use `share-comp` to check dependencies and conversion in one open context. Flat and Inspect also open stored fields using Spec identities. | [Sharing](../../tests/Sharing.v) distinguishes the two flags. |
 | [Selection.v](../../theories/Selection.v) | Mixin and Struct pass feasible candidates to `select-candidate`. It returns none, one or a tie, without generating candidates or errors. | [Sharing](../../tests/Sharing.v) checks both orders of an ambiguous inheritance. |
 | [Search.v](../../theories/Search.v) | Hints from Projections run `minks.project`. It checks hint availability, then requires a determined source or progress that preserves index holes. | [CanonicalPacking](../../tests/CanonicalPacking.v) rejects a missing atom. |
@@ -101,6 +102,7 @@ relative to the Minks package. Examples and tests use `Minks.all`.
 | [Resolve.v](../../theories/Resolve.v) | Struct calls `generate-views` for forward registrations and reverse patterns. `register-covers` compares named paths at declaration and Section discharge. It shares `register-fields` with Relative. The hook requests forward views by key or a checked packer for an overlap. | [CanonicalPacking](../../tests/CanonicalPacking.v), `SelectedBCOfBC`. |
 | [KeyView.v](../../theories/KeyView.v) | `publish-keys` reads each fresh origin's descriptor. `pack-minimal` calls the ordinary record generator on strict subsets. The continuation exposes earlier siblings before publication. | [KeyViews](../../tests/KeyViews.v) checks aliases, scope, parameter modes and registration. |
 | [Relative.v](../../theories/Relative.v) | Struct supplies the default or written selection. `emit-relative` closes fixed inputs, builds the residual Class and maps, and registers eligible instances through Resolve and the bridge. | [Algebra](../../examples/Algebra.v), `IsMonoid [Magma]`. |
+| [Diagnostic.v](../../theories/Diagnostic.v) | `Minks.Resolve` checks supplied values, matches origins and instantiates the target constructor telescope. Only explicit `using key auto` requests native class selection. | [Resolution](../../tests/Resolution.v) checks missing and competing witnesses. |
 | [Inspect.v](../../theories/Inspect.v) | The public command renders Spec metadata, Component contexts and live Rocq tables. It never reruns the planner. Check which projection each label describes below. | [ComponentInference](../../tests/ComponentInference.v), `Repeated.TwoChoices`. |
 
 ### Native plugin
