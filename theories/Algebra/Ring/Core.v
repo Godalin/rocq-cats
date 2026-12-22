@@ -105,7 +105,7 @@ Minks.Struct CommRing
     负号也取 [Rng] 选定的加法逆元。 *)
 
 Minks.Struct RingOps
-  with  hasAdd, hasMul, hasZero.
+  with  hasMul, hasZero.
 
 Declare Scope ring_scope.
 Delimit Scope ring_scope with ring.

@@ -40,7 +40,8 @@ until their own migration.
   the original component in the parent view.
 - Reuse registered keys directly when their dependencies determine the
   intended fields. In [RingOps](../../theories/Algebra/Ring/Core.v),
-  `with  hasAdd, hasMul, hasZero` also supplies the shared setoid.
+  `with  hasMul, hasZero` brings in `hasAdd` as a dependency of
+  `hasZero`. Both operations share one setoid.
   In `Rng`, `isAddAssoc` brings in `hasAdd` and `hasNeg : HasInv`
   introduces a new component. Keep `extends` when the declared parent
   view and its packer are part of the interface.

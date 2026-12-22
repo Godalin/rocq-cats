@@ -5,12 +5,73 @@ From Cats Require Import
 
 Local Open Scope ring_scope.
 
-(** The three requested keys share one setoid. Zero belongs to
-    addition. The constructor needs no associativity or commutativity. *)
+(** Each key selects its own minimal record. The two operations
+    have the same type and different identities. *)
 
-Example minimal_ops (S : SetC) (A M : HasMagma S)
+Section KeyViews.
+Universes u p l.
+Constraint u < p, p < l.
+
+Example original_magma
+  : ViewHasMagma@{u p l} = Magma@{u p l}
+  := eq_refl.
+
+Example associative
+  : ViewIsSemigroup@{u p l} = Semigroup@{u p l}
+  := eq_refl.
+
+Example unit_without_assoc (S : SetC) (M : HasMagma S)
+    (U : @HasUnit S M)
+  : ViewHasUnit_hasUnit (MakeViewHasUnit S M U) = U
+  := eq_refl.
+
+Example whole_set (M : Magma)
+  : ViewBaseSet_baseSet (MagmaToViewBaseSet M) = MagmaToSetC M
+  := eq_refl.
+
+Context (R : Field).
+
+Example original_role
+  : ViewHasMagma_hasMagma (R : ViewHasMagma) = Field_hasMul R
+  := eq_refl.
+
+Example multiplicative_role
+  : ViewHasMul_hasMul (R : ViewHasMul) = Field_hasMul R
+  := eq_refl.
+
+Example additive_role
+  : ViewHasAdd_hasAdd (R : ViewHasAdd) = Field_hasAdd R
+  := eq_refl.
+
+Example additive_unit
+  : ViewHasZero_hasZero (R : ViewHasZero) = Field_hasZero R
+  := eq_refl.
+
+(** The inner product must not supply the outer addition. *)
+
+Example mixed_roles (x y : R)
+  : @mul _ (ViewHasAdd_hasAdd _)
+      (@mul _ (ViewHasMul_hasMul _) x y)
+      (@mul_unit _ _ (ViewHasZero_hasZero _))
+    = x ⋅ y + 0
+  := eq_refl.
+
+Fail Definition monoid_has_no_addition (M : Monoid) (x y : M)
+  : M
+  := @mul _ (ViewHasAdd_hasAdd _) x y.
+
+Fail Definition wrong_role
+  : ViewHasAdd_hasAdd (R : ViewHasAdd) = Field_hasMul R
+  := eq_refl.
+
+End KeyViews.
+
+(** Requesting multiplication and zero brings in addition before
+    its unit. Both operations use the same setoid. *)
+
+Example minimal_ops (S : SetC) (M A : HasMagma S)
     (Z : @HasUnit S A)
-  : RingOps_hasZero (MakeRingOps S A M Z) = Z
+  : RingOps_hasZero (MakeRingOps S M A Z) = Z
   := eq_refl.
 
 Example selected_magma (R : RingOps) (other : HasMagma R)
@@ -20,6 +81,13 @@ Example selected_magma (R : RingOps) (other : HasMagma R)
 Example minimal_sum (R : RingOps) (x y : R)
   : x + y = @mul R (RingOps_hasAdd R) x y
   := eq_refl.
+
+(** A leading zero must determine the same operations as the
+    following product, without a type annotation on the numeral. *)
+
+Example leading_zero (R : RingOps) (x : R)
+  : 0 + 0 ⋅ x ≈S 0 ⋅ x.
+Proof. rewrite add_zero_l. reflexivity. Qed.
 
 (** A law on multiplication alone cannot justify a sum rewrite. *)
 

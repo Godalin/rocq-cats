@@ -78,11 +78,11 @@ introduce `RingOps` after six structures that contain its keys.
 
 ```coq
 Minks.Struct RingOps
-  with  hasAdd, hasMul, hasZero.
+  with  hasMul, hasZero.
 ```
 
-The closure adds `baseSet` once. Both operations have type
-`HasMagma baseSet`, and `hasZero` depends on `hasAdd`. The alias
+The closure inserts `baseSet` before `hasMul` and `hasAdd` before
+`hasZero`. Both operations have type `HasMagma baseSet`. The alias
 `hasMul` retains the origin of `hasMagma`. The declaration has no
 explicit parent and needs no handwritten Canonical registration.
 
