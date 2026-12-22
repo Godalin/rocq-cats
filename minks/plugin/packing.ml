@@ -26,6 +26,8 @@ let ( let* ) = Option.bind
 (* Keep only the owner and stored arity for the cheap rejection of
    unrelated equations. Forward lookup also works on qualified names. *)
 let owners = Summary.ref ~name:"minks-fields" Index.empty
+let owner env p = Option.map fst (Index.find_opt env p !owners)
+
 let activate () =
   if not (List.mem name !Evarconv.active_hooks) then Evarconv.activate_hook ~name
 

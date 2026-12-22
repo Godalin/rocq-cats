@@ -60,7 +60,7 @@ flowchart LR
 | Module declarations | [Spec.v](../../theories/Spec.v) | Substitutable Elpi facts for declarations, key origins, aliases, binder kinds and named views. |
 | Loaded structures | [replay.ml](../../plugin/replay.ml) | A replay token identifies each structure. `Packing.track` indexes projection owners and stored arities on `Require`. |
 | Imported rules | [packing.ml](../../plugin/packing.ml) | Exact projection pairs and eligible packing layouts, with key origins for filtering complete forward views. |
-| Imported projections | [projections.ml](../../plugin/projections.ml) | Ordered candidates per class head, including eligibility for the guarded phase. |
+| Imported projections | [projections.ml](../../plugin/projections.ml) | Ordered candidates per class head and source, including eligibility for the guarded phase. |
 | Caller environment | Rocq | Active coercions, Canonical entries and typeclass hints. |
 | One equation | [query.ml](../../plugin/query.ml) | An isolated query can return an anonymous view or packer without declaring a name. |
 
@@ -77,7 +77,9 @@ flowchart LR
   structures considered by `find-views`.
 - **Functor application.** Rocq substitutes references. The replay token
   triggers `recheck-layout` on a changed structure. A matching module
-  signature can still hide different implicit binder modes.
+  signature can still hide different implicit binder modes. The protected
+  import for this check excludes `canonicals`. A later view's target
+  record may still be loading. Normal import registers the view.
 - **Inspection.** `key-descriptor` computes the first owner, binder modes,
   ordered dependencies and closed type on demand. `struct-report` reads
   active registrations from Rocq. A structural conversion stores its
@@ -121,4 +123,4 @@ relative to the Minks package. Examples and tests use `Minks.all`.
 | [descriptors.ml](../../plugin/descriptors.ml) | Builtins call `descriptor` to close a field over its header and ordered dependencies for printing and `check`. Rocq compares the reindexed types by conversion. | [Sections](../../tests/Sections.v), `FirstDeclaration.Again`. |
 | [records.ml](../../plugin/records.ml) | Grammar and Builtins use native record elaboration for written Classes and packed telescopes with computed fields. `stored_projections` omits computed fields. | [DeclarationAnchors](../../tests/DeclarationAnchors.v) checks generated names via the glob test. |
 | [packing.ml](../../plugin/packing.ml) | Layout replay indexes projection owners on `Require`. Builtins index reverse rules on import. Rocq's `Evarconv` hook looks up exact patterns, asks Elpi for forward views and overlaps, and guards the base fallback. | [CanonicalPacking](../../tests/CanonicalPacking.v), `CrossPacking`. |
-| [projections.ml](../../plugin/projections.ml) | Builtins index candidates and install cuts. `dispatch` offers alternatives to Rocq. Search and Inspect call `enabled` to check the named hint. | [ComponentInference](../../tests/ComponentInference.v), `Dispatch` and `PackedPoint`. |
+| [projections.ml](../../plugin/projections.ml) | Index candidates by class and source. `dispatch` ranks direct fields before views and preserves backtracking. Search and Inspect call `enabled` to check the named hint. | [ComponentInference](../../tests/ComponentInference.v), `Dispatch` and `PackedPoint`. |

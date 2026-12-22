@@ -956,7 +956,12 @@ registration in the visible environment.
   structure in reverse field order. Earlier fields take precedence even
   for repeated classes, subject to the goal indices. Packed projections
   share two entries. Priority 1 requires unification or a local source
-  to determine the application without subgoals. Priority 4 requires
+  to determine the application without subgoals. Consider goal indices
+  of the form $p(s)$ for stored projections $p$. If these identify a
+  single syntactic source $s:S$ other than a hole, priority 1 tries
+  candidates owned by $S$ first. Preserve the order within each group
+  and all alternatives on backtracking. With no unique source, keep
+  class order. Priority 4 keeps class order and requires
   \ruse{Inst-Progress}. Later user instances win ties even for projections
   added afterwards. Removing a named hint disables both routes for that field.
   Each remaining mixin projection of an export has priority 2, even

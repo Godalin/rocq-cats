@@ -11,9 +11,9 @@ let owned_key_pred = Query.symbol "minks.owned-key"
 
 (* Regular clauses participate in module substitution. Query a closed
    module in a snapshot so qualified access never opens names in the caller. *)
-let query_in_module path predicate conversion input =
+let query_in_module ?(filter=Libobject.unfiltered) path predicate conversion input =
   Vernacstate.System.protect (fun () ->
-    Declaremods.Interp.import_module Libobject.unfiltered ~export:Lib.Import path;
+    Declaremods.Interp.import_module filter ~export:Lib.Import path;
     Query.run "mixin" predicate conversion input) ()
 
 (* Relocate the qualified result into the calling Elpi runtime at its
@@ -35,7 +35,11 @@ let in_module path predicate conversion input ~depth target =
    token names the declaration only: the descriptor lives in the Elpi DB. *)
 let validate_substitution ind =
   let input = GlobRef.IndRef ind in
-  match query_in_module (MutInd.modpath (fst ind)) recheck_pred Elpi_plugin.Rocq_elpi_HOAS.gref input with
+  (* Layout replay can precede the target record of a later view in
+     this functor. Leave Canonical registration to Rocq's normal import. *)
+  let filter = Libobject.make_filter ~finite:false [CAst.make "canonicals"] in
+  match query_in_module ~filter (MutInd.modpath (fst ind)) recheck_pred
+          Elpi_plugin.Rocq_elpi_HOAS.gref input with
   | Some _ -> ()
   | None -> error "Missing substituted Minks component layout."
 

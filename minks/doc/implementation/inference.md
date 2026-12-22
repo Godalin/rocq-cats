@@ -203,13 +203,27 @@ candidate list without moving either hint. Rocq still schedules ordinary
 instances, including export projections and constructors.
 
 `dispatch` looks up the goal's class head before calling Elpi. An
-unrelated head costs a failed lookup. Each candidate gets a fresh
-universe instance. `Proofview.tclOR` lets a dependent failure roll
-back that choice and try another projection. Import restores the
-ordered lists. A module functor substitutes both references, and
-Section discharge keeps the names while the telescope changes.
-The index stores no search outcomes. A carrier can admit multiple
-packs, so the dispatcher keeps alternatives from other layouts.
+unrelated head costs a failed lookup. Each class has an ordered list
+and a sublist per source structure. Elpi supplies the owner of each
+field and export extraction. Import restores both lists. A module
+functor substitutes owner, projection and class together. Section
+discharge keeps their names while the telescope changes.
+
+At priority 1, `unique_owner` reads the complete stored projections
+at the heads of the goal arguments, both primitive and ordinary.
+They must point to the same syntactic pack. A bare metavariable or
+unassigned evar cannot identify a pack. Ranking never unfolds a view
+or solves an equation. With no such projection or conflicting sources,
+use class order. Otherwise try the owner's sublist first, in field order.
+On backtracking, scan the class list in its original order, skipping
+that owner. Priority 4 always uses class order.
+
+Each candidate gets a fresh universe instance. `Proofview.tclOR`
+lets a dependent failure roll back that choice and reach another
+field or a different layout. No search outcomes are cached.
+For example, a later view of a record's second point can still supply
+it after the first point fails a dependent check and the second
+field's own hint is disabled. See [Dispatch](../../tests/ComponentInference.v).
 
 A canonical solution runs during unification, outside the trace used by
 `Hint Cut`. For example, reading an inverse from a pack reconstructed
@@ -298,6 +312,28 @@ a dependency check to the overlap filter saved no further queries on
 these probes. A separate trial that unified each closed goal before
 running the projection tactic repeated work and slowed the missing
 inverse search to 4.12 seconds.
+
+### Source precedence
+
+Temporary probes counted calls to the Elpi projection tactic with
+1, 12, 36 and 72 candidates of one class. Each successful probe checked
+the selected witness by reduction. Here $n$ is the number of candidates.
+
+| Goal | Class order at `09e973fb` | Source first |
+| --- | ---: | ---: |
+| One field per layout, pack from the oldest layout | $n$ | 1 |
+| One layout, only the final role satisfies a dependent goal | $n$ | $n$ |
+| Bare carrier, no evidence, both phases | $2n$ | $2n$ |
+
+The first row bounds attempts for that family. Lookup, checking active
+hints, unification and recursive search still have their own costs.
+When several witnesses work, the first choice can change. A later
+canonical view no longer takes precedence over the source's own fields.
+
+In the three-process timing probes above, the oldest layout among 36
+went from 35 to 6 ms. On Cats, `additive_components` went from 399 to
+137 ms. The negative cases changed little at 2,256 vs 2,243 ms for
+`missing_negative` and 20 ms in both runs for `no_bilinearity`.
 
 ## Resolution queries
 

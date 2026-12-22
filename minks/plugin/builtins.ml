@@ -159,12 +159,13 @@ let register () =
         state, (), [])),
       BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.projection-hint",
+      In (Rocq.inductive, "Source structure",
       In (Rocq.gref, "Packed projection",
       In (Rocq.gref, "Target class",
       In (Elpi.Builtin.bool, "Guard residual goals",
-      Easy "Index a direct candidate and optionally enable its guarded fallback."))),
-      (fun projection target guarded ~depth:_ ->
-        Projections.register (Globnames.destConstRef projection) target guarded)),
+      Easy "Index a direct candidate and optionally enable its guarded fallback.")))),
+      (fun owner projection target guarded ~depth:_ ->
+        Projections.register owner (Globnames.destConstRef projection) target guarded)),
       BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.guard-fields",
       In (list Rocq.gref, "Stored component projections",

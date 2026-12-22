@@ -193,8 +193,9 @@ Elpi Query minks.struct lp:{{
 }}.
 End KeyClient.
 
-(** Both the class head and its projections change when the functor
-    is applied. The Section parameter becomes a projection argument. *)
+(** The owner, class and projections change together on application.
+    The Section parameter becomes a projection argument. Checking
+    [Bundle] must not activate the later view before [Reduced] loads. *)
 
 Module Type ResultType.
 Parameter A : Set.
@@ -209,7 +210,10 @@ Context (T : Type).
 Minks.Struct Bundle
   over  carrier : Type
   with  first : Label [carrier, T], second : Label [carrier, T].
-Definition inside (B : Bundle) : Label B T := _.
+Minks.Struct Reduced
+  over  carrier : Type
+  with  second : Label [carrier, T].
+Example inside (B : Bundle) : (_ : Label B T) = Bundle_first B := eq_refl.
 End Header.
 End Equip.
 
@@ -223,6 +227,10 @@ Fail Definition hidden (T : Type) (B : Labels.Bundle T)
   : Labels.Label (Labels.Bundle_carrier T B) T := _.
 
 Import Labels.
+Elpi Query minks.struct lp:{{
+  sigma entries view\ coq.locate "BundleToReduced" view,
+    coq.CS.db entries, std.mem entries (cs-instance _ _ view).
+}}.
 Section Selected.
 Context (T : Type) (B : Bundle T).
 Example visible : (_ : Label B T) = Bundle_first T B := eq_refl.
@@ -232,6 +240,13 @@ Example other : (_ : Label B T) = Bundle_second T B := eq_refl.
 End Hide.
 Example restored : (_ : Label B T) = Bundle_first T B := eq_refl.
 End Selected.
+
+(** Both indices are projections, but from distinct packs with
+    the same layout. No unique source overrides class order. *)
+Section Mixed.
+Context (A : Type) (X : Bundle A) (B : Bundle X).
+Example mixed : (_ : Label B X) = Bundle_second X B := eq_refl.
+End Mixed.
 End LabelClient.
 
 (** After substitution the apparent origin [Actual.Carrier_selected]

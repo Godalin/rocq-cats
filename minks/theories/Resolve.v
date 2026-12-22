@@ -146,9 +146,9 @@ Elpi File minks.resolve lp:{{
   % The named instance controls visibility. Guarded fields can also try
   % the progress check in Search. Extractions require a determined
   % source.
-  pred register-packed-projection i:bool, i:constant, i:gref.
-  register-packed-projection Guarded C Target :-
-    minks.projection-hint (const C) Target Guarded,
+  pred register-packed-projection i:inductive, i:bool, i:constant, i:gref.
+  register-packed-projection I Guarded C Target :-
+    minks.projection-hint I (const C) Target Guarded,
     coq.TC.declare-instance (const C) 4.
 
   % Expose the primary stored base as a reversible projection coercion.
@@ -177,7 +177,7 @@ Elpi File minks.resolve lp:{{
   field-inference I Cs Fields _ :- minimal-layout I, !,
     register-fields (_\_\ true) Cs Fields.
   field-inference I Cs Fields Ps :-
-    register-fields (register-packed-projection tt) Cs Fields,
+    register-fields (register-packed-projection I tt) Cs Fields,
     std.map-filter Fields (f\p\ sigma c projection\ f = pr c projection,
       instance-field c, p = const projection) Guarded,
     if (Guarded = []) true (minks.guard-fields Guarded),

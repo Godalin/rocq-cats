@@ -239,7 +239,7 @@ Elpi File minks.relative lp:{{
       % Every component is available directly on the packed source.
       % Do not search for that source through its own export.
       if (Fixed = [_ | _] ; Base = some Ancestor, std.mem Ancestors Ancestor)
-        (register-packed-projection ff Extraction (indt Export),
+        (register-packed-projection I ff Extraction (indt Export),
          minks.guard-fields [const Extraction])
         true,
       relative-pack-name Child Name PackName,

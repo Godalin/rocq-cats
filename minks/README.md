@@ -287,7 +287,13 @@ missing field structure. See [Linear.v](examples/Linear.v).
 - **Instances.** Every written structure registers its mixin fields,
   including repeated occurrences of a class. Two shared hints try packed
   projections. Priority 1 requires a source determined by unification
-  or a local pack. Priority 4 reduces the projected evidence.
+  or a local pack. When the goal indices identify one pack by its stored
+  projections, Minks tries that structure's own fields in layout order
+  before following views. For example, if `S : Large` has two points,
+  declaring a smaller structure that shares only the second point leaves
+  the first point as the default for `HasPoint S`. A later goal can still
+  force another choice. Without a unique source, Minks keeps the usual
+  class order. Priority 4 reduces the projected evidence.
   A user instance declared after loading Minks wins a tie with either
   hint, even if the structure is declared later. For example, priority 1
   can override direct selection, while priority 2 lets it run first.
@@ -296,8 +302,7 @@ missing field structure. See [Linear.v](examples/Linear.v).
   own hint. Every hole in the resulting goal indices must also occur
   in the reduced evidence. Only that evidence introduces subgoals. Removing
   the named hint disables both routes.
-  Within each record Minks tries fields in declaration order. A dependent goal can
-  select a later field. When the exact role matters, name the projection.
+  When the exact role matters, name the projection.
   Field selection during declaration still checks for ambiguity.
 - **Universes.** Rocq declares a polymorphic record with the assembled
   fields. A written universe binder fixes the order of its named levels

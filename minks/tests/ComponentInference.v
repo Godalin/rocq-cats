@@ -309,6 +309,12 @@ Minks.Struct Bundle
   over  carrier : Type
   with  first : Data, second : Data.
 
+(** A later view exposes the second role. It must not displace the
+    first field of the source when both match. *)
+Minks.Struct Small
+  over  carrier : Type
+  with  second : Data.
+
 Section Priority.
 Context (S : Bundle).
 Definition searched : Data S.
@@ -341,4 +347,37 @@ Proof. typeclasses eauto. Defined.
 Example inferred_second : @chosen S inferred = Bundle_second S := eq_refl.
 Example searched_second : @chosen S retried = Bundle_second S := eq_refl.
 End Retry.
+
+(** When the direct second field is disabled, downstream failure
+    must still reach that role through the smaller structure. *)
+Section RetryView.
+#[local] Remove Hints other Bundle_second : typeclass_instances.
+Context (S : Bundle) (H : Valid S (Bundle_second S)).
+Definition through_view : Choice S := _.
+Definition through_search : Choice S.
+Proof. typeclasses eauto. Defined.
+Example view_exact
+  : @chosen S through_view = Small_second (BundleToSmall S) := eq_refl.
+Example search_exact
+  : @chosen S through_search = Bundle_second S := eq_refl.
+End RetryView.
+
+(** With a single field a user Canonical can still supply a
+    different witness through another layout. *)
+Set Primitive Projections.
+Minks.Struct One over  carrier : Type with  own : Data.
+Minks.Struct Other over  carrier : Type with  alternative : Data.
+#[local] Canonical alt (S : One) := MakeOther S {| number := 7 |}.
+
+Section NativeView.
+#[local] Remove Hints other : typeclass_instances.
+Context (S : One).
+Definition picked : Data S.
+Proof. typeclasses eauto. Defined.
+Example own_first : (_ : Data S) = One_own S := eq_refl.
+Example picked_first : picked = One_own S := eq_refl.
+
+#[local] Remove Hints One_own : typeclass_instances.
+Example alternate : (_ : Data S) = Other_alternative (alt S) := eq_refl.
+End NativeView.
 End Dispatch.
