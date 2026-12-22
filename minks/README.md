@@ -593,36 +593,44 @@ without adding a constructor argument or dropping the view.
 
 ### `Minks.Resolve` (experimental)
 
-Check the fields of a structure or the remaining fields of an applied
-relative interface. The query prints one row per requirement in constructor
-order. It declares no packed value, hint or conversion.
+Ask which components are available and what Rocq actually infers.
+The query declares no value, hint or conversion.
 
 ```coq
 (* After the quick start above. *)
-Minks.Resolve TwoPoints from Pointed.
-
 Section Choice.
-Context (P : Pointed) (Q : HasSecondPoint P).
-Minks.Resolve TwoPoints from (P) using hasSecondPoint (Q).
+Context (P : Pointed).
+Minks.Resolve TwoPoints from (P).
+Context (Q : HasSecondPoint P).
+Minks.Resolve TwoPoints from (P).
+Minks.Resolve (HasTwoPoints P).
 End Choice.
 ```
 
-- Give one or more sources after `from`. A type stands for an arbitrary
-  value of that type. Parenthesize applications and concrete values.
-  An export supplies its fixed inputs and residual projections.
-- Origins select roles before Rocq checks the instantiated types.
-  Renames keep the same origin. Two keys of the same class stay separate.
-- `using key (term)` assigns an explicitly selected witness to that role.
-  `using key auto` asks Rocq to select a class instance only when the key
-  has no supplied candidate and its dependencies are known. Repeat
-  `using` for additional keys. Omit `from` when only using these clauses.
-- A row names its source or reports `missing`, `blocked by` unresolved
-  inputs, `incompatible` types, or `ambiguous` nonconvertible witnesses.
-  Independent rows are still checked. Convertible paths count once.
-- The report is local to the supplied evidence. It does not backtrack
-  across ambiguous rows or enumerate alternatives to Rocq's choice for
-  `auto`. A complete report describes field coverage, without predicting
-  whether an implicit cast will succeed.
+The first query lacks the second point. The same query with `Q` in scope
+finds it and checks the cast from `P`. The last query asks for a relative
+interface using the ambient instances alone.
+
+- **Sources.** After `from`, give one or more values or types. Parenthesize
+  values and applications. A source type supplies a hypothetical value.
+  An export contributes both its fixed inputs and its remaining fields.
+- **Selection.** Append `using key (term)` to fix a choice. Otherwise
+  matching projections take precedence. For a class with no offer, Rocq
+  tries instance search once its dependencies are known. A projection
+  registered under a different key requires explicit selection, even
+  when its type fits. An incompatible choice stays visible.
+- **Alternatives.** Convertible witnesses count once. Later fields can
+  disambiguate earlier choices. Keep every plan whose unresolved set
+  has no strict subset among the candidates. Independent ambiguities
+  can yield many plans.
+- **Reading the report.** `complete` means every key has a witness.
+  `unresolved` includes missing, incompatible and blocked keys.
+  When some are blocked, `need first` lists the inputs to address first.
+- **Native result.** For a structure, Rocq checks a cast of each concrete
+  source. For an export, it tries one class goal. This check sees the
+  original context. Hypothetical sources and explicit choices install no
+  hints. The report shows the selected fields or `unavailable` if any
+  goal remains or elaboration fails.
 
 ## Build the examples and run the tests
 

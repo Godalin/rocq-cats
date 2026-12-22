@@ -64,8 +64,11 @@ checks independent coefficient levels after projection inference.
 
 - [Resolution](../../tests/Resolution.v) checks the read-only query in
   [Diagnostic](../../theories/Diagnostic.v). It covers fixed export inputs,
-  key aliases, incompatible indices, equivalent and competing witnesses,
-  and a missing class that must not solve itself.
+  aliases, incompatible indices, later dependencies that disambiguate
+  earlier choices, and incomparable residual sets. It compares structural
+  plans with native instance selection and reverse coercion, including
+  a cast that uses a projection under a different key. A missing
+  input or a hypothetical source must never solve the native goal.
 - [Inspect](../../theories/Inspect.v) reads the inspected projections.
   In [ComponentInference](../../tests/ComponentInference.v), removing a
   hint on `Two` leaves the corresponding hint on `TwoChoices` active,

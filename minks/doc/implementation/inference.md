@@ -229,3 +229,27 @@ The progress check is local. Arbitrary third-party instances can
 introduce new cycles. An export projection followed by its own
 constructor is cut. This does not cover arbitrary direct hints between
 exports. See [the search regressions](coverage.md#views-and-search).
+
+## Resolution queries
+
+[Diagnostic.v](../../theories/Diagnostic.v) runs two independent checks
+for the [Resolve-Plan rule](../formal-semantics.tex).
+
+1. `offers` recovers the origins of stored fields and fixed export inputs.
+   `check-slots` instantiates the constructor telescope once per distinct
+   choice. Failed branches roll back Rocq constraints. A missing input is
+   a fresh Elpi name, so only fields mentioning it are blocked.
+   `inputs` fixes explicit choices before the scan. Only a class with no
+   offer goes to native search. `inferred` checks a returned projection's
+   registered origin before assigning it to the requested key.
+2. `plans` collects only closed reports across backtracking in the same
+   universe context. [Selection.v](../../theories/Selection.v) compares
+   unresolved sets by inclusion, as for fresh heads in mixin planning.
+3. After the temporary sources leave scope, `native` checks one class goal
+   or a cast per concrete source. `evidence` reads the resulting constructor
+   arguments or projects a neutral value. The query adds no hints.
+
+[Resolution](../../tests/Resolution.v) checks both directions of the
+distinction. Selected roles can fill every field without an automatic
+instance. A cast may reuse one point twice, while the structural plan
+requires explicit selection to reuse the first projection at the second key.

@@ -70,7 +70,7 @@ and worked examples.
 \ruse{View-Explicit}, \ruse{Key-View}, \ruse{Trans-Export}, \ruse{Coerce-Parent}, \ruse{Inst-Field}, \ruse{Inst-Export}, \ruse{Inst-Assemble},
 \ruse{Inst-Progress}, \ruse{Canon-View}, \ruse{Canon-Extend},
 \ruse{Canon-Overlap}, \ruse{Canon-Pack}, \ruse{Section-End}.\par
-\textit{Proof obligations.} \ruse{Gen-Preserve}, \ruse{Fix-Compose}.\par}
+\textit{Queries.} \ruse{Resolve-Plan}. \textit{Proof obligations.} \ruse{Gen-Preserve}, \ruse{Fix-Compose}.\par}
 
 \section{Language and scope}
 \label{sec:language}
@@ -1064,6 +1064,37 @@ new signatures, applying generalized references at their newly exposed
 arguments. Keys and sharing are preserved across nested sections. Discharge the
 ordinary telescope in the corresponding registry judgments as well.
 See the \href{https://rocq-prover.org/doc/V9.3.0/refman/language/core/sections.html}{Rocq reference manual on sections}.
+
+\subsection{Read-only resolution}
+
+\rdefn{Resolve-Plan}. Given a structure or applied relative interface
+with field telescope $S$, let $O$ contain the offered witnesses indexed
+by component identity. Include the fixed inputs of source interfaces.
+A source type supplies projections of a fresh hypothetical value.
+An explicit \ttt{using} selection replaces the offers for its key.
+Select each key explicitly at most once.
+Write $\Gamma\vdash_O S\Downarrow(\sigma,R)$ for a partial assignment
+and its unresolved keys. Compute the candidates in constructor order.
+\begin{enumerate}
+\item Substitute the chosen prefix into the next field type. If it
+      mentions an unresolved input, mark the field blocked. Otherwise
+      branch over the well-typed offers for its identity, counting
+      convertible values once. For a class with no offer, try the
+      instance chosen by Rocq. If its head is a registered projection
+      for another key, report the mismatch and leave the key unresolved.
+      An explicit selection may reuse the same value.
+\item If no witness fits, distinguish absence from incompatible offers.
+      Add every unfilled key, including blocked keys, to $R$. Continue
+      with a placeholder unavailable to instance search.
+\item Retain $(\sigma,R)$ exactly when no candidate $(\sigma',R')$
+      has $R'\subsetneq R$. Distinct assignments may tie. An empty
+      residual means complete coverage. The unblocked part of $R$
+      gives the inputs to address first.
+\end{enumerate}
+In $\Gamma$ alone, check one class goal for an export or one cast
+per concrete source for a structure. This independent host check reports
+the selected fields only if no goals remain. Neither check registers
+new evidence.
 
 \section{Statements for formal proof}
 \label{sec:properties}
