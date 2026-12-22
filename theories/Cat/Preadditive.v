@@ -77,6 +77,30 @@ Minks.Struct AdditiveFct (C D : Cat)
   over  additiveFunctor : Fct C D
   with  isAdditiveF : IsAdditiveF [C, D, HC, HD, additiveFunctor].
 
+(** Identity and composition preserve hom-set addition. No
+    bilinearity of composition in the categories is needed. *)
+
+(** 恒等函子和加性函子的复合保持态射加法，
+    无需假设各范畴的复合满足双线性。 *)
+
+#[global]
+Instance IdF_IsAdditiveF (C : Cat) `{!HasHomAddition C}
+  : IsAdditiveF (@IdF C).
+Proof. constructor. intros X Y f g. reflexivity. Qed.
+
+#[global]
+Instance CompF_IsAdditiveF {C D E : Cat}
+    `{!HasHomAddition C} `{!HasHomAddition D} `{!HasHomAddition E}
+    (G : Fct D E) (F : Fct C D)
+    `{!IsAdditiveF G} `{!IsAdditiveF F}
+  : IsAdditiveF (G ∘F F).
+Proof.
+  constructor. intros X Y f g. cbn.
+  transitivity (fmap G (fmap F f +ₕ fmap F g)).
+  - apply fmap_proper. apply fmap_add.
+  - apply fmap_add.
+Qed.
+
 Definition AdditiveFctCat (C D : Cat)
     `{!HasHomAddition C} `{!HasHomAddition D}
   := @InducedCat (FctCat C D) (AdditiveFct C D)

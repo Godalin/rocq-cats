@@ -77,13 +77,8 @@ Definition OneObjPreadditiveCat
   := RestrictedCat (@PredicateRestriction OneObjCat OneObjPreadditive
        OneObjPreadditiveToOneObj
        (λ C D F, IsAdditiveF F) _ _).
-Next Obligation. constructor. intros A B f g. reflexivity. Qed.
-Next Obligation.
-  constructor. intros A B x y. cbn.
-  transitivity (fmap g (fmap f x +ₕ fmap f y)).
-  - apply fmap_proper. apply fmap_add.
-  - apply fmap_add.
-Qed.
+Next Obligation. apply IdF_IsAdditiveF. Qed.
+Next Obligation. apply CompF_IsAdditiveF; assumption. Qed.
 
 (** Transport to the unique object preserves the chosen sum.
     Only endpoint paths are eliminated. *)
@@ -99,12 +94,25 @@ Proof.
   rewrite !sole_arrow_end. reflexivity.
 Qed.
 
+(** A single ring map gives an additive functor even when
+    the two rings live at different universe levels. *)
+
+(** 即使两个环处于不同的宇宙层级，单个环同态仍给出加性函子。 *)
+
+#[program]
+Definition RingMapF {R S : Ring} (f : RingMap R S)
+  : AdditiveFct (RingOneObj R) (RingOneObj S)
+  := MakeAdditiveFct _ _ (MonoidMapF f) _.
+Next Obligation.
+  constructor. intros A B x y. exact (map_add f x y).
+Qed.
+
 #[program]
 Definition RingOneObjF
   : Fct RingCat OneObjPreadditiveCat
   := MakeFct
     {|fobj := RingOneObj
-    ; fmap _ _ f := (MonoidMapF f; _)
+    ; fmap _ _ f := (RingMapF f; _)
     ; isFct :=
       {|fmap_proper := _
       ; fmap_id := _
@@ -112,7 +120,7 @@ Definition RingOneObjF
       |}
     |}.
 Next Obligation.
-  constructor. intros A B x y. exact (map_add f x y).
+  exact (AdditiveFct_isAdditiveF _ _ (RingMapF f)).
 Qed.
 Next Obligation. intros f g E x. apply E. Qed.
 Next Obligation. intro x. reflexivity. Qed.

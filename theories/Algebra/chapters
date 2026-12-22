@@ -29,6 +29,7 @@ Linear/Morphism.v
 Linear/Category.v
 Linear/Additive.v
 Linear/Presentation.v
+Linear/Restriction.v
 Linear/Product.v
 Monoid/Conjugation.v
 Group/Conjugation.v

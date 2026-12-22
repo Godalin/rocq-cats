@@ -1,6 +1,7 @@
 From Cats Require Import
   Algebra.Linear.Presentation
   Algebra.Linear.Product
+  Algebra.Linear.Restriction
   Instance.Bool.Field.
 
 Local Open Scope ring_scope.
@@ -91,6 +92,29 @@ Example scale_sign (a : R) (x : V) : (- a) • x ≈S - (a • x).
 Proof. apply scale_neg_l. Qed.
 
 End LargerScalars.
+
+(** Restriction only changes which scalars act. The two rings and
+    the vector group have independent sizes. *)
+
+Section Restriction.
+Universes u e l v p k w q m.
+Constraint e < u, u < l, l < p, p < v, v < k, k < q, q < w, w < m.
+Context {R : Ring@{u e l}} {S : Ring@{v p k}} (f : RingMap R S).
+Context (V W : LModule@{v p k w q m _ _} S).
+
+Example restricted_action (a : R) (x : V)
+  : @scale R (RestrictScalars f V) _ a x = f a • x
+  := eq_refl.
+
+Example restricted_map (g : LinearMap V W) (x : V)
+  : fmap (RestrictScalarsF f) g x = g x
+  := eq_refl.
+
+Example regular_map (a : R)
+  : RingMapLinear f a = f a
+  := eq_refl.
+
+End Restriction.
 
 Section Regular.
 Context (K : Field) (V : VectorSpace K) (x y : V).
