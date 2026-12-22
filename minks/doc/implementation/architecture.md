@@ -59,7 +59,7 @@ flowchart LR
 | One open context | [Component.v](../../theories/Component.v) | Checked fields and their dependencies, read from Rocq's telescope. |
 | Module declarations | [Spec.v](../../theories/Spec.v) | Substitutable Elpi facts for declarations, key origins, aliases, binder kinds and named views. |
 | Loaded structures | [replay.ml](../../plugin/replay.ml) | A replay token identifies each structure. `Packing.track` indexes projection owners and stored arities on `Require`. |
-| Imported rules | [packing.ml](../../plugin/packing.ml) | Exact projection pairs and eligible layouts for reverse packing. |
+| Imported rules | [packing.ml](../../plugin/packing.ml) | Exact projection pairs and eligible packing layouts, with key origins for filtering complete forward views. |
 | Imported projections | [projections.ml](../../plugin/projections.ml) | Ordered candidates per class head, including eligibility for the guarded phase. |
 | Caller environment | Rocq | Active coercions, Canonical entries and typeclass hints. |
 | One equation | [query.ml](../../plugin/query.ml) | An isolated query can return an anonymous view or packer without declaring a name. |

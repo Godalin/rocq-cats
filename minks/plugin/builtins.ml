@@ -181,8 +181,9 @@ let register () =
       In (Rocq.gref, "Constructor",
       In (Rocq.gref, "Primary base projection",
       In (list Rocq.gref, "Stored projections",
-      Easy "Index the structure for packing at unification time."))),
-      (fun ctor base fields ~depth:_ -> Packing.layout ctor base fields)),
+      In (list Rocq.gref, "Resolved key origins",
+      Easy "Index the structure for packing at unification time.")))),
+      (fun ctor base fields keys ~depth:_ -> Packing.layout ctor base fields keys)),
       BuiltIn.DocAbove);
     BuiltIn.MLCode (Pred ("minks.packing-rules",
       In (Rocq.gref, "Child projection",

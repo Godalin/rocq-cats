@@ -106,7 +106,8 @@ Elpi File minks.resolve lp:{{
     primary-base Cs Base, std.forall Cs (c\ c = Base ; instance-field c), !,
     coq.env.indt I tt _ _ _ [Ctor] _,
     std.mem {std.zip Cs Fields} (pr Base Projection),
-    minks.packing-layout (indc Ctor) Projection Fields.
+    std.map Fields projection-origin Keys,
+    minks.packing-layout (indc Ctor) Projection Fields Keys.
   packing-layout _ _ _.
 
   % Both layouts must contribute a field. On single-base layouts the

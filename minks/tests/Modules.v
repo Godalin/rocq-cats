@@ -233,3 +233,47 @@ End Hide.
 Example restored : (_ : Label B T) = Bundle_first T B := eq_refl.
 End Selected.
 End LabelClient.
+
+(** After substitution the apparent origin [Actual.Carrier_selected]
+    refers to [Original.Small_selected]. Filtering on the intermediate
+    projection would lose the anonymous view from [Large] to [Small]. *)
+
+Module ReusedOrigin.
+Set Universe Polymorphism.
+
+Module Original.
+Minks.Struct Small
+  over  carrier : Type
+  with  selected : Algebra.HasPoint.
+End Original.
+
+Module Type Base.
+Minks.Struct Carrier
+  over  Original.carrier : Type
+  with  selected : Algebra.HasPoint.
+End Base.
+
+Module Extend (B : Base).
+Minks.Struct Large
+  over  Original.carrier : Type
+  with  B.selected : Algebra.HasPoint,
+        extra : Algebra.HasPoint.
+End Extend.
+
+Module Actual <: Base.
+Minks.Struct Carrier
+  over  Original.carrier : Type
+  with  Original.selected : Algebra.HasPoint.
+
+(** A reused key already has a view. Supply the two names in [Base]. *)
+Definition ViewSelected := Carrier.
+Definition ViewSelected_selected := @Carrier_selected.
+End Actual.
+
+Module Applied := Extend Actual.
+Import Original Applied.
+Fail Check LargeToSmall.
+Definition pick {S : Small} (_ : S) := Small_selected S.
+Example forwarded (S : Large) (x : S)
+  : pick x = Large_selected S := eq_refl.
+End ReusedOrigin.

@@ -235,6 +235,18 @@ Example first_exact : first_law = TwoLaws_firstC S := eq_refl.
 Example second_exact : second_law = TwoLaws_secondC S := eq_refl.
 End Indexed.
 
+(** Distinct keys can store convertible indices. Both laws then
+    match even when the goal mentions the second projection. *)
+Section Convertible.
+Context (X : Type) (B : HasB X) (laws : @HasC X B * @HasC X B).
+Let S := MakeTwoLaws X B B (fst laws) (snd laws).
+Definition inferred : @HasC S (TwoLaws_secondB S) := _.
+Example inferred_first : inferred = fst laws := eq_refl.
+Definition searched : @HasC S (TwoLaws_secondB S).
+Proof. typeclasses eauto. Defined.
+Example searched_first : searched = fst laws := eq_refl.
+End Convertible.
+
 Section Relative.
 Context (X : Type) (H : BothLaws X).
 Definition relative_second : @HasC X (BothLaws_secondB H) := _.

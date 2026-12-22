@@ -54,10 +54,12 @@ from these checks.
 | Inst-Progress | [Search](../../theories/Search.v), [Projections](../../plugin/projections.ml) | [CanonicalPacking](../../tests/CanonicalPacking.v) checks repeated projections, distinct sources, open indices, disabled hints and productive user derivations. |
 
 **Shared dispatch.** [ComponentInference](../../tests/ComponentInference.v)
-checks equal-priority overrides, priority 2 and dependent backtracking
-under elaboration and `typeclasses eauto`. [Modules](../../tests/Modules.v)
+checks equal-priority overrides, priority 2, convertible indices under
+distinct keys and dependent backtracking under elaboration and
+`typeclasses eauto`. [Modules](../../tests/Modules.v)
 checks a discharged projection through a module functor before and after
-import, local removal and restoration.
+import, local removal and restoration. Its `ReusedOrigin` example checks
+forward lookup when a functor argument reuses an existing component.
 
 **Cats consumers.** [Ring](../../../tests/algebra/Ring.v) checks the
 [RingOps example](inference.md#ringops) through notation, rewriting and

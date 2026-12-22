@@ -6,7 +6,11 @@ module Option = Stdlib.Option
 (* Native canonical registration covers a whole definition. Elpi selects
    the projection pairs and the layouts here; Rocq's unification hook
    also has the subject of a primitive projection, unlike the Elpi hook. *)
-type layout = { ctor : GlobRef.t; base : Constant.t }
+type layout = {
+  ctor : GlobRef.t;
+  base : Constant.t;
+  keys : Constant.t list option;
+}
 type registration =
   | Extension of GlobRef.t * (Constant.t * Constant.t) list
   | Layout of layout * Constant.t list
@@ -58,8 +62,14 @@ let subst (s, registration) =
   match registration with
   | Extension (p, pairs) ->
     Extension (global p, List.map (fun (p,q) -> sub p, sub q) pairs)
-  | Layout ({ctor; base}, fields) ->
-    Layout ({ ctor = global ctor; base = sub base }, List.map sub fields)
+  | Layout ({ctor; base; keys}, fields) ->
+    (* A substituted formal origin may itself be a reused key. Leave
+       resolution of the new origin chain to Elpi in that case. *)
+    let unchanged k = Constant.UserOrd.equal k (sub k) in
+    let keys = match keys with
+      | Some ks when List.for_all unchanged ks -> keys
+      | _ -> None in
+    Layout ({ ctor = global ctor; base = sub base; keys }, List.map sub fields)
 
 let entry = Libobject.declare_object
   (Libobject.global_object "MINKS_PACKING" ~cache ~subst:(Some subst)
@@ -69,9 +79,10 @@ let register pack patterns =
   let c = Globnames.destConstRef in
   Lib.add_leaf (entry (Extension (pack, List.map (fun (p,q) -> c p, c q) patterns)))
 
-let layout ctor base fields =
+let layout ctor base fields keys =
   let c = Globnames.destConstRef in
-  Lib.add_leaf (entry (Layout ({ ctor; base = c base }, List.map c fields)))
+  let layout = { ctor; base = c base; keys = Some (List.map c keys) } in
+  Lib.add_leaf (entry (Layout (layout, List.map c fields)))
 
 (* Only the primary base equation can recover a pack from a bare value.
    Other fields need evidence about the source layout. *)
@@ -148,10 +159,21 @@ let query predicate env sigma field p =
         sigma (Evd.sort_context_set local) in
     Some (sigma, EConstr.of_constr body)
 
+(* Every forward view copies every target key. Only reject a known
+   omission. Qualified layouts and substituted origins may have no
+   local index. Elpi still checks the actual dependent application. *)
+let may_cover env field p =
+  let keys f = Option.bind (lookup env f).layout (fun l -> l.keys) in
+  match keys field, keys p with
+  | Some dst, Some src ->
+    List.for_all (fun k -> List.exists (Environ.QConstant.equal env k) src) dst
+  | _ -> true
+
 (* Only forward views are complete without reverse packing rules. *)
 let forward env sigma field (target, size) p =
   match Index.find_opt env p !owners with
-  | Some (source, n) when size <= n && not (Environ.QInd.equal env source target) ->
+  | Some (source, n) when size <= n && not (Environ.QInd.equal env source target)
+      && may_cover env field p ->
     query forward_pred env sigma field p
   | _ -> None
 

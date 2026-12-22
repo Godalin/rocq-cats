@@ -104,10 +104,16 @@ for group laws.
 
 ## Hook boundary
 
-The hook filters projections by owner and stored field count.
-The layout replay token
-maintains that index on `Require`, before any `Import`. The index contains
-no component identities. Elpi resolves those from the original declarations.
+The layout replay token indexes projection owners and stored field
+counts on `Require`, before any `Import`. For active packing layouts,
+Elpi also supplies the resolved key origins at registration.
+
+Before a forward query, `may_cover` rejects a source missing any target
+key. The test applies only to copying a complete view. The same pair
+can still support overlap or another route. When a layout is unavailable
+or module substitution changes an origin, skip this filter. A formal
+key may now refer to another reused key, as in
+[ReusedOrigin](../../tests/Modules.v). Elpi follows the current chains.
 
 Queries receive closed references and run independently of the caller's
 evar map. Rocq instantiates a named view with `Evd.fresh_global`. For an
@@ -275,6 +281,23 @@ Unrelated goals pay for dispatch. A loop of 5,000 failing
 118 ms with shared dispatch, with no Elpi calls. Restricting both
 hints to a single mixin in a separate probe took 86 ms. That approach
 would require more hints as the number of mixins grows.
+
+### Forward query filter
+
+The projection dispatcher and the unification hook count different
+work. In the same three-run benchmark, filtering complete views by
+origin before calling Elpi gave these results relative to `42b7e0dc`.
+
+| Goal | Time (ms) | Forward queries | Overlap queries |
+| --- | ---: | ---: | ---: |
+| `missing_negative` | 2863 → 2256 | 1007 → 199 | 902 → 902 |
+| `additive_components` | 445 → 399 | 177 → 79 | 98 → 98 |
+
+The projection attempts stayed at 1,277 and 360 respectively. Adding
+a dependency check to the overlap filter saved no further queries on
+these probes. A separate trial that unified each closed goal before
+running the projection tactic repeated work and slowed the missing
+inverse search to 4.12 seconds.
 
 ## Resolution queries
 
