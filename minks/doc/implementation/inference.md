@@ -73,8 +73,9 @@ They describe one expression and do not establish a general speed bound.
 
 ## RingOps
 
-The [Cats ring declarations](../../../theories/Algebra/Ring/Core.v)
-introduce `RingOps` after six structures that contain its keys.
+When [Ring/Core.v](../../../theories/Algebra/Ring/Core.v) introduces
+`RingOps`, six ring structures and the generated `ViewIsAbsorbing`
+already contain its keys.
 
 ```coq
 Minks.Struct RingOps
@@ -89,16 +90,17 @@ explicit parent and needs no handwritten Canonical registration.
 | Direction | Active registration | Reason |
 | --- | --- | --- |
 | `RingOps → Magma` | Anonymous forward lookup | The imported magma layout matches multiplication. |
-| `Rng → RingOps`, `Semiring → RingOps` | Canonical | Newly discovered covers. Neither source explicitly extends `RingOps`. |
+| `Rng → RingOps`, `ViewIsAbsorbing → RingOps` | Canonical | Both are discovered covers. Neither source explicitly extends `RingOps`. |
+| `Semiring → RingOps` | Explicit map only | `Semiring → ViewIsAbsorbing → RingOps` already copies the same fields. |
 | `Ring → RingOps`, `CommRng → RingOps`, `CommRing → RingOps` | Explicit map only | A path through `Rng` reaches the same target. |
 | `CommSemiring → RingOps` | Explicit map only | The path through `Semiring` suffices. |
 | `DivRing` or `Field` to `RingOps` | Anonymous forward lookup | [Division.v](../../../theories/Algebra/Ring/Division.v) declares them in another module. |
 
-Run `Minks.Inspect Rng.` and `Minks.Inspect Ring.` to compare the
-incoming views. Inspecting `RingOps` itself lists its outgoing views.
-A two-step path explains why registration can be skipped. The hook
-can still use the direct named map. The local `additive` and
-`additive_group` registrations select addition for group laws.
+Run `Minks.Inspect Semiring.` and `Minks.Inspect ViewIsAbsorbing.` to
+see both Canonical steps. The hook can still use the direct named map
+`SemiringToRingOps`. Inspecting `RingOps` itself lists its outgoing views.
+The local `additive` and `additive_group` registrations select addition
+for group laws.
 
 ## Hook boundary
 
@@ -144,18 +146,21 @@ and `minks.overlap` in [Resolve.v](../../theories/Resolve.v).
    parent packer. For example, a carrier projected from a monoid selects
    `GroupOfMonoid`. The packer fixes all the monoid's fields.
 2. **Forward view.** Match the projected key by origin and preserve the
-   primary base. A declared ancestor fixes its indices, even when the
-   layouts have equal size. Otherwise require strict inclusion and use
-   the field alignment and parameter inference of named structural views.
-   Reuse an existing view when available. An anonymous view is checked
-   for this equation alone. This is the only fallback available for
+   primary base. Reuse a named view when available. A declared ancestor
+   fixes its indices even when the layouts have equal size. For an
+   anonymous view, `covers-keys` first rejects layouts without strict
+   key inclusion. The remaining candidates undergo the usual base,
+   field alignment and parameter checks for this equation alone.
+   Forward lookup is the only fallback available for
    tactic metavariables, since it needs no missing components.
 3. **Overlap.** Both single-base layouts must share the base and the
    requested key, and each must have a key absent from the other.
    For distinct eligible layouts with equal parameter counts, the hook
-   sends the two projection references to Elpi. Elpi reads their current
-   signatures, binds parameters positionally and copies shared fields by
-   origin. It rejects missing fields used by later field types. Rocq checks
+   sends the two projection references to Elpi. Elpi binds parameters
+   positionally and opens only the target fields. `source-keys` resolves
+   each source projection's current origin in constructor order. The
+   projection copied into the target base must carry the source's bare
+   constructor rule. Missing fields must be leaves. Rocq checks
    the anonymous packer at fresh universes for this equation. The extra
    query avoids storing a second dependency graph or declaring a conversion.
 4. **Bare base.** Only the base projection can select the constructor
