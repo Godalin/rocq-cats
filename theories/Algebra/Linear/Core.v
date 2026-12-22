@@ -154,12 +154,13 @@ Proof. exact (group_map_inv (scale_resp a) x). Qed.
 
 End PartialActions.
 
-(** Nonzero scalars act by cancellable maps on a vector space. *)
+(** Cancellation only uses a left inverse of the scalar.
+    The scalar ring need not be commutative. *)
 
-(** 向量空间上的非零标量作用可以消去。 *)
+(** 消去非零标量只用到它的左逆，无需标量环满足交换律。 *)
 
-Lemma scale_cancel {K : Field} {V : VectorSpace K}
-    (a : K) (h : nonzero a)
+Lemma scale_cancel {D : DivRing} {V : LModule D}
+    (a : D) (h : nonzero a)
     (x y : V) (H : a • x ≈S a • y)
   : x ≈S y.
 Proof.

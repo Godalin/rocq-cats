@@ -13,8 +13,8 @@ Group/Abelian.v
 Group/Morphism.v
 Group/Transport.v
 Ring/Core.v
-Ring/Morphism.v
 Ring/Division.v
+Ring/Morphism.v
 Magma/Category.v
 Semigroup/Category.v
 Monoid/Category.v

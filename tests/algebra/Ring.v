@@ -440,6 +440,11 @@ Example unit_backward (a : UnitGroup F)
 
 End Division.
 
+Example nonzero_map_computes {D E : DivRing}
+    (f : RingMap D E) (x : D) (h : nonzero x)
+  : (NonzeroMap f (x; h)).1 = f x
+  := eq_refl.
+
 Example characteristic_two
   : (1 : BoolField) + (1 : BoolField) = false
   := eq_refl.
