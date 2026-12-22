@@ -48,7 +48,7 @@ Defined.
 (** 在模型核心上复用同一个弱层操作。 *)
 
 Definition CocycleAutTransportF : Fct B(G M) B(G N)
-  := EndMonoidConjugationF CocycleTransportCoreIso.
+  := EndMonoidConjF CocycleTransportCoreIso.
 
 (** The actual native map uses the supplied forward and reverse in order. *)
 
@@ -67,10 +67,11 @@ Qed.
 
 Definition cocycle_aut_transport_equivalence : B(G M) ≅[CatCat] B(G N).
 Proof.
-  exists CocycleAutTransportF, (EndMonoidConjugationF (iso_symm CocycleTransportCoreIso)).
+  exists CocycleAutTransportF,
+    (EndMonoidConjF (iso_symm CocycleTransportCoreIso)).
   split.
-  - exact (end_monoid_conjugation_unit_iso CocycleTransportCoreIso).
-  - exact (end_monoid_conjugation_counit_iso CocycleTransportCoreIso).
+  - exact (end_monoid_conj_unit_iso CocycleTransportCoreIso).
+  - exact (end_monoid_conj_counit_iso CocycleTransportCoreIso).
 Defined.
 
 (** Preservation of the selected loop inverses is inherited from the prerequisite. *)
@@ -83,7 +84,7 @@ Lemma cocycle_aut_transport_inv (f : G M)
     ≈S @inv _ _ _ (Group_hasInv (G N))
          (@fmap _ _ CocycleAutTransportF tt tt f).
 Proof.
-  exact (end_group_conjugation_inv (C := CoreGpd C)
+  exact (end_group_conj_inv (C := CoreGpd C)
     CocycleTransportCoreIso f).
 Qed.
 
@@ -135,7 +136,7 @@ Lemma cocycle_aut_transport_choice (f : G)
   : @fmap _ _ (CocycleAutTransportF a H) tt tt f ≈S
       @fmap _ _ (CocycleAutTransportF a K) tt tt f.
 Proof.
-  apply (end_monoid_conjugation_equiv
+  apply (end_monoid_conj_equiv
     (CocycleTransportCoreIso a H) (CocycleTransportCoreIso a K)).
   change (a ≈N a). reflexivity.
 Qed.

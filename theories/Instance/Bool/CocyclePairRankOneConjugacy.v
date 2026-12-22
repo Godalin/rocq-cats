@@ -1,6 +1,13 @@
 From Cats Require Export Instance.Bool.CocyclePairRankOneComposition.
-From Cats Require Import Instance.Bool.CocycleModel Instance.Bool.CocyclePairOrbits
- Cat.Core Cat.Isomorphism Cat.Functor.Core Cat.Natural Algebra.Monoid.Conjugation.
+From Cats Require Import
+  Instance.Bool.CocycleModel
+  Instance.Bool.CocyclePairOrbits
+  Cat.Core
+  Cat.Isomorphism
+  Cat.Functor.Core
+  Cat.Natural
+  Algebra.Monoid.Action
+  Algebra.Monoid.Conjugation.
 
 (** * Explicit Rank-One Conjugacy Normal Forms
 
@@ -85,12 +92,12 @@ Proof. reflexivity. Qed.
 
 Lemma bool_pair_rank_one_actual_conjugacy
   (H : BoolPairEndRank (BoolPairEndEncode a) = PairRankOne)
-  : @fmap _ _ (EndMonoidConjugationF BoolPairRankOneConjugatingIso) tt tt a ≈N
+  : act (EndMonoidConjF BoolPairRankOneConjugatingIso) a ≈N
     BoolPairEndDecode
       (if BoolPairRankOneInteraction (BoolPairEndEncode a) (BoolPairEndEncode a)
        then BoolPairEndProjection else BoolPairNilpotentCode).
 Proof.
-  rewrite (@end_monoid_conjugation_map C _ _ BoolPairRankOneConjugatingIso a).
+  rewrite end_monoid_conj_map.
   change (((BoolPairEndDecode q ∘Nv a) ∘Nv BoolPairEndDecode (BoolPairEndAdj q)) ≈N
     BoolPairEndDecode (if BoolPairRankOneInteraction (BoolPairEndEncode a) (BoolPairEndEncode a)
       then BoolPairEndProjection else BoolPairNilpotentCode)).

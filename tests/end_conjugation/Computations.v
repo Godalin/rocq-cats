@@ -15,8 +15,8 @@ Proof.
     + rewrite bool_triple_aut12_inverse. reflexivity.
     + apply inv_r.
 Defined.
-Definition Forward := EndMonoidConjugationF SwapIso.
-Definition Backward := EndMonoidConjugationF (iso_symm SwapIso).
+Definition Forward := EndMonoidConjF SwapIso.
+Definition Backward := EndMonoidConjF (iso_symm SwapIso).
 Definition Conjugated := @fmap _ _ Forward tt tt BoolTripleSwap23Aut.
 Definition Returned := @fmap _ _ Backward tt tt Conjugated.
 Definition Triangle : BoolTripleCocycleModel 2
@@ -31,11 +31,11 @@ Example reverse_conjugation_computes
 Proof. reflexivity. Qed.
 Example selected_comparison_inverse_computes
   : two_cocycle_triangle_value_resp (M := BoolTripleMonoid)
-      (((end_monoid_conjugation_unit_iso SwapIso).2 tt).1.1 2 Triangle)
+      (((end_monoid_conj_unit_iso SwapIso).2 tt).1.1 2 Triangle)
       = ((true, true), false).
 Proof. reflexivity. Qed.
 Definition inverse_preservation
-  := end_group_conjugation_inv SwapIso
+  := end_group_conj_inv SwapIso
        BoolTripleSwap23Aut.
 Example actual_roundtrip : Returned ≈S BoolTripleSwap23Aut.
-Proof. exact (end_monoid_conjugation_l SwapIso BoolTripleSwap23Aut). Qed.
+Proof. exact (end_monoid_conj_l SwapIso BoolTripleSwap23Aut). Qed.

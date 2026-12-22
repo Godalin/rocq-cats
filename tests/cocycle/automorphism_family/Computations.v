@@ -1,10 +1,10 @@
 From Cats Require Import Instance.Set.Simplicial.Cocycle.AutomorphismFamily
   Instance.Bool.CocycleAutomorphismTransport Cat.Core Cat.Functor.Core Cat.Natural.
 
-Definition Family := CocycleAutFamilyF@{Set Set Set Set Set _ _ _ _ _ _ _ _ _ _ _ _ _ _ _}.
+Definition Fam := CocycleAutFamF@{Set Set Set Set Set _ _ _ _ _ _ _ _ _ _ _ _ _ _ _}.
 Definition I := CocycleCoreOfHomotopy BoolTripleSwap12N bool_triple_swap12_equivalence.
 Definition J := CocycleCoreOfHomotopy BoolTripleSwap23N bool_triple_swap23_equivalence.
-Definition Change := @fmap _ _ Family BoolTripleMonoid BoolTripleMonoid I.
+Definition Change := @fmap _ _ Fam BoolTripleMonoid BoolTripleMonoid I.
 Definition Triangle : BoolTripleCocycleModel 2
   := two_cocycle_triangle_resp (M := BoolTripleMonoid) ((true, true), false).
 Example family_action_computes
@@ -12,20 +12,20 @@ Example family_action_computes
       ((@fmap _ _ Change tt tt BoolTripleSwap23Aut).1 2 Triangle)
       = ((false, true), true).
 Proof. reflexivity. Qed.
-Definition Composition := @fmap_comp _ _ _ _ (isFct Family)
+Definition Composition := @fmap_comp _ _ _ _ (isFct Fam)
   BoolTripleMonoid BoolTripleMonoid BoolTripleMonoid J I.
 Example comparison_inverse_computes
   : two_cocycle_triangle_value_resp (M := BoolTripleMonoid)
       ((Composition.2 tt).1.1 2 Triangle) = ((true, true), false).
 Proof. reflexivity. Qed.
-Definition Identity := @fmap_id _ _ _ _ (isFct Family) BoolTripleMonoid.
+Definition Identity := @fmap_id _ _ _ _ (isFct Fam) BoolTripleMonoid.
 Example identity_comparison_inverse_computes
   : two_cocycle_triangle_value_resp (M := BoolTripleMonoid)
       ((Identity.2 tt).1.1 2 Triangle) = ((true, true), false).
 Proof. reflexivity. Qed.
 Example reverse_loop_computes
   : @fmap _ _ BoolTripleAutActionF tt tt
-      (@fmap _ _ (@fmap _ _ Family BoolTripleMonoid BoolTripleMonoid (J ∘ I))
+      (@fmap _ _ (@fmap _ _ Fam BoolTripleMonoid BoolTripleMonoid (J ∘ I))
         tt tt BoolTripleSwap12Aut) ((true, true), false) = ((false, true), true).
 Proof. reflexivity. Qed.
 Fail Definition wrong_identity_action

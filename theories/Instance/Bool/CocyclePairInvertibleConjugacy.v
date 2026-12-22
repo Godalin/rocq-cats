@@ -1,6 +1,13 @@
 From Cats Require Export Instance.Bool.CocyclePairRankOneConjugacyCriterion.
-From Cats Require Import Instance.Bool.CocycleModel Instance.Bool.CocyclePairOrbits
- Cat.Core Cat.Isomorphism Cat.Functor.Core Cat.Natural Algebra.Monoid.Conjugation.
+From Cats Require Import
+  Instance.Bool.CocycleModel
+  Instance.Bool.CocyclePairOrbits
+  Cat.Core
+  Cat.Isomorphism
+  Cat.Functor.Core
+  Cat.Natural
+  Algebra.Monoid.Action
+  Algebra.Monoid.Conjugation.
 
 (** * Explicit Invertible Conjugacy Normal Forms
 
@@ -100,10 +107,10 @@ Defined.
 (** 一般共轭将原实际映射送到其解码标准形。 *)
 
 Lemma bool_pair_invertible_actual_conjugacy (H : BoolPairEndDet (BoolPairEndEncode a) = true)
-  : @fmap _ _ (EndMonoidConjugationF BoolPairInvertibleConjugatingIso) tt tt a ≈N
+  : act (EndMonoidConjF BoolPairInvertibleConjugatingIso) a ≈N
     BoolPairEndDecode (BoolPairInvertibleNormal (BoolPairEndEncode a)).
 Proof.
-  rewrite (@end_monoid_conjugation_map C _ _ BoolPairInvertibleConjugatingIso a).
+  rewrite end_monoid_conj_map.
   change (((BoolPairEndDecode q ∘Nv a) ∘Nv BoolPairEndDecode (BoolPairEndAdj q)) ≈N
     BoolPairEndDecode (BoolPairInvertibleNormal (BoolPairEndEncode a))).
   apply (snd (bool_pair_end_code_eq_iff _ _)).

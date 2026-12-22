@@ -1,6 +1,13 @@
 From Cats Require Export Instance.Bool.CocyclePairInvertibleConjugacy.
-From Cats Require Import Instance.Bool.CocycleModel Instance.Bool.CocyclePairOrbits
- Cat.Core Cat.Isomorphism Cat.Functor.Core Cat.Natural Algebra.Monoid.Conjugation.
+From Cats Require Import
+  Instance.Bool.CocycleModel
+  Instance.Bool.CocyclePairOrbits
+  Cat.Core
+  Cat.Isomorphism
+  Cat.Functor.Core
+  Cat.Natural
+  Algebra.Monoid.Action
+  Algebra.Monoid.Conjugation.
 
 (** * The Exact Invertible Conjugacy Criterion
 
@@ -48,10 +55,10 @@ Qed.
 
 (** 编码任意实际共轭，仅按 NatEq 比较给定逆与伴随；无需映射自身可逆。 *)
 
-Lemma bool_pair_actual_conjugation_code
+Lemma bool_pair_actual_conj_code
   (a : BoolPairCocycleModel ⇒ BoolPairCocycleModel)
   (i : @iso (FctCat (Δ^op) SetCat@{Set Set _ _}) BoolPairCocycleModel BoolPairCocycleModel)
-  : BoolPairEndEncode (@fmap _ _ (EndMonoidConjugationF i) tt tt a) =
+  : BoolPairEndEncode (act (EndMonoidConjF i) a) =
     BoolPairEndComp (BoolPairEndComp (BoolPairEndEncode i.1) (BoolPairEndEncode a))
       (BoolPairEndAdj (BoolPairEndEncode i.1)).
 Proof.
@@ -61,7 +68,7 @@ Proof.
   change (BoolPairEndDecode (BoolPairEndAdj (BoolPairEndEncode i.1)) ≈N i.2.1) in U.
   pose proof (bool_pair_end_encode_proper _ _ U) as V.
   rewrite bool_pair_end_encode_decode in V.
-  rewrite (@end_monoid_conjugation_map (FctCat (Δ^op) SetCat@{Set Set _ _}) _ _ i a).
+  rewrite end_monoid_conj_map.
   change (BoolPairEndEncode ((i.1 ∘Nv a) ∘Nv i.2.1) =
     BoolPairEndComp (BoolPairEndComp (BoolPairEndEncode i.1) (BoolPairEndEncode a))
       (BoolPairEndAdj (BoolPairEndEncode i.1))).
@@ -104,9 +111,9 @@ Lemma bool_pair_invertible_between_actual
   (Hb : BoolPairEndDet (BoolPairEndEncode b) = true)
   (E : BoolPairInvertibleNormal (BoolPairEndEncode a) =
        BoolPairInvertibleNormal (BoolPairEndEncode b))
-  : @fmap _ _ (EndMonoidConjugationF BoolPairInvertibleBetweenIso) tt tt a ≈N b.
+  : act (EndMonoidConjF BoolPairInvertibleBetweenIso) a ≈N b.
 Proof.
-  rewrite (@end_monoid_conjugation_map C _ _ BoolPairInvertibleBetweenIso a).
+  rewrite end_monoid_conj_map.
   change (((BoolPairEndDecode q ∘Nv a) ∘Nv BoolPairEndDecode (BoolPairEndAdj q)) ≈N b).
   apply (snd (bool_pair_end_code_eq_iff _ _)).
   rewrite !bool_pair_end_encode_comp, !bool_pair_end_encode_decode.
@@ -121,10 +128,10 @@ Lemma bool_pair_invertible_actual_normal
   (Ha : BoolPairEndDet (BoolPairEndEncode a) = true)
   (i : @iso C BoolPairCocycleModel BoolPairCocycleModel)
   : BoolPairInvertibleNormal (BoolPairEndEncode
-      (@fmap _ _ (EndMonoidConjugationF i) tt tt a)) =
+      (act (EndMonoidConjF i) a)) =
     BoolPairInvertibleNormal (BoolPairEndEncode a).
 Proof.
-  rewrite bool_pair_actual_conjugation_code.
+  rewrite bool_pair_actual_conj_code.
   apply bool_pair_invertible_normal_invariant; [exact Ha |].
   exact (bool_pair_end_inverse_det i.1 (cocycle_is_iso_homotopy_equiv i.1 i.2)).
 Qed.
@@ -137,7 +144,7 @@ Lemma bool_pair_invertible_actual_conjugacy_iff
   (Ha : BoolPairEndDet (BoolPairEndEncode a) = true)
   (Hb : BoolPairEndDet (BoolPairEndEncode b) = true)
   : (∃ i : @iso C BoolPairCocycleModel BoolPairCocycleModel,
-      @fmap _ _ (EndMonoidConjugationF i) tt tt a ≈N b) ↔
+      act (EndMonoidConjF i) a ≈N b) ↔
     BoolPairInvertibleNormal (BoolPairEndEncode a) =
     BoolPairInvertibleNormal (BoolPairEndEncode b).
 Proof.

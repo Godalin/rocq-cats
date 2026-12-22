@@ -32,6 +32,5 @@ Linear/Presentation.v
 Linear/Product.v
 Monoid/Conjugation.v
 Group/Conjugation.v
-Group/ConjugationFamily.v
 Group/Shear.v
 Monoid/Square.v

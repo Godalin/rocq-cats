@@ -155,8 +155,8 @@ and dependent type theory.
   endpoint inverses from the general groupoid-functor law. The ambient
   category itself need not be a groupoid. Its computational regressions
   include conjugation in the actual noncommutative cocycle automorphism group.
-  [The groupoid endomorphism family](../../theories/Algebra/Group/ConjugationFamily.v)
-  assembles these operations as a functor to CatCat, with transparent
+  In the same module, `GpdEndMonoidFamF` assembles these operations
+  as a functor to CatCat, with transparent
   natural-isomorphism equality and identity/composition witnesses. Its target
   categories have the original single unit object; it does not rebind
   arbitrary categories to common object universes or package a pseudofunctor.

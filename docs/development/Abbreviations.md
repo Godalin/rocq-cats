@@ -34,6 +34,54 @@ When a later batch shortens an earlier target again, the earlier row is
 updated to the current final name; the later table also records the intermediate
 name being replaced. These are migration entries, not compatibility aliases.
 
+## Endomorphism conjugation
+
+Use `Conj` and `conj` for conjugation in compound identifiers.
+Use `Fam` and `fam` for the groupoid endomorphism family and its
+cocycle specialization.
+Keep module paths and the distinct term `conjugacy` unchanged.
+The standalone `Conj` in [Topos.Conjunction](../../theories/Topos/Conjunction.v)
+denotes logical conjunction.
+
+The affected theories and 14 regression modules passed, including
+computation and universe checks. A temporary joint import confirmed
+that `Conj`, `conj` and `EndMonoidConjF` resolve independently.
+
+| Old name | New name | Source |
+| --- | --- | --- |
+| `EndMonoidConjugationF` | `EndMonoidConjF` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_map` | `end_monoid_conj_map` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_l` | `end_monoid_conj_l` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_r` | `end_monoid_conj_r` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_equiv` | `end_monoid_conj_equiv` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_id` | `end_monoid_conj_id` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_comp` | `end_monoid_conj_comp` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_unit_iso` | `end_monoid_conj_unit_iso` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_counit_iso` | `end_monoid_conj_counit_iso` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `EndMonoidConjugationUnitN` | `EndMonoidConjUnitN` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `EndMonoidConjugationCounitN` | `EndMonoidConjCounitN` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_id_iso` | `end_monoid_conj_id_iso` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `EndMonoidConjugationIdN` | `EndMonoidConjIdN` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_comp_iso` | `end_monoid_conj_comp_iso` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `EndMonoidConjugationCompN` | `EndMonoidConjCompN` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_eq_iso` | `end_monoid_conj_eq_iso` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `EndMonoidConjugationEqN` | `EndMonoidConjEqN` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `EndMonoidConjugationAssocN` | `EndMonoidConjAssocN` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_assoc_coherence` | `end_monoid_conj_assoc_coherence` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_id_l_coherence` | `end_monoid_conj_id_l_coherence` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_id_r_coherence` | `end_monoid_conj_id_r_coherence` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `EndMonoidConjugationChangeN` | `EndMonoidConjChangeN` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_change_iso` | `end_monoid_conj_change_iso` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_change_id` | `end_monoid_conj_change_id` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_change_comp` | `end_monoid_conj_change_comp` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_monoid_conjugation_change_eq` | `end_monoid_conj_change_eq` | [Monoid](../../theories/Algebra/Monoid/Conjugation.v) |
+| `end_group_conjugation_inv` | `end_group_conj_inv` | [Group](../../theories/Algebra/Group/Conjugation.v) |
+| `GpdEndMonoidFamilyF` | `GpdEndMonoidFamF` | [Group](../../theories/Algebra/Group/Conjugation.v) |
+| `gpd_end_monoid_family_map` | `gpd_end_monoid_fam_map` | [Group](../../theories/Algebra/Group/Conjugation.v) |
+| `CocycleAutFamilyF` | `CocycleAutFamF` | [Cocycle](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismFamily.v) |
+| `cocycle_aut_family_map` | `cocycle_aut_fam_map` | [Cocycle](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismFamily.v) |
+| `bool_pair_actual_conjugation_code` | `bool_pair_actual_conj_code` | [Bool](../../theories/Instance/Bool/CocyclePairInvertibleConjugacyCriterion.v) |
+
 ## Role-neutral algebra laws
 
 The field `bop` denotes a binary operation. Its unit is `bop_unit` since
@@ -239,7 +287,7 @@ while `EndMonoid` packs the result.
 | `LinearMapsAddition` | `LinearHom_HasAbGroup` | [Algebra.Linear.Additive](../../theories/Algebra/Linear/Additive.v) |
 | `BoolS_HasInverse` | `BoolS_HasInv` | [Instance.Bool.Group](../../theories/Instance/Bool/Group.v) |
 
-`inv_unique` and `end_group_conjugation_inv` infer the inverse
+`inv_unique` and `end_group_conj_inv` infer the inverse
 components. Use `@` to choose distinct witnesses explicitly.
 [GroupExtensions](../../tests/algebra/GroupExtensions.v) checks that
 `B(G)` uses the inverse stored in `G`, including its law witnesses.

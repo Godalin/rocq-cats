@@ -1,7 +1,11 @@
-From Cats Require Export Instance.Set.Simplicial.Cocycle.AutomorphismTransport
-  Algebra.Group.ConjugationFamily.
-From Cats Require Import Cat.Core Cat.CatCat Cat.Groupoid.CoreGpd
-  Cat.Functor.Core Cat.Natural.
+From Cats Require Export
+  Instance.Set.Simplicial.Cocycle.AutomorphismTransport.
+From Cats Require Import
+  Cat.Core
+  Cat.CatCat
+  Cat.Groupoid.CoreGpd
+  Cat.Functor.Core
+  Cat.Natural.
 
 (** * The Family of Actual Automorphism Categories
 
@@ -22,7 +26,7 @@ From Cats Require Import Cat.Core Cat.CatCat Cat.Groupoid.CoreGpd
 
     所有幺半群属于同一固定原生大小的族。 *)
 
-Section Family.
+Section Fam.
 Universes h e l u p.
 Let C := CocycleModelCat@{h e l u p _ _ _ _ _ _ _ _ _ _ _ _}.
 
@@ -30,21 +34,22 @@ Let C := CocycleModelCat@{h e l u p _ _ _ _ _ _ _ _ _ _ _ _}.
 
 (** 一般群胚构造恰使用模型核心的逆。 *)
 
-Definition CocycleAutFamilyF : Fct (CoreCat C) CatCat
-  := GpdEndMonoidFamilyF (CoreCat C) (CoreCat_IsGpd C).
+Definition CocycleAutFamF
+  : Fct (CoreCat C) CatCat
+  := GpdEndMonoidFamF (CoreCat C) (CoreCat_IsGpd C).
 
 (** Actual arrows retain the same given forward map and stored reverse. *)
 
 (** 实际态射保留同一给定正向映射和所存反向映射。 *)
 
-Lemma cocycle_aut_family_map {M N : Monoid@{h e l}}
+Lemma cocycle_aut_fam_map {M N : Monoid@{h e l}}
     (i : @Hom (CoreCat C) M N)
     (f : CocycleAutGroup@{h e l u p _ _ _ _ _ _ _ _ _ _ _ _ _ _} M)
-  : (@fmap _ _ (@fmap _ _ CocycleAutFamilyF M N i) tt tt f).1 =
+  : (@fmap _ _ (@fmap _ _ CocycleAutFamF M N i) tt tt f).1 =
       (i.1 ∘Nv f.1) ∘Nv i.2.1.
 Proof.
-  unfold CocycleAutFamilyF, GpdEndMonoidFamilyF.
+  unfold CocycleAutFamF, GpdEndMonoidFamF.
   destruct i as [a [b [L R]]]. reflexivity.
 Qed.
 
-End Family.
+End Fam.

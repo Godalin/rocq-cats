@@ -3,7 +3,7 @@ From Cats Require Import Instance.Bool.CocycleConjugationChange
 Local Open Scope algebra_scope.
 Definition I := CocycleTransportCoreIso BoolTripleSwap12N bool_triple_swap12_equivalence.
 Definition J := CocycleTransportCoreIso BoolTripleSwap23N bool_triple_swap23_equivalence.
-Definition Change := end_monoid_conjugation_change_iso I J.
+Definition Change := end_monoid_conj_change_iso I J.
 Example nonunit_forward_computes
   : @fmap _ _ BoolTripleAutActionF tt tt (Change.1 tt) ((true, false), false)
       = ((false, false), true).

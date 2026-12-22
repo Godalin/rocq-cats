@@ -56,7 +56,7 @@ Definition flip_iso : BoolS ≅[SetCat] BoolS.
 Proof. exists flip, flip. split; intros []; reflexivity. Defined.
 
 Definition E := EndMonoid SetCat BoolS.
-Definition conjugate := EndMonoidConjugationF flip_iso.
+Definition conjugate := EndMonoidConjF flip_iso.
 
 Program Definition conjugate_iso : @IdF B(E) ≅N conjugate
   := (MakeNat {|nt _ := flip|} {|nat_naturality := _|}; _).

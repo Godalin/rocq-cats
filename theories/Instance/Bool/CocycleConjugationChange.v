@@ -24,11 +24,11 @@ Definition BoolTripleAutInnerIso
   : BoolTripleAutSwapTransportF ≅N IdF.
 Proof.
   pose (C := CoreCat (CocycleModelCat@{Set Set Set Set Set _ _ _ _ _ _ _ _ _ _ _ _})).
-  transitivity (EndMonoidConjugationF (@iso_refl C BoolTripleMonoid)).
-  - exact (end_monoid_conjugation_change_iso
+  transitivity (EndMonoidConjF (@iso_refl C BoolTripleMonoid)).
+  - exact (end_monoid_conj_change_iso
       (CocycleTransportCoreIso BoolTripleSwap12N bool_triple_swap12_equivalence)
       (@iso_refl C BoolTripleMonoid)).
-  - exact (@end_monoid_conjugation_id_iso C BoolTripleMonoid).
+  - exact (@end_monoid_conj_id_iso C BoolTripleMonoid).
 Defined.
 
 (** The actual comparison swaps coefficients; it is not the unit loop. *)

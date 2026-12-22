@@ -1,6 +1,13 @@
 From Cats Require Export Instance.Bool.CocyclePairInvertibleConjugacyCriterion.
-From Cats Require Import Instance.Bool.CocycleModel Instance.Bool.CocyclePairOrbits
- Cat.Core Cat.Isomorphism Cat.Functor.Core Cat.Natural Algebra.Monoid.Conjugation.
+From Cats Require Import
+  Instance.Bool.CocycleModel
+  Instance.Bool.CocyclePairOrbits
+  Cat.Core
+  Cat.Isomorphism
+  Cat.Functor.Core
+  Cat.Natural
+  Algebra.Monoid.Action
+  Algebra.Monoid.Conjugation.
 
 (** * Six Conjugacy Representatives for All Boolean-Pair Self-Maps
 
@@ -147,9 +154,9 @@ Defined.
 Lemma bool_pair_conjugacy_between_actual
   (E : BoolPairConjugacyNormal (BoolPairEndEncode a) =
        BoolPairConjugacyNormal (BoolPairEndEncode b))
-  : @fmap _ _ (EndMonoidConjugationF BoolPairConjugacyBetweenIso) tt tt a ≈N b.
+  : act (EndMonoidConjF BoolPairConjugacyBetweenIso) a ≈N b.
 Proof.
-  rewrite (@end_monoid_conjugation_map C _ _ BoolPairConjugacyBetweenIso a).
+  rewrite end_monoid_conj_map.
   change (((BoolPairEndDecode q ∘Nv a) ∘Nv BoolPairEndDecode (BoolPairEndAdj q)) ≈N b).
   apply (snd (bool_pair_end_code_eq_iff _ _)).
   rewrite !bool_pair_end_encode_comp, !bool_pair_end_encode_decode.
@@ -163,10 +170,10 @@ Qed.
 Lemma bool_pair_conjugacy_actual_normal
   (i : @iso C BoolPairCocycleModel BoolPairCocycleModel)
   : BoolPairConjugacyNormal (BoolPairEndEncode
-      (@fmap _ _ (EndMonoidConjugationF i) tt tt a)) =
+      (act (EndMonoidConjF i) a)) =
     BoolPairConjugacyNormal (BoolPairEndEncode a).
 Proof.
-  rewrite bool_pair_actual_conjugation_code.
+  rewrite bool_pair_actual_conj_code.
   apply bool_pair_conjugacy_normal_invariant.
   exact (bool_pair_end_inverse_det i.1 (cocycle_is_iso_homotopy_equiv i.1 i.2)).
 Qed.
@@ -177,7 +184,7 @@ Qed.
 
 Lemma bool_pair_actual_conjugacy_iff
   : (∃ i : @iso C BoolPairCocycleModel BoolPairCocycleModel,
-      @fmap _ _ (EndMonoidConjugationF i) tt tt a ≈N b) ↔
+      act (EndMonoidConjF i) a ≈N b) ↔
     BoolPairConjugacyNormal (BoolPairEndEncode a) =
     BoolPairConjugacyNormal (BoolPairEndEncode b).
 Proof.
