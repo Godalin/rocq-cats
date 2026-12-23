@@ -342,7 +342,7 @@ more tightly. The reference declarations are in `Corelib.Init.Notations`
 | --- | --- | ---: | --- |
 | Closed bracket forms | `id[X]`, `≈[X,Y]`, `lmap[P; f]` | 0 | Closed |
 | Projection-like suffixes | `C^op` | 1 | Postfix |
-| Ordinary composition and multiplication | `∘`, `∘r`, `∘Pr`, `∘₁`, `∘CoK[Q]`, `⋅`, `•` | 40 | Left, as for Rocq’s `∘` and `*` |
+| Ordinary composition, multiplication and quotients | `∘`, `∘r`, `∘Pr`, `∘₁`, `∘CoK[Q]`, `⋅`, `•`, `⧸` | 40 | Left, as for Rocq’s `∘` and `*` |
 | Horizontal 2-cell composition | `⋆` | 48 | Left |
 | Vertical 2-cell composition | `∘₂` | 49 | Right |
 | Cell types | `→₁`, `⇒₂` | 50 | None |
@@ -437,6 +437,10 @@ Open only the scopes needed by the current module or section.
 | `additive_scope` | `%add` | A commutative operation written as `+`, with `0` and unary `-` when available |
 | `ring_scope` | `%ring` | Distinct additive and multiplicative operations on the same setoid |
 | `linear_scope` | `%lin` | Scalar action `a • x` |
+
+Write `G ⧸ N` for a quotient by a normal subgroup in `%alg` and
+`R ⧸ I` for a quotient by a two-sided ideal in `%ring`. In each scope,
+`ker[f]` supplies the denominator and `im[f]` denotes the packed image.
 
 Open `additive_scope` locally. Each operation reads a packed projection.
 

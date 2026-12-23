@@ -16,6 +16,7 @@ Group/Transport.v
 Ring/Core.v
 Ring/Division.v
 Ring/Morphism.v
+Ring/Subring.v
 Ring/Ideal.v
 Magma/Category.v
 Semigroup/Category.v
@@ -23,6 +24,7 @@ Monoid/Category.v
 Group/Category.v
 Group/Quotient.v
 Ring/Category.v
+Ring/Quotient.v
 Monoid/Presentation.v
 Group/Presentation.v
 Group/Preadditive.v
