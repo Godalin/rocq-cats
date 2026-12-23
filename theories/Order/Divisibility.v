@@ -1,5 +1,6 @@
 From Cats Require Export
   Algebra.Monoid.Category
+  Order.Algebra
   Order.Reflection.
 From Cats Require Import
   Algebra.Group.Equation
@@ -97,6 +98,23 @@ Definition divides_bop {M : Semigroup} `{!IsCommMagma M}
   : x ⋅ y ∣ x' ⋅ y'.
 Proof.
   exists (h.1 ⋅ k.1). rewrite interchange, h.2, k.2. reflexivity.
+Defined.
+
+(** Where mutual divisibility already implies equality, the
+    natural order needs no change of representatives or equality.
+    The product of the factors remains the comparison witness. *)
+
+(** 若双向整除已蕴含相等，则自然序直接沿用原代表与相等关系。
+    比较见证仍携带两个因子的乘积。 *)
+
+Definition DivisibilityOrderedMonoid (M : CommMonoid)
+    `{!IsPoset (DivisibilityPreorder M)}
+  : OrderedMonoid.
+Proof.
+  refine (OrderedMonoidOfMonoid M
+    (Preorder_hasOrder (DivisibilityPreorder M))
+    (Preorder_isPreorder (DivisibilityPreorder M)) _ _).
+  constructor. intros x x' y y'. apply divides_bop.
 Defined.
 
 (** A map preserving just the operation sends a comparison

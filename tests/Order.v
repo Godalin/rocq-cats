@@ -1,6 +1,5 @@
 From Stdlib Require Import PArith.BinPos.
 From Cats Require Import
-  Algebra.Group.Abelian
   Order.Presentation
   Order.EquationalLattice
   Order.Divisibility
@@ -36,15 +35,10 @@ Local Open Scope order_scope.
 (** Independent algebraic and order branches share the chosen
     equality by projection, without transporting either structure. *)
 
-Module SharedSetoid.
-Minks.Struct GroupWithOrder
-  extends AbGroup, Poset.
-
-Example same_base (X : GroupWithOrder)
-  : MagmaToSetC (GroupWithOrderToAbGroup X)
-    = PreorderToSetC (GroupWithOrderToPoset X)
+Example same_base (X : OrderedAbGroup)
+  : MagmaToSetC (OrderedAbGroupToAbGroup X)
+    = PreorderToSetC (OrderedAbGroupToPoset X)
   := eq_refl.
-End SharedSetoid.
 
 (** Equality and comparison witnesses may each exceed the other. *)
 
@@ -115,6 +109,12 @@ End ReflectionLevels.
 
 Example difference_computes (h : NatLe 3 8)
   : (snd (nat_add_divides 3 8) h).1 = 5
+  := eq_refl.
+
+Example sum_of_differences (h : NatLe 3 8) (k : NatLe 2 5)
+  : (bop_monotone (S := DivisibilityOrderedMonoid NatAddition)
+       3 8 2 5 (snd (nat_add_divides 3 8) h)
+       (snd (nat_add_divides 2 5) k)).1 = 8
   := eq_refl.
 
 Example quotient_computes (h : Pos.divide 3 12)
