@@ -154,6 +154,11 @@ Qed.
 
 End Quotient.
 
+Infix "⧸"
+  := (@QuotientGroup)
+  (at level 40, left associativity)
+  : algebra_scope.
+
 (** ** The Universal Property
 
     A homomorphism out of the original group descends uniquely
@@ -168,7 +173,7 @@ Section Descent.
 Universes w q k.
 Context {G H : Group} (N : NormalSubgroup G)
   (f : MonoidMap G H) (kills : ∀ x, N x → f x ≈S 1).
-Let Q : Group@{w q k} := QuotientGroup N.
+Let Q : Group@{w q k} := G ⧸ N.
 
 #[program]
 Definition QuotientLift
@@ -210,12 +215,12 @@ End Descent.
 Section FirstIso.
 Universes w p k.
 Context {G H : Group} (f : MonoidMap G H).
-Let Q : Group@{w p k} := QuotientGroup (KernelSubgroup f).
-Let I : Group@{w p k} := GroupOfSubgroup (ImageSubgroup f).
+Let Q : Group@{w p k} := G ⧸ ker[f].
+Let I : Group@{w p k} := im[f].
 
 Definition QuotientToImage
   : MonoidMap Q I
-  := QuotientLift (KernelSubgroup f) (ToImage f) (λ _ h, h).
+  := QuotientLift ker[f] (ToImage f) (λ _ h, h).
 
 (** The inverse reads the stored preimage. Its value in the
     quotient is independent of the witness. *)
@@ -234,10 +239,10 @@ Next Obligation.
   transitivity z.1. exact E. symmetry. exact z.2.2.
 Qed.
 Next Obligation.
-  apply (coset_of_equiv (KernelSubgroup f)). reflexivity.
+  apply (coset_of_equiv ker[f]). reflexivity.
 Qed.
 Next Obligation.
-  apply (coset_of_equiv (KernelSubgroup f)). reflexivity.
+  apply (coset_of_equiv ker[f]). reflexivity.
 Qed.
 
 (** The quotient by the kernel is isomorphic to the image in
@@ -247,11 +252,10 @@ Qed.
 
 #[program]
 Definition GroupFirstIso
-  : QuotientGroup (KernelSubgroup f)
-    ≅[GroupCat] GroupOfSubgroup (ImageSubgroup f)
+  : G ⧸ ker[f] ≅[GroupCat] im[f]
   := (QuotientToImage; (ImageToQuotient; (_, _))).
 Next Obligation.
-  intro x. apply (coset_of_equiv (KernelSubgroup f)). reflexivity.
+  intro x. apply (coset_of_equiv ker[f]). reflexivity.
 Qed.
 Next Obligation. intro y. exact y.2.2. Qed.
 
@@ -262,7 +266,7 @@ Next Obligation. intro y. exact y.2.2. Qed.
 
 Lemma GroupFirstIso_factorization
   : SubgroupInclusion (ImageSubgroup f)
-    ∘r (GroupFirstIso.1 ∘r QuotientMap (KernelSubgroup f)) ≈f f.
+    ∘r (GroupFirstIso.1 ∘r QuotientMap ker[f]) ≈f f.
 Proof. intro x. reflexivity. Qed.
 
 End FirstIso.

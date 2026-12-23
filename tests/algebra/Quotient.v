@@ -17,17 +17,17 @@ Context {G : Group@{u e l}} {H : Group@{v p k}}
   (f : MonoidMap G H) (g : MonoidMap H G).
 
 Example forward (x : G)
-  : ((GroupFirstIso f).1 (QuotientMap (KernelSubgroup f) x)).1
+  : ((GroupFirstIso f).1 (QuotientMap ker[f] x)).1
     = f x
   := eq_refl.
 
 Example backward (y : H) (x : G) (E : f x ≈S y)
   : (GroupFirstIso f).2.1 (y; (x; E))
-    = QuotientMap (KernelSubgroup f) x
+    = QuotientMap ker[f] x
   := eq_refl.
 
 Example smaller_target (x : H)
-  : ((GroupFirstIso g).1 (QuotientMap (KernelSubgroup g) x)).1
+  : ((GroupFirstIso g).1 (QuotientMap ker[g] x)).1
     = g x
   := eq_refl.
 
@@ -46,7 +46,7 @@ Next Obligation. reflexivity. Qed.
 Next Obligation. reflexivity. Qed.
 
 Definition chosen (x : bool)
-  : GroupOfSubgroup (ImageSubgroup collapse)
+  : im[collapse]
   := (false; (x; eq_refl)).
 
 Example selected (x : bool)
