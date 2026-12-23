@@ -3,6 +3,7 @@ From Cats Require Import
   Order.Presentation
   Order.EquationalLattice
   Order.Divisibility
+  Order.PositiveCone
   Order.Bounds
   Order.Heyting
   Cat.Adjunction
@@ -39,6 +40,35 @@ Example same_base (X : OrderedAbGroup)
   : MagmaToSetC (OrderedAbGroupToAbGroup X)
     = PreorderToSetC (OrderedAbGroupToPoset X)
   := eq_refl.
+
+(** Reconstructing an order on a fixed group must use the chosen
+    cone even in the presence of another order on the same setoid. *)
+
+Section ConeSelection.
+Universes u p l r a.
+Constraint r < u, u < p, p < l, l < a.
+Context (G : OrderedAbGroup@{u p l r})
+  (P : PositiveCone@{u p l a _ _ _} G).
+
+Definition chosen_order
+  : OrderedAbGroup@{u p l a}
+  := OrderedAbGroupOfCone P.
+
+Example selected_comparison (x y : G)
+  : @leq G (OrderedAbGroup_hasOrder chosen_order) x y
+    = cone_leq P x y
+  := eq_refl.
+
+Fail Definition different_comparison (x y : G)
+  : (x ≤ y) = cone_leq P x y
+  := eq_refl.
+
+Example original_order (x y : G)
+  : @leq G (OrderedAbGroup_hasOrder
+      (OrderedAbGroupOfCone (ConeOfOrder G))) x y ↔ x ≤ y
+  := order_cone_roundtrip G x y.
+
+End ConeSelection.
 
 (** Equality and comparison witnesses may each exceed the other. *)
 
