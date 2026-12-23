@@ -301,8 +301,12 @@ missing field structure. See [Linear.v](examples/Linear.v).
   The same diagnostics apply to fixed inputs of exported mixins.
 - **Instances.** Every written structure registers its mixin fields,
   including repeated occurrences of a class. Two shared hints try packed
-  projections. Priority 1 requires a source determined by unification
-  or a local pack. When the goal indices identify one pack by its stored
+  projections. Priority 1 requires a determined source. If ordinary
+  matching fails, a stored projection in the goal can supply its pack.
+  For example, a law for `S`'s operation can come from `S` even when
+  the goal names the same base through a different structure. Rocq
+  must still accept every argument of the law.
+  When the goal indices identify one pack by its stored
   projections, Minks tries that structure's own fields in layout order
   before following views. For example, if `S : Large` has two points,
   declaring a smaller structure that shares only the second point leaves

@@ -232,6 +232,14 @@ using an unknown inverse reduces to that very unknown.
 - At priority 1, an available pack supplies its fields and anchored
   exports without new goals. An export is anchored when it fixes at
   least one individual component or its packed base is a declared ancestor.
+- If ordinary matching and source selection fail, `direct-projection`
+  tries the packs already named by stored projections in goal arguments,
+  in argument order. For example, in `@Law P (Checked_operation S)`,
+  trying `Checked_checked S` lets Rocq compare the base of `S` with
+  `P` by conversion. Matching with an unknown source can fail on the
+  base before reaching the operation. `index-source` requires a complete
+  projection from the candidate's record and a pack without holes.
+  Rocq checks the full result type. This does not reorder candidates.
 - `relative-inference` checks each residual field type in the open
   layout. If it mentions every individually fixed mixin, the projection
   keeps priority 2. The packed base and header parameters are excluded.

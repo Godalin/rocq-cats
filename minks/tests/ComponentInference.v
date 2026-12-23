@@ -466,3 +466,50 @@ Definition automatic : @Law X L := _.
 Example automatic_exact : automatic = One_law (provide a) := eq_refl.
 End Derived.
 End VisibleInputs.
+
+(** A law's base and operation may be projected from different records.
+    Keep each law attached to the operation selected on that base. *)
+Module ProjectedInput.
+Import FixedInputs.
+Set Primitive Projections.
+Minks.Struct Raw
+  over  carrier : Type
+  with  left : Operation, right : Operation.
+Minks.Struct Checked
+  over  carrier : Type
+  with  operation : Operation, checked : Law.
+
+Section Selection.
+Context (P : Raw) (x y : P).
+Let L := MakeChecked P (Raw_left P) {| witness := x |}.
+Let R := MakeChecked P (Raw_right P) {| witness := y |}.
+
+Definition from_left : @Law P (Checked_operation L) := _.
+Definition from_right : @Law P (Checked_operation R).
+Proof. typeclasses eauto. Defined.
+Example left_exact : from_left = Checked_checked L := eq_refl.
+Example right_exact : from_right = Checked_checked R := eq_refl.
+
+#[local] Remove Hints Checked_checked : typeclass_instances.
+Timeout 3 Fail Definition hidden : @Law P (Checked_operation L) := _.
+End Selection.
+
+(** Ordinary projections include the structure parameters before the
+    source. A matching operation cannot override a different parameter. *)
+Unset Primitive Projections.
+Minks.Mixin Tagged (T X : Type)
+  extends Operation X
+  := { token : T }.
+Minks.Struct Indexed (T : Type)
+  over  indexedBase : Type
+  with  indexedOp : Operation, tag : Tagged [T, indexedBase, indexedOp].
+
+Section Parameters.
+Context (P : Raw).
+Let S := MakeIndexed bool P (Raw_left P) {| token := true |}.
+Definition inferred : @Tagged bool P (@Indexed_indexedOp bool S) := _.
+Example exact_tag : inferred = @Indexed_tag bool S := eq_refl.
+Timeout 3 Fail Definition mismatch
+  : @Tagged nat P (@Indexed_indexedOp bool S) := _.
+End Parameters.
+End ProjectedInput.

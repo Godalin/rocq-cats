@@ -58,7 +58,10 @@ from these checks.
 checks equal-priority overrides, priority 2, convertible indices under
 distinct keys and source precedence over generated and user views.
 Both elaboration and `typeclasses eauto` can backtrack into a view
-after a dependent check fails. [Modules](../../tests/Modules.v)
+after a dependent check fails. Its `ProjectedInput` example checks
+selection through a second index with a convertible base, primitive
+and parameterized ordinary projections, hint removal and incompatible
+parameters. [Modules](../../tests/Modules.v)
 checks a discharged projection through a module functor before and after
 import, local removal and restoration. Its `ReusedOrigin` example checks
 forward lookup when a functor argument reuses an existing component.
