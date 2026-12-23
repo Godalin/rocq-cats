@@ -38,6 +38,12 @@ until their own migration.
   renaming an inherited key, as in `with  hasMagma as hasMul` in `Rng`.
   This gives multiplication its own name alongside addition and preserves
   the original component in the parent view.
+- When independent hierarchies share a whole base, declare a one-field
+  structure in their common foundation. [Set.Core](../../theories/Set/Core.v)
+  defines `SetBase` with `over  baseSet : SetC`. Both `Magma` and `Preorder`
+  extend it. Their common descendants store one setoid with one chosen
+  equality. Matching short names in separate modules do not establish
+  component identity.
 - Reuse registered keys directly when their dependencies determine the
   intended fields. In [RingOps](../../theories/Algebra/Ring/Core.v),
   `with  hasMul, hasZero` brings in `hasAdd` as a dependency of

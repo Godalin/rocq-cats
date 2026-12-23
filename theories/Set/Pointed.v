@@ -20,5 +20,5 @@ Arguments point {_ _}.
 (** 将广集和它选定的点打包。 *)
 
 Minks.Struct PointedSetC
-  over  baseSet : SetC
+  extends SetBase
   with  hasPoint : HasPoint.

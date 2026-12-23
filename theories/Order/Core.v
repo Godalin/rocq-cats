@@ -41,7 +41,7 @@ Minks.Mixin IsPreorder (S : SetC)
   }.
 
 Minks.Struct Preorder@{u p r}
-  over  baseSet : SetC@{u p}
+  extends SetBase@{u p}
   with  hasOrder : HasOrder@{u p r},
         isPreorder : IsPreorder.
 

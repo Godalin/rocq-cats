@@ -1,5 +1,6 @@
 From Stdlib Require Import PArith.BinPos.
 From Cats Require Import
+  Algebra.Group.Abelian
   Order.Presentation
   Order.EquationalLattice
   Order.Divisibility
@@ -31,6 +32,19 @@ From Cats Require Import
   Instance.Set.Nat.
 
 Local Open Scope order_scope.
+
+(** Independent algebraic and order branches share the chosen
+    equality by projection, without transporting either structure. *)
+
+Module SharedSetoid.
+Minks.Struct GroupWithOrder
+  extends AbGroup, Poset.
+
+Example same_base (X : GroupWithOrder)
+  : MagmaToSetC (GroupWithOrderToAbGroup X)
+    = PreorderToSetC (GroupWithOrderToPoset X)
+  := eq_refl.
+End SharedSetoid.
 
 (** Equality and comparison witnesses may each exceed the other. *)
 

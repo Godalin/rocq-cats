@@ -26,7 +26,7 @@ Example unit_without_assoc (S : SetC) (M : HasMagma S)
   := eq_refl.
 
 Example whole_set (M : Magma)
-  : ViewBaseSet_baseSet (MagmaToViewBaseSet M) = MagmaToSetC M
+  : ViewBaseSet_baseSet (M : ViewBaseSet) = MagmaToSetC M
   := eq_refl.
 
 Context (R : Field).

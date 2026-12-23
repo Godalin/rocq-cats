@@ -38,8 +38,8 @@ End AbsorptionLaws.
 (** 两份半格共享 [baseSet]，各由不同的键选取对应的三条运算律。 *)
 
 Minks.Struct EquationalLattice
-  with  Algebra.Magma.Core.baseSet,
-        [hasSup, isSupAssoc, isSupComm, isSupIdem]
+  extends SetBase
+  with  [hasSup, isSupAssoc, isSupComm, isSupIdem]
         : HasSemilattice [baseSet],
         [hasInf, isInfAssoc, isInfComm, isInfIdem]
         : HasSemilattice [baseSet],

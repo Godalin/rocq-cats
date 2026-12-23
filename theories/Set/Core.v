@@ -79,6 +79,16 @@ Minks.Struct SetC@{u p}
 
 Abbreviation carrier := SetC_carrier.
 
+(** Share the whole setoid across independent hierarchies.
+    Flattening [SetBase] keeps the carrier and its equality
+    together in one field. *)
+
+(** 独立的层级通过 [SetBase] 共享整个广集。平铺后，载体和
+    指定的相等关系仍保存在同一个字段中。 *)
+
+Minks.Struct SetBase@{u p}
+  over  baseSet : SetC@{u p}.
+
 (** Use the equivalence stored in [X] even when another structure is
     available on the same carrier. *)
 

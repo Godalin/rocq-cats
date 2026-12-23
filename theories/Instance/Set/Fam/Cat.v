@@ -23,7 +23,7 @@ Minks.Mixin HasFamily (X : SetC)
 (** 打包后的族可用作基底类型，也可作用于指标以取得纤维。 *)
 
 Minks.Struct FamC@{u p l v q}
-  over  baseSet : SetC@{u p}
+  extends SetBase@{u p}
   with  hasFamily : HasFamily@{u p l v q}.
 
 Coercion FamC_hasFamily : FamC >-> HasFamily.

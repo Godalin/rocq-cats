@@ -38,7 +38,7 @@ Minks.Mixin HasMagma (S : SetC)
 (** 完整原群拥有其广集及一份乘法扩充。 *)
 
 Minks.Struct Magma@{u p l}
-  over  baseSet : SetC@{u p}
+  extends SetBase@{u p}
   with  hasMagma : HasMagma@{l u p}.
 
 Infix "⋅"
