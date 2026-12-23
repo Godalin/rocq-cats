@@ -88,6 +88,15 @@ Context {G : AbGroup} (P : PositiveCone G).
 Definition cone_leq (x y : G)
   := P (- x + y).
 
+(** Apply the cone's transport directly so that a computational
+    membership witness can reduce independently of the equation. *)
+
+(** 直接用正锥的搬运函数，使隶属见证中的数据可独立于等式归约。 *)
+
+Local Definition cone_transport {x y : G} (E : x ≈S y) (h : P x)
+  : P y
+  := fst (cone_proper (P := P) x y E) h.
+
 #[local]
 Instance ConeOrder
   : HasOrder G
@@ -99,11 +108,13 @@ Instance ConeOrder_IsPreorder
 Proof.
   constructor.
   - intros x y E. change (P (- x + y)).
-    rewrite E, inv_l. apply cone_zero.
+    refine (cone_transport _ cone_zero).
+    symmetry. rewrite E. apply inv_l.
   - intros x y z h k. change (P (- x + z)).
-    rewrite <- (bop_l_solution y z).
-    rewrite <- (assoc (- x) y (- y + z)).
-    apply cone_add; assumption.
+    refine (cone_transport _
+      (cone_add (- x + y) (- y + z) h k)).
+    rewrite (assoc (- x) y (- y + z)), (bop_l_solution y z).
+    reflexivity.
 Defined.
 
 #[local]
@@ -123,8 +134,9 @@ Instance ConeOrder_IsMonotoneMagma
 Proof.
   constructor. intros x x' y y' h k.
   change (P (- (x + y) + (x' + y'))).
-  rewrite (inv_bop_comm x y), (interchange (- x) (- y) x' y').
-  apply cone_add; assumption.
+  refine (cone_transport _ (cone_add (- x + x') (- y + y') h k)).
+  symmetry. rewrite (inv_bop_comm x y).
+  apply interchange.
 Defined.
 
 Definition OrderedAbGroupOfCone
@@ -153,6 +165,7 @@ Definition cone_order_roundtrip {G : AbGroup}
   : ConeOfOrder (OrderedAbGroupOfCone P) x ↔ P x.
 Proof.
   change (P (- 0 + x) ↔ P x).
+  apply (cone_proper (P := P)).
   rewrite (inv_unit (G := G)), unit_l. reflexivity.
 Defined.
 

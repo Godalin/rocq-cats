@@ -1,4 +1,6 @@
-From Stdlib Require Import PArith.BinPos.
+From Stdlib Require Import
+  PArith.BinPos
+  ZArith.ZArith.
 From Cats Require Import
   Order.Presentation
   Order.EquationalLattice
@@ -25,6 +27,7 @@ From Cats Require Import
   Topos.Implication
   Topos.Heyting
   Instance.Bool.Order
+  Instance.Integer.Order
   Instance.Preorder.Predicate
   Instance.Preorder.Closure
   Instance.Nat.Order
@@ -69,6 +72,31 @@ Example original_order (x y : G)
   := order_cone_roundtrip G x y.
 
 End ConeSelection.
+
+(** Composing integer comparisons adds the stored distances.
+    Neither comparison proof needs to reduce. *)
+
+Section IntegerDistances.
+Local Open Scope Z_scope.
+Context (h : (-3 <= 2)%Z) (k : (2 <= 6)%Z).
+
+Example distance_across_zero
+  : (snd (integer_le_iff (-3) 2) h).1 = 5%nat
+  := eq_refl.
+
+Example composite_distance
+  : (leq_trans (S := IntegerOrder) (-3) 2 6
+      (snd (integer_le_iff (-3) 2) h)
+      (snd (integer_le_iff 2 6) k)).1 = 9%nat
+  := eq_refl.
+
+Example sum_distance
+  : (bop_monotone (S := IntegerOrder) (-3) 2 2 6
+      (snd (integer_le_iff (-3) 2) h)
+      (snd (integer_le_iff 2 6) k)).1 = 9%nat
+  := eq_refl.
+
+End IntegerDistances.
 
 (** Equality and comparison witnesses may each exceed the other. *)
 

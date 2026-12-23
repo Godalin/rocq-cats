@@ -75,6 +75,14 @@ and dependent type theory.
   compute a difference for natural addition and a quotient for positive
   multiplication. An idempotent operation recovers the join comparison.
   In a group every pair compares in both directions.
+  An [ordered group](../../theories/Order/Algebra.v) instead carries
+  a chosen partial order preserved by translations. For abelian groups,
+  the [positive cone](../../theories/Order/PositiveCone.v) of nonnegative
+  elements recovers the order by testing whether $-x+y$ belongs to the
+  cone. An additive map is monotone exactly when it preserves the cone.
+  For [integer addition](../../theories/Instance/Integer/Order.v), a
+  comparison stores a natural distance. Composing comparisons adds
+  those distances without evaluating the inequality proofs.
   For [natural numbers](../../theories/Instance/Set/Nat.v),
   `MonotoneF succ_monotone` acts on `NatOrderCat` and preserves each
   computational comparison witness unchanged.
