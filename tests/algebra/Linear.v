@@ -114,6 +114,26 @@ Example regular_map (a : R)
   : RingMapLinear f a = f a
   := eq_refl.
 
+Context (onto : ∀ b : S, ∃ a : R, f a ≈S b).
+
+Example full_lift_computes
+    (g : LinearMap (RestrictScalars f V) (RestrictScalars f W))
+    (x : V)
+  : (fst (RestrictScalarsF_fully_faithful f onto) V W g).1 x
+    = g x
+  := eq_refl.
+
+Context (U : LModule@{u e l w q m _ _} R)
+  (H : kernel_acts_trivially f U).
+
+Example descended_action (b : S) (x : U)
+  : b • (x : DescendScalars f onto U H) = (onto b).1 • x
+  := eq_refl.
+
+Example descent_comparison (x : U)
+  : (fst (RestrictScalarsF_essential_image f onto U) H).2.1 x = x
+  := eq_refl.
+
 End Restriction.
 
 Section Regular.

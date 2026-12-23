@@ -56,6 +56,13 @@ checks of the generated projections and independent universe levels.
 | `VectorSpaceOfLeftModule` | `VectorSpaceOfLModule` | Minks example |
 | `VectorSpaceToLeftModule` | `VectorSpaceToLModule` | Minks example |
 
+Laws about a [named construction](HierarchyDevelopment.md#naming-laws-of-a-construction)
+preserve its full identifier, including the functor suffix.
+
+| Old name | New name | Source |
+| --- | --- | --- |
+| `restrict_scalars_faithful` | `RestrictScalarsF_faithful` | [Restriction](../../theories/Algebra/Linear/Restriction.v) |
+
 ## Endomorphism conjugation
 
 Use `Conj` and `conj` for conjugation in compound identifiers.

@@ -64,6 +64,26 @@ until their own migration.
   views and existing coercions leave a useful mathematical path missing.
   [Competing choices](../../tests/category/MonadPacking.v)
 
+## Naming laws of a construction
+
+When a law states a property of one named construction, copy its
+identifier verbatim and append the property in `snake_case`. Keep the
+kind suffix even when the construction takes parameters. Use the same
+rule for a proof and for a `Definition` returning computational witnesses.
+
+For example, [restriction of scalars](../../theories/Algebra/Linear/Restriction.v)
+provides several distinct subjects.
+
+| Subject | Result | Name |
+| --- | --- | --- |
+| `RestrictScalars f W` | The kernel acts by zero | `RestrictScalars_kernel_acts_trivially` |
+| `RestrictScalarsF f` | Full faithfulness | `RestrictScalarsF_fully_faithful` |
+| `RestrictScalarsF f` | Class witness for additivity | `RestrictScalarsF_IsAdditiveF` |
+
+Keep the class name intact in a class witness. General laws such as
+`scale_add` and `scale_eq_of_kernel` apply to arbitrary modules under
+their stated assumptions. They keep their ordinary `snake_case` names.
+
 ## Build models and derived structures component first
 
 Use the same construction order for a concrete model (such as `SetCat`) and

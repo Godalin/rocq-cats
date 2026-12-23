@@ -190,8 +190,13 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   `HasDivL` and `div_r`. Direction is the `R`/`L` or `_r`/`_l` suffix;
   respectful maps retain `_resp`. Left division stays the same right-division
   theory on the opposite category. Keep the `Division.v` module path.
-- Prefix laws by their mathematical subject, not `axiom_`. Reuse descriptive
-  endings (`_id`, `_comp`, `_inv`, `_iso`, `_unique`, `_β1`, `_η`).
+- For a law about a [named construction](docs/development/HierarchyDevelopment.md#naming-laws-of-a-construction),
+  use `<subject>_<law>`. Copy the exact identifier, including case and
+  kind suffix, as in `RestrictScalarsF_fully_faithful`. Write the law
+  in `snake_case` whether declared by `Lemma`, `Theorem` or `Definition`.
+  Reuse descriptive endings (`_id`, `_comp`, `_inv`, `_iso`, `_unique`,
+  `_β1`, `_η`). Avoid the prefix `axiom_`.
+- Keep general laws in `snake_case`.
   Define an operation once at its weakest structure. Use role-neutral
   names from `HasMagma` onward, including `bop`, `bop_proper`, `bop_unit`,
   `assoc`, `comm`, `unit_l/r`, `inv_l/r` and `cancel_l/r`. Apply those laws
