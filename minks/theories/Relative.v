@@ -120,7 +120,7 @@ Elpi File minks.relative lp:{{
     std.partition Fields (f\ sigma c\ f = pr c _, instance-field c,
       std.exists Inputs (b\ not (occurs {comp-var b} {comp-type c}))) Direct Native,
     indexed-fields Export ff Cs Direct,
-    register-fields (p\_\ coq.TC.declare-instance (const p) 2) Cs Native.
+    register-fields Export (p\_\ coq.TC.declare-instance (const p) 2) Cs Native.
 
   % Keep only header inputs used by the class. Return their actual
   % arguments for the maps and register the class projections.

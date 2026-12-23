@@ -151,10 +151,13 @@ Elpi File minks.resolve lp:{{
     minks.projection-hint I (const C) Target Guarded,
     coq.TC.declare-instance (const C) 4.
 
-  % Expose the primary stored base as a reversible projection coercion.
-  pred register-base i:constant.
-  register-base P :-
-    @global! => @reversible! => coq.coercion.declare (coercion (const P) _ _ _).
+  % A function result adds binders after the record argument.
+  % Give Rocq both endpoints so it knows where that argument ends.
+  pred register-base i:inductive, i:constant, i:term.
+  register-base I P Ty :-
+    if (Ty = prod _ _ _) (Edge = coercion (const P) _ (indt I) funclass)
+      (Edge = coercion (const P) _ _ _),
+    @global! => @reversible! => coq.coercion.declare Edge.
 
   % Run once for the packed record and again for each relative class.
   % Cs is always the complete layout, even if the class fixes its base.
@@ -162,18 +165,19 @@ Elpi File minks.resolve lp:{{
   % Only the primary whole base supplies a coercion.
   % Rocq tries newer equivalent hints first. Register in reverse layout
   % order to keep the first field available first at equal priority.
-  pred register-fields i:(pred i:constant, i:gref), i:list comp, i:list (pair comp constant).
-  register-fields Register Cs Fields :-
+  pred register-fields i:inductive, i:(pred i:constant, i:gref),
+      i:list comp, i:list (pair comp constant).
+  register-fields I Register Cs Fields :-
     std.forall {std.rev Fields} (f\ sigma c p ref\ f = pr c p,
       if (instance-field c)
         (c = comp _ _ _ (some ref) _ _, Register p ref)
-        (if (primary-base Cs c) (register-base p) true)).
+        (if (primary-base Cs c) (register-base I p {comp-type c}) true)).
 
   % Index these projections together. Keep their named instances for
   % visibility checks but let only the shared hints run them.
   pred indexed-fields i:inductive, i:bool, i:list comp, i:list (pair comp constant).
   indexed-fields I Fallback Cs Fields :-
-    register-fields (register-packed-projection I Fallback) Cs Fields,
+    register-fields I (register-packed-projection I Fallback) Cs Fields,
     std.map-filter Fields (f\p\ sigma c projection\ f = pr c projection,
       instance-field c, p = const projection) Guarded,
     if (Guarded = []) true (minks.guard-fields Guarded).
@@ -184,7 +188,7 @@ Elpi File minks.resolve lp:{{
   pred minimal-layout i:inductive.
   pred field-inference i:inductive, i:list comp, i:list (pair comp constant), i:list gref.
   field-inference I Cs Fields _ :- minimal-layout I, !,
-    register-fields (_\_\ true) Cs Fields.
+    register-fields I (_\_\ true) Cs Fields.
   field-inference I Cs Fields Ps :-
     indexed-fields I tt Cs Fields,
     packing-layout I Cs Ps.

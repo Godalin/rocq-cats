@@ -173,3 +173,56 @@ Minks.Struct Again extends Both, Left.
 Check MakeAgain : Source → Target → Again.
 Fail Definition through_again (x : Again) : Target := x.
 End Paths.
+
+(** Function bases retain their domain and codomain under a binder.
+    The primary projection supplies the function coercion. *)
+
+Module FunctionBases.
+Minks.Mixin IsInhabited (A : Type) (P : A → Type)
+  := { witness : { x : A & P x } }.
+
+Minks.Struct Family (A : Type)
+  over  member : (A → Type)
+  with  inhabited : IsInhabited [A, member]
+  exports OnPredicate.
+
+Minks.Inspect Family.
+Minks.Inspect OnPredicate.
+
+Example membership (A : Type) (P : A → Type)
+    (H : IsInhabited A P) (x : A)
+  : MakeFamily A P H x = P x
+  := eq_refl.
+
+Example minimal (A : Type) (F : ViewMember A) (x : A)
+  : F x = ViewMember_member A F x
+  := eq_refl.
+
+Minks.Struct Both (A : Type)
+  over  first : (let T := A in T → Type)
+  extends Family A.
+
+Example first_only (A : Type) (B : Both A) (x : A)
+  : B x = Both_first A B x
+  := eq_refl.
+Fail Definition secondary (A : Type) (B : Both A) (x : A)
+  : B x = Both_member A B x
+  := eq_refl.
+
+Minks.Struct SectionOf (A : Type) (B : A → Type)
+  over  atPoint : (∀ x : A, B x)
+  exports WholeSection [].
+
+Example dependent (A : Type) (B : A → Type)
+    (s : WholeSection A B) (x : A)
+  : s x = WholeSection_atPoint A B s x
+  := eq_refl.
+
+Fail Minks.Struct Hidden (A : Type) (P : A → Type)
+  over  hidden : (IsInhabited A P).
+Fail Minks.Struct HiddenLet (A : Type) (P : A → Type)
+  over  hidden : (let T := IsInhabited A P in T).
+Fail Minks.Struct NotAType (A : Type) (a : A)
+  over  invalid : (a : A).
+Fail Minks.Struct NotAParent (A : Type) extends (A → Type).
+End FunctionBases.

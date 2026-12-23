@@ -163,7 +163,7 @@ Minks.Mixin Name binders
 
 ```text
 Minks.Struct Name binders
-  [over key : TypeHead ordinaryArg ..., ...]
+  [over key : baseType, ...]
   [extends Parent ordinaryArg ..., ...]
   [with entry, ...]
   [exports Interface [parameterKeyOrStructure, ...], ...].
@@ -200,8 +200,14 @@ missing field structure. See [Linear.v](examples/Linear.v).
 
 #### Fields and dependencies
 
-- **Base arguments.** Each `over` type is a global type application or
-  `Type`, elaborated under the header with the argument syntax of `extends`.
+- **Base arguments.** Use `Type`, a named type with the argument syntax
+  of `extends`, or a parenthesized Rocq type expression. Rocq elaborates
+  the expression under the header. For example, `over member : (A → Type)`
+  stores a predicate. When it is primary, `P x` applies the predicate of
+  the packed value `P`. Dependent functions such as `(∀ x : A, B x)`
+  work the same way. Each primary base, including the primary base of
+  a generated key view, must admit a Rocq coercion. A bare parameter
+  such as `(A)` with `A : Type` has no target class.
   Separate entries may use the same head and even the same arguments.
   Key identity, freshness and renaming follow the ordinary rules below.
   Use `with` for a registered primitive or exported mixin.
@@ -404,7 +410,8 @@ without adding a constructor argument or dropping the view.
   a record literal (`{| ... |}`) is rejected when the record contains an
   anonymous definition, even if the literal supplies every stored field.
 - **Coercions.** The first whole value in the final layout is primary.
-  Its projection is `NameToHead` (or `Name_key` for `Type`). A primitive
+  Its projection is `NameToHead` for a named head, or `Name_key` for
+  sorts and function types. A function base coerces to `Funclass`. A primitive
   projection counts as a head. For example, `over element : Sorted_carrier S`
   in `Element` generates `ElementToSorted_carrier`. Only the primary base
   projection is a coercion. Further bases use `Name_key` explicitly.

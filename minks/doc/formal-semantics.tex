@@ -102,6 +102,7 @@ and $\iota$ for a universe instance. The sort and field body use Rocq syntax.
 \newcommand{\grammarBase}{%
   \mathit{base} &::=& \mathit{key}\ \ttt{:}\ \mathit{baseType}\\
   \mathit{baseType} &::=& \ttt{Type}\langle\iota\rangle
+    \mid \ttt{(}\mathit{term}\ttt{)}
     \mid \mathit{ref}\langle\iota\rangle\ \overline{\mathit{arg}}
     \mid \ttt{@}\mathit{ref}\langle\iota\rangle\ \overline{\mathit{term}}}
 \newcommand{\grammarStructParent}{%
@@ -211,12 +212,11 @@ also use a partial overlap (\ruse{Canon-Overlap}) or a bare base
 \end{array}
 \]
 
-Both clauses elaborate applications in the header context. With
-\ttt{over}, a sort, a native type application or a registered structure
-contributes one value at the written key. With \ttt{extends}, only a
-registered structure can supply its fields. For example,
-\ttt{over endofunctor : Fct C C} stores a whole functor even when
-\ttt{Fct} has a layout. Registered mixins use \ttt{with}.
+Both clauses use the header context. Each \ttt{over} entry stores one
+value. For example, \ttt{over endofunctor : Fct C C} stores the whole
+functor. Parentheses delimit a complete Rocq type expression, as in
+\ttt{over member : (A $\to$ Type)}. Only a registered structure can
+supply fields through \ttt{extends}. Registered mixins use \ttt{with}.
 
 \paragraph{Components (\texttt{with}).}
 
@@ -798,7 +798,7 @@ $\ttt{Make}S$ takes the fields in layout order. Generate a projection
 for each key and register the layout, projection names, dependencies
 and ancestor key maps. The first whole value in layout order is primary.
 For a primary base with named head $H$ its projection is $S\ttt{To}H$.
-For \ttt{Type} and secondary bases use $S\ttt{\_}k$. Reject a primary
+For unnamed heads and secondary bases use $S\ttt{\_}k$. Reject a primary
 head that is also a flattened ancestor.
 \item \rdefn{Parent-To}. Generate $S\mathbin{\ttt{To}}H$ for every distinct
 declared Minks ancestor $H$, copying its fields in $H$'s constructor
@@ -944,7 +944,8 @@ The following rules determine eligibility. Rocq checks each requested
 registration in the visible environment.
 \begin{itemize}
 \item \rdefn{Coerce-Parent}. Register the primary base projection as a
-  coercion, subject to Rocq's checks. A relative interface inherits this
+  coercion, subject to Rocq's checks. For a function type, including a
+  dependent product, the target is \ttt{Funclass}. A relative interface inherits this
   choice from the full layout. Fixing the primary base leaves no implicit
   base in the remaining fields. A parent map $\mu:H\to S$ preserves the
   base if $H$ has none or $\mu$ sends its primary key to the primary key
