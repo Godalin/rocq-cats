@@ -15,8 +15,26 @@ reusable validation worktree; it does not create a validation branch. No session
 
 A designated worker starts its task directly. When a stable part is committed
 and validated, it sends an integration request. No startup handshake is needed.
-Shared foundations and global renames still need one agreed owner and must
-integrate before dependent branches start, following the existing rules.
+
+### Starting a branch in an existing worktree
+
+Always branch from this worktree's latest commit, including local commits
+that have not been pushed or integrated. Check `git status -sb` and
+`git log -1 --oneline` against the last task checkpoint. If a checkout
+moved away from it, use the previous branch and `git reflog show HEAD` to
+locate the latest work. Preserve edits before switching. Once verified, run
+`git switch -c <branch> HEAD` and confirm the commit stayed the same.
+
+For example, if this worktree advanced from `A` to `B` while `typeprop`
+stayed at `A`, the next branch starts at `B`. This also applies while
+`B` is frozen for integration. Leave the submitted branch untouched and
+commit new work on the new branch. Submit the tasks in dependency order.
+
+Shared foundations and global renames have one owner. Wait for another
+worktree's prerequisite to integrate before using it. Preserve local
+progress when synchronizing with that result.
+
+### Choosing a milestone
 
 Choose a coherent, independently reviewable milestone: the core construction,
 principal laws or coherence, and meaningful consumers or models where available.
@@ -91,9 +109,12 @@ Use accepted source/result mappings when extracting the next unit; do not replay
 already accepted prerequisites. State any remaining dependency or user approval
 boundary explicitly rather than treating partial acceptance as a blanket release.
 
-After integration, start the next bounded task on a new short branch from the
-reported integrated baseline. Keep any remaining unintegrated work and adapt
-only that remainder; do not replay patches already accepted under new SHAs.
+After integration, verify the source and result SHAs before synchronizing.
+If the integrator rebased `B` to `B'` and the worktree has since reached
+`C`, carry only the commits after `B` onto `B'`. Keep the resulting tip
+as the starting point for the next branch. Moving straight to `B'` is safe
+only when there is no later work. Coordinate any published history rewrite
+as required by [AGENTS.md](../../AGENTS.md#parallel-worktrees).
 
 As part of closing a completed task, the worker who owns it must promptly
 delete its local and remote branches once the integrator confirms that all

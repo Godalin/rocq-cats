@@ -275,18 +275,21 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   [parallel development protocol](docs/development/ParallelDevelopment.md) specifies their
   execution and recovery, subordinate to these rules. Defer reusable skill
   extraction until the concrete protocol has been tested.
-- Keep `typeprop` as the integration branch. Start each bounded task from the
-  current integrated baseline, on its own short branch and worktree; keep each
-  session in its assigned worktree rather than switching another session's branch.
-  Only the designated integration session updates `typeprop`; task sessions
-  commit and push their own task branches.
+- Start each bounded task on a short branch in the assigned worktree.
+  Always branch from **that worktree's latest commit**, even when the
+  preceding task awaits integration.
+  Verify that `HEAD` is that commit before running `git switch -c <branch> HEAD`.
+  If the checkout is stale, recover the latest local tip first. Never switch
+  back to `typeprop` or `origin/typeprop` just to create a branch.
+  Only the designated integrator updates `typeprop`. Workers commit and push
+  their own branches in their assigned worktrees.
 - Agree on shared interfaces before parallel implementation. Assign each shared
   foundation to one prerequisite task; integrate it independently, without waiting
-  for the rest of that feature. Create dependent task branches only after the
-  prerequisite is validated and integrated into `typeprop`; do not implement the
-  same foundation twice. If a dependency is discovered on an existing branch,
-  pause dependent changes, then rebase onto the updated `typeprop` before resuming.
-  Give global renames and reorganizations one owner and integrate them first.
+  for the rest of that feature. When another worktree owns a prerequisite,
+  wait for its integration before dependent edits. Synchronize while preserving
+  this worktree's own commits. Never implement the same foundation twice.
+  Give global renames and reorganizations one owner and integrate them
+  before other worktrees depend on them.
   Before parallel work starts, record the owning session/task, branch and
   prerequisite issue links in the relevant issue so ownership and waiting tasks
   are explicit.
@@ -346,9 +349,9 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   submitted SHA need not contain the latest `typeprop`. Keep the source branch
   unchanged while it is processed; agree replacements with the integrator and
   report fresh validation. Reply with the integrated SHA and, after rebase, its
-  source SHA, or a pause reason and next action. Continue subsequent bounded
-  work on a new short branch from the reported integrated baseline, preserving
-  any unintegrated work without replaying already integrated patches.
+  source SHA, or a pause reason and next action. A follow-up branch can
+  continue from the frozen tip. Integrate predecessors first. When synchronizing,
+  carry forward all later work and omit only verified, already integrated patches.
 - When replacing a frozen submission, explicitly withdraw the old candidate
   from acceptance and identify the replacement branch/SHA and validation.
   Coordinate the replacement with the integrator; preserve the old source ref
