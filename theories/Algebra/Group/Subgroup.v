@@ -101,6 +101,37 @@ Next Obligation. reflexivity. Qed.
 
 End Restriction.
 
+(** Conjugation in an abelian group fixes each element.
+    Thus every subgroup is normal. *)
+
+(** 阿贝尔群中的共轭固定每个元素，故任意子群都是正规子群。 *)
+
+#[program]
+Definition AbNormalSubgroup {A : AbGroup} (P : Subgroup A)
+  : NormalSubgroup A
+  := NormalSubgroupOfSubgroup A P {|normal_conj := _|}.
+Next Obligation.
+  rewrite comm, <- assoc, inv_r, unit_l. assumption.
+Qed.
+
+(** The trivial subgroup consists of elements equal to the unit. *)
+
+(** 平凡子群由所有等于幺元的元素组成。 *)
+
+#[program]
+Definition UnitSubgroup (G : Group)
+  : Subgroup G
+  := MakeSubgroup G (λ x, x ≈S 1)
+    {|subgroup_proper := _
+    ; subgroup_unit := _
+    ; subgroup_bop := _
+    ; subgroup_inv := _
+    |}.
+Next Obligation. intros x y E. rewrite E. reflexivity. Qed.
+Next Obligation. reflexivity. Qed.
+Next Obligation. rewrite X, X0. apply unit_l. Qed.
+Next Obligation. rewrite X. apply inv_unit. Qed.
+
 (** ** Kernels and Images
 
     A group homomorphism uses the underlying monoid map.
@@ -113,28 +144,43 @@ End Restriction.
 Section Homomorphism.
 Context {G H : Group} (f : MonoidMap G H).
 
-(** The kernel is stable under conjugation because a conjugate
-    of the unit is the unit. *)
+(** Pull back membership along a homomorphism. *)
 
-(** 幺元的共轭仍为幺元，所以核在共轭下封闭。 *)
+(** 沿同态取子群的原像。 *)
+
+#[program]
+Definition PreimageSubgroup (P : Subgroup H)
+  : Subgroup G
+  := MakeSubgroup G (λ x, P (f x))
+    {|subgroup_proper := _
+    ; subgroup_unit := _
+    ; subgroup_bop := _
+    ; subgroup_inv := _
+    |}.
+Next Obligation. intros x y E. rewrite E. reflexivity. Qed.
+Next Obligation.
+  change (P (f 1)). rewrite (map_unit (f := f)).
+  exact (subgroup_unit (P := P)).
+Qed.
+Next Obligation.
+  change (P (f (x ⋅ y))).
+  rewrite (map_bop (f := f)). exact (subgroup_bop _ _ X X0).
+Qed.
+Next Obligation.
+  change (P (f (x⁻¹))).
+  rewrite (group_map_inv f). exact (subgroup_inv _ X).
+Qed.
+
+(** The kernel is the preimage of the trivial subgroup.
+    A conjugate of the unit is the unit. *)
+
+(** 核是平凡子群的原像。幺元的共轭仍为幺元。 *)
 
 #[program]
 Definition KernelSubgroup
   : NormalSubgroup G
-  := MakeNormalSubgroup G (λ x, f x ≈S 1)
-    {|subgroup_proper := _
-    ; subgroup_unit := map_unit (f := f)
-    ; subgroup_bop := _
-    ; subgroup_inv := _
-    |}
+  := NormalSubgroupOfSubgroup G (PreimageSubgroup (UnitSubgroup H))
     {|normal_conj := _|}.
-Next Obligation. intros x y E. rewrite E. reflexivity. Qed.
-Next Obligation.
-  rewrite (map_bop (f := f)), X, X0. apply unit_l.
-Qed.
-Next Obligation.
-  rewrite (group_map_inv f), X. apply inv_unit.
-Qed.
 Next Obligation.
   rewrite !(map_bop (f := f)), X, unit_r, (group_map_inv f).
   apply inv_l.
@@ -195,3 +241,18 @@ Next Obligation. exact (map_bop (f := f) x y). Qed.
 Next Obligation. exact (map_unit (f := f)). Qed.
 
 End Homomorphism.
+
+(** [ker[f]] is a normal subgroup of the source. [im[f]] is the
+    image as a group, with a preimage stored for each element. *)
+
+(** [ker[f]] 是源群的正规子群。[im[f]] 是像群，
+    其中每个元素都带有一个原像。 *)
+
+Notation "'ker[' f ']'"
+  := (KernelSubgroup f)
+  (at level 0, format "ker[ f ]")
+  : algebra_scope.
+Notation "'im[' f ']'"
+  := (GroupOfSubgroup (ImageSubgroup f))
+  (at level 0, format "im[ f ]")
+  : algebra_scope.
