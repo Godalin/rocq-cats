@@ -3,9 +3,10 @@ From Cats Require Export
   Cat.Profunctor.Hom.
 From Cats Require Import
   Cat.Core
-  Cat.Induced
-  Instance.Set.Core
-  Instance.Set.Product.
+  Cat.Induced.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 
 Local Open Scope prof_scope.
 Local Open Scope promonad_scope.

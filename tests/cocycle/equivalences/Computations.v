@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocycleEquivalences.
+From Cats Require Import Data.Bool.CocycleEquivalences.
 
 Definition PresentedIdentity : BoolCocycleModel ⇒ BoolCocycleModel := IdN ∘Nv IdN.
 Definition SelectedIso := bool_cocycle_iso_of_true PresentedIdentity eq_refl.

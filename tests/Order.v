@@ -26,13 +26,13 @@ From Cats Require Import
   Topos.Conjunction
   Topos.Implication
   Topos.Heyting
-  Instance.Bool.Order
-  Instance.Integer.Order
-  Instance.Preorder.Predicate
-  Instance.Preorder.Closure
-  Instance.Nat.Order
-  Instance.Nat.Divisibility
-  Instance.Set.Nat.
+  Data.Bool.Order
+  Data.Integer.Order
+  Order.Predicate
+  Order.Closure
+  Data.Nat.Order
+  Data.Nat.Divisibility
+  Data.Nat.Lattice.
 
 Local Open Scope order_scope.
 

@@ -10,11 +10,11 @@ From Cats Require Import
   DTT.Display.Section
   DTT.Context.Extension
   DTT.Context.Representation.
-From Cats Require Import
-  Instance.Set.Core
-  Instance.Set.Hom
-  Instance.Set.Fam.Core
-  Instance.Set.Representable.
+From Cats.Set.Category Require Import
+  Core
+  Hom.
+From Cats.Set.Fam Require Import Core.
+From Cats.Set.Category Require Import Representable.
 
 (** * Display Objects Represent Substitution-Term Pairs
 

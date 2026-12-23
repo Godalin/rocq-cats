@@ -1,6 +1,5 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Cocycle.CoefficientInverses
-  Instance.Bool.CocycleEquivalences.
+From Cats.Set.Simplicial Require Import Cocycle.CoefficientInverses.
+From Cats Require Import Data.Bool.CocycleEquivalences.
 
 Definition IdentityCoefficientF : Fct B(BoolS_Monoid) B(BoolS_Monoid) := IdF.
 Definition IdentityAction (x : BoolS_Monoid)

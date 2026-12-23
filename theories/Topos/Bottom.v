@@ -5,8 +5,9 @@ From Cats Require Import
   Cat.Exponential.Core
   Cat.Pullback
   Cat.Morphism
-  Cat.SubobjectIntersection
-  Instance.Set.Subobject
+  Cat.SubobjectIntersection.
+From Cats.Set.Category Require Import Subobject.
+From Cats Require Import
   Topos.Sub
   Topos.Representation
   Topos.PredicateOrder

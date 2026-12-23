@@ -1,5 +1,5 @@
+From Cats.Set.Category Require Import Lift.
 From Cats Require Import
-  Instance.Set.Lift
   Cat.Presheaf.Descent
   Cat.Presheaf.Sieve.Matching.
 From Cats.Set Require Import

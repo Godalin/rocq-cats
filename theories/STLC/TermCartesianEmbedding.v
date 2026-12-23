@@ -11,10 +11,11 @@ From Cats Require Import
   Cat.Functor.Cartesian
   Cat.Functor.FiniteProducts
   Cat.Product.Transport
-  Cat.Terminal
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Terminal.
+  Cat.Terminal.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Terminal.
 
 (** * Finite-Product Preservation of the Term Representation *)
 

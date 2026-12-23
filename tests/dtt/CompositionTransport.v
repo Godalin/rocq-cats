@@ -106,11 +106,11 @@ Example same_underlying_maps
   : (Select false ∘r Keep) ≈f (Select true ∘r Keep).
 Proof. intros x. exact true. Qed.
 
-From Cats Require Import
-  Cat.Core
-  Instance.Set.Core
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Section.
+From Cats Require Import Cat.Core.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Section.
 From CatsTests.dtt Require Import UnitModel.
 
 (* Nonconstant decoding inspects native equality; the source proof is opaque. *)

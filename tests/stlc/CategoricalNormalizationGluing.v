@@ -7,11 +7,12 @@ From Cats Require Import
   Cat.CCC.Core
   Cat.Exponential.Core
   Cat.Product.Core
-  Cat.Functor.FiniteProducts
-  Instance.Set.Core
-  Instance.Set.Lift
-  Instance.Set.Product
-  Cat.Presheaf.Exponential.
+  Cat.Functor.FiniteProducts.
+From Cats.Set.Category Require Import
+  Core
+  Lift
+  Product.
+From Cats Require Import Cat.Presheaf.Exponential.
 
 (** * Categorical Normalization Interfaces
 

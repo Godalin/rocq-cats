@@ -15,13 +15,13 @@ consists of `h : E → D` and a witness `q ∘ h ≈ p`. Morphism equivalence us
 the original `HomEq` on `h`, without comparing the triangle witnesses.
 `SliceDomF` forgets the projection to `X`.
 
-[FamFixed](../../theories/Instance/Set/Fam/Fixed.v) defines `FamSCat X`. Its
+[FamFixed](../../theories/Set/Fam/Fixed.v) defines `FamSCat X`. Its
 objects are the existing coherent families `FamS X`. A map `A →Fam B` is
 a family of respectful maps `φ_x : A x →r B x` commuting with transport.
 The relation `φ ≈Fam ψ` compares their values pointwise.
 `FamReindexF f` extends substitution to these fiberwise maps.
 
-[The category of all families](../../theories/Instance/Set/Fam/Cat.v)
+[The category of all families](../../theories/Set/Fam/Cat.v)
 also allows a change of base. For `f : FamF U V`, the base map acts
 by `f x` and the fiber map has type `fiber_map f : U →Fam V[f]S`.
 Reindexing the target lets both kinds of morphism use the same
@@ -32,16 +32,16 @@ identify the iterated substitution with the composite substitution.
 
 ## Coherent sections
 
-A [section](../../theories/Instance/Set/Fam/Section.v) chooses a value in
+A [section](../../theories/Set/Fam/Section.v) chooses a value in
 each fiber. `IsSection` requires transport to preserve those values.
 `SectionS A` compares sections pointwise. The
-[action on sections](../../theories/Instance/Set/Fam/SectionMap.v) uses
+[action on sections](../../theories/Set/Fam/SectionMap.v) uses
 one fixed-base operation. For a varying-base map `φ`, use `fiber_map φ`
 to compute `φ ▷ s` or `fiber_map_over φ f` to compute `φ ▷[f] s`.
 
 ## The equivalence
 
-[FamSlice](../../theories/Instance/Set/Fam/Slice.v) provides both functors:
+[FamSlice](../../theories/Set/Fam/Slice.v) provides both functors:
 
 - `FamSumF X` sends `A` to its total-space projection `SigS X A → X`, and
   sends `φ` to `(x,a) ↦ (x,φ_x a)`. Its map on total spaces reuses the
@@ -67,7 +67,7 @@ family records, functions, or witness data is required.
 
 ## Independent fiber lifting
 
-[FamLift](../../theories/Instance/Set/Fam/Lift.v) raises a coherent family's
+[FamLift](../../theories/Set/Fam/Lift.v) raises a coherent family's
 fiber carriers and equality witnesses independently, keeping its supplied
 base setoid. Transport and fiber maps reuse `LiftS` and `lift_resp`.
 The source fiber map's auxiliary carrier bound stays independent of the
@@ -97,7 +97,7 @@ category's morphism equivalence.
 
 Substitution uses the existing total-space pullback: apply
 `fam_reindex_pullback (FixedFamC A) f` from
-[FamReindex](../../theories/Instance/Set/Fam/Reindex.v). Its square has vertices
+[FamReindex](../../theories/Set/Fam/Reindex.v). Its square has vertices
 `SigS X A[f]S`, `SigS Y A`, `X`, and `Y`, and its universal mediator is already
 available. This requires no new choice of pullbacks.
 
@@ -175,7 +175,7 @@ uses the existing pullback-pasting property. Their family counterparts are
 The identity comparison points from the identity functor to reindexing;
 the composition comparison points from iterated reindexing to the composite.
 
-[FamSliceReindex](../../theories/Instance/Set/Fam/SliceReindex.v) uses the existing
+[FamSliceReindex](../../theories/Set/Fam/SliceReindex.v) uses the existing
 family pullback and `slice_reindex_lift_iso` to construct
 `fam_sum_reindex_nat_iso f`:
 

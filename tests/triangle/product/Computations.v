@@ -1,7 +1,7 @@
-From Cats Require Import
-  Instance.Set.Simplicial.TriangleProduct
-  Instance.Set.Simplicial.Horn
-  Cat.Core.
+From Cats.Set.Simplicial Require Import
+  TriangleProduct
+  Horn.
+From Cats Require Import Cat.Core.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

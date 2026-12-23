@@ -1,7 +1,7 @@
 From Cats Require Import
   Algebra.Group.Category
   Algebra.Group.Transport
-  Instance.Bool.Commutative.
+  Data.Bool.Commutative.
 
 Local Open Scope algebra_scope.
 

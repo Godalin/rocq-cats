@@ -1,8 +1,8 @@
 From Cats Require Import
   Cat.Core
-  Cat.Profunctor.Promonad.Inverse
-  Instance.Set.Core
-  Instance.Bool.Group.
+  Cat.Profunctor.Promonad.Inverse.
+From Cats.Set.Category Require Import Core.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.profunctor Require Import PromonadMonoid.
 Local Open Scope prof_scope.
 Local Open Scope ob_scope.

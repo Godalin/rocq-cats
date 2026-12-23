@@ -3,8 +3,7 @@ From Cats Require Export
   Cat.Profunctor.Hom
   Cat.Profunctor.LeftUnit
   Cat.Profunctor.RightUnit.
-From Cats Require Import
-  Instance.Set.Core.
+From Cats.Set.Category Require Import Core.
 
 Local Open Scope monoidal_scope.
 Local Open Scope prof_scope.

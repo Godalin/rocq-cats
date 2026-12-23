@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairRankOne Instance.Bool.CocycleModel Cat.Core Cat.Functor.Core Cat.Natural.
+From Cats Require Import Data.Bool.CocyclePairRankOne Data.Bool.CocycleModel Cat.Core Cat.Functor.Core Cat.Natural.
 Definition C := BoolPairNilpotentCode.
 Definition PairTriangle : BoolPairCocycleModel 2
   := two_cocycle_triangle_resp (M := BoolPairMonoid) (false,true).

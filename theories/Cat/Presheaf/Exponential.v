@@ -6,12 +6,13 @@ From Cats Require Import
   Cat.Natural
   Cat.Product.Core
   Cat.Exponential.Core
-  Cat.CCC.Core
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Terminal
-  Instance.Set.Lift
-  Cat.Presheaf.Kripke.
+  Cat.CCC.Core.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Terminal
+  Lift.
+From Cats Require Import Cat.Presheaf.Kripke.
 
 (** * Presheaf Exponentials from Existing Kripke Functions
 

@@ -14,6 +14,24 @@ and dependent type theory.
 | Categorical logic | [Elementary toposes](../../theories/Topos/Core.v) | [ETCS](../../theories/Topos/ETCS.v) |
 | Substitution and comprehension | [Families and slices](FamiliesAndSlices.md) | [CwFs](CwFDesign.md) and [representation](CwFRecovery.md) |
 
+## Finding models
+
+Look under [Data](../../theories/Data) for structures on a particular
+carrier. For example, [natural numbers](../../theories/Data/Nat/Core.v)
+support a [semiring](../../theories/Data/Nat/Semiring.v) and a
+[lattice](../../theories/Data/Nat/Lattice.v) independently. Their
+[natural-numbers object](../../theories/Set/Category/Nat.v) lives with
+the category of setoids.
+
+Categories of structures live with their subject, including
+[rings](../../theories/Algebra/Ring/Category.v),
+[preorders](../../theories/Order/Category.v) and
+[relation families](../../theories/Set/Relation/Category/Core.v).
+Import `SetCat` with `From Cats.Set.Category Require Import Core.`
+Its [computational models](../../theories/Set/Computational),
+[families](../../theories/Set/Fam), [simplicial sets](../../theories/Set/Simplicial)
+and [vertex constructions](../../theories/Set/Vertex) have separate modules.
+
 ## Selected constructions
 
 ### Category Theory
@@ -33,7 +51,7 @@ and dependent type theory.
   cartesian categories form a cartesian category, and groupoids with
   equivalences form a groupoid, with self-membership across universe levels.
 
-- In the [category of sets](../../theories/Instance/Set/Core.v), objects are setoids and arrows are respectful maps.
+- In the [category of sets](../../theories/Set/Category/Core.v), objects are setoids and arrows are respectful maps.
 
 - The [Yoneda lemma](../../theories/Cat/Yoneda.v) gives a setoid isomorphism
   natural in the representing object and the setoid-valued functor.
@@ -71,7 +89,7 @@ and dependent type theory.
   stores a right factor. In a commutative monoid, multiplication
   descends to the reflection. Every monoid map into a monoid with
   antisymmetric divisibility factors uniquely through the projection.
-  [Arithmetic examples](../../theories/Instance/Nat/Divisibility.v)
+  [Arithmetic examples](../../theories/Data/Nat/Divisibility.v)
   compute a difference for natural addition and a quotient for positive
   multiplication. An idempotent operation recovers the join comparison.
   In a group every pair compares in both directions.
@@ -80,10 +98,10 @@ and dependent type theory.
   the [positive cone](../../theories/Order/PositiveCone.v) of nonnegative
   elements recovers the order by testing whether $-x+y$ belongs to the
   cone. An additive map is monotone exactly when it preserves the cone.
-  For [integer addition](../../theories/Instance/Integer/Order.v), a
+  For [integer addition](../../theories/Data/Integer/Order.v), a
   comparison stores a natural distance. Composing comparisons adds
   those distances without evaluating the inequality proofs.
-  For [natural numbers](../../theories/Instance/Set/Nat.v),
+  For [natural numbers](../../theories/Data/Nat/Lattice.v),
   `MonotoneF succ_monotone` acts on `NatOrderCat` and preserves each
   computational comparison witness unchanged.
   [Lattices](../../theories/Order/Lattice.v) combine two semilattices
@@ -96,7 +114,7 @@ and dependent type theory.
   both operations give the equivalence `lattice_equiv` with ordered
   lattices. The round trips retain the operations and the action of
   maps by computation and recover comparisons in both directions.
-  [Universal quantification](../../theories/Instance/Preorder/Predicate.v)
+  [Universal quantification](../../theories/Order/Predicate.v)
   over a Boolean variable is monotone but can fail to preserve joins.
   [Finite bounds](../../theories/Order/Bounds.v) transfer
   meets, joins, greatest and least elements to products, coproducts,
@@ -110,9 +128,9 @@ and dependent type theory.
   the index universe to contain both representatives and comparison
   witnesses. The equality universe is independent.
   [Galois connections](../../theories/Order/Galois.v) induce adjunctions
-  and closures. [Monads on preorders](../../theories/Instance/Preorder/Closure.v)
+  and closures. [Monads on preorders](../../theories/Order/Closure.v)
   give closures in turn, and their multiplication is invertible.
-  For [families of types](../../theories/Instance/Preorder/Predicate.v),
+  For [families of types](../../theories/Order/Predicate.v),
   existential and universal quantification are the two adjoints of
   weakening along a projection.
   [Heyting implication](../../theories/Order/Heyting.v) is right
@@ -120,7 +138,7 @@ and dependent type theory.
   exponential and transposition keeps the comparison witness.
   Distributivity follows from this adjunction. Double negation
   elimination adds the Boolean law of excluded middle, as in the
-  [two-element algebra](../../theories/Instance/Bool/Order.v).
+  [two-element algebra](../../theories/Data/Bool/Order.v).
 
 - [Forgetting structure](Monoids.md#forgetting-structure) follows
   homomorphisms from magmas through semigroups, monoids and groups.
@@ -130,7 +148,7 @@ and dependent type theory.
   one setoid with distinct additive and multiplicative operations.
   In `ring_scope`, addition and multiplication share the same general laws.
   For example, `rewrite unit_l, unit_r` reduces `(0 + x) ⋅ 1` to `x` in a semiring.
-  [Natural numbers](../../theories/Instance/Nat/Semiring.v) supply the
+  [Natural numbers](../../theories/Data/Nat/Semiring.v) supply the
   semiring laws directly. In a rng, distributivity and additive
   cancellation imply both zero laws.
   [Ring homomorphisms](../../theories/Algebra/Ring/Morphism.v) are
@@ -145,7 +163,7 @@ and dependent type theory.
   zero. The other inverse law follows. The nonzero elements form a
   [group isomorphic to the automorphism group](../../theories/Algebra/Ring/Category.v)
   of the sole object of the multiplicative category. In the
-  [two-element field](../../theories/Instance/Bool/Field.v), addition
+  [two-element field](../../theories/Data/Bool/Field.v), addition
   is xor and multiplication is conjunction.
 
 - [Left modules and vector spaces](../../theories/Algebra/Linear/Core.v)
@@ -168,7 +186,7 @@ and dependent type theory.
 - [Groupoids](../../theories/Cat/Groupoid/Core.v) extend existing categories by
   invertibility of every arrow. Inverse coherence is derived from uniqueness;
   [functor and equivalence laws](../../theories/Cat/Groupoid/Functor.v) and the
-  [thin equality groupoid of a setoid](../../theories/Instance/Set/Groupoid.v)
+  [thin equality groupoid of a setoid](../../theories/Set/Category/Groupoid.v)
   retain specified equality and independent carrier/witness universes.
   [Setoid groups](../../theories/Algebra/Group/Core.v) give
   [single-object groupoids](../../theories/Algebra/Group/Category.v).
@@ -187,7 +205,7 @@ and dependent type theory.
   Changing from $i$ to a parallel isomorphism $j$ gives a comparison with
   component $j \circ i^{-1}$. It composes coherently and agrees with the
   unit comparison when the forward arrows agree.
-  [The actual Boolean comparison](../../theories/Instance/Bool/CocycleConjugationChange.v)
+  [The actual Boolean comparison](../../theories/Data/Bool/CocycleConjugationChange.v)
   exhibits inner transport naturally isomorphic to the identity while its
   comparison is not a unit and its native action is not identity transport.
   Thus natural isomorphism does not assert equality of conjugation actions.
@@ -205,13 +223,13 @@ and dependent type theory.
   use the existing product endomorphism monoid: forward shear requires only
   a commutative monoid, while its explicit reverse uses the selected group
   inverse. Interchange and the original group inverse laws supply all laws.
-  The [boolean xor group and its action](../../theories/Instance/Bool/Action.v)
+  The [boolean xor group and its action](../../theories/Data/Bool/Action.v)
   provide a non-thin example whose nonidentity loop swaps boolean elements;
   its regular action reuses the covariant Hom functor.
-  [Coherent families are equivalent to equality-groupoid actions](../../theories/Instance/Set/Fam/Groupoid.v),
+  [Coherent families are equivalent to equality-groupoid actions](../../theories/Set/Fam/Groupoid.v),
   with reindexing corresponding to precomposition. Composing this comparison
   with Family-Slice gives an
-  [equivalence between actions and slices](../../theories/Instance/Set/Fam/GroupoidSlice.v)
+  [equivalence between actions and slices](../../theories/Set/Fam/GroupoidSlice.v)
   under the existing Family-Slice size bound.
 
 - The [simplex category](../../theories/Cat/Shape/Simplex/Core.v) reuses finite
@@ -219,15 +237,15 @@ and dependent type theory.
   equality of its arrows is equivalent to pointwise equality of positions.
   [Cofaces and codegeneracies](../../theories/Cat/Shape/Simplex/Operators.v) use
   bounded finite indices and satisfy the simplicial identities.
-  [Simplicial setoids](../../theories/Instance/Set/Simplicial/Core.v) reuse the
+  [Simplicial setoids](../../theories/Set/Simplicial/Core.v) reuse the
   presheaf category; their
-  [faces and degeneracies](../../theories/Instance/Set/Simplicial/Operators.v)
+  [faces and degeneracies](../../theories/Set/Simplicial/Operators.v)
   inherit these identities by restriction.
-  [Standard simplices](../../theories/Instance/Set/Simplicial/Standard.v) form a
+  [Standard simplices](../../theories/Set/Simplicial/Standard.v) form a
   fully faithful Yoneda embedding, with maps from the standard n-simplex
   corresponding naturally to n-simplices. Explicit universe lifts keep small
   simplex operators compatible with larger setoid values.
-  The [ordinal vertex comparison](../../theories/Instance/Set/Simplicial/Vertex/Ordinal.v)
+  The [ordinal vertex comparison](../../theories/Set/Simplicial/Vertex/Ordinal.v)
   also realizes `Δ[n]` as the vertex nerve of the finite ordinal with
   specified position equality. The transparent natural isomorphism commutes
   with all simplex operators and identifies the two chosen interval points
@@ -236,22 +254,22 @@ and dependent type theory.
   [Sieve filling](../../theories/Cat/Presheaf/Sieve/Filling.v) transports
   actual extension witnesses and unique fibers along specified natural
   retractions and pointwise products. Its
-  [simplicial specialization](../../theories/Instance/Set/Simplicial/Filling.v)
+  [simplicial specialization](../../theories/Set/Simplicial/Filling.v)
   gives Kan and coskeletal closure, including natural-isomorphism transport.
   Arbitrary horn choices remain independent; unique boundary filling gives
   pointwise comparisons between different coskeletal choices. The actual
-  [Boolean cocycle–nerve product](../../theories/Instance/Bool/CocycleNerveProduct.v)
+  [Boolean cocycle–nerve product](../../theories/Data/Bool/CocycleNerveProduct.v)
   retains the cocycle's nonzero sphere class and the nerve's distinct loops.
   Its cocycle projection has a section, while the reverse composite loses
   the nontrivial nerve loop, so the filling transport uses only a one-sided
   retraction.
 
-  [Cocycle coskeletality](../../theories/Instance/Set/Simplicial/Cocycle/Coskeletal.v)
+  [Cocycle coskeletality](../../theories/Set/Simplicial/Cocycle/Coskeletal.v)
   reconstructs every complete boundary above dimension three from its
   triangle labels and tetrahedron equations, over any coefficient monoid.
-  The [boundary coverage lemma](../../theories/Instance/Set/Simplicial/BoundaryCoverage.v)
+  The [boundary coverage lemma](../../theories/Set/Simplicial/BoundaryCoverage.v)
   retains an explicit omitted-position factorization. The
-  [Boolean model](../../theories/Instance/Bool/CocycleCoskeletal.v) has this
+  [Boolean model](../../theories/Data/Bool/CocycleCoskeletal.v) has this
   selected 3-coskeletal structure, but is not 2-coskeletal: four triangles
   with compatible edges can violate the tetrahedron equation. Its actual
   obstructed boundary has no filler. This boundary obstruction is distinct
@@ -260,19 +278,19 @@ and dependent type theory.
   [Coefficient change](../../theories/Cat/Diagram/CocycleMap.v) maps labels
   by a functor between the existing single-object monoid categories. It
   commutes with shape pullback and satisfies identity/composition laws.
-  The [actual model map](../../theories/Instance/Set/Simplicial/Cocycle/Coefficients.v)
+  The [actual model map](../../theories/Set/Simplicial/Cocycle/Coefficients.v)
   is natural in all simplex operators; unique high-dimensional boundary
   filling commutes with it in specified equality. Triangle evaluation
   detects equality of these maps through their coefficient arrow actions,
   without identifying naturally isomorphic coefficient functors. The
-  [Boolean collapse](../../theories/Instance/Bool/CocycleCoefficients.v)
+  [Boolean collapse](../../theories/Data/Bool/CocycleCoefficients.v)
   is distinguished from identity even by the entire generated homotopy
   relation, using the existing nonzero sphere invariant.
 
-  [Coefficient-map rigidity](../../theories/Instance/Set/Simplicial/Cocycle/CoefficientHomotopy.v)
+  [Coefficient-map rigidity](../../theories/Set/Simplicial/Cocycle/CoefficientHomotopy.v)
   proves that generated homotopy identifies two coefficient-induced maps
   exactly when their arrow actions agree. The
-  [Boolean coefficient classes](../../theories/Instance/Bool/CocycleCoefficientClasses.v)
+  [Boolean coefficient classes](../../theories/Data/Bool/CocycleCoefficientClasses.v)
   classify the homotopy-saturated image of coefficient endomorphisms by
   an explicit setoid isomorphism with Boolean coefficients. Membership
   retains an inducing functor and an actual generated homotopy witness;
@@ -280,10 +298,10 @@ and dependent type theory.
   representatives, and sphere evaluation gives the inverse. On its own this
   classifies the saturated image; recovery below proves it exhaustive.
 
-  [Generated map composition](../../theories/Instance/Set/Simplicial/Cocycle/MapComposition.v)
+  [Generated map composition](../../theories/Set/Simplicial/Cocycle/MapComposition.v)
   descends pre/postcomposition along actual homotopy generators and gives
   an explicitly selected monoid on all cocycle-model self-maps. The
-  [Boolean coefficient-class monoid](../../theories/Instance/Bool/CocycleClassComposition.v)
+  [Boolean coefficient-class monoid](../../theories/Data/Bool/CocycleClassComposition.v)
   retains actual composite representatives and inducing composite functors.
   Its sphere-value classifier sends multiplication to conjunction and its
   unit to true; collapse is absorbing, and these two classes are commutative
@@ -291,44 +309,44 @@ and dependent type theory.
   projection and exchange on the two-Boolean coefficient model distinguish
   the two composition orders even under generated homotopy.
 
-  [Map recovery](../../theories/Instance/Set/Simplicial/Cocycle/MapRecovery.v)
+  [Map recovery](../../theories/Set/Simplicial/Cocycle/MapRecovery.v)
   recovers a coefficient functor from every actual natural transformation
   between cocycle models. Degeneracy forces its unit law, and a tetrahedron
   with labels `x,y,xy,1` forces multiplication. The model round trip is a
   natural equality; the coefficient round trip has unit-component natural
   isomorphism. Generated homotopy and natural equality consequently agree
   for all such maps, over arbitrary coefficient monoids. The
-  [full Boolean classification](../../theories/Instance/Bool/CocycleAllMaps.v)
+  [full Boolean classification](../../theories/Data/Bool/CocycleAllMaps.v)
   now applies to every self-map, preserving its original representative
   and explicitly recovering its inducing functor. Its two-class isomorphism
   and conjunction composition law reuse the earlier image classification.
 
-  [Cocycle equivalences](../../theories/Instance/Set/Simplicial/Cocycle/Equivalence.v)
+  [Cocycle equivalences](../../theories/Set/Simplicial/Cocycle/Equivalence.v)
   compare actual two-sided simplicial homotopy inverses with natural
   inverses. Rigidity turns the two given cylinders into inverse equations;
   endpoint replacement constructs actual cylinders from those equations.
   Both conversions retain the chosen inverse data. The
-  [Boolean invertibility criterion](../../theories/Instance/Bool/CocycleEquivalences.v)
+  [Boolean invertibility criterion](../../theories/Data/Bool/CocycleEquivalences.v)
   is exactly classifier value true, with an explicit identity inverse and
   actual constant cylinders. Collapse has neither a natural inverse nor a
   two-sided actual homotopy inverse. This is a theorem for these cocycle
   models, not a claim about arbitrary weak equivalences.
 
-  [Selected coefficient inverses](../../theories/Instance/Set/Simplicial/Cocycle/CoefficientInverses.v)
+  [Selected coefficient inverses](../../theories/Set/Simplicial/Cocycle/CoefficientInverses.v)
   recover mutually inverse coefficient actions from any specified actual
   two-sided homotopy inverse. Conversely, specified coefficient functors with
   inverse action laws induce an actual model inverse and both inverse cylinders.
   The same selected maps are retained; equations compare setoid actions, not
   natural-isomorphism classes of the single-object coefficient functors.
 
-  [The fixed-pair triangle criterion](../../theories/Instance/Set/Simplicial/Cocycle/InverseCriterion.v)
+  [The fixed-pair triangle criterion](../../theories/Set/Simplicial/Cocycle/InverseCriterion.v)
   detects a specified inverse equation by recovered coefficient actions and
   constructs both actual inverse cylinders without replacing the reverse map.
-  [Two-Boolean coefficient swap](../../theories/Instance/Bool/CocycleSwap.v)
+  [Two-Boolean coefficient swap](../../theories/Data/Bool/CocycleSwap.v)
   is a concrete involutive self-equivalence with a nonidentity generated
   homotopy class, detected by an asymmetric triangle.
 
-  [Three-Boolean coefficient permutations](../../theories/Instance/Bool/CocyclePermutations.v)
+  [Three-Boolean coefficient permutations](../../theories/Data/Bool/CocyclePermutations.v)
   supply two adjacent involutive self-equivalences and the reverse-order
   chosen inverse of their composite. Actual maps satisfy the braid and
   composite-cube relations; an asymmetric triangle separates the two
@@ -337,46 +355,46 @@ and dependent type theory.
 
   [General coordinate cocycles](../../theories/Cat/Diagram/CocycleProduct.v)
   pair labels over any shape, with projection beta/eta and pullback laws.
-  [The product comparison](../../theories/Instance/Set/Simplicial/Cocycle/Product.v)
+  [The product comparison](../../theories/Set/Simplicial/Cocycle/Product.v)
   is a natural isomorphism from product coefficients to the pointwise product
   of the two actual models, retaining the selected split and join.
-  [The Boolean consumer](../../theories/Instance/Bool/CocycleProduct.v)
+  [The Boolean consumer](../../theories/Data/Bool/CocycleProduct.v)
   identifies the existing pair model with two actual Boolean cocycles and
   intertwines its original swap with exchange of the factors.
 
   [Independent product coefficient changes](../../theories/Cat/Diagram/CocycleProductMap.v)
   reuse the product functor and commute with arbitrary-shape pairing and
-  projections. [Both comparison squares](../../theories/Instance/Set/Simplicial/Cocycle/ProductNaturality.v)
+  projections. [Both comparison squares](../../theories/Set/Simplicial/Cocycle/ProductNaturality.v)
   commute with these changes, including the specified join, and actual model
   identity/composition laws are retained.
-  [Independent Boolean collapses](../../theories/Instance/Bool/CocycleProductMaps.v)
+  [Independent Boolean collapses](../../theories/Data/Bool/CocycleProductMaps.v)
   are commuting idempotents with distinct generated homotopy classes;
   exchange transports the first-coordinate collapse to the second.
 
-  [The full model product property](../../theories/Instance/Set/Simplicial/Cocycle/ProductUniversal.v)
+  [The full model product property](../../theories/Set/Simplicial/Cocycle/ProductUniversal.v)
   transports the existing pointwise universal property through the selected
   comparison. Its mediator pairs maps from any simplicial source, with
   beta/eta, projection extensionality, precomposition and derived Proper.
   Actual diagonal and independent-coordinate mediators remain computational.
 
-  [The singleton coefficient model](../../theories/Instance/Set/Simplicial/Cocycle/Terminal.v)
+  [The singleton coefficient model](../../theories/Set/Simplicial/Cocycle/Terminal.v)
   is terminal among all simplicial sets, with a native unit-labelled map.
-  [The actual model category](../../theories/Instance/Set/Simplicial/Cocycle/Category.v)
+  [The actual model category](../../theories/Set/Simplicial/Cocycle/Category.v)
   retains every simplicial map between fixed-size coefficient models. Its
   explicitly enabled cartesian structure uses that terminal model and the
   accepted product cones; inclusion preserves both ambient universal properties.
   Importing the module selects neither structure globally.
 
-  [The actual equivalence core and automorphism groups](../../theories/Instance/Set/Simplicial/Cocycle/Automorphisms.v)
+  [The actual equivalence core and automorphism groups](../../theories/Set/Simplicial/Cocycle/Automorphisms.v)
   reuse the core groupoid and endomorphism-group constructions. They retain
   each selected inverse; group equality is exactly generated homotopy of
   the underlying maps, not equality of inverse records.
-  [The three-Boolean automorphism group](../../theories/Instance/Bool/CocycleAutomorphisms.v)
+  [The three-Boolean automorphism group](../../theories/Data/Bool/CocycleAutomorphisms.v)
   contains the original adjacent swaps and is noncommutative by the existing
   triangle counterexample, with braid and cube relations. No classification
   of its full automorphism group is asserted.
 
-  [A Boolean cocycle shear](../../theories/Instance/Bool/CocycleShear.v)
+  [A Boolean cocycle shear](../../theories/Data/Bool/CocycleShear.v)
   provides an actual automorphism beyond coordinate permutations of two
   coefficients. Its actual inverse cylinders reuse the general selected
   reverse; the diagonal triangle separates it from identity and swap, even
@@ -384,14 +402,14 @@ and dependent type theory.
   has cube equal to the unit. No full automorphism-group classification is
   asserted.
 
-  [The full Boolean-pair classification](../../theories/Instance/Bool/CocyclePairClassification.v)
+  [The full Boolean-pair classification](../../theories/Data/Bool/CocyclePairClassification.v)
   determines coefficient actions by the two basis values, even at an arbitrary
   target monoid. Every actual pair automorphism is specified-equal to one of
   six computable swap/shear representatives, with unique code. Code inversion
   represents the original selected inverse map, without identifying inverse
   witness records. This classification is only for two Boolean coefficients.
 
-  [All Boolean-pair self-maps](../../theories/Instance/Bool/CocyclePairEndomorphisms.v)
+  [All Boolean-pair self-maps](../../theories/Data/Bool/CocyclePairEndomorphisms.v)
   have sixteen native basis-image codes, including noninvertible maps.
   Encoding/decoding classify every actual self-map by specified equality;
   code composition represents actual vertical composition, with the original
@@ -400,14 +418,14 @@ and dependent type theory.
   classes. No code group structure or global coefficient-action family is
   added.
 
-  [Computed Boolean-pair invertibility](../../theories/Instance/Bool/CocyclePairInvertibility.v)
+  [Computed Boolean-pair invertibility](../../theories/Data/Bool/CocyclePairInvertibility.v)
   tests the characteristic-two determinant of the recovered code. A true
   flag supplies an explicit adjugate inverse and actual cylinders for the
   original supplied map; any given actual inverse forces that flag. The
   adjugate map is compared with independently stored inverses only by NatEq.
   Neither code group structures nor global coefficient actions are chosen.
 
-  [Three computed Boolean-pair normal forms](../../theories/Instance/Bool/CocyclePairNormalForm.v)
+  [Three computed Boolean-pair normal forms](../../theories/Data/Bool/CocyclePairNormalForm.v)
   give explicit invertible left and right changes taking every supplied
   actual map to zero, first-coordinate projection or identity by NatEq.
   The chosen changes retain their adjugate inverse maps and actual cylinders;
@@ -415,7 +433,7 @@ and dependent type theory.
   a constructive normal-form comparison for this finite model, not a general
   field theorem, rank-nullity theorem or complete two-sided orbit criterion.
 
-  [The finite two-sided orbit criterion](../../theories/Instance/Bool/CocyclePairOrbits.v)
+  [The finite two-sided orbit criterion](../../theories/Data/Bool/CocyclePairOrbits.v)
   completes that model-specific comparison: two supplied actual maps have
   equal native rank exactly when left and right actual equivalences relate
   them. The backward construction retains both computed maps, their selected
@@ -429,7 +447,7 @@ and dependent type theory.
   retracts the inclusion $x \mapsto (x,1)$ for every monoid. Commutativity
   makes multiplication a functor out of the same square.
 
-  [Cocycle pointwise multiplication](../../theories/Instance/Set/Simplicial/Cocycle/Pointwise.v)
+  [Cocycle pointwise multiplication](../../theories/Set/Simplicial/Cocycle/Pointwise.v)
   combines the original pair/join with that coefficient functor for maps
   from any simplicial source. It retains raw triangle products and gives
   specified-equality respectfulness, commutativity, associativity and source
@@ -439,17 +457,17 @@ and dependent type theory.
   the postcomposition law uses their original multiplication-preservation
   witness, not equality of the commutativity evidence.
 
-  [Coefficient retractions](../../theories/Instance/Set/Simplicial/Cocycle/Split.v)
+  [Coefficient retractions](../../theories/Set/Simplicial/Cocycle/Split.v)
   induce actual retractions under a single pointwise equation, with independent
   source/target coefficient sizes.
-  [Rank-one factorization](../../theories/Instance/Bool/CocyclePairRankOne.v)
+  [Rank-one factorization](../../theories/Data/Bool/CocyclePairRankOne.v)
   factors the original actual pair map through the existing single Boolean
   model. Inclusion and projection split separately, with their selected
   partners retained. A nilpotent rank-one example shows these two factors
   need not be mutual inverses; no categorical image universal property or
   new chosen image structure is asserted.
 
-  [The actual rank-one image candidate](../../theories/Instance/Bool/CocyclePairRankOneImage.v)
+  [The actual rank-one image candidate](../../theories/Data/Bool/CocyclePairRankOneImage.v)
   now instantiates the accepted split-factor image in the original functor
   category. Its image domain is the original single Boolean model, source
   factor is the original projection, and minimality retains each supplied
@@ -457,69 +475,69 @@ and dependent type theory.
   mediator uniqueness use existing monic cancellation. No image UP is
   reproved and no chosen image instance is installed.
 
-  [The image retract](../../theories/Instance/Bool/CocyclePairImageRetract.v)
+  [The image retract](../../theories/Data/Bool/CocyclePairImageRetract.v)
   uses that inclusion's own original retraction to give an explicit idempotent
   projector. It fixes the inclusion and every rank-one map with this image;
   fixed arrows from arbitrary simplicial sources have the retained
   retraction-based factor, unique by the split law. The nilpotent example
   distinguishes this projector from the original map. No chosen image is installed.
 
-  [Comparison of image inclusions](../../theories/Instance/Bool/CocyclePairImageComparison.v)
+  [Comparison of image inclusions](../../theories/Data/Bool/CocyclePairImageComparison.v)
   retains the second retraction after the first inclusion. Mutual fixed-image
   equations give inverse factors via the existing fixed-factor uniqueness;
   the inverse witness stores the computed reverse factor. Actual nilpotent
   and first-coordinate maps demonstrate the same image with different maps,
   without identifying their records or installing chosen images.
 
-  [Testing image containment on actual maps](../../theories/Instance/Bool/CocyclePairImageContainment.v)
+  [Testing image containment on actual maps](../../theories/Data/Bool/CocyclePairImageContainment.v)
   uses the original section to recover the inclusion from a rank-one map.
   Another image projector fixes that map exactly when it fixes its inclusion;
   mutual map tests feed the existing inverse-preserving comparison. Equal
   rank alone does not imply image containment, as the two coordinate images show.
 
-  [The three rank-one image directions](../../theories/Instance/Bool/CocyclePairImageDirections.v)
+  [The three rank-one image directions](../../theories/Data/Bool/CocyclePairImageDirections.v)
   read the first nonzero column of the original code. Under both rank-one
   premises, actual image containment is equivalent to equality of these
   directions: first coordinate, second coordinate or diagonal. The original
   inclusion sends the single Boolean generator to this native direction;
   equal directions retain the previously computed image comparison inverse.
 
-  [Rank-one composition](../../theories/Instance/Bool/CocyclePairRankOneComposition.v)
+  [Rank-one composition](../../theories/Data/Bool/CocyclePairRankOneComposition.v)
   evaluates the original left projection on the right image direction.
   This Boolean interaction detects a zero composite; otherwise the composite
   remains rank one with the original left image direction. Self-composition
   is the original actual map or zero according to the same scalar. The
   nilpotent/coordinate-projection consumer checks both noncommuting orders.
 
-  [Explicit rank-one conjugacy](../../theories/Instance/Bool/CocyclePairRankOneConjugacy.v)
+  [Explicit rank-one conjugacy](../../theories/Data/Bool/CocyclePairRankOneConjugacy.v)
   corrects the original left change by a shear when needed. Its decoded
   adjugate is the stored inverse. The existing endomorphism conjugation
   sends the original actual map to coordinate projection or the nilpotent
   representative according to self-interaction, without a global action
   or a chosen image structure.
 
-  [The exact rank-one conjugacy criterion](../../theories/Instance/Bool/CocyclePairRankOneConjugacyCriterion.v)
+  [The exact rank-one conjugacy criterion](../../theories/Data/Bool/CocyclePairRankOneConjugacyCriterion.v)
   compares self-interaction flags. Equal flags give an explicit between-map
   coordinate isomorphism retaining its decoded adjugate. Conversely, any
   supplied actual coordinate isomorphism preserves the flag, by comparing
   its given inverse with the adjugate only in NatEq. Thus the idempotent and
   nilpotent rank-one types are precisely the two actual conjugacy classes.
 
-  [Invertible conjugacy normal forms](../../theories/Instance/Bool/CocyclePairInvertibleConjugacy.v)
+  [Invertible conjugacy normal forms](../../theories/Data/Bool/CocyclePairInvertibleConjugacy.v)
   reduce the six invertible coefficient matrices to identity, swap or a
   three-cycle. The explicit coordinate change keeps its decoded adjugate;
   general endomorphism conjugation transports the original actual map.
   The native representative is invariant under invertible coordinate changes;
   actual shear and reverse-cycle consumers verify order two and order three.
 
-  [The exact invertible conjugacy criterion](../../theories/Instance/Bool/CocyclePairInvertibleConjugacyCriterion.v)
+  [The exact invertible conjugacy criterion](../../theories/Data/Bool/CocyclePairInvertibleConjugacyCriterion.v)
   equates actual conjugacy with equality of the native normal representatives.
   Sufficiency retains the explicit between-map coordinate change and adjugate;
   necessity accepts any supplied actual isomorphism. An encoded-conjugation
   lemma compares its reverse only in NatEq and needs no invertibility of
   the conjugated map. Identity, order-two and order-three types are distinct.
 
-  [Complete finite conjugacy](../../theories/Instance/Bool/CocyclePairCompleteConjugacy.v)
+  [Complete finite conjugacy](../../theories/Data/Bool/CocyclePairCompleteConjugacy.v)
   combines zero, both rank-one types and all three invertible types into
   six native representatives for every actual Boolean-pair self-map.
   The total normal selector is stable and conjugacy-invariant. Equality of
@@ -527,14 +545,14 @@ and dependent type theory.
   isomorphism and its stored adjugate, without rank or invertibility premises
   on the two maps. No global action or code bundle is introduced.
 
-  [Finite dynamics](../../theories/Instance/Bool/CocyclePairDynamics.v)
+  [Finite dynamics](../../theories/Data/Bool/CocyclePairDynamics.v)
   iterate each original actual map with Stdlib iteration. Every iterate
   repeats with period six after step two. The original sixth iterate is an
   explicit idempotent commuting with the map and absorbing its second
   iterate. Nilpotent, projected and invertible consumers have respectively
   zero, projected and full stable parts; no image object is chosen.
 
-  [The stable-part inverse](../../theories/Instance/Bool/CocyclePairStableInverse.v)
+  [The stable-part inverse](../../theories/Data/Bool/CocyclePairStableInverse.v)
   retains the original fifth iterate. Both products with the original map
   are the sixth-iterate projector; its inverse sandwich is unchanged and
   it cancels an additional step after the transient part. For invertible
@@ -542,27 +560,27 @@ and dependent type theory.
   Nilpotent consumers distinguish this from an inverse on the whole model;
   no shared inverse structure or image object is chosen.
 
-  [Intertwining the original dynamics](../../theories/Instance/Bool/CocyclePairIntertwining.v)
+  [Intertwining the original dynamics](../../theories/Data/Bool/CocyclePairIntertwining.v)
   applies general endomorphism iteration by conversion to unchanged actual
   Boolean-pair maps. Any given intertwiner preserves every original iterate,
   sixth-iterate projector and fifth-iterate stable inverse. It need not be
   invertible, and the two self-maps may differ; no global action is formed.
 
-  [The stable-inverse criterion](../../theories/Instance/Bool/CocyclePairStableInverseCriterion.v)
+  [The stable-inverse criterion](../../theories/Data/Bool/CocyclePairStableInverseCriterion.v)
   characterizes the original fifth iterate by three specified equations:
   commutation, the inverse sandwich and cancellation after the transient
   part. This includes singular maps without a full inverse. Concrete
   Boolean-pair candidates show that none of these equations can be omitted;
   no shared generalized-inverse structure or default is introduced.
 
-  [Stable composition](../../theories/Instance/Bool/CocyclePairStableComposition.v)
+  [Stable composition](../../theories/Data/Bool/CocyclePairStableComposition.v)
   proves reverse-order composition for stable inverses and same-order
   composition for stable projectors when the original maps commute.
   Existing intertwining also makes their stable dynamics commute with the
   other map. Two noncommuting nilpotent maps disprove either product law
   without the supplied commutation equation; no shared power theory is added.
 
-  [Removing the transient part](../../theories/Instance/Bool/CocyclePairStableCore.v)
+  [Removing the transient part](../../theories/Data/Bool/CocyclePairStableCore.v)
   retains the original seventh iterate as stable core. Applying the stable
   inverse twice gives this core; normalizing twice makes no further change,
   while the original stable inverse and projector are preserved. A fixed
@@ -570,28 +588,28 @@ and dependent type theory.
   remain cycles: idempotence of normalization does not mean its output map
   is idempotent. No image object or general inverse structure is chosen.
 
-  [Stable/transient decomposition](../../theories/Instance/Bool/CocyclePairDecomposition.v)
+  [Stable/transient decomposition](../../theories/Data/Bool/CocyclePairDecomposition.v)
   uses the same operation as pointwise xor on the original Boolean-pair
   model. The original map is its stable core plus a square-zero transient
   part, and both composition orders of the parts vanish. Commutativity is
   explicit evidence for the existing coefficient multiplication, not a
   default structure or a code/ring bundle.
 
-  [Canonical decomposition](../../theories/Instance/Bool/CocyclePairCanonicalDecomposition.v)
+  [Canonical decomposition](../../theories/Data/Bool/CocyclePairCanonicalDecomposition.v)
   compares any given reconstruction with a stable part, square-zero part
   and both annihilation boundaries to the original core and transient.
   The comparison retains all specified witnesses. Any actual intertwiner
   preserves the transient part too, using general pointwise coefficient
   postcomposition and recovery of arbitrary actual coefficient actions.
 
-  [Multiplying decompositions](../../theories/Instance/Bool/CocyclePairDecompositionProduct.v)
+  [Multiplying decompositions](../../theories/Data/Bool/CocyclePairDecompositionProduct.v)
   proves that stable cores preserve commuting composition and that the
   transient of a composite is the sum of its two mixed terms. In this
   finite two-dimensional model the product of two commuting transients
   vanishes. Even for commuting maps the core need not preserve pointwise
   sums, as a shear and identity demonstrate.
 
-  [Explicit centralizers](../../theories/Instance/Bool/CocyclePairCentralizer.v)
+  [Explicit centralizers](../../theories/Data/Bool/CocyclePairCentralizer.v)
   parameterize every actual map commuting with a supplied Boolean-pair
   self-map. The six accepted normal forms give unrestricted, diagonal,
   upper-triangular, symmetric or cycle-polynomial data; the same selected
@@ -599,14 +617,14 @@ and dependent type theory.
   the original supplied maps. Parameters may be redundant; no algebra
   substructure, default or global action is selected.
 
-  [Invertible commuting members](../../theories/Instance/Bool/CocyclePairCentralizerInverse.v)
+  [Invertible commuting members](../../theories/Data/Bool/CocyclePairCentralizerInverse.v)
   have explicit native determinant flags in the same six normal families.
   Positive parameters retain the original family map and its decoded
   adjugate inverse, which also commutes. Any separately given reverse agrees
   only in NatEq. The actual iff distinguishes these from singular commuting
   maps without selecting a subgroup or global action.
 
-  [Closure with explicit coordinates](../../theories/Instance/Bool/CocyclePairCentralizerClosure.v)
+  [Closure with explicit coordinates](../../theories/Data/Bool/CocyclePairCentralizerClosure.v)
   retains the original zero and identity members and computes coordinates
   for composition, pointwise sum and stable inverse in the same commuting
   family. Closure uses category, pointwise and intertwining laws rather
@@ -614,96 +632,96 @@ and dependent type theory.
   invertible members need not be: a member plus itself can be zero.
   No algebra structure or default is selected.
 
-  [Non-scalar polynomial commutants](../../theories/Instance/Bool/CocyclePairCentralizerPolynomial.v)
+  [Non-scalar polynomial commutants](../../theories/Data/Bool/CocyclePairCentralizerPolynomial.v)
   classifies commuting maps as zero, identity, the original map or its sum
   with identity, and proves pairwise commutation without selecting an algebra.
 
-  [The finite double commutant](../../theories/Instance/Bool/CocyclePairBicommutant.v)
+  [The finite double commutant](../../theories/Data/Bool/CocyclePairBicommutant.v)
   is the same four-map polynomial family, including at the scalar boundary.
   Projection and nilpotent tests force scalar coefficients; actual maps are
   compared by NatEq, with no selected algebra structure.
 
-  [Unique Boolean polynomial coordinates](../../theories/Instance/Bool/CocyclePairPolynomialCoordinates.v)
+  [Unique Boolean polynomial coordinates](../../theories/Data/Bool/CocyclePairPolynomialCoordinates.v)
   compute the two coefficients directly from original matrix entries.
   For non-scalar maps evaluation and coordinate extraction recover one another;
   scalar collisions remain explicit, without selecting an algebra structure.
 
-  [Boolean coordinate arithmetic](../../theories/Instance/Bool/CocyclePairPolynomialArithmetic.v)
+  [Boolean coordinate arithmetic](../../theories/Data/Bool/CocyclePairPolynomialArithmetic.v)
   computes sums and composites using the original trace and determinant.
   Actual polynomial maps satisfy the same formulas even for scalars;
   unique-coordinate recovery is restricted to non-scalars. Nilpotent,
   projection and order-three models exhibit distinct square relations.
 
-  [Polynomial-coordinate inverses](../../theories/Instance/Bool/CocyclePairPolynomialInverse.v)
+  [Polynomial-coordinate inverses](../../theories/Data/Bool/CocyclePairPolynomialInverse.v)
   express the original determinant as a Boolean norm and its adjugate as
   an explicit parameter pair. Positive norm reuses the original actual
   inverse witness and stored reverse, compared with polynomial evaluation
   and independently supplied inverses only by NatEq.
 
-  [Polynomial intertwining and coordinate transport](../../theories/Instance/Bool/CocyclePairPolynomialIntertwining.v)
+  [Polynomial intertwining and coordinate transport](../../theories/Data/Bool/CocyclePairPolynomialIntertwining.v)
   keep the same Boolean parameters along any given intertwiner. A supplied
   isomorphism and comparison square preserve computed non-scalar coordinates,
   using the original stored inverse for cancellation, not a global action.
 
-  [One cyclic triangle sample](../../theories/Instance/Bool/CocyclePairCyclicSampling.v)
+  [One cyclic triangle sample](../../theories/Data/Bool/CocyclePairCyclicSampling.v)
   uses an explicit vector and its original image as a basis for a non-scalar
   map. Its original adjugate recovers polynomial coordinates from one actual
   triangle observation. Two commuting actual maps agree exactly when these
   samples agree; both non-scalarity and commutation are essential.
 
-  [Explicit cyclic frames for conjugacy](../../theories/Instance/Bool/CocyclePairCyclicConjugacy.v)
+  [Explicit cyclic frames for conjugacy](../../theories/Data/Bool/CocyclePairCyclicConjugacy.v)
   compare a non-scalar original map with its trace/determinant companion.
   Equal invariants give a concrete comparison of two original maps by
   composing their selected frames, with the same adjugate reverses retained.
   This constructs witnesses rather than replacing the existing conjugacy classification.
 
-  [The faithful coefficient action](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismAction.v)
+  [The faithful coefficient action](../../theories/Set/Simplicial/Cocycle/AutomorphismAction.v)
   sends the potentially large actual automorphism group to invertible maps
   of the original small coefficient setoid. Triangle recovery detects all
   actual maps; its action is faithful and keeps the stored inverse action.
-  [Three-Boolean coordinate formulas](../../theories/Instance/Bool/CocycleAutomorphismAction.v)
+  [Three-Boolean coordinate formulas](../../theories/Data/Bool/CocycleAutomorphismAction.v)
   compute adjacent swaps, the three-cycle and its selected inverse without
   resizing the coefficient set or classifying all automorphisms.
 
-  [Transport of actual automorphisms](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismTransport.v)
+  [Transport of actual automorphisms](../../theories/Set/Simplicial/Cocycle/AutomorphismTransport.v)
   reuses endomorphism conjugation in the model core, retaining the supplied
   actual equivalence and its chosen reverse. The same generic reverse functor
   and natural inverse comparisons give a category isomorphism of the
   one-object automorphism categories; selected inverses and coefficient
   actions are preserved. Independent inverse witnesses are compared only
   through specified arrow equality.
-  [The noncommutative Boolean consumer](../../theories/Instance/Bool/CocycleAutomorphismTransport.v)
+  [The noncommutative Boolean consumer](../../theories/Data/Bool/CocycleAutomorphismTransport.v)
   transports the second adjacent swap along the first to exchange the outer
   coordinates. It computes the original group multiplication order and
   distinguishes this transport from the identity.
 
-  [Equivariance of the coefficient actions](../../theories/Instance/Set/Simplicial/Cocycle/EquivariantAction.v)
+  [Equivariance of the coefficient actions](../../theories/Set/Simplicial/Cocycle/EquivariantAction.v)
   upgrades the transport action formula to a natural isomorphism from the
   original coefficient action to the transported action. Its forward and
   inverse components are exactly the recovered maps of the supplied actual
   equivalence; inverse naturality is inherited, not additional input.
 
-  [The actual automorphism family](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismFamily.v)
+  [The actual automorphism family](../../theories/Set/Simplicial/Cocycle/AutomorphismFamily.v)
   specializes this construction to the model core. Original maps, stored
   reverses and automorphism categories are retained. Coefficient actions
   remain individually available at their native sizes; no global natural
   comparison into a constant SetCat-valued family is asserted here.
 
-  [The complete coefficient invertibility criterion](../../theories/Instance/Set/Simplicial/Cocycle/Invertibility.v)
+  [The complete coefficient invertibility criterion](../../theories/Set/Simplicial/Cocycle/Invertibility.v)
   identifies actual two-sided homotopy invertibility with full faithfulness
   of the supplied coefficient functor, or of the recovered functor for any
   actual map. The inverse reuses the general indexed-image inverse's same
   Type-valued fullness preimages, with independent native Hom sizes.
-  [Boolean consumers](../../theories/Instance/Bool/CocycleInvertibility.v)
+  [Boolean consumers](../../theories/Data/Bool/CocycleInvertibility.v)
   reconstruct the original swap inverse from those choices and reject both
   coefficient and recovered-coefficient full faithfulness for collapse.
 
-  [The coefficient-action image](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismImage.v)
+  [The coefficient-action image](../../theories/Set/Simplicial/Cocycle/AutomorphismImage.v)
   consists exactly of fully faithful coefficient functors up to specified
   action equality. Computational constructors retain fullness preimages or
   the chosen representative's inverse; beta/eta and unit/composite/inverse
   laws compare actions without equating fullness records.
-  [Actual Boolean representatives](../../theories/Instance/Bool/CocycleAutomorphismImage.v)
+  [Actual Boolean representatives](../../theories/Data/Bool/CocycleAutomorphismImage.v)
   reconstruct the original swap and every actual group element, while the
   collapse coefficient functor has no automorphism-action representative.
 
@@ -736,8 +754,8 @@ The [three monoid presentations](ComputationalEffects.md#three-monoid-presentati
 use different tensors. Their [free constructions](ComputationalEffects.md#free-constructions)
 share one proof of extension and uniqueness for finite words.
 
-[Reader](../../theories/Instance/Set/Reader.v) reads the same environment
-in both orders. For [State](../../theories/Instance/Set/State.v), the last
+[Reader](../../theories/Set/Computational/Reader.v) reads the same environment
+in both orders. For [State](../../theories/Set/Computational/State.v), the last
 write wins, so the orders agree for all computations exactly when all
 states are equivalent. The [regression examples](../../tests/category/CommutativeEffects.v)
 compute both orders on Boolean state.
@@ -762,7 +780,7 @@ truth as the generic subobject and reuses the universal-element theorem
 to represent the subobject functor by explicitly lifted classifier arrows.
 For finite intersections, [SubobjectIntersection](../../theories/Cat/SubobjectIntersection.v)
 uses binary products in the Type-valued subobject preorder category.
-Its [inverse-image laws](../../theories/Instance/Set/SubobjectIntersection.v)
+Its [inverse-image laws](../../theories/Set/Category/SubobjectIntersection.v)
 need only chosen pullbacks and preserve comparison-factor data.
 The optional [conjunction module](../../theories/Topos/Conjunction.v) classifies
 paired truth. It proves substitution and truth criteria, and transports
@@ -1170,7 +1188,7 @@ object from the Topos structure; this batch preserves the existing ETCS field.
   bicategory; the shadow of `CatBicat` is explicitly equivalent to `CatCat`.
   [The design note](TwoCategories.md) explains the levels of equality
   in this bicategory presentation. The small
-  [natural-number model](../../theories/Instance/Nat/TwoCat.v) has
+  [natural-number model](../../theories/Data/Nat/TwoCat.v) has
   noninvertible 2-cells and satisfies this setoid strictness interface.
   [Fibration](../../theories/Cat/Fibration.v) defines cartesian morphisms by universal
   factorization, compares lifts over a base isomorphism, and provides chosen
@@ -1186,15 +1204,15 @@ object from the Topos structure; this batch preserves the existing ETCS field.
   fullness and faithfulness are separate properties.
   `RestrictedComprehension` restricts along an interpretation that preserves
   cartesian arrows, with a natural base isomorphism and explicit target lifts.
-- [Instance/Set](../../theories/Instance/Set/): concrete implementations using setoids
-  as sets. [Core](../../theories/Instance/Set/Core.v) defines their category `SetCat`;
-  [Product](../../theories/Instance/Set/Product.v),
-  [Pullback](../../theories/Instance/Set/Pullback.v), and
-  [Fam](../../theories/Instance/Set/Fam/Core.v) provide independent extensions.
-  [FamCat](../../theories/Instance/Set/Fam/Cat.v) assembles coherent families and
+- [Set/Category](../../theories/Set/Category/): concrete implementations using setoids
+  as sets. [Core](../../theories/Set/Category/Core.v) defines their category `SetCat`;
+  [Product](../../theories/Set/Category/Product.v),
+  [Pullback](../../theories/Set/Category/Pullback.v), and
+  [Fam](../../theories/Set/Fam/Core.v) provide independent extensions.
+  [FamCat](../../theories/Set/Fam/Cat.v) assembles coherent families and
   transport-compatible maps into a category, with base and total-space
   functors to `SetCat` and their natural projection.
-  [FamLift](../../theories/Instance/Set/Fam/Lift.v) raises fiber carriers and
+  [FamLift](../../theories/Set/Fam/Lift.v) raises fiber carriers and
   equality witnesses independently, preserving the base and coherent transport.
 - [DTT](../../theories/DTT/): dependent type theory interfaces.
   [Display](../../theories/DTT/Display/Core.v) specifies coherent display maps over a
@@ -1228,8 +1246,10 @@ Loading the setoid terminal or product module registers its standard instance.
 Other choices, such as pullbacks, can be enabled locally.
 
 ```coq
-From Cats Require Import Instance.Set.Core.
-From Cats Require Import Instance.Set.Product Instance.Set.Pullback.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Category Require Import
+  Product
+  Pullback.
 
 Local Existing Instance SetCat_HasPullback.
 ```
@@ -1238,9 +1258,8 @@ The complete cartesian closed model packages the chosen category and its structu
 that take a CCC.
 
 ```coq
-From Cats Require Import
-  Cat.CCC.Core
-  Instance.Set.CCC.
+From Cats Require Import Cat.CCC.Core.
+From Cats.Set.Category Require Import CCC.
 
 Definition chosen_model
   : CCC
@@ -1250,7 +1269,7 @@ Definition chosen_model
 The [CCC/STLC research note](CCCAndSTLC.md) explains the interpretation
 of simple types, contexts, substitution and βη equations in an arbitrary CCC.
 The reusable [exponential laws](../../theories/Cat/Exponential/Core.v) and
-[hom-setoid correspondence](../../theories/Instance/Set/ExponentialHom.v) are implemented;
+[hom-setoid correspondence](../../theories/Set/Category/ExponentialHom.v) are implemented;
 the general [adjunction theory](../../theories/Cat/Adjunction.v) starts with natural
 hom isomorphisms and derives unit/counit and composition, including `(-) × A ⊣ (-)^A`.
 The optional [preorder adjunction bridge](../../theories/Cat/Logic/Adjunction.v)

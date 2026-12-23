@@ -1,6 +1,5 @@
-From Cats Require Import
-  Instance.Set.Simplicial.TriangleProduct
-  Cat.Presheaf.Descent.
+From Cats.Set.Simplicial Require Import TriangleProduct.
+From Cats Require Import Cat.Presheaf.Descent.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

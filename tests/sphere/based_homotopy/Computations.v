@@ -1,7 +1,8 @@
+From Cats.Set.Simplicial Require Import
+  Homotopy.SphereBasedHomotopyClass
+  Homotopy.OneReduced.
+From Cats.Set.Category Require Import Terminal.
 From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.SphereBasedHomotopyClass
-  Instance.Set.Simplicial.Homotopy.OneReduced
-  Instance.Set.Terminal
   Cat.Diagram.Core
   Cat.Core.
 

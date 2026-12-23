@@ -1,9 +1,9 @@
 From Cats Require Import
   Cat.Core
   Cat.Profunctor.Promonad.Map
-  Cat.Profunctor.Promonad.Morphism
-  Instance.Set.Core
-  Instance.Bool.Group.
+  Cat.Profunctor.Promonad.Morphism.
+From Cats.Set.Category Require Import Core.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.profunctor Require Import
   PromonadMorphism.
 Local Open Scope monoidal_scope.

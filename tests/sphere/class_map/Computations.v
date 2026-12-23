@@ -1,5 +1,5 @@
+From Cats.Set.Simplicial Require Import Homotopy.SphereMap.
 From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.SphereMap
   Cat.Diagram.Core
   Cat.Core.
 

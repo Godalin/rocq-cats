@@ -2,7 +2,10 @@ From Cats Require Export
   Cat.Profunctor.Promonad.Conjugation
   Cat.Profunctor.Promonad.MapComposition
   Cat.Profunctor.Promonad.MapEquality.
-From Cats Require Import Cat.Core Cat.Functor.Transport Instance.Set.Core.
+From Cats Require Import
+  Cat.Core
+  Cat.Functor.Transport.
+From Cats.Set.Category Require Import Core.
 Local Open Scope promonad_scope.
 Local Open Scope ob_scope.
 

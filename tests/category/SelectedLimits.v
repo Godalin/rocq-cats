@@ -5,10 +5,11 @@ From Cats Require Import
   Cat.Equalizer
   Cat.Coequalizer
   Cat.Coproduct.Core
-  Cat.Pushout
-  Instance.Set.Core
-  Instance.Set.Equalizer
-  Instance.Set.Coequalizer.
+  Cat.Pushout.
+From Cats.Set.Category Require Import
+  Core
+  Equalizer
+  Coequalizer.
 
 (** * Registered fixed-category choices
 

@@ -4,11 +4,12 @@ From Cats Require Import
   Cat.Functor.Core
   Cat.Functor.FiniteProducts
   Cat.Natural
-  Cat.Diagram.Core
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Terminal
-  Cat.Presheaf.Kripke.
+  Cat.Diagram.Core.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Terminal.
+From Cats Require Import Cat.Presheaf.Kripke.
 
 (** * Evaluation in Semantic Environments
 

@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Set.Simplicial.Cocycle.EquivariantAction.
+From Cats.Set.Simplicial Require Import Cocycle.EquivariantAction.
 
 Section LargeCells.
 Universes e h l u p.

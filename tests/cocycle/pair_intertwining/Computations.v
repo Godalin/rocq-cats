@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairIntertwining Instance.Bool.CocycleModel
+From Cats Require Import Data.Bool.CocyclePairIntertwining Data.Bool.CocycleModel
  Cat.Iteration Cat.Core Cat.Functor.Core Cat.Natural.
 Definition A := BoolPairEndDecode ((false,false),(false,true)).
 Definition B := BoolPairEndDecode BoolPairEndProjection.

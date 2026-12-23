@@ -1,5 +1,5 @@
+From Cats.Set.Simplicial Require Import Homotopy.Core.
 From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.Core
   Cat.Core
   Cat.Functor.Core
   Cat.Natural.

@@ -7,12 +7,13 @@ From Cats Require Import
   Cat.Terminal
   Cat.Product.Core
   Cat.Product.Transport
-  Cat.Functor.FiniteProducts
-  Instance.Set.Core
-  Instance.Set.Lift
-  Instance.Set.Product
-  Instance.Set.Terminal
-  STLC.LogicalRelation.
+  Cat.Functor.FiniteProducts.
+From Cats.Set.Category Require Import
+  Core
+  Lift
+  Product
+  Terminal.
+From Cats Require Import STLC.LogicalRelation.
 
 (** * Finite Products of the Specified Realization Family
 

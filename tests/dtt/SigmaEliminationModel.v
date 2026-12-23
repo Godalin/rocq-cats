@@ -1,8 +1,16 @@
 From Cats.Set Require Import Constant.
 From Cats Require Import
-  Cat.Core Cat.Functor.Core Instance.Set.Core Instance.Set.Fam.Core
-  Instance.Set.Fam.Section DTT.CwF DTT.Context.Section
-  DTT.Sigma DTT.SigmaElimination.
+  Cat.Core
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Section.
+From Cats Require Import
+  DTT.CwF
+  DTT.Context.Section
+  DTT.Sigma
+  DTT.SigmaElimination.
 From CatsTests.dtt Require Import UnitModel SigmaModel.
 Local Existing Instance EC.
 Definition P : Ty E (BoolS ▹[E] S) := @const_resp _ Codes first_code.

@@ -8,10 +8,11 @@ From Cats Require Import
   Cat.Functor.Core
   Cat.Functor.Product
   Cat.Diagram.Core
-  Cat.Product.Core
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Terminal.
+  Cat.Product.Core.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Terminal.
 
 (** * Finite-Product Syntax Consumers *)
 

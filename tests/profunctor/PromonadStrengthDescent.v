@@ -1,5 +1,11 @@
-From Cats Require Import Algebra.Monoid.Category Cat.Core Cat.Profunctor.Promonad.StrengthDescent
-  Instance.Set.Core Instance.Set.Terminal Instance.Set.Promonad.
+From Cats Require Import
+  Algebra.Monoid.Category
+  Cat.Core
+  Cat.Profunctor.Promonad.StrengthDescent.
+From Cats.Set.Category Require Import
+  Core
+  Terminal
+  Promonad.
 From CatsTests.profunctor Require Import PromonadMonoid.
 Local Open Scope ob_scope.
 Module Model.

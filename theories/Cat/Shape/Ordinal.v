@@ -1,6 +1,6 @@
 From Cats.Set Require Export Ordinal.
 From Cats Require Export Cat.Preorder.
-From Cats Require Import Instance.Nat.Order.
+From Cats Require Import Data.Nat.Order.
 From Cats Require Import
   Cat.Functor.Core
   Cat.Natural

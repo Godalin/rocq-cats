@@ -4,10 +4,11 @@ From Cats Require Import
   Cat.Functor.Product
   Cat.Diagram.Core
   Cat.Natural
-  Cat.Coend.Core
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.CoendProduct.
+  Cat.Coend.Core.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  CoendProduct.
 From Cats Require Export
   Cat.Day.Universal.
 

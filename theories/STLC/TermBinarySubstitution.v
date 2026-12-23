@@ -14,9 +14,10 @@ From Cats Require Import
   Cat.Functor.Cartesian
   Cat.Functor.FiniteProducts
   Cat.Functor.Product
-  Cat.Product.Core
-  Instance.Set.Core
-  Instance.Set.Product.
+  Cat.Product.Core.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 
 (** * Substitution of Binary Natural Syntax Operations *)
 

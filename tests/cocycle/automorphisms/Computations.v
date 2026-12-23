@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocycleAutomorphisms Instance.Bool.CocycleEquivalences.
+From Cats Require Import Data.Bool.CocycleAutomorphisms Data.Bool.CocycleEquivalences.
 Local Open Scope algebra_scope.
 
 Definition TripleTriangle : BoolTripleCocycleModel 2

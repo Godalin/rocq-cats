@@ -1,7 +1,8 @@
+From Cats.Set.Simplicial Require Import
+  Vertex.Ordinal
+  Homotopy.Core
+  Vertex.Terminal.
 From Cats Require Import
-  Instance.Set.Simplicial.Vertex.Ordinal
-  Instance.Set.Simplicial.Homotopy.Core
-  Instance.Set.Simplicial.Vertex.Terminal
   Cat.Core
   Cat.Diagram.Core
   Cat.Functor.Core

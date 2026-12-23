@@ -1,5 +1,5 @@
 From Cats Require Import
-  Instance.Bool.CocycleAllMaps.
+  Data.Bool.CocycleAllMaps.
 
 Local Open Scope algebra_scope.
 

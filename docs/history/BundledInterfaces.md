@@ -254,7 +254,7 @@ ordinary prose retain their spelling, with no compatibility aliases.
 Historical source-pinned sections below retain their original names; use
 the current map when reading them against this branch.
 
-The [boolean](../../theories/Instance/Bool/Group.v), endomorphism
+The [boolean](../../theories/Data/Bool/Group.v), endomorphism
 ([magma](../../theories/Algebra/Magma/Category.v),
 [semigroup](../../theories/Algebra/Semigroup/Category.v),
 [monoid](../../theories/Algebra/Monoid/Category.v),
@@ -657,8 +657,8 @@ the category and computational inverse witnesses are stored once. Fixed-data
 their inverse laws. [PreorderGpd and CodiscreteGpd](../../theories/Cat/Groupoid/Preorder.v)
 and [GroupGpd](../../theories/Algebra/Group/Category.v) similarly reuse the thin and
 one-object theories. The existing
-[EqGpd](../../theories/Instance/Set/Groupoid.v) and
-[BoolGroupoid](../../theories/Instance/Bool/Action.v) now return complete `Gpd`
+[EqGpd](../../theories/Set/Category/Groupoid.v) and
+[BoolGroupoid](../../theories/Data/Bool/Action.v) now return complete `Gpd`
 values; their category projections reduce to the original categories.
 Their explicit property views read the same stored witnesses. Model modules
 export the groupoid interface so clients can use its coercion chain. Clients
@@ -757,8 +757,8 @@ CCC-to-functor coercion or globally chosen concrete functor is introduced.
 | [Monad](../../theories/Cat/Monad/Core.v), [MonoidObj](../../theories/Cat/Monoidal/Monoid.v) | Endofunctor or ambient carrier | Model for the new lax bundle; fixed-data law predicates also remain |
 | [CwF](../../theories/DTT/CwF.v) | `TyTmF :> Fct (C^op) FamCat` | Already bundles the functor and context extension; inherited terminal/context structures use `::` |
 | [GraphMap](../../theories/Graph/Morphism.v), [GenNat](../../theories/Cat/Diagram/Generator.v), [Chain](../../theories/Cat/Chain.v) | Vertex map or component family | Existing coercions support direct application |
-| [FamS](../../theories/Instance/Set/Fam/Core.v), [FamMap](../../theories/Instance/Set/Fam/Fixed.v), [FamC and FamF](../../theories/Instance/Set/Fam/Cat.v) | Fiber family, fiberwise maps or base map | Keep the selected view; other family components stay explicit |
-| [SectionS_resp](../../theories/Instance/Set/Fam/Section.v), [SieveMatching](../../theories/Cat/Presheaf/Sieve/Matching.v) | Section or generator values | Already apply directly and compare values without proof-field equality |
+| [FamS](../../theories/Set/Fam/Core.v), [FamMap](../../theories/Set/Fam/Fixed.v), [FamC and FamF](../../theories/Set/Fam/Cat.v) | Fiber family, fiberwise maps or base map | Keep the selected view; other family components stay explicit |
+| [SectionS_resp](../../theories/Set/Fam/Section.v), [SieveMatching](../../theories/Cat/Presheaf/Sieve/Matching.v) | Section or generator values | Already apply directly and compare values without proof-field equality |
 | [Mono and Sub](../../theories/Cat/Morphism.v), [SliceHom](../../theories/Cat/Slice/Core.v) | Underlying arrow | Already bundled; `Mono` also has an explicit domain-object view, which should be considered during any future coercion changes |
 | [Cone](../../theories/Cat/Diagram/Core.v), [Cocone](../../theories/Cat/Diagram/Dual.v) | Natural transformation | Cone is a specialization of `Nat`; cocone exposes the ordinary view through `CoconeN` and reuses opposite-cone data |
 
@@ -792,9 +792,9 @@ in a term. Neither mechanism should choose a model's structure by import.
 | Family | Current chain or boundary | Decision |
 | --- | --- | --- |
 | [CCCFct](../../theories/Cat/CCC/Functor.v) | `CCCFct → CartFct → Fct → object function` | Already complete; no direct bypass |
-| [LaxMonoidalFct](../../theories/Cat/Monoidal/Functor.v), [Monad](../../theories/Cat/Monad/Core.v), [VtxFct](../../theories/Instance/Set/Vertex/Functor.v) | Each goes through its unique `Fct` to the object function | Keep `fmap` for arrows; the respectful vertex-map adapter stays explicit |
-| [CwF](../../theories/DTT/CwF.v) | `CwF → Fct → object function`; an image is a [FamC](../../theories/Instance/Set/Fam/Cat.v) | Its selected primary view is the type-and-term functor; adding a category view needs a separate interface decision |
-| [FamC and FamF](../../theories/Instance/Set/Fam/Cat.v), [FamS](../../theories/Instance/Set/Fam/Core.v) | `FamC → FamS → fiber function`; `FamF → FunS_resp → base function`; fibers go through `SetC → Type` | Already chainable; the fiber action of a family morphism remains explicit |
+| [LaxMonoidalFct](../../theories/Cat/Monoidal/Functor.v), [Monad](../../theories/Cat/Monad/Core.v), [VtxFct](../../theories/Set/Vertex/Functor.v) | Each goes through its unique `Fct` to the object function | Keep `fmap` for arrows; the respectful vertex-map adapter stays explicit |
+| [CwF](../../theories/DTT/CwF.v) | `CwF → Fct → object function`; an image is a [FamC](../../theories/Set/Fam/Cat.v) | Its selected primary view is the type-and-term functor; adding a category view needs a separate interface decision |
+| [FamC and FamF](../../theories/Set/Fam/Cat.v), [FamS](../../theories/Set/Fam/Core.v) | `FamC → FamS → fiber function`; `FamF → FunS_resp → base function`; fibers go through `SetC → Type` | Already chainable; the fiber action of a family morphism remains explicit |
 | [Cocone](../../theories/Cat/Diagram/Dual.v), [Nat](../../theories/Cat/Natural.v) | `Cocone → Nat → component function` | Already complete; keep the opposite-cone construction underneath |
 | [Sub and Mono](../../theories/Cat/Morphism.v), [SliceHom](../../theories/Cat/Slice/Core.v) | Subobjects reach a monomorphism, then its ambient arrow; `Mono` also exposes its domain object | Preserve existing targets; check both paths before extending |
 | [MonoidObj](../../theories/Cat/Monoidal/Monoid.v) | The carrier target is `@Ob C`, not a fixed record such as `SetC` | Dependent targets can stop chaining; use `MonoidCarrier A` when a concrete further view is needed |
@@ -803,10 +803,10 @@ in a term. Neither mechanism should choose a model's structure by import.
 | [Group](../../theories/Algebra/Group/Core.v), [Monoid](../../theories/Algebra/Monoid/Core.v), [Semigroup](../../theories/Algebra/Semigroup/Core.v), [Magma](../../theories/Algebra/Magma/Core.v) | `Group → Monoid → Semigroup → Magma → SetC → Type`; each parent is an inherited instance | Implemented in the algebra hierarchy slice below, sharing one multiplication and named setoid |
 | [IsGroupoid](../../theories/Cat/Groupoid/Core.v), [IsStrictTwoCat](../../theories/Cat/Bicategory/Strict.v) | Witnesses on a fixed category/bicategory, including designated equality and comparison data | A parameter view is possible, but needs a client; do not collapse higher structure or change coherence |
 | [Dual chosen structures](../../theories/Cat/Colimit/Core.v), [HasInitial](../../theories/Cat/Terminal.v), [HasCoproduct](../../theories/Cat/Coproduct/Core.v), [HasCoequalizer](../../theories/Cat/Coequalizer.v), [HasPushout](../../theories/Cat/Pushout.v) | `::` inherits the original theory on opposite categories | Keep the dual presentation and ordinary wrappers; these are choices on named data, not missing carrier bundles |
-| [HasLimitsOfShape](../../theories/Cat/Limit/Core.v), [HasFiniteHomCover](../../theories/Cat/Shape/Finite.v), [HasKanFillers](../../theories/Instance/Set/Simplicial/Horn.v) | Inherited structures depend on diagrams, endpoints or horn indices | Use instance inheritance; no single uniform carrier conversion is needed |
+| [HasLimitsOfShape](../../theories/Cat/Limit/Core.v), [HasFiniteHomCover](../../theories/Cat/Shape/Finite.v), [HasKanFillers](../../theories/Set/Simplicial/Horn.v) | Inherited structures depend on diagrams, endpoints or horn indices | Use instance inheritance; no single uniform carrier conversion is needed |
 | [Clos](../../theories/Set/Closure/Core.v), respectful maps, [GraphMap](../../theories/Graph/Morphism.v), [GenNat](../../theories/Cat/Diagram/Generator.v), [Chain](../../theories/Cat/Chain.v), sections and matching families | Already expose their operation or component function | Keep their existing unique functional view |
 | Remaining `Has*`/preservation interfaces, [Adj](../../theories/Cat/Adjunction.v), [Comprehension](../../theories/Cat/Comprehension.v), [Sieve](../../theories/Cat/Sieve.v) | Operations, relations or multiple views on fixed data | Retain explicit parameters as detailed below; no blanket category/functor coercions |
-| [ArrowOb](../../theories/Cat/Arrow/Core.v), [CommaOb](../../theories/Cat/Comma/Core.v), [SliceOb](../../theories/Cat/Slice/Core.v), commuting-square records, [Horn2Presentation](../../theories/Instance/Set/Simplicial/Vertex/Filling.v), [is_unique](../../theories/Meta.v), [LiftT](../../theories/Set/Core.v) | Multiple endpoints or witness/presentation records | No new hierarchy edge justified |
+| [ArrowOb](../../theories/Cat/Arrow/Core.v), [CommaOb](../../theories/Cat/Comma/Core.v), [SliceOb](../../theories/Cat/Slice/Core.v), commuting-square records, [Horn2Presentation](../../theories/Set/Simplicial/Vertex/Filling.v), [is_unique](../../theories/Meta.v), [LiftT](../../theories/Set/Core.v) | Multiple endpoints or witness/presentation records | No new hierarchy edge justified |
 | [Cat](../../theories/Cat/Core.v), [Graph](../../theories/Graph/Core.v), [Bicat](../../theories/Cat/Bicategory/Core.v) | Foundational structures, not an existing inheritance chain | Keep object/vertex types and derived underlying categories explicit |
 
 Temporary elaboration checks confirmed `Fct MC MD`, coexistence of two
@@ -913,7 +913,7 @@ Twenty temporary assumption reports are closed, including both strict size
 orders, dependent classifier/NNO choices and concrete witnesses. The updated
 README and hierarchy code examples compile. No HTML/PDF or CI result is claimed.
 
-The [setoid](../../theories/Instance/Set/Cartesian.v),
+The [setoid](../../theories/Set/Category/Cartesian.v),
 [context syntax](../../theories/STLC/CCC.v) and
 [type syntax](../../theories/STLC/TypeCategory.v) models expose explicit
 cartesian bundles, reused by their existing CCC bundles. Importing them
@@ -1009,7 +1009,7 @@ Its `hasStrength` field inherits a chosen structure on that same functor;
 no second functor view is introduced. The
 [MonadA conversion](../../theories/Cat/Monad/Applicative.v) is an explicit
 construction, preserving the parent functor and `fmap`, rather than another
-coercion path. The [State model](../../theories/Instance/Set/State.v) likewise
+coercion path. The [State model](../../theories/Set/Computational/State.v) likewise
 provides explicitly selected values.
 
 The computational [Arrow](../../theories/Cat/Computational/Arrow/Core.v)
@@ -1017,15 +1017,15 @@ adds the unique `Arrow → Fct → object function` view, with the source
 monoidal structure and target category named separately. `ComputationCat`
 is an explicit reindexing of that target, not another coercion. Cartesian
 first/second/split/fanout are derived operations. The concrete
-[StateArrow](../../theories/Instance/Set/State.v) is explicitly selected and
+[StateArrow](../../theories/Set/Computational/State.v) is explicitly selected and
 retains independent ambient carrier/equality levels.
 
 ## Follow-up candidates
 
 | Candidate | Current boundary | Proposed treatment | Main clients and risk |
 | --- | --- | --- | --- |
-| [iso](../../theories/Cat/Core.v), [NatIso](../../theories/Cat/Natural.v) | Sigma bundles with `.1`/`.2` projections; unique forward arrow/transformation | Consider named records with a forward-map coercion while retaining `is_iso` and `is_nat_iso` | Foundation-wide migration, including [CatCat equivalence](../../theories/Cat/CatCat.v) and [representations](../../theories/Instance/Set/Representable.v); separate prerequisite task, not a local rename |
-| [SectionOfS](../../theories/Cat/Section.v) | Setoid carrier is a map plus its right-inverse witness | Optional named bundled section with an arrow coercion; reuse current equality | [family sections](../../theories/Instance/Set/Fam/Section.v); lower priority until repeated projection access motivates it |
+| [iso](../../theories/Cat/Core.v), [NatIso](../../theories/Cat/Natural.v) | Sigma bundles with `.1`/`.2` projections; unique forward arrow/transformation | Consider named records with a forward-map coercion while retaining `is_iso` and `is_nat_iso` | Foundation-wide migration, including [CatCat equivalence](../../theories/Cat/CatCat.v) and [representations](../../theories/Set/Category/Representable.v); separate prerequisite task, not a local rename |
+| [SectionOfS](../../theories/Cat/Section.v) | Setoid carrier is a map plus its right-inverse witness | Optional named bundled section with an arrow coercion; reuse current equality | [family sections](../../theories/Set/Fam/Section.v); lower priority until repeated projection access motivates it |
 | [Comprehension](../../theories/Cat/Comprehension.v) | Fixed projection `P`, additional `ExtF`, natural projection and cartesian/pullback preservation | Decide which mathematical view is primary before adding a coercion | `P`, `ExtF` and derived `ComprehensionF : E → Arr B` have different roles; no automatic choice between them |
 
 The cartesian and CCC candidates are implemented above. The remaining
@@ -1042,7 +1042,7 @@ candidates require separate interface decisions and clients.
 | [Monoid](../../theories/Algebra/Monoid/Core.v), [Group](../../theories/Algebra/Group/Core.v) | Historically fixed-setoid classes; the current local migration replaces them with complete records sharing one immediate parent |
 | [HasMonoidal](../../theories/Cat/Monoidal/Monoidal.v), [CCC](../../theories/Cat/CCC/Core.v), [ETCS](../../theories/Topos/ETCS.v), [IsGroupoid](../../theories/Cat/Groupoid/Core.v), [IsStrictTwoCat](../../theories/Cat/Bicategory/Strict.v) | Named-category/bicategory extensions; retain explicit chosen structures, equality relations and comparison maps |
 | `HasTerminal`, products, coproducts, exponentials, (co)equalizers, pullbacks/pushouts, [HasLimit and HasLimitsOfShape](../../theories/Cat/Limit/Core.v), [colimit interfaces](../../theories/Cat/Colimit/Core.v) | Choose constructions for fixed categories/diagrams; their derived functors remain derived |
-| [HasFiniteCover](../../theories/Set/Finite.v), [finite generators/covers](../../theories/Cat/Shape/Finite.v), [horn fillers](../../theories/Instance/Set/Simplicial/Horn.v), [two-horn fillers](../../theories/Instance/Set/Simplicial/Vertex/Horn2.v), [IsCoskeletal](../../theories/Instance/Set/Simplicial/Coskeletal.v) | Additional evidence or choices for fixed sets/categories/simplicial objects |
+| [HasFiniteCover](../../theories/Set/Finite.v), [finite generators/covers](../../theories/Cat/Shape/Finite.v), [horn fillers](../../theories/Set/Simplicial/Horn.v), [two-horn fillers](../../theories/Set/Simplicial/Vertex/Horn2.v), [IsCoskeletal](../../theories/Set/Simplicial/Coskeletal.v) | Additional evidence or choices for fixed sets/categories/simplicial objects |
 | [ArrowHom](../../theories/Cat/Arrow/Core.v), [CommaHom](../../theories/Cat/Comma/Core.v), [ContextMap](../../theories/DTT/Comprehension.v) | A commuting square retains two distinct side maps; choosing one as its universal arrow view would hide part of its structure |
 | [Graph](../../theories/Graph/Core.v), [Cat](../../theories/Cat/Core.v), [Bicat](../../theories/Cat/Bicategory/Core.v), [Sieve](../../theories/Cat/Sieve.v) | Existing foundational or indexed structures have no competing stored underlying functor to remove; a new coercion requires a separate inference/use-case justification |
 
@@ -1138,7 +1138,7 @@ and opposite-based dual constructions.
 | `DTT/` | 10 | Families, display, context extension and comprehension clients |
 | `Topos/` | 7 | Elementary topos structure and classifiers, plus optional representation, conjunction, predicate order, NNO and ETCS extensions |
 
-Direct import inspection confirms that `Instance.Set.Core` depends only
+Direct import inspection confirms that `Set.Category.Core` depends only
 on `Cat.Core`; the three STLC, DTT and ETCS directions do not import one
 another. Some category theories use the setoid category to express natural
 hom correspondences and presheaves, and chains/shapes use the natural-number
@@ -1250,7 +1250,7 @@ assumption results above belong to their stated stages.
 | --- | --- | --- |
 | [Interval](../../theories/Cat/Homotopy/Core.v) | `Record` | Diagram and morphism data |
 | [Homotopy](../../theories/Cat/Homotopy/Core.v) | `Record` | Diagram and morphism data |
-| [VtxPresentation](../../theories/Instance/Set/Vertex/Category.v) | `Class` | Structured categories and functors |
+| [VtxPresentation](../../theories/Set/Vertex/Category.v) | `Class` | Structured categories and functors |
 | [ContextSystem](../../theories/Set/Relation/Compatible.v) | `Class` | Foundations and basic maps |
 | [Group](../../theories/Algebra/Group/Core.v) | `Record` | Set algebra |
 | [Magma](../../theories/Algebra/Magma/Core.v) | `Record` | Set algebra |
@@ -1333,18 +1333,18 @@ assumption results above belong to their stated stages.
 | [HasSubObjClassifier](../../theories/Topos/Sub.v) | `Class` | Chosen construction |
 | [Graph](../../theories/Graph/Core.v) | `Class` | Foundations and basic maps |
 | [GraphMap](../../theories/Graph/Morphism.v) | `Record` | Foundations and basic maps |
-| [FamC](../../theories/Instance/Set/Fam/Cat.v) | `Record` | Families and matching |
-| [FamF](../../theories/Instance/Set/Fam/Cat.v) | `Record` | Families and matching |
-| [FamS](../../theories/Instance/Set/Fam/Core.v) | `Record` | Families and matching |
-| [FamMap](../../theories/Instance/Set/Fam/Fixed.v) | `Record` | Families and matching |
-| [SectionS_resp](../../theories/Instance/Set/Fam/Section.v) | `Record` | Families and matching |
+| [FamC](../../theories/Set/Fam/Cat.v) | `Record` | Families and matching |
+| [FamF](../../theories/Set/Fam/Cat.v) | `Record` | Families and matching |
+| [FamS](../../theories/Set/Fam/Core.v) | `Record` | Families and matching |
+| [FamMap](../../theories/Set/Fam/Fixed.v) | `Record` | Families and matching |
+| [SectionS_resp](../../theories/Set/Fam/Section.v) | `Record` | Families and matching |
 | [SieveMatching](../../theories/Cat/Presheaf/Sieve/Matching.v) | `Record` | Families and matching |
-| [IsCoskeletal](../../theories/Instance/Set/Simplicial/Coskeletal.v) | `Class` | Fixed-data laws and relations |
-| [HasHornFillers](../../theories/Instance/Set/Simplicial/Horn.v) | `Class` | Chosen construction |
-| [HasKanFillers](../../theories/Instance/Set/Simplicial/Horn.v) | `Class` | Chosen construction |
-| [Horn2Presentation](../../theories/Instance/Set/Simplicial/Vertex/Filling.v) | `Record` | Witness and presentation data |
-| [HasHorn2Fillers](../../theories/Instance/Set/Simplicial/Vertex/Horn2.v) | `Class` | Chosen construction |
-| [VtxFct](../../theories/Instance/Set/Vertex/Functor.v) | `Record` | Families and matching |
+| [IsCoskeletal](../../theories/Set/Simplicial/Coskeletal.v) | `Class` | Fixed-data laws and relations |
+| [HasHornFillers](../../theories/Set/Simplicial/Horn.v) | `Class` | Chosen construction |
+| [HasKanFillers](../../theories/Set/Simplicial/Horn.v) | `Class` | Chosen construction |
+| [Horn2Presentation](../../theories/Set/Simplicial/Vertex/Filling.v) | `Record` | Witness and presentation data |
+| [HasHorn2Fillers](../../theories/Set/Simplicial/Vertex/Horn2.v) | `Class` | Chosen construction |
+| [VtxFct](../../theories/Set/Vertex/Functor.v) | `Record` | Families and matching |
 | [is_unique](../../theories/Meta.v) | `Record` | Witness and presentation data |
 | [Clos](../../theories/Set/Closure/Core.v) | `Record` | Foundations and basic maps |
 | [SetC](../../theories/Set/Core.v) | `Record` | Foundations and basic maps |
@@ -1465,7 +1465,7 @@ that order. [EndMagma](../../theories/Algebra/Magma/Category.v) and
 [EndSemigroup](../../theories/Algebra/Semigroup/Category.v) isolate respectful
 composition and associativity; `EndMonoid` adds identities to that same
 parent. Single-object categories, group laws and chain proofs consume the
-weaker operation/law fields. [Set magma multiplication](../../theories/Instance/Set/Magma.v)
+weaker operation/law fields. [Set magma multiplication](../../theories/Set/Category/Magma.v)
 packages the product-input map with only a named magma; `SetMonoidObj`
 reuses it. Concrete structures are still explicitly enabled.
 
@@ -1706,7 +1706,7 @@ the input computation's effects before the following computation's effects.
 No interchange of two effects is assumed. Unit and associativity proofs
 reuse the general lax laws, with no model-specific coherence proofs.
 
-[Reader](../../theories/Instance/Set/Reader.v) now keeps its environment and
+[Reader](../../theories/Set/Computational/Reader.v) now keeps its environment and
 ambient levels separate throughout its pure, tensorator, lax and Applicative
 packaging. This repairs a signature restriction exposed by the static
 client without changing its operations. Explicit closed-setoid instances
@@ -1789,7 +1789,7 @@ instances are added. The declaration inventory remains 97 interfaces.
 
 ## Arrow values and static Applicative recovery
 
-[The setoid adapter](../../theories/Instance/Set/Arrow.v) turns terminal-input
+[The setoid adapter](../../theories/Set/Computational/Arrow.v) turns terminal-input
 computations into `ArrowA`. Its computation hom carrier and equality levels
 match the ambient setoid levels, while the computation-object level remains
 independent. Pure values are pure constant arrows; the lax parent is the
@@ -1798,7 +1798,7 @@ ordered fanout followed by a pure binary operation. Neither strength,
 Monad nor exponentials are needed by this adapter, and imports select no
 chosen model structure.
 
-[Static recovery](../../theories/Instance/Set/StaticArrow.v) specializes to the
+[Static recovery](../../theories/Set/Computational/StaticArrow.v) specializes to the
 existing closed setoid model at a common carrier/equality level. Applying
 the adapter to an Applicative's static Arrow yields a functor naturally
 isomorphic to the original Applicative. The transparent comparison composes
@@ -1825,7 +1825,7 @@ and left context are preserved in the computation category's Hom equality.
 The value/computation category sizes remain independent; no Applicative
 endofunctor representation is needed by this general theory.
 
-[The setoid interpreter](../../theories/Instance/Set/StaticInterpret.v)
+[The setoid interpreter](../../theories/Set/Computational/StaticInterpret.v)
 provides `StaticInterpretF` from the static category of an Arrow's
 extracted Applicative into its original computation category. The existing
 closed setoid model uses a common carrier/equality level, matched by the
@@ -1850,7 +1850,7 @@ existing terminal-input value/function inverse, without well-pointedness.
 
 [StaticRepresentation](../../theories/Cat/Computational/Arrow/Static.v)
 
-[The setoid reconstruction](../../theories/Instance/Set/StaticRepresentation.v)
+[The setoid reconstruction](../../theories/Set/Computational/StaticRepresentation.v)
 identifies the criterion with full faithfulness of the existing interpreter
 at the closed model's common carrier/equality bound. `StaticRepresentationEq`
 gives an actual category equivalence with the original Arrow's value-indexed
@@ -1886,18 +1886,18 @@ This interface uses the setoid base, matching computation hom carrier and
 equality levels to their ambient setoid levels, with an independent
 computation-object level. It requires no selected exponentials. It does
 not provide an internal representation of computation homs in every
-abstract CCC. [Pointwise strength](../../theories/Instance/Set/Strength.v)
+abstract CCC. [Pointwise strength](../../theories/Set/Computational/Strength.v)
 first proves that any supplied setoid strength pairs a fixed context with
 the functor result, so its components are unique in specified equality.
 Its carrier/equality levels remain independent.
 
-[KleisliArrowApply](../../theories/Instance/Set/KleisliApply.v) extends the
+[KleisliArrowApply](../../theories/Set/Computational/KleisliApply.v) extends the
 exact existing Kleisli Arrow of a supplied strong Monad. Applying a
 Kleisli computation is ordinary respectful function evaluation. The
 input-substitution law reuses the general pointwise strength result and
 Kleisli extension; no model-specific law proof is copied. Native
 Kleisli Hom-as-input uses the stated common carrier/equality bound.
-[StateArrowApply](../../theories/Instance/Set/State.v) explicitly selects this
+[StateArrowApply](../../theories/Set/Computational/State.v) explicitly selects this
 construction for the existing state Monad, retaining separate state
 carrier/equality levels below that bound. Imports select no model instance.
 
@@ -1923,7 +1923,7 @@ runs the returned computation; extension runs a selected continuation.
 The computation-object, native Hom carrier and equality levels remain
 independent. No exponential choice or new interface class is introduced.
 
-[Kleisli recovery](../../theories/Instance/Set/KleisliRecovery.v) compares
+[Kleisli recovery](../../theories/Set/Computational/KleisliRecovery.v) compares
 this Monad for `KleisliArrowApply M` with the original supplied strong
 Monad. Evaluation at the singleton and constant computation are transparent
 inverse natural transformations. Both preserve unit and multiplication,
@@ -1946,7 +1946,7 @@ transposes Kleisli arrows of an induced Monad into the adjunction target.
 Its full-faithfulness witness keeps transposes as explicit preimages.
 This general theorem requires no strength or finite products and does
 not select target object representatives.
-[SetStrength](../../theories/Instance/Set/Strength.v) explicitly
+[SetStrength](../../theories/Set/Computational/Strength.v) explicitly
 supplies coherent tensorial strength for a setoid endofunctor, using its
 arrow action on pairing with a fixed ordinary value. `SetStrongM` keeps
 the supplied Monad as its unique parent; compatibility follows from
@@ -2022,13 +2022,13 @@ Applicative have an operation-preserving natural isomorphism in both
 directions, with independent computation-object, native carrier and equality
 sizes. No closed structure or equality of strength records is required.
 
-[The native Kleisli comparison](../../theories/Instance/Set/KleisliApplicative.v)
+[The native Kleisli comparison](../../theories/Set/Computational/KleisliApplicative.v)
 retains the existing recovery model's common carrier/equality bound and the
 original Monad's supplied strength. Evaluation/constant components are reused
 on the actual Applicative functors, without equating their functor law
 records. Both comparison triangles agree with the existing Monad recovery
 maps, and Monad recovery preserves the derived Applicative in both directions.
-[Static recovery](../../theories/Instance/Set/StaticArrow.v) also exposes its
+[Static recovery](../../theories/Set/Computational/StaticArrow.v) also exposes its
 existing pure/pairing comparisons through this same predicate.
 
 The current source inventory is 370 modules and 100 interfaces (70 classes,
@@ -2087,7 +2087,7 @@ arrow equalities while retaining its universal mediators.
 underlying arrow are the chosen pullback and its first projection by
 conversion. The same module proves the factorization correspondence
 `sub_inverse_factor` and monotonicity `sub_inverse_le`. The setoid-valued
-[SubF](../../theories/Instance/Set/Subobject.v) applies monotonicity in both
+[SubF](../../theories/Set/Category/Subobject.v) applies monotonicity in both
 directions to preserve mutual factorization.
 
 [Topos.Sub](../../theories/Topos/Sub.v) adds characteristic-arrow laws under
@@ -2114,7 +2114,7 @@ recovers `f`; pulling back truth along a subobject's characteristic arrow
 recovers that subobject under mutual factorization. These laws make truth
 a universal element of the explicitly lifted `SubF` on the opposite category.
 `SubobjectRepresentation` then applies the existing
-[lifted universal-element representation theorem](../../theories/Instance/Set/Representable.v).
+[lifted universal-element representation theorem](../../theories/Set/Category/Representable.v).
 Its forward map takes the inverse image of truth; its inverse returns the
 already chosen characteristic arrow. Both maps retain transparent data.
 Subobject values are lifted as well. Native hom carriers and equality
@@ -2144,7 +2144,7 @@ the swapped projections using the transparent general product mediator;
 associativity reuses the general product associator. Properness,
 idempotence and the largest-subobject unit law use the same universal
 property. No separate lattice structure or global chosen instance is added.
-[Instance.Set.SubobjectIntersection](../../theories/Instance/Set/SubobjectIntersection.v)
+[Set.Category.SubobjectIntersection](../../theories/Set/Category/SubobjectIntersection.v)
 extends the existing inverse-image operation: it preserves subobject
 inclusion, largest subobjects and binary intersections. All comparison
 factors remain transparent. Only named chosen pullbacks are required;
@@ -2203,7 +2203,7 @@ milestones stay open.
 candidate equalizer's same inclusion as `EqualizerMono`, reusing the existing
 hom-extensionality theorem. Its Type-valued factor correspondence retains the
 universal mediator without selecting limits. Separately,
-[subobject restriction](../../theories/Instance/Set/SubobjectRestriction.v)
+[subobject restriction](../../theories/Set/Category/SubobjectRestriction.v)
 observes that intersection uses the same pullback as inverse image along its
 first subobject. The existing inverse-image factor theorem therefore gives
 `r ∩Sub s ≲Sub t ↔ Sub_fmap r s ≲Sub Sub_fmap r t`, with transparent factors

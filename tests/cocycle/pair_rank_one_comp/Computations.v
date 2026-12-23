@@ -1,5 +1,5 @@
-From Cats Require Import Instance.Bool.CocyclePairRankOneComposition Instance.Bool.CocycleModel
- Instance.Bool.CocyclePairOrbits Cat.Core Cat.Functor.Core Cat.Natural.
+From Cats Require Import Data.Bool.CocyclePairRankOneComposition Data.Bool.CocycleModel
+ Data.Bool.CocyclePairOrbits Cat.Core Cat.Functor.Core Cat.Natural.
 Definition N := BoolPairEndDecode BoolPairNilpotentCode.
 Definition P := BoolPairEndDecode BoolPairEndProjection.
 Definition Hn : BoolPairEndRank (BoolPairEndEncode N) = PairRankOne := eq_refl.

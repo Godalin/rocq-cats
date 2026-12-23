@@ -3,8 +3,8 @@ From Cats Require Import
   Cat.Functor.Core
   Cat.Fibration
   Cat.Natural
-  Cat.Comprehension
-  Instance.Set.Core.
+  Cat.Comprehension.
+From Cats.Set.Category Require Import Core.
 
 (** * Elements of a Setoid-Valued Presheaf
 

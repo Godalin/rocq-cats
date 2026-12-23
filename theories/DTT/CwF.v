@@ -2,10 +2,10 @@ From Cats Require Import
   Cat.Core
   Cat.Functor.Core
   Cat.Terminal.
-From Cats Require Import
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Fixed
-  Instance.Set.Fam.Cat.
+From Cats.Set.Fam Require Import
+  Core
+  Fixed
+  Cat.
 
 (** * Categories with Families
 

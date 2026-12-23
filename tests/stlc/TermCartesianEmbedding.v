@@ -1,8 +1,23 @@
-From Cats Require Import STLC.TermCartesianEmbedding STLC.TermEmbedding
- STLC.TermCartesianPresheaf STLC.TermPresheaf STLC.TypeCategory STLC.Category
- STLC.RenamingCategory STLC.Set Cat.Core Cat.Natural Cat.Functor.Core Cat.Functor.Cartesian
- Cat.Functor.FiniteProducts Cat.Product.Core Cat.Terminal
- Instance.Set.Core Instance.Set.Product Instance.Set.Terminal.
+From Cats Require Import
+  STLC.TermCartesianEmbedding
+  STLC.TermEmbedding
+  STLC.TermCartesianPresheaf
+  STLC.TermPresheaf
+  STLC.TypeCategory
+  STLC.Category
+  STLC.RenamingCategory
+  STLC.Set
+  Cat.Core
+  Cat.Natural
+  Cat.Functor.Core
+  Cat.Functor.Cartesian
+  Cat.Functor.FiniteProducts
+  Cat.Product.Core
+  Cat.Terminal.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Terminal.
 Local Open Scope stlc_ctx_scope.
 Local Open Scope stlc_tm_scope.
 Local Open Scope stlc_var_scope.

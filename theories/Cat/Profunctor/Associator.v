@@ -3,9 +3,10 @@ From Cats Require Export
 From Cats Require Import
   Cat.Core
   Cat.Profunctor.Compose
-  Cat.Isomorphism
-  Instance.Set.Core
-  Instance.Set.Product.
+  Cat.Isomorphism.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 
 Local Open Scope prof_scope.
 

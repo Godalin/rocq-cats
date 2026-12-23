@@ -4,8 +4,8 @@ From Cats Require Import
   STLC.Equivalence
   Cat.Core
   Cat.Functor.Core
-  Cat.Natural
-  Instance.Set.Core.
+  Cat.Natural.
+From Cats.Set.Category Require Import Core.
 
 (** * Universe Regressions for Semantic Substitution and Invariance *)
 

@@ -1,7 +1,7 @@
 From Cats Require Import
   Cat.Groupoid.Division
   Algebra.Group.Category
-  Instance.Bool.Action.
+  Data.Bool.Action.
 From CatsTests.algebra Require Import
   GroupExtensions.
 

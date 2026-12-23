@@ -1,5 +1,4 @@
-From Cats Require Export
-  Instance.Set.Word.
+From Cats.Set.Category Require Export Word.
 From Cats.Set Require Import
   Relation.Congruence.
 

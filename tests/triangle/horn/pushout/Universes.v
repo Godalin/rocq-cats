@@ -1,5 +1,4 @@
-From Cats Require Import
-  Instance.Set.Simplicial.TriangleAttachment.
+From Cats.Set.Simplicial Require Import TriangleAttachment.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

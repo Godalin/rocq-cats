@@ -1,6 +1,6 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Prism
-  Instance.Set.Simplicial.Homotopy.SphereCylinder.
+From Cats.Set.Simplicial Require Import
+  Prism
+  Homotopy.SphereCylinder.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

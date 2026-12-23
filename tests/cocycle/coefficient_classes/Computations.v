@@ -1,5 +1,5 @@
 From Cats Require Import
-  Instance.Bool.CocycleCoefficientClasses.
+  Data.Bool.CocycleCoefficientClasses.
 
 Example class_values_compute (b : BoolS)
   : bool_coefficient_class_value_resp (bool_coefficient_class_resp b) = b.

@@ -1,5 +1,5 @@
 From Cats.Set.Relation Require Import SumClosure.
-From Cats.Instance.Relation Require Import Coproduct.
+From Cats.Set.Relation.Category Require Import Coproduct.
 From Cats Require Import
   Cat.Core
   Cat.Coproduct.Core.

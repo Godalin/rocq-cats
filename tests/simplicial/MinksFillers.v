@@ -1,8 +1,8 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Coskeletal
-  Instance.Set.Simplicial.Vertex.Horn2
-  Instance.Set.Simplicial.Cocycle.Kan
-  Instance.Bool.Commutative.
+From Cats.Set.Simplicial Require Import
+  Coskeletal
+  Vertex.Horn2
+  Cocycle.Kan.
+From Cats Require Import Data.Bool.Commutative.
 
 (** Registered fixed-input interfaces can be composed without merging two
     deliberately distinct choices for the same horn. *)

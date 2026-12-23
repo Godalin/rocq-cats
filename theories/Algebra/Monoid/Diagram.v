@@ -6,7 +6,7 @@ From Cats Require Import
   Cat.Functor.Core
   Cat.Natural
   Cat.Shape.Ordinal
-  Instance.Nat.Order.
+  Data.Nat.Order.
 
 #[local]
 Open Scope nat_scope.

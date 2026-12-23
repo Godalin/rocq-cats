@@ -9,10 +9,11 @@ Timeout 3 Check is_central.
 From Cats Require Import
   Cat.Computational.Arrow.Kleisli
   Cat.Computational.Freyd
-  Instance.Bool.Group
-  Instance.Set.Reader
-  Instance.Set.State
-  Instance.Set.Terminal.
+  Data.Bool.Group.
+From Cats.Set.Computational Require Import
+  Reader
+  State.
+From Cats.Set.Category Require Import Terminal.
 From Cats.Set Require Import
   Constant.
 

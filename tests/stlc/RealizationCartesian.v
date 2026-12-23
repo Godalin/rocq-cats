@@ -9,11 +9,12 @@ From Cats Require Import
   Cat.Cartesian.Core
   Cat.Functor.Cartesian
   Cat.Gluing.Cartesian
-  Cat.Functor.FiniteProducts
-  Instance.Set.Core
-  Instance.Set.Lift
-  Instance.Set.Product
-  Instance.Set.Terminal.
+  Cat.Functor.FiniteProducts.
+From Cats.Set.Category Require Import
+  Core
+  Lift
+  Product
+  Terminal.
 
 (** * Complete Realization Gluing Comparisons and Their Induced Model *)
 

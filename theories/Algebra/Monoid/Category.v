@@ -4,8 +4,8 @@ From Cats Require Export
 From Cats Require Import
   Cat.Induced
   Cat.Natural
-  Cat.Restricted
-  Instance.Set.Core.
+  Cat.Restricted.
+From Cats.Set.Category Require Import Core.
 
 #[local]
 Open Scope algebra_scope.

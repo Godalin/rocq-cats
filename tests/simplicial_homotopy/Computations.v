@@ -1,10 +1,10 @@
+From Cats.Set.Simplicial Require Import Homotopy.Core.
 From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.Core
   Cat.Core
   Cat.Functor.Core
   Cat.Natural
-  Cat.Diagram.Core
-  Instance.Set.Terminal.
+  Cat.Diagram.Core.
+From Cats.Set.Category Require Import Terminal.
 
 Local Open Scope nat_scope.
 

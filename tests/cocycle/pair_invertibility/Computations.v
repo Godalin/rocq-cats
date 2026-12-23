@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairInvertibility
+From Cats Require Import Data.Bool.CocyclePairInvertibility
   Cat.Core Cat.Functor.Core Cat.Natural.
 Local Open Scope algebra_scope.
 Definition Cycle := (BoolPairShearAut ⋅ BoolPairSwapAut).1.

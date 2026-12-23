@@ -1,7 +1,10 @@
 From Cats Require Export
   Cat.Profunctor.Promonad.Conjugation
   Cat.Profunctor.Promonad.Morphism.
-From Cats Require Import Cat.Core Cat.Isomorphism Instance.Set.Core.
+From Cats Require Import
+  Cat.Core
+  Cat.Isomorphism.
+From Cats.Set.Category Require Import Core.
 Local Open Scope monoidal_scope.
 Local Open Scope prof_scope.
 Local Open Scope promonad_scope.

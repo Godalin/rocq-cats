@@ -2,9 +2,10 @@ From Cats Require Import
   Algebra.Monoid.Conjugation
   Algebra.Monoid.Presentation
   Cat.Monoidal.Monoid
-  Instance.Bool.Group
-  Instance.Set.Core
-  Instance.Set.Monoid.
+  Data.Bool.Group.
+From Cats.Set.Category Require Import
+  Core
+  Monoid.
 From Cats.Set Require Import
   Constant.
 From CatsTests.algebra Require Import

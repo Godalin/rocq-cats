@@ -208,7 +208,7 @@ Definition VectorSpaceCat (K : Field)
 ```
 
 Short section-local `Let` bindings may keep their type beside the name,
-as in [Word.v](../../theories/Instance/Set/Word.v).
+as in [Word.v](../../theories/Set/Category/Word.v).
 
 ```coq
 Let U : Fct MonoidCat (SetCat@{u u _ _})

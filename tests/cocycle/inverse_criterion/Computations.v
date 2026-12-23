@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocycleSwap.
+From Cats Require Import Data.Bool.CocycleSwap.
 
 Definition PairTriangle : BoolPairCocycleModel 2
   := two_cocycle_triangle_resp (M := BoolPairMonoid) (true, false).

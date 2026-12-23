@@ -2,11 +2,12 @@ From Cats Require Export STLC.KripkeSemantics.
 From Cats Require Import
   Cat.Core
   Cat.Functor.Core
-  Cat.Natural
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Lift
-  Cat.Presheaf.Kripke.
+  Cat.Natural.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Lift.
+From Cats Require Import Cat.Presheaf.Kripke.
 
 (** * Reflection and Reification
 

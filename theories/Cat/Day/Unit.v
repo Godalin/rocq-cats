@@ -3,11 +3,12 @@ From Cats Require Import
   Cat.Isomorphism
   Cat.Functor.Core
   Cat.Functor.Product
-  Cat.Natural
-  Instance.Set.Core
-  Instance.Set.Hom
-  Instance.Set.Lift
-  Instance.Set.Product.
+  Cat.Natural.
+From Cats.Set.Category Require Import
+  Core
+  Hom
+  Lift
+  Product.
 From Cats Require Export
   Cat.Day.Universal.
 

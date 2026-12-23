@@ -1,7 +1,16 @@
 From Cats Require Import
-  Cat.Core Cat.Functor.Core Cat.Isomorphism
-  Instance.Set.Core Instance.Set.Fam.Core Instance.Set.Fam.Cat
-  DTT.CwF DTT.Context.Conversion DTT.Context.Pullback DTT.Context.LiftIsomorphism
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Isomorphism.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
+From Cats Require Import
+  DTT.CwF
+  DTT.Context.Conversion
+  DTT.Context.Pullback
+  DTT.Context.LiftIsomorphism
   DTT.Sigma.
 
 (** * Changing the First Presentation of a Sum

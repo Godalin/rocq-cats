@@ -1,4 +1,6 @@
-From Cats Require Import Instance.Set.Simplicial.Cocycle.AutomorphismTransport Cat.CatCat.
+From Cats.Set.Simplicial Require Import
+  Cocycle.AutomorphismTransport.
+From Cats Require Import Cat.CatCat.
 Local Open Scope algebra_scope.
 
 Section LargeCells.

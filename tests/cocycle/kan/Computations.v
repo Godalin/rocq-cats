@@ -1,6 +1,6 @@
 From Cats Require Import
   Algebra.Group.Cocycle
-  Instance.Bool.CocycleKan.
+  Data.Bool.CocycleKan.
 
 Local Open Scope ordinal_scope.
 

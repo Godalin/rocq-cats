@@ -2,9 +2,8 @@ From Cats Require Export
   Cat.Functor.Core
   Cat.Functor.Product
   Cat.Natural.
-From Cats Require Import
-  Cat.Core
-  Instance.Set.Core.
+From Cats Require Import Cat.Core.
+From Cats.Set.Category Require Import Core.
 
 (** * Setoid-Valued Profunctors
 

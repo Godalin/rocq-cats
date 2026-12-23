@@ -1,5 +1,8 @@
-From Cats Require Import Cat.Core Cat.Profunctor.Promonad.ConjugationHandler
-  Cat.Profunctor.Promonad.ConjugationFixed Instance.Set.Core.
+From Cats Require Import
+  Cat.Core
+  Cat.Profunctor.Promonad.ConjugationHandler
+  Cat.Profunctor.Promonad.ConjugationFixed.
+From Cats.Set.Category Require Import Core.
 From CatsTests.profunctor Require Import PromonadConjugationFull PromonadMap.
 Module Positive.
 Module X := PromonadConjugationFull.Positive.

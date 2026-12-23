@@ -5,8 +5,8 @@ From Cats Require Export
   Cat.Exponential.Context
   Cat.Computational.Arrow.Interchange
   Cat.Computational.Arrow.Global
-  Cat.Exponential.Laws
-  Instance.Set.Isomorphism.
+  Cat.Exponential.Laws.
+From Cats.Set.Category Require Export Isomorphism.
 From Cats Require Import
   Cat.Product.Transport
   Cat.Monoidal.Cartesian

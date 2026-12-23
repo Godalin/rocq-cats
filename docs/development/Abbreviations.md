@@ -107,9 +107,9 @@ that `Conj`, `conj` and `EndMonoidConjF` resolve independently.
 | `end_group_conjugation_inv` | `end_group_conj_inv` | [Group](../../theories/Algebra/Group/Conjugation.v) |
 | `GpdEndMonoidFamilyF` | `GpdEndMonoidFamF` | [Group](../../theories/Algebra/Group/Conjugation.v) |
 | `gpd_end_monoid_family_map` | `gpd_end_monoid_fam_map` | [Group](../../theories/Algebra/Group/Conjugation.v) |
-| `CocycleAutFamilyF` | `CocycleAutFamF` | [Cocycle](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismFamily.v) |
-| `cocycle_aut_family_map` | `cocycle_aut_fam_map` | [Cocycle](../../theories/Instance/Set/Simplicial/Cocycle/AutomorphismFamily.v) |
-| `bool_pair_actual_conjugation_code` | `bool_pair_actual_conj_code` | [Bool](../../theories/Instance/Bool/CocyclePairInvertibleConjugacyCriterion.v) |
+| `CocycleAutFamilyF` | `CocycleAutFamF` | [Cocycle](../../theories/Set/Simplicial/Cocycle/AutomorphismFamily.v) |
+| `cocycle_aut_family_map` | `cocycle_aut_fam_map` | [Cocycle](../../theories/Set/Simplicial/Cocycle/AutomorphismFamily.v) |
+| `bool_pair_actual_conjugation_code` | `bool_pair_actual_conj_code` | [Bool](../../theories/Data/Bool/CocyclePairInvertibleConjugacyCriterion.v) |
 
 ## Role-neutral algebra laws
 
@@ -254,15 +254,15 @@ names are unchanged.
 | `hasContextExtension` | `CwF_hasContextExtension` | [DTT.CwF](../../theories/DTT/CwF.v) |
 | `hasEdge` | `Graph_hasEdge` | [Graph.Core](../../theories/Graph/Core.v) |
 | `hasEdgeMap` | `GraphMap_hasEdgeMap` | [Graph.Morphism](../../theories/Graph/Morphism.v) |
-| `hasAutomaton` | `Automaton_hasAutomaton` | [Instance.Set.Automaton](../../theories/Instance/Set/Automaton.v) |
-| `hasFamily` | `FamC_hasFamily` | [Instance.Set.Fam.Cat](../../theories/Instance/Set/Fam/Cat.v) |
-| `hasFiberMap` | `FamF_hasFiberMap` | [Instance.Set.Fam.Cat](../../theories/Instance/Set/Fam/Cat.v) |
-| `hasTransport` | `FamS_hasTransport` | [Instance.Set.Fam.Core](../../theories/Instance/Set/Fam/Core.v) |
-| `isFamMap` | `FamMap_isFamMap` | [Instance.Set.Fam.Fixed](../../theories/Instance/Set/Fam/Fixed.v) |
-| `isSection` | `SectionS_resp_isSection` | [Instance.Set.Fam.Section](../../theories/Instance/Set/Fam/Section.v) |
-| `hasHorn2Presentation` | `Horn2Presentation_hasHorn2Presentation` | [Instance.Set.Simplicial.Vertex.Filling](../../theories/Instance/Set/Simplicial/Vertex/Filling.v) |
-| `hasVtxAction` | `VtxPresentation_hasVtxAction` | [Instance.Set.Vertex.Category](../../theories/Instance/Set/Vertex/Category.v) |
-| `isVtxFct` | `VtxFct_isVtxFct` | [Instance.Set.Vertex.Functor](../../theories/Instance/Set/Vertex/Functor.v) |
+| `hasAutomaton` | `Automaton_hasAutomaton` | [Set.Computational.Automaton](../../theories/Set/Computational/Automaton.v) |
+| `hasFamily` | `FamC_hasFamily` | [Set.Fam.Cat](../../theories/Set/Fam/Cat.v) |
+| `hasFiberMap` | `FamF_hasFiberMap` | [Set.Fam.Cat](../../theories/Set/Fam/Cat.v) |
+| `hasTransport` | `FamS_hasTransport` | [Set.Fam.Core](../../theories/Set/Fam/Core.v) |
+| `isFamMap` | `FamMap_isFamMap` | [Set.Fam.Fixed](../../theories/Set/Fam/Fixed.v) |
+| `isSection` | `SectionS_resp_isSection` | [Set.Fam.Section](../../theories/Set/Fam/Section.v) |
+| `hasHorn2Presentation` | `Horn2Presentation_hasHorn2Presentation` | [Set.Simplicial.Vertex.Filling](../../theories/Set/Simplicial/Vertex/Filling.v) |
+| `hasVtxAction` | `VtxPresentation_hasVtxAction` | [Set.Vertex.Category](../../theories/Set/Vertex/Category.v) |
+| `isVtxFct` | `VtxFct_isVtxFct` | [Set.Vertex.Functor](../../theories/Set/Vertex/Functor.v) |
 | `hasAMeet` | `CompleteMeetSemilattice_hasAMeet` | [Order.Complete](../../theories/Order/Complete.v) |
 | `hasAJoin` | `CompleteJoinSemilattice_hasAJoin` | [Order.Complete](../../theories/Order/Complete.v) |
 | `hasOrder` | `Preorder_hasOrder` | [Order.Core](../../theories/Order/Core.v) |
@@ -314,7 +314,7 @@ while `EndMonoid` packs the result.
 | `PointwiseAddition` | `InducedS_HasAbGroup` | [Algebra.Group.Morphism](../../theories/Algebra/Group/Morphism.v) |
 | `AddMapsAddition` | `AbGroupHom_HasAbGroup` | [Algebra.Group.Preadditive](../../theories/Algebra/Group/Preadditive.v) |
 | `LinearMapsAddition` | `LinearHom_HasAbGroup` | [Algebra.Linear.Additive](../../theories/Algebra/Linear/Additive.v) |
-| `BoolS_HasInverse` | `BoolS_HasInv` | [Instance.Bool.Group](../../theories/Instance/Bool/Group.v) |
+| `BoolS_HasInverse` | `BoolS_HasInv` | [Data.Bool.Group](../../theories/Data/Bool/Group.v) |
 
 `inv_unique` and `end_group_conj_inv` infer the inverse
 components. Use `@` to choose distinct witnesses explicitly.
@@ -347,7 +347,7 @@ The source column disambiguates the two former uses of `MonoidCat`.
 | `MonoidForgetF` | `MonoidObjForgetF` | [Cat.Monoidal.Monoid](../../theories/Cat/Monoidal/Monoid.v) |
 | `monoid_forget_faithful` | `monoid_obj_forget_faithful` | [Cat.Monoidal.Monoid](../../theories/Cat/Monoidal/Monoid.v) |
 | `MonoidsForgetF` | `MonoidForgetF` | [Algebra.Monoid.Category](../../theories/Algebra/Monoid/Category.v) |
-| `MonoidsForgetF_HasFreeObj` | `MonoidForgetF_HasFreeObj` | [Instance.Set.Word](../../theories/Instance/Set/Word.v) |
+| `MonoidsForgetF_HasFreeObj` | `MonoidForgetF_HasFreeObj` | [Set.Category.Word](../../theories/Set/Category/Word.v) |
 | `Groups` | `GroupCat` | [Algebra.Group.Category](../../theories/Algebra/Group/Category.v) |
 | `GroupCat` | `GroupObjCat` | [Cat.Monoidal.Group](../../theories/Cat/Monoidal/Group.v) |
 | `AbGroups` | `AbGroupCat` | [Algebra.Group.Category](../../theories/Algebra/Group/Category.v) |
@@ -508,10 +508,10 @@ renamed bundles and adjunctions have consistent direct clients.
 | --- | --- | --- |
 | `Functor` | `Fct` | [Cat/Functor/Core.v](../../theories/Cat/Functor/Core.v) |
 | `Fct` | `FctCat` | [Cat/Natural.v](../../theories/Cat/Natural.v) |
-| `FunctorS` | `FctS` | [Instance/Set/Functor.v](../../theories/Instance/Set/Functor.v) |
-| `FunctorPresheaf` | `FctPsh` | [Instance/Set/Functor.v](../../theories/Instance/Set/Functor.v) |
-| `FunctorPresheafN` | `FctPshN` | [Instance/Set/Functor.v](../../theories/Instance/Set/Functor.v) |
-| `FunctorPresheafF` | `FctPshF` | [Instance/Set/Functor.v](../../theories/Instance/Set/Functor.v) |
+| `FunctorS` | `FctS` | [Set/Category/Functor.v](../../theories/Set/Category/Functor.v) |
+| `FunctorPresheaf` | `FctPsh` | [Set/Category/Functor.v](../../theories/Set/Category/Functor.v) |
+| `FunctorPresheafN` | `FctPshN` | [Set/Category/Functor.v](../../theories/Set/Category/Functor.v) |
+| `FunctorPresheafF` | `FctPshF` | [Set/Category/Functor.v](../../theories/Set/Category/Functor.v) |
 | `FreeFunctor` | `FreeFct` | [Cat/FreeObject/Adjunction.v](../../theories/Cat/FreeObject/Adjunction.v) |
 | `FreeFunctorChoiceN` | `FreeFctChoiceN` | [Cat/FreeObject/Adjunction.v](../../theories/Cat/FreeObject/Adjunction.v) |
 | `CartesianFunctor` | `CartFct` | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
@@ -522,10 +522,10 @@ renamed bundles and adjunctions have consistent direct clients.
 | `LaxMonoidalFunctor` | `LaxMonoidalFct` | [Cat/Monoidal/Functor.v](../../theories/Cat/Monoidal/Functor.v) |
 | `IdF_LaxMonoidalFunctor` | `IdLaxMonoidalF` | [Cat/Monoidal/Functor.v](../../theories/Cat/Monoidal/Functor.v) |
 | `ConstF_LaxMonoidalFunctor` | `ConstLaxMonoidalF` | [Cat/Monoidal/Constant.v](../../theories/Cat/Monoidal/Constant.v) |
-| `VertexFunctor` | `VtxFct` | [Instance/Set/Vertex/Functor.v](../../theories/Instance/Set/Vertex/Functor.v) |
-| `VertexFunctorEq` | `VtxFctEq` | [Instance/Set/Vertex/Functor.v](../../theories/Instance/Set/Vertex/Functor.v) |
-| `VertexFunctorEq_Equivalence` | `VtxFctEq_Equivalence` | [Instance/Set/Vertex/Functor.v](../../theories/Instance/Set/Vertex/Functor.v) |
-| `VertexFunctorS` | `VtxFctS` | [Instance/Set/Vertex/Functor.v](../../theories/Instance/Set/Vertex/Functor.v) |
+| `VertexFunctor` | `VtxFct` | [Set/Vertex/Functor.v](../../theories/Set/Vertex/Functor.v) |
+| `VertexFunctorEq` | `VtxFctEq` | [Set/Vertex/Functor.v](../../theories/Set/Vertex/Functor.v) |
+| `VertexFunctorEq_Equivalence` | `VtxFctEq_Equivalence` | [Set/Vertex/Functor.v](../../theories/Set/Vertex/Functor.v) |
+| `VertexFunctorS` | `VtxFctS` | [Set/Vertex/Functor.v](../../theories/Set/Vertex/Functor.v) |
 
 ### Functor-category clients
 
@@ -549,7 +549,7 @@ renamed bundles and adjunctions have consistent direct clients.
 | `cartesian_isCartesianF` | `CartFctToIsCartF` | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
 | `isCartesianF` | `IsCCCF_preservesTerminal`, `IsCCCF_preservesProduct` | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
 | `TypeInterpretF_IsCartesianF` | `TypeInterpretF_IsCartF` | [STLC/TypeInterpretation.v](../../theories/STLC/TypeInterpretation.v) |
-| `VertexNerveF_IsCartesianF` | `VtxNerveF_IsCartF` | [Instance/Set/Simplicial/Vertex/Cartesian.v](../../theories/Instance/Set/Simplicial/Vertex/Cartesian.v) |
+| `VertexNerveF_IsCartesianF` | `VtxNerveF_IsCartF` | [Set/Simplicial/Vertex/Cartesian.v](../../theories/Set/Simplicial/Vertex/Cartesian.v) |
 | `ExponentialF_IsCartesianF` | `ExpF_IsCartF` | [Cat/Limit/Exponential.v](../../theories/Cat/Limit/Exponential.v) |
 
 ### Adjunctions and induced constructions
@@ -572,7 +572,7 @@ renamed bundles and adjunctions have consistent direct clients.
 | `AdjunctionFreeRoundtripN` | `AdjFreeRoundtripN` | [Cat/FreeObject/Adjunction.v](../../theories/Cat/FreeObject/Adjunction.v) |
 | `GeneratorFreeAdjunction` | `GenFreeAdj` | [Cat/Diagram/Generator.v](../../theories/Cat/Diagram/Generator.v) |
 | `ProductExponentialAdjunction` | `ProdExpAdj` | [Cat/Exponential/Core.v](../../theories/Cat/Exponential/Core.v) |
-| `ClosureAdjunction` | `ClosAdj` | [Instance/Preorder/Closure.v](../../theories/Instance/Preorder/Closure.v) |
+| `ClosureAdjunction` | `ClosAdj` | [Order/Closure.v](../../theories/Order/Closure.v) |
 | `LimitAdjunction` | `LimAdj` | [Cat/Limit/Adjunction.v](../../theories/Cat/Limit/Adjunction.v) |
 | `ColimitAdjunction` | `ColimAdj` | [Cat/Colimit/Adjunction.v](../../theories/Cat/Colimit/Adjunction.v) |
 | `DiagonalAdjunctionLimit` | `DiagAdjLim` | [Cat/Limit/Adjunction.v](../../theories/Cat/Limit/Adjunction.v) |
@@ -702,14 +702,14 @@ existing concise `Ob` projections.
 | `HasSubObjectClassifier` | `HasSubObjClassifier` | [Topos/Sub.v](../../theories/Topos/Sub.v) |
 | `LaxMonoidObject` | `LaxMonoidObj` | [Cat/Monoidal/Transport.v](../../theories/Cat/Monoidal/Transport.v) |
 | `MonoidObject` | `MonoidObj` | [Cat/Monoidal/Monoid.v](../../theories/Cat/Monoidal/Monoid.v) |
-| `MonoidObjectsF` | `MonoidObjF` | [Instance/Set/Simplicial/Vertex/Monoid.v](../../theories/Instance/Set/Simplicial/Vertex/Monoid.v) |
-| `OrdinalObjectsF` | `OrdinalObjF` | [Instance/Set/Vertex/Ordinal.v](../../theories/Instance/Set/Vertex/Ordinal.v) |
+| `MonoidObjectsF` | `MonoidObjF` | [Set/Simplicial/Vertex/Monoid.v](../../theories/Set/Simplicial/Vertex/Monoid.v) |
+| `OrdinalObjectsF` | `OrdinalObjF` | [Set/Vertex/Ordinal.v](../../theories/Set/Vertex/Ordinal.v) |
 | `PointwiseFreeObjects` | `PointwiseFreeObj` | [Cat/FreeObject/Representable.v](../../theories/Cat/FreeObject/Representable.v) |
-| `SetCat_HasNaturalNumbersObject` | `SetCat_HasNaturalNumbersObj` | [Instance/Set/Nat.v](../../theories/Instance/Set/Nat.v) |
-| `SetMonoidObject` | `SetMonoidObj` | [Instance/Set/Monoid.v](../../theories/Instance/Set/Monoid.v) |
-| `SubObject` | `SubObjS` | [Instance/Set/Subobject.v](../../theories/Instance/Set/Subobject.v) |
-| `VertexProductObjectsF` | `VtxProductObjF` | [Instance/Set/Vertex/Product.v](../../theories/Instance/Set/Vertex/Product.v) |
-| `VertexTerminalObjectsF` | `VtxTerminalObjF` | [Instance/Set/Vertex/Terminal.v](../../theories/Instance/Set/Vertex/Terminal.v) |
+| `SetCat_HasNaturalNumbersObject` | `SetCat_HasNaturalNumbersObj` | [Set/Category/Nat.v](../../theories/Set/Category/Nat.v) |
+| `SetMonoidObject` | `SetMonoidObj` | [Set/Category/Monoid.v](../../theories/Set/Category/Monoid.v) |
+| `SubObject` | `SubObjS` | [Set/Category/Subobject.v](../../theories/Set/Category/Subobject.v) |
+| `VertexProductObjectsF` | `VtxProductObjF` | [Set/Vertex/Product.v](../../theories/Set/Vertex/Product.v) |
+| `VertexTerminalObjectsF` | `VtxTerminalObjF` | [Set/Vertex/Terminal.v](../../theories/Set/Vertex/Terminal.v) |
 | `hasNaturalNumbersObject` | `ETCS_hasNaturalNumbersObj` | [Topos/ETCS.v](../../theories/Topos/ETCS.v) |
 | `hasSubObjectClassifier` | `Topos_hasSubObjClassifier` | [Topos/Core.v](../../theories/Topos/Core.v) |
 
@@ -760,12 +760,12 @@ families are unchanged.
 | [tests/sphere/class_map/Universes.v](../../tests/sphere/class_map/Universes.v) | 8 |
 | [theories/Cat/Day/Unit.v](../../theories/Cat/Day/Unit.v) | 15 |
 | [theories/Cat/Day/Universal.v](../../theories/Cat/Day/Universal.v) | 2 |
-| [theories/Instance/Bool/CocycleHomotopy.v](../../theories/Instance/Bool/CocycleHomotopy.v) | 3 |
-| [theories/Instance/Set/Simplicial/Cocycle/Homotopy.v](../../theories/Instance/Set/Simplicial/Cocycle/Homotopy.v) | 8 |
-| [theories/Instance/Set/Simplicial/Cocycle/Nerve.v](../../theories/Instance/Set/Simplicial/Cocycle/Nerve.v) | 3 |
-| [theories/Instance/Set/Simplicial/Homotopy/OneReduced.v](../../theories/Instance/Set/Simplicial/Homotopy/OneReduced.v) | 4 |
-| [theories/Instance/Set/Simplicial/Homotopy/SphereCylinder.v](../../theories/Instance/Set/Simplicial/Homotopy/SphereCylinder.v) | 1 |
-| [theories/Instance/Set/Simplicial/Homotopy/SphereMap.v](../../theories/Instance/Set/Simplicial/Homotopy/SphereMap.v) | 4 |
+| [theories/Data/Bool/CocycleHomotopy.v](../../theories/Data/Bool/CocycleHomotopy.v) | 3 |
+| [theories/Set/Simplicial/Cocycle/Homotopy.v](../../theories/Set/Simplicial/Cocycle/Homotopy.v) | 8 |
+| [theories/Set/Simplicial/Cocycle/Nerve.v](../../theories/Set/Simplicial/Cocycle/Nerve.v) | 3 |
+| [theories/Set/Simplicial/Homotopy/OneReduced.v](../../theories/Set/Simplicial/Homotopy/OneReduced.v) | 4 |
+| [theories/Set/Simplicial/Homotopy/SphereCylinder.v](../../theories/Set/Simplicial/Homotopy/SphereCylinder.v) | 1 |
+| [theories/Set/Simplicial/Homotopy/SphereMap.v](../../theories/Set/Simplicial/Homotopy/SphereMap.v) | 4 |
 
 `opam exec --switch=rocq-cats -- dune build @all` passed with Rocq/Stdlib
 9.2, OCaml 5.3.0 and Dune 3.23.1, including the added upstream regression
@@ -801,67 +801,67 @@ the earlier rows point directly to their current final names.
 
 | Old | New | Source |
 | --- | --- | --- |
-| `BoolVertexComparison` | `BoolVtxComparison` | [Instance/Bool/Nerve.v](../../theories/Instance/Bool/Nerve.v) |
-| `BoolVertexNerve` | `BoolVtxNerve` | [Instance/Bool/Nerve.v](../../theories/Instance/Bool/Nerve.v) |
-| `BoolVertexNerve_HasKanFillers` | `BoolVtxNerve_HasKanFillers` | [Instance/Bool/Nerve.v](../../theories/Instance/Bool/Nerve.v) |
-| `BoolVertexNerve_IsCoskeletal` | `BoolVtxNerve_IsCoskeletal` | [Instance/Bool/Nerve.v](../../theories/Instance/Bool/Nerve.v) |
-| `ConstantVertexF` | `ConstantVtxF` | [Instance/Bool/Nerve.v](../../theories/Instance/Bool/Nerve.v) |
+| `BoolVertexComparison` | `BoolVtxComparison` | [Data/Bool/Nerve.v](../../theories/Data/Bool/Nerve.v) |
+| `BoolVertexNerve` | `BoolVtxNerve` | [Data/Bool/Nerve.v](../../theories/Data/Bool/Nerve.v) |
+| `BoolVertexNerve_HasKanFillers` | `BoolVtxNerve_HasKanFillers` | [Data/Bool/Nerve.v](../../theories/Data/Bool/Nerve.v) |
+| `BoolVertexNerve_IsCoskeletal` | `BoolVtxNerve_IsCoskeletal` | [Data/Bool/Nerve.v](../../theories/Data/Bool/Nerve.v) |
+| `ConstantVertexF` | `ConstantVtxF` | [Data/Bool/Nerve.v](../../theories/Data/Bool/Nerve.v) |
 | `CospanVertex` | `CospanVtx` | [Graph/Shape.v](../../theories/Graph/Shape.v) |
-| `MonoidVertexF` | `MonoidVtxF` | [Instance/Set/Simplicial/Vertex/Monoid.v](../../theories/Instance/Set/Simplicial/Vertex/Monoid.v) |
-| `MonoidVertexN` | `MonoidVtxN` | [Instance/Set/Simplicial/Vertex/Monoid.v](../../theories/Instance/Set/Simplicial/Vertex/Monoid.v) |
-| `OrdinalVertexF` | `OrdinalVtxF` | [Instance/Set/Vertex/Ordinal.v](../../theories/Instance/Set/Vertex/Ordinal.v) |
-| `OrdinalVertexInvF` | `OrdinalVtxInvF` | [Instance/Set/Vertex/Ordinal.v](../../theories/Instance/Set/Vertex/Ordinal.v) |
-| `OrdinalVertexMapF` | `OrdinalVtxMapF` | [Instance/Set/Vertex/Ordinal.v](../../theories/Instance/Set/Vertex/Ordinal.v) |
-| `OrdinalVertexNerveN` | `OrdinalVtxNerveN` | [Instance/Set/Simplicial/Vertex/Ordinal.v](../../theories/Instance/Set/Simplicial/Vertex/Ordinal.v) |
-| `OrdinalVertexPointF` | `OrdinalVtxPointF` | [Instance/Set/Vertex/Ordinal.v](../../theories/Instance/Set/Vertex/Ordinal.v) |
-| `StandardVertexNerveN` | `StandardVtxNerveN` | [Instance/Set/Simplicial/Vertex/Ordinal.v](../../theories/Instance/Set/Simplicial/Vertex/Ordinal.v) |
+| `MonoidVertexF` | `MonoidVtxF` | [Set/Simplicial/Vertex/Monoid.v](../../theories/Set/Simplicial/Vertex/Monoid.v) |
+| `MonoidVertexN` | `MonoidVtxN` | [Set/Simplicial/Vertex/Monoid.v](../../theories/Set/Simplicial/Vertex/Monoid.v) |
+| `OrdinalVertexF` | `OrdinalVtxF` | [Set/Vertex/Ordinal.v](../../theories/Set/Vertex/Ordinal.v) |
+| `OrdinalVertexInvF` | `OrdinalVtxInvF` | [Set/Vertex/Ordinal.v](../../theories/Set/Vertex/Ordinal.v) |
+| `OrdinalVertexMapF` | `OrdinalVtxMapF` | [Set/Vertex/Ordinal.v](../../theories/Set/Vertex/Ordinal.v) |
+| `OrdinalVertexNerveN` | `OrdinalVtxNerveN` | [Set/Simplicial/Vertex/Ordinal.v](../../theories/Set/Simplicial/Vertex/Ordinal.v) |
+| `OrdinalVertexPointF` | `OrdinalVtxPointF` | [Set/Vertex/Ordinal.v](../../theories/Set/Vertex/Ordinal.v) |
+| `StandardVertexNerveN` | `StandardVtxNerveN` | [Set/Simplicial/Vertex/Ordinal.v](../../theories/Set/Simplicial/Vertex/Ordinal.v) |
 | `Vertex` | `Vtx`, now the vertex type of `G : Graph` via coercion | [Graph/Core.v](../../theories/Graph/Core.v) |
-| `VertexCat` | `VtxCat` | [Instance/Set/Vertex/Core.v](../../theories/Instance/Set/Vertex/Core.v) |
-| `VertexCat_IsGroupoid` | `VtxCat_IsGroupoid` | [Instance/Set/Simplicial/Vertex/Horn2.v](../../theories/Instance/Set/Simplicial/Vertex/Horn2.v) |
-| `VertexChainEq` | `VtxChainEq` | [Instance/Set/Vertex/Chain.v](../../theories/Instance/Set/Vertex/Chain.v) |
-| `VertexChainEq_Equivalence` | `VtxChainEq_Equivalence` | [Instance/Set/Vertex/Chain.v](../../theories/Instance/Set/Vertex/Chain.v) |
-| `VertexChainS` | `VtxChainS` | [Instance/Set/Vertex/Chain.v](../../theories/Instance/Set/Vertex/Chain.v) |
-| `VertexCompF` | `VtxCompF` | [Instance/Set/Vertex/Functor.v](../../theories/Instance/Set/Vertex/Functor.v) |
-| `VertexDiagramEq` | `VtxDiagramEq` | [Instance/Set/Vertex/Core.v](../../theories/Instance/Set/Vertex/Core.v) |
-| `VertexDiagramEq_Equivalence` | `VtxDiagramEq_Equivalence` | [Instance/Set/Vertex/Core.v](../../theories/Instance/Set/Vertex/Core.v) |
-| `VertexDiagramN` | `VtxDiagramN` | [Instance/Set/Simplicial/Vertex/Core.v](../../theories/Instance/Set/Simplicial/Vertex/Core.v) |
-| `VertexDiagramS` | `VtxDiagramS` | [Instance/Set/Vertex/Core.v](../../theories/Instance/Set/Vertex/Core.v) |
-| `VertexFstF` | `VtxFstF` | [Instance/Set/Vertex/Product.v](../../theories/Instance/Set/Vertex/Product.v) |
-| `VertexIdF` | `VtxIdF` | [Instance/Set/Vertex/Functor.v](../../theories/Instance/Set/Vertex/Functor.v) |
-| `VertexIntervalProductF` | `VtxIntervalProductF` | [Instance/Set/Simplicial/Vertex/HomotopyInv.v](../../theories/Instance/Set/Simplicial/Vertex/HomotopyInv.v) |
-| `VertexMonoidN` | `VtxMonoidN` | [Instance/Set/Simplicial/Vertex/Monoid.v](../../theories/Instance/Set/Simplicial/Vertex/Monoid.v) |
-| `VertexNerve` | `VtxNerve` | [Instance/Set/Simplicial/Vertex/Core.v](../../theories/Instance/Set/Simplicial/Vertex/Core.v) |
-| `VertexNerveCartesianF` | `VtxNerveCartF` | [Instance/Set/Simplicial/Vertex/Cartesian.v](../../theories/Instance/Set/Simplicial/Vertex/Cartesian.v) |
-| `VertexNerveCylinderN` | `VtxNerveCylinderN` | [Instance/Set/Simplicial/Vertex/HomotopyInv.v](../../theories/Instance/Set/Simplicial/Vertex/HomotopyInv.v) |
-| `VertexNerveF` | `VtxNerveF` | [Instance/Set/Simplicial/Vertex/Category.v](../../theories/Instance/Set/Simplicial/Vertex/Category.v) |
-| `VertexNerveF_IsCartF` | `VtxNerveF_IsCartF` | [Instance/Set/Simplicial/Vertex/Cartesian.v](../../theories/Instance/Set/Simplicial/Vertex/Cartesian.v) |
-| `VertexNerveHomotopy` | `VtxNerveHomotopy` | [Instance/Set/Simplicial/Vertex/Homotopy.v](../../theories/Instance/Set/Simplicial/Vertex/Homotopy.v) |
-| `VertexNerveHomotopyN` | `VtxNerveHomotopyN` | [Instance/Set/Simplicial/Vertex/Homotopy.v](../../theories/Instance/Set/Simplicial/Vertex/Homotopy.v) |
-| `VertexNerveInvF` | `VtxNerveInvF` | [Instance/Set/Simplicial/Vertex/Reconstruction.v](../../theories/Instance/Set/Simplicial/Vertex/Reconstruction.v) |
-| `VertexNerveInvHomotopyN` | `VtxNerveInvHomotopyN` | [Instance/Set/Simplicial/Vertex/HomotopyInv.v](../../theories/Instance/Set/Simplicial/Vertex/HomotopyInv.v) |
-| `VertexNerveN` | `VtxNerveN` | [Instance/Set/Simplicial/Vertex/Functor.v](../../theories/Instance/Set/Simplicial/Vertex/Functor.v) |
-| `VertexNerveProduct` | `VtxNerveProduct` | [Instance/Set/Simplicial/Vertex/Product.v](../../theories/Instance/Set/Simplicial/Vertex/Product.v) |
-| `VertexNerveProductInvN` | `VtxNerveProductInvN` | [Instance/Set/Simplicial/Vertex/Product.v](../../theories/Instance/Set/Simplicial/Vertex/Product.v) |
-| `VertexNerveProductN` | `VtxNerveProductN` | [Instance/Set/Simplicial/Vertex/Product.v](../../theories/Instance/Set/Simplicial/Vertex/Product.v) |
-| `VertexNerveTerminalInvN` | `VtxNerveTerminalInvN` | [Instance/Set/Simplicial/Vertex/Terminal.v](../../theories/Instance/Set/Simplicial/Vertex/Terminal.v) |
-| `VertexNerveTerminalN` | `VtxNerveTerminalN` | [Instance/Set/Simplicial/Vertex/Terminal.v](../../theories/Instance/Set/Simplicial/Vertex/Terminal.v) |
-| `VertexPairF` | `VtxPairF` | [Instance/Set/Vertex/Product.v](../../theories/Instance/Set/Vertex/Product.v) |
-| `VertexPresentation` | `VtxPresentation` | [Instance/Set/Vertex/Category.v](../../theories/Instance/Set/Vertex/Category.v) |
-| `VertexPresentationCat` | `VtxPresentationCat` | [Instance/Set/Vertex/Category.v](../../theories/Instance/Set/Vertex/Category.v) |
-| `VertexPresentationCat_HasProduct` | `VtxPresentationCat_HasProduct` | [Instance/Set/Vertex/FiniteProducts.v](../../theories/Instance/Set/Vertex/FiniteProducts.v) |
-| `VertexPresentationCat_HasTerminal` | `VtxPresentationCat_HasTerminal` | [Instance/Set/Vertex/FiniteProducts.v](../../theories/Instance/Set/Vertex/FiniteProducts.v) |
-| `VertexPresentationMap` | `VtxPresentationMap` | [Instance/Set/Vertex/Category.v](../../theories/Instance/Set/Vertex/Category.v) |
-| `VertexPresentationOf` | `VtxPresentationOf` | [Instance/Set/Vertex/Category.v](../../theories/Instance/Set/Vertex/Category.v) |
-| `VertexPresentationProduct` | `VtxPresentationProduct` | [Instance/Set/Vertex/FiniteProducts.v](../../theories/Instance/Set/Vertex/FiniteProducts.v) |
-| `VertexPresentationTerminal` | `VtxPresentationTerminal` | [Instance/Set/Vertex/FiniteProducts.v](../../theories/Instance/Set/Vertex/FiniteProducts.v) |
-| `VertexProductF` | `VtxProductF` | [Instance/Set/Vertex/Product.v](../../theories/Instance/Set/Vertex/Product.v) |
-| `VertexProductObjF` | `VtxProductObjF` | [Instance/Set/Vertex/Product.v](../../theories/Instance/Set/Vertex/Product.v) |
-| `VertexRelabelF` | `VtxRelabelF` | [Instance/Set/Vertex/Relabel.v](../../theories/Instance/Set/Vertex/Relabel.v) |
-| `VertexSieveF` | `VtxSieveF` | [Instance/Set/Simplicial/Vertex/Sieve.v](../../theories/Instance/Set/Simplicial/Vertex/Sieve.v) |
-| `VertexSimplex` | `VtxSimplex` | [Instance/Set/Simplicial/Vertex/Core.v](../../theories/Instance/Set/Simplicial/Vertex/Core.v) |
-| `VertexSndF` | `VtxSndF` | [Instance/Set/Vertex/Product.v](../../theories/Instance/Set/Vertex/Product.v) |
-| `VertexTerminalF` | `VtxTerminalF` | [Instance/Set/Vertex/Terminal.v](../../theories/Instance/Set/Vertex/Terminal.v) |
-| `VertexTerminalObjF` | `VtxTerminalObjF` | [Instance/Set/Vertex/Terminal.v](../../theories/Instance/Set/Vertex/Terminal.v) |
+| `VertexCat` | `VtxCat` | [Set/Vertex/Core.v](../../theories/Set/Vertex/Core.v) |
+| `VertexCat_IsGroupoid` | `VtxCat_IsGroupoid` | [Set/Simplicial/Vertex/Horn2.v](../../theories/Set/Simplicial/Vertex/Horn2.v) |
+| `VertexChainEq` | `VtxChainEq` | [Set/Vertex/Chain.v](../../theories/Set/Vertex/Chain.v) |
+| `VertexChainEq_Equivalence` | `VtxChainEq_Equivalence` | [Set/Vertex/Chain.v](../../theories/Set/Vertex/Chain.v) |
+| `VertexChainS` | `VtxChainS` | [Set/Vertex/Chain.v](../../theories/Set/Vertex/Chain.v) |
+| `VertexCompF` | `VtxCompF` | [Set/Vertex/Functor.v](../../theories/Set/Vertex/Functor.v) |
+| `VertexDiagramEq` | `VtxDiagramEq` | [Set/Vertex/Core.v](../../theories/Set/Vertex/Core.v) |
+| `VertexDiagramEq_Equivalence` | `VtxDiagramEq_Equivalence` | [Set/Vertex/Core.v](../../theories/Set/Vertex/Core.v) |
+| `VertexDiagramN` | `VtxDiagramN` | [Set/Simplicial/Vertex/Core.v](../../theories/Set/Simplicial/Vertex/Core.v) |
+| `VertexDiagramS` | `VtxDiagramS` | [Set/Vertex/Core.v](../../theories/Set/Vertex/Core.v) |
+| `VertexFstF` | `VtxFstF` | [Set/Vertex/Product.v](../../theories/Set/Vertex/Product.v) |
+| `VertexIdF` | `VtxIdF` | [Set/Vertex/Functor.v](../../theories/Set/Vertex/Functor.v) |
+| `VertexIntervalProductF` | `VtxIntervalProductF` | [Set/Simplicial/Vertex/HomotopyInv.v](../../theories/Set/Simplicial/Vertex/HomotopyInv.v) |
+| `VertexMonoidN` | `VtxMonoidN` | [Set/Simplicial/Vertex/Monoid.v](../../theories/Set/Simplicial/Vertex/Monoid.v) |
+| `VertexNerve` | `VtxNerve` | [Set/Simplicial/Vertex/Core.v](../../theories/Set/Simplicial/Vertex/Core.v) |
+| `VertexNerveCartesianF` | `VtxNerveCartF` | [Set/Simplicial/Vertex/Cartesian.v](../../theories/Set/Simplicial/Vertex/Cartesian.v) |
+| `VertexNerveCylinderN` | `VtxNerveCylinderN` | [Set/Simplicial/Vertex/HomotopyInv.v](../../theories/Set/Simplicial/Vertex/HomotopyInv.v) |
+| `VertexNerveF` | `VtxNerveF` | [Set/Simplicial/Vertex/Category.v](../../theories/Set/Simplicial/Vertex/Category.v) |
+| `VertexNerveF_IsCartF` | `VtxNerveF_IsCartF` | [Set/Simplicial/Vertex/Cartesian.v](../../theories/Set/Simplicial/Vertex/Cartesian.v) |
+| `VertexNerveHomotopy` | `VtxNerveHomotopy` | [Set/Simplicial/Vertex/Homotopy.v](../../theories/Set/Simplicial/Vertex/Homotopy.v) |
+| `VertexNerveHomotopyN` | `VtxNerveHomotopyN` | [Set/Simplicial/Vertex/Homotopy.v](../../theories/Set/Simplicial/Vertex/Homotopy.v) |
+| `VertexNerveInvF` | `VtxNerveInvF` | [Set/Simplicial/Vertex/Reconstruction.v](../../theories/Set/Simplicial/Vertex/Reconstruction.v) |
+| `VertexNerveInvHomotopyN` | `VtxNerveInvHomotopyN` | [Set/Simplicial/Vertex/HomotopyInv.v](../../theories/Set/Simplicial/Vertex/HomotopyInv.v) |
+| `VertexNerveN` | `VtxNerveN` | [Set/Simplicial/Vertex/Functor.v](../../theories/Set/Simplicial/Vertex/Functor.v) |
+| `VertexNerveProduct` | `VtxNerveProduct` | [Set/Simplicial/Vertex/Product.v](../../theories/Set/Simplicial/Vertex/Product.v) |
+| `VertexNerveProductInvN` | `VtxNerveProductInvN` | [Set/Simplicial/Vertex/Product.v](../../theories/Set/Simplicial/Vertex/Product.v) |
+| `VertexNerveProductN` | `VtxNerveProductN` | [Set/Simplicial/Vertex/Product.v](../../theories/Set/Simplicial/Vertex/Product.v) |
+| `VertexNerveTerminalInvN` | `VtxNerveTerminalInvN` | [Set/Simplicial/Vertex/Terminal.v](../../theories/Set/Simplicial/Vertex/Terminal.v) |
+| `VertexNerveTerminalN` | `VtxNerveTerminalN` | [Set/Simplicial/Vertex/Terminal.v](../../theories/Set/Simplicial/Vertex/Terminal.v) |
+| `VertexPairF` | `VtxPairF` | [Set/Vertex/Product.v](../../theories/Set/Vertex/Product.v) |
+| `VertexPresentation` | `VtxPresentation` | [Set/Vertex/Category.v](../../theories/Set/Vertex/Category.v) |
+| `VertexPresentationCat` | `VtxPresentationCat` | [Set/Vertex/Category.v](../../theories/Set/Vertex/Category.v) |
+| `VertexPresentationCat_HasProduct` | `VtxPresentationCat_HasProduct` | [Set/Vertex/FiniteProducts.v](../../theories/Set/Vertex/FiniteProducts.v) |
+| `VertexPresentationCat_HasTerminal` | `VtxPresentationCat_HasTerminal` | [Set/Vertex/FiniteProducts.v](../../theories/Set/Vertex/FiniteProducts.v) |
+| `VertexPresentationMap` | `VtxPresentationMap` | [Set/Vertex/Category.v](../../theories/Set/Vertex/Category.v) |
+| `VertexPresentationOf` | `VtxPresentationOf` | [Set/Vertex/Category.v](../../theories/Set/Vertex/Category.v) |
+| `VertexPresentationProduct` | `VtxPresentationProduct` | [Set/Vertex/FiniteProducts.v](../../theories/Set/Vertex/FiniteProducts.v) |
+| `VertexPresentationTerminal` | `VtxPresentationTerminal` | [Set/Vertex/FiniteProducts.v](../../theories/Set/Vertex/FiniteProducts.v) |
+| `VertexProductF` | `VtxProductF` | [Set/Vertex/Product.v](../../theories/Set/Vertex/Product.v) |
+| `VertexProductObjF` | `VtxProductObjF` | [Set/Vertex/Product.v](../../theories/Set/Vertex/Product.v) |
+| `VertexRelabelF` | `VtxRelabelF` | [Set/Vertex/Relabel.v](../../theories/Set/Vertex/Relabel.v) |
+| `VertexSieveF` | `VtxSieveF` | [Set/Simplicial/Vertex/Sieve.v](../../theories/Set/Simplicial/Vertex/Sieve.v) |
+| `VertexSimplex` | `VtxSimplex` | [Set/Simplicial/Vertex/Core.v](../../theories/Set/Simplicial/Vertex/Core.v) |
+| `VertexSndF` | `VtxSndF` | [Set/Vertex/Product.v](../../theories/Set/Vertex/Product.v) |
+| `VertexTerminalF` | `VtxTerminalF` | [Set/Vertex/Terminal.v](../../theories/Set/Vertex/Terminal.v) |
+| `VertexTerminalObjF` | `VtxTerminalObjF` | [Set/Vertex/Terminal.v](../../theories/Set/Vertex/Terminal.v) |
 
 Source module names and paths containing `Vertex` remain unchanged. Selective
 imports adapt their public declaration names while keeping their namespace.
@@ -948,11 +948,11 @@ experiments remain separate.
 | `Closure` | `Clos` | [Set/Closure/Core.v](../../theories/Set/Closure/Core.v) |
 | `ClosureEq` | `ClosEq` | [Set/Closure/Core.v](../../theories/Set/Closure/Core.v) |
 | `ClosureEq_Equivalence` | `ClosEq_Equivalence` | [Set/Closure/Core.v](../../theories/Set/Closure/Core.v) |
-| `ClosureF` | `ClosF` | [Instance/Preorder/Closure.v](../../theories/Instance/Preorder/Closure.v) |
+| `ClosureF` | `ClosF` | [Order/Closure.v](../../theories/Order/Closure.v) |
 | `ClosureFromUniversal` | `ClosFromUniversal` | [Set/Closure/Core.v](../../theories/Set/Closure/Core.v) |
 | `ClosureLe` | `ClosLe` | [Set/Closure/Core.v](../../theories/Set/Closure/Core.v) |
 | `ClosureLe_PreOrder` | `ClosLe_PreOrder` | [Set/Closure/Core.v](../../theories/Set/Closure/Core.v) |
-| `ClosureMonad` | `ClosMonad` | [Instance/Preorder/Closure.v](../../theories/Instance/Preorder/Closure.v) |
+| `ClosureMonad` | `ClosMonad` | [Order/Closure.v](../../theories/Order/Closure.v) |
 | `CompatibleClosure` | `CompatibleClosOp` | [Set/Relation/Compatible.v](../../theories/Set/Relation/Compatible.v) |
 | `CompositeClosure` | `CompositeClos` | [Set/Closure/Composition.v](../../theories/Set/Closure/Composition.v) |
 | `CongruenceClosure` | `CongruenceClosOp` | [Set/Relation/Congruence.v](../../theories/Set/Relation/Congruence.v) |
@@ -1013,12 +1013,12 @@ experiments remain separate.
 | `CartesianSymmetricPremonoidal`, `CartSymmetricPremonoidal`, `CartSymPremonoidal` | `CartSymPremonoidalCat` | [Cat/Monoidal/Cartesian.v](../../theories/Cat/Monoidal/Cartesian.v) |
 | `CtxCat_Cartesian` | `CtxCat_Cart` | [STLC/CCC.v](../../theories/STLC/CCC.v) |
 | `CwFBaseF_HasCartesianLift` | `CwFBaseF_HasCartLift` | [DTT/Comprehension.v](../../theories/DTT/Comprehension.v) |
-| `FamBaseF_HasCartesianLift` | `FamBaseF_HasCartLift` | [Instance/Set/Fam/Fibration.v](../../theories/Instance/Set/Fam/Fibration.v) |
+| `FamBaseF_HasCartesianLift` | `FamBaseF_HasCartLift` | [Set/Fam/Fibration.v](../../theories/Set/Fam/Fibration.v) |
 | `CartHasTensorSym`, `CartIsSymHexagon`, `CartIsSymUnit` | `HasProduct_HasTensorSym`, `HasProduct_IsSymHexagon`, `HasCart_IsSymUnit` | [Cat/Monoidal/Cartesian.v](../../theories/Cat/Monoidal/Cartesian.v) |
 | `HasCartesian`, `MakeHasCartesian`, `HasCartesian_hasTerminal`, `HasCartesian_hasProduct` | `HasCart`, `MakeHasCart`, `HasCart_hasTerminal`, `HasCart_hasProduct` | [Cat/Cartesian/Core.v](../../theories/Cat/Cartesian/Core.v) |
 | `HasCartesianLift` | `HasCartLift` | [Cat/Fibration.v](../../theories/Cat/Fibration.v) |
-| `SetCartesianMonoidal`, `SetCartMonoidal` | `SetCart_HasMonoidal` | [Instance/Set/Monoid.v](../../theories/Instance/Set/Monoid.v) |
-| `SetCat_Cartesian` | `SetCat_Cart` | [Instance/Set/Cartesian.v](../../theories/Instance/Set/Cartesian.v) |
+| `SetCartesianMonoidal`, `SetCartMonoidal` | `SetCart_HasMonoidal` | [Set/Category/Monoid.v](../../theories/Set/Category/Monoid.v) |
+| `SetCat_Cartesian` | `SetCat_Cart` | [Set/Category/Cartesian.v](../../theories/Set/Category/Cartesian.v) |
 | `TyCat_Cartesian` | `TyCat_Cart` | [STLC/TypeCategory.v](../../theories/STLC/TypeCategory.v) |
 
 ### Prof family
@@ -1063,7 +1063,7 @@ experiments remain separate.
 | `ProfunctorRightUnitorInvN` | `ProfRightUnitorInvN` | [Cat/Profunctor/RightUnit.v](../../theories/Cat/Profunctor/RightUnit.v) |
 | `ProfunctorRightUnitorN` | `ProfRightUnitorN` | [Cat/Profunctor/RightUnit.v](../../theories/Cat/Profunctor/RightUnit.v) |
 | `ProfunctorRmapN` | `ProfRmapN` | [Cat/Profunctor/Core.v](../../theories/Cat/Profunctor/Core.v) |
-| `SetCat_ProfunctorComp` | `SetCat_ProfComp` | [Instance/Set/ProfunctorComp.v](../../theories/Instance/Set/ProfunctorComp.v) |
+| `SetCat_ProfunctorComp` | `SetCat_ProfComp` | [Set/Category/ProfunctorComp.v](../../theories/Set/Category/ProfunctorComp.v) |
 | `functor_hom_profunctor_dimap` | `fct_hom_prof_dimap` | [Cat/Profunctor/Hom.v](../../theories/Cat/Profunctor/Hom.v) |
 | `hasProfunctorCompCoend` | `hasProfCompCoend` | [Cat/Profunctor/Compose.v](../../theories/Cat/Profunctor/Compose.v) |
 | `hom_profunctor_dimap` | `hom_prof_dimap` | [Cat/Profunctor/Hom.v](../../theories/Cat/Profunctor/Hom.v) |
@@ -1279,10 +1279,10 @@ unchanged; no compatibility aliases are introduced.
 | `monoid_object_unit`, `monoid_object_mul` | `monoid_obj_unit`, `monoid_obj_mul` | [Cat/Monoidal/Monoid.v](../../theories/Cat/Monoidal/Monoid.v) |
 | `monoid_object_unit_l`, `monoid_object_unit_r`, `monoid_object_assoc` | `monoid_obj_unit_l`, `monoid_obj_unit_r`, `monoid_obj_assoc` | [Cat/Monoidal/Monoid.v](../../theories/Cat/Monoidal/Monoid.v) |
 | `IsCommutativeMonoid`, `IsCommMonoid` | `IsCommMagma` | [Algebra/Magma/Commutative.v](../../theories/Algebra/Magma/Commutative.v) |
-| `BoolS_IsCommutativeMonoid` | `BoolS_IsCommMonoid` | [Instance/Bool/Commutative.v](../../theories/Instance/Bool/Commutative.v) |
-| `BoolCocycleSphereClassS_IsCommutativeMonoid` | `BoolCocycleSphereClassS_IsCommMonoid` | [Instance/Bool/CocycleSphereGroup.v](../../theories/Instance/Bool/CocycleSphereGroup.v) |
-| `cocycle_two_sphere_IsCommutativeMonoid` | `cocycle_two_sphere_IsCommMonoid` | [Instance/Set/Simplicial/Cocycle/SphereGroup.v](../../theories/Instance/Set/Simplicial/Cocycle/SphereGroup.v) |
-| `cocycle_kan_IsCommutativeMonoid` | `cocycle_kan_IsCommMonoid` | [Instance/Set/Simplicial/Cocycle/SphereKanGroup.v](../../theories/Instance/Set/Simplicial/Cocycle/SphereKanGroup.v) |
+| `BoolS_IsCommutativeMonoid` | `BoolS_IsCommMonoid` | [Data/Bool/Commutative.v](../../theories/Data/Bool/Commutative.v) |
+| `BoolCocycleSphereClassS_IsCommutativeMonoid` | `BoolCocycleSphereClassS_IsCommMonoid` | [Data/Bool/CocycleSphereGroup.v](../../theories/Data/Bool/CocycleSphereGroup.v) |
+| `cocycle_two_sphere_IsCommutativeMonoid` | `cocycle_two_sphere_IsCommMonoid` | [Set/Simplicial/Cocycle/SphereGroup.v](../../theories/Set/Simplicial/Cocycle/SphereGroup.v) |
+| `cocycle_kan_IsCommutativeMonoid` | `cocycle_kan_IsCommMonoid` | [Set/Simplicial/Cocycle/SphereKanGroup.v](../../theories/Set/Simplicial/Cocycle/SphereKanGroup.v) |
 | `MagmaFromExtension` | `MakeMagma` | [Algebra/Magma/Core.v](../../theories/Algebra/Magma/Core.v) |
 | `MonoidFromExtension` | `MonoidOfSemigroup` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
 | `GroupFromExtension` | `GroupOfMonoid` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
@@ -1360,10 +1360,10 @@ introduced; Rocq's `From ... Require` command is unchanged.
 | Old | New | Source |
 | --- | --- | --- |
 | `IsCommutativeMonoid`, `IsCommMonoid` | `IsCommMagma` | [Algebra/Magma/Commutative.v](../../theories/Algebra/Magma/Commutative.v) |
-| `BoolS_IsCommutativeMonoid` | `BoolS_IsCommMonoid` | [Instance/Bool/Commutative.v](../../theories/Instance/Bool/Commutative.v) |
-| `BoolCocycleSphereClassS_IsCommutativeMonoid` | `BoolCocycleSphereClassS_IsCommMonoid` | [Instance/Bool/CocycleSphereGroup.v](../../theories/Instance/Bool/CocycleSphereGroup.v) |
-| `cocycle_two_sphere_IsCommutativeMonoid` | `cocycle_two_sphere_IsCommMonoid` | [Instance/Set/Simplicial/Cocycle/SphereGroup.v](../../theories/Instance/Set/Simplicial/Cocycle/SphereGroup.v) |
-| `cocycle_kan_IsCommutativeMonoid` | `cocycle_kan_IsCommMonoid` | [Instance/Set/Simplicial/Cocycle/SphereKanGroup.v](../../theories/Instance/Set/Simplicial/Cocycle/SphereKanGroup.v) |
+| `BoolS_IsCommutativeMonoid` | `BoolS_IsCommMonoid` | [Data/Bool/Commutative.v](../../theories/Data/Bool/Commutative.v) |
+| `BoolCocycleSphereClassS_IsCommutativeMonoid` | `BoolCocycleSphereClassS_IsCommMonoid` | [Data/Bool/CocycleSphereGroup.v](../../theories/Data/Bool/CocycleSphereGroup.v) |
+| `cocycle_two_sphere_IsCommutativeMonoid` | `cocycle_two_sphere_IsCommMonoid` | [Set/Simplicial/Cocycle/SphereGroup.v](../../theories/Set/Simplicial/Cocycle/SphereGroup.v) |
+| `cocycle_kan_IsCommutativeMonoid` | `cocycle_kan_IsCommMonoid` | [Set/Simplicial/Cocycle/SphereKanGroup.v](../../theories/Set/Simplicial/Cocycle/SphereKanGroup.v) |
 | `MagmaFromExtension` | `MagmaOfExt` | [Algebra/Magma/Core.v](../../theories/Algebra/Magma/Core.v) |
 | `MonoidFromExtension` | `MonoidOfExt` | [Algebra/Monoid/Core.v](../../theories/Algebra/Monoid/Core.v) |
 | `GroupFromExtension` | `GroupOfExt` | [Algebra/Group/Core.v](../../theories/Algebra/Group/Core.v) |
@@ -1442,17 +1442,17 @@ checkpoints, not the current interface.
 
 | Previous | Current | Source |
 | --- | --- | --- |
-| `BoolGroupoid` | `BoolGpd` | [Instance/Bool/Action.v](../../theories/Instance/Bool/Action.v) |
-| `BoolGroupoid_IsGroupoid` | `BoolGpd_IsGpd` | [Instance/Bool/Action.v](../../theories/Instance/Bool/Action.v) |
+| `BoolGroupoid` | `BoolGpd` | [Data/Bool/Action.v](../../theories/Data/Bool/Action.v) |
+| `BoolGroupoid_IsGroupoid` | `BoolGpd_IsGpd` | [Data/Bool/Action.v](../../theories/Data/Bool/Action.v) |
 | `CodiscreteCat_IsGroupoid` | `CodiscreteCat_IsGpd` | [Cat/Groupoid/Preorder.v](../../theories/Cat/Groupoid/Preorder.v) |
-| `EqGpd_IsGroupoid` | `EqGpd_IsGpd` | [Instance/Set/Groupoid.v](../../theories/Instance/Set/Groupoid.v) |
+| `EqGpd_IsGroupoid` | `EqGpd_IsGpd` | [Set/Category/Groupoid.v](../../theories/Set/Category/Groupoid.v) |
 | `FctCat_IsGroupoid` | `FctCat_IsGpd` | [Cat/Groupoid/Functor.v](../../theories/Cat/Groupoid/Functor.v) |
 | `IsGroupoid` | `IsGpd` | [Cat/Groupoid/Core.v](../../theories/Cat/Groupoid/Core.v) |
 | `IsoShape_IsGroupoid` | `IsoShape_IsGpd` | [Cat/Shape/Order.v](../../theories/Cat/Shape/Order.v) |
 | `MonoidCat_IsGroupoid` | `MonoidOneObjCat_IsGpd` | [Algebra/Group/Category.v](../../theories/Algebra/Group/Category.v) |
 | `PreorderCat_IsGroupoid` | `PreorderThinCat_IsGpd` | [Cat/Groupoid/Preorder.v](../../theories/Cat/Groupoid/Preorder.v) |
 | `ProdCat_IsGroupoid` | `ProdCat_IsGpd` | [Cat/Groupoid/Core.v](../../theories/Cat/Groupoid/Core.v) |
-| `VtxCat_IsGroupoid` | `VtxCat_IsGpd` | [Instance/Set/Simplicial/Vertex/Horn2.v](../../theories/Instance/Set/Simplicial/Vertex/Horn2.v) |
+| `VtxCat_IsGroupoid` | `VtxCat_IsGpd` | [Set/Simplicial/Vertex/Horn2.v](../../theories/Set/Simplicial/Vertex/Horn2.v) |
 | `equivalence_IsGroupoid` | `equivalence_IsGpd` | [Cat/Groupoid/Functor.v](../../theories/Cat/Groupoid/Functor.v) |
 | `fully_faithful_IsGroupoid` | `fully_faithful_IsGpd` | [Cat/Groupoid/Functor.v](../../theories/Cat/Groupoid/Functor.v) |
 | `groupoid_HasLeftDivision` | `gpd_HasLeftDivision` | [Cat/Groupoid/Division.v](../../theories/Cat/Groupoid/Division.v) |
@@ -1472,24 +1472,24 @@ checkpoints, not the current interface.
 | `groupoid_inv_unique` | `gpd_inv_unique` | [Cat/Groupoid/Core.v](../../theories/Cat/Groupoid/Core.v) |
 | `groupoid_inverse_square` | `gpd_inverse_square` | [Cat/Groupoid/Star.v](../../theories/Cat/Groupoid/Star.v) |
 | `groupoid_iso` | `gpd_iso` | [Cat/Groupoid/Core.v](../../theories/Cat/Groupoid/Core.v) |
-| `horn2_0_IsGroupoid` | `horn2_0_IsGpd` | [Instance/Set/Simplicial/Vertex/Horn2.v](../../theories/Instance/Set/Simplicial/Vertex/Horn2.v) |
-| `horn2_2_IsGroupoid` | `horn2_2_IsGpd` | [Instance/Set/Simplicial/Vertex/Horn2.v](../../theories/Instance/Set/Simplicial/Vertex/Horn2.v) |
+| `horn2_0_IsGroupoid` | `horn2_0_IsGpd` | [Set/Simplicial/Vertex/Horn2.v](../../theories/Set/Simplicial/Vertex/Horn2.v) |
+| `horn2_2_IsGroupoid` | `horn2_2_IsGpd` | [Set/Simplicial/Vertex/Horn2.v](../../theories/Set/Simplicial/Vertex/Horn2.v) |
 | `isGroupoid` | `Gpd_isGpd` | [Cat/Groupoid/Core.v](../../theories/Cat/Groupoid/Core.v) |
 | `left_division_IsGroupoid` | `left_division_IsGpd` | [Cat/Groupoid/Division.v](../../theories/Cat/Groupoid/Division.v) |
 | `left_division_groupoid_iff` | `left_division_gpd_iff` | [Cat/Groupoid/Division.v](../../theories/Cat/Groupoid/Division.v) |
-| `nerve_groupoid_eq_iff` | `nerve_gpd_eq_iff` | [Instance/Set/Simplicial/Nerve.v](../../theories/Instance/Set/Simplicial/Nerve.v) |
+| `nerve_groupoid_eq_iff` | `nerve_gpd_eq_iff` | [Set/Simplicial/Nerve.v](../../theories/Set/Simplicial/Nerve.v) |
 | `op_IsGroupoid` | `op_IsGpd` | [Cat/Groupoid/Core.v](../../theories/Cat/Groupoid/Core.v) |
-| `outer_horn2_groupoid_iff` | `outer_horn2_gpd_iff` | [Instance/Set/Simplicial/Vertex/Horn2.v](../../theories/Instance/Set/Simplicial/Vertex/Horn2.v) |
+| `outer_horn2_groupoid_iff` | `outer_horn2_gpd_iff` | [Set/Simplicial/Vertex/Horn2.v](../../theories/Set/Simplicial/Vertex/Horn2.v) |
 | `retract_IsGroupoid` | `retract_IsGpd` | [Cat/Groupoid/Functor.v](../../theories/Cat/Groupoid/Functor.v) |
 | `right_division_IsGroupoid` | `right_division_IsGpd` | [Cat/Groupoid/Division.v](../../theories/Cat/Groupoid/Division.v) |
 | `right_division_groupoid_iff` | `right_division_gpd_iff` | [Cat/Groupoid/Division.v](../../theories/Cat/Groupoid/Division.v) |
-| `vertex_groupoid_HasKanFillers` | `vertex_gpd_HasKanFillers` | [Instance/Set/Simplicial/Vertex/Kan.v](../../theories/Instance/Set/Simplicial/Vertex/Kan.v) |
-| `vertex_groupoid_higher_HasFillers` | `vertex_gpd_higher_HasFillers` | [Instance/Set/Simplicial/Vertex/Kan.v](../../theories/Instance/Set/Simplicial/Vertex/Kan.v) |
-| `vertex_groupoid_horn2_HasFillers` | `vertex_gpd_horn2_HasFillers` | [Instance/Set/Simplicial/Vertex/Filling.v](../../theories/Instance/Set/Simplicial/Vertex/Filling.v) |
-| `vertex_kan_IsGroupoid` | `vertex_kan_IsGpd` | [Instance/Set/Simplicial/Vertex/Outer.v](../../theories/Instance/Set/Simplicial/Vertex/Outer.v) |
-| `vertex_kan_groupoid_iff` | `vertex_kan_gpd_iff` | [Instance/Set/Simplicial/Vertex/Kan.v](../../theories/Instance/Set/Simplicial/Vertex/Kan.v) |
-| `vertex_outer_horn2_IsGroupoid` | `vertex_outer_horn2_IsGpd` | [Instance/Set/Simplicial/Vertex/Outer.v](../../theories/Instance/Set/Simplicial/Vertex/Outer.v) |
-| `vertex_outer_horn2_groupoid_iff` | `vertex_outer_horn2_gpd_iff` | [Instance/Set/Simplicial/Vertex/Outer.v](../../theories/Instance/Set/Simplicial/Vertex/Outer.v) |
+| `vertex_groupoid_HasKanFillers` | `vertex_gpd_HasKanFillers` | [Set/Simplicial/Vertex/Kan.v](../../theories/Set/Simplicial/Vertex/Kan.v) |
+| `vertex_groupoid_higher_HasFillers` | `vertex_gpd_higher_HasFillers` | [Set/Simplicial/Vertex/Kan.v](../../theories/Set/Simplicial/Vertex/Kan.v) |
+| `vertex_groupoid_horn2_HasFillers` | `vertex_gpd_horn2_HasFillers` | [Set/Simplicial/Vertex/Filling.v](../../theories/Set/Simplicial/Vertex/Filling.v) |
+| `vertex_kan_IsGroupoid` | `vertex_kan_IsGpd` | [Set/Simplicial/Vertex/Outer.v](../../theories/Set/Simplicial/Vertex/Outer.v) |
+| `vertex_kan_groupoid_iff` | `vertex_kan_gpd_iff` | [Set/Simplicial/Vertex/Kan.v](../../theories/Set/Simplicial/Vertex/Kan.v) |
+| `vertex_outer_horn2_IsGroupoid` | `vertex_outer_horn2_IsGpd` | [Set/Simplicial/Vertex/Outer.v](../../theories/Set/Simplicial/Vertex/Outer.v) |
+| `vertex_outer_horn2_groupoid_iff` | `vertex_outer_horn2_gpd_iff` | [Set/Simplicial/Vertex/Outer.v](../../theories/Set/Simplicial/Vertex/Outer.v) |
 
 The former complete-bundle helper `gpd_inv` is removed; that name now
 belongs to the general inverse operation on a supplied category with
@@ -1528,7 +1528,7 @@ The `Division.v` path and descriptive prose are unchanged. No aliases remain.
 right/left specifies which factor is divided; `_resp` remains the suffix
 for respectful maps. All declarations are in
 [Cat/Groupoid/Division.v](../../theories/Cat/Groupoid/Division.v); the horn client
-[Vertex/Horn2.v](../../theories/Instance/Set/Simplicial/Vertex/Horn2.v) migrates
+[Vertex/Horn2.v](../../theories/Set/Simplicial/Vertex/Horn2.v) migrates
 with the same equations and witnesses. This remains uncommitted review work.
 
 This nine-name step passes six concrete targets, nine full public
@@ -1597,8 +1597,8 @@ as a local checkpoint; no push or integration handoff is included.
 | `IdentityFromAdjunction` | `IdentityOfAdj` | [tests/Computations.v](../../tests/Computations.v) |
 | `adjunct_from_hom` | `adjunct_of_hom` | [Cat/Adjunction.v](../../theories/Cat/Adjunction.v) |
 | `adjunction_free_roundtrip_iso` | `adj_free_roundtrip_iso` | [Cat/FreeObject/Adjunction.v](../../theories/Cat/FreeObject/Adjunction.v) |
-| `adjunction_hom_iso` | `adj_hom_iso` | [Instance/Set/Adjunction.v](../../theories/Instance/Set/Adjunction.v) |
-| `adjunction_hom_nat_iso` | `adj_hom_nat_iso` | [Instance/Set/Adjunction.v](../../theories/Instance/Set/Adjunction.v) |
+| `adjunction_hom_iso` | `adj_hom_iso` | [Set/Category/Adjunction.v](../../theories/Set/Category/Adjunction.v) |
+| `adjunction_hom_nat_iso` | `adj_hom_nat_iso` | [Set/Category/Adjunction.v](../../theories/Set/Category/Adjunction.v) |
 | `adjunction_kleisli_fully_faithful` | `adj_kleisli_fully_faithful` | [Cat/Monad/Kleisli.v](../../theories/Cat/Monad/Kleisli.v) |
 | `adjunction_kleisli_unadjunct_comp` | `adj_kleisli_unadjunct_comp` | [Cat/Monad/Kleisli.v](../../theories/Cat/Monad/Kleisli.v) |
 | `adjunction_monad_mul` | `adj_monad_mul` | [Cat/Monad/Adjunction.v](../../theories/Cat/Monad/Adjunction.v) |
@@ -1657,18 +1657,18 @@ Native map recovery is exposed separately as `unlift_resp` / `f^↓S`.
 | `is_closure R c` | `IsClos R c`, with named monotonicity, inflation and flattening witnesses | [Closure/Core.v](../../theories/Set/Closure/Core.v) |
 | `closure_map R c`, `closure_laws R c` | `c` as a function (or `ClosToClosMap c`), `Clos_isClos c` | [Closure/Core.v](../../theories/Set/Closure/Core.v) |
 | `Build_Clos X R c laws` | `MakeClos c laws` with `laws : IsClos R c` | [Closure/Core.v](../../theories/Set/Closure/Core.v) |
-| `fam X A` | `A` as a function, or `FamSToFibers A` | [Fam/Core.v](../../theories/Instance/Set/Fam/Core.v) |
-| `Build_FamS X F t i c` | `MakeFamS F {\|transpS := t; transpS_id := i; transpS_comp := c\|}` | [Fam/Core.v](../../theories/Instance/Set/Fam/Core.v) |
-| `fam_map f` | `f` as a function, or `FamMapToFiberMaps f` | [Fam/Fixed.v](../../theories/Instance/Set/Fam/Fixed.v) |
-| `Build_FamMap X A B f n` | `MakeFamMap f {\|fam_map_naturality := n\|}` | [Fam/Fixed.v](../../theories/Instance/Set/Fam/Fixed.v) |
-| `famC_base U`, `famC_fam U` | `U` at `SetC` or `FamS U`, respectively | [Fam/Cat.v](../../theories/Instance/Set/Fam/Cat.v) |
-| `Build_FamC X A` | `FixedFamC A` | [Fam/Cat.v](../../theories/Instance/Set/Fam/Cat.v) |
-| `famF_base f` | `f` at the base map type, or `FamFToFunS_resp f` | [Fam/Cat.v](../../theories/Instance/Set/Fam/Cat.v) |
-| `famF_fam f`, `famF_naturality f` | `fiber_map f`, `fam_map_naturality (fiber_map f)` | [Fam/Cat.v](../../theories/Instance/Set/Fam/Cat.v) |
-| `Build_FamF U V f m n` | `MakeFamF f {\|fiber_map := MakeFamMap m {\|fam_map_naturality := n\|}\|}` | [Fam/Cat.v](../../theories/Instance/Set/Fam/Cat.v) |
-| `section s` | `s` as a function, or `SectionS_respToSectionValues s` | [Fam/Section.v](../../theories/Instance/Set/Fam/Section.v) |
-| `Build_SectionS_resp X A s p` | `MakeSectionS_resp s {\|section_proper := p\|}` | [Fam/Section.v](../../theories/Instance/Set/Fam/Section.v) |
-| `section_map φ`, `section_map_over φ f` | `section_map_resp φ`, `section_map_over_resp φ f` with the same action notation | [Fam/SectionMap.v](../../theories/Instance/Set/Fam/SectionMap.v) |
+| `fam X A` | `A` as a function, or `FamSToFibers A` | [Fam/Core.v](../../theories/Set/Fam/Core.v) |
+| `Build_FamS X F t i c` | `MakeFamS F {\|transpS := t; transpS_id := i; transpS_comp := c\|}` | [Fam/Core.v](../../theories/Set/Fam/Core.v) |
+| `fam_map f` | `f` as a function, or `FamMapToFiberMaps f` | [Fam/Fixed.v](../../theories/Set/Fam/Fixed.v) |
+| `Build_FamMap X A B f n` | `MakeFamMap f {\|fam_map_naturality := n\|}` | [Fam/Fixed.v](../../theories/Set/Fam/Fixed.v) |
+| `famC_base U`, `famC_fam U` | `U` at `SetC` or `FamS U`, respectively | [Fam/Cat.v](../../theories/Set/Fam/Cat.v) |
+| `Build_FamC X A` | `FixedFamC A` | [Fam/Cat.v](../../theories/Set/Fam/Cat.v) |
+| `famF_base f` | `f` at the base map type, or `FamFToFunS_resp f` | [Fam/Cat.v](../../theories/Set/Fam/Cat.v) |
+| `famF_fam f`, `famF_naturality f` | `fiber_map f`, `fam_map_naturality (fiber_map f)` | [Fam/Cat.v](../../theories/Set/Fam/Cat.v) |
+| `Build_FamF U V f m n` | `MakeFamF f {\|fiber_map := MakeFamMap m {\|fam_map_naturality := n\|}\|}` | [Fam/Cat.v](../../theories/Set/Fam/Cat.v) |
+| `section s` | `s` as a function, or `SectionS_respToSectionValues s` | [Fam/Section.v](../../theories/Set/Fam/Section.v) |
+| `Build_SectionS_resp X A s p` | `MakeSectionS_resp s {\|section_proper := p\|}` | [Fam/Section.v](../../theories/Set/Fam/Section.v) |
+| `section_map φ`, `section_map_over φ f` | `section_map_resp φ`, `section_map_over_resp φ f` with the same action notation | [Fam/SectionMap.v](../../theories/Set/Fam/SectionMap.v) |
 | `vertex_map D` | `D` as a function, or `GraphMapToVtxMap D` | [Graph/Morphism.v](../../theories/Graph/Morphism.v) |
 | `Build_GraphMap G H f m` | `MakeGraphMap f {\|edge_map := m\|}` at `G →G H` | [Graph/Morphism.v](../../theories/Graph/Morphism.v) |
 | `slice_map f` | `SliceHomToHom f`, or `f` at the expected Hom type | [Slice/Core.v](../../theories/Cat/Slice/Core.v) |
@@ -1781,7 +1781,7 @@ role. Clients and source links move together, with no compatibility modules.
 | `Cat.Functor.ComparisonNaturality` | `Cat.Functor.Product` for `preserved_product_inv_boundary`, `Cat.Functor.Exponential` for `exp_cmp_natural` and `exp_cmp_boundary` |
 | `Cat.Functor.ExponentialComparison`, `Cat.Functor.ExponentialPreservation` | `Cat.Functor.Exponential` |
 | `Cat.Functor.Uncurry`, `Cat.Functor.OppositeProduct`, `Cat.Functor.IndexReversal` | `Cat.Functor.Bifct` |
-| `Cat.Functor.RelationGluing` | `Instance.Set.RelationGluing` |
+| `Cat.Functor.RelationGluing` | `Set.Category.RelationGluing` |
 
 In [Cat/Functor/Bifct.v](../../theories/Cat/Functor/Bifct.v) the two
 transformation renames also apply with the suffixes `_proper`, `_id`,
@@ -1844,7 +1844,7 @@ the [component split](#cartesian-functor-components).
 | `ccc_isCartF` | `IsCCCF_preservesTerminal`, `IsCCCF_preservesProduct` | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
 | `ccc_fct_exp` | `fct_exp` | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
 | `CCCFctFromPreservation` | `CCCFctOfIsCCCF` | [theories/Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
-| `boolean_vertex_functor_round_trip` | `boolean_vertex_fct_round_trip` | [theories/Instance/Bool/Nerve.v](../../theories/Instance/Bool/Nerve.v) |
+| `boolean_vertex_functor_round_trip` | `boolean_vertex_fct_round_trip` | [theories/Data/Bool/Nerve.v](../../theories/Data/Bool/Nerve.v) |
 | `bundled_ccc_exponential_inverse_computes` | `bundled_ccc_exp_inverse_computes` | [tests/Computations.v](../../tests/Computations.v) |
 | `bundled_functor_curry` | `bundled_fct_curry` | [tests/Interfaces.v](../../tests/Interfaces.v) |
 | `cartesian_exponential_computes` | `cartesian_exp_computes` | [tests/category/ProductPreservation.v](../../tests/category/ProductPreservation.v) |
@@ -1894,7 +1894,7 @@ the [component split](#cartesian-functor-components).
 | `exponential_expand` | `exp_expand` | [theories/Cat/Exponential/Currying.v](../../theories/Cat/Exponential/Currying.v) |
 | `exponential_expand_comp` | `exp_expand_comp` | [theories/Cat/Exponential/Currying.v](../../theories/Cat/Exponential/Currying.v) |
 | `exponential_expand_proper` | `exp_expand_proper` | [theories/Cat/Exponential/Currying.v](../../theories/Cat/Exponential/Currying.v) |
-| `exponential_expand_resp` | `exp_expand_resp` | [theories/Instance/Set/ExponentialHom.v](../../theories/Instance/Set/ExponentialHom.v) |
+| `exponential_expand_resp` | `exp_expand_resp` | [theories/Set/Category/ExponentialHom.v](../../theories/Set/Category/ExponentialHom.v) |
 | `exponential_ext` | `exp_ext` | [theories/Cat/Exponential/Core.v](../../theories/Cat/Exponential/Core.v) |
 | `exponential_ext_iso` | `exp_ext_iso` | [theories/Cat/Exponential/Transport.v](../../theories/Cat/Exponential/Transport.v) |
 | `exponential_fixed_nat_iso` | `exp_fixed_nat_iso` | [theories/Cat/Exponential/Functor.v](../../theories/Cat/Exponential/Functor.v) |
@@ -1902,11 +1902,11 @@ the [component split](#cartesian-functor-components).
 | `exponential_flatten_comp` | `exp_flatten_comp` | [theories/Cat/Exponential/Currying.v](../../theories/Cat/Exponential/Currying.v) |
 | `exponential_flatten_map` | `exp_flatten_map` | [theories/Cat/Exponential/Currying.v](../../theories/Cat/Exponential/Currying.v) |
 | `exponential_flatten_proper` | `exp_flatten_proper` | [theories/Cat/Exponential/Currying.v](../../theories/Cat/Exponential/Currying.v) |
-| `exponential_flatten_resp` | `exp_flatten_resp` | [theories/Instance/Set/ExponentialHom.v](../../theories/Instance/Set/ExponentialHom.v) |
+| `exponential_flatten_resp` | `exp_flatten_resp` | [theories/Set/Category/ExponentialHom.v](../../theories/Set/Category/ExponentialHom.v) |
 | `exponential_flatten_β` | `exp_flatten_β` | [theories/Cat/Exponential/Currying.v](../../theories/Cat/Exponential/Currying.v) |
 | `exponential_flatten_η` | `exp_flatten_η` | [theories/Cat/Exponential/Currying.v](../../theories/Cat/Exponential/Currying.v) |
-| `exponential_hom_iso` | `exp_hom_iso` | [theories/Instance/Set/ExponentialHom.v](../../theories/Instance/Set/ExponentialHom.v) |
-| `exponential_hom_nat_iso` | `exp_hom_nat_iso` | [theories/Instance/Set/ExponentialHom.v](../../theories/Instance/Set/ExponentialHom.v) |
+| `exponential_hom_iso` | `exp_hom_iso` | [theories/Set/Category/ExponentialHom.v](../../theories/Set/Category/ExponentialHom.v) |
+| `exponential_hom_nat_iso` | `exp_hom_nat_iso` | [theories/Set/Category/ExponentialHom.v](../../theories/Set/Category/ExponentialHom.v) |
 | `exponential_id` | `exp_id` | [theories/Cat/Exponential/InternalHom.v](../../theories/Cat/Exponential/InternalHom.v) |
 | `exponential_id_app` | `exp_id_app` | [theories/Cat/Exponential/InternalHom.v](../../theories/Cat/Exponential/InternalHom.v) |
 | `exponential_id_comp` | `exp_id_comp` | [theories/Cat/Exponential/InternalHom.v](../../theories/Cat/Exponential/InternalHom.v) |
@@ -1914,7 +1914,7 @@ the [component split](#cartesian-functor-components).
 | `exponential_iso_eval` | `exp_iso_eval` | [theories/Cat/Exponential/Transport.v](../../theories/Cat/Exponential/Transport.v) |
 | `exponential_iterated_comp` | `exp_iterated_comp` | [theories/Cat/Exponential/Currying.v](../../theories/Cat/Exponential/Currying.v) |
 | `exponential_iterated_curry` | `exp_iterated_curry` | [theories/Cat/Exponential/Currying.v](../../theories/Cat/Exponential/Currying.v) |
-| `exponential_iterated_hom_iso` | `exp_iterated_hom_iso` | [theories/Instance/Set/ExponentialHom.v](../../theories/Instance/Set/ExponentialHom.v) |
+| `exponential_iterated_hom_iso` | `exp_iterated_hom_iso` | [theories/Set/Category/ExponentialHom.v](../../theories/Set/Category/ExponentialHom.v) |
 | `exponential_iterated_iso` | `exp_iterated_iso` | [theories/Cat/Exponential/Currying.v](../../theories/Cat/Exponential/Currying.v) |
 | `exponential_iterated_nat_iso` | `exp_iterated_nat_iso` | [theories/Cat/Exponential/Currying.v](../../theories/Cat/Exponential/Currying.v) |
 | `exponential_map` | `exp_map` | [theories/Cat/Exponential/Core.v](../../theories/Cat/Exponential/Core.v) |
@@ -1984,16 +1984,16 @@ the [component split](#cartesian-functor-components).
 | `functor_exponential_comparison` | `fct_exp_cmp` | [theories/Cat/Functor/Exponential.v](../../theories/Cat/Functor/Exponential.v) |
 | `functor_exponential_comparison_comp` | `fct_exp_cmp_comp` | [theories/Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
 | `functor_fmap_proper` | `fmap_proper` | [theories/Cat/Functor/Core.v](../../theories/Cat/Functor/Core.v) |
-| `functor_fully_faithful_iff_hom_iso` | `fct_fully_faithful_iff_hom_iso` | [theories/Instance/Set/Hom.v](../../theories/Instance/Set/Hom.v) |
+| `functor_fully_faithful_iff_hom_iso` | `fct_fully_faithful_iff_hom_iso` | [theories/Set/Category/Hom.v](../../theories/Set/Category/Hom.v) |
 | `functor_id` | `fmap_id` | [theories/Cat/Functor/Core.v](../../theories/Cat/Functor/Core.v) |
 | `functor_is_iso` | `fct_is_iso` | [theories/Cat/Functor/Core.v](../../theories/Cat/Functor/Core.v) |
 | `functor_op_essentially_surjective` | `fct_op_essentially_surjective` | [theories/Cat/Functor/Core.v](../../theories/Cat/Functor/Core.v) |
 | `functor_op_full` | `fct_op_full` | [theories/Cat/Functor/Core.v](../../theories/Cat/Functor/Core.v) |
 | `functor_pair` | `fct_pair` | [theories/Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
-| `functor_postcomp_proper` | `fct_postcomp_proper` | [theories/Instance/Set/Functor.v](../../theories/Instance/Set/Functor.v) |
-| `functor_postcomp_resp` | `fct_postcomp_resp` | [theories/Instance/Set/Functor.v](../../theories/Instance/Set/Functor.v) |
-| `functor_precomp_proper` | `fct_precomp_proper` | [theories/Instance/Set/Functor.v](../../theories/Instance/Set/Functor.v) |
-| `functor_precomp_resp` | `fct_precomp_resp` | [theories/Instance/Set/Functor.v](../../theories/Instance/Set/Functor.v) |
+| `functor_postcomp_proper` | `fct_postcomp_proper` | [theories/Set/Category/Functor.v](../../theories/Set/Category/Functor.v) |
+| `functor_postcomp_resp` | `fct_postcomp_resp` | [theories/Set/Category/Functor.v](../../theories/Set/Category/Functor.v) |
+| `functor_precomp_proper` | `fct_precomp_proper` | [theories/Set/Category/Functor.v](../../theories/Set/Category/Functor.v) |
+| `functor_precomp_resp` | `fct_precomp_resp` | [theories/Set/Category/Functor.v](../../theories/Set/Category/Functor.v) |
 | `functor_product` | `fct_product` | [theories/Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
 | `functor_product_inv` | `fct_product_inv` | [theories/Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
 | `functor_product_inv_comp` | `fct_product_inv_comp` | [theories/Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
@@ -2074,13 +2074,13 @@ the [component split](#cartesian-functor-components).
 | `type_interp_exponential_comparison` | `type_interp_exp_cmp` | [theories/STLC/TypeInterpretation.v](../../theories/STLC/TypeInterpretation.v) |
 | `unchosen_set_cartesian_functor` | `unchosen_set_cartesian_fct` | [tests/Interfaces.v](../../tests/Interfaces.v) |
 | `unchosen_set_ccc_functor` | `unchosen_set_ccc_fct` | [tests/Interfaces.v](../../tests/Interfaces.v) |
-| `vertex_functor` | `VtxFctToFct` | [theories/Instance/Set/Vertex/Functor.v](../../theories/Instance/Set/Vertex/Functor.v) |
-| `vertex_functor_iso` | `vertex_fct_iso` | [theories/Instance/Set/Vertex/Functor.v](../../theories/Instance/Set/Vertex/Functor.v) |
-| `vertex_functor_ob_proper` | `vertex_fct_ob_proper` | [theories/Instance/Set/Vertex/Functor.v](../../theories/Instance/Set/Vertex/Functor.v) |
-| `vertex_functor_ob_resp` | `vertex_fct_ob_resp` | [theories/Instance/Set/Vertex/Functor.v](../../theories/Instance/Set/Vertex/Functor.v) |
+| `vertex_functor` | `VtxFctToFct` | [theories/Set/Vertex/Functor.v](../../theories/Set/Vertex/Functor.v) |
+| `vertex_functor_iso` | `vertex_fct_iso` | [theories/Set/Vertex/Functor.v](../../theories/Set/Vertex/Functor.v) |
+| `vertex_functor_ob_proper` | `vertex_fct_ob_proper` | [theories/Set/Vertex/Functor.v](../../theories/Set/Vertex/Functor.v) |
+| `vertex_functor_ob_resp` | `vertex_fct_ob_resp` | [theories/Set/Vertex/Functor.v](../../theories/Set/Vertex/Functor.v) |
 | `vertex_functor_reconstruction_computes` | `vertex_fct_reconstruction_computes` | [tests/Computations.v](../../tests/Computations.v) |
-| `vertex_functor_transport` | `vertex_fct_transport` | [theories/Instance/Set/Vertex/Functor.v](../../theories/Instance/Set/Vertex/Functor.v) |
-| `vertex_functor_transport_witness` | `vertex_fct_transport_witness` | [theories/Instance/Set/Vertex/Functor.v](../../theories/Instance/Set/Vertex/Functor.v) |
+| `vertex_functor_transport` | `vertex_fct_transport` | [theories/Set/Vertex/Functor.v](../../theories/Set/Vertex/Functor.v) |
+| `vertex_functor_transport_witness` | `vertex_fct_transport_witness` | [theories/Set/Vertex/Functor.v](../../theories/Set/Vertex/Functor.v) |
 | `yoneda_func_natural_functor` | `yoneda_func_natural_fct` | [theories/Cat/Yoneda.v](../../theories/Cat/Yoneda.v) |
 
 The record/naming checkpoint passed all 612 theory and 175 test modules with
@@ -2300,7 +2300,7 @@ work follows the separate user-authorized bundled-interface migration.
 ## Preserved interfaces and collisions
 
 - Keep source paths such as `Cat/Functor/Core.v`, `Cat/Adjunction.v` and
-  `Instance/Set/Vertex/Functor.v`. Import paths are not public declaration names.
+  `Set/Vertex/Functor.v`. Import paths are not public declaration names.
 - At the Batch 4 checkpoint, the structures were parameterized `MonoidalCat C`, `CartCat C`
   and `CCC C`; the historical name `MonoidalCategory C` in #38 is stale.
   This batch does not change their parameters, parents, fields or choices.
@@ -2533,7 +2533,7 @@ No compatibility aliases are retained.
 ## Vertex-functor package
 
 The Minks migration replaces the intermediate `vertex_fct` projection by
-`VtxFctToFct` in [Vertex.Functor](../../theories/Instance/Set/Vertex/Functor.v).
+`VtxFctToFct` in [Vertex.Functor](../../theories/Set/Vertex/Functor.v).
 `MakeVtxFct` takes the supplied functor and its fixed-functor
 `IsVtxFct` witness. `VtxFct_isVtxFct` extracts that same stored witness.
 `vertex_fct_ob_proper` and `vertex_fct_transport` now take this witness
@@ -2544,7 +2544,7 @@ projection or constructor alias is retained.
 
 The Minks migration replaces `vertex_labels` by the generated
 `VtxPresentationToSetC` view in
-[Vertex.Category](../../theories/Instance/Set/Vertex/Category.v).
+[Vertex.Category](../../theories/Set/Vertex/Category.v).
 `MakeVtxPresentation` takes the original label setoid and one `HasVtxAction`
 component. `VtxPresentation_hasVtxAction` is the stored component projection; the existing
 `vertex_ambient` and `vertex_action` fields now belong to that fixed-label
@@ -2556,7 +2556,7 @@ constructor are removed.
 ## Two-horn presentation package
 
 The Minks migration of
-[Vertex.Filling](../../theories/Instance/Set/Simplicial/Vertex/Filling.v)
+[Vertex.Filling](../../theories/Set/Simplicial/Vertex/Filling.v)
 replaces `Build_Horn2Presentation` by `MakeHorn2Presentation`.
 `HasHorn2Presentation T h` stores the three vertices, local horn and its
 realization witness for the supplied entire horn `h`. The complete

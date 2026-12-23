@@ -5,13 +5,14 @@ From Cats Require Import
   Cat.Exponential.Core
   Cat.CCC.Functor
   Cat.Functor.Exponential
-  Cat.Diagram.Core
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Exponential
-  Instance.Set.Terminal
-  Instance.Set.Initial
-  Instance.Bool.Group.
+  Cat.Diagram.Core.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Exponential
+  Terminal
+  Initial.
+From Cats Require Import Data.Bool.Group.
 
 (** * Weak Comparison Interfaces and Computation
 

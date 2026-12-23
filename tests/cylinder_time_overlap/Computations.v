@@ -1,6 +1,7 @@
+From Cats.Set.Simplicial Require Import
+  Homotopy.TimeOverlap
+  TriangleInput.
 From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.TimeOverlap
-  Instance.Set.Simplicial.TriangleInput
   Cat.Diagram.Core
   Cat.Core.
 From Stdlib Require Import

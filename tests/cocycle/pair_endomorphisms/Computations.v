@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairEndomorphisms
+From Cats Require Import Data.Bool.CocyclePairEndomorphisms
   Cat.Core Cat.Functor.Core Cat.Natural.
 Local Open Scope algebra_scope.
 Definition Shear : BoolPairEndCode := ((true, false), (true, true)).

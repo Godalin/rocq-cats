@@ -1,6 +1,6 @@
+From Cats.Set.Simplicial Require Import PrismOverlap.
 From Cats Require Import
-  Instance.Set.Simplicial.PrismOverlap
-  Instance.Bool.CocycleSphere
+  Data.Bool.CocycleSphere
   Cat.Diagram.Core
   Cat.Core.
 

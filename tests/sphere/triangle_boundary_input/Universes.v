@@ -1,6 +1,6 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.SphereTriangleInput
-  Instance.Set.Simplicial.TriangleIteration.
+From Cats.Set.Simplicial Require Import
+  Homotopy.SphereTriangleInput
+  TriangleIteration.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

@@ -3,9 +3,10 @@ From Cats Require Import
   STLC.RenamingCategory
   STLC.NormalPresheaf
   Cat.Functor.Core
-  Cat.Natural
-  Instance.Set.Core
-  Instance.Set.Hom.
+  Cat.Natural.
+From Cats.Set.Category Require Import
+  Core
+  Hom.
 
 (** * Raw Terms under All Substitutions *)
 

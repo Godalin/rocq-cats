@@ -3,13 +3,16 @@ From Cats.Set Require Import Constant.
 From Cats Require Import
   Cat.Core
   Cat.Terminal
-  Cat.Section
-  Instance.Set.Core
-  Instance.Set.Initial
-  Instance.Set.CwF
-  Instance.Set.EmptyTypes
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Section
+  Cat.Section.
+From Cats.Set.Category Require Import
+  Core
+  Initial
+  CwF
+  EmptyTypes.
+From Cats.Set.Fam Require Import
+  Core
+  Section.
+From Cats Require Import
   DTT.CwF
   DTT.Context.Section
   DTT.Context.Pullback

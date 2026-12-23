@@ -1,5 +1,6 @@
-From Cats Require Import Instance.Set.Simplicial.Cocycle.ProductNaturality
-  Cat.Functor.FiniteProducts Instance.Set.Product.
+From Cats.Set.Simplicial Require Import Cocycle.ProductNaturality.
+From Cats Require Import Cat.Functor.FiniteProducts.
+From Cats.Set.Category Require Import Product.
 
 Section IndependentSizes.
 Universes e h o l u p.

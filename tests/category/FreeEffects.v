@@ -3,15 +3,18 @@ From Cats Require Import
   Cat.Monoidal.Cartesian
   Cat.Profunctor.Promonad.Free
   Cat.Profunctor.Promonad.RoundTrip
-  Instance.Bool.Group
-  Instance.Set.Colimit
-  Instance.Set.Core
-  Instance.Set.Day
-  Instance.Set.FreeApplicative
-  Instance.Set.Product
-  Instance.Set.Terminal
-  Instance.Set.State
-  Instance.Set.Writer.
+  Data.Bool.Group.
+From Cats.Set.Category Require Import
+  Colimit
+  Core
+  Day.
+From Cats.Set.Computational Require Import FreeApplicative.
+From Cats.Set.Category Require Import
+  Product
+  Terminal.
+From Cats.Set.Computational Require Import
+  State
+  Writer.
 From CatsTests.profunctor Require Import
   StrongCoherence.
 

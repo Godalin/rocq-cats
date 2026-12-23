@@ -1,5 +1,4 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.SphereMap.
+From Cats.Set.Simplicial Require Import Homotopy.SphereMap.
 
 Local Open Scope nat_scope.
 

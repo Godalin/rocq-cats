@@ -5,8 +5,8 @@ From Cats Require Import
   Cat.CatCat
   Cat.CCC.Core
   Cat.CCC.Functor
-  Cat.CCC.Category
-  Instance.Set.Core.
+  Cat.CCC.Category.
+From Cats.Set.Category Require Import Core.
 From CatsTests.category Require Import
   BundledCartesian.
 

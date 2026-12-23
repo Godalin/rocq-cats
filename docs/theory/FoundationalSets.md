@@ -9,7 +9,7 @@ functions, proof irrelevance, UIP, choice and resizing axioms are not required.
 ## Modules and dependencies
 
 ```text
-Meta → Set.Core → Set.Morphism → Cat.Core → Instance.Set.Core
+Meta → Set.Core → Set.Morphism → Cat.Core → Set.Category.Core
 ```
 
 | Module | Responsibility |
@@ -17,10 +17,10 @@ Meta → Set.Core → Set.Morphism → Cat.Core → Instance.Set.Core
 | [Set/Core.v](../../theories/Set/Core.v) | `SetC`, carrier, designated equality, equivalence laws, `≈S` and `[≈S]` |
 | [Set/Morphism.v](../../theories/Set/Morphism.v) | Respectful maps, pointwise equality, function sets, identities, composition and their laws |
 | [Cat/Core.v](../../theories/Cat/Core.v) | Categories with native hom-sets, hom composition and its respectful maps |
-| [Instance/Set/Core.v](../../theories/Instance/Set/Core.v) | The concrete category `SetCat` |
+| [Set/Category/Core.v](../../theories/Set/Category/Core.v) | The concrete category `SetCat` |
 
 Neither foundational set module imports categories. `Cat.Core` exports the
-set API. `Instance.Set.Core` depends only on `Cat.Core`, and clients import
+set API. `Set.Category.Core` depends only on `Cat.Core`, and clients import
 model extensions individually.
 
 To use sets independently of categories, write:

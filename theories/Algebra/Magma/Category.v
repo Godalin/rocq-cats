@@ -5,8 +5,8 @@ From Cats Require Export
   Cat.Functor.Core.
 From Cats Require Import
   Cat.Induced
-  Cat.Restricted
-  Instance.Set.Core.
+  Cat.Restricted.
+From Cats.Set.Category Require Import Core.
 
 (** * Endomorphism Magmas *)
 

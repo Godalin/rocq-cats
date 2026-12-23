@@ -1,7 +1,7 @@
-From Cats Require Import
-  Instance.Set.Core
-  Instance.Set.Group
-  Instance.Bool.Group.
+From Cats.Set.Category Require Import
+  Core
+  Group.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.algebra Require Import
   GroupExtensions.
 

@@ -1,8 +1,8 @@
 From Cats Require Import
   Cat.Core
   Cat.Functor.Core
-  Cat.Pullback
-  Instance.Set.Core.
+  Cat.Pullback.
+From Cats.Set.Category Require Import Core.
 
 (** * Coherent Display Maps over a Type Presheaf
 

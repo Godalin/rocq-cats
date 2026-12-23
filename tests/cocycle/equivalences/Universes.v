@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocycleEquivalences.
+From Cats Require Import Data.Bool.CocycleEquivalences.
 
 Section IndependentSizes.
 Universes e h o l u p.

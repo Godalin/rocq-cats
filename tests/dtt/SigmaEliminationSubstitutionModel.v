@@ -1,6 +1,16 @@
 From Cats Require Import
-  Cat.Core Cat.Functor.Core Instance.Set.Core Instance.Set.Fam.Core Instance.Set.Fam.Section
-  DTT.CwF DTT.Context.Pullback DTT.Sigma DTT.SigmaElimination DTT.SigmaSubstitution
+  Cat.Core
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Section.
+From Cats Require Import
+  DTT.CwF
+  DTT.Context.Pullback
+  DTT.Sigma
+  DTT.SigmaElimination
+  DTT.SigmaSubstitution
   DTT.SigmaEliminationSubstitution.
 From CatsTests.dtt Require Import UnitModel SigmaModel.
 Local Existing Instance EC.
@@ -35,7 +45,8 @@ Definition supplied_boundary
   := sigma_elim_sub E Neg model_sigma motive e branch.
 
 From Cats.Set Require Import Constant.
-From Cats Require Import Instance.Set.CwF DTT.Context.Isomorphism.
+From Cats.Set.Category Require Import CwF.
+From Cats Require Import DTT.Context.Isomorphism.
 From CatsTests.dtt Require Import CompositionTransport.
 Definition TokenEl := ConstFamS Tokens BoolS.
 Definition TT := CodeTyTmF TokenEl.

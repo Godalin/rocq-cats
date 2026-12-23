@@ -1,5 +1,5 @@
 From Cats Require Import
-  Instance.Bool.CocycleAllMaps.
+  Data.Bool.CocycleAllMaps.
 
 Section IndependentSizes.
 Universes e h o l u p.

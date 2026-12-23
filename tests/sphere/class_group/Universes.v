@@ -1,5 +1,4 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.SphereGroup.
+From Cats.Set.Simplicial Require Import Homotopy.SphereGroup.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

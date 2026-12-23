@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairCompleteConjugacy Instance.Bool.CocycleModel
+From Cats Require Import Data.Bool.CocyclePairCompleteConjugacy Data.Bool.CocycleModel
  Cat.Core Cat.Isomorphism Cat.Functor.Core Cat.Natural Algebra.Monoid.Conjugation.
 Definition Z := BoolPairEndDecode BoolPairEndZero.
 Definition P := BoolPairEndDecode BoolPairEndProjection.

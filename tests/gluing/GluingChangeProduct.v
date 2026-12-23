@@ -2,11 +2,12 @@ From Cats Require Import
   Cat.Gluing.ChangeProduct
   Cat.Diagram.Core
   Cat.Morphism
-  Cat.Functor.Cartesian
-  Instance.Set.Core
-  Instance.Set.Terminal
-  Instance.Set.Product
-  Instance.Bool.Group.
+  Cat.Functor.Cartesian.
+From Cats.Set.Category Require Import
+  Core
+  Terminal
+  Product.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.gluing Require Import
   Gluing.
 

@@ -217,10 +217,12 @@ See the [documentation index](docs/README.md) for the theory guides and developm
 - For mathematical illustrations, follow the
   [PDF diagram requirements](docs/development/ExportRequirements.md#learning-paths-and-mathematical-diagrams):
   use native TikZ-cd in coqdoc; defer webpage diagrams unless explicitly requested.
-- Foundational sets and respectful maps belong under `Set/`, without category
-  dependencies. Abstract interfaces and general constructions belong with their
-  theories; concrete models belong under `Instance/<base>/`. Keep `Instance.Set.Core`
-  dependent only on `Cat.Core`; import extensions individually.
+- Organize models by mathematical subject. Keep concrete carriers and
+  their structures under `Data/<carrier>/`. Keep categories of structures
+  with their theories, including `Algebra/Ring/Category.v` and `Set/Category/`.
+  Foundational setoids and respectful maps must remain independent of
+  categories. Keep `Set.Category.Core` dependent only on `Cat.Core` and
+  import extensions individually.
 - When a theory has a subdirectory for extensions, keep its foundational module
   in `<Theory>/Core.v`, rather than a same-name file beside the directory.
 - Inspect Git status and preserve user work. When asked to save experiments,
@@ -388,7 +390,7 @@ See the [documentation index](docs/README.md) for the theory guides and developm
 - Name concrete Applicative values with an `A` suffix, such as `ReaderA`.
   Use `Applicative` for the packed structure and `HasApplicative` for its mixin; underlying functor values
   retain the `F` suffix.
-- Name concrete model modules after the model, such as `Instance/Set/Reader.v`.
+- Name concrete model modules after the model, such as `Set/Computational/Reader.v`.
   Keep shared interface theory in its theory modules, such as `Cat/Applicative/`.
 - For sequencing laws, use contextual equations such as `monad_pair_pre`
   before unfolding computations stored as ordinary context. Unrestricted
@@ -397,7 +399,7 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   and verify concrete reductions after import.
 - Expose pointwise inverse laws with an abstract value before applying
   them to large lifted computations, as in
-  [static_recovery_inv_l](theories/Instance/Set/StaticArrow.v).
+  [static_recovery_inv_l](theories/Set/Computational/StaticArrow.v).
   Apply these lemmas and explicitly instantiated functor laws to the computed
   values; extracting inverse-witness equations directly can normalize the
   entire computation. Keep the maps transparent.

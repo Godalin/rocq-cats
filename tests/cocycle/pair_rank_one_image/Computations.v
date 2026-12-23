@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairRankOneImage Instance.Bool.CocycleModel
+From Cats Require Import Data.Bool.CocyclePairRankOneImage Data.Bool.CocycleModel
  Cat.Core Cat.Morphism Cat.Functor.Core Cat.Natural.
 Definition A := BoolPairEndDecode BoolPairNilpotentCode.
 Definition Rank : BoolPairEndRank (BoolPairEndEncode A) = PairRankOne := eq_refl.

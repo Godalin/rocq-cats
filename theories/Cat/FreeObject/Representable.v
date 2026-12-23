@@ -1,10 +1,10 @@
 From Cats Require Export
   Cat.FreeObject.Adjunction.
-From Cats Require Import
-  Instance.Set.Core
-  Instance.Set.Hom
-  Instance.Set.Lift
-  Instance.Set.Representable.
+From Cats.Set.Category Require Import
+  Core
+  Hom
+  Lift
+  Representable.
 
 (** * Free Objects and Pointwise Representability
 

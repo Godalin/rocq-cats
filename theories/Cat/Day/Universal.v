@@ -3,9 +3,10 @@ From Cats Require Import
   Cat.Functor.Core
   Cat.Functor.Product
   Cat.Natural
-  Cat.Coend.Core
-  Instance.Set.Core
-  Instance.Set.Product.
+  Cat.Coend.Core.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 From Cats Require Export
   Cat.Day.Map.
 

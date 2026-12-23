@@ -1,8 +1,8 @@
 From Cats Require Import
   Cat.Core
-  Cat.Profunctor.Promonad.MapComposition
-  Instance.Set.Core
-  Instance.Bool.Group.
+  Cat.Profunctor.Promonad.MapComposition.
+From Cats.Set.Category Require Import Core.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.profunctor Require Import
   PromonadInverse
   PromonadMap.

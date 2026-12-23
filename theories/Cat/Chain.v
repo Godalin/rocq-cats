@@ -3,7 +3,7 @@ From Cats Require Export
 From Cats Require Import
   Cat.Functor.Core
   Cat.Natural
-  Instance.Nat.Order.
+  Data.Nat.Order.
 
 Local Open Scope nat_scope.
 

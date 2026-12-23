@@ -1,6 +1,6 @@
 From Cats Require Import
   Algebra.Group.Cocycle
-  Instance.Bool.Commutative.
+  Data.Bool.Commutative.
 
 Local Open Scope algebra_scope.
 

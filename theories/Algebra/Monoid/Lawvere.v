@@ -1,11 +1,10 @@
 From Stdlib Require Import Lists.List.
-From Cats Require Export
-  Instance.Set.Word
-  Cat.Product.Indexed.
+From Cats.Set.Category Require Export Word.
+From Cats Require Export Cat.Product.Indexed.
 From Cats Require Import
   Cat.Induced
-  Cat.Monad.Kleisli
-  Instance.Set.Core.
+  Cat.Monad.Kleisli.
+From Cats.Set.Category Require Import Core.
 From Cats.Set Require Import Constant.
 From Cats.Set Require Export Finite.
 

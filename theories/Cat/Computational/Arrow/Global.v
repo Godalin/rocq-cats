@@ -1,12 +1,12 @@
 From Cats Require Export
   Cat.Computational.Arrow.Pairing
   Cat.Monoidal.Functor.
-From Cats Require Import
-  Cat.Cartesian.Core
-  Instance.Set.Core
-  Instance.Set.Hom
-  Instance.Set.Terminal
-  Instance.Set.Product.
+From Cats Require Import Cat.Cartesian.Core.
+From Cats.Set.Category Require Import
+  Core
+  Hom
+  Terminal
+  Product.
 
 Local Open Scope computation_scope.
 Local Open Scope monoidal_scope.

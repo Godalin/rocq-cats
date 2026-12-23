@@ -8,10 +8,11 @@ From Cats Require Import
   Cat.Natural
   Cat.Product.Core
   Cat.Exponential.Core
-  Cat.Equivalence.CCC
-  Instance.Set.Core
-  Instance.Set.CCC
-  Instance.Bool.Group.
+  Cat.Equivalence.CCC.
+From Cats.Set.Category Require Import
+  Core
+  CCC.
+From Cats Require Import Data.Bool.Group.
 
 (** Importing transport constructors must not select a concrete CCC model. *)
 

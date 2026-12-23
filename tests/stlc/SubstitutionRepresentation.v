@@ -4,8 +4,8 @@ From Cats Require Import
   STLC.Set
   Cat.Core
   Cat.Product.Core
-  Cat.Natural
-  Instance.Set.Hom.
+  Cat.Natural.
+From Cats.Set.Category Require Import Hom.
 
 (** * Full-Substitution Syntax Consumers *)
 

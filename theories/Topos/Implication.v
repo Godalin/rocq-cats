@@ -6,9 +6,11 @@ From Cats Require Import
   Cat.EqualizerMorphism
   Cat.Pullback
   Cat.Morphism
-  Cat.SubobjectIntersection
-  Instance.Set.Subobject
-  Instance.Set.SubobjectRestriction
+  Cat.SubobjectIntersection.
+From Cats.Set.Category Require Import
+  Subobject
+  SubobjectRestriction.
+From Cats Require Import
   Topos.Sub
   Topos.Representation
   Topos.Conjunction

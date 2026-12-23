@@ -2,12 +2,13 @@ From Cats Require Export STLC.NormalPresheaf.
 From Cats Require Import
   Cat.Functor.Core
   Cat.Functor.Product
-  Cat.Diagram.Core
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Terminal
-  Instance.Set.Lift
-  Cat.Presheaf.Kripke.
+  Cat.Diagram.Core.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Terminal
+  Lift.
+From Cats Require Import Cat.Presheaf.Kripke.
 
 (** * Semantic Values for Normalization
 

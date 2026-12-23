@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocycleConjugationChange
+From Cats Require Import Data.Bool.CocycleConjugationChange
   Cat.Core Cat.Functor.Core Cat.Natural.
 Local Open Scope algebra_scope.
 Definition I := CocycleTransportCoreIso BoolTripleSwap12N bool_triple_swap12_equivalence.

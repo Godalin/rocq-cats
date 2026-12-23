@@ -1,5 +1,5 @@
+From Cats.Set.Simplicial Require Import Vertex.HomotopyInv.
 From Cats Require Import
-  Instance.Set.Simplicial.Vertex.HomotopyInv
   Cat.Core
   Cat.Functor.Core
   Cat.Natural.

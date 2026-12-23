@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocycleInvertibility Instance.Bool.CocycleEquivalences.
+From Cats Require Import Data.Bool.CocycleInvertibility Data.Bool.CocycleEquivalences.
 Definition Triangle : BoolPairCocycleModel 2
   := two_cocycle_triangle_resp (M := BoolPairMonoid) (true, false).
 Definition RecoveredInverse := CocycleFullInverseF BoolPairSwapF bool_pair_swap_fully_faithful.

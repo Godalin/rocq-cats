@@ -5,11 +5,12 @@ From Cats Require Import
   Cat.Diagram.Core
   Cat.Product.Core
   Cat.Terminal
-  Cat.Functor.FiniteProducts
-  Instance.Set.Core
-  Instance.Set.Lift
-  Instance.Set.Product
-  Instance.Set.Terminal.
+  Cat.Functor.FiniteProducts.
+From Cats.Set.Category Require Import
+  Core
+  Lift
+  Product
+  Terminal.
 
 (** * Selected Witnesses in the Specified Relation Family *)
 

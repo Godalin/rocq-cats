@@ -2,9 +2,9 @@ From Cats Require Import
   Cat.Functor.ObjectEquality
   Cat.Bicategory.Thin
   Cat.Bicategory.Strict
-  Cat.Bicategory.Core
-  Instance.Set.Vertex.Core
-  Instance.Nat.TwoCat.
+  Cat.Bicategory.Core.
+From Cats.Set.Vertex Require Import Core.
+From Cats Require Import Data.Nat.TwoCat.
 
 Local Open Scope bicat_scope.
 

@@ -1,6 +1,6 @@
+From Cats.Set.Simplicial Require Import TriangleIteration.
 From Cats Require Import
-  Instance.Set.Simplicial.TriangleIteration
-  Instance.Bool.CocycleKan
+  Data.Bool.CocycleKan
   Cat.Diagram.Core
   Cat.Core.
 From Stdlib Require Import

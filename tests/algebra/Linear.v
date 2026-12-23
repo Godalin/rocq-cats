@@ -2,7 +2,7 @@ From Cats Require Import
   Algebra.Linear.Presentation
   Algebra.Linear.Product
   Algebra.Linear.Restriction
-  Instance.Bool.Field.
+  Data.Bool.Field.
 
 Local Open Scope ring_scope.
 Local Open Scope linear_scope.

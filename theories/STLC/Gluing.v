@@ -1,12 +1,12 @@
-From Cats Require Export
-  STLC.Normalization
-  Instance.Set.RelationGluing.
+From Cats Require Export STLC.Normalization.
+From Cats.Set.Category Require Export RelationGluing.
 From Cats Require Import
   STLC.LogicalRelation
-  STLC.EvaluationEquivalence
-  Instance.Set.Core
-  Instance.Set.Lift
-  Cat.Presheaf.Kripke.
+  STLC.EvaluationEquivalence.
+From Cats.Set.Category Require Import
+  Core
+  Lift.
+From Cats Require Import Cat.Presheaf.Kripke.
 
 (** * A Relation Gluing Model for Normalization
 

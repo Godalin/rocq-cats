@@ -1,5 +1,5 @@
+From Cats.Set.Category Require Import Core.
 From Cats Require Import
-  Instance.Set.Core
   Cat.Functor.Core
   Cat.Natural.
 

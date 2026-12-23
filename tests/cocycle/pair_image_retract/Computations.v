@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairImageRetract Instance.Bool.CocycleModel
+From Cats Require Import Data.Bool.CocyclePairImageRetract Data.Bool.CocycleModel
  Cat.Core Cat.Functor.Core Cat.Natural.
 Definition A := BoolPairEndDecode BoolPairNilpotentCode.
 Definition P := BoolPairImageProjector A.

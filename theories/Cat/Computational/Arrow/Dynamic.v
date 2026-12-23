@@ -9,16 +9,17 @@ From Cats Require Import
   Cat.Induced
   Cat.Functor.FullyFaithful
   Cat.Adjunction
-  Cat.Monad.Adjunction
-  Instance.Set.Core
-  Instance.Set.Terminal
-  Instance.Set.Product
-  Instance.Set.Cartesian
-  Instance.Set.Arrow
-  Instance.Set.Hom
-  Instance.Set.Strength
-  Instance.Set.Monoid
-  Instance.Set.KleisliApply.
+  Cat.Monad.Adjunction.
+From Cats.Set.Category Require Import
+  Core
+  Terminal
+  Product
+  Cartesian.
+From Cats.Set.Computational Require Import Arrow.
+From Cats.Set.Category Require Import Hom.
+From Cats.Set.Computational Require Import Strength.
+From Cats.Set.Category Require Import Monoid.
+From Cats.Set.Computational Require Import KleisliApply.
 From Cats.Set Require Import
   Constant.
 

@@ -1,17 +1,20 @@
 From Cats Require Import
   Cat.Computational.Arrow.Dynamic
   Cat.Computational.Arrow.Static
-  Instance.Bool.Group
-  Instance.Set.Arrow
-  Instance.Set.CCC
-  Instance.Set.Core
-  Instance.Set.KleisliRecovery
-  Instance.Set.Monoid
-  Instance.Set.Product
-  Instance.Set.Reader
-  Instance.Set.State
-  Instance.Set.StaticArrow
-  Instance.Set.WellPointed.
+  Data.Bool.Group.
+From Cats.Set.Computational Require Import Arrow.
+From Cats.Set.Category Require Import
+  CCC
+  Core.
+From Cats.Set.Computational Require Import KleisliRecovery.
+From Cats.Set.Category Require Import
+  Monoid
+  Product.
+From Cats.Set.Computational Require Import
+  Reader
+  State
+  StaticArrow.
+From Cats.Set.Category Require Import WellPointed.
 From Cats.Set Require Import
   Constant.
 

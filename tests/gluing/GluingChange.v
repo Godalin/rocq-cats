@@ -2,10 +2,11 @@ From Cats Require Import
   Cat.Gluing.Change
   Cat.Pullback
   Cat.Morphism
-  Cat.Diagram.Arrow
-  Instance.Set.Core
-  Instance.Set.Terminal
-  Instance.Bool.Group.
+  Cat.Diagram.Arrow.
+From Cats.Set.Category Require Import
+  Core
+  Terminal.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.gluing Require Import
   Gluing
   GluingFibration.

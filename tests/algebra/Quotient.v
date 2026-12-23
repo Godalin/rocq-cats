@@ -1,6 +1,6 @@
 From Cats Require Import
   Algebra.Group.Quotient
-  Instance.Bool.Group.
+  Data.Bool.Group.
 From Cats.Set Require Import
   Constant.
 

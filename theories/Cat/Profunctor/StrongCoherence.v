@@ -2,9 +2,8 @@ From Cats Require Export
   Cat.Profunctor.StrongAssociator
   Cat.Profunctor.StrongUnit
   Cat.Profunctor.Coherence.
-From Cats Require Import
-  Cat.Monoidal.Bifct
-  Instance.Set.Core.
+From Cats Require Import Cat.Monoidal.Bifct.
+From Cats.Set.Category Require Import Core.
 
 Local Open Scope monoidal_scope.
 Local Open Scope prof_scope.

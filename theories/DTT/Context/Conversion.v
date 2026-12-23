@@ -3,9 +3,9 @@ From Cats Require Import
   Cat.Functor.Core
   DTT.CwF
   DTT.Context.Extension.
-From Cats Require Import
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Cat.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
 
 (** * Context Extensions along Designated Type Equality *)
 

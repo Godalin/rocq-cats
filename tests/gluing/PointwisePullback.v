@@ -4,9 +4,10 @@ From Cats Require Import
   Cat.Functor.Pullback
   Cat.Induced
   Cat.Natural
-  Cat.Pullback
-  Instance.Set.Core
-  Instance.Set.Pullback.
+  Cat.Pullback.
+From Cats.Set.Category Require Import
+  Core
+  Pullback.
 From CatsTests.gluing Require Import
   Gluing.
 

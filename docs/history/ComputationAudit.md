@@ -111,7 +111,7 @@ mapping law and the pure argument in interchange are fixed global values
 pulled back into the context. The equations use designated hom equality and
 retain Type-valued witnesses; they do not equate functor or law records.
 
-The explicitly selected [ReaderA](../../theories/Instance/Set/Reader.v)
+The explicitly selected [ReaderA](../../theories/Set/Computational/Reader.v)
 uses respectful maps, constant functions and pointwise pairing. Postcomposition
 reuses the foundational composition laws. Its environment equality level is
 separate, and a small environment permits the ambient carrier universe to be
@@ -231,7 +231,7 @@ functor, commutativity, exponential objects or invertible tensorator is
 assumed. With chosen exponentials, the existing application construction
 and four classical laws apply directly to `MonadA`.
 
-The explicit [State model](../../theories/Instance/Set/State.v) supplies the
+The explicit [State model](../../theories/Set/Computational/State.v) supplies the
 ordinary `StateM`, coherent `StateStrength` and `StateStrongM`; `StateA`
 is derived solely by the general conversion. No second set of model-specific
 Applicative laws is proved. State and ambient equality/carrier levels remain
@@ -388,7 +388,7 @@ existing sequencing simplifier now live in `Cat.Monad.Context`; the old
 Applicative proof uses the same simplifier without changing its operations.
 All proof-only opacity is local and restored.
 
-The explicit [StateArrow](../../theories/Instance/Set/State.v) reuses
+The explicit [StateArrow](../../theories/Set/Computational/State.v) reuses
 `StateStrongM` and the general Kleisli construction, with no model-specific
 Arrow law proofs or global chosen-instance registration. Temporary checks
 cover both strict base/computation hom-equality orders, both strict state
@@ -584,7 +584,7 @@ naturality obligations use `Qed`. The temporary constructor and
 semigroupal probes check definitional equality of data projections,
 instance search, independent universes and assumptions.
 
-The identity law of [`FctPsh`](../../theories/Instance/Set/Functor.v)
+The identity law of [`FctPsh`](../../theories/Set/Category/Functor.v)
 is a computational exception. Its lifted natural isomorphism has an inverse
 component that `nerve_identity_inverse_computes` projects and reduces.
 The probe-presheaf comparison obligations retain `Defined`.
@@ -1048,7 +1048,7 @@ static/dynamic syntax comparison and Day/strong-profunctor results remain
 open.
 
 The new strict-level probes exposed an existing restriction in
-[Reader](../../theories/Instance/Set/Reader.v): its helpers and upper packaging
+[Reader](../../theories/Set/Computational/Reader.v): its helpers and upper packaging
 had identified the environment's universes with ambient ones, despite the
 underlying `ReaderF` keeping them independent. Separate helper parameters
 and explicit levels on the tensorator, pure transformation, lax structure
@@ -1242,13 +1242,13 @@ This slice continues on `monoidal-cat-view` from the validated integrated
 baseline `89580d6ee75110d30fc4a82d6c60fb44f28aabc1`. The reusable
 terminal-input Hom/lax foundation was delivered independently in
 [078ba8f](https://github.com/Godalin/rocq-cats/commit/078ba8fe97f04fdc885579b3a44bd3a4af32e465).
-[The setoid adapter](../../theories/Instance/Set/Arrow.v) supplies `ArrowA`
+[The setoid adapter](../../theories/Set/Computational/Arrow.v) supplies `ArrowA`
 using that same lax structure and pure constant arrows. Computation hom
 carrier/equality levels match the ambient setoid levels; computation
 objects retain an independent universe. No Monad, strength or exponentials
 are required by this adapter. Imports enable no chosen model structure.
 
-[Static recovery](../../theories/Instance/Set/StaticArrow.v) works in the
+[Static recovery](../../theories/Set/Computational/StaticArrow.v) works in the
 existing closed setoid model at a common carrier/equality level. It reuses
 two exponential-unit isomorphisms to compare the recovered and original
 Applicatives by a transparent natural isomorphism. Both transformations
@@ -1347,7 +1347,7 @@ composition and context extension preserve the specified computation
 Hom equality. No Monad, strength, effect interchange or representation
 as a value-category endofunctor is assumed by this generic theory.
 
-[StaticInterpret](../../theories/Instance/Set/StaticInterpret.v) packages the
+[StaticInterpret](../../theories/Set/Computational/StaticInterpret.v) packages the
 comparison as `StaticInterpretF`, from the static category of the Arrow's
 extracted Applicative into the original computation category. Its object
 map is the original pure object map; no object-map injectivity or unused
@@ -1402,7 +1402,7 @@ respectfulness and the inverse laws. The two composites have natural
 isomorphisms with identity components. No ambient object representatives or
 additional choice principle are required.
 
-[Setoid isomorphisms](../../theories/Instance/Set/Isomorphism.v) now also
+[Setoid isomorphisms](../../theories/Set/Category/Isomorphism.v) now also
 construct an inverse from supplied Type-valued unique fibers. This uses
 specified setoid equality. A native Hom isomorphism in one `SetCat` has a
 common ambient bound, so the general inverse functor directly uses fullness
@@ -1433,7 +1433,7 @@ products and exponentials, the criterion follows from the existing
 terminal-input value/function inverse. No setoid-base or well-pointedness
 assumption is required for this general example.
 
-[The setoid client](../../theories/Instance/Set/StaticRepresentation.v)
+[The setoid client](../../theories/Set/Computational/StaticRepresentation.v)
 proves equivalence with full faithfulness of the existing static interpreter
 by composing its Hom map with the existing exponential-unit isomorphism.
 It reuses the native Hom-isomorphism criterion at the stated common closed-
@@ -1484,7 +1484,7 @@ structure records.
 This independently reusable prerequisite continues on `monoidal-cat-view`
 from `57f7fa1`, with integrated baseline
 `c1af57cf89da5fb696a4aad6fa3a40eda6bd7a90` unchanged.
-[Setoid strength](../../theories/Instance/Set/Strength.v) proves that every
+[Setoid strength](../../theories/Set/Computational/Strength.v) proves that every
 supplied cartesian tensorial strength pairs a fixed ordinary context value
 with the functor's result. Naturality and the unit equation suffice; the
 proof uses no Monad or exponential, and compares values in specified
@@ -1530,14 +1530,14 @@ The interface explicitly matches computation hom carrier/equality levels
 with its ambient setoids; its computation-object size is independent.
 No selected exponential is needed. This is a native setoid presentation,
 not a construction of internal computation-hom objects in every CCC.
-[Kleisli dynamic application](../../theories/Instance/Set/KleisliApply.v)
+[Kleisli dynamic application](../../theories/Set/Computational/KleisliApply.v)
 uses respectful evaluation with the exact existing Arrow of an arbitrary
 supplied strong Monad. Its input-substitution proof reuses pointwise
 strength and ordinary Kleisli extension, so it works with that supplied
 strength rather than replacing it by a concrete implementation. For
 native Kleisli homs to be input objects, this client uses the stated common
 carrier/equality bound. The underlying ordinary Monad is unchanged.
-[StateArrowApply](../../theories/Instance/Set/State.v) is the explicit model
+[StateArrowApply](../../theories/Set/Computational/State.v) is the explicit model
 value, retaining independent state carrier/equality levels below that
 bound. All computation data remain transparent.
 
@@ -1642,7 +1642,7 @@ by an identity-component natural isomorphism. The unit agrees with the
 existing pure global value; multiplication and extension are dynamic
 composition. No Monad axiom is reproved for a concrete model.
 
-[KleisliRecoveryIso](../../theories/Instance/Set/KleisliRecovery.v) recovers
+[KleisliRecoveryIso](../../theories/Set/Computational/KleisliRecovery.v) recovers
 the original supplied Monad from its `KleisliArrowApply`. Evaluation at
 the singleton and constant computation give transparent inverse natural
 transformations. Both preserve unit and multiplication, including the
@@ -1689,7 +1689,7 @@ Continue the authorized serial #35 task on `monoidal-cat-view` from
 uses inverse transposition and counit multiplication to preserve composition.
 Its Type-valued full-faithfulness witness keeps transposes as preimages;
 it does not assert essential surjectivity onto an arbitrary adjunction
-target. [Explicit setoid strength](../../theories/Instance/Set/Strength.v)
+target. [Explicit setoid strength](../../theories/Set/Computational/Strength.v)
 maps pairing with an ordinary fixed value through any endofunctor. Functor
 laws give naturality/coherence, while unit and multiplication naturality
 give an explicit strong view of any supplied setoid Monad. Neither import
@@ -1829,7 +1829,7 @@ natural isomorphism preserves all operations in both directions. Computation
 object, native carrier and equality levels remain independent. This part needs
 neither exponentials nor the common native size bound used by application models.
 
-[Native Kleisli compatibility](../../theories/Instance/Set/KleisliApplicative.v)
+[Native Kleisli compatibility](../../theories/Set/Computational/KleisliApplicative.v)
 retains the existing native recovery model's common carrier/equality bound.
 It repackages the original evaluation/constant components on the actual
 Applicative functors and reuses their naturality and inverses, rather than
@@ -1837,7 +1837,7 @@ requiring definitional equality of functor law records. It preserves the
 original supplied strength and ordered pairing. Both comparison triangles
 commute with Monad recovery. Composing the comparisons proves forward and
 inverse Applicative preservation for the recovered Monad with canonical
-strength. [Static recovery](../../theories/Instance/Set/StaticArrow.v) exposes its
+strength. [Static recovery](../../theories/Set/Computational/StaticArrow.v) exposes its
 previously proved comparisons through the shared preservation predicate.
 
 Proofs first compare explicitly typed abstract computation values, cancel
@@ -1957,11 +1957,11 @@ coproducts to opposite products and reuses the same end construction, including
 its universal mediator and uniqueness proof. It does not build a second
 universal-property proof or compare duplicate constructions.
 
-The explicit [setoid end model](../../theories/Instance/Set/End.v) reuses
+The explicit [setoid end model](../../theories/Set/Category/End.v) reuses
 dependent products and equalizers. Sufficient bounds for this construction
 are that the index category's object and hom-carrier levels fit its target
 equality level, which in turn fits the target carrier level. The explicit
-[setoid coend model](../../theories/Instance/Set/Coend.v) reuses indexed sums
+[setoid coend model](../../theories/Set/Category/Coend.v) reuses indexed sums
 and generated coequalizer equality. Here the index object and hom-carrier
 levels fit the target carrier level, which fits the target equality level;
 generated equality may retain intermediate representatives. In both models
@@ -2007,7 +2007,7 @@ hold in the specified natural-transformation equality, and an extension is
 unique with its prescribed restriction. All maps and witnesses remain
 transparent; no equality of functions or law fields is used.
 
-The [explicit setoid model](../../theories/Instance/Set/Day.v) reuses the
+The [explicit setoid model](../../theories/Set/Category/Day.v) reuses the
 integrated setoid coend model. Sufficient bounds are `o,h ≤ u ≤ p` and
 `e ≤ p`, where `o,h,e` are base object, hom-carrier and hom-equality levels
 and `u,p` are target carrier/equality levels. The Hom weight explains the
@@ -2064,7 +2064,7 @@ profunctors and the required free constructions remain subsequent work.
 
 ### Products preserve specified setoid coends
 
-The [product/coend construction](../../theories/Instance/Set/CoendProduct.v)
+The [product/coend construction](../../theories/Set/Category/CoendProduct.v)
 assumes only a selected coend of a setoid-valued bifunctor and a fixed
 setoid parameter. A respectful family of cowedges descends separately at
 each parameter. Respectfulness of the resulting map in both coordinates
@@ -2298,7 +2298,7 @@ free constructions remain subsequent stages of the broader semantic line.
 
 ### Native setoid pure as a prerequisite for the Applicative–Day connection
 
-[Native lax Applicatives](../../theories/Instance/Set/LaxApplicative.v) recover
+[Native lax Applicatives](../../theories/Set/Computational/LaxApplicative.v) recover
 pure values from the unit of a cartesian lax setoid endofunctor. First,
 `SetPureN` maps any specified singleton value along constant respectful maps.
 Functor composition proves naturality; naturality at constants proves that
@@ -2333,7 +2333,7 @@ constructions remain outside this batch.
 
 ### Direct Applicatives and Day operations on native setoids
 
-[The direct connection](../../theories/Instance/Set/DayApplicative.v) reuses the
+[The direct connection](../../theories/Set/Computational/DayApplicative.v) reuses the
 integrated native pure reconstruction and Day/lax correspondence. Its weak
 operation interfaces first extend the inherited lax unit by lifted Yoneda
 and the tensorator by the Day universal correspondence. Constants in the
@@ -2471,7 +2471,7 @@ only its two endpoint coends; the full composite's dimap specializes that
 same equation. These wrappers keep the original transparent universal maps
 and specified equality, with no separate quotient or dual construction.
 
-[The explicit setoid model](../../theories/Instance/Set/ProfunctorComp.v) reuses
+[The explicit setoid model](../../theories/Set/Category/ProfunctorComp.v) reuses
 `SetCat_Coend`. Its sufficient bounds concern the middle category alone:
 its object and Hom-carrier levels fit the value carrier, which fits the
 value-equality level. The middle Hom-equality level remains independent;
@@ -2863,7 +2863,7 @@ the corresponding Arrow equations; pure and sequencing compatibility provide
 the two remaining preservation laws. No cartesian or symmetric structure is
 needed. This consumes the existing Arrow interface without migrating it.
 
-[A constant monoid model](../../theories/Instance/Set/Promonad.v) gives every
+[A constant monoid model](../../theories/Set/Category/Promonad.v) gives every
 computation hom-setoid the same supplied setoid monoid. Pure lifting forgets
 the value arrow and returns the selected unit; sequencing is the original
 multiplication and context action is identity. The construction reuses the

@@ -1,9 +1,19 @@
 From Stdlib Require Import Bool Logic.Eqdep_dec.
 From Cats.Set Require Import Constant.
 From Cats Require Import
-  Cat.Core Cat.Isomorphism Cat.Functor.Core
-  Instance.Set.Core Instance.Set.Fam.Core Instance.Set.Fam.Section
-  Instance.Set.CwF DTT.CwF DTT.Context.Section DTT.Context.Extension DTT.Sigma.
+  Cat.Core
+  Cat.Isomorphism
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Section.
+From Cats.Set.Category Require Import CwF.
+From Cats Require Import
+  DTT.CwF
+  DTT.Context.Section
+  DTT.Context.Extension
+  DTT.Sigma.
 From CatsTests.dtt Require Import UnitModel.
 
 (* Three supplied codes; the dependent second fiber is not constant. *)

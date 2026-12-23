@@ -92,8 +92,14 @@ Proof. exact (@exp_context_faithful C HP HE V W i X Y a b L). Qed.
 Fail Definition eq_below_no_native_full : fmap R (fully_faithful_preimage R H k) = k := eq_refl.
 End eq_below.
 
-From Cats Require Import STLC.TypeCategory STLC.Category STLC.Set STLC.TermEmbedding
- STLC.TermPresheaf STLC.TermInternalComposition Instance.Set.Core.
+From Cats Require Import
+  STLC.TypeCategory
+  STLC.Category
+  STLC.Set
+  STLC.TermEmbedding
+  STLC.TermPresheaf
+  STLC.TermInternalComposition.
+From Cats.Set.Category Require Import Core.
 Local Open Scope stlc_ctx_scope.
 Local Open Scope stlc_tm_scope.
 Local Open Scope stlc_var_scope.

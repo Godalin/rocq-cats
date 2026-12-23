@@ -1,6 +1,6 @@
+From Cats.Set.Simplicial Require Import Homotopy.SphereGroupMap.
 From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.SphereGroupMap
-  Instance.Bool.CocycleSphereGroup
+  Data.Bool.CocycleSphereGroup
   Cat.Diagram.Core
   Cat.Core.
 

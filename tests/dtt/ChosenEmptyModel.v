@@ -4,10 +4,11 @@ From Cats Require Import
   Cat.Functor.Core
   DTT.CwF
   DTT.Context.Conversion
-  DTT.Empty
-  Instance.Set.Core
-  Instance.Set.EmptyTypes
-  Instance.Set.Fam.Core.
+  DTT.Empty.
+From Cats.Set.Category Require Import
+  Core
+  EmptyTypes.
+From Cats.Set.Fam Require Import Core.
 From CatsTests.dtt Require Import UnitModel EmptyTypeModel.
 
 Local Existing Instance EC.
@@ -65,7 +66,9 @@ Example conversion_keeps_arrow (e : A ≈S A) (X : SetC)
   : (empty_type_conv E e H0 X).1 = ((H0 X).1 ∘r (symmetry e)^Ext[E]).
 Proof. reflexivity. Qed.
 
-From Cats Require Import Instance.Set.Initial Instance.Set.CwF.
+From Cats.Set.Category Require Import
+  Initial
+  CwF.
 From CatsTests.dtt Require Import CompositionTransport.
 
 (* Stability is selected Type-valued data, even when the code is fixed. *)

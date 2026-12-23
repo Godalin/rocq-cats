@@ -1,6 +1,7 @@
+From Cats.Set.Simplicial Require Import
+  Homotopy.SphereHomotopyEquivalence.
 From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.SphereHomotopyEquivalence
-  Instance.Bool.CocycleSphere
+  Data.Bool.CocycleSphere
   Cat.Diagram.Core
   Cat.Core.
 

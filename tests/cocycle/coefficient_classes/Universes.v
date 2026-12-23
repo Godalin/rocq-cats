@@ -1,5 +1,5 @@
 From Cats Require Import
-  Instance.Bool.CocycleCoefficientClasses.
+  Data.Bool.CocycleCoefficientClasses.
 
 Section IndependentCoefficients.
 Universes e h o l u p.

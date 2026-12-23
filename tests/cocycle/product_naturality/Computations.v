@@ -1,5 +1,8 @@
-From Cats Require Import Instance.Bool.CocycleProductMaps Instance.Bool.CocycleEquivalences
-  Cat.Functor.FiniteProducts Instance.Set.Product.
+From Cats Require Import
+  Data.Bool.CocycleProductMaps
+  Data.Bool.CocycleEquivalences
+  Cat.Functor.FiniteProducts.
+From Cats.Set.Category Require Import Product.
 
 Definition PairTriangle : BoolPairCocycleModel 2
   := two_cocycle_triangle_resp (M := BoolPairMonoid) (true, true).

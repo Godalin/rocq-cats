@@ -135,8 +135,8 @@ routine calculations. All equalities are the designated setoid/hom equality.
 | [`exp_curry_eq_iff`, `exp_uncurry_eq_iff`](../../theories/Cat/Exponential/Core.v) | Detect equations before/after transposition |
 | [`exp_uncurry_app`](../../theories/Cat/Exponential/Core.v) | Express uncurrying by contextual application |
 
-[ProductHom](../../theories/Instance/Set/ProductHom.v) and
-[ExponentialHom](../../theories/Instance/Set/ExponentialHom.v) package the actual
+[ProductHom](../../theories/Set/Category/ProductHom.v) and
+[ExponentialHom](../../theories/Set/Category/ExponentialHom.v) package the actual
 respectful maps as native hom-setoid isomorphisms:
 
 ```text
@@ -146,7 +146,7 @@ HomSet Z ((Y^A)^B) ≅[SetCat] HomSet Z (Y^(A × B))
 ```
 
 These interfaces use `SetCat` to express setoid isomorphisms without activating
-a chosen CCC model. The general `hom_iso` in [Hom](../../theories/Instance/Set/Hom.v) changes
+a chosen CCC model. The general `hom_iso` in [Hom](../../theories/Set/Category/Hom.v) changes
 source and target by isomorphisms through the existing Hom bifunctor.
 
 ## Limits and functor composition

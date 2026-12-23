@@ -3,11 +3,12 @@ From Cats Require Import
   Cat.Profunctor.Promonad.Coend
   Cat.Profunctor.Associator
   Cat.Profunctor.Compose
-  Algebra.Monoid.Category
-  Instance.Set.Core
-  Instance.Set.Coend
-  Instance.Set.Promonad
-  Instance.Bool.Group.
+  Algebra.Monoid.Category.
+From Cats.Set.Category Require Import
+  Core
+  Coend
+  Promonad.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.profunctor Require Import
   PromonadOps
   StrongCoherence.

@@ -111,11 +111,11 @@ and their inverses are identities. `FreydCenterSymMonoidalF` packages
 this lift as a [symmetric strong monoidal functor](../../theories/Cat/Monoidal/Symmetric.v).
 The converse depends on the effect.
 
-- For [Reader](../../theories/Instance/Set/Reader.v), every arrow is
+- For [Reader](../../theories/Set/Computational/Reader.v), every arrow is
   central. Reading the environment distinguishes two inequivalent
   inputs, whereas a pure map from the singleton is constant.
   `reader_center_full_eq` shows that fullness would identify them.
-- For [State](../../theories/Instance/Set/State.v), commuting with every
+- For [State](../../theories/Set/Computational/State.v), commuting with every
   constant write already forces a central computation to return a value
   independent of the input state and to leave the state unchanged.
   Given a state $s$, `state_center_fully_faithful` computes a pure
@@ -125,7 +125,7 @@ The converse depends on the effect.
 
 A [global computation](../../theories/Cat/Computational/Arrow/Global.v)
 of type $X$ has source $A 1$ and target $A X$. With setoid values,
-[`ArrowA K A`](../../theories/Instance/Set/Arrow.v) packages these
+[`ArrowA K A`](../../theories/Set/Computational/Arrow.v) packages these
 computations as an Applicative. Two different questions arise when
 we use this construction to go back.
 
@@ -140,7 +140,7 @@ resulting function can still depend on $X$.
 On the closed setoid model, taking global computations gives
 `StaticRecoveredA B`. Evaluate the outer global element at the singleton,
 then map evaluation at the singleton through $B$.
-[`StaticRecoveryNatIso`](../../theories/Instance/Set/StaticArrow.v)
+[`StaticRecoveryNatIso`](../../theories/Set/Computational/StaticArrow.v)
 compares the resulting functor with $B$. Both directions preserve pure
 values and ordered pairing. The separate operation laws allow different
 universe levels for the two Applicative packages.
@@ -148,7 +148,7 @@ universe levels for the two Applicative packages.
 Starting with an arbitrary Arrow reverses the question. Can every
 computation be represented by a unique global computation of a function?
 `is_static_arrow` makes this precise. In the closed setoid model,
-[`static_interpret_static_iff`](../../theories/Instance/Set/StaticRepresentation.v)
+[`static_interpret_static_iff`](../../theories/Set/Computational/StaticRepresentation.v)
 equates this condition with full faithfulness of `StaticInterpretF`.
 Under that condition `StaticRepresentationEq` gives an equivalence
 with `ComputationCat A`. It makes no choice of representatives for
@@ -170,15 +170,15 @@ pure arrows, composition and context. These comparisons allow distinct
 computation-object, Hom carrier and equality levels.
 
 Starting with a strong monad $M$ on setoids, the existing
-[`KleisliArrowApply`](../../theories/Instance/Set/KleisliApply.v) uses
+[`KleisliArrowApply`](../../theories/Set/Computational/KleisliApply.v) uses
 a common carrier and equality bound so computations can be inputs.
 Three comparisons explain the return trip.
 
 | Comparison | What it establishes |
 | --- | --- |
-| [`KleisliRecoveryIso`](../../theories/Instance/Set/KleisliRecovery.v) | An isomorphism in `MonadCat SetCat`. Evaluation at the singleton and the constant-computation map preserve unit and multiplication. |
+| [`KleisliRecoveryIso`](../../theories/Set/Computational/KleisliRecovery.v) | An isomorphism in `MonadCat SetCat`. Evaluation at the singleton and the constant-computation map preserve unit and multiplication. |
 | [`DynamicApplicativeIso`](../../theories/Cat/Computational/Arrow/Dynamic.v) | The Applicative of the recovered strong monad and the global Applicative have identity comparison components. |
-| [`KleisliApplicativeIso`](../../theories/Instance/Set/KleisliApplicative.v) | Global Kleisli computations compare with `MonadA M` using the original strength. The two triangle laws identify the composite comparisons with the monad recovery maps. |
+| [`KleisliApplicativeIso`](../../theories/Set/Computational/KleisliApplicative.v) | Global Kleisli computations compare with `MonadA M` using the original strength. The two triangle laws identify the composite comparisons with the monad recovery maps. |
 
 These comparisons use the specified equality on maps. No equality of
 strength records is required.
@@ -215,8 +215,8 @@ transports commutativity in both directions along a natural isomorphism
 whose forward map preserves pure values and ordered pairing. This lets
 the static and Kleisli comparisons carry the same test across recovery.
 
-[Reader](../../theories/Instance/Set/Reader.v) supplies both branches
-with the same environment. For [State](../../theories/Instance/Set/State.v),
+[Reader](../../theories/Set/Computational/Reader.v) supplies both branches
+with the same environment. For [State](../../theories/Set/Computational/State.v),
 compare writing `false` then `true` with the reverse order. Both results
 are pairs of units, but the final states are `true` and `false`.
 More generally, `state_comm_eq` forces every two states to be equivalent.
@@ -241,7 +241,7 @@ flowchart LR
 | Presentation | Construction and comparison |
 | --- | --- |
 | [Monad](../../theories/Cat/Monad/Monoid.v) | `monad_monoid_equiv` compares categories. The tensor is composition, the unit is the identity functor and `monad_monoid_hom` identifies the two morphism conditions. Strength plays no role here. |
-| [Day convolution](../../theories/Cat/Day/Comparison.v) | For a monoidal source and setoid values with the selected convolution family, `day_lax_monoid_equiv` compares lax monoidal functors and Day monoids. On [native setoids](../../theories/Instance/Set/DayApplicative.v), given a common bound and a native Day family, the two directions recover pure, pairing, lifting and application, and recover the Day unit and multiplication. |
+| [Day convolution](../../theories/Cat/Day/Comparison.v) | For a monoidal source and setoid values with the selected convolution family, `day_lax_monoid_equiv` compares lax monoidal functors and Day monoids. On [native setoids](../../theories/Set/Computational/DayApplicative.v), given a common bound and a native Day family, the two directions recover pure, pairing, lifting and application, and recover the Day unit and multiplication. |
 | [Strong profunctors](../../theories/Cat/Profunctor/Promonad/OfMonoid.v) | With the selected composition coends, evaluate multiplication on paths $X \to Y \to Z$. Reassembly recovers the monoid operations. [`strong_promonad_hom_iff`](../../theories/Cat/Profunctor/Promonad/Morphism.v) identifies the laws on a strength-preserving map. |
 
 An [Arrow](../../theories/Cat/Profunctor/Promonad/OfArrow.v) supplies
@@ -256,7 +256,7 @@ at the chosen objects without asserting an equivalence with all of $K$.
 For a value monoid $(V,e,m)$, [`LaxMonoidF`](../../theories/Cat/Monoidal/Transport.v)
 uses $F(e) \circ \phi_0$ and $F(m) \circ \phi_2$ on $F(V)$.
 `LaxMonoidIso` lifts a monoidal natural isomorphism using its original
-components. The [effect comparisons](../../theories/Instance/Set/Effect.v)
+components. The [effect comparisons](../../theories/Set/Computational/Effect.v)
 apply this operation to the direct Applicative comparisons above.
 
 - `StaticMonoidIso` and `KleisliMonoidIso` recover the actions of the
@@ -300,17 +300,17 @@ via `word_extension`.
 | --- | --- | --- |
 | [Endofunctor](../../theories/Cat/Monad/Free.v) preserving countable sums on a category with chosen countable sums | `IterateWords` supplies the input to `FreeM`. Precomposition preserves the pointwise sums automatically. | `free_monad_inj` and `free_monad_extend` with unit and multiplication laws. |
 | [Setoid-valued functor](../../theories/Cat/Day/Free.v) on a monoidal category with a Day family at a common value bound | `DayWords` gives `FreeLax`. | `free_lax_inj` and `free_lax_extend` with lax unit and pairing laws. |
-| [Setoid endofunctor](../../theories/Instance/Set/FreeApplicative.v) with that family on the native base | `FreeA` | `free_applicative_inj` and `free_applicative_extend` with pure and ordered pairing laws. |
-| [Product generator](../../theories/Instance/Set/Writer.v) $G\times-$ on setoids at a common bound | `FreeWriterA` uses the free monoid on $G$ without a Day assumption. | `free_writer_inj`, `free_writer_extend` interpret the letters in the target Applicative at the singleton. |
+| [Setoid endofunctor](../../theories/Set/Computational/FreeApplicative.v) with that family on the native base | `FreeA` | `free_applicative_inj` and `free_applicative_extend` with pure and ordered pairing laws. |
+| [Product generator](../../theories/Set/Computational/Writer.v) $G\times-$ on setoids at a common bound | `FreeWriterA` uses the free monoid on $G$ without a Day assumption. | `free_writer_inj`, `free_writer_extend` interpret the letters in the target Applicative at the singleton. |
 | [Strong profunctor](../../theories/Cat/Profunctor/Promonad/Free.v) with composition coends at a common value bound | [`StrongProfWords`](../../theories/Cat/Profunctor/Coproduct.v) gives `PathArrow`. | `free_arrow_inj`, `free_arrow_extend` use strong maps preserving pure and sequencing. `free_arrow_handler` targets the indexed Hom of a supplied Arrow. |
 
 Here the extension preserves the listed operations. The insertion is a
 map of generators. Uniqueness compares underlying maps, without comparing
 the proofs of their laws.
 
-Both convolutions use [distribution of setoid products](../../theories/Instance/Set/Distribution.v)
+Both convolutions use [distribution of setoid products](../../theories/Set/Category/Distribution.v)
 and [preservation of pointwise sums by coends](../../theories/Cat/Coend/Coproduct.v).
-For small domains [`SetCat_DayFamily`](../../theories/Instance/Set/Day.v)
+For small domains [`SetCat_DayFamily`](../../theories/Set/Category/Day.v)
 constructs the coends when the value bound contains the object, Hom and
 equality levels. The entire category of setoids at that bound does not
 meet the same size condition. The Writer construction avoids this issue

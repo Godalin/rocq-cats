@@ -1,15 +1,17 @@
 From Cats Require Import
   Cat.Computational.Arrow.Dynamic
   Cat.Monoidal.Transport
-  Instance.Bool.Group
-  Instance.Set.Effect
-  Instance.Set.Cartesian
-  Instance.Set.Core
-  Instance.Set.KleisliApplicative
-  Instance.Set.Product
-  Instance.Set.Reader
-  Instance.Set.StaticArrow
-  Instance.Set.Terminal.
+  Data.Bool.Group.
+From Cats.Set.Computational Require Import Effect.
+From Cats.Set.Category Require Import
+  Cartesian
+  Core.
+From Cats.Set.Computational Require Import KleisliApplicative.
+From Cats.Set.Category Require Import Product.
+From Cats.Set.Computational Require Import
+  Reader
+  StaticArrow.
+From Cats.Set.Category Require Import Terminal.
 From Cats.Set Require Import
   Constant.
 

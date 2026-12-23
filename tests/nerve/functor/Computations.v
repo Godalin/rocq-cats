@@ -1,7 +1,8 @@
+From Cats.Set.Simplicial Require Import
+  Vertex.Category
+  Vertex.Monoid.
 From Cats Require Import
-  Instance.Set.Simplicial.Vertex.Category
-  Instance.Set.Simplicial.Vertex.Monoid
-  Instance.Bool.Group
+  Data.Bool.Group
   Cat.Core
   Cat.Functor.Core
   Cat.Natural.

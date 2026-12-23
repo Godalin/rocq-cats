@@ -6,11 +6,12 @@ From Cats Require Import
   Cat.Functor.Core
   Cat.Adjunction
   Cat.FreeObject.Adjunction
-  Cat.Natural
-  Instance.Set.Core
-  Instance.Bool.Group
-  Instance.Set.Automaton
-  Instance.Set.Writer.
+  Cat.Natural.
+From Cats.Set.Category Require Import Core.
+From Cats Require Import Data.Bool.Group.
+From Cats.Set.Computational Require Import
+  Automaton
+  Writer.
 
 Local Open Scope algebra_scope.
 

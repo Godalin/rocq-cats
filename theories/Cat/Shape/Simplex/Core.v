@@ -33,7 +33,7 @@ From Cats Require Import
     This category contains shapes and their operators, not yet a chosen
     collection of triangles or edges. A simplicial set will supply those
     values, reversing every operator's direction through
-    %\coqref{Cats.Instance.Set.Simplicial.Core.simplex restrict}
+    %\coqref{Cats.Set.Simplicial.Core.simplex restrict}
     {%[simplex_restrict]%}%. *)
 
 (** 前一章的 %\coqref{Cats.Cat.Shape.Ordinal.OrdinalShape}
@@ -45,7 +45,7 @@ From Cats Require Import
     {%[Codegeneracy]%}%。
 
     这个范畴只包含形状及其算子，尚未指定一批三角形或边。单纯集合将提供这些
-    值，并通过 %\coqref{Cats.Instance.Set.Simplicial.Core.simplex restrict}
+    值，并通过 %\coqref{Cats.Set.Simplicial.Core.simplex restrict}
     {%[simplex_restrict]%}%
     反转每个算子的方向。 *)
 

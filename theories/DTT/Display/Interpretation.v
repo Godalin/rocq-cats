@@ -4,8 +4,9 @@ From Cats Require Import
   Cat.Natural
   Cat.Fibration
   Cat.Comprehension
-  Cat.Terminal
-  Instance.Set.Core
+  Cat.Terminal.
+From Cats.Set.Category Require Import Core.
+From Cats Require Import
   Cat.Presheaf.Elements
   DTT.CwF
   DTT.Display.Core

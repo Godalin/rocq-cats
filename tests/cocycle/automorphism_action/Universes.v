@@ -1,5 +1,6 @@
-From Cats Require Import Instance.Set.Simplicial.Cocycle.AutomorphismAction
-  Algebra.Group.Core Instance.Set.Core.
+From Cats.Set.Simplicial Require Import Cocycle.AutomorphismAction.
+From Cats Require Import Algebra.Group.Core.
+From Cats.Set.Category Require Import Core.
 Local Open Scope algebra_scope.
 
 Section IndependentSizes.

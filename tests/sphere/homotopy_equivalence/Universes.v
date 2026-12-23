@@ -1,6 +1,6 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.SphereHomotopyEquivalence
-  Cat.Core.
+From Cats.Set.Simplicial Require Import
+  Homotopy.SphereHomotopyEquivalence.
+From Cats Require Import Cat.Core.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

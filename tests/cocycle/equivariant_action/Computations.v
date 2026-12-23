@@ -1,5 +1,5 @@
-From Cats Require Import Instance.Set.Simplicial.Cocycle.EquivariantAction
-  Instance.Bool.CocycleAutomorphismTransport.
+From Cats.Set.Simplicial Require Import Cocycle.EquivariantAction.
+From Cats Require Import Data.Bool.CocycleAutomorphismTransport.
 Definition E := cocycle_aut_action_transport_iso
   BoolTripleSwap12N bool_triple_swap12_equivalence.
 Example forward_component

@@ -8,9 +8,11 @@ From Cats Require Import
   Cat.Induced
   Cat.Functor.Core
   Cat.Functor.Transport
-  Cat.Functor.FullyFaithful
-  Instance.Set.Core
-  Instance.Set.Hom
+  Cat.Functor.FullyFaithful.
+From Cats.Set.Category Require Import
+  Core
+  Hom.
+From Cats Require Import
   Cat.Presheaf.Core
   Cat.Yoneda.
 

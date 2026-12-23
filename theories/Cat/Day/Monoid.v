@@ -6,14 +6,16 @@ From Cats Require Import
   Cat.Isomorphism
   Cat.Monoidal.Bifct
   Cat.Monoidal.Functor
-  Cat.Monoidal.Cartesian
-  Instance.Set.Core
-  Instance.Set.Lift
-  Instance.Set.Hom
-  Cat.Yoneda
-  Instance.Set.Terminal
-  Instance.Set.Product
-  Instance.Set.Representable.
+  Cat.Monoidal.Cartesian.
+From Cats.Set.Category Require Import
+  Core
+  Lift
+  Hom.
+From Cats Require Import Cat.Yoneda.
+From Cats.Set.Category Require Import
+  Terminal
+  Product
+  Representable.
 From Cats Require Export
   Cat.Day.Monoidal
   Cat.Monoidal.Monoid.

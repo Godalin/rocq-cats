@@ -1,8 +1,22 @@
-From Cats Require Import STLC.TermInternalComposition STLC.TermCartesianPresheaf
- STLC.TermPresheaf STLC.TypeCategory STLC.Category STLC.RenamingCategory STLC.Set
- Cat.Core Cat.Natural Cat.Functor.Core Cat.Functor.Product Cat.Functor.FiniteProducts
- Cat.Product.Core Cat.Exponential.Core Cat.Exponential.InternalHom
- Instance.Set.Core Instance.Set.Product.
+From Cats Require Import
+  STLC.TermInternalComposition
+  STLC.TermCartesianPresheaf
+  STLC.TermPresheaf
+  STLC.TypeCategory
+  STLC.Category
+  STLC.RenamingCategory
+  STLC.Set
+  Cat.Core
+  Cat.Natural
+  Cat.Functor.Core
+  Cat.Functor.Product
+  Cat.Functor.FiniteProducts
+  Cat.Product.Core
+  Cat.Exponential.Core
+  Cat.Exponential.InternalHom.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 Local Open Scope stlc_ctx_scope.
 Local Open Scope stlc_var_scope.
 Local Open Scope stlc_tm_scope.

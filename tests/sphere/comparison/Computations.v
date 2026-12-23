@@ -1,6 +1,6 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.SphereKanComparison
-  Instance.Bool.CocycleSphereGroup.
+From Cats.Set.Simplicial Require Import
+  Homotopy.SphereKanComparison.
+From Cats Require Import Data.Bool.CocycleSphereGroup.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

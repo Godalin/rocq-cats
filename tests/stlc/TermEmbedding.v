@@ -14,9 +14,10 @@ From Cats Require Import
   Cat.Functor.Product
   Cat.Functor.FiniteProducts
   Cat.Induced
-  Cat.Product.Core
-  Instance.Set.Core
-  Instance.Set.Product.
+  Cat.Product.Core.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 
 (** * Actual Term Representation and Indexed-Image Inversion *)
 

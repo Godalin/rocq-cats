@@ -1,5 +1,5 @@
 From Cats Require Import
-  Instance.Bool.CocycleClassComposition.
+  Data.Bool.CocycleClassComposition.
 
 Section IndependentSizes.
 Universes e h o l u p.

@@ -1,7 +1,17 @@
 From Cats Require Import
-  Cat.Core Cat.Functor.Core Instance.Set.Core Instance.Set.Fam.Cat Instance.Set.Fam.Core
-  Instance.Set.Fam.Section Instance.Set.Representable
-  DTT.CwF DTT.Context.Extension DTT.Sigma DTT.SigmaRepresentation.
+  Cat.Core
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Cat
+  Core
+  Section.
+From Cats.Set.Category Require Import Representable.
+From Cats Require Import
+  DTT.CwF
+  DTT.Context.Extension
+  DTT.Sigma
+  DTT.SigmaRepresentation.
 From CatsTests.dtt Require Import UnitModel SigmaModel.
 Local Existing Instance EC.
 

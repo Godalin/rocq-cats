@@ -2,9 +2,8 @@ From Cats.Set Require Import Subset.
 From Cats Require Export
   Cat.Profunctor.Core
   Cat.Monoidal.Monoidal.
-From Cats Require Import
-  Cat.Isomorphism
-  Instance.Set.Core.
+From Cats Require Import Cat.Isomorphism.
+From Cats.Set.Category Require Import Core.
 
 Local Open Scope monoidal_scope.
 Local Open Scope prof_scope.

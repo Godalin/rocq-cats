@@ -2,7 +2,7 @@ From Cats Require Import
   Cat.Core
   Algebra.Monoid.Category
   Algebra.Monoid.Transport
-  Instance.Bool.Group.
+  Data.Bool.Group.
 
 Local Open Scope algebra_scope.
 

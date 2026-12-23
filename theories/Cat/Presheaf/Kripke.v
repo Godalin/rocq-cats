@@ -2,10 +2,11 @@ From Cats Require Import
   Cat.Core
   Cat.Functor.Core
   Cat.Natural
-  Cat.Functor.Product
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Lift.
+  Cat.Functor.Product.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Lift.
 
 (** * Coherent Kripke Function Values
 

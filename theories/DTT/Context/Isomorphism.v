@@ -1,10 +1,11 @@
 From Cats Require Import
   Cat.Core
-  Cat.Functor.Core
-  Instance.Set.Core
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Cat
-  DTT.CwF.
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
+From Cats Require Import DTT.CwF.
 
 (** * Term Substitution along Context Retractions
 

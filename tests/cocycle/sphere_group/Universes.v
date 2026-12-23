@@ -1,5 +1,4 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Cocycle.SphereGroup.
+From Cats.Set.Simplicial Require Import Cocycle.SphereGroup.
 
 (** * Group Constructions at Strictly Different Sizes
 

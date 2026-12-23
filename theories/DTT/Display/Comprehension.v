@@ -5,8 +5,9 @@ From Cats Require Import
   Cat.Fibration
   Cat.Comprehension
   Cat.Pullback
-  Cat.Terminal
-  Instance.Set.Core
+  Cat.Terminal.
+From Cats.Set.Category Require Import Core.
+From Cats Require Import
   Cat.Presheaf.Elements
   DTT.CwF
   DTT.Display.Core

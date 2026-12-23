@@ -1,12 +1,14 @@
 From Cats Require Import
   Cat.Core
   Cat.Functor.Core
-  Cat.Natural
-  Instance.Set.Core
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Cat
-  Instance.Set.Fam.Fixed
-  Instance.Set.Fam.Lift
+  Cat.Natural.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Cat
+  Fixed
+  Lift.
+From Cats Require Import
   DTT.CwF
   DTT.Context.Elements
   DTT.Display.Section.

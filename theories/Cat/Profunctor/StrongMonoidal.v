@@ -2,8 +2,8 @@ From Cats Require Export
   Cat.Profunctor.StrongCoherence.
 From Cats Require Import
   Cat.Monoidal.Bifct
-  Cat.Isomorphism
-  Instance.Set.Core.
+  Cat.Isomorphism.
+From Cats.Set.Category Require Import Core.
 
 Local Open Scope monoidal_scope.
 Local Open Scope prof_scope.

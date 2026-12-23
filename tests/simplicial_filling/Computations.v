@@ -1,9 +1,10 @@
+From Cats Require Import Data.Bool.CocycleNerveProduct.
+From Cats.Set.Simplicial Require Import
+  Filling
+  Vertex.Product
+  Vertex.Coskeletal.
+From Cats.Set.Category Require Import Product.
 From Cats Require Import
-  Instance.Bool.CocycleNerveProduct
-  Instance.Set.Simplicial.Filling
-  Instance.Set.Simplicial.Vertex.Product
-  Instance.Set.Simplicial.Vertex.Coskeletal
-  Instance.Set.Product
   Cat.Core
   Cat.Preorder
   Cat.Functor.Core

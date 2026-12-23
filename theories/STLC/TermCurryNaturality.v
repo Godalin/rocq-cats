@@ -7,9 +7,10 @@ From Cats Require Import
   Cat.Natural
   Cat.Functor.Core
   Cat.Functor.Product
-  Cat.Product.Core
-  Instance.Set.Core
-  Instance.Set.Product.
+  Cat.Product.Core.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 
 (** * Naturality and Coherence of Syntax Currying *)
 

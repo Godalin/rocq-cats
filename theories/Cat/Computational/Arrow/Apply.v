@@ -1,10 +1,10 @@
 From Cats Require Export
   Cat.Computational.Arrow.Cartesian.
-From Cats Require Import
-  Cat.Monoidal.Cartesian
-  Instance.Set.Core
-  Instance.Set.Terminal
-  Instance.Set.Product.
+From Cats Require Import Cat.Monoidal.Cartesian.
+From Cats.Set.Category Require Import
+  Core
+  Terminal
+  Product.
 From Cats.Set Require Import
   Constant.
 Import Cats.Cat.Core Cats.Cat.Product.Core.

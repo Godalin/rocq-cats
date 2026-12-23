@@ -1,5 +1,5 @@
+From Cats.Set.Vertex Require Import FiniteProducts.
 From Cats Require Import
-  Instance.Set.Vertex.FiniteProducts
   Cat.Preorder
   Cat.Diagram.Core
   Cat.Product.Core
@@ -129,8 +129,8 @@ Fail Definition unchosen_terminal
       _ _ _ _ _ _ _ _ _ _}
   := ltac:(typeclasses eauto).
 
-Fail Check Cats.Instance.Set.Vertex.Category.vertex_labels.
-Fail Check Cats.Instance.Set.Vertex.Category.Build_VtxPresentation.
+Fail Check Cats.Set.Vertex.Category.vertex_labels.
+Fail Check Cats.Set.Vertex.Category.Build_VtxPresentation.
 
 (** Native label and ambient hom equality sizes can occur in either order. *)
 

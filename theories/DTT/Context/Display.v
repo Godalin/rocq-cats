@@ -5,7 +5,7 @@ From Cats Require Import
   DTT.CwF
   DTT.Context.Pullback.
 From Cats Require Import DTT.Context.Conversion.
-From Cats Require Import Instance.Set.Fam.Cat.
+From Cats.Set.Fam Require Import Cat.
 
 (** * Coherent Display Maps from Context Extensions
 

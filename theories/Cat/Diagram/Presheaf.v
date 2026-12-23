@@ -4,10 +4,11 @@ From Cats Require Import
   Cat.Natural
   Cat.Diagram.Core
   Cat.Diagram.Reindex
-  Cat.Shape.Finite
-  Instance.Set.Core
-  Instance.Set.Hom
-  Instance.Set.Lift.
+  Cat.Shape.Finite.
+From Cats.Set.Category Require Import
+  Core
+  Hom
+  Lift.
 
 (** * Cone Presheaves and Shape Restriction *)
 

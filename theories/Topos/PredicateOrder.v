@@ -5,9 +5,11 @@ From Cats Require Import
   Cat.Pullback
   Cat.Morphism
   Cat.Preorder
-  Cat.SubobjectIntersection
-  Instance.Set.Subobject
-  Instance.Set.SubobjectIntersection
+  Cat.SubobjectIntersection.
+From Cats.Set.Category Require Import
+  Subobject
+  SubobjectIntersection.
+From Cats Require Import
   Topos.Sub
   Topos.Representation
   Topos.Conjunction.

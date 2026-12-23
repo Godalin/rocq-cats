@@ -1,14 +1,15 @@
 From Cats Require Export
   Cat.Sieve
   Cat.Functor.Core
-  Cat.Natural
-  Instance.Set.Core
+  Cat.Natural.
+From Cats.Set.Category Require Export Core.
+From Cats Require Export
   Cat.Presheaf.Core
   Cat.Yoneda.
 From Cats Require Import
   Cat.Morphism
-  Cat.Presheaf.Descent
-  Instance.Set.Lift.
+  Cat.Presheaf.Descent.
+From Cats.Set.Category Require Import Lift.
 From Cats.Set Require Export
   Subset.
 

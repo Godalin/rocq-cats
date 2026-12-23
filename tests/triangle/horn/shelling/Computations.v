@@ -1,7 +1,7 @@
-From Cats Require Import
-  Instance.Set.Simplicial.TriangleHorn
-  Instance.Set.Simplicial.Horn
-  Cat.Core.
+From Cats.Set.Simplicial Require Import
+  TriangleHorn
+  Horn.
+From Cats Require Import Cat.Core.
 From Stdlib Require Import
   Arith.PeanoNat
   Lia.

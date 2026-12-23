@@ -2,11 +2,13 @@ From Cats Require Import
   Cat.Computational.Arrow.Pure
   Cat.Computational.Arrow.Static
   Cat.Computational.Freyd
-  Instance.Bool.Group
-  Instance.Set.CCC
-  Instance.Set.Product
-  Instance.Set.Reader
-  Instance.Set.State.
+  Data.Bool.Group.
+From Cats.Set.Category Require Import
+  CCC
+  Product.
+From Cats.Set.Computational Require Import
+  Reader
+  State.
 
 Local Open Scope computation_scope.
 Local Open Scope monoidal_scope.

@@ -2,9 +2,9 @@ From Cats Require Import
   Cat.Core
   Cat.Functor.Core
   Cat.Natural.
-From Cats Require Import
-  Instance.Set.Core
-  Instance.Set.Hom.
+From Cats.Set.Category Require Import
+  Core
+  Hom.
 
 (** * Adjunctions by Natural Hom Isomorphisms
 

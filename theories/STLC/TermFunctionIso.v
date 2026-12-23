@@ -4,8 +4,8 @@ From Cats Require Import
   STLC.Category
   Cat.Core
   Cat.Natural
-  Cat.Functor.Core
-  Instance.Set.Core.
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Core.
 
 (** * Function Maps of Given Syntax Isomorphisms *)
 

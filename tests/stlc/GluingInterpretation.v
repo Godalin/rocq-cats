@@ -7,11 +7,13 @@ From Cats Require Import
   Cat.Product.Core
   Cat.Exponential.Core
   Cat.Gluing.CCC
-  Cat.Functor.Pullback
-  Instance.Set.Core
-  Instance.Set.Lift
-  Instance.Set.Pullback
-  Instance.Set.Product
+  Cat.Functor.Pullback.
+From Cats.Set.Category Require Import
+  Core
+  Lift
+  Pullback
+  Product.
+From Cats Require Import
   Cat.Presheaf.Exponential
   STLC.CCC
   STLC.TypeInterpretation

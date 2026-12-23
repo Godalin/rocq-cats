@@ -1,9 +1,10 @@
 From Cats Require Import
   Cat.Core
-  Cat.Profunctor.Promonad.RoundTrip
-  Instance.Set.Core
-  Instance.Set.Promonad
-  Instance.Bool.Group.
+  Cat.Profunctor.Promonad.RoundTrip.
+From Cats.Set.Category Require Import
+  Core
+  Promonad.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.profunctor Require Import
   PromonadOps.
 

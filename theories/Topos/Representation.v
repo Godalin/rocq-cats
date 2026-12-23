@@ -5,11 +5,12 @@ From Cats Require Import
   Cat.Morphism
   Cat.Functor.Core
   Cat.Natural
-  Topos.Sub
-  Instance.Set.Core
-  Instance.Set.Subobject
-  Instance.Set.Lift
-  Instance.Set.Representable.
+  Topos.Sub.
+From Cats.Set.Category Require Import
+  Core
+  Subobject
+  Lift
+  Representable.
 
 (** * Representing Subobjects by Truth Values
 

@@ -1,6 +1,5 @@
-From Cats Require Import
-  Instance.Bool.CocycleModel
-  Instance.Set.Simplicial.Horn.
+From Cats Require Import Data.Bool.CocycleModel.
+From Cats.Set.Simplicial Require Import Horn.
 
 (** * Computing with the Boolean Model
 

@@ -1,5 +1,5 @@
 From Cats Require Import
-  Instance.Bool.CocycleClassComposition.
+  Data.Bool.CocycleClassComposition.
 
 Local Open Scope algebra_scope.
 

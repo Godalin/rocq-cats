@@ -1,7 +1,17 @@
 From Cats Require Import
-  Cat.Core Cat.Section Cat.Functor.Core Instance.Set.Core
-  Instance.Set.Fam.Core Instance.Set.Fam.Cat
-  DTT.CwF DTT.Context.Extension DTT.Context.Section DTT.Sigma DTT.SigmaComparison.
+  Cat.Core
+  Cat.Section
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
+From Cats Require Import
+  DTT.CwF
+  DTT.Context.Extension
+  DTT.Context.Section
+  DTT.Sigma
+  DTT.SigmaComparison.
 
 (* Independent Hom and equality orders, with independently ordered fibers. *)
 Section Levels.

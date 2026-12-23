@@ -1,6 +1,6 @@
-From Cats Require Import Instance.Bool.CocyclePairCyclicSampling
- Instance.Bool.CocyclePairPolynomialCoordinates Instance.Bool.CocyclePairDecomposition
- Instance.Bool.CocyclePairOrbits Instance.Bool.CocycleModel
+From Cats Require Import Data.Bool.CocyclePairCyclicSampling
+ Data.Bool.CocyclePairPolynomialCoordinates Data.Bool.CocyclePairDecomposition
+ Data.Bool.CocyclePairOrbits Data.Bool.CocycleModel
  Cat.Core Cat.Functor.Core Cat.Natural.
 
 Definition N := BoolPairEndDecode BoolPairNilpotentCode.

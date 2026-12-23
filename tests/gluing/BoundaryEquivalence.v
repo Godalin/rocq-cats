@@ -1,5 +1,9 @@
-From Cats Require Import Cat.Core Cat.Natural Cat.Gluing.BoundaryEquivalence
-  Instance.Set.Core Instance.Bool.Group.
+From Cats Require Import
+  Cat.Core
+  Cat.Natural
+  Cat.Gluing.BoundaryEquivalence.
+From Cats.Set.Category Require Import Core.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.gluing Require Import Gluing GluingChangeExponential.
 
 (** * Actual Boundary Equivalence and Selected Data *)

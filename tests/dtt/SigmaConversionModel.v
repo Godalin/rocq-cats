@@ -1,7 +1,17 @@
 From Cats.Set Require Import Constant.
 From Cats Require Import
-  Cat.Core Cat.Functor.Core Instance.Set.Core Instance.Set.Fam.Core Instance.Set.Fam.Section
-  DTT.CwF DTT.Context.Conversion DTT.Context.Pullback DTT.Sigma DTT.SigmaConversion.
+  Cat.Core
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Section.
+From Cats Require Import
+  DTT.CwF
+  DTT.Context.Conversion
+  DTT.Context.Pullback
+  DTT.Sigma
+  DTT.SigmaConversion.
 From CatsTests.dtt Require Import UnitModel SigmaModel.
 Local Existing Instance EC.
 Definition first_boundary : A ≈S A := λ x, eq_refl.
@@ -25,7 +35,7 @@ Proof. reflexivity. Qed.
 
 (* Native code flags differ; equality keeps the underlying code plus a Type token.
    Decoding reuses the original family through a respectful forgetful map. *)
-From Cats Require Import Instance.Set.CwF.
+From Cats.Set.Category Require Import CwF.
 Program Definition AliasCodes : SetC
   := MakeSetC (bool * Code)%type
     {|set_equiv x y := ((snd x = snd y) * bool)%type|}.
@@ -96,7 +106,10 @@ Definition aliases_pair_square := sigma_type_conv_pair F alias_candidate e_first
 
 (* A first-presentation iso need not be obtained from a type-code equality.
    A supplied unit code gives the extra second fiber of this consumer. *)
-From Cats Require Import Instance.Set.UnitTypes DTT.Unit DTT.SigmaComparison.
+From Cats.Set.Category Require Import UnitTypes.
+From Cats Require Import
+  DTT.Unit
+  DTT.SigmaComparison.
 Definition extra : Ty E (BoolS ▹[E] S) := @const_resp _ Codes second_code.
 Definition extra_unit := @chosen_unit_type SetCat E (CodeUnitTypes El second_code false unique0) (BoolS ▹[E] S).
 Definition large_candidate : is_sigma_type E S S extra.

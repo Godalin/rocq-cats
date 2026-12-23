@@ -1,6 +1,5 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.SphereMagma
-  Instance.Set.Magma.
+From Cats.Set.Simplicial Require Import Homotopy.SphereMagma.
+From Cats.Set.Category Require Import Magma.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

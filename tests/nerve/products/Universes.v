@@ -1,12 +1,14 @@
+From Cats.Set.Simplicial Require Import
+  Vertex.Product
+  Vertex.Terminal.
 From Cats Require Import
-  Instance.Set.Simplicial.Vertex.Product
-  Instance.Set.Simplicial.Vertex.Terminal
   Cat.Core
   Cat.Functor.Product
   Cat.Natural
-  Cat.Diagram.Core
-  Instance.Set.Core
-  Instance.Set.Product.
+  Cat.Diagram.Core.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 
 (** * Independent Sizes for Vertex Nerve Products
 

@@ -1,8 +1,17 @@
 From Cats Require Import
-  Cat.Core Cat.Functor.Core Cat.Isomorphism
-  Instance.Set.Core Instance.Set.Fam.Core Instance.Set.Fam.Cat
-  Instance.Set.Representable
-  DTT.CwF DTT.Context.Extension DTT.Context.Representation DTT.Sigma.
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Isomorphism.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
+From Cats.Set.Category Require Import Representable.
+From Cats Require Import
+  DTT.CwF
+  DTT.Context.Extension
+  DTT.Context.Representation
+  DTT.Sigma.
 
 (** * Universal Pairs on Isomorphic Contexts
 

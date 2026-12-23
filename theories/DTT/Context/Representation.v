@@ -6,12 +6,13 @@ From Cats Require Import
 From Cats Require Import
   DTT.CwF
   DTT.Context.Extension.
-From Cats Require Import
-  Instance.Set.Core
-  Instance.Set.Hom
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Cat.
-From Cats Require Import Instance.Set.Representable.
+From Cats.Set.Category Require Import
+  Core
+  Hom.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
+From Cats.Set.Category Require Import Representable.
 
 (** * Recovering Context Extensions from Representations
 

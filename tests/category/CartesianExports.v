@@ -3,10 +3,11 @@ From Cats Require Import
   Cat.Computational.Arrow.Applicative
   Cat.Computational.Freyd
   Cat.Computational.Arrow.Static
-  Cat.Exponential.Core
-  Instance.Set.Cartesian
-  Instance.Set.Core
-  Instance.Set.Product.
+  Cat.Exponential.Core.
+From Cats.Set.Category Require Import
+  Cartesian
+  Core
+  Product.
 
 Local Open Scope monoidal_scope.
 

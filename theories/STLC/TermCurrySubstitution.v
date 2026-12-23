@@ -14,9 +14,10 @@ From Cats Require Import
   Cat.Functor.Product
   Cat.Product.Core
   Cat.Exponential.Core
-  Cat.Exponential.Functor
-  Instance.Set.Core
-  Instance.Set.Product.
+  Cat.Exponential.Functor.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 
 (** * Curry Coherence for All Three Syntax Substitutions *)
 

@@ -1,6 +1,11 @@
-From Cats Require Import Instance.Set.Simplicial.Cocycle.Category
-  Instance.Bool.CocycleProductMaps Instance.Bool.CocycleEquivalences
-  Cat.Cartesian.Core Cat.Terminal Cat.Product.Core Cat.Product.Transport.
+From Cats.Set.Simplicial Require Import Cocycle.Category.
+From Cats Require Import
+  Data.Bool.CocycleProductMaps
+  Data.Bool.CocycleEquivalences
+  Cat.Cartesian.Core
+  Cat.Terminal
+  Cat.Product.Core
+  Cat.Product.Transport.
 
 Definition Models := CocycleModelCat@{Set Set Set Set Set _ _ _ _ _ _ _ _ _ _ _ _}.
 Definition ModelsCart := CocycleModelCart@{Set Set Set Set Set _ _ _ _ _ _ _ _ _ _ _ _}.

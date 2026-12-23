@@ -1,9 +1,10 @@
+From Cats.Set.Simplicial Require Import
+  Vertex.Filling
+  Vertex.Kan
+  Vertex.Monoid.
 From Cats Require Import
-  Instance.Set.Simplicial.Vertex.Filling
-  Instance.Set.Simplicial.Vertex.Kan
-  Instance.Set.Simplicial.Vertex.Monoid
-  Instance.Bool.Action
-  Instance.Bool.Commutative.
+  Data.Bool.Action
+  Data.Bool.Commutative.
 
 (** Packaging never chooses a presentation for an arbitrary whole horn. *)
 
@@ -62,7 +63,7 @@ Definition reconstructed_component
 
 End SelectedPresentation.
 
-Fail Check Cats.Instance.Set.Simplicial.Vertex.Filling.Build_Horn2Presentation.
+Fail Check Cats.Set.Simplicial.Vertex.Filling.Build_Horn2Presentation.
 
 (** All three orientations retain nontrivial arrow computation through
     reconstruction, local selected filling, and realization. *)

@@ -7,8 +7,8 @@ From Cats Require Import
   STLC.Set
   Cat.Core
   Cat.Functor.Core
-  Cat.Natural
-  Instance.Set.Core.
+  Cat.Natural.
+From Cats.Set.Category Require Import Core.
 
 (** * Contraction Results and Long Normal Forms
 

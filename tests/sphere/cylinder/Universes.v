@@ -1,5 +1,4 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Cocycle.SphereCylinder.
+From Cats.Set.Simplicial Require Import Cocycle.SphereCylinder.
 
 Local Open Scope nat_scope.
 

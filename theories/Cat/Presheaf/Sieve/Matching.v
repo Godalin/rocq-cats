@@ -1,8 +1,7 @@
 From Cats Require Export
   Cat.Presheaf.Sieve.Core.
-From Cats Require Import
-  Instance.Set.Isomorphism
-  Cat.Presheaf.Descent.
+From Cats.Set.Category Require Import Isomorphism.
+From Cats Require Import Cat.Presheaf.Descent.
 
 (** * Matching Data for Generated Sieves
 

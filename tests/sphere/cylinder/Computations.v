@@ -1,6 +1,6 @@
 From Cats Require Import
   Cat.Core
-  Instance.Bool.CocycleSphereCylinder.
+  Data.Bool.CocycleSphereCylinder.
 
 Import Cats.Cat.Core.
 

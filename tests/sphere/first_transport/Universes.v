@@ -1,5 +1,5 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.SphereFirstTransport.
+From Cats.Set.Simplicial Require Import
+  Homotopy.SphereFirstTransport.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

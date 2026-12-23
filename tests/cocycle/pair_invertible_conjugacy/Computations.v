@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairInvertibleConjugacy Instance.Bool.CocycleModel
+From Cats Require Import Data.Bool.CocyclePairInvertibleConjugacy Data.Bool.CocycleModel
  Cat.Core Cat.Functor.Core Cat.Natural Algebra.Monoid.Conjugation.
 Definition S := BoolPairEndDecode ((true,false),(true,true)).
 Definition R := BoolPairEndDecode ((true,true),(true,false)).

@@ -1,6 +1,11 @@
 From Stdlib Require Import Bool.
-From Cats Require Import Cat.Core Cat.Profunctor.Promonad.StrengthReflection
-  Instance.Set.Core Instance.Set.Promonad Instance.Bool.Group.
+From Cats Require Import
+  Cat.Core
+  Cat.Profunctor.Promonad.StrengthReflection.
+From Cats.Set.Category Require Import
+  Core
+  Promonad.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.profunctor Require Import PromonadMonoid.
 Local Open Scope ob_scope.
 Module Model.

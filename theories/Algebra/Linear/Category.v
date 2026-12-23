@@ -1,9 +1,8 @@
 From Cats Require Export
   Algebra.Linear.Morphism
   Algebra.Group.Category.
-From Cats Require Import
-  Cat.Restricted
-  Instance.Set.Core.
+From Cats Require Import Cat.Restricted.
+From Cats.Set.Category Require Import Core.
 
 #[local]
 Open Scope ring_scope.

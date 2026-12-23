@@ -1,6 +1,16 @@
 From Cats Require Import
-  Cat.Core Cat.Functor.Core Instance.Set.Core Instance.Set.Fam.Core Instance.Set.Fam.Section
-  DTT.CwF DTT.Context.Pullback DTT.Sigma DTT.SigmaSubstitution DTT.SigmaComposition.
+  Cat.Core
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Section.
+From Cats Require Import
+  DTT.CwF
+  DTT.Context.Pullback
+  DTT.Sigma
+  DTT.SigmaSubstitution
+  DTT.SigmaComposition.
 From CatsTests.dtt Require Import UnitModel SigmaModel SigmaSubstitutionModel.
 Local Existing Instance EC.
 Definition comparison := sigma_composition_iso E Neg collapse model_sigma.

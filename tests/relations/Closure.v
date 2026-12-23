@@ -1,5 +1,5 @@
 From Cats.Set.Closure Require Import Composition.
-From Cats.Instance.Preorder Require Import Closure.
+From Cats.Order Require Import Closure.
 From Cats Require Import Cat.Core.
 
 (** * Closure Interface Regressions

@@ -1,11 +1,12 @@
 From Cats Require Import
   Cat.Gluing.ChangeTerminal
   Cat.Functor.Cartesian
-  Cat.Diagram.Core
-  Instance.Set.Core
-  Instance.Set.Terminal
-  Instance.Set.Initial
-  Instance.Set.Product.
+  Cat.Diagram.Core.
+From Cats.Set.Category Require Import
+  Core
+  Terminal
+  Initial
+  Product.
 From CatsTests.gluing Require Import
   Gluing
   GluingChangeProduct.

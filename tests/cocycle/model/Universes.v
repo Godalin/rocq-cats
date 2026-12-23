@@ -1,5 +1,4 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Cocycle.Low.
+From Cats.Set.Simplicial Require Import Cocycle.Low.
 
 (** * Independent Coefficient and Ambient Sizes
 

@@ -1,6 +1,6 @@
 From Cats Require Import
   Algebra.Group.Equation
-  Instance.Bool.Commutative.
+  Data.Bool.Commutative.
 
 Local Open Scope algebra_scope.
 

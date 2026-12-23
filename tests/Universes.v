@@ -1,24 +1,25 @@
+From Cats.Set.Simplicial Require Import
+  Vertex.Reconstruction
+  Vertex.Kan.
 From Cats Require Import
-  Instance.Set.Simplicial.Vertex.Reconstruction
-  Instance.Set.Simplicial.Vertex.Kan
   STLC.Inhabitation
   STLC.Free.
-From Cats Require Import
-  Cat.Shape.Simplex.Core
-  Instance.Set.Simplicial.Nerve
-  Instance.Set.Simplicial.Monoid
-  Instance.Set.Simplicial.Vertex.Spine
-  Instance.Set.Simplicial.Vertex.Horn2
-  Instance.Set.Lift.
+From Cats Require Import Cat.Shape.Simplex.Core.
+From Cats.Set.Simplicial Require Import
+  Nerve
+  Monoid
+  Vertex.Spine
+  Vertex.Horn2.
+From Cats.Set.Category Require Import Lift.
 From Cats Require Import
   Cat.Groupoid.Core
-  Cat.Groupoid.Functor
-  Instance.Set.Groupoid.
-From Cats Require Import
-  Cat.Slice.Core
-  Instance.Set.Fam.Fixed
-  Instance.Set.Fam.Groupoid
-  Instance.Set.Fam.GroupoidSlice.
+  Cat.Groupoid.Functor.
+From Cats.Set.Category Require Import Groupoid.
+From Cats Require Import Cat.Slice.Core.
+From Cats.Set.Fam Require Import
+  Fixed
+  Groupoid
+  GroupoidSlice.
 From Cats Require Import
   Algebra.Group.Category
   Algebra.Monoid.Action.
@@ -36,11 +37,10 @@ From Cats Require Import Cat.CCC.Core.
 From Cats Require Import
   Cat.Product.Core
   Cat.Exponential.Core
-  Cat.Exponential.Functor
-  Instance.Set.ExponentialHom.
-From Cats Require Import
-  Cat.Adjunction
-  Instance.Set.Adjunction.
+  Cat.Exponential.Functor.
+From Cats.Set.Category Require Import ExponentialHom.
+From Cats Require Import Cat.Adjunction.
+From Cats.Set.Category Require Import Adjunction.
 From Cats Require Import
   Cat.Diagram.Core
   Cat.Limit.Core
@@ -110,33 +110,33 @@ From Cats Require Import
   DTT.Context.Section.
 From Cats Require Import Cat.Arrow.Fibration.
 From Cats Require Import Cat.Slice.Arrow.
-From Cats Require Import
-  Cat.Pullback
-  Instance.Set.Core
-  Instance.Set.Pullback.
-From Cats Require Import
-  Instance.Set.Fam.Slice
-  Instance.Set.Fam.SliceReindex.
-From Cats Require Import
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Cat
-  Instance.Set.CwF.
-From Cats Require Import
-  Cat.Yoneda
-  Instance.Set.Representable.
-From Cats Require Import
-  Instance.Set.Coproduct
-  Instance.Set.Coequalizer
-  Instance.Set.Equalizer
-  Instance.Set.Limit
-  Instance.Set.Colimit
-  Instance.Set.Pushout.
+From Cats Require Import Cat.Pullback.
+From Cats.Set.Category Require Import
+  Core
+  Pullback.
+From Cats.Set.Fam Require Import
+  Slice
+  SliceReindex.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
+From Cats.Set.Category Require Import CwF.
+From Cats Require Import Cat.Yoneda.
+From Cats.Set.Category Require Import Representable.
+From Cats.Set.Category Require Import
+  Coproduct
+  Coequalizer
+  Equalizer
+  Limit
+  Colimit
+  Pushout.
 From Cats Require Import
   Cat.Exponential.Laws
   Cat.Exponential.InternalHom
-  Cat.Limit.Exponential
-  Instance.Set.Product
-  Instance.Set.ProductHom.
+  Cat.Limit.Exponential.
+From Cats.Set.Category Require Import
+  Product
+  ProductHom.
 
 (** Concrete setoid models retain independent levels where possible. The
     chosen equalizers need [p ≤ u], while generated coequalizers need [u ≤ p].
@@ -2470,8 +2470,7 @@ Definition low_eq_context_inverse_substitution
   := @context_elements_term_inv_sub D U HU.
 End ContextElementInverseLevels.
 
-From Cats Require Import
-  Instance.Set.Fam.Lift.
+From Cats.Set.Fam Require Import Lift.
 
 (** Fiber lifting retains independent base, fiber and raised levels in both
     orders. Its source map bound can also exceed the target carrier bound;

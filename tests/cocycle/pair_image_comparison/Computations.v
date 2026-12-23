@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairImageComparison Instance.Bool.CocycleModel
+From Cats Require Import Data.Bool.CocyclePairImageComparison Data.Bool.CocycleModel
  Cat.Core Cat.Morphism Cat.Functor.Core Cat.Natural.
 Definition A := BoolPairEndDecode BoolPairNilpotentCode.
 Definition B := BoolPairEndDecode ((true,false),(false,false)).

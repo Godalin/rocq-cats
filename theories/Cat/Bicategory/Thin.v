@@ -5,8 +5,8 @@ From Cats Require Import
   Cat.CatCat.
 From Cats Require Import
   Cat.Bicategory.Strict
-  Cat.Bicategory.Homotopy
-  Instance.Set.Groupoid.
+  Cat.Bicategory.Homotopy.
+From Cats.Set.Category Require Import Groupoid.
 
 (** * A Locally Thin Bicategory from a Category
 

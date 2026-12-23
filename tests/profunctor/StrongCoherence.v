@@ -2,10 +2,11 @@ From Cats Require Import
   Cat.Profunctor.StrongCoherence
   Cat.Monoidal.Bifct
   Cat.Diagram.Core
-  Cat.Preorder
-  Instance.Set.Core
-  Instance.Set.Coend
-  Instance.Bool.Group.
+  Cat.Preorder.
+From Cats.Set.Category Require Import
+  Core
+  Coend.
+From Cats Require Import Data.Bool.Group.
 
 Local Open Scope monoidal_scope.
 Local Open Scope prof_scope.

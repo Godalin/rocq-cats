@@ -1,7 +1,7 @@
-From Cats Require Import Instance.Bool.CocyclePairCyclicConjugacy
- Instance.Bool.CocyclePairPolynomialIntertwining Instance.Bool.CocyclePairPolynomialCoordinates
- Instance.Bool.CocyclePairPolynomialArithmetic Instance.Bool.CocyclePairOrbits
- Instance.Bool.CocycleModel Cat.Core Cat.Functor.Core Cat.Natural.
+From Cats Require Import Data.Bool.CocyclePairCyclicConjugacy
+ Data.Bool.CocyclePairPolynomialIntertwining Data.Bool.CocyclePairPolynomialCoordinates
+ Data.Bool.CocyclePairPolynomialArithmetic Data.Bool.CocyclePairOrbits
+ Data.Bool.CocycleModel Cat.Core Cat.Functor.Core Cat.Natural.
 
 Definition P := BoolPairEndDecode BoolPairEndProjection.
 Definition R := BoolPairEndDecode ((false,false),(true,true)).

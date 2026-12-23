@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocycleAutomorphismImage Instance.Bool.CocycleEquivalences.
+From Cats Require Import Data.Bool.CocycleAutomorphismImage Data.Bool.CocycleEquivalences.
 Local Open Scope algebra_scope.
 Definition Triangle : BoolTripleCocycleModel 2
   := two_cocycle_triangle_resp (M := BoolTripleMonoid) ((true, false), false).

@@ -7,10 +7,11 @@ From Cats Require Import
   DTT.CwF
   DTT.Context.Initial
   DTT.Context.Conversion
-  DTT.Context.Pullback
-  Instance.Set.Core
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Cat.
+  DTT.Context.Pullback.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
 
 (** * Empty-Type Candidates from Initial Extension Contexts
 

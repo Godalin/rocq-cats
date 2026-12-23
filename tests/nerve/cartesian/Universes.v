@@ -1,13 +1,14 @@
+From Cats.Set.Simplicial Require Import Vertex.Cartesian.
 From Cats Require Import
-  Instance.Set.Simplicial.Vertex.Cartesian
   Cat.Core
   Cat.Natural
   Cat.Terminal
   Cat.Product.Core
   Cat.Functor.Cartesian
-  Cat.Functor.FiniteProducts
-  Instance.Set.Product
-  Instance.Set.Terminal.
+  Cat.Functor.FiniteProducts.
+From Cats.Set.Category Require Import
+  Product
+  Terminal.
 
 (** * Independent Sizes for Chosen Finite Products *)
 

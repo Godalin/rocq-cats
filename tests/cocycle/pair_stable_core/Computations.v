@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairStableCore Instance.Bool.CocycleModel
+From Cats Require Import Data.Bool.CocyclePairStableCore Data.Bool.CocycleModel
  Cat.Core Cat.Functor.Core Cat.Natural.
 Definition N := BoolPairEndDecode BoolPairNilpotentCode.
 Definition R := BoolPairEndDecode ((false,true),(true,true)).

@@ -1,10 +1,11 @@
 From Cats Require Import
   Cat.Comonad.Kleisli
   Cat.Comonad.Store
-  Instance.Bool.Group
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Exponential.
+  Data.Bool.Group.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Exponential.
 
 Local Open Scope comonad_scope.
 

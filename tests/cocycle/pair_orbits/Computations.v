@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairOrbits Cat.Core Cat.Functor.Core Cat.Natural.
+From Cats Require Import Data.Bool.CocyclePairOrbits Cat.Core Cat.Functor.Core Cat.Natural.
 Definition Original := BoolPairShearN ∘Nv BoolPairEndDecode ((false,false),(false,true)).
 Definition Target := BoolPairEndDecode BoolPairEndProjection.
 Definition SameRank : BoolPairEndRank (BoolPairEndEncode Original) =

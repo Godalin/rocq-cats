@@ -1,28 +1,29 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Vertex.Reconstruction
-  Instance.Set.Simplicial.Vertex.Coskeletal
-  Instance.Set.Simplicial.Vertex.Outer.
+From Cats.Set.Simplicial Require Import
+  Vertex.Reconstruction
+  Vertex.Coskeletal
+  Vertex.Outer.
 From Cats Require Import
   Cat.Core
   Cat.Shape.Simplex.Operators
   DTT.CwF.
+From Cats.Set.Category Require Import
+  Core
+  Terminal.
+From Cats.Set.Fam Require Import Core.
+From Cats.Set.Fam Require Import Section.
+From Cats.Set.Category Require Import CwF.
 From Cats Require Import
-  Instance.Set.Core
-  Instance.Set.Terminal
-  Instance.Set.Fam.Core.
-From Cats Require Import
-  Instance.Set.Fam.Section
-  Instance.Set.CwF
-  Instance.Bool.Action
-  Instance.Bool.Group
-  Instance.Bool.Nerve
-  Instance.Set.Simplicial.Vertex.Spine
-  Instance.Set.Simplicial.Nerve.
+  Data.Bool.Action
+  Data.Bool.Group
+  Data.Bool.Nerve.
+From Cats.Set.Simplicial Require Import
+  Vertex.Spine
+  Nerve.
 From Cats Require Import
   Cat.Adjunction
   Cat.Monad.Adjunction
-  Cat.Monad.Monoid
-  Instance.Set.Monoid.
+  Cat.Monad.Monoid.
+From Cats.Set.Category Require Import Monoid.
 
 (** Concrete monoid multiplication and adjunction-induced monad operations
     must compute through the general monoidal interfaces. *)
@@ -62,8 +63,8 @@ End MonoidalComputations.
 From Cats Require Import
   Cat.Monoidal.Cartesian
   Cat.Monoidal.Constant
-  Cat.Monoidal.Transport
-  Instance.Set.Product.
+  Cat.Monoidal.Transport.
+From Cats.Set.Category Require Import Product.
 
 (** A constant Boolean-xor lax functor exercises genuinely noninvertible
     comparisons. Transported operations must still compute through the
@@ -203,8 +204,8 @@ End PremonoidalComputations.
 
 From Cats Require Import
   Cat.CCC.Functor
-  Cat.CCC.Core
-  Instance.Set.CCC.
+  Cat.CCC.Core.
+From Cats.Set.Category Require Import CCC.
 
 (** The inherited CCC evidence must keep product mediators and exponential
     inverses computational, including after bundled composition. *)

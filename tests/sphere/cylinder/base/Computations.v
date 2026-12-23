@@ -1,6 +1,6 @@
+From Cats.Set.Simplicial Require Import Homotopy.SphereCylinderBase.
 From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.SphereCylinderBase
-  Instance.Bool.CocycleSphere
+  Data.Bool.CocycleSphere
   Cat.Diagram.Core.
 
 Local Open Scope nat_scope.

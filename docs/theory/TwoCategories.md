@@ -91,11 +91,11 @@ The first factor `InducedEqF F` keeps each witness unchanged. If `F`
 also preserves a choice on `D`, the inclusion `InducedInclusionEqF F`
 preserves equality as well.
 
-[ObEqF](../../theories/Instance/Set/Groupoid.v) reads this action as a
+[ObEqF](../../theories/Set/Category/Groupoid.v) reads this action as a
 functor from the equality groupoid of `ObSet C` to `C`. In the other
-direction [VtxEqCat](../../theories/Instance/Set/Vertex/Core.v) equips
+direction [VtxEqCat](../../theories/Set/Vertex/Core.v) equips
 the category induced by a labelled family with its original label
-equality and transports. [VtxEqF](../../theories/Instance/Set/Vertex/Functor.v)
+equality and transports. [VtxEqF](../../theories/Set/Vertex/Functor.v)
 reads a vertex functor with the same selected action on labels.
 The [regression tests](../../tests/category/ObjectEquality.v)
 check both actions by reduction.
@@ -258,7 +258,7 @@ transformations remain accessible in `CatBicat`.
 
 ## An additive example with noninvertible 2-cells
 
-[Instance/Nat/TwoCat.v](../../theories/Instance/Nat/TwoCat.v) has one 0-cell, one
+[Data/Nat/TwoCat.v](../../theories/Data/Nat/TwoCat.v) has one 0-cell, one
 1-cell, and natural numbers as 2-cells. Both compositions add natural numbers;
 commutativity gives interchange. The theorem `nat_2cell_not_iso` shows that
 positive 2-cells are not invertible, so the example does not restrict its

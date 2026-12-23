@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairStableComposition Instance.Bool.CocycleModel
+From Cats Require Import Data.Bool.CocyclePairStableComposition Data.Bool.CocycleModel
  Cat.Core Cat.Functor.Core Cat.Natural.
 Definition A := BoolPairEndDecode BoolPairEndProjection.
 Definition B := BoolPairEndDecode ((false,false),(false,true)).

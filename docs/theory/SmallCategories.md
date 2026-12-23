@@ -26,4 +26,4 @@ to construct equalizers. [Arrow diagrams](../../theories/Cat/Diagram/Arrow.v) ·
 Finite positions use `Fin n`; the natural-number order category has a
 computational, type-valued order. Tests exercise diagram constructions
 with distinct universes for hom carriers and their equality witnesses.
-[Finite sets](../../theories/Set/Finite.v) · [Natural-number order](../../theories/Instance/Nat/Order.v) · [Universe checks](../../tests/Universes.v)
+[Finite sets](../../theories/Set/Finite.v) · [Natural-number order](../../theories/Data/Nat/Order.v) · [Universe checks](../../tests/Universes.v)

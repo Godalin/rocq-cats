@@ -1,9 +1,9 @@
 From Cats Require Import
   Algebra.Group.Category
   Algebra.Ring.Core
-  Instance.Bool.Commutative
-  Instance.Bool.Field
-  Instance.Set.Core.
+  Data.Bool.Commutative
+  Data.Bool.Field.
+From Cats.Set.Category Require Import Core.
 From Cats.Set Require Import
   Constant.
 

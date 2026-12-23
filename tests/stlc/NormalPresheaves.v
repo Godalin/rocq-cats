@@ -1,8 +1,8 @@
 From Cats.STLC Require Import NormalPresheaf.
 From Cats Require Import
   Cat.Functor.Core
-  Cat.Natural
-  Instance.Set.Core.
+  Cat.Natural.
+From Cats.Set.Category Require Import Core.
 
 (** * Renaming World and Presheaf Interface Regressions *)
 

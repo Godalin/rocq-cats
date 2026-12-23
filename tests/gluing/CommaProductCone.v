@@ -1,11 +1,12 @@
 From Cats Require Import
   Cat.Comma.ChangeProduct
   Cat.Diagram.Core
-  Cat.Morphism
-  Instance.Set.Core
-  Instance.Set.Initial
-  Instance.Set.Product
-  Instance.Set.Terminal.
+  Cat.Morphism.
+From Cats.Set.Category Require Import
+  Core
+  Initial
+  Product
+  Terminal.
 From CatsTests.gluing Require Import
   Gluing.
 

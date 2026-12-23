@@ -1,7 +1,6 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Filling
-  Instance.Set.Product
-  Cat.Functor.FiniteProducts.
+From Cats.Set.Simplicial Require Import Filling.
+From Cats.Set.Category Require Import Product.
+From Cats Require Import Cat.Functor.FiniteProducts.
 
 (** * Native Matching and Independent Witness Sizes *)
 

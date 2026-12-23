@@ -6,10 +6,10 @@ From Cats Require Import
   DTT.CwF
   DTT.Context.Extension.
 From Cats Require Import DTT.Context.Pullback.
-From Cats Require Import
-  Instance.Set.Core
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Cat.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
 
 (** * Terms as Sections of Context Projections *)
 

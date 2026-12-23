@@ -15,9 +15,10 @@ From Cats Require Import
   Cat.Functor.Product
   Cat.Product.Core
   Cat.Exponential.Core
-  Cat.Exponential.InternalHom
-  Instance.Set.Core
-  Instance.Set.Product.
+  Cat.Exponential.InternalHom.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 
 (** * Original Internal Composition on Natural Syntax Maps *)
 

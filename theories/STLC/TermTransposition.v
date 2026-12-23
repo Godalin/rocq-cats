@@ -14,9 +14,10 @@ From Cats Require Import
   Cat.Functor.Core
   Cat.Functor.Product
   Cat.Product.Core
-  Cat.Exponential.Core
-  Instance.Set.Core
-  Instance.Set.Product.
+  Cat.Exponential.Core.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 
 (** * Two-Way Transposition of Natural Syntax Maps *)
 

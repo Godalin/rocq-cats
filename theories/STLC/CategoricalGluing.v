@@ -10,14 +10,17 @@ From Cats Require Import
   Cat.Pullback
   Cat.Gluing.CCC
   Cat.Functor.Pullback
-  Cat.Functor.FiniteProducts
-  Instance.Set.Core
-  Instance.Set.Lift
+  Cat.Functor.FiniteProducts.
+From Cats.Set.Category Require Import
+  Core
+  Lift.
+From Cats Require Import
   STLC.LogicalRelation
-  Cat.Presheaf.Exponential
-  Instance.Set.Pullback
-  Instance.Set.Terminal
-  Instance.Set.Product.
+  Cat.Presheaf.Exponential.
+From Cats.Set.Category Require Import
+  Pullback
+  Terminal
+  Product.
 
 (** * Categorical Gluing and the Existing Normalizer
 

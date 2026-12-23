@@ -19,11 +19,12 @@ From Cats Require Import
   Cat.Comma.Isomorphism
   Cat.Gluing.Cartesian
   Cat.Functor.FiniteProducts
-  Cat.Functor.Cartesian
-  Instance.Set.Core
-  Instance.Set.Lift
-  Instance.Set.Product
-  Instance.Set.Terminal.
+  Cat.Functor.Cartesian.
+From Cats.Set.Category Require Import
+  Core
+  Lift
+  Product
+  Terminal.
 
 (** * Unit-Input Functions of the Original Relation Family
 

@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairClassification
+From Cats Require Import Data.Bool.CocyclePairClassification
   Cat.Core Cat.Functor.Core.
 Section Targets.
 Universes e h l.

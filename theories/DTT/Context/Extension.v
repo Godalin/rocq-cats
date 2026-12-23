@@ -3,11 +3,12 @@ From Cats Require Import
   Cat.Functor.Core
   Cat.Natural
   DTT.CwF.
-From Cats Require Import
-  Instance.Set.Core
-  Instance.Set.Hom
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Cat.
+From Cats.Set.Category Require Import
+  Core
+  Hom.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
 
 (** * Context Extensions Represent Substitutions with a Term *)
 

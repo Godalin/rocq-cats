@@ -1,5 +1,5 @@
+From Cats.Set.Simplicial Require Import Cocycle.Pointwise.
 From Cats Require Import
-  Instance.Set.Simplicial.Cocycle.Pointwise
   Cat.Core
   Cat.Functor.Core
   Cat.Natural.

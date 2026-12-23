@@ -9,14 +9,14 @@ proof irrelevance or universe resizing.
 
 | Model | Implementation |
 | --- | --- |
-| Terminal | [Terminal](../../theories/Instance/Set/Terminal.v): singleton |
-| Initial | [Initial](../../theories/Instance/Set/Initial.v): empty set |
-| Binary product | [Product](../../theories/Instance/Set/Product.v): coordinatewise equality |
-| Pullback | [Pullback](../../theories/Instance/Set/Pullback.v): pairs with an image-equality witness |
-| Equalizer | [Equalizer](../../theories/Instance/Set/Equalizer.v): existing diagonal-pullback theorem |
-| Binary coproduct | [Coproduct](../../theories/Instance/Set/Coproduct.v): foundational disjoint sum |
-| Coequalizer | [Coequalizer](../../theories/Instance/Set/Coequalizer.v): generated specified equality |
-| Pushout | [Pushout](../../theories/Instance/Set/Pushout.v): existing coproduct/coequalizer theorem |
+| Terminal | [Terminal](../../theories/Set/Category/Terminal.v): singleton |
+| Initial | [Initial](../../theories/Set/Category/Initial.v): empty set |
+| Binary product | [Product](../../theories/Set/Category/Product.v): coordinatewise equality |
+| Pullback | [Pullback](../../theories/Set/Category/Pullback.v): pairs with an image-equality witness |
+| Equalizer | [Equalizer](../../theories/Set/Category/Equalizer.v): existing diagonal-pullback theorem |
+| Binary coproduct | [Coproduct](../../theories/Set/Category/Coproduct.v): foundational disjoint sum |
+| Coequalizer | [Coequalizer](../../theories/Set/Category/Coequalizer.v): generated specified equality |
+| Pushout | [Pushout](../../theories/Set/Category/Pushout.v): existing coproduct/coequalizer theorem |
 
 [Sum](../../theories/Set/Sum.v) compares elements within their summand and makes
 different summands disjoint. [Generated](../../theories/Set/Generated.v) constructs
@@ -34,14 +34,14 @@ The chosen structure supplies the original opposite equalizer fields.
 
 [Pi](../../theories/Set/Pi.v) supplies raw dependent functions with pointwise
 equality, `∏S[D]`. This construction was extracted from
-[Fam.Core](../../theories/Instance/Set/Fam/Core.v); its index can now be any
+[Fam.Core](../../theories/Set/Fam/Core.v); its index can now be any
 type, and it has no category dependency. These raw functions do not impose
 coherent-section laws. [IndexedSum](../../theories/Set/IndexedSum.v) supplies
 `∐S[D]`, using a dependent-sum carrier and equality generated within each fiber.
 No equality of transport or derivation witnesses is required.
 
-[Limit](../../theories/Instance/Set/Limit.v) and
-[Colimit](../../theories/Instance/Set/Colimit.v) provide explicit choices for:
+[Limit](../../theories/Set/Category/Limit.v) and
+[Colimit](../../theories/Set/Category/Colimit.v) provide explicit choices for:
 
 - Indexed products and coproducts, including finite and dependent-sum indices.
 - General diagrams, using the two object/arrow-indexed products or coproducts.
@@ -56,7 +56,7 @@ and terminal/initial objects, preserving their weaker size requirements.
 
 Imports do not globally activate any chosen model structure. Pass a named
 choice explicitly, or enable the relevant `SetCat_Has*` definition locally.
-The base [SetCat](../../theories/Instance/Set/Core.v) module still depends only
+The base [SetCat](../../theories/Set/Category/Core.v) module still depends only
 on the category core; extensions are imported individually.
 
 ## Universe boundaries of these models

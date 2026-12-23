@@ -1,4 +1,7 @@
-From Cats Require Import Cat.Core Cat.Pullback Instance.Set.Core.
+From Cats Require Import
+  Cat.Core
+  Cat.Pullback.
+From Cats.Set.Category Require Import Core.
 From Cats.Set Require Import Constant.
 
 (* Both native Hom orders; the law bound stays separate. *)
@@ -69,9 +72,13 @@ Definition vertical_high := @vertical_consumer C.
 Definition vertical_low := @vertical_consumer D.
 End VerticalLevels.
 
+From Cats Require Import Cat.Functor.Core.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
 From Cats Require Import
-  Cat.Functor.Core Instance.Set.Fam.Core Instance.Set.Fam.Cat
-  DTT.CwF DTT.Context.Pullback.
+  DTT.CwF
+  DTT.Context.Pullback.
 Section ActualDoubleDisplay.
 Context {C : Cat} (T : Fct (C^op) FamCat) `{HC : !HasContextExtension T}
   {Γ Δ : C} (σ : Hom Δ Γ) (A : Ty T Γ) (B : Ty T (Γ ▹[T] A)).

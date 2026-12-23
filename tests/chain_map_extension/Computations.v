@@ -1,9 +1,10 @@
 From Cats Require Import
   Cat.Extension.Chain
-  Instance.Nat.Order
-  Instance.Set.Nat
-  Instance.Set.Core
-  Cat.Core.
+  Data.Nat.Order.
+From Cats.Set.Category Require Import
+  Nat
+  Core.
+From Cats Require Import Cat.Core.
 From Stdlib Require Import
   Lists.List.
 

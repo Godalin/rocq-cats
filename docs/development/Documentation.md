@@ -147,7 +147,7 @@ directives remain intact. Ambiguous or unpaired prose goes in `warnings.txt`;
 
 The new prose bridges use native LaTeX `\coqref` around coqdoc identifiers for
 explicit PDF links, for example
-`%\coqref{Cats.Instance.Set.Simplicial.Core.simplex restrict}{%[simplex_restrict]%}%`.
+`%\coqref{Cats.Set.Simplicial.Core.simplex restrict}{%[simplex_restrict]%}%`.
 Use coqdoc's native destination spelling, where underscores become spaces.
 The qualified declaration supplies the destination; the displayed name
 remains short. This uses source markup, without changing import handling or
@@ -158,16 +158,16 @@ ordered shapes → simplicial sets → faces and degeneracies → standard simpl
 → nerves and their vertices, edges and spines → boundaries and horns → filling
 and matching → reconstruction and finite products → interval and nerve homotopy.
 The preferences in [docs/chapters](../chapters) and
-[Simplicial/chapters](../../theories/Instance/Set/Simplicial/chapters) keep this strand
+[Simplicial/chapters](../../theories/Set/Simplicial/chapters) keep this strand
 ahead of independent STLC, DTT and ETCS directions. General prerequisites still
 appear before their clients. The ordinal-nerve comparison follows the interval
 chapter because its endpoint compatibility uses that interval interface.
 
 For a first pass, start with the roadmap in
 [Ordinal.v](../../theories/Cat/Shape/Ordinal.v), then read the new low-dimensional
-explanations in [Core.v](../../theories/Instance/Set/Simplicial/Core.v),
-[Operators.v](../../theories/Instance/Set/Simplicial/Operators.v) and
-[Standard.v](../../theories/Instance/Set/Simplicial/Standard.v). The prose bridges
+explanations in [Core.v](../../theories/Set/Simplicial/Core.v),
+[Operators.v](../../theories/Set/Simplicial/Operators.v) and
+[Standard.v](../../theories/Set/Simplicial/Standard.v). The prose bridges
 refer to the constructions and laws behind each picture. Implementation helpers
 and universe transports can be studied on a second pass without losing that
 conceptual route. No separate tutorial sources or duplicate proofs are used.

@@ -3,9 +3,10 @@ From Cats Require Export
 From Cats Require Import
   Cat.Core
   Cat.Functor.Core
-  Cat.Natural
-  Instance.Set.Core
-  Instance.Set.Hom.
+  Cat.Natural.
+From Cats.Set.Category Require Import
+  Core
+  Hom.
 
 #[local]
 Open Scope algebra_scope.

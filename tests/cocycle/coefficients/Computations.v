@@ -1,5 +1,5 @@
 From Cats Require Import
-  Instance.Bool.CocycleCoefficients.
+  Data.Bool.CocycleCoefficients.
 
 Local Open Scope ordinal_scope.
 

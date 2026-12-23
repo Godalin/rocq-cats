@@ -1,6 +1,6 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.SphereAssociativity
-  Instance.Bool.CocycleSphereGroup.
+From Cats.Set.Simplicial Require Import
+  Homotopy.SphereAssociativity.
+From Cats Require Import Data.Bool.CocycleSphereGroup.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

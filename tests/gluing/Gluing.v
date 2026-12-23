@@ -1,10 +1,11 @@
 From Cats Require Import
   Cat.Gluing.Cartesian
   Cat.Diagram.Core
-  Cat.Functor.Cartesian
-  Instance.Set.Core
-  Instance.Set.Terminal
-  Instance.Set.Product.
+  Cat.Functor.Cartesian.
+From Cats.Set.Category Require Import
+  Core
+  Terminal
+  Product.
 From Stdlib Require Import Bool.Bool.
 
 (** * Gluing Interfaces and Computational Mediators

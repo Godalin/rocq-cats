@@ -1,5 +1,9 @@
-From Cats Require Import Instance.Set.Simplicial.Cocycle.Split Algebra.Monoid.Square
-  Cat.Core Cat.Functor.Core Cat.Natural.
+From Cats.Set.Simplicial Require Import Cocycle.Split.
+From Cats Require Import
+  Algebra.Monoid.Square
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Natural.
 Section IndependentSizes.
 Universes h e l k q m u p.
 Constraint e < h, h < l, l < k, k < q, q < m, m < u, u < p.

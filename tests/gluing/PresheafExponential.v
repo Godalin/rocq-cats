@@ -6,9 +6,11 @@ From Cats Require Import
   Cat.Product.Core
   Cat.Exponential.Core
   Cat.CCC.Core
-  Cat.Induced
-  Instance.Set.Core
-  Instance.Set.Product
+  Cat.Induced.
+From Cats.Set.Category Require Import
+  Core
+  Product.
+From Cats Require Import
   Cat.Presheaf.Kripke
   Cat.Presheaf.Exponential.
 From CatsTests.gluing Require Import

@@ -3,8 +3,8 @@ From Cats Require Export
   Cat.Monoidal.Free.
 From Cats Require Import
   Cat.Core
-  Cat.Profunctor.Compose
-  Instance.Set.Distribution.
+  Cat.Profunctor.Compose.
+From Cats.Set.Category Require Import Distribution.
 
 Local Open Scope prof_scope.
 Local Open Scope monoidal_scope.

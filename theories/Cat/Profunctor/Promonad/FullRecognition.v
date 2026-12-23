@@ -1,7 +1,12 @@
 From Cats Require Export
   Cat.Profunctor.Promonad.FullInverse
   Cat.Profunctor.Promonad.MapEquality.
-From Cats Require Import Cat.Core Cat.Isomorphism Instance.Set.Core Instance.Set.Hom.
+From Cats Require Import
+  Cat.Core
+  Cat.Isomorphism.
+From Cats.Set.Category Require Import
+  Core
+  Hom.
 Local Open Scope promonad_scope.
 Local Open Scope ob_scope.
 

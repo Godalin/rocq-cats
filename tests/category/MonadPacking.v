@@ -1,7 +1,7 @@
 From Cats Require Import
   Cat.Monad.Strength
-  Instance.Bool.Group
-  Instance.Set.State.
+  Data.Bool.Group.
+From Cats.Set.Computational Require Import State.
 
 Local Open Scope monad_scope.
 

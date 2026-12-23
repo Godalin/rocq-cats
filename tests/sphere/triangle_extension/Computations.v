@@ -1,7 +1,8 @@
+From Cats.Set.Simplicial Require Import
+  Homotopy.SphereTriangle
+  Homotopy.SphereElementaryCylinder.
+From Cats.Set.Category Require Import Product.
 From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.SphereTriangle
-  Instance.Set.Simplicial.Homotopy.SphereElementaryCylinder
-  Instance.Set.Product
   Cat.Functor.FiniteProducts
   Cat.Diagram.Core
   Cat.Core.

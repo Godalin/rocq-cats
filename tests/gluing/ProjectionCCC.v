@@ -1,8 +1,17 @@
 From Cats Require Import
-  Cat.Core Cat.Natural Cat.Pullback Cat.Product.Core Cat.Exponential.Core
-  Cat.CCC.Core Cat.CCC.Functor Cat.Gluing.ProjectionCCC
-  STLC.GluingInterpretation
-  Instance.Set.Core Instance.Set.Exponential Instance.Set.CCC.
+  Cat.Core
+  Cat.Natural
+  Cat.Pullback
+  Cat.Product.Core
+  Cat.Exponential.Core
+  Cat.CCC.Core
+  Cat.CCC.Functor
+  Cat.Gluing.ProjectionCCC
+  STLC.GluingInterpretation.
+From Cats.Set.Category Require Import
+  Core
+  Exponential
+  CCC.
 From CatsTests.gluing Require Import Gluing GluingChangeExponential GluingChangeCCC.
 
 (** * The Actual Reader Gluing Projection *)

@@ -1,5 +1,6 @@
 From Cats Require Export Cat.Profunctor.Promonad.Map.
-From Cats Require Import Cat.Core Instance.Set.Core.
+From Cats Require Import Cat.Core.
+From Cats.Set.Category Require Import Core.
 Local Open Scope monoidal_scope.
 Local Open Scope prof_scope.
 Local Open Scope promonad_scope.

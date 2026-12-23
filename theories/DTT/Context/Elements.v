@@ -7,11 +7,13 @@ From Cats Require Import
   Cat.Fibration
   Cat.Comprehension
   Cat.Section
-  Cat.Terminal
-  Instance.Set.Core
-  Cat.Presheaf.Elements
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Cat
+  Cat.Terminal.
+From Cats.Set.Category Require Import Core.
+From Cats Require Import Cat.Presheaf.Elements.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
+From Cats Require Import
   DTT.CwF
   DTT.Comprehension
   DTT.Context.Conversion

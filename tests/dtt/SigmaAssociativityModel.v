@@ -1,6 +1,17 @@
 From Cats Require Import
-  Cat.Core Cat.Functor.Core Instance.Set.Core Instance.Set.Fam.Core Instance.Set.Fam.Section
-  DTT.CwF DTT.Context.Pullback DTT.Sigma DTT.SigmaSubstitution DTT.SigmaPresentation DTT.SigmaAssociativity.
+  Cat.Core
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Section.
+From Cats Require Import
+  DTT.CwF
+  DTT.Context.Pullback
+  DTT.Sigma
+  DTT.SigmaSubstitution
+  DTT.SigmaPresentation
+  DTT.SigmaAssociativity.
 From CatsTests.dtt Require Import UnitModel SigmaModel SigmaSubstitutionModel SigmaConversionModel.
 Local Existing Instance EC.
 Definition left := sigma_associativity_left E Neg collapse Neg model_sigma.

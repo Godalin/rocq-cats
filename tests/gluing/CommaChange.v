@@ -1,10 +1,12 @@
 From Cats Require Import
   Cat.Comma.Change
-  Cat.Diagram.Core
-  Instance.Set.Core
-  Instance.Set.Terminal
-  Instance.Bool.Action
-  Instance.Bool.Group.
+  Cat.Diagram.Core.
+From Cats.Set.Category Require Import
+  Core
+  Terminal.
+From Cats Require Import
+  Data.Bool.Action
+  Data.Bool.Group.
 From CatsTests.gluing Require Import
   Gluing.
 

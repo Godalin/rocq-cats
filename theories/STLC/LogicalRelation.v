@@ -2,10 +2,11 @@ From Cats Require Export STLC.EvaluationEquivalence.
 From Cats Require Import
   Cat.Core
   Cat.Functor.Core
-  Cat.Natural
-  Instance.Set.Core
-  Instance.Set.Lift
-  Cat.Presheaf.Kripke.
+  Cat.Natural.
+From Cats.Set.Category Require Import
+  Core
+  Lift.
+From Cats Require Import Cat.Presheaf.Kripke.
 
 (** * A Logical Relation for Normalization
 

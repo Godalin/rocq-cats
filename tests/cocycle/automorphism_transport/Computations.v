@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocycleAutomorphismTransport.
+From Cats Require Import Data.Bool.CocycleAutomorphismTransport.
 Local Open Scope algebra_scope.
 
 Definition Transported := @fmap _ _ BoolTripleAutSwapTransportF tt tt BoolTripleSwap23Aut.

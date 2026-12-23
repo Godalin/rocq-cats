@@ -3,9 +3,10 @@ From Cats Require Export
   Cat.Coend.Core.
 From Cats Require Import
   Cat.Core
-  Cat.Product.Core
-  Instance.Set.Core
-  Instance.Set.Product.
+  Cat.Product.Core.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 
 Local Open Scope prof_scope.
 

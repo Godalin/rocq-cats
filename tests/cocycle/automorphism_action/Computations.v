@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocycleAutomorphismAction Instance.Bool.CocycleEquivalences.
+From Cats Require Import Data.Bool.CocycleAutomorphismAction Data.Bool.CocycleEquivalences.
 Local Open Scope algebra_scope.
 Definition Cycle : BoolTripleAutGroup := BoolTripleSwap23Aut ⋅ BoolTripleSwap12Aut.
 

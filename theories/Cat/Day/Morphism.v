@@ -2,10 +2,12 @@ From Cats Require Import
   Cat.Core
   Cat.Functor.Core
   Cat.Natural
-  Cat.Functor.Product
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Terminal
+  Cat.Functor.Product.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Terminal.
+From Cats Require Import
   Cat.Monoidal.Bifct
   Cat.Monoidal.Cartesian.
 From Cats Require Export

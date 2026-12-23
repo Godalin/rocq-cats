@@ -1,5 +1,4 @@
-From Cats Require Import
-  Instance.Set.Simplicial.PrismGluing.
+From Cats.Set.Simplicial Require Import PrismGluing.
 From Cats.Set Require Import
   Pi
   Subset.

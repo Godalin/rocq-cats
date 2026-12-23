@@ -6,13 +6,14 @@ From Cats Require Import
   Cat.Product.Core
   Cat.Exponential.Core
   Cat.Exponential.Functor
-  Cat.Functor.Exponential
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Exponential
-  Instance.Set.Terminal
-  Instance.Set.Initial
-  Instance.Bool.Group.
+  Cat.Functor.Exponential.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Exponential
+  Terminal
+  Initial.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.gluing Require Import
   Gluing
   GluingChangeProduct.

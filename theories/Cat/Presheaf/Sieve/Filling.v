@@ -1,8 +1,7 @@
 From Cats Require Export
   Cat.Presheaf.Sieve.Core.
-From Cats Require Import
-  Cat.Functor.FiniteProducts
-  Instance.Set.Product.
+From Cats Require Import Cat.Functor.FiniteProducts.
+From Cats.Set.Category Require Import Product.
 
 (** * Filling Sieves under Retractions and Products
 

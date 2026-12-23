@@ -5,13 +5,14 @@ From Cats Require Import
   Cat.Exponential.Core
   Cat.Pullback
   Cat.Gluing.CCC
-  Cat.Diagram.Core
-  Instance.Set.Core
-  Instance.Set.Terminal
-  Instance.Set.Initial
-  Instance.Set.Product
-  Instance.Set.Exponential
-  Instance.Set.Pullback.
+  Cat.Diagram.Core.
+From Cats.Set.Category Require Import
+  Core
+  Terminal
+  Initial
+  Product
+  Exponential
+  Pullback.
 From CatsTests.gluing Require Import
   Gluing.
 From CatsTests.category Require Import

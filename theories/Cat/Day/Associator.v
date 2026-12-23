@@ -3,8 +3,8 @@ From Cats Require Import
   Cat.Isomorphism
   Cat.Functor.Core
   Cat.Natural
-  Cat.Monoidal.Bifct
-  Instance.Set.Core.
+  Cat.Monoidal.Bifct.
+From Cats.Set.Category Require Import Core.
 From Cats Require Export
   Cat.Day.Iterated.
 

@@ -1,10 +1,11 @@
 From Cats Require Import
   Cat.Comma.Isomorphism
   Cat.Isomorphism
-  Cat.Gluing.Core
-  Instance.Set.Core
-  Instance.Set.Initial
-  Instance.Set.Terminal.
+  Cat.Gluing.Core.
+From Cats.Set.Category Require Import
+  Core
+  Initial
+  Terminal.
 From CatsTests.gluing Require Import Gluing.
 
 (** * Componentwise Comma Isomorphism Regressions

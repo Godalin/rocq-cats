@@ -2,9 +2,9 @@ From Cats Require Export
   Algebra.Linear.Additive
   Algebra.Ring.Preadditive
   Cat.Product.Core.
-From Cats Require Import
-  Instance.Set.Core
-  Instance.Set.Product.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 
 #[local]
 Open Scope additive_scope.

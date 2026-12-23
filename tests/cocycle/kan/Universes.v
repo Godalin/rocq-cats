@@ -1,6 +1,5 @@
-From Cats Require Import
-  Algebra.Group.Cocycle
-  Instance.Set.Simplicial.Cocycle.Kan.
+From Cats Require Import Algebra.Group.Cocycle.
+From Cats.Set.Simplicial Require Import Cocycle.Kan.
 
 (** * Stable Filling with Only Monoid Coefficients
 

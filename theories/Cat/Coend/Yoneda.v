@@ -4,9 +4,10 @@ From Cats Require Import
   Cat.Core
   Cat.End.Core
   Cat.Functor.Core
-  Cat.Natural
-  Instance.Set.Core
-  Instance.Set.Product.
+  Cat.Natural.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 
 (** * The Covariant Co-Yoneda Coend
 

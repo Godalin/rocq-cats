@@ -39,11 +39,11 @@ Local Open Scope ordinal_scope.
 (** Every product simplex has an actual staircase factor making both
     triangles commute in the specified equality. The corresponding
     presheaf cover is proved in
-    %\coqref{Cats.Instance.Set.Simplicial.TriangleProduct.simplex_triangle_product_cover}
+    %\coqref{Cats.Set.Simplicial.TriangleProduct.simplex_triangle_product_cover}
     {%[simplex_triangle_product_cover]%}%. *)
 
 (** 每个积单形都有实际阶梯因子，使两个三角形按指定相等交换。对应的预层
-    覆盖见 %\coqref{Cats.Instance.Set.Simplicial.TriangleProduct.simplex_triangle_product_cover}
+    覆盖见 %\coqref{Cats.Set.Simplicial.TriangleProduct.simplex_triangle_product_cover}
     {%[simplex_triangle_product_cover]%}%。 *)
 
 (** @lang both

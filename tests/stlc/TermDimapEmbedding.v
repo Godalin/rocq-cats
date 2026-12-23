@@ -1,8 +1,22 @@
-From Cats Require Import STLC.TermDimapEmbedding STLC.TermFunctionSyntax
- STLC.TermFunctionMap STLC.TermFunctionIso STLC.TermIsoReflection STLC.TermEmbedding
- STLC.TermPresheaf STLC.TypeCategory STLC.Category STLC.RenamingCategory STLC.Set
- Cat.Product.Core Cat.Core Cat.Natural Cat.Functor.Core Cat.Exponential.Core Cat.Exponential.Functor
- Instance.Set.Core.
+From Cats Require Import
+  STLC.TermDimapEmbedding
+  STLC.TermFunctionSyntax
+  STLC.TermFunctionMap
+  STLC.TermFunctionIso
+  STLC.TermIsoReflection
+  STLC.TermEmbedding
+  STLC.TermPresheaf
+  STLC.TypeCategory
+  STLC.Category
+  STLC.RenamingCategory
+  STLC.Set
+  Cat.Product.Core
+  Cat.Core
+  Cat.Natural
+  Cat.Functor.Core
+  Cat.Exponential.Core
+  Cat.Exponential.Functor.
+From Cats.Set.Category Require Import Core.
 Local Open Scope stlc_ctx_scope.
 Local Open Scope stlc_tm_scope.
 Local Open Scope stlc_var_scope.

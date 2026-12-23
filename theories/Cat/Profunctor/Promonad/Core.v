@@ -1,9 +1,9 @@
 From Cats Require Export
   Cat.Profunctor.Core.
-From Cats Require Import
-  Cat.Core
-  Instance.Set.Core
-  Instance.Set.Product.
+From Cats Require Import Cat.Core.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 
 Local Open Scope prof_scope.
 Local Open Scope ob_scope.

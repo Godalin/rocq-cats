@@ -1,11 +1,11 @@
 From Cats Require Import
-  Instance.Bool.CocycleHomotopy.
+  Data.Bool.CocycleHomotopy.
 
 From Cats Require Import
   Cat.Groupoid.Core.
 
-Import Cats.Instance.Set.Groupoid (EqGpd).
-Import Cats.Instance.Set.Simplicial.Vertex.Core (VtxNerve).
+Import Cats.Set.Category.Groupoid (EqGpd).
+Import Cats.Set.Simplicial.Vertex.Core (VtxNerve).
 
 Local Open Scope nat_scope.
 

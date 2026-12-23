@@ -1,5 +1,9 @@
-From Cats Require Import Instance.Set.Simplicial.Cocycle.AutomorphismFamily
-  Instance.Bool.CocycleAutomorphismTransport Cat.Core Cat.Functor.Core Cat.Natural.
+From Cats.Set.Simplicial Require Import Cocycle.AutomorphismFamily.
+From Cats Require Import
+  Data.Bool.CocycleAutomorphismTransport
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Natural.
 
 Definition Fam := CocycleAutFamF@{Set Set Set Set Set _ _ _ _ _ _ _ _ _ _ _ _ _ _ _}.
 Definition I := CocycleCoreOfHomotopy BoolTripleSwap12N bool_triple_swap12_equivalence.

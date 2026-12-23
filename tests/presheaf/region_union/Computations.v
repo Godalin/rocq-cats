@@ -1,7 +1,7 @@
+From Cats Require Import Cat.Presheaf.RegionUnion.
+From Cats.Set.Simplicial Require Import Core.
 From Cats Require Import
-  Cat.Presheaf.RegionUnion
-  Instance.Set.Simplicial.Core
-  Instance.Bool.Group
+  Data.Bool.Group
   Cat.Diagram.Core
   Cat.Core.
 From Stdlib Require Import Lia.

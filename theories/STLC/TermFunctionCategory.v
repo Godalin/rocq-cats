@@ -10,8 +10,8 @@ From Cats Require Import
   STLC.TermPresheaf
   STLC.TypeCategory
   STLC.Category
-  STLC.Set
-  Instance.Set.Core.
+  STLC.Set.
+From Cats.Set.Category Require Import Core.
 
 (** * Function Maps in a Fixed Syntax Parameter *)
 

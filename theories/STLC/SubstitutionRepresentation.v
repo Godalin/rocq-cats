@@ -7,9 +7,9 @@ From Cats Require Import
   Cat.Exponential.Core
   Cat.Core
   Cat.Natural
-  Cat.Functor.Core
-  Instance.Set.Hom
-  Cat.Yoneda.
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Hom.
+From Cats Require Import Cat.Yoneda.
 
 (** * Syntax Natural under All Substitutions *)
 

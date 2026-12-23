@@ -2,8 +2,8 @@ From Cats Require Import
   Algebra.Linear.Morphism
   Algebra.Ring.Morphism
   Algebra.Ring.Division
-  Instance.Bool.Commutative
-  Instance.Bool.Field.
+  Data.Bool.Commutative
+  Data.Bool.Field.
 
 (** Both object and map packing follow the ordinary imports. *)
 

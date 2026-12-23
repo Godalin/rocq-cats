@@ -1,6 +1,5 @@
-From Cats Require Import
-  Instance.Set.Simplicial.FaceGluing
-  Cat.Core.
+From Cats.Set.Simplicial Require Import FaceGluing.
+From Cats Require Import Cat.Core.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

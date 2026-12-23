@@ -4,10 +4,11 @@ From Cats Require Import
   Cat.Section
   Cat.Functor.Core
   DTT.CwF
-  DTT.Context.Section
-  Instance.Set.Core
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Cat.
+  DTT.Context.Section.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
 
 (** * Dependent Terms over an Initial Context
 

@@ -11,8 +11,8 @@ From Cats Require Import
   Cat.Natural
   Cat.Induced
   Cat.Functor.Core
-  Cat.Functor.FullyFaithful
-  Instance.Set.Core.
+  Cat.Functor.FullyFaithful.
+From Cats.Set.Category Require Import Core.
 
 (** * Actual Syntax Action of Two-Sided Function Maps *)
 

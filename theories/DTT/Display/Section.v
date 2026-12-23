@@ -4,11 +4,11 @@ From Cats Require Import
   Cat.Pullback
   Cat.Section
   DTT.Display.Core.
-From Cats Require Import Instance.Set.Core.
-From Cats Require Import
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Fixed
-  Instance.Set.Fam.Cat.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Fixed
+  Cat.
 
 (** * Terms as Sections of Coherent Display Maps
 

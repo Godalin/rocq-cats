@@ -1,9 +1,10 @@
 From Cats Require Import
   Cat.Gluing.Fibration
-  Cat.Pullback
-  Instance.Set.Core
-  Instance.Set.Pullback
-  Instance.Bool.Action.
+  Cat.Pullback.
+From Cats.Set.Category Require Import
+  Core
+  Pullback.
+From Cats Require Import Data.Bool.Action.
 From CatsTests.gluing Require Import
   Gluing.
 

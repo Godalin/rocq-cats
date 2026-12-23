@@ -1,9 +1,10 @@
+From Cats.Set.Simplicial Require Import Vertex.Homotopy.
+From Cats.Set.Vertex Require Import Terminal.
+From Cats.Set.Simplicial Require Import
+  Vertex.Point
+  Vertex.Monoid.
 From Cats Require Import
-  Instance.Set.Simplicial.Vertex.Homotopy
-  Instance.Set.Vertex.Terminal
-  Instance.Set.Simplicial.Vertex.Point
-  Instance.Set.Simplicial.Vertex.Monoid
-  Instance.Bool.Group
+  Data.Bool.Group
   Cat.Core
   Cat.Functor.Core
   Cat.Natural.

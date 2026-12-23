@@ -1,6 +1,16 @@
 From Cats Require Import
-  Cat.Core Cat.Functor.Core Instance.Set.Core Instance.Set.Fam.Core Instance.Set.Fam.Section
-  DTT.CwF DTT.Context.Section DTT.Sigma DTT.SigmaComparison DTT.SigmaElimination
+  Cat.Core
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Section.
+From Cats Require Import
+  DTT.CwF
+  DTT.Context.Section
+  DTT.Sigma
+  DTT.SigmaComparison
+  DTT.SigmaElimination
   DTT.SigmaEliminationComparison.
 From CatsTests.dtt Require Import UnitModel SigmaModel SigmaEliminationModel.
 Local Existing Instance EC.

@@ -1,8 +1,8 @@
-From Cats Require Import
-  Cat.Profunctor.StrongMonoidal
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Bool.Group.
+From Cats Require Import Cat.Profunctor.StrongMonoidal.
+From Cats.Set.Category Require Import
+  Core
+  Product.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.profunctor Require Import StrongCoherence.
 
 Local Open Scope monoidal_scope.

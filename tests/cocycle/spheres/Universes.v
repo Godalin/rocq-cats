@@ -1,13 +1,13 @@
 From Cats Require Import
-  Instance.Bool.CocycleSphere.
-From Cats Require
-  Instance.Set.Simplicial.Vertex.Core.
+  Data.Bool.CocycleSphere.
+From Cats.Set.Simplicial.Vertex Require
+  Core.
 
 From Cats Require Import
   Cat.Groupoid.Core.
 
-Import Cats.Instance.Set.Groupoid (EqGpd).
-Import Cats.Instance.Set.Simplicial.Vertex.Core (VtxNerve).
+Import Cats.Set.Category.Groupoid (EqGpd).
+Import Cats.Set.Simplicial.Vertex.Core (VtxNerve).
 
 (** * Sphere Classes at Strictly Different Sizes
 

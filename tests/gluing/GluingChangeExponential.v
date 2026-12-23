@@ -8,14 +8,15 @@ From Cats Require Import
   Cat.Diagram.Span
   Cat.Gluing.ChangeExponential
   Cat.Functor.Exponential
-  Cat.Limit.Exponential
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Exponential
-  Instance.Set.Pullback
-  Instance.Set.Terminal
-  Instance.Set.Initial
-  Instance.Bool.Group.
+  Cat.Limit.Exponential.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Exponential
+  Pullback
+  Terminal
+  Initial.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.gluing Require Import
   Gluing.
 From CatsTests.category Require Import

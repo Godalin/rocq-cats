@@ -1,9 +1,24 @@
-From Cats Require Import STLC.TermTransposition STLC.TermCurrySubstitution
- STLC.TermBinarySubstitution STLC.TermBinaryRecovery STLC.TermFunctionMap
- STLC.TermRepresentableCurry STLC.TermPresheaf STLC.TermEmbedding
- STLC.TypeCategory STLC.Category STLC.RenamingCategory STLC.Set
- Cat.Core Cat.Natural Cat.Functor.Core Cat.Functor.Product Cat.Product.Core
- Instance.Set.Core Instance.Set.Product.
+From Cats Require Import
+  STLC.TermTransposition
+  STLC.TermCurrySubstitution
+  STLC.TermBinarySubstitution
+  STLC.TermBinaryRecovery
+  STLC.TermFunctionMap
+  STLC.TermRepresentableCurry
+  STLC.TermPresheaf
+  STLC.TermEmbedding
+  STLC.TypeCategory
+  STLC.Category
+  STLC.RenamingCategory
+  STLC.Set
+  Cat.Core
+  Cat.Natural
+  Cat.Functor.Core
+  Cat.Functor.Product
+  Cat.Product.Core.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 Local Open Scope stlc_ctx_scope.
 Local Open Scope stlc_var_scope.
 Local Open Scope stlc_tm_scope.

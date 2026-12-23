@@ -3,13 +3,16 @@ From Stdlib Require Import Bool Logic.Eqdep_dec.
 (* Nonconstant decoding exercises actual equality transport in unit contexts. *)
 From Cats Require Import
   Cat.Core
-  Cat.Functor.Core
-  Instance.Set.Core
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Cat
-  Instance.Set.Fam.Section
-  Instance.Set.CwF
-  Instance.Set.UnitTypes
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Cat
+  Section.
+From Cats.Set.Category Require Import
+  CwF
+  UnitTypes.
+From Cats Require Import
   DTT.CwF
   DTT.Context.Conversion
   DTT.Context.Pullback

@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairNormalForm
+From Cats Require Import Data.Bool.CocyclePairNormalForm
   Cat.Core Cat.Functor.Core Cat.Natural.
 Definition Singular : BoolPairEndCode := ((true,true),(true,true)).
 Definition LeftInverse := bool_pair_end_left_equivalence Singular.

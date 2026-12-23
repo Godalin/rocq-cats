@@ -32,9 +32,9 @@ Local Open Scope ordinal_scope.
     {%[Coface]%}% gives an operation that takes
     a face, and %\coqref{Cats.Cat.Shape.Simplex.Operators.Codegeneracy}
     {%[Codegeneracy]%}% gives an operation that repeats a vertex. See
-    %\coqref{Cats.Instance.Set.Simplicial.Operators.simplex face}
+    %\coqref{Cats.Set.Simplicial.Operators.simplex face}
     {%[simplex_face]%}% and
-    %\coqref{Cats.Instance.Set.Simplicial.Operators.simplex degeneracy}
+    %\coqref{Cats.Set.Simplicial.Operators.simplex degeneracy}
     {%[simplex_degeneracy]%}% for that step. *)
 
 (** 余面选取除一个位置以外的全部位置：例如，把边的零、一分别送到三角形的
@@ -45,9 +45,9 @@ Local Open Scope ordinal_scope.
     {%[Coface]%}%
     给出取面的操作，%\coqref{Cats.Cat.Shape.Simplex.Operators.Codegeneracy}
     {%[Codegeneracy]%}% 给出重复顶点的操作。下一步分别见
-    %\coqref{Cats.Instance.Set.Simplicial.Operators.simplex face}
+    %\coqref{Cats.Set.Simplicial.Operators.simplex face}
     {%[simplex_face]%}% 与
-    %\coqref{Cats.Instance.Set.Simplicial.Operators.simplex degeneracy}
+    %\coqref{Cats.Set.Simplicial.Operators.simplex degeneracy}
     {%[simplex_degeneracy]%}%。 *)
 
 Program Definition Coface {n : nat} (i : Ordinal (S n))

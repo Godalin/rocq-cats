@@ -1,5 +1,8 @@
-From Cats Require Import Instance.Set.Simplicial.Cocycle.AutomorphismFamily
-  Cat.Core Cat.Functor.Core Cat.Natural.
+From Cats.Set.Simplicial Require Import Cocycle.AutomorphismFamily.
+From Cats Require Import
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Natural.
 
 Section GroupoidSizes.
 Universes e h o l.

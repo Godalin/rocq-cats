@@ -3,11 +3,12 @@ From Cats Require Import
   Cat.Functor.Core
   Cat.Functor.Product
   Cat.Natural
-  Cat.Coend.Core
-  Instance.Set.Core
-  Instance.Set.Hom
-  Instance.Set.Lift
-  Instance.Set.Product.
+  Cat.Coend.Core.
+From Cats.Set.Category Require Import
+  Core
+  Hom
+  Lift
+  Product.
 
 (** * Covariant Day Convolution *)
 

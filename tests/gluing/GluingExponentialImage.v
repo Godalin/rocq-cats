@@ -6,12 +6,13 @@ From Cats Require Import
   Cat.Functor.Exponential
   Cat.Gluing.ChangeExponentialImage
   Cat.Natural
-  Cat.Pullback
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Exponential
-  Instance.Set.Pullback
-  Instance.Bool.Group.
+  Cat.Pullback.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Exponential
+  Pullback.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.gluing Require Import
   Gluing
   GluingChangeExponential.

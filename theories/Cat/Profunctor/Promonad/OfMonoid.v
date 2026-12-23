@@ -4,9 +4,10 @@ From Cats Require Import
   Cat.Core
   Cat.Isomorphism
   Cat.Profunctor.Associator
-  Cat.Profunctor.Compose
-  Instance.Set.Core
-  Instance.Set.Product.
+  Cat.Profunctor.Compose.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 
 Local Open Scope monoidal_scope.
 Local Open Scope prof_scope.

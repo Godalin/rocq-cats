@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairStableInverseCriterion Instance.Bool.CocycleModel
+From Cats Require Import Data.Bool.CocyclePairStableInverseCriterion Data.Bool.CocycleModel
  Cat.Core Cat.Functor.Core Cat.Natural.
 Definition A := BoolPairEndDecode ((false,false),(false,true)).
 Definition B := BoolPairEndDecode ((false,false),(true,true)).

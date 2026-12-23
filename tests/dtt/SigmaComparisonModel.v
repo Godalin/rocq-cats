@@ -1,6 +1,12 @@
+From Cats Require Import Cat.Core.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Section.
 From Cats Require Import
-  Cat.Core Instance.Set.Core Instance.Set.Fam.Core Instance.Set.Fam.Section
-  DTT.CwF DTT.Sigma DTT.SigmaComparison.
+  DTT.CwF
+  DTT.Sigma
+  DTT.SigmaComparison.
 From CatsTests.dtt Require Import UnitModel SigmaModel.
 Local Existing Instance EC.
 Definition compared := sigma_compare_resp E model_sigma alternative_sigma pair.

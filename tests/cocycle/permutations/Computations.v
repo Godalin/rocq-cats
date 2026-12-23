@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePermutations.
+From Cats Require Import Data.Bool.CocyclePermutations.
 
 Definition TripleTriangle : BoolTripleCocycleModel 2
   := two_cocycle_triangle_resp (M := BoolTripleMonoid) ((true, false), false).

@@ -1,5 +1,8 @@
-From Cats Require Import Cat.Core Cat.Profunctor.Promonad.StrongConjugationComparison
-  Instance.Set.Promonad Instance.Bool.Group.
+From Cats Require Import
+  Cat.Core
+  Cat.Profunctor.Promonad.StrongConjugationComparison.
+From Cats.Set.Category Require Import Promonad.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.profunctor Require Import PromonadStrongConjugationCoherence PromonadRelativeConjugation.
 Local Open Scope monoidal_scope.
 Local Open Scope prof_scope.

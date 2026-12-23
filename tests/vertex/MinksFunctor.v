@@ -1,5 +1,5 @@
+From Cats.Set.Vertex Require Import Functor.
 From Cats Require Import
-  Instance.Set.Vertex.Functor
   Cat.Preorder
   Cat.Diagram.Core.
 
@@ -73,8 +73,8 @@ Example composition_true_witness
       (vertex_fct_ob_resp (TruePackage ∘Fᵥ FalsePackage)) tt tt false = true
   := eq_refl.
 
-Fail Check Cats.Instance.Set.Vertex.Functor.vertex_fct.
-Fail Check Cats.Instance.Set.Vertex.Functor.Build_VtxFct.
+Fail Check Cats.Set.Vertex.Functor.vertex_fct.
+Fail Check Cats.Set.Vertex.Functor.Build_VtxFct.
 
 Section CompetingWitness.
 Local Existing Instance TrueWitness.

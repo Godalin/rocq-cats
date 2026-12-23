@@ -1,6 +1,13 @@
 From Stdlib Require Import Bool.
-From Cats Require Import Cat.Core Cat.Profunctor.Promonad.ConjugationCoherence
-  Algebra.Monoid.Category Instance.Set.Core Instance.Set.Product Instance.Set.Promonad Instance.Bool.Group.
+From Cats Require Import
+  Cat.Core
+  Cat.Profunctor.Promonad.ConjugationCoherence
+  Algebra.Monoid.Category.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Promonad.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.profunctor Require Import StrongCoherence.
 Local Open Scope ob_scope.
 Module Model.

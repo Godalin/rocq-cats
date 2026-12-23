@@ -1,9 +1,9 @@
 From Cats Require Export
   Cat.Core
   Cat.Functor.Core
-  Cat.Natural
-  Instance.Set.Core
-  Cat.Yoneda.
+  Cat.Natural.
+From Cats.Set.Category Require Export Core.
+From Cats Require Export Cat.Yoneda.
 From Cats.Set Require Import
   Pi
   Subset.

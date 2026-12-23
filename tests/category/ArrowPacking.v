@@ -1,10 +1,11 @@
 From Cats Require Import
   Cat.Computational.Arrow.Apply
-  Instance.Bool.Group
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.State
-  Instance.Set.Terminal.
+  Data.Bool.Group.
+From Cats.Set.Category Require Import
+  Core
+  Product.
+From Cats.Set.Computational Require Import State.
+From Cats.Set.Category Require Import Terminal.
 
 Local Open Scope computation_scope.
 

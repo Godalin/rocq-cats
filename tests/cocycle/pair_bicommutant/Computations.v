@@ -1,6 +1,6 @@
-From Cats Require Import Instance.Bool.CocyclePairBicommutant
- Instance.Bool.CocyclePairDecomposition Instance.Bool.CocyclePairOrbits
- Instance.Bool.CocycleModel Cat.Core Cat.Functor.Core Cat.Natural.
+From Cats Require Import Data.Bool.CocyclePairBicommutant
+ Data.Bool.CocyclePairDecomposition Data.Bool.CocyclePairOrbits
+ Data.Bool.CocycleModel Cat.Core Cat.Functor.Core Cat.Natural.
 
 Definition Z := BoolPairEndDecode BoolPairEndZero.
 Definition N := BoolPairEndDecode BoolPairNilpotentCode.

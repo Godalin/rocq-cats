@@ -1,10 +1,10 @@
 From Cats Require Export
   Cat.Profunctor.Strength.
-From Cats Require Import
-  Cat.Core
-  Instance.Set.Core
-  Instance.Set.Hom
-  Instance.Set.Lift.
+From Cats Require Import Cat.Core.
+From Cats.Set.Category Require Import
+  Core
+  Hom
+  Lift.
 
 Local Open Scope prof_scope.
 

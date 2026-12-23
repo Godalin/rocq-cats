@@ -1,9 +1,11 @@
+From Cats.Set.Simplicial Require Import
+  HornAttachment
+  Homotopy.Sphere.
+From Cats Require Import Data.Bool.CocycleSphere.
+From Cats.Set.Category Require Import
+  Pushout
+  Product.
 From Cats Require Import
-  Instance.Set.Simplicial.HornAttachment
-  Instance.Set.Simplicial.Homotopy.Sphere
-  Instance.Bool.CocycleSphere
-  Instance.Set.Pushout
-  Instance.Set.Product
   Cat.Diagram.Core
   Cat.Core.
 

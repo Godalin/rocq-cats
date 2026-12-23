@@ -1,5 +1,5 @@
-From Cats Require Import Instance.Bool.CocyclePairCentralizerClosure Instance.Bool.CocycleModel
- Instance.Bool.CocyclePairCanonicalDecomposition Cat.Core Cat.Functor.Core Cat.Natural.
+From Cats Require Import Data.Bool.CocyclePairCentralizerClosure Data.Bool.CocycleModel
+ Data.Bool.CocyclePairCanonicalDecomposition Cat.Core Cat.Functor.Core Cat.Natural.
 Definition N := BoolPairEndDecode BoolPairNilpotentCode.
 Definition CodeH : BoolPairEndCode := ((true,true),(true,true)).
 Definition CodeK : BoolPairEndCode := ((false,false),(true,false)).

@@ -1,5 +1,5 @@
 From Cats Require Import
-  Instance.Bool.CocycleHomotopy
+  Data.Bool.CocycleHomotopy
   Cat.Core.
 
 Import Cats.Cat.Core.

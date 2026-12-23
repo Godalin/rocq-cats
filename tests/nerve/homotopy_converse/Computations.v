@@ -1,7 +1,8 @@
+From Cats.Set.Simplicial Require Import Vertex.HomotopyInv.
+From Cats.Set.Vertex Require Import
+  Ordinal
+  Terminal.
 From Cats Require Import
-  Instance.Set.Simplicial.Vertex.HomotopyInv
-  Instance.Set.Vertex.Ordinal
-  Instance.Set.Vertex.Terminal
   Cat.Core
   Cat.Functor.Core
   Cat.Natural.

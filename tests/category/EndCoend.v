@@ -4,10 +4,11 @@ From Cats Require Import
   Cat.Coend.IndexReversal
   Cat.Diagram.Core
   Cat.Preorder
-  Instance.Bool.Group
-  Instance.Set.Core
-  Instance.Set.Coend
-  Instance.Set.End.
+  Data.Bool.Group.
+From Cats.Set.Category Require Import
+  Core
+  Coend
+  End.
 
 (** A complete wedge evaluates its supplied legs and uses the dinaturality
     component stored on those exact legs. *)

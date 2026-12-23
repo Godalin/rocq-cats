@@ -1,9 +1,9 @@
-From Cats.Instance.Set Require Import RelationGluing.
+From Cats.Set.Category Require Import RelationGluing.
 From Cats Require Import
   Cat.Preorder
   Cat.Diagram.Core
-  Instance.Set.Core
-  Instance.Set.Nat.
+  Data.Nat.Core.
+From Cats.Set.Category Require Import Core.
 
 (** * Relation Gluing Interface Regressions
 

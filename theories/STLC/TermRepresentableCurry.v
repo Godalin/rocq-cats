@@ -8,10 +8,11 @@ From Cats Require Import
   Cat.Product.Core
   Cat.Functor.Core
   Cat.Functor.Product
-  Cat.Natural
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Hom.
+  Cat.Natural.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Hom.
 
 (** * Transposition with a Representable Syntax Parameter *)
 

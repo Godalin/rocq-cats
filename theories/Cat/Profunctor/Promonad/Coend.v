@@ -7,8 +7,8 @@ From Cats Require Import
   Cat.Core
   Cat.Profunctor.Compose
   Cat.Profunctor.Associator
-  Cat.Profunctor.Strength
-  Instance.Set.Core.
+  Cat.Profunctor.Strength.
+From Cats.Set.Category Require Import Core.
 
 Local Open Scope monoidal_scope.
 Local Open Scope prof_scope.

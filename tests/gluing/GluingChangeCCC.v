@@ -7,13 +7,15 @@ From Cats Require Import
   Cat.Functor.Exponential
   Cat.CCC.Functor
   Cat.Gluing.ChangeCCC
-  Cat.Pullback
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Exponential
-  Instance.Set.Pullback
-  Instance.Set.Terminal
-  Instance.Bool.Group
+  Cat.Pullback.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Exponential
+  Pullback
+  Terminal.
+From Cats Require Import
+  Data.Bool.Group
   STLC.Comparison.
 From CatsTests.gluing Require Import Gluing GluingChangeExponential.
 

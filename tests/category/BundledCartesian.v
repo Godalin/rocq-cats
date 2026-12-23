@@ -4,14 +4,16 @@ From Cats Require Import
   Cat.Product.Core
   Cat.Exponential.Core
   Topos.Sub
-  Topos.Nat
-  Instance.Set.Core
-  Instance.Set.Terminal
-  Instance.Set.Product
-  Instance.Set.Exponential
+  Topos.Nat.
+From Cats.Set.Category Require Import
+  Core
+  Terminal
+  Product
+  Exponential.
+From Cats Require Import
   Cat.CCC.Core
-  Topos.ETCS
-  Instance.Set.CCC.
+  Topos.ETCS.
+From Cats.Set.Category Require Import CCC.
 
 (** * Explicit Structured Categories
 

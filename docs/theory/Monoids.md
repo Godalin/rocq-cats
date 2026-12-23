@@ -13,9 +13,10 @@ views. In $g \cdot f$, the arrow $f$ acts first.
 ```coq
 From Cats Require Import
   Algebra.Monoid.Presentation
-  Cat.Monoidal.Monoid
-  Instance.Set.Core
-  Instance.Set.Monoid.
+  Cat.Monoidal.Monoid.
+From Cats.Set.Category Require Import
+  Core
+  Monoid.
 
 Check set_monoid_equiv : MonoidCat ≃C MonoidObjCat SetCat.
 Check monoid_one_obj_equiv : MonoidCat ≃C OneObjCat.
@@ -29,7 +30,7 @@ also have explicit triangle laws. The third composes them through
 
 ## Reading the operations
 
-[`SetMonoidObjF`](../../theories/Instance/Set/Monoid.v) uses the
+[`SetMonoidObjF`](../../theories/Set/Category/Monoid.v) uses the
 standard terminal object and binary products of `SetCat`. Its inverse
 `SetObjMonoidF` reads $e(\mathrm{tt})$ and $m(x,y)$. Both functors keep
 the underlying map. The two homomorphism diagrams reduce to the usual
@@ -103,9 +104,9 @@ The analogous comparison from abelian groups to monoids is
 
 ## Words, actions and automata
 
-The [free monoid](../../theories/Instance/Set/Word.v) on a setoid $A$
+The [free monoid](../../theories/Set/Category/Word.v) on a setoid $A$
 uses the same countable sum of finite powers as
-[Writer](../../theories/Instance/Set/Writer.v). Each representative
+[Writer](../../theories/Set/Computational/Writer.v). Each representative
 contains a length and a tuple of letters. The sum and its product
 mediators use a common universe bound for the carrier and its equality.
 This bound can lie strictly above `Set`.
@@ -151,7 +152,7 @@ An equivariant map gives a natural transformation, determined by the
 component at the sole object. For a free monoid, `equivariant_letters`
 reduces this condition to one square per letter.
 
-A [word automaton](../../theories/Instance/Set/Automaton.v) uses
+A [word automaton](../../theories/Set/Computational/Automaton.v) uses
 endomorphisms in the opposite category. This makes the run a right
 action, so $\mathrm{run}(vw,q) = \mathrm{run}(w,\mathrm{run}(v,q))$.
 A simulation preserves the output on every word if it preserves the
@@ -173,7 +174,9 @@ uses the hom-setoids and composition of its monoid category.
 | [`OneObjGpdCat`](../../theories/Cat/OneObject.v) | An inverse for every arrow of the same strict one-object category | `OneObjGpdForgetF` |
 
 ```coq
-From Cats Require Import Instance.Set.Core Instance.Set.Group.
+From Cats.Set.Category Require Import
+  Core
+  Group.
 
 Check set_group_equiv : GroupCat ≃C GroupObjCat SetCat.
 Check group_one_obj_equiv : GroupCat ≃C OneObjGpdCat.
@@ -198,7 +201,7 @@ inversion. Taking $X=A$ and evaluating at the identity arrow proves
 distinguish arrows.
 
 The [one-object comparison](../../theories/Algebra/Group/Presentation.v)
-and the [setoid comparison](../../theories/Instance/Set/Group.v) reuse
+and the [setoid comparison](../../theories/Set/Category/Group.v) reuse
 the monoid round trips and triangle laws. The [regressions](../../tests/algebra/GroupViews.v)
 follow two different choices of inverse on the same monoid, including
 their Type-valued law witnesses. They also compute the round trip of a

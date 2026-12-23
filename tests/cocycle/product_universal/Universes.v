@@ -1,4 +1,5 @@
-From Cats Require Import Instance.Set.Simplicial.Cocycle.ProductUniversal Cat.Product.Core.
+From Cats.Set.Simplicial Require Import Cocycle.ProductUniversal.
+From Cats Require Import Cat.Product.Core.
 
 Section IndependentSizes.
 Universes e h o l u p.

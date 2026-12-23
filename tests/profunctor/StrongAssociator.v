@@ -1,9 +1,10 @@
 From Cats Require Import
   Cat.Profunctor.StrongAssociator
-  Cat.Profunctor.StrongUnit
-  Instance.Set.Core
-  Instance.Set.Monoid
-  Instance.Bool.Group.
+  Cat.Profunctor.StrongUnit.
+From Cats.Set.Category Require Import
+  Core
+  Monoid.
+From Cats Require Import Data.Bool.Group.
 
 Local Open Scope monoidal_scope.
 Local Open Scope prof_scope.

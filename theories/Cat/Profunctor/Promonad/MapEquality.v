@@ -1,8 +1,7 @@
 From Cats Require Export
   Cat.Profunctor.Promonad.Inverse.
-From Cats Require Import
-  Cat.Isomorphism
-  Instance.Set.Core.
+From Cats Require Import Cat.Isomorphism.
+From Cats.Set.Category Require Import Core.
 
 Local Open Scope promonad_scope.
 Local Open Scope ob_scope.

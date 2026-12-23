@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairCentralizer Instance.Bool.CocycleModel
+From Cats Require Import Data.Bool.CocyclePairCentralizer Data.Bool.CocycleModel
  Cat.Core Cat.Functor.Core Cat.Natural.
 Section NativeForms.
 Context (a b e f : bool).

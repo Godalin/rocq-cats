@@ -1,9 +1,10 @@
+From Cats.Set.Simplicial Require Import
+  Vertex.Product
+  Vertex.Terminal
+  Vertex.Edge
+  Vertex.Monoid.
 From Cats Require Import
-  Instance.Set.Simplicial.Vertex.Product
-  Instance.Set.Simplicial.Vertex.Terminal
-  Instance.Set.Simplicial.Vertex.Edge
-  Instance.Set.Simplicial.Vertex.Monoid
-  Instance.Bool.Group
+  Data.Bool.Group
   Cat.Core.
 
 Local Open Scope nat_scope.

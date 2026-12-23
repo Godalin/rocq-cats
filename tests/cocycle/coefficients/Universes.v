@@ -1,5 +1,4 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Cocycle.Coefficients.
+From Cats.Set.Simplicial Require Import Cocycle.Coefficients.
 
 Section IndependentSizes.
 Universes e h o l u p.

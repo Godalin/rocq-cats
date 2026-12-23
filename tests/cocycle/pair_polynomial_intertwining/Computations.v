@@ -1,6 +1,6 @@
-From Cats Require Import Instance.Bool.CocyclePairPolynomialIntertwining
- Instance.Bool.CocyclePairPolynomialCoordinates Instance.Bool.CocyclePairDecomposition
- Instance.Bool.CocyclePairOrbits Instance.Bool.CocycleModel Instance.Bool.CocycleShear
+From Cats Require Import Data.Bool.CocyclePairPolynomialIntertwining
+ Data.Bool.CocyclePairPolynomialCoordinates Data.Bool.CocyclePairDecomposition
+ Data.Bool.CocyclePairOrbits Data.Bool.CocycleModel Data.Bool.CocycleShear
  Cat.Core Cat.Functor.Core Cat.Natural Cat.Isomorphism.
 
 Definition P := BoolPairEndDecode BoolPairEndProjection.

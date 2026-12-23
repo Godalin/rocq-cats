@@ -1,11 +1,12 @@
 From Cats Require Import
   Cat.Core
   Cat.Profunctor.Promonad.Arrow
-  Algebra.Monoid.Category
-  Instance.Set.Core
-  Instance.Set.Monoid
-  Instance.Set.Promonad
-  Instance.Bool.Group.
+  Algebra.Monoid.Category.
+From Cats.Set.Category Require Import
+  Core
+  Monoid
+  Promonad.
+From Cats Require Import Data.Bool.Group.
 
 Local Open Scope algebra_scope.
 Local Open Scope monoidal_scope.

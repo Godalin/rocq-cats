@@ -1,7 +1,7 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Prism
-  Instance.Set.Simplicial.Homotopy.SphereCylinder
-  Instance.Bool.CocycleSphere.
+From Cats.Set.Simplicial Require Import
+  Prism
+  Homotopy.SphereCylinder.
+From Cats Require Import Data.Bool.CocycleSphere.
 From Cats.Set Require Import
   OrdinalMaximum.
 From Cats Require Import

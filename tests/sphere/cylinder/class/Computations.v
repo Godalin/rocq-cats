@@ -1,6 +1,7 @@
+From Cats.Set.Simplicial Require Import
+  Homotopy.SphereCylinderClass.
 From Cats Require Import
-  Instance.Set.Simplicial.Homotopy.SphereCylinderClass
-  Instance.Bool.CocycleSphereGroup
+  Data.Bool.CocycleSphereGroup
   Cat.Diagram.Core
   Cat.Core.
 

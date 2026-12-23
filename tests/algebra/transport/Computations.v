@@ -3,7 +3,7 @@ From Stdlib Require Import
 From Cats Require Import
   Algebra.Group.Transport.
 From Cats Require Import
-  Instance.Bool.Group.
+  Data.Bool.Group.
 
 Local Open Scope algebra_scope.
 

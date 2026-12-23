@@ -179,7 +179,7 @@ equivalence with the entire context-type category.
 [Context/Comparison](../../theories/DTT/Context/Comparison.v) now assembles
 these pointwise comparisons into a natural isomorphism of the primary
 type-and-term functors. Both sides are postcomposed with the explicit
-[FamLiftF](../../theories/Instance/Set/Fam/Lift.v); only fiber carriers and
+[FamLiftF](../../theories/Set/Fam/Lift.v); only fiber carriers and
 equality witnesses are raised, while the type base stays fixed.
 `ContextElementsFiberMap` and `ContextElementsFiberInvMap` use the accepted
 conversion laws as fixed-base family maps. The fixed-base embedding sends

@@ -1,5 +1,5 @@
 From Cats Require Import
-  Instance.Bool.Cocycle
+  Data.Bool.Cocycle
   Cat.Shape.Ordinal.
 
 (** * A Nonzero Triangle Label

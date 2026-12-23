@@ -1,5 +1,5 @@
-From Cats Require Import Algebra.Group.Conjugation Instance.Bool.CocycleAutomorphisms
-  Instance.Bool.CocycleEquivalences Cat.Functor.Core Cat.Natural.
+From Cats Require Import Algebra.Group.Conjugation Data.Bool.CocycleAutomorphisms
+  Data.Bool.CocycleEquivalences Cat.Functor.Core Cat.Natural.
 Local Open Scope algebra_scope.
 
 Definition C := B(BoolTripleAutGroup).

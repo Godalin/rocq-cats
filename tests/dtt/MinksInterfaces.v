@@ -1,10 +1,12 @@
 From Cats Require Import
   Cat.Core
   Cat.Functor.Core
-  Cat.Terminal
-  Instance.Set.Core
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Cat
+  Cat.Terminal.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
+From Cats Require Import
   DTT.CwF
   DTT.Context.Extension
   DTT.Context.Representation

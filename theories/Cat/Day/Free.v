@@ -1,11 +1,11 @@
 From Cats Require Export
   Cat.Day.Comparison
   Cat.Monoidal.Free.
-From Cats Require Import
-  Cat.Core
-  Instance.Set.Distribution
-  Instance.Set.Terminal
-  Cat.Monoidal.Cartesian.
+From Cats Require Import Cat.Core.
+From Cats.Set.Category Require Import
+  Distribution
+  Terminal.
+From Cats Require Import Cat.Monoidal.Cartesian.
 
 Local Open Scope monoidal_scope.
 

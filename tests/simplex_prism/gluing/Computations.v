@@ -1,6 +1,6 @@
+From Cats.Set.Simplicial Require Import PrismGluing.
 From Cats Require Import
-  Instance.Set.Simplicial.PrismGluing
-  Instance.Bool.CocycleSphere
+  Data.Bool.CocycleSphere
   Cat.Diagram.Core
   Cat.Core.
 

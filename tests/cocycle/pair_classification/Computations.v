@@ -1,6 +1,9 @@
-From Cats Require Import Instance.Bool.CocyclePairClassification
-  Cat.Core Cat.Functor.Core Cat.Natural
-  Instance.Set.Simplicial.Cocycle.AutomorphismAction.
+From Cats Require Import
+  Data.Bool.CocyclePairClassification
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Natural.
+From Cats.Set.Simplicial Require Import Cocycle.AutomorphismAction.
 Local Open Scope algebra_scope.
 Example all_six_compute (c : BoolPairAutCode)
   : BoolPairAutEncode (BoolPairAutDecode c) = c.

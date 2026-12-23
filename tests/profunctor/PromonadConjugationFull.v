@@ -1,4 +1,10 @@
-From Cats Require Import Cat.Core Cat.Profunctor.Promonad.ConjugationFull Instance.Set.Core Instance.Set.Promonad Instance.Bool.Group.
+From Cats Require Import
+  Cat.Core
+  Cat.Profunctor.Promonad.ConjugationFull.
+From Cats.Set.Category Require Import
+  Core
+  Promonad.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.profunctor Require Import PromonadStrengthReflection PromonadConjugation.
 Module Positive.
 Module S := PromonadStrengthReflection.Model.

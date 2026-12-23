@@ -1,4 +1,4 @@
-From Cats Require Import Instance.Bool.CocyclePairRankOneConjugacyCriterion Instance.Bool.CocycleModel
+From Cats Require Import Data.Bool.CocyclePairRankOneConjugacyCriterion Data.Bool.CocycleModel
  Cat.Core Cat.Isomorphism Cat.Functor.Core Cat.Natural Algebra.Monoid.Conjugation.
 Definition A := BoolPairEndDecode ((true,true),(false,false)).
 Definition P := BoolPairEndDecode BoolPairEndProjection.

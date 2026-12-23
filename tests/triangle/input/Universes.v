@@ -1,6 +1,6 @@
-From Cats Require Import
-  Instance.Set.Simplicial.TriangleInput
-  Instance.Set.Simplicial.TriangleIteration.
+From Cats.Set.Simplicial Require Import
+  TriangleInput
+  TriangleIteration.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

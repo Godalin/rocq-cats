@@ -1,6 +1,5 @@
-From Cats Require Import
-  Instance.Set.Simplicial.Cocycle.SphereKanGroup
-  Instance.Bool.CocycleSphereGroup.
+From Cats.Set.Simplicial Require Import Cocycle.SphereKanGroup.
+From Cats Require Import Data.Bool.CocycleSphereGroup.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

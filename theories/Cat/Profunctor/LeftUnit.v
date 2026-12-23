@@ -5,9 +5,10 @@ From Cats Require Import
   Cat.Core
   Cat.End.Core
   Cat.Isomorphism
-  Cat.Coend.Yoneda
-  Instance.Set.Core
-  Instance.Set.Product.
+  Cat.Coend.Yoneda.
+From Cats.Set.Category Require Import
+  Core
+  Product.
 
 Local Open Scope prof_scope.
 

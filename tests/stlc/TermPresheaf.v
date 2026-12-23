@@ -2,16 +2,17 @@ From Cats Require Import
   STLC.TermPresheaf
   STLC.Category
   STLC.RenamingCategory
-  STLC.NormalPresheaf
-  Instance.Set.Core
+  STLC.NormalPresheaf.
+From Cats.Set.Category Require Import Core.
+From Cats Require Import
   STLC.SubstitutionRepresentation
   STLC.Exponential
   STLC.Set
   Cat.Core
   Cat.Natural
-  Cat.Functor.Core
-  Instance.Set.Hom
-  Cat.Yoneda.
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Hom.
+From Cats Require Import Cat.Yoneda.
 
 (** * Raw Term Presheaf Consumers *)
 

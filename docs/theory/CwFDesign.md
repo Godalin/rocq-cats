@@ -130,7 +130,7 @@ introductions, and rejects a discrete two-element fiber as a unit-code choice.
 Dependent elimination from these candidates is developed below.
 
 [Chosen-unit theory](../../theories/DTT/Unit.v) ·
-[Code/El unit model](../../theories/Instance/Set/UnitTypes.v) ·
+[Code/El unit model](../../theories/Set/Category/UnitTypes.v) ·
 [Chosen-unit levels](../../tests/dtt/ChosenUnit.v) ·
 [Nonconstant decoding regression](../../tests/dtt/UnitModel.v)
 
@@ -192,7 +192,7 @@ value computation. The model and its chosen context extensions stay explicit.
 
 [Initial-context terms](../../theories/DTT/Context/Initial.v) ·
 [Empty candidates](../../theories/DTT/Empty.v) ·
-[Empty-code model](../../theories/Instance/Set/EmptyTypes.v) ·
+[Empty-code model](../../theories/Set/Category/EmptyTypes.v) ·
 [Independent levels](../../tests/dtt/EmptyTypes.v) ·
 [Concrete model](../../tests/dtt/EmptyTypeModel.v)
 
@@ -233,7 +233,7 @@ of elements over those codes. Context extension pairs an environment with
 an element of its interpreted type. The CwF core can be used independently
 of particular type constructors. The universes for context maps, type codes,
 terms and their equality witnesses are tracked separately.
-[Code/El model](../../theories/Instance/Set/CwF.v) · [Recovery criteria](CwFRecovery.md) · [Universe checks](../../tests/Universes.v)
+[Code/El model](../../theories/Set/Category/CwF.v) · [Recovery criteria](CwFRecovery.md) · [Universe checks](../../tests/Universes.v)
 
 For a coherent family El over Code, the data in context Γ take the following form:
 

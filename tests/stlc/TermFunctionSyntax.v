@@ -1,8 +1,23 @@
-From Cats Require Import STLC.TermCartesianPresheaf Cat.Functor.FiniteProducts
- Cat.Product.Core Instance.Set.Product STLC.TermFunctionSyntax STLC.TermFunctionIso
- STLC.TermFunctionMap STLC.TermEmbedding STLC.TermPresheaf STLC.TermIsoReflection
- STLC.TypeCategory STLC.Category STLC.RenamingCategory STLC.Set
- Cat.Core Cat.Natural Cat.Functor.Core Instance.Set.Core.
+From Cats Require Import
+  STLC.TermCartesianPresheaf
+  Cat.Functor.FiniteProducts
+  Cat.Product.Core.
+From Cats.Set.Category Require Import Product.
+From Cats Require Import
+  STLC.TermFunctionSyntax
+  STLC.TermFunctionIso
+  STLC.TermFunctionMap
+  STLC.TermEmbedding
+  STLC.TermPresheaf
+  STLC.TermIsoReflection
+  STLC.TypeCategory
+  STLC.Category
+  STLC.RenamingCategory
+  STLC.Set
+  Cat.Core
+  Cat.Natural
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Core.
 Local Open Scope stlc_ctx_scope.
 Local Open Scope stlc_var_scope.
 Local Open Scope stlc_tm_scope.

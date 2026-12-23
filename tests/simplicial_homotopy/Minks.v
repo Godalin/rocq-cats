@@ -2,11 +2,12 @@ From Cats Require Import
   Cat.Homotopy.Core
   Cat.Core
   Cat.Functor.Core
-  Cat.Natural
-  Instance.Set.Core
-  Instance.Set.Terminal
-  Instance.Set.Product
-  Instance.Bool.Group.
+  Cat.Natural.
+From Cats.Set.Category Require Import
+  Core
+  Terminal
+  Product.
+From Cats Require Import Data.Bool.Group.
 From CatsTests.algebra Require Import
   GroupExtensions.
 

@@ -1,15 +1,16 @@
+From Cats.Set.Simplicial Require Import
+  Vertex.Cartesian
+  Vertex.Monoid.
 From Cats Require Import
-  Instance.Set.Simplicial.Vertex.Cartesian
-  Instance.Set.Simplicial.Vertex.Monoid
-  Instance.Bool.Group
+  Data.Bool.Group
   Cat.Core
   Cat.Functor.Core
   Cat.Natural
   Cat.Terminal
   Cat.Product.Core
   Cat.Functor.Cartesian
-  Cat.Functor.FiniteProducts
-  Instance.Set.Product.
+  Cat.Functor.FiniteProducts.
+From Cats.Set.Category Require Import Product.
 
 Local Open Scope nat_scope.
 

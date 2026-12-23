@@ -4,18 +4,18 @@ From Cats Require Import
   Cat.Pullback
   Cat.Morphism
   Topos.Sub.
+From Cats.Set.Category Require Import Core.
 From Cats Require Import
-  Instance.Set.Core
   Cat.Coproduct.Core
   Cat.Coequalizer
   Cat.Equalizer
-  Cat.Pushout
-  Instance.Set.Limit
-  Instance.Set.Colimit
-  Instance.Set.Pushout.
+  Cat.Pushout.
+From Cats.Set.Category Require Import
+  Limit
+  Colimit
+  Pushout.
 
-From Cats Require Import
-  Instance.Set.Simplicial.Vertex.Coskeletal.
+From Cats.Set.Simplicial Require Import Vertex.Coskeletal.
 
 (** Coskeletal vertex-nerve structures also require explicit enabling. *)
 
@@ -65,9 +65,8 @@ Fail Definition arbitrary_candidate_unique (c : Hom Y Ω) : c ≈ χ m :=
 
 End Classifier.
 
-From Cats Require Import
-  Cat.Monoidal.Cartesian
-  Instance.Set.Monoid.
+From Cats Require Import Cat.Monoidal.Cartesian.
+From Cats.Set.Category Require Import Monoid.
 
 (** The standard terminal object and products induce the cartesian tensor on setoids. *)
 
@@ -134,12 +133,12 @@ Fail Definition unchosen_set_applicative
   : Applicative SetCat
   := ltac:(typeclasses eauto).
 
-From Cats Require Import
-  Cat.Functor.Core
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Fixed
-  Instance.Set.Fam.Cat
-  Cat.Presheaf.Sieve.Matching.
+From Cats Require Import Cat.Functor.Core.
+From Cats.Set.Fam Require Import
+  Core
+  Fixed
+  Cat.
+From Cats Require Import Cat.Presheaf.Sieve.Matching.
 
 (** Canonical projections infer the specified set equality from the carrier
     types, without an explicit set annotation or comparison of law fields. *)
@@ -183,8 +182,8 @@ From Cats Require Import
   Cat.CCC.Functor
   Cat.Product.Core
   Cat.Exponential.Core
-  Cat.CCC.Core
-  Instance.Set.CCC.
+  Cat.CCC.Core.
+From Cats.Set.Category Require Import CCC.
 
 (** Bundled preservation does not select concrete cartesian or CCC functors
     merely by import. *)

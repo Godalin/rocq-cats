@@ -3,11 +3,13 @@ From Cats Require Import
   Cat.CCC.Core
   Cat.Monoidal.Monoidal
   Cat.Groupoid.Core
-  Cat.Groupoid.Preorder
-  Instance.Set.Core
-  Instance.Set.Groupoid
-  Instance.Bool.Group
-  Instance.Bool.Action.
+  Cat.Groupoid.Preorder.
+From Cats.Set.Category Require Import
+  Core
+  Groupoid.
+From Cats Require Import
+  Data.Bool.Group
+  Data.Bool.Action.
 
 (** * Bundled Groupoid Interfaces
 

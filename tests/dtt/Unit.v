@@ -1,8 +1,10 @@
 From Cats Require Import
   Cat.Core
-  Cat.Functor.Core
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Cat
+  Cat.Functor.Core.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
+From Cats Require Import
   DTT.CwF
   DTT.Unit.
 

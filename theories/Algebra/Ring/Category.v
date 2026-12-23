@@ -4,8 +4,8 @@ From Cats Require Export
   Algebra.Group.Category.
 From Cats Require Import
   Cat.Groupoid.CoreGpd
-  Cat.Restricted
-  Instance.Set.Core.
+  Cat.Restricted.
+From Cats.Set.Category Require Import Core.
 
 #[local]
 Open Scope ring_scope.

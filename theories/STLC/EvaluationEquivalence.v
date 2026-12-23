@@ -5,10 +5,11 @@ From Cats Require Import
   Cat.Core
   Cat.Functor.Core
   Cat.Functor.FiniteProducts
-  Cat.Natural
-  Instance.Set.Core
-  Instance.Set.Product
-  Cat.Presheaf.Kripke.
+  Cat.Natural.
+From Cats.Set.Category Require Import
+  Core
+  Product.
+From Cats Require Import Cat.Presheaf.Kripke.
 
 (** * Beta/Eta Equality in Semantic Environments
 

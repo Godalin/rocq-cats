@@ -2,10 +2,11 @@ From Cats Require Import
   Cat.Core
   Cat.Functor.Core
   Cat.Natural
-  Cat.Monoidal.Bifct
-  Instance.Set.Core
-  Instance.Set.Product
-  Cat.Isomorphism.
+  Cat.Monoidal.Bifct.
+From Cats.Set.Category Require Import
+  Core
+  Product.
+From Cats Require Import Cat.Isomorphism.
 From Cats Require Export
   Cat.Day.Unit
   Cat.Day.Associator.

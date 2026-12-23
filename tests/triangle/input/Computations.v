@@ -1,6 +1,7 @@
+From Cats.Set.Simplicial Require Import
+  TriangleInput
+  TriangleIteration.
 From Cats Require Import
-  Instance.Set.Simplicial.TriangleInput
-  Instance.Set.Simplicial.TriangleIteration
   Cat.Diagram.Core
   Cat.Core.
 From Stdlib Require Import

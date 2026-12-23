@@ -1,6 +1,5 @@
-From Cats Require Import
-  Instance.Bool.CocycleCoskeletal
-  Instance.Set.Simplicial.Cocycle.Finite.
+From Cats Require Import Data.Bool.CocycleCoskeletal.
+From Cats.Set.Simplicial Require Import Cocycle.Finite.
 
 Local Open Scope ordinal_scope.
 

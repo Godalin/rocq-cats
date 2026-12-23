@@ -1,11 +1,12 @@
 From Cats Require Import
   Cat.Core
   Cat.Functor.Core
-  Cat.Natural
-  Instance.Set.Core
-  Instance.Set.Hom
-  Instance.Set.Lift
-  Cat.Yoneda.
+  Cat.Natural.
+From Cats.Set.Category Require Import
+  Core
+  Hom
+  Lift.
+From Cats Require Import Cat.Yoneda.
 
 (** * The Category of Presheaves *)
 

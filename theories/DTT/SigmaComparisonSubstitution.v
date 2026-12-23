@@ -1,7 +1,19 @@
 From Cats Require Import
-  Cat.Core Cat.Isomorphism Cat.Functor.Core Instance.Set.Core Instance.Set.Fam.Core Instance.Set.Fam.Cat
-  DTT.CwF DTT.Context.Extension DTT.Context.Pullback DTT.Context.Section
-  DTT.Sigma DTT.SigmaComparison DTT.SigmaSubstitution.
+  Cat.Core
+  Cat.Isomorphism
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
+From Cats Require Import
+  DTT.CwF
+  DTT.Context.Extension
+  DTT.Context.Pullback
+  DTT.Context.Section
+  DTT.Sigma
+  DTT.SigmaComparison
+  DTT.SigmaSubstitution.
 
 (** * Changing Candidates under Substitution
 

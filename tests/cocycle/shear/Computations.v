@@ -1,5 +1,8 @@
-From Cats Require Import Instance.Bool.CocycleShear Cat.Functor.Core Cat.Natural
-  Instance.Set.Simplicial.Cocycle.AutomorphismAction.
+From Cats Require Import
+  Data.Bool.CocycleShear
+  Cat.Functor.Core
+  Cat.Natural.
+From Cats.Set.Simplicial Require Import Cocycle.AutomorphismAction.
 Local Open Scope algebra_scope.
 Definition Triangle : BoolPairCocycleModel 2
   := two_cocycle_triangle_resp (M := BoolPairMonoid) (true, true).

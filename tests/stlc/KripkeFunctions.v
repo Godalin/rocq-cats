@@ -3,10 +3,12 @@ From Cats Require Import
   Cat.Functor.Core
   Cat.Functor.Product
   Cat.Functor.FiniteProducts
-  Cat.Natural
-  Instance.Set.Core
-  Instance.Set.Product
-  Instance.Set.Lift
+  Cat.Natural.
+From Cats.Set.Category Require Import
+  Core
+  Product
+  Lift.
+From Cats Require Import
   Cat.Presheaf.Kripke
   STLC.NormalPresheaf.
 

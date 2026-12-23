@@ -1,5 +1,4 @@
-From Cats Require Import
-  Instance.Set.Simplicial.PrismOverlap.
+From Cats.Set.Simplicial Require Import PrismOverlap.
 
 Local Open Scope nat_scope.
 Local Open Scope ordinal_scope.

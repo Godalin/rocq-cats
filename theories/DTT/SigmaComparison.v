@@ -1,7 +1,15 @@
 From Cats Require Import
-  Cat.Core Cat.Section Cat.Functor.Core
-  Instance.Set.Core Instance.Set.Fam.Core Instance.Set.Fam.Cat
-  DTT.CwF DTT.Context.Section DTT.Sigma.
+  Cat.Core
+  Cat.Section
+  Cat.Functor.Core.
+From Cats.Set.Category Require Import Core.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
+From Cats Require Import
+  DTT.CwF
+  DTT.Context.Section
+  DTT.Sigma.
 
 (** * Comparing Fixed Sum Candidates
 

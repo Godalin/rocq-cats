@@ -9,9 +9,9 @@ From Cats Require Import
 From Cats Require Import
   DTT.CwF
   DTT.Context.Pullback.
-From Cats Require Import
-  Instance.Set.Fam.Core
-  Instance.Set.Fam.Cat.
+From Cats.Set.Fam Require Import
+  Core
+  Cat.
 
 (** * Comprehension from a CwF
 

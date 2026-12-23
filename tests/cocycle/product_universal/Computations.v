@@ -1,5 +1,7 @@
-From Cats Require Import Instance.Set.Simplicial.Cocycle.ProductUniversal
-  Instance.Bool.CocycleProductMaps Instance.Bool.CocycleEquivalences.
+From Cats.Set.Simplicial Require Import Cocycle.ProductUniversal.
+From Cats Require Import
+  Data.Bool.CocycleProductMaps
+  Data.Bool.CocycleEquivalences.
 
 Definition Diagonal : BoolCocycleModel ⇒ BoolPairCocycleModel
   := CocycleModelPairN BoolS_Monoid BoolS_Monoid IdN IdN.

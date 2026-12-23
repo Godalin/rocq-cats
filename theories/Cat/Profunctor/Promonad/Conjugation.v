@@ -1,5 +1,10 @@
 From Cats Require Export Cat.Profunctor.Promonad.PureRecovery.
-From Cats Require Import Cat.Core Cat.Functor.Transport Instance.Set.Core Instance.Set.Hom.
+From Cats Require Import
+  Cat.Core
+  Cat.Functor.Transport.
+From Cats.Set.Category Require Import
+  Core
+  Hom.
 Local Open Scope promonad_scope.
 Local Open Scope ob_scope.
 

@@ -1,7 +1,7 @@
 From Cats Require Import
   Algebra.Ring.Quotient
-  Instance.Bool.Field
-  Instance.Nat.Semiring.
+  Data.Bool.Field
+  Data.Nat.Semiring.
 
 Local Open Scope ring_scope.
 

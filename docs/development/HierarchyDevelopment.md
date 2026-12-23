@@ -205,13 +205,13 @@ End PackedUse.
 - Place a construction with the theory it develops. For example,
   [presheaves](../../theories/Cat/Presheaf/Core.v) on an arbitrary category
   belong under `Cat/` even though they take values in `SetCat`. The
-  [simplicial model](../../theories/Instance/Set/Simplicial/Core.v)
+  [simplicial model](../../theories/Set/Simplicial/Core.v)
   specializes that theory to a particular indexing category.
 - Express an equation first at the level where it is easy to prove.
   `SetStrengthN` proves equality of the pairing maps, applies `fmap_proper`
   once, then rewrites `fmap_comp`. Prefer public comparison laws such as
   `cartesian_tensor_map` when a derived tensor computes only up to `HomEq`.
-  Keep maps and selected inverses transparent for projection and computation. [Set strength](../../theories/Instance/Set/Strength.v) · [Proof transparency](CodeStyle.md#proof-transparency)
+  Keep maps and selected inverses transparent for projection and computation. [Set strength](../../theories/Set/Computational/Strength.v) · [Proof transparency](CodeStyle.md#proof-transparency)
 - Keep a construction, its naturality and the laws used by its clients
   together when they use the same imports and assumptions. Package a natural
   isomorphism directly when its forward map and chosen inverses are known. A useful general

@@ -1,6 +1,6 @@
+From Cats.Set.Simplicial Require Import TriangleAttachment.
 From Cats Require Import
-  Instance.Set.Simplicial.TriangleAttachment
-  Instance.Bool.CocycleKan
+  Data.Bool.CocycleKan
   Cat.Diagram.Core
   Cat.Core.
 From Stdlib Require Import

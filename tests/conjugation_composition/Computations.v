@@ -1,5 +1,5 @@
 From Cats Require Import Algebra.Monoid.Conjugation
-  Instance.Bool.CocycleAutomorphismTransport Cat.Core Cat.Functor.Core Cat.Natural.
+  Data.Bool.CocycleAutomorphismTransport Cat.Core Cat.Functor.Core Cat.Natural.
 
 Definition I := CocycleTransportCoreIso BoolTripleSwap12N bool_triple_swap12_equivalence.
 Definition J := CocycleTransportCoreIso BoolTripleSwap23N bool_triple_swap23_equivalence.
