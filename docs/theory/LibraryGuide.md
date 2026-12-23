@@ -105,6 +105,11 @@ and dependent type theory.
   cancellation imply both zero laws.
   [Ring homomorphisms](../../theories/Algebra/Ring/Morphism.v) are
   multiplicative monoid maps that also preserve sums.
+  [Subrings](../../theories/Algebra/Ring/Subring.v) and
+  [two-sided ideals](../../theories/Algebra/Ring/Ideal.v) share the
+  additive subgroup structure. A subring contains the ambient unit
+  and is closed under products. An ideal absorbs multiplication by
+  arbitrary ambient elements on either side.
   [Division rings and fields](../../theories/Algebra/Ring/Division.v)
   choose a right inverse given a witness that the input differs from
   zero. The other inverse law follows. The nonzero elements form a
@@ -139,8 +144,10 @@ and dependent type theory.
   [single-object groupoids](../../theories/Algebra/Group/Category.v).
   For a homomorphism `f`, the [image subgroup](../../theories/Algebra/Group/Subgroup.v)
   stores a preimage with each element. The [first isomorphism theorem](../../theories/Algebra/Group/Quotient.v)
-  identifies $G/\ker f$ with $\operatorname{im} f$ in `GroupCat`.
+  gives `G ⧸ ker[f] ≅[GroupCat] im[f]` in `algebra_scope`.
   Its inverse takes the coset of the stored preimage.
+  The [ring theorem](../../theories/Algebra/Ring/Quotient.v) reuses
+  these additive maps to give `R ⧸ ker[f] ≅[RingCat] im[f]` in `ring_scope`.
   [Conjugation of endomorphism monoids](../../theories/Algebra/Monoid/Conjugation.v)
   transports arrows along a specified object isomorphism using its stored
   inverse. The inverse, identity, composition and equal-arrow comparisons

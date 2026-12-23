@@ -1,4 +1,5 @@
 From Cats Require Export
+  Algebra.Group.Subgroup
   Algebra.Ring.Morphism.
 From Cats Require Import
   Algebra.Ring.Division.
@@ -17,43 +18,58 @@ Open Scope ring_scope.
     无幺环上的理想由保持指定相等的 Type 值隶属谓词给出。
     理想对加法、取负以及环中任意元素的左右乘法封闭。 *)
 
-Minks.Mixin IsIdeal (R : Rng) (P : R → Type)
+(** The additive subgroup already supplies zero, addition,
+    negation and respect for equality. Only stability under
+    multiplication on both sides is new. *)
+
+(** 加法子群已提供零元、加法与取负的封闭性以及保相等性。
+    只需再要求对左右乘法封闭。 *)
+
+Minks.Mixin IsMulStable (R : Rng) (P : R → Type)
   :=
-  { ideal_proper :: Proper ([≈S] ==> iffT) P
-  ; ideal_zero : P 0
-  ; ideal_add (x y : R) : P x → P y → P (x + y)
-  ; ideal_neg (x : R) : P x → P (- x)
-  ; ideal_mul_l (a x : R) : P x → P (a ⋅ x)
+  { ideal_mul_l (a x : R) : P x → P (a ⋅ x)
   ; ideal_mul_r (a x : R) : P x → P (x ⋅ a)
   }.
 
-Minks.Struct Ideal (R : Rng)
-  over  member : (R → Type)
-  with  isIdeal : IsIdeal [R, member].
+(** Fix a rng and take its additive group as the common base
+    for ideals and the zero ideal. *)
 
-(** The zero ideal retains witnesses of equality to zero. *)
+(** 固定一个无幺环，在它的加法群上定义理想与零理想。 *)
 
-(** 零理想保留元素与零相等的见证。 *)
+Section Ideals.
+Context (R : Rng).
+Let A := AbGroupOfHasAbGroup R.
+
+Minks.Struct Ideal
+  extends Subgroup A
+  with  isMulStable : IsMulStable [R, member]
+  exports IsIdeal [member].
+
+(** Rewriting in a predicate on [R] uses the additive subgroup
+    selected by [IsIdeal]. *)
+
+(** 在 [R] 上的谓词中改写时，使用 [IsIdeal] 选定的加法子群。 *)
+
+#[export]
+Instance ideal_proper (P : R → Type) `{!IsIdeal P}
+  : Proper ([≈S] ==> iffT) P
+  := subgroup_proper (G := A).
+
+(** The zero ideal is the trivial additive subgroup. *)
+
+(** 零理想是加法群的平凡子群。 *)
 
 #[program]
-Definition ZeroIdeal (R : Rng)
-  : Ideal R
-  := MakeIdeal R (λ x, x ≈S 0)
-    {|ideal_proper := _
-    ; ideal_zero := _
-    ; ideal_add := _
-    ; ideal_neg := _
-    ; ideal_mul_l := _
+Definition ZeroIdeal
+  : Ideal
+  := IdealOfSubgroup (UnitSubgroup _)
+    {|ideal_mul_l := _
     ; ideal_mul_r := _
     |}.
-Next Obligation. intros x y E. rewrite E. reflexivity. Qed.
-Next Obligation. reflexivity. Qed.
-Next Obligation. rewrite X, X0. apply unit_l. Qed.
-Next Obligation.
-  rewrite X. symmetry. apply inv_unique. apply unit_l.
-Qed.
 Next Obligation. rewrite X. apply mul_zero_r. Qed.
 Next Obligation. rewrite X. apply mul_zero_l. Qed.
+
+End Ideals.
 
 (** An ideal containing one contains every element. *)
 
@@ -73,8 +89,7 @@ Qed.
 (** 在除环中，只要理想含有一个非零元，它就包含所有元素。
     这一推论无需相等可判定。 *)
 
-Lemma ideal_of_nonzero {D : DivRing} (I : D → Type)
-    `{!IsIdeal D I}
+Lemma ideal_of_nonzero {D : DivRing} (I : D → Type) `{!IsIdeal D I}
     (x : D) (hx : nonzero x) (h : I x) (y : D)
   : I y.
 Proof.
@@ -101,22 +116,10 @@ Context {R S : Ring} (f : RingMap R S).
 #[program]
 Definition PreimageIdeal (I : Ideal S)
   : Ideal R
-  := MakeIdeal R (λ x, I (f x))
-    {|ideal_proper := _
-    ; ideal_zero := _
-    ; ideal_add := _
-    ; ideal_neg := _
-    ; ideal_mul_l := _
+  := IdealOfSubgroup R (PreimageSubgroup (ring_add_map f) I)
+    {|ideal_mul_l := _
     ; ideal_mul_r := _
     |}.
-Next Obligation. intros x y E. rewrite E. reflexivity. Qed.
-Next Obligation. rewrite (map_zero f). apply ideal_zero. Qed.
-Next Obligation.
-  rewrite (map_add f). apply ideal_add; assumption.
-Qed.
-Next Obligation.
-  rewrite (map_neg f). apply ideal_neg. assumption.
-Qed.
 Next Obligation.
   rewrite (map_bop (f := f)). apply ideal_mul_l. assumption.
 Qed.
@@ -168,3 +171,8 @@ Proof.
 Qed.
 
 End InverseImages.
+
+Notation "'ker[' f ']'"
+  := (KernelIdeal f)
+  (at level 0, format "ker[ f ]")
+  : ring_scope.

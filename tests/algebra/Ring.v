@@ -1,6 +1,5 @@
 From Cats Require Import
-  Algebra.Ring.Category
-  Algebra.Ring.Ideal
+  Algebra.Ring.Quotient
   Instance.Bool.Field
   Instance.Nat.Semiring.
 
@@ -286,7 +285,7 @@ Example additive_composite
   := eq_refl.
 
 Example kernel_composite
-  : KernelIdeal (h ∘ f) x = PreimageIdeal f (KernelIdeal h) x
+  : ker[h ∘ f] x = PreimageIdeal f ker[h] x
   := eq_refl.
 
 Example additive_zero_law
@@ -315,13 +314,68 @@ Example direct_and_inherited (x : R)
 (** Kernel membership lives at the target equality level. *)
 
 Example kernel_at_target_size (x : R)
-  : KernelIdeal f x = (f x ≈S 0)
+  : ker[f] x = (f x ≈S 0)
   := eq_refl.
 
 Example rewrite_in_ideal (I : Ideal R) (x y : R)
     (E : x ≈S y) (h : I x)
   : I y.
 Proof. rewrite <- E. exact h. Qed.
+
+(** A predicate on the ring carries no explicit additive view. *)
+
+Example rewrite_in_ideal_predicate
+    (P : R → Type) `{!IsIdeal R P} (x y : R)
+    (E : x ≈S y) (h : P x)
+  : P y.
+Proof. rewrite <- E. exact h. Qed.
+
+Example ideal_additive_role (I : Ideal R) (x y : R)
+    (hx : I x) (hy : I y)
+  : I (x + y)
+  := subgroup_bop (P := I) x y hx hy.
+
+Example subring_rewrite (P : R → Type) `{!IsSubring R P}
+    (x y : R) (E : x ≈S y) (h : P x)
+  : P (y ⋅ 1).
+Proof. rewrite <- E. exact (subring_mul x 1 h subring_one). Qed.
+
+(** The same subring supplies both closures on the same carrier. *)
+
+Example subring_operations (P : Subring R) (x : R) (h : P x)
+  : P (x + x ⋅ 1)
+  := subgroup_bop (P := P) x (x ⋅ 1) h
+    (subring_mul x 1 h subring_one).
+
+Example preimage_membership (P : Subring S) (x : R)
+  : PreimageSubring f P x = P (f x)
+  := eq_refl.
+
+Example subring_inclusion (P : Subring S) (x : RingOfSubring P)
+  : SubringInclusion P x = x.1
+  := eq_refl.
+
+Example image_product (x y : im[f])
+  : (x ⋅ y).2.1 = x.2.1 ⋅ y.2.1
+  := eq_refl.
+
+(** Both maps compute on representatives, even when the image
+    carries larger witnesses than the original domain. *)
+
+Example quotient_to_image (x : R)
+  : ((RingFirstIso f).1 (QuotientRingMap ker[f] x)).1
+    = f x
+  := eq_refl.
+
+Example image_to_quotient (x : R) (y : S) (E : f x ≈S y)
+  : (RingFirstIso f).2.1 (y; (x; E))
+    = QuotientRingMap ker[f] x
+  := eq_refl.
+
+Example smaller_image (g : RingMap S R) (x : S)
+  : ((RingFirstIso g).1 (QuotientRingMap ker[g] x)).1
+    = g x
+  := eq_refl.
 
 End SeparateMapSizes.
 
