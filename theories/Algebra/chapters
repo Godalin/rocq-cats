@@ -11,6 +11,7 @@ Group/Core.v
 Group/Equation.v
 Group/Abelian.v
 Group/Morphism.v
+Group/Subgroup.v
 Group/Transport.v
 Ring/Core.v
 Ring/Division.v
@@ -20,6 +21,7 @@ Magma/Category.v
 Semigroup/Category.v
 Monoid/Category.v
 Group/Category.v
+Group/Quotient.v
 Ring/Category.v
 Monoid/Presentation.v
 Group/Presentation.v
