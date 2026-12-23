@@ -25,6 +25,8 @@ Group/Category.v
 Group/Quotient.v
 Ring/Category.v
 Ring/Quotient.v
+Monoid/Terms.v
+Monoid/Lawvere.v
 Monoid/Presentation.v
 Group/Presentation.v
 Group/Preadditive.v

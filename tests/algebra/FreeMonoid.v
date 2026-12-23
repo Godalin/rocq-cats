@@ -1,4 +1,8 @@
+From Stdlib Require Import Lists.List.
+From Cats.Set Require Import Constant.
 From Cats Require Import
+  Algebra.Monoid.Terms
+  Algebra.Monoid.Lawvere
   Cat.Functor.Core
   Cat.Adjunction
   Cat.FreeObject.Adjunction
@@ -89,3 +93,30 @@ Example shift_register
 Example project_register (w : FreeMonoid BoolS)
   : behavior_resp two_bits w ≈S behavior_resp one_bit w
   := last_two_behavior (A := BoolS) false w.
+
+(** Compose in the theory itself. The second variable disappears
+    and each occurrence of the first one produces two letters. *)
+
+Import ListNotations.
+
+Section WordExample.
+Let x : Fin 2 := fin_first.
+Let y : Fin 2 := fin_next fin_first.
+
+Definition subst_xy
+  : Hom[MonoidTheory] 2 2
+  := arity_tuple WordMonad 2 (λ i, const[FinS 1]
+      (match i with
+       | inl _ => list_word (FinS 2) [x; y]
+       | inr _ => 1
+       end)).
+
+Definition xyx
+  : Hom[MonoidTheory] 2 1%nat
+  := const[FinS 1] (term_word (FinS 2)
+    (term_mul (term_var x) (term_mul (term_var y) (term_var x)))).
+
+Example substitute_words
+  : (xyx ∘ subst_xy) fin_first = list_word (FinS 2) [x; y; x; y]
+  := eq_refl.
+End WordExample.
