@@ -1,6 +1,7 @@
 From Cats Require Import
   Order.Presentation
   Order.EquationalLattice
+  Order.Divisibility
   Order.Bounds
   Order.Heyting
   Cat.Adjunction
@@ -64,6 +65,35 @@ Example preimage_action (x y : R) (h : x ≤ y)
   := eq_refl.
 
 End Levels.
+
+(** Reflection changes equality without changing a comparison.
+    The additive or multiplicative factor is computational data. *)
+
+Section ReflectionLevels.
+Universes u p l r.
+Constraint u < p, p < r.
+Context (P : Preorder@{u p r}) (Q : Poset@{r u p})
+  (f : MonotoneMapS P Q).
+
+Example lifted_value (x : P)
+  : (reflection_lift P f.1 f.2).1 x = f.1 x
+  := eq_refl.
+
+Example lifted_comparison (x y : P) (h : x ≤ y)
+  : (reflection_lift P f.1 f.2).2 x y h = f.2 x y h
+  := eq_refl.
+
+Context (M N : Monoid@{u p l}) (g : MonoidMap M N).
+
+Definition factor_order
+  : Preorder@{u p r}
+  := DivisibilityF M.
+
+Example mapped_factor (x y : M) (h : @leq factor_order _ x y)
+  : ((fmap DivisibilityF (X := M) (Y := N) g).2 x y h).1 = g h.1
+  := eq_refl.
+
+End ReflectionLevels.
 
 (** The induced comparison may live strictly above equality.
     The round trip retains both the join and the action of a map. *)

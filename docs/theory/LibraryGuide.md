@@ -64,6 +64,13 @@ and dependent type theory.
   In the reverse direction the hom types are the comparisons. Thinness
   makes opposite arrows inverse and skeletality recovers the chosen
   equality of their endpoints.
+  The [poset reflection](../../theories/Order/Reflection.v) takes
+  mutual comparison as equality and keeps the comparison witnesses.
+  Its universal arrows give the left adjoint to `PosetForgetF`.
+  For [divisibility](../../theories/Order/Divisibility.v), a comparison
+  stores a right factor. In a commutative monoid, multiplication
+  descends to the reflection. Every monoid map into a monoid with
+  antisymmetric divisibility factors uniquely through the projection.
   For [natural numbers](../../theories/Instance/Set/Nat.v),
   `MonotoneF succ_monotone` acts on `NatOrderCat` and preserves each
   computational comparison witness unchanged.
