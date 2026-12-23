@@ -109,7 +109,7 @@ Let Q : MeetSemilattice@{_ _ r} := MeetOfSemilattice InfSemilattice.
 (** 分别给出两个方向，使比较见证的宇宙可以高于相等见证的宇宙。 *)
 
 Definition lattice_orders_iff (x y : L)
-  : @leq P _ x y ↔ @leq Q _ x y
+  : x ≤[P] y ↔ x ≤[Q] y
   := let H := absorption_orders (J := EquationalLattice_hasSup L)
        (M := EquationalLattice_hasInf L) x y in
      (fst H, snd H).
@@ -165,7 +165,7 @@ Definition EquationsOfLattice
 (** 比较见证可以改变。原来并的泛性质给出两个方向的转换。 *)
 
 Definition lattice_order_roundtrip (x y : P)
-  : x ≤ y ↔ @leq (LatticeOfEquations EquationsOfLattice) _ x y
+  : x ≤ y ↔ x ≤[LatticeOfEquations EquationsOfLattice] y
   := leq_iff_join P x y.
 
 End AlgebraicPresentation.

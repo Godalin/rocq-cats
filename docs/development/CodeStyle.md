@@ -347,7 +347,7 @@ more tightly. The reference declarations are in `Corelib.Init.Notations`
 | Vertical 2-cell composition | `∘₂` | 49 | Right |
 | Cell types | `→₁`, `⇒₂` | 50 | None |
 | Addition | `+S`, `+`, `+ₕ` | 50 | Left, as for `+` |
-| Equality, inequivalence and order | `≈`, `≉`, `≈S`, `≈f`, `≈N`, `≈₀`, `≈₁`, `≈₂`, `⊆R`, `≲Sub` | 70 | None, as for `=`, `<>` and `<=` |
+| Equality, inequivalence and order | `≈`, `≉`, `≈S`, `≈f`, `≈N`, `≈₀`, `≈₁`, `≈₂`, `⊆R`, `≲Sub`, `≤`, `≤[P]` | 70 | None, as for `=`, `<>` and `<=` |
 | Isomorphism between two objects or functors | `≅`, `≅[C]`, `≅N` | 70 | None |
 
 A specialized infix equality uses level 70 in every scope. Give its

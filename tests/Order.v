@@ -58,8 +58,7 @@ Definition chosen_order
   := OrderedAbGroupOfCone P.
 
 Example selected_comparison (x y : G)
-  : @leq G (OrderedAbGroup_hasOrder chosen_order) x y
-    = cone_leq P x y
+  : (x ≤[chosen_order] y) = cone_leq P x y
   := eq_refl.
 
 Fail Definition different_comparison (x y : G)
@@ -67,8 +66,7 @@ Fail Definition different_comparison (x y : G)
   := eq_refl.
 
 Example original_order (x y : G)
-  : @leq G (OrderedAbGroup_hasOrder
-      (OrderedAbGroupOfCone (ConeOfOrder G))) x y ↔ x ≤ y
+  : x ≤[OrderedAbGroupOfCone (ConeOfOrder G)] y ↔ x ≤ y
   := order_cone_roundtrip G x y.
 
 End ConeSelection.
@@ -157,7 +155,7 @@ Definition factor_order
   : Preorder@{u p r}
   := DivisibilityF M.
 
-Example mapped_factor (x y : M) (h : @leq factor_order _ x y)
+Example mapped_factor (x y : M) (h : x ≤[factor_order] y)
   : ((fmap DivisibilityF (X := M) (Y := N) g).2 x y h).1 = g h.1
   := eq_refl.
 
@@ -196,7 +194,7 @@ Example recovered_join_value (x y : P)
   := eq_refl.
 
 Definition recovered_comparison (x y : P)
-  : x ≤ y ↔ @leq recovered_join _ x y
+  : x ≤ y ↔ x ≤[recovered_join] y
   := leq_iff_join P x y.
 
 Example recovered_join_map
@@ -237,7 +235,7 @@ Example retained_meet (x y : P)
   := eq_refl.
 
 Definition retained_order (x y : P)
-  : x ≤ y ↔ @leq recovered_lattice _ x y
+  : x ≤ y ↔ x ≤[recovered_lattice] y
   := lattice_order_roundtrip P x y.
 
 Context (f : Hom[LatticeCat] P Q).

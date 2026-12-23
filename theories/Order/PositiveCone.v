@@ -157,7 +157,7 @@ End ConeOrder.
     来比较序和谓词，无须等同它们的见证。 *)
 
 Definition order_cone_roundtrip (G : OrderedAbGroup) (x y : G)
-  : cone_leq (ConeOfOrder G) x y ↔ x ≤ y.
+  : x ≤[OrderedAbGroupOfCone (ConeOfOrder G)] y ↔ x ≤ y.
 Proof. symmetry. exact (leq_iff_unit_leq x y). Defined.
 
 Definition cone_order_roundtrip {G : AbGroup}

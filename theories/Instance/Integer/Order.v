@@ -6,6 +6,8 @@ From Cats Require Export
 
 #[local]
 Open Scope Z_scope.
+#[local]
+Open Scope order_scope.
 
 (** * Ordering the Additive Group of Integers
 
@@ -83,7 +85,7 @@ Definition IntegerOrder
     计算不依赖不等式的证明。 *)
 
 Definition integer_le_iff (x y : Z)
-  : @leq IntegerOrder _ x y ↔ (x <= y)%Z.
+  : x ≤[IntegerOrder] y ↔ (x <= y)%Z.
 Proof.
   change (nat_image (- x + y) ↔ (x <= y)%Z).
   split.

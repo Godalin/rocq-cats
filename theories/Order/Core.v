@@ -24,7 +24,8 @@ Minks.Mixin HasOrder (S : SetC)
   }.
 Arguments leq {_ _} _ _.
 
-Infix "≤" := leq
+Infix "≤"
+  := leq
   (at level 70, no associativity)
   : order_scope.
 Local Open Scope order_scope.
@@ -44,6 +45,16 @@ Minks.Struct Preorder@{u p r}
   extends SetBase@{u p}
   with  hasOrder : HasOrder@{u p r},
         isPreorder : IsPreorder.
+
+(** [x ≤[P] y] selects the relation stored in [P], even when
+    another order is available on the same setoid. *)
+
+(** [x ≤[P] y] 选取 [P] 中的关系，即使同一广集上另有其他序。 *)
+
+Notation "x '≤[' P ']' y"
+  := (@leq _ (ViewHasOrder_hasOrder P) x y)
+  (at level 70, no associativity, format "x  ≤[ P ]  y")
+  : order_scope.
 
 (** Antisymmetry uses the same equality and comparisons. *)
 
