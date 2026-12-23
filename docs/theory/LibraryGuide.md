@@ -137,6 +137,10 @@ and dependent type theory.
   retain specified equality and independent carrier/witness universes.
   [Setoid groups](../../theories/Algebra/Group/Core.v) give
   [single-object groupoids](../../theories/Algebra/Group/Category.v).
+  For a homomorphism `f`, the [image subgroup](../../theories/Algebra/Group/Subgroup.v)
+  stores a preimage with each element. The [first isomorphism theorem](../../theories/Algebra/Group/Quotient.v)
+  identifies $G/\ker f$ with $\operatorname{im} f$ in `GroupCat`.
+  Its inverse takes the coset of the stored preimage.
   [Conjugation of endomorphism monoids](../../theories/Algebra/Monoid/Conjugation.v)
   transports arrows along a specified object isomorphism using its stored
   inverse. The inverse, identity, composition and equal-arrow comparisons
