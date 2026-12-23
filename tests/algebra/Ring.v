@@ -1,5 +1,6 @@
 From Cats Require Import
   Algebra.Ring.Category
+  Algebra.Ring.Ideal
   Instance.Bool.Field
   Instance.Nat.Semiring.
 
@@ -284,6 +285,10 @@ Example additive_composite
   : fmap RingToAbGroupF (h ∘ f) x = h (f x)
   := eq_refl.
 
+Example kernel_composite
+  : KernelIdeal (h ∘ f) x = PreimageIdeal f (KernelIdeal h) x
+  := eq_refl.
+
 Example additive_zero_law
   : f 0 ≈S 0.
 Proof. apply map_zero. Qed.
@@ -306,6 +311,17 @@ Context (R : Ring@{u e l}) (S : Ring@{v p k}) (f : RingMap R S).
 Example direct_and_inherited (x : R)
   : (f : MagmaMap R S) x = (f : MonoidMap R S) x
   := eq_refl.
+
+(** Kernel membership lives at the target equality level. *)
+
+Example kernel_at_target_size (x : R)
+  : KernelIdeal f x = (f x ≈S 0)
+  := eq_refl.
+
+Example rewrite_in_ideal (I : Ideal R) (x y : R)
+    (E : x ≈S y) (h : I x)
+  : I y.
+Proof. rewrite <- E. exact h. Qed.
 
 End SeparateMapSizes.
 
