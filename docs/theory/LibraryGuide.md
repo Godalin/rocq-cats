@@ -68,7 +68,18 @@ and dependent type theory.
   `MonotoneF succ_monotone` acts on `NatOrderCat` and preserves each
   computational comparison witness unchanged.
   [Lattices](../../theories/Order/Lattice.v) combine two semilattices
-  over one poset. [Finite bounds](../../theories/Order/Bounds.v) transfer
+  over one poset. The [algebraic presentation](../../theories/Order/Semilattice.v)
+  recovers the order from $x \sqcup y = y$. Join semilattices with
+  join-preserving maps and meet semilattices with meet-preserving
+  maps are each equivalent to commutative idempotent semigroups.
+  In [equational lattices](../../theories/Order/EquationalLattice.v),
+  absorption makes the two induced orders agree. Maps preserving
+  both operations give the equivalence `lattice_equiv` with ordered
+  lattices. The round trips retain the operations and the action of
+  maps by computation and recover comparisons in both directions.
+  [Universal quantification](../../theories/Instance/Preorder/Predicate.v)
+  over a Boolean variable is monotone but can fail to preserve joins.
+  [Finite bounds](../../theories/Order/Bounds.v) transfer
   meets, joins, greatest and least elements to products, coproducts,
   terminal and initial objects in either direction. The choices are
   explicit. On natural numbers the two binary operations compute to

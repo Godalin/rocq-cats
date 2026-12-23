@@ -1,5 +1,6 @@
 From Cats Require Import
   Order.Presentation
+  Order.EquationalLattice
   Order.Bounds
   Order.Heyting
   Cat.Adjunction
@@ -63,6 +64,87 @@ Example preimage_action (x y : R) (h : x ≤ y)
   := eq_refl.
 
 End Levels.
+
+(** The induced comparison may live strictly above equality.
+    The round trip retains both the join and the action of a map. *)
+
+Section JoinLevels.
+Universes u p r.
+Constraint u < p, p < r.
+Context (P : JoinSemilattice@{u p r}).
+
+Definition recovered_join
+  : JoinSemilattice@{u p r}
+  := JoinOrderF (JoinAlgebraF P).
+
+Example recovered_join_value (x y : P)
+  : @join recovered_join _ _ x y = x ⊔ y
+  := eq_refl.
+
+Definition recovered_comparison (x y : P)
+  : x ≤ y ↔ @leq recovered_join _ x y
+  := leq_iff_join P x y.
+
+Example recovered_join_map
+    (f : Hom[JoinSemilatticeCat] P P) (x : P)
+  : fmap JoinOrderF (fmap JoinAlgebraF f) x = f x
+  := eq_refl.
+End JoinLevels.
+
+(** The order view has both operations on the same carrier. Each
+    group of three laws must belong to its own semilattice. *)
+
+Section LatticeLevels.
+Universes u p r.
+Constraint u < p, p < r.
+Context (P Q : Lattice@{u p r}).
+Let E := EquationsOfLattice P.
+Let J := SemilatticeOfJoin P.
+Let M := SemilatticeOfMeet P.
+
+Example sup_laws
+  : SupSemilattice E = J
+  := eq_refl.
+
+Example inf_laws
+  : InfSemilattice E = M
+  := eq_refl.
+
+Definition recovered_lattice
+  : Lattice@{u p r}
+  := LatticeOrderF (LatticeAlgebraF P).
+
+Example retained_join (x y : P)
+  : @join recovered_lattice _ _ x y = x ⊔ y
+  := eq_refl.
+
+Example retained_meet (x y : P)
+  : @meet recovered_lattice _ _ x y = x ⊓ y
+  := eq_refl.
+
+Definition retained_order (x y : P)
+  : x ≤ y ↔ @leq recovered_lattice _ x y
+  := lattice_order_roundtrip P x y.
+
+Context (f : Hom[LatticeCat] P Q).
+
+Example retained_lattice_map (x : P)
+  : fmap LatticeOrderF (fmap LatticeAlgebraF f) x = f x
+  := eq_refl.
+
+Example preserves_join (x y : P)
+  : f (x ⊔ y) ≈S (f x : Q) ⊔ f y.
+Proof. exact (map_join (lattice_join_map f) x y). Qed.
+
+Example preserves_meet (x y : P)
+  : f (x ⊓ y) ≈S (f x : Q) ⊓ f y.
+Proof. exact (map_meet (lattice_meet_map f) x y). Qed.
+
+Example retained_meet_map (x : P)
+  : fmap MeetOrderF (fmap MeetAlgebraF (lattice_meet_map f)) x = f x
+  := eq_refl.
+
+End LatticeLevels.
 
 (** The new presentation computes on the original category of naturals. *)
 

@@ -105,3 +105,39 @@ Proof.
 Defined.
 
 End Quantification.
+
+(** ** A Monotone Map That Does Not Preserve Joins
+
+    Universal quantification over a Boolean coordinate is a right
+    adjoint. Every Boolean is true or false, but neither alternative
+    holds for both values. *)
+
+(** ** 不保并的单调映射
+
+    对布尔坐标作全称量化是右伴随。每个布尔值都是真或假，
+    但两种情况都不能各自对所有布尔值成立。 *)
+
+Section UniversalQuantification.
+Let P := CompleteLatticeToLattice (PredicateLattice (unit * bool)).
+Let Q := CompleteLatticeToLattice (PredicateLattice unit).
+Let is_true : P := λ p, snd p = true.
+Let is_false : P := λ p, snd p = false.
+Let all : P → Q := forall_predicate.
+
+Definition forall_bool_monotone
+  : is_monotone P Q all
+  := galois_monotone_r forall_galois.
+
+Lemma forall_bool_not_join
+  : ¬ (all (is_true ⊔ is_false) ≈S all is_true ⊔ all is_false).
+Proof.
+  intro E.
+  assert (H : all (is_true ⊔ is_false) tt).
+  { intros [|].
+    - exists true. reflexivity.
+    - exists false. reflexivity. }
+  destruct (fst E tt H) as [[|] h].
+  - specialize (h false). discriminate.
+  - specialize (h true). discriminate.
+Qed.
+End UniversalQuantification.
