@@ -74,10 +74,10 @@ Elpi Accumulate lp:{{
       (Suffix is " (from " ^ {std.string.concat ", " Sources} ^ ")"),
     Line is "  " ^ Key ^ " : " ^ Text ^ Suffix ^ Mode.
   type-text Env _ Mode Key Ty Line :-
-    if (Ty = sort _) (Label = "Type") (
-      coq.safe-dest-app Ty Head Args, head-ref Head Ref,
+    if (coq.safe-dest-app Ty Head Args, head-ref Head Ref) (
       std.map Args (input-text Env) Labels,
-      std.string.concat " " [{coq.gref->id Ref} | Labels] Label),
+      std.string.concat " " [{coq.gref->id Ref} | Labels] Label)
+      (coq.term->string Ty Label),
     Line is "  " ^ Key ^ " : " ^ Label ^ Mode.
 
   % A component type: its mixin and its inputs.

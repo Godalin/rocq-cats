@@ -98,8 +98,13 @@ let declare_struct ((name, universes), binders, bases, parents, slots, exports) 
     | Some [] -> CErrors.user_err (Pp.str "Expected a parent after extends.")
     | Some ps -> List.map parent_argument ps
   in
+  (* Parentheses delimit a complete Rocq type. Leave its elaboration
+     to Rocq under the header, without expanding it as a parent. *)
   let bases = List.map (fun (key, ty) ->
-    (Syntax.Base (key_name key), None), Some (parent_argument ty)
+    let ty = match ty with
+      | `Term ty -> ty
+      | `Application app -> parent_argument app in
+    (Syntax.Base (key_name key), None), Some ty
   ) (Option.default [] bases) in
   let fields, heads = List.split (bases @ Option.default [] slots) in
   let count = Cmd.Int (List.length parents) in
@@ -164,7 +169,8 @@ GRAMMAR EXTEND Gram
   export_atom:
     [ [ q = qualid -> { key_name q } | s = string -> { field_name s } ] ];
   struct_base:
-    [ [ key = qualid; ":"; ty = struct_parent -> { key, ty } ] ];
+    [ [ key = qualid; ":"; "("; ty = lconstr; ")" -> { key, `Term ty }
+      | key = qualid; ":"; ty = struct_parent -> { key, `Application ty } ] ];
   struct_parent:
     [ [ "@"; head = term LEVEL "0";
         args = LIST0 [ parent_input; a = term LEVEL "9" -> { a } ] ->

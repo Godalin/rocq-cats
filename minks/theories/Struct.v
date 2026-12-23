@@ -26,7 +26,7 @@ Elpi Accumulate File minks.keyview.
 Elpi Accumulate lp:{{
   pred usage.
   usage :-
-    coq.error "Usage: Minks.Struct Name [over key : TypeHead arg ..., ...]"
+    coq.error "Usage: Minks.Struct Name [over key : baseType, ...]"
       "[extends Parent arg ..., ...]"
       "[with key | key : Mixin | old as new | [keys] : Export, ...]"
       "[exports Interface [key, ...], ...].".
@@ -428,8 +428,11 @@ Elpi Accumulate lp:{{
     C = comp A _ H M X T,
     std.map Cs (c\d\ if (c = C) (d = comp A New [Old | H] M X T) (d = c)) Renamed,
     add-entries Slots Renamed Ls [New | Rs] K.
-  add-entries [pending (base-key Raw) Ty none | Slots] Cs Ls Rs K :- !,
+  add-entries [pending (base-key Raw) T none | Slots] Cs Ls Rs K :- !,
     binding-key Raw Key Source, require-fresh Cs Key,
+    % Expose the type head for validation and coercion registration
+    % without unfolding named bases.
+    (@redflags! coq.redflags.betaiotazeta => coq.reduction.lazy.whd T Ty),
     check-base Ty,
     Bindings = [pr Key Source],
     add-batch (prod `_` Ty _\ sort prop) Bindings Cs
