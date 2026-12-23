@@ -1,3 +1,4 @@
+From Stdlib Require Import PArith.BinPos.
 From Cats Require Import
   Order.Presentation
   Order.EquationalLattice
@@ -26,6 +27,7 @@ From Cats Require Import
   Instance.Preorder.Predicate
   Instance.Preorder.Closure
   Instance.Nat.Order
+  Instance.Nat.Divisibility
   Instance.Set.Nat.
 
 Local Open Scope order_scope.
@@ -94,6 +96,16 @@ Example mapped_factor (x y : M) (h : @leq factor_order _ x y)
   := eq_refl.
 
 End ReflectionLevels.
+
+(** The factor algorithms do not inspect the arithmetic proofs. *)
+
+Example difference_computes (h : NatLe 3 8)
+  : (snd (nat_add_divides 3 8) h).1 = 5
+  := eq_refl.
+
+Example quotient_computes (h : Pos.divide 3 12)
+  : (snd (positive_divides 3 12) h).1 = 4%positive
+  := eq_refl.
 
 (** The induced comparison may live strictly above equality.
     The round trip retains both the join and the action of a map. *)

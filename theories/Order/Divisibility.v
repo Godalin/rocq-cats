@@ -2,7 +2,8 @@ From Cats Require Export
   Algebra.Monoid.Category
   Order.Reflection.
 From Cats Require Import
-  Order.Lattice.
+  Algebra.Group.Equation
+  Order.Semilattice.
 
 #[local]
 Open Scope algebra_scope.
@@ -296,3 +297,58 @@ Lemma divisibility_lift_unique
 Proof. exact H. Qed.
 
 End Factorization.
+
+(** ** Idempotent Operations
+
+    When [x] is idempotent, any right multiple of [x] is
+    fixed by multiplying on the left by [x]. Conversely,
+    that fixed point supplies its own right factor. *)
+
+(** ** 幂等运算
+
+    若 [x] 幂等，则 [x] 左乘它的任意右倍元都保持该倍元不变。
+    反之，这个不动点本身就可以作为右因子。 *)
+
+Definition divides_iff_bop_leq {M : Semigroup}
+    `{!IsIdemMagma M} (x y : M)
+  : x ∣ y ↔ bop_leq x y.
+Proof.
+  unfold bop_leq. split.
+  - intros [d E]. rewrite <- E, <- assoc, idem. reflexivity.
+  - intro H. exists y. exact H.
+Defined.
+
+(** For a commutative idempotent monoid the natural preorder
+    therefore recovers the join order on the original setoid. *)
+
+(** 因而交换幂等幺半群的自然预序在原广集上就恢复了并序。 *)
+
+#[global]
+Instance IdemCommMonoid_IsPoset (M : CommMonoid)
+    `{!IsIdemMagma M}
+  : IsPoset (DivisibilityPreorder M).
+Proof.
+  constructor. intros x y h k.
+  pose (A := MakeSemilattice M _ _ _ _).
+  apply (@leq_antisym (BopPoset A) _ _ _).
+  - exact (fst (divides_iff_bop_leq x y) h).
+  - exact (fst (divides_iff_bop_leq y x) k).
+Qed.
+
+(** ** Groups
+
+    In a group every comparison has a solution. Consequently
+    all representatives become equal in the reflection. *)
+
+(** ** 群
+
+    群中任意比较都有解。因此反射之后所有代表都相等。 *)
+
+Definition group_divides {G : Group} (x y : G)
+  : x ∣ y.
+Proof. exists (x⁻¹ ⋅ y). apply bop_l_solution. Defined.
+
+Lemma group_reflection_equiv (G : Group)
+    (x y : DivisibilityPoset G)
+  : x ≈S y.
+Proof. exact (@group_divides G x y, @group_divides G y x). Qed.

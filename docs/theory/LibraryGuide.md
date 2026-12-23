@@ -71,6 +71,10 @@ and dependent type theory.
   stores a right factor. In a commutative monoid, multiplication
   descends to the reflection. Every monoid map into a monoid with
   antisymmetric divisibility factors uniquely through the projection.
+  [Arithmetic examples](../../theories/Instance/Nat/Divisibility.v)
+  compute a difference for natural addition and a quotient for positive
+  multiplication. An idempotent operation recovers the join comparison.
+  In a group every pair compares in both directions.
   For [natural numbers](../../theories/Instance/Set/Nat.v),
   `MonotoneF succ_monotone` acts on `NatOrderCat` and preserves each
   computational comparison witness unchanged.
