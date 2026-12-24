@@ -218,7 +218,9 @@ See the [documentation index](docs/README.md) for the theory guides and developm
   [PDF diagram requirements](docs/development/ExportRequirements.md#learning-paths-and-mathematical-diagrams):
   use native TikZ-cd in coqdoc; defer webpage diagrams unless explicitly requested.
 - Organize models by mathematical subject. Keep concrete carriers and
-  their structures under `Data/<carrier>/`. Keep categories of structures
+  their structures under `Data/<carrier>/`. Place universal properties
+  with the theory they instantiate, as in `Algebra/Ring/Initial.v` for
+  the initiality of the integer ring. Keep categories of structures
   with their theories, including `Algebra/Ring/Category.v` and `Set/Category/`.
   Foundational setoids and respectful maps must remain independent of
   categories. Keep `Set.Category.Core` dependent only on `Cat.Core` and

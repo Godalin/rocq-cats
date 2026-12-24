@@ -1,5 +1,7 @@
+From Stdlib Require Import ZArith.ZArith.
 From Cats Require Import
   Algebra.Ring.Quotient
+  Algebra.Ring.Initial
   Data.Bool.Field
   Data.Nat.Semiring.
 
@@ -528,3 +530,28 @@ Example zero_not_iso : ¬ @is_iso B(BoolField) tt tt (0 : BoolField).
 Proof.
   intro i. apply (snd (nonzero_iff_iso (0 : BoolField)) i). reflexivity.
 Qed.
+
+(** Both relative sizes of carrier and equality are supported.
+    The chosen arrow computes even on negative integers. *)
+
+Section IntegerInitial.
+Universes u p h o.
+Constraint u < p, p < h, h < o.
+
+Example integer_initial_above
+  : HasInitial RingCat@{o h o h o u p}
+  := RingCat_HasInitial.
+
+Example integer_initial_below
+  : HasInitial RingCat@{o h o h o p u}
+  := RingCat_HasInitial.
+
+Example integer_to_bool
+  : (@init RingCat _ BoolRing) (-3)%Z = true
+  := eq_refl.
+
+Example integer_identity
+  : (@init RingCat _ IntegerRing) (-3)%Z = (-3)%Z
+  := eq_refl.
+
+End IntegerInitial.

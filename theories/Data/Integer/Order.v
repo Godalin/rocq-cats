@@ -2,6 +2,7 @@ From Stdlib Require Import
   ZArith.ZArith
   Lia.
 From Cats Require Export
+  Data.Integer.Core
   Order.PositiveCone.
 
 #[local]
@@ -19,32 +20,6 @@ Open Scope order_scope.
 
     非负锥是自然数的像。比较见证保留两个端点之间的自然数距离，
     即使区间跨过零点也一样。 *)
-
-#[program]
-Definition IntegerS
-  : SetC
-  := MakeSetC Z {|set_equiv := @eq Z|}.
-
-#[program]
-Definition IntegerAddition
-  : AbGroup
-  := MakeAbGroup IntegerS
-    {|bop := Z.add|}
-    {|assoc := _|}
-    {|bop_unit := 0
-    ; isUnit :=
-      {|unit_l := Z.add_0_l
-      ; unit_r := Z.add_0_r
-      |}
-    |}
-    {|inv := Z.opp
-    ; isInv :=
-      {|inv_l := Z.add_opp_diag_l
-      ; inv_r := Z.add_opp_diag_r
-      |}
-    |}
-    {|comm := Z.add_comm|}.
-Next Obligation. symmetry. apply Z.add_assoc. Qed.
 
 (** Membership transports the same natural number along equality.
     Addition sums the numbers before checking the equation. *)

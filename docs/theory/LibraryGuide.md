@@ -153,6 +153,12 @@ and [vertex constructions](../../theories/Set/Vertex) have separate modules.
   cancellation imply both zero laws.
   [Ring homomorphisms](../../theories/Algebra/Ring/Morphism.v) are
   multiplicative monoid maps that also preserve sums.
+  The [integer ring](../../theories/Data/Integer/Ring.v) is
+  [initial in `RingCat`](../../theories/Algebra/Ring/Initial.v).
+  The unique arrow `IntegerRing_map R` sends each integer to its
+  multiple of one, even when multiplication in `R` is noncommutative.
+  Importing `Algebra.Ring.Initial` registers `RingCat_HasInitial`
+  so that `init` computes this map.
   [Subrings](../../theories/Algebra/Ring/Subring.v) and
   [two-sided ideals](../../theories/Algebra/Ring/Ideal.v) share the
   additive subgroup structure. A subring contains the ambient unit
