@@ -144,6 +144,17 @@ and [vertex constructions](../../theories/Set/Vertex) have separate modules.
   homomorphisms from magmas through semigroups, monoids and groups.
   It explains when a map preserving multiplication must preserve the unit.
 
+- [Magmas](../../theories/Algebra/Magma/Bounds.v) and
+  [semigroups](../../theories/Algebra/Semigroup/Bounds.v) admit an empty
+  initial object and a singleton terminal object. For
+  [monoids](../../theories/Algebra/Monoid/Zero.v), preservation of the unit
+  makes the singleton initial too. [Groups](../../theories/Algebra/Group/Zero.v)
+  inherit both arrows, and [modules](../../theories/Algebra/Linear/Zero.v)
+  use the unique scalar action on the singleton. Importing these zero
+  object modules supplies both choices through
+  [`HasZeroObj`](../../theories/Cat/Zero.v). The map `zero_arrow` factors
+  through that object and absorbs composition on either side.
+
 - [Semirings, rngs and rings](../../theories/Algebra/Ring/Core.v) share
   one setoid with distinct additive and multiplicative operations.
   In `ring_scope`, addition and multiplication share the same general laws.
@@ -159,6 +170,8 @@ and [vertex constructions](../../theories/Set/Vertex) have separate modules.
   multiple of one, even when multiplication in `R` is noncommutative.
   Importing `Algebra.Ring.Initial` registers `RingCat_HasInitial`
   so that `init` computes this map.
+  The [zero ring](../../theories/Algebra/Ring/Terminal.v) is terminal.
+  A unital map from it to a ring forces every target element to equal zero.
   [Subrings](../../theories/Algebra/Ring/Subring.v) and
   [two-sided ideals](../../theories/Algebra/Ring/Ideal.v) share the
   additive subgroup structure. A subring contains the ambient unit
