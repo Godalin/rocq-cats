@@ -61,6 +61,13 @@ until their own migration.
   chosen terminal and product structures can infer the relative interface.
   Use `MakeHasCart C HT HP` to pin competing choices explicitly. The
   projections of either construction retain the chosen witnesses. [CartCat](../../theories/Cat/Cartesian/Core.v)
+- To share just part of a parent, reuse its keys. For example,
+  [FiniteLimitCat](../../theories/Cat/Limit/Basis.v) extends `CatBase`
+  and requests `hasTerminal` from `CartCat` alongside chosen pullbacks.
+  This lets `RegularCat` derive products without storing them. In `Topos`,
+  the `CCC` and `FiniteLimitCat` parents share one terminal object.
+  A terminal object on a category parameter, as in `CwF C`, has a
+  different dependency context and keeps its own key.
 - Use `MakeTarget` to supply the stored fields directly. For example,
   `MakeMonad T H` stores an endofunctor and its operations. Use
   `TargetOfParent` to extend a packed direct parent, as in

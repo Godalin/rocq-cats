@@ -69,3 +69,21 @@ Example original_stability
     = @ToposRegularEpiPullbackStable C _ _ _ _ _
   := eq_refl.
 End ToposView.
+
+(** Extending independent hierarchies shares the chosen limits. *)
+
+Minks.Struct CartRegular
+  extends CartCat, RegularCat.
+
+Example shared_terminal (C : CartRegular)
+  : CartCat_hasTerminal (CartRegularToCartCat C)
+    = RegularCat_hasTerminal (CartRegularToRegularCat C)
+  := eq_refl.
+
+Minks.Struct RegularTopos
+  extends RegularCat, Topos.
+
+Example shared_basis (C : RegularTopos)
+  : RegularCatToFiniteLimitCat (RegularToposToRegularCat C)
+    = ToposToFiniteLimitCat (RegularToposToTopos C)
+  := eq_refl.

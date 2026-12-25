@@ -1,5 +1,6 @@
 From Cats Require Export
   Cat.CCC.Core
+  Cat.Limit.Basis
   Topos.Sub.
 From Cats Require Import
   Cat.Core
@@ -19,12 +20,11 @@ From Cats Require Import
     分类子使用父结构选定的终对象；良点性、选择和自然数是额外结构，
     并非初等拓扑斯的要求。 *)
 
-(** Store each chosen component once. Pullbacks together with the inherited
-    products give finite limits; classification uses the inherited terminal. *)
+(** The two parents share one category and one terminal object.
+    Classification uses that same terminal object. *)
 
-(** 每项选定成分只保存一次。拉回与继承的积给出有限极限；分类使用继承的终对象。 *)
+(** 两个父结构共享底层范畴和终对象。分类子使用同一个终对象。 *)
 
 Minks.Struct Topos
-  extends CCC
-  with  hasPullback : HasPullback,
-        hasSubObjClassifier : HasSubObjClassifier.
+  extends CCC, FiniteLimitCat
+  with  hasSubObjClassifier : HasSubObjClassifier.

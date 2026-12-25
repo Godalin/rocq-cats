@@ -16,9 +16,7 @@ From Cats Require Import
     保留原范畴、终对象及拉回，另外两个成分是同一拉回上的已接收显式构造。
     此视图既不改变拓扑斯继承关系，也不启用默认的相对正规接口。 *)
 
-Definition ToposToRegularCat (C : Topos) : RegularCat
-  := MakeRegularCat C
-       (CartCat_hasTerminal (CCCToCartCat (ToposToCCC C)))
-       (Topos_hasPullback C)
-       (@ToposRegularFactorization C _ _ (Topos_hasPullback C) _ _)
-       (@ToposRegularEpiPullbackStable C _ _ (Topos_hasPullback C) _ _).
+Definition ToposToRegularCat (C : Topos)
+  : RegularCat
+  := RegularCatOfFiniteLimitCat C
+       ToposRegularFactorization ToposRegularEpiPullbackStable.

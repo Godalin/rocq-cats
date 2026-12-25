@@ -2,6 +2,7 @@ From Cats Require Export
   Cat.Core
   Cat.Terminal
   Cat.Pullback
+  Cat.Limit.Basis
   Cat.RegularFactorization
   Cat.RegularEpiPullback.
 From Cats Require Import
@@ -23,11 +24,8 @@ From Cats Require Import
     正规分解与稳定性仍为已经定义的运算。 *)
 
 Minks.Struct RegularCat
-  over  category : Cat
-  with  hasTerminal : HasTerminal,
-        hasPullback : HasPullback,
-        hasRegularFactorization
-          : HasRegularFactorization,
+  extends FiniteLimitCat
+  with  hasRegularFactorization : HasRegularFactorization,
         isRegularEpiPullbackStable
           : IsRegularEpiPullbackStable
   exports IsRegular [category].

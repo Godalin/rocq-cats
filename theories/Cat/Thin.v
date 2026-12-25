@@ -18,7 +18,7 @@ Minks.Mixin IsThin (C : Cat)
   }.
 
 Minks.Struct ThinCat
-  over  category : Cat
+  extends CatBase
   with  isThin : IsThin.
 
 (** Object equality already acts by isomorphisms. Skeletality

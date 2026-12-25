@@ -40,6 +40,6 @@ Arguments tensor_triangle {_ _ _ _ _} _ _.
 
 Minks.Struct PremonoidalCat
   extends BinoidalCat
-  with  associator : HasTensorAssoc,
+  with  associator,
         unitors : HasTensorUnitors,
         isPremonoidal : IsPremonoidal.

@@ -43,7 +43,7 @@ Infix "≈₀" := ObEq
 (** 将范畴与这份额外选择一起打包。 *)
 
 Minks.Struct EqCat
-  over  category : Cat
+  extends CatBase
   with  hasObEq : HasObEq.
 
 (** The setoid of objects uses the chosen relation. *)
