@@ -175,6 +175,14 @@ Minks.Struct Cat@{o h p l r}
 
 Abbreviation Ob := Cat_objects.
 
+(** Independent hierarchies extend [CatBase] to share a single
+    underlying category when combined. *)
+
+(** 独立的层级继承 [CatBase]，组合时共享同一个底层范畴。 *)
+
+Minks.Struct CatBase
+  over  category : Cat.
+
 (** ** Operations of a Packed Category
 
     Several category structures may share an object type, as [C] and its

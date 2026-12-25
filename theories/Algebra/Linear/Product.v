@@ -1,7 +1,8 @@
 From Cats Require Export
   Algebra.Linear.Additive
+  Algebra.Linear.Zero
   Algebra.Ring.Preadditive
-  Cat.Product.Core.
+  Cat.Additive.
 From Cats.Set.Category Require Import
   Core
   Product.
@@ -119,6 +120,20 @@ Next Obligation.
 Defined.
 
 End ModuleProducts.
+
+(** The zero module and componentwise products make the
+    category of left modules additive over any ring. *)
+
+(** 对任意环，零模和逐分量积使左模范畴成为加性范畴。 *)
+
+Definition ModuleAdditiveCat (R : Ring)
+  : AdditiveCat
+  := AdditiveCatOfHasAdditive (ModuleCat R) _.
+
+#[global]
+Instance ModuleCat_HasCoproduct (R : Ring)
+  : HasCoproduct (ModuleCat R)
+  := Preadditive_HasCoproduct.
 
 #[local]
 Open Scope ring_scope.

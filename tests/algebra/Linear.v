@@ -7,6 +7,24 @@ From Cats Require Import
 Local Open Scope ring_scope.
 Local Open Scope linear_scope.
 
+(** The additive view retains the chosen product and computes
+    the copairing by adding the two coordinate values. *)
+
+Section DirectSum.
+Local Open Scope additive_scope.
+Context {R : Ring} (V W U : LModule R).
+
+Example direct_sum_object
+  : @Coprod (ModuleAdditiveCat R) _ V W = ProdModule V W
+  := eq_refl.
+
+Example direct_sum_map (f : LinearMap V U) (g : LinearMap W U)
+    (x : V) (y : W)
+  : @copair (ModuleCat R) _ V W U f g (x, y) = f x + g y
+  := eq_refl.
+
+End DirectSum.
+
 Section SeparateSizes.
 Local Open Scope additive_scope.
 Universes u e l v p k s t.

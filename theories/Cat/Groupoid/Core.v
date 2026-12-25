@@ -36,7 +36,7 @@ Minks.Mixin IsGpd (C : Cat)
     并保持为 [Type] 中的计算数据。到对象类型的唯一转换路径经过底层 [Cat]。 *)
 
 Minks.Struct Gpd
-  over  category : Cat
+  extends CatBase
   with  isGpd : IsGpd.
 
 (** The generated constructor takes the underlying category and its inverse

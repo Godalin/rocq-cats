@@ -54,7 +54,7 @@ Arguments comp_add_l {_ _ _ _ _ _} _ _ _.
 Arguments comp_add_r {_ _ _ _ _ _} _ _ _.
 
 Minks.Struct PreadditiveCat
-  over  category : Cat
+  extends CatBase
   with  hasHomAddition : HasHomAddition,
         isBilinear : IsBilinear
   exports HasPreadditive.
@@ -130,3 +130,64 @@ Instance comp_r_resp_IsMagmaMap (f : Hom X Y)
 Next Obligation. apply comp_add_r. Qed.
 
 End Composition.
+
+(** The additive zero exists even without a zero object. *)
+
+(** 即使没有零对象，态射加法也有零元。 *)
+
+Definition hom_zero {C : Cat} `{!HasHomAddition C}
+    {X Y : C}
+  : Hom X Y
+  := @bop_unit _ _ (AbGroup_hasUnit (HomGroup X Y)).
+
+Notation "'0ₕ'"
+  := hom_zero
+  (at level 0)
+  : hom_scope.
+
+(** ** Additive Units in Hom-Sets
+
+    Each hom-group supplies a zero independently of composition. *)
+
+(** ** 态射集的加法单位元
+
+    每个态射群自带零元，无需复合的性质。 *)
+
+Section HomUnits.
+Context {C : Cat} `{!HasHomAddition C} {X Y : C}.
+
+Lemma hom_add_zero_l (f : Hom X Y)
+  : 0ₕ +ₕ f ≈ f.
+Proof. exact (unit_l (f : HomGroup X Y)). Qed.
+
+Lemma hom_add_zero_r (f : Hom X Y)
+  : f +ₕ 0ₕ ≈ f.
+Proof. exact (unit_r (f : HomGroup X Y)). Qed.
+
+End HomUnits.
+
+(** ** Composition with Zero
+
+    Both partial compositions are additive maps between groups,
+    so preservation of zero follows from preservation of sums. *)
+
+(** ** 与零态射复合
+
+    复合的两个偏应用都是群之间的加性映射，因此由保加性推出保零性。 *)
+
+Section Absorption.
+Context {C : Cat} `{!HasPreadditive C} {X Y Z : C}.
+
+Lemma comp_hom_zero (g : Hom Y Z)
+  : g ∘ 0ₕ ≈ @hom_zero C _ X Z.
+Proof.
+  exact (@map_unit (HomGroup X Y) (HomGroup X Z) (g _*) _).
+Qed.
+
+Lemma hom_zero_comp (f : Hom X Y)
+  : 0ₕ ∘ f ≈ @hom_zero C _ X Z.
+Proof.
+  exact (@map_unit (HomGroup Y Z) (HomGroup X Z) f^* _).
+Qed.
+
+End Absorption.

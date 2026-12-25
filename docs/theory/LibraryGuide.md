@@ -185,6 +185,12 @@ and [vertex constructions](../../theories/Set/Vertex) have separate modules.
   [two-element field](../../theories/Data/Bool/Field.v), addition
   is xor and multiplication is conjunction.
 
+- [Additive categories](../../theories/Cat/Additive.v) combine a
+  preadditive structure and finite products on the same category.
+  The terminal object is a zero object, and each binary product
+  is also a coproduct. In [`ModuleAdditiveCat R`](../../theories/Algebra/Linear/Product.v)
+  the resulting copairing sends `(x, y)` to `f x + g y`.
+
 - [Left modules and vector spaces](../../theories/Algebra/Linear/Core.v)
   fix the scalar ring or field. [Linear maps](../../theories/Algebra/Linear/Morphism.v)
   are the arrows of the preadditive category
