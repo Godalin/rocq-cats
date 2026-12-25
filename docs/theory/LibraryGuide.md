@@ -201,6 +201,15 @@ and [vertex constructions](../../theories/Set/Vertex) have separate modules.
   additive functors. The [plane](../../theories/Algebra/Linear/Product.v)
   gives a noncommutative endomorphism ring over any field.
 
+- [Enriched categories](../../theories/Cat/Enriched/Core.v) take their
+  hom objects in a monoidal category.
+  [`UnderlyingCat`](../../theories/Cat/Enriched/Underlying.v)
+  recovers ordinary arrows as maps from the tensor unit. For
+  [enrichment over setoids](../../theories/Set/Category/Enriched.v),
+  evaluating those maps at `tt` recovers the original arrows.
+  [Endomorphisms](../../theories/Cat/Enriched/Monoid.v) form a monoid
+  object in the base, and any monoid object gives a one-object enrichment.
+
 - [Three views of a monoid](Monoids.md) compares setoid monoids, cartesian
   monoid objects and strict one-object categories. The comparison explains
   which natural isomorphisms express equality of homomorphisms.
