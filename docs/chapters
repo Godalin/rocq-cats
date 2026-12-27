@@ -29,5 +29,6 @@ theories/Topos
 theories/Graph
 theories/Algebra
 theories/Order
+theories/Topology
 theories/Set
 theories/Data

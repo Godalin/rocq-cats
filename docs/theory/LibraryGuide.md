@@ -34,6 +34,23 @@ and [vertex constructions](../../theories/Set/Vertex) have separate modules.
 
 ## Selected constructions
 
+### Topology
+
+[Open sets](../../theories/Topology/Core.v) respect the specified equality
+of points. Membership witnesses and openness witnesses have independent
+universes. [Continuous maps](../../theories/Topology/Continuous.v) preserve
+opens by inverse image. In [TopCat](../../theories/Topology/Category.v)
+they compare pointwise.
+
+The [discrete and indiscrete functors](../../theories/Topology/Adjunction.v)
+give `DiscreteF ⊣ TopForgetF ⊣ IndiscreteF`. The right adjoint uses unions
+indexed by points. The [Alexandrov adjunction](../../theories/Topology/Specialization.v)
+relates preorders to spaces by `AlexF ⊣ SpecF`. Principal upper sets recover
+the original order when comparison witnesses fit in the membership universe.
+[Neighborhood filters](../../theories/Topology/Neighborhood.v) give the
+same specialization order by inclusion. In an Alexandrov space the
+principal upper set is the smallest neighborhood under the same size bound.
+
 ### Category Theory
 
 - [Categories](../../theories/Cat/Core.v) carry setoids of morphisms. Composition respects their specified equality.
@@ -1138,6 +1155,8 @@ object from the Topos structure; this batch preserves the existing ETCS field.
   single-object categorical interpretations, endomorphism structures,
   regular actions, rings, modules and vector spaces.
   The algebraic core modules depend on foundational sets, not categories.
+- [Topology](../../theories/Topology/): spaces on setoids, continuous maps,
+  the two adjoints of the forgetful functor and the specialization preorder.
 - [Set](../../theories/Set/): foundational sets with designated Type-valued equality.
   [Core](../../theories/Set/Core.v) defines `SetC`;
   [Morphism](../../theories/Set/Morphism.v) defines respectful maps and function sets.
