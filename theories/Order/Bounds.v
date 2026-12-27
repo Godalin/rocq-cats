@@ -44,7 +44,7 @@ Defined.
 Definition join_iff_coproduct (P : Preorder) {x y j : P}
     (i : x ≤ j) (k : y ≤ j)
   : is_join x y j ↔ @is_coproduct (OrderCat P) x y j i k
-  := @meet_iff_product (DualPreorder P) x y j i k.
+  := @meet_iff_product P^od x y j i k.
 
 Definition top_iff_terminal (P : Preorder) (t : P)
   : is_top t ↔ @is_terminal (OrderCat P) t.
@@ -56,7 +56,7 @@ Defined.
 
 Definition bottom_iff_initial (P : Preorder) (b : P)
   : is_bottom b ↔ @is_initial (OrderCat P) b
-  := top_iff_terminal (DualPreorder P) b.
+  := top_iff_terminal P^od b.
 
 
 (** ** Transferring Choices

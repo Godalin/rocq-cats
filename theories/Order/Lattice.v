@@ -7,44 +7,6 @@ Local Open Scope order_scope.
 
 (** * 有限界与格 *)
 
-(** ** Reversing Comparisons
-
-    Keep the setoid and reverse only the arguments of its relation.
-    The reverse order is selected explicitly. *)
-
-(** ** 反转比较
-
-    保留广集，只反转关系的两个参数。反序由使用者显式选定。 *)
-
-Section Duality.
-Context {S : SetC} `{!HasOrder S}.
-
-Definition DualOrder : HasOrder S
-  := {|leq x y := y ≤ x|}.
-
-Context `{!IsPreorder S}.
-
-Program Definition DualIsPreorder : @IsPreorder S DualOrder
-  :=
-  {|leq_of_equiv := _
-  ; leq_trans := _
-  |}.
-Next Obligation. apply leq_of_equiv. symmetry. assumption. Defined.
-Next Obligation. apply (leq_trans z y x); assumption. Defined.
-
-Program Definition DualIsPoset `{!IsPoset S}
-  : @IsPoset S DualOrder DualIsPreorder
-  := {|leq_antisym := _|}.
-Next Obligation. apply leq_antisym; assumption. Qed.
-
-End Duality.
-
-Definition DualPreorder (P : Preorder) : Preorder
-  := MakePreorder P DualOrder DualIsPreorder.
-
-Definition DualPoset (P : Poset) : Poset
-  := MakePoset P DualOrder DualIsPreorder DualIsPoset.
-
 (** ** Candidates and Chosen Operations
 
     A meet records both projections and a way to combine lower bounds.

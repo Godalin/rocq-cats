@@ -29,6 +29,7 @@ From Cats Require Import
   Data.Bool.Order
   Data.Integer.Order
   Order.Predicate
+  Order.Filter
   Order.Closure
   Data.Nat.Order
   Data.Nat.Divisibility
@@ -103,6 +104,13 @@ Universes u p r.
 Constraint u < p, p < r.
 Context (P : Preorder@{p r u}) (Q : Poset@{u p r})
     (F : Fct (OrderCat P) (OrderCat Q)).
+
+(** Reversing the order and reversing the category retain
+    the same comparison witness. *)
+
+Example dual_arrow (x y : P) (h : x ≤[P^od] y)
+  : (h : Hom[OrderCat P^od] x y) = (h : Hom[(OrderCat P)^op] x y)
+  := eq_refl.
 
 Definition recovered_map : MonotoneMapS P Q
   := order_map_of_fct F.
@@ -509,3 +517,35 @@ Example curry_predicate (h : r ∧Ω f ⊢Ω g)
   := eq_refl.
 
 End Classifier.
+
+(** Large comparisons do not force large membership witnesses.
+    The bounds compute without inspecting the closure proofs. *)
+
+Section UpperSets.
+Universes u e r m.
+Constraint Set < m, m < r, r < u, u < e.
+Context (P : Preorder@{u e r}) (I : Type@{m})
+  (F : I → UpperSet@{u e r m} P) (x : P).
+
+Let L := UpperSetLattice@{u e r m _ _ _} P.
+
+Example upper_meet_membership
+  : ameet (S := L) F x = (∀ i, F i x)
+  := eq_refl.
+
+Example upper_join_membership
+  : ajoin (S := L) F x = (∃ i, F i x)
+  := eq_refl.
+
+Example ideal_rewrite (A : OrderIdeal@{u e r m} P)
+    (y : P) (E : x ≈S y)
+  : A x → A y.
+Proof. rewrite E. exact (λ h, h). Qed.
+
+(** Dualization keeps the generator as the chosen upper bound. *)
+
+Example principal_ideal_bound (a b : P) (p : a ≤ x) (q : b ≤ x)
+  : (ideal_bound (PrincipalIdeal x) a b p q).1 = x
+  := eq_refl.
+
+End UpperSets.

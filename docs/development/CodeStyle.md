@@ -341,7 +341,7 @@ more tightly. The reference declarations are in `Corelib.Init.Notations`
 | Family | Examples in Cats | Level | Associativity |
 | --- | --- | ---: | --- |
 | Closed bracket forms | `id[X]`, `≈[X,Y]`, `lmap[P; f]` | 0 | Closed |
-| Projection-like suffixes | `C^op` | 1 | Postfix |
+| Projection-like suffixes | `C^op`, `P^od` | 1 | Postfix |
 | Ordinary composition, multiplication and quotients | `∘`, `∘r`, `∘Pr`, `∘₁`, `∘CoK[Q]`, `⋅`, `•`, `⧸` | 40 | Left, as for Rocq’s `∘` and `*` |
 | Horizontal 2-cell composition | `⋆` | 48 | Left |
 | Vertical 2-cell composition | `∘₂` | 49 | Right |

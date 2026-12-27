@@ -97,7 +97,7 @@ Defined.
 
 Definition dual_galois {P Q : Preorder}
     {f : P → Q} {g : Q → P} (H : is_galois f g)
-  : @is_galois (DualPreorder Q) (DualPreorder P) g f
+  : @is_galois Q^od P^od g f
   := λ y x, (snd (H x y), fst (H x y)).
 
 Definition galois_preserves_ajoin {P Q : Preorder}

@@ -127,6 +127,14 @@ and [vertex constructions](../../theories/Set/Vertex) have separate modules.
   universe. The fixed-point construction for a monotone endomap needs
   the index universe to contain both representatives and comparison
   witnesses. The equality universe is independent.
+  The dual preorder `P^od` reverses comparisons on the same setoid.
+  Use `DualPoset P` to retain antisymmetry.
+  [Upper and lower sets](../../theories/Order/Upper.v) form complete
+  lattices under entailment. Meets and joins compute to pointwise
+  intersections and unions. A [filter](../../theories/Order/Filter.v)
+  is an inhabited, downward directed upper set. An order ideal is a
+  filter in the dual preorder. In a semilattice the directedness
+  condition amounts to closure under binary meets or joins, respectively.
   [Galois connections](../../theories/Order/Galois.v) induce adjunctions
   and closures. [Monads on preorders](../../theories/Order/Closure.v)
   give closures in turn, and their multiplication is invertible.

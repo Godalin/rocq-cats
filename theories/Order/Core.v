@@ -119,6 +119,58 @@ Proof.
   - intros [H K]. exact (leq_antisym x y H K).
 Defined.
 
+(** ** Reversing Comparisons
+
+    Keep the setoid and reverse only the arguments of its relation.
+    Use [P^od] for the dual preorder. Use [DualPoset P] when
+    the result must retain the antisymmetry witness. *)
+
+(** ** 反转比较
+
+    保留广集，只反转关系的两个参数。
+    [P^od] 表示对偶预序。若需保留反对称性见证，
+    则使用 [DualPoset P]。 *)
+
+Section Duality.
+Context {S : SetC} `{!HasOrder S}.
+
+Definition DualOrder
+  : HasOrder S
+  := {|leq x y := y ≤ x|}.
+
+Context `{!IsPreorder S}.
+
+#[program]
+Definition DualIsPreorder
+  : @IsPreorder S DualOrder
+  :=
+  {|leq_of_equiv := _
+  ; leq_trans := _
+  |}.
+Next Obligation. apply leq_of_equiv. symmetry. assumption. Defined.
+Next Obligation. apply (leq_trans z y x); assumption. Defined.
+
+#[program]
+Definition DualIsPoset `{!IsPoset S}
+  : @IsPoset S DualOrder DualIsPreorder
+  := {|leq_antisym := _|}.
+Next Obligation. apply leq_antisym; assumption. Qed.
+
+End Duality.
+
+Definition DualPreorder (P : Preorder)
+  : Preorder
+  := MakePreorder P DualOrder DualIsPreorder.
+
+Notation "P '^od'"
+  := (DualPreorder P)
+  (at level 1, format "P '^od'")
+  : order_scope.
+
+Definition DualPoset (P : Poset)
+  : Poset
+  := MakePoset P DualOrder DualIsPreorder DualIsPoset.
+
 (** ** Mutual Comparison
 
     Any Type-valued preorder gives a poset by choosing mutual comparison
