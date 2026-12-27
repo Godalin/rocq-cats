@@ -111,8 +111,7 @@ Definition SetCat_GraphLimits@{u p +} (G : Graph)
 Definition SetCat_FiniteLimits@{u p +} {J : Cat}
     `{HJ : !HasFiniteHomCover J}
   : HasLimitsOfShape (SetCat@{u p _ _}) J
-  := @FiniteLimits SetCat SetCat_HasTerminal SetCat_HasProduct
-      SetCat_HasEqualizer J HJ.
+  := FiniteLimits (HE := SetCat_HasEqualizer).
 
 (** Finite generators also suffice when the shape has infinitely many paths. *)
 
@@ -121,8 +120,7 @@ Definition SetCat_FiniteLimits@{u p +} {J : Cat}
 Definition SetCat_GeneratedLimits@{u p +} {J : Cat}
     `{HJ : !HasFiniteGen J}
   : HasLimitsOfShape (SetCat@{u p _ _}) J
-  := @GeneratedLimits SetCat SetCat_HasTerminal SetCat_HasProduct
-      SetCat_HasEqualizer J HJ.
+  := GeneratedLimits (HE := SetCat_HasEqualizer).
 
 (** The finite-free-graph specialization keeps the original construction. *)
 

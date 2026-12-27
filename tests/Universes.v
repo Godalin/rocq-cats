@@ -821,6 +821,12 @@ Definition high_eq_generated_limits
 Definition low_eq_generated_limits
   : HasLimitsOfShape D K
   := GeneratedLimits.
+Definition high_eq_pullback_generated_limits
+  : HasLimitsOfShape C J
+  := PullbackGeneratedLimits.
+Definition low_eq_pullback_generated_limits
+  : HasLimitsOfShape D K
+  := PullbackGeneratedLimits.
 Definition high_eq_finite_limits
   : HasLimitsOfShape C J
   := FiniteLimits.

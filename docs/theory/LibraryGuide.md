@@ -1027,16 +1027,15 @@ inverses of that leg reuse the general theory. The explicit non-default
 pullbacks only to select the actual leg's kernel, retaining the supplied
 vertex and both legs and the existing transparent coequalizer data.
 This weak layer does not assemble regularity or exactness.
-The [regular category assembly](../../theories/Cat/Regular.v) stores a category
-with a terminal object, pullbacks, regular factorizations and stability of
-regular epimorphisms under given pullbacks. Its relative
-interface [IsRegular](../../theories/Cat/Regular.v) exposes exactly those
-components, with no extra laws or choices. Products, equalizers and finite-shape limits are explicit views
-of the terminal/pullback basis, not new default instances. The explicit
-[Topos view](../../theories/Topos/Regular.v) keeps the original category,
-terminal and pullbacks and binds both derived components to those same
-pullbacks. Its derived products need not be natively equal to the Topos's
-original product choice. The Topos/ETCS parent chain is unchanged.
+The [regular category assembly](../../theories/Cat/Regular.v) extends
+[FiniteLimitCat](../../theories/Cat/Limit/Basis.v) with regular
+factorizations and stability of regular epimorphisms under pullback.
+On a fixed category, `IsRegular C` supplies `HasFiniteLimitBasis C`
+through its selected terminal object and pullbacks. Use `PullbackProduct`,
+`PullbackEqualizer` and `PullbackFiniteLimits` explicitly when needed.
+The [regular view of a topos](../../theories/Topos/Regular.v) retains
+the same finite-limit basis. Products derived from this basis may differ
+from the products chosen by the cartesian closed parent.
 The general [regular-epi kernel-pair theory](../../theories/Cat/RegularEpiKernelPair.v)
 shows that any regular epi coequalizes any supplied kernel pair. It transports
 the Type-valued coequalizing equation along the given kernel mediator, then
@@ -1119,8 +1118,8 @@ from the supplied parent; neither stores a second category or repeats its
 choices. The terminal-dependent mixins are `HasSubObjClassifier HT`,
 `HasNaturalNumbersObj HT` and `IsWellPointed HT`: the category is inferred
 from the selected terminal component `HT`.
-The single parent chain is `ETCS → Topos → CCC → CartCat → Cat`;
-terminal-dependent fields all use that same inherited choice. The optional
+The chain `ETCS → Topos → CCC → CartCat → Cat` and the second parent
+`Topos → FiniteLimitCat` share the same terminal object. The optional
 [initial-object theorem](../../theories/Topos/Initial.v) now derives an initial
 object from the Topos structure; this batch preserves the existing ETCS field.
 
@@ -1328,9 +1327,12 @@ spans, parallel pairs, commuting squares, walking isomorphisms and finite ordina
 Empty and parallel-pair limits are identified with terminal objects and
 equalizers; all four shape correspondences derive right-adjoint preservation
 from the general limit theorem.
-The [finite-limit basis constructions](../../theories/Cat/Limit/Finite.v) convert
-terminal objects and pullbacks to terminal objects, binary products and
-equalizers, and conversely, with explicit chosen structures.
+The [finite-limit basis constructions](../../theories/Cat/Limit/Finite.v)
+convert between `HasFiniteLimitBasis C` and a pair of `HasCart C` and
+`HasEqualizer C`. Both directions retain the chosen terminal object.
+For a finitely generated shape, use `PullbackGeneratedLimits` with
+the first basis or `GeneratedLimits` with the second. For finite hom
+covers, use `PullbackFiniteLimits` or `FiniteLimits`, respectively.
 The [general limit construction](../../theories/Cat/Limit/Construction.v) uses
 the equalizer of two maps between object-indexed and arrow-indexed products;
 indexed products reuse discrete limits directly.

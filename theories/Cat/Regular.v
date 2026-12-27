@@ -5,23 +5,16 @@ From Cats Require Export
   Cat.Limit.Basis
   Cat.RegularFactorization
   Cat.RegularEpiPullback.
-From Cats Require Import
-  Cat.Product.Core
-  Cat.Equalizer
-  Cat.Shape.Finite
-  Cat.Limit.Core
-  Cat.Limit.Finite.
 
 (** * Regular Categories with Shared Choices
 
-    Fix a category and choose four components on it.
-    Terminal objects and pullbacks form the finite-limit basis; regular
-    factorization and stability remain the already defined operations. *)
+    Extend the terminal object and pullbacks with regular
+    factorizations and stability of regular epis under pullback. *)
 
 (** * 共享选择的正规范畴
 
-    固定一个范畴并在其上选取四个成分。终对象与拉回构成有限极限基础；
-    正规分解与稳定性仍为已经定义的运算。 *)
+    在选定终对象与拉回的基础上，加入正规分解与正规满态射
+    在拉回下的稳定性。 *)
 
 Minks.Struct RegularCat
   extends FiniteLimitCat
@@ -29,38 +22,3 @@ Minks.Struct RegularCat
         isRegularEpiPullbackStable
           : IsRegularEpiPullbackStable
   exports IsRegular [category].
-
-(** ** Explicit Finite-Limit Views
-
-    The relative interface shares the four stored components. Derive products,
-    equalizers and finite-shape limits explicitly from terminal objects and
-    pullbacks, without storing or globally enabling additional choices. *)
-
-(** ** 显式有限极限视图
-
-    相对接口共享四个所存成分。由终对象和拉回显式导出积、等化子和有限形状极限，
-    不存储或全局启用额外选择。 *)
-
-Section RegularFiniteLimits.
-Context {C : Cat} `{RC : !IsRegular C}.
-
-(** Reuse the products over the same stored terminal and pullbacks. *)
-
-(** 复用相同所存终对象与拉回之上的积。 *)
-
-Definition RegularProducts : HasProduct C := PullbackProduct.
-
-(** Reuse diagonal pullbacks for equalizers with that same basis. *)
-
-(** 在同一基础上复用对角拉回作为等化子。 *)
-
-Definition RegularEqualizers : HasEqualizer C := PullbackEqualizer.
-
-(** Reuse the general finite-shape construction on the stored basis. *)
-
-(** 在所存基础上复用一般有限形状构造。 *)
-
-Definition RegularFiniteLimits {J : Cat} `{HJ : !HasFiniteHomCover J}
-  : HasLimitsOfShape C J := PullbackFiniteLimits.
-
-End RegularFiniteLimits.
