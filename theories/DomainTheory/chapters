@@ -3,3 +3,9 @@ Ideal.v
 FixedPoint.v
 Scott.v
 Sobriety.v
+Function.v
+Embedding.v
+Tower.v
+Bilimit.v
+Infinity.v
+Lambda.v

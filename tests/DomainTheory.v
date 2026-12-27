@@ -1,5 +1,5 @@
 From Cats.DomainTheory Require Import Sobriety FixedPoint.
-From Cats.Data.Nat Require Import Domain.
+From Cats.Data.Nat Require Import ScottModel.
 
 #[local]
 Open Scope order_scope.
@@ -78,3 +78,29 @@ End LargeJoins.
 Example infinity_member (n : nat)
   : (leq_infinity (finite_stage n) n (nat_le_refl n)).1 = n
   := eq_refl.
+
+(** A recursive object at strict levels, using the exponential
+    selected by the packaged cartesian closed category. *)
+
+Section RecursiveObject.
+Universes u i.
+Constraint Set < i, i < u.
+Context (A : DCPO@{u u u i}) `{!HasBottom A}.
+Let D : DCPOCCC := DInfinity A.
+
+Example recursive_object
+  : D ≅[DCPOCCC] (D ^ D)%ob
+  := DInfinity_iso A.
+
+Example coordinate_reduction (x : A)
+  : ReadStage (X := DStage A) (DStep A) O
+      (embed (DInfinity_seed A) x) ≈S x.
+Proof. reflexivity. Qed.
+
+End RecursiveObject.
+
+Example identity_application (x : NatScottModel)
+  : unfold_map NatScottModel_iso
+      (closed_value NatScottModel_iso (lam_abs (lam_var None))) x
+    ≈S x.
+Proof. apply denote_abs. Qed.

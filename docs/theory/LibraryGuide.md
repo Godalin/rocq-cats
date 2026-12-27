@@ -98,6 +98,26 @@ unique point up to the specified equality.
   the least fixed point from bottom. In the [natural number example](../../theories/Data/Nat/Domain.v),
   the least fixed point of extended successor is infinity. Every Scott
   open containing infinity contains a finite stage.
+- [Function domains](../../theories/DomainTheory/Function.v) carry
+  pointwise directed joins. Jointly continuous evaluation and currying
+  give the cartesian closed category `DCPOCCC`. The universe of directed
+  indices is strictly below the common bound on points and comparisons.
+- [Embedding–projection pairs](../../theories/DomainTheory/Embedding.v)
+  act on self-map domains by projecting the input and embedding the output.
+  [Compatible sequences](../../theories/DomainTheory/Tower.v) form a
+  [bilimit](../../theories/DomainTheory/Bilimit.v), a limit of projections
+  and a colimit of embeddings.
+- [Scott's recursive domain](../../theories/DomainTheory/Infinity.v)
+  starts with a pointed dcpo and iterates the self-map construction.
+  Dropping the first stage gives the tower of self-map domains.
+  Uniqueness of its bilimit gives the isomorphism `DInfinity_iso`.
+  To apply a function at stage $n$, read it at stage $n+1$ and its
+  argument at stage $n$, then take the join of the embedded results.
+- [Untyped lambda terms](../../theories/DomainTheory/Lambda.v)
+  interpret application by evaluation and abstraction by currying.
+  The interpretation respects substitution and the beta and eta laws.
+  The [natural number model](../../theories/Data/Nat/ScottModel.v)
+  distinguishes the two Church booleans.
 
 ### Category Theory
 
@@ -1210,7 +1230,8 @@ object from the Topos structure; this batch preserves the existing ETCS field.
 - [Topology](../../theories/Topology/): spaces on setoids, continuous maps,
   limits and colimits, specialization, frames of opens and sobriety.
 - [DomainTheory](../../theories/DomainTheory/): directed joins, ideal
-  completion, Scott topology and least fixed points.
+  completion, Scott topology, least fixed points, recursive domains
+  and untyped lambda calculus.
 - [Set](../../theories/Set/): foundational sets with designated Type-valued equality.
   [Core](../../theories/Set/Core.v) defines `SetC`;
   [Morphism](../../theories/Set/Morphism.v) defines respectful maps and function sets.

@@ -33,14 +33,8 @@ Proof.
 Qed.
 
 Definition approx_directed
-  : is_directed approx.
-Proof.
-  assert (b : ∀ m n, approx n ≤ approx (m + n)).
-  { intros m n. induction m; [reflexivity|].
-    exact (leq_trans _ _ _ IHm (approx_step (m + n))). }
-  split; [exact O |]. intros i j. exists (i + j)%nat.
-  split; [rewrite Nat.add_comm |]; apply b.
-Defined.
+  : is_directed approx
+  := chain_directed approx approx_step.
 
 Definition kleene
   : D

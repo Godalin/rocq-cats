@@ -1,3 +1,4 @@
+From Stdlib Require Import Arith.PeanoNat.
 From Cats.Order Require Export Complete Category.
 From Cats Require Export Cat.Restricted.
 
@@ -44,6 +45,34 @@ Definition HasDJoinOfAJoin {S : SetC}
   := {|djoin _ a _ := ajoin a
       ; djoin_universal _ a _ := ajoin_universal a
       |}.
+
+(** ** Increasing Sequences
+
+    Addition gives a common index for any two stages. *)
+
+(** ** 递增序列
+
+    两个层数之和给出它们的共同上界指标。 *)
+
+Section Chains.
+Context {P : Preorder} (a : nat → P) (h : ∀ n, a n ≤ a (S n)).
+
+Lemma chain_le (j n : nat)
+  : a n ≤ a (j + n)%nat.
+Proof.
+  induction j; [reflexivity|].
+  exact (transitivity IHj (h _)).
+Qed.
+
+Definition chain_directed
+  : is_directed a.
+Proof.
+  split; [exact O|]. intros m n. exists (m + n)%nat. split.
+  - rewrite Nat.add_comm. apply chain_le.
+  - apply chain_le.
+Defined.
+
+End Chains.
 
 (** ** Approximation
 
