@@ -8,8 +8,13 @@ Preadditive.v
 Yoneda.v
 Presheaf
 Terminal.v
+Zero.v
 WellPointed.v
 Product/Core.v
+Additive.v
+Functor/Additive.v
+Kernel.v
+Abelian.v
 Homotopy/Core.v
 Exponential/Core.v
 CCC
