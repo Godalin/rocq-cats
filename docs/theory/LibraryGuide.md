@@ -51,6 +51,14 @@ the original order when comparison witnesses fit in the membership universe.
 same specialization order by inclusion. In an Alexandrov space the
 principal upper set is the smallest neighborhood under the same size bound.
 
+The [frame of opens](../../theories/Topology/Open.v) has finite
+intersections and small unions. Inverse image preserves both, giving
+[`OpenF : Fct TopCat LocaleCat`](../../theories/Topology/Locale.v),
+where `LocaleCat` is the opposite of [`FrameCat`](../../theories/Order/Frame.v).
+For a T0 target, inverse images determine a map up to pointwise equality.
+For an Alexandrov space, `alex_open_iso` identifies its frame of opens
+with the frame of upper sets, preserving membership witnesses.
+
 ### Category Theory
 
 - [Categories](../../theories/Cat/Core.v) carry setoids of morphisms. Composition respects their specified equality.
@@ -148,7 +156,11 @@ principal upper set is the smallest neighborhood under the same size bound.
   Use `DualPoset P` to retain antisymmetry.
   [Upper and lower sets](../../theories/Order/Upper.v) form complete
   lattices under entailment. Meets and joins compute to pointwise
-  intersections and unions. A [filter](../../theories/Order/Filter.v)
+  intersections and unions. If points and comparisons fit the membership
+  universe, every lower set is the union of the principal lower sets
+  of its members. A cover of a principal lower set by a small union
+  already contains a single member covering it.
+  A [filter](../../theories/Order/Filter.v)
   is an inhabited, downward directed upper set. An order ideal is a
   filter in the dual preorder. In a semilattice the directedness
   condition amounts to closure under binary meets or joins, respectively.
@@ -1156,7 +1168,8 @@ object from the Topos structure; this batch preserves the existing ETCS field.
   regular actions, rings, modules and vector spaces.
   The algebraic core modules depend on foundational sets, not categories.
 - [Topology](../../theories/Topology/): spaces on setoids, continuous maps,
-  the two adjoints of the forgetful functor and the specialization preorder.
+  the two adjoints of the forgetful functor, the specialization preorder
+  and the functor of opens into locales.
 - [Set](../../theories/Set/): foundational sets with designated Type-valued equality.
   [Core](../../theories/Set/Core.v) defines `SetC`;
   [Morphism](../../theories/Set/Morphism.v) defines respectful maps and function sets.

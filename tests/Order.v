@@ -527,7 +527,7 @@ Constraint Set < m, m < r, r < u, u < e.
 Context (P : Preorder@{u e r}) (I : Type@{m})
   (F : I → UpperSet@{u e r m} P) (x : P).
 
-Let L := UpperSetLattice@{u e r m _ _ _} P.
+Let L : CompleteLattice@{_ _ _ m} := UpperSetLattice P.
 
 Example upper_meet_membership
   : ameet (S := L) F x = (∀ i, F i x)
@@ -549,3 +549,23 @@ Example principal_ideal_bound (a b : P) (p : a ≤ x) (q : b ≤ x)
   := eq_refl.
 
 End UpperSets.
+
+(** A large index universe must survive the restriction to
+    Boolean joins. Dual generators may also use small comparisons. *)
+
+Section FrameLevels.
+Universes u e r m.
+Constraint Set < u, u < e, e < r, r < m.
+Context (P : Preorder@{u e r}) (B : Frame@{u e r m}).
+
+Example finite_frame_view
+  : BoundedDistributiveLattice@{u e r}
+  := FrameToBoundedDistributiveLattice B.
+
+Let D : Frame@{_ _ _ m} := LowerSetFrame P.
+
+Example principal_cover (A : D)
+  : A ≈S ajoin (S := D) (λ a : (∃ x : P, A x), PrincipalLower a.1)
+  := lower_principal_join (P := P) A.
+
+End FrameLevels.

@@ -1,4 +1,4 @@
-From Cats.Topology Require Import Adjunction Neighborhood.
+From Cats.Topology Require Import Adjunction Neighborhood Locale.
 From Cats Require Import Data.Bool.Order.
 
 #[local]
@@ -106,3 +106,46 @@ Proof.
   intro h. exact (fst (alex_specialization (P := BoolPoset)
     true false) h).
 Qed.
+
+(** Inverse image is contravariant on frames. Membership in
+    a pulled-back union retains the index and the witness. *)
+
+Section Opens.
+Universes u e m o.
+Constraint Set < m, m < o, o < u, u < e.
+Context {X Y Z : TopSpace@{u e m o}}
+  (f : Hom[TopCat] X Y) (g : Hom[TopCat] Y Z) (x : X).
+
+Example inverse_image_comp (W : OpenSet Z)
+  : fmap OpenF (g ∘ f) W x = W (g (f x))
+  := eq_refl.
+
+Example preimage_union {I : Type@{m}} (F : I → OpenSet Y)
+    (i : I) (h : F i (f x))
+  : fmap OpenF f (ajoin (S := OpenFrame Y) F) x
+  := (i; h).
+
+Example preimage_rewrite (U : OpenSet Y) (y : X) (E : x ≈S y)
+  : OpenPreimage f U x → OpenPreimage f U y.
+Proof. rewrite E. exact (λ h, h). Qed.
+
+End Opens.
+
+(** The comparison holds even if principal upper sets would
+    have membership witnesses too large for this topology. *)
+
+Section LargeComparisons.
+Universes m u e r o.
+Constraint Set < m, m < u, u < e, e < r, r < o.
+Context (P : Preorder@{u e r}).
+Let X := AlexSpace@{u e r m o} P.
+
+Example alex_frames
+  : OpenFrame X ≅[FrameCat] UpperSetFrame P
+  := alex_open_iso P.
+
+Example alex_membership (U : OpenSet X) (x : P)
+  : (alex_frames.1 U) x = U x
+  := eq_refl.
+
+End LargeComparisons.

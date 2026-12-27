@@ -1,4 +1,4 @@
-From Cats.Order Require Export Complete.
+From Cats.Order Require Export Frame.
 From Cats.Order Require Import Predicate.
 
 #[local]
@@ -77,9 +77,9 @@ Proof.
   - apply (upper_closed y x). apply leq_of_equiv. symmetry. exact E.
 Defined.
 
-Definition PrincipalUpper {P : Preorder} (x : P)
-  : UpperSet P
-  := MakeUpperSet P (λ y, x ≤ y)
+Definition PrincipalUpper@{u e r m} {P : Preorder@{u e r}} (x : P)
+  : UpperSet@{u e r m} P
+  := MakeUpperSet@{u e r m} P (λ y, x ≤ y)
     {|upper_closed y z p q := leq_trans x y z q p|}.
 
 Definition PrincipalUpper_leq {P : Preorder} (x : P)
@@ -91,36 +91,46 @@ Proof.
   - intros u y p. exact (upper_closed x y p u).
 Defined.
 
-(** ** The Complete Lattice of Upper Sets
+(** ** The Frame and Complete Lattice of Upper Sets
 
     Order predicates by entailment, ignoring closure witnesses.
-    The bounds of the predicate lattice restrict to upper sets
-    since pointwise intersections and unions remain upper. *)
+    Binary intersections and small unions give a frame.
+    All small intersections are upper too, so the same
+    joins also yield a complete lattice. *)
 
-(** ** 上闭集的完备格
+(** ** 上闭集的框架与完备格
 
     按蕴含排序谓词，不比较上闭性的见证。
-    逐点交与并保持上闭性，因此谓词格中的界可限制到上闭集。 *)
+    二元交与小指标并给出框架。小指标交仍是上闭集，
+    因而同一份并运算也给出完备格。 *)
 
 Section UpperBounds.
 Universes u e r m.
 Context (P : Preorder@{u e r}).
-Let U := UpperSet@{u e r m} P.
+
+Definition UpperSetFrame
+  : Frame@{_ _ _ m}
+  := FrameOfPredicates (UpperSet_upperMember@{u e r m} P)
+    (λ I F, MakeUpperSet P (λ x, ∃ i, F i x)
+      {|upper_closed := upper_union _ (λ i, F i)
+          (λ i, upper_closed)
+      |})
+    (λ _ _ _, reflexivity _)
+    (λ A B, MakeUpperSet P (λ x, A x ∧ B x)
+      {|upper_closed := upper_inter _ upper_closed upper_closed|})
+    (λ _ _ _, reflexivity _)
+    (MakeUpperSet P (λ _, unit) {|upper_closed := upper_const _ unit|})
+    (λ _, tt).
 
 Definition UpperSetPoset
-  : Poset.
-Proof.
-  refine (@PosetOfRelation U (λ A B, entails P A B) _).
-  split.
-  - exact (λ _ x a, a).
-  - exact (λ _ _ _ f g x a, g x (f x a)).
-Defined.
+  : Poset
+  := FrameToPoset UpperSetFrame.
 
 Definition UpperSetPoset_HasAMeet
   : HasAMeet@{_ _ _ m} UpperSetPoset.
 Proof.
   refine
-    {|ameet (I : Type@{m}) (F : I → U) :=
+    {|ameet (I : Type@{m}) (F : I → UpperSet@{u e r m} P) :=
         MakeUpperSet P (λ x, ∀ i, F i x)
           {|upper_closed :=
               upper_intersection _ (λ i, F i) (λ i, upper_closed)
@@ -134,18 +144,8 @@ Proof.
 Defined.
 
 Definition UpperSetPoset_HasAJoin
-  : HasAJoin@{_ _ _ m} UpperSetPoset.
-Proof.
-  refine (AJoinOfUniversal (S := UpperSetPoset)
-    (λ I F, MakeUpperSet P (λ x, ∃ i, F i x)
-      {|upper_closed := upper_union _ (λ i, F i)
-          (λ i, upper_closed)
-      |}) _).
-  intros I F.
-  pose (H := @ajoin_universal _ _ (PredicatePoset_HasAJoin P)
-    I (λ i, F i)).
-  split; [exact (fst H) | intro Z; exact (snd H Z)].
-Defined.
+  : HasAJoin@{_ _ _ m} UpperSetPoset
+  := Frame_hasAJoin UpperSetFrame.
 
 Definition UpperSetLattice
   : CompleteLattice
@@ -154,6 +154,43 @@ Definition UpperSetLattice
       UpperSetPoset_HasAMeet UpperSetPoset_HasAJoin).
 
 End UpperBounds.
+
+(** ** Principal Generators
+
+    When the members of [U] can index a join, their principal
+    upper sets generate [U]. A principal upper set is already
+    contained in one summand whenever it is contained in a union. *)
+
+(** ** 主上集生成
+
+    当 [U] 中的元素可作为并的指标时，它们的主上集生成 [U]。
+    若主上集包含于一族上闭集的并，则它已包含于其中某一项。 *)
+
+Section PrincipalGenerators.
+Universes u e r m.
+Context {P : Preorder@{u e r}}.
+Let L : Frame@{_ _ _ m} := UpperSetFrame P.
+
+Definition PrincipalUpper_leq_ajoin (x : P)
+    {I : Type@{m}} (F : I → L)
+  : PrincipalUpper x ≤[L] ajoin F
+    ↔ ∃ i, PrincipalUpper x ≤[L] F i.
+Proof.
+  split.
+  - intro h. destruct (h x (reflexivity x)) as [i v].
+    exists i. exact (snd (PrincipalUpper_leq x (F i)) v).
+  - intros [i h] y p. exists i. exact (h y p).
+Defined.
+
+Definition upper_principal_join (U : L)
+  : U ≈S ajoin (S := L) (λ a : (∃ x, U x), PrincipalUpper a.1).
+Proof.
+  split.
+  - intros x h. exists (x; h). exact (reflexivity x).
+  - intros y [[x h] p]. exact (upper_closed x y p h).
+Defined.
+
+End PrincipalGenerators.
 
 (** ** Lower Sets
 
@@ -177,8 +214,8 @@ Definition lower_closed {P : Preorder} (U : LowerSet P)
   : is_lower (@leq P _) U
   := @upper_closed P^od U _.
 
-Definition PrincipalLower {P : Preorder} (x : P)
-  : LowerSet P
+Definition PrincipalLower@{u e r m} {P : Preorder@{u e r}} (x : P)
+  : LowerSet@{u e r m} P
   := PrincipalUpper (P := P^od) x.
 
 Definition PrincipalLower_leq {P : Preorder} (x : P)
@@ -189,3 +226,29 @@ Definition PrincipalLower_leq {P : Preorder} (x : P)
 Definition LowerSetLattice@{u e r m +} (P : Preorder@{u e r})
   : CompleteLattice@{_ _ _ m}
   := UpperSetLattice P^od.
+
+Definition LowerSetFrame@{u e r m +} (P : Preorder@{u e r})
+  : Frame@{_ _ _ m}
+  := UpperSetFrame P^od.
+
+(** The dual generators are principal lower sets. Inclusion
+    still compares the predicates in the same direction. *)
+
+(** 对偶的生成元是主下集，谓词的包含方向保持不变。 *)
+
+Section LowerGenerators.
+Universes u e r m.
+Context {P : Preorder@{u e r}}.
+Let L : Frame@{_ _ _ m} := LowerSetFrame P.
+
+Definition PrincipalLower_leq_ajoin (x : P)
+    {I : Type@{m}} (F : I → L)
+  : PrincipalLower x ≤[L] ajoin F
+    ↔ ∃ i, PrincipalLower x ≤[L] F i
+  := PrincipalUpper_leq_ajoin (P := P^od) x F.
+
+Definition lower_principal_join (U : L)
+  : U ≈S ajoin (S := L) (λ a : (∃ x : P, U x), PrincipalLower a.1)
+  := upper_principal_join (P := P^od) U.
+
+End LowerGenerators.

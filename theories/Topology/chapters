@@ -5,3 +5,5 @@ Upper.v
 Adjunction.v
 Specialization.v
 Neighborhood.v
+Open.v
+Locale.v
