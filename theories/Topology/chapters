@@ -7,3 +7,5 @@ Specialization.v
 Neighborhood.v
 Open.v
 Locale.v
+Lift.v
+Limit.v

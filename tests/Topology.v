@@ -1,4 +1,5 @@
-From Cats.Topology Require Import Adjunction Neighborhood Locale.
+From Cats.Topology Require Import Adjunction Neighborhood Locale Limit.
+From Cats.Cat Require Import Product.Core Coproduct.Core.
 From Cats Require Import Data.Bool.Order.
 
 #[local]
@@ -149,3 +150,30 @@ Example alex_membership (U : OpenSet X) (x : P)
   := eq_refl.
 
 End LargeComparisons.
+
+Section SpaceConstructions.
+#[local]
+Existing Instance TopCat_HasProduct.
+#[local]
+Existing Instance TopCat_HasCoproduct.
+Context (X Y Z : TopSpace)
+  (f : Hom[TopCat] Z X) (g : Hom[TopCat] Z Y).
+
+Example product_points (z : Z)
+  : ⟨f, g⟩ z = (f z, g z)
+  := eq_refl.
+
+Example coproduct_points (z : Z)
+  : ⦗f, f⦘ (inl z) = f z
+  := eq_refl.
+
+Example subspace_points (U : X → Type) (h : ∀ z, U (f z)) (z : Z)
+  : subspace_inclusion U (subspace_lift U f h z) = f z
+  := eq_refl.
+
+Example quotient_points (R : Z → Z → Type)
+    (h : ∀ x y, R x y → f x ≈S f y) (z : Z)
+  : quotient_desc R f h (quotient_proj R z) = f z
+  := eq_refl.
+
+End SpaceConstructions.
