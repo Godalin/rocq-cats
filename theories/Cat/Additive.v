@@ -21,6 +21,57 @@ Minks.Struct AdditiveCat
   extends PreadditiveCat, CartCat
   exports HasAdditive [category].
 
+(** ** Biproduct Equations
+
+    The projections and injections form an identity matrix.
+    The sum of the two coordinate endomorphisms is the identity. *)
+
+(** ** 双积等式
+
+    投影与注入的复合构成单位矩阵，两条坐标自态射之和为恒等态射。 *)
+
+Definition is_biprod {C : Cat} `{!HasHomAddition C}
+    {X Y P : C} (p : Hom P X) (q : Hom P Y)
+    (i : Hom X P) (j : Hom Y P)
+  := (p ∘ i ≈ id ∧ p ∘ j ≈ 0ₕ)
+     ∧ (q ∘ i ≈ 0ₕ ∧ q ∘ j ≈ id)
+     ∧ (i ∘ p +ₕ j ∘ q ≈ id).
+
+(** Pair two arrows by summing their composites with the injections.
+    The mediator computes independently of the equations. *)
+
+(** 将两条态射分别与注入复合再相加得到配对。
+    中介的计算不依赖于等式的证明。 *)
+
+Definition biprod_is_product {C : Cat} `{!HasPreadditive C}
+    {X Y P : C} {p : Hom P X} {q : Hom P Y}
+    {i : Hom X P} {j : Hom Y P} (H : is_biprod p q i j)
+  : is_product X Y P p q.
+Proof.
+  intros Z f g. exists (i ∘ f +ₕ j ∘ g).
+  destruct H as [[A B] [[E G] S]]. split.
+  - split; rewrite comp_add_l, <- !comp_assoc.
+    + rewrite A, B, comp_id_l, hom_zero_comp. apply hom_add_zero_r.
+    + rewrite E, G, comp_id_l, hom_zero_comp. apply hom_add_zero_l.
+  - intros h [L R].
+    rewrite <- (comp_id_l h) at 1.
+    rewrite <- S, comp_add_r, !comp_assoc, L, R. reflexivity.
+Defined.
+
+(** The same equations give the coproduct in the opposite direction. *)
+
+(** 在反范畴中应用同一组等式得到余积。 *)
+
+Definition biprod_is_coproduct {C : Cat} `{!HasPreadditive C}
+    {X Y P : C} {p : Hom P X} {q : Hom P Y}
+    {i : Hom X P} {j : Hom Y P} (H : is_biprod p q i j)
+  : is_coproduct X Y P i j.
+Proof.
+  refine (biprod_is_product (C := C^op) (i := p) (j := q) _).
+  destruct H as [[A B] [[E G] S]].
+  exact ((A, E), ((B, G), S)).
+Defined.
+
 (** ** Zero Objects and Binary Biproducts
 
     In a preadditive category the identity of a terminal object
@@ -31,6 +82,15 @@ Minks.Struct AdditiveCat
 
     在预加范畴中，终对象的恒等态射为零。
     对于二元积，在另一个坐标填零即可构造注入，无需终对象。 *)
+
+Lemma terminal_id_zero {C : Cat} `{!HasHomAddition C}
+    {T : C} (H : is_terminal T)
+  : id[T] ≈ 0ₕ.
+Proof.
+  transitivity (H T).1.
+  - apply (H T).2. exact I.
+  - symmetry. apply (H T).2. exact I.
+Qed.
 
 Section AdditiveLimits.
 Context {C : Cat} `{!HasPreadditive C}.
@@ -59,11 +119,8 @@ Proof.
   intro X. exists (@hom_zero C _ T X).
   split; [exact I |]. intros f _.
   change ((f : @Hom C T X) ≈ 0ₕ).
-  assert (E : id[T] ≈ 0ₕ).
-  { transitivity (H T).1.
-    - apply (H T).2. exact I.
-    - symmetry. apply (H T).2. exact I. }
-  rewrite <- (@comp_id_r C T X f), E. apply comp_hom_zero.
+  rewrite <- (@comp_id_r C T X f), (terminal_id_zero H).
+  apply comp_hom_zero.
 Defined.
 
 Definition Preadditive_HasZeroObj `{!HasTerminal C}
@@ -99,6 +156,21 @@ Proof.
       apply hom_add_zero_l.
   - symmetry. apply product_pair_unique.
     split; apply comp_id_r.
+Qed.
+
+(** The chosen product satisfies all five biproduct equations. *)
+
+(** 选定的积满足双积的全部五条等式。 *)
+
+Lemma product_is_biprod
+  : is_biprod π1[X,Y] π2[X,Y] biprod_inl biprod_inr.
+Proof.
+  repeat split.
+  - apply product_β1.
+  - apply product_β1.
+  - apply product_β2.
+  - apply product_β2.
+  - apply biprod_decomp.
 Qed.
 
 (** Restriction to the two summands determines an outgoing map. *)
@@ -144,15 +216,8 @@ Qed.
 (** 同一个对象配上这两个注入就给出了余积。 *)
 
 Definition biprod_coproduct
-  : is_coproduct X Y (X × Y) biprod_inl biprod_inr.
-Proof.
-  intros Z f g. exists (biprod_copair f g).
-  split.
-  - split; [apply biprod_copair_l | apply biprod_copair_r].
-  - intros h [L R]. apply biprod_ext.
-    + rewrite biprod_copair_l. exact L.
-    + rewrite biprod_copair_r. exact R.
-Defined.
+  : is_coproduct X Y (X × Y) biprod_inl biprod_inr
+  := biprod_is_coproduct product_is_biprod.
 
 End AdditiveLimits.
 

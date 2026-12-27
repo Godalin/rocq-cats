@@ -191,3 +191,27 @@ Proof.
 Qed.
 
 End Absorption.
+
+(** ** Opposite Preadditive Categories
+
+    Reverse the arguments of the hom-group. Left and right
+    distributivity exchange roles. *)
+
+(** ** 反范畴的预加结构
+
+    将态射群的两个参数交换，左右分配律也随之互换。 *)
+
+#[global, program]
+Instance Op_HasHomAddition (C : Cat) `{!HasHomAddition C}
+  : HasHomAddition (C^op)
+  := {|hom_add_group X Y := hom_add_group (C := C) Y X|}.
+
+#[global, program]
+Instance Op_IsBilinear (C : Cat) `{!HasPreadditive C}
+  : IsBilinear (C^op)
+  :=
+  {|comp_add_l := _
+  ; comp_add_r := _
+  |}.
+Next Obligation. exact (comp_add_r (C := C) f g h). Qed.
+Next Obligation. exact (comp_add_l (C := C) f g h). Qed.

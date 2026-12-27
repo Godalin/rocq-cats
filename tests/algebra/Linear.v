@@ -2,6 +2,7 @@ From Cats Require Import
   Algebra.Linear.Presentation
   Algebra.Linear.Product
   Algebra.Linear.Restriction
+  Cat.Functor.Additive
   Data.Bool.Field.
 
 Local Open Scope ring_scope.
@@ -24,6 +25,36 @@ Example direct_sum_map (f : LinearMap V U) (g : LinearMap W U)
   := eq_refl.
 
 End DirectSum.
+
+(** The two image cones compute even when the proofs of the
+    biproduct equations and additivity are opaque. *)
+
+Section ForgetDirectSum.
+#[local]
+Open Scope additive_scope.
+Context {R : Ring} (V W : LModule R) (X : AbGroup).
+
+Let cart
+  : IsCartF (ModuleForgetF R)
+  := fst (additive_iff_cart (ModuleForgetF R)) _.
+
+Let dual
+  : PreservesProduct ((ModuleForgetF R)^opF)
+  := fst (additive_iff_coproduct (ModuleForgetF R)) _.
+
+Example image_pair_computes
+    (f : MonoidMap X V) (g : MonoidMap X W) (x : X)
+  : (@fct_product _ _ _ _ (IsCartF_preservesProduct cart)
+      V W X f g).1 x = (f x + 0, 0 + g x)
+  := eq_refl.
+
+Example image_copair_computes
+    (f : MonoidMap V X) (g : MonoidMap W X) (x : V) (y : W)
+  : (@fct_product _ _ _ _ dual V W X f g).1 (x, y)
+    = f (x + 0) + g (0 + y)
+  := eq_refl.
+
+End ForgetDirectSum.
 
 Section SeparateSizes.
 Local Open Scope additive_scope.
@@ -119,6 +150,14 @@ Universes u e l v p k w q m.
 Constraint e < u, u < l, l < p, p < v, v < k, k < q, q < w, w < m.
 Context {R : Ring@{u e l}} {S : Ring@{v p k}} (f : RingMap R S).
 Context (V W : LModule@{v p k w q m _ _} S).
+
+Example restriction_finite_products
+  : IsCartF (RestrictScalarsF f)
+  := fst (additive_iff_cart (RestrictScalarsF f)) _.
+
+Example restriction_finite_coproducts
+  : IsCartF ((RestrictScalarsF f)^opF)
+  := fst (additive_iff_finite_coproducts (RestrictScalarsF f)) _.
 
 Example restricted_action (a : R) (x : V)
   : @scale R (RestrictScalars f V) _ a x = f a • x

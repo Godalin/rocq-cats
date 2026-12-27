@@ -2,10 +2,7 @@ From Cats Require Export
   Algebra.Linear.Additive
   Algebra.Linear.Zero
   Algebra.Ring.Preadditive
-  Cat.Additive.
-From Cats.Set.Category Require Import
-  Core
-  Product.
+  Algebra.Group.Product.
 
 #[local]
 Open Scope additive_scope.
@@ -14,53 +11,12 @@ Open Scope linear_scope.
 
 (** * Products of Modules
 
-    Addition and scalar multiplication act componentwise. The
-    underlying setoid is the product with its chosen equality. *)
+    Lift the projections and pairing of abelian groups by
+    checking only that they commute with scalar multiplication. *)
 
 (** * 模的积
 
-    加法和数乘逐分量作用。底层广集采用已有的乘积及其选定相等。 *)
-
-#[program]
-Definition ProdAbGroup (A B : AbGroup)
-  : AbGroup
-  := MakeAbGroup (A ×S B)
-    {|bop x y := (fst x + fst y, snd x + snd y)
-    ; bop_proper := _
-    |}
-    {|assoc := _|}
-    {|bop_unit := (0, 0)
-    ; isUnit :=
-      {|unit_l := _
-      ; unit_r := _
-      |}
-    |}
-    {|inv x := (- fst x, - snd x)
-    ; isInv :=
-      {|inv_l := _
-      ; inv_r := _
-      |}
-    |}
-    {|comm := _|}.
-Next Obligation.
-  intros [x y] [x' y'] [E H] [u v] [u' v'] [F K].
-  split; apply bop_proper; assumption.
-Qed.
-Next Obligation. split; apply assoc. Qed.
-Next Obligation. destruct x. split; apply unit_l. Qed.
-Next Obligation. destruct x. split; apply unit_r. Qed.
-Next Obligation. split; apply inv_l. Qed.
-Next Obligation. split; apply inv_r. Qed.
-Next Obligation. split; apply comm. Qed.
-
-(** ** Linear Pairing
-
-    The setoid projections and pairing are linear. Uniqueness can
-    therefore be read directly from the underlying product. *)
-
-(** ** 线性配对
-
-    广集的投影和配对都是线性的，唯一性直接由底层积给出。 *)
+    从阿贝尔群的投影与配对出发，只需验证它们与数乘相容。 *)
 
 Section ModuleProducts.
 Context {R : Ring}.
@@ -97,26 +53,28 @@ Instance ModuleCat_HasProduct
   ; π2 V W := _
   |}.
 Next Obligation.
-  refine (MakeLinearMap (@π1 SetCat SetCat_HasProduct V W)
-    {|map_bop := _|} {|map_scale := _|}); intros; reflexivity.
+  refine (LinearMapOfMagmaMap
+    (@π1 AbGroupCat AbGroupCat_HasProduct V W)
+    {|map_scale := _|}); intros; reflexivity.
 Defined.
 Next Obligation.
-  refine (MakeLinearMap (@π2 SetCat SetCat_HasProduct V W)
-    {|map_bop := _|} {|map_scale := _|}); intros; reflexivity.
+  refine (LinearMapOfMagmaMap
+    (@π2 AbGroupCat AbGroupCat_HasProduct V W)
+    {|map_scale := _|}); intros; reflexivity.
 Defined.
 Next Obligation.
   intros U f g.
   unshelve eexists.
-  - refine (MakeLinearMap
-      (@pair SetCat SetCat_HasProduct X Y U f g) _ _).
-    + constructor. intros x y. split.
-      * exact (linear_map_add f x y).
-      * exact (linear_map_add g x y).
-    + constructor. intros a x. split; apply map_scale.
+  - refine (LinearMapOfMagmaMap
+      (@pair AbGroupCat AbGroupCat_HasProduct X Y U
+        (linear_add_map f) (linear_add_map g))
+      {|map_scale := _|}).
+    intros a x. split; apply map_scale.
   - split.
     + split; intro x; reflexivity.
     + intros k E.
-      exact (that (@product_pair_unique SetCat _ X Y U f g) k E).
+      exact (that (@product_pair_unique AbGroupCat _ X Y U
+        (linear_add_map f) (linear_add_map g)) (linear_add_map k) E).
 Defined.
 
 End ModuleProducts.

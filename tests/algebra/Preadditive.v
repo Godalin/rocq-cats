@@ -1,7 +1,25 @@
 From Cats Require Import
+  Algebra.Group.Product
   Algebra.Ring.Preadditive.
 
 Local Open Scope ring_scope.
+
+Section AbelianSums.
+#[local]
+Open Scope additive_scope.
+Context (A B X : AbGroup).
+
+Example pair_computes (f : MonoidMap X A) (g : MonoidMap X B)
+    (x : X)
+  : @Cat.Product.Core.pair AbGroupCat _ A B X f g x = (f x, g x)
+  := eq_refl.
+
+Example sum_computes (h : MonoidMap A X) (k : MonoidMap B X)
+    (a : A) (b : B)
+  : @copair AbGroupCat _ A B X h k (a, b) = h a + k b
+  := eq_refl.
+
+End AbelianSums.
 
 Section OneObjectPacking.
 Context (C : Cat) (O : HasSoleObj C) (A : HasHomAddition C).
