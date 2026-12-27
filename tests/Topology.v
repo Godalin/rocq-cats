@@ -1,4 +1,4 @@
-From Cats.Topology Require Import Adjunction Neighborhood Locale Limit.
+From Cats.Topology Require Import Adjunction Basis Limit Point.
 From Cats.Cat Require Import Product.Core Coproduct.Core.
 From Cats Require Import Data.Bool.Order.
 
@@ -177,3 +177,29 @@ Example quotient_points (R : Z → Z → Type)
   := eq_refl.
 
 End SpaceConstructions.
+
+Section Classification.
+Universes u e m o.
+Constraint Set < u, u < e, e < m, m < o.
+Context (X : TopSpace@{u e m o}) (U : OpenSet X) (x : X).
+
+Example classifying_inverse_image
+  : OpenPreimage (classify_open U) generic_open x = U x
+  := eq_refl.
+
+Example classify_evaluation
+  : (Sierpinski_sober (evaluation Sierpinski
+      (classify_open U x))).1 = U x
+  := eq_refl.
+
+Context `{!HasBasis X}.
+
+Example interior_at_point
+  : interior (X := X) U x ↔ is_neighborhood x U
+  := interior_neighborhood U x.
+
+Example implication_open (V : OpenSet X)
+  : OpenSet X
+  := imply (S := OpenHeyting (X := X)) U V.
+
+End Classification.
