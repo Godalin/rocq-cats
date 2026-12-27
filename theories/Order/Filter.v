@@ -30,8 +30,9 @@ Minks.Struct OrderFilter@{u e r m +} (P : Preorder@{u e r})
 
 (** 生成元本身同时见证非空性与有向性。 *)
 
-Definition PrincipalFilter {P : Preorder} (x : P)
-  : OrderFilter P.
+Definition PrincipalFilter@{u e r m} {P : Preorder@{u e r}}
+    (x : P)
+  : OrderFilter@{u e r m} P.
 Proof.
   refine (OrderFilterOfUpperSet P (PrincipalUpper x)
     {|filter_inhabited := (x; reflexivity x)
@@ -94,8 +95,9 @@ Definition ideal_bound {P : Preorder} (I : OrderIdeal P) (x y : P)
   : I x → I y → ∃ z, I z ∧ (x ≤ z ∧ y ≤ z)
   := @filter_bound P^od I _ _ x y.
 
-Definition PrincipalIdeal {P : Preorder} (x : P)
-  : OrderIdeal P
+Definition PrincipalIdeal@{u e r m} {P : Preorder@{u e r}}
+    (x : P)
+  : OrderIdeal@{u e r m} P
   := PrincipalFilter (P := P^od) x.
 
 Definition ideal_join {P : Preorder} `{!HasJoin P}

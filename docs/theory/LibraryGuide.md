@@ -59,6 +59,46 @@ For a T0 target, inverse images determine a map up to pointwise equality.
 For an Alexandrov space, `alex_open_iso` identifies its frame of opens
 with the frame of upper sets, preserving membership witnesses.
 
+[Initial and final topologies](../../theories/Topology/Lift.v) test
+continuity by composing with the specified family of maps. The singleton
+cases give subspaces and quotients. Applying the tests to cone and
+cocone legs [lifts limits and colimits](../../theories/Topology/Limit.v)
+from setoids. Products, coproducts, equalizers and coequalizers reuse
+the corresponding diagram shapes. Enable the chosen instances locally.
+
+With a [small basis](../../theories/Topology/Basis.v) and points small
+enough to index unions, interior is right adjoint to the open inclusion.
+Taking the interior of pointwise implication gives the Heyting operation.
+Positive closure tests intersection with every neighborhood.
+The [Sierpiński space](../../theories/Topology/Point.v) uses small types
+as truth values. Pulling back its generic open classifies opens without
+deciding membership. Sobriety means each frame point is evaluation at a
+unique point up to the specified equality.
+
+### Domain theory
+
+- [Directed completeness](../../theories/DomainTheory/Core.v) uses inhabited
+  families with a common upper stage for any two members. The index
+  universe is independent of the dcpo carrier. `DCPOForgetF` forgets
+  Scott continuity down to monotonicity in `PosetCat`.
+- [Ideal completion](../../theories/DomainTheory/Ideal.v) orders inhabited
+  directed lower sets by inclusion. Directed joins are unions. When points
+  and comparisons fit the membership universe, the compact elements are
+  exactly the principal ideals. Every monotone map into a dcpo with
+  joins of that size has a unique Scott continuous extension.
+- [Scott opens](../../theories/DomainTheory/Scott.v) are upper sets
+  inaccessible by directed joins. `ScottF` sends Scott maps to continuous
+  maps. For algebraic targets with small comparisons, continuity also
+  recovers monotonicity and preservation of directed joins.
+- [Sobriety of the completion](../../theories/DomainTheory/Sobriety.v)
+  follows by recovering an ideal from the basic membership tests selected
+  by a frame point. Pullback along the principal ideal map identifies the
+  Scott opens of the completion with the Alexandrov opens of the preorder.
+- [Kleene iteration](../../theories/DomainTheory/FixedPoint.v) computes
+  the least fixed point from bottom. In the [natural number example](../../theories/Data/Nat/Domain.v),
+  the least fixed point of extended successor is infinity. Every Scott
+  open containing infinity contains a finite stage.
+
 ### Category Theory
 
 - [Categories](../../theories/Cat/Core.v) carry setoids of morphisms. Composition respects their specified equality.
@@ -1168,8 +1208,9 @@ object from the Topos structure; this batch preserves the existing ETCS field.
   regular actions, rings, modules and vector spaces.
   The algebraic core modules depend on foundational sets, not categories.
 - [Topology](../../theories/Topology/): spaces on setoids, continuous maps,
-  the two adjoints of the forgetful functor, the specialization preorder
-  and the functor of opens into locales.
+  limits and colimits, specialization, frames of opens and sobriety.
+- [DomainTheory](../../theories/DomainTheory/): directed joins, ideal
+  completion, Scott topology and least fixed points.
 - [Set](../../theories/Set/): foundational sets with designated Type-valued equality.
   [Core](../../theories/Set/Core.v) defines `SetC`;
   [Morphism](../../theories/Set/Morphism.v) defines respectful maps and function sets.
