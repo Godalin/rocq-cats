@@ -168,7 +168,7 @@ Example flat_comm_rng
   := eq_refl.
 
 Example flat_comm_ring
-  : (S : CommRing) = MakeCommRing S M A U K N B Z I C D
+  : (S : CommRing) = MakeCommRing S M A N B Z I C D U K
   := eq_refl.
 
 Timeout 10 Fail Definition no_reciprocal : Field := S.
@@ -180,7 +180,7 @@ Example flat_div_ring
   := eq_refl.
 
 Example flat_field
-  : (S : Field) = MakeField S M A U K N B Z I C D L
+  : (S : Field) = MakeField S M A N B Z I C D U K L
   := eq_refl.
 
 End TwoOperations.

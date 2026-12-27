@@ -486,8 +486,17 @@ Context (F : Field@{u e l}) (x y : F).
 Example chosen_field : FieldOfIsField F (FieldToIsField F) = F
   := eq_refl.
 
-Example field_commutes : x ⋅ y ≈S y ⋅ x.
-Proof. apply comm. Qed.
+(** Check the default operation before supplying an expected type. *)
+
+Let swap := comm x y.
+
+Example field_commutes
+  : x ⋅ y ≈S y ⋅ x
+  := swap.
+
+Example field_mult_parent
+  : CommMonoid_hasMagma (F : CommMonoid) = Field_hasMul F
+  := eq_refl.
 
 Example same_recip (h h' : nonzero x) : recip x h ≈S recip x h'.
 Proof. apply (recip_proper h h'). reflexivity. Qed.

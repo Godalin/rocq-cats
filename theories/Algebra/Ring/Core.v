@@ -85,8 +85,14 @@ Minks.Struct CommRng
   extends CommMagma, Rng
   with  isCommMagma as isMulComm.
 
+(** The parents share the same rng. The ring supplies the unit
+    and the commutative rng supplies commutativity of multiplication. *)
+
+(** 两个父结构共享同一个无幺环。环提供乘法单位元，
+    交换无幺环提供乘法交换律。 *)
+
 Minks.Struct CommRing
-  extends CommMonoid, Ring, CommRng.
+  extends Ring, CommRng.
 
 (** ** Ring Notation and Laws
 

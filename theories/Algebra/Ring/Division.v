@@ -41,13 +41,13 @@ Minks.Struct DivRing
   with  hasReciprocal
         : HasReciprocal [baseSet, hasAdd, hasZero, hasMul, hasOne].
 
-(** List the multiplicative commutative monoid first so [comm]
-    selects multiplication even though addition also commutes. *)
+(** The commutative ring and the division ring share the same ring.
+    The former already supplies the multiplicative commutative monoid. *)
 
-(** 先列出乘法交换幺半群，使 [comm] 默认选取乘法的交换律。 *)
+(** 交换环与除环共享同一个环。乘法交换幺半群由交换环提供。 *)
 
 Minks.Struct Field
-  extends CommMonoid, CommRing, DivRing
+  extends CommRing, DivRing
   exports IsField [Ring].
 
 (** ** Nonzero Elements
