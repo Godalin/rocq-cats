@@ -240,6 +240,38 @@ Each branch inclusion is a bounded morphism, so truth at the old
 worlds is unchanged. By persistence neither disjunct can hold at the
 new root.
 
+### Classical propositional logic
+
+[CPC](../../theories/Logic/CPC/Core.v) shares formulas and natural
+deduction with IPC and adds excluded middle. Write `Γ ⊢ᶜ A` in
+the same `ipc_scope`.
+For the same finite list of premises, Glivenko's theorem gives
+
+$$
+\Gamma \vdash_{\mathrm{CPC}} A
+\quad\Longleftrightarrow\quad
+\Gamma \vdash_{\mathrm{IPC}} \neg\neg A.
+$$
+
+The forward translation recurses on the derivation. The converse
+embeds the IPC proof and eliminates double negation in CPC.
+Neither direction needs decidable equality of atoms.
+
+The [classical Lindenbaum algebra](../../theories/Logic/CPC/Boolean.v)
+is Boolean. It gives completeness for Boolean algebras with a
+designated filter. Two constant Boolean valuations also explain
+why CPC lacks the disjunction property. It proves $p \lor \neg p$,
+although each disjunct has a countervaluation.
+
+With decidable atom equality, the
+[truth table](../../theories/Logic/CPC/Decision.v) splits once per
+distinct atom along each branch. Each row uses IPC to derive the
+formula or its negation from the literals. Classical case analysis
+combines branches. `classical_proof_or_countermodel` returns a proof
+or a valuation satisfying every premise and falsifying the conclusion.
+This gives two-valued completeness. The [tests](../../tests/Classical.v)
+recompute the truth values at the returned valuation.
+
 ### Domain theory
 
 - [Directed completeness](../../theories/DomainTheory/Core.v) uses inhabited

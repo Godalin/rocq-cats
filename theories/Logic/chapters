@@ -22,3 +22,6 @@ IPC/Semantics.v
 IPC/Finite.v
 IPC/Countermodel.v
 IPC/Disjunction.v
+CPC/Core.v
+CPC/Boolean.v
+CPC/Decision.v
