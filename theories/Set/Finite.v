@@ -94,3 +94,45 @@ Program Definition FinitePositionsCover (n : nat)
   ; finite_enum := id_resp
   |}.
 Next Obligation. exists x. reflexivity. Defined.
+
+(** ** Search over a Finite Cover
+
+    At each position either establish [P] or return a witness
+    for [Q]. The first witness for [Q] ends the search.
+    The two alternatives need not be complements. *)
+
+(** ** 有限覆盖上的搜索
+
+    在每个位置证明 [P] 或给出 [Q] 的见证。遇到第一个 [Q] 的
+    见证就结束搜索。两种选择无须互为否定。 *)
+
+Fixpoint fin_search (n : nat)
+    (P Q : Fin n → Type) (d : ∀ i, P i ∨ Q i)
+  : (∀ i, P i) ∨ (∃ i, Q i).
+Proof.
+  destruct n as [|n].
+  - left. intros [].
+  - destruct (d fin_first) as [p|q].
+    + destruct (fin_search n (λ i, P (fin_next i))
+        (λ i, Q (fin_next i)) (λ i, d (fin_next i))) as [h|[i q]].
+      * left. intros [[]|i]; [exact p|exact (h i)].
+      * right. exact (fin_next i; q).
+    + right. exact (fin_first; q).
+Defined.
+
+(** Only the universal branch needs transport from a
+    representative to the element it covers. *)
+
+(** 只有全称分支需要从代表元向所覆盖的元素传递见证。 *)
+
+Definition finite_search {X : SetC} `{!HasFiniteCover X}
+    (P Q : X → Type) (h : ∀ x y, x ≈S y → P x → P y)
+    (d : ∀ x, P x ∨ Q x)
+  : (∀ x, P x) ∨ (∃ x, Q x).
+Proof.
+  destruct (fin_search finite_count (λ i, P (finite_enum i))
+    (λ i, Q (finite_enum i)) (λ i, d (finite_enum i))) as [a|[i q]].
+  - left. intro x. destruct (finite_cover x) as [i e].
+    exact (h _ _ e (a i)).
+  - right. exact (finite_enum i; q).
+Defined.
