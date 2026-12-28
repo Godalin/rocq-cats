@@ -21,10 +21,10 @@ Open Scope order_scope.
     保留公式本身作为代表元。 *)
 
 Section Lindenbaum.
-Context (V : Type).
+Context {V : Type} (L : Formula V → Type).
 
 Definition entails_formula (A B : Formula V)
-  := A :: nil ⊢ᵢ B.
+  := A :: nil ⊢ₚ[L] B.
 
 Definition FormulaPoset
   : Poset.
@@ -82,12 +82,16 @@ Proof.
   - intro d. exact (imp_e (cut (and_l newest) d) (and_r newest)).
 Defined.
 
-Definition Lindenbaum
+Definition LindenbaumOfAxioms
   : HeytingAlgebra
   := HeytingAlgebraOfBoundedLattice FormulaLattice
     FormulaLattice_HasImplication.
 
 End Lindenbaum.
+
+Definition Lindenbaum (V : Type)
+  : HeytingAlgebra
+  := LindenbaumOfAxioms (V := V) (λ _, Empty_set).
 
 (** ** Interpretation Respects Mutual Derivability
 
@@ -131,9 +135,9 @@ End Valuation.
     典范赋值把每个原子命题解释为自身。解释任意公式得到与它
     互相可推导的公式。上下文中的假设可以合起来证明其有限合取。 *)
 
-Section Completeness.
-Context {V : Type}.
-Let H := Lindenbaum V.
+Section Reflection.
+Context {V : Type} (L : Formula V → Type).
+Let H := LindenbaumOfAxioms L.
 Let v : V → H := atom.
 
 Definition interpret_atom (A : Formula V)
@@ -152,7 +156,7 @@ Proof.
 Defined.
 
 Definition premises_deriv (Γ : list (Formula V))
-  : Γ ⊢ᵢ premises v Γ.
+  : Γ ⊢ₚ[L] premises v Γ.
 Proof.
   induction Γ as [|A Γ ih].
   - exact truth_i.
@@ -161,13 +165,24 @@ Defined.
 
 Definition reflect_deriv {Γ : list (Formula V)} {A}
     (h : satisfies v Γ A)
-  : Γ ⊢ᵢ A
+  : Γ ⊢ₚ[L] A
   := cut (cut (premises_deriv Γ) h) (fst (interpret_atom A)).
+
+End Reflection.
+
+(** For IPC the canonical algebra has no additional axioms. *)
+
+(** 对 IPC 取没有附加公理的典范代数。 *)
+
+Section Completeness.
+Context {V : Type}.
+Let H := Lindenbaum V.
+Let v : V → H := atom.
 
 Definition completeness {Γ : list (Formula V)} {A}
     (h : valid Γ A)
   : Γ ⊢ᵢ A
-  := reflect_deriv (h H v).
+  := reflect_deriv (λ _, Empty_set) (h H v).
 
 (** Finite-context completeness uses only one instance of
     validity, at the Lindenbaum algebra. *)

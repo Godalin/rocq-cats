@@ -175,6 +175,8 @@ to test both modalities. A failed box returns a counterexample successor.
 finite lists of hypotheses. A derivation records which occurrence of
 an assumption it uses. [Substitution](../../theories/Logic/IPC/Deduction.v)
 replaces these occurrences by derivations and gives the cut rule.
+The family `L` in `Γ ⊢ₚ[L] A` specifies extra axioms of the object
+language. IPC uses the empty family, written `Γ ⊢ᵢ A`.
 
 In the [Heyting interpretation](../../theories/Logic/IPC/Heyting.v),
 the conjunction of the premises lies below the conclusion. Implication
@@ -229,6 +231,14 @@ On the [integer spectrum](../../theories/Data/Integer/Logic.v), let
 $p$ denote $D(2)$. At $(2)$ neither $p$ nor $\neg p$ is forced, yet
 $\neg\neg p$ is forced everywhere. This refutes both excluded middle
 and double-negation elimination in one model.
+
+The [disjunction property](../../theories/Logic/IPC/Disjunction.v)
+extracts a proof of one disjunct from a closed proof of $A \lor B$
+when atom equality is decidable. If both searches failed, we could
+[attach the two countermodels to a new root](../../theories/Logic/Kripke/Root.v).
+Each branch inclusion is a bounded morphism, so truth at the old
+worlds is unchanged. By persistence neither disjunct can hold at the
+new root.
 
 ### Domain theory
 

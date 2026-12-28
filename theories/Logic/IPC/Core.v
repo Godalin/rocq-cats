@@ -67,39 +67,53 @@ Open Scope ipc_scope.
 
 (** ** Natural Deduction
 
+    The family [L] specifies the additional axioms of an
+    extension. IPC uses the empty family.
     Trees retain the branch selected at disjunction introduction
     and the two subderivations used for case analysis. *)
 
 (** ** 自然演绎
 
+    [L] 指定扩张系统的附加公理族，IPC 使用空族。
     推导树保留析取引入时选择的分支，以及分类讨论的两棵子推导。 *)
 
-Inductive Deriv {V : Type} (Γ : list (Formula V))
+Inductive ND {V : Type} (L : Formula V → Type)
+    (Γ : list (Formula V))
     : Formula V → Type :=
-  | hyp {A} : Hyp Γ A → Deriv Γ A
-  | truth_i : Deriv Γ ⊤ᵢ
-  | false_e {A} : Deriv Γ ⊥ᵢ → Deriv Γ A
-  | and_i {A B} : Deriv Γ A → Deriv Γ B → Deriv Γ (A ∧ᵢ B)
-  | and_l {A B} : Deriv Γ (A ∧ᵢ B) → Deriv Γ A
-  | and_r {A B} : Deriv Γ (A ∧ᵢ B) → Deriv Γ B
-  | or_l {A B} : Deriv Γ A → Deriv Γ (A ∨ᵢ B)
-  | or_r {A B} : Deriv Γ B → Deriv Γ (A ∨ᵢ B)
-  | or_e {A B C} : Deriv Γ (A ∨ᵢ B) →
-      Deriv (A :: Γ) C → Deriv (B :: Γ) C → Deriv Γ C
-  | imp_i {A B} : Deriv (A :: Γ) B → Deriv Γ (A ⇒ᵢ B)
-  | imp_e {A B} : Deriv Γ (A ⇒ᵢ B) → Deriv Γ A → Deriv Γ B.
+  | hyp {A} : Hyp Γ A → ND L Γ A
+  | truth_i : ND L Γ ⊤ᵢ
+  | false_e {A} : ND L Γ ⊥ᵢ → ND L Γ A
+  | and_i {A B} : ND L Γ A → ND L Γ B → ND L Γ (A ∧ᵢ B)
+  | and_l {A B} : ND L Γ (A ∧ᵢ B) → ND L Γ A
+  | and_r {A B} : ND L Γ (A ∧ᵢ B) → ND L Γ B
+  | or_l {A B} : ND L Γ A → ND L Γ (A ∨ᵢ B)
+  | or_r {A B} : ND L Γ B → ND L Γ (A ∨ᵢ B)
+  | or_e {A B C} : ND L Γ (A ∨ᵢ B) →
+      ND L (A :: Γ) C → ND L (B :: Γ) C → ND L Γ C
+  | imp_i {A B} : ND L (A :: Γ) B → ND L Γ (A ⇒ᵢ B)
+  | imp_e {A B} : ND L Γ (A ⇒ᵢ B) → ND L Γ A → ND L Γ B
+  | extra {A} : L A → ND L Γ A.
 
-Arguments hyp {_ _ _} _.
-Arguments truth_i {_ _}.
-Arguments false_e {_ _ _} _.
-Arguments and_i {_ _ _ _} _ _.
-Arguments and_l {_ _ _ _} _.
-Arguments and_r {_ _ _ _} _.
-Arguments or_l {_ _ _ _} _.
-Arguments or_r {_ _ _ _} _.
-Arguments or_e {_ _ _ _ _} _ _ _.
-Arguments imp_i {_ _ _ _} _.
-Arguments imp_e {_ _ _ _} _ _.
+Arguments hyp {_ _ _ _} _.
+Arguments truth_i {_ _ _}.
+Arguments false_e {_ _ _ _} _.
+Arguments and_i {_ _ _ _ _} _ _.
+Arguments and_l {_ _ _ _ _} _.
+Arguments and_r {_ _ _ _ _} _.
+Arguments or_l {_ _ _ _ _} _.
+Arguments or_r {_ _ _ _ _} _.
+Arguments or_e {_ _ _ _ _ _} _ _ _.
+Arguments imp_i {_ _ _ _ _} _.
+Arguments imp_e {_ _ _ _ _} _ _.
+Arguments extra {_ _ _ _} _.
+
+Notation "Γ '⊢ₚ[' L ']' A"
+  := (ND L Γ A)
+  (at level 99, no associativity, format "Γ  ⊢ₚ[ L ]  A")
+  : ipc_scope.
+
+Definition Deriv {V : Type}
+  := @ND V (λ _, Empty_set).
 
 Infix "⊢ᵢ"
   := Deriv

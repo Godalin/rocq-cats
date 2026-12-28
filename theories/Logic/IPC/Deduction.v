@@ -18,19 +18,20 @@ Open Scope ipc_scope.
     两个分支中，需要把对假设的赋值延伸到新上下文。 *)
 
 Section Structural.
-Context {V : Type}.
+Context {V : Type} {L : Formula V → Type}.
 
 Definition newest {Γ : list (Formula V)} {A : Formula V}
-  : A :: Γ ⊢ᵢ A
+  : A :: Γ ⊢ₚ[L] A
   := hyp (Γ := A :: Γ) (A := A) (inl here).
 
-Definition map_deriv
+Definition map_deriv {J : Formula V → Type}
+    (inc : ∀ A, J A → L A)
     (F : list (Formula V) → Formula V → Type)
-    (use : ∀ Δ A, F Δ A → (Δ ⊢ᵢ A))
+    (use : ∀ Δ A, F Δ A → (Δ ⊢ₚ[L] A))
     (lift : ∀ Γ Δ A, (∀ B, Hyp Γ B → F Δ B) →
       ∀ B, Hyp (A :: Γ) B → F (A :: Δ) B)
-    {Γ A} (d : Γ ⊢ᵢ A)
-  : ∀ Δ, (∀ B, Hyp Γ B → F Δ B) → (Δ ⊢ᵢ A).
+    {Γ A} (d : Γ ⊢ₚ[J] A)
+  : ∀ Δ, (∀ B, Hyp Γ B → F Δ B) → (Δ ⊢ₚ[L] A).
 Proof.
   induction d; intros Δ ρ.
   - exact (use _ _ (ρ _ h)).
@@ -45,31 +46,49 @@ Proof.
       (IHd2 _ (lift _ _ _ ρ)) (IHd3 _ (lift _ _ _ ρ))).
   - exact (imp_i (IHd _ (lift _ _ _ ρ))).
   - exact (imp_e (IHd1 _ ρ) (IHd2 _ ρ)).
+  - exact (extra (inc _ l)).
 Defined.
 
-Definition rename {Γ Δ : list (Formula V)} {A}
-    (ρ : ∀ B, Hyp Γ B → Hyp Δ B) (d : Γ ⊢ᵢ A)
-  : Δ ⊢ᵢ A.
+Definition rename_with_axioms {J : Formula V → Type}
+    (inc : ∀ A, J A → L A)
+    {Γ Δ : list (Formula V)} {A}
+    (ρ : ∀ B, Hyp Γ B → Hyp Δ B) (d : Γ ⊢ₚ[J] A)
+  : Δ ⊢ₚ[L] A.
 Proof.
-  refine (map_deriv Hyp (λ _ _, hyp) _ d Δ ρ).
+  refine (map_deriv inc Hyp (λ _ _, hyp) _ d Δ ρ).
   intros G D B r C [e|i].
   - exact (inl e).
   - exact (inr (r C i)).
 Defined.
 
+Definition rename {Γ Δ : list (Formula V)} {A}
+    (ρ : ∀ B, Hyp Γ B → Hyp Δ B) (d : Γ ⊢ₚ[L] A)
+  : Δ ⊢ₚ[L] A
+  := rename_with_axioms (λ _ a, a) ρ d.
+
 Definition weaken {Γ : list (Formula V)} {A B}
-    (d : Γ ⊢ᵢ A)
-  : B :: Γ ⊢ᵢ A
+    (d : Γ ⊢ₚ[L] A)
+  : B :: Γ ⊢ₚ[L] A
   := rename (Δ := B :: Γ) (λ _ i, inr i) d.
 
 Definition substitute {Γ Δ : list (Formula V)} {A}
-    (σ : ∀ B, Hyp Γ B → (Δ ⊢ᵢ B)) (d : Γ ⊢ᵢ A)
-  : Δ ⊢ᵢ A.
+    (σ : ∀ B, Hyp Γ B → (Δ ⊢ₚ[L] B)) (d : Γ ⊢ₚ[L] A)
+  : Δ ⊢ₚ[L] A.
 Proof.
-  refine (map_deriv Deriv (λ _ _ p, p) _ d Δ σ).
+  refine (map_deriv (λ _ a, a) (ND L) (λ _ _ p, p) _ d Δ σ).
   intros G D B s C [e|i].
   - destruct e. exact newest.
   - exact (weaken (s C i)).
+Defined.
+
+(** The same traversal embeds IPC in every extension. *)
+
+(** 同一次推导树遍历也给出 IPC 到任意扩张的嵌入。 *)
+
+Definition ipc_incl {Γ : list (Formula V)} {A} (p : Γ ⊢ᵢ A)
+  : Γ ⊢ₚ[L] A.
+Proof.
+  refine (rename_with_axioms _ (λ _ i, i) p). intros B [].
 Defined.
 
 (** Discharge the sole assumption by a proof in any context. *)
@@ -77,8 +96,8 @@ Defined.
 (** 在任意上下文中用给定推导替换唯一的假设。 *)
 
 Definition cut {Γ : list (Formula V)} {A B}
-    (d : Γ ⊢ᵢ A) (p : A :: nil ⊢ᵢ B)
-  : Γ ⊢ᵢ B.
+    (d : Γ ⊢ₚ[L] A) (p : A :: nil ⊢ₚ[L] B)
+  : Γ ⊢ₚ[L] B.
 Proof.
   refine (substitute _ p). intros C [e|[]].
   destruct e. exact d.

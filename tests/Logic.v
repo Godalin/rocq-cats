@@ -1,4 +1,4 @@
-From Cats.Logic.IPC Require Import Countermodel.
+From Cats.Logic.IPC Require Import Disjunction.
 From Cats.Logic.Kripke Require Import Category.
 From Cats.Data.Bool Require Import Group Order.
 
@@ -345,6 +345,17 @@ Proof. vm_compute. reflexivity. Qed.
 
 Example refute_linearity
   : rechecked nil ((p ⇒ᵢ q) ∨ᵢ (q ⇒ᵢ p)) = true.
+Proof. vm_compute. reflexivity. Qed.
+
+(** Extract an actual right proof when the first alternative
+    has a countermodel. *)
+
+Example select_disjunct
+  : match disjunction_property atom_eq
+      (A := p) (B := ⊤ᵢ) (or_r truth_i) with
+    | inl _ => false
+    | inr _ => true
+    end = true.
 Proof. vm_compute. reflexivity. Qed.
 
 End Search.

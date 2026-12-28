@@ -7,6 +7,7 @@ Finite.v
 Kripke/Core.v
 Kripke/Modality.v
 Kripke/Morphism.v
+Kripke/Root.v
 Kripke/Category.v
 Kripke/Finite.v
 IPC/Core.v
@@ -20,3 +21,4 @@ IPC/Kripke.v
 IPC/Semantics.v
 IPC/Finite.v
 IPC/Countermodel.v
+IPC/Disjunction.v

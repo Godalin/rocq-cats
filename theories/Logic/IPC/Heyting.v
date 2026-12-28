@@ -61,7 +61,9 @@ Defined.
 (** 将推导变成序关系的见证。分类讨论所用的分配律
     已经由海廷蕴含推出。 *)
 
-Definition soundness {Γ A} (d : Γ ⊢ᵢ A)
+Definition soundness_of_axioms {L : Formula V → Type}
+    (laws : ∀ B, L B → ⊤ ≤ interpret B)
+    {Γ A} (d : Γ ⊢ₚ[L] A)
   : satisfies Γ A.
 Proof.
   unfold satisfies. induction d; cbn [premises interpret].
@@ -82,7 +84,12 @@ Proof.
   - transitivity ((interpret A ⇒ₕ interpret B) ⊓ interpret A).
     + apply leq_meet; assumption.
     + apply imply_eval.
+  - transitivity (⊤ : H); [apply leq_top|exact (laws _ l)].
 Defined.
+
+Definition soundness {Γ A} (d : Γ ⊢ᵢ A)
+  : satisfies Γ A.
+Proof. refine (soundness_of_axioms _ d). intros B []. Defined.
 
 End Interpretation.
 
