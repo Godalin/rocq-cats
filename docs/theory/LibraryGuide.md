@@ -92,9 +92,48 @@ containing $P$ contains $Q$. It follows from $Q \subseteq P$. The
 converse recovers membership in $P$ up to double negation, and gives
 inclusion when membership in $P$ is stable.
 
+The [quotient map](../../theories/Algebra/Ring/Quotient.v) identifies
+$\operatorname{Spec}(R/I)$ with the primes containing $I$, ordered by
+inclusion. The same maps give a [homeomorphism](../../theories/Topology/Vanishing.v)
+onto the subspace $V(I)$. Neither comparison requires decidable membership.
+
+Intersecting a family of primes gives its vanishing ideal. This operation
+and $V$ form an antitone Galois connection. Their composites give
+`PrimeClos` and `VanishingClos`, whose fixed points are order anti-isomorphic.
+Positive topological closure requires a witness in every basic neighborhood.
+Stable prime membership gives inclusion in `VanishingClos`. The converse
+uses a way to exhibit a point avoiding any element outside the vanishing
+ideal.
+
+The [radical](../../theories/Algebra/Ring/Radical.v) is another closure
+on ideals. A witness for $x \in \sqrt I$ gives an exponent $n$ with
+$x^n \in I$. It follows that $\sqrt I$ lies in every prime containing
+$I$. Hence $V(\sqrt I) = V(I)$ and the spectra of the two quotients
+are homeomorphic. The proof does not identify the radical with the
+intersection of all such primes.
+
+For [localization](../../theories/Algebra/Ring/Localization.v), a monoid
+map supplies the denominators. The universal property extends ring maps
+equipped with inverses for their images. On
+[spectra](../../theories/Topology/Localization.v), contraction identifies
+the localized spectrum with the subspace of primes avoiding every
+denominator. Taking powers of $f$ gives $D(f)$. Taking the quotient
+first gives
+
+$$
+\operatorname{Spec}((R/I)_{\bar f}) \cong V(I) \cap D(f).
+$$
+
+The localized quotient is the zero ring exactly when $f \in \sqrt I$.
+In that case the intersection has no points.
+
 In the [integer spectrum](../../theories/Data/Integer/Spectrum.v),
 the zero ideal is a generic point. Every open containing $(2)$ contains
-$(0)$, while $D(2)$ contains $(0)$ and excludes $(2)$.
+$(0)$, while $D(2)$ contains $(0)$ and excludes $(2)$. The locus $V((2))$
+consists of $(2)$ alone, so the spectrum of $\mathbb Z/2\mathbb Z$ has
+exactly one point. Since $\sqrt{(4)}=(2)$, the spectrum modulo four
+is homeomorphic to the spectrum modulo two. Inverting two in the ring
+modulo four collapses it to the zero ring. Inverting three retains a point.
 
 ### Domain theory
 

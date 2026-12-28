@@ -1,5 +1,5 @@
 From Cats.Topology Require Import
-  Adjunction Basis Limit Point Spectrum.
+  Adjunction Basis Limit Point Localization.
 From Cats.Cat Require Import Product.Core Coproduct.Core.
 From Cats Require Import Data.Bool.Order.
 
@@ -233,3 +233,59 @@ Example rewrite_basic (b : R) (h : a ≈S b)
 Proof. rewrite h. reflexivity. Qed.
 
 End PrimeSpectrum.
+
+(** Both directions preserve the actual membership predicate
+    at distinct ring universes. *)
+
+Section QuotientSpectrum.
+Universes u e l.
+Constraint Set < u, u < e, e < l.
+Context {R : CommRing@{u e l}} (I : Ideal R).
+Let Q := QuotientCommRing I.
+
+Example quotient_point (P : Spectrum Q) (x : R)
+  : ((QuotientCommRing_spectrum_iso I).1 P).1 x = P x
+  := eq_refl.
+
+Example quotient_descent (P : VanishingSpace I) (x : R)
+  : (QuotientCommRing_spectrum_iso I).2.1 P x = P.1 x
+  := eq_refl.
+
+Example quotient_order (P : PrimePoset Q) (x : R)
+  : ((QuotientCommRing_prime_iso I).1.1 P).1 x = P x
+  := eq_refl.
+
+Example closed_ideal_locus
+    (J : ClosedPoset (P := RingIdealPoset R) (PrimeClos R))
+    (P : PrimePoset R)
+  : ((vanishing_fixed_iso R).1.1 J).1 P
+    = vanishing (R := R) J.1 P
+  := eq_refl.
+
+End QuotientSpectrum.
+
+(** Check both maps on a nontrivial mix of universes. Extension
+    uses only the numerator. Contraction inserts denominator one. *)
+
+Section LocalizedSpectrum.
+Universes u e l.
+Constraint Set < u, u < e, e < l.
+Context {R : CommRing@{u e l}} (a : R).
+Let L := LocalizeAt a.
+
+Example extend_value
+    (P : Subspace (X := Spectrum R) (Distinguished R a))
+    (x : R) (n : nat)
+  : (LocalizeAt_spectrum_iso a).2.1 P (x,n) = P.1 x
+  := eq_refl.
+
+Example restrict_value (P : Spectrum L) (x : R)
+  : ((LocalizeAt_spectrum_iso a).1 P).1 x = P (x,0%nat)
+  := eq_refl.
+
+Example localized_quotient_value (I : Ideal R)
+    (P : VanishingOpen I a) (x : R) (n : nat)
+  : (LocalizedQuotient_spectrum_iso I a).2.1 P (x,n) = P.1 x
+  := eq_refl.
+
+End LocalizedSpectrum.

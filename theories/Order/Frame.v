@@ -1,5 +1,5 @@
-From Cats.Order Require Export Complete.
-From Cats.Order Require Import Predicate Semilattice.
+From Cats.Order Require Export Complete Predicate.
+From Cats.Order Require Import Semilattice.
 From Cats Require Export Cat.Restricted.
 From Cats.Set.Category Require Import Core.
 
@@ -195,24 +195,16 @@ Section PredicateFamilies.
 Universes m i.
 Context {X A : Type} (member : A → X → Type@{m}).
 
-Definition PredicateFamilyPoset
-  : Poset.
-Proof.
-  refine (@PosetOfRelation A (λ U V, entails X (member U)
-    (member V)) _).
-  split.
-  - exact (λ _ x u, u).
-  - exact (λ _ _ _ f g x u, g x (f x u)).
-Defined.
+Let P := PredicateFamilyPoset member.
 
 Context (union : ∀ I : Type@{i}, (I → A) → A)
   (in_union : ∀ I F x,
     member (union I F) x ↔ ∃ j, member (F j) x).
 
 Definition PredicateFamilyPoset_HasAJoin
-  : HasAJoin@{_ _ _ i} PredicateFamilyPoset.
+  : HasAJoin@{_ _ _ i} P.
 Proof.
-  refine (AJoinOfUniversal (S := PredicateFamilyPoset) union _).
+  refine (AJoinOfUniversal (S := P) union _).
   intros I F. split.
   - intros j x u. apply (snd (in_union I F x)). exists j. exact u.
   - intros V h x u. destruct (fst (in_union I F x) u) as [j v].
@@ -224,7 +216,7 @@ Context (inter : A → A → A)
     member U x ∧ member V x).
 
 Definition PredicateFamilyPoset_HasMeet
-  : HasMeet PredicateFamilyPoset.
+  : HasMeet P.
 Proof.
   refine {|meet := inter; meet_universal := _|}.
   intros U V. split.
@@ -244,7 +236,7 @@ Definition FrameOfPredicates (full : A)
   : Frame@{_ _ _ i}.
 Proof.
   refine (FrameOfMeetSemilattice
-    (MeetSemilatticeOfPoset PredicateFamilyPoset
+    (MeetSemilatticeOfPoset P
       PredicateFamilyPoset_HasMeet)
     PredicateFamilyPoset_HasAJoin
     {|top := full; leq_top := _|}

@@ -141,3 +141,18 @@ Proof.
   - specialize (h true). discriminate.
 Qed.
 End UniversalQuantification.
+
+(** Order a family by entailment of the represented predicates.
+    Equality ignores any additional evidence in [A]. *)
+
+(** 按所表示谓词之间的蕴含排序。相等忽略 [A] 中的额外见证。 *)
+
+Definition PredicateFamilyPoset {X A : Type} (member : A → X → Type)
+  : Poset.
+Proof.
+  refine (@PosetOfRelation A (λ U V, entails X (member U)
+    (member V)) _).
+  split.
+  - exact (λ _ x u, u).
+  - exact (λ _ _ _ f g x u, g x (f x u)).
+Defined.

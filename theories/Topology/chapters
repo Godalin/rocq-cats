@@ -12,3 +12,5 @@ Limit.v
 Basis.v
 Point.v
 Spectrum.v
+Vanishing.v
+Localization.v

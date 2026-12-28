@@ -33,6 +33,8 @@ Ring/Category.v
 Ring/Initial.v
 Ring/Terminal.v
 Ring/Quotient.v
+Ring/Radical.v
+Ring/Localization.v
 Monoid/Presentation.v
 Monoid/Chain.v
 Monoid/Diagram.v

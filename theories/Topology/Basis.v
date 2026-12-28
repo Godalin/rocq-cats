@@ -93,6 +93,30 @@ Defined.
 
 End Generated.
 
+(** Checking inverse images of basic opens suffices when the
+    source admits unions indexed by basic opens with evidence
+    of containment in a target open. *)
+
+(** 若源空间允许以附带包含见证的基本开集为指标取并，
+    检查基本开集的原像就足以证明连续性。 *)
+
+Lemma continuous_of_basis {X Y : TopSpace} `{!HasBasis Y}
+    (f : X →r Y)
+    (h : ∀ i, is_open X (λ x, basic i (f x)))
+  : IsContinuous X Y f.
+Proof.
+  constructor. intros U u.
+  pose (J := ∃ i : basisIndex Y, entails Y (basic i) U).
+  refine (open_ext _ (open_union
+    (λ j : J, λ x, basic j.1 (f x)) (λ j, h j.1))).
+  intro x. split.
+  - intros [j b]. exact (j.2 (f x) b).
+  - intro p.
+    destruct (basis_refine (MakeOpenSet Y U {|openness := u|})
+      (f x) p) as [i [b k]].
+    exists (i; k). exact b.
+Qed.
+
 (** Basic tests suffice to compare points by specialization. *)
 
 (** 用基本开集即可判定特化关系。 *)

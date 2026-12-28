@@ -1,5 +1,6 @@
 From Cats.Algebra.Ring Require Export Ideal.
-From Cats.Order Require Export Core.
+From Cats.Order Require Export Predicate.
+From Cats.Set.Closure Require Import Core.
 
 #[local]
 Open Scope ring_scope.
@@ -40,14 +41,8 @@ Section Primes.
 Context (R : CommRing).
 
 Definition PrimePoset
-  : Poset.
-Proof.
-  refine (@PosetOfRelation (PrimeIdeal R)
-    (λ P Q, ∀ a, P a → Q a) _).
-  split.
-  - exact (λ _ _ p, p).
-  - exact (λ _ _ _ h k a p, k a (h a p)).
-Defined.
+  : Poset
+  := PredicateFamilyPoset (λ P : PrimeIdeal R, P : R → Type).
 
 Definition avoids (a : R) (P : PrimePoset)
   := ¬ P a.
@@ -108,3 +103,140 @@ Proof.
   exact (ContractPrime_monotone f P Q (fst e),
     ContractPrime_monotone f Q P (snd e)).
 Qed.
+
+(** * Prime Ideals above an Ideal
+
+    Restrict the inclusion order to primes containing [I].
+    Equality ignores the witness of containment. *)
+
+(** * 包含指定理想的素理想
+
+    把包含序限制到含有 [I] 的素理想上。
+    相等关系忽略包含关系的见证。 *)
+
+Section Above.
+Context {R : CommRing} (I : Ideal R).
+
+Definition vanishing (P : PrimePoset R)
+  := ∀ a, I a → P a.
+
+Definition PrimesAbove
+  : Poset
+  := SubsetPoset (PrimePoset R) vanishing.
+
+End Above.
+
+(** ** The Hull and Kernel Correspondence
+
+    An ideal determines the primes containing it. A family of
+    primes determines their intersection. Use the opposite
+    order on families to obtain a Galois connection.
+
+    Membership in the intersection quantifies over all points.
+    Its witness universe can be larger than that of the primes
+    being intersected. No resizing is assumed. *)
+
+(** ** 零点集与消失理想的对应
+
+    理想确定包含它的素理想族，素理想族确定其交。
+    对点集的包含序取对偶，得到伽罗瓦连接。
+
+    交的隶属条件量化所有点，因此它的见证宇宙可以高于被交的
+    素理想的隶属宇宙。这里不假设宇宙缩放。 *)
+
+Section HullKernel.
+Context (R : CommRing).
+Let A := RingIdealPoset R.
+Let X := PrimePoset R.
+Let B := PredicatePoset X.
+
+Definition VanishingIdeal (U : B)
+  : A.
+Proof.
+  refine (MakeIdeal R (λ a, ∀ P : X, U P → P a) _ _).
+  - constructor.
+    + intros x y e. split; intros h P p.
+      * exact (fst (ideal_proper _ P x y e) (h P p)).
+      * exact (snd (ideal_proper _ P x y e) (h P p)).
+    + exact (λ P _, @subgroup_unit _ P _).
+    + intros x y h k P p. exact (subgroup_bop x y (h P p) (k P p)).
+    + intros x h P p. exact (subgroup_inv x (h P p)).
+  - constructor.
+    + intros a x h P p. exact (ideal_mul_l a x (h P p)).
+    + intros a x h P p. exact (ideal_mul_r a x (h P p)).
+Defined.
+
+Definition vanishing_galois
+  : @is_galois A (DualPoset B) (λ I, vanishing (R := R) I)
+      VanishingIdeal.
+Proof.
+  intros I U. split.
+  - exact (λ h a i P p, h P p a i).
+  - exact (λ h P p a i, h a i P p).
+Defined.
+
+(** The ideal closure intersects the primes above an ideal.
+    The point closure keeps the common vanishing conditions. *)
+
+(** 理想的闭包取所有包含它的素理想之交。
+    点集的闭包保留所有共同的消失条件。 *)
+
+Definition PrimeClos
+  : Clos (@leq A _)
+  := GaloisClos vanishing_galois.
+
+Definition VanishingClos
+  : Clos (@leq B _)
+  := GaloisClos (dual_galois vanishing_galois).
+
+Lemma PrimeClos_iff (I : A) (a : R)
+  : PrimeClos I a ↔ (∀ P : X, vanishing I P → P a).
+Proof. reflexivity. Qed.
+
+Lemma VanishingClos_iff (U : B) (P : X)
+  : VanishingClos U P ↔ vanishing (VanishingIdeal U) P.
+Proof. reflexivity. Qed.
+
+Lemma vanishing_closed (I : A)
+  : is_closed VanishingClos (vanishing I).
+Proof. exact (galois_closed_l vanishing_galois I). Qed.
+
+Lemma VanishingIdeal_closed (U : B)
+  : is_closed PrimeClos (VanishingIdeal U).
+Proof. exact (galois_closed_r vanishing_galois U). Qed.
+
+(** Closed ideals and vanishing loci correspond in reverse
+    inclusion order. *)
+
+(** 闭理想与零点集按相反的包含序一一对应。 *)
+
+Definition vanishing_fixed_iso
+  : ClosedPoset (P := A) PrimeClos
+      ≅[PosetCat] DualPoset (ClosedPoset (P := B) VanishingClos)
+  := galois_fixed_iso (P := A) (Q := DualPoset B) vanishing_galois.
+
+Lemma PrimeClos_square (I : A) (a : R)
+    (h : PrimeClos I (a ⋅ a))
+  : PrimeClos I a.
+Proof.
+  intros P p. destruct (@prime_factor R P _ a a (h P p));
+    assumption.
+Qed.
+
+Lemma PrimeClos_vanishing (I : A)
+  : (vanishing (PrimeClos I) : B) ≈S vanishing I.
+Proof.
+  split.
+  - exact (vanishing_closed I).
+  - exact (closure_inflate VanishingClos (vanishing I)).
+Qed.
+
+Lemma VanishingClos_ideal (U : B)
+  : VanishingIdeal (VanishingClos U) ≈S VanishingIdeal U.
+Proof.
+  split.
+  - exact (VanishingIdeal_closed U).
+  - exact (closure_inflate PrimeClos (VanishingIdeal U)).
+Qed.
+
+End HullKernel.

@@ -1,6 +1,7 @@
 From Cats Require Export
   Algebra.Group.Subgroup
   Algebra.Ring.Morphism.
+From Cats.Order Require Import Predicate Divisibility.
 From Cats Require Import
   Algebra.Ring.Division.
 
@@ -70,6 +71,14 @@ Next Obligation. rewrite X. apply mul_zero_r. Qed.
 Next Obligation. rewrite X. apply mul_zero_l. Qed.
 
 End Ideals.
+
+(** Inclusion orders ideals by their membership predicates. *)
+
+(** 按隶属谓词的包含关系对理想排序。 *)
+
+Definition RingIdealPoset (R : Rng)
+  : Poset
+  := PredicateFamilyPoset (λ J : Ideal R, J : R → Type).
 
 (** An ideal containing one contains every element. *)
 
@@ -176,3 +185,61 @@ Notation "'ker[' f ']'"
   := (KernelIdeal f)
   (at level 0, format "ker[ f ]")
   : ring_scope.
+
+#[local]
+Open Scope algebra_scope.
+#[local]
+Open Scope ring_scope.
+#[local]
+Open Scope order_scope.
+
+(** ** Principal Ideals and Divisibility
+
+    Membership stores a right factor. Inclusion of principal
+    ideals reverses the divisibility preorder. *)
+
+(** ** 主理想与整除
+
+    隶属见证保存右因子。主理想的包含序与整除预序方向相反。 *)
+
+Section PrincipalIdeals.
+Context {R : CommRing}.
+
+Definition PrincipalRingIdeal (a : R)
+  : Ideal R.
+Proof.
+  refine (MakeIdeal R (λ x : R, a ∣ x) _ _).
+  - constructor.
+    + intros x y e. split; intros [b h]; exists b.
+      * transitivity x; assumption.
+      * transitivity y; [exact h|symmetry; exact e].
+    + exists 0. apply mul_zero_r.
+    + intros x y [b h] [c k]. exists (b + c).
+      rewrite mul_add_l, h, k. reflexivity.
+    + intros x [b h]. exists (- b).
+      rewrite (mul_neg a b), h. reflexivity.
+  - constructor.
+    + intros b x [c h]. exists (b ⋅ c).
+      rewrite comm_l, h. reflexivity.
+    + intros b x [c h]. exists (c ⋅ b).
+      rewrite <- assoc, h. reflexivity.
+Defined.
+
+Lemma PrincipalRingIdeal_leq (a : R) (I : RingIdealPoset R)
+  : (PrincipalRingIdeal a : RingIdealPoset R) ≤ I ↔ I a.
+Proof.
+  split.
+  - intro h. apply (h a). exists 1. apply unit_r.
+  - intros p x [b e].
+    apply (fst (ideal_proper R I _ _ e)).
+    exact (ideal_mul_r b a p).
+Qed.
+
+Lemma PrincipalRingIdeal_order (a b : R)
+  : a ∣ b ↔ ((PrincipalRingIdeal b : RingIdealPoset R)
+    ≤ PrincipalRingIdeal a).
+Proof.
+  symmetry. exact (PrincipalRingIdeal_leq b (PrincipalRingIdeal a)).
+Qed.
+
+End PrincipalIdeals.

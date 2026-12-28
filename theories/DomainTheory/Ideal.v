@@ -71,7 +71,7 @@ Section PrincipalBasis.
 Universes u e r m.
 Constraint u <= m, r <= m.
 Context {P : Preorder@{u e r}}.
-Let D := IdealCompletion@{u e r m _ _ _ _} P.
+Let D : DCPO@{_ _ _ m} := IdealCompletion P.
 
 Definition principal (x : P) : D := PrincipalIdeal x.
 

@@ -183,6 +183,22 @@ Proof. exact E. Qed.
 
 End Subspaces.
 
+(** Equivalent predicates determine homeomorphic subspaces.
+    Both maps preserve the underlying point. *)
+
+(** 等价的谓词确定同胚的子空间。两个方向都保持底层点。 *)
+
+Definition Subspace_iso {X : TopSpace} {U V : X → Type}
+    (e : ∀ x, U x ↔ V x)
+  : Subspace U ≅[TopCat] Subspace V.
+Proof.
+  exists (subspace_lift V (subspace_inclusion U)
+    (λ x, fst (e x.1) x.2)),
+    (subspace_lift U (subspace_inclusion V)
+      (λ x, snd (e x.1) x.2)).
+  split; intro x; exact (reflexivity x.1).
+Defined.
+
 (** ** Quotients
 
     Enlarge the given equality by the requested identifications.

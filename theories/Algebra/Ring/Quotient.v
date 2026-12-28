@@ -1,6 +1,6 @@
 From Cats Require Export
   Algebra.Ring.Subring
-  Algebra.Ring.Ideal
+  Algebra.Ring.Prime
   Algebra.Ring.Category
   Algebra.Group.Quotient.
 
@@ -99,6 +99,102 @@ Infix "⧸"
   := (@QuotientRing)
   (at level 40, left associativity)
   : ring_scope.
+
+(** ** Ideals above the Kernel
+
+    A larger ideal descends without changing its membership
+    witnesses. Only respect for equality needs a new proof. *)
+
+(** ** 包含核的理想
+
+    较大的理想下降到商环时，隶属见证保持不变。
+    只有保相等性需要重新证明。 *)
+
+Section QuotientIdeals.
+Context {R : Ring} (I : Ideal R).
+
+Definition QuotientIdeal (J : Ideal R) (h : ∀ x, I x → J x)
+  : Ideal (R ⧸ I).
+Proof.
+  refine (MakeIdeal (R ⧸ I) J _ _).
+  - constructor.
+    + exact (subgroup_coset I J h).
+    + exact (@subgroup_unit _ J _).
+    + exact (@subgroup_bop _ J _).
+    + exact (@subgroup_inv _ J _).
+  - constructor.
+    + exact (@ideal_mul_l _ J _).
+    + exact (@ideal_mul_r _ J _).
+Defined.
+
+Lemma PreimageIdeal_contains (J : Ideal (R ⧸ I)) (x : R)
+    (h : I x)
+  : PreimageIdeal (QuotientRingMap I) J x.
+Proof.
+  pose proof (snd (QuotientRingMap_kernel I x) h) as e.
+  exact (snd (ideal_proper _ J _ _ e) (@subgroup_unit _ J _)).
+Qed.
+
+End QuotientIdeals.
+
+(** A quotient of a commutative ring inherits commutativity. *)
+
+(** 交换环的商环继承交换律。 *)
+
+Definition QuotientCommRing {R : CommRing} (I : Ideal R)
+  : CommRing.
+Proof.
+  refine (CommRingOfRing (R ⧸ I) _).
+  constructor. intros x y. apply (coset_of_equiv I).
+  exact (@comm _ _ (CommRing_isMulComm R) x y).
+Defined.
+
+(** ** Prime Correspondence for a Quotient *)
+
+(** ** 商环的素理想对应 *)
+
+(** Pullback along the quotient map lands above the kernel.
+    In reverse, primality descends on the same representatives. *)
+
+(** 沿商映射拉回得到包含核的素理想。反向下降时，
+    用同一组代表元即可得到素性。 *)
+
+Section PrimeCorrespondence.
+Context {R : CommRing} (I : Ideal R).
+
+Definition LiftPrime (P : PrimePoset (QuotientCommRing I))
+  : PrimesAbove I
+  := (ContractPrime (R := R) (S := QuotientCommRing I)
+        (QuotientRingMap I) P; PreimageIdeal_contains I P).
+
+Definition DescendPrime (P : PrimesAbove I)
+  : PrimePoset (QuotientCommRing I).
+Proof.
+  refine (PrimeIdealOfIdeal _ (QuotientIdeal I P.1 P.2) _).
+  constructor.
+  - exact (avoids_one P.1).
+  - exact (@prime_factor R P.1 _).
+Defined.
+
+Lemma LiftPrime_monotone
+  : is_monotone (PrimePoset (QuotientCommRing I)) (PrimesAbove I)
+      LiftPrime.
+Proof. exact (λ _ _ p, p). Qed.
+
+Lemma DescendPrime_monotone
+  : is_monotone (PrimesAbove I) (PrimePoset (QuotientCommRing I))
+      DescendPrime.
+Proof. exact (λ _ _ p, p). Qed.
+
+Definition QuotientCommRing_prime_iso
+  : PrimePoset (QuotientCommRing I) ≅[PosetCat] PrimesAbove I.
+Proof.
+  exists (monotone_resp LiftPrime_monotone; LiftPrime_monotone),
+    (monotone_resp DescendPrime_monotone; DescendPrime_monotone).
+  split; intro P; split; exact (λ _ p, p).
+Defined.
+
+End PrimeCorrespondence.
 
 (** ** The Universal Property
 

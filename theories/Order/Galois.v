@@ -105,3 +105,61 @@ Definition galois_preserves_ajoin {P Q : Preorder}
     {I : Type} {d : I → P} {j : P} (J : is_ajoin d j)
   : is_ajoin (λ i, f (d i)) (f j)
   := galois_preserves_ameet (dual_galois H) J.
+
+(** ** Fixed Points of a Galois Connection
+
+    Restricting both maps to their closed elements gives an
+    order isomorphism. The right side carries the closure for
+    the dual correspondence, with the original order restored. *)
+
+(** ** 伽罗瓦连接的不动点
+
+    两个映射限制到各自的闭元上给出序同构。右侧的闭包来自
+    对偶连接，而闭元之间仍按原来的序比较。 *)
+
+Definition ClosedPoset {P : Poset} (c : Clos (@leq P _))
+  : Poset
+  := SubsetPoset P (is_closed c).
+
+(** Restrict the left and right adjoints to their images. *)
+
+(** 将左右伴随分别限制到对应的像上。 *)
+
+Section FixedPoints.
+Context {P Q : Poset} {f : P → Q} {g : Q → P}
+    (H : @is_galois P Q f g).
+Let L := ClosedPoset (P := P) (GaloisClos H).
+Let R := SubsetPoset Q (is_closed (GaloisClos (dual_galois H))).
+
+Lemma galois_closed_l (x : P)
+  : is_closed (GaloisClos (dual_galois H)) (f x).
+Proof. exact (galois_monotone_l H _ _ (galois_unit H x)). Qed.
+
+Lemma galois_closed_r (y : Q)
+  : is_closed (GaloisClos H) (g y).
+Proof. exact (galois_monotone_r H _ _ (galois_counit H y)). Qed.
+
+Let l (x : L)
+  : R
+  := (f x.1; galois_closed_l x.1).
+
+Let r (y : R)
+  : L
+  := (g y.1; galois_closed_r y.1).
+
+Definition galois_fixed_iso
+  : L ≅[PosetCat] R.
+Proof.
+  assert (a : is_monotone L R l).
+  { exact (λ x y, galois_monotone_l H x.1 y.1). }
+  assert (b : is_monotone R L r).
+  { exact (λ x y, galois_monotone_r H x.1 y.1). }
+  exists (monotone_resp a; a), (monotone_resp b; b).
+  split.
+  - intro x. exact (leq_antisym (S := P) _ _
+      x.2 (galois_unit H x.1)).
+  - intro y. exact (leq_antisym (S := Q) _ _
+      (galois_counit H y.1) y.2).
+Defined.
+
+End FixedPoints.

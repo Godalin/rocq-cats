@@ -62,6 +62,27 @@ Definition fct_monotone {P Q : Preorder}
   : is_monotone P Q F
   := λ x y h, fmap F h.
 
+(** ** Subposets
+
+    Restrict the order without comparing membership witnesses. *)
+
+(** ** 子偏序
+
+    限制原来的序，不比较隶属见证。 *)
+
+Definition SubsetPoset (P : Poset) (U : P → Type)
+  : Poset.
+Proof.
+  unshelve refine (MakePoset (SubsetS P U)
+    {|leq (x y : SubsetS P U)
+      := @leq P (Poset_hasOrder P) x.1 y.1|} _ _).
+  - constructor.
+    + intros x y e. exact (leq_of_equiv (S := P) x.1 y.1 e).
+    + intros x y z h k. exact (leq_trans (S := P) x.1 y.1 z.1 h k).
+  - constructor. intros x y h k.
+    exact (leq_antisym (S := P) x.1 y.1 h k).
+Defined.
+
 (** ** The Category of Preorders
 
     Keep the equality witness of a respectful function separate from

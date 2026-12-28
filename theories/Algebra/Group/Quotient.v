@@ -37,6 +37,20 @@ Proof.
     rewrite assoc, <- (assoc y), inv_r, unit_l in t. exact t.
 Qed.
 
+(** A subgroup containing [H] is a union of left cosets of [H]. *)
+
+(** 包含 [H] 的子群是 [H] 的若干左陪集之并。 *)
+
+Lemma subgroup_coset (K : Subgroup G) (h : ∀ x, H x → K x)
+  : Proper (same_coset ==> iffT) K.
+Proof.
+  assert (t : ∀ x y, same_coset x y → K x → K y).
+  { intros x y e p. unfold same_coset in e.
+    pose proof (subgroup_bop _ _ p (h _ e)) as q.
+    rewrite <- assoc, inv_r, unit_l in q. exact q. }
+  intros x y e. exact (t x y e, t y x (symmetry e)).
+Qed.
+
 (** Allow the representatives to live in a larger ambient set.
     In the first isomorphism theorem this bound also accommodates
     image elements with their preimage witnesses. *)
