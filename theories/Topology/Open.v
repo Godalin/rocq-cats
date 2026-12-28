@@ -1,4 +1,5 @@
 From Cats.Order Require Export Frame.
+From Cats.Order Require Import Filter.
 From Cats.Topology Require Export Category Specialization.
 
 #[local]
@@ -41,6 +42,23 @@ Definition OpenFrame@{u e m o +} (X : TopSpace@{u e m o})
     (λ _ _ _, reflexivity _)
     (MakeOpenSet X (λ _, unit) {|openness := open_full|})
     (λ _, tt).
+
+(** The opens containing a point form a filter, without
+    requiring a least open neighborhood. *)
+
+(** 包含一个点的开集构成滤子，无须该点有最小开邻域。 *)
+
+Definition OpenPointFilter@{u e m o +}
+    {X : TopSpace@{u e m o}} (x : X)
+  : OrderFilter@{_ _ _ m} (OpenFrame X).
+Proof.
+  unshelve refine (FilterOfMeet
+    (MakeUpperSet (OpenFrame X) (λ U, U x)
+      {|upper_closed := _|}) _ _).
+  - intros U W i p. exact (i x p).
+  - exists (⊤ : OpenFrame X). exact tt.
+  - intros U W a b. exact (a, b).
+Defined.
 
 (** ** Inverse Image
 

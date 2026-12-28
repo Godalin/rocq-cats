@@ -1,4 +1,4 @@
-From Cats Require Export Meta.
+From Cats.Logic Require Export Core.
 
 (** * Intuitionistic Propositional Calculus
 
@@ -65,34 +65,14 @@ Open Scope list_scope.
 #[local]
 Open Scope ipc_scope.
 
-(** ** Assumptions and Natural Deduction
+(** ** Natural Deduction
 
-    A context is a finite list, newest assumption first.
-    A position selects a particular occurrence even if two
-    hypotheses have the same formula. No decision procedure
-    for equality of atoms is required. *)
-
-(** ** 假设与自然演绎
-
-    上下文是有限列表，新假设置于表头。位置选定假设的一次出现，
-    即使公式相同也能区分。不要求原子命题的相等可判定。 *)
-
-Inductive Here {V : Type} (A : Formula V) : Formula V → Type :=
-  | here : Here A A.
-
-Arguments here {_ _}.
-
-Fixpoint Hyp {V : Type} (Γ : list (Formula V)) (A : Formula V)
-  : Type
-  := match Γ with
-     | nil => Empty_set
-     | B :: Δ => Here B A ∨ Hyp Δ A
-     end.
-
-(** Trees retain the branch selected at disjunction introduction
+    Trees retain the branch selected at disjunction introduction
     and the two subderivations used for case analysis. *)
 
-(** 推导树保留析取引入时选择的分支，以及分类讨论的两棵子推导。 *)
+(** ** 自然演绎
+
+    推导树保留析取引入时选择的分支，以及分类讨论的两棵子推导。 *)
 
 Inductive Deriv {V : Type} (Γ : list (Formula V))
     : Formula V → Type :=

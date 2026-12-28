@@ -1,3 +1,8 @@
+Core.v
+Consequence.v
+Translation.v
+Category.v
+Finite.v
 Kripke/Core.v
 Kripke/Modality.v
 Kripke/Morphism.v
@@ -9,4 +14,5 @@ IPC/Heyting.v
 IPC/Completeness.v
 IPC/Topology.v
 IPC/Kripke.v
+IPC/Semantics.v
 IPC/Finite.v

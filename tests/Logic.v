@@ -1,4 +1,4 @@
-From Cats.Logic.IPC Require Import Completeness Finite.
+From Cats.Logic.IPC Require Import Semantics Finite.
 From Cats.Logic.Kripke Require Import Category.
 From Cats.Data.Bool Require Import Group Order.
 
@@ -10,6 +10,8 @@ Open Scope ipc_scope.
 Open Scope order_scope.
 #[local]
 Open Scope list_scope.
+#[local]
+Open Scope logic_scope.
 
 (** The canonical model returns actual derivation trees. *)
 
@@ -17,6 +19,31 @@ Example reflect_truth
   : completeness (V := unit) (Γ := nil) (A := ⊤ᵢ)
       (λ H v, leq_top (⊤ : H)) = truth_i
   := eq_refl.
+
+Example reflect_filter_truth
+  : heyting_complete (V := unit) nil ⊤ᵢ
+      (heyting_sound nil ⊤ᵢ truth_i) = truth_i
+  := eq_refl.
+
+(** Both translations must compose at a common universe.
+    Fixing the point filter at Set would prevent this. *)
+
+Section Comparison.
+Universe a.
+Constraint Set < a.
+Context {V : Type@{a}}.
+Let C := SemanticsCat (Formula V).
+Let K : C := KripkeSemantics V.
+Let T : C := TopSemantics V.
+Let H : C := HeytingSemantics V.
+Let f : Hom[C] K T := KripkeToTop V.
+Let g : Hom[C] T H := TopToHeyting V.
+
+Example reverse_composite
+  : consequence H ⊑ₗ consequence K
+  := fmap (ConsequenceF (Formula V)) (X := H) (Y := K) (g ∘ f).
+
+End Comparison.
 
 (** Two identical assumptions still have distinct positions. *)
 
@@ -66,6 +93,13 @@ Example small_atoms (v : V → UpperSet@{u e r Set} P)
     (p : ⊢ᵢ A)
   : kripke v A x
   := kripke_sound v p x.
+
+(** Membership of atoms may be smaller than accessibility,
+    even when translating through all three semantics. *)
+
+Example translated_small_atoms (v : V → UpperSet@{u e r Set} P)
+  : HeytingSemantics V
+  := TopToHeyting V (KripkeToTop V (WorldToKripke v x)).
 
 Example large_opens
   : HasBasis (AlexSpace@{u e r m o} P)
@@ -209,3 +243,31 @@ Example counterexample_world
     | inr c => c.1
     end = false
   := eq_refl.
+
+(** The root satisfies double negation but not the atom.
+    Translating the actual witness retains the failing point. *)
+
+Definition check_dne
+  := kripke_sequent_check chain_dec chain_val
+    (λ _ y, chain_dec true y) ((¬ᵢ ¬ᵢ atom tt) :: nil) (atom tt).
+
+Example dne_root
+  : match check_dne with
+    | inl _ => true
+    | inr c => c.1
+    end = false
+  := eq_refl.
+
+Example dne_countermodel
+  : ∃ m, is_countermodel (HeytingSemantics unit) m
+      ((¬ᵢ ¬ᵢ atom tt) :: nil) (atom tt).
+Proof.
+  assert (found :
+    match check_dne with inl _ => Empty_set | inr _ => unit end).
+  { exact tt. }
+  destruct check_dne as [h|[x c]].
+  - destruct found.
+  - eexists. exact (translate_countermodel (TopToHeyting unit)
+      (translate_countermodel (KripkeToTop unit)
+        (translate_countermodel (WorldToKripke chain_val) c))).
+Defined.

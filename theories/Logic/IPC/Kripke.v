@@ -1,3 +1,4 @@
+From Cats.Logic Require Export Consequence.
 From Cats.Logic.Kripke Require Export Modality.
 From Cats.Logic.IPC Require Export Topology.
 
@@ -43,7 +44,7 @@ Definition kripke_persistent (A : Formula V)
   : is_upper (@leq P _) (kripke A).
 Proof.
   induction A as [p| | |A i B j|A i B j|A i B j].
-  - exact (@upper_closed _ (v p) _).
+  - intros x y h a. exact (@upper_closed _ (v p) _ x y h a).
   - exact (λ _ _ _ p, p).
   - exact (λ _ _ _ p, p).
   - exact (upper_inter _ i j).
@@ -61,6 +62,17 @@ Proof.
     apply leq_of_equiv; [exact e|symmetry; exact e].
 Defined.
 
+(** A fixed valuation gives a family of models indexed by
+    worlds, with the original equality and finite covers. *)
+
+(** 固定赋值后，各世界构成一个模型族，沿用世界的相等和
+    已有的有限覆盖。 *)
+
+Definition WorldSemantics
+  : Semantics (Formula V)
+  := MakeSemantics (Formula V) P
+    {|models := kripke; models_proper := kripke_proper|}.
+
 End Kripke.
 
 (** ** Alexandrov Interpretation
@@ -77,11 +89,15 @@ End Kripke.
 Section Alexandrov.
 Context {P : Preorder} {V : Type} (v : V → UpperSet P).
 
-Let w (p : V) : OpenSet (AlexSpace P).
+Definition AlexValuation (p : V)
+  : OpenSet (AlexSpace P).
 Proof.
   refine (MakeOpenSet _ (λ x, (v p x : Type)) _). constructor.
   intros x y a t. exact (upper_closed x y a t).
 Defined.
+
+Universe m.
+Let w : V → OpenSet (AlexSpace@{_ _ _ m _} P) := AlexValuation.
 
 #[local]
 Existing Instance AlexSpace_HasBasis.

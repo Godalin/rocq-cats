@@ -1,3 +1,4 @@
+From Cats.Logic Require Export Finite.
 From Cats.Logic.IPC Require Export Kripke.
 From Cats.Logic.Kripke Require Export Finite.
 
@@ -5,6 +6,8 @@ From Cats.Logic.Kripke Require Export Finite.
 Open Scope ipc_scope.
 #[local]
 Open Scope order_scope.
+#[local]
+Open Scope logic_scope.
 
 (** * Checking a Finite Kripke Model
 
@@ -55,6 +58,17 @@ Proof.
       * left. intro a. destruct (n a).
 Defined.
 
+(** Search for a world satisfying all premises and refuting
+    the conclusion. *)
+
+(** 搜索一个满足所有前提且反驳结论的世界。 *)
+
+Definition kripke_sequent_check (Γ : list (Formula V))
+    (A : Formula V)
+  : (Γ ⊨[WorldSemantics v] A) ∨
+    (∃ x, is_countermodel (WorldSemantics v) x Γ A)
+  := check_consequence (WorldSemantics v) kripke_decision Γ A.
+
 (** Check all worlds of this model. A failing world also
     refutes the existence of a closed natural deduction. *)
 
@@ -62,9 +76,12 @@ Defined.
     就能排除该公式的无假设自然演绎推导。 *)
 
 Definition kripke_check (A : Formula V)
-  : (∀ x, kripke v A x) ∨ (∃ x, ¬ kripke v A x)
-  := finite_search (kripke v A) (λ x, ¬ kripke v A x)
-    (λ x y e, fst (kripke_proper v A x y e)) (kripke_decision A).
+  : (∀ x, kripke v A x) ∨ (∃ x, ¬ kripke v A x).
+Proof.
+  destruct (kripke_sequent_check nil A) as [p|[x [_ n]]].
+  - left. intro x. apply (p x). intros B [].
+  - right. exact (x; n).
+Defined.
 
 End ModelChecking.
 
