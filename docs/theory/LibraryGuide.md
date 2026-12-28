@@ -272,6 +272,47 @@ or a valuation satisfying every premise and falsifying the conclusion.
 This gives two-valued completeness. The [tests](../../tests/Classical.v)
 recompute the truth values at the returned valuation.
 
+### Classical modal logic and the Gödel translation
+
+The [modal calculus](../../theories/Logic/Modal/Core.v) extends K
+by a family of axiom schemes. Write a scheme as a formula over
+numbered variables, select it with `Here`, and combine systems
+with `modal_union`. For example, `S4` is `modal_union T K4`.
+`m_axiom` instantiates all variables simultaneously. The box rule
+lifts a derivation only when every premise has a boxed proof.
+For example, $p$ alone does not entail $\Box p$, even in S4.
+
+The [box-free embedding](../../theories/Logic/CPC/Modal.v) preserves
+CPC derivations in every extension of K. In K it also reflects
+derivability. Erasing boxes turns the lift rule into substitution.
+Both translations operate directly on proof trees.
+
+The [frame components](../../theories/Logic/Modal/Frame.v) share
+one accessibility relation. Minks combines the two parents of
+`S4Frame` and of `S5Frame`. Instance search combines their validity
+proofs. The reverse implications are explicit correspondence theorems.
+
+| System | Additional scheme | Frame condition |
+| --- | --- | --- |
+| K | None | Arbitrary accessibility |
+| T | $\Box A \to A$ | Reflexivity |
+| K4 | $\Box A \to \Box\Box A$ | Transitivity |
+| S4 | T and 4 | Reflexivity and transitivity |
+| KD | $\Box A \to \Diamond A$ | Seriality |
+| KB | $A \to \Box\Diamond A$ | Symmetry |
+| K5 | $\Diamond A \to \Box\Diamond A$ | Euclidean relation |
+| S5 | T and 5 | Reflexivity and the Euclidean law |
+
+Here $\Diamond A$ abbreviates $\neg\Box\neg A$. Recovering seriality
+from D uses a decision for the existence of a successor at each world.
+The converses for B, 5 and S5 use decidable accessibility.
+
+The [semantics](../../theories/Logic/Modal/Semantics.v) separates
+frame correspondence from classical case analysis. The latter is
+a rule of the object logic. Soundness uses a decision for formula
+truth at each world. A finite cover and decisions for accessibility
+and atomic truth suffice to compute it.
+
 ### Domain theory
 
 - [Directed completeness](../../theories/DomainTheory/Core.v) uses inhabited
