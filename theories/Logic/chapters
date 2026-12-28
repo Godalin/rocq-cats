@@ -1,0 +1,12 @@
+Kripke/Core.v
+Kripke/Modality.v
+Kripke/Morphism.v
+Kripke/Category.v
+Kripke/Finite.v
+IPC/Core.v
+IPC/Deduction.v
+IPC/Heyting.v
+IPC/Completeness.v
+IPC/Topology.v
+IPC/Kripke.v
+IPC/Finite.v

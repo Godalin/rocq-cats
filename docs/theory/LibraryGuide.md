@@ -135,6 +135,56 @@ exactly one point. Since $\sqrt{(4)}=(2)$, the spectrum modulo four
 is homeomorphic to the spectrum modulo two. Inverting two in the ring
 modulo four collapses it to the zero ring. Inverting three retains a point.
 
+### Kripke frames
+
+A [Kripke frame](../../theories/Logic/Kripke/Core.v) equips a setoid
+of worlds with an accessibility relation. A model adds a predicate
+for each atom. Neither reflexivity nor persistence is assumed.
+For a preorder, `UpperModel` supplies a persistent valuation from
+upper sets.
+
+The [modal operators](../../theories/Logic/Kripke/Modality.v) quantify
+over successors. The diamond of the converse relation is left adjoint
+to the box of the original relation. The laws $\Box P \le P$ and
+$\Box P \le \Box\Box P$ characterize reflexivity and transitivity.
+Inverse images along [bounded morphisms](../../theories/Logic/Kripke/Morphism.v)
+commute with both operators. [KripkeFrameCat](../../theories/Logic/Kripke/Category.v)
+uses these morphisms and compares maps pointwise.
+
+On a [finite frame](../../theories/Logic/Kripke/Finite.v), a finite
+cover and decisions for accessibility and predicate membership suffice
+to test both modalities. A failed box returns a counterexample successor.
+
+### Intuitionistic propositional logic
+
+[Formulas and natural deduction](../../theories/Logic/IPC/Core.v) use
+finite lists of hypotheses. A derivation records which occurrence of
+an assumption it uses. [Substitution](../../theories/Logic/IPC/Deduction.v)
+replaces these occurrences by derivations and gives the cut rule.
+
+In the [Heyting interpretation](../../theories/Logic/IPC/Heyting.v),
+the conjunction of the premises lies below the conclusion. Implication
+introduction uses the right adjoint to meet. For the converse,
+the [Lindenbaum algebra](../../theories/Logic/IPC/Completeness.v)
+orders formulas by derivability and identifies interderivable formulas.
+Evaluating a valid sequent in this algebra gives a derivation.
+
+The [open-set interpretation](../../theories/Logic/IPC/Topology.v)
+tests implication throughout a neighborhood. On an Alexandrov space,
+the least neighborhood consists of all accessible worlds. This gives
+the [Kripke clause](../../theories/Logic/IPC/Kripke.v) for implication
+by applying box to pointwise implication.
+
+For a given finite preorder and valuation, the
+[model checker](../../theories/Logic/IPC/Finite.v) returns either a
+proof at every world or a world refuting the formula. It needs decisions
+for comparisons and atomic truth. It does not search for a model.
+
+On the [integer spectrum](../../theories/Data/Integer/Logic.v), let
+$p$ denote $D(2)$. At $(2)$ neither $p$ nor $\neg p$ is forced, yet
+$\neg\neg p$ is forced everywhere. This refutes both excluded middle
+and double-negation elimination in one model.
+
 ### Domain theory
 
 - [Directed completeness](../../theories/DomainTheory/Core.v) uses inhabited
@@ -1289,6 +1339,9 @@ object from the Topos structure; this batch preserves the existing ETCS field.
   The algebraic core modules depend on foundational sets, not categories.
 - [Topology](../../theories/Topology/): spaces on setoids, continuous maps,
   limits and colimits, specialization, frames of opens and sobriety.
+- [Logic](../../theories/Logic/): Kripke frames, modal operators,
+  intuitionistic natural deduction, Heyting completeness, topological
+  semantics and finite model checking.
 - [DomainTheory](../../theories/DomainTheory/): directed joins, ideal
   completion, Scott topology, least fixed points, recursive domains
   and untyped lambda calculus.

@@ -30,6 +30,7 @@ theories/Graph
 theories/Algebra
 theories/Order
 theories/Topology
+theories/Logic
 theories/DomainTheory
 theories/Set
 theories/Data

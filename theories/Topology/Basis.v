@@ -137,8 +137,8 @@ Qed.
 
 (** 若点和比较见证能放入隶属宇宙，则主上集构成一组基。 *)
 
-Definition AlexSpace_HasBasis (P : Preorder)
-  : HasBasis (AlexSpace P).
+Definition AlexSpace_HasBasis@{u e r m o} (P : Preorder@{u e r})
+  : HasBasis (AlexSpace@{u e r m o} P).
 Proof.
   refine
     {|basisIndex := P
