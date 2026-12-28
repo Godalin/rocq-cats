@@ -29,3 +29,7 @@ Modal/Core.v
 CPC/Modal.v
 Modal/Semantics.v
 Modal/Frame.v
+Modal/Tableau.v
+Modal/Completeness.v
+Modal/Godel.v
+Modal/Topology.v

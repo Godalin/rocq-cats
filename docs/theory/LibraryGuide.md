@@ -135,6 +135,23 @@ exactly one point. Since $\sqrt{(4)}=(2)$, the spectrum modulo four
 is homeomorphic to the spectrum modulo two. Inverting two in the ring
 modulo four collapses it to the zero ring. Inverting three retains a point.
 
+### Logic at a glance
+
+Start with a finite list of premises and a conclusion. Each procedure
+below takes a decision for equality of atom labels and returns either
+a natural deduction tree or a countermodel for that sequent.
+
+| Calculus | Proof or countermodel | Countermodel |
+| --- | --- | --- |
+| IPC | [`proof_or_countermodel`](../../theories/Logic/IPC/Countermodel.v) | A finite poset, a persistent valuation and a world |
+| CPC | [`classical_proof_or_countermodel`](../../theories/Logic/CPC/Decision.v) | A Boolean valuation |
+| K, T, K4, S4 | [`modal_proof_or_countermodel`](../../theories/Logic/Modal/Completeness.v) | A finite frame satisfying the chosen schemes, a valuation and a world |
+
+Three translations connect the calculi. [Glivenko's theorem](../../theories/Logic/CPC/Core.v)
+relates CPC to IPC by double negation. The [box-free embedding](../../theories/Logic/CPC/Modal.v)
+places CPC in K. The [Gödel translation](../../theories/Logic/Modal/Godel.v)
+places IPC in S4 by boxing atoms and implications.
+
 ### Satisfaction and consequence
 
 Fix a language of formulas. A [semantics](../../theories/Logic/Consequence.v)
@@ -312,6 +329,37 @@ frame correspondence from classical case analysis. The latter is
 a rule of the object logic. Soundness uses a decision for formula
 truth at each world. A finite cover and decisions for accessibility
 and atomic truth suffice to compute it.
+
+The [tableau](../../theories/Logic/Modal/Tableau.v) requires
+`HasBoxTableau`, which decides membership of T and 4 and proves
+that they exhaust the extra schemes. K, T and K4 supply the evidence
+directly. Unions inherit it, including S4. The other systems above
+have soundness and frame correspondence only.
+With decidable atom equality, the algorithm
+branches once per distinct subformula. Each deletion produces a
+derivation of absurdity from that row. In a stable tableau every
+missing box has a successor refuting its body. The
+[decision procedure](../../theories/Logic/Modal/Completeness.v)
+returns either a derivation or a finite pointed countermodel.
+The [regressions](../../tests/Modal.v) evaluate the returned models
+independently. Enumeration can require exponentially many rows.
+
+The [Gödel translation](../../theories/Logic/Modal/Godel.v) boxes
+atoms and implications and translates the premises pointwise.
+For finite contexts and decidable atom equality it gives
+
+$$
+\Gamma \vdash_{\mathrm{IPC}} A
+\quad\Longleftrightarrow\quad
+g(\Gamma) \vdash_{\mathrm{S4}} g(A).
+$$
+
+On a [space with a basis](../../theories/Logic/Modal/Topology.v),
+interpret box as interior. Given decisions for modal truth at
+each point, the translated formula agrees pointwise with the IPC
+interpretation that assigns each atom the interior of its valuation.
+On Alexandrov spaces, interior tests every accessible world.
+This transports finite S4 countermodels to topological ones.
 
 ### Domain theory
 
@@ -1468,9 +1516,9 @@ object from the Topos structure; this batch preserves the existing ETCS field.
 - [Topology](../../theories/Topology/): spaces on setoids, continuous maps,
   limits and colimits, specialization, frames of opens and sobriety.
 - [Logic](../../theories/Logic/): consequence, model translations,
-  Kripke frames, modal operators,
-  intuitionistic natural deduction, Heyting completeness, topological
-  semantics, constructive proof search and finite model completeness.
+  Kripke frames, IPC, CPC, extensions of K, Heyting, Boolean and
+  topological semantics, constructive proof search, finite model
+  completeness and the Gödel translation.
 - [DomainTheory](../../theories/DomainTheory/): directed joins, ideal
   completion, Scott topology, least fixed points, recursive domains
   and untyped lambda calculus.
