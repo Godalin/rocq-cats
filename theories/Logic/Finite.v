@@ -1,5 +1,4 @@
-From Cats.Logic Require Export Consequence.
-From Cats.Set Require Export Finite Decision.
+From Cats.Logic Require Export Consequence Context.
 
 #[local]
 Open Scope list_scope.
@@ -22,18 +21,8 @@ Context {F : Type} (S : Semantics F)
   (test : ∀ (A : F) (m : S), Decision (models A m)).
 
 Definition context_decision (m : S) (Γ : list F)
-  : Decision (models_all S m Γ).
-Proof.
-  induction Γ as [|A Γ ih].
-  - left. intros B [].
-  - destruct (test A m) as [p|n].
-    + destruct ih as [h|k].
-      * left. intros B [e|i].
-        -- destruct e. exact p.
-        -- exact (h B i).
-      * right. exact (λ h, k (λ B i, h B (inr i))).
-    + right. exact (λ h, n (h A (inl here))).
-Defined.
+  : Decision (models_all S m Γ)
+  := hyp_all_decision (λ A, models A m) (λ A, test A m) Γ.
 
 Context `{!HasFiniteCover S}.
 

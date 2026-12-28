@@ -1,4 +1,4 @@
-From Cats.Logic.IPC Require Import Semantics Finite.
+From Cats.Logic.IPC Require Import Countermodel.
 From Cats.Logic.Kripke Require Import Category.
 From Cats.Data.Bool Require Import Group Order.
 
@@ -271,3 +271,80 @@ Proof.
       (translate_countermodel (KripkeToTop unit)
         (translate_countermodel (WorldToKripke chain_val) c))).
 Defined.
+
+(** All comparisons should work for large atom types. The
+    decision concerns only syntax, not arbitrary models. *)
+
+Section Completeness.
+Universe a.
+Constraint Set < a.
+Context {V : Type@{a}} (d : ∀ x y : V, Decision (x = y)).
+Let E := ConsequencePoset (Formula V).
+
+Example finite_and_all
+  : (consequence (FiniteKripkeSemantics V) : E) ≈S
+    consequence (KripkeSemantics V)
+  := adequate_equiv finite_kripke_sound (finite_kripke_complete d)
+    kripke_semantics_sound (kripke_complete d).
+
+Example worlds_and_spaces
+  : (consequence (KripkeSemantics V) : E) ≈S
+    consequence (TopSemantics V)
+  := adequate_equiv kripke_semantics_sound (kripke_complete d)
+    topological_sound (topological_complete d).
+
+Example spaces_and_algebras
+  : (consequence (TopSemantics V) : E) ≈S
+    consequence (HeytingSemantics V)
+  := adequate_equiv topological_sound (topological_complete d)
+    heyting_sound heyting_complete.
+
+End Completeness.
+
+(** Execute both branches. Recheck the generated valuation
+    without using the truth lemma or the refutation witness. *)
+
+Section Search.
+Let p := atom true.
+Let q := atom false.
+
+Definition atom_eq (x y : bool)
+  : Decision (x = y).
+Proof. apply decision_of_sumbool. decide equality. Defined.
+
+Definition found_proof (A : Formula bool)
+  := match proof_or_countermodel atom_eq nil A with
+     | inl _ => true
+     | inr _ => false
+     end.
+
+Definition rechecked (Γ : list (Formula bool)) (A : Formula bool)
+  := match proof_or_countermodel atom_eq Γ A with
+     | inl _ => false
+     | inr c =>
+         match label_check atom_eq c.1 Γ A with
+         | inl _ => false
+         | inr _ => true
+         end
+     end.
+
+Example disjunction_elimination
+  : found_proof ((p ∨ᵢ q) ⇒ᵢ (q ∨ᵢ p)) = true.
+Proof. vm_compute. reflexivity. Qed.
+
+Example apply_implication
+  : found_proof (((p ⇒ᵢ q) ∧ᵢ p) ⇒ᵢ q) = true.
+Proof. vm_compute. reflexivity. Qed.
+
+Example refute_dne
+  : rechecked ((¬ᵢ ¬ᵢ p) :: nil) p = true.
+Proof. vm_compute. reflexivity. Qed.
+
+(** Neither implication holds at the root. Witnesses for
+    the two failures must be incomparable. *)
+
+Example refute_linearity
+  : rechecked nil ((p ⇒ᵢ q) ∨ᵢ (q ⇒ᵢ p)) = true.
+Proof. vm_compute. reflexivity. Qed.
+
+End Search.
