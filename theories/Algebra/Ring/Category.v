@@ -4,6 +4,7 @@ From Cats Require Export
   Algebra.Group.Category.
 From Cats Require Import
   Cat.Groupoid.CoreGpd
+  Cat.Induced
   Cat.Restricted.
 From Cats.Set.Category Require Import Core.
 
@@ -36,6 +37,19 @@ Next Obligation. intro x. reflexivity. Qed.
 Definition RingCat
   : Cat
   := RestrictedCat RingRestriction.
+
+(** Commutative rings form a full subcategory. No extra
+    preservation law is required of their homomorphisms. *)
+
+(** 交换环构成满子范畴，环同态无须满足额外的保持律。 *)
+
+Definition CommRingCat
+  : Cat
+  := @InducedCat RingCat CommRing CommRingToRing.
+
+Definition CommRingToRingF
+  : Fct CommRingCat RingCat
+  := InducedInclusionF CommRing CommRingToRing.
 
 Definition RingToMonoidF
   : Fct RingCat MonoidCat

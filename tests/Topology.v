@@ -1,4 +1,5 @@
-From Cats.Topology Require Import Adjunction Basis Limit Point.
+From Cats.Topology Require Import
+  Adjunction Basis Limit Point Spectrum.
 From Cats.Cat Require Import Product.Core Coproduct.Core.
 From Cats Require Import Data.Bool.Order.
 
@@ -203,3 +204,32 @@ Example implication_open (V : OpenSet X)
   := imply (S := OpenHeyting (X := X)) U V.
 
 End Classification.
+
+(** Contraction computes on membership witnesses. Ring maps
+    act contravariantly even with distinct equality and law
+    universes. *)
+
+Section PrimeSpectrum.
+Universes u e l.
+Constraint Set < u, u < e, e < l.
+Context {R S : CommRing@{u e l}} (f : RingMap R S)
+    (P : Spectrum S) (a : R).
+
+Example contraction_value
+  : fmap SpectrumF f P a = P (f a)
+  := eq_refl.
+
+Example distinguished_value
+  : DistinguishedMap R a (fmap SpectrumF f P) = (¬ P (f a))
+  := eq_refl.
+
+Example pull_distinguished
+  : Distinguished R a (fmap SpectrumF f P)
+    = Distinguished S (f a) P
+  := eq_refl.
+
+Example rewrite_basic (b : R) (h : a ≈S b)
+  : Distinguished R a ≈S Distinguished R b.
+Proof. rewrite h. reflexivity. Qed.
+
+End PrimeSpectrum.

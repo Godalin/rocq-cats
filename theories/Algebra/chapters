@@ -19,6 +19,7 @@ Ring/Division.v
 Ring/Morphism.v
 Ring/Subring.v
 Ring/Ideal.v
+Ring/Prime.v
 Magma/Category.v
 Magma/Bounds.v
 Semigroup/Category.v

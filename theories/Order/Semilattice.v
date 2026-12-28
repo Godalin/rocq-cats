@@ -1,6 +1,6 @@
 From Cats Require Export
   Algebra.Semigroup.Category
-  Algebra.Monoid.Core
+  Algebra.Monoid.Morphism
   Order.Lattice.
 From Cats Require Import
   Cat.CatCat
@@ -281,6 +281,48 @@ Definition leq_iff_meet (P : MeetSemilattice) (x y : P)
 Definition top_iff_unit (P : MeetSemilattice) (e : P)
   : is_top e ↔ IsUnit (SemilatticeOfMeet P) e
   := bottom_iff_unit (DualJoin P) e.
+
+(** ** Semilattices with Units
+
+    Use bottom as the unit for join. The order dual then
+    gives meet with top as its unit. A map into either monoid
+    needs just the two corresponding preservation laws. *)
+
+(** ** 有单位元的半格
+
+    以底元为并运算的单位元。取对偶得到以顶元为单位元的交运算。
+    到这两种幺半群的映射只须给出对应的两条保持律。 *)
+
+Definition JoinMonoid (P : JoinSemilattice) `{!HasBottom P}
+  : CommMonoid
+  := CommMonoidOfSemigroup (SemilatticeOfJoin P)
+    {|bop_unit := ⊥
+    ; isUnit := fst (bottom_iff_unit P ⊥) bottom_leq
+    |} _.
+
+Definition MeetMonoid (P : MeetSemilattice) `{!HasTop P}
+  : CommMonoid
+  := @JoinMonoid (DualJoin P)
+    (BottomOfLeast (S := DualJoin P) ⊤ leq_top).
+
+Definition MonoidMapOfJoin {M : Monoid} (P : JoinSemilattice)
+    `{!HasBottom P} (f : M →r P)
+    (h : ∀ x y, f (x ⋅ y) ≈S f x ⊔ f y)
+    (k : f 1 ≈S ⊥)
+  : MonoidMap M (JoinMonoid P).
+Proof.
+  refine (MakeMonoidMap f _ _).
+  - constructor. exact h.
+  - constructor. exact k.
+Defined.
+
+Definition MonoidMapOfMeet {M : Monoid} (P : MeetSemilattice)
+    `{!HasTop P} (f : M →r P)
+    (h : ∀ x y, f (x ⋅ y) ≈S f x ⊓ f y)
+    (k : f 1 ≈S ⊤)
+  : MonoidMap M (MeetMonoid P)
+  := @MonoidMapOfJoin M (DualJoin P)
+    (BottomOfLeast (S := DualJoin P) ⊤ leq_top) f h k.
 
 (** ** Meet-Preserving Maps
 

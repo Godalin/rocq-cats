@@ -28,6 +28,86 @@ Arguments basisIndex _ {_}.
 Arguments basic {_ _} _.
 Arguments basis_refine {_ _} _ _ _.
 
+(** ** Generating a Topology from a Basis
+
+    A covering family of respectful predicates generates a
+    topology when any two basic neighborhoods of a point
+    admit a common basic refinement there. *)
+
+(** ** 从基生成拓扑
+
+    一族保相等的谓词覆盖所有点，且每点的任意两个基本邻域
+    在该点有共同的基本加细，就可用它生成拓扑。 *)
+
+Section Generated.
+Universes m.
+Context {X : SetC} {I : Type@{m}} (B : I → X → Type@{m})
+    (transport : ∀ i x y, x ≈S y → B i x → B i y)
+    (cover : ∀ x, ∃ i, B i x)
+    (refine_inter : ∀ i j x, B i x → B j x →
+      ∃ k, B k x ∧ entails X (B k) (λ y, B i y ∧ B j y)).
+
+Definition basis_open (U : X → Type@{m})
+  := ∀ x, U x → ∃ i, B i x ∧ entails X (B i) U.
+
+Definition BasisSpace
+  : TopSpace@{_ _ m _}.
+Proof.
+  refine (MakeTopSpace X
+    {|is_open := basis_open
+    ; open_ext := _
+    ; open_transport := _
+    ; open_full := _
+    ; open_inter := _
+    ; open_union := _
+    |}).
+  - intros U V e h x v.
+    destruct (h x (snd (e x) v)) as [i [b k]].
+    exists i. exact (b, λ y a, fst (e y) (k y a)).
+  - intros U h x y e u. destruct (h x u) as [i [b k]].
+    exact (k y (transport i x y e b)).
+  - intros x _. destruct (cover x) as [i p].
+    exists i. exact (p, λ _ _, tt).
+  - intros U V h k x [u v].
+    destruct (h x u) as [i [p a]], (k x v) as [j [q b]].
+    destruct (refine_inter i j x p q) as [l [w c]].
+    exists l. split; [exact w|]. intros y t.
+    exact (a y (fst (c y t)), b y (snd (c y t))).
+  - intros J U h x [j u]. destruct (h j x u) as [i [b k]].
+    exists i. exact (b, λ y a, (j; k y a)).
+Defined.
+
+Definition BasicOpen (i : I)
+  : OpenSet BasisSpace.
+Proof.
+  refine (MakeOpenSet _ (B i) _). constructor.
+  intros x b. exists i. exact (b, λ _ a, a).
+Defined.
+
+Definition BasisSpace_HasBasis
+  : HasBasis BasisSpace.
+Proof.
+  refine {|basisIndex := I; basic := BasicOpen; basis_refine := _|}.
+  intros U. exact (@openness BasisSpace U _).
+Defined.
+
+End Generated.
+
+(** Basic tests suffice to compare points by specialization. *)
+
+(** 用基本开集即可判定特化关系。 *)
+
+Lemma basis_specialization {X : TopSpace} `{!HasBasis X} (x y : X)
+  : specializes x y ↔ (∀ i, basic i x → basic i y).
+Proof.
+  split.
+  - intros p i. exact (p _ (@openness _ (basic i) _)).
+  - intros h U k u.
+    destruct (basis_refine (MakeOpenSet X U {|openness := k|}) x u)
+      as [i [b a]].
+    exact (a y (h i b)).
+Qed.
+
 (** Principal upper sets form a basis when points and comparisons
     fit the membership universe. *)
 
@@ -147,6 +227,24 @@ Proof.
 Defined.
 
 End Interiors.
+
+(** The closure of a singleton is the lower set of that point
+    in the specialization preorder. *)
+
+(** 单点集的闭包就是该点在特化预序下的主下集。 *)
+
+Lemma TopClos_point {X : TopSpace} `{!HasBasis X} (x y : X)
+  : TopClos (λ z, z ≈S y) x ↔ specializes x y.
+Proof.
+  split.
+  - intros h U u p.
+    destruct (fst (TopClos_iff _ x) h
+      (MakeOpenSet X U {|openness := u|}) p) as [z [a e]].
+    exact (open_transport u e a).
+  - intro h. apply (snd (TopClos_iff _ x)).
+    intros U p. exists y.
+    exact (h _ (@openness X U _) p, reflexivity y).
+Qed.
 
 (** ** Recovering a Space from Specialization
 

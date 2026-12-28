@@ -75,6 +75,27 @@ as truth values. Pulling back its generic open classifies opens without
 deciding membership. Sobriety means each frame point is evaluation at a
 unique point up to the specified equality.
 
+### From Rings to Spaces
+
+The [prime ideals](../../theories/Algebra/Ring/Prime.v) of a commutative
+ring form a poset under inclusion. Contraction along a ring map preserves
+inclusion. The [Zariski spectrum](../../theories/Topology/Spectrum.v)
+turns contraction into a continuous map in the opposite direction,
+giving `SpectrumF` from the opposite of `CommRingCat` to `TopCat`.
+
+The basic open $D(a)$ consists of the primes avoiding $a$.
+`DistinguishedMap` is a monoid homomorphism from multiplication
+to the [meet monoid](../../theories/Order/Semilattice.v) of opens.
+Thus $D(ab) = D(a) \cap D(b)$ and $a \mid b$ implies $D(b) \subseteq D(a)$.
+The specialization comparison $P \leq Q$ means that every basic open
+containing $P$ contains $Q$. It follows from $Q \subseteq P$. The
+converse recovers membership in $P$ up to double negation, and gives
+inclusion when membership in $P$ is stable.
+
+In the [integer spectrum](../../theories/Data/Integer/Spectrum.v),
+the zero ideal is a generic point. Every open containing $(2)$ contains
+$(0)$, while $D(2)$ contains $(0)$ and excludes $(2)$.
+
 ### Domain theory
 
 - [Directed completeness](../../theories/DomainTheory/Core.v) uses inhabited
