@@ -1,14 +1,15 @@
-From Cats.CHL.Theory Require Import Free.
+From Cats.CHL.Theory Require Import Decision.
+From Cats.Set Require Import Decision.
 From Cats.CHL.Simple Require Import Initial.
 From Cats.Cat Require Import
   Core
   Natural
   CatCat
-  CCC.Model
+  Functor.Core
+  CCC.Free
   CCC.Core
   CCC.Functor
-  CCC.Category
-  Functor.Core.
+  CCC.Category.
 
 Section Bounds.
 Universes b h e l.
@@ -72,3 +73,54 @@ Example comparison_triangle
     ≈ (CHLModelIso B).1 ∘ (DeductionProofModelIso B).1
   := chl_triangle B.
 End FreeBounds.
+
+Section FreeTests.
+Universes b e l.
+Constraint Set < b, b < e, e < l.
+Context (B : Type@{b}) (d : ∀ x y : B, Decision (x = y)).
+Let M := DeductionModel B : CCCModel@{b l b b e} B.
+
+Example free_proofs {X Y : M} (p q : Hom X Y)
+  : Decision (p ≈ q)
+  := initial_map_decision (DeductionModel_initial B) d p q.
+
+Example universal_deductions
+  : is_universal_arrow CCCForgetF (A := M) (GenDiagram M)
+  := initial_universal_diagram M (DeductionModel_initial B).
+
+Example explicit_and_universal
+  : fmap (GenDiagramF B) (CHLModelIso B).1
+    ≈ (initial_unique (GenDiagramF_initial (ProofModel_initial B))
+        (GenDiagramF_initial (CtxModel_initial B))).1.
+Proof.
+  apply initial_arrow_eq. apply GenDiagramF_initial, ProofModel_initial.
+Qed.
+
+End FreeTests.
+
+Section Compute.
+Let d (x y : bool) : Decision (x = y).
+Proof. apply decision_of_sumbool. decide equality. Defined.
+
+Let A := ty_base true.
+Let M := ExprModel bool.
+Let X := ty_prod A A.
+Let p : Hom[M] X A := e_fst.
+Let q : Hom[M] X A := e_snd.
+
+Example distinct_projections
+  : match initial_map_decision (ExprModel_initial bool) d p q with
+    | inl _ => false
+    | inr _ => true
+    end = true
+  := eq_refl.
+
+Example product_beta
+  : match initial_map_decision (ExprModel_initial bool) d
+      (e_sub e_fst (e_pair p q)) p with
+    | inl _ => true
+    | inr _ => false
+    end = true
+  := eq_refl.
+
+End Compute.

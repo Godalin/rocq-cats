@@ -363,6 +363,21 @@ translation after changing presentations. The theorem `chl_triangle`
 extends this equality through context packing. Both equalities
 include the comparison triangles on generators.
 
+### Free objects for discrete generators
+
+[GenDiagramF](../../theories/Cat/CCC/Free.v) maps a chosen
+interpretation of $B$ to the corresponding structured arrow from
+`DiscreteCat B` to `CCCForgetF`. Each model map supplies exactly
+the components of the comparison on this discrete source.
+`GenDiagramF_initial` sends an initial model to an initial
+structured arrow. The [test](../../tests/CHL/Theory.v) identifies
+the image of the explicit CHL map with the arrow supplied by
+initiality in that comma category.
+
+This gives the universal arrows of [#34](https://github.com/Godalin/rocq-cats/issues/34)
+on discrete inputs. Constructing a global left adjoint to
+`CCCForgetF` would require them for every category.
+
 ## Categorical normalization
 
 [Relative normalization (#75)](https://github.com/Godalin/rocq-cats/issues/75)
@@ -458,3 +473,17 @@ Before quotation, `free_relative_glued` relates each readback
 component to the semantic value on raw worlds. Quoting this pair
 gives `free_relative_agreement` in substitution equality. Neither
 branch needs correctness of the earlier Kripke normalizer.
+
+### Deciding equations in other free presentations
+
+[Decision](../../theories/CHL/Theory/Decision.v) uses a specified
+initiality witness for any model on $B$. Its comparison with the
+context model reflects hom equality. The theorem `initial_map_nf`
+identifies that equality with pointwise tree equality after relative
+normalization. Given decidable equality on $B$, `initial_map_decision`
+decides it by the existing substitution procedure. In particular,
+this works for the bare deductive and equational presentations.
+[Computation tests](../../tests/CHL/Theory.v) distinguish the two
+projections at a repeated type and accept the product β equation.
+Arbitrary axioms provide no such initiality witness in the category
+of all models on $B$.

@@ -30,3 +30,4 @@ Relative/Gluing.v
 Relative/Correctness.v
 Relative/Sound.v
 Relative/Agreement.v
+Theory/Decision.v
