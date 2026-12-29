@@ -21,3 +21,6 @@ Theory/Change.v
 Theory/Correspondence.v
 Theory/Comparison.v
 Theory/Free.v
+Relative/Raw.v
+Relative/Tuples.v
+Relative/Comparison.v
