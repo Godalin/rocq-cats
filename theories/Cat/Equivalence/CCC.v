@@ -6,6 +6,7 @@ From Cats Require Import
   Cat.Functor.Product
   Cat.Functor.Cartesian
   Cat.CCC.Functor
+  Cat.CCC.Category
   Cat.Natural
   Cat.CatCat
   Cat.CCC.Core
@@ -252,3 +253,20 @@ Definition EquivalenceInvCCCF {C : CCC} {D : Cat}
   : CCCFct (EquivalenceCCC e) C
   := QuasiInvCCCF (C := EquivalenceCCC e)
       (snd e.2.2) (fst e.2.2).
+
+(** An equivalence lifts to an isomorphism of the given CCCs.
+    Both functors retain their original action. Their inverse
+    laws already have the equality required by [CCCCat]. *)
+
+(** 等价可提升为给定笛卡尔闭范畴之间的同构。两个函子保留
+    原有作用，互逆律已使用 [CCCCat] 要求的相等。 *)
+
+Definition EquivalenceCCCIso {C D : CCC}
+    (e : (C : Cat) ≅[CatCat] (D : Cat))
+  : C ≅[CCCCat] D.
+Proof.
+  destruct e as [F [G [u v]]].
+  exists (@QuasiInvCCCF C D F G u v),
+    (@QuasiInvCCCF D C G F v u).
+  split; [exact u|exact v].
+Defined.
