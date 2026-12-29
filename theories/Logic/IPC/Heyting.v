@@ -79,7 +79,7 @@ Proof.
   - transitivity (interpret B); [exact IHd|apply leq_join_r].
   - transitivity (premises Γ ⊓ (interpret A ⊔ interpret B)).
     + apply leq_meet; [reflexivity|exact IHd1].
-    + rewrite imply_distributes. apply join_leq; assumption.
+    + apply (meet_join_cases (P := H)); assumption.
   - apply leq_imply. exact IHd.
   - transitivity ((interpret A ⇒ₕ interpret B) ⊓ interpret A).
     + apply leq_meet; assumption.

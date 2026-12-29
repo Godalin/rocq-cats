@@ -95,6 +95,31 @@ Definition imply_galois {P : Preorder} `{!HasMeet P}
     将下确界移至比较的另一侧即可应用上确界的泛性质。
     因此海廷代数无需额外给出分配律见证。 *)
 
+(** Case analysis under a shared assumption. Keep the map
+    transparent so a proof can compute its chosen branch. *)
+
+(** 在共同假设下分类讨论。保持映射透明，证明才能算出所选分支。 *)
+
+Definition meet_join_cases {P : Preorder} `{!HasMeet P}
+    `{!HasJoin P} `{!HasImplication P} {x y z u : P}
+    (f : x ⊓ y ≤ u) (g : x ⊓ z ≤ u)
+  : x ⊓ (y ⊔ z) ≤ u.
+Proof.
+  assert (swap : ∀ a b : P, a ⊓ b ≤ b ⊓ a).
+  { exact (λ a b, leq_meet (meet_leq_r a b) (meet_leq_l a b)). }
+  transitivity ((y ⊔ z) ⊓ x).
+  - apply swap.
+  - apply imply_leq, join_leq; apply leq_imply.
+    + exact (transitivity (swap y x) f).
+    + exact (transitivity (swap z x) g).
+Defined.
+
+(** In a poset, case analysis gives one bound and monotonicity
+    gives the other. Antisymmetry yields distributivity. *)
+
+(** 在偏序中，分类讨论和单调性各给出一个方向的界，
+    由反对称性得到分配律。 *)
+
 Section Distributivity.
 Context {P : Poset} `{!HasMeet P} `{!HasJoin P} `{!HasImplication P}.
 
@@ -102,9 +127,7 @@ Lemma imply_distributes (x y z : P)
   : x ⊓ (y ⊔ z) ≈S (x ⊓ y) ⊔ (x ⊓ z).
 Proof.
   apply leq_antisym.
-  - rewrite meet_comm. apply imply_leq, join_leq; apply leq_imply.
-    + rewrite meet_comm. apply leq_join_l.
-    + rewrite (meet_comm z x). apply leq_join_r.
+  - apply meet_join_cases; [apply leq_join_l | apply leq_join_r].
   - apply join_leq; apply meet_monotone;
       [reflexivity | apply leq_join_l | reflexivity | apply leq_join_r].
 Qed.
@@ -134,7 +157,7 @@ Context (P : Preorder) `{!HasMeet P}.
 
 Definition implication_iff_exp {x y e : P} (ev : e ⊓ x ≤ y)
   : is_implication x y e
-    ↔ @is_exp (OrderCat P) (OrderCat_HasProduct P) x y e ev.
+    ↔ @is_exp (OrderCatAt P) (OrderCat_HasProduct P) x y e ev.
 Proof.
   split.
   - intros H z f. exists (fst (H z) f).
@@ -147,7 +170,7 @@ Defined.
 
 Definition OrderCat_HasExponential `{!HasImplication P}
   : HasExponential (OrderCat_HasProduct P)
-  := @Build_HasExponential (OrderCat P) (OrderCat_HasProduct P)
+  := @Build_HasExponential (OrderCatAt P) (OrderCat_HasProduct P)
        (λ y x, x ⇒ₕ y) imply_eval
        (λ x y, fst (implication_iff_exp (imply_eval x y))
          (imply_universal x y)).

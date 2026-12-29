@@ -29,7 +29,7 @@ Local Open Scope order_scope.
 
 Definition meet_iff_product (P : Preorder) {x y m : P}
     (p : m ≤ x) (q : m ≤ y)
-  : is_meet x y m ↔ @is_product (OrderCat P) x y m p q.
+  : is_meet x y m ↔ @is_product (OrderCatAt P) x y m p q.
 Proof.
   split.
   - intros H z f g. exists (snd H z f g).
@@ -47,7 +47,7 @@ Definition join_iff_coproduct (P : Preorder) {x y j : P}
   := @meet_iff_product P^od x y j i k.
 
 Definition top_iff_terminal (P : Preorder) (t : P)
-  : is_top t ↔ @is_terminal (OrderCat P) t.
+  : is_top t ↔ @is_terminal (OrderCatAt P) t.
 Proof.
   split.
   - intros H x. exists (H x). split; [exact I | intros f _; exact tt].
@@ -72,9 +72,9 @@ Section Choices.
 Context (P : Preorder).
 
 Definition OrderCat_HasProduct `{!HasMeet P}
-  : HasProduct (OrderCat P)
+  : HasProduct (OrderCatAt P)
   :=
-  {|Prod (x y : OrderCat P) := x ⊓ y
+  {|Prod (x y : OrderCatAt P) := x ⊓ y
   ; π1 x y := meet_leq_l x y
   ; π2 x y := meet_leq_r x y
   ; product_universal x y :=
@@ -91,9 +91,9 @@ Definition HasMeetOfProduct `{!HasProduct (OrderCat P)}
   |}.
 
 Definition OrderCat_HasTerminal `{!HasTop P}
-  : HasTerminal (OrderCat P)
+  : HasTerminal (OrderCatAt P)
   :=
-  {|Term := (top : OrderCat P)
+  {|Term := (top : OrderCatAt P)
   ; terminal_universal := fst (top_iff_terminal P top) leq_top
   |}.
 

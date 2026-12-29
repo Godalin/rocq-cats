@@ -21,6 +21,15 @@ Local Open Scope order_scope.
     一个预序对应的薄范畴以每个比较见证为箭头。预序范畴则以保相等的单调
     映射为箭头，使用目标广集中的逐点相等。 *)
 
+(** The flexible version shares the ambient Hom equality
+    bound with categories that need not be thin. *)
+
+(** 可调版本与任意范畴共用态射相等的宇宙界。 *)
+
+Definition OrderCatAt (P : Preorder)
+  : Cat
+  := PreorderThinCatAt (@leq P _).
+
 Definition OrderCat (P : Preorder) : Cat
   := PreorderThinCat (@leq P _).
 
