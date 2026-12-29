@@ -281,6 +281,35 @@ bottom and join. Extending the proof-tree correspondence to full IPC
 still requires sum and empty types, their eliminations, commuting
 conversions and a bicartesian closed syntax category.
 
+## Normal forms across the correspondence
+
+[NormalForms.v](../../theories/CHL/Simple/NormalForms.v) transports
+the existing normalization algorithm across the CHL comparisons.
+Ordinary substitution can put an abstraction at the head of an
+application. On a normal tree $n$ the action of a substitution
+$\sigma$ therefore computes
+
+$$
+n[\sigma]_{\mathrm{nf}} =
+\mathrm{nf}(\mathrm{embed}(n)[\sigma]).
+$$
+
+Soundness of normalization and invariance under βη equality give
+the presheaf laws as structural equalities of trees. Restriction to
+renamings recovers the original normal-form presheaf by identity
+maps. Over all substitutions the three comparisons in `Psh (CtxCat B)`
+are `proof_normal_iso`, `term_normal_iso` and `arrow_normal_iso`.
+The lemma `open_arrow_normal` shows that translating an open proof
+through the CCCs and then normalizing yields exactly the same tree
+as decoding and normalizing it directly.
+
+With decidable atom equality, `proof_eq_decision` decides the proof
+equations and `sub_tm_eq_decision` decides arrow equality in both
+syntactic categories of types and contexts. The
+[tests](../../tests/CHL/NormalForms.v) distinguish repeated inputs
+and compute across a newly created redex. These decisions concern
+the free syntax. They make no claim about arbitrary additional axioms.
+
 ## Further work
 
 - [Theory translations (#74)](https://github.com/Godalin/rocq-cats/issues/74)
@@ -289,7 +318,6 @@ conversions and a bicartesian closed syntax category.
   The general case must specify how translations interact with CCC
   functors that preserve the chosen operations up to isomorphism.
 - [Categorical normalization (#75)](https://github.com/Godalin/rocq-cats/issues/75)
-  can use `OpenArrowN_coherence` to compare the proof and arrow
-  presentations. The present isomorphisms work with βη equality.
-  Comparing chosen raw normal forms needs further arguments, including
-  the distinction between renamings and arbitrary substitutions.
+  also asks for an independent construction using relative
+  universality. The transport above starts from the existing
+  normalizer. Its correctness cannot justify that independent step.
