@@ -31,6 +31,7 @@ theories/Algebra
 theories/Order
 theories/Topology
 theories/Logic
+theories/CHL
 theories/DomainTheory
 theories/Set
 theories/Data

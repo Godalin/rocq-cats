@@ -1,0 +1,203 @@
+# Curry–Howard–Lambek for simple types
+
+[Tracking issue #73](https://github.com/Godalin/rocq-cats/issues/73)
+
+For atoms in $B$, truth, conjunction and implication, the library
+constructs two isomorphisms and their composite in
+[CCCCat](../../theories/Cat/CCC/Category.v).
+
+```coq
+CurryHowardIso B
+  : ProofCat_CCC B ≅[CCCCat] TyCat_CCC B
+HowardLambekIso B
+  : TyCat_CCC B ≅[CCCCat] CtxCat_CCC B
+CurryHowardLambekIso B
+  : ProofCat_CCC B ≅[CCCCat] CtxCat_CCC B
+```
+
+The arrows preserve terminal objects, products and exponentials up to
+the specified comparisons. Inverse laws in this category are natural
+isomorphisms. For instance, a context is isomorphic to the singleton
+context containing its iterated product. They can have different lengths.
+
+## Five levels of the correspondence
+
+| Ambient category | What the isomorphism records |
+| --- | --- |
+| `SetCat` | Individual proofs and terms, first as raw trees and then with βη equality |
+| `Psh (CtxCat B)` | The same correspondence for open proofs, natural in substitutions |
+| `CatCat` | Cut and substitution as composition |
+| `CCCCat` | Preservation of the chosen cartesian closed structure |
+| `CCCModelCat B` | A common free model with specified comparisons on generators |
+
+## The free model
+
+In [CCC.Model](../../theories/Cat/CCC/Model.v), an object $X$ consists of
+a CCC and a family $I_X$ interpreting the generators $B$. A map from
+$X$ to $Y$ consists of a CCC functor $F$ and isomorphisms
+$\beta_b : I_Y(b) \cong F(I_X(b))$. Equality with a second map
+$(G,\gamma)$ requires a natural isomorphism $\alpha : F \cong G$
+that respects those choices at every generator.
+
+$$
+\alpha_{I_X(b)} \circ \beta_b \approx \gamma_b.
+$$
+
+[Initial.v](../../theories/CHL/Simple/Initial.v) proves the three
+initiality statements at common universe bounds.
+
+```coq
+TyModel_initial B    : @is_initial (CCCModelCat B) (TyModel B)
+ProofModel_initial B : @is_initial (CCCModelCat B) (ProofModel B)
+CtxModel_initial B   : @is_initial (CCCModelCat B) (CtxModel B)
+```
+
+1. The [free CCC comparison](../../theories/STLC/Free.v) extends
+   prescribed generator isomorphisms. For the type model this gives
+   uniqueness of the recursive interpretation into every model.
+2. The explicit translations lift to model isomorphisms. The proof
+   and type models agree on atomic codes. Packing a singleton context
+   introduces a terminal factor, so the reverse map uses the context
+   packing isomorphism at each generator.
+3. Transport initiality from the type model along these isomorphisms.
+   Apply `initial_unique` to obtain `CHLInitialIso`. The lemmas
+   `CHLInitialIso_forward` and `CHLInitialIso_inverse` identify its two
+   arrows with those of the explicit `CHLModelIso` in the model category.
+
+This proof uses the explicit translations to establish two of the
+initiality results. The agreement then follows from uniqueness.
+Forgetting generators with `CCCModelForgetF` recovers the composite
+in `CCCCat`. Forgetting the chosen operations with `CCCForgetF` gives
+the two arrows of [CHLCategoryIso](../../theories/CHL/Simple/Coherence.v)
+in `CatCat`.
+
+The universal map also has a computational interpretation.
+`ProofModelMap_eval` identifies its action on a proof with direct
+evaluation of that proof in the target model, assigning the identity
+to its single assumption.
+
+## What the arrows compute
+
+| Category | Objects | Arrows | Composition |
+| --- | --- | --- | --- |
+| [ProofCat](../../theories/CHL/Simple/ProofCategory.v) | Formulas coded by simple types | Certified IPC derivations from one premise, modulo proof equations | IPC cut |
+| [TyCat](../../theories/STLC/TypeCategory.v) | Simple types | Substitutions between singleton contexts, modulo pointwise βη | Substitution |
+| [CtxCat](../../theories/STLC/Category.v) | Finite typed contexts | Simultaneous substitutions, modulo pointwise βη | Substitution |
+
+Take a proof of $A \land A \vdash A$. Its translation assigns the
+decoded term to the only variable of the target context. Projecting on
+the left gives the first projection of the source variable. Projecting
+on the right gives the second. For atomic $A$ the two arrows remain
+distinct, as the [regression](../../tests/CHL/Simple.v) shows by
+normalization. The inverse reads the assigned term and translates it
+back into an IPC derivation.
+
+[ProofCategory.v](../../theories/CHL/Simple/ProofCategory.v) proves
+the functor laws and inverse laws for proofs and types.
+[CurryHoward.v](../../theories/CHL/Simple/CurryHoward.v) transports
+the chosen CCC operations from types to proofs. The generic
+[EquivalenceCCCIso](../../theories/Cat/Equivalence/CCC.v) lifts both
+this equivalence and the [type/context equivalence](../../theories/STLC/ContextEquivalence.v).
+[Lambek.v](../../theories/CHL/Simple/Lambek.v) composes the results.
+
+When the three CCCs are already fixed by separate local definitions,
+checking the composite directly against those endpoints can be slow.
+The [strict universe test](../../tests/CHL/Simple.v) checks each
+factor against the chosen middle category first.
+
+```coq
+Let ch : P ≅[CCCCat] T := CurryHowardIso V.
+Let hl : T ≅[CCCCat] C := HowardLambekIso V.
+
+Example staged_comparison
+  : P ≅[CCCCat] C
+  := iso_trans ch hl.
+```
+
+## Proof identity
+
+1. [Core.v](../../theories/CHL/Simple/Core.v) translates types,
+   contexts, variable positions and terms to existing IPC syntax.
+   [Fragment.v](../../theories/CHL/Simple/Fragment.v) checks every rule
+   and intermediate formula. Even the argument formula hidden by
+   implication elimination must belong to the fragment.
+2. [Raw.v](../../theories/CHL/Simple/Raw.v) gives
+   `raw_curry_howard_iso Γ A` in `SetCat`. Raw proofs compare their
+   underlying trees. Different certificates of one tree decode to the
+   same term. Redexes survive both translations.
+3. [Substitution.v](../../theories/CHL/Simple/Substitution.v) proves
+   that decoding commutes with simultaneous substitution. Under a
+   binder, replacements are weakened and the new assumption maps to
+   itself. The underlying tree of `proof_cut` computes to IPC cut.
+4. [Equivalence.v](../../theories/CHL/Simple/Equivalence.v) generates
+   `ProofEq` directly from tree identity, symmetry, transitivity,
+   congruence, uniqueness at truth and the βη laws. The two translations
+   preserve and reflect these equations. The resulting
+   `proof_term_iso Γ A` compares the proof and term setoids.
+
+## Arbitrary contexts
+
+For $C = \mathrm{CtxCat}(B)$ the following isomorphisms in
+[Presheaf.v](../../theories/CHL/Simple/Presheaf.v) express naturality
+in the context. Substitution acts on proofs by replacing assumptions
+with the IPC proofs of the assigned terms. It acts on the representable
+presheaf by precomposition.
+
+```coq
+proof_term_psh_iso A
+  : ProofPsh A ≅[Psh C] TmSubstitutionPsh A
+term_representation_iso A
+  : TmSubstitutionPsh A ≅[Psh C] @ℎ2F C (∅ ▻ A)
+proof_representation_iso A
+  : ProofPsh A ≅[Psh C] @ℎ2F C (∅ ▻ A)
+```
+
+The second map reverses the existing [singleton representation](../../theories/STLC/TermPresheaf.v).
+For a single premise, `singleton_coherence` proves by reflexivity
+that the presheaf and CCC routes compute the same substitution.
+
+[Coherence.v](../../theories/CHL/Simple/Coherence.v) extends this
+agreement to every context. For $p : \Gamma \vdash A$, substitute the
+projections out of the packed product to get a single-premise proof.
+Translate it by the CCC functor, then precompose with packing.
+The result is a natural transformation `OpenArrowN A`.
+Its equality with the forward map of `proof_representation_iso A`
+follows by naturality along unpacking and the packing inverse law.
+Both presheaves use the same base, so no change of base is needed.
+
+## Models and scope
+
+[Semantics.v](../../theories/CHL/Simple/Semantics.v) interprets each
+proof rule directly in any CCC equipped with an assignment of atoms.
+By `proof_interp_decode` this agrees with interpreting the decoded
+term. [Term completeness](../../theories/STLC/Equational.v) then gives
+
+```coq
+proof_soundness_iff_completeness p q
+  : ProofEq p q ↔ ProofModelEq p q
+```
+
+The right side quantifies over all assignments in all CCCs at a bound
+containing the syntactic model. The two implications are Type-valued.
+The tests separate the syntax, equality and law universes. No decision
+procedure for equality of atoms is required.
+
+Full IPC admits detours through disjunction or falsity even when the
+endpoints are simple. Extending the isomorphism to those proofs requires
+sum and empty types, their eliminations, commuting conversions and a
+bicartesian closed syntax category. A separate inhabitation question
+asks only for a term given an unrestricted proof of a simple sequent.
+That weaker statement would allow changing the original proof tree.
+
+## Further work
+
+- [Theory translations (#74)](https://github.com/Godalin/rocq-cats/issues/74)
+  will vary signatures, primitive operations and equations. The three
+  initial models here give the fixed-generator comparison to recover.
+  The general case must specify how translations interact with CCC
+  functors that preserve the chosen operations up to isomorphism.
+- [Categorical normalization (#75)](https://github.com/Godalin/rocq-cats/issues/75)
+  can use `OpenArrowN_coherence` to compare the proof and arrow
+  presentations. The present isomorphisms work with βη equality.
+  Comparing chosen raw normal forms needs further arguments, including
+  the distinction between renamings and arbitrary substitutions.

@@ -57,6 +57,12 @@ the bundled maps assert neither equality of witnesses nor inverse laws.
 No untyped syntax, normalization, decidable equality, or additional axiom
 is required.
 
+The [Curry–Howard–Lambek correspondence](CurryHowardLambek.md)
+compares individual IPC proof trees, terms and substitutions.
+It gives both an [isomorphism of CCCs](../../theories/CHL/Simple/Lambek.v)
+and a [presheaf representation](../../theories/CHL/Simple/Presheaf.v)
+natural in arbitrary contexts. The two maps agree on single premises.
+
 The flat modules [Equational](../../theories/STLC/Equational.v) and
 [Inhabitation](../../theories/STLC/Inhabitation.v) share the syntactic CCC and
 comparison theory; each states soundness and completeness for its own goal.

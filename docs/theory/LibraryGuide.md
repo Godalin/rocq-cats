@@ -195,6 +195,14 @@ replaces these occurrences by derivations and gives the cut rule.
 The family `L` in `Γ ⊢ₚ[L] A` specifies extra axioms of the object
 language. IPC uses the empty family, written `Γ ⊢ᵢ A`.
 
+The [Curry–Howard translation](../../theories/CHL/Simple/Core.v)
+reads a simply typed term as an IPC derivation. It preserves the
+position of each variable, including repeated assumptions.
+[Raw syntax](../../theories/CHL/Simple/Raw.v) gives an
+isomorphism with certified proof trees. Modulo the proof equations,
+[Curry–Howard–Lambek](CurryHowardLambek.md) identifies the proof,
+type and context categories in `CCCCat`.
+
 In the [Heyting interpretation](../../theories/Logic/IPC/Heyting.v),
 the conjunction of the premises lies below the conclusion. Implication
 introduction uses the right adjoint to meet. For the converse,

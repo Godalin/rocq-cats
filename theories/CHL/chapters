@@ -1,0 +1,12 @@
+Simple/Core.v
+Simple/Fragment.v
+Simple/Raw.v
+Simple/Substitution.v
+Simple/Equivalence.v
+Simple/ProofCategory.v
+Simple/CurryHoward.v
+Simple/Presheaf.v
+Simple/Lambek.v
+Simple/Semantics.v
+Simple/Coherence.v
+Simple/Initial.v

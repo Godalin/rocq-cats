@@ -13,6 +13,7 @@ and explains where the abstract constructions meet their concrete models.
 | Structured categories | [CCC equations](theory/CCCStructure.md), [universes](theory/StructureUniverses.md), [two-dimensional structure](theory/TwoCategories.md) |
 | Computational effects | [Monad, Applicative, Arrow and Freyd categories](theory/ComputationalEffects.md), [recovery](theory/ComputationalEffects.md#what-recovery-preserves), [exchange](theory/ComputationalEffects.md#when-order-is-irrelevant) and [free constructions](theory/ComputationalEffects.md#free-constructions) |
 | Syntax and semantics | [CCC and STLC](theory/CCCAndSTLC.md), [families and slices](theory/FamiliesAndSlices.md), [categories with families](theory/CwFDesign.md), [recovering context extension](theory/CwFRecovery.md) |
+| Propositional logic | [Calculi and decision procedures](theory/LibraryGuide.md#logic-at-a-glance), [Curry–Howard–Lambek](theory/CurryHowardLambek.md) |
 
 ## Development standards
 
