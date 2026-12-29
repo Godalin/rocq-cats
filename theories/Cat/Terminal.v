@@ -101,6 +101,18 @@ Tactic Notation "elim_terminal" constr(H) "as" ident(h) :=
   destruct H as (h & Hh_unique);
   rewrite unique_element_iff in Hh_unique.
 
+(** Any two arrows into a terminal object agree. *)
+
+(** 指向终对象的任意两条平行态射相等。 *)
+
+Lemma terminal_arrow_eq {X T : C}
+    (HT : is_terminal T) (f g : Hom X T)
+  : f ≈ g.
+Proof.
+  elim_terminal (HT X) as h.
+  transitivity h; [apply Hh_unique | symmetry; apply Hh_unique].
+Qed.
+
 (** Every endomorphism of a terminal object equals its identity. *)
 
 (** 终对象的每个自同态射都等于其恒等态射。 *)
@@ -108,13 +120,7 @@ Tactic Notation "elim_terminal" constr(H) "as" ident(h) :=
 Proposition term_id {T : C}
   : is_terminal T
   → ∀ h : Hom T T, h ≈ id.
-Proof.
-  intros HT h.
-  elim_terminal (HT T) as hu.
-  pose (Hid := Hhu_unique id).
-  pose (Hh := Hhu_unique h).
-  transitivity hu; [exact Hh | symmetry; exact Hid].
-Qed.
+Proof. intros HT h. apply terminal_arrow_eq. exact HT. Qed.
 
 (** Two terminal objects are isomorphic through their universal arrows. *)
 
@@ -220,6 +226,28 @@ Context {C : Cat}.
 
 Definition is_initial (X : C)
   := @is_terminal (op C) X.
+
+(** Transport initiality by terminality in the opposite category. *)
+
+(** 在反范畴中沿同构运输终性，得到始性的运输。 *)
+
+Definition initial_iso {X Y : C} (HX : is_initial X) (i : X ≅ Y)
+  : is_initial Y.
+Proof.
+  apply (@terminal_iso (C^op) X Y HX).
+  exists i.2.1, i.1. split.
+  - exact (fst i.2.2).
+  - exact (snd i.2.2).
+Defined.
+
+(** Arrows out of an initial object agree at every target. *)
+
+(** 从始对象到同一目标的态射相等。 *)
+
+Lemma initial_arrow_eq {X Y : C}
+    (HX : is_initial X) (f g : Hom X Y)
+  : f ≈ g.
+Proof. exact (@terminal_arrow_eq (C^op) Y X HX f g). Qed.
 
 Context `{HI : !HasInitial C}.
 
