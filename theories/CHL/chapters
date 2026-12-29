@@ -10,3 +10,5 @@ Simple/Lambek.v
 Simple/Semantics.v
 Simple/Coherence.v
 Simple/Initial.v
+Simple/Provability.v
+Simple/Lindenbaum.v
