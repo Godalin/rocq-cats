@@ -363,9 +363,78 @@ translation after changing presentations. The theorem `chl_triangle`
 extends this equality through context packing. Both equalities
 include the comparison triangles on generators.
 
-## Further work
+## Categorical normalization
 
-- [Categorical normalization (#75)](https://github.com/Godalin/rocq-cats/issues/75)
-  also asks for an independent construction using relative
-  universality. The transport above starts from the existing
-  normalizer. Its correctness cannot justify that independent step.
+[Relative normalization (#75)](https://github.com/Godalin/rocq-cats/issues/75)
+uses three categories with the same contexts.
+
+| Category | Arrows | Equality |
+| --- | --- | --- |
+| `RenamingCat` | variable assignments | pointwise variable equality |
+| `RawCtxCat` | simultaneous substitutions | pointwise tree equality |
+| `CtxCat` | simultaneous substitutions | pointwise βη derivations |
+
+[Raw](../../theories/CHL/Relative/Raw.v) factors the variable assignment
+functor through the raw category. The second functor is full. A raw
+projection of a pair is still a redex, so the raw syntax has no assumed
+CCC laws for its type constructors.
+
+### What is relative
+
+The formulation adapts [Berry and Fiore, §§5–6](https://arxiv.org/abs/2505.07780)
+to total setoid maps. It uses the data visible on the renaming
+restriction. The raw family $R$ supplies constructor and observation
+maps for each compound type in a target CCC. Write $V$ for ordinary
+CCC interpretation at the same atoms. At arrows the two comparisons
+obey
+
+$$
+q_{A \to B} = \mathsf{lam} \circ (q_B)^{u_A},
+\qquad
+u_{A \to B} = (u_B)^{q_A} \circ \mathsf{app}.
+$$
+
+The product equations use pairing and splitting. At unit quotation
+chooses the raw unit and reflection uses terminality. Both maps fix
+atomic types. These equations determine the components by induction
+for any set of atoms. Contexts present tuples of entries. Naturality
+at each variable selection determines the whole transformation from
+its singleton components. See [Tuples](../../theories/CHL/Relative/Tuples.v)
+and [Comparison](../../theories/CHL/Relative/Comparison.v).
+This characterization requires neither inverse laws nor substitution
+naturality for the two comparisons. It does not formalize the full
+PER-based notion of a Cartesian-pre-closed functor.
+
+### Computation and proofs
+
+[Yoneda](../../theories/CHL/Relative/Yoneda.v) instantiates the raw
+family with terms on **all raw substitution worlds**. A context is
+represented by its raw substitutions. In
+[Algorithm](../../theories/CHL/Relative/Algorithm.v) the computation is
+
+$$
+N(\sigma) = q_\Delta(\llbracket\sigma\rrbracket
+               (u_\Gamma(\mathrm{id}_\Gamma))).
+$$
+
+- `relative_nf_sub_complete` gives pointwise tree equality for
+  βη-equal substitutions by respectfulness in the presheaf CCC.
+- [Gluing](../../theories/CHL/Relative/Gluing.v) relates the quotient
+  term to the raw semantic value at each renaming world. At atoms
+  it retains a neutral head. At arrow types it tests every related
+  argument after every renaming. This is a logical relation with
+  computational witnesses.
+- [Correctness](../../theories/CHL/Relative/Correctness.v) proves the
+  fundamental lemma and gives a long normal tree, its exact raw
+  embedding and a βη derivation from the input. The presheaf
+  computation uses a common internal size bound. Conversion witnesses
+  may inhabit a larger universe.
+- Only [Agreement](../../theories/CHL/Relative/Agreement.v) imports
+  the earlier normalizer. Invariance and retraction on long forms
+  give `relative_nf t = embed_nf (nf t)`. The same equality holds
+  componentwise for substitutions and through the open proof
+  comparison. This is equality of the chosen representatives, with
+  no assertion about every path of directed reductions.
+
+[Examples](../../tests/CHL/Relative.v) compute by conversion and check
+the result at strictly separated syntax and conversion levels.

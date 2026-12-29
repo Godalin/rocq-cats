@@ -24,3 +24,8 @@ Theory/Free.v
 Relative/Raw.v
 Relative/Tuples.v
 Relative/Comparison.v
+Relative/Yoneda.v
+Relative/Algorithm.v
+Relative/Gluing.v
+Relative/Correctness.v
+Relative/Agreement.v
