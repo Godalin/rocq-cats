@@ -1,5 +1,9 @@
-From Cats.CHL.Relative Require Import Agreement.
-
+From Cats.CHL.Relative Require Import Sound Agreement.
+From Cats.Cat Require Import
+  CCC.Core
+  CCC.Functor
+  Presheaf.CartesianClosed
+  Presheaf.Exponential.
 
 #[local]
 Open Scope stlc_tm_scope.
@@ -29,6 +33,14 @@ Example relative_sub_trees (σ τ : Sub Γ Δ)
     (h : SubTmEq@{b e _} σ τ)
   : SubEq (relative_nf_sub σ) (relative_nf_sub τ)
   := relative_nf_sub_complete h.
+
+Example free_quotient (σ : Sub Γ Δ)
+  : SubTmEq@{b b _} (free_readback σ) (relative_nf_sub σ)
+  := free_relative_agreement σ.
+
+Example yoneda_preserves (C : CCC@{b e e e e})
+  : CCCFct C (Psh_CCC@{b e e e e _ _ _ _ _} C)
+  := EmbeddingCCCF C.
 
 End Bounds.
 

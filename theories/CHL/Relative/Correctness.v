@@ -102,13 +102,19 @@ Proof.
   - exact (snd (glued_comparison A) Γ (ne_var x)).
 Qed.
 
+Lemma glued_term {Γ A} (t : @Tm B Γ A)
+  : GluedAt A Γ t (raw_eval t).
+Proof.
+  refine (glued_eq A Γ _ t _ (tm_eq_of_eq (subst_id t)) _).
+  exact (glued_eval t Γ _ _ _ _ (glued_identity Γ)).
+Qed.
+
 Theorem relative_correct {Γ A} (t : @Tm B Γ A)
   : ∃ n : Nf Γ A, relative_nf t = embed_nf n
       ∧ TmEq@{b e _} t (embed_nf n).
 Proof.
   apply (fst (glued_comparison A)).
-  refine (glued_eq A Γ _ t _ (tm_eq_of_eq (subst_id t)) _).
-  exact (glued_eval t Γ _ _ _ _ (glued_identity Γ)).
+  exact (glued_term t).
 Defined.
 
 Definition relative_nf_sound {Γ A} (t : @Tm B Γ A)

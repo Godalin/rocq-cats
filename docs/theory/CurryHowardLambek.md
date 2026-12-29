@@ -438,3 +438,23 @@ $$
 
 [Examples](../../tests/CHL/Relative.v) compute by conversion and check
 the result at strictly separated syntax and conversion levels.
+
+### Free interpretation on quotient worlds
+
+[CartesianClosed](../../theories/Cat/Presheaf/CartesianClosed.v)
+proves that Yoneda preserves the chosen CCC structure when
+representables fit the common presheaf value bound. The inverse
+exponential comparison probes a family at the projections of a
+product and curries the result. The general readback lemma only
+needs a natural isomorphism to Yoneda.
+
+[Sound](../../theories/CHL/Relative/Sound.v) applies the ordinary
+free-CCC theorem to the Yoneda embedding of the quotient syntax
+after singleton inclusion. Context packing and the counit of
+`HowardLambekIso` extend this comparison to every context.
+This branch uses a common size for syntax and conversion.
+Readback gives the input up to βη. It need not select a long tree.
+Before quotation, `free_relative_glued` relates each readback
+component to the semantic value on raw worlds. Quoting this pair
+gives `free_relative_agreement` in substitution equality. Neither
+branch needs correctness of the earlier Kripke normalizer.

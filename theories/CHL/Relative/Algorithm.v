@@ -76,9 +76,13 @@ Proof.
   exact (sub_interp_proper I p Γ (u Γ Γ idSub)).
 Qed.
 
+Definition raw_eval {Γ A} (t : @Tm B Γ A)
+  : raw_values A Γ
+  := tm_interp I t Γ (u Γ Γ idSub).
+
 Definition relative_nf {Γ A} (t : @Tm B Γ A)
   : Tm Γ A
-  := raw_quote A Γ (tm_interp I t Γ (u Γ Γ idSub)).
+  := raw_quote A Γ (raw_eval t).
 
 Lemma relative_nf_component {Γ Δ : Ctx B} (σ : Sub Γ Δ) A x
   : relative_nf_sub σ A x = relative_nf (σ A x).

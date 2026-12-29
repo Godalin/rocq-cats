@@ -2,6 +2,7 @@ Core.v
 Elements.v
 Kripke.v
 Exponential.v
+CartesianClosed.v
 Descent.v
 Region.v
 RegionUnion.v
