@@ -432,6 +432,9 @@ N(\sigma) = q_\Delta(\llbracket\sigma\rrbracket
                (u_\Gamma(\mathrm{id}_\Gamma))).
 $$
 
+- `relative_nf_sub_unique` shows that substituting any pair of
+  natural transformations satisfying the mixed laws leaves every
+  output tree unchanged.
 - `relative_nf_sub_complete` gives pointwise tree equality for
   βη-equal substitutions by respectfulness in the presheaf CCC.
 - [Gluing](../../theories/CHL/Relative/Gluing.v) relates the quotient
@@ -445,8 +448,12 @@ $$
   computation uses a common internal size bound. Conversion witnesses
   may inhabit a larger universe.
 - Only [Agreement](../../theories/CHL/Relative/Agreement.v) imports
-  the earlier normalizer. Invariance and retraction on long forms
-  give `relative_nf t = embed_nf (nf t)`. The same equality holds
+  the earlier normalizer. The two realizability relations have the
+  same readback on values realizing one term (`quote_reify`).
+  This covers arbitrary environments realizing the same substitution
+  (`quote_eval`) and reflection of neutrals (`quote_reflect_ne`).
+  In reflected identity environments this gives
+  `relative_nf t = embed_nf (nf t)`. The same equality holds
   componentwise for substitutions and through the open proof
   comparison. This is equality of the chosen representatives, with
   no assertion about every path of directed reductions.

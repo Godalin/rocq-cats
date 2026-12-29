@@ -62,6 +62,25 @@ Definition relative_nf_sub {Γ Δ : Ctx B} (σ : Sub Γ Δ)
   : Sub Γ Δ
   := q Δ Γ (sub_interp I σ Γ (u Γ Γ idSub)).
 
+(** The mixed equations determine the computation even
+    before the operational correctness proof. *)
+
+(** 无需操作正确性证明，混合方程已经确定了计算结果。 *)
+
+Lemma relative_nf_sub_unique {α β}
+    (p : relative_laws (C := C) R (RawTuples B) α β)
+    {Γ Δ : Ctx B} (σ : Sub Γ Δ)
+  : SubEq (α Δ Γ (sub_interp I σ Γ (β Γ Γ idSub)))
+      (relative_nf_sub σ).
+Proof.
+  destruct (relative_unique R (RawTuples B) α β p) as [r s].
+  etransitivity.
+  - exact (r Δ Γ (sub_interp I σ Γ (β Γ Γ idSub))).
+  - apply (func_proper (q Δ Γ)).
+    apply (func_proper (sub_interp I σ Γ)).
+    exact (s Γ Γ idSub).
+Qed.
+
 (** Equal arrows of the free CCC give pointwise identical
     raw trees by respectfulness of the interpretation. *)
 
