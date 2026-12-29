@@ -13,3 +13,9 @@ Simple/Initial.v
 Simple/Provability.v
 Simple/Lindenbaum.v
 Simple/NormalForms.v
+Theory/Syntax.v
+Theory/Interpretation.v
+Theory/Language.v
+Theory/Deduction.v
+Theory/Change.v
+Theory/Correspondence.v
