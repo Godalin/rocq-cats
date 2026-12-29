@@ -349,6 +349,20 @@ why strict translations on chosen syntax would need a different argument.
 The [regression](../../tests/CHL/Theory.v) uses distinct bounds for
 objects, arrows, arrow equality and laws, and an idempotent operation.
 
+### Recovering the fixed generators
+
+[Comparison](../../theories/CHL/Theory/Comparison.v) constructs a
+natural isomorphism from a recursive interpretation to a weak
+translation, given isomorphisms on labels commuting with each
+primitive. In the [bare presentation](../../theories/CHL/Theory/Free.v)
+there are no primitive arrows or axioms, so the condition is vacuous.
+The resulting initial objects in `CCCModelCat B` are `ExprModel B` and
+`DeductionModel B`. The comparison `curry_howard_square` identifies
+the translation on presented proofs with the original proof-to-term
+translation after changing presentations. The theorem `chl_triangle`
+extends this equality through context packing. Both equalities
+include the comparison triangles on generators.
+
 ## Further work
 
 - [Categorical normalization (#75)](https://github.com/Godalin/rocq-cats/issues/75)

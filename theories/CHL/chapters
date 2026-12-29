@@ -19,3 +19,5 @@ Theory/Language.v
 Theory/Deduction.v
 Theory/Change.v
 Theory/Correspondence.v
+Theory/Comparison.v
+Theory/Free.v

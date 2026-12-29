@@ -1,8 +1,10 @@
-From Cats.CHL.Theory Require Import Correspondence.
+From Cats.CHL.Theory Require Import Free.
+From Cats.CHL.Simple Require Import Initial.
 From Cats.Cat Require Import
   Core
   Natural
   CatCat
+  CCC.Model
   CCC.Core
   CCC.Functor
   CCC.Category
@@ -56,3 +58,17 @@ Proof.
 Qed.
 
 End Action.
+
+Section FreeBounds.
+Universes b e l.
+Constraint Set < b, b < e, e < l.
+Context (B : Type@{b}).
+Let T := ExprModel B : CCCModel@{b l b b e} B.
+Let D := DeductionModel B : CCCModel@{b l b b e} B.
+Example comparison_triangle
+  : (HowardLambekModelIso B).1 ∘
+      ((ExprTyModelIso B).1 ∘
+        ((DeductionExprModelIso B).1 : Hom[CCCModelCat B] D T))
+    ≈ (CHLModelIso B).1 ∘ (DeductionProofModelIso B).1
+  := chl_triangle B.
+End FreeBounds.
