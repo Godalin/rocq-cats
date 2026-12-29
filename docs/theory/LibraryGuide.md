@@ -201,7 +201,10 @@ position of each variable, including repeated assumptions.
 [Raw syntax](../../theories/CHL/Simple/Raw.v) gives an
 isomorphism with certified proof trees. Modulo the proof equations,
 [Curry–Howard–Lambek](CurryHowardLambek.md) identifies the proof,
-type and context categories in `CCCCat`.
+type and context categories in `CCCCat`. For simple premises and
+conclusion, [conservativity](CurryHowardLambek.md#recovering-a-term-from-unrestricted-ipc)
+recovers a term even from a proof using all IPC rules. With decidable
+atom equality, `term_or_countermodel` also decides inhabitation.
 
 In the [Heyting interpretation](../../theories/Logic/IPC/Heyting.v),
 the conjunction of the premises lies below the conclusion. Implication

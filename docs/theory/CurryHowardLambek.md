@@ -182,12 +182,104 @@ containing the syntactic model. The two implications are Type-valued.
 The tests separate the syntax, equality and law universes. No decision
 procedure for equality of atoms is required.
 
-Full IPC admits detours through disjunction or falsity even when the
-endpoints are simple. Extending the isomorphism to those proofs requires
-sum and empty types, their eliminations, commuting conversions and a
-bicartesian closed syntax category. A separate inhabitation question
-asks only for a term given an unrestricted proof of a simple sequent.
-That weaker statement would allow changing the original proof tree.
+## From proof identity to provability
+
+Take the two projections of $A \land A \vdash A$ again. If we ask
+only whether $A$ follows, either projection suffices. The
+[reachability order](../../theories/Order/Reachability.v) makes this
+change precise. In $R(C)$ a witness of $X \le Y$ is an arrow
+$X \to Y$ in $C$. The thin category on this order identifies all
+parallel witnesses. Objects agree when arrows exist both ways,
+even if those arrows fail the inverse laws in $C$.
+
+For a CCC, the terminal object gives top, products give meets and
+currying gives the defining equivalence for implication.
+
+$$
+Z \wedge X \le Y \quad\Longleftrightarrow\quad Z \le (X \Rightarrow Y).
+$$
+
+With fixed generators $B$, the construction is a reflection.
+
+```coq
+ReachModelAdj B : ReachModelF B ⊣ ImpMeetInclusionF B
+```
+
+The right adjoint embeds implicative meet-semilattices with an
+assignment of $B$ as thin CCC models. The unit keeps each arrow.
+A model map into a thin target factors through it by reusing the
+action on arrows and the generator comparisons. Two factorizations
+agree exactly when their object maps agree pointwise.
+
+The left adjoint preserves initial objects. Each of the three free
+CCC models thus gives a free implicative meet-semilattice on $B$.
+[Lindenbaum.v](../../theories/CHL/Simple/Lindenbaum.v) also constructs
+one directly. Its elements are simple formula codes and its order
+allows **all** IPC derivations between those codes. Interpretation
+extends any generator assignment uniquely by induction on the codes.
+
+| Reflected model | Isomorphism to `SimpleFormulaModel B` |
+| --- | --- |
+| Proofs | `ProofLindenbaumIso` |
+| Types | `FreeImpMeetIso` |
+| Contexts | `CtxLindenbaumIso` |
+
+The explicit `ProofFormulaIso` forgets the fragment certificate.
+Its inverse reconstructs a certified proof of the same sequent.
+Both directions agree with the initiality comparison in
+`ImpMeetModelCat B`. The two coherence lemmas show that translating
+proofs to types or types to contexts before reflection gives the
+same comparison. The [tests](../../tests/CHL/Provability.v) apply
+these lemmas to the actual CHL maps.
+
+## Recovering a term from unrestricted IPC
+
+For a finite context $\Gamma$ and simple conclusion $A$,
+[Provability.v](../../theories/CHL/Simple/Provability.v) gives maps
+in both directions between each of the following and validity in
+all implicative meet-semilattices at a sufficient universe bound.
+
+| Witness | Comparison |
+| --- | --- |
+| Certified proof | `proof_valid_iff` |
+| Typed term | `term_valid_iff` |
+| Substitution from $\Gamma$ to the singleton context of $A$ | `arrow_valid_iff` |
+
+Validity means that every valuation sends the meet of the premises
+to a lower bound of the conclusion. To read back a term, specialize
+to the reachability order of the type category. The resulting bound
+is a substitution. The comparison along the unit and the context
+packing map recover its component in the original context.
+
+Why does an unrestricted IPC proof suffice? Given a valuation in
+$P$, use $P^{\mathrm{op}}$ as a Kripke frame. A world $x$ forces an
+atom $b$ when $x \le v(b)$ in $P$. Induction gives
+
+$$
+x \Vdash A \quad\Longleftrightarrow\quad x \le \llbracket A\rrbracket_v.
+$$
+
+For implication, test the successor $x \wedge \llbracket A\rrbracket_v$.
+Conversely every successor forcing $A$ lies below this meet in $P$.
+At the world interpreting the context, every premise holds. Kripke
+soundness therefore gives the required bound even if the proof used
+disjunction or falsity internally.
+
+Thus `fragment_conservative` recovers a simple proof of the same
+sequent. The tree may change. The regression reads a disjunction
+detour back to the variable and its abstraction to the identity.
+The comparisons with Heyting validity, Kripke consequence and
+topological consequence require no decision procedure for atoms.
+For the topological converse, Alexandrov spaces already suffice.
+With decidable equality of atoms, `term_or_countermodel` additionally
+returns either a typed term or a finite Kripke countermodel.
+`tm_inhabitation_decision` keeps the term on success and turns
+the countermodel into a refutation of every candidate on failure.
+
+For a CCC with finite coproducts, `ReachHeyting` also interprets
+bottom and join. Extending the proof-tree correspondence to full IPC
+still requires sum and empty types, their eliminations, commuting
+conversions and a bicartesian closed syntax category.
 
 ## Further work
 
