@@ -1,5 +1,9 @@
-From Stdlib Require Import Arith.PeanoNat.
-From Cats.DomainTheory Require Export Core.
+From Stdlib Require Import
+  Arith.PeanoNat.
+From Cats Require Export
+  DomainTheory.Core.
+From Cats Require Import
+  DomainTheory.Function.
 
 #[local]
 Open Scope order_scope.
@@ -61,3 +65,56 @@ Proof.
 Qed.
 
 End Iteration.
+
+(** ** Continuous Choice of Least Fixed Points
+
+    The diagonal of a directed family of maps and their least
+    fixed points suffices to compute the join of evaluations. *)
+
+(** ** 最小不动点的连续选取
+
+    对于有向函数族及其最小不动点，只需用对角族计算求值的上确界。 *)
+
+Section Operator.
+Universes u i.
+Constraint i < u.
+Context (D : DCPO@{u u u i}) `{!HasBottom D}.
+
+Lemma kleene_mono (f g : ScottExp D D) (p : f ≤ g)
+  : kleene f ≤ kleene g.
+Proof.
+  apply kleene_leq.
+  exact (leq_trans _ _ _ (p _) (kleene_prefixed g)).
+Qed.
+
+Definition ScottFix
+  : ScottMap (ScottExp D D) D.
+Proof.
+  refine (MakeScottMap (λ f, kleene f) _).
+  constructor; [exact kleene_mono |].
+  intros I f h.
+  assert (d : is_directed (λ j, kleene (f j))).
+  { split; [exact (fst h)|]. intros j k.
+    destruct (snd h j k) as [l [p q]]. exists l.
+    exact (kleene_mono _ _ p, kleene_mono _ _ q). }
+  split.
+  - intro j. exact (kleene_mono _ _ (leq_djoin f h j)).
+  - intros z b.
+    refine (leq_trans _ _ _ _ (djoin_leq _ d z b)).
+    apply kleene_leq.
+    assert (both : ∀ j k, ∃ l,
+      f j ≤ f l ∧ kleene (f k) ≤ kleene (f l)).
+    { intros j k. destruct (snd h j k) as [l [p q]].
+      exists l. exact (p, kleene_mono _ _ q). }
+    apply (snd (eval_join f _ h d both)).
+    intro j. exact (leq_trans _ _ _ (kleene_prefixed (f j))
+      (leq_djoin _ d j)).
+Defined.
+
+Lemma ScottFix_id : ScottFix (ScottId D) ≈S ⊥.
+Proof.
+  apply leq_antisym; [apply kleene_leq; apply bottom_leq|].
+  apply bottom_leq.
+Qed.
+
+End Operator.

@@ -1,9 +1,9 @@
 Core.v
 Ideal.v
-FixedPoint.v
 Scott.v
 Sobriety.v
 Function.v
+FixedPoint.v
 Embedding.v
 Tower.v
 Bilimit.v
