@@ -1,14 +1,15 @@
-From Cats.CHL.Simple Require Export Lambek.
-From Cats.Order Require Export Reachability.
-From Cats.STLC Require Import Comparison.
-From Cats.Cat Require Import
-  Core
-  Natural
-  Functor.Core
-  CCC.Core
-  CCC.Functor
-  Isomorphism.
-From Cats.Logic.IPC Require Import Countermodel.
+From Cats Require Export
+  CHL.Simple.Lambek
+  Order.Reachability.
+From Cats Require Import
+  STLC.Comparison
+  Cat.Core
+  Cat.Natural
+  Cat.Functor.Core
+  Cat.CCC.Core
+  Cat.CCC.Functor
+  Cat.Isomorphism
+  Logic.IPC.Countermodel.
 
 #[local]
 Open Scope order_scope.

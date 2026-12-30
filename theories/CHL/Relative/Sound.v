@@ -1,17 +1,22 @@
-From Cats.CHL.Relative Require Export Correctness.
-From Cats.CHL.Simple Require Import Lambek.
-From Cats.STLC Require Import Free CCC TypeCategory.
-From Cats.Cat Require Import
-  Core
-  Functor.Core
-  Natural
-  CCC.Core
-  CCC.Functor
-  CCC.Category
-  Presheaf.Core
-  Presheaf.Exponential
-  Presheaf.CartesianClosed.
-From Cats.Set.Category Require Import Core Hom.
+From Cats Require Export
+  CHL.Relative.Correctness.
+From Cats Require Import
+  CHL.Simple.Lambek
+  STLC.Free
+  STLC.CCC
+  STLC.TypeCategory
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Natural
+  Cat.CCC.Core
+  Cat.CCC.Functor
+  Cat.CCC.Category
+  Cat.Presheaf.Core
+  Cat.Presheaf.Exponential
+  Cat.Presheaf.CartesianClosed.
+From Cats.Set Require Import
+  Category.Core
+  Category.Hom.
 
 #[local]
 Open Scope stlc_sub_scope.

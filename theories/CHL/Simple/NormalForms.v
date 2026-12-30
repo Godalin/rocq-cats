@@ -1,18 +1,19 @@
-From Cats.CHL.Simple Require Export Lambek Coherence.
-From Cats.STLC Require Import
-  Normalization
-  RenamingCategory
-  TermPresheaf
-  Category.
-From Cats.Cat Require Import
-  Core
-  Natural
-  Functor.Core
-  Presheaf.Core
-  Isomorphism.
-From Cats.Set.Category Require Import
-  Core
-  Hom.
+From Cats Require Export
+  CHL.Simple.Lambek
+  CHL.Simple.Coherence.
+From Cats Require Import
+  STLC.Normalization
+  STLC.RenamingCategory
+  STLC.TermPresheaf
+  STLC.Category
+  Cat.Core
+  Cat.Natural
+  Cat.Functor.Core
+  Cat.Presheaf.Core
+  Cat.Isomorphism.
+From Cats.Set Require Import
+  Category.Core
+  Category.Hom.
 
 #[local]
 Open Scope stlc_ctx_scope.

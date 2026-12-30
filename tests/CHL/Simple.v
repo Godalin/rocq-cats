@@ -1,32 +1,30 @@
-From Cats.CHL.Simple Require Import
-  Raw
-  Lambek
-  Semantics
-  Initial
-  Coherence.
-From Cats.Logic.IPC Require Import Deduction.
-From Cats.STLC Require Import
-  Category
-  TermPresheaf
-  TypeCategory
-  Normalization
-  CCC.
-From Cats.Set.Category Require Import
-  Core
-  Hom.
-From Cats.Cat Require Import
-  Core
-  Functor.Core
-  Terminal
-  Product.Core
-  Exponential.Core
-  CCC.Core
-  CCC.Functor
-  CCC.Category
-  CCC.Model
-  Isomorphism
-  Natural
-  Presheaf.Core.
+From Cats Require Import
+  CHL.Simple.Raw
+  CHL.Simple.Lambek
+  CHL.Simple.Semantics
+  CHL.Simple.Initial
+  CHL.Simple.Coherence
+  Logic.IPC.Deduction
+  STLC.Category
+  STLC.TermPresheaf
+  STLC.TypeCategory
+  STLC.Normalization
+  STLC.CCC
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Terminal
+  Cat.Product.Core
+  Cat.Exponential.Core
+  Cat.CCC.Core
+  Cat.CCC.Functor
+  Cat.CCC.Category
+  Cat.CCC.Model
+  Cat.Isomorphism
+  Cat.Natural
+  Cat.Presheaf.Core.
+From Cats.Set Require Import
+  Category.Core
+  Category.Hom.
 
 #[local]
 Open Scope list_scope.

@@ -1,5 +1,6 @@
-From Cats.Logic.IPC Require Export Core.
-From Cats.STLC Require Export Syntax.
+From Cats Require Export
+  Logic.IPC.Core
+  STLC.Syntax.
 
 #[local]
 Open Scope list_scope.

@@ -1,10 +1,11 @@
-From Cats.CHL.Simple Require Export Equivalence.
-From Cats.STLC Require Import TypeCategory.
-From Cats.Cat Require Import
-  Core
-  Functor.Core
-  Natural
-  CatCat.
+From Cats Require Export
+  CHL.Simple.Equivalence.
+From Cats Require Import
+  STLC.TypeCategory
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Natural
+  Cat.CatCat.
 
 #[local]
 Open Scope stlc_ctx_scope.

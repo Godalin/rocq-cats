@@ -1,7 +1,10 @@
-From Cats.CHL.Simple Require Export Substitution.
-From Cats Require Import STLC.Set.
-From Cats.Set.Category Require Import Core.
-From Cats.Cat Require Import Isomorphism.
+From Cats Require Export
+  CHL.Simple.Substitution.
+From Cats Require Import
+  STLC.Set
+  Cat.Isomorphism.
+From Cats.Set Require Import
+  Category.Core.
 
 #[local]
 Open Scope stlc_ctx_scope.

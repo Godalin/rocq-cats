@@ -1,18 +1,17 @@
-From Cats.CHL.Simple Require Export
-  CurryHoward
-  Presheaf.
-From Cats.STLC Require Import
-  CCC
-  TypeCategory
-  ContextEquivalence.
-From Cats.Cat Require Import
-  Core
-  Functor.Core
-  Natural
-  CCC.Core
-  CCC.Functor
-  CCC.Category
-  Equivalence.CCC.
+From Cats Require Export
+  CHL.Simple.CurryHoward
+  CHL.Simple.Presheaf.
+From Cats Require Import
+  STLC.CCC
+  STLC.TypeCategory
+  STLC.ContextEquivalence
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Natural
+  Cat.CCC.Core
+  Cat.CCC.Functor
+  Cat.CCC.Category
+  Cat.Equivalence.CCC.
 
 #[local]
 Open Scope stlc_ctx_scope.

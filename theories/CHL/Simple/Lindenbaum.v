@@ -1,16 +1,16 @@
-From Cats.CHL.Simple Require Export
-  Provability
-  Initial.
-From Cats.Logic.IPC Require Import Completeness.
-From Cats.Cat Require Import
-  Core
-  Functor.Core
-  Natural
-  Terminal
-  Isomorphism
-  CCC.Core
-  CCC.Functor
-  CCC.Model.
+From Cats Require Export
+  CHL.Simple.Provability
+  CHL.Simple.Initial.
+From Cats Require Import
+  Logic.IPC.Completeness
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Natural
+  Cat.Terminal
+  Cat.Isomorphism
+  Cat.CCC.Core
+  Cat.CCC.Functor
+  Cat.CCC.Model.
 
 #[local]
 Open Scope order_scope.

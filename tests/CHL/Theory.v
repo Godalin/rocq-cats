@@ -1,15 +1,16 @@
-From Cats.CHL.Theory Require Import Decision.
-From Cats.Set Require Import Decision.
-From Cats.CHL.Simple Require Import Initial.
-From Cats.Cat Require Import
-  Core
-  Natural
-  CatCat
-  Functor.Core
-  CCC.Free
-  CCC.Core
-  CCC.Functor
-  CCC.Category.
+From Cats Require Import
+  CHL.Theory.Decision
+  CHL.Simple.Initial
+  Cat.Core
+  Cat.Natural
+  Cat.CatCat
+  Cat.Functor.Core
+  Cat.CCC.Free
+  Cat.CCC.Core
+  Cat.CCC.Functor
+  Cat.CCC.Category.
+From Cats.Set Require Import
+  Decision.
 
 Section Bounds.
 Universes b h e l.

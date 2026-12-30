@@ -1,21 +1,20 @@
-From Cats.CHL.Simple Require Import Lambek.
-From Cats.STLC Require Import
-  CCC
-  TypeCategory
-  ContextEquivalence.
-From Cats.Cat Require Import
-  Core
-  Isomorphism
-  Functor.Core
-  Natural
-  CatCat
-  Presheaf.Core
-  CCC.Core
-  CCC.Functor
-  CCC.Category.
-From Cats.Set.Category Require Import
-  Core
-  Hom.
+From Cats Require Import
+  CHL.Simple.Lambek
+  STLC.CCC
+  STLC.TypeCategory
+  STLC.ContextEquivalence
+  Cat.Core
+  Cat.Isomorphism
+  Cat.Functor.Core
+  Cat.Natural
+  Cat.CatCat
+  Cat.Presheaf.Core
+  Cat.CCC.Core
+  Cat.CCC.Functor
+  Cat.CCC.Category.
+From Cats.Set Require Import
+  Category.Core
+  Category.Hom.
 
 #[local]
 Open Scope stlc_ctx_scope.

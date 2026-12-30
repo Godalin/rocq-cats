@@ -1,16 +1,16 @@
-From Cats.CHL.Relative Require Export Tuples.
-From Cats.Cat Require Import
-  Core
-  Isomorphism
-  Terminal
-  Product.Core
-  Exponential.Core
-  Functor.Core
-  CCC.Core
-  CCC.Functor.
-From Cats.Cat Require Import
-  Natural
-  Exponential.Functor.
+From Cats Require Export
+  CHL.Relative.Tuples.
+From Cats Require Import
+  Cat.Core
+  Cat.Isomorphism
+  Cat.Terminal
+  Cat.Product.Core
+  Cat.Exponential.Core
+  Cat.Functor.Core
+  Cat.CCC.Core
+  Cat.CCC.Functor
+  Cat.Natural
+  Cat.Exponential.Functor.
 
 #[local]
 Open Scope cat_scope.

@@ -1,9 +1,11 @@
-From Cats.STLC Require Export Interpretation RenamingCategory.
-From Cats.Cat Require Import
-  Core
-  Functor.Core
-  Natural
-  CCC.Core.
+From Cats Require Export
+  STLC.Interpretation
+  STLC.RenamingCategory.
+From Cats Require Import
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Natural
+  Cat.CCC.Core.
 
 (** * Variable Projections and Context Comparisons
 

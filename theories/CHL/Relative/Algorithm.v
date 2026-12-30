@@ -1,13 +1,16 @@
-From Cats.CHL.Relative Require Export Yoneda.
-From Cats.Cat Require Import
-  Core
-  CCC.Core
-  Functor.Core
-  Natural
-  Presheaf.Core
-  Presheaf.Kripke
-  Presheaf.Exponential.
-From Cats.Set.Category Require Import Core Hom.
+From Cats Require Export
+  CHL.Relative.Yoneda.
+From Cats Require Import
+  Cat.Core
+  Cat.CCC.Core
+  Cat.Functor.Core
+  Cat.Natural
+  Cat.Presheaf.Core
+  Cat.Presheaf.Kripke
+  Cat.Presheaf.Exponential.
+From Cats.Set Require Import
+  Category.Core
+  Category.Hom.
 
 #[local]
 Open Scope stlc_tm_scope.

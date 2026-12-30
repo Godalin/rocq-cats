@@ -1,16 +1,16 @@
-From Cats.CHL.Theory Require Export
-  Comparison
-  Correspondence.
-From Cats.CHL.Simple Require Import Initial.
-From Cats.Cat Require Import
-  Core
-  CCC.Core
-  CCC.Model
-  CCC.Category
-  CCC.Functor
-  Functor.Core
-  Natural
-  Terminal.
+From Cats Require Export
+  CHL.Theory.Comparison
+  CHL.Theory.Correspondence.
+From Cats Require Import
+  CHL.Simple.Initial
+  Cat.Core
+  Cat.CCC.Core
+  Cat.CCC.Model
+  Cat.CCC.Category
+  Cat.CCC.Functor
+  Cat.Functor.Core
+  Cat.Natural
+  Cat.Terminal.
 
 (** * The Presentation with Only Type Generators
 

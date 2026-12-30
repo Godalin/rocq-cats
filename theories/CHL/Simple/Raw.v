@@ -1,8 +1,10 @@
-From Cats.CHL.Simple Require Export Fragment.
+From Cats Require Export
+  CHL.Simple.Fragment.
 From Cats.Set Require Import
   Subset
   Category.Core.
-From Cats.Cat Require Import Isomorphism.
+From Cats Require Import
+  Cat.Isomorphism.
 
 (** * Raw Syntax Isomorphism
 

@@ -1,9 +1,11 @@
-From Cats.CHL.Relative Require Import Sound Agreement.
-From Cats.Cat Require Import
-  CCC.Core
-  CCC.Functor
-  Presheaf.CartesianClosed
-  Presheaf.Exponential.
+From Cats Require Import
+  CHL.Relative.Sound
+  CHL.Relative.Readback
+  CHL.Simple.Equivalence
+  Cat.CCC.Core
+  Cat.CCC.Functor
+  Cat.Presheaf.CartesianClosed
+  Cat.Presheaf.Exponential.
 
 #[local]
 Open Scope stlc_tm_scope.
@@ -28,6 +30,10 @@ Example relative_evidence (t : Tm Γ A)
 Example relative_trees {s t : Tm Γ A} (p : TmEq@{b e _} s t)
   : relative_nf s = relative_nf t
   := relative_nf_complete p.
+
+Example direct_trees (p q : SimpleProof Γ A)
+  : ProofEq@{b e} p q ↔ proof_readback p = proof_readback q
+  := proof_readback_iff p q.
 
 Example relative_sub_trees (σ τ : Sub Γ Δ)
     (h : SubTmEq@{b e _} σ τ)
@@ -64,6 +70,39 @@ Proof. reflexivity. Qed.
 
 Example compute_product
   : relative_nf (π₁ (⟨f · a, ⋆⟩)) = a.
+Proof. reflexivity. Qed.
+
+(* These reductions start with derivations, with no call to decode. *)
+
+Let x : SimpleProof (Γ ▻ A) A := proof_var (↑v 𝟘).
+Let y : SimpleProof (Γ ▻ A) A := proof_var 𝟘.
+
+Example proof_compute_left
+  : proof_readback (proof_fst (proof_pair x y)) = # (↑v 𝟘).
+Proof. reflexivity. Qed.
+
+Example proof_compute_right
+  : proof_readback (proof_snd (proof_pair x y)) = # 𝟘.
+Proof. reflexivity. Qed.
+
+Example proof_compute_beta
+  : proof_readback (proof_app (proof_lam y) (proof_var 𝟘)) = a.
+Proof. reflexivity. Qed.
+
+Example proof_compute_eta
+  : proof_readback (Γ := Γ ▻ ty_arr A A) (A := ty_arr A A)
+      (proof_var 𝟘)
+    = ƛ ((# (↑v 𝟘)) · (# 𝟘)).
+Proof. reflexivity. Qed.
+
+Example proof_compute_subst
+  : proof_readback (proof_subst (Δ := Γ) (proof_lam x)
+      (λ _ v, proof_var v)) = ƛ (# (↑v 𝟘)).
+Proof. reflexivity. Qed.
+
+Example proof_compute_weakening
+  : proof_readback (proof_weaken A (proof_var (Γ := Γ) 𝟘))
+    = # (↑v 𝟘).
 Proof. reflexivity. Qed.
 
 End Examples.

@@ -1,16 +1,18 @@
-From Cats.CHL.Relative Require Import Agreement.
-From Cats.CHL.Simple Require Import Initial.
-From Cats.CHL.Theory Require Export Free.
-From Cats.Set Require Import Decision.
-From Cats.Cat Require Import
-  Core
-  Terminal
-  Natural
-  Functor.Core
-  Equivalence.Core
-  CCC.Core
-  CCC.Functor
-  CCC.Model.
+From Cats Require Export
+  CHL.Theory.Free.
+From Cats Require Import
+  CHL.Relative.Agreement
+  CHL.Simple.Initial
+  Cat.Core
+  Cat.Terminal
+  Cat.Natural
+  Cat.Functor.Core
+  Cat.Equivalence.Core
+  Cat.CCC.Core
+  Cat.CCC.Functor
+  Cat.CCC.Model.
+From Cats.Set Require Import
+  Decision.
 
 (** * Equality in Any Initial Presentation
 

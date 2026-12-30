@@ -1,16 +1,15 @@
-From Cats.CHL.Simple Require Import Lindenbaum.
-From Cats.Logic.IPC Require Import Countermodel.
-From Cats.STLC Require Import
-  TypeCategory
-  Normalization.
-From Cats.Cat Require Import
-  Core
-  Functor.Core
-  Terminal
-  CCC.Core
-  CCC.Functor
-  CCC.Model
-  Isomorphism.
+From Cats Require Import
+  CHL.Simple.Lindenbaum
+  Logic.IPC.Countermodel
+  STLC.TypeCategory
+  STLC.Normalization
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Terminal
+  Cat.CCC.Core
+  Cat.CCC.Functor
+  Cat.CCC.Model
+  Cat.Isomorphism.
 
 #[local]
 Open Scope stlc_ctx_scope.

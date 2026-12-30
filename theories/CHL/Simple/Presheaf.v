@@ -1,14 +1,13 @@
-From Cats.CHL.Simple Require Import Equivalence.
-From Cats.STLC Require Import
-  Category
-  TermPresheaf.
-From Cats.Cat Require Import
-  Functor.Core
-  Natural
-  Presheaf.Core.
-From Cats.Set.Category Require Import
-  Core
-  Hom.
+From Cats Require Import
+  CHL.Simple.Equivalence
+  STLC.Category
+  STLC.TermPresheaf
+  Cat.Functor.Core
+  Cat.Natural
+  Cat.Presheaf.Core.
+From Cats.Set Require Import
+  Category.Core
+  Category.Hom.
 
 #[local]
 Open Scope stlc_ctx_scope.

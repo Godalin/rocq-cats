@@ -1,16 +1,17 @@
-From Cats.CHL.Simple Require Import
-  Lambek
-  Semantics.
-From Cats.STLC Require Import Free.
-From Cats.Cat Require Import
-  Core
-  Functor.Core
-  Terminal
-  Natural
-  CCC.Core
-  CCC.Functor
-  CCC.Category
-  CCC.Model.
+From Cats Require Export
+  CHL.Simple.Universal.
+From Cats Require Import
+  CHL.Simple.Lambek
+  CHL.Simple.Semantics
+  STLC.Free
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Terminal
+  Cat.Natural
+  Cat.CCC.Core
+  Cat.CCC.Functor
+  Cat.CCC.Category
+  Cat.CCC.Model.
 
 #[local]
 Open Scope stlc_ctx_scope.
@@ -81,10 +82,6 @@ Defined.
 Let P := ProofCat_CCC B : CCC@{b b e l l}.
 Let C := CtxCat_CCC B : CCC@{b b e l l}.
 
-Definition ProofModel
-  : CCCModel@{b l b b e} B
-  := MakeCCCModel P (Build_HasGenInterp B P ty_base).
-
 Definition CtxModel
   : CCCModel@{b l b b e} B
   := MakeCCCModel C
@@ -94,11 +91,11 @@ Let ch : P ≅[CCCCat] T := CurryHowardIso B.
 Let hl : T ≅[CCCCat] C := HowardLambekIso B.
 
 Definition CurryHowardModelIso
-  : ProofModel ≅[CCCModelCat B] TyModel.
+  : ProofModel B ≅[CCCModelCat B] TyModel.
 Proof.
-  exists (CCCModelMapOfIso (X := ProofModel) (Y := TyModel)
+  exists (CCCModelMapOfIso (X := ProofModel B) (Y := TyModel)
     ch.1 (λ _, iso_refl)).
-  exists (CCCModelMapOfIso (X := TyModel) (Y := ProofModel)
+  exists (CCCModelMapOfIso (X := TyModel) (Y := ProofModel B)
     ch.2.1 (λ _, iso_refl)).
   split.
   - exists (fst ch.2.2). intro x.
@@ -140,35 +137,41 @@ Proof.
 Defined.
 
 Definition CHLModelIso
-  : ProofModel ≅[CCCModelCat B] CtxModel
+  : ProofModel B ≅[CCCModelCat B] CtxModel
   := iso_trans CurryHowardModelIso HowardLambekModelIso.
 
 (** ** Comparing the Two Constructions
 
-    Transport initiality from types. The resulting universal
-    maps and the explicit translations agree in the model
-    category, including the triangles on generators. *)
+    The proof and type models have separate initiality
+    arguments. Only the context model uses transport. *)
 
 (** ** 两种构造的比较
 
-    从类型模型运输始性。由此得到的泛映射与显式翻译在模型范畴
-    中相等，包含生成元处的交换三角形。 *)
+    证明模型与类型模型各自证明始性，仅上下文模型使用运输。 *)
 
-Definition ProofModel_initial
-  : @is_initial (CCCModelCat B) ProofModel
-  := initial_iso TyModel_initial (iso_symm CurryHowardModelIso).
+Definition CurryHowardInitialIso
+  : ProofModel B ≅[CCCModelCat B] TyModel
+  := initial_unique (ProofModel_initial B) TyModel_initial.
+
+Lemma CurryHowardInitialIso_forward
+  : CurryHowardInitialIso.1 ≈ CurryHowardModelIso.1.
+Proof. apply initial_arrow_eq. apply ProofModel_initial. Qed.
+
+Lemma CurryHowardInitialIso_inverse
+  : CurryHowardInitialIso.2.1 ≈ CurryHowardModelIso.2.1.
+Proof. apply initial_arrow_eq. exact TyModel_initial. Qed.
 
 Definition CtxModel_initial
   : @is_initial (CCCModelCat B) CtxModel
   := initial_iso TyModel_initial HowardLambekModelIso.
 
 Definition CHLInitialIso
-  : ProofModel ≅[CCCModelCat B] CtxModel
-  := initial_unique ProofModel_initial CtxModel_initial.
+  : ProofModel B ≅[CCCModelCat B] CtxModel
+  := initial_unique (ProofModel_initial B) CtxModel_initial.
 
 Lemma CHLInitialIso_forward
   : CHLInitialIso.1 ≈ CHLModelIso.1.
-Proof. apply initial_arrow_eq. exact ProofModel_initial. Qed.
+Proof. apply initial_arrow_eq. apply ProofModel_initial. Qed.
 
 Lemma CHLInitialIso_inverse
   : CHLInitialIso.2.1 ≈ CHLModelIso.2.1.
@@ -208,16 +211,12 @@ Universes b e l.
 Context {B : Type@{b}} (M : CCCModel@{b l b b e} B).
 Let P := ProofModel B : CCCModel@{b l b b e} B.
 
-Definition ProofModelMap
-  : Hom[CCCModelCat B] P M
-  := (ProofModel_initial B M).1.
-
 Lemma ProofModelMap_eval {A U : Ty B}
     (p : SimpleProof (∅ ▻ A) U)
   : proof_eval (gen M) p.2 _ (single_env (gen M) A)
-    ≈ fmap (ProofModelMap : CCCModelMap P M) (X := A) (Y := U) p.
+    ≈ fmap (ProofModelMap M : CCCModelMap P M) (X := A) (Y := U) p.
 Proof.
-  exact (proof_eval_decode (gen M) p.2 _ (single_env (gen M) A)).
+  reflexivity.
 Qed.
 
 End Interpret.

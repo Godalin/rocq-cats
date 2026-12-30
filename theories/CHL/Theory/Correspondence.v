@@ -1,14 +1,14 @@
-From Cats.CHL.Theory Require Export
-  Language
-  Deduction.
-From Cats.CHL.Theory Require Import Change.
-From Cats.Cat Require Import
-  Core
-  Functor.Core
-  Isomorphism
-  CCC.Core
-  CCC.Functor
-  CCC.Category.
+From Cats Require Export
+  CHL.Theory.Language
+  CHL.Theory.Deduction.
+From Cats Require Import
+  CHL.Theory.Change
+  Cat.Core
+  Cat.Functor.Core
+  Cat.Isomorphism
+  Cat.CCC.Core
+  Cat.CCC.Functor
+  Cat.CCC.Category.
 
 (** * Translations between Entire Theories
 

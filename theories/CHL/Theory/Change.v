@@ -1,11 +1,11 @@
-From Cats.Cat Require Export
-  Induced
-  CatCat.
-From Cats.Cat Require Import
-  Core
-  Isomorphism
-  Functor.Core
-  Natural.
+From Cats Require Export
+  Cat.Induced
+  Cat.CatCat.
+From Cats Require Import
+  Cat.Core
+  Cat.Isomorphism
+  Cat.Functor.Core
+  Cat.Natural.
 
 (** * Changing Presentations in an Induced Category
 

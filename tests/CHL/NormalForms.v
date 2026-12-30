@@ -1,16 +1,17 @@
-From Cats.CHL.Simple Require Import NormalForms.
-From Cats.STLC Require Import
-  Category
-  RenamingCategory
-  Normalization
-  TypeCategory.
-From Cats.Cat Require Import
-  Core
-  Natural
-  Presheaf.Core
-  Isomorphism
-  Functor.Core.
-From Cats.Set.Category Require Import Core Hom.
+From Cats Require Import
+  CHL.Simple.NormalForms
+  STLC.Category
+  STLC.RenamingCategory
+  STLC.Normalization
+  STLC.TypeCategory
+  Cat.Core
+  Cat.Natural
+  Cat.Presheaf.Core
+  Cat.Isomorphism
+  Cat.Functor.Core.
+From Cats.Set Require Import
+  Category.Core
+  Category.Hom.
 
 #[local]
 Open Scope stlc_tm_scope.

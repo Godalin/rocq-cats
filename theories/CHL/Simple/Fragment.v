@@ -1,4 +1,5 @@
-From Cats.CHL.Simple Require Export Core.
+From Cats Require Export
+  CHL.Simple.Core.
 
 #[local]
 Open Scope list_scope.

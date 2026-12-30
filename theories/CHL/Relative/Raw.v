@@ -1,13 +1,13 @@
-From Cats.STLC Require Export
-  Context
-  RenamingCategory
-  Category.
-From Cats.Cat Require Import
-  Core
-  Terminal
-  Product.Core
-  Functor.Core
-  Natural.
+From Cats Require Export
+  STLC.Context
+  STLC.RenamingCategory
+  STLC.Category.
+From Cats Require Import
+  Cat.Core
+  Cat.Terminal
+  Cat.Product.Core
+  Cat.Functor.Core
+  Cat.Natural.
 
 (** * Substitutions before the Equations
 

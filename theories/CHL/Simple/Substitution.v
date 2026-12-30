@@ -1,6 +1,7 @@
-From Cats.CHL.Simple Require Export Fragment.
-From Cats.Logic.IPC Require Export Deduction.
-From Cats.STLC Require Export Substitution.
+From Cats Require Export
+  CHL.Simple.Fragment
+  Logic.IPC.Deduction
+  STLC.Substitution.
 
 #[local]
 Open Scope list_scope.
@@ -151,7 +152,11 @@ Proof.
     + exact (ih (λ B v, s B (var_succ v)) _ x).
 Defined.
 
-Lemma proof_env_var {Δ Γ} (s : ProofSub Δ Γ) A x
+(** This equality computes in the variable case of substitution. *)
+
+(** 此等式在代换的变量情形中需要计算。 *)
+
+Definition proof_env_var {Δ Γ} (s : ProofSub Δ Γ) A x
   : proof_env s _ (hyp_of_var x) = (s A x).1.
 Proof.
   revert s. induction Γ as [|Γ ih U]; intro s.
@@ -159,7 +164,7 @@ Proof.
   - destruct x as [x|e].
     + exact (ih x (λ B v, s B (var_succ v))).
     + destruct e. reflexivity.
-Qed.
+Defined.
 
 Definition decode_sub {Δ Γ} (s : ProofSub Δ Γ)
   : Sub Δ Γ
@@ -175,12 +180,65 @@ Proof.
   rewrite proof_env_var. symmetry. apply encode_decode.
 Qed.
 
+(** Rebuild certificates by following the IPC tree itself.
+    The variable equations below must reduce so evaluation
+    can inspect a proof immediately after substitution. *)
+
+(** 沿 IPC 推导树直接重建片段见证。下列变量等式须能计算，
+    才能在代换后立即对证明求值。 *)
+
+Definition fragment_rename {Γ A} {p : Tree Γ A}
+    (h : InFragment@{b Set b Set} p)
+  : ∀ Δ (ρ : Ren Δ Γ)
+      (r : ∀ P, Hyp (premises_of_ctx Γ) P →
+        Hyp (premises_of_ctx Δ) P),
+    (∀ B x, r _ (hyp_of_var x) = hyp_of_var (ρ B x)) →
+    @InFragment V Δ A (Deduction.rename r p).
+Proof.
+  induction h; intros Δ ρ r k.
+  - cbn. rewrite k. apply frag_var.
+  - apply frag_unit.
+  - apply frag_pair; [apply (IHh1 Δ ρ)|apply (IHh2 Δ ρ)]; exact k.
+  - apply frag_fst, (IHh Δ ρ). exact k.
+  - apply frag_snd, (IHh Δ ρ). exact k.
+  - apply frag_lam. apply (IHh _ ρ^↑Ren).
+    intros T [x|e].
+    + exact (f_equal inr (k _ x)).
+    + destruct e. reflexivity.
+  - eapply frag_app; [apply (IHh1 Δ ρ)|apply (IHh2 Δ ρ)]; exact k.
+Defined.
+
+Definition fragment_weaken {Γ A} {p : Tree Γ A}
+    (h : InFragment@{b Set b Set} p) (B : Ty V)
+  : @InFragment V (Γ ▻ B) A (weaken p)
+  := fragment_rename h _ wkRen (λ _ x, inr x) (λ _ _, eq_refl).
+
+Definition fragment_substitute {Γ A} {p : Tree Γ A}
+    (h : InFragment@{b Set b Set} p)
+  : ∀ Δ (s : ∀ P, Hyp (premises_of_ctx Γ) P →
+      (premises_of_ctx Δ ⊢ᵢ P)),
+    (∀ B (x : Var Γ B), @InFragment V Δ B (s _ (hyp_of_var x))) →
+    @InFragment V Δ A (substitute s p).
+Proof.
+  induction h; intros Δ s k.
+  - exact (k _ x).
+  - apply frag_unit.
+  - apply frag_pair; [apply IHh1|apply IHh2]; exact k.
+  - apply frag_fst, IHh. exact k.
+  - apply frag_snd, IHh. exact k.
+  - apply frag_lam, IHh. intros T [x|e].
+    + exact (fragment_weaken (k _ x) _).
+    + destruct e. exact (frag_var var_zero).
+  - eapply frag_app; [apply IHh1|apply IHh2]; exact k.
+Defined.
+
 Definition proof_subst {Γ Δ A} (p : SimpleProof Γ A)
     (s : ProofSub Δ Γ)
   : SimpleProof Δ A.
 Proof.
-  exists (substitute (proof_env s) p.1).
-  rewrite substitute_tree. apply deriv_of_tm_fragment.
+  exists (substitute (proof_env@{Set b} s) p.1).
+  apply (fragment_substitute@{b} p.2). intros B x.
+  rewrite proof_env_var. exact (s B x).2.
 Defined.
 
 Lemma decode_subst {Γ Δ A} (p : SimpleProof Γ A)
@@ -229,7 +287,7 @@ Definition proof_weaken {Γ A} (B : Ty V) (p : SimpleProof Γ A)
   : SimpleProof (Γ ▻ B) A.
 Proof.
   exists (weaken p.1).
-  rewrite (weaken_tree B p). apply deriv_of_tm_fragment.
+  exact (fragment_weaken@{b} p.2 B).
 Defined.
 
 Lemma decode_weaken {Γ A} (B : Ty V) (p : SimpleProof Γ A)

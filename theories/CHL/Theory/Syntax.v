@@ -1,10 +1,11 @@
-From Cats.STLC Require Export Syntax.
-From Cats.Cat Require Import
-  Core
-  Terminal
-  Product.Core
-  Exponential.Core
-  CCC.Core.
+From Cats Require Export
+  STLC.Syntax.
+From Cats Require Import
+  Cat.Core
+  Cat.Terminal
+  Cat.Product.Core
+  Cat.Exponential.Core
+  Cat.CCC.Core.
 
 #[local]
 Open Scope stlc_ty_scope.

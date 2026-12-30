@@ -1,13 +1,12 @@
-From Cats.CHL.Simple Require Import Equivalence.
-From Cats.STLC Require Import
-  Semantics
-  Equational.
-From Cats.Cat Require Import
-  Core
-  Terminal
-  Product.Core
-  Exponential.Core
-  CCC.Core.
+From Cats Require Import
+  CHL.Simple.Equivalence
+  STLC.Semantics
+  STLC.Equational
+  Cat.Core
+  Cat.Terminal
+  Cat.Product.Core
+  Cat.Exponential.Core
+  Cat.CCC.Core.
 
 #[local]
 Open Scope hom_scope.

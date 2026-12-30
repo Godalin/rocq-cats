@@ -1,20 +1,20 @@
-From Cats.CHL.Theory Require Export Interpretation.
-From Cats.STLC Require Import Semantics.
-From Cats.Cat Require Import
-  Core
-  Isomorphism
-  Terminal
-  Product.Core
-  Exponential.Core
-  Functor.Core
-  CCC.Core
-  CCC.Functor.
-From Cats.Cat Require Import
-  Morphism
-  Natural
-  Product.Transport
-  Exponential.Functor
-  Exponential.Transport.
+From Cats Require Export
+  CHL.Theory.Interpretation.
+From Cats Require Import
+  STLC.Semantics
+  Cat.Core
+  Cat.Isomorphism
+  Cat.Terminal
+  Cat.Product.Core
+  Cat.Exponential.Core
+  Cat.Functor.Core
+  Cat.CCC.Core
+  Cat.CCC.Functor
+  Cat.Morphism
+  Cat.Natural
+  Cat.Product.Transport
+  Cat.Exponential.Functor
+  Cat.Exponential.Transport.
 
 #[local]
 Open Scope hom_scope.

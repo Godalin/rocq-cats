@@ -1,8 +1,13 @@
-From Cats.CHL.Relative Require Export Correctness.
-From Cats.CHL.Simple Require Export NormalForms.
-From Cats.STLC Require Import Normalization LogicalRelation.
-From Cats.Cat Require Import Core Natural.
-From Cats.Set.Category Require Import Core.
+From Cats Require Export
+  CHL.Relative.Correctness
+  CHL.Simple.NormalForms.
+From Cats Require Import
+  STLC.Normalization
+  STLC.LogicalRelation
+  Cat.Core
+  Cat.Natural.
+From Cats.Set Require Import
+  Category.Core.
 
 #[local]
 Open Scope stlc_ctx_scope.

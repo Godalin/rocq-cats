@@ -1,18 +1,20 @@
-From Cats.CHL.Relative Require Export Raw Comparison.
-From Cats.Cat Require Import
-  Core
-  CCC.Core
-  Functor.Core
-  Functor.Product
-  Natural
-  Presheaf.Core
-  Presheaf.Kripke
-  Presheaf.Exponential.
-From Cats.Set.Category Require Import
-  Core
-  Product
-  Terminal
-  Hom.
+From Cats Require Export
+  CHL.Relative.Raw
+  CHL.Relative.Comparison.
+From Cats Require Import
+  Cat.Core
+  Cat.CCC.Core
+  Cat.Functor.Core
+  Cat.Functor.Product
+  Cat.Natural
+  Cat.Presheaf.Core
+  Cat.Presheaf.Kripke
+  Cat.Presheaf.Exponential.
+From Cats.Set Require Import
+  Category.Core
+  Category.Product
+  Category.Terminal
+  Category.Hom.
 
 #[local]
 Open Scope stlc_tm_scope.
