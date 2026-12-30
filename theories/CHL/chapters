@@ -9,12 +9,16 @@ Simple/Presheaf.v
 Simple/Lambek.v
 Simple/Semantics.v
 Simple/Coherence.v
+Simple/Universal.v
 Simple/Initial.v
+Simple/Translation.v
+Simple/Independent.v
 Simple/Provability.v
 Simple/Lindenbaum.v
 Simple/NormalForms.v
 Theory/Syntax.v
 Theory/Interpretation.v
+Theory/Recursion.v
 Theory/Language.v
 Theory/Deduction.v
 Theory/Change.v
@@ -30,4 +34,5 @@ Relative/Gluing.v
 Relative/Correctness.v
 Relative/Sound.v
 Relative/Agreement.v
+Relative/Readback.v
 Theory/Decision.v

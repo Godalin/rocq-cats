@@ -30,6 +30,30 @@ context containing its iterated product. They can have different lengths.
 | `CCCCat` | Preservation of the chosen cartesian closed structure |
 | `CCCModelCat B` | A common free model with specified comparisons on generators |
 
+## An independent proof calculus
+
+[Logic.IPC.CCC](../../theories/Logic/IPC/CCC/Core.v) defines the
+fragment directly. Its formulas, proof equations, CCC and initiality
+are independent of STLC. The earlier `ProofCat_CCC` instead uses
+full IPC trees certified to stay in the fragment.
+
+Two comparisons start from the independent calculus.
+
+- [Translation](../../theories/CHL/Simple/Translation.v) maps premise
+  lists to term contexts. `IPCRawIso` preserves hypothesis positions
+  and unreduced trees. `IPCProofTermIso` uses the same maps with proof
+  equations and term βη equality.
+- [Independent](../../theories/CHL/Simple/Independent.v) compares the
+  initial models via `IPCTypeModelIso` and `IPCContextModelIso`.
+  Going through the certified proof model gives equal model maps
+  in both directions. Forgetting structure gives `IPCContextCCCIso`
+  and `IPCContextCatIso`. Pulling the representable proof presheaf
+  back to term contexts gives `IPCProofPshIso`.
+
+The model comparison uses uniqueness of initial arrows. Identifying
+its action on proofs with the direct syntax translation requires a
+separate comparison.
+
 ## The free model
 
 In [CCC.Model](../../theories/Cat/CCC/Model.v), an object $X$ consists of
@@ -43,7 +67,7 @@ $$
 \alpha_{I_X(b)} \circ \beta_b \approx \gamma_b.
 $$
 
-[Initial.v](../../theories/CHL/Simple/Initial.v) proves the three
+[Initial.v](../../theories/CHL/Simple/Initial.v) brings together three
 initiality statements at common universe bounds.
 
 ```coq
@@ -55,17 +79,23 @@ CtxModel_initial B   : @is_initial (CCCModelCat B) (CtxModel B)
 1. The [free CCC comparison](../../theories/STLC/Free.v) extends
    prescribed generator isomorphisms. For the type model this gives
    uniqueness of the recursive interpretation into every model.
-2. The explicit translations lift to model isomorphisms. The proof
-   and type models agree on atomic codes. Packing a singleton context
-   introduces a terminal factor, so the reverse map uses the context
-   packing isomorphism at each generator.
-3. Transport initiality from the type model along these isomorphisms.
-   Apply `initial_unique` to obtain `CHLInitialIso`. The lemmas
-   `CHLInitialIso_forward` and `CHLInitialIso_inverse` identify its two
-   arrows with those of the explicit `CHLModelIso` in the model category.
+2. [Universal.v](../../theories/CHL/Simple/Universal.v) constructs
+   `ProofModelMap` by evaluating IPC rules. To prove uniqueness,
+   `compare_proof` compares two environments by induction on the
+   certified derivation. At implication introduction it extends both
+   environments and changes the source by the product comparison.
+   This proves `ProofModel_initial` without using `TyModel_initial` or
+   transporting along `CurryHowardIso`. The functor laws still reuse
+   the comparison with term evaluation, substitution and soundness.
+3. Initiality now gives `CurryHowardInitialIso`. Its forward and
+   inverse arrows agree with the explicit `CurryHowardModelIso`
+   by uniqueness in the model category, including the triangles on
+   generators. For contexts, transport initiality from the type model
+   along `HowardLambekModelIso`. Packing a singleton context introduces
+   a terminal factor, accounted for by the packing isomorphism.
 
-This proof uses the explicit translations to establish two of the
-initiality results. The agreement then follows from uniqueness.
+The lemmas `CHLInitialIso_forward` and `CHLInitialIso_inverse`
+compare the resulting proof/context maps with `CHLModelIso`.
 Forgetting generators with `CCCModelForgetF` recovers the composite
 in `CCCCat`. Forgetting the chosen operations with `CCCForgetF` gives
 the two arrows of [CHLCategoryIso](../../theories/CHL/Simple/Coherence.v)
@@ -94,8 +124,11 @@ back into an IPC derivation.
 
 [ProofCategory.v](../../theories/CHL/Simple/ProofCategory.v) proves
 the functor laws and inverse laws for proofs and types.
-[CurryHoward.v](../../theories/CHL/Simple/CurryHoward.v) transports
-the chosen CCC operations from types to proofs. The generic
+[CurryHoward.v](../../theories/CHL/Simple/CurryHoward.v) constructs
+terminal, product and exponential witnesses directly from the IPC
+rules. Currying splits a conjunctive premise and discharges the last
+assumption. Merging the premises substitutes the projections. The
+two operations cancel by the conjunction equations. The generic
 [EquivalenceCCCIso](../../theories/Cat/Equivalence/CCC.v) lifts both
 this equivalence and the [type/context equivalence](../../theories/STLC/ContextEquivalence.v).
 [Lambek.v](../../theories/CHL/Simple/Lambek.v) composes the results.
@@ -129,6 +162,9 @@ Example staged_comparison
    that decoding commutes with simultaneous substitution. Under a
    binder, replacements are weakened and the new assumption maps to
    itself. The underlying tree of `proof_cut` computes to IPC cut.
+   The fragment certificates for renaming and substitution are
+   rebuilt by induction on the original certificate. This makes
+   evaluation after weakening or substitution compute under binders.
 4. [Equivalence.v](../../theories/CHL/Simple/Equivalence.v) generates
    `ProofEq` directly from tree identity, symmetry, transitivity,
    congruence, uniqueness at truth and the βη laws. The two translations
@@ -447,7 +483,7 @@ $$
   embedding and a βη derivation from the input. The presheaf
   computation uses a common internal size bound. Conversion witnesses
   may inhabit a larger universe.
-- Only [Agreement](../../theories/CHL/Relative/Agreement.v) imports
+- [Agreement](../../theories/CHL/Relative/Agreement.v) compares with
   the earlier normalizer. The two realizability relations have the
   same readback on values realizing one term (`quote_reify`).
   This covers arbitrary environments realizing the same substitution
@@ -458,8 +494,15 @@ $$
   comparison. This is equality of the chosen representatives, with
   no assertion about every path of directed reductions.
 
-[Examples](../../tests/CHL/Relative.v) compute by conversion and check
-the result at strictly separated syntax and conversion levels.
+[Readback](../../theories/CHL/Relative/Readback.v) evaluates certified
+IPC rules directly at the reflected identity environment and quotes
+the result. The computation builds no intermediate STLC term.
+`proof_readback_agrees` identifies its output with the embedded long
+normal form of the decoded term. `proof_readback_arrow` identifies it
+with readback of the corresponding open arrow. By `proof_readback_iff`,
+the resulting trees coincide exactly for proofs related by `ProofEq`.
+[Examples](../../tests/CHL/Relative.v) compute by conversion, including
+substitution under implication introduction and repeated assumptions.
 
 ### Free interpretation on quotient worlds
 
@@ -494,3 +537,31 @@ this works for the bare deductive and equational presentations.
 projections at a repeated type and accept the product β equation.
 Arbitrary axioms provide no such initiality witness in the category
 of all models on $B$.
+
+## General recursion and the limits of provability
+
+[Recursion](../../theories/CHL/Theory/Recursion.v) adds a primitive
+$\mathsf{fix}_A : (A \Rightarrow A) \to A$ at each type and the
+equation $\mathsf{fix}_A(f) = f(\mathsf{fix}_A(f))$. Consider the
+closed expression $\Omega_A = \mathsf{fix}_A(\mathrm{id}_A)$.
+
+- **Proofs.** Reading the operator type as an IPC axiom already
+  derives every formula by implication elimination. The unfolding
+  equation plays no role. The full IPC extension derives falsity.
+  The simple fragment has no falsity constructor, but every atomic
+  type becomes inhabited. `expr_deriv` reads the raw program as an
+  extended IPC derivation. `fix_omega_deriv` computes its exact tree,
+  including a conjunction introduction followed by projection.
+- **Truth values.** In a Heyting algebra the value of the schema
+  at $a$ is $a$. Validity at falsity forces top and bottom to coincide.
+  Every Kripke world and every point of a space with a basis refutes
+  the falsity instance. A one-world model suffices to refute its
+  provability in unextended IPC.
+- **Arrows.** In any CCC with such operators, every object has a
+  point. Thus all objects coincide in the reachability order.
+  Parallel arrows can still differ. [ScottFix](../../theories/DomainTheory/FixedPoint.v)
+  chooses least fixed points continuously. Assigning pointed domains
+  to atoms gives a model in `DCPOCCC` satisfying the unfolding law.
+  Here $\Omega_A$ denotes the least element. The
+  [natural number domain test](../../tests/CHL/Recursion.v)
+  separates the two projections even in the extended equational theory.
