@@ -12,6 +12,7 @@ Kripke/Category.v
 Kripke/Finite.v
 IPC/Core.v
 IPC/Deduction.v
+IPC/Substitution.v
 IPC/Subformula.v
 IPC/Saturation.v
 IPC/Heyting.v
@@ -22,6 +23,13 @@ IPC/Semantics.v
 IPC/Finite.v
 IPC/Countermodel.v
 IPC/Disjunction.v
+IPC/CCC/Core.v
+IPC/CCC/Substitution.v
+IPC/CCC/Equation.v
+IPC/CCC/Category.v
+IPC/CCC/Interpretation.v
+IPC/CCC/Universal.v
+IPC/CCC/Conservativity.v
 CPC/Core.v
 CPC/Boolean.v
 CPC/Decision.v

@@ -195,6 +195,28 @@ replaces these occurrences by derivations and gives the cut rule.
 The family `L` in `Γ ⊢ₚ[L] A` specifies extra axioms of the object
 language. IPC uses the empty family, written `Γ ⊢ᵢ A`.
 
+The [substitution laws](../../theories/Logic/IPC/Substitution.v) hold
+on these trees for any family of extra axioms. The
+[cartesian closed fragment](../../theories/Logic/IPC/CCC/Core.v)
+has its own grammar for truth, conjunction and implication. Its seven
+deduction rules admit only formulas of this grammar, including at
+intermediate steps. [Substitution](../../theories/Logic/IPC/CCC/Substitution.v)
+acts directly on these trees. The
+[proof equations](../../theories/Logic/IPC/CCC/Equation.v) make
+cut into composition in [`ProofCCC`](../../theories/Logic/IPC/CCC/Category.v).
+[Evaluation](../../theories/Logic/IPC/CCC/Interpretation.v) follows
+the deduction rules in any cartesian closed category. With the atoms
+fixed, [`ProofModel_initial`](../../theories/Logic/IPC/CCC/Universal.v)
+proves the universal property directly. For single-premise proofs,
+`proof_complete` reflects equality in all such models back to proof
+equality. This development is independent of the term calculus.
+
+[Conservativity](../../theories/Logic/IPC/CCC/Conservativity.v) connects
+the two languages. For premises and a conclusion in the fragment,
+`ipc_conservative` recovers a fragment proof even if the full derivation
+used disjunction or falsity. It uses a Kripke model of contexts.
+The recovered proof can differ from the original tree.
+
 The [Curry–Howard translation](../../theories/CHL/Simple/Core.v)
 reads a simply typed term as an IPC derivation. It preserves the
 position of each variable, including repeated assumptions.
