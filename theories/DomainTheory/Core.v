@@ -1,6 +1,7 @@
-From Stdlib Require Import Arith.PeanoNat.
-From Cats.Order Require Export Complete Category.
-From Cats Require Export Cat.Restricted.
+From Stdlib Require Import
+  Arith.PeanoNat.
+From Cats.DomainTheory.Omega Require Export
+  Core.
 
 #[local]
 Open Scope order_scope.
@@ -55,21 +56,14 @@ Definition HasDJoinOfAJoin {S : SetC}
     两个层数之和给出它们的共同上界指标。 *)
 
 Section Chains.
-Context {P : Preorder} (a : nat → P) (h : ∀ n, a n ≤ a (S n)).
-
-Lemma chain_le (j n : nat)
-  : a n ≤ a (j + n)%nat.
-Proof.
-  induction j; [reflexivity|].
-  exact (transitivity IHj (h _)).
-Qed.
+Context {P : Preorder} (a : nat → P) (h : is_omega_chain a).
 
 Definition chain_directed
   : is_directed a.
 Proof.
   split; [exact O|]. intros m n. exists (m + n)%nat. split.
-  - rewrite Nat.add_comm. apply chain_le.
-  - apply chain_le.
+  - rewrite Nat.add_comm. exact (chain_le a h n m).
+  - exact (chain_le a h m n).
 Defined.
 
 End Chains.
@@ -247,12 +241,8 @@ Lemma scott_preserves@{i +}
     (h : is_directed a) (x : D) (k : is_ajoin a x)
   : is_ajoin (λ j, f (a j)) (f x).
 Proof.
-  split.
-  - intro j. exact (scott_mono (f := f) _ _ (fst k j)).
-  - intros y b. change (f x ≤ y). transitivity (f (djoin a h)).
-    + apply (scott_mono (f := f)). apply (snd k).
-      exact (leq_djoin a h).
-    + exact (snd (scott_join (f := f) a h) y b).
+  exact (map_ajoin (scott_mono (f := f)) a
+    (djoin_universal a h) (scott_join (f := f) a h) k).
 Qed.
 
 Definition ScottComp {D E F : DCPO}
@@ -300,3 +290,51 @@ Instance ScottMap_proper (D E : DCPO)
       pointwise_relation D (carrier_equiv E))
       (ScottMap_scottFunction D E)
   := λ _ _ e, e.
+
+(** ** Forgetting Directed Completeness
+
+    Every increasing sequence is directed. Choose its original
+    directed join so the comparison computes on representatives. *)
+
+(** ** 遗忘有向完备性
+
+    每条递增链都是有向族。直接选用原有的有向上确界，
+    因而比较在代表元上直接计算。 *)
+
+Definition DCPO_HasOmegaJoin@{i +} (D : DCPO@{_ _ _ i})
+  : HasOmegaJoin D
+  := {|omega_join a h :=
+          djoin (HasDJoin := DCPO_hasDJoin D) a (chain_directed a h)
+      ; omega_join_universal a h :=
+          djoin_universal (HasDJoin := DCPO_hasDJoin D) a
+            (chain_directed a h)
+      |}.
+
+Definition DCPOToOmegaCPO@{i +} (D : DCPO@{_ _ _ i})
+  : OmegaCPO
+  := OmegaCPOOfPoset D (DCPO_HasOmegaJoin D).
+
+Definition ScottMapToOmegaMap@{i +}
+    {D : DCPO@{_ _ _ i}} {E : DCPO@{_ _ _ i}} (f : ScottMap D E)
+  : OmegaMap (DCPOToOmegaCPO D) (DCPOToOmegaCPO E).
+Proof.
+  refine (MakeOmegaMap f _). constructor.
+  - exact (scott_mono (f := f)).
+  - intros a h. exact (scott_join (f := f) a (chain_directed a h)).
+Defined.
+
+#[program]
+Definition DCPOToOmegaCPOF@{i +}
+  : Fct DCPOCat OmegaCPOCat
+  := MakeFct
+    {|fobj (D : DCPO@{_ _ _ i}) := DCPOToOmegaCPO D
+    ; fmap _ _ f := ScottMapToOmegaMap f
+    ; isFct :=
+      {|fmap_proper := _
+      ; fmap_id := _
+      ; fmap_comp := _
+      |}
+    |}.
+Next Obligation. intros f g e. exact e. Qed.
+Next Obligation. intro x. reflexivity. Qed.
+Next Obligation. intro x. reflexivity. Qed.

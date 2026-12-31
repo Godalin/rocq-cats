@@ -22,14 +22,8 @@ Constraint i < u.
 Context (D E : DCPO@{u u u i}).
 
 Definition ScottPoset
-  : Poset@{u u u}.
-Proof.
-  refine (@PosetOfRelation (ScottMap D E)
-    (λ f g, ∀ x, f x ≤ g x) _).
-  split.
-  - intros f x. reflexivity.
-  - intros f g h a b x. exact (transitivity (a x) (b x)).
-Defined.
+  : Poset@{u u u}
+  := MapPoset (E := E) (ScottMap_scottFunction D E).
 
 (** Take the join separately at each argument. To show that
     the result preserves joins, bound each row by a common
@@ -66,13 +60,12 @@ Definition ScottJoin
 Proof.
   refine (@MakeScottMap D E point_join _).
   constructor; [exact point_join_mono|].
-  intros J a d. split.
-  - intro j. exact (point_join_mono _ _ (leq_djoin a d j)).
-  - intros z b. change (point_join (djoin a d) ≤ z).
-    apply djoin_leq. intro j.
-    apply (snd (scott_join (f := f j) a d)). intro k.
-    exact (leq_trans _ _ _ (leq_djoin _ (eval_directed (a k)) j)
-      (b k)).
+  intros J a d.
+  exact (ajoin_columns (P := E) (λ i j, f i (a j))
+    (λ i, f i (djoin a d)) _
+    (λ i, scott_join (f := f i) a d)
+    (djoin_universal _ (eval_directed _))
+    _ (λ j, djoin_universal _ (eval_directed (a j)))).
 Defined.
 
 End Pointwise.
@@ -124,17 +117,13 @@ Lemma eval_join {I : Type@{i}} (f : I → ScottExp D E)
     (both : ∀ j l, ∃ t, f j ≤ f t ∧ a l ≤ a t)
   : is_ajoin (λ j, f j (a j)) (djoin f h (djoin a k)).
 Proof.
-  split.
-  - intro j. exact (leq_trans _ _ _
-      (scott_mono (f := f j) _ _ (leq_djoin a k j))
-      (leq_djoin f h j (djoin a k))).
-  - intros z b.
-    change (point_join D E f h (djoin a k) ≤ z).
-    apply djoin_leq. intro j.
-    apply (snd (scott_join (f := f j) a k)). intro l.
-    destruct (both j l) as [t [p q]].
-    exact (leq_trans _ _ _ (p (a l))
-      (leq_trans _ _ _ (scott_mono (f := f t) _ _ q) (b t))).
+  refine (ajoin_cofinal (P := E) (λ i j, f i (a j))
+    (λ i, f i (djoin a k)) _
+    (λ i, scott_join (f := f i) a k)
+    (djoin_universal _ (eval_directed D E f h _))
+    (λ i, i) (λ j, j) _).
+  intros j l. destruct (both j l) as [t [p q]]. exists t.
+  exact (leq_trans _ _ _ (p (a l)) (scott_mono (f := f t) _ _ q)).
 Qed.
 
 End Evaluation.
@@ -154,15 +143,8 @@ Constraint i < u.
 Context (D E : DCPO@{u u u i}).
 
 Definition DProdPoset
-  : Poset@{u u u}.
-Proof.
-  refine (@PosetOfRelation (D * E)%type
-    (λ x y, fst x ≤ fst y ∧ snd x ≤ snd y) _).
-  split.
-  - intro x. split; reflexivity.
-  - intros x y z p q. exact (transitivity (fst p) (fst q),
-      transitivity (snd p) (snd q)).
-Defined.
+  : Poset@{u u u}
+  := PairPoset D E.
 
 Definition DProdPoset_HasDJoin
   : HasDJoin@{u u u i} DProdPoset.
@@ -172,12 +154,8 @@ Proof.
   refine {|djoin I a h := (djoin _ (directed_image p h),
             djoin _ (directed_image q h))
           ; djoin_universal := _|}.
-  intros I a h. split.
-  - intro j. exact (leq_djoin _ (directed_image p h) j,
-      leq_djoin _ (directed_image q h) j).
-  - intros z k. split.
-    + exact (djoin_leq _ (directed_image p h) _ (λ j, fst (k j))).
-    + exact (djoin_leq _ (directed_image q h) _ (λ j, snd (k j))).
+  intros I a h. apply (pair_ajoin (D := D) (E := E));
+    apply djoin_universal.
 Defined.
 
 Definition DProd
@@ -219,12 +197,9 @@ Proof.
   refine (MakeScottMap (λ x, (f x, g x)) _). constructor.
   - intros x y e. exact (scott_mono (f := f) _ _ e,
       scott_mono (f := g) _ _ e).
-  - intros I a h. split.
-    + intro j. exact (fst (scott_join (f := f) a h) j,
-        fst (scott_join (f := g) a h) j).
-    + intros z b. exact (snd (scott_join (f := f) a h) _
-        (λ j, fst (b j)), snd (scott_join (f := g) a h) _
-        (λ j, snd (b j))).
+  - intros I a h. exact (pair_ajoin (D := D) (E := E)
+      (λ j, (f (a j), g (a j))) (scott_join (f := f) a h)
+      (scott_join (f := g) a h)).
 Defined.
 
 (** ** Evaluation and Currying

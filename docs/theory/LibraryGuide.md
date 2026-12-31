@@ -395,10 +395,27 @@ This transports finite S4 countermodels to topological ones.
 
 ### Domain theory
 
+- [Countable chains](../../theories/DomainTheory/Omega/Core.v) are
+  nondecreasing sequences indexed by natural numbers. `OmegaCPO`
+  chooses their joins.
+  `OmegaCPPO` adds bottom. `OmegaMap` preserves chain joins and need
+  not preserve bottom.
+- [Function spaces](../../theories/DomainTheory/Omega/Function.v)
+  take joins pointwise. Joint evaluation uses the diagonal chain.
+  This gives the [cartesian closed category](../../theories/DomainTheory/Omega/CCC.v)
+  `OmegaCPOCCC` of ωCPOs and continuous maps.
+- [Kleene iteration](../../theories/DomainTheory/Omega/FixedPoint.v)
+  takes the join of the iterates of bottom. `OmegaFix` is itself
+  ω-continuous. A [strict map](../../theories/DomainTheory/Omega/Strict.v)
+  that commutes with two endomaps carries one least fixed point to the
+  other (`omega_kleene_fusion`). `StrictOmegaSetF` forgets the structure
+  of pointed ωCPOs and strict continuous maps down to setoids.
 - [Directed completeness](../../theories/DomainTheory/Core.v) uses inhabited
   families with a common upper stage for any two members. The index
   universe is independent of the dcpo carrier. `DCPOForgetF` forgets
   Scott continuity down to monotonicity in `PosetCat`.
+  `DCPOToOmegaCPOF` retains the original joins on increasing chains
+  and the underlying functions of Scott maps.
 - [Ideal completion](../../theories/DomainTheory/Ideal.v) orders inhabited
   directed lower sets by inclusion. Directed joins are unions. When points
   and comparisons fit the membership universe, the compact elements are
@@ -412,8 +429,9 @@ This transports finite S4 countermodels to topological ones.
   follows by recovering an ideal from the basic membership tests selected
   by a frame point. Pullback along the principal ideal map identifies the
   Scott opens of the completion with the Alexandrov opens of the preorder.
-- [Kleene iteration](../../theories/DomainTheory/FixedPoint.v) computes
-  the least fixed point from bottom. In the [natural number example](../../theories/Data/Nat/Domain.v),
+- [Scott continuity of the fixed point operator](../../theories/DomainTheory/FixedPoint.v)
+  strengthens the ωCPO result to preservation of directed joins.
+  In the [natural number example](../../theories/Data/Nat/Domain.v),
   the least fixed point of extended successor is infinity. Every Scott
   open containing infinity contains a finite stage.
 - [Function domains](../../theories/DomainTheory/Function.v) carry
@@ -1551,7 +1569,7 @@ object from the Topos structure; this batch preserves the existing ETCS field.
   Kripke frames, IPC, CPC, extensions of K, Heyting, Boolean and
   topological semantics, constructive proof search, finite model
   completeness and the Gödel translation.
-- [DomainTheory](../../theories/DomainTheory/): directed joins, ideal
+- [DomainTheory](../../theories/DomainTheory/): chain and directed joins, ideal
   completion, Scott topology, least fixed points, recursive domains
   and untyped lambda calculus.
 - [Set](../../theories/Set/): foundational sets with designated Type-valued equality.

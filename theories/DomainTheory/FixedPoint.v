@@ -1,7 +1,6 @@
-From Stdlib Require Import
-  Arith.PeanoNat.
 From Cats Require Export
-  DomainTheory.Core.
+  DomainTheory.Core
+  DomainTheory.Omega.FixedPoint.
 From Cats Require Import
   DomainTheory.Function.
 
@@ -10,15 +9,14 @@ Open Scope order_scope.
 
 (** * Kleene's Fixed Point Theorem
 
-    Iterating a Scott continuous endomap from the least element
-    gives an increasing sequence. Its directed join is the least
-    pre-fixed point and is fixed. No arbitrary meets are needed. *)
+    A Scott map preserves increasing chains. Use that weaker
+    property for iteration and directed joins for continuity
+    of the operator on the Scott function space. *)
 
 (** * Kleene 不动点定理
 
-    从最小元开始迭代 Scott 连续自映射得到递增序列。
-    它的有向上确界是最小前不动点，也是一个不动点。
-    整个构造无须任意下确界。 *)
+    Scott 映射保持递增链的上确界。迭代只用这一较弱性质，
+    在 Scott 函数空间上证明算子连续时再用有向上确界。 *)
 
 Section Iteration.
 Universes i.
@@ -26,15 +24,11 @@ Context {D : DCPO@{_ _ _ i}} `{!HasBottom D} (f : ScottMap D D).
 
 Definition approx (n : nat)
   : D
-  := Nat.iter n f ⊥.
+  := omega_approx (ScottMapToOmegaMap f) n.
 
 Lemma approx_step (n : nat)
   : approx n ≤ approx (S n).
-Proof.
-  induction n.
-  - apply bottom_leq.
-  - exact (scott_mono (f := f) _ _ IHn).
-Qed.
+Proof. exact (omega_approx_step (ScottMapToOmegaMap f) n). Qed.
 
 Definition approx_directed
   : is_directed approx
@@ -42,27 +36,17 @@ Definition approx_directed
 
 Definition kleene
   : D
-  := djoin (HasDJoin := DCPO_hasDJoin D) approx approx_directed.
+  := omega_kleene (ScottMapToOmegaMap f).
 
 Lemma kleene_leq (x : D) (h : f x ≤ x)
   : kleene ≤ x.
-Proof.
-  apply djoin_leq. intro n. induction n.
-  - apply bottom_leq.
-  - exact (leq_trans _ _ _ (scott_mono (f := f) _ _ IHn) h).
-Qed.
+Proof. exact (omega_kleene_leq (ScottMapToOmegaMap f) x h). Qed.
 
 Lemma kleene_prefixed : f kleene ≤ kleene.
-Proof.
-  apply (snd (scott_join (f := f) approx approx_directed)).
-  intro n. exact (leq_djoin approx approx_directed (S n)).
-Qed.
+Proof. exact (omega_kleene_prefixed (ScottMapToOmegaMap f)). Qed.
 
 Lemma kleene_fixed : f kleene ≈S kleene.
-Proof.
-  apply leq_antisym; [exact kleene_prefixed|].
-  apply kleene_leq. exact (scott_mono (f := f) _ _ kleene_prefixed).
-Qed.
+Proof. exact (omega_kleene_fixed (ScottMapToOmegaMap f)). Qed.
 
 End Iteration.
 
@@ -83,8 +67,8 @@ Context (D : DCPO@{u u u i}) `{!HasBottom D}.
 Lemma kleene_mono (f g : ScottExp D D) (p : f ≤ g)
   : kleene f ≤ kleene g.
 Proof.
-  apply kleene_leq.
-  exact (leq_trans _ _ _ (p _) (kleene_prefixed g)).
+  exact (omega_kleene_mono (DCPOToOmegaCPO D)
+    (ScottMapToOmegaMap f) (ScottMapToOmegaMap g) p).
 Qed.
 
 Definition ScottFix
@@ -97,24 +81,17 @@ Proof.
   { split; [exact (fst h)|]. intros j k.
     destruct (snd h j k) as [l [p q]]. exists l.
     exact (kleene_mono _ _ p, kleene_mono _ _ q). }
-  split.
-  - intro j. exact (kleene_mono _ _ (leq_djoin f h j)).
-  - intros z b.
-    refine (leq_trans _ _ _ _ (djoin_leq _ d z b)).
-    apply kleene_leq.
-    assert (both : ∀ j k, ∃ l,
-      f j ≤ f l ∧ kleene (f k) ≤ kleene (f l)).
-    { intros j k. destruct (snd h j k) as [l [p q]].
-      exists l. exact (p, kleene_mono _ _ q). }
-    apply (snd (eval_join f _ h d both)).
-    intro j. exact (leq_trans _ _ _ (kleene_prefixed (f j))
-      (leq_djoin _ d j)).
+  assert (both : ∀ j k, ∃ l,
+    f j ≤ f l ∧ kleene (f k) ≤ kleene (f l)).
+  { intros j k. destruct (snd h j k) as [l [p q]].
+    exists l. exact (p, kleene_mono _ _ q). }
+  exact (omega_kleene_join (DCPOToOmegaCPO D)
+    (λ j, ScottMapToOmegaMap (f j)) (ScottMapToOmegaMap (djoin f h))
+    (djoin _ d) (leq_djoin f h) (djoin_universal _ d)
+    (eval_join f _ h d both)).
 Defined.
 
 Lemma ScottFix_id : ScottFix (ScottId D) ≈S ⊥.
-Proof.
-  apply leq_antisym; [apply kleene_leq; apply bottom_leq|].
-  apply bottom_leq.
-Qed.
+Proof. exact (OmegaFix_id (DCPOToOmegaCPO D)). Qed.
 
 End Operator.

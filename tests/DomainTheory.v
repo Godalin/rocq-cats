@@ -1,8 +1,68 @@
-From Cats.DomainTheory Require Import Sobriety FixedPoint.
+From Cats.DomainTheory Require Import
+  Sobriety
+  FixedPoint.
+From Cats.DomainTheory.Omega Require Import
+  CCC
+  Strict.
 From Cats.Data.Nat Require Import ScottModel.
 
 #[local]
 Open Scope order_scope.
+
+#[local]
+Open Scope order_scope.
+
+(** Chain completeness does not quantify over index types.
+    Even the function space can live entirely in Set. *)
+
+Section SmallChains.
+Context (D : OmegaCPPO@{Set Set Set}).
+
+Example small_endomaps
+  : OmegaCPO@{Set Set Set}
+  := OmegaExp D D.
+
+Example small_fix
+  : OmegaMap small_endomaps D
+  := OmegaFix D.
+
+Example small_unfold (f : small_endomaps)
+  : f (small_fix f) ≈S small_fix f
+  := omega_kleene_fixed f.
+
+End SmallChains.
+
+Section OmegaLevels.
+Universes u e r.
+Constraint Set < u, u < e, e < r.
+Context (D : OmegaCPPO@{u e r}) (f : OmegaMap D D).
+
+Example separated_fix
+  : f (OmegaFix D f) ≈S OmegaFix D f
+  := omega_kleene_fixed f.
+
+Example strict_action (g : StrictOmegaMap D D) (x : D)
+  : fmap StrictOmegaSetF g x = g x
+  := eq_refl.
+
+Example chain_rewrite (x y : D) (p : x ≈S y)
+  : f x ≈S f y.
+Proof. rewrite p. reflexivity. Qed.
+
+End OmegaLevels.
+
+Section OmegaClosed.
+Context (D : OmegaCPOCCC) `{!HasBottom D}.
+
+Example categorical_fix
+  : Hom[OmegaCPOCCC] (D ^ D)%ob D
+  := OmegaFix D.
+
+Example categorical_unfold (f : Hom[OmegaCPOCCC] D D)
+  : f (categorical_fix f) ≈S categorical_fix f
+  := omega_kleene_fixed f.
+
+End OmegaClosed.
 
 (** The equality universe of the original preorder is larger
     than the index universe. No equality of ideals or of their
@@ -62,6 +122,14 @@ Example rewrite_arrow (g k : Hom[DCPOCat] NatDomain NatDomain)
   : g x ≈S k x.
 Proof. rewrite e. reflexivity. Qed.
 
+#[local]
+Existing Instance NatDomain_HasBottom.
+
+Example omega_successor
+  : OmegaFix (DCPOToOmegaCPO NatDomain)
+      (ScottMapToOmegaMap DomainSucc) ≈S infinity
+  := DomainSucc_kleene.
+
 End Maps.
 
 Section LargeJoins.
@@ -72,6 +140,17 @@ Context (D : DCPO@{u e r i}) `{!HasBottom D} (f : ScottMap D D).
 Example countable_iteration
   : f (kleene f) ≈S kleene f
   := kleene_fixed f.
+
+(** Restriction to countable chains keeps the chosen
+    approximants and their directed join by conversion. *)
+
+Example forget_compute (x : D)
+  : fmap DCPOToOmegaCPOF f x = f x
+  := eq_refl.
+
+Example iteration_compute
+  : omega_kleene (ScottMapToOmegaMap f) = kleene f
+  := eq_refl.
 
 End LargeJoins.
 
