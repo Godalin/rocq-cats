@@ -1,7 +1,7 @@
 From Cats Require Export
   STLC.Model.
 From Cats Require Import
-  STLC.SubstitutionDecision
+  STLC.Normal.Substitution
   Cat.Core
   Cat.Terminal
   Cat.Natural

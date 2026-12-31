@@ -1,4 +1,5 @@
-From Cats.STLC Require Import ReductionSubstitution.
+From Cats.STLC Require Import
+  Reduction.Substitution.
 From Cats.Set.Relation Require Import Compatible.
 
 (** * Directed Beta Interface Regressions

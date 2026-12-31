@@ -3,8 +3,7 @@ From Cats Require Export
   STLC.Model.
 From Cats Require Import
   STLC.CCC
-  STLC.TypeCategory
-  STLC.ContextEquivalence
+  STLC.Types.Category
   Cat.CatCat
   Cat.Core
   Cat.Functor.Core

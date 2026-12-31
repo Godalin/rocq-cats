@@ -1,4 +1,5 @@
-From Cats.STLC Require Import BetaEtaLocal.
+From Cats.STLC Require Import
+  Reduction.BetaEta.Peaks.
 
 (** * Beta Confluence and Mixed-Peak Regressions
 

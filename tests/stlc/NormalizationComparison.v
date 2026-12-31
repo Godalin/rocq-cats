@@ -1,4 +1,5 @@
-From Cats.STLC Require Import NormalizationComparison.
+From Cats.STLC Require Import
+  NbE.Comparison.
 From Cats Require Import
   STLC.Set
   Cat.Core

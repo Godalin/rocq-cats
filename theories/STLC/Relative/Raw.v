@@ -1,6 +1,5 @@
 From Cats Require Export
   STLC.Context
-  STLC.RenamingCategory
   STLC.Category.
 From Cats Require Import
   Cat.Core

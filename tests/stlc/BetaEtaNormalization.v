@@ -1,4 +1,5 @@
-From Cats.STLC Require Import BetaEtaNormalization.
+From Cats.STLC Require Import
+  Reduction.BetaEta.Normalization.
 
 (** * Beta/Eta Normalization Regressions
 

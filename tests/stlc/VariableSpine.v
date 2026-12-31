@@ -1,4 +1,5 @@
-From Cats.STLC Require Import VariableSpine.
+From Cats.STLC Require Import
+  Reduction.Spine.Variable.
 
 (** * Inferred Elimination-Spine Interfaces
 

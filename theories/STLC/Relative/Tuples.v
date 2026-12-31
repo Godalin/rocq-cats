@@ -1,6 +1,6 @@
 From Cats Require Export
   STLC.Interpretation
-  STLC.RenamingCategory.
+  STLC.Category.
 From Cats Require Import
   Cat.Core
   Cat.Functor.Core

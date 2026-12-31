@@ -1,4 +1,5 @@
-From Cats.STLC Require Import Reification.
+From Cats.STLC Require Import
+  NbE.Reification.
 From Cats Require Import
   Cat.Core
   Cat.Functor.Core

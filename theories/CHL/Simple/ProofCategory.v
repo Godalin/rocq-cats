@@ -1,7 +1,7 @@
 From Cats Require Export
   CHL.Simple.Equivalence.
 From Cats Require Import
-  STLC.TypeCategory
+  STLC.Types.Category
   Cat.Core
   Cat.Functor.Core
   Cat.Natural

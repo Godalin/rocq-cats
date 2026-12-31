@@ -1,6 +1,6 @@
 From Cats Require Export
   STLC.Equational
-  STLC.ContextEquivalence.
+  STLC.Types.Category.
 From Cats Require Import
   Cat.Core
   Cat.Morphism

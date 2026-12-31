@@ -1,10 +1,8 @@
 From Cats Require Import
-  STLC.NormalSubstitution
+  STLC.Normal.Substitution
   STLC.Category
-  STLC.RenamingCategory
-  STLC.SubstitutionDecision
-  STLC.Normalization
-  STLC.TypeCategory
+  STLC.NbE.Normalization
+  STLC.Types.Category
   Cat.Core
   Cat.Natural
   Cat.Presheaf.Core

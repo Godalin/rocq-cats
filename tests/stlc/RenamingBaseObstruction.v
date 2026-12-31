@@ -1,7 +1,7 @@
 From Cats Require Import
-  STLC.RenamingBaseObstruction
-  STLC.CategoricalGluing
-  STLC.LogicalRelation
+  STLC.Gluing.Obstruction
+  STLC.Gluing.Category
+  STLC.NbE.LogicalRelation
   Cat.Presheaf.Kripke
   Cat.Exponential.Core
   Cat.CCC.Core

@@ -1,4 +1,5 @@
-From Cats.STLC Require Import ReductionSource.
+From Cats.STLC Require Import
+  Reduction.Source.
 From Cats.Set.Relation Require Import Compatible.
 
 (** * Beta Source-Analysis Regressions

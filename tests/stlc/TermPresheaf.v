@@ -1,11 +1,10 @@
 From Cats Require Import
-  STLC.TermPresheaf
+  STLC.TermPresheaf.Core
   STLC.Category
-  STLC.RenamingCategory
-  STLC.NormalPresheaf.
+  STLC.Normal.Presheaf.
 From Cats.Set.Category Require Import Core.
 From Cats Require Import
-  STLC.SubstitutionRepresentation
+  STLC.TermPresheaf.Representation
   STLC.Exponential
   STLC.Set
   Cat.Core

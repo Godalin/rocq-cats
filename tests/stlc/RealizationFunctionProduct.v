@@ -1,7 +1,7 @@
 From Cats Require Import
-  STLC.RealizationFunctionProduct
-  STLC.CategoricalGluing
-  STLC.LogicalRelation
+  STLC.Gluing.FunctionProduct
+  STLC.Gluing.Category
+  STLC.NbE.LogicalRelation
   Cat.Presheaf.Kripke
   Cat.Exponential.Product
   Cat.Exponential.Core

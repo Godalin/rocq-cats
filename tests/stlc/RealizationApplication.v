@@ -1,6 +1,6 @@
 From Cats Require Import
-  STLC.RealizationApplication
-  STLC.CategoricalGluing
+  STLC.Gluing.Application
+  STLC.Gluing.Category
   Cat.Presheaf.Kripke
   Cat.Exponential.Core
   Cat.Core

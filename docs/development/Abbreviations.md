@@ -437,7 +437,7 @@ The relative interface splits into `PreservesTerminal` and `PreservesProduct`.
 | `isCartF F` on a cartesian functor | `CartFctToIsCartF F` | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
 | `MakeCartFct F H` | `CartFctOfIsCartF F H` or `MakeCartFct F HT HP` for separate witnesses | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
 | `IsCCCF_isCartF H` | `IsCCCF_preservesTerminal H` and `IsCCCF_preservesProduct H`, or infer `IsCartF` from both | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
-| `TermSyntaxIsCartF` | `TermSyntax_IsCartF` | [STLC/TermCartesianEmbedding.v](../../theories/STLC/TermCartesianEmbedding.v) |
+| `TermSyntaxIsCartF` | `TermSyntax_IsCartF` | [STLC/TermPresheaf/Cartesian.v](../../theories/STLC/TermPresheaf/Cartesian.v) |
 
 The library and tests passed `@check-library @check-tests`, including
 [reassembly](../../tests/Interfaces.v), [product-only comparison](../../tests/category/ProductPreservation.v)
@@ -548,7 +548,7 @@ renamed bundles and adjunctions have consistent direct clients.
 | `CompCartesianF` | `CompCartF` | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
 | `cartesian_isCartesianF` | `CartFctToIsCartF` | [Cat/Functor/Cartesian.v](../../theories/Cat/Functor/Cartesian.v) |
 | `isCartesianF` | `IsCCCF_preservesTerminal`, `IsCCCF_preservesProduct` | [Cat/CCC/Functor.v](../../theories/Cat/CCC/Functor.v) |
-| `TypeInterpretF_IsCartesianF` | `TypeInterpretF_IsCartF` | [STLC/TypeInterpretation.v](../../theories/STLC/TypeInterpretation.v) |
+| `TypeInterpretF_IsCartesianF` | `TypeInterpretF_IsCartF` | [STLC/Interpretation.v](../../theories/STLC/Interpretation.v) |
 | `VertexNerveF_IsCartesianF` | `VtxNerveF_IsCartF` | [Set/Simplicial/Vertex/Cartesian.v](../../theories/Set/Simplicial/Vertex/Cartesian.v) |
 | `ExponentialF_IsCartesianF` | `ExpF_IsCartF` | [Cat/Limit/Exponential.v](../../theories/Cat/Limit/Exponential.v) |
 
@@ -981,7 +981,7 @@ experiments remain separate.
 | `SymClosure_Symmetric` | `SymClos_Symmetric` | [Set/Relation/Closure.v](../../theories/Set/Relation/Closure.v) |
 | `SymClosure_proper` | `SymClos_proper` | [Set/Relation/Closure.v](../../theories/Set/Relation/Closure.v) |
 | `SymmetricClosure` | `SymClosOp` | [Set/Relation/Closure.v](../../theories/Set/Relation/Closure.v) |
-| `TmEquationalClosure` | `TmEquationalClos` | [STLC/Reduction.v](../../theories/STLC/Reduction.v) |
+| `TmEquationalClosure` | `TmEquationalClos` | [STLC/Reduction/Core.v](../../theories/STLC/Reduction/Core.v) |
 
 ### Exp
 
@@ -1019,7 +1019,7 @@ experiments remain separate.
 | `HasCartesianLift` | `HasCartLift` | [Cat/Fibration.v](../../theories/Cat/Fibration.v) |
 | `SetCartesianMonoidal`, `SetCartMonoidal` | `SetCart_HasMonoidal` | [Set/Category/Monoid.v](../../theories/Set/Category/Monoid.v) |
 | `SetCat_Cartesian` | `SetCat_Cart` | [Set/Category/Cartesian.v](../../theories/Set/Category/Cartesian.v) |
-| `TyCat_Cartesian` | `TyCat_Cart` | [STLC/TypeCategory.v](../../theories/STLC/TypeCategory.v) |
+| `TyCat_Cartesian` | `TyCat_Cart` | [STLC/Types/Category.v](../../theories/STLC/Types/Category.v) |
 
 ### Prof family
 
@@ -2069,9 +2069,9 @@ the [component split](#cartesian-functor-components).
 | `reversed_exponential_natural` | `reversed_exp_natural` | [tests/gluing/ComparisonNaturality.v](../../tests/gluing/ComparisonNaturality.v) |
 | `singleton_exponential` | `singleton_exp` | [theories/STLC/Exponential.v](../../theories/STLC/Exponential.v) |
 | `terminal_functor_computes` | `terminal_fct_computes` | [tests/category/StructureUniverses.v](../../tests/category/StructureUniverses.v) |
-| `type_exponential` | `type_exp` | [theories/STLC/TypeCategory.v](../../theories/STLC/TypeCategory.v) |
+| `type_exponential` | `type_exp` | [theories/STLC/Types/Category.v](../../theories/STLC/Types/Category.v) |
 | `type_functor_exponential_ext` | `type_fct_exp_ext` | [theories/STLC/Free.v](../../theories/STLC/Free.v) |
-| `type_interp_exponential_comparison` | `type_interp_exp_cmp` | [theories/STLC/TypeInterpretation.v](../../theories/STLC/TypeInterpretation.v) |
+| `type_interp_exponential_comparison` | `type_interp_exp_cmp` | [theories/STLC/Interpretation.v](../../theories/STLC/Interpretation.v) |
 | `unchosen_set_cartesian_functor` | `unchosen_set_cartesian_fct` | [tests/Interfaces.v](../../tests/Interfaces.v) |
 | `unchosen_set_ccc_functor` | `unchosen_set_ccc_fct` | [tests/Interfaces.v](../../tests/Interfaces.v) |
 | `vertex_functor` | `VtxFctToFct` | [theories/Set/Vertex/Functor.v](../../theories/Set/Vertex/Functor.v) |
@@ -2132,7 +2132,7 @@ The earlier fct/exp table's targets are updated to these final names.
 | `empty_constant_exp_comparison` | `empty_constant_exp_cmp` | [tests/category/ProductPreservation.v](../../tests/category/ProductPreservation.v) |
 | `exp_comparison_large_equality` | `exp_cmp_large_equality` | [tests/category/ProductPreservation.v](../../tests/category/ProductPreservation.v) |
 | `exp_comparison_small_equality` | `exp_cmp_small_equality` | [tests/category/ProductPreservation.v](../../tests/category/ProductPreservation.v) |
-| `type_interp_exp_comparison` | `type_interp_exp_cmp` | [theories/STLC/TypeInterpretation.v](../../theories/STLC/TypeInterpretation.v) |
+| `type_interp_exp_comparison` | `type_interp_exp_cmp` | [theories/STLC/Interpretation.v](../../theories/STLC/Interpretation.v) |
 
 The cmp follow-up passes all fifteen concrete affected-module/regression
 build targets. All eleven modified Rocq files are exact identifier

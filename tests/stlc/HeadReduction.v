@@ -1,4 +1,5 @@
-From Cats.STLC Require Import EtaHead.
+From Cats.STLC Require Import
+  Reduction.Eta.Head.
 From CatsTests.stlc Require Import
   STLCConfluence.
 

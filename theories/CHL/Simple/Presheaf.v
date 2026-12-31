@@ -1,7 +1,7 @@
 From Cats Require Import
   CHL.Simple.Equivalence
   STLC.Category
-  STLC.TermPresheaf
+  STLC.TermPresheaf.Core
   Cat.Functor.Core
   Cat.Natural
   Cat.Presheaf.Core.

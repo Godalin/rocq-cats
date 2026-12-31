@@ -1,5 +1,5 @@
 From Cats Require Export
-  STLC.TypeInterpretation
+  STLC.Interpretation
   STLC.Quotation.
 From Cats Require Import
   Cat.Core

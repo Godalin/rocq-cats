@@ -7,9 +7,9 @@ From Cats Require Import
   CHL.Simple.Coherence
   Logic.IPC.Deduction
   STLC.Category
-  STLC.TermPresheaf
-  STLC.TypeCategory
-  STLC.Normalization
+  STLC.TermPresheaf.Core
+  STLC.Types.Category
+  STLC.NbE.Normalization
   STLC.CCC
   Cat.Core
   Cat.Functor.Core

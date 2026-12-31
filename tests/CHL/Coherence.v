@@ -10,9 +10,8 @@ From Cats Require Import
   Cat.CCC.Category
   Cat.CCC.Model
   STLC.CCC
-  STLC.ContextEquivalence
-  STLC.TypeCategory
-  STLC.TermPresheaf.
+  STLC.Types.Category
+  STLC.TermPresheaf.Core.
 
 #[local]
 Open Scope stlc_ctx_scope.

@@ -1,4 +1,5 @@
-From Cats.STLC Require Import NormalEta.
+From Cats.STLC Require Import
+  Normal.Eta.
 
 (** * Long Normal Form Interface Regressions *)
 

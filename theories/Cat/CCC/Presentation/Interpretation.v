@@ -1,7 +1,7 @@
 From Cats Require Export
   Cat.CCC.Presentation.Syntax.
 From Cats Require Import
-  STLC.TypeSemantics
+  STLC.Types.Semantics
   Cat.Core
   Cat.Isomorphism
   Cat.Terminal

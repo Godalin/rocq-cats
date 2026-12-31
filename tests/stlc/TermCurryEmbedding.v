@@ -1,12 +1,11 @@
 From Cats Require Import
-  STLC.TermCurryEmbedding
-  STLC.TermCartesianEmbedding
-  STLC.TermEmbedding
-  STLC.TermRepresentableCurry
-  STLC.TermPresheaf
-  STLC.TypeCategory
+  STLC.TermPresheaf.Exponential
+  STLC.TermPresheaf.Cartesian
+  STLC.TermPresheaf.Embedding
+  STLC.TermPresheaf.Curry
+  STLC.TermPresheaf.Core
+  STLC.Types.Category
   STLC.Category
-  STLC.RenamingCategory
   STLC.Set
   Cat.Core
   Cat.Natural

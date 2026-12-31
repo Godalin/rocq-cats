@@ -1,18 +1,15 @@
 From Cats Require Import
-  STLC.TermCartesianPresheaf
+  STLC.TermPresheaf.Cartesian
   Cat.Functor.FiniteProducts
   Cat.Product.Core.
 From Cats.Set.Category Require Import Product.
 From Cats Require Import
-  STLC.TermFunctionSyntax
-  STLC.TermFunctionIso
-  STLC.TermFunctionMap
-  STLC.TermEmbedding
-  STLC.TermPresheaf
-  STLC.TermIsoReflection
-  STLC.TypeCategory
+  STLC.TermPresheaf.Dimap
+  STLC.TermPresheaf.FunctionMap
+  STLC.TermPresheaf.Embedding
+  STLC.TermPresheaf.Core
+  STLC.Types.Category
   STLC.Category
-  STLC.RenamingCategory
   STLC.Set
   Cat.Core
   Cat.Natural

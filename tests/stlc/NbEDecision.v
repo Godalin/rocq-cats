@@ -1,6 +1,6 @@
 From Cats Require Import
-  STLC.Normalization
-  STLC.NormalDecision
+  STLC.NbE.Normalization
+  STLC.Normal.Decision
   STLC.Equivalence.
 From Cats.Set Require Import Decision.
 From Stdlib Require Import Arith.PeanoNat.

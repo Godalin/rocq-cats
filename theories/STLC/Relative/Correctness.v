@@ -1,7 +1,7 @@
 From Cats Require Export
   STLC.Relative.Gluing.
 From Cats Require Import
-  STLC.Normal
+  STLC.Normal.Core
   Cat.Core
   Cat.CCC.Core
   Cat.Functor.Core

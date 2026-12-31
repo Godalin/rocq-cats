@@ -1,10 +1,10 @@
 From Cats Require Import
-  STLC.TermInternalComposition
-  STLC.TermCartesianPresheaf
-  STLC.TermPresheaf
-  STLC.TypeCategory
+  STLC.TermPresheaf.Composition
+  STLC.TermPresheaf.Embedding
+  STLC.TermPresheaf.Cartesian
+  STLC.TermPresheaf.Core
+  STLC.Types.Category
   STLC.Category
-  STLC.RenamingCategory
   STLC.Set
   Cat.Core
   Cat.Natural
@@ -30,7 +30,7 @@ Context {B : Type@{b}} (Z A U V W Y : Ty B).
 Let C := CtxCat@{b e l} B.
 Let T := TyCat@{b e l} B.
 Let P (K : Ty B) : Fct (C^op) SetCat@{b e _ l} := TmSubstitutionPsh K.
-Let F : Fct T (FctCat (C^op) SetCat@{b e _ l}) := TermEmbedding.TermSyntaxF.
+Let F : Fct T (FctCat (C^op) SetCat@{b e _ l}) := TermSyntaxF.
 Local Instance below_sp : HasProduct T := TyCat_HasProduct B.
 Local Instance below_se : HasExponential below_sp := TyCat_HasExponential B.
 Local Instance below_products : HasProduct SetCat@{b e _ l} := SetCat_HasProduct.
@@ -88,7 +88,7 @@ Context {B : Type@{b}} (Z A U V W Y : Ty B).
 Let C := CtxCat@{b e l} B.
 Let T := TyCat@{b e l} B.
 Let P (K : Ty B) : Fct (C^op) SetCat@{b e _ l} := TmSubstitutionPsh K.
-Let F : Fct T (FctCat (C^op) SetCat@{b e _ l}) := TermEmbedding.TermSyntaxF.
+Let F : Fct T (FctCat (C^op) SetCat@{b e _ l}) := TermSyntaxF.
 Local Instance above_sp : HasProduct T := TyCat_HasProduct B.
 Local Instance above_se : HasExponential above_sp := TyCat_HasExponential B.
 Local Instance above_products : HasProduct SetCat@{b e _ l} := SetCat_HasProduct.

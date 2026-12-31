@@ -1,6 +1,6 @@
 From Cats Require Import
-  STLC.RealizationCartesian
-  STLC.CategoricalGluing
+  STLC.Gluing.Cartesian
+  STLC.Gluing.Category
   Cat.Core
   Cat.Natural
   Cat.Induced

@@ -1,6 +1,6 @@
 From Cats Require Import
-  STLC.SubstitutionRepresentation
-  STLC.SubstitutionProbe
+  STLC.TermPresheaf.Representation
+  STLC.Gluing.Probe
   STLC.Set
   Cat.Core
   Cat.Product.Core

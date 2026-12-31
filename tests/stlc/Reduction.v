@@ -1,4 +1,5 @@
-From Cats.STLC Require Import Reduction.
+From Cats.STLC Require Import
+  Reduction.Core.
 From Cats.Set.Relation Require Import Closure.
 
 (** * Contextual Reduction Interface Regressions *)

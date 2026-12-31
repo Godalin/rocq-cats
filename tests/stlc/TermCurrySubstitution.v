@@ -1,15 +1,13 @@
 From Cats Require Import
-  STLC.TermCurrySubstitution
-  STLC.TermBinarySubstitution
-  STLC.TermBinaryRecovery
-  STLC.TermFunctionMap
-  STLC.TermRepresentableCurry
-  STLC.TermCartesianPresheaf
-  STLC.TermPresheaf
-  STLC.TermEmbedding
-  STLC.TypeCategory
+  STLC.TermPresheaf.Transposition
+  STLC.TermPresheaf.Binary
+  STLC.TermPresheaf.FunctionMap
+  STLC.TermPresheaf.Curry
+  STLC.TermPresheaf.Cartesian
+  STLC.TermPresheaf.Core
+  STLC.TermPresheaf.Embedding
+  STLC.Types.Category
   STLC.Category
-  STLC.RenamingCategory
   STLC.Set
   Cat.Core
   Cat.Natural

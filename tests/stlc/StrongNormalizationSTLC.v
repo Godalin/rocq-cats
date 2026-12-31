@@ -1,4 +1,5 @@
-From Cats.STLC Require Import StrongNormalization.
+From Cats.STLC Require Import
+  Reduction.Normalization.
 
 (** * STLC Strong-Normalization Regressions
 

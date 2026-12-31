@@ -1,4 +1,5 @@
-From Cats.STLC Require Import BetaEtaConfluence.
+From Cats.STLC Require Import
+  Reduction.BetaEta.Confluence.
 From CatsTests.stlc Require Import
   STLCConfluence.
 

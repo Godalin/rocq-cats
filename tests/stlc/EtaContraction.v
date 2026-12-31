@@ -1,4 +1,5 @@
-From Cats.STLC Require Import EtaNormalization.
+From Cats.STLC Require Import
+  Reduction.Eta.Normalization.
 From Cats.Set.Relation Require Import Compatible.
 
 (** * Eta-Contraction Interface Regressions

@@ -1,10 +1,8 @@
 From Cats Require Import
-  STLC.TermFunctionIso
-  STLC.TermFunctionMap
-  STLC.TermCartesianPresheaf
-  STLC.TermPresheaf
+  STLC.TermPresheaf.FunctionMap
+  STLC.TermPresheaf.Cartesian
+  STLC.TermPresheaf.Core
   STLC.Category
-  STLC.RenamingCategory
   STLC.Set
   Cat.Core
   Cat.Natural

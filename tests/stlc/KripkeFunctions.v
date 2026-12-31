@@ -10,7 +10,7 @@ From Cats.Set.Category Require Import
   Lift.
 From Cats Require Import
   Cat.Presheaf.Kripke
-  STLC.NormalPresheaf.
+  STLC.Normal.Presheaf.
 
 (** * Coherent Function Interface Regressions *)
 

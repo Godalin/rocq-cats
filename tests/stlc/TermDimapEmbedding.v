@@ -1,14 +1,10 @@
 From Cats Require Import
-  STLC.TermDimapEmbedding
-  STLC.TermFunctionSyntax
-  STLC.TermFunctionMap
-  STLC.TermFunctionIso
-  STLC.TermIsoReflection
-  STLC.TermEmbedding
-  STLC.TermPresheaf
-  STLC.TypeCategory
+  STLC.TermPresheaf.Dimap
+  STLC.TermPresheaf.FunctionMap
+  STLC.TermPresheaf.Embedding
+  STLC.TermPresheaf.Core
+  STLC.Types.Category
   STLC.Category
-  STLC.RenamingCategory
   STLC.Set
   Cat.Product.Core
   Cat.Core

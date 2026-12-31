@@ -11,7 +11,7 @@ does not determine that choice.
 | --- | --- |
 | How does cut act on proofs? | [IPC substitution](../../theories/Logic/IPC/CCC/Substitution.v) |
 | Which proofs count as equal? | [IPC equations](../../theories/Logic/IPC/CCC/Equation.v) |
-| What represents an open term? | [Term presheaves](../../theories/STLC/TermPresheaf.v) |
+| What represents an open term? | [Term presheaves](../../theories/STLC/TermPresheaf/Core.v) |
 | Why are the proof and term models isomorphic? | [Initial models](../../theories/CHL/Simple/Independent.v) |
 | How do I compute a translation on trees? | [Syntax translation](../../theories/CHL/Simple/Translation.v) |
 | How do I compare two proof representations? | [Representation](../../theories/CHL/Simple/Representation.v) |
@@ -170,10 +170,10 @@ conversions and a bicartesian closed syntax category.
 
 ## Normalization and equality
 
-[Normal substitution](../../theories/STLC/NormalSubstitution.v)
+[Normal substitution](../../theories/STLC/Normal/Substitution.v)
 substitutes into a long normal form and normalizes again.
 `term_normal_iso` expresses this operation naturally on all context
-maps. [Substitution equality](../../theories/STLC/SubstitutionDecision.v)
+maps. [Substitution equality](../../theories/STLC/Normal/Substitution.v)
 is decided componentwise when equality of base labels is decidable.
 [`initial_map_eq`](../../theories/STLC/InitialDecision.v) reflects
 equality along the comparison with the context model. This yields

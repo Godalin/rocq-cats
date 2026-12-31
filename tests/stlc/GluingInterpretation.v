@@ -16,9 +16,9 @@ From Cats.Set.Category Require Import
 From Cats Require Import
   Cat.Presheaf.Exponential
   STLC.CCC
-  STLC.TypeInterpretation
-  STLC.CategoricalGluing
-  STLC.GluingInterpretation.
+  STLC.Interpretation
+  STLC.Gluing.Category
+  STLC.Gluing.Interpretation.
 
 (** * A Genuine Existing Relation as a Lifted Base Input
 

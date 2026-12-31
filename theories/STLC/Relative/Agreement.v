@@ -1,9 +1,9 @@
 From Cats Require Export
   STLC.Relative.Correctness
-  STLC.NormalSubstitution.
+  STLC.Normal.Substitution.
 From Cats Require Import
-  STLC.Normalization
-  STLC.LogicalRelation
+  STLC.NbE.Normalization
+  STLC.NbE.LogicalRelation
   Cat.Core
   Cat.Natural.
 From Cats.Set Require Import

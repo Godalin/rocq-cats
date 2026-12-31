@@ -4,7 +4,7 @@ From Cats Require Import
   STLC.Model
   STLC.Free
   STLC.CCC
-  STLC.TypeCategory
+  STLC.Types.Category
   Cat.Core
   Cat.Functor.Core
   Cat.Natural

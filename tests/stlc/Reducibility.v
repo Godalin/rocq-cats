@@ -1,4 +1,5 @@
-From Cats.STLC Require Import Reducibility.
+From Cats.STLC Require Import
+  Reduction.Reducibility.
 
 (** * Reducibility Interface Regressions
 

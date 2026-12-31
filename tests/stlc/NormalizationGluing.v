@@ -1,4 +1,5 @@
-From Cats.STLC Require Import Gluing.
+From Cats.STLC Require Import
+  Gluing.Core.
 From Cats Require Import STLC.Set.
 From Cats.Set.Category Require Import
   Core

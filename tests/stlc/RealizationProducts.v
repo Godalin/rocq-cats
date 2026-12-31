@@ -1,5 +1,5 @@
 From Cats Require Import
-  STLC.RealizationProducts
+  STLC.Gluing.Products
   Cat.Core
   Cat.Natural
   Cat.Diagram.Core

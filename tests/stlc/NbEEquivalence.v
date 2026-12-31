@@ -1,6 +1,6 @@
 From Cats Require Import
-  STLC.Normalization
-  STLC.EvaluationEquivalence
+  STLC.NbE.Normalization
+  STLC.NbE.Equivalence
   STLC.Equivalence
   Cat.Core
   Cat.Functor.Core

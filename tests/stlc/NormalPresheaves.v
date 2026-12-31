@@ -1,4 +1,5 @@
-From Cats.STLC Require Import NormalPresheaf.
+From Cats.STLC Require Import
+  Normal.Presheaf.
 From Cats Require Import
   Cat.Functor.Core
   Cat.Natural.

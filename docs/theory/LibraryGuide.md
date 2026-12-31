@@ -1778,6 +1778,6 @@ interpretation in arbitrary CCCs, semantic substitution, βη soundness and
 completeness at a common bound containing the syntax model. Its free-CCC
 universal property extends specified base-type isomorphisms to unique natural
 transformations, with invertible canonical extensions.
-[ContextEquivalence](../../theories/STLC/ContextEquivalence.v) identifies the context
+[The equivalence of presentations](../../theories/STLC/Types/Category.v) identifies the context
 and type presentations. See [#9](https://github.com/Godalin/rocq-cats/issues/9)
 and [#20](https://github.com/Godalin/rocq-cats/issues/20) for acceptance records.

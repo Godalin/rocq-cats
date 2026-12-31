@@ -1,5 +1,5 @@
 From Cats Require Export
-  STLC.Types.
+  STLC.Types.Core.
 From Cats Require Import
   Cat.Core
   Cat.Terminal

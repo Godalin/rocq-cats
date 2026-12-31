@@ -2,7 +2,7 @@ From Cats Require Import
   STLC.Model
   STLC.Category
   STLC.Set
-  STLC.TermPresheaf
+  STLC.TermPresheaf.Core
   Cat.Core
   Cat.Terminal
   Cat.Functor.Core

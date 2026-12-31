@@ -1,6 +1,6 @@
 From Cats Require Import
-  STLC.TermCartesianPresheaf
-  STLC.TermPresheaf
+  STLC.TermPresheaf.Cartesian
+  STLC.TermPresheaf.Core
   STLC.Category
   STLC.Set
   Cat.Core

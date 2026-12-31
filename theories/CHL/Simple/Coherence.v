@@ -2,8 +2,7 @@ From Cats Require Import
   CHL.Simple.CurryHoward
   CHL.Simple.Presheaf
   STLC.CCC
-  STLC.TypeCategory
-  STLC.ContextEquivalence
+  STLC.Types.Category
   Cat.Core
   Cat.Isomorphism
   Cat.Functor.Core

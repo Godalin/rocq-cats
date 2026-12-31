@@ -1,0 +1,11 @@
+Core.v
+Representation.v
+Embedding.v
+Cartesian.v
+Curry.v
+Exponential.v
+FunctionMap.v
+Binary.v
+Transposition.v
+Composition.v
+Dimap.v

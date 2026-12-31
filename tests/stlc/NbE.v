@@ -1,5 +1,5 @@
 From Cats Require Import
-  STLC.Normalization
+  STLC.NbE.Normalization
   Cat.Core
   Cat.Functor.Core
   Cat.Natural.

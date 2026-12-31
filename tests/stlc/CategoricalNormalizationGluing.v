@@ -1,5 +1,5 @@
 From Cats Require Import
-  STLC.CategoricalGluing
+  STLC.Gluing.Category
   STLC.Set
   Cat.Core
   Cat.Natural

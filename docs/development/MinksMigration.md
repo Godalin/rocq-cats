@@ -709,8 +709,8 @@ remain inductive relations.
 | `Interval` in [Homotopy/Core.v](../../theories/Cat/Homotopy/Core.v) | Native object and two selected endpoints relative to supplied terminal data; no extra laws or global interval choice. |
 | `Cocone` in [Diagram/Dual.v](../../theories/Cat/Diagram/Dual.v) | A single wrapper around the opposite cone keeps its chosen transformation. |
 | `Cowedge` in [Coend/Wedge.v](../../theories/Cat/Coend/Wedge.v) | A single wrapper around the opposite wedge. Keep the same opposite data. |
-| `HeadBetaStep` in [STLC/HeadReduction.v](../../theories/STLC/HeadReduction.v) | An observation certificate for a specified reduction edge, not an operational structure to select. Preserve its small universe and reconstruction. |
-| `HeadResult` in [STLC/HeadNormalization.v](../../theories/STLC/HeadNormalization.v) | An algorithm result retaining endpoint, path and terminal observation. Preserve computational witnesses; do not turn it into model selection. |
+| `HeadBetaStep` in [STLC/Reduction/Head.v](../../theories/STLC/Reduction/Head.v) | An observation certificate for a specified reduction edge, not an operational structure to select. Preserve its small universe and reconstruction. |
+| `HeadResult` in [STLC/Reduction/Head.v](../../theories/STLC/Reduction/Head.v) | An algorithm result retaining endpoint, path and terminal observation. Preserve computational witnesses; do not turn it into model selection. |
 
 Retained data records are explicit scoped decisions, not a blanket exemption
 for old records. If their mathematical role changes, review that decision

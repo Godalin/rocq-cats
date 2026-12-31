@@ -1,12 +1,10 @@
 From Cats Require Import
-  STLC.TermFunctionCategory
-  STLC.TermInternalComposition
-  STLC.TermEmbedding
-  STLC.TermPresheaf
-  STLC.TermCartesianPresheaf
-  STLC.TypeCategory
+  STLC.TermPresheaf.Composition
+  STLC.TermPresheaf.Embedding
+  STLC.TermPresheaf.Core
+  STLC.TermPresheaf.Cartesian
+  STLC.Types.Category
   STLC.Category
-  STLC.RenamingCategory
   STLC.Set
   Cat.Core
   Cat.Natural

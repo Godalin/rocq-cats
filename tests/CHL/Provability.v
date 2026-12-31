@@ -1,8 +1,8 @@
 From Cats Require Import
   CHL.Simple.Lindenbaum
   Logic.IPC.Countermodel
-  STLC.TypeCategory
-  STLC.Normalization
+  STLC.Types.Category
+  STLC.NbE.Normalization
   Cat.Core
   Cat.Functor.Core
   Cat.Terminal

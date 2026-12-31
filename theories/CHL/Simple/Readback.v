@@ -4,7 +4,7 @@ From Cats Require Export
 From Cats Require Import
   CHL.Simple.Semantics
   STLC.Semantics
-  STLC.Normalization
+  STLC.NbE.Normalization
   Cat.Core
   Cat.CCC.Core
   Cat.Presheaf.Core

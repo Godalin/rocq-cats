@@ -2,9 +2,9 @@ From Cats Require Export
   CHL.Simple.CurryHoward
   CHL.Simple.Presheaf
   CHL.Simple.Coherence
-  STLC.NormalSubstitution.
+  STLC.Normal.Substitution.
 From Cats Require Import
-  STLC.TermPresheaf
+  STLC.TermPresheaf.Core
   STLC.Category
   Cat.Core
   Cat.Natural

@@ -1,7 +1,7 @@
 From Cats Require Export
   STLC.Free.
 From Cats Require Import
-  STLC.TypeCategory
+  STLC.Types.Category
   STLC.CCC
   Cat.Equivalence.CCC
   Cat.Core

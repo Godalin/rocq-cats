@@ -1,10 +1,9 @@
 From Cats Require Import
-  STLC.TermRepresentableCurry
-  STLC.TermPresheaf
-  STLC.TermCartesianPresheaf
-  STLC.SubstitutionRepresentation
+  STLC.TermPresheaf.Curry
+  STLC.TermPresheaf.Core
+  STLC.TermPresheaf.Cartesian
+  STLC.TermPresheaf.Representation
   STLC.Category
-  STLC.RenamingCategory
   STLC.Set
   Cat.Core
   Cat.Natural

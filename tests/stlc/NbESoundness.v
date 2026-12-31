@@ -1,6 +1,6 @@
 From Cats Require Import
-  STLC.Normalization
-  STLC.LogicalRelation
+  STLC.NbE.Normalization
+  STLC.NbE.LogicalRelation
   STLC.Equivalence.
 
 (** * Universe Regressions for Normalization Soundness *)

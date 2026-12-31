@@ -7,7 +7,7 @@ From Cats Require Import
   Cat.CCC.Core
   Cat.CCC.Functor
   Cat.Gluing.ProjectionCCC
-  STLC.GluingInterpretation.
+  STLC.Gluing.Interpretation.
 From Cats.Set.Category Require Import
   Core
   Exponential
