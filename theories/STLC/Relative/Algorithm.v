@@ -1,5 +1,5 @@
 From Cats Require Export
-  CHL.Relative.Yoneda.
+  STLC.Relative.Yoneda.
 From Cats Require Import
   Cat.Core
   Cat.CCC.Core

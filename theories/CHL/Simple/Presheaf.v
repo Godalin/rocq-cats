@@ -12,14 +12,14 @@ From Cats.Set Require Import
 #[local]
 Open Scope stlc_ctx_scope.
 
-(** * Terms as Representable Presheaves
+(** * Certified Proofs under Substitution
 
     Fix the base types. A term in context determines a
     substitution into a singleton context. The isomorphism in
     the presheaf category accounts for all contexts and all
     substitutions at once. *)
 
-(** * 作为可表预层的项
+(** * 代换下的带证书证明
 
     固定基本类型。上下文中的项确定一个到单变量上下文的代换。
     预层范畴中的同构同时涵盖所有上下文和所有代换。 *)
@@ -28,18 +28,6 @@ Section Representation.
 Universes b e l.
 Context {B : Type@{b}}.
 Let C := CtxCat@{b e l} B.
-
-(** Reverse the singleton representation. Its two arrows
-    assign a term to the sole variable and read it back. *)
-
-(** 反转单变量表示同构。两个方向分别给唯一变量赋项和读回该项。 *)
-
-Definition term_representation_iso (A : Ty B)
-  : TmSubstitutionPsh A ≅[Psh C] @ℎ2F C (∅ ▻ A).
-Proof.
-  pose (i := singleton_term_nat_iso A).
-  apply iso_symm. exact (i.1; nat_iso_is_iso i.1 i.2).
-Defined.
 
 (** Substitution in a proof uses the IPC derivations of the
     assigned terms. Decoding commutes with it on raw syntax. *)

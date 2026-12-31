@@ -1,8 +1,7 @@
 From Cats Require Export
-  CHL.Theory.Free.
+  STLC.Model.
 From Cats Require Import
-  CHL.Relative.Agreement
-  CHL.Simple.Initial
+  STLC.SubstitutionDecision
   Cat.Core
   Cat.Terminal
   Cat.Natural
@@ -41,25 +40,6 @@ Proof.
   - intro p. exact (fmap_proper f g p).
   - exact (@quasi_inv_faithful M (CtxModel B)
       F i.2.1 (fst i.2.2).1 X Y f g).
-Defined.
-
-(** The interpretation followed by categorical normalization
-    detects equality by pointwise equality of raw trees. *)
-
-(** 解释后再作范畴正规化，以逐点的原始树相等刻画态射相等。 *)
-
-Definition initial_map_nf {X Y : M} (f g : Hom X Y)
-  : f ≈ g ↔ SubEq (relative_nf_sub (fmap F f))
-      (relative_nf_sub (fmap F g)).
-Proof.
-  split.
-  - intro p. apply relative_nf_sub_complete.
-    exact (fst (initial_map_eq f g) p).
-  - intro p. apply (snd (initial_map_eq f g)).
-    intros A x.
-    refine (tm_eq_trans (relative_nf_sub_sound (fmap F f) A x) _).
-    rewrite (p A x). apply tm_eq_sym.
-    apply relative_nf_sub_sound.
 Defined.
 
 Definition initial_map_decision

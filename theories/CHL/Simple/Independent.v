@@ -1,6 +1,5 @@
 From Cats Require Import
-  CHL.Simple.Initial
-  CHL.Simple.Lambek
+  STLC.Model
   STLC.Category
   STLC.Set
   STLC.TermPresheaf
@@ -57,29 +56,6 @@ Definition IPCContextModelIso
   : L ≅[CCCModelCat B] C
   := iso_trans IPCTypeModelIso (HowardLambekModelIso B).
 
-(** Taking the route through certified full IPC trees gives
-    the same model map, including the comparison on atoms. *)
-
-(** 经过带片段见证的完整 IPC 推导树得到同一个模型映射，
-    包括原子上的比较。 *)
-
-Definition IPCProofModelIso
-  : L ≅[CCCModelCat B] ProofModel B
-  := initial_unique (IPC.CCC.Universal.ProofModel_initial B)
-       (ProofModel_initial B).
-
-Lemma IPCContextModelIso_forward
-  : IPCContextModelIso.1
-    ≈ (CHLModelIso B).1 ∘ IPCProofModelIso.1.
-Proof.
-  apply initial_arrow_eq. apply IPC.CCC.Universal.ProofModel_initial.
-Qed.
-
-Lemma IPCContextModelIso_inverse
-  : IPCContextModelIso.2.1
-    ≈ IPCProofModelIso.2.1 ∘ (CHLModelIso B).2.1.
-Proof. apply initial_arrow_eq. apply CtxModel_initial. Qed.
-
 Definition IPCContextCCCIso
   : L ≅[CCCCat] C
   := (fmap (CCCModelForgetF B) IPCContextModelIso.1;
@@ -112,13 +88,13 @@ Let C := CtxCat@{b e l} B.
 Let E : L ≅[CatCat] C := IPCContextCatIso B.
 Let F : Fct C L := E.2.1.
 
-Definition IPCProofPsh (A : Ty B)
+Definition IPCRepresentablePsh (A : Ty B)
   : Fct (C^op) SetCat@{b e _ l}
   := ℎ2F (F (∅ ▻ A)) ∘F F^opF.
 
 #[program]
-Definition IPCProofN (A : Ty B)
-  : @ℎ2F C (∅ ▻ A) ⇒ IPCProofPsh A
+Definition IPCRepresentableN (A : Ty B)
+  : @ℎ2F C (∅ ▻ A) ⇒ IPCRepresentablePsh A
   := MakeNat {|nt Γ := fmap_resp F (X := Γ) (Y := ∅ ▻ A)|}
        {|nat_naturality := _|}.
 Next Obligation.
@@ -126,19 +102,19 @@ Next Obligation.
     (Z := ∅ ▻ A) p f).
 Qed.
 
-Definition IPCProofPshIso (A : Ty B)
-  : TmSubstitutionPsh A ≅[Psh C] IPCProofPsh A.
+Definition IPCRepresentablePshIso (A : Ty B)
+  : TmSubstitutionPsh A ≅[Psh C] IPCRepresentablePsh A.
 Proof.
   refine (iso_trans (term_representation_iso A)
-    (IPCProofN A; nat_iso_is_iso (IPCProofN A) _)).
+    (IPCRepresentableN A; nat_iso_is_iso (IPCRepresentableN A) _)).
   intro Γ.
   exact (fst (fct_fully_faithful_iff_hom_iso F)
     (equivalence_inv_fully_faithful E) Γ (∅ ▻ A)).
 Defined.
 
-Definition IPCProofIso (Γ : Ctx B) (A : Ty B)
-  : TmS Γ A ≅[SetCat] IPCProofPsh A Γ
-  := ((IPCProofPshIso A).1 Γ;
-      is_iso_nat_iso (IPCProofPshIso A).1 (IPCProofPshIso A).2 Γ).
+Definition IPCRepresentableIso (Γ : Ctx B) (A : Ty B)
+  : TmS Γ A ≅[SetCat] IPCRepresentablePsh A Γ
+  := ((IPCRepresentablePshIso A).1 Γ;
+      is_iso_nat_iso (IPCRepresentablePshIso A).1 (IPCRepresentablePshIso A).2 Γ).
 
 End OpenProofs.

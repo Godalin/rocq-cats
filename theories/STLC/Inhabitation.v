@@ -145,7 +145,7 @@ Definition TmModelInhabited@{b e l +} {B : Type@{b}}
 
 Definition tm_inhabitation_soundness@{b e l +} {B : Type@{b}}
     {Γ : Ctx B} {A : Ty B} (t : Tm Γ A)
-  : TmModelInhabited@{b e l _ _ _} Γ A
+  : TmModelInhabited@{b e l _ _} Γ A
   := λ C I, @tm_interp B C I Γ A t.
 
 (** Instantiate the model family with the syntactic CCC and recover a term
@@ -176,5 +176,5 @@ Definition tm_inhabitation_completeness@{b e l +} {B : Type@{b}}
 
 Definition tm_inhabitation_soundness_iff_completeness@{b e l +}
     {B : Type@{b}} (Γ : Ctx B) (A : Ty B)
-  : Tm Γ A ↔ TmModelInhabited@{b e l _ _ _} Γ A
+  : Tm Γ A ↔ TmModelInhabited@{b e l _ _} Γ A
   := (tm_inhabitation_soundness, tm_inhabitation_completeness).

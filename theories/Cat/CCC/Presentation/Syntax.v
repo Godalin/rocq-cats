@@ -1,5 +1,5 @@
 From Cats Require Export
-  STLC.Syntax.
+  STLC.Types.
 From Cats Require Import
   Cat.Core
   Cat.Terminal
@@ -10,14 +10,15 @@ From Cats Require Import
 #[local]
 Open Scope stlc_ty_scope.
 
-(** * Presentations of Simple Lambda Theories
+(** * Cartesian Closed Presentations
 
-    A type code describes one input. A finite list of inputs
-    is represented by its iterated product. A primitive with
+    Expressions are arrows between type codes. Composition
+    and evaluation are explicit. Each source is one input.
+    An iterated product encodes a list of inputs. A primitive with
     input [ty_unit] is a constant. Operations need no prior
     interpretation. *)
 
-(** * 简单 λ 理论的呈现
+(** * 笛卡尔闭呈现
 
     每个类型编码描述一个输入。有限多个输入由迭代积表示。
     输入为 [ty_unit] 的原始运算就是常量。声明运算无需预设解释。 *)

@@ -1,5 +1,6 @@
 From Cats Require Export
-  CHL.Relative.Agreement.
+  STLC.Relative.Agreement
+  CHL.Simple.NormalForms.
 From Cats Require Import
   CHL.Simple.Semantics
   STLC.Semantics
@@ -18,13 +19,36 @@ Open Scope stlc_sub_scope.
 #[local]
 Open Scope stlc_var_scope.
 
-(** * Reading Proofs Directly in the Presheaf Model
+(** * Reading Back Certified Proofs
+
+    The proof, term and arrow routes choose the same
+    representative even for non-singleton contexts. *)
+
+(** * 带证书证明的读回
+
+    即使上下文含多个变量，证明、项与箭头也选取相同的代表。 *)
+
+Section Comparison.
+Context {B : Type}.
+
+Lemma relative_nf_chl {Γ : Ctx B} {A : Ty B}
+    (p : SimpleProof Γ A)
+  : relative_nf_sub (open_arrow A p) A 𝟘
+    = embed_nf ((proof_normal_iso A).1 Γ p).
+Proof.
+  rewrite relative_nf_arrow.
+  exact (f_equal embed_nf (open_arrow_normal A p)).
+Qed.
+
+End Comparison.
+
+(** ** Reading Proofs Directly in the Presheaf Model
 
     Reflect the identity environment and interpret the rules
     of the proof there. No intermediate term is built. Only
     the comparison theorem needs the syntactic translation. *)
 
-(** * 在预层模型中直接读回证明
+(** ** 在预层模型中直接读回证明
 
     反映恒等环境，在其中解释证明的各条规则，不构造中间项。
     仅在比较定理中使用语法翻译。 *)

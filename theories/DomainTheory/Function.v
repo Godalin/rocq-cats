@@ -289,9 +289,7 @@ End Exponentials.
 Definition UnitDCPO@{u i +}
   : DCPO@{u u u i}.
 Proof.
-  assert (r : PreOrder (λ _ _ : unit, unit)).
-  { split; [exact (λ _, tt) | exact (λ _ _ _ _ _, tt)]. }
-  refine (DCPOOfPoset (@PosetOfRelation unit _ r) _).
+  refine (DCPOOfPoset UnitPoset _).
   refine {|djoin _ _ _ := tt; djoin_universal := _|}.
   intros I a h. exact (λ _, tt, λ _ _, tt).
 Defined.

@@ -1436,7 +1436,7 @@ End ComprehensionElementLevels.
 
 Section STLCSyntaxLevels.
 Universe b.
-Context (B : Type@{b}) (Γ Δ : Ctx B) (A : STLC.Syntax.Ty B).
+Context (B : Type@{b}) (Γ Δ : Ctx B) (A : STLC.Types.Ty B).
 Context (t : STLC.Syntax.Tm Γ A) (ρ : Ren Δ Γ)
     (σ : STLC.Substitution.Sub Δ Γ).
 
@@ -1454,7 +1454,7 @@ End STLCSyntaxLevels.
 Section STLCEqualityLevels.
 Universe b e.
 Constraint b < e.
-Context (B : Type@{b}) (Γ Δ : Ctx B) (A : STLC.Syntax.Ty B).
+Context (B : Type@{b}) (Γ Δ : Ctx B) (A : STLC.Types.Ty B).
 Context (t : STLC.Syntax.Tm Γ A) (ρ : Ren Δ Γ)
     (σ : STLC.Substitution.Sub Δ Γ).
 
@@ -1504,7 +1504,7 @@ Definition separated_type_syntactic_ccc
   : CCC@{b b e l l}
   := TyCat_CCC B.
 
-Definition separated_stlc_completeness (Γ : Ctx B) (A : STLC.Syntax.Ty B)
+Definition separated_stlc_completeness (Γ : Ctx B) (A : STLC.Types.Ty B)
     (t u : STLC.Syntax.Tm Γ A)
   : TmEq@{b e _} t u ↔ TmModelEq@{b e l _ _ _} t u
   := tm_soundness_iff_completeness t u.
@@ -1512,7 +1512,7 @@ Definition separated_stlc_completeness (Γ : Ctx B) (A : STLC.Syntax.Ty B)
 (** Inhabitation uses the same separated model bounds and retains a chosen
     morphism for every model, with both directions living in [Type]. *)
 
-Definition separated_stlc_inhabitation (Γ : Ctx B) (A : STLC.Syntax.Ty B)
+Definition separated_stlc_inhabitation (Γ : Ctx B) (A : STLC.Types.Ty B)
   : STLC.Syntax.Tm Γ A ↔
       ∀ (C : CCC@{b b e l l}) (I : B → @Ob C),
       (@Hom C) (@CtxI B C I Γ) (@TyI B C I A)

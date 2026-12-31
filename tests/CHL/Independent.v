@@ -1,4 +1,5 @@
 From Cats Require Import
+  CHL.Simple.Representation
   CHL.Simple.Translation
   CHL.Simple.Independent
   Cat.Isomorphism.
@@ -21,6 +22,18 @@ Section Shadowing.
 Let A := atom tt.
 Let body : (A :: A :: nil) ⊢ᵢ A := weaken A newest.
 Let redex : (A :: nil) ⊢ᵢ A := imp_e (imp_i body) newest.
+
+Example certified_redex
+  : (CertifiedProofIso (A :: nil) A).1
+      ((CertifiedProofIso (A :: nil) A).2.1 redex)
+    = redex
+  := eq_refl.
+
+Example certified_raw
+  : (CertifiedRawIso (A :: nil) A).1
+      ((CertifiedRawIso (A :: nil) A).2.1 redex)
+    = redex
+  := eq_refl.
 
 Example keeps_redex
   : (IPCRawIso (A :: nil) A).1 redex

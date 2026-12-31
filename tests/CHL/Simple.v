@@ -1,8 +1,9 @@
 From Cats Require Import
   CHL.Simple.Raw
-  CHL.Simple.Lambek
+  CHL.Simple.CurryHoward
   CHL.Simple.Semantics
   CHL.Simple.Initial
+  CHL.Simple.Presheaf
   CHL.Simple.Coherence
   Logic.IPC.Deduction
   STLC.Category
@@ -202,7 +203,7 @@ Example under_binder
   := eq_refl.
 
 Definition result
-  : ProofCat_CCC V ≅[CCCCat] (CtxCat_CCC V : CCC@{b b e l l})
+  : CertifiedCCC V ≅[CCCCat] (CtxCat_CCC V : CCC@{b b e l l})
   := CurryHowardLambekIso V.
 
 Example object_action
@@ -213,7 +214,7 @@ Example arrow_action (p : SimpleProof (∅ ▻ A) U)
   : fmap result.1 (X := A) (Y := U) p U 𝟘 = decode p
   := eq_refl.
 
-Let P := ProofCat_CCC V : CCC@{b b e l l}.
+Let P := CertifiedCCC V : CCC@{b b e l l}.
 Let T := TyCat_CCC V : CCC@{b b e l l}.
 Let C := CtxCat_CCC V : CCC@{b b e l l}.
 
@@ -245,7 +246,7 @@ Universes b e l.
 Constraint b < e, e < l.
 Context {B : Type@{b}} (x : B).
 Let A := ty_base x.
-Let P := ProofCat_CCC B : CCC@{b b e l l}.
+Let P := CertifiedCCC B : CCC@{b b e l l}.
 
 Let f : Hom[P] (@Prod P _ A A) A
   := proof_fst (proof_id (ty_prod A A)).
@@ -275,13 +276,13 @@ Universes b e l.
 Constraint b < e, e < l.
 Context (B : Type@{b}).
 
-Let P := ProofModel B : CCCModel@{b l b b e} B.
+Let P := CertifiedModel B : CCCModel@{b l b b e} B.
 Let T := TyModel B : CCCModel@{b l b b e} B.
 Let C := CtxModel B : CCCModel@{b l b b e} B.
 
 Example proof_initial
   : @is_initial (CCCModelCat B) P
-  := ProofModel_initial B.
+  := CertifiedModel_initial B.
 
 Example type_initial
   : @is_initial (CCCModelCat B) T
@@ -303,10 +304,5 @@ Example interpretation (M : CCCModel@{b l b b e} B) (x : B)
   : ((type_initial M).1 : CCCModelMap T M) (ty_base x)
     = gen M x
   := eq_refl.
-
-Example from_initiality
-  : (ProofModel B : CCCModel@{b l b b e} B)
-    ≅[CCCModelCat B] CtxModel B
-  := CHLInitialIso B.
 
 End Models.

@@ -1,4 +1,5 @@
 From Cats Require Export
+  Order.Reachability.Model
   CHL.Simple.Provability
   CHL.Simple.Initial.
 From Cats Require Import
@@ -149,12 +150,12 @@ Section Comparison.
 Universes b e l.
 Context (B : Type@{b}).
 Let T := TyModel B : CCCModel@{b l b b e} B.
-Let P := ProofModel B : CCCModel@{b l b b e} B.
+Let P := CertifiedModel B : CCCModel@{b l b b e} B.
 Let C := CtxModel B : CCCModel@{b l b b e} B.
 Let L := SimpleFormulaModel B.
 Let ty_initial : @is_initial (CCCModelCat B) T := TyModel_initial B.
 Let proof_initial : @is_initial (CCCModelCat B) P
-  := ProofModel_initial B.
+  := CertifiedModel_initial B.
 Let ctx_initial : @is_initial (CCCModelCat B) C
   := CtxModel_initial B.
 

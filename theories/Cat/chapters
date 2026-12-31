@@ -4,6 +4,7 @@ Functor/Core.v
 Natural.v
 OneObject.v
 Restricted.v
+Induced.v
 Preadditive.v
 Yoneda.v
 Presheaf

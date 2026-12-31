@@ -217,16 +217,15 @@ the two languages. For premises and a conclusion in the fragment,
 used disjunction or falsity. It uses a Kripke model of contexts.
 The recovered proof can differ from the original tree.
 
-The [Curry–Howard translation](../../theories/CHL/Simple/Core.v)
-reads a simply typed term as an IPC derivation. It preserves the
-position of each variable, including repeated assumptions.
-[Raw syntax](../../theories/CHL/Simple/Raw.v) gives an
-isomorphism with certified proof trees. Modulo the proof equations,
-[Curry–Howard–Lambek](CurryHowardLambek.md) identifies the proof,
-type and context categories in `CCCCat`. For simple premises and
-conclusion, [conservativity](CurryHowardLambek.md#recovering-a-term-from-unrestricted-ipc)
-recovers a term even from a proof using all IPC rules. With decidable
-atom equality, `term_or_countermodel` also decides inhabitation.
+The [direct translation](../../theories/CHL/Simple/Translation.v)
+between fragment proofs and simply typed terms preserves assumption
+positions, substitution and proof equations. The [free model comparison](../../theories/CHL/Simple/Independent.v)
+identifies the proof, type and context models with their generators.
+[Certified trees](../../theories/CHL/Simple/Representation.v) connect
+these results to the full IPC syntax. For premises and conclusion in
+the fragment, [conservativity](CurryHowardLambek.md#recovering-a-term-from-unrestricted-ipc)
+recovers a term even from an unrestricted proof. With decidable atom
+equality, `term_or_countermodel` also decides inhabitation.
 
 In the [Heyting interpretation](../../theories/Logic/IPC/Heyting.v),
 the conjunction of the premises lies below the conclusion. Implication

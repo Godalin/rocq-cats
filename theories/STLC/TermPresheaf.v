@@ -3,7 +3,8 @@ From Cats Require Import
   STLC.RenamingCategory
   STLC.NormalPresheaf
   Cat.Functor.Core
-  Cat.Natural.
+  Cat.Natural
+  Cat.Presheaf.Core.
 From Cats.Set.Category Require Import
   Core
   Hom.
@@ -123,6 +124,18 @@ Definition term_renaming_restriction_iso@{r +} (A : Ty B)
 Proof.
   exists (TermRenamingRestrictionN A). intros Γ. exists id_resp.
   split; intros t; reflexivity.
+Defined.
+
+(** Reverse the singleton representation. Its two arrows
+    assign a term to the sole variable and read it back. *)
+
+(** 反转单变量表示同构。两个方向分别给唯一变量赋项和读回该项。 *)
+
+Definition term_representation_iso (A : Ty B)
+  : TmSubstitutionPsh A ≅[Psh C] @ℎ2F C (∅ ▻ A).
+Proof.
+  pose (i := singleton_term_nat_iso A).
+  apply iso_symm. exact (i.1; nat_iso_is_iso i.1 i.2).
 Defined.
 
 End TermPresheaf.

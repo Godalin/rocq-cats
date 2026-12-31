@@ -1,7 +1,7 @@
 From Cats Require Export
-  CHL.Theory.Interpretation.
+  Cat.CCC.Presentation.Interpretation.
 From Cats Require Import
-  STLC.Semantics
+  STLC.TypeSemantics
   Cat.Core
   Cat.Isomorphism
   Cat.Terminal
@@ -148,24 +148,24 @@ End Language.
     外层箭头携带保结构数据，箭头相等只用自然同构。
     分别保留 [e] 和 [l] 两个界。 *)
 
-Definition LambdaTheoryCat@{b h e l +}
+Definition WeakLambdaTheoryCat@{b h e l +}
   : Cat
   := @InducedCat CCCCat@{_ l e l b h e l _ _ e}
     LambdaTheory@{h b e} ExprCCC.
 
 Definition SyntaxF@{b h e l +}
-  : Fct LambdaTheoryCat CCCCat@{_ l e l b h e l _ _ e}
+  : Fct WeakLambdaTheoryCat CCCCat@{_ l e l b h e l _ _ e}
   := @InducedInclusionF CCCCat@{_ l e l b h e l _ _ e}
     LambdaTheory@{h b e} ExprCCC@{h b e b h e l}.
 
 Definition LanguageF@{b h e l +}
-  : Fct CCCCat@{_ l e l b h e l _ _ e} LambdaTheoryCat
+  : Fct CCCCat@{_ l e l b h e l _ _ e} WeakLambdaTheoryCat
   := @InducedRepresentativesF CCCCat@{_ l e l b h e l _ _ e}
     LambdaTheory@{h b e} ExprCCC@{h b e b h e l}
     InternalLanguage InternalLanguage_iso.
 
 Definition TheoryLanguageIso@{b h e l +}
-  : LambdaTheoryCat@{b h e l _ _ _}
+  : WeakLambdaTheoryCat@{b h e l _ _ _}
     ≅[CatCat] CCCCat@{_ l e l b h e l _ _ e}.
 Proof.
   exists SyntaxF, LanguageF. split.

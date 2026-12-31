@@ -25,7 +25,7 @@ Universes b e l.
 Constraint Set < b, b < e, e < l.
 Context (B : Type@{b}) (x : B).
 Let T := TyModel B : CCCModel@{b l b b e} B.
-Let P := ProofModel B : CCCModel@{b l b b e} B.
+Let P := CertifiedModel B : CCCModel@{b l b b e} B.
 Let A := ty_base x.
 
 Example reflected_initial

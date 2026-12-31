@@ -1,6 +1,7 @@
 From Cats Require Export
-  CHL.Simple.Lambek
-  Order.Reachability.
+  CHL.Simple.Equivalence
+  CHL.Simple.Presheaf
+  Order.Reachability.CCC.
 From Cats Require Import
   STLC.Comparison
   Cat.Core

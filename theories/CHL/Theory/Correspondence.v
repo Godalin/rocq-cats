@@ -1,8 +1,9 @@
 From Cats Require Export
-  CHL.Theory.Language
+  Cat.CCC.Presentation.Language
   CHL.Theory.Deduction.
 From Cats Require Import
-  CHL.Theory.Change
+  Cat.CatCat
+  Cat.Induced
   Cat.Core
   Cat.Functor.Core
   Cat.Isomorphism
@@ -16,15 +17,15 @@ From Cats Require Import
     and derivations, respects proof equations and cut, and
     preserves the three connectives up to the canonical CCC
     comparisons. Parallel translations are compared by natural
-    isomorphism, as in [LambdaTheoryCat]. *)
+    isomorphism, as in [WeakLambdaTheoryCat]. *)
 
 (** * 理论之间的翻译
 
     演绎系统的弱翻译作用于公式和推导，保持证明等式与切，
     并在规范的笛卡尔闭比较同构下保持三个联结词。
-    如同 [LambdaTheoryCat]，平行翻译按自然同构比较。 *)
+    如同 [WeakLambdaTheoryCat]，平行翻译按自然同构比较。 *)
 
-Definition DeductiveSystemCat@{b h e l +}
+Definition WeakDeductiveSystemCat@{b h e l +}
   : Cat
   := @InducedCat CCCCat@{_ l e l b h e l _ _ e}
     DeductiveSystem@{h b e} DeductionCCC.
@@ -37,14 +38,14 @@ Definition DeductiveSystemCat@{b h e l +}
     反向搬运先编译，再读回。 *)
 
 Definition TheoryCurryHowardIso@{b h e l +}
-  : DeductiveSystemCat ≅[CatCat] LambdaTheoryCat
+  : WeakDeductiveSystemCat ≅[CatCat] WeakLambdaTheoryCat
   := @InducedChangeIso CCCCat@{_ l e l b h e l _ _ e}
     DeductiveSystem@{h b e} LambdaTheory@{h b e}
     DeductionCCC ExprCCC LambdaOf DeductionOf
     DeductionLambdaCCCIso (λ T, iso_symm (LambdaDeductionCCCIso T)).
 
 Definition TheoryCHLIso@{b h e l +}
-  : DeductiveSystemCat ≅[CatCat] CCCCat@{_ l e l b h e l _ _ e}
+  : WeakDeductiveSystemCat ≅[CatCat] CCCCat@{_ l e l b h e l _ _ e}
   := iso_trans TheoryCurryHowardIso TheoryLanguageIso.
 
 (** The induced action on a primitive deduction computes
@@ -53,7 +54,7 @@ Definition TheoryCHLIso@{b h e l +}
 (** 原始推导上的作用，直接按原翻译对这条规则的作用计算。 *)
 
 Lemma theory_translation_rule {D E : DeductiveSystem}
-    (F : Hom[DeductiveSystemCat] D E) {X Y : Ty D}
+    (F : Hom[WeakDeductiveSystemCat] D E) {X Y : Ty D}
     (c : @primitive D _ X Y)
   : fmap (fmap TheoryCurryHowardIso.1 F) (e_prim c)
     ≈ proof_expr (fmap F (d_rule c)).

@@ -1,6 +1,6 @@
 From Cats Require Export
-  CHL.Relative.Raw
-  CHL.Relative.Comparison.
+  STLC.Relative.Raw
+  STLC.Relative.Comparison.
 From Cats Require Import
   Cat.Core
   Cat.CCC.Core

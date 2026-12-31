@@ -1,5 +1,6 @@
 From Cats Require Import
   CHL.Theory.Recursion
+  DomainTheory.Recursion
   Data.Nat.Domain.
 
 (* Even with the unfolding axiom, equal reachability does

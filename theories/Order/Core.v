@@ -202,6 +202,17 @@ Program Definition PosetOfRelation : Poset
 
 End MutualComparison.
 
+(** The one-point order, also a single-world frame. *)
+
+(** 单点偏序也给出了单世界框架。 *)
+
+Definition UnitPoset@{u +}
+  : Poset@{u u u}.
+Proof.
+  refine (@PosetOfRelation unit (λ _ _, unit) _).
+  split; [exact (λ _, tt) | exact (λ _ _ _ _ _, tt)].
+Defined.
+
 (** ** Monotone Functions
 
     A monotone function transports comparison witnesses. For a poset

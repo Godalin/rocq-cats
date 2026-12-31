@@ -1,5 +1,5 @@
 From Cats Require Export
-  CHL.Relative.Algorithm.
+  STLC.Relative.Algorithm.
 From Cats Require Import
   STLC.Normal
   Cat.Core

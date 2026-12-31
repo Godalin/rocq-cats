@@ -20,6 +20,7 @@ IPC/Completeness.v
 IPC/Topology.v
 IPC/Kripke.v
 IPC/Semantics.v
+IPC/Recursion.v
 IPC/Finite.v
 IPC/Countermodel.v
 IPC/Disjunction.v

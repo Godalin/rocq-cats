@@ -1,5 +1,5 @@
 From Cats Require Export
-  CHL.Relative.Gluing.
+  STLC.Relative.Gluing.
 From Cats Require Import
   STLC.Normal
   Cat.Core
@@ -46,7 +46,7 @@ Let H : HasRawConnectives (C := C) R := RawConnectives B.
 #[local]
 Existing Instance H.
 
-Let GluedAt := @Glued@{b e _ _ _ _ _ _ _ _ _ _} B.
+Let GluedAt := @Glued@{b e _ _ _ _ _ _ _ _ _} B.
 
 Definition GluedEnv {Γ Δ} {Z : C}
     (σ : Sub Δ Γ) (ρ : Env I Z Γ) (z : Z Δ)

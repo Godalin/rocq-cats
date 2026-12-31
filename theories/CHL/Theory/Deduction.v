@@ -1,5 +1,5 @@
 From Cats Require Export
-  CHL.Theory.Syntax.
+  Cat.CCC.Presentation.Syntax.
 From Cats Require Import
   Cat.Core
   Cat.Isomorphism
@@ -156,13 +156,13 @@ Definition DeductionOf (T : LambdaTheory)
 (** 消去规则是由投影和应用给出的定义性扩张。
     展开这两条规则后，仅用翻译所得的生成公理来比较推导。 *)
 
-Definition DeductionEq (D : DeductiveSystem) {X Y : Ty D}
+Definition InducedDeductionEq (D : DeductiveSystem) {X Y : Ty D}
     (p q : Deduction X Y)
   := ExprEq (LambdaOf D) (proof_expr p) (proof_expr q).
 
 Lemma expr_proof_roundtrip (D : DeductiveSystem)
     {X Y : Ty D} (p : Deduction X Y)
-  : DeductionEq D (expr_proof (proof_expr p)) p.
+  : InducedDeductionEq D (expr_proof (proof_expr p)) p.
 Proof. apply (proof_expr_roundtrip (LambdaOf D)). Qed.
 
 (** ** A Change of Generating Equations
@@ -238,9 +238,9 @@ Context (D : DeductiveSystem).
 #[program]
 Definition DeductionS (X Y : Ty D)
   : SetC
-  := MakeSetC (Deduction X Y) {|set_equiv := @DeductionEq D X Y|}.
+  := MakeSetC (Deduction X Y) {|set_equiv := @InducedDeductionEq D X Y|}.
 Next Obligation.
-  split; unfold DeductionEq.
+  split; unfold InducedDeductionEq.
   - intro p. apply ee_refl.
   - intros p q. apply ee_sym.
   - intros p q r. apply ee_trans.

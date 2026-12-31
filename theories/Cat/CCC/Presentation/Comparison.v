@@ -1,7 +1,7 @@
 From Cats Require Export
-  CHL.Theory.Interpretation.
+  Cat.CCC.Presentation.Interpretation.
 From Cats Require Import
-  STLC.Semantics
+  STLC.TypeSemantics
   Cat.Core
   Cat.Isomorphism
   Cat.Terminal

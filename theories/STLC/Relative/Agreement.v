@@ -1,6 +1,6 @@
 From Cats Require Export
-  CHL.Relative.Correctness
-  CHL.Simple.NormalForms.
+  STLC.Relative.Correctness
+  STLC.NormalSubstitution.
 From Cats Require Import
   STLC.Normalization
   STLC.LogicalRelation
@@ -109,19 +109,5 @@ Qed.
 Lemma relative_nf_arrow {Γ : Ctx B} {Δ : Ctx B} (σ : Sub Γ Δ) U x
   : relative_nf_sub σ U x = embed_nf (nf (σ U x)).
 Proof. rewrite relative_nf_component. apply relative_nf_agrees. Qed.
-
-(** The proof, term and arrow routes all choose the same
-    representative, even when packing a non-singleton context. *)
-
-(** 证明、项和箭头三条路线选取同一代表，即使打包的是多变量上下文。 *)
-
-Lemma relative_nf_chl {Γ : Ctx B} {A : Ty B}
-    (p : SimpleProof Γ A)
-  : relative_nf_sub (open_arrow A p) A 𝟘
-    = embed_nf ((proof_normal_iso A).1 Γ p).
-Proof.
-  rewrite relative_nf_arrow.
-  exact (f_equal embed_nf (open_arrow_normal A p)).
-Qed.
 
 End Agreement.

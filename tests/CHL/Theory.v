@@ -1,5 +1,6 @@
 From Cats Require Import
-  CHL.Theory.Decision
+  CHL.Theory.Free
+  STLC.Relative.Initial
   CHL.Simple.Initial
   Cat.Core
   Cat.Natural
@@ -52,7 +53,7 @@ Definition IdempotentTheory
   := MakeLambdaTheory Actions {|equation := @Laws|}.
 
 Example rewritten
-  : DeductionEq (DeductionOf IdempotentTheory)
+  : InducedDeductionEq (DeductionOf IdempotentTheory)
     (expr_proof (e_sub t t)) (expr_proof t).
 Proof.
   apply (snd (term_axioms_roundtrip IdempotentTheory _ _)).
@@ -91,10 +92,10 @@ Example universal_deductions
 
 Example explicit_and_universal
   : fmap (GenDiagramF B) (CHLModelIso B).1
-    ≈ (initial_unique (GenDiagramF_initial (ProofModel_initial B))
+    ≈ (initial_unique (GenDiagramF_initial (CertifiedModel_initial B))
         (GenDiagramF_initial (CtxModel_initial B))).1.
 Proof.
-  apply initial_arrow_eq. apply GenDiagramF_initial, ProofModel_initial.
+  apply initial_arrow_eq. apply GenDiagramF_initial, CertifiedModel_initial.
 Qed.
 
 End FreeTests.

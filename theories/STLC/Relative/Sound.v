@@ -1,7 +1,7 @@
 From Cats Require Export
-  CHL.Relative.Correctness.
+  STLC.Relative.Correctness.
 From Cats Require Import
-  CHL.Simple.Lambek
+  STLC.Model
   STLC.Free
   STLC.CCC
   STLC.TypeCategory

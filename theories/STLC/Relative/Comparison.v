@@ -1,5 +1,5 @@
 From Cats Require Export
-  CHL.Relative.Tuples.
+  STLC.Relative.Tuples.
 From Cats Require Import
   Cat.Core
   Cat.Isomorphism

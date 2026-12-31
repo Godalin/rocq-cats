@@ -1,4 +1,6 @@
-From Cats Require Export STLC.Equivalence.
+From Cats Require Export
+  STLC.Equivalence
+  STLC.TypeSemantics.
 From Cats Require Import
   Cat.Core
   Cat.Terminal
@@ -65,19 +67,6 @@ Section Semantics.
 Universes b e.
 Context {B : Type@{b}} {C : CCC} (I : B → @Ob C).
 
-(** Interpret the type constructors by the selected CCC structures. *)
-
-(** 以选定 CCC 结构解释类型构造器。 *)
-
-Fixpoint TyI (A : Ty B)
-  : @Ob C
-  := match A with
-  | ty_base b => I b
-  | ty_unit => 1
-  | ty_prod A U => (TyI A × TyI U)%ob
-  | ty_arr A U => (TyI U ^ TyI A)%ob
-  end.
-
 (** An environment supplies a morphism for every typed variable. The common
     source [X] represents the input available to the whole computation;
     different variables may depend on that same input in different ways.
@@ -90,7 +79,7 @@ Fixpoint TyI (A : Ty B)
 
 Definition Env (X : @Ob C) (Γ : Ctx B)
   : Type
-  := ∀ A, Var Γ A → Hom X (TyI A).
+  := ∀ A, Var Γ A → Hom X (TyI I A).
 
 (** Compare assignments pointwise, without equality of functions. *)
 
@@ -112,11 +101,11 @@ Definition env_comp {X Y Γ} (ρ : Env X Γ) (f : Hom Y X)
 
 (** 用最新变量的赋值扩张环境。 *)
 
-Definition env_extend {X Γ A} (ρ : Env X Γ) (a : Hom X (TyI A))
+Definition env_extend {X Γ A} (ρ : Env X Γ) (a : Hom X (TyI I A))
   : Env X (ctx_snoc Γ A)
   := λ U x, match x with
   | inl x => ρ U x
-  | inr x => match x in NewVar _ V return Hom X (TyI V) with
+  | inr x => match x in NewVar _ V return Hom X (TyI I V) with
     | new_var => a
     end
   end.
@@ -126,7 +115,7 @@ Definition env_extend {X Γ A} (ρ : Env X Γ) (a : Hom X (TyI A))
 (** 绑定处沿第一投影弱化旧赋值，并添加第二投影。 *)
 
 Definition env_lift {X Γ A} (ρ : Env X Γ)
-  : Env (X × TyI A)%ob (ctx_snoc Γ A)
+  : Env (X × TyI I A)%ob (ctx_snoc Γ A)
   := env_extend (env_comp ρ π1) π2.
 
 (** Recursive evaluation retains the computational witnesses chosen by CCC. *)
@@ -134,8 +123,8 @@ Definition env_lift {X Γ A} (ρ : Env X Γ)
 (** 递归求值保留 CCC 所选的计算见证。 *)
 
 Fixpoint tm_eval {Γ A} (t : Tm Γ A) {X} (ρ : Env X Γ)
-  : Hom X (TyI A)
-  := match t in Tm Γ A return Env X Γ → Hom X (TyI A) with
+  : Hom X (TyI I A)
+  := match t in Tm Γ A return Env X Γ → Hom X (TyI I A) with
   | tm_var x => λ ρ, ρ _ x
   | tm_unit => λ _, !
   | tm_pair t u => λ ρ, ⟨tm_eval t ρ, tm_eval u ρ⟩
@@ -241,7 +230,7 @@ Proof.
   - apply exp_curry_proper. rewrite IHt.
     apply tm_eval_ext. intros V [x | x]; cbn.
     + rewrite tm_eval_rename.
-      change (tm_eval (σ V x) (env_comp ρ (π1 (X := X) (Y := TyI A))) ≈ tm_eval (σ V x) ρ ∘ π1).
+      change (tm_eval (σ V x) (env_comp ρ (π1 (X := X) (Y := TyI I A))) ≈ tm_eval (σ V x) ρ ∘ π1).
       apply tm_eval_comp.
     + destruct x. reflexivity.
   - rewrite IHt1, IHt2. reflexivity.
@@ -288,7 +277,7 @@ Proof.
           rewrite product_β2. reflexivity.
   - rewrite tm_eval_rename.
     change (ƛ (app (tm_eval t (env_comp ρ
-      (π1 (X := X) (Y := TyI A)))) π2) ≈ tm_eval t ρ).
+      (π1 (X := X) (Y := TyI I A)))) π2) ≈ tm_eval t ρ).
     rewrite tm_eval_comp. apply exp_app_η.
 Qed.
 
@@ -300,7 +289,7 @@ Fixpoint CtxI (Γ : Ctx B)
   : @Ob C
   := match Γ with
   | ctx_empty => 1
-  | ctx_snoc Γ A => (CtxI Γ × TyI A)%ob
+  | ctx_snoc Γ A => (CtxI Γ × TyI I A)%ob
   end.
 
 (** The canonical environment consists of the context projections. *)
@@ -319,7 +308,7 @@ Fixpoint ctx_env (Γ : Ctx B)
 (** 项表示从其解释上下文出发的态射。 *)
 
 Definition tm_interp {Γ A} (t : Tm Γ A)
-  : Hom (CtxI Γ) (TyI A)
+  : Hom (CtxI Γ) (TyI I A)
   := tm_eval t (ctx_env Γ).
 
 (** Soundness uses exactly the target category's specified hom equality. *)

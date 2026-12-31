@@ -1,5 +1,6 @@
 From Cats Require Import
-  CHL.Simple.Lambek
+  CHL.Simple.CurryHoward
+  CHL.Simple.Presheaf
   STLC.CCC
   STLC.TypeCategory
   STLC.ContextEquivalence
@@ -19,38 +20,7 @@ From Cats.Set Require Import
 #[local]
 Open Scope stlc_ctx_scope.
 
-(** * Coherence of the Correspondence
-
-    Fix the base types. Forgetting the CCC operations recovers
-    the composite of the two underlying category equivalences. *)
-
-(** * 对应的相容性
-
-    固定基本类型。忘掉笛卡尔闭运算后，恢复两个范畴等价的复合。 *)
-
-Section Forget.
-Universes b e l.
-Context (B : Type@{b}).
-
-Definition CHLCategoryIso
-  : (ProofCat B : Cat@{b b e l l}) ≅[CatCat] (CtxCat@{b e l} B)
-  := iso_trans (ProofCategoryEquivalence B)
-    (ContextCategoryEquivalence B).
-
-Let E : ProofCat_CCC B ≅[CCCCat] (CtxCat_CCC B : CCC@{b b e l l})
-  := CurryHowardLambekIso B.
-
-Lemma CHLCategoryIso_forward
-  : fmap CCCForgetF E.1 ≈ CHLCategoryIso.1.
-Proof. reflexivity. Qed.
-
-Lemma CHLCategoryIso_inverse
-  : fmap CCCForgetF E.2.1 ≈ CHLCategoryIso.2.1.
-Proof. reflexivity. Qed.
-
-End Forget.
-
-(** ** From One Premise to an Arbitrary Context
+(** * From One Premise to an Arbitrary Context
 
     For a proof of [A] in [Γ], replace its assumptions by the
     projections from the packed variable. Apply the CCC functor
@@ -58,7 +28,7 @@ End Forget.
     packing. Naturality along unpacking gives the same map as
     the presheaf representation. *)
 
-(** ** 从单前提到任意上下文
+(** * 从单前提到任意上下文
 
     给定 [Γ] 中 [A] 的证明，以打包变量的各投影代替其假设。
     对所得单前提证明应用笛卡尔闭函子，再预合成打包代换。
@@ -68,7 +38,7 @@ Section OpenProofs.
 Universes b e l.
 Context {B : Type@{b}} (A : Ty B).
 Let C := CtxCat@{b e l} B.
-Let E : ProofCat_CCC B ≅[CCCCat] (CtxCat_CCC B : CCC@{b b e l l})
+Let E : CertifiedCCC B ≅[CCCCat] (CtxCat_CCC B : CCC@{b b e l l})
   := CurryHowardLambekIso B.
 Let R : ProofPsh A ≅[Psh C] @ℎ2F C (∅ ▻ A)
   := proof_representation_iso A.
