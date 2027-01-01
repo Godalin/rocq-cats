@@ -7,6 +7,6 @@ Simple/Semantics.v
 Simple/Provability.v
 Simple/Lindenbaum.v
 Simple/Normalization.v
-Theory/Core.v
-Theory/Free.v
-Theory/Recursion.v
+Simple/Theory/Core.v
+Simple/Theory/Free.v
+Simple/Theory/Recursion.v

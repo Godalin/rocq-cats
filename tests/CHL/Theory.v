@@ -1,5 +1,5 @@
 From Cats Require Import
-  CHL.Theory.Free
+  CHL.Simple.Theory.Free
   STLC.Relative.Initial
   CHL.Simple.CurryHoward
   Logic.IPC.CCC.Universal

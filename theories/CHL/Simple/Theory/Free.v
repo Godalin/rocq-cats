@@ -1,6 +1,6 @@
 From Cats Require Export
   Cat.CCC.Presentation.Free
-  CHL.Theory.Core.
+  CHL.Simple.Theory.Core.
 From Cats Require Import
   CHL.Simple.CurryHoward
   Cat.Core

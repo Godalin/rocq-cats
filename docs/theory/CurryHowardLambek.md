@@ -5,6 +5,10 @@ products and functions on the term side. An open proof records which
 occurrence of a repeated premise it uses. A proof of provability alone
 does not determine that choice.
 
+The choice of type constructors determines the scope of `CHL/Simple`.
+Its `Theory` subdirectory lets the primitive operations and equations
+vary while keeping the same simple types.
+
 ## Where to start
 
 | Question | Entry point |
@@ -228,9 +232,9 @@ generated equations of the IPC fragment.
 are induced from `CCCCat`. An arrow acts on the whole syntactic category.
 It preserves the chosen structure up to comparison isomorphisms and
 may take a primitive to a composite. Equality is natural isomorphism.
-[`TheoryCHLIso`](../../theories/CHL/Theory/Core.v) uses [change of presentation](../../theories/Cat/Induced.v)
+[`TheoryCHLIso`](../../theories/CHL/Simple/Theory/Core.v) uses [change of presentation](../../theories/Cat/Induced.v)
 for this choice of arrows. A theory of strict maps of signatures
-would require a separate comparison. The [fixed-generator square](../../theories/CHL/Theory/Free.v)
+would require a separate comparison. The [fixed-generator square](../../theories/CHL/Simple/Theory/Free.v)
 specializes the constructions to bare presentations.
 
 ## Relative normalization
@@ -341,7 +345,7 @@ The same type has different consequences in the three settings.
   distinguishable points the projections remain distinct, as checked
   in the [concrete regression](../../tests/CHL/Recursion.v).
 
-[Reading expressions as proofs](../../theories/CHL/Theory/Recursion.v)
+[Reading expressions as proofs](../../theories/CHL/Simple/Theory/Recursion.v)
 interprets primitives as rules admissible in any context. The translation
 acts on raw expressions. Pure STLC cannot supply this operator at a
 base type. Falsity belongs to full IPC and has no corresponding type

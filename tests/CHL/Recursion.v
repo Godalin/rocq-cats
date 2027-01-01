@@ -1,5 +1,5 @@
 From Cats Require Import
-  CHL.Theory.Recursion
+  CHL.Simple.Theory.Recursion
   DomainTheory.Recursion
   Data.Nat.Domain.
 
