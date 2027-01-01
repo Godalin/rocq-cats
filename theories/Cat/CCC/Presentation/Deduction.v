@@ -2,18 +2,18 @@ From Cats Require Export
   Cat.CCC.Presentation.Syntax.
 From Cats Require Import
   Cat.Core
+  Cat.Induced
   Cat.Isomorphism
   Cat.Terminal
   Cat.Product.Core
   Cat.Exponential.Core
   Cat.Functor.Core
   Cat.CCC.Core
-  Cat.CCC.Functor.
-From Cats.Cat Require Import
-  Natural
-  CatCat
-  Equivalence.CCC
-  CCC.Category.
+  Cat.CCC.Functor
+  Cat.Natural
+  Cat.CatCat
+  Cat.Equivalence.CCC
+  Cat.CCC.Category.
 
 #[local]
 Open Scope hom_scope.
@@ -281,8 +281,8 @@ Definition DeductionToExprF
 Next Obligation.
   intros f g h. apply (fst (laws _ _ _ _)). exact h.
 Qed.
-Next Obligation. reflexivity. Qed.
-Next Obligation. reflexivity. Qed.
+Next Obligation. apply ee_refl. Qed.
+Next Obligation. apply ee_refl. Qed.
 
 #[program]
 Definition ExprToDeductionF
@@ -302,8 +302,8 @@ Next Obligation.
   eapply ee_trans; [exact h |]. apply ee_sym.
   apply proof_expr_roundtrip.
 Qed.
-Next Obligation. reflexivity. Qed.
-Next Obligation. reflexivity. Qed.
+Next Obligation. apply ee_refl. Qed.
+Next Obligation. apply ee_refl. Qed.
 
 Definition DeductionExprIso
   : DeductionCat ≅[CatCat] ExprCat T.
@@ -348,3 +348,22 @@ Definition LambdaDeductionCCCIso@{b h e l +} (T : LambdaTheory)
     (DeductionExprIso (DeductionOf T)
       (LambdaTheory_hasEquations T)
       (λ _ _ f g, term_axioms_roundtrip T f g)).
+
+(** ** Translations between Entire Theories
+
+    A weak translation of deductive systems acts on formulas
+    and derivations, respects proof equations and cut, and
+    preserves the three connectives up to the canonical CCC
+    comparisons. Parallel translations are compared by natural
+    isomorphism. *)
+
+(** ** 理论之间的翻译
+
+    演绎系统的弱翻译作用于公式和推导，保持证明等式与切，
+    并在规范的笛卡尔闭比较同构下保持三个联结词。
+    平行翻译按自然同构比较。 *)
+
+Definition WeakDeductiveSystemCat@{b h e l +}
+  : Cat
+  := @InducedCat CCCCat@{_ l e l b h e l _ _ e}
+    DeductiveSystem@{h b e} DeductionCCC.

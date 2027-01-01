@@ -6,13 +6,15 @@ equality carries its witness in `Type`. [Syntax](../../theories/STLC/Syntax.v) Â
 
 ## Where to start
 
-Start with [Types.Core](../../theories/STLC/Types/Core.v) for the type
-constructors and [Types.Semantics](../../theories/STLC/Types/Semantics.v)
-for their interpretation in a CCC. Both can be used without importing terms.
+Start with [SimpleType.Core](../../theories/SimpleType/Core.v) for the type
+constructors and [SimpleType.Semantics](../../theories/SimpleType/Semantics.v)
+for their interpretation in a CCC. STLC, [CCC presentations](../../theories/Cat/CCC/Presentation/Syntax.v)
+and the [Scott model](../../theories/DomainTheory/Recursion.v) share
+this language. The latter two can use it without importing terms.
 
 [Category](../../theories/STLC/Category.v) builds the categories of
 substitutions and renamings on the same contexts.
-[Types.Category](../../theories/STLC/Types/Category.v) restricts the former
+[TypeCategory](../../theories/STLC/TypeCategory.v) restricts the former
 to singleton contexts and proves the resulting category equivalent to
 the original. [Interpretation](../../theories/STLC/Interpretation.v)
 interprets both presentations. [Free](../../theories/STLC/Free.v)

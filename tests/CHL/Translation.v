@@ -1,7 +1,6 @@
 From Cats Require Import
   Logic.IPC.CCC.Inclusion
   CHL.Simple.Translation
-  CHL.Simple.Independent
   Cat.Isomorphism.
 From Cats.Set.Category Require Import
   Core.

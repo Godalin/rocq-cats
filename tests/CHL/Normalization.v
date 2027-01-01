@@ -1,5 +1,5 @@
 From Cats Require Import
-  CHL.Simple.Readback
+  CHL.Simple.Normalization
   STLC.Category
   Cat.Core
   Cat.Presheaf.Core.

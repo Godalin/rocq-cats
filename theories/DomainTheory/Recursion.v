@@ -3,7 +3,7 @@ From Cats Require Export
 From Cats Require Import
   DomainTheory.DCPO.CCC
   DomainTheory.DCPO.FixedPoint
-  STLC.Types.Semantics
+  SimpleType.Semantics
   Cat.Core
   Cat.Terminal
   Cat.Product.Core

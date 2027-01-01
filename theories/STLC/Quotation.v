@@ -1,4 +1,4 @@
-From Cats Require Export STLC.Types.Category.
+From Cats Require Export STLC.TypeCategory.
 From Cats Require Import
   Cat.Terminal
   Cat.Product.Core

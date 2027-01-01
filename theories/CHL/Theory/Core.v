@@ -1,6 +1,6 @@
 From Cats Require Export
   Cat.CCC.Presentation.Language
-  CHL.Theory.Deduction.
+  Cat.CCC.Presentation.Deduction.
 From Cats Require Import
   Cat.CatCat
   Cat.Induced
@@ -11,30 +11,15 @@ From Cats Require Import
   Cat.CCC.Functor
   Cat.CCC.Category.
 
-(** * Translations between Entire Theories
+(** * Comparing Deductive Systems and Lambda Theories
 
-    A weak translation of deductive systems acts on formulas
-    and derivations, respects proof equations and cut, and
-    preserves the three connectives up to the canonical CCC
-    comparisons. Parallel translations are compared by natural
-    isomorphism, as in [WeakLambdaTheoryCat]. *)
-
-(** * 理论之间的翻译
-
-    演绎系统的弱翻译作用于公式和推导，保持证明等式与切，
-    并在规范的笛卡尔闭比较同构下保持三个联结词。
-    如同 [WeakLambdaTheoryCat]，平行翻译按自然同构比较。 *)
-
-Definition WeakDeductiveSystemCat@{b h e l +}
-  : Cat
-  := @InducedCat CCCCat@{_ l e l b h e l _ _ e}
-    DeductiveSystem@{h b e} DeductionCCC.
-
-(** Transfer a translation by reading back in its source and
+    Transfer a translation by reading back in its source and
     compiling in its target. The reverse transport compiles
     first, then reads back. *)
 
-(** 在源处读回，再在目标处编译，由此搬运翻译。
+(** * 比较演绎系统与演算理论
+
+    在源处读回，再在目标处编译，由此搬运翻译。
     反向搬运先编译，再读回。 *)
 
 Definition TheoryCurryHowardIso@{b h e l +}

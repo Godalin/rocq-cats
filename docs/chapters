@@ -23,6 +23,7 @@ theories/Data/Bool/CocycleSphereGroup.v
 theories/Data/Bool/CocycleSphereCylinder.v
 theories/Data/Bool/CocycleHomotopy.v
 theories/Cat
+theories/SimpleType
 theories/STLC
 theories/DTT
 theories/Topos

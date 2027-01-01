@@ -1,5 +1,6 @@
 From Cats Require Export
-  Cat.CCC.Presentation.Comparison.
+  Cat.CCC.Presentation.Comparison
+  Cat.CCC.Presentation.Deduction.
 From Cats Require Import
   Cat.Core
   Cat.CCC.Core
@@ -61,3 +62,46 @@ Proof.
 Defined.
 
 End Generators.
+
+(** ** The Free Deductive Presentation
+
+    The back translation uses the proof trees of the presented
+    deductive system. Its comparison fixes the atomic codes. *)
+
+(** ** 自由演绎呈现
+
+    反向翻译使用演绎系统呈现的证明树。比较固定原子编码。 *)
+
+Section Deductions.
+Universes b e l.
+Context (B : Type@{b}).
+
+Definition DeductionModel
+  : CCCModel@{b l b b e} B
+  := MakeCCCModel (DeductionCCC (DeductionOf (BareTheory B)))
+    (Build_HasGenInterp B (DeductionCCC (DeductionOf (BareTheory B)))
+      ty_base).
+
+Definition DeductionExprModelIso
+  : DeductionModel ≅[CCCModelCat B] (ExprModel B).
+Proof.
+  pose (i := LambdaDeductionCCCIso (BareTheory B)
+    : DeductionModel ≅[CCCCat] (ExprModel B)).
+  exists (CCCModelMapOfIso (X := DeductionModel) (Y := ExprModel B)
+    i.1 (λ _, iso_refl)).
+  exists (CCCModelMapOfIso (X := ExprModel B) (Y := DeductionModel)
+    i.2.1 (λ _, iso_refl)).
+  split.
+  - exists (fst i.2.2). intro x.
+    change (id ∘ (fmap i.2.1 (id[ty_base x]) ∘ id) ≈ id).
+    rewrite comp_id_l, comp_id_r. apply fmap_id.
+  - exists (snd i.2.2). intro x.
+    change (id ∘ (fmap i.1 (id[ty_base x]) ∘ id) ≈ id).
+    rewrite comp_id_l, comp_id_r. apply fmap_id.
+Defined.
+
+Definition DeductionModel_initial
+  : @is_initial (CCCModelCat B) DeductionModel
+  := initial_iso (ExprModel_initial B) (iso_symm DeductionExprModelIso).
+
+End Deductions.

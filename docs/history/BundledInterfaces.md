@@ -915,7 +915,7 @@ README and hierarchy code examples compile. No HTML/PDF or CI result is claimed.
 
 The [setoid](../../theories/Set/Category/Cartesian.v),
 [context syntax](../../theories/STLC/CCC.v) and
-[type syntax](../../theories/STLC/Types/Category.v) models expose explicit
+[type syntax](../../theories/STLC/TypeCategory.v) models expose explicit
 cartesian bundles, reused by their existing CCC bundles. Importing them
 does not choose a concrete instance. The
 [cartesian monoidal construction](../../theories/Cat/Monoidal/Cartesian.v)

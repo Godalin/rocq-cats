@@ -2,7 +2,7 @@ From Cats Require Import
   STLC.TermPresheaf.Binary
   STLC.TermPresheaf.Cartesian
   STLC.TermPresheaf.Core
-  STLC.Types.Category
+  STLC.TypeCategory
   STLC.Category
   STLC.Set
   Cat.Core

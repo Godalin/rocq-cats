@@ -1,6 +1,5 @@
 From Cats Require Export
   Logic.IPC.CCC.Lindenbaum
-  CHL.Simple.Independent
   STLC.Model.
 From Cats Require Import
   Cat.Core

@@ -1,18 +1,16 @@
 From Cats Require Export
-  CHL.Simple.Core
-  CHL.Simple.Presheaf
-  Order.Reachability.CCC.
-From Cats Require
-  Logic.IPC.CCC.Conservativity.
+  CHL.Simple.FullIPC
+  CHL.Simple.Translation
+  STLC.Inhabitation.
 From Cats Require Import
-  STLC.Comparison
+  CHL.Simple.Semantics
+  STLC.TermPresheaf.Core
+  Logic.IPC.CCC.Lindenbaum
+  Logic.IPC.Countermodel
   Cat.Core
   Cat.Natural
   Cat.Functor.Core
-  Cat.CCC.Core
-  Cat.CCC.Functor
-  Cat.Isomorphism
-  Logic.IPC.Countermodel.
+  Cat.Isomorphism.
 
 #[local]
 Open Scope order_scope.
@@ -21,128 +19,38 @@ Open Scope stlc_ctx_scope.
 #[local]
 Open Scope logic_scope.
 
-(** * Provability in the Simple Fragment
+(** * From Kripke Consequence to Inhabitation
 
-    Use the existing recursive interpretation in the thin
-    CCC of an implicative meet-semilattice. The empty
-    context denotes top and extension takes a meet. *)
+    The principal valuation tests a formula at a lower bound.
+    Translate its value along the type round trip to use
+    that test for each declaration of a term context. *)
 
-(** * 简单片段的可证性
+(** * 从克里普克后承到可居留性
 
-    在带蕴含交半格的薄笛卡尔闭范畴中复用已有的递归解释。
-    空上下文解释为顶元，扩张上下文取交。 *)
-
-Section Validity.
-Context {B : Type} {P : ImpMeetSemilattice} (v : B → P).
-
-Definition ty_value (A : Ty B)
-  : P
-  := TyI (C := ImpMeetCCC P) v A.
-
-Definition ctx_value (Γ : Ctx B)
-  : P
-  := CtxI (C := ImpMeetCCC P) v Γ.
-
-Definition term_sound {Γ A} (t : @Tm B Γ A)
-  : ctx_value Γ ≤ ty_value A
-  := tm_interp (C := ImpMeetCCC P) v t.
-
-End Validity.
-
-(** ** Reading an Inhabitant
-
-    Evaluate in the reachability order of the free CCC.
-    The comparison along the reflection unit turns the
-    inequality into an actual substitution. *)
-
-(** ** 读回可居留见证
-
-    在自由笛卡尔闭范畴的可达偏序中求值。沿反射单位的比较
-    将不等式变成具体代换。 *)
-
-Section Readback.
-Universes b e l.
-Context {B : Type@{b}}.
-Let T := TyCat_CCC B : CCC@{b b e l l}.
-Let P := ReachImpMeet T.
-Let D := ImpMeetCCC P.
-Let β (x : B) : ty_base x ≅[D] ty_base x := iso_refl.
-
-Definition term_of_bound {Γ : Ctx B} {A : Ty B}
-    (h : ctx_value (P := P) ty_base Γ ≤ ty_value (P := P) ty_base A)
-  : Tm Γ A.
-Proof.
-  pose (z := @context_compare B D (ReachUnit T) _ ty_base β Γ).
-  pose (a := @type_compare B D (ReachUnit T) _ ty_base β A).
-  pose (σ := a.1 ∘ h ∘ z.2.1).
-  exact (subst (σ A var_zero) (ctx_pack_sub Γ)).
-Defined.
-
-End Readback.
-
-Definition imp_meet_valid {B : Type} (Γ : Ctx B) (A : Ty B)
-  := ∀ (P : ImpMeetSemilattice) (v : B → P),
-       ctx_value v Γ ≤ ty_value v A.
-
-Definition term_valid_iff {B : Type} (Γ : Ctx B) (A : Ty B)
-  : Tm Γ A ↔ imp_meet_valid Γ A.
-Proof.
-  split.
-  - exact (λ t P v, term_sound v t).
-  - intro h. exact (term_of_bound (h (ReachImpMeet (TyCat_CCC B))
-      ty_base)).
-Defined.
-
-(** ** Principal Kripke Valuations
-
-    A world is a lower bound. Its successors are smaller
-    bounds, so atomic forcing is persistent. Implication
-    is tested at the meet with the antecedent. *)
-
-(** ** 主上集克里普克赋值
-
-    世界是下界，后继为更小的下界，故原子强迫具有持久性。
-    在当前世界与前件的交处检验蕴含。 *)
+    主上集赋值在下界处检验公式。沿类型的往返等式搬移
+    公式的值，即可逐个检验项上下文中的声明。 *)
 
 Section Principal.
 Context {B : Type} {P : ImpMeetSemilattice} (v : B → P).
 
-Definition principal_valuation (b : B)
-  : UpperSet P^od
-  := PrincipalUpper (P := P^od) (v b).
-
-Definition principal_forcing (A : Ty B)
-  : ∀ x : P, kripke principal_valuation (formula_of_ty A) x
+Definition principal_type (A : Ty B)
+  : ∀ x : P, kripke (principal_valuation v) (formula_of_ty A) x
       ↔ x ≤ ty_value v A.
 Proof.
-  induction A as [b| |A i U j|A i U j]; intro x.
-  - split; exact (λ h, h).
-  - split; [intros _; apply leq_top | intros _; exact tt].
-  - split.
-    + intros [h k]. exact (leq_meet (fst (i x) h) (fst (j x) k)).
-    + intro h. split.
-      * apply (snd (i x)). exact (transitivity h (meet_leq_l _ _)).
-      * apply (snd (j x)). exact (transitivity h (meet_leq_r _ _)).
-  - split.
-    + intro h. apply leq_imply.
-      apply (fst (j _)). apply h.
-      * exact (meet_leq_l _ _).
-      * apply (snd (i _)). apply meet_leq_r.
-    + intros h y e p. apply (snd (j y)).
-      transitivity (x ⊓ ty_value v A).
-      * apply leq_meet; [exact e | exact (fst (i y) p)].
-      * exact (imply_leq h).
+  intro x.
+  pose proof (principal_forcing v (to_formula A) x) as h.
+  rewrite formula_obj_type, <- type_roundtrip in h. exact h.
 Defined.
 
 Definition principal_premises (Γ : Ctx B)
   : ∀ (x : P), x ≤ ctx_value v Γ →
       ∀ A, Hyp (premises_of_ctx Γ) A →
-        kripke principal_valuation A x.
+        kripke (principal_valuation v) A x.
 Proof.
   induction Γ as [|Γ i U]; intros x h A a.
   - destruct a.
   - destruct a as [a|a].
-    + destruct a. apply (snd (principal_forcing U x)).
+    + destruct a. apply (snd (principal_type U x)).
       exact (transitivity h (meet_leq_r _ _)).
     + exact (i x (transitivity h (meet_leq_l _ _)) A a).
 Defined.
@@ -169,7 +77,7 @@ Definition bound_of_kripke
 Proof.
   intros P v.
   pose (x := ctx_value v Γ).
-  apply (fst (principal_forcing v A x)).
+  apply (fst (principal_type v A x)).
   exact (h (P^od; (principal_valuation v, x))
     (principal_premises v Γ x (reflexivity x))).
 Defined.
@@ -197,10 +105,10 @@ Definition proof_valid_iff
 Definition arrow_valid_iff
   : Hom[CtxCat B] Γ (∅ ▻ A) ↔ imp_meet_valid Γ A.
 Proof.
-  pose (i := proof_representation_iso A).
+  pose (i := term_representation_iso A).
   split.
-  - intro f. exact (fst proof_valid_iff (i.2.1 Γ f)).
-  - intro h. exact (i.1 Γ (snd proof_valid_iff h)).
+  - intro f. exact (fst (term_valid_iff Γ A) (i.2.1 Γ f)).
+  - intro h. exact (i.1 Γ (snd (term_valid_iff Γ A) h)).
 Defined.
 
 Definition term_kripke_iff

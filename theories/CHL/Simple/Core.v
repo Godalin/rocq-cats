@@ -1,102 +1,249 @@
 From Cats Require Export
-  Logic.IPC.Core
+  Logic.IPC.CCC.Core
   STLC.Syntax.
-From Cats Require
-  Logic.IPC.CCC.Inclusion
-  CHL.Simple.Translation.
 
 #[local]
 Open Scope list_scope.
 #[local]
-Open Scope ipc_scope.
+Open Scope imp_meet_scope.
 #[local]
 Open Scope stlc_ctx_scope.
+#[local]
+Open Scope stlc_tm_scope.
 
-(** * Curry–Howard–Lambek Correspondence
+(** * Independent Syntaxes
 
-    Simple types select the fragment of IPC with truth,
-    conjunction and implication. The translation preserves
-    variable positions even when two premises coincide. *)
+    Translate formulas to types, lists of premises to snoc
+    contexts, and proofs to terms. Both directions preserve
+    the chosen position of a repeated assumption. *)
 
-(** * 柯里–霍华德–兰贝克对应
+(** * 独立的语法
 
-    简单类型选出 IPC 中由真、合取和蕴含组成的片段。
-    即便两个前提相同，翻译也保留变量的位置。 *)
+    把公式译为类型，前提列表译为右端扩张的上下文，证明译为项。
+    两个方向都保持重复假设中选定的位置。 *)
 
-Section Fragment.
+Section Translation.
 Context {V : Type}.
 
-(** Read a simple type as a formula over the same labels. *)
-
-(** 将简单类型读作同一组标签上的公式。 *)
-
-Definition formula_of_ty (A : Ty V)
-  := Inclusion.embed_formula (Translation.to_formula A).
-
-(** Reading back fails exactly at falsity or disjunction,
-    including occurrences under other connectives. *)
-
-(** 反向读取恰在遇到假或析取时失败，
-    包括它们出现在其他联结词内部的情形。 *)
-
-Fixpoint read_ty (A : Formula V)
-  : option (Ty V)
+Fixpoint to_type (A : Formula V)
+  : Ty V
   := match A with
-     | atom p => Some (ty_base p)
-     | ⊤ᵢ => Some ty_unit
-     | ⊥ᵢ | _ ∨ᵢ _ => None
-     | B ∧ᵢ C =>
-         match read_ty B, read_ty C with
-         | Some X, Some Y => Some (ty_prod X Y)
-         | _, _ => None
-         end
-     | B ⇒ᵢ C =>
-         match read_ty B, read_ty C with
-         | Some X, Some Y => Some (ty_arr X Y)
-         | _, _ => None
-         end
+     | atom x => ty_base x
+     | truth => ty_unit
+     | conjF B C => ty_prod (to_type B) (to_type C)
+     | implF B C => ty_arr (to_type B) (to_type C)
      end.
 
-Lemma read_ty_formula_of_ty (A : Ty V)
-  : read_ty (formula_of_ty A) = Some A.
+Fixpoint to_formula (A : Ty V)
+  : Formula V
+  := match A with
+     | ty_base x => atom x
+     | ty_unit => truth
+     | ty_prod B C => to_formula B ∧ᵢ to_formula C
+     | ty_arr B C => to_formula B ⇒ᵢ to_formula C
+     end.
+
+Fixpoint to_context (Γ : list (Formula V))
+  : Ctx V
+  := match Γ with
+     | nil => ∅
+     | A :: Δ => to_context Δ ▻ to_type A
+     end.
+
+Fixpoint to_premises (Γ : Ctx V)
+  : list (Formula V)
+  := match Γ with
+     | ∅ => nil
+     | Δ ▻ A => to_formula A :: to_premises Δ
+     end.
+
+Definition to_var {Γ A} (x : Hyp Γ A)
+  : @Var V (to_context Γ) (to_type A).
 Proof.
-  unfold formula_of_ty. induction A as [p| |A i B j|A i B j]; cbn;
-    try rewrite i, j; reflexivity.
+  induction Γ as [|B Γ ih].
+  - destruct x.
+  - destruct x as [e|x].
+    + destruct e. right. exact new_var.
+    + left. exact (ih x).
+Defined.
+
+Definition to_hyp {Γ A} (x : @Var V Γ A)
+  : Hyp (to_premises Γ) (to_formula A).
+Proof.
+  induction Γ as [|Γ ih B].
+  - destruct x.
+  - destruct x as [x|e].
+    + right. exact (ih x).
+    + destruct e. left. exact here.
+Defined.
+
+Definition to_term {Γ A} (p : @Deriv V Γ A)
+  : Tm (to_context Γ) (to_type A).
+Proof.
+  induction p.
+  - exact (# (to_var h)).
+  - exact ⋆.
+  - exact ⟨IHp1, IHp2⟩.
+  - exact (π₁ IHp).
+  - exact (π₂ IHp).
+  - exact (ƛ IHp).
+  - exact (IHp1 · IHp2).
+Defined.
+
+Definition to_proof {Γ A} (t : @Tm V Γ A)
+  : to_premises Γ ⊢ᵢ to_formula A.
+Proof.
+  induction t.
+  - exact (hyp (to_hyp v)).
+  - exact truth_i.
+  - exact (and_i IHt1 IHt2).
+  - exact (and_l IHt).
+  - exact (and_r IHt).
+  - exact (imp_i IHt).
+  - exact (imp_e IHt1 IHt2).
+Defined.
+
+End Translation.
+
+(** ** Transport across the Index Equations
+
+    The two grammars have different indices. Compute the
+    paths structurally so transport reduces on constructors.
+    No uniqueness of equality witnesses is needed. *)
+
+(** ** 沿指标等式搬移
+
+    两套语法的指标不同。按结构计算等式，使搬移在构造子上
+    能够归约。无须等式见证唯一。 *)
+
+Section Indices.
+Context {V : Type}.
+
+Local Definition cong2 {X Y Z : Type} (f : X → Y → Z)
+    {x x' y y'} (e : x = x') (d : y = y')
+  : f x y = f x' y'.
+Proof. destruct e, d. reflexivity. Defined.
+
+Fixpoint formula_roundtrip (A : Formula V)
+  : A = to_formula (to_type A)
+  := match A with
+     | atom _ | truth => eq_refl
+     | conjF B C => cong2 conjF (formula_roundtrip B)
+         (formula_roundtrip C)
+     | implF B C => cong2 implF (formula_roundtrip B)
+         (formula_roundtrip C)
+     end.
+
+Fixpoint premises_roundtrip (Γ : list (Formula V))
+  : Γ = to_premises (to_context Γ)
+  := match Γ with
+     | nil => eq_refl
+     | A :: Δ => cong2 (@cons _) (formula_roundtrip A)
+         (premises_roundtrip Δ)
+     end.
+
+Fixpoint type_roundtrip (A : Ty V)
+  : A = to_type (to_formula A)
+  := match A with
+     | ty_base _ | ty_unit => eq_refl
+     | ty_prod B C => cong2 ty_prod (type_roundtrip B)
+         (type_roundtrip C)
+     | ty_arr B C => cong2 ty_arr (type_roundtrip B)
+         (type_roundtrip C)
+     end.
+
+Fixpoint context_roundtrip (Γ : Ctx V)
+  : Γ = to_context (to_premises Γ)
+  := match Γ with
+     | ∅ => eq_refl
+     | Δ ▻ A => cong2 ctx_snoc (context_roundtrip Δ)
+         (type_roundtrip A)
+     end.
+
+Definition reindex {X Y : Type} (F : X → Y → Type)
+    {Γ Δ A B} (e : Γ = Δ) (f : A = B)
+  : F Γ A → F Δ B.
+Proof. destruct e, f. exact (λ x, x). Defined.
+
+Lemma hyp_roundtrip {Γ : list (Formula V)} {A} (x : Hyp Γ A)
+  : to_hyp (to_var x)
+    = reindex Hyp (premises_roundtrip Γ) (formula_roundtrip A) x.
+Proof.
+  induction Γ as [|B Γ ih].
+  - destruct x.
+  - destruct x as [e|x].
+    + destruct e. cbn. clear ih.
+      destruct (premises_roundtrip Γ), (formula_roundtrip B).
+      reflexivity.
+    + cbn. unfold to_var, to_hyp in ih. rewrite ih. clear ih.
+      destruct (premises_roundtrip Γ), (formula_roundtrip B),
+        (formula_roundtrip A). reflexivity.
 Qed.
 
-Lemma formula_of_ty_read_ty (A : Formula V)
-  : ∀ X, read_ty A = Some X → formula_of_ty X = A.
+Lemma var_roundtrip {Γ A} (x : @Var V Γ A)
+  : to_var (to_hyp x)
+    = reindex Var (context_roundtrip Γ) (type_roundtrip A) x.
 Proof.
-  unfold formula_of_ty.
-  induction A as [p| | |A i B j|A i B j|A i B j];
-    cbn; intros X h; try discriminate.
-  1,2: inversion h; reflexivity.
-  all: destruct (read_ty A) as [Y|], (read_ty B) as [Z|];
-    try discriminate.
-  all: inversion h; cbn; rewrite (i Y eq_refl), (j Z eq_refl);
-    reflexivity.
+  induction Γ as [|Γ ih B].
+  - destruct x.
+  - destruct x as [x|e].
+    + cbn. unfold to_var, to_hyp in ih. rewrite ih. clear ih.
+      destruct (context_roundtrip Γ), (type_roundtrip B),
+        (type_roundtrip A). reflexivity.
+    + destruct e. cbn. clear ih.
+      destruct (context_roundtrip Γ), (type_roundtrip B).
+      reflexivity.
 Qed.
 
-(** Context extension puts the newest assumption at the head.
-    The left summand of [Hyp] corresponds to the right summand
-    of [Var]. *)
+(** Translating twice preserves every rule, including detours. *)
 
-(** 上下文扩张把最新前提放到表头。
-    [Hyp] 的左支对应 [Var] 的右支。 *)
+(** 往返翻译保留每一步推理，包括引入后立即消去的步骤。 *)
 
-Definition premises_of_ctx (Γ : Ctx V)
-  := Inclusion.embed_context (Translation.to_premises Γ).
+Lemma term_roundtrip {Γ A} (t : @Tm V Γ A)
+  : to_term (to_proof t)
+    = reindex Tm (context_roundtrip Γ) (type_roundtrip A) t.
+Proof.
+  induction t.
+  1: { refine (eq_trans (f_equal tm_var (var_roundtrip v)) _).
+    destruct (context_roundtrip Γ), (type_roundtrip A). reflexivity. }
+  1: { change (tm_unit = reindex Tm (context_roundtrip Γ)
+      (type_roundtrip ty_unit) tm_unit).
+    destruct (context_roundtrip Γ). reflexivity. }
+  1: refine (eq_trans (f_equal2 tm_pair IHt1 IHt2) _).
+  2: refine (eq_trans (f_equal tm_fst IHt) _).
+  3: refine (eq_trans (f_equal tm_snd IHt) _).
+  4: refine (eq_trans (f_equal tm_lam IHt) _).
+  5: refine (eq_trans (f_equal2 tm_app IHt1 IHt2) _).
+  all: clear - Γ A U.
+  all: cbn; fold (to_formula A) (to_formula U) (to_premises Γ)
+    (to_type (to_formula A)) (to_type (to_formula U))
+    (to_context (to_premises Γ)).
+  all: destruct (context_roundtrip Γ), (type_roundtrip A),
+    (type_roundtrip U); reflexivity.
+Qed.
 
-Definition hyp_of_var {Γ : Ctx V} {A : Ty V} (x : Var Γ A)
-  : Hyp (premises_of_ctx Γ) (formula_of_ty A)
-  := Inclusion.embed_hyp _ _ (Translation.to_hyp x).
+Lemma proof_roundtrip {Γ A} (p : @Deriv V Γ A)
+  : to_proof (to_term p)
+    = reindex Deriv (premises_roundtrip Γ) (formula_roundtrip A) p.
+Proof.
+  induction p.
+  1: { refine (eq_trans (f_equal hyp (hyp_roundtrip h)) _).
+    destruct (premises_roundtrip Γ), (formula_roundtrip A).
+    reflexivity. }
+  1: { change (truth_i = reindex Deriv (premises_roundtrip Γ)
+      (formula_roundtrip truth) truth_i).
+    destruct (premises_roundtrip Γ). reflexivity. }
+  1: refine (eq_trans (f_equal2 and_i IHp1 IHp2) _).
+  2: refine (eq_trans (f_equal and_l IHp) _).
+  3: refine (eq_trans (f_equal and_r IHp) _).
+  4: refine (eq_trans (f_equal imp_i IHp) _).
+  5: refine (eq_trans (f_equal2 imp_e IHp1 IHp2) _).
+  all: clear - Γ A B.
+  all: cbn; fold (to_type A) (to_type B) (to_context Γ)
+    (to_formula (to_type A)) (to_formula (to_type B))
+    (to_premises (to_context Γ)).
+  all: destruct (premises_roundtrip Γ), (formula_roundtrip A),
+    (formula_roundtrip B); reflexivity.
+Qed.
 
-(** Enter full IPC through the inclusion of the fragment. *)
-
-(** 沿片段的嵌入进入完整 IPC。 *)
-
-Definition deriv_of_tm {Γ : Ctx V} {A : Ty V} (t : Tm Γ A)
-  : premises_of_ctx Γ ⊢ᵢ formula_of_ty A
-  := Inclusion.embed_deriv (Translation.to_proof t).
-
-End Fragment.
+End Indices.

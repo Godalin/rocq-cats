@@ -9,7 +9,7 @@ From Cats Require Import
   Cat.Natural
   Cat.Product.Core
   STLC.TermPresheaf.Embedding
-  STLC.Types.Category
+  STLC.TypeCategory
   Cat.Functor.Cartesian
   Cat.Functor.FiniteProducts
   Cat.Product.Transport

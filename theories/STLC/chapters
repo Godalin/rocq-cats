@@ -1,4 +1,3 @@
-Types/Core.v
 Syntax.v
 Renaming.v
 Substitution.v
@@ -10,8 +9,7 @@ Product.v
 Packing.v
 Exponential.v
 CCC.v
-Types/Category.v
-Types/Semantics.v
+TypeCategory.v
 Semantics.v
 Interpretation.v
 Quotation.v

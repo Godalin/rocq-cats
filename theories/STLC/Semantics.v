@@ -1,6 +1,6 @@
 From Cats Require Export
   STLC.Equivalence
-  STLC.Types.Semantics.
+  SimpleType.Semantics.
 From Cats Require Import
   Cat.Core
   Cat.Terminal

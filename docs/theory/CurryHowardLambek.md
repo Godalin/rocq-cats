@@ -12,8 +12,8 @@ does not determine that choice.
 | How does cut act on proofs? | [IPC substitution](../../theories/Logic/IPC/CCC/Substitution.v) |
 | Which proofs count as equal? | [IPC equations](../../theories/Logic/IPC/CCC/Equation.v) |
 | What represents an open term? | [Term presheaves](../../theories/STLC/TermPresheaf/Core.v) |
-| Why are the proof and term models isomorphic? | [Initial models](../../theories/CHL/Simple/Independent.v) |
-| How do I compute a translation on trees? | [Syntax translation](../../theories/CHL/Simple/Translation.v) |
+| Why are the proof and term models isomorphic? | [Initial models](../../theories/CHL/Simple/CurryHoward.v) |
+| How do I compute a translation on trees? | [Syntax translation](../../theories/CHL/Simple/Core.v) |
 | Which full IPC trees come from the fragment? | [Inclusion](../../theories/Logic/IPC/CCC/Inclusion.v) |
 | Where do operations and equations enter? | [CCC presentations](../../theories/Cat/CCC/Presentation/Syntax.v) |
 
@@ -42,8 +42,9 @@ Equality of model maps requires a natural isomorphism compatible with
 those comparisons. The [free object formulation](../../theories/Cat/CCC/Free.v)
 expresses the same universal mapping problem using a discrete diagram.
 
-[Independent](../../theories/CHL/Simple/Independent.v) compares these
-models at successively weaker interfaces.
+[CurryHoward](../../theories/CHL/Simple/CurryHoward.v) compares these
+models at successively weaker interfaces. [Presheaf](../../theories/CHL/Simple/Presheaf.v)
+then recovers the comparison on open proofs.
 
 | Interface | Witness | Construction |
 | --- | --- | --- |
@@ -60,8 +61,9 @@ laws therefore express categorical equivalence in the usual terminology.
 
 ## Computing with proofs
 
-[Translation](../../theories/CHL/Simple/Translation.v) recurses on
-syntax in both directions. `IPCRawIso` compares raw derivations and
+[Core](../../theories/CHL/Simple/Core.v) translates trees in both
+directions and proves the raw round trips. [Translation](../../theories/CHL/Simple/Translation.v)
+packages the results as isomorphisms. `IPCRawIso` compares raw derivations and
 terms after translating their indices. `IPCProofTermIso` uses independent
 equations on the two sides. The translation commutes with renaming
 and simultaneous substitution. This gives a concrete algorithm even
@@ -73,7 +75,10 @@ a derivation whose embedding is exactly the tree `p`. Injectivity of
 the embedding makes this preimage unique. `FragmentTreeIso` compares
 the image with fragment derivations under raw equality. `FragmentProofIso`
 uses the fragment's own proof equations on those preimages. Both
-comparisons live entirely in IPC. The [shadowing test](../../tests/CHL/Independent.v)
+comparisons live entirely in IPC. [FullIPC](../../theories/CHL/Simple/FullIPC.v)
+composes the embedding with the term translation. Its partial inverse
+on formulas, `read_ty`, recognizes exactly the simple types.
+The [shadowing test](../../tests/CHL/Translation.v)
 checks that the raw round trip retains a redex and an older premise.
 
 [The syntactic functors](../../theories/CHL/Simple/CurryHoward.v) act
@@ -93,7 +98,7 @@ generators. Only the syntactic maps specify how to compute on a tree.
 
 For arbitrary contexts the [proof presheaf](../../theories/CHL/Simple/Presheaf.v)
 uses `ProofS` at the translated premises and conclusion. Its action
-uses IPC simultaneous substitution. [Open arrow coherence](../../theories/CHL/Simple/Coherence.v)
+uses IPC simultaneous substitution. `open_arrow_coherence`
 shows that translating a packed single-premise proof and precomposing
 with packing agrees with the presheaf representation.
 [Interpreter agreement](../../theories/CHL/Simple/Semantics.v) compares
@@ -123,9 +128,11 @@ commute with the model maps. All three forget proof identity.
 ## Recovering a term from unrestricted IPC
 
 For a finite context $\Gamma$ and simple conclusion $A$,
-[Provability.v](../../theories/CHL/Simple/Provability.v) gives maps
-in both directions between each of the following and validity in
-all implicative meet-semilattices at a sufficient universe bound.
+each of the following witnesses is equivalent to validity in all
+implicative meet-semilattices at a sufficient universe bound.
+[Inhabitation](../../theories/STLC/Inhabitation.v) proves the term
+case independently. [Provability](../../theories/CHL/Simple/Provability.v)
+relates it to proofs and substitutions.
 
 | Witness | Comparison |
 | --- | --- |
@@ -141,7 +148,10 @@ packing map recover its component in the original context.
 
 Why does an unrestricted IPC proof suffice? Given a valuation in
 $P$, use $P^{\mathrm{op}}$ as a Kripke frame. A world $x$ forces an
-atom $b$ when $x \le v(b)$ in $P$. Induction gives
+atom $b$ when $x \le v(b)$ in $P$.
+[`principal_forcing`](../../theories/Logic/IPC/CCC/Lindenbaum.v)
+proves the following by induction on fragment formulas. The bridge
+`principal_type` specializes the result to translated types.
 
 $$
 x \Vdash A \quad\Longleftrightarrow\quad x \le \llbracket A\rrbracket_v.
@@ -184,9 +194,10 @@ equality along the comparison with the context model. This yields
 `initial_map_decision` for an initial model of the specified generators.
 It gives no decision procedure for arbitrary additional equations.
 
-[Proof normal forms](../../theories/CHL/Simple/NormalForms.v) use the
-term isomorphism. [Direct proof readback](../../theories/CHL/Simple/Readback.v)
-evaluates the IPC derivation in a presheaf CCC before quoting it.
+[Proof normalization](../../theories/CHL/Simple/Normalization.v)
+compares two algorithms. One transports term normalization through
+the isomorphism. The other evaluates the IPC derivation directly
+in a presheaf CCC before quoting it.
 `proof_readback_agrees` compares the chosen trees and
 `proof_readback_iff` characterizes proof equality by raw equality of
 the outputs.
@@ -207,17 +218,17 @@ takes objects as labels, includes arrows as primitives and equates
 expressions with equal interpretations. Evaluation and quotation
 recover the original CCC up to isomorphism in `CCCCat`.
 
-The [deductive presentation](../../theories/CHL/Theory/Deduction.v)
+The [deductive presentation](../../theories/Cat/CCC/Presentation/Deduction.v)
 adds explicit elimination rules. `InducedDeductionEq` compares two
 deductions by expanding them into expressions and using `ExprEq` for
 the translated axioms. This convention differs from the independently
 generated equations of the IPC fragment.
 
-`WeakLambdaTheoryCat` and [`WeakDeductiveSystemCat`](../../theories/CHL/Theory/Correspondence.v)
+`WeakLambdaTheoryCat` and `WeakDeductiveSystemCat`
 are induced from `CCCCat`. An arrow acts on the whole syntactic category.
 It preserves the chosen structure up to comparison isomorphisms and
 may take a primitive to a composite. Equality is natural isomorphism.
-`TheoryCHLIso` uses [change of presentation](../../theories/Cat/Induced.v)
+[`TheoryCHLIso`](../../theories/CHL/Theory/Core.v) uses [change of presentation](../../theories/Cat/Induced.v)
 for this choice of arrows. A theory of strict maps of signatures
 would require a separate comparison. The [fixed-generator square](../../theories/CHL/Theory/Free.v)
 specializes the constructions to bare presentations.

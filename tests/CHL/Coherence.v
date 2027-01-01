@@ -1,5 +1,4 @@
 From Cats Require Import
-  CHL.Simple.CurryHoward
   CHL.Simple.Presheaf
   Cat.Natural
   Cat.Core
@@ -10,7 +9,7 @@ From Cats Require Import
   Cat.CCC.Category
   Cat.CCC.Model
   STLC.CCC
-  STLC.Types.Category
+  STLC.TypeCategory
   STLC.TermPresheaf.Core.
 
 #[local]

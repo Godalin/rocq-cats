@@ -217,12 +217,12 @@ the two languages. For premises and a conclusion in the fragment,
 used disjunction or falsity. It uses a Kripke model of contexts.
 The recovered proof can differ from the original tree.
 
-The [direct translation](../../theories/CHL/Simple/Translation.v)
+The [direct translation](../../theories/CHL/Simple/Core.v)
 between fragment proofs and simply typed terms preserves assumption
-positions, substitution and proof equations. The [free model comparison](../../theories/CHL/Simple/Independent.v)
-identifies the proof, type and context models with their generators.
-[The syntactic functors](../../theories/CHL/Simple/CurryHoward.v)
-agree with these universal maps. [Inclusion](../../theories/Logic/IPC/CCC/Inclusion.v)
+positions. It [respects substitution and proof equations](../../theories/CHL/Simple/Translation.v).
+[The free model comparison](../../theories/CHL/Simple/CurryHoward.v)
+identifies the proof, type and context models with their generators
+and shows that the syntactic functors agree with the universal maps. [Inclusion](../../theories/Logic/IPC/CCC/Inclusion.v)
 identifies the exact image of the fragment in full IPC.
 For premises and conclusion in
 the fragment, [conservativity](CurryHowardLambek.md#recovering-a-term-from-unrestricted-ipc)
@@ -1813,6 +1813,6 @@ interpretation in arbitrary CCCs, semantic substitution, βη soundness and
 completeness at a common bound containing the syntax model. Its free-CCC
 universal property extends specified base-type isomorphisms to unique natural
 transformations, with invertible canonical extensions.
-[The equivalence of presentations](../../theories/STLC/Types/Category.v) identifies the context
+[The equivalence of presentations](../../theories/STLC/TypeCategory.v) identifies the context
 and type presentations. See [#9](https://github.com/Godalin/rocq-cats/issues/9)
 and [#20](https://github.com/Godalin/rocq-cats/issues/20) for acceptance records.

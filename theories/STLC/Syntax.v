@@ -1,5 +1,5 @@
 From Cats Require Export
-  STLC.Types.Core.
+  SimpleType.Core.
 
 (** * Intrinsically Typed Simple Syntax
 
@@ -48,11 +48,10 @@ From Cats Require Export
 
     The categorical construction proceeds through [STLC.Category],
     [STLC.Context], [STLC.Product], [STLC.Packing] and [STLC.Exponential].
-    [STLC.CCC] assembles the context model. [STLC.Types.Category] presents
-    the same theory with types as objects, and [STLC.Types.Category]
-    compares the two presentations.
+    [STLC.CCC] assembles the context model. [STLC.TypeCategory]
+    presents it with types as objects and compares the two models.
 
-    [STLC.Semantics], [STLC.Interpretation] and [STLC.Interpretation]
+    [STLC.Semantics] and [STLC.Interpretation]
     construct interpretations. [STLC.Quotation] and [STLC.Comparison]
     connect them back to syntax. Finally [STLC.Equational] asks when two
     given terms are equal, [STLC.Inhabitation] asks for a term, and
@@ -66,10 +65,9 @@ From Cats Require Export
 
     范畴构造依次经过 [STLC.Category]、[STLC.Context]、[STLC.Product]、
     [STLC.Packing] 与 [STLC.Exponential]。[STLC.CCC] 组装上下文模型；
-    [STLC.Types.Category] 改以类型为对象呈现同一理论，
-    [STLC.Types.Category] 比较两个呈现。
+    [STLC.TypeCategory] 改以类型为对象并比较这两种呈现。
 
-    [STLC.Semantics]、[STLC.Interpretation]、[STLC.Interpretation]
+    [STLC.Semantics] 与 [STLC.Interpretation]
     构造解释，[STLC.Quotation]、[STLC.Comparison] 将其接回语法。最后，
     [STLC.Equational] 询问两个给定项何时相等，[STLC.Inhabitation] 要求一个
     项，[STLC.Free] 刻画解释函子。这些不同目标共享同一套语法与范畴构造。 *)

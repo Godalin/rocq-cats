@@ -1,6 +1,6 @@
 From Cats Require Export
   STLC.Semantics
-  STLC.Types.Category.
+  STLC.TypeCategory.
 From Cats Require Import
   Cat.Induced
   Cat.Terminal

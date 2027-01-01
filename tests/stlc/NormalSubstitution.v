@@ -2,7 +2,7 @@ From Cats Require Import
   STLC.Normal.Substitution
   STLC.Category
   STLC.NbE.Normalization
-  STLC.Types.Category
+  STLC.TypeCategory
   Cat.Core
   Cat.Natural
   Cat.Presheaf.Core

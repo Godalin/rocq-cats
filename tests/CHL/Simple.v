@@ -1,14 +1,12 @@
 From Cats Require Import
-  CHL.Simple.Core
+  CHL.Simple.FullIPC
   Logic.IPC.Deduction
   Logic.IPC.CCC.Inclusion
   CHL.Simple.Presheaf
-  CHL.Simple.CurryHoward
   CHL.Simple.Semantics
-  CHL.Simple.Coherence
   STLC.Category
   STLC.TermPresheaf.Core
-  STLC.Types.Category
+  STLC.TypeCategory
   STLC.NbE.Normalization
   STLC.CCC
   Cat.Core

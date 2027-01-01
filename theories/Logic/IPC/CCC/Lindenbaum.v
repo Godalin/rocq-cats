@@ -1,5 +1,6 @@
 From Cats Require Import
-  Logic.IPC.Completeness.
+  Logic.IPC.Completeness
+  Logic.IPC.Semantics.
 From Cats Require Export
   Logic.IPC.CCC.Universal
   Logic.IPC.CCC.Conservativity
@@ -67,6 +68,49 @@ Definition FragmentFormulaModel
     (Build_HasValuation B FragmentLindenbaum atom).
 
 End FragmentFormulas.
+
+(** ** Principal Kripke Valuations
+
+    A world is a lower bound. Its successors are smaller
+    bounds, so atomic forcing is persistent. Implication
+    is tested at the meet with the antecedent. *)
+
+(** ** 主上集克里普克赋值
+
+    世界是下界，后继为更小的下界，故原子强迫具有持久性。
+    在当前世界与前件的交处检验蕴含。 *)
+
+Section Principal.
+Context {B : Type} {P : ImpMeetSemilattice} (v : B → P).
+
+Definition principal_valuation (b : B)
+  : UpperSet P^od
+  := PrincipalUpper (P := P^od) (v b).
+
+Definition principal_forcing (A : Formula B)
+  : ∀ x : P, kripke principal_valuation (embed_formula A) x
+      ↔ x ≤ formula_obj (C := ImpMeetCCC P) v A.
+Proof.
+  induction A as [b| |A i U j|A i U j]; intro x.
+  - split; exact (λ h, h).
+  - split; [intros _; apply leq_top | intros _; exact tt].
+  - split.
+    + intros [h k]. exact (leq_meet (fst (i x) h) (fst (j x) k)).
+    + intro h. split.
+      * apply (snd (i x)). exact (transitivity h (meet_leq_l _ _)).
+      * apply (snd (j x)). exact (transitivity h (meet_leq_r _ _)).
+  - split.
+    + intro h. apply leq_imply.
+      apply (fst (j _)). apply h.
+      * exact (meet_leq_l _ _).
+      * apply (snd (i _)). apply meet_leq_r.
+    + intros h y e p. apply (snd (j y)).
+      transitivity (x ⊓ formula_obj (C := ImpMeetCCC P) v A).
+      * apply leq_meet; [exact e | exact (fst (i y) p)].
+      * exact (imply_leq h).
+Defined.
+
+End Principal.
 
 (** ** Initiality by Interpretation
 

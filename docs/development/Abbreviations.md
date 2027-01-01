@@ -1019,7 +1019,7 @@ experiments remain separate.
 | `HasCartesianLift` | `HasCartLift` | [Cat/Fibration.v](../../theories/Cat/Fibration.v) |
 | `SetCartesianMonoidal`, `SetCartMonoidal` | `SetCart_HasMonoidal` | [Set/Category/Monoid.v](../../theories/Set/Category/Monoid.v) |
 | `SetCat_Cartesian` | `SetCat_Cart` | [Set/Category/Cartesian.v](../../theories/Set/Category/Cartesian.v) |
-| `TyCat_Cartesian` | `TyCat_Cart` | [STLC/Types/Category.v](../../theories/STLC/Types/Category.v) |
+| `TyCat_Cartesian` | `TyCat_Cart` | [STLC/TypeCategory.v](../../theories/STLC/TypeCategory.v) |
 
 ### Prof family
 
@@ -2069,7 +2069,7 @@ the [component split](#cartesian-functor-components).
 | `reversed_exponential_natural` | `reversed_exp_natural` | [tests/gluing/ComparisonNaturality.v](../../tests/gluing/ComparisonNaturality.v) |
 | `singleton_exponential` | `singleton_exp` | [theories/STLC/Exponential.v](../../theories/STLC/Exponential.v) |
 | `terminal_functor_computes` | `terminal_fct_computes` | [tests/category/StructureUniverses.v](../../tests/category/StructureUniverses.v) |
-| `type_exponential` | `type_exp` | [theories/STLC/Types/Category.v](../../theories/STLC/Types/Category.v) |
+| `type_exponential` | `type_exp` | [theories/STLC/TypeCategory.v](../../theories/STLC/TypeCategory.v) |
 | `type_functor_exponential_ext` | `type_fct_exp_ext` | [theories/STLC/Free.v](../../theories/STLC/Free.v) |
 | `type_interp_exponential_comparison` | `type_interp_exp_cmp` | [theories/STLC/Interpretation.v](../../theories/STLC/Interpretation.v) |
 | `unchosen_set_cartesian_functor` | `unchosen_set_cartesian_fct` | [tests/Interfaces.v](../../tests/Interfaces.v) |

@@ -6,7 +6,7 @@ From Cats Require Import
   STLC.TermPresheaf.Cartesian
   STLC.TermPresheaf.Core
   STLC.TermPresheaf.Embedding
-  STLC.Types.Category
+  STLC.TypeCategory
   STLC.Category
   STLC.Set
   Cat.Core

@@ -1,8 +1,11 @@
-From Cats Require Export STLC.Comparison.
+From Cats Require Export
+  STLC.Comparison
+  Order.Reachability.CCC.
 From Cats Require Import
   Cat.Core
   Cat.CCC.Core
-  Cat.CCC.Functor.
+  Cat.CCC.Functor
+  Cat.Isomorphism.
 
 (** * Inhabitation Soundness and Completeness
 
@@ -178,3 +181,78 @@ Definition tm_inhabitation_soundness_iff_completeness@{b e l +}
     {B : Type@{b}} (Γ : Ctx B) (A : Ty B)
   : Tm Γ A ↔ TmModelInhabited@{b e l _ _} Γ A
   := (tm_inhabitation_soundness, tm_inhabitation_completeness).
+
+#[local]
+Open Scope order_scope.
+
+(** ** Inhabitation in Ordered Models
+
+    Use the existing recursive interpretation in the thin
+    CCC of an implicative meet-semilattice. The empty
+    context denotes top and extension takes a meet. *)
+
+(** ** 序模型中的可居留性
+
+    在带蕴含交半格的薄笛卡尔闭范畴中复用已有的递归解释。
+    空上下文解释为顶元，扩张上下文取交。 *)
+
+Section Validity.
+Context {B : Type} {P : ImpMeetSemilattice} (v : B → P).
+
+Definition ty_value (A : Ty B)
+  : P
+  := TyI (C := ImpMeetCCC P) v A.
+
+Definition ctx_value (Γ : Ctx B)
+  : P
+  := CtxI (C := ImpMeetCCC P) v Γ.
+
+Definition term_sound {Γ A} (t : @Tm B Γ A)
+  : ctx_value Γ ≤ ty_value A
+  := tm_interp (C := ImpMeetCCC P) v t.
+
+End Validity.
+
+(** ** Reading an Inhabitant
+
+    Evaluate in the reachability order of the free CCC.
+    The comparison along the reflection unit turns the
+    inequality into an actual substitution. *)
+
+(** ** 读回可居留见证
+
+    在自由笛卡尔闭范畴的可达偏序中求值。沿反射单位的比较
+    将不等式变成具体代换。 *)
+
+Section Readback.
+Universes b e l.
+Context {B : Type@{b}}.
+Let T := TyCat_CCC B : CCC@{b b e l l}.
+Let P := ReachImpMeet T.
+Let D := ImpMeetCCC P.
+Let β (x : B) : ty_base x ≅[D] ty_base x := iso_refl.
+
+Definition term_of_bound {Γ : Ctx B} {A : Ty B}
+    (h : ctx_value (P := P) ty_base Γ ≤ ty_value (P := P) ty_base A)
+  : Tm Γ A.
+Proof.
+  pose (z := @context_compare B D (ReachUnit T) _ ty_base β Γ).
+  pose (a := @type_compare B D (ReachUnit T) _ ty_base β A).
+  pose (σ := a.1 ∘ h ∘ z.2.1).
+  exact (subst (σ A var_zero) (ctx_pack_sub Γ)).
+Defined.
+
+End Readback.
+
+Definition imp_meet_valid {B : Type} (Γ : Ctx B) (A : Ty B)
+  := ∀ (P : ImpMeetSemilattice) (v : B → P),
+       ctx_value v Γ ≤ ty_value v A.
+
+Definition term_valid_iff {B : Type} (Γ : Ctx B) (A : Ty B)
+  : Tm Γ A ↔ imp_meet_valid Γ A.
+Proof.
+  split.
+  - exact (λ t P v, term_sound v t).
+  - intro h. exact (term_of_bound (h (ReachImpMeet (TyCat_CCC B))
+      ty_base)).
+Defined.

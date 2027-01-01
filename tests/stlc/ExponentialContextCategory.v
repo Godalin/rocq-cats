@@ -93,7 +93,7 @@ Fail Definition eq_below_no_native_full : fmap R (fully_faithful_preimage R H k)
 End eq_below.
 
 From Cats Require Import
-  STLC.Types.Category
+  STLC.TypeCategory
   STLC.Category
   STLC.Set
   STLC.TermPresheaf.Embedding

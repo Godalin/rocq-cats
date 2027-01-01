@@ -2,7 +2,7 @@ From Cats Require Export
   Logic.IPC.Recursion
   Cat.CCC.Presentation.Recursion.
 From Cats Require Import
-  CHL.Simple.Core.
+  CHL.Simple.FullIPC.
 
 #[local]
 Open Scope ipc_scope.

@@ -1,9 +1,10 @@
 From Cats Require Import
   CHL.Simple.Provability
   CHL.Simple.Lindenbaum
+  CHL.Simple.CurryHoward
   Logic.IPC.Countermodel
   Logic.IPC.CCC.Core
-  STLC.Types.Category
+  STLC.TypeCategory
   STLC.NbE.Normalization
   Cat.Core
   Cat.Functor.Core

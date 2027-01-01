@@ -1,10 +1,9 @@
 From Cats Require Export
   CHL.Simple.Translation
-  CHL.Simple.Independent
   Logic.IPC.CCC.Universal
   STLC.Model.
 From Cats Require Import
-  STLC.Types.Category
+  STLC.TypeCategory
   Cat.CatCat
   Cat.Core
   Cat.Terminal
@@ -28,7 +27,47 @@ Open Scope stlc_var_scope.
 #[local]
 Open Scope stlc_sub_scope.
 
-(** * Syntactic Maps between the Free Models
+(** * Comparing Independently Generated Models
+
+    The objects of the logic model are formulas. The type
+    model uses types, and the context model uses finite
+    contexts. The comparison fixes every atom up to the
+    specified generator isomorphism. *)
+
+(** * 比较独立生成的模型
+
+    逻辑模型以公式为对象，类型模型以类型为对象，上下文模型
+    以有限上下文为对象。比较在指定的生成元同构意义下保持
+    每个原子。 *)
+
+Section Comparison.
+Universes b e l.
+Context (B : Type@{b}).
+Let P := ProofModel B : CCCModel@{b l b b e} B.
+Let T := TyModel B : CCCModel@{b l b b e} B.
+Let C := CtxModel B : CCCModel@{b l b b e} B.
+
+Definition IPCTypeModelIso
+  : P ≅[CCCModelCat B] T
+  := initial_unique (ProofModel_initial B)
+       (TyModel_initial B).
+
+Definition IPCContextModelIso
+  : P ≅[CCCModelCat B] C
+  := iso_trans IPCTypeModelIso (HowardLambekModelIso B).
+
+Definition IPCContextCCCIso
+  : P ≅[CCCCat] C
+  := (fmap (CCCModelForgetF B) IPCContextModelIso.1;
+      fct_is_iso (CCCModelForgetF B)
+        IPCContextModelIso.1 IPCContextModelIso.2).
+
+Definition IPCContextCatIso
+  : P ≅[CatCat] C
+  := (fmap CCCForgetF IPCContextCCCIso.1;
+      fct_is_iso CCCForgetF IPCContextCCCIso.1 IPCContextCCCIso.2).
+
+(** ** Syntactic Maps between the Free Models
 
     Send a single-premise proof to the singleton substitution
     containing its translated term. In reverse, translate the sole
@@ -37,18 +76,12 @@ Open Scope stlc_sub_scope.
     The functor and preservation signatures keep the equation
     level [e] distinct from the law bound [l] in [CCCModelCat]. *)
 
-(** * 自由模型之间的语法映射
+(** ** 自由模型之间的语法映射
 
     把单前提证明送到由翻译所得项组成的单变量代换。反向翻译代换的
     唯一分量。两个函子都沿用已有范畴及其选定的积与指数。
     函子及保持性声明分别指定 [CCCModelCat] 中的等式层级 [e]
     和定律的宇宙界 [l]。 *)
-
-Section SyntacticMaps.
-Universes b e l.
-Context (B : Type@{b}).
-Let P := ProofModel B : CCCModel@{b l b b e} B.
-Let T := TyModel B : CCCModel@{b l b b e} B.
 
 #[program]
 Definition ProofToTypeF
@@ -175,23 +208,23 @@ Proof.
 Defined.
 
 Lemma IPCTypeModelIso_forward
-  : (IPCTypeModelIso B).1 ≈ CurryHowardModelIso.1.
+  : IPCTypeModelIso.1 ≈ CurryHowardModelIso.1.
 Proof. apply initial_arrow_eq. exact (ProofModel_initial B). Qed.
 
 Lemma IPCTypeModelIso_inverse
-  : (IPCTypeModelIso B).2.1 ≈ CurryHowardModelIso.2.1.
+  : IPCTypeModelIso.2.1 ≈ CurryHowardModelIso.2.1.
 Proof. apply initial_arrow_eq. exact (TyModel_initial B). Qed.
 
 Definition CHLModelIso
-  : P ≅[CCCModelCat B] CtxModel B
+  : P ≅[CCCModelCat B] C
   := iso_trans CurryHowardModelIso (HowardLambekModelIso B).
 
 Lemma IPCContextModelIso_forward
-  : (IPCContextModelIso B).1 ≈ CHLModelIso.1.
+  : IPCContextModelIso.1 ≈ CHLModelIso.1.
 Proof. apply initial_arrow_eq. exact (ProofModel_initial B). Qed.
 
 Lemma IPCContextModelIso_inverse
-  : (IPCContextModelIso B).2.1 ≈ CHLModelIso.2.1.
+  : IPCContextModelIso.2.1 ≈ CHLModelIso.2.1.
 Proof. apply initial_arrow_eq. exact (CtxModel_initial B). Qed.
 
 (** Forget the generator comparisons, then CCC preservation.
@@ -211,7 +244,7 @@ Definition ProofCategoryEquivalence
       fct_is_iso CCCForgetF _ CurryHowardIso.2).
 
 Definition CurryHowardLambekIso
-  : P ≅[CCCCat] (CtxModel B : CCC@{b b e l l})
+  : P ≅[CCCCat] C
   := iso_trans CurryHowardIso (HowardLambekIso B).
 
-End SyntacticMaps.
+End Comparison.
