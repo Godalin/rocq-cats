@@ -1,6 +1,6 @@
 From Cats Require Import
-  CHL.Simple.CurryHoward
   CHL.Simple.Presheaf
+  CHL.Simple.CurryHoward
   STLC.CCC
   STLC.Types.Category
   Cat.Core
@@ -37,21 +37,49 @@ Section OpenProofs.
 Universes b e l.
 Context {B : Type@{b}} (A : Ty B).
 Let C := CtxCat@{b e l} B.
-Let E : CertifiedCCC B ≅[CCCCat] (CtxCat_CCC B : CCC@{b b e l l})
-  := CurryHowardLambekIso B.
 Let R : ProofPsh A ≅[Psh C] @ℎ2F C (∅ ▻ A)
   := proof_representation_iso A.
 
-Definition open_arrow {Γ : Ctx B} (p : SimpleProof Γ A)
-  : Hom[C] Γ (∅ ▻ A)
-  := fmap E.1 (X := CtxTy Γ) (Y := A)
-       (proof_action (ctx_unpack_sub Γ) p) ∘ (ctx_pack_iso Γ).1.
+(** The index equations identify the singleton endpoints.
+    The arrow itself comes from the syntactic CCC functor. *)
 
-Lemma open_arrow_coherence {Γ : Ctx B} (p : SimpleProof Γ A)
+(** 指标等式给出单变量上下文两端的识别。
+    态射本身由语法上的笛卡尔闭函子给出。 *)
+
+Definition singleton_arrow {X : Ty B}
+    (p : ProofArrow (to_formula X) (to_formula A))
+  : Hom[C] (∅ ▻ X) (∅ ▻ A)
+  := reindex (λ U V, Sub (∅ ▻ U) (∅ ▻ V))
+       (eq_sym (type_roundtrip X)) (eq_sym (type_roundtrip A))
+       (fmap (CurryHowardLambekIso B).1
+         (X := to_formula X) (Y := to_formula A) p).
+
+Lemma singleton_arrow_coherence {X : Ty B}
+    (p : ProofArrow (to_formula X) (to_formula A))
+  : singleton_arrow p = R.1 (∅ ▻ X) p.
+Proof.
+  change (reindex (λ U V, Sub (∅ ▻ U) (∅ ▻ V))
+    (eq_sym (type_roundtrip X)) (eq_sym (type_roundtrip A))
+    (sub_extend sub_empty (to_term p))
+    = sub_extend sub_empty (read_term (Γ := ∅ ▻ X) (A := A) p)).
+  unfold read_term. cbn [to_context to_premises context_roundtrip].
+  generalize (to_term p). cbn [to_context].
+  destruct (type_roundtrip X), (type_roundtrip A). reflexivity.
+Qed.
+
+Definition open_arrow {Γ : Ctx B}
+    (p : Deriv (to_premises Γ) (to_formula A))
+  : Hom[C] Γ (∅ ▻ A)
+  := singleton_arrow (X := CtxTy Γ)
+       (proof_action (ctx_unpack_sub Γ) p)
+       ∘ (ctx_pack_iso Γ).1.
+
+Lemma open_arrow_coherence {Γ : Ctx B}
+    (p : Deriv (to_premises Γ) (to_formula A))
   : open_arrow p ≈ R.1 Γ p.
 Proof.
   pose (i := ctx_pack_iso Γ : Γ ≅[C] (∅ ▻ CtxTy Γ)).
-  unfold open_arrow.
+  unfold open_arrow. rewrite singleton_arrow_coherence.
   transitivity ((R.1 Γ p ∘ i.2.1) ∘ i.1).
   - apply comp_proper; [|reflexivity].
     exact (nat_naturality R.1 (X := Γ) (Y := ∅ ▻ CtxTy Γ)

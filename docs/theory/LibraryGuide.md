@@ -221,8 +221,10 @@ The [direct translation](../../theories/CHL/Simple/Translation.v)
 between fragment proofs and simply typed terms preserves assumption
 positions, substitution and proof equations. The [free model comparison](../../theories/CHL/Simple/Independent.v)
 identifies the proof, type and context models with their generators.
-[Certified trees](../../theories/CHL/Simple/Representation.v) connect
-these results to the full IPC syntax. For premises and conclusion in
+[The syntactic functors](../../theories/CHL/Simple/CurryHoward.v)
+agree with these universal maps. [Inclusion](../../theories/Logic/IPC/CCC/Inclusion.v)
+identifies the exact image of the fragment in full IPC.
+For premises and conclusion in
 the fragment, [conservativity](CurryHowardLambek.md#recovering-a-term-from-unrestricted-ipc)
 recovers a term even from an unrestricted proof. With decidable atom
 equality, `term_or_countermodel` also decides inhabitation.

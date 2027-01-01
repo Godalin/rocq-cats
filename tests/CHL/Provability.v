@@ -1,6 +1,8 @@
 From Cats Require Import
+  CHL.Simple.Provability
   CHL.Simple.Lindenbaum
   Logic.IPC.Countermodel
+  Logic.IPC.CCC.Core
   STLC.Types.Category
   STLC.NbE.Normalization
   Cat.Core
@@ -25,8 +27,8 @@ Universes b e l.
 Constraint Set < b, b < e, e < l.
 Context (B : Type@{b}) (x : B).
 Let T := TyModel B : CCCModel@{b l b b e} B.
-Let P := CertifiedModel B : CCCModel@{b l b b e} B.
-Let A := ty_base x.
+Let P := ProofModel B : CCCModel@{b l b b e} B.
+Let A := IPC.CCC.Core.atom x.
 
 Example reflected_initial
   : @is_initial (ImpMeetModelCat B) (ReachModelF B T)
@@ -34,27 +36,27 @@ Example reflected_initial
 
 Example free_semilattice
   : ReachModel (TyModel B : CCCModel@{b l b b e} B)
-    ≅[ImpMeetModelCat B] SimpleFormulaModel B
+    ≅[ImpMeetModelCat B] FragmentFormulaModel B
   := FreeImpMeetIso B.
 
 (* These maps were unequal in the proof category. Reflection
    remembers both trees yet identifies parallel comparisons. *)
-Let f : Hom[P] (ty_prod A A) A
-  := proof_fst (proof_id (ty_prod A A)).
-Let g : Hom[P] (ty_prod A A) A
-  := proof_snd (proof_id (ty_prod A A)).
+Let f : Hom[P] (conjF A A) A
+  := and_l newest.
+Let g : Hom[P] (conjF A A) A
+  := and_r newest.
 
 Example thin_projections
   : fmap (ReachUnit P) f ≈ fmap (ReachUnit P) g
   := tt.
 
 Example stored_derivation
-  : (fmap (ReachUnit P) f).1 = f.1
+  : fmap (ReachUnit P) f = f
   := eq_refl.
 
-Example direct_comparison (X Y : Ty B)
-    (p : SimpleProof (∅ ▻ X) Y)
-  : fmap (ProofFormulaIso B).1 (X := X) (Y := Y) p = p.1
+Example direct_comparison (X Y : IPC.CCC.Core.Formula B)
+    (p : ProofArrow X Y)
+  : fmap (ProofFormulaIso B).1 (X := X) (Y := Y) p = embed_deriv p
   := eq_refl.
 
 End Reflection.
@@ -63,7 +65,7 @@ Section Coherence.
 Context (B : Type).
 
 Definition proof_to_type
-  := FreeImpMeetIso_coherence B (CurryHowardModelIso B).1.
+  := FreeImpMeetIso_coherence B (IPCTypeModelIso B).1.
 
 Definition type_to_context
   := CtxLindenbaumIso_coherence B (HowardLambekModelIso B).1.
@@ -95,18 +97,20 @@ Example refuted_atom
   : found_term (∅ ▻ A) U = false.
 Proof. vm_compute. reflexivity. Qed.
 
-(* Elimination of a disjunction is forbidden in SimpleProof.
+(* Elimination of a disjunction is forbidden in the fragment.
    The recovered term has the original sequent. *)
 Definition detour
-  : Tree (∅ ▻ A) A
-  := or_e (or_l (B := falsity) newest) newest (false_e newest).
+  : IPC.Core.Deriv (premises_of_ctx (∅ ▻ A)) (formula_of_ty A)
+  := or_e (or_l (B := falsity) IPC.Deduction.newest)
+       IPC.Deduction.newest
+       (false_e IPC.Deduction.newest).
 
 Example read_detour
   : nf (term_of_tree (∅ ▻ A) A detour) = nf (# 𝟘 : Tm (∅ ▻ A) A).
 Proof. reflexivity. Qed.
 
 Example closed_detour
-  : nf (term_of_tree ∅ (ty_arr A A) (imp_i detour))
+  : nf (term_of_tree ∅ (ty_arr A A) (IPC.Core.imp_i detour))
     = nf (ƛ (# 𝟘) : Tm ∅ (ty_arr A A)).
 Proof. reflexivity. Qed.
 

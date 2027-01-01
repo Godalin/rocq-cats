@@ -14,7 +14,7 @@ does not determine that choice.
 | What represents an open term? | [Term presheaves](../../theories/STLC/TermPresheaf/Core.v) |
 | Why are the proof and term models isomorphic? | [Initial models](../../theories/CHL/Simple/Independent.v) |
 | How do I compute a translation on trees? | [Syntax translation](../../theories/CHL/Simple/Translation.v) |
-| How do I compare two proof representations? | [Representation](../../theories/CHL/Simple/Representation.v) |
+| Which full IPC trees come from the fragment? | [Inclusion](../../theories/Logic/IPC/CCC/Inclusion.v) |
 | Where do operations and equations enter? | [CCC presentations](../../theories/Cat/CCC/Presentation/Syntax.v) |
 
 ## Two independent constructions
@@ -67,37 +67,37 @@ equations on the two sides. The translation commutes with renaming
 and simultaneous substitution. This gives a concrete algorithm even
 when a comparison by initiality would suffice for existence.
 
-There is also a useful representation inside [full IPC](../../theories/Logic/IPC/Core.v).
-A [certified proof](../../theories/CHL/Simple/Fragment.v) pairs a
-full derivation with evidence that its entire tree stays in the
-fragment. [Raw equality](../../theories/CHL/Simple/Raw.v) compares
-the trees and ignores the certificates. [Proof equality](../../theories/CHL/Simple/Equivalence.v)
-allows the specified proof equations.
+[Inclusion](../../theories/Logic/IPC/CCC/Inclusion.v) embeds the fragment
+in [full IPC](../../theories/Logic/IPC/Core.v). `InFragment p` supplies
+a derivation whose embedding is exactly the tree `p`. Injectivity of
+the embedding makes this preimage unique. `FragmentTreeIso` compares
+the image with fragment derivations under raw equality. `FragmentProofIso`
+uses the fragment's own proof equations on those preimages. Both
+comparisons live entirely in IPC. The [shadowing test](../../tests/CHL/Independent.v)
+checks that the raw round trip retains a redex and an older premise.
 
-[Representation](../../theories/CHL/Simple/Representation.v) connects
-the two representations in two ways.
+[The syntactic functors](../../theories/CHL/Simple/CurryHoward.v) act
+directly on the independently constructed proof and type categories.
+A single-premise derivation maps to a singleton substitution containing
+its translated term. The inverse translates the substitution's sole
+component. Initiality proves the inverse laws of `CurryHowardModelIso`
+and compares the two routes in both directions.
 
-- `CertifiedRawIso` and `CertifiedProofIso` pass through the same term.
-  The latter preserves and reflects proof equality. The [shadowing
-  test](../../tests/CHL/Independent.v) checks that the raw round trip
-  retains a redex and an older premise.
-- The [certified proof category](../../theories/CHL/Simple/ProofCategory.v)
-  obtains [CCC structure](../../theories/CHL/Simple/CurryHoward.v) and
-  [initiality](../../theories/CHL/Simple/Initial.v) by transport from
-  the type model. `IPCContextModelIso_forward` and
-  `IPCContextModelIso_inverse` compare the two routes through these
-  models by uniqueness of initial arrows.
+- `IPCTypeModelIso_forward` and `IPCTypeModelIso_inverse` compare the
+  universal and syntactic maps from proofs to types and back.
+- `IPCContextModelIso_forward` and `IPCContextModelIso_inverse` compare
+  their composites with the context presentation.
 
-The second comparison is an equality of model maps. It does not assert
-that the functor chosen by initiality computes the syntax translation
-on each tree.
+These equalities give natural isomorphisms compatible with the
+generators. Only the syntactic maps specify how to compute on a tree.
 
-For arbitrary contexts the [certified proof presheaf](../../theories/CHL/Simple/Presheaf.v)
-acts by substitution. [`open_arrow_coherence`](../../theories/CHL/Simple/Coherence.v)
-shows that packing the premises, translating a single-premise proof and
-precomposing with packing agrees with the presheaf representation.
-The [direct interpreter](../../theories/CHL/Simple/Semantics.v) is
-retained for computation on proof trees.
+For arbitrary contexts the [proof presheaf](../../theories/CHL/Simple/Presheaf.v)
+uses `ProofS` at the translated premises and conclusion. Its action
+uses IPC simultaneous substitution. [Open arrow coherence](../../theories/CHL/Simple/Coherence.v)
+shows that translating a packed single-premise proof and precomposing
+with packing agrees with the presheaf representation.
+[Interpreter agreement](../../theories/CHL/Simple/Semantics.v) compares
+IPC evaluation in a proof environment with term evaluation in any CCC.
 
 ## Reachability and provability
 
@@ -115,9 +115,10 @@ $$
 [`ReachModelAdj`](../../theories/Order/Reachability/Model.v) lifts the
 reflection to models with named generators. It carries an initial CCC
 model to an initial implicative meet-semilattice model.
-[The Lindenbaum comparison](../../theories/CHL/Simple/Lindenbaum.v)
-identifies these orders with simple formulas under mutual entailment in
-full IPC. The comparison forgets proof identity.
+[The IPC Lindenbaum comparison](../../theories/Logic/IPC/CCC/Lindenbaum.v)
+identifies proof reachability with fragment formulas under mutual
+entailment in full IPC. [The term and context comparisons](../../theories/CHL/Simple/Lindenbaum.v)
+commute with the model maps. All three forget proof identity.
 
 ## Recovering a term from unrestricted IPC
 
@@ -128,7 +129,7 @@ all implicative meet-semilattices at a sufficient universe bound.
 
 | Witness | Comparison |
 | --- | --- |
-| Certified proof | `proof_valid_iff` |
+| IPC fragment derivation | `proof_valid_iff` |
 | Typed term | `term_valid_iff` |
 | Substitution from $\Gamma$ to the singleton context of $A$ | `arrow_valid_iff` |
 
@@ -152,9 +153,12 @@ At the world interpreting the context, every premise holds. Kripke
 soundness therefore gives the required bound even if the proof used
 disjunction or falsity internally.
 
-Thus `fragment_conservative` recovers a simple proof of the same
-sequent. The tree may change. The regression reads a disjunction
-detour back to the variable and its abstraction to the identity.
+For an actual full IPC derivation, `term_of_tree` uses
+[IPC conservativity](../../theories/Logic/IPC/CCC/Conservativity.v)
+to recover a fragment proof of the same sequent, then translates it.
+The tree may change. The [regression](../../tests/CHL/Provability.v)
+reads a disjunction detour back to the variable and its abstraction
+to the identity.
 The comparisons with Heyting validity, Kripke consequence and
 topological consequence require no decision procedure for atoms.
 For the topological converse, Alexandrov spaces already suffice.
@@ -182,7 +186,7 @@ It gives no decision procedure for arbitrary additional equations.
 
 [Proof normal forms](../../theories/CHL/Simple/NormalForms.v) use the
 term isomorphism. [Direct proof readback](../../theories/CHL/Simple/Readback.v)
-instead evaluates the certified derivation in a presheaf CCC.
+evaluates the IPC derivation in a presheaf CCC before quoting it.
 `proof_readback_agrees` compares the chosen trees and
 `proof_readback_iff` characterizes proof equality by raw equality of
 the outputs.

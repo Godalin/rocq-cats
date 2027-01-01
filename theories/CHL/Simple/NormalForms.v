@@ -1,5 +1,4 @@
 From Cats Require Export
-  CHL.Simple.CurryHoward
   CHL.Simple.Presheaf
   CHL.Simple.Coherence
   STLC.Normal.Substitution.
@@ -22,12 +21,12 @@ Open Scope stlc_var_scope.
 #[local]
 Open Scope stlc_ren_scope.
 
-(** * Normal Forms of Certified Proofs
+(** * Normal Forms of IPC Proofs
 
     Compare normalization by decoding with normalization
     through the singleton representation. *)
 
-(** * 带证书证明的正规形
+(** * IPC 证明的正规形
 
     比较解码后正规化与经由单变量表示的正规化。 *)
 
@@ -40,14 +39,15 @@ Definition proof_normal_iso
   : ProofPsh A ≅[Psh C] NfSubstitutionPsh A
   := iso_trans (proof_term_psh_iso A) (term_normal_iso A).
 
-(** The CCC route packs the hypotheses into one product.
+(** The singleton representation packs all premises into a product.
     Reading its normal form recovers exactly the tree
     computed by decoding the original open proof. *)
 
-(** 笛卡尔闭函子路线先把假设打包成一个积。
+(** 单变量表示先把假设打包成一个积。
     从该箭头读出的正规形恰好是直接解码开放证明所得的树。 *)
 
-Lemma open_arrow_normal {Γ : Ctx B} (p : SimpleProof Γ A)
+Lemma open_arrow_normal {Γ : Ctx B}
+    (p : Deriv (to_premises Γ) (to_formula A))
   : (arrow_normal_iso A).1 Γ (open_arrow A p)
     = proof_normal_iso.1 Γ p.
 Proof.
@@ -66,18 +66,21 @@ End NormalForms.
 
 Section Decisions.
 Universes b e.
-Context {B : Type@{b}} {Γ : Ctx B} {A : Ty B}.
+Context {B : Type@{b}} {Γ : list (Formula B)} {A : Formula B}.
 
-Definition proof_eq_nf (p q : SimpleProof Γ A)
-  : ProofEq@{b e} p q ↔ nf (decode p) = nf (decode q)
-  := (λ h, nf_tm_eq (decode_eq h),
-      λ h, reflect_eq (nf_eq_tm_eq _ _ h)).
+Definition proof_eq_nf (p q : Deriv Γ A)
+  : ProofEq@{b e} p q ↔ nf (to_term p) = nf (to_term q).
+Proof.
+  split.
+  - intro h. exact (nf_tm_eq (to_term_eq h)).
+  - intro h. exact (to_term_reflect (nf_eq_tm_eq _ _ h)).
+Defined.
 
 Context (d : ∀ x y : B, Decision (x = y)).
 
-Definition proof_eq_decision (p q : SimpleProof Γ A)
+Definition proof_eq_decision (p q : Deriv Γ A)
   : Decision (ProofEq@{b e} p q)
   := decision_iff (proof_eq_nf p q)
-    (nf_eq_decision d (nf (decode p)) (nf (decode q))).
+    (nf_eq_decision d (nf (to_term p)) (nf (to_term q))).
 
 End Decisions.

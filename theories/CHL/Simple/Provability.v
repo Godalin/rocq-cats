@@ -1,7 +1,9 @@
 From Cats Require Export
-  CHL.Simple.Equivalence
+  CHL.Simple.Core
   CHL.Simple.Presheaf
   Order.Reachability.CCC.
+From Cats Require
+  Logic.IPC.CCC.Conservativity.
 From Cats Require Import
   STLC.Comparison
   Cat.Core
@@ -179,19 +181,18 @@ Defined.
 (** 任意 IPC 证明可绕经其他联结词。为其相继式恢复一个项，
     不声称原证明树就在片段内。 *)
 
-Definition term_of_tree (p : Tree Γ A)
+Definition term_of_tree
+    (p : IPC.Core.Deriv (premises_of_ctx Γ) (formula_of_ty A))
   : Tm Γ A
-  := snd (term_valid_iff Γ A)
-    (bound_of_kripke (kripke_semantics_sound _ _ p)).
-
-Definition fragment_conservative
-  : Tree Γ A ↔ SimpleProof Γ A
-  := (λ p, encode (term_of_tree p), λ p, p.1).
+  := read_term (Γ := Γ) (A := A)
+       (snd (Conservativity.ipc_conservative
+         (to_premises Γ) (to_formula A)) p).
 
 Definition proof_valid_iff
-  : SimpleProof Γ A ↔ imp_meet_valid Γ A
-  := (λ p, fst (term_valid_iff Γ A) (decode p),
-      λ h, encode (snd (term_valid_iff Γ A) h)).
+  : IPC.CCC.Core.Deriv (to_premises Γ) (to_formula A)
+    ↔ imp_meet_valid Γ A
+  := (λ p, fst (term_valid_iff Γ A) (read_term p),
+      λ h, to_proof (snd (term_valid_iff Γ A) h)).
 
 Definition arrow_valid_iff
   : Hom[CtxCat B] Γ (∅ ▻ A) ↔ imp_meet_valid Γ A.

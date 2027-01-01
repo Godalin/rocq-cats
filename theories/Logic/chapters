@@ -30,7 +30,9 @@ IPC/CCC/Equation.v
 IPC/CCC/Category.v
 IPC/CCC/Interpretation.v
 IPC/CCC/Universal.v
+IPC/CCC/Inclusion.v
 IPC/CCC/Conservativity.v
+IPC/CCC/Lindenbaum.v
 CPC/Core.v
 CPC/Boolean.v
 CPC/Decision.v

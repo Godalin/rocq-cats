@@ -1,7 +1,9 @@
 From Cats Require Import
   CHL.Theory.Free
   STLC.Relative.Initial
-  CHL.Simple.Initial
+  CHL.Simple.CurryHoward
+  Logic.IPC.CCC.Universal
+  STLC.Model
   Cat.Core
   Cat.Natural
   Cat.CatCat
@@ -92,10 +94,11 @@ Example universal_deductions
 
 Example explicit_and_universal
   : fmap (GenDiagramF B) (CHLModelIso B).1
-    ≈ (initial_unique (GenDiagramF_initial (CertifiedModel_initial B))
+    ≈ (initial_unique (GenDiagramF_initial (ProofModel_initial B))
         (GenDiagramF_initial (CtxModel_initial B))).1.
 Proof.
-  apply initial_arrow_eq. apply GenDiagramF_initial, CertifiedModel_initial.
+  apply initial_arrow_eq.
+  apply GenDiagramF_initial, ProofModel_initial.
 Qed.
 
 End FreeTests.

@@ -1,5 +1,5 @@
 From Cats Require Import
-  CHL.Simple.Initial
+  CHL.Simple.CurryHoward
   CHL.Simple.Presheaf
   Cat.Natural
   Cat.Core
@@ -20,6 +20,7 @@ Open Scope stlc_ctx_scope.
 
 Section Forget.
 Universes b e l.
+Constraint b < e, e < l.
 Context (B : Type@{b}).
 
 Definition CHLCategoryIso
@@ -27,7 +28,7 @@ Definition CHLCategoryIso
   := iso_trans (ProofCategoryEquivalence B)
     (ContextCategoryEquivalence B).
 
-Let E : CertifiedCCC B ≅[CCCCat] (CtxCat_CCC B : CCC@{b b e l l})
+Let E : ProofCCC B ≅[CCCCat] (CtxCat_CCC B : CCC@{b b e l l})
   := CurryHowardLambekIso B.
 
 Example CHLCategoryIso_forward
@@ -42,21 +43,24 @@ End Forget.
 
 Section Singleton.
 Universes b e l.
+Constraint b < e, e < l.
 Context {B : Type@{b}} {A U : Ty B}.
-Let E : CertifiedCCC B ≅[CCCCat] (CtxCat_CCC B : CCC@{b b e l l})
+Let E : ProofCCC B ≅[CCCCat] (CtxCat_CCC B : CCC@{b b e l l})
   := CurryHowardLambekIso B.
 
-Example singleton_coherence (p : SimpleProof (∅ ▻ A) U)
-  : fmap E.1 (X := A) (Y := U) p
-    ≈ (proof_representation_iso U).1 (∅ ▻ A) p.
+Example singleton_coherence
+    (p : ProofArrow (to_formula A) (to_formula U))
+  : fmap E.1 (X := to_formula A) (Y := to_formula U) p
+    ≈ sub_extend sub_empty (to_term p).
 Proof. reflexivity. Qed.
 
 End Singleton.
 
 Section Models.
 Universes b e l.
+Constraint b < e, e < l.
 Context (B : Type@{b}).
-Let P := CertifiedCCC B : CCC@{b b e l l}.
+Let P := ProofCCC B : CCC@{b b e l l}.
 Let T := TyCat_CCC B : CCC@{b b e l l}.
 Let C := CtxCat_CCC B : CCC@{b b e l l}.
 
@@ -66,11 +70,17 @@ Let hl : T ≅[CCCCat] C := HowardLambekIso B.
 Example CHLModelIso_forward
   : fmap (CCCModelForgetF B) (CHLModelIso B).1
     ≈ (iso_trans ch hl).1.
-Proof. reflexivity. Qed.
+Proof.
+  exact (IdN; nat_id_iso (fmap (CCCModelForgetF B)
+    (CHLModelIso B).1)).
+Qed.
 
 Example CHLModelIso_inverse
   : fmap (CCCModelForgetF B) (CHLModelIso B).2.1
     ≈ (iso_trans ch hl).2.1.
-Proof. reflexivity. Qed.
+Proof.
+  exact (IdN; nat_id_iso (fmap (CCCModelForgetF B)
+    (CHLModelIso B).2.1)).
+Qed.
 
 End Models.

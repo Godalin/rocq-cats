@@ -82,10 +82,10 @@ is required.
 
 The [Curry–Howard–Lambek correspondence](CurryHowardLambek.md)
 compares individual IPC proof trees, terms and substitutions.
-It gives both an [isomorphism of CCCs](../../theories/CHL/Simple/Lambek.v)
+It gives both an [isomorphism of CCCs](../../theories/CHL/Simple/CurryHoward.v)
 and a [presheaf representation](../../theories/CHL/Simple/Presheaf.v)
 natural in arbitrary contexts. The two maps agree after packing any
-finite context. The [provability comparison](CurryHowardLambek.md#from-proof-identity-to-provability)
+finite context. The [provability comparison](CurryHowardLambek.md#recovering-a-term-from-unrestricted-ipc)
 recovers inhabitants even when an IPC proof leaves the simple fragment
 at intermediate steps.
 

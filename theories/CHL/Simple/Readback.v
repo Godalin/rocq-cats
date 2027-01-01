@@ -19,12 +19,12 @@ Open Scope stlc_sub_scope.
 #[local]
 Open Scope stlc_var_scope.
 
-(** * Reading Back Certified Proofs
+(** * Reading Back IPC Proofs
 
     The proof, term and arrow routes choose the same
     representative even for non-singleton contexts. *)
 
-(** * 带证书证明的读回
+(** * IPC 证明的读回
 
     即使上下文含多个变量，证明、项与箭头也选取相同的代表。 *)
 
@@ -32,7 +32,7 @@ Section Comparison.
 Context {B : Type}.
 
 Lemma relative_nf_chl {Γ : Ctx B} {A : Ty B}
-    (p : SimpleProof Γ A)
+    (p : Deriv (to_premises Γ) (to_formula A))
   : relative_nf_sub (open_arrow A p) A 𝟘
     = embed_nf ((proof_normal_iso A).1 Γ p).
 Proof.
@@ -65,37 +65,56 @@ Instance connectives : HasRawConnectives (C := C) R
   := RawConnectives B.
 Let u := RelativeReflectN (C := C) R (RawTuples B).
 
-Definition proof_readback {Γ A} (p : SimpleProof Γ A)
-  : Tm Γ A
-  := raw_quote A Γ (proof_interp I p Γ (u Γ Γ idSub)).
+Definition proof_readback {Γ A} (p : @Deriv B Γ A)
+  : Tm (to_context Γ) (to_type A)
+  := raw_quote (to_type A) (to_context Γ)
+       (proof_interp I p (to_context Γ)
+         (u (to_context Γ) (to_context Γ) idSub)).
 
-Lemma proof_readback_agrees {Γ A} (p : SimpleProof Γ A)
-  : proof_readback p = embed_nf (nf (decode p)).
+Lemma proof_readback_agrees {Γ A} (p : @Deriv B Γ A)
+  : proof_readback p = embed_nf (nf (to_term p)).
 Proof.
   rewrite <- relative_nf_agrees.
-  apply (func_proper (raw_quote A Γ)).
-  exact (proof_interp_decode I p Γ (u Γ Γ idSub)).
+  apply (func_proper (raw_quote _ _)).
+  exact (proof_interp_to_term I p _ (u _ _ idSub)).
 Qed.
 
-Lemma proof_readback_arrow {Γ A} (p : SimpleProof Γ A)
-  : proof_readback p = relative_nf_sub (open_arrow A p) A 𝟘.
-Proof. rewrite relative_nf_chl. apply proof_readback_agrees. Qed.
+Lemma proof_readback_arrow {Γ A} (p : @Deriv B Γ A)
+  : proof_readback p
+    = relative_nf_sub (open_arrow (to_type A)
+        (reindex Deriv (premises_roundtrip Γ)
+          (formula_roundtrip A) p)) (to_type A) 𝟘.
+Proof.
+  rewrite <- proof_roundtrip, relative_nf_chl, proof_readback_agrees.
+  change (embed_nf (nf (to_term p))
+    = embed_nf (nf (read_term (to_proof (to_term p))))).
+  rewrite read_term_to_proof. reflexivity.
+Qed.
 
 (** Substitution can create a redex. Normalize once more
     after substituting the individual readbacks. *)
 
 (** 代换可能产生新的红式。逐个代入读回结果后再正规化一次。 *)
 
-Lemma proof_readback_subst {Γ Δ A} (p : SimpleProof Γ A)
-    (s : ProofSub Δ Γ)
-  : proof_readback (proof_subst p s)
-    = relative_nf (subst (proof_readback p)
-        (λ T x, proof_readback (s T x))).
+Lemma proof_readback_component {Γ Δ} (s : @Assignment B Γ Δ) T x
+  : relative_nf_sub (to_sub s) (to_type T) (to_var x)
+    = proof_readback (s T x).
 Proof.
-  rewrite proof_readback_agrees, <- relative_nf_agrees, decode_subst.
+  rewrite relative_nf_arrow, <- to_sub_var, proof_readback_agrees.
+  reflexivity.
+Qed.
+
+Lemma proof_readback_subst {Γ Δ A} (p : @Deriv B Γ A)
+    (s : Assignment Γ Δ)
+  : proof_readback (substitute s p)
+    = relative_nf (subst (proof_readback p)
+        (relative_nf_sub (to_sub s))).
+Proof.
+  rewrite !proof_readback_agrees, <- relative_nf_agrees.
+  rewrite (to_term_substitute p Δ s _ (to_sub_var s)).
   apply relative_nf_complete, subst_tm_proper.
-  - rewrite proof_readback_agrees. apply nf_sound.
-  - intros T x. rewrite proof_readback_agrees. apply nf_sound.
+  - apply nf_sound.
+  - apply relative_nf_sub_sound.
 Qed.
 
 End DirectEvaluation.
@@ -107,7 +126,7 @@ End DirectEvaluation.
     原始项相同。 *)
 
 Definition proof_readback_iff@{b e +} {B : Type@{b}}
-    {Γ : Ctx B} {A : Ty B} (p q : SimpleProof Γ A)
+    {Γ A} (p q : @Deriv B Γ A)
   : ProofEq@{b e} p q ↔ proof_readback p = proof_readback q.
 Proof.
   rewrite !proof_readback_agrees. split.

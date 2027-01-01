@@ -1,5 +1,5 @@
 From Cats Require Import
-  CHL.Simple.Representation
+  Logic.IPC.CCC.Inclusion
   CHL.Simple.Translation
   CHL.Simple.Independent
   Cat.Isomorphism.
@@ -23,15 +23,15 @@ Let A := atom tt.
 Let body : (A :: A :: nil) ⊢ᵢ A := weaken A newest.
 Let redex : (A :: nil) ⊢ᵢ A := imp_e (imp_i body) newest.
 
-Example certified_redex
-  : (CertifiedProofIso (A :: nil) A).1
-      ((CertifiedProofIso (A :: nil) A).2.1 redex)
+Example image_redex
+  : (FragmentProofIso (A :: nil) A).1
+      ((FragmentProofIso (A :: nil) A).2.1 redex)
     = redex
   := eq_refl.
 
-Example certified_raw
-  : (CertifiedRawIso (A :: nil) A).1
-      ((CertifiedRawIso (A :: nil) A).2.1 redex)
+Example image_raw
+  : (FragmentTreeIso (A :: nil) A).1
+      ((FragmentTreeIso (A :: nil) A).2.1 redex)
     = redex
   := eq_refl.
 

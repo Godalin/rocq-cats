@@ -1,6 +1,9 @@
 From Cats Require Export
   Logic.IPC.Core
   STLC.Syntax.
+From Cats Require
+  Logic.IPC.CCC.Inclusion
+  CHL.Simple.Translation.
 
 #[local]
 Open Scope list_scope.
@@ -27,14 +30,8 @@ Context {V : Type}.
 
 (** 将简单类型读作同一组标签上的公式。 *)
 
-Fixpoint formula_of_ty (A : Ty V)
-  : Formula V
-  := match A with
-     | ty_base p => atom p
-     | ty_unit => ⊤ᵢ
-     | ty_prod B C => formula_of_ty B ∧ᵢ formula_of_ty C
-     | ty_arr B C => formula_of_ty B ⇒ᵢ formula_of_ty C
-     end.
+Definition formula_of_ty (A : Ty V)
+  := Inclusion.embed_formula (Translation.to_formula A).
 
 (** Reading back fails exactly at falsity or disjunction,
     including occurrences under other connectives. *)
@@ -63,13 +60,14 @@ Fixpoint read_ty (A : Formula V)
 Lemma read_ty_formula_of_ty (A : Ty V)
   : read_ty (formula_of_ty A) = Some A.
 Proof.
-  induction A as [p| |A i B j|A i B j]; cbn;
+  unfold formula_of_ty. induction A as [p| |A i B j|A i B j]; cbn;
     try rewrite i, j; reflexivity.
 Qed.
 
 Lemma formula_of_ty_read_ty (A : Formula V)
   : ∀ X, read_ty A = Some X → formula_of_ty X = A.
 Proof.
+  unfold formula_of_ty.
   induction A as [p| | |A i B j|A i B j|A i B j];
     cbn; intros X h; try discriminate.
   1,2: inversion h; reflexivity.
@@ -86,40 +84,19 @@ Qed.
 (** 上下文扩张把最新前提放到表头。
     [Hyp] 的左支对应 [Var] 的右支。 *)
 
-Fixpoint premises_of_ctx (Γ : Ctx V)
-  : list (Formula V)
-  := match Γ with
-     | ∅ => nil
-     | Δ ▻ A => formula_of_ty A :: premises_of_ctx Δ
-     end.
+Definition premises_of_ctx (Γ : Ctx V)
+  := Inclusion.embed_context (Translation.to_premises Γ).
 
 Definition hyp_of_var {Γ : Ctx V} {A : Ty V} (x : Var Γ A)
-  : Hyp (premises_of_ctx Γ) (formula_of_ty A).
-Proof.
-  induction Γ as [|Γ ih B].
-  - destruct x.
-  - destruct x as [x|e].
-    + right. exact (ih x).
-    + destruct e. left. exact here.
-Defined.
+  : Hyp (premises_of_ctx Γ) (formula_of_ty A)
+  := Inclusion.embed_hyp _ _ (Translation.to_hyp x).
 
-(** Read each term constructor as its natural deduction rule.
-    This direction keeps the entire derivation tree. *)
+(** Enter full IPC through the inclusion of the fragment. *)
 
-(** 把每个项构造子读作对应的自然演绎规则。
-    这个方向保留整棵推导树。 *)
+(** 沿片段的嵌入进入完整 IPC。 *)
 
 Definition deriv_of_tm {Γ : Ctx V} {A : Ty V} (t : Tm Γ A)
-  : premises_of_ctx Γ ⊢ᵢ formula_of_ty A.
-Proof.
-  induction t.
-  - exact (hyp (hyp_of_var v)).
-  - exact truth_i.
-  - exact (and_i IHt1 IHt2).
-  - exact (and_l IHt).
-  - exact (and_r IHt).
-  - exact (imp_i IHt).
-  - exact (imp_e IHt1 IHt2).
-Defined.
+  : premises_of_ctx Γ ⊢ᵢ formula_of_ty A
+  := Inclusion.embed_deriv (Translation.to_proof t).
 
 End Fragment.

@@ -507,6 +507,14 @@ Proof.
   exact (λ _ _ h, h).
 Qed.
 
+Lemma to_term_reflect {Γ A} {p q : @Deriv V Γ A}
+    (h : TmEq@{b e _} (to_term p) (to_term q))
+  : ProofEq@{b e} p q.
+Proof.
+  pose proof (read_proof_eq Γ A h) as k.
+  rewrite !read_proof_to_term in k. exact k.
+Qed.
+
 (** The same raw maps now compare the specified equations. *)
 
 (** 沿用原始语法之间的映射，比较两边指定的等式。 *)
@@ -526,3 +534,63 @@ Next Obligation.
 Qed.
 
 End Equations.
+
+(** ** Reading Proofs at Fixed Term Indices
+
+    Transport the translated term back to the original
+    context and type. The inverse is [to_proof]. *)
+
+(** ** 在给定项指标下读出证明
+
+    把翻译后的项沿指标等式移回原上下文和类型。
+    逆映射是 [to_proof]。 *)
+
+Section TermIndices.
+Universes b e.
+Context {B : Type@{b}}.
+
+Definition read_term {Γ : Ctx B} {A : Ty B}
+    (p : to_premises Γ ⊢ᵢ to_formula A)
+  : Tm Γ A
+  := reindex Tm (eq_sym (context_roundtrip Γ))
+       (eq_sym (type_roundtrip A)) (to_term p).
+
+Lemma read_term_to_proof {Γ A} (t : @Tm B Γ A)
+  : read_term (to_proof t) = t.
+Proof.
+  unfold read_term. rewrite term_roundtrip.
+  destruct (context_roundtrip Γ), (type_roundtrip A).
+  reflexivity.
+Qed.
+
+Lemma to_proof_read_term {Γ : Ctx B} {A : Ty B}
+    (p : to_premises Γ ⊢ᵢ to_formula A)
+  : to_proof (read_term p) = p.
+Proof.
+  pose proof (read_term_to_proof (read_term p)) as h.
+  unfold read_term in h.
+  apply reindex_inj in h. apply (f_equal to_proof) in h.
+  rewrite !proof_roundtrip in h. exact (reindex_inj _ _ _ _ _ h).
+Qed.
+
+Lemma read_term_eq {Γ : Ctx B} {A : Ty B}
+    {p q : to_premises Γ ⊢ᵢ to_formula A}
+    (h : ProofEq@{b e} p q)
+  : TmEq@{b e _} (read_term p) (read_term q).
+Proof.
+  unfold read_term. generalize (to_term_eq h).
+  generalize (to_term p), (to_term q).
+  destruct (context_roundtrip Γ), (type_roundtrip A).
+  exact (λ _ _ h, h).
+Qed.
+
+Lemma read_term_reflect {Γ : Ctx B} {A : Ty B}
+    {p q : to_premises Γ ⊢ᵢ to_formula A}
+    (h : TmEq@{b e _} (read_term p) (read_term q))
+  : ProofEq@{b e} p q.
+Proof.
+  pose proof (to_proof_eq h) as k.
+  rewrite !to_proof_read_term in k. exact k.
+Qed.
+
+End TermIndices.

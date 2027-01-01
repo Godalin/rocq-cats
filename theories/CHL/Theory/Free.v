@@ -2,7 +2,9 @@ From Cats Require Export
   Cat.CCC.Presentation.Free
   CHL.Theory.Correspondence.
 From Cats Require Import
-  CHL.Simple.Initial
+  CHL.Simple.CurryHoward
+  Logic.IPC.CCC.Universal
+  STLC.Model
   Cat.Core
   Cat.CCC.Core
   Cat.CCC.Model
@@ -69,8 +71,8 @@ Definition ExprTyModelIso
   := initial_unique (ExprModel_initial B) (TyModel_initial B).
 
 Definition DeductionProofModelIso
-  : DeductionModel ≅[CCCModelCat B] CertifiedModel B
-  := initial_unique DeductionModel_initial (CertifiedModel_initial B).
+  : DeductionModel ≅[CCCModelCat B] ProofModel B
+  := initial_unique DeductionModel_initial (ProofModel_initial B).
 
 Lemma curry_howard_square
   : ExprTyModelIso.1 ∘ DeductionExprModelIso.1
