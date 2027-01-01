@@ -1,5 +1,7 @@
-From Cats.DomainTheory Require Export Core.
-From Cats.Order Require Export Filter.
+From Cats.DomainTheory.DCPO Require Export
+  Core.
+From Cats.Order Require Export
+  Filter.
 
 #[local]
 Open Scope order_scope.

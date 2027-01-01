@@ -1,7 +1,7 @@
 From Stdlib Require Import
   Arith.PeanoNat.
 From Cats Require Export
-  DomainTheory.Join
+  Order.Join
   Order.Category
   Cat.Restricted.
 From Cats.Set.Category Require Import

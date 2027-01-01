@@ -1,5 +1,7 @@
-From Stdlib Require Import PeanoNat.
-From Cats.DomainTheory Require Export Bilimit.
+From Stdlib Require Import
+  Arith.PeanoNat.
+From Cats.DomainTheory.Recursive Require Export
+  Bilimit.
 
 #[local]
 Open Scope order_scope.

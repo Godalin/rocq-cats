@@ -1,4 +1,5 @@
-From Cats.DomainTheory Require Export Infinity.
+From Cats.DomainTheory.Recursive Require Export
+  Infinity.
 
 #[local]
 Open Scope order_scope.

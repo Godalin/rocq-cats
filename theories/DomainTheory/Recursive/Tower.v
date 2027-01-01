@@ -1,4 +1,5 @@
-From Cats.DomainTheory Require Export Embedding.
+From Cats.DomainTheory.Recursive Require Export
+  Embedding.
 
 #[local]
 Open Scope order_scope.

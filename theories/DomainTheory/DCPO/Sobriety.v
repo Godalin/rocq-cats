@@ -1,5 +1,9 @@
-From Cats.DomainTheory Require Export Ideal Scott.
-From Cats.Topology Require Export Basis Point.
+From Cats.DomainTheory.DCPO Require Export
+  Ideal
+  Scott.
+From Cats.Topology Require Export
+  Basis
+  Point.
 
 #[local]
 Open Scope order_scope.

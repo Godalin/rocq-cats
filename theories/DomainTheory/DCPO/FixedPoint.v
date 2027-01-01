@@ -1,8 +1,8 @@
 From Cats Require Export
-  DomainTheory.Core
+  DomainTheory.DCPO.Core
   DomainTheory.Omega.FixedPoint.
 From Cats Require Import
-  DomainTheory.Function.
+  DomainTheory.DCPO.Function.
 
 #[local]
 Open Scope order_scope.

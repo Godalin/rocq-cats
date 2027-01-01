@@ -321,7 +321,7 @@ The same type has different consequences in the three settings.
   unfolding equation.
 - [The recursive presentation](../../theories/Cat/CCC/Presentation/Recursion.v)
   imposes unfolding. Its [Scott interpretation](../../theories/DomainTheory/Recursion.v)
-  uses the [continuous least fixed point](../../theories/DomainTheory/FixedPoint.v).
+  uses the [continuous least fixed point](../../theories/DomainTheory/DCPO/FixedPoint.v).
   The identity's least fixed point is bottom. On a domain with two
   distinguishable points the projections remain distinct, as checked
   in the [concrete regression](../../tests/CHL/Recursion.v).

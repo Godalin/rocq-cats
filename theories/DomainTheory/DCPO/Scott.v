@@ -1,5 +1,7 @@
-From Cats.DomainTheory Require Export Core.
-From Cats.Topology Require Export Open.
+From Cats.DomainTheory.DCPO Require Export
+  Core.
+From Cats.Topology Require Export
+  Open.
 
 #[local]
 Open Scope order_scope.

@@ -1,6 +1,9 @@
-From Stdlib Require Import Arith.PeanoNat.
-From Cats.Data.Nat Require Export Domain.
-From Cats.DomainTheory Require Export Lambda.
+From Stdlib Require Import
+  Arith.PeanoNat.
+From Cats.Data.Nat Require Export
+  Domain.
+From Cats.DomainTheory.Recursive Require Export
+  Lambda.
 
 #[local]
 Existing Instance NatDomain_HasBottom.

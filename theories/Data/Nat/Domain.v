@@ -1,6 +1,11 @@
-From Stdlib Require Import Arith.PeanoNat.
-From Cats.Data.Nat Require Export Lattice.
-From Cats.DomainTheory Require Export Ideal Scott FixedPoint.
+From Stdlib Require Import
+  Arith.PeanoNat.
+From Cats.Data.Nat Require Export
+  Lattice.
+From Cats.DomainTheory.DCPO Require Export
+  Ideal
+  Scott
+  FixedPoint.
 
 #[local]
 Open Scope order_scope.

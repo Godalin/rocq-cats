@@ -395,6 +395,8 @@ This transports finite S4 countermodels to topological ones.
 
 ### Domain theory
 
+#### ωCPOs
+
 - [Countable chains](../../theories/DomainTheory/Omega/Core.v) are
   nondecreasing sequences indexed by natural numbers. `OmegaCPO`
   chooses their joins.
@@ -410,46 +412,56 @@ This transports finite S4 countermodels to topological ones.
   that commutes with two endomaps carries one least fixed point to the
   other (`omega_kleene_fusion`). `StrictOmegaSetF` forgets the structure
   of pointed ωCPOs and strict continuous maps down to setoids.
-- [Directed completeness](../../theories/DomainTheory/Core.v) uses inhabited
+
+#### DCPOs
+
+- [Directed completeness](../../theories/DomainTheory/DCPO/Core.v) uses inhabited
   families with a common upper stage for any two members. The index
   universe is independent of the dcpo carrier. `DCPOForgetF` forgets
   Scott continuity down to monotonicity in `PosetCat`.
   `DCPOToOmegaCPOF` retains the original joins on increasing chains
   and the underlying functions of Scott maps.
-- [Ideal completion](../../theories/DomainTheory/Ideal.v) orders inhabited
+- [Function domains](../../theories/DomainTheory/DCPO/Function.v) carry
+  pointwise directed joins. Jointly continuous evaluation and currying
+  give the [cartesian closed category](../../theories/DomainTheory/DCPO/CCC.v)
+  `DCPOCCC`. The universe of directed indices is strictly below the
+  common bound on points and comparisons.
+- [Ideal completion](../../theories/DomainTheory/DCPO/Ideal.v) orders inhabited
   directed lower sets by inclusion. Directed joins are unions. When points
   and comparisons fit the membership universe, the compact elements are
   exactly the principal ideals. Every monotone map into a dcpo with
   joins of that size has a unique Scott continuous extension.
-- [Scott opens](../../theories/DomainTheory/Scott.v) are upper sets
+- [Scott opens](../../theories/DomainTheory/DCPO/Scott.v) are upper sets
   inaccessible by directed joins. `ScottF` sends Scott maps to continuous
   maps. For algebraic targets with small comparisons, continuity also
   recovers monotonicity and preservation of directed joins.
-- [Sobriety of the completion](../../theories/DomainTheory/Sobriety.v)
+- [Sobriety of the completion](../../theories/DomainTheory/DCPO/Sobriety.v)
   follows by recovering an ideal from the basic membership tests selected
   by a frame point. Pullback along the principal ideal map identifies the
   Scott opens of the completion with the Alexandrov opens of the preorder.
-- [Scott continuity of the fixed point operator](../../theories/DomainTheory/FixedPoint.v)
+- [Scott continuity of the fixed point operator](../../theories/DomainTheory/DCPO/FixedPoint.v)
   strengthens the ωCPO result to preservation of directed joins.
   In the [natural number example](../../theories/Data/Nat/Domain.v),
   the least fixed point of extended successor is infinity. Every Scott
   open containing infinity contains a finite stage.
-- [Function domains](../../theories/DomainTheory/Function.v) carry
-  pointwise directed joins. Jointly continuous evaluation and currying
-  give the cartesian closed category `DCPOCCC`. The universe of directed
-  indices is strictly below the common bound on points and comparisons.
-- [Embedding–projection pairs](../../theories/DomainTheory/Embedding.v)
+- [Typed recursion](../../theories/DomainTheory/Recursion.v) interprets
+  fixed points in the Scott model. Each atomic type needs a pointed
+  dcpo. Products and function spaces inherit bottom.
+
+#### Recursive domains and untyped terms
+
+- [Embedding–projection pairs](../../theories/DomainTheory/Recursive/Embedding.v)
   act on self-map domains by projecting the input and embedding the output.
-  [Compatible sequences](../../theories/DomainTheory/Tower.v) form a
-  [bilimit](../../theories/DomainTheory/Bilimit.v), a limit of projections
+  [Compatible sequences](../../theories/DomainTheory/Recursive/Tower.v) form a
+  [bilimit](../../theories/DomainTheory/Recursive/Bilimit.v), a limit of projections
   and a colimit of embeddings.
-- [Scott's recursive domain](../../theories/DomainTheory/Infinity.v)
+- [Scott's recursive domain](../../theories/DomainTheory/Recursive/Infinity.v)
   starts with a pointed dcpo and iterates the self-map construction.
   Dropping the first stage gives the tower of self-map domains.
   Uniqueness of its bilimit gives the isomorphism `DInfinity_iso`.
   To apply a function at stage $n$, read it at stage $n+1$ and its
   argument at stage $n$, then take the join of the embedded results.
-- [Untyped lambda terms](../../theories/DomainTheory/Lambda.v)
+- [Untyped lambda terms](../../theories/DomainTheory/Recursive/Lambda.v)
   interpret application by evaluation and abstraction by currying.
   The interpretation respects substitution and the beta and eta laws.
   The [natural number model](../../theories/Data/Nat/ScottModel.v)
@@ -548,6 +560,9 @@ This transports finite S4 countermodels to topological ones.
   universe. The fixed-point construction for a monotone endomap needs
   the index universe to contain both representatives and comparison
   witnesses. The equality universe is independent.
+  [Pointwise joins](../../theories/Order/Join.v) and cofinal diagonals
+  give the order arguments shared by the two function-space constructions
+  in domain theory.
   The dual preorder `P^od` reverses comparisons on the same setoid.
   Use `DualPoset P` to retain antisymmetry.
   [Upper and lower sets](../../theories/Order/Upper.v) form complete

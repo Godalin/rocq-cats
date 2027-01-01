@@ -1,5 +1,7 @@
-From Stdlib Require Import PeanoNat.
-From Cats.DomainTheory Require Export Tower.
+From Stdlib Require Import
+  Arith.PeanoNat.
+From Cats.DomainTheory.Recursive Require Export
+  Tower.
 
 #[local]
 Open Scope order_scope.

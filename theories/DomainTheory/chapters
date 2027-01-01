@@ -1,14 +1,4 @@
-Join.v
 Omega
-Core.v
-Ideal.v
-Scott.v
-Sobriety.v
-Function.v
-FixedPoint.v
+DCPO
 Recursion.v
-Embedding.v
-Tower.v
-Bilimit.v
-Infinity.v
-Lambda.v
+Recursive

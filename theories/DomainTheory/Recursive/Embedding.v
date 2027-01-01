@@ -1,4 +1,5 @@
-From Cats.DomainTheory Require Export Function.
+From Cats.DomainTheory.DCPO Require Export
+  CCC.
 
 #[local]
 Open Scope order_scope.

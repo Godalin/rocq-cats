@@ -1,8 +1,8 @@
 From Cats Require Export
   Cat.CCC.Presentation.Recursion.
 From Cats Require Import
-  DomainTheory.Function
-  DomainTheory.FixedPoint
+  DomainTheory.DCPO.CCC
+  DomainTheory.DCPO.FixedPoint
   STLC.Types.Semantics
   Cat.Core
   Cat.Terminal

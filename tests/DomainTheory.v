@@ -1,13 +1,11 @@
-From Cats.DomainTheory Require Import
+From Cats.DomainTheory.DCPO Require Import
   Sobriety
   FixedPoint.
 From Cats.DomainTheory.Omega Require Import
   CCC
   Strict.
-From Cats.Data.Nat Require Import ScottModel.
-
-#[local]
-Open Scope order_scope.
+From Cats.Data.Nat Require Import
+  ScottModel.
 
 #[local]
 Open Scope order_scope.
