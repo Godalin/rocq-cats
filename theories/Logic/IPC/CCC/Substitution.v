@@ -22,19 +22,10 @@ Universe b.
 Context {V : Type@{b}}.
 
 Definition Assignment (Γ Δ : list (Formula V))
-  := ∀ A, Hyp@{b Set Set} Γ A → (Δ ⊢ᵢ A).
-
-Definition lift_rename {Γ Δ : list (Formula V)}
-    (r : ∀ A, Hyp Γ A → Hyp Δ A) (B : Formula V)
-  : ∀ A, Hyp (B :: Γ) A → Hyp (B :: Δ) A.
-Proof.
-  intros A [e|x].
-  - exact (inl e).
-  - exact (inr (r A x)).
-Defined.
+  := ProofAssignment@{b b Set} Deriv Γ Δ.
 
 Fixpoint rename {Γ Δ : list (Formula V)} {A}
-    (r : ∀ T, Hyp Γ T → Hyp Δ T) (p : Γ ⊢ᵢ A)
+    (r : context_incl Γ Δ) (p : Γ ⊢ᵢ A)
   : Δ ⊢ᵢ A
   := match p with
      | hyp x => hyp (r _ x)
@@ -46,17 +37,10 @@ Fixpoint rename {Γ Δ : list (Formula V)} {A}
      | imp_e q u => imp_e (rename r q) (rename r u)
      end.
 
-Definition weaken {Γ A} (B : Formula V) (p : Γ ⊢ᵢ A)
-  : B :: Γ ⊢ᵢ A
-  := rename (Δ := B :: Γ) (λ _ x, inr x) p.
-
-Definition lift_assignment {Γ Δ} (s : Assignment Γ Δ) (A : Formula V)
-  : Assignment (A :: Γ) (A :: Δ).
-Proof.
-  intros T [u|x].
-  - destruct u. exact newest.
-  - exact (weaken A (s T x)).
-Defined.
+#[global]
+Instance Deriv_HasRenaming
+  : HasRenaming (@Deriv V)
+  := {|rename_proof _ _ _ := rename|}.
 
 Fixpoint substitute {Γ Δ A} (s : Assignment Γ Δ) (p : Γ ⊢ᵢ A)
   : Δ ⊢ᵢ A
@@ -70,25 +54,14 @@ Fixpoint substitute {Γ Δ A} (s : Assignment Γ Δ) (p : Γ ⊢ᵢ A)
      | imp_e q u => imp_e (substitute s q) (substitute s u)
      end.
 
-(** Discharge one assumption, retaining or replacing its context. *)
-
-(** 解除一个假设，保留或替换其余上下文。 *)
-
-Definition plug {Γ A} (p : Γ ⊢ᵢ A)
-  : Assignment (A :: Γ) Γ.
-Proof.
-  intros B [e|x]; [destruct e; exact p|exact (hyp x)].
-Defined.
-
-Definition singleton {Γ A} (p : Γ ⊢ᵢ A)
-  : Assignment (A :: nil) Γ.
-Proof.
-  intros B [e|[]]. destruct e. exact p.
-Defined.
+#[global]
+Instance Deriv_HasSubstitution
+  : HasSubstitution (@Deriv V)
+  := {|subst_proof _ _ _ := substitute|}.
 
 Definition proof_cut {Γ A B} (p : ProofArrow A B) (q : Γ ⊢ᵢ A)
   : Γ ⊢ᵢ B
-  := substitute (singleton q) p.
+  := cut q p.
 
 End Structural.
 

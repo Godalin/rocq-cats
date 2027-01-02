@@ -1,5 +1,5 @@
 From Cats Require Export
-  Logic.Core.
+  Logic.Structural.
 
 (** * Truth, Conjunction and Implication
 
@@ -81,9 +81,10 @@ Infix "⊢ᵢ"
   (at level 99, no associativity)
   : imp_meet_scope.
 
-Definition newest {V : Type} {Γ : list (Formula V)} {A}
-  : A :: Γ ⊢ᵢ A
-  := hyp (Γ := A :: Γ) (A := A) (inl here).
+#[global]
+Instance Deriv_HasHypothesis {V : Type}
+  : HasHypothesis (@Deriv V)
+  := {|assume _ _ := hyp|}.
 
 Definition ProofArrow {V : Type} (A B : Formula V)
   := A :: nil ⊢ᵢ B.

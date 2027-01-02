@@ -102,9 +102,10 @@ Qed.
 Lemma embed_cut {Γ A B} (p : @ProofArrow V A B)
     (q : Γ ⊢ᵢ A)
   : embed_deriv (proof_cut p q)
-    = Deduction.cut (embed_deriv q) (embed_deriv p).
+    = cut (embed_deriv q) (embed_deriv p).
 Proof.
-  unfold proof_cut, cut. apply (embed_substitute p Γ (singleton q)).
+  unfold proof_cut, cut.
+  apply (embed_substitute p Γ (single_assignment q)).
   intros T [u|[]]. destruct u. reflexivity.
 Qed.
 

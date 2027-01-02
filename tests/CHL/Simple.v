@@ -56,7 +56,7 @@ Example first_projection
   : deriv_of_tm (Γ := Γ) (A := ty_arr (ty_prod A A) A)
       (ƛ (π₁ (# 𝟘)))
     = IPC.Core.imp_i (IPC.Core.and_l (B := formula_of_ty A)
-        IPC.Deduction.newest)
+        newest)
   := eq_refl.
 
 Example nested_disjunction
@@ -116,7 +116,8 @@ Proof.
 Qed.
 
 Example read_older (A : Formula V)
-  : to_term (imp_i (imp_i (weaken A (newest (Γ := Γ) (A := A)))))
+  : to_term (imp_i (imp_i
+      (weaken (B := A) (newest (Γ := Γ) (A := A)))))
     = ƛ (ƛ (# (↑v 𝟘)))
   := eq_refl.
 
@@ -195,7 +196,7 @@ Context (V : Type@{b}) (A U : Ty V).
 Example under_binder
   : (proof_action (A := ty_arr A A) (Δ := ∅ ▻ A ▻ A) (Γ := ∅ ▻ A)
       (sub_empty ▻Sub (# (↑v 𝟘)))
-      (imp_i (weaken (to_formula A) newest)))
+      (imp_i (weaken newest)))
     = imp_i (hyp (Γ := to_premises (∅ ▻ A ▻ A ▻ A))
         (A := to_formula A) (inr (inr (inl here))))
   := eq_refl.

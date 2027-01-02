@@ -25,6 +25,64 @@ Fixpoint Hyp {F : Type} (Γ : list F) (A : F)
      | B :: Δ => Here B A ∨ Hyp Δ A
      end.
 
+(** A context map sends each occurrence to an occurrence of
+    the same formula. It need not be injective or surjective. *)
+
+(** 上下文映射把每个假设位置送到相同公式的一个位置，
+    不要求单射或满射。 *)
+
+Definition context_incl {F : Type} (Γ Δ : list F)
+  := ∀ A, Hyp Γ A → Hyp Δ A.
+
+(** ** Concatenating Contexts
+
+    Each position belongs to one of the two lists, even when
+    a formula occurs on both sides of the boundary. *)
+
+(** ** 上下文拼接
+
+    即使两个上下文中出现相同的公式，每个位置仍然只来自
+    其中一侧。 *)
+
+Section Concatenation.
+Context {F : Type}.
+
+Definition hyp_left (Γ Δ : list F)
+  : context_incl Γ (Γ ++ Δ).
+Proof.
+  induction Γ as [|B Γ ih]; intros A i.
+  - destruct i.
+  - destruct i as [e|i].
+    + left. exact e.
+    + right. exact (ih A i).
+Defined.
+
+Definition hyp_right (Γ Δ : list F)
+  : context_incl Δ (Γ ++ Δ).
+Proof.
+  induction Γ as [|B Γ ih]; intros A i.
+  - exact i.
+  - right. exact (ih A i).
+Defined.
+
+Definition hyp_split (Γ Δ : list F)
+  : ∀ A, Hyp (Γ ++ Δ) A → Hyp Γ A ∨ Hyp Δ A.
+Proof.
+  induction Γ as [|B Γ ih]; intros A i.
+  - right. exact i.
+  - destruct i as [e|i].
+    + left. left. exact e.
+    + destruct (ih A i) as [p|p].
+      * left. right. exact p.
+      * right. exact p.
+Defined.
+
+End Concatenation.
+
+(** ** Consequence Relations *)
+
+(** ** 后承关系 *)
+
 (** A consequence relation assigns a type of witnesses to each
     sequent. No structural rules are implicit in this type. *)
 

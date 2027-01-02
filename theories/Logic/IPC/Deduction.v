@@ -1,4 +1,6 @@
-From Cats.Logic.IPC Require Export Core.
+From Cats Require Export
+  Logic.Structural
+  Logic.IPC.Core.
 
 #[local]
 Open Scope list_scope.
@@ -20,18 +22,19 @@ Open Scope ipc_scope.
 Section Structural.
 Context {V : Type} {L : Formula V → Type}.
 
-Definition newest {Γ : list (Formula V)} {A : Formula V}
-  : A :: Γ ⊢ₚ[L] A
-  := hyp (Γ := A :: Γ) (A := A) (inl here).
+#[global]
+Instance ND_HasHypothesis
+  : HasHypothesis (ND L)
+  := {|assume _ _ := hyp|}.
 
 Definition map_deriv {J : Formula V → Type}
     (inc : ∀ A, J A → L A)
-    (F : list (Formula V) → Formula V → Type)
+    (F : Consequence (Formula V))
     (use : ∀ Δ A, F Δ A → (Δ ⊢ₚ[L] A))
-    (lift : ∀ Γ Δ A, (∀ B, Hyp Γ B → F Δ B) →
-      ∀ B, Hyp (A :: Γ) B → F (A :: Δ) B)
+    (lift : ∀ Γ Δ A, ProofAssignment F Γ Δ →
+      ProofAssignment F (A :: Γ) (A :: Δ))
     {Γ A} (d : Γ ⊢ₚ[J] A)
-  : ∀ Δ, (∀ B, Hyp Γ B → F Δ B) → (Δ ⊢ₚ[L] A).
+  : ∀ Δ, ProofAssignment F Γ Δ → (Δ ⊢ₚ[L] A).
 Proof.
   induction d; intros Δ ρ.
   - exact (use _ _ (ρ _ h)).
@@ -52,34 +55,31 @@ Defined.
 Definition rename_with_axioms {J : Formula V → Type}
     (inc : ∀ A, J A → L A)
     {Γ Δ : list (Formula V)} {A}
-    (ρ : ∀ B, Hyp Γ B → Hyp Δ B) (d : Γ ⊢ₚ[J] A)
-  : Δ ⊢ₚ[L] A.
-Proof.
-  refine (map_deriv inc Hyp (λ _ _, hyp) _ d Δ ρ).
-  intros G D B r C [e|i].
-  - exact (inl e).
-  - exact (inr (r C i)).
-Defined.
+    (ρ : context_incl Γ Δ) (d : Γ ⊢ₚ[J] A)
+  : Δ ⊢ₚ[L] A
+  := map_deriv inc Hyp (λ _ _, hyp)
+       (λ _ _ B r, lift_rename r B) d Δ ρ.
 
 Definition rename {Γ Δ : list (Formula V)} {A}
-    (ρ : ∀ B, Hyp Γ B → Hyp Δ B) (d : Γ ⊢ₚ[L] A)
+    (ρ : context_incl Γ Δ) (d : Γ ⊢ₚ[L] A)
   : Δ ⊢ₚ[L] A
   := rename_with_axioms (λ _ a, a) ρ d.
 
-Definition weaken {Γ : list (Formula V)} {A B}
-    (d : Γ ⊢ₚ[L] A)
-  : B :: Γ ⊢ₚ[L] A
-  := rename (Δ := B :: Γ) (λ _ i, inr i) d.
+#[global]
+Instance ND_HasRenaming
+  : HasRenaming (ND L)
+  := {|rename_proof _ _ _ := rename|}.
 
 Definition substitute {Γ Δ : list (Formula V)} {A}
-    (σ : ∀ B, Hyp Γ B → (Δ ⊢ₚ[L] B)) (d : Γ ⊢ₚ[L] A)
-  : Δ ⊢ₚ[L] A.
-Proof.
-  refine (map_deriv (λ _ a, a) (ND L) (λ _ _ p, p) _ d Δ σ).
-  intros G D B s C [e|i].
-  - destruct e. exact newest.
-  - exact (weaken (s C i)).
-Defined.
+    (σ : ProofAssignment (ND L) Γ Δ) (d : Γ ⊢ₚ[L] A)
+  : Δ ⊢ₚ[L] A
+  := map_deriv (λ _ a, a) (ND L) (λ _ _ p, p)
+       (λ _ _ B s, lift_assignment s B) d Δ σ.
+
+#[global]
+Instance ND_HasSubstitution
+  : HasSubstitution (ND L)
+  := {|subst_proof _ _ _ := substitute|}.
 
 (** The same traversal embeds IPC in every extension. *)
 
@@ -89,18 +89,6 @@ Definition ipc_incl {Γ : list (Formula V)} {A} (p : Γ ⊢ᵢ A)
   : Γ ⊢ₚ[L] A.
 Proof.
   refine (rename_with_axioms _ (λ _ i, i) p). intros B [].
-Defined.
-
-(** Discharge the sole assumption by a proof in any context. *)
-
-(** 在任意上下文中用给定推导替换唯一的假设。 *)
-
-Definition cut {Γ : list (Formula V)} {A B}
-    (d : Γ ⊢ₚ[L] A) (p : A :: nil ⊢ₚ[L] B)
-  : Γ ⊢ₚ[L] B.
-Proof.
-  refine (substitute _ p). intros C [e|[]].
-  destruct e. exact d.
 Defined.
 
 End Structural.

@@ -152,6 +152,24 @@ relates CPC to IPC by double negation. The [box-free embedding](../../theories/L
 places CPC in K. The [Gödel translation](../../theories/Logic/Modal/Godel.v)
 places IPC in S4 by boxing atoms and implications.
 
+### Structural rules
+
+A [single-conclusion judgment](../../theories/Logic/Core.v) assigns
+a type of evidence to each finite context and conclusion.
+[Structural rules](../../theories/Logic/Structural.v) work with that
+judgment independently of the connectives or the shape of a proof.
+
+- `HasHypothesis` selects a premise by position.
+- `HasRenaming` maps premise positions. This gives weakening, exchange
+  and contraction. The modal calculus uses these rules without
+  requiring simultaneous substitution.
+- `HasSubstitution` replaces each premise by a proof. It gives `cut`
+  for a single premise. With the hypothesis rule, `cut_head` retains
+  a shared context and `cut_append` combines two contexts.
+
+IPC, its cartesian closed fragment and semantic consequence provide
+all three operations. Each syntax defines the action on its own trees.
+
 ### Satisfaction and consequence
 
 Fix a language of formulas. A [semantics](../../theories/Logic/Consequence.v)

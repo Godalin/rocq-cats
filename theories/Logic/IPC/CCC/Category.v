@@ -101,7 +101,7 @@ Context {V : Type@{b}} {Z A U : Formula V}.
 
 Definition split_proof (p : Deriv ((Z ∧ᵢ A) :: nil) U)
   : Deriv (A :: Z :: nil) U
-  := proof_cut p (and_i (weaken A newest) newest).
+  := proof_cut p (and_i (weaken newest) newest).
 
 Definition merge_env
   : Assignment (A :: Z :: nil) ((Z ∧ᵢ A) :: nil).
@@ -117,7 +117,7 @@ Definition merge_proof
 
 Definition apply_proof
     (p : Deriv (Z :: nil) (A ⇒ᵢ U))
-  := imp_e (weaken A p) newest.
+  := imp_e (weaken p) newest.
 
 Lemma merge_split
     (p : Deriv ((Z ∧ᵢ A) :: nil) U)
@@ -205,7 +205,7 @@ Proof.
       (pe_elim (pe_and_β1 f x) (pe_and_β2 f x)) _).
     apply pe_tree. cbn [merge_proof apply_proof].
     change (imp_e f x =
-      imp_e (merge_proof (weaken A g)) x).
+      imp_e (merge_proof (weaken g)) x).
     f_equal. symmetry. apply substitute_rename.
     intros T [u|[]]. destruct u. reflexivity.
 Qed.

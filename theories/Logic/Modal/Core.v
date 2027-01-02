@@ -1,4 +1,6 @@
-From Cats.Logic Require Export Context.
+From Cats.Logic Require Export
+  Context
+  Structural.
 
 #[local]
 Open Scope list_scope.
@@ -209,9 +211,10 @@ Notation "Γ '⊢[' s ']' A"
 Section Rules.
 Context {V : Type} {s : ModalSystem}.
 
-Definition m_newest {Γ : list (ModalFormula V)} {A}
-  : A :: Γ ⊢[s] A
-  := m_hyp (Γ := A :: Γ) (inl here).
+#[global]
+Instance ModalDeriv_HasHypothesis
+  : HasHypothesis (@ModalDeriv V s)
+  := {|assume _ _ := m_hyp|}.
 
 Definition m_rename {Γ : list (ModalFormula V)} {A}
     (p : Γ ⊢[s] A)
@@ -220,16 +223,18 @@ Proof.
   induction p; intros Z i.
   - exact (m_hyp (i _ h)).
   - exact (m_absurd (IHp Z i)).
-  - apply m_intro, IHp. intros D [e|k].
-    + exact (inl e).
-    + exact (inr (i D k)).
+  - exact (m_intro (IHp _ (lift_rename i _))).
   - exact (m_mp (IHp1 Z i) (IHp2 Z i)).
-  - refine (m_cases (A := A) (IHp1 _ _) (IHp2 _ _));
-      intros D [e|k]; [exact (inl e)|exact (inr (i D k))|
-        exact (inl e)|exact (inr (i D k))].
+  - exact (m_cases (A := A) (IHp1 _ (lift_rename i _))
+      (IHp2 _ (lift_rename i _))).
   - exact (m_lift p (λ B k, X B k Z i)).
   - exact (m_axiom σ s0).
 Defined.
+
+#[global]
+Instance ModalDeriv_HasRenaming
+  : HasRenaming (@ModalDeriv V s)
+  := {|rename_proof _ Δ _ r p := m_rename p Δ r|}.
 
 (** Every proof survives the addition of new axiom schemes. *)
 
@@ -274,10 +279,10 @@ Definition box_distribution (A B : ModalFormula V)
 Proof.
   do 2 apply m_intro.
   refine (m_lift (Δ := A :: (A ⇒ₘ B) :: nil) _ _).
-  - refine (m_mp (A := A) _ m_newest).
+  - refine (m_mp (A := A) _ newest).
     apply m_hyp. exact (inr (inl here)).
   - intros C [e|[e|[]]]; destruct e.
-    + exact m_newest.
+    + exact newest.
     + apply m_hyp. exact (inr (inl here)).
 Defined.
 

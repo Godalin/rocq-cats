@@ -105,7 +105,7 @@ Qed.
 Next Obligation.
   intros U [x|u]; [destruct x|destruct u].
   apply tm_eq_of_eq.
-  refine (to_term_substitute f (X :: nil) (singleton g)
+  refine (to_term_substitute f (X :: nil) (single_assignment g)
     (sub_empty ▻Sub to_term g) _).
   intros V [u|[]]. destruct u. reflexivity.
 Qed.
@@ -129,7 +129,7 @@ Next Obligation. apply pe_refl. Qed.
 Next Obligation.
   apply pe_tree.
   refine (to_proof_subst (f Z 𝟘) (∅ ▻ X) g
-    (singleton (to_proof (g Y 𝟘))) _).
+    (single_assignment (to_proof (g Y 𝟘))) _).
   intros U [x|u]; [destruct x|destruct u]. reflexivity.
 Qed.
 

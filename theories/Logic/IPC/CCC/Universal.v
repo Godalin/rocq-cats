@@ -61,8 +61,8 @@ Proof.
     refine (pe_trans (pe_comp _ _ _ r _) _).
     + intros B [u|[]]. destruct u. apply pe_and_β1.
     + apply pe_tree. symmetry.
-      transitivity (substitute (λ B y, hyp y) (weaken A
-        (s T x))).
+      transitivity
+        (substitute (λ B y, hyp y) (weaken (B := A) (s T x))).
       * symmetry. apply substitute_id. reflexivity.
       * apply substitute_rename. reflexivity.
 Qed.

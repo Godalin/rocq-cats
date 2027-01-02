@@ -49,11 +49,6 @@ Definition box_free_context {V : Type}
 Section Preservation.
 Context {V : Type} {s : ModalSystem}.
 
-Definition m_weaken {Γ : list (ModalFormula V)} {A B}
-    (p : Γ ⊢[s] A)
-  : B :: Γ ⊢[s] A
-  := m_rename p (B :: Γ) (λ _ i, inr i).
-
 Definition box_free_preserves {Γ : list (Formula V)} {A}
     (p : Γ ⊢ᶜ A)
   : box_free_context Γ ⊢[s] box_free A.
@@ -64,25 +59,25 @@ Proof.
     + destruct h as [e|i].
       * destruct e. left. exact here.
       * right. exact (ih i).
-  - exact (m_intro m_newest).
+  - exact (m_intro newest).
   - exact (m_absurd IHp).
   - apply m_intro.
-    exact (m_mp (m_mp m_newest (m_weaken IHp1)) (m_weaken IHp2)).
-  - refine (m_cases m_newest (m_absurd (m_mp (m_weaken IHp) _))).
+    exact (m_mp (m_mp newest (weaken IHp1)) (weaken IHp2)).
+  - refine (m_cases newest (m_absurd (m_mp (weaken IHp) _))).
     do 2 apply m_intro.
-    exact (m_mp (m_weaken (m_weaken m_newest)) (m_weaken m_newest)).
-  - refine (m_cases m_newest (m_absurd (m_mp (m_weaken IHp) _))).
+    exact (m_mp (weaken (weaken newest)) (weaken newest)).
+  - refine (m_cases newest (m_absurd (m_mp (weaken IHp) _))).
     do 2 apply m_intro.
-    exact (m_mp (m_weaken (m_weaken m_newest)) m_newest).
-  - exact (m_intro (m_absurd (m_mp m_newest (m_weaken IHp)))).
-  - exact (m_intro (m_weaken IHp)).
+    exact (m_mp (weaken (weaken newest)) newest).
+  - exact (m_intro (m_absurd (m_mp newest (weaken IHp)))).
+  - exact (m_intro (weaken IHp)).
   - refine (m_cases (A := box_free A) IHp2 _).
-    exact (m_mp (m_weaken (m_intro IHp3))
-      (m_mp (m_weaken IHp1) m_newest)).
+    exact (m_mp (weaken (m_intro IHp3))
+      (m_mp (weaken IHp1) newest)).
   - exact (m_intro IHp).
   - exact (m_mp IHp1 IHp2).
   - destruct l. do 2 apply m_intro.
-    exact (m_mp (m_weaken m_newest) m_newest).
+    exact (m_mp (weaken newest) newest).
 Defined.
 
 End Preservation.

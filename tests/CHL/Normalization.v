@@ -70,7 +70,7 @@ Let a : Tm Γ A := # 𝟘.
 (* Evaluation starts at IPC trees, including shadowed premises. *)
 
 Let U := atom tt.
-Let x : Deriv (U :: U :: nil) U := weaken U newest.
+Let x : Deriv (U :: U :: nil) U := weaken newest.
 Let y : Deriv (U :: U :: nil) U := newest.
 
 Example proof_compute_left
@@ -91,8 +91,7 @@ Example proof_compute_eta
 Proof. reflexivity. Qed.
 
 Example proof_compute_subst
-  : proof_readback
-      (substitute (singleton (newest (Γ := nil) (A := U))) (imp_i x))
+  : proof_readback (cut (newest (Γ := nil) (A := U)) (imp_i x))
     = ƛ (# (↑v 𝟘)).
 Proof. reflexivity. Qed.
 

@@ -33,7 +33,7 @@ Open Scope order_scope.
 Section FragmentFormulas.
 Universe b.
 Context (B : Type@{b}).
-Let H := Lindenbaum@{b b b Set} B.
+Let H := Lindenbaum B : HeytingAlgebra@{b b b}.
 
 Definition FragmentFormulaPoset
   : Poset

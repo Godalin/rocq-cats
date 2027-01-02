@@ -247,7 +247,7 @@ Definition ProofInterpretF
 Next Obligation. intros f g h. apply proof_sound. exact h. Qed.
 Next Obligation. reflexivity. Qed.
 Next Obligation.
-  change (proof_eval v (substitute (singleton g) f)
+  change (proof_eval v (substitute (single_assignment g) f)
       (single_env X)
     ≈ proof_eval v f (single_env Y)
       ∘ proof_eval v g (single_env X)).

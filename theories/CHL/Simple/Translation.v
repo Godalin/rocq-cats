@@ -114,7 +114,7 @@ Proof.
     first [apply k|apply IHp|apply IHp1|apply IHp2]; try exact k.
   intros T [u|x].
   - destruct u. reflexivity.
-  - change (to_term (weaken A (s T x))
+  - change (to_term (weaken (B := A) (s T x))
       = Renaming.rename (σ _ (to_var x)) ren_weaken).
     rewrite <- k.
     exact (to_term_rename (s T x) (A :: Δ)
@@ -144,7 +144,7 @@ Proof.
     first [apply k|apply IHt|apply IHt1|apply IHt2]; try exact k.
   intros T [x|u].
   - change (to_proof (Renaming.rename (σ T x) ren_weaken)
-      = weaken (to_formula A) (s _ (to_hyp x))).
+      = weaken (B := to_formula A) (s _ (to_hyp x))).
     rewrite <- k.
     exact (to_proof_rename (σ T x) (Δ ▻ A)
       ren_weaken (λ _ y, inr y) (λ _ _, eq_refl)).

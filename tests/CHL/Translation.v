@@ -19,7 +19,7 @@ Open Scope stlc_tm_scope.
 
 Section Shadowing.
 Let A := atom tt.
-Let body : (A :: A :: nil) ⊢ᵢ A := weaken A newest.
+Let body : (A :: A :: nil) ⊢ᵢ A := weaken newest.
 Let redex : (A :: nil) ⊢ᵢ A := imp_e (imp_i body) newest.
 
 Example image_redex

@@ -102,9 +102,9 @@ Proof. vm_compute. reflexivity. Qed.
    The recovered term has the original sequent. *)
 Definition detour
   : IPC.Core.Deriv (premises_of_ctx (∅ ▻ A)) (formula_of_ty A)
-  := or_e (or_l (B := falsity) IPC.Deduction.newest)
-       IPC.Deduction.newest
-       (false_e IPC.Deduction.newest).
+  := or_e (or_l (B := falsity) newest)
+       newest
+       (false_e newest).
 
 Example read_detour
   : nf (term_of_tree (∅ ▻ A) A detour) = nf (# 𝟘 : Tm (∅ ▻ A) A).

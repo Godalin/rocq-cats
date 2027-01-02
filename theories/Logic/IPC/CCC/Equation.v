@@ -58,7 +58,7 @@ Inductive ProofEq@{b e +} {V : Type@{b}}
       ProofEq (imp_e (imp_i p) q) (substitute (plug q) p)
   | pe_imp_η {Γ A B}
       (p : Deriv Γ (A ⇒ᵢ B)) :
-      ProofEq (imp_i (imp_e (weaken A p) newest)) p.
+      ProofEq (imp_i (imp_e (weaken p) newest)) p.
 
 (** ** Structural Equations
 

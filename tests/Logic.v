@@ -64,7 +64,63 @@ Example second_position
   : substitute (Γ := A :: A :: nil) choose (weaken newest) = e
   := eq_refl.
 
+(* Structural rules must preserve occurrence choices by reduction. *)
+
+Let one : (A :: nil) ⊢ᵢ A := newest.
+Let older : (A :: A :: nil) ⊢ᵢ A := weaken one.
+
+Example swap_positions
+  : substitute choose (exchange older) = d
+  := eq_refl.
+
+Example contract_positions
+  : contract older = one
+  := eq_refl.
+
+Example cut_first_position
+  : cut_head d one = d
+  := eq_refl.
+
+Example cut_separate_positions
+  : cut_append one older = older
+  := eq_refl.
+
 End Positions.
+
+(* Renaming alone must not authorize cutting. The sort of
+   evidence may lie strictly above the sort of formulas. *)
+
+Section Structural.
+Universes b p.
+Constraint Set < b, b < p.
+Context {F : Type@{b}} (D : Consequence@{b p} F)
+  `{!HasHypothesis D} `{!HasRenaming D}
+  {Γ Δ : list F} {A B : F} (d : D Γ A) (q : D (A :: Δ) B).
+
+Fail Definition premature_cut
+  : D (Γ ++ Δ) B
+  := cut_append d q.
+
+Context `{!HasSubstitution D}.
+
+Example two_contexts
+  : D (Γ ++ Δ) B
+  := cut_append d q.
+
+End Structural.
+
+(* Semantic renaming is obtained from substitution. *)
+
+Section SemanticPositions.
+Context {F : Type} (S : Semantics F) (A : F).
+
+Let second : (A :: A :: nil) ⊨[S] A := weaken newest.
+
+Example semantic_position (m : S) (h : models_all S m (A :: A :: nil))
+  : second m h = h A (inr (inl here))
+  := eq_refl.
+
+End SemanticPositions.
 
 (** Large atom types and independent semantics universes. *)
 

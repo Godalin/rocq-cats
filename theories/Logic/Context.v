@@ -4,51 +4,19 @@ From Cats.Set Require Export Decision Finite.
 #[local]
 Open Scope list_scope.
 
-(** * Finite Contexts
+(** * Decisions on Finite Contexts
 
-    Inclusions map positions of assumptions. Repeated formulas
-    do not require proof irrelevance or a choice of ordering. *)
+    Search for evidence at a position, then test a predicate
+    at every position. Only membership tests need decidable
+    equality of formulas. *)
 
-(** * 有限上下文
+(** * 有限上下文的判定
 
-    包含映射将假设的位置送到另一上下文中的位置。重复的公式
-    不要求证明无关性，也无须指定排序。 *)
+    先查找假设位置，再逐位置检验谓词。
+    只有成员判定需要公式相等可判定。 *)
 
 Section Positions.
 Context {F : Type}.
-
-Definition context_incl (Γ Δ : list F)
-  := ∀ A, Hyp Γ A → Hyp Δ A.
-
-Definition hyp_left (Γ Δ : list F)
-  : context_incl Γ (Γ ++ Δ).
-Proof.
-  induction Γ as [|B Γ ih]; intros A i.
-  - destruct i.
-  - destruct i as [e|i].
-    + left. exact e.
-    + right. exact (ih A i).
-Defined.
-
-Definition hyp_right (Γ Δ : list F)
-  : context_incl Δ (Γ ++ Δ).
-Proof.
-  induction Γ as [|B Γ ih]; intros A i.
-  - exact i.
-  - right. exact (ih A i).
-Defined.
-
-Definition hyp_split (Γ Δ : list F)
-  : ∀ A, Hyp (Γ ++ Δ) A → Hyp Γ A ∨ Hyp Δ A.
-Proof.
-  induction Γ as [|B Γ ih]; intros A i.
-  - right. exact i.
-  - destruct i as [e|i].
-    + left. left. exact e.
-    + destruct (ih A i) as [p|p].
-      * left. right. exact p.
-      * right. exact p.
-Defined.
 
 Definition hyp_decision (eqF : ∀ x y : F, Decision (x = y))
     (Γ : list F) (A : F)

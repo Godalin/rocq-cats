@@ -51,8 +51,8 @@ Proof.
 Qed.
 
 Example cut_under_intro
-  : proof_cut (imp_i (weaken A newest)) l
-    = imp_i (weaken A l)
+  : proof_cut (imp_i (weaken newest)) l
+    = imp_i (weaken (B := A) l)
   := eq_refl.
 
 End Projections.

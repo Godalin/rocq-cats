@@ -521,7 +521,7 @@ Proof.
            ++ intro h. destruct (n h).
            ++ intro f. destruct (m (f k)).
         -- right. apply (row_conflict s w i n), m_intro, m_absurd.
-           refine (m_mp (A := B) _ m_newest).
+           refine (m_mp (A := B) _ newest).
            apply m_hyp. right. exact (row_neg w b u).
   - destruct (t (□ₘ B)) as [h|n].
     + destruct (t_decision s) as [r|u].

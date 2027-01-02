@@ -1,4 +1,5 @@
-From Cats.Logic Require Export Core.
+From Cats.Logic Require Export
+  Structural.
 From Cats.Order Require Export Predicate.
 
 #[local]
@@ -102,18 +103,24 @@ Notation "Γ '⊨[' S ']' A"
     一个反模型就能排除任意可靠演算中的推导。 *)
 
 Section ConsequenceLaws.
-Context {F : Type} {S : Semantics F} {Γ Δ : list F} {A : F}.
+Context {F : Type} {S : Semantics F}.
 
-Definition semantic_hyp (i : Hyp Γ A)
-  : Γ ⊨[S] A
-  := λ m h, h A i.
+#[global]
+Instance consequence_HasHypothesis
+  : HasHypothesis (consequence S)
+  := {|assume Γ A i m h := h A i|}.
 
-Definition semantic_substitute
-    (ρ : ∀ B, Hyp Γ B → (Δ ⊨[S] B)) (d : Γ ⊨[S] A)
-  : Δ ⊨[S] A
-  := λ m h, d m (λ B i, ρ B i m h).
+#[global]
+Instance consequence_HasSubstitution
+  : HasSubstitution (consequence S)
+  := {|subst_proof Γ Δ A ρ d m h := d m (λ B i, ρ B i m h)|}.
 
-Definition countermodel_refutes {D : Consequence F}
+#[global]
+Instance consequence_HasRenaming
+  : HasRenaming (consequence S)
+  := RenamingOfSubstitution.
+
+Definition countermodel_refutes {D : Consequence F} {Γ A}
     (s : is_sound S D) {m : S} (c : is_countermodel S m Γ A)
   : ¬ D Γ A
   := λ d, snd c (s Γ A d m (fst c)).
